@@ -1,4 +1,4 @@
-"""Ajuda executa operações reais, preservando tentativas e publicações."""
+"""Orientação não confirma; aplicar exemplos preserva tentativas e publicações."""
 from pathlib import Path
 from types import SimpleNamespace
 import copy
@@ -7,6 +7,64 @@ import textwrap
 import unittest
 
 from tools.test_entrega_projeto import load, ROOT
+
+
+class OrientacaoTests(unittest.TestCase):
+    def setUp(self):
+        self.s = SimpleNamespace()
+        self.ns = {'store': self.s, '_': lambda s: s, '__': lambda s: s}
+        load('game/logic/learning.rpy', self.ns)
+
+    def test_help_never_records_attempt_or_runs_action_even_repeated(self):
+        calls = []
+        item = SimpleNamespace(kwargs={'ajuda': True, 'questao': 'pergunta'}, action=lambda: calls.append(1))
+        for _ in range(10):
+            self.ns['aprendizagem_orientar']('pergunta')
+        self.assertEqual([], calls)
+        self.assertEqual({}, self.s.aprendizagem)
+        item.action()
+        self.ns['decisao']('pergunta', True)
+        self.assertEqual([1], calls)
+        self.assertEqual({'pergunta': False}, self.s.aprendizagem)
+
+    def test_support_survives_reopening_and_other_answer_and_revision(self):
+        self.ns['aprendizagem_orientar']('q')
+        self.s.aprendizagem_apoios = copy.deepcopy(self.s.aprendizagem_apoios)
+        self.ns['decisao']('q', False)
+        self.ns['decisao']('q', True)
+        self.assertEqual({'q': False}, self.s.aprendizagem)
+        self.ns['decisao']('independente', True)
+        self.ns['aprendizagem_orientar']('independente')
+        self.ns['decisao']('independente', False)
+        self.assertTrue(self.s.aprendizagem['independente'])
+
+    def test_feedback_uses_semantic_hook_without_double_support_event(self):
+        events = []
+        self.ns['rw_audio_feedback'] = events.append
+        self.ns['aprendizagem_orientar']('q')
+        self.ns['aprendizagem_orientar']('q')
+        self.ns['decisao']('q', False)
+        self.ns['decisao']('q', True)
+        self.assertEqual(['apoio', 'revisar', 'adequado'], events)
+        self.assertFalse(self.s.aprendizagem['q'])
+
+    def test_every_guided_teaching_menu_uses_the_decision_id(self):
+        for path in (ROOT / 'game/story').rglob('*.rpy'):
+            lines = path.read_text(encoding='utf-8-sig').splitlines()
+            for n, line in enumerate(lines):
+                if not re.match(r'\s*menu.*:', line):
+                    continue
+                indent = len(line) - len(line.lstrip())
+                end = n + 1
+                while end < len(lines) and (not lines[end].strip() or len(lines[end]) - len(lines[end].lstrip()) > indent):
+                    end += 1
+                body = lines[n + 1:end]
+                if not any('ajuda=True' in x and len(x) - len(x.lstrip()) == indent + 4 for x in body):
+                    continue
+                ids = set(re.findall(r'(?:decisao|st_decidir|co_acerto|co_erro)\("([^"]+)"', '\n'.join(body)))
+                self.assertIn('questao=', line, (path, n + 1))
+                if len(ids) == 1:
+                    self.assertIn('questao="%s"' % ids.pop(), line, (path, n + 1))
 
 
 class AjudaTests(unittest.TestCase):
@@ -27,6 +85,20 @@ class AjudaTests(unittest.TestCase):
 
     def f(self, name, *args):
         return self.ns[name](*args)
+
+    def test_evidence_is_a_located_excerpt_not_automatic_semantic_grading(self):
+        self.ns['desescapar_texto'] = lambda s: s
+        self.s.escritas = {}
+        self.s.escrita_atual = {'req': 'A estudante confirma antes de excluir.', 'crit': 'Cancelar preserva o total.'}
+        self.s.escrita_marcas = [False] * 4
+        self.assertFalse(self.f('escrita_associar_evidencia', 0, 'texto ausente'))
+        self.assertNotIn('evidencias', self.s.escrita_atual)
+        self.assertTrue(self.f('escrita_associar_evidencia', 0, 'A estudante'))
+        self.assertEqual('A estudante', self.s.escrita_atual['evidencias'][0])
+        self.assertEqual([False] * 4, self.s.escrita_marcas)
+        self.s.escrita_atual['req'] = 'O sistema aguarda a confirmação.'
+        self.f('escrita_guardar', 'q', 'pendente')
+        self.assertNotIn('evidencias', self.s.escritas['q'])
 
     def test_saude_exige_conversa_e_ajuda_nao_inventa_confirmacao(self):
         self.s.sa_cadastro_aberta = True
@@ -108,7 +180,7 @@ class AjudaTests(unittest.TestCase):
         self.assertEqual(0, self.s.planejamentos["p"]["primeira_cobertura"])
         self.assertEqual([0, 1], self.s.planejamento_sel)
 
-    def test_menus_executam_a_mesma_acao_so_com_marcador_explicito(self):
+    def test_menus_revelam_so_itens_com_marcador_explicito(self):
         ns = {"_": lambda x: x}
         source = (ROOT / "game/screens.rpy").read_text(encoding="utf-8-sig")
         function = re.search(r"    def menu_ajudas\(items\):\n(?:        .*\n)+", source)

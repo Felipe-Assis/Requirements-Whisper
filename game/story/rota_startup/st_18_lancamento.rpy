@@ -28,10 +28,10 @@ label st_18_lancamento:
     st_techlead "E na quinta tem demo day. Muita coisa numa semana só. Veja bem, [player_name]: como você soltaria essa versão?"
     call pista_lembrar("st_p_loja") from _pl_st18_rollout
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d18_rollout"):
         "Como liberar a 1.0?"
 
-        "Enviar às lojas com antecedência, liberar aos poucos (10%%, depois 50%%, depois 100%%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista." (ajuda=True):
+        "Enviar às lojas com antecedência, liberar aos poucos (10%%, depois 50%%, depois 100%%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista." (ajuda=True, orientacao=_("Isso. Se der problema com 10%%, atinge poucos, a gente desliga a novidade e respira.")):
             $ st_decidir("st_d18_rollout", True)
             show st_techlead neutral at right_zoom
             st_techlead "Isso. Se der problema com 10%%, atinge poucos, a gente desliga a novidade e respira."
@@ -54,10 +54,10 @@ label st_18_lancamento:
         st_mobile "Pensa no celular de mil pessoas. Não dá pra dar F5. O que você quer é poder ver o problema cedo e desligar rápido."
         st_mentora "E sem perder a quarta-feira."
 
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="st_18_lancamento_questao_2"):
             "O que você ajusta no lançamento?"
 
-            "Libero em etapas, com a novidade desligável e o painel aberto." (ajuda=True):
+            "Libero em etapas, com a novidade desligável e o painel aberto." (ajuda=True, orientacao=_("Isso. Dez por cento hoje, metade amanhã, todo mundo na quarta cedo, se o painel deixar.")):
                 show st_mentora neutral at left_zoom
                 st_mentora "Isso. Dez por cento hoje, metade amanhã, todo mundo na quarta cedo, se o painel deixar."
 

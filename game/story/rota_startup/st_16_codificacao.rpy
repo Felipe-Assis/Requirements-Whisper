@@ -39,10 +39,10 @@ label st_16_codificacao:
 
     st_techlead "Veja bem. Obra começa pela fundação, não pela pintura. Por onde você começa esse cartão?"
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d16_abordagem"):
         "Como você implementa o cartão?"
 
-        "Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno." (ajuda=True):
+        "Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno." (ajuda=True, orientacao=_("Gosto disso. O teste é a planta da casa: diz o que precisa ficar de pé antes do primeiro tijolo.")):
             $ st_escolher_abordagem("teste_pr")
             show st_techlead neutral at right_zoom
             st_techlead "Gosto disso. O teste é a planta da casa: diz o que precisa ficar de pé antes do primeiro tijolo."
@@ -65,10 +65,10 @@ label st_16_codificacao:
         st_techlead "Calma. Ninguém escreveu código ainda, então trocar de caminho agora sai barato."
         st_techlead "Começa pelo que a Bia combinou com a gente. Um teste para confirmar, outro para cancelar. Depois, só o código que faz os dois passarem."
 
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="st_d16_abordagem"):
             "O que você ajusta no plano?"
 
-            "Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão." (ajuda=True):
+            "Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão." (ajuda=True, orientacao=_("E o teste fica lá para sempre. Quando alguém mexer na lista daqui a seis meses, ele avisa se o total quebrar.")):
                 $ st_escolher_abordagem("teste_pr")
                 st_techlead "Perdemos meio dia, não dois."
                 st_techlead "E o teste fica lá para sempre. Quando alguém mexer na lista daqui a seis meses, ele avisa se o total quebrar."
@@ -126,10 +126,10 @@ label st_16_codificacao:
     show st_techlead thinking at right_zoom
     st_techlead "Não olha pra mim. Hoje quem revisa é você."
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d16_review"):
         "Que comentário você deixa no PR do Davi?"
 
-        "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes." (ajuda=True):
+        "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes." (ajuda=True, orientacao=_("E o teste do id repetido é literalmente o motivo do PR existir. Corrigindo.")):
             $ st_decidir("st_d16_review", True)
             show st_mobile serious at left_zoom
             st_mobile "Pô, nem vi. Botei esse log pra depurar e esqueci lá."
@@ -154,10 +154,10 @@ label st_16_codificacao:
         st_techlead "Vamos ler juntos. Primeiro, a linha do log: o que ela grava sobre a Bia?"
         st_techlead "Depois, o túnel: qual teste mostraria que o mesmo lançamento chegando duas vezes vira um gasto só?"
 
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="st_16_codificacao_questao_4"):
             "Como você reescreve o comentário?"
 
-            "Aponto a linha, explico o risco e sugiro a correção." (ajuda=True):
+            "Aponto a linha, explico o risco e sugiro a correção." (ajuda=True, orientacao=_("{i}Você escreve: \"Linha 42: o log grava e-mail, descrição e valor do gasto. São dados pessoais e iriam para o monitoramento. Sugestão: registrar só o id e o status. Falta também um teste que envie o mesmo id duas vezes.\"{/i}")):
                 "{i}Você escreve: \"Linha 42: o log grava e-mail, descrição e valor do gasto. São dados pessoais e iriam para o monitoramento. Sugestão: registrar só o id e o status. Falta também um teste que envie o mesmo id duas vezes.\"{/i}"
                 show st_mobile neutral at left_zoom
                 st_mobile "Agora sim. Sei onde, sei por quê e sei o que fazer. Corrigindo."

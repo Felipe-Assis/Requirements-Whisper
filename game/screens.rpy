@@ -281,11 +281,13 @@ screen choice_selo(t, maior=False):
             text selo["icone"] style "choice_selo_text" color selo["cor"] size (30 if maior else 24) yalign 0.5
             text selo["rotulo"] style "choice_selo_text" color selo["cor"] size (24 if maior else 20) yalign 0.5
 
-screen choice(items, tipo=None):
+screen choice(items, tipo=None, questao=None):
     style_prefix "choice"
 
     $ maior = texto_maior_ativo()
     $ altura_fala = (390 if maior else gui.textbox_height) + 42
+    default orientacao_visivel = False
+    $ orientada = orientacao_visivel or (questao and questao in aprendizagem_apoios)
 
     ## Com texto maior ou muitas opções, a lista rola (roda do mouse ou
     ## Page Up/Page Down) em vez de ficar atrás da caixa de diálogo.
@@ -318,7 +320,8 @@ screen choice(items, tipo=None):
                         left_padding 24
                         right_padding 110
                         action i.action
-                        alt (__(MENU_TIPOS[t]["nome"]) + ": " + renpy.filter_text_tags(__(i.caption), allow=[]) + (_(" · solução possível") if i in menu_ajudas(items) else ""))
+                        alt (__(MENU_TIPOS[t]["nome"]) + ": " + renpy.filter_text_tags(__(i.caption), allow=[]) + (_(" · Solução possível") if orientada and i in menu_ajudas(items) else ""))
+                        selected orientada and i in menu_ajudas(items)
                         hbox:
                             spacing 12
                             use choice_selo(t, maior)
@@ -326,25 +329,40 @@ screen choice(items, tipo=None):
                                 xsize CHOICE_TEXTO_LARGURA[maior]
                                 fit_first "height"
                                 yalign 0.5
-                                text (i.caption + (_(" · solução possível") if i in menu_ajudas(items) else "")):
+                                text (i.caption + (_(" · Solução possível") if orientada and i in menu_ajudas(items) else "")):
                                     style "choice_button_text"
                                     size (42 if maior else gui.choice_button_text_size)
                                     xalign 0.5
                                     text_align 0.5
                 else:
-                    textbutton i.caption action i.action text_size (42 if maior else gui.choice_button_text_size)
+                    textbutton (i.caption + (_(" · Solução possível") if orientada and i in menu_ajudas(items) else "")) action i.action selected (orientada and i in menu_ajudas(items)) text_size (42 if maior else gui.choice_button_text_size)
+            if orientada and menu_ajudas(items):
+                frame:
+                    style "nb_documento"
+                    xsize 1300
+                    padding (24, 18)
+                    vbox:
+                        style "vbox"
+                        ypos 0
+                        yanchor 0.0
+                        spacing 12
+                        text _("Orientação · compare antes de escolher") style "nb_documento_titulo" size (34 if maior else 28)
+                        for ajuda in menu_ajudas(items):
+                            text ajuda.kwargs.get("orientacao", _("Compare o efeito desta alternativa com o pedido.")) style "nb_documento_texto" size (32 if maior else 27) xmaximum 1200
+                        text _("O apoio fica registrado nesta questão. Escolha uma alternativa para confirmar; você pode seguir outro caminho.") style "nb_documento_meta" size (28 if maior else 24) xmaximum 1200
 
     if menu_ajudas(items):
-        textbutton _("Resolver comigo"):
+        textbutton _("Ver uma orientação"):
             style "doc_botao"
             text_size (34 if maior else 28)
-            xsize 330
+            xsize 410
             xpos (config.screen_width - 30)
             xanchor 1.0
             ypos (config.screen_height - altura_fala - 90)
             id "choice_resolver"
-            alt _("Mostra uma solução e resolve este desafio para você continuar.")
-            action menu_ajudas(items)[0].action
+            alt _("Revela uma solução possível e explica o motivo, sem escolher por você.")
+            # Mantém o foco aqui: Enter segurado só repete a revelação.
+            action [Function(aprendizagem_orientar, questao), SetScreenVariable("orientacao_visivel", True)]
 
 
 style choice_vbox is vbox
@@ -958,6 +976,8 @@ screen preferences():
                             textbutton (_("Movimento dos personagens: sim") if persistent.vida_movimento else _("Movimento dos personagens: não")):
                                 id "pref_vida_movimento"
                                 action ToggleField(persistent, "vida_movimento")
+                            if renpy.has_screen("vn_emote_preferencia"):
+                                use expression "vn_emote_preferencia"
                         text _("Texto maior aumenta falas, nomes, escolhas, histórico e as telas de atividades. Sem transições desliga as transições do Ren'Py; algumas animações das cenas podem continuar. Destacar quem fala escurece um pouco quem está em silêncio. Movimento dos personagens liga a respiração e a câmera; vale a partir do próximo personagem que entrar em cena. Teclado: setas movem o foco, Enter confirma, Esc abre e fecha menus."):
                             size 24
                             color "#cccccc"

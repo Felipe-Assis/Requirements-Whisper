@@ -29,9 +29,9 @@ label st_11_inspecao:
 
     "\"RF03: O app deve alertar o estudante quando ele gastar muito.\""
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d11_ambiguo"):
         "Qual é o defeito do RF03?"
-        "Ambíguo: \"muito\" precisa de referência, por exemplo, ao atingir 80%% do orçamento do mês." (ajuda=True):
+        "Ambíguo: \"muito\" precisa de referência, por exemplo, ao atingir 80%% do orçamento do mês." (ajuda=True, orientacao=_("Isso. \"Muito\" para quem ganha R$ 600 de bolsa é diferente de \"muito\" para quem ganha R$ 2.000.")):
             $ st_decidir("st_d11_ambiguo", True)
             show st_qualidade neutral at right_zoom
             st_qualidade "Isso. \"Muito\" para quem ganha R$ 600 de bolsa é diferente de \"muito\" para quem ganha R$ 2.000."
@@ -39,8 +39,8 @@ label st_11_inspecao:
             $ st_decidir("st_d11_ambiguo", False)
             show st_qualidade serious at right_zoom
             st_qualidade "Não contradiz nada. O problema é que cada um entende \"muito\" de um jeito. A Bia ia receber alerta todo dia ou nunca."
-            menu (tipo="trabalho"):
-                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d11_ambiguo"):
+                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_qualidade neutral at right_zoom
             st_qualidade "Segunda pergunta: dá para entender de dois jeitos? Dá. Então é ambíguo."
@@ -48,8 +48,8 @@ label st_11_inspecao:
             $ st_decidir("st_d11_ambiguo", False)
             show st_mentora serious at left_zoom
             st_mentora "Aí o limite muda a cada versão, e ninguém consegue testar se o alerta está certo. O Davi escolhe 50, o próximo dev escolhe 90."
-            menu (tipo="trabalho"):
-                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d11_ambiguo"):
+                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_qualidade neutral at right_zoom
             st_qualidade "Segunda pergunta: dá para entender de dois jeitos? Dá. Então é ambíguo, e quem decide o número é quem usa, não quem coda."
@@ -61,9 +61,9 @@ label st_11_inspecao:
     show st_mentora thinking at left_zoom
     st_mentora "Esse aqui é o nosso cartão de segunda. Olha com carinho."
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d11_ausente"):
         "Qual é o defeito do RF05?"
-        "Ausente: falta a confirmação, o cancelamento e o recálculo do total que combinamos com a Bia." (ajuda=True):
+        "Ausente: falta a confirmação, o cancelamento e o recálculo do total que combinamos com a Bia." (ajuda=True, orientacao=_("Isso. Do jeito que estava, o principal da conversa com a Bia ficou de fora.")):
             $ st_decidir("st_d11_ausente", True)
             show st_mentora neutral at left_zoom
             st_mentora "Isso. Do jeito que estava, o principal da conversa com a Bia ficou de fora."
@@ -71,8 +71,8 @@ label st_11_inspecao:
             $ st_decidir("st_d11_ausente", False)
             show st_qualidade serious at right_zoom
             st_qualidade "Editar e excluir são ações diferentes, com riscos diferentes. Um errado muda o valor; o outro some com o gasto."
-            menu (tipo="trabalho"):
-                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d11_ausente"):
+                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_qualidade neutral at right_zoom
             st_qualidade "Primeira pergunta: falta alguma coisa? Falta a confirmação, o cancelamento e o total. Então é ausente."
@@ -80,8 +80,8 @@ label st_11_inspecao:
             $ st_decidir("st_d11_ausente", False)
             show st_qualidade serious at right_zoom
             st_qualidade "Dá para testar e passar com o total errado. É exatamente o problema que a Bia contou."
-            menu (tipo="trabalho"):
-                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d11_ausente"):
+                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_qualidade neutral at right_zoom
             st_qualidade "Primeira pergunta: falta alguma coisa? Falta a confirmação, o cancelamento e o total. Então é ausente."
@@ -93,9 +93,9 @@ label st_11_inspecao:
     "\"RF08: Gastos excluídos ficam guardados para sempre para métricas.\""
     "\"RNF02: Ao excluir a conta, os dados financeiros do estudante são apagados em até 15 dias.\""
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d11_inconsistente"):
         "O que há de errado com o RF08 e o RNF02?"
-        "Inconsistentes: o RF08 contradiz o RNF02. Precisamos decidir finalidade e prazo com o Otávio." (ajuda=True):
+        "Inconsistentes: o RF08 contradiz o RNF02. Precisamos decidir finalidade e prazo com o Otávio." (ajuda=True, orientacao=_("Oxe, e eu tinha passado batido nesse na primeira leitura. Os dois não podem ser verdade ao mesmo tempo.")):
             $ st_decidir("st_d11_inconsistente", True)
             show st_qualidade neutral at right_zoom
             st_qualidade "Oxe, e eu tinha passado batido nesse na primeira leitura. Os dois não podem ser verdade ao mesmo tempo."
@@ -103,8 +103,8 @@ label st_11_inspecao:
             $ st_decidir("st_d11_inconsistente", False)
             show st_qualidade serious at right_zoom
             st_qualidade "O lugar não resolve. Num banco ou noutro, um diz \"para sempre\" e o outro diz \"apaga em 15 dias\". Os dois não podem ser verdade ao mesmo tempo."
-            menu (tipo="trabalho"):
-                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d11_inconsistente"):
+                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_qualidade neutral at right_zoom
             st_qualidade "Terceira pergunta: contradiz outra regra? Contradiz. Então é inconsistente."
@@ -112,8 +112,8 @@ label st_11_inspecao:
             $ st_decidir("st_d11_inconsistente", False)
             show st_mentora serious at left_zoom
             st_mentora "Guardar dado financeiro sem finalidade e sem prazo vai contra a LGPD. E quebra a promessa feita a quem apaga a conta."
-            menu (tipo="trabalho"):
-                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d11_inconsistente"):
+                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_qualidade neutral at right_zoom
             st_qualidade "Terceira pergunta: contradiz outra regra? Contradiz. Então é inconsistente."

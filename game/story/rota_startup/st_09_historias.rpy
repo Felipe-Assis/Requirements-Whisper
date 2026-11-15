@@ -40,9 +40,9 @@ label st_09_historias:
     show st_mentora thinking at left_zoom
     st_mentora "Rabisquei três versões do cartão no fim de semana. Me diz qual vai para o quadro."
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d09_historia"):
         "Qual história vai para o cartão?"
-        "\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\"" (ajuda=True):
+        "\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\"" (ajuda=True, orientacao=_("Essa. Tem a pessoa, a ação e o motivo. Se amanhã aparecer outro cartão disputando a vaga, a gente compara pelo \"para quê\".")):
             $ st_decidir("st_d09_historia", True)
             show st_mentora neutral at left_zoom
             st_mentora "Essa. Tem a pessoa, a ação e o motivo. Se amanhã aparecer outro cartão disputando a vaga, a gente compara pelo \"para quê\"."
@@ -50,8 +50,8 @@ label st_09_historias:
             $ st_decidir("st_d09_historia", False)
             show st_mentora serious at left_zoom
             st_mentora "Essa descreve uma tela, não uma pessoa. E sem o \"para quê\", ninguém sabe dizer se ela vale mais que outro cartão."
-            menu (tipo="trabalho"):
-                "Reescrevo dizendo quem é a pessoa, a ação e o benefício." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d09_historia"):
+                "Reescrevo dizendo quem é a pessoa, a ação e o benefício." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_mentora neutral at left_zoom
             st_mentora "Isso. \"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\" Agora dá para priorizar."
@@ -59,8 +59,8 @@ label st_09_historias:
             $ st_decidir("st_d09_historia", False)
             show st_mentora serious at left_zoom
             st_mentora "Isso é um épico do tamanho do app inteiro. Não cabe numa semana e não tem como testar. Lembra o que a Bia ensinou sobre \"fácil\"?"
-            menu (tipo="trabalho"):
-                "Reescrevo dizendo quem é a pessoa, a ação e o benefício." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d09_historia"):
+                "Reescrevo dizendo quem é a pessoa, a ação e o benefício." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_mentora neutral at left_zoom
             st_mentora "Isso. \"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\" Cabe numa semana e dá para conferir."
@@ -71,9 +71,9 @@ label st_09_historias:
     show st_mobile thinking at right_zoom
     st_mobile "Agora a parte que me interessa. Como eu sei que terminei?"
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d09_criterio"):
         "Qual critério verifica a regra combinada com a Bia?"
-        "\"Dado um total mensal de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\"" (ajuda=True):
+        "\"Dado um total mensal de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\"" (ajuda=True, orientacao=_("Pô, esse eu consigo transformar em teste quase do jeito que está. Cem, exclui vinte, sobra oitenta.")):
             $ st_decidir("st_d09_criterio", True)
             show st_mobile neutral at right_zoom
             st_mobile "Pô, esse eu consigo transformar em teste quase do jeito que está. Cem, exclui vinte, sobra oitenta."
@@ -82,8 +82,8 @@ label st_09_historias:
             $ st_decidir("st_d09_criterio", False)
             show st_mobile serious at right_zoom
             st_mobile "Mano, eu entrego um painel lindo e o total continua errado. E esse critério passa."
-            menu (tipo="trabalho"):
-                "Escrevo situação inicial, ação e resultado com valores." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d09_criterio"):
+                "Escrevo situação inicial, ação e resultado com valores." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_mobile neutral at right_zoom
             st_mentora "Então fica: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\""
@@ -92,8 +92,8 @@ label st_09_historias:
             $ st_decidir("st_d09_criterio", False)
             show st_mobile serious at right_zoom
             st_mobile "Esse confere que o botão existe. Não diz nada do que acontece com o gasto e com o total depois do toque."
-            menu (tipo="trabalho"):
-                "Escrevo situação inicial, ação e resultado com valores." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d09_criterio"):
+                "Escrevo situação inicial, ação e resultado com valores." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_mobile neutral at right_zoom
             st_mentora "Então fica: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\""
@@ -124,9 +124,9 @@ label st_09_historias:
     st_mentora "Ela achou o caso limite antes da gente. O que a gente responde e escreve no cartão?"
     call pista_lembrar("st_p_cancelar") from _pl_st09_limite
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d09_limite"):
         "Bia pergunta: e se eu tocar em Excluir e depois cancelar?"
-        "O gasto permanece e o total continua R$ 100; confirmo isso com a Bia." (ajuda=True):
+        "O gasto permanece e o total continua R$ 100; confirmo isso com a Bia." (ajuda=True, orientacao=_("Perfeito. Cancelar é desistir, então nada muda. Vira um segundo critério, ao lado do primeiro.")):
             $ st_decidir("st_d09_limite", True)
             show st_mentora neutral at left_zoom
             st_mentora "Perfeito. Cancelar é desistir, então nada muda. Vira um segundo critério, ao lado do primeiro."
@@ -134,8 +134,8 @@ label st_09_historias:
             $ st_decidir("st_d09_limite", False)
             show st_mentora serious at left_zoom
             st_mentora "Cancelar é desistir. Se o gasto some mesmo assim, a confirmação vira enfeite. E o total desatualizado é a queixa número um das avaliações."
-            menu (tipo="trabalho"):
-                "Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d09_limite"):
+                "Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_mentora neutral at left_zoom
             st_mentora "Isso: ao cancelar, o gasto continua na lista e o total fica em R$ 100. Vira um segundo critério."
@@ -143,8 +143,8 @@ label st_09_historias:
             $ st_decidir("st_d09_limite", False)
             show st_mobile serious at right_zoom
             st_mobile "Fechar a janela não prova nada. Já vi app que apagava no fundo e só mostrava depois. O teste tem que olhar a lista e o total."
-            menu (tipo="trabalho"):
-                "Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d09_limite"):
+                "Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                     pass
             show st_mentora neutral at left_zoom
             st_mentora "Isso: ao cancelar, o gasto continua na lista e o total fica em R$ 100. Vira um segundo critério."

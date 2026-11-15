@@ -40,10 +40,10 @@ label st_04_preparacao:
     $ advance_minutes(40)
     "{i}Vocês sentam na ponta da mesa comprida. [NOME_ST_MENTORA] abre o caderno numa página em branco e passa a caneta para você.{/i}"
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d04_roteiro"):
         "Como você prepara o roteiro?"
 
-        "Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos." (ajuda=True):
+        "Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos." (ajuda=True, orientacao=_("Se a [NOME_ST_ESTUDANTE] contar algo que bate com os 14 post-its, ótimo. Se contar algo que não está em nenhum, melhor ainda.")):
             $ st_decidir("st_d04_roteiro", True)
             show st_mentora neutral at left_zoom
             st_mentora "Isso. Os dados dizem onde cavar; a conversa diz por quê."
@@ -54,9 +54,9 @@ label st_04_preparacao:
             show st_qualidade serious at right_zoom
             st_qualidade "Eles vão opinar sobre o seu desenho, não sobre o problema deles. A conversa fica presa na sua ideia."
             st_qualidade "E se o desenho resolver a coisa errada, a gente só descobre depois de construir."
-            menu (tipo="trabalho"):
+            menu (tipo="trabalho", questao="st_d04_roteiro"):
                 "Como você ajusta o roteiro?"
-                "Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio." (ajuda=True):
+                "Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio." (ajuda=True, orientacao=_("Agora sim. Desenho vem depois, quando a gente souber o que ele precisa resolver.")):
                     show st_mentora neutral at left_zoom
                     st_mentora "Agora sim. Desenho vem depois, quando a gente souber o que ele precisa resolver."
 
@@ -65,9 +65,9 @@ label st_04_preparacao:
             show st_mentora serious at left_zoom
             st_mentora "Todo mundo responde sim para tudo. Saímos com 20 prioridades e nenhuma razão."
             st_mentora "Pergunta de sim ou não fecha a conversa. A gente quer que ela abra."
-            menu (tipo="trabalho"):
+            menu (tipo="trabalho", questao="st_d04_roteiro"):
                 "Como você ajusta o roteiro?"
-                "Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio." (ajuda=True):
+                "Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio." (ajuda=True, orientacao=_("Perfeito. Com uma história de verdade, os números ganham sentido.")):
                     show st_mentora neutral at left_zoom
                     st_mentora "Perfeito. Com uma história de verdade, os números ganham sentido."
 

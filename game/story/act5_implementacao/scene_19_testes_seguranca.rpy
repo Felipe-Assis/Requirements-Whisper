@@ -133,9 +133,9 @@ label scene_19_testes_seguranca:
     # Testes de segurança feitos hoje: 2 pontos cada, até 3 testes.
     $ s19_pontos_maturidade = 2 * min(3, len([t for t in ("permissoes", "injeção", "autenticacao", "logs") if t in testes_realizados]))
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="scene_19_testes_seguranca_questao_1"):
         "Os relatórios de pesquisa da [NOME_DOUTORA_1] exportam dados de pacientes. O que o time faz?"
-        "Anonimiza os dados antes da exportação: sem nome, CPF ou contato." (ajuda=True):
+        "Anonimiza os dados antes da exportação: sem nome, CPF ou contato." (ajuda=True, orientacao=_("Isso. Pesquisa precisa dos números, não de quem é o paciente. É o que a LGPD pede.")):
             $ s19_pontos_maturidade += 2
             developer_security "Isso. Pesquisa precisa dos números, não de quem é o paciente. É o que a LGPD pede."
         "Coloca senha no arquivo exportado.":
@@ -144,9 +144,9 @@ label scene_19_testes_seguranca:
         "Exporta tudo; quem recebe é médica e sabe o que faz.":
             developer_security "Confiar na pessoa não protege o arquivo. Planilha se perde, vai para e-mail errado, fica em pendrive."
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="scene_19_testes_seguranca_questao_2"):
         "Alguém alterou o peso de um paciente no prontuário. Como saber quem foi?"
-        "Pelo log de auditoria: usuário, data, campo e valor anterior." (ajuda=True):
+        "Pelo log de auditoria: usuário, data, campo e valor anterior." (ajuda=True, orientacao=_("Exato. Em dado clínico, rastreabilidade é requisito, não luxo.")):
             $ s19_pontos_maturidade += 2
             developer_security "Exato. Em dado clínico, rastreabilidade é requisito, não luxo."
         "Restaurando o backup da véspera e comparando.":
@@ -155,9 +155,9 @@ label scene_19_testes_seguranca:
         "Perguntando no grupo da equipe médica.":
             developer_security "Aí depende da memória de cada um. Não dá para auditar assim."
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="scene_19_testes_seguranca_questao_3"):
         "E se houver um vazamento de dados amanhã?"
-        "Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto e os pacientes afetados." (ajuda=True):
+        "Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto e os pacientes afetados." (ajuda=True, orientacao=_("Isso. Com o plano escrito, ninguém precisa improvisar sob pressão.")):
             $ s19_pontos_maturidade += 2
             developer_security "Isso. Com o plano escrito, ninguém precisa improvisar sob pressão."
         "Corrigir a falha logo e avisar só se alguém perguntar.":

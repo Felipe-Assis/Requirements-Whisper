@@ -34,10 +34,14 @@ label sa_oficina_cadastro:
     hide developer_requirements
     developer_coding "Você pode trocar a ordem das três etapas. Veja se a ficha chegou a ser gravada antes de uma recusa. Cada teste parte da mesma cópia."
     $ rw_audio_activity = True
+    window hide
     call screen sa_oficina_cadastro_tela(em_cena=True)
+    window auto
     while _return == "resolver":
         call sa_cadastro_ajuda
+        window hide
         call screen sa_oficina_cadastro_tela(em_cena=True)
+        window auto
     $ rw_audio_activity = rw_audio_activity_before
     if sa_cadastro_pronto():
         developer_test "Conferi seu rastro: cadastro novo entrou uma vez; os casos recusados preservaram as fichas anteriores. Essa evidência é da bancada. Os testes do módulo continuam no nosso checklist."
@@ -218,12 +222,12 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                                     text _("O resultado anterior perdeu validade após uma mudança. Execute novamente.") style "byebyefumo_meta" size tam
             hbox:
                 spacing 24
-                textbutton _("Resolver comigo"):
+                textbutton _("Ver uma orientação"):
                     style "nb_botao"
                     text_size tam
                     id "sa_cadastro_resolver"
-                    alt _("Mostra uma solução e resolve este desafio para você continuar.")
-                    action (Return("resolver") if em_cena else Call("sa_cadastro_ajuda", reabrir=True, from_current=True))
+                    alt _("Explica uma solução possível sem mudar seu ensaio.")
+                    action [Function(aprendizagem_orientar, "oficina_saude_cadastro"), Show("aprendizagem_oficina_orientacao", rota="saude", em_cena=em_cena)]
                 text sa_cadastro_resumo() style "nb_dica" size (tam - 4) xsize 780
                 textbutton _("Guardar e continuar"):
                     style "nb_botao"

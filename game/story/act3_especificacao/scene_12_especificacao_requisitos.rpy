@@ -43,7 +43,7 @@ label scene_12_especificacao_requisitos:
     developer_requirements "Está claro? O que pode faltar aqui?"
     call pista_lembrar("saude_p_had") from _pl_s12_had
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="saude_d12_had"):
         "1 de 4 · Qual problema pesa mais neste requisito?"
         "Está bom assim: o cálculo da HAD é conhecido, cada dev sabe fazer.":
             $ decisao("saude_d12_had", False)
@@ -53,16 +53,16 @@ label scene_12_especificacao_requisitos:
             $ decisao("saude_d12_had", False)
             show developer_requirements thinking at left_zoom
             developer_requirements "\"Bonita\" e \"intuitiva\" não dá para testar. E o buraco principal continua: o que acontece quando o paciente não termina?"
-        "Faltou dizer o que fazer se o paciente não responder todas as perguntas." (ajuda=True):
+        "Faltou dizer o que fazer se o paciente não responder todas as perguntas." (ajuda=True, orientacao=_("Boa! Informação ausente.")):
             if decisao("saude_d12_had", True):
                 $ add_friendship_point("developer_requirements", 1)
             show developer_requirements positive at left_zoom
             developer_requirements "Boa! Informação ausente."
 
     if not aprendizagem.get("saude_d12_had"):
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="scene_12_especificacao_requisitos_questao_2"):
             "Como você revisa a análise?"
-            "Registro a dúvida: o que o sistema faz quando o paciente deixa perguntas sem resposta?" (ajuda=True):
+            "Registro a dúvida: o que o sistema faz quando o paciente deixa perguntas sem resposta?" (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                 pass
 
     developer_requirements "Lembra do UC5? Lá combinamos salvar parcial. O requisito precisa dizer isso também: salva parcial, avisa ou bloqueia o envio."
@@ -76,9 +76,9 @@ label scene_12_especificacao_requisitos:
     show developer_requirements neutral at left_zoom
     developer_requirements "Esse parece completo, mas... há algo estranho ou ausente?"
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="saude_d12_substancias"):
         "2 de 4 · Qual problema você identifica?"
-        "Faltam a lista de substâncias e o que fazer com uma que não está na lista." (ajuda=True):
+        "Faltam a lista de substâncias e o que fazer com uma que não está na lista." (ajuda=True, orientacao=_("Perfeito! Sem a lista, cada pessoa imagina um formulário diferente.")):
             if decisao("saude_d12_substancias", True):
                 $ add_friendship_point("developer_requirements", 1)
             show developer_requirements positive at left_zoom
@@ -93,9 +93,9 @@ label scene_12_especificacao_requisitos:
             developer_requirements "\"Rápido\" é vago, e não é o ponto fraco deste requisito. O que falta é o conteúdo do cadastro."
 
     if not aprendizagem.get("saude_d12_substancias"):
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="scene_12_especificacao_requisitos_questao_4"):
             "Como você revisa a análise?"
-            "Peço a lista de substâncias e um campo \"outra\" para os casos fora dela." (ajuda=True):
+            "Peço a lista de substâncias e um campo \"outra\" para os casos fora dela." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                 pass
 
     developer_requirements "O requisito passa a listar exemplos, como álcool, maconha e cocaína, e prevê um campo \"outra\" com descrição."
@@ -109,7 +109,7 @@ label scene_12_especificacao_requisitos:
     show developer_requirements neutral at left_zoom
     developer_requirements "Esse é mais detalhado, mas ainda pode ser melhor. Vê algum ponto a aprimorar?"
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="saude_d12_fagerstrom"):
         "3 de 4 · Qual ponto você sugere?"
         "Trocaria os \"==\" por palavras, para o texto ficar mais elegante.":
             $ decisao("saude_d12_fagerstrom", False)
@@ -119,16 +119,16 @@ label scene_12_especificacao_requisitos:
             $ decisao("saude_d12_fagerstrom", False)
             show developer_requirements thinking at left_zoom
             developer_requirements "Sem a tabela, cada pessoa pode usar uma versão da escala. É ela que torna o cálculo verificável."
-        "Falta dizer o que fazer com pontuação fora de 0 a 10 e testar as fronteiras." (ajuda=True):
+        "Falta dizer o que fazer com pontuação fora de 0 a 10 e testar as fronteiras." (ajuda=True, orientacao=_("Importantíssimo! É nas bordas que o cálculo costuma errar.")):
             if decisao("saude_d12_fagerstrom", True):
                 $ add_friendship_point("developer_requirements", 1)
             show developer_requirements positive at left_zoom
             developer_requirements "Importantíssimo! É nas bordas que o cálculo costuma errar."
 
     if not aprendizagem.get("saude_d12_fagerstrom"):
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="scene_12_especificacao_requisitos_questao_6"):
             "Como você revisa a análise?"
-            "Acrescento a regra para valores fora de 0 a 10 e casos de teste nas fronteiras." (ajuda=True):
+            "Acrescento a regra para valores fora de 0 a 10 e casos de teste nas fronteiras." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                 pass
 
     developer_requirements "O critério de aceitação ganha os valores de fronteira: 2 e 3, 4 e 5, 7 e 8, e um valor inválido como 11, que deve ser recusado."
@@ -144,13 +144,13 @@ label scene_12_especificacao_requisitos:
     show developer_requirements neutral at left_zoom
     developer_requirements "Agora um de desempenho. Vê alguma ambiguidade ou informação que precisa de reforço?"
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="saude_d12_desempenho"):
         "4 de 4 · Qual análise você faz?"
         "Melhor trocar por \"o sistema deve ser rápido\", fica mais simples.":
             $ decisao("saude_d12_desempenho", False)
             show developer_requirements thinking at left_zoom
             developer_requirements "Mais simples, mas impossível de testar. O texto atual já tem números; o que falta é outra coisa."
-        "Falta dizer como medir: ferramenta, cenário de carga e quais telas entram." (ajuda=True):
+        "Falta dizer como medir: ferramenta, cenário de carga e quais telas entram." (ajuda=True, orientacao=_("Boa! Sem isso, cada equipe testa de um jeito e chega a um número diferente.")):
             if decisao("saude_d12_desempenho", True):
                 $ add_friendship_point("developer_requirements", 1)
             show developer_requirements positive at left_zoom
@@ -161,9 +161,9 @@ label scene_12_especificacao_requisitos:
             developer_requirements "Mudar o número sem falar com as doutoras é decidir por elas. E continuaria sem dizer como medir."
 
     if not aprendizagem.get("saude_d12_desempenho"):
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="scene_12_especificacao_requisitos_questao_8"):
             "Como você revisa a análise?"
-            "Descrevo como medir: a ferramenta, o cenário de carga e as telas incluídas." (ajuda=True):
+            "Descrevo como medir: a ferramenta, o cenário de carga e as telas incluídas." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
                 pass
 
     developer_requirements "E o cenário de \"carga normal\" a gente alinha com o Instituto, para medir do mesmo jeito que elas vão usar."

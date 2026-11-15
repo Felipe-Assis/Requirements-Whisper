@@ -9,14 +9,18 @@ label st_oficina_exclusao:
     $ renpy.dynamic("rw_audio_activity")
     $ rw_audio_activity = True
     $ st_gastos_iniciar()
+    window hide
     call screen st_gastos_tela
+    window auto
     $ _st_resultado_oficina = st_gastos_guardar()
     return _st_resultado_oficina
 
 label st_oficina_interface:
     $ renpy.dynamic("rw_audio_activity")
     $ rw_audio_activity = True
+    window hide
     call screen st_interface_tela
+    window auto
     return
 
 # A mesma composição reaparece na conversa com Bia e na bancada funcional.
@@ -168,12 +172,12 @@ screen st_gastos_tela(em_cena=True):
                         text_size tam
                         id "st_gastos_confirmar"
                         action Function(ui_manter_tela, st_gastos_acao, "confirmar")
-                    textbutton _("Resolver comigo"):
+                    textbutton _("Ver uma orientação"):
                         style "miudo_botao"
                         text_size tam
                         id "st_gastos_resolver"
-                        alt _("Mostra uma solução e resolve este desafio para você continuar.")
-                        action Function(ui_manter_tela, st_gastos_resolver)
+                        alt _("Explica uma solução possível sem mudar seu ensaio.")
+                        action [Function(aprendizagem_orientar, "oficina_startup_exclusao"), Show("aprendizagem_oficina_orientacao", rota="startup", em_cena=em_cena)]
                 text _("Esc cancela · S abre o salvamento. A confirmação mantém o mesmo ID ao carregar.") style "nb_texto" size tam
     else:
         frame:
@@ -274,12 +278,12 @@ screen st_gastos_tela(em_cena=True):
                     ysize 84
                 hbox:
                     spacing 22
-                    textbutton _("Resolver comigo"):
+                    textbutton _("Ver uma orientação"):
                         style "miudo_botao"
                         text_size tam
                         id "st_gastos_resolver"
-                        alt _("Mostra uma solução e resolve este desafio para você continuar.")
-                        action Function(ui_manter_tela, st_gastos_resolver)
+                        alt _("Explica uma solução possível sem mudar seu ensaio.")
+                        action [Function(aprendizagem_orientar, "oficina_startup_exclusao"), Show("aprendizagem_oficina_orientacao", rota="startup", em_cena=em_cena)]
                     textbutton (_("Concluir ensaio e voltar") if st_gastos_pronto() else _("Guardar pendente e voltar")):
                         style "miudo_botao"
                         text_size tam
