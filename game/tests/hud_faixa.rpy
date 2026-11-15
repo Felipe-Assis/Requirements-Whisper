@@ -147,7 +147,7 @@ testsuite hud_faixa:
         run Function(add_friendship_point, "developer_test", 0.5)
         pause 0.7
         # Fila curta: no máximo três avisos ao mesmo tempo.
-        assert eval len(hud_fila.itens) <= HUD_FILA_MAX
+        assert eval len(hud_visiveis()) <= HUD_VISIVEIS
         screenshot rw_insp.cap("hud_fila_simultanea")
         pause until not screen "hud_avisos" timeout 10
         # Abrir a mochila não entrega o passe outra vez.

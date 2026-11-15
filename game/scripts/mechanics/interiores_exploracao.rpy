@@ -38,13 +38,13 @@ init python:
     # Telas modais que são a própria sala e não cobrem seus controles.
     SALA_TELAS_BASE = ("im_interior",)
 
-    def sala_modal_por_cima():
+    def sala_modal_por_cima(ignorar=SALA_TELAS_BASE):
         """Há alguma tela modal além da sala? Portal, currículo, convite, guia, trajeto, agenda...
         Vale para qualquer tela nova sem entrar numa lista: os controles da sala (objetos e portas) ficam
         acima das telas de zorder baixo e, sem isso, apareceriam sobre elas. O atributo `modal` do objeto
         de tela não é documentado; se faltar, o resultado é "nenhuma" e valem as listas de cada botão."""
         for tag in renpy.get_showing_tags("screens", sort=True):
-            if tag in SALA_TELAS_BASE:
+            if tag in ignorar:
                 continue
             tela = renpy.get_screen(tag, "screens")
             modal = getattr(tela, "modal", False)
