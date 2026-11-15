@@ -178,6 +178,21 @@ label rw_emote_favor:
     "Helena já saiu de cena."
     return
 
+label rw_emote_camera_teste:
+    "Sem câmera."
+    $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
+    "Sem câmera, com emote."
+    "Pausa sem emote."
+    $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
+    "Sem câmera, segundo emote."
+    $ cam_foco(0.3, z=1.2, t=0)
+    "Com câmera."
+    $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
+    "Com câmera, com emote."
+    $ cam_reset(0)
+    "Fim do teste de câmera."
+    return
+
 label rw_emote_teste:
     $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
     "Emote na fala."
@@ -310,22 +325,27 @@ testsuite emotes_personagens:
         assert eval [i.get("animado") for i in vn_emote_ativos()] == [False]
 
     testcase camera_real_leva_sinal_e_personagem_juntos:
-        $ persistent.vida_movimento = True
+        # Uso real: cam_foco num statement do roteiro, antes da fala seguinte
+        # (chamá-la pelo teste no meio da interação não recompõe a cena).
+        # A prova em pixels de tela está em tools/emotes_camera_evidencia.py.
+        $ persistent.vida_movimento = False
         $ rw_emote_alvos = rw_emote_preparar("saude")
         $ config.show("developer_requirements thinking", at_list=[left_zoom])
-        run Jump("rw_emote_teste")
-        pause until "Emote na fala."
+        $ persistent.vida_movimento = True
+        run Jump("rw_emote_camera_teste")
+        advance until "Sem câmera, com emote."
         $ rw_emote_sem_camera = vn_emote_ancora(rw_emote_alvos[0])
-        $ cam_foco(0.3)
-        pause 1.2
+        assert eval not cam_ativo and not renpy.game.context().scene_lists.camera_list["master"][1]
+        advance until "Com câmera, com emote."
+        assert eval cam_ativo and len(renpy.game.context().scene_lists.camera_list["master"][1]) == 1
         # Tela na camada master: a mesma câmera transforma sprite e sinal.
         assert eval renpy.get_screen("vn_emotes", layer="master") is not None
         assert eval renpy.get_screen("vn_emotes", layer="screens") is None
-        # Mesmo espaço de coordenadas da câmera; só a respiração do sprite varia.
-        $ rw_emote_com_camera = vn_emote_ancora(rw_emote_alvos[0])
-        assert eval abs(rw_emote_com_camera[0] - rw_emote_sem_camera[0]) <= 6 and abs(rw_emote_com_camera[1] - rw_emote_sem_camera[1]) <= 6
-        assert eval len(vn_emote_ativos()) == 1
-        $ cam_reset(0)
+        assert eval [i["tipo"] for i in vn_emote_ativos()] == ["surpresa"]
+        # Âncora na camada não muda; a câmera transforma a camada inteira.
+        assert eval vn_emote_ancora(rw_emote_alvos[0]) == rw_emote_sem_camera
+        advance until "Fim do teste de câmera."
+        assert eval not cam_ativo
 
     testcase avisos_da_hud_nao_cobrem_o_sinal:
         $ rw_emote_alvos = rw_emote_preparar("saude")
@@ -436,6 +456,17 @@ testsuite emotes_personagens:
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("st_npc_joana", "reflexao")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
 
+    testcase segundo_emote_da_cena_nasce_com_tempo_proprio:
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        $ rw_emote_tela_1 = renpy.get_screen("vn_emotes")
+        pause 2.5
+        advance until "Três reações."
+        # Nova instância da tela: o sinal começa no pedido, não no 1º emote.
+        assert eval renpy.get_screen("vn_emotes") is not rw_emote_tela_1
+        assert eval len(vn_emote_ativos()) == 2
+
     testcase todo_tipo_tem_arte_real:
         assert eval all(renpy.loadable(VN_EMOTE_ARTE.format(t)) for t in VN_EMOTES)
 
@@ -455,17 +486,6 @@ testsuite inspecao_emotes:
         python hide:
             persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps = renpy._rw_em_insp
             del renpy._rw_em_insp
-
-    testcase camera_cam_foco:
-        $ persistent.vida_movimento = True
-        $ rw_emote_alvos = rw_emote_preparar("saude")
-        $ config.show("developer_requirements thinking", at_list=[left_zoom])
-        run Jump("rw_emote_teste")
-        pause until "Emote na fala."
-        $ cam_foco(0.3, t=0.05)
-        pause 0.3
-        screenshot rw_insp.cap("emote_camera")
-        $ cam_reset(0)
 
     testcase aviso_da_hud_a_esquerda:
         $ rw_emote_alvos = rw_emote_preparar("saude")
@@ -501,3 +521,104 @@ testsuite inspecao_emotes:
         advance until "Três reações."
         pause 0.5
         screenshot rw_insp.cap("emotes_" + rota, maior)
+
+# ---------------------------------------------------------------------------
+# Evidência de câmera (revisão E7, P1). Desligada por padrão; gera capturas e
+# um JSON de estado em RW_INSPECAO_DIR/RW_INSPECAO_FASE para
+# tools/emotes_camera_evidencia.py comparar em pixels de tela.
+# ---------------------------------------------------------------------------
+init python:
+    def rw_cam_estado(rotulo):
+        import json, os
+        sl = renpy.game.context().scene_lists
+        tempo, lista = sl.camera_list.get("master", (None, []))
+        ancoras = {}
+        cabecas = {}
+        for tag in ("developer_requirements", "developer_quality"):
+            ancoras[tag] = vn_emote_ancora(tag)
+            cabecas[tag] = vn_emote_cabeca(tag)
+        dados = {"rotulo": rotulo, "vida_movimento": bool(persistent.vida_movimento),
+                 "transicoes": _preferences.transitions, "cam_ativo": bool(store.cam_ativo),
+                 "camera_master_transforms": len(lista),
+                 "camera_master_repr": [repr(t) for t in lista],
+                 "ancoras_camada": ancoras, "cabecas_camada": cabecas,
+                 "emotes_ativos": [(i["tag"], i["tipo"]) for i in vn_emote_ativos()],
+                 "tela": [config.screen_width, config.screen_height]}
+        caminho = rw_insp.cap("camera_" + rotulo).replace(".png", ".json")
+        pasta = os.path.dirname(caminho)
+        if not os.path.isdir(pasta):
+            os.makedirs(pasta)
+        with open(caminho, "w", encoding="utf-8") as f:
+            json.dump(dados, f, ensure_ascii=False, indent=1)
+        return dados
+
+testsuite inspecao_camera:
+    enabled False
+    before testcase:
+        python hide:
+            renpy._rw_cam_prefs = (persistent.vida_movimento, _preferences.text_cps, _preferences.transitions)
+            _preferences.text_cps = 0
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    after testcase:
+        python hide:
+            cam_reset(0)
+            persistent.vida_movimento, _preferences.text_cps, _preferences.transitions = renpy._rw_cam_prefs
+            del renpy._rw_cam_prefs
+
+    # Fixture antigo: cam_foco chamado pelo teste no meio da interação da
+    # fala. camera_list muda, mas a cena só é recomposta numa nova interação.
+    testcase fixture_antigo:
+        $ persistent.vida_movimento = True
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        $ config.show("developer_requirements thinking", at_list=[left_zoom])
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        $ rw_cam_estado("antigo_antes")
+        screenshot rw_insp.cap("camera_antigo_antes")
+        $ cam_foco(0.3, t=0.05)
+        pause 0.3
+        $ rw_cam_estado("antigo_apos_pausa")
+        screenshot rw_insp.cap("camera_antigo")
+        $ renpy.restart_interaction()
+        pause 0.3
+        $ rw_cam_estado("antigo_apos_restart")
+        screenshot rw_insp.cap("camera_antigo_restart")
+
+    # Uso real: o roteiro chama cam_foco num statement e a fala seguinte abre
+    # nova interação. Sem respiração nos sprites (movimento só liga antes da
+    # câmera) para a diferença entre capturas isolar câmera e emote.
+    testcase quatro_capturas:
+        $ persistent.vida_movimento = False
+        $ _preferences.transitions = 2
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        $ config.show("developer_requirements thinking", at_list=[left_zoom])
+        $ persistent.vida_movimento = True
+        run Jump("rw_emote_camera_teste")
+        pause until "Sem câmera."
+        pause 0.3
+        $ rw_cam_estado("b_sem_camera_sem_emote")
+        screenshot rw_insp.cap("camera_b_sem_camera_sem_emote")
+        advance until "Sem câmera, com emote."
+        pause 0.4
+        $ rw_cam_estado("a_sem_camera_com_emote")
+        screenshot rw_insp.cap("camera_a_sem_camera_com_emote")
+        advance until "Pausa sem emote."
+        pause 2.6
+        advance until "Sem câmera, segundo emote."
+        pause 0.4
+        $ rw_cam_estado("a2_sem_camera_segundo_emote")
+        screenshot rw_insp.cap("camera_a2_sem_camera_segundo_emote")
+        advance until "Com câmera."
+        pause 0.4
+        $ rw_cam_estado("c_com_camera_sem_emote")
+        screenshot rw_insp.cap("camera_c_com_camera_sem_emote")
+        advance until "Com câmera, com emote."
+        pause 0.4
+        $ rw_cam_estado("d_com_camera_com_emote")
+        screenshot rw_insp.cap("camera_d_com_camera_com_emote")
+        advance until "Fim do teste de câmera."

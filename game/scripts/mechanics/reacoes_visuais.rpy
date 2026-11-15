@@ -292,8 +292,12 @@ init 1 python:
             if item["tag"] == alvo:
                 _vn_emote_itens.remove(item)
         _vn_emote_itens.append({"tag": alvo, "pessoa": personagem, "tipo": tipo, "fala": None})
-        if not renpy.get_screen("vn_emotes"):
-            renpy.show_screen("vn_emotes")
+        # A animação conta o tempo desde que a tela foi mostrada; reabrir a
+        # tela a cada pedido faz o sinal nascer agora, e não já "terminado"
+        # quando a cena tem outro emote alguns segundos antes.
+        if renpy.get_screen("vn_emotes"):
+            renpy.hide_screen("vn_emotes")
+        renpy.show_screen("vn_emotes")
         VN_EMOTE_LOG.append(("emote", personagem, tipo))
         return True
 

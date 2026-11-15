@@ -71,5 +71,5 @@ Essas capturas mostram posição, sobreposição e legibilidade no tamanho real.
 
 ### Rodada 1 da revisão
 
-- [Câmera real](emote_camera.jpg): o `!` de Emily em `left_zoom` com `cam_foco(0.3)`. O sinal está na camada `master` e acompanha a cabeça sob a câmera.
+- **Retificação (rodada 2):** a captura `emote_camera.jpg` da rodada 1 **não mostrava câmera ativa** (fundo idêntico ao sem câmera) e foi removida. O teste chamava `cam_foco` no meio da interação da fala; `camera_list` mudava, mas a cena só é recomposta numa nova interação. A evidência válida está em [camera/](camera/): manifesto com medidas em pixels de tela, recorte com caixas e diferença de fundo.
 - [Aviso da HUD à esquerda](emote_hud_oculto.jpg): o cartão "Contato adicionado" bloqueia os dois lados da cabeça de Emily, então o sinal espera oculto em vez de aparecer pela metade.
