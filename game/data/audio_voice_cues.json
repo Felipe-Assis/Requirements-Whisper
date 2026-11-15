@@ -726,5 +726,813 @@
     "reaction": "concordancia",
     "reason": "Confirma a distribuição de mesas escolhida e conserva passagem livre.",
     "source": "game/story/favores/13_voluntariado.rpy:39"
+  },
+  {
+    "character": "developer_requirements",
+    "text": "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?",
+    "reaction": "risadinha",
+    "reason": "Brinca que não é chefe para brigar pelo atraso.",
+    "source": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:50",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_requirements",
+    "text": "Poxa, valeu! Começar o dia com café e boa companhia é ótimo.",
+    "reaction": "surpresa",
+    "reason": "Surpresa boa com o café trazido pelo protagonista.",
+    "source": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:59",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_2",
+    "text": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+    "reaction": "suspiro",
+    "reason": "Lembra de ter perdido a entrevista inteira; desabafo cansado.",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:53",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_2",
+    "text": "Só não me deixe de fora, hein? Preciso dos avisos de rotina!",
+    "reaction": "risadinha",
+    "reason": "Cobrança em tom de brincadeira (hein?).",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:90",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_quality",
+    "text": "Entendo, foi um dia puxado. Depois podemos revisar com calma, sem estresse!",
+    "reaction": "concordancia",
+    "reason": "Acolhe o cansaço declarado antes de responder.",
+    "source": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:50",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_test",
+    "text": "E quem sabe a gente não aproveita para falar de bugs e de memes também?",
+    "reaction": "risadinha",
+    "reason": "Puxa assunto de memes no intervalo.",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:17",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_test",
+    "text": "Um dia rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!",
+    "reaction": "risada_contida",
+    "reason": "Conta um perrengue próprio (base errada).",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:51",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_coding",
+    "text": "O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!",
+    "reaction": "risadinha",
+    "reason": "Fala explicitamente em rir dos perrengues.",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:53",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_ai",
+    "text": "Falando em crescer, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!",
+    "reaction": "risadinha",
+    "reason": "Provocação amistosa sobre o hackathon.",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:84",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_coding",
+    "text": "Sabia que você ia vir pra cá! Bom ter alguém que gosta de arquitetura no time.",
+    "reaction": "risadinha",
+    "reason": "Recebe o protagonista na mesa com bom humor.",
+    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:34",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_quality",
+    "text": "Desculpa me intrometer, mas se precisarem de checklist de revisão de arquitetura, só avisar!",
+    "reaction": "risada_contida",
+    "reason": "Pede desculpa por se intrometer na conversa.",
+    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:53",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_test",
+    "text": "E aí, [player_name]! Sabia que eu já automatizei o teste de uma cafeteria inteira? Imagina isso aqui no sistema...",
+    "reaction": "risada_curta",
+    "reason": "Conta vantagem divertida (cafeteria automatizada).",
+    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:95",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_test",
+    "text": "Sabia que ia perguntar! Já deixei uns exemplos prontos pra te mostrar depois do almoço!",
+    "reaction": "risadinha",
+    "reason": "Já esperava a pergunta; satisfação brincalhona.",
+    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:104",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_test",
+    "text": "Café e risadas também ajudam no rendimento!",
+    "reaction": "risada_curta",
+    "reason": "Fala de café e risadas na mesa.",
+    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:128",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_quality",
+    "text": "Estávamos falando sobre os maiores bugs que já pegamos em produção... e olha, foram uns casos cabeludos.",
+    "reaction": "risada_contida",
+    "reason": "Anuncia bugs cabeludos em tom de anedota.",
+    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:148",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_security",
+    "text": "Te ensino os principais tipos — e posso simular um ataque só para treino se quiser! Mas só depois do almoço, prometo.",
+    "reaction": "risadinha",
+    "reason": "Promessa brincalhona de simular ataque só depois do almoço.",
+    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:169",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_ai",
+    "text": "Curto bastante desafios de segurança! Um dia desses tentei hackear meu próprio sistema só para treinar.",
+    "reaction": "risada_contida",
+    "reason": "Confessa ter tentado hackear o próprio sistema.",
+    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:175",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_quality",
+    "text": "Pudim só pra quem compartilha bugs engraçados, hein! Quem vai contar o melhor hoje?",
+    "reaction": "risadinha",
+    "reason": "Brincadeira do pudim para quem conta bug engraçado.",
+    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:214",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_quality",
+    "text": "Revisar é chato, mas um requisito mal especificado causa problemas por meses!",
+    "reaction": "suspiro",
+    "reason": "Admite que revisar é chato antes de defender a revisão.",
+    "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:202",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_coding",
+    "text": "Brincadeira. Metade é minha.",
+    "reaction": "risada_curta",
+    "reason": "Brincadeira. Metade é minha.",
+    "source": "game/story/intermissoes/saude/s02.rpy:50",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_1",
+    "text": "Tive que escrever para os organizadores corrigindo o dado. Você imagina a vergonha.",
+    "reaction": "suspiro",
+    "reason": "Constrangimento de corrigir dado publicado.",
+    "source": "game/story/intermissoes/saude/s02.rpy:121",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_2",
+    "text": "O senhor me desculpa. O sistema perdeu o que a gente fez. Vou precisar perguntar tudo de novo.",
+    "reaction": "suspiro",
+    "reason": "Precisa refazer a entrevista do paciente depois da perda.",
+    "source": "game/story/intermissoes/saude/s03.rpy:85",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_security",
+    "text": "Eu prefiro comer aqui. Refeitório na sexta parece estação de metrô.",
+    "reaction": "risadinha",
+    "reason": "Compara o refeitório de sexta a estação de metrô.",
+    "source": "game/story/intermissoes/saude/s04.rpy:28",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_security",
+    "text": "Um dia comum. Log, café, mais log.",
+    "reaction": "suspiro",
+    "reason": "Log, café, mais log: rotina cansativa.",
+    "source": "game/story/intermissoes/saude/s04.rpy:31",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_security",
+    "text": "Obrigado pela companhia. O bonsai é ótimo para almoçar junto, mas não discute log.",
+    "reaction": "risadinha",
+    "reason": "Piada do bonsai que não discute log.",
+    "source": "game/story/intermissoes/saude/s04.rpy:42",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_1",
+    "text": "Ontem eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Não foi o melhor momento.",
+    "reaction": "suspiro",
+    "reason": "Reconhece que interrompeu a reunião no pior momento.",
+    "source": "game/story/intermissoes/saude/s04.rpy:55",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_1",
+    "text": "Agora vai almoçar. O [NOME_DEVELOPER_MANAGEMENT] deu até as três, e eu não quero ser a culpada pela sua fome.",
+    "reaction": "risadinha",
+    "reason": "Manda almoçar para não ser culpada da fome.",
+    "source": "game/story/intermissoes/saude/s04.rpy:73",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_management",
+    "text": "8? É quase o tamanho do cadastro inteiro.",
+    "reaction": "surpresa",
+    "reason": "Espanto com a estimativa 8 no planning poker.",
+    "source": "game/story/intermissoes/saude/s04.rpy:87",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_project",
+    "text": "Eu estava estimando a internet do ambulatório.",
+    "reaction": "risadinha",
+    "reason": "Resposta irônica sobre a internet do ambulatório.",
+    "source": "game/story/intermissoes/saude/s04.rpy:92",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_test",
+    "text": "A resposta faltando é a minha favorita. O que o sistema faz? Soma como zero?",
+    "reaction": "risadinha",
+    "reason": "A resposta faltando é a favorita do testador.",
+    "source": "game/story/intermissoes/saude/s04.rpy:119",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_1",
+    "text": "Porque já perdi tanta coisa que agora faço duas vezes.",
+    "reaction": "suspiro",
+    "reason": "Explica por que faz tudo duas vezes depois de perder fichas.",
+    "source": "game/story/intermissoes/saude/s04.rpy:143",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_1",
+    "text": "Sem nome. Gostei. Nome de paciente não sai desta sala.",
+    "reaction": "concordancia",
+    "reason": "Aprova a ficha sem nome de paciente.",
+    "source": "game/story/intermissoes/saude/s04.rpy:156",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_1",
+    "text": "E eu sei o que ainda vou ter que fazer à mão enquanto isso. Obrigada pela franqueza.",
+    "reaction": "suspiro",
+    "reason": "Aceita a franqueza sabendo do trabalho manual que resta.",
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:199",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_coding",
+    "text": "Que nostalgia, [player_name]! Boa ideia para dar boas risadas juntos.",
+    "reaction": "risada_curta",
+    "reason": "Fala em dar boas risadas juntos na festa.",
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:63",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_ai",
+    "text": "Piada digna de deploy em sexta-feira à noite!",
+    "reaction": "risada_curta",
+    "reason": "Reage a piada de deploy de sexta.",
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:122",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_ai",
+    "text": "Posso te mostrar uma ideia? Promete não rir.",
+    "reaction": "risada_contida",
+    "reason": "Pede para não rirem da ideia; riso nervoso.",
+    "source": "game/story/intermissoes/saude/comum.rpy:149",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_coding",
+    "text": "Então você vai sofrer com revisão. Brincadeira. Mais ou menos. Revisão também é de concha em concha.",
+    "reaction": "risadinha",
+    "reason": "Brincadeira. Mais ou menos.",
+    "source": "game/story/intermissoes/saude/comum.rpy:222",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_2",
+    "text": "Lembra quando eu pedi a tela verdinha, de brincadeira? Tenho um lado sério dessa piada.",
+    "reaction": "risadinha",
+    "reason": "Retoma a brincadeira da tela verdinha.",
+    "source": "game/story/intermissoes/saude/comum.rpy:626",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_2",
+    "text": "Eu chutaria dois. Juro que chutaria dois.",
+    "reaction": "risadinha",
+    "reason": "Juro que chutaria dois.",
+    "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:155",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_2",
+    "text": "Cinco encontros, hein? Triagem, retorno, recepção, cronômetro e agora a Dona Célia.",
+    "reaction": "risadinha",
+    "reason": "Conta os cinco encontros em tom divertido.",
+    "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:215",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "saude_npc_celia",
+    "text": "Achei. Mas achei porque já passei vergonha procurando antes.",
+    "reaction": "risada_contida",
+    "reason": "Ri de já ter passado vergonha procurando.",
+    "source": "game/story/intermissoes/saude/retornos_pessoas.rpy:46",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_ai",
+    "text": "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
+    "reaction": "risadinha",
+    "reason": "Promete só falar de IA na pausa.",
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:89",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_1",
+    "text": "E sobre o Adeus Cigarro: confesso que fiquei chateada na hora. Mas o autosave e as escalas eram mesmo o mais urgente. Agora quero marcar aquela investigação da integração.",
+    "reaction": "suspiro",
+    "reason": "Confessa que ficou chateada com o adiamento.",
+    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:97",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_1",
+    "text": "Na próxima atualização, me avisem com antecedência. Plantão não combina com surpresa.",
+    "reaction": "risadinha",
+    "reason": "Plantão não combina com surpresa.",
+    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:102",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_coding",
+    "text": "Valeu, [player_name]. Eu ia passar a tarde otimizando consulta que não tinha culpa nenhuma.",
+    "reaction": "risadinha",
+    "reason": "Consulta que não tinha culpa nenhuma.",
+    "source": "game/story/intermissoes/saude/s05.rpy:54",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_security",
+    "text": "Obrigado. Sozinho, eu ia passar a tarde achando que o relógio do servidor estava errado.",
+    "reaction": "risadinha",
+    "reason": "Ia culpar o relógio do servidor.",
+    "source": "game/story/intermissoes/saude/s05.rpy:130",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_security",
+    "text": "Obrigado, [player_name]. Arrumar sala de servidor é a parte do trabalho que ninguém vê.",
+    "reaction": "suspiro",
+    "reason": "Trabalho de sala de servidor que ninguém vê.",
+    "source": "game/story/intermissoes/saude/s06.rpy:102",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "developer_test",
+    "text": "Valeu, [player_name]. Sozinho eu ia passar a tarde mexendo na configuração do robô, achando que o problema era ele.",
+    "reaction": "risada_contida",
+    "reason": "Ia mexer no robô achando o problema errado.",
+    "source": "game/story/intermissoes/saude/s07.rpy:46",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "doutora_1",
+    "text": "Obrigada, [player_name]. E obrigada por falar com jeito. Detesto quando apontam erro como se fosse crime.",
+    "reaction": "suspiro",
+    "reason": "Detesta quando apontam erro como crime.",
+    "source": "game/story/intermissoes/saude/s07.rpy:129",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_qualidade",
+    "text": "Oi, [player_name], prazer. Desculpa a cara, tô no meio de uma avaliação de uma estrela.",
+    "reaction": "risada_contida",
+    "reason": "Pede desculpa pela cara de quem lê avaliação ruim.",
+    "source": "game/story/rota_startup/st_01_chegada.rpy:71",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_ceo",
+    "text": "Pessoal, dois minutos, prometo! [player_name], né? Vinícius, CEO. Boas-vindas à revolução do trocado!",
+    "reaction": "risadinha",
+    "reason": "Dois minutos, prometo: entrada animada do CEO.",
+    "source": "game/story/rota_startup/st_02_reuniao_ciclo.rpy:15",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_estudante",
+    "text": "Oi, gente. Desculpa a correria, saí agora da aula de Cálculo. Tenho até umas três e meia.",
+    "reaction": "suspiro",
+    "reason": "Chega correndo da aula de Cálculo.",
+    "source": "game/story/rota_startup/st_05_entrevista.rpy:23",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Falando em bug, amanhã eu abro um PR. Pequeno, prometo.",
+    "reaction": "risadinha",
+    "reason": "Pequeno, prometo, sobre o PR.",
+    "source": "game/story/rota_startup/st_07_social.rpy:59",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "\"Rapidamente\" era minha palavra favorita. Era.",
+    "reaction": "risada_contida",
+    "reason": "Ri de si: rapidamente era a palavra favorita.",
+    "source": "game/story/rota_startup/st_09_historias.rpy:37",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mentora",
+    "text": "Pelo menos é engraçada. As do banco não eram.",
+    "reaction": "risadinha",
+    "reason": "Pelo menos é engraçada.",
+    "source": "game/story/rota_startup/st_10_almoco.rpy:75",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_qualidade",
+    "text": "Que bom que serviu. Eu copiei de uma ficha de correção de redação, sabia? Só troquei \"coesão\" por \"testável\".",
+    "reaction": "risadinha",
+    "reason": "Confessa que copiou a ficha de correção de redação.",
+    "source": "game/story/rota_startup/st_11_inspecao.rpy:183",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Eu cuido do som. Alguém me salva dessa playlist de pitch do Vinícius?",
+    "reaction": "risadinha",
+    "reason": "Pede socorro contra a playlist de pitch.",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:25",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_qualidade",
+    "text": "Desculpa, me pegou. Essas pessoas escrevem pra gente às onze da noite, irritadas, e ainda assim explicam direitinho o que aconteceu. Quase ninguém agradece a elas.",
+    "reaction": "risada_contida",
+    "reason": "Desculpa, me pegou, lendo avaliações.",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:44",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Pera. Tá com olheira de sprint, hein? Toma, café forte da copa. Hoje é PR pequeno, não maratona.",
+    "reaction": "risadinha",
+    "reason": "Brinca com a olheira de sprint.",
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:23",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Pô, sério? Liguei o leitor de tela aqui... \"botão\". Só isso.",
+    "reaction": "surpresa",
+    "reason": "Leitor de tela só diz botão.",
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:197",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. Se a rede cair, melhor: é a nossa demo.",
+    "reaction": "risadinha",
+    "reason": "Se a rede cair, melhor: é a nossa demo.",
+    "source": "game/story/rota_startup/st_18_lancamento.rpy:191",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "O terceiro eu nem lembro. Tá na lista de coisas que dão vergonha.",
+    "reaction": "risada_contida",
+    "reason": "Lista de coisas que dão vergonha.",
+    "source": "game/story/intermissoes/startup/s01.rpy:117",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_qualidade",
+    "text": "Senta, senta. Olha essa: \"o app me julgou pelo café\". Cinco palavras, e eu dei risada sozinha aqui na mesa.",
+    "reaction": "risada_curta",
+    "reason": "Conta que deu risada sozinha com a avaliação.",
+    "source": "game/story/intermissoes/startup/s01.rpy:198",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira. Talvez.",
+    "reaction": "risadinha",
+    "reason": "Brincadeira. Talvez.",
+    "source": "game/story/intermissoes/startup/s04.rpy:30",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_ceo",
+    "text": "Segunda a gente olha esse número com calma, prometo. Hoje deixa eu sorrir!",
+    "reaction": "risada_curta",
+    "reason": "Hoje deixa eu sorrir.",
+    "source": "game/story/intermissoes/startup/s04.rpy:61",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Mano, chegou na hora. Tem uma falha na fila de sincronização que tá me tirando do sério.",
+    "reaction": "suspiro",
+    "reason": "Falha na fila de sincronização o tirando do sério.",
+    "source": "game/story/intermissoes/startup/s05.rpy:61",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Hoje foi o dia mais calmo de PR desde que eu entrei aqui. Sério. Ninguém gritou, ninguém reverteu nada.",
+    "reaction": "suspiro",
+    "reason": "Alívio: o dia mais calmo de PR.",
+    "source": "game/story/intermissoes/startup/s06.rpy:47",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_techlead",
+    "text": "Às sete, caiu. A cobrança passou duas vezes para metade dos clientes. E ninguém sabia qual das três mudanças era a culpada.",
+    "reaction": "suspiro",
+    "reason": "Relembra a queda das sete com cobrança dupla.",
+    "source": "game/story/intermissoes/startup/s07.rpy:26",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Envia hoje e reza. Brincadeira: envia hoje e acompanha.",
+    "reaction": "risadinha",
+    "reason": "Envia hoje e reza. Brincadeira.",
+    "source": "game/story/intermissoes/startup/s07.rpy:67",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_mentora",
+    "text": "Boa. Pedir cedo custa cinco minutos de vergonha. Pedir tarde custa uma noite.",
+    "reaction": "risadinha",
+    "reason": "Cinco minutos de vergonha: conselho leve.",
+    "source": "game/story/intermissoes/startup/s08.rpy:72",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_solicitante",
+    "text": "Fala, pessoal! Desculpa o colete. Vim direto de uma subestação em Nova Iguaçu.",
+    "reaction": "risadinha",
+    "reason": "Pede desculpa pelo colete de campo.",
+    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:29",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_solicitante",
+    "text": "O Wellington ficou um dia inteiro parado na base, esperando. Um dia de campo perdido.",
+    "reaction": "suspiro",
+    "reason": "Um dia de campo perdido.",
+    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:67",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "Próximo. Este é meu, confesso.",
+    "reaction": "risada_contida",
+    "reason": "Este é meu, confesso.",
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:78",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "E olha, ninguém acerta tudo de primeira. Uma vez eu classifiquei \"relatório em PDF\" como restrição. Passei vergonha no CAB.",
+    "reaction": "risadinha",
+    "reason": "Conta um erro próprio de classificação.",
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:118",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_legado",
+    "text": "Culpado. Sexta à noite, 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
+    "reaction": "risada_contida",
+    "reason": "Culpado. Sexta à noite, 2010.",
+    "source": "game/story/rota_corporativo/co_07_cafe.rpy:24",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_legado",
+    "text": "O servidor esquentava e desmaiava. A gente fez um cartaz, ela virou nossa maior aliada, e o servidor ganhou o nome dela.",
+    "reaction": "risadinha",
+    "reason": "Anedota do servidor que desmaiava.",
+    "source": "game/story/rota_corporativo/co_07_cafe.rpy:50",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_legado",
+    "text": "Obrigado, pessoal. E até março eu prometo responder qualquer pergunta. Até as bobas.",
+    "reaction": "risadinha",
+    "reason": "Promete responder até as perguntas bobas.",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:98",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_mentora",
+    "text": "Ri, mas a pergunta é séria. Precisamos guardar o que vocês dois sabem.",
+    "reaction": "risadinha",
+    "reason": "Ri, mas a pergunta é séria.",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:104",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "Te mando o modelo. É menos chato do que parece.",
+    "reaction": "risadinha",
+    "reason": "É menos chato do que parece.",
+    "source": "game/story/rota_corporativo/co_15_gestao.rpy:87",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_dev",
+    "text": "Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso.",
+    "reaction": "suspiro",
+    "reason": "Assume o erro do script de carga.",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:127",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_legado",
+    "text": "Vão para casa. A Tia Neide e eu cuidamos do resto. Brincadeira, eu também vou.",
+    "reaction": "risada_curta",
+    "reason": "Brincadeira, eu também vou.",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:169",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_legado",
+    "text": "A gente olhou, entendeu e riu. Apelidou de 'hora do Norte'. Virou piada de corredor.",
+    "reaction": "risadinha",
+    "reason": "Lembra que todos riram da hora do Norte.",
+    "source": "game/story/intermissoes/corporativo/mentoria.rpy:107",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_legado",
+    "text": "A réplica na Tia Neide. Pelo menos três relatórios leem dela, e eu não juro que são só três.",
+    "reaction": "risadinha",
+    "reason": "Não juro que são só três.",
+    "source": "game/story/intermissoes/corporativo/mentoria.rpy:190",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_legado",
+    "text": "Em 2016 a gente chamava de reescrita e prometia tudo para um sábado. Deu catorze meses e uma caixa de CDs no arquivo.",
+    "reaction": "risada_contida",
+    "reason": "Catorze meses e uma caixa de CDs.",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:37",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_dev",
+    "text": "Perdi a reescrita, ganhei um tradutor. Camada anticorrupção parece nome de série policial.",
+    "reaction": "risadinha",
+    "reason": "Nome de série policial.",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:154",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "Boas-vindas ao templo. Brincadeira. É só uma sala com mesa comprida e café ruim.",
+    "reaction": "risadinha",
+    "reason": "Boas-vindas ao templo. Brincadeira.",
+    "source": "game/story/intermissoes/corporativo/s05.rpy:180",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_dev",
+    "text": "E valeu de novo pela revisão de segunda. Eu tinha trancado a porta da frente e deixado a dos fundos aberta.",
+    "reaction": "risada_contida",
+    "reason": "Porta da frente trancada e a dos fundos aberta.",
+    "source": "game/story/intermissoes/corporativo/s06.rpy:40",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "neusa",
+    "text": "Não é para o treinamento de amanhã. É para eu não passar vergonha na frente do Paulo.",
+    "reaction": "risada_contida",
+    "reason": "Não quer passar vergonha na frente do Paulo.",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:82",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_legado",
+    "text": "Integração com o RH, entrega numa sexta, pressa. A desculpa de sempre.",
+    "reaction": "suspiro",
+    "reason": "A desculpa de sempre.",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:183",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "Daqui a pouco eu subo. Prometo. Está registrado, e você é testemunha.",
+    "reaction": "risadinha",
+    "reason": "Prometo; você é testemunha.",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:216",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "co_dev",
+    "text": "Obrigado. Agora chega de slide por hoje.",
+    "reaction": "suspiro",
+    "reason": "Agora chega de slide por hoje.",
+    "source": "game/story/intermissoes/presenca_elenco.rpy:68",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "joice",
+    "text": "Antes que eu esqueça: sua caneta. Guardei num bolso só para ela não sumir no meio dos meus recortes. Obrigada.",
+    "reaction": "percepcao",
+    "reason": "Lembra da caneta emprestada (antes que eu esqueça).",
+    "source": "game/story/joice.rpy:50",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "joice",
+    "text": "Aquela parece uma bolsa que eu teria vergonha de vender.",
+    "reaction": "risadinha",
+    "reason": "Bolsa que teria vergonha de vender.",
+    "source": "game/story/joice.rpy:269",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "joice",
+    "text": "Hoje eu queria sair sem trazer os desenhos. Fiquei com medo de não ter assunto. Engraçado como a gente começa a se resumir ao que está fazendo.",
+    "reaction": "risada_contida",
+    "reason": "Engraçado como a gente...: ri de si mesma.",
+    "source": "game/story/joice.rpy:337",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "favor_lia",
+    "text": "O macarrão ficou para outro dia. Dessa vez eu não perdi a conversa.",
+    "reaction": "risadinha",
+    "reason": "Desta vez não perdeu a conversa.",
+    "source": "game/story/favores/05_jantar.rpy:124",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "joice",
+    "text": "Obrigada por combinar o café quando a chuva apertou. A janela resolveu fazer metade do cenário.",
+    "reaction": "risadinha",
+    "reason": "A janela fez metade do cenário.",
+    "source": "game/story/favores/09_foto_joice.rpy:31",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "favor_malu",
+    "text": "Também prometo demais quando quero receber bem. ‘A gente adapta’ é fácil antes de ouvir o que precisa combinar.",
+    "reaction": "risada_contida",
+    "reason": "Admite que também promete demais.",
+    "source": "game/story/favores/12_academia.rpy:20",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "favor_nina",
+    "text": "Hoje não tem peça para experimentar. Trouxe um retalho meu na bolsa e prometi não transformar o intervalo em trabalho.",
+    "reaction": "risadinha",
+    "reason": "Promete não transformar o intervalo em prova de roupa.",
+    "source": "game/story/intermissoes/convivencia.rpy:39",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "favor_guto",
+    "text": "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar.",
+    "reaction": "risadinha",
+    "reason": "Teoria sobre comédia e vergonha.",
+    "source": "game/story/intermissoes/convivencia.rpy:112",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "favor_malu",
+    "text": "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro.",
+    "reaction": "risadinha",
+    "reason": "Não é para a aula, juro.",
+    "source": "game/story/intermissoes/convivencia.rpy:150",
+    "curation": "e7-20261114"
+  },
+  {
+    "character": "st_npc_italo",
+    "text": "Senta um pouco? Prometo uma conversa que não vale nota.",
+    "reaction": "risadinha",
+    "reason": "Prometo uma conversa que não vale nota.",
+    "source": "game/story/intermissoes/convivencia.rpy:370",
+    "curation": "e7-20261114"
   }
 ]

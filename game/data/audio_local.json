@@ -252,7 +252,19 @@
       "document_close": "audio/local/ui/document_close.wav",
       "document_open": "audio/local/ui/document_open.wav",
       "notebook_close": "audio/local/ui/notebook_close.wav",
-      "notebook_open": "audio/local/ui/notebook_open.wav"
+      "notebook_open": "audio/local/ui/notebook_open.wav",
+      "fb_confirmacao": "audio/local/ui/fb_confirmacao.wav",
+      "fb_adequado": "audio/local/ui/fb_adequado.wav",
+      "fb_revisar": "audio/local/ui/fb_revisar.wav",
+      "fb_apoio": "audio/local/ui/fb_apoio.wav",
+      "fb_registro": "audio/local/ui/fb_registro.wav",
+      "fb_item_recebido": "audio/local/ui/fb_item_recebido.wav",
+      "fb_item_emprestado": "audio/local/ui/fb_item_emprestado.wav",
+      "fb_item_devolvido": "audio/local/ui/fb_item_devolvido.wav",
+      "fb_missao": "audio/local/ui/fb_missao.wav",
+      "fb_conclusao": "audio/local/ui/fb_conclusao.wav",
+      "fb_fim_dia": "audio/local/ui/fb_fim_dia.wav",
+      "fb_mensagem": "audio/local/ui/fb_mensagem.wav"
     }
   },
   "voices": {
@@ -8373,6 +8385,887 @@
       "source_id": "music__favor_campeonato",
       "reference_sha256": null,
       "selection_authority": "delegated_production"
+    },
+    {
+      "path": "audio/local/ui/fb_confirmacao.wav",
+      "sha256": "0ef3340e181a15f6664a9976956f358ea162b1c1254f35b142305cb7bd87f2e8",
+      "source_id": "e7_feedback__fb_confirmacao",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_adequado.wav",
+      "sha256": "54173641db840b5dac2cc2330a5d1ddffe2ebb62b3629d9e2702cc1771e298d9",
+      "source_id": "e7_feedback__fb_adequado",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_revisar.wav",
+      "sha256": "20ceef4cc2b10ede0d31778723b2ebeb0bcc1d59f6c97f29aab3d3d3242c3281",
+      "source_id": "e7_feedback__fb_revisar",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_apoio.wav",
+      "sha256": "0f4333f27e75243676c8871f0ec2ef941c40318ca872097419aa39ae0aec80c3",
+      "source_id": "e7_feedback__fb_apoio",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_registro.wav",
+      "sha256": "fb3a7da131fc69f4bfd26dd4c495ea1127c0548b863215ef0cd880cff34c534f",
+      "source_id": "e7_feedback__fb_registro",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_item_recebido.wav",
+      "sha256": "a9eefeed9a58dfca9891f22298fd0ae32305ffd69a3ef2f67a35b71dc6d1e035",
+      "source_id": "e7_feedback__fb_item_recebido",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_item_emprestado.wav",
+      "sha256": "52bc20a3876626011ed1f740da5fd8055d4e44c2707963a689ea182f926aa5f0",
+      "source_id": "e7_feedback__fb_item_emprestado",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_item_devolvido.wav",
+      "sha256": "e10d6f7463d0900caa7f9804bd2f36c5bcb96bd606f5bf3d92467179e31a8252",
+      "source_id": "e7_feedback__fb_item_devolvido",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_missao.wav",
+      "sha256": "b705052a08db2d72eb119ebb16d3164fe2fa4f07fd7a1d20004dbc2326a5390a",
+      "source_id": "e7_feedback__fb_missao",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_conclusao.wav",
+      "sha256": "f4c6bbe0b05e178ef61d8e34fa91848618782c487371c7f875a0282613751756",
+      "source_id": "e7_feedback__fb_conclusao",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_fim_dia.wav",
+      "sha256": "11664ed5edaa81fd934033cf7ba6d96bd26dca3d2d49225599c8e423ca7162fe",
+      "source_id": "e7_feedback__fb_fim_dia",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/fb_mensagem.wav",
+      "sha256": "5ce5984ee07160e939822ee586c552ecbf2fbc1325a16d4c2bfba5052d5bdf46",
+      "source_id": "e7_feedback__fb_mensagem",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/voice/st_mentora/concordancia_b.wav",
+      "sha256": "312044880a4792705114d1396a1fc2ce03a0094e44b595e53738cfa08d1eef51",
+      "source_id": "voice_base__st_mentora__concordancia__01",
+      "reference_sha256": "14bc9bd72293ff2e908aeb802fbdea6712075780c50f55679ee43f7d7a13e54b"
+    },
+    {
+      "path": "audio/local/voice/st_mobile/concordancia_b.wav",
+      "sha256": "beaf849bdc6d1e103d09bcd7bef5a98d633b4919eb108a20a3d78cffbe5fbae7",
+      "source_id": "voice_base__st_mobile__concordancia__02",
+      "reference_sha256": "648896a5a757acfacae78c93ede61738cf9bb3cecadd114220d20bfa0f1fd92d"
+    },
+    {
+      "path": "audio/local/voice/st_techlead/concordancia_b.wav",
+      "sha256": "302b6535e7ee35d948216ea8cf5bfc288ebfe2ad849dc0e1c7578353d9a43516",
+      "source_id": "voice_base__st_techlead__concordancia__01",
+      "reference_sha256": "5ed69849d730c3c527f0e2cf86afba4abd24dfbf03018e80fcde6919629f3d71"
+    },
+    {
+      "path": "audio/local/voice/co_qualidade/concordancia_b.wav",
+      "sha256": "e048be18680fb08736549edf96a405af0fe6eebfe71b88dc8faddbfc4fd13770",
+      "source_id": "voice_base__co_qualidade__concordancia__01",
+      "reference_sha256": "e3c8446490998cd53f2537d8be5c182a555099b24780d244a20bad19b72eb69b"
+    },
+    {
+      "path": "audio/local/voice/co_mentora/concordancia_b.wav",
+      "sha256": "9e7eabfbe549b397fd846abfbaa23dac6772b192b0374e23d8c8fc427b096e9a",
+      "source_id": "voice_base__co_mentora__concordancia__02",
+      "reference_sha256": "eb9cf97c3ac6987b51f7403628d1998e9d3ea1ca0bcbcb972fb703db5a9c1253"
+    },
+    {
+      "path": "audio/local/voice/doutora_1/suspiro_b.wav",
+      "sha256": "fc4f12d4bba2f78520b066affd16e90731ca0db7e8316614742b1c976fbd5dea",
+      "source_id": "vocalization__doutora_1__suspiro__02",
+      "reference_sha256": "f2dd7fd2205fd3d4a674500e13fc1308c70d1396933f1a79e66c418eb05af92b"
+    },
+    {
+      "path": "audio/local/voice/co_legado/concordancia_b.wav",
+      "sha256": "ef818f440e0448d9cc5e24362bfa7f45ca4c04b521999a35468e9481d9c6cd2c",
+      "source_id": "voice_base__co_legado__concordancia__01",
+      "reference_sha256": "75d46cb001ab6195c5474423ddb761325cdc6322a9062d1a143cc2af360557e2"
+    },
+    {
+      "path": "audio/local/voice/st_mobile/risadinha_b.wav",
+      "sha256": "8b576291a76053ecda3d40a48076a15edff6e70b6669ce382f2aef47f122dd2f",
+      "source_id": "vocalization__st_mobile__risadinha__02",
+      "reference_sha256": "648896a5a757acfacae78c93ede61738cf9bb3cecadd114220d20bfa0f1fd92d"
+    },
+    {
+      "path": "audio/local/voice/doutora_2/risadinha_b.wav",
+      "sha256": "cf963e570381fa23f7f0d866f837c0b904267a37a7640e0c120c2957e4444933",
+      "source_id": "vocalization__doutora_2__risadinha__02",
+      "reference_sha256": "dafb5003f8414bebef415703f118f79241f6679a45a4c59250dad447aa00d894"
+    },
+    {
+      "path": "audio/local/voice/co_qualidade/risadinha_b.wav",
+      "sha256": "a5426f4ba01b52785cce7f6bdd9c285cc889f5a7a55b68f694467ac5b627ea1e",
+      "source_id": "vocalization__co_qualidade__risadinha__01",
+      "reference_sha256": "e3c8446490998cd53f2537d8be5c182a555099b24780d244a20bad19b72eb69b"
+    },
+    {
+      "path": "audio/local/voice/st_techlead/concordancia_aham_b.wav",
+      "sha256": "878cd0716cefcabebc13ee7033d5175da83f86f6f748bfdb51a455b84945d004",
+      "source_id": "voice_base__st_techlead__concordancia_aham__02",
+      "reference_sha256": "5ed69849d730c3c527f0e2cf86afba4abd24dfbf03018e80fcde6919629f3d71"
+    },
+    {
+      "path": "audio/local/voice/st_mobile/percepcao_b.wav",
+      "sha256": "2e4fcbda2a8dc24f85ecf00fee20730ab3cb355b524ad99003506ec159b47236",
+      "source_id": "voice_base__st_mobile__percepcao__01",
+      "reference_sha256": "648896a5a757acfacae78c93ede61738cf9bb3cecadd114220d20bfa0f1fd92d"
+    },
+    {
+      "path": "audio/local/voice/developer_security/concordancia_b.wav",
+      "sha256": "fa37d6de1f228ccfa2363b3297f38b7504221e53407759e30381e900ceb1df8d",
+      "source_id": "voice_base__developer_security__concordancia__01",
+      "reference_sha256": "a7d3168ac4cecb394b16557caeffa4e666ac4ae25392d2d7839b99921402810f"
+    },
+    {
+      "path": "audio/local/voice/developer_requirements/concordancia_b.wav",
+      "sha256": "1c53cb68739622b91f3ef5ca0ca102b115bbf92759e0a060d545d28d6252c460",
+      "source_id": "voice_base__developer_requirements__concordancia__01",
+      "reference_sha256": "18467159f7f3b391c06fcaefa5e595bfd8c5211ad5744f4c6fb2f2f3a4c91b61"
+    },
+    {
+      "path": "audio/local/voice/developer_test/risadinha_b.wav",
+      "sha256": "3cc3c9ec8ca5774f96fd84c99645d3d69a510e91cfda4b3c05120e7c7c65c5ba",
+      "source_id": "vocalization__developer_test__risadinha__01",
+      "reference_sha256": "34c3a4af5a57c137cac84ba6e4874263d38e1166ea9af85137aa386bfe439f30"
+    },
+    {
+      "path": "audio/local/voice/developer_coding/risadinha_b.wav",
+      "sha256": "c0bacb7fde532823568fab7068456aa66217e6dcd18573305c85a844405fae7b",
+      "source_id": "vocalization__developer_coding__risadinha__01",
+      "reference_sha256": "10fafb2cc3617467ed969f944288f5663d9c5a86c707eab53e038beeb1297d62"
+    },
+    {
+      "path": "audio/local/voice/developer_security/risadinha_b.wav",
+      "sha256": "251d10999091c9f9b21926c0735709d5f4758e9500fd07186e94a9e61312bdba",
+      "source_id": "vocalization__developer_security__risadinha__01",
+      "reference_sha256": "a7d3168ac4cecb394b16557caeffa4e666ac4ae25392d2d7839b99921402810f"
+    },
+    {
+      "path": "audio/local/voice/joice/risadinha_b.wav",
+      "sha256": "c7afbbe255fb7c139f024e8aa363643e17ca91a5995733d912de15a0c80b81dd",
+      "source_id": "vocalization__joice__risadinha__01",
+      "reference_sha256": "b585897a943c1205077b6f9dd22191a4e4e11f669b79107e69ebc2925f80ce1f"
+    },
+    {
+      "path": "audio/local/voice/co_legado/risadinha_b.wav",
+      "sha256": "c9cf58d7133717d8c9eee48c3896724043551087a92d93ea39ad71af925ed9a0",
+      "source_id": "vocalization__co_legado__risadinha__01",
+      "reference_sha256": "75d46cb001ab6195c5474423ddb761325cdc6322a9062d1a143cc2af360557e2"
+    },
+    {
+      "path": "audio/local/voice/co_solicitante/concordancia_b.wav",
+      "sha256": "c352bd67cae4ef16f2374f3acf38db78dd8d19a3ff8d70860151a9dc219718d9",
+      "source_id": "voice_base__co_solicitante__concordancia__01",
+      "reference_sha256": "ba0cbf51b5cacf46e23bdf70d744387655de3e2f14d0783c83b58f68cf6a57df"
+    },
+    {
+      "path": "audio/local/voice/st_mentora/risadinha_b.wav",
+      "sha256": "25486a6954db8bc6565e050372b3828e83919a36b7da7e32006cd27b99f0731f",
+      "source_id": "vocalization__st_mentora__risadinha__01",
+      "reference_sha256": "14bc9bd72293ff2e908aeb802fbdea6712075780c50f55679ee43f7d7a13e54b"
+    },
+    {
+      "path": "audio/local/voice/st_estudante/percepcao_b.wav",
+      "sha256": "159d700c51ea79a8a5faccad007676c15bdd2928beea19f2cf9dd081f3e72644",
+      "source_id": "voice_base__st_estudante__percepcao__02",
+      "reference_sha256": "bb27299cc91d59fe95d9d7876f880dfdb43e2ac946137c683f312488ab8190ab"
+    },
+    {
+      "path": "audio/local/voice/co_mentora/concordancia_aham_b.wav",
+      "sha256": "8dab63484d9b6207f1ad384f8b986eb0aa926745e9035506b90742c60c269698",
+      "source_id": "voice_base__co_mentora__concordancia_aham__01",
+      "reference_sha256": "eb9cf97c3ac6987b51f7403628d1998e9d3ea1ca0bcbcb972fb703db5a9c1253"
+    },
+    {
+      "path": "audio/local/voice/co_dev/percepcao_b.wav",
+      "sha256": "53505e9b611b10408c6fad02df282c6f291693b13ff01fff2af048b93ea4c117",
+      "source_id": "voice_base__co_dev__percepcao__01",
+      "reference_sha256": "5fa8c106e2f9f0b779dc42afbf1eaa8939053b3ea1a6c94325f82c72e2024bbe"
+    },
+    {
+      "path": "audio/local/voice/st_mentora/concordancia_aham_b.wav",
+      "sha256": "7591e4211be21c7e83dcc24babfced619306610293f1d044977b94469d9966b5",
+      "source_id": "voice_base__st_mentora__concordancia_aham__02",
+      "reference_sha256": "14bc9bd72293ff2e908aeb802fbdea6712075780c50f55679ee43f7d7a13e54b"
+    },
+    {
+      "path": "audio/local/voice/developer_quality/concordancia_b.wav",
+      "sha256": "56a70d8e122ed3926b5b93fdd2e79e7193055df07bb5aed4e340d8c3fb12578f",
+      "source_id": "voice_base__developer_quality__concordancia__01",
+      "reference_sha256": "18ccff360e770ebf5014e02400e6375d4db0c71ec36b6190510ff37a03ee52e9"
+    },
+    {
+      "path": "audio/local/voice/developer_coding/concordancia_aham_b.wav",
+      "sha256": "b51581317bf555bd2bdbb5e4f9119ba3bfa3ce4a721c185ccdfaacb18afeb779",
+      "source_id": "voice_base__developer_coding__concordancia_aham__01",
+      "reference_sha256": "10fafb2cc3617467ed969f944288f5663d9c5a86c707eab53e038beeb1297d62"
+    },
+    {
+      "path": "audio/local/voice/developer_coding/concordancia_b.wav",
+      "sha256": "21b1f1d3e079655371e55b9e5809c909ae52c317f5c8affdb37e86575b982bdd",
+      "source_id": "voice_base__developer_coding__concordancia__01",
+      "reference_sha256": "10fafb2cc3617467ed969f944288f5663d9c5a86c707eab53e038beeb1297d62"
+    },
+    {
+      "path": "audio/local/voice/joice/concordancia_b.wav",
+      "sha256": "4e7f8ec8f4e17cfd213ce076bad60f6725306555782d8beecdee0126f317399f",
+      "source_id": "voice_base__joice__concordancia__01",
+      "reference_sha256": "b585897a943c1205077b6f9dd22191a4e4e11f669b79107e69ebc2925f80ce1f"
+    },
+    {
+      "path": "audio/local/voice/co_dev/concordancia_b.wav",
+      "sha256": "39ff4635b00579aafaa7dd0d7a8057c445bd26f5a1e27038afe6efcb0c603a03",
+      "source_id": "voice_base__co_dev__concordancia__01",
+      "reference_sha256": "5fa8c106e2f9f0b779dc42afbf1eaa8939053b3ea1a6c94325f82c72e2024bbe"
+    },
+    {
+      "path": "audio/local/voice/co_solicitante/percepcao_b.wav",
+      "sha256": "dbaa00cab20da858c3330b77c153c9a7baf136e9d705cc857e7b7d85ba66098d",
+      "source_id": "voice_base__co_solicitante__percepcao__01",
+      "reference_sha256": "ba0cbf51b5cacf46e23bdf70d744387655de3e2f14d0783c83b58f68cf6a57df"
+    },
+    {
+      "path": "audio/local/voice/co_legado/risada_contida_b.wav",
+      "sha256": "4cb3f247b2ba35b732b9afeb2be0765f7e9cd14a95d61fb6051442890d73896f",
+      "source_id": "vocalization__co_legado__risada_contida__01",
+      "reference_sha256": "75d46cb001ab6195c5474423ddb761325cdc6322a9062d1a143cc2af360557e2"
+    },
+    {
+      "path": "audio/local/voice/co_legado/percepcao_b.wav",
+      "sha256": "aa6292289aea83034396a262697a239bbd7e853086cf8a58730c4e659d8da25f",
+      "source_id": "voice_base__co_legado__percepcao__02",
+      "reference_sha256": "75d46cb001ab6195c5474423ddb761325cdc6322a9062d1a143cc2af360557e2"
+    },
+    {
+      "path": "audio/local/voice/co_qualidade/concordancia_aham_b.wav",
+      "sha256": "3bd7c972776aab4aef534d72fbdef6e51b8a5858805d6246f4176144f36aa08a",
+      "source_id": "voice_base__co_qualidade__concordancia_aham__01",
+      "reference_sha256": "e3c8446490998cd53f2537d8be5c182a555099b24780d244a20bad19b72eb69b"
+    },
+    {
+      "path": "audio/local/voice/st_mentora/percepcao_b.wav",
+      "sha256": "1a274c119b756e9853a663728c630c10ea95298b5b09e065f296326ad320da45",
+      "source_id": "voice_base__st_mentora__percepcao__02",
+      "reference_sha256": "14bc9bd72293ff2e908aeb802fbdea6712075780c50f55679ee43f7d7a13e54b"
+    },
+    {
+      "path": "audio/local/voice/developer_requirements/risadinha_b.wav",
+      "sha256": "3037a621c8aaee474357afcd843b36358e0fb417099d77e26d263b353f4a4ffd",
+      "source_id": "vocalization__developer_requirements__risadinha__01",
+      "reference_sha256": "18467159f7f3b391c06fcaefa5e595bfd8c5211ad5744f4c6fb2f2f3a4c91b61"
+    },
+    {
+      "path": "audio/local/voice/doutora_2/suspiro_b.wav",
+      "sha256": "38f318ada9c9a55fa1b2ee31bca1cc2ad20bd9fda9c8fc9f299a7b09e2c2eafc",
+      "source_id": "vocalization__doutora_2__suspiro__02",
+      "reference_sha256": "dafb5003f8414bebef415703f118f79241f6679a45a4c59250dad447aa00d894"
+    },
+    {
+      "path": "audio/local/voice/developer_requirements/percepcao_b.wav",
+      "sha256": "91e6f613719d256cf6f1c5bccadedde12df90f02c76bc6f2bb0a8454ea7c5200",
+      "source_id": "voice_base__developer_requirements__percepcao__02",
+      "reference_sha256": "18467159f7f3b391c06fcaefa5e595bfd8c5211ad5744f4c6fb2f2f3a4c91b61"
+    },
+    {
+      "path": "audio/local/voice/doutora_2/risada_curta_b.wav",
+      "sha256": "6c23e4cafe80476252563f0606dfb3974273c17644630f4e7c3590dbbc6d7d25",
+      "source_id": "vocalization__doutora_2__risada_curta__02",
+      "reference_sha256": "dafb5003f8414bebef415703f118f79241f6679a45a4c59250dad447aa00d894"
+    },
+    {
+      "path": "audio/local/voice/developer_test/risada_contida_b.wav",
+      "sha256": "e443d2a40dcf7e00c0b7b687cc4d0409cb875bd89a7cf526f0122f6acc3a089d",
+      "source_id": "vocalization__developer_test__risada_contida__01",
+      "reference_sha256": "34c3a4af5a57c137cac84ba6e4874263d38e1166ea9af85137aa386bfe439f30"
+    },
+    {
+      "path": "audio/local/voice/developer_ai/risadinha_b.wav",
+      "sha256": "ffd31601650f82f2504d80b99fb7bb46be15cfcb2133f18ab6b3c55cfd3e046d",
+      "source_id": "vocalization__developer_ai__risadinha__02",
+      "reference_sha256": "61583dbc12bf561ae95980455af93aec2acd44aa75465ba9c935cf352d39c607"
+    },
+    {
+      "path": "audio/local/voice/developer_quality/risada_contida_b.wav",
+      "sha256": "5781dee2c9061454c2c2ccf5f0ad6b20c5005d0c5c297a00351a860fb8bd0f9b",
+      "source_id": "vocalization__developer_quality__risada_contida__01",
+      "reference_sha256": "18ccff360e770ebf5014e02400e6375d4db0c71ec36b6190510ff37a03ee52e9"
+    },
+    {
+      "path": "audio/local/voice/developer_test/risada_curta_b.wav",
+      "sha256": "109365a0cc8990efe6b6cdcbc1cbf7fa3b6514eeffd1c20df027d1064ed13927",
+      "source_id": "vocalization__developer_test__risada_curta__01",
+      "reference_sha256": "34c3a4af5a57c137cac84ba6e4874263d38e1166ea9af85137aa386bfe439f30"
+    },
+    {
+      "path": "audio/local/voice/developer_ai/concordancia_b.wav",
+      "sha256": "10ba6fb17fb88342cbf89ed34e5f041d762aa5ba33d685ab464f5ea8f4907f0b",
+      "source_id": "voice_base__developer_ai__concordancia__02",
+      "reference_sha256": "61583dbc12bf561ae95980455af93aec2acd44aa75465ba9c935cf352d39c607"
+    },
+    {
+      "path": "audio/local/voice/developer_ai/risada_contida_b.wav",
+      "sha256": "4143e4cbbc5da1c538797f8d477538755777bcbb87c6a39d61b9d888ab3c1f92",
+      "source_id": "vocalization__developer_ai__risada_contida__01",
+      "reference_sha256": "61583dbc12bf561ae95980455af93aec2acd44aa75465ba9c935cf352d39c607"
+    },
+    {
+      "path": "audio/local/voice/developer_quality/risadinha_b.wav",
+      "sha256": "1aa85cde7ff8b2a136c1330ad1789f6c4784b1610977de7928578de8de3d8061",
+      "source_id": "vocalization__developer_quality__risadinha__02",
+      "reference_sha256": "18ccff360e770ebf5014e02400e6375d4db0c71ec36b6190510ff37a03ee52e9"
+    },
+    {
+      "path": "audio/local/voice/developer_project/concordancia_b.wav",
+      "sha256": "b15744b431fbc7488c8e1a7b749c40e2157663789260b1f3baac0b7ed1b5c955",
+      "source_id": "voice_base__developer_project__concordancia__02",
+      "reference_sha256": "71d4c919dfef6de7daa6c03accf23040b126fe96908840992c2ba5f0d99fc96e"
+    },
+    {
+      "path": "audio/local/voice/developer_coding/risada_curta_b.wav",
+      "sha256": "71c36558134ab0400f048161ceaa2cd4b84b23888082ce4deb199e6670e4fe66",
+      "source_id": "vocalization__developer_coding__risada_curta__02",
+      "reference_sha256": "10fafb2cc3617467ed969f944288f5663d9c5a86c707eab53e038beeb1297d62"
+    },
+    {
+      "path": "audio/local/voice/developer_management/concordancia_aham_b.wav",
+      "sha256": "9cb99f8ebcab8eb4ea875b925ff6a5d22b07ca8c96007fefa59bc0654dab327e",
+      "source_id": "voice_base__developer_management__concordancia_aham__02",
+      "reference_sha256": "688958ee71ce2c5bc36395e7c5dbcda78e4677bcfd4620c14fe4037eb8652a04"
+    },
+    {
+      "path": "audio/local/voice/developer_test/concordancia_b.wav",
+      "sha256": "7dc95af0ce8e3d90427fb55188e0ccf1e4facff8fa200662ad84e867ab2b21c6",
+      "source_id": "voice_base__developer_test__concordancia__01",
+      "reference_sha256": "34c3a4af5a57c137cac84ba6e4874263d38e1166ea9af85137aa386bfe439f30"
+    },
+    {
+      "path": "audio/local/voice/developer_project/concordancia_aham_b.wav",
+      "sha256": "b4892245fc6866ed598d85259bd22ae82647912966dd1fe16b88aa101b0696b9",
+      "source_id": "voice_base__developer_project__concordancia_aham__02",
+      "reference_sha256": "71d4c919dfef6de7daa6c03accf23040b126fe96908840992c2ba5f0d99fc96e"
+    },
+    {
+      "path": "audio/local/voice/joice/concordancia_aham_b.wav",
+      "sha256": "e8196fd4a6889b0d081dda38aad532d1b3379d3eb1f8274d6b9a95be78c82dc4",
+      "source_id": "voice_base__joice__concordancia_aham__02",
+      "reference_sha256": "b585897a943c1205077b6f9dd22191a4e4e11f669b79107e69ebc2925f80ce1f"
+    },
+    {
+      "path": "audio/local/voice/favor_nara/risadinha_b.wav",
+      "sha256": "5d6ac7c99c6b56fbbb4b8978b360c3f7e5e7c5c74e22970a3477a0c1f33b04fb",
+      "source_id": "vocalization__favor_nara__risadinha__02",
+      "reference_sha256": "9d8456786dbe38557846fa43a00ff18d7a4624beb521cfbddbc356cf4137da5f"
+    },
+    {
+      "path": "audio/local/voice/favor_malu/risadinha_b.wav",
+      "sha256": "0aa34d550ef99074107e2cb5f87319d29d994fa5951c050d9622bcf1e6fd8fb6",
+      "source_id": "vocalization__favor_malu__risadinha__02",
+      "reference_sha256": "bff24d7e884459dad2d3c65dda6a11d786f4d3dc422e327b1cbb4a8fd7c50e65"
+    },
+    {
+      "path": "audio/local/voice/co_legado/concordancia_aham_b.wav",
+      "sha256": "2a86108dfec7c475f827e55111bd3cfc758be6238042995241dc7f53a801f723",
+      "source_id": "voice_base__co_legado__concordancia_aham__02",
+      "reference_sha256": "75d46cb001ab6195c5474423ddb761325cdc6322a9062d1a143cc2af360557e2"
+    },
+    {
+      "path": "audio/local/voice/co_dev/duvida_b.wav",
+      "sha256": "cd86df1fe577fafd44e7f87078a9535de2fa4f6b9f5f55c8d015cdd3d715a0d0",
+      "source_id": "voice_base__co_dev__duvida__01",
+      "reference_sha256": "5fa8c106e2f9f0b779dc42afbf1eaa8939053b3ea1a6c94325f82c72e2024bbe"
+    },
+    {
+      "path": "audio/local/voice/co_dev/suspiro_b.wav",
+      "sha256": "60a0fcba42eb66577d1e4596bef442d754967e9a00bed13146847d6b0cbe6073",
+      "source_id": "vocalization__co_dev__suspiro__01",
+      "reference_sha256": "5fa8c106e2f9f0b779dc42afbf1eaa8939053b3ea1a6c94325f82c72e2024bbe"
+    },
+    {
+      "path": "audio/local/voice/doutora_2/concordancia_b.wav",
+      "sha256": "8aab5fab121a96c3dab715a882e6b3c69c364e1bb61bafb90ada5abfec0d5ba3",
+      "source_id": "voice_base__doutora_2__concordancia__02",
+      "reference_sha256": "dafb5003f8414bebef415703f118f79241f6679a45a4c59250dad447aa00d894"
+    },
+    {
+      "path": "audio/local/voice/developer_management/concordancia_b.wav",
+      "sha256": "0010203542ebd998750a3d6785374c01d71ed3e3f8e07aa510fdd69543eb123f",
+      "source_id": "voice_base__developer_management__concordancia__02",
+      "reference_sha256": "688958ee71ce2c5bc36395e7c5dbcda78e4677bcfd4620c14fe4037eb8652a04"
+    },
+    {
+      "path": "audio/local/voice/doutora_1/concordancia_b.wav",
+      "sha256": "62a5e0fdb8a1f8d5509eba096a447737621e5a3b437c658bd30509f2d4ac628a",
+      "source_id": "voice_base__doutora_1__concordancia__02",
+      "reference_sha256": "f2dd7fd2205fd3d4a674500e13fc1308c70d1396933f1a79e66c418eb05af92b"
+    },
+    {
+      "path": "audio/local/voice/st_qualidade/concordancia_aham_b.wav",
+      "sha256": "579f33af8cc4e7cd0708877409dd73c5f889517a0a27d62ecd1c25aab0a52d17",
+      "source_id": "voice_base__st_qualidade__concordancia_aham__02",
+      "reference_sha256": "ed99b695e21662bb0e227a4c060ffbb506a4060b78e7cefe53b91346ed310bb4"
+    },
+    {
+      "path": "audio/local/voice/st_qualidade/risadinha_b.wav",
+      "sha256": "e61d43e2230bd95e320bc6b525bae1e69f487b764f9684875942add8c51b73e5",
+      "source_id": "vocalization__st_qualidade__risadinha__02",
+      "reference_sha256": "ed99b695e21662bb0e227a4c060ffbb506a4060b78e7cefe53b91346ed310bb4"
+    },
+    {
+      "path": "audio/local/voice/st_ceo/concordancia_b.wav",
+      "sha256": "40c339c236fde710574ee2b6f09fce88568698076bf00d5e6e02195779582f05",
+      "source_id": "voice_base__st_ceo__concordancia__02",
+      "reference_sha256": "7042c230fd98633ec6958700a0e583df55a4588d6e269eded17572468fbb3e07"
+    },
+    {
+      "path": "audio/local/voice/st_qualidade/percepcao_b.wav",
+      "sha256": "e69c763126bc4798315d651ef77283e956c16814a913bd33279a7cccfa4b4ee4",
+      "source_id": "voice_base__st_qualidade__percepcao__02",
+      "reference_sha256": "ed99b695e21662bb0e227a4c060ffbb506a4060b78e7cefe53b91346ed310bb4"
+    },
+    {
+      "path": "audio/local/voice/st_ceo/risada_curta_b.wav",
+      "sha256": "8e7cc9a9c2420c11316e598dba3f1d806d8b689ca849a40a94382e7bc3bcb1c3",
+      "source_id": "vocalization__st_ceo__risada_curta__02",
+      "reference_sha256": "7042c230fd98633ec6958700a0e583df55a4588d6e269eded17572468fbb3e07"
+    },
+    {
+      "path": "audio/local/voice/st_mobile/suspiro_b.wav",
+      "sha256": "f4a8d920172f7930715f77e69a18d7488f660ff33bc693d6e66601219b885566",
+      "source_id": "vocalization__st_mobile__suspiro__02",
+      "reference_sha256": "648896a5a757acfacae78c93ede61738cf9bb3cecadd114220d20bfa0f1fd92d"
+    },
+    {
+      "path": "audio/local/voice/st_mobile/risada_contida_b.wav",
+      "sha256": "d2ff8d34b784a3f1859bbfbf6269e78527016a742d653cdd85d51039e6bd9965",
+      "source_id": "vocalization__st_mobile__risada_contida__02",
+      "reference_sha256": "648896a5a757acfacae78c93ede61738cf9bb3cecadd114220d20bfa0f1fd92d"
+    },
+    {
+      "path": "audio/local/voice/co_solicitante/concordancia_aham_b.wav",
+      "sha256": "764d879356b46dfc8ac8dc61c26c76a96e5500c50f4cc6090e37b6f2e98972cc",
+      "source_id": "voice_base__co_solicitante__concordancia_aham__01",
+      "reference_sha256": "ba0cbf51b5cacf46e23bdf70d744387655de3e2f14d0783c83b58f68cf6a57df"
+    },
+    {
+      "path": "audio/local/voice/st_qualidade/risada_contida_b.wav",
+      "sha256": "d86e77a3c6849ac516f9bb2fd38956bdb635dad2080ad3a4d715b7b98548113f",
+      "source_id": "vocalization__st_qualidade__risada_contida__01",
+      "reference_sha256": "ed99b695e21662bb0e227a4c060ffbb506a4060b78e7cefe53b91346ed310bb4"
+    },
+    {
+      "path": "audio/local/voice/st_qualidade/concordancia_b.wav",
+      "sha256": "3a82ba519b0e9911a21ac30f088efd0cba22c5ffd11b5c77bc0a5248ed7f331b",
+      "source_id": "voice_base__st_qualidade__concordancia__01",
+      "reference_sha256": "ed99b695e21662bb0e227a4c060ffbb506a4060b78e7cefe53b91346ed310bb4"
     }
-  ]
+  ],
+  "voice_variants": {
+    "st_mentora": {
+      "concordancia": [
+        "audio/local/voice/st_mentora/concordancia.wav",
+        "audio/local/voice/st_mentora/concordancia_b.wav"
+      ],
+      "risadinha": [
+        "audio/local/voice/st_mentora/risadinha.wav",
+        "audio/local/voice/st_mentora/risadinha_b.wav"
+      ],
+      "concordancia_aham": [
+        "audio/local/voice/st_mentora/concordancia_aham.wav",
+        "audio/local/voice/st_mentora/concordancia_aham_b.wav"
+      ],
+      "percepcao": [
+        "audio/local/voice/st_mentora/percepcao.wav",
+        "audio/local/voice/st_mentora/percepcao_b.wav"
+      ]
+    },
+    "st_mobile": {
+      "concordancia": [
+        "audio/local/voice/st_mobile/concordancia.wav",
+        "audio/local/voice/st_mobile/concordancia_b.wav"
+      ],
+      "risadinha": [
+        "audio/local/voice/st_mobile/risadinha.wav",
+        "audio/local/voice/st_mobile/risadinha_b.wav"
+      ],
+      "percepcao": [
+        "audio/local/voice/st_mobile/percepcao.wav",
+        "audio/local/voice/st_mobile/percepcao_b.wav"
+      ],
+      "suspiro": [
+        "audio/local/voice/st_mobile/suspiro.wav",
+        "audio/local/voice/st_mobile/suspiro_b.wav"
+      ],
+      "risada_contida": [
+        "audio/local/voice/st_mobile/risada_contida.wav",
+        "audio/local/voice/st_mobile/risada_contida_b.wav"
+      ]
+    },
+    "st_techlead": {
+      "concordancia": [
+        "audio/local/voice/st_techlead/concordancia.wav",
+        "audio/local/voice/st_techlead/concordancia_b.wav"
+      ],
+      "concordancia_aham": [
+        "audio/local/voice/st_techlead/concordancia_aham.wav",
+        "audio/local/voice/st_techlead/concordancia_aham_b.wav"
+      ]
+    },
+    "co_qualidade": {
+      "concordancia": [
+        "audio/local/voice/co_qualidade/concordancia.wav",
+        "audio/local/voice/co_qualidade/concordancia_b.wav"
+      ],
+      "risadinha": [
+        "audio/local/voice/co_qualidade/risadinha.wav",
+        "audio/local/voice/co_qualidade/risadinha_b.wav"
+      ],
+      "concordancia_aham": [
+        "audio/local/voice/co_qualidade/concordancia_aham.wav",
+        "audio/local/voice/co_qualidade/concordancia_aham_b.wav"
+      ]
+    },
+    "co_mentora": {
+      "concordancia": [
+        "audio/local/voice/co_mentora/concordancia.wav",
+        "audio/local/voice/co_mentora/concordancia_b.wav"
+      ],
+      "concordancia_aham": [
+        "audio/local/voice/co_mentora/concordancia_aham.wav",
+        "audio/local/voice/co_mentora/concordancia_aham_b.wav"
+      ]
+    },
+    "doutora_1": {
+      "suspiro": [
+        "audio/local/voice/doutora_1/suspiro.wav",
+        "audio/local/voice/doutora_1/suspiro_b.wav"
+      ],
+      "concordancia": [
+        "audio/local/voice/doutora_1/concordancia.wav",
+        "audio/local/voice/doutora_1/concordancia_b.wav"
+      ]
+    },
+    "co_legado": {
+      "concordancia": [
+        "audio/local/voice/co_legado/concordancia.wav",
+        "audio/local/voice/co_legado/concordancia_b.wav"
+      ],
+      "risadinha": [
+        "audio/local/voice/co_legado/risadinha.wav",
+        "audio/local/voice/co_legado/risadinha_b.wav"
+      ],
+      "risada_contida": [
+        "audio/local/voice/co_legado/risada_contida.wav",
+        "audio/local/voice/co_legado/risada_contida_b.wav"
+      ],
+      "percepcao": [
+        "audio/local/voice/co_legado/percepcao.wav",
+        "audio/local/voice/co_legado/percepcao_b.wav"
+      ],
+      "concordancia_aham": [
+        "audio/local/voice/co_legado/concordancia_aham.wav",
+        "audio/local/voice/co_legado/concordancia_aham_b.wav"
+      ]
+    },
+    "doutora_2": {
+      "risadinha": [
+        "audio/local/voice/doutora_2/risadinha.wav",
+        "audio/local/voice/doutora_2/risadinha_b.wav"
+      ],
+      "suspiro": [
+        "audio/local/voice/doutora_2/suspiro.wav",
+        "audio/local/voice/doutora_2/suspiro_b.wav"
+      ],
+      "risada_curta": [
+        "audio/local/voice/doutora_2/risada_curta.wav",
+        "audio/local/voice/doutora_2/risada_curta_b.wav"
+      ],
+      "concordancia": [
+        "audio/local/voice/doutora_2/concordancia.wav",
+        "audio/local/voice/doutora_2/concordancia_b.wav"
+      ]
+    },
+    "developer_security": {
+      "concordancia": [
+        "audio/local/voice/developer_security/concordancia.wav",
+        "audio/local/voice/developer_security/concordancia_b.wav"
+      ],
+      "risadinha": [
+        "audio/local/voice/developer_security/risadinha.wav",
+        "audio/local/voice/developer_security/risadinha_b.wav"
+      ]
+    },
+    "developer_requirements": {
+      "concordancia": [
+        "audio/local/voice/developer_requirements/concordancia.wav",
+        "audio/local/voice/developer_requirements/concordancia_b.wav"
+      ],
+      "risadinha": [
+        "audio/local/voice/developer_requirements/risadinha.wav",
+        "audio/local/voice/developer_requirements/risadinha_b.wav"
+      ],
+      "percepcao": [
+        "audio/local/voice/developer_requirements/percepcao.wav",
+        "audio/local/voice/developer_requirements/percepcao_b.wav"
+      ]
+    },
+    "developer_test": {
+      "risadinha": [
+        "audio/local/voice/developer_test/risadinha.wav",
+        "audio/local/voice/developer_test/risadinha_b.wav"
+      ],
+      "risada_contida": [
+        "audio/local/voice/developer_test/risada_contida.wav",
+        "audio/local/voice/developer_test/risada_contida_b.wav"
+      ],
+      "risada_curta": [
+        "audio/local/voice/developer_test/risada_curta.wav",
+        "audio/local/voice/developer_test/risada_curta_b.wav"
+      ],
+      "concordancia": [
+        "audio/local/voice/developer_test/concordancia.wav",
+        "audio/local/voice/developer_test/concordancia_b.wav"
+      ]
+    },
+    "developer_coding": {
+      "risadinha": [
+        "audio/local/voice/developer_coding/risadinha.wav",
+        "audio/local/voice/developer_coding/risadinha_b.wav"
+      ],
+      "concordancia_aham": [
+        "audio/local/voice/developer_coding/concordancia_aham.wav",
+        "audio/local/voice/developer_coding/concordancia_aham_b.wav"
+      ],
+      "concordancia": [
+        "audio/local/voice/developer_coding/concordancia.wav",
+        "audio/local/voice/developer_coding/concordancia_b.wav"
+      ],
+      "risada_curta": [
+        "audio/local/voice/developer_coding/risada_curta.wav",
+        "audio/local/voice/developer_coding/risada_curta_b.wav"
+      ]
+    },
+    "joice": {
+      "risadinha": [
+        "audio/local/voice/joice/risadinha.wav",
+        "audio/local/voice/joice/risadinha_b.wav"
+      ],
+      "concordancia": [
+        "audio/local/voice/joice/concordancia.wav",
+        "audio/local/voice/joice/concordancia_b.wav"
+      ],
+      "concordancia_aham": [
+        "audio/local/voice/joice/concordancia_aham.wav",
+        "audio/local/voice/joice/concordancia_aham_b.wav"
+      ]
+    },
+    "co_solicitante": {
+      "concordancia": [
+        "audio/local/voice/co_solicitante/concordancia.wav",
+        "audio/local/voice/co_solicitante/concordancia_b.wav"
+      ],
+      "percepcao": [
+        "audio/local/voice/co_solicitante/percepcao.wav",
+        "audio/local/voice/co_solicitante/percepcao_b.wav"
+      ],
+      "concordancia_aham": [
+        "audio/local/voice/co_solicitante/concordancia_aham.wav",
+        "audio/local/voice/co_solicitante/concordancia_aham_b.wav"
+      ]
+    },
+    "st_estudante": {
+      "percepcao": [
+        "audio/local/voice/st_estudante/percepcao.wav",
+        "audio/local/voice/st_estudante/percepcao_b.wav"
+      ]
+    },
+    "co_dev": {
+      "percepcao": [
+        "audio/local/voice/co_dev/percepcao.wav",
+        "audio/local/voice/co_dev/percepcao_b.wav"
+      ],
+      "concordancia": [
+        "audio/local/voice/co_dev/concordancia.wav",
+        "audio/local/voice/co_dev/concordancia_b.wav"
+      ],
+      "duvida": [
+        "audio/local/voice/co_dev/duvida.wav",
+        "audio/local/voice/co_dev/duvida_b.wav"
+      ],
+      "suspiro": [
+        "audio/local/voice/co_dev/suspiro.wav",
+        "audio/local/voice/co_dev/suspiro_b.wav"
+      ]
+    },
+    "developer_quality": {
+      "concordancia": [
+        "audio/local/voice/developer_quality/concordancia.wav",
+        "audio/local/voice/developer_quality/concordancia_b.wav"
+      ],
+      "risada_contida": [
+        "audio/local/voice/developer_quality/risada_contida.wav",
+        "audio/local/voice/developer_quality/risada_contida_b.wav"
+      ],
+      "risadinha": [
+        "audio/local/voice/developer_quality/risadinha.wav",
+        "audio/local/voice/developer_quality/risadinha_b.wav"
+      ]
+    },
+    "developer_ai": {
+      "risadinha": [
+        "audio/local/voice/developer_ai/risadinha.wav",
+        "audio/local/voice/developer_ai/risadinha_b.wav"
+      ],
+      "concordancia": [
+        "audio/local/voice/developer_ai/concordancia.wav",
+        "audio/local/voice/developer_ai/concordancia_b.wav"
+      ],
+      "risada_contida": [
+        "audio/local/voice/developer_ai/risada_contida.wav",
+        "audio/local/voice/developer_ai/risada_contida_b.wav"
+      ]
+    },
+    "developer_project": {
+      "concordancia": [
+        "audio/local/voice/developer_project/concordancia.wav",
+        "audio/local/voice/developer_project/concordancia_b.wav"
+      ],
+      "concordancia_aham": [
+        "audio/local/voice/developer_project/concordancia_aham.wav",
+        "audio/local/voice/developer_project/concordancia_aham_b.wav"
+      ]
+    },
+    "developer_management": {
+      "concordancia_aham": [
+        "audio/local/voice/developer_management/concordancia_aham.wav",
+        "audio/local/voice/developer_management/concordancia_aham_b.wav"
+      ],
+      "concordancia": [
+        "audio/local/voice/developer_management/concordancia.wav",
+        "audio/local/voice/developer_management/concordancia_b.wav"
+      ]
+    },
+    "favor_nara": {
+      "risadinha": [
+        "audio/local/voice/favor_nara/risadinha.wav",
+        "audio/local/voice/favor_nara/risadinha_b.wav"
+      ]
+    },
+    "favor_malu": {
+      "risadinha": [
+        "audio/local/voice/favor_malu/risadinha.wav",
+        "audio/local/voice/favor_malu/risadinha_b.wav"
+      ]
+    },
+    "st_qualidade": {
+      "concordancia_aham": [
+        "audio/local/voice/st_qualidade/concordancia_aham.wav",
+        "audio/local/voice/st_qualidade/concordancia_aham_b.wav"
+      ],
+      "risadinha": [
+        "audio/local/voice/st_qualidade/risadinha.wav",
+        "audio/local/voice/st_qualidade/risadinha_b.wav"
+      ],
+      "percepcao": [
+        "audio/local/voice/st_qualidade/percepcao.wav",
+        "audio/local/voice/st_qualidade/percepcao_b.wav"
+      ],
+      "risada_contida": [
+        "audio/local/voice/st_qualidade/risada_contida.wav",
+        "audio/local/voice/st_qualidade/risada_contida_b.wav"
+      ],
+      "concordancia": [
+        "audio/local/voice/st_qualidade/concordancia.wav",
+        "audio/local/voice/st_qualidade/concordancia_b.wav"
+      ]
+    },
+    "st_ceo": {
+      "concordancia": [
+        "audio/local/voice/st_ceo/concordancia.wav",
+        "audio/local/voice/st_ceo/concordancia_b.wav"
+      ],
+      "risada_curta": [
+        "audio/local/voice/st_ceo/risada_curta.wav",
+        "audio/local/voice/st_ceo/risada_curta_b.wav"
+      ]
+    }
+  },
+  "feedback": {
+    "confirmacao": {
+      "asset": "fb_confirmacao",
+      "priority": 1
+    },
+    "adequado": {
+      "asset": "fb_adequado",
+      "priority": 4,
+      "previous": "minigame_check"
+    },
+    "revisar": {
+      "asset": "fb_revisar",
+      "priority": 4,
+      "previous": "minigame_revise"
+    },
+    "apoio": {
+      "asset": "fb_apoio",
+      "priority": 3
+    },
+    "registro": {
+      "asset": "fb_registro",
+      "priority": 2,
+      "previous": "document_check"
+    },
+    "item_recebido": {
+      "asset": "item_receive",
+      "priority": 2,
+      "pilot": "fb_item_recebido"
+    },
+    "item_emprestado": {
+      "asset": "item_lend",
+      "priority": 2,
+      "pilot": "fb_item_emprestado"
+    },
+    "item_devolvido": {
+      "asset": "item_return",
+      "priority": 2,
+      "pilot": "fb_item_devolvido"
+    },
+    "mensagem": {
+      "asset": "fb_mensagem",
+      "priority": 2,
+      "previous": "message_new"
+    },
+    "missao": {
+      "asset": "fb_missao",
+      "priority": 2,
+      "previous": "objective_update"
+    },
+    "conclusao": {
+      "asset": "fb_conclusao",
+      "priority": 3
+    },
+    "fim_dia": {
+      "asset": "day_end",
+      "priority": 3,
+      "pilot": "fb_fim_dia"
+    }
+  }
 }

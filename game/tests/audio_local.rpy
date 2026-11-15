@@ -123,6 +123,120 @@ testsuite audio_local:
         run Function(rw_audio_tick)
         assert eval not any(kind in ("voice", "ui") for kind, value in RW_AUDIO_LOG[rw_audio_n:])
 
+label rw_audio_teste_reacoes:
+    scene bg escritorio_medica
+    $ rw_audio_label = "scene_2_escritorio"
+    $ rw_audio_moment = None
+    $ rw_audio_activity = False
+    $ rw_audio_last_voice = None
+    $ rw_audio_voice_lines = {}
+    $ rw_audio_inferred_line = -10
+    "Reações vocais."
+    developer_requirements "Exato. Vamos conferir o fluxo."
+    "Pausa um."
+    "Pausa dois."
+    "Pausa três."
+    developer_requirements "Exatamente. Agora o próximo."
+    "Pausa quatro."
+    "Pausa cinco."
+    "Pausa seis."
+    developer_requirements "(mensagem) Exato, combinado."
+    "Fim das reações."
+    return
+
+label rw_audio_teste_silencio:
+    scene bg escritorio_medica
+    $ rw_audio_last_voice = None
+    $ rw_audio_voice_lines = {}
+    $ rw_audio_inferred_line = -10
+    $ rw_audio_direct("foco")
+    "Silêncio dirigido."
+    developer_quality "Exato. Esse critério dá para medir."
+    "Fim do silêncio."
+    return
+
+testsuite audio_reacoes:
+    before testcase:
+        python hide:
+            renpy._rw_ar_cps = _preferences.text_cps
+            _preferences.text_cps = 0
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    after testcase:
+        python hide:
+            _preferences.text_cps = renpy._rw_ar_cps
+            del renpy._rw_ar_cps
+
+    testcase gesto_pelo_sentido_alterna_takes_e_ignora_mensagem:
+        run Jump("rw_audio_teste_reacoes")
+        pause until "Reações vocais."
+        $ rw_audio_n = len(RW_AUDIO_LOG)
+        click id "what"
+        pause until "Exato. Vamos conferir o fluxo."
+        pause .1
+        assert eval ("voice", ("developer_requirements", "concordancia")) in RW_AUDIO_LOG[rw_audio_n:]
+        assert eval ("voice_file", RW_AUDIO["voices"]["developer_requirements"]["concordancia"]) in RW_AUDIO_LOG[rw_audio_n:]
+        advance until "Exatamente. Agora o próximo."
+        pause .1
+        # A regra alterna uhum/aham; a mesma gravação não volta em seguida.
+        assert eval ("voice", ("developer_requirements", "concordancia_aham")) in RW_AUDIO_LOG[rw_audio_n:]
+        $ rw_audio_m = len(RW_AUDIO_LOG)
+        advance until "Fim das reações."
+        assert eval not any(kind == "voice" for kind, value in RW_AUDIO_LOG[rw_audio_m:])
+
+    testcase variantes_reais_alternam_sem_repetir:
+        $ rw_audio_a = rw_audio_voice_file("developer_requirements", "concordancia")
+        $ rw_audio_b = rw_audio_voice_file("developer_requirements", "concordancia")
+        assert eval rw_audio_a == RW_AUDIO["voices"]["developer_requirements"]["concordancia"]
+        assert eval rw_audio_b != rw_audio_a and renpy.loadable(rw_audio_b)
+
+    testcase foco_e_documento_ficam_em_silencio:
+        run Jump("rw_audio_teste_silencio")
+        pause until "Silêncio dirigido."
+        $ rw_audio_n = len(RW_AUDIO_LOG)
+        advance until "Fim do silêncio."
+        assert eval not any(kind == "voice" for kind, value in RW_AUDIO_LOG[rw_audio_n:])
+        assert eval ("voice_suppressed", ("developer_quality", "concordancia_abertura", "moment")) in RW_AUDIO_LOG[rw_audio_n:]
+
+    testcase historico_e_rollback_nao_tocam_voz_nova:
+        run Jump("rw_audio_teste_reacoes")
+        pause until "Reações vocais."
+        advance until "Pausa um."
+        pause until eval renpy.music.get_playing(channel="voice") is None timeout 4
+        run ShowMenu("history")
+        pause until screen "history"
+        pause .3
+        # Reler o histórico não reproduz a voz da fala anterior.
+        assert eval renpy.music.get_playing(channel="voice") is None
+        keysym "game_menu"
+        pause until not screen "history"
+        pause until screen "say"
+        keysym "rollback"
+        pause until "Exato. Vamos conferir o fluxo."
+        pause .15
+        # O log é revertido junto com o store; o canal é a evidência externa.
+        assert eval renpy.music.get_playing(channel="voice") is None
+
+    testcase feedback_tem_dono_prioridade_e_skip:
+        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ rw_audio_n = len(RW_AUDIO_LOG)
+        run Function(rw_audio_feedback, "adequado")
+        run Function(rw_audio_feedback, "confirmacao")
+        run Function(rw_audio_feedback, "adequado")
+        assert eval RW_AUDIO_LOG[rw_audio_n:].count(("feedback", "adequado")) == 1
+        assert eval ("feedback_suppressed", ("confirmacao", "masked")) in RW_AUDIO_LOG[rw_audio_n:]
+        assert eval renpy.music.get_playing(channel="rw_notice") == RW_AUDIO_ASSETS["ui"]["fb_adequado"]
+        $ config.skipping = "fast"
+        $ rw_audio_m = len(RW_AUDIO_LOG)
+        run Function(rw_audio_feedback, "conclusao")
+        $ config.skipping = None
+        assert eval len(RW_AUDIO_LOG) == rw_audio_m
+        assert eval all(renpy.loadable(RW_AUDIO_ASSETS["ui"][spec["asset"]]) for spec in RW_AUDIO["feedback"].values())
+
 testsuite audio_favores:
     before testcase:
         if not screen "main_menu":

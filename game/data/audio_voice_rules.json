@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "about": "Gestos vocais inferidos do começo da fala (sentido da abertura, não pontuação). Lidas por game/logic/audio_local.rpy e por tools/audio/voice_density.py. Deixas editoriais (audio_voice_cues.json) e prefixos literais têm precedência.",
+  "person_spacing_lines": 3,
+  "inferred_global_spacing_lines": 3,
+  "skip_prefixes": [
+    "(mensagem",
+    "(áudio",
+    "(audio",
+    "(lendo",
+    "(baixinho)"
+  ],
+  "silent_moments": [
+    "foco",
+    "problema",
+    "silencio",
+    "projecao"
+  ],
+  "silent_screens": [
+    "vn_folha",
+    "av_documento_tela",
+    "artefatos_vivos_tela",
+    "favor_folha",
+    "universidade_folha_capacidade",
+    "universidade_folha_criterio",
+    "universidade_folha_hierarquia",
+    "notebook_registros",
+    "chat_with_backend",
+    "contacts_screen",
+    "inventory_screen",
+    "im_mapa",
+    "agenda_semanal",
+    "objeto_uso",
+    "escrita_input",
+    "escrita_revisao",
+    "planejamento_quadro",
+    "co_oficina_farol",
+    "sa_oficina_cadastro_tela",
+    "st_gastos_tela",
+    "st_interface_tela"
+  ],
+  "rules": [
+    {
+      "id": "concordancia_abertura",
+      "pattern": "^(?:Isso[!,.]|Isso mesmo|Exato|Exatamente|Perfeito|Fechou|Fechado|Combinado|Justo[!,.]|Verdade[!,.]|Pois é|Beleza|Claro[!,.]|Com certeza|Tá bom|Tá certo)",
+      "reactions": [
+        "concordancia",
+        "concordancia_aham"
+      ],
+      "reason": "Concordância explícita na abertura; o gesto 'uhum/aham' antecede a palavra sem substituí-la."
+    },
+    {
+      "id": "percepcao_abertura",
+      "pattern": "^(?:Entendi|Saquei|Faz sentido|Agora entendi|Agora sim|Ahh+|Ahn)\\b",
+      "reactions": [
+        "percepcao"
+      ],
+      "reason": "Compreensão declarada; o 'ah.' marca o momento de perceber."
+    },
+    {
+      "id": "duvida_abertura",
+      "pattern": "^(?:Hmm+|Hm+|Humm+|Deixa eu ver|Peraí|Pera aí|Espera aí|Será que|Talvez)\\b",
+      "reactions": [
+        "duvida"
+      ],
+      "reason": "Hesitação/ponderação na abertura; 'hum...' antes da frase."
+    },
+    {
+      "id": "surpresa_abertura",
+      "pattern": "^(?:Nossa|Eita|Opa|Caramba|Uau|Puxa|Sério\\?|Não acredito)\\b",
+      "reactions": [
+        "surpresa"
+      ],
+      "reason": "Surpresa explícita; 'ah!' curto antes da interjeição escrita."
+    },
+    {
+      "id": "riso_rubrica",
+      "pattern": "\\((?:risos|rindo|ri)\\)|\\bhaha|\\bkkk",
+      "reactions": [
+        "risadinha",
+        "risada_curta"
+      ],
+      "reason": "Riso escrito na própria fala (rubrica ou onomatopeia); nunca inferido de notícia séria."
+    },
+    {
+      "id": "suspiro_abertura",
+      "pattern": "^(?:Ufa|Ai,|Ai ai|Puts|Xi[,.]|Vixe|Afe)\\b",
+      "reactions": [
+        "suspiro"
+      ],
+      "reason": "Alívio ou cansaço declarado na abertura ('ufa', 'ai', 'puts'); suspiro curto antes da frase."
+    },
+    {
+      "id": "suspiro_rubrica",
+      "pattern": "\\((?:suspira|suspiro|respira fundo)\\)",
+      "reactions": [
+        "suspiro"
+      ],
+      "reason": "Suspiro indicado na rubrica da fala."
+    }
+  ]
+}

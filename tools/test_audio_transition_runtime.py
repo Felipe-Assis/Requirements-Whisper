@@ -20,6 +20,7 @@ class DayTransitionTests(unittest.TestCase):
                        music=SimpleNamespace(stop=lambda **kwargs: calls.append(('stop', kwargs)))),
               'rw_audio_allowed': lambda: True,
               'rw_audio_ui': lambda *args: calls.append(('ui', args)),
+              'rw_audio_feedback': lambda *args: calls.append(('feedback', args)),
               'rw_audio_music_stop': lambda **kwargs: calls.append(('music', kwargs)),
               'rw_player_pause': lambda **kwargs: calls.append(('day_end', kwargs)),
               'rw_audio_log': lambda *args: calls.append(('log', args))}
@@ -29,7 +30,8 @@ class DayTransitionTests(unittest.TestCase):
     def test_sleep_closes_music_and_beds_without_touching_the_clock(self):
         ns, calls = self.runtime()
         ns['rw_audio_scene_transition'](None, 'Você apaga a luz.', 'game/story/example.rpy')
-        self.assertIn(('ui', ('day_end', 2)), calls)
+        # Fim do dia é evento semântico único; o manifesto escolhe o som.
+        self.assertIn(('feedback', ('fim_dia',)), calls)
         self.assertIn(('day_end', {'end_day': True}), calls)
         self.assertIn(('stop', {'channel': 'rw_ambience', 'fadeout': 1.}), calls)
         self.assertIn(('stop', {'channel': 'rw_atmosphere', 'fadeout': 1.}), calls)
@@ -48,5 +50,9 @@ class DayTransitionTests(unittest.TestCase):
         for cue in cues:
             path, line = cue['source'].rsplit(':', 1)
             self.assertIn(cue['event'], ('day_end', 'scene_arrive'))
-            source = (root/path).read_text(encoding='utf-8').splitlines()[int(line)-1]
-            self.assertEqual(cue['text'], re.sub(r'\{[^}]*\}', '', ast.literal_eval(source.strip())))
+            lines = (root/path).read_text(encoding='utf-8').splitlines()
+            literals = [re.sub(r'\{[^}]*\}', '', ast.literal_eval(l.strip())) for l in lines
+                        if re.fullmatch(r'\s*"(?:[^"\\]|\\.)*"\s*', l)]
+            # A linha indicada é dica; outras frentes podem deslocá-la sem mudar
+            # o texto, e o runtime compara arquivo + texto.
+            self.assertEqual(literals.count(cue['text']), 1, cue['source'])
