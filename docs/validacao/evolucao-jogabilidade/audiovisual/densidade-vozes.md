@@ -65,3 +65,5 @@ Medição estática de `tools/audio/voice_density.py`. Ela segue a ordem textual
 | Compasso | sim | 0 | 632 | 42 | 15,0 | 12 | espaçamento 3, global 1, momento 6 | item_recebido 6, fim_dia 2 |
 
 Os gestos mais tocados em todas as rotas foram `concordancia`/`concordancia_aham`, seguidos de riso (Saúde) ou percepção (GranaGo, Compasso). As supressões por `momento` confirmam o silêncio dirigido em foco/problema.
+
+**Revisão de 14/11 (rodada 1).** Os takes `_b` contados acima tocaram com a alternância ligada. Ela agora fica desligada (`voice_variants_ativas: false`) até haver escuta humana, e o jogo usa só o take preferido. Foram retiradas três deixas de riso que destoavam (Lorena comovida em `st_14:44`, a confissão de Joice em `joice.rpy:337` e a cobrança da doutora em `scene_21:102`). As regras `Sério?` e `Ai,`/`Xi,` foram corrigidas, porque o `` depois da pontuação nunca casava. A densidade estática continua em 6,2 na Saúde S1–S4 e em 13–14 nas demais.
