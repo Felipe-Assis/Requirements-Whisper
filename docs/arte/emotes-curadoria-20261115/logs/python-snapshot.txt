@@ -1,0 +1,49 @@
+warning: in the working copy of 'docs/arte/emotes-curadoria-20261115/README.md', LF will be replaced by CRLF the next time Git touches it
+ M docs/arte/emotes-curadoria-20261115/README.md
+ M game/data/emotes_cabecas.json
+ M game/data/emotes_cenas.json
+ M tools/apply_emote_curation.py
+ M tools/curadoria_emotes_20261115.json
+?? docs/arte/emotes-curadoria-20261115/novo_corporativo_edson.jpg
+?? docs/arte/emotes-curadoria-20261115/novo_corporativo_legado.jpg
+?? docs/arte/emotes-curadoria-20261115/novo_corporativo_supervisora.jpg
+?? docs/arte/emotes-curadoria-20261115/novo_saude_consulta.jpg
+?? docs/arte/emotes-curadoria-20261115/novo_saude_doutora.jpg
+?? docs/arte/emotes-curadoria-20261115/novo_startup_estudante.jpg
+?? docs/arte/emotes-curadoria-20261115/novo_startup_mobile.jpg
+?? docs/arte/emotes-curadoria-20261115/novo_startup_otavio.jpg
+?? game/tests/emotes_curadoria_20261115.rpy
+warning: in the working copy of 'docs/arte/emotes-curadoria-20261115/README.md', LF will be replaced by CRLF the next time Git touches it
+ docs/arte/emotes-curadoria-20261115/README.md |  14 +-
+ game/data/emotes_cabecas.json                 |  92 +--
+ game/data/emotes_cenas.json                   | 192 ++++++
+ tools/apply_emote_curation.py                 |  18 +-
+ tools/curadoria_emotes_20261115.json          | 946 +++++++++++++++-----------
+ 5 files changed, 824 insertions(+), 438 deletions(-)
+.<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+.<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+...
+----------------------------------------------------------------------
+Ran 5 tests in 7.079s
+
+OK

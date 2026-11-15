@@ -1,0 +1,74 @@
+{
+  "scope": "snapshot atual apos a ultima execucao, somente game excluindo bytecode e cache; nao prova hash historico das execucoes anteriores",
+  "method": "SHA256 de linhas ordenadas UTF-8: caminho relativo, NUL, sha256 hexadecimal do arquivo, LF",
+  "files": 2440,
+  "sha256": "8e3351a4da2d22d3218674b57880725c3ff848b29314f375aa2297710feb30a0",
+  "main_apos_atualizacao": "05b86e3433e3637502838c4bf8e131fe64c5fdc3",
+  "main_dos_testes_load": "e0ad6219c37de2ff487730e00eabee5e35ba78e0",
+  "commits_curadoria": [
+    "c9f281664ce1e9f554513bdd415aa270c6cdbb1c",
+    "68277ea0b67ed295d5d459efd714633ac9dc9d75"
+  ],
+  "inputs_snapshot": {
+    "data/emotes_cenas.json": "f8bc7dbaf7c1e0a854d3c5aa744f029989de1edd5fd5917770fe40a411fa4549",
+    "data/emotes_cabecas.json": "3bd39e33a9bc22f119f8898d1e568e46029a314ea0f2e7a3b4cc8275f2feab6e",
+    "tests/emotes_curadoria_20261115.rpy": "d48945af891e5da8ac336996dd616a77497ece1239f714cdf5ecb4e51e834919",
+    "images/characters/st_techlead/neutral.png": "acf19761a2b178971d2923cfac5429a706f13b267d0e9f46f25a3ac09d1e9f44",
+    "images/characters/st_techlead/thinking.png": "2690288a2295879d320b3b651423a2bb2c82200d15d1716e58b5ad52f76eb3ce",
+    "images/characters/co_solicitante/neutral.png": "7461131ff46b4b34ebe9c1496605cd5009bdd15d518c74dc1cd67f72a9746ae1",
+    "images/characters/co_solicitante/thinking.png": "a041e4d86df1ddde7c3ee76764366a6e75c04d8234dd66251efd0196cbeb28f5",
+    "images/evolucao/interiores/startup_terraco_dia.png": "6b7adbea24f9a484b86e85d5122d70b0f99e7d70ca83ebadaed7a9dcb2b3413b"
+  },
+  "capturas_jpg": {
+    "novo_corporativo_edson.jpg": "a2b10e5083858ed6f826c707815b985ebc0cfda77e8aee4e2718b2bd7addb161",
+    "novo_corporativo_legado.jpg": "c551322c07adf0d7dd6ef073666126b62726c139d8368223f4499dce920defad",
+    "novo_corporativo_supervisora.jpg": "92eb05f93f9c504eb4a3bb2e8b355142f53eb519772935f6dabe3a479474a6a1",
+    "novo_saude_consulta.jpg": "dd4bf93cc1843d493e23826a40ca6bf53487b7790423842336d367712f2c3664",
+    "novo_saude_doutora.jpg": "4c43fe197b701ac343f3262f6586127a4bd30ad469f5cec56edb3ec2f0a49c17",
+    "novo_startup_estudante.jpg": "afda1fff5a6de7a730f6fe99585ce7d2b5350a3ba0d09d40b359d3e0272b3f0a",
+    "novo_startup_mobile.jpg": "d022b5a2e5828934ee2f43d1c79d9badde9db9b4647ed5ebc9e06d84e8f3856c",
+    "novo_startup_otavio.jpg": "df9c02a2157e43dc64db93bc9d80e5a27ba22c6dd2d63103adfd49bd8423f770"
+  },
+  "eventos_sessao": {
+    "sdk-timeout-anterior.txt": {
+      "session_line": 251,
+      "timestamp_utc": "2026-11-15T11:04:57.267Z",
+      "process_id": "13795",
+      "exit_code": 1,
+      "sha256_extrato_original": "51f28a8bba1e47589b135db46653216e83f360284095d0824ababd47a7c66c82",
+      "sha256_git_lf": "6b1da0dd5d135fff5e930b92e3dc65b494b8bf4ef3258e22e460af3801dc698e"
+    },
+    "sdk-load-dirigido.txt": {
+      "session_line": 373,
+      "timestamp_utc": "2026-11-15T11:08:18.355Z",
+      "process_id": "29310",
+      "exit_code": 0,
+      "sha256_extrato_original": "e44f965443cf33945d9b70e656969afff76139670d1a861f5a43419e5c77978f",
+      "sha256_git_lf": "c45f4bf5c967f6425b4bc2a1a030a73db38d9aee6c5cb2bc60ef18ed37656fef"
+    },
+    "sdk-emotes-completo.txt": {
+      "session_line": 420,
+      "timestamp_utc": "2026-11-15T11:09:20.745Z",
+      "process_id": "52650",
+      "exit_code": 0,
+      "sha256_extrato_original": "940724bda4dd4ce0efd73bbe05d1338fc9326d386162c2cd9258890f7303bdd0",
+      "sha256_git_lf": "997563bd650e02ea982fbe883b43837c41d46ea30c7afc962a62c9532f5aa279"
+    },
+    "python-snapshot.txt": {
+      "session_line": 714,
+      "timestamp_utc": "2026-11-15T11:16:31.422Z",
+      "process_id": "26241",
+      "exit_code": 0,
+      "sha256_extrato_original": "7c9609854b40ec7a30027553292c9763be89474f16bb444626c84a7cadc35271",
+      "sha256_git_lf": "e92004b3e635c466101489ffd36e905016af9bd857aa2ec8d26ac74cfabd60f1"
+    },
+    "sdk-curadoria-oito.txt": {
+      "session_line": 719,
+      "timestamp_utc": "2026-11-15T11:16:35.075Z",
+      "process_id": "94990",
+      "exit_code": 0,
+      "sha256_extrato_original": "f8543b78059d7a13267d10a6943514bdddcc181ea3cf27e66f96b82907f45f01",
+      "sha256_git_lf": "f35ae9815c9f4d6d4c000f91b4ead51effa58aeadf2dc6330e156e5d97e62ba9"
+    }
+  }
+}

@@ -27,6 +27,8 @@ def refresh(source):
     data = json.loads(source.read_text(encoding="utf-8"))
     moved = 0
     for item in data["items"]:
+        if isinstance(item, dict):
+            continue  # Estes itens já são localizados pelo texto.
         lines = (ROOT / item[0]).read_text(encoding="utf-8").splitlines()
         current = lines[item[1] - 1] if item[1] <= len(lines) else ""
         original = None
@@ -59,8 +61,20 @@ def main():
     catalog = json.loads((ROOT / "game/data/emotes.json").read_text(encoding="utf-8"))["emotes"]
     moments = []
     for item in json.loads(source.read_text(encoding="utf-8"))["items"]:
-        relative, number, character, emote, reason = item[:5]
-        mostrado_por = item[5] if len(item) > 5 else None
+        if isinstance(item, dict):
+            relative, character, emote, reason = (item[k] for k in ("source", "character", "emote", "reason"))
+            matches = []
+            for number, line in enumerate((ROOT / relative).read_text(encoding="utf-8").splitlines(), 1):
+                match = SAY.match(line)
+                if match and re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[2])).strip() == item["text"]:
+                    matches.append(number)
+            if len(matches) != 1:
+                raise SystemExit(f"Texto ausente ou ambíguo: {relative}: {item['text']}")
+            number = matches[0]
+            mostrado_por = item.get("mostrado_por")
+        else:
+            relative, number, character, emote, reason = item[:5]
+            mostrado_por = item[5] if len(item) > 5 else None
         raw = (ROOT / relative).read_text(encoding="utf-8").splitlines()[number - 1]
         match = SAY.match(raw)
         if match is None:
