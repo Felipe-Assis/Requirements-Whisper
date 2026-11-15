@@ -151,9 +151,6 @@ init python:
                 "st_produto_previa", "inventory_screen", "notebook_registros", "favor_explorar", "game_menu")):
             return False
         # Não competir com os artefatos que a fala exige mostrar.
-        if any(tag not in ("bg", "coworking_conteudo", "foyer_cartaz")
-               for tag in renpy.get_showing_tags("master")):
-            return False
         if any(renpy.showing(tag) for tag in ("st_painel", "st_kanban", "tela_painel", "cg")):
             return False
         return any(renpy.showing("bg " + bg) for bg in fundos.get(local, ()))
@@ -162,12 +159,13 @@ screen conteudos_localidades(local, etapa):
     zorder 64
     $ conteudo = localidades_conteudo(local, etapa)
     if conteudo and localidades_conteudo_visivel(local):
-        textbutton (_("Consultar: ") + conteudo["titulo"]):
+        textbutton _("Consultar"):
             id "localidades_consultar"
             style "nb_botao"
             xalign 1.0
-            ypos 150
-            xmaximum 500
+            xoffset -20
+            ypos 105
+            alt (_("Consultar: ") + conteudo["titulo"])
             text_size (30 if texto_maior_ativo() else 25)
             action Call("localidades_conteudo_inspecionar", local, etapa, _return, from_current=True)
 

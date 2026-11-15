@@ -133,7 +133,7 @@ testsuite conteudos_localidades_visual:
     after testcase:
         $ localidades_conteudo_limpar()
 
-    testcase consulta_nao_cobre_personagem:
+    testcase consulta_permanece_com_personagem:
         $ rw_cl_local, rw_cl_etapa, rw_cl_bg = "foyer", "preparar", "favor_cine_foyer"
         run Jump("rw_conteudos_localidades_cena")
         advance until "Material da cena"
@@ -141,7 +141,11 @@ testsuite conteudos_localidades_visual:
         $ renpy.show("st_mentora")
         $ renpy.restart_interaction()
         pause 0.1
-        assert eval renpy.get_widget("conteudos_localidades", "localidades_consultar") is None
+        assert eval renpy.get_widget("conteudos_localidades", "localidades_consultar") is not None
+        click id "localidades_consultar"
+        pause until screen "favor_folha"
+        keysym "K_ESCAPE"
+        pause until screen "say"
         $ renpy.hide("st_mentora")
         $ renpy.restart_interaction()
         pause 0.1

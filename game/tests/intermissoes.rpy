@@ -436,17 +436,17 @@ testsuite intermissoes:
         assert eval im_feitas["corporativo"][1]["acoes"] == [] and energia_mostrar
 
     testcase ponto_de_parada:
-        parameter caso = [(2, "segunda"), (5, "terca"), (6, "quarta")]
-        $ chosen_job = "startup"
-        run Call("im_ponto_parada", caso[0])
+        parameter caso = [("startup", 2, "segunda"), ("startup", 5, "terca"), ("startup", 6, "quarta"), ("corporativo", 3, "terca"), ("corporativo", 7, "sexta"), ("saude", 2, "terca")]
+        $ chosen_job = caso[0]
+        run Call("im_ponto_parada", caso[1])
         pause until screen "choice"
         click "Continuar com a agenda atual."
         pause until screen "im_parada"
-        assert eval save_name == "Semana %s · GranaGo" % (caso[0] + 1)
+        assert eval str(caso[1] + 1) in save_name
         click id "im_parada_continuar"
         pause until screen "im_indicador_dia"
-        assert eval renpy.get_screen("im_indicador_dia").scope["dia"] == caso[1]
-        assert eval renpy.get_screen("im_indicador_dia").scope["semana"] == caso[0] + 1
+        assert eval renpy.get_screen("im_indicador_dia").scope["dia"] == caso[2]
+        assert eval renpy.get_screen("im_indicador_dia").scope["semana"] == caso[1] + 1
         keysym "K_RETURN"
         pause until eval not renpy.get_screen("im_indicador_dia")
 

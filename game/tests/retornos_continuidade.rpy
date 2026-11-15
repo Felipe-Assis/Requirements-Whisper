@@ -118,6 +118,9 @@ testsuite retornos_continuidade:
         $ set_time(17, 0)
         $ _preferences.transitions = 0
         $ rw_sabado_antes = (im_feitas["startup"][1]["minutos_usados"], energia_diaria)
+        $ persistent.vida_movimento = True
+        $ cam_foco(0.3, z=1.2, t=0)
+        assert eval cam_ativo
         run Call("st_03_casa_sem1")
         advance until "Sábado · Semana 1"
         assert eval (game_hour, game_minute) == (9, 0) and not cam_ativo
@@ -298,10 +301,11 @@ testsuite retornos_continuidade:
             advance until "Você relembra a volta de sexta"
         else:
             advance until "Na volta, você repassou"
-        run FileSave("rw_retorno_legado", confirm=False)
+        run FileSave("rw_retorno_legado_%s_%s" % caso, confirm=False)
         pause 0.3
-        run FileLoad("rw_retorno_legado", confirm=False)
+        run FileLoad("rw_retorno_legado_%s_%s" % caso, confirm=False)
         pause until screen "say"
+        assert eval chosen_job == caso[0] and im_retorno_apresentado(caso[1])
         if eval caso[0] == "saude" and caso[1] == 1:
             advance until "De volta ao seu quarto"
         elif eval caso[0] == "saude":

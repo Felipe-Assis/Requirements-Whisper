@@ -376,8 +376,8 @@ init python:
 
     def im_relogio_anim(st, at, ini, fim, dur):
         # A chegada prevista permanece visível durante toda a viagem.
-        texto = _("Chegada: {hora}").format(hora=im_hora_texto(_im_hm(fim)))
-        return Text(texto, size=40, bold=True, color="#ffffff"), None
+        texto = _("Saída: {inicio}\nChegada: {fim}").format(inicio=im_hora_texto(_im_hm(ini)), fim=im_hora_texto(_im_hm(fim)))
+        return Text(texto, size=28, bold=True, color="#ffffff"), None
 
     def im_transicao_fundo(desl):
         img = desl.get("imagem")

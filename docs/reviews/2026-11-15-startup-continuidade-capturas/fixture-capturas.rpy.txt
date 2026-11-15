@@ -1,0 +1,50 @@
+label rw_captura_consulta_startup:
+    scene bg startup_coworking_manha
+    show st_mentora neutral at left_zoom
+    show st_mobile neutral at right_zoom
+    $ localidades_conteudo_mostrar("coworking", "metricas")
+    st_mentora "Quarta tem reunião com o time inteiro. Até lá, explora o app e lê as avaliações com a Lorena."
+    return
+
+testsuite rw_captura_worker:
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ _preferences.text_cps = 0
+        $ renpy.set_physical_size((1920, 1080))
+    testcase consulta_dupla:
+        $ chosen_job = "startup"
+        run Jump("rw_captura_consulta_startup")
+        advance until "Quarta tem reunião"
+        assert eval renpy.get_widget("conteudos_localidades", "localidades_consultar") is not None
+        $ renpy.screenshot("X:/dev-tmp/requirements-whisper/startup-continuidade-worker-a9c6/consulta-dupla.png")
+    testcase dias:
+        parameter caso = [("sabado", 1), ("terca", 6)]
+        $ _preferences.transitions = 0
+        run Call("im_indicador_dia", caso[0], caso[1])
+        pause until screen "im_indicador_dia"
+        pause 0.2
+        $ renpy.screenshot("X:/dev-tmp/requirements-whisper/startup-continuidade-worker-a9c6/dia-%s.png" % caso[0])
+        keysym "K_RETURN"
+    testcase retorno_e_resumo:
+        $ chosen_job = "startup"
+        $ persistent.im_pular = False
+        $ _preferences.transitions = 0
+        $ cenarios_fachadas_vistas = []
+        run Call("rw_inter_pulada", 1)
+        pause until screen "im_abertura_cartao"
+        click id "im_abrir_mapa"
+        advance until screen "im_mapa"
+        click id "im_encerrar"
+        pause until screen "cenario_endereco" timeout 15
+        pause 0.2
+        $ renpy.screenshot("X:/dev-tmp/requirements-whisper/startup-continuidade-worker-a9c6/chegada-fachada.png")
+        keysym "K_RETURN"
+        pause until screen "im_resumo"
+        assert eval hud_local_dados() is None
+        pause 0.2
+        $ renpy.screenshot("X:/dev-tmp/requirements-whisper/startup-continuidade-worker-a9c6/resumo-casa.png")
+        click id "im_resumo_continuar"

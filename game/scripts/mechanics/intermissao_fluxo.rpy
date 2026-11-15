@@ -194,8 +194,9 @@ label im_ponto_parada(semana):
     $ im_parada_novos = im_parada_preparar(semana)
     $ renpy.force_autosave()
     call screen im_parada(semana, im_parada_novos)
-    if current_route() == "startup":
-        call im_indicador_dia({5: "terca", 6: "quarta"}.get(semana, "segunda"), semana + 1) from _im_dia_proxima_semana
+    $ renpy.dynamic("im_dia_seguinte")
+    $ im_dia_seguinte = {"startup": {5: "terca", 6: "quarta"}, "corporativo": {3: "terca", 7: "sexta"}, "saude": {2: "terca"}}.get(current_route(), {}).get(semana, "segunda")
+    call im_indicador_dia(im_dia_seguinte, semana + 1) from _im_dia_proxima_semana
     return
 
 
@@ -217,7 +218,7 @@ screen im_indicador_dia(dia, semana):
         add Solid("#15212b55") at im_dia_entrada
     else:
         add Solid("#15212b55")
-    $ nome_dia = {"sabado": _("Sábado"), "segunda": _("Segunda-feira"), "terca": _("Terça-feira"), "quarta": _("Quarta-feira")}[dia]
+    $ nome_dia = {"sabado": _("Sábado"), "segunda": _("Segunda-feira"), "terca": _("Terça-feira"), "quarta": _("Quarta-feira"), "sexta": _("Sexta-feira")}[dia]
     frame:
         style "nb_painel"
         xalign 0.5
