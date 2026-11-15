@@ -160,6 +160,10 @@ A proposta usa dessas referências a clareza e a variedade das reações. Formas
 
 ### Complementos durante a implementação
 
+- **R30 — controle de objetos sobre janela modal:** na main integrada, “Objetos desta sala” cobre o cabeçalho dos detalhes da vaga corporativa. Ocultar controles de cenário/portas enquanto uma interface modal está aberta e restaurar ao fechar, sem deslocar apenas o botão ou permitir clique atravessando a janela. Conferir portal/currículo/convite/guia e outros painéis com texto normal/maior; preservar sala e estado.
+
+![Botão Objetos desta sala sobre o título da vaga no portal](2026-11-14-playtest-jogabilidade/complemento-objetos-sobre-portal.png)
+
 - **R29 — cartões de viagem sobre preto:** o autor ainda observa transições com apenas local e tempo gasto e pede imagens de cidade/transporte e efeitos. Confirmado no código integrado: `im_transicao(cartao=True)` desenha fundo escuro sólido. O critério evolui: toda apresentação de deslocamento deve usar cenário contextual válido; com efeitos desligados, manter a imagem estática e legível. No modo normal, efeitos suaves respeitam as preferências. Auditar as três rotas e meios, sem confundir cartões de calendário ou fade breve com apresentação do percurso. Não reativar animação contra preferência nem alterar custos; testar save/load/rollback, alternativa de imagem e cabeçalho.
 
 - **R28 — distinguir Joseph, Otávio e Edson:** o autor percebe semelhança de calvície, barba e tonalidade. Joseph está aprovado e deve permanecer como está. Diferenciar Otávio com maior atenção, por ter mais falas: cabelo curto/quase raspado e desenho próprio; para Edson, o autor sugeriu crespo/afro bem curto e delegou a decisão. Direção proposta pela coordenação: Otávio com topo curtíssimo grisalho e laterais baixas, barba mais estreita mantendo óculos e postura; Edson com crespo baixo e barba mais discreta, preservando porte/EPI. Manter identidades e tons de pele; distinção deve funcionar também pela silhueta e nos retratos pequenos. Atualizar poses/retratos/retornos coerentemente e auditar aparições em CG, sem alterar Joseph ou apenas trocar cores.
