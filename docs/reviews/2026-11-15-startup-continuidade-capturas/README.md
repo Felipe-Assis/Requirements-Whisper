@@ -22,3 +22,5 @@ As capturas `cena-startup-2.jpg`, `cena-corporativo-3.jpg`, `cena-corporativo-7.
 | cena-corporativo-3.jpg | 3c0481ed602189a3e132c362f621086d3039c3e75a21bbd13398622478334bd2 |
 | cena-corporativo-7.jpg | 4d99532faa9b6b06dd812f99927841e942351c39001fa6b4a1e2cfbefa16f348 |
 | cena-saude-2.jpg | bb6df728fa1b169b5db15ad0a1f43b5b09bd77698d2e51ddc4b0cbe5a38bfb07 |
+
+A validação posterior da combinação com o helper commitado `6a408f7` está em [validacao-6a408f7](validacao-6a408f7/); as capturas históricas acima conservam sua procedência original.

@@ -1,0 +1,44 @@
+[
+  {
+    "selector": "retornos_continuidade::startup_mensagem_sinal_antes_da_fala",
+    "exit": 0,
+    "log": "0-retornos_continuidade-startup_mensagem_sinal_antes_da_fala.txt",
+    "sha256": "0899eda43d09444521e4b1c53903677f29bac0d73338fbc3439d765f8ada61c9"
+  },
+  {
+    "selector": "retornos_continuidade::salvar_no_retorno_legado_nao_recobra",
+    "exit": 0,
+    "log": "1-retornos_continuidade-salvar_no_retorno_legado_nao_recobra.txt",
+    "sha256": "75ea80b384d4e81f7dd325bd43e59298577fcadba6d1a01ed8d2a2b3b1d01c81"
+  },
+  {
+    "selector": "retornos_continuidade::startup_incidente_e_outro_dia",
+    "exit": 0,
+    "log": "2-retornos_continuidade-startup_incidente_e_outro_dia.txt",
+    "sha256": "34058867f3c90ef406e9413ab333e12757e4d9721092be5363b0a0bc1ff73ed9"
+  },
+  {
+    "selector": "intermissoes::ponto_de_parada",
+    "exit": 0,
+    "log": "3-intermissoes-ponto_de_parada.txt",
+    "sha256": "72e03b087a1050add64e16091b0250979831b572eac7d378ac1a33d3f6ac7601"
+  },
+  {
+    "selector": "intermissoes::ponto_salvo_avanca_uma_vez",
+    "exit": 0,
+    "log": "4-intermissoes-ponto_salvo_avanca_uma_vez.txt",
+    "sha256": "2a261e1605eabb2abe6251dd88ae2256422835fa58b7e340817aa59f322f1dc4"
+  },
+  {
+    "selector": "conteudos_localidades_visual::consulta_permanece_com_personagem",
+    "exit": 0,
+    "log": "5-conteudos_localidades_visual-consulta_permanece_com_personagem.txt",
+    "sha256": "2f1c51081acc8f81042269de1717e1558cf83f0320aec5a9953ba08eb1f1fccd"
+  },
+  {
+    "selector": "lint",
+    "exit": 0,
+    "log": "6-lint.txt",
+    "sha256": "d503a5af08f1f2f42be25b57ea8880d8f3541ec5202528f6fab7c22d6c250845"
+  }
+]

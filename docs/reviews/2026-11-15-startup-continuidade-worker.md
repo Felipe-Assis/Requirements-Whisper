@@ -1,11 +1,23 @@
 # Continuidade Startup: relatório do worker
 
+## Estado atual
+
 - [x] Investigar consulta, retorno, relógio e transição de semana.
-- [x] Mostrar a passagem para sábado na república e a saída do casarão antes do incidente obrigatório; restaurar a câmera e manter labels de saves.
-- [x] Retirar o local antigo do HUD durante a chegada e o resumo; evitar recuo do relógio na volta legada.
-- [x] Mover a consulta e ocultá-la enquanto há personagens ou outros elementos em primeiro plano; apresentar o horário final do trajeto animado.
-- [ ] Revisão visual no motor com capturas ainda pendente.
-- [ ] Investigar o timeout isolado do teste de save da Startup semana 2 antes de declarar toda a matriz aprovada.
+- [x] Mostrar sábado e a saída do casarão antes do incidente, com câmera restaurada.
+- [x] Corrigir o local exibido pelo HUD na chegada e no resumo e evitar recuo na volta legada.
+- [x] Manter a consulta acessível com personagens, em botão compacto no canto, sem competir com escolhas e artefatos.
+- [x] Apresentar partida, chegada e duração da viagem, além de cartões de dia coerentes com as cenas datadas.
+- [x] Arquivar capturas verificadas e registrar a procedência; a falha intermitente de save não foi reproduzida nas repetições e sua causa permanece desconhecida.
+
+## Validação com o helper commitado
+
+A frente `82e6c696c0073469a716e0723bc27edc2dc21674` foi combinada em snapshot com o commit de celular `6a408f7fd5a87bfe756e4f3a3a4db4e3db7bdfc2`. No HUD, o snapshot preservou a condição local deste trabalho e acrescentou a guarda de rollback do commit de celular; essa composição precisa ser preservada na integração real. A chamada de `st_03` exige o label `mensagem_recebida_entrada` desse commit e passa o identificador string `st_mentora`.
+
+Ren'Py 8.5.3 executou sequencialmente seis seletores: mensagem 1/1, matriz de save 6/6, incidente e câmera 1/1, viradas 10/10, save no ponto de parada 1/1 e consulta com personagem 1/1; lint também terminou sem erro. Os logs completos, comandos, hashes e manifesto de 428 fontes estão em [validacao-6a408f7](2026-11-15-startup-continuidade-capturas/validacao-6a408f7/); as fontes foram conferidas novamente após os testes e não mudaram. Isto valida a composição no snapshot, não uma integração já feita na main; o timeout histórico não reapareceu e permanece sem causa comprovada.
+
+O snapshot adicional e seus dois savedirs ficam em `X:/dev-tmp/requirements-whisper/startup-continuidade-worker-a9c6/verify-6a`; permanecem no diretório cuja limpeza foi anteriormente bloqueada, sem nova tentativa. A limpeza e integração final cabem ao coordenador, respeitando esse bloqueio.
+
+## Registro inicial (histórico)
 
 O resumo aparecia antes de `im_encerrar` limpar `im_local`, mesmo apó a fachada da república. O relógio animado mostrava o início e um instante intermediário como se fossem os extremos da viagem; agora apresenta a chegada prevista. O `centered` sobre preto introduzia sábado sem mostrar a saída e podia herdar câmera de cena anterior.
 
@@ -13,13 +25,13 @@ Validação com Ren'Py 8.5.3 em snapshot de fontes no X:, assets consultados por
 
 A limpeza de `X:/dev-tmp/requirements-whisper/startup-continuidade-worker-a9c6` foi bloqueada pela política ao tentar executar o comando; diretório preservado, sem nova tentativa. Responsável: worker desta tarefa. Contém snapshot, saves sintéticos e saídas de teste.
 
-## Indicador de dia e mensagem remota
+## Indicador de dia e mensagem remota (registro anterior)
 
 O mesmo cartão apresenta dia e semana sobre o quarto pela manhã, no sábado da semana 1 e antes da primeira cena de cada semana seguinte da Startup. Ele dura 2,8 s com movimento e 1,4 s sem movimento, aceita clique/Enter e não é aberto durante skip; o mapeamento usa terça na semana 6 e quarta na semana 7, conforme as cenas. A mensagem de Tainá chama `mensagem_recebida_entrada("st_mentora")` antes do retrato; a integração exige o helper do worker de celular.
 
 No snapshot isolado, com a versão de trabalho do helper copiada para o teste: lint sem erros, indicador 2/2, ponto de parada 3/3, incidente de sábado 1/1 e sinal antes da fala 1/1. As capturas do indicador com movimento ligado e desligado foram verificadas em `X:/dev-tmp/requirements-whisper/startup-continuidade-worker-a9c6/indicador-True.png` e `indicador-False.png`; permanecem no diretório cuja limpeza já foi bloqueada. O teste anterior de save da semana 2 continua pendente de investigação.
 
-## Revisão posterior: consulta, relógio e save
+## Revisão posterior: consulta, relógio e save (registro anterior)
 
 A consulta voltou a ficar disponível com personagens. O rótulo compacto ocupa o canto superior direito abaixo do relógio; continua oculto em escolhas e telas/artefatos concorrentes. A transição animada exibe partida e chegada com rótulos distintos, junto à duração do trajeto. O indicador passou a ser usado nas três rotas, com os dias explícitos das cenas seguintes quando conhecidos.
 
