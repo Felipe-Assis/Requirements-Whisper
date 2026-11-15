@@ -168,8 +168,15 @@ init 10 python:
     HUD_TELAS_QUE_PAUSAM = ("notebook_registros", "inventory_screen", "contacts_screen", "choice",
                             "favor_explorar", "interior_explorar", "interior_observar", "quarto_objetos")
 
+    # Modais que abrigam os avisos por projeto (posição própria no mapa e no interior): não os fazem esperar.
+    HUD_TELAS_COM_AVISOS = ("im_interior", "im_mapa", "im_deslocamento", "im_transicao", "im_resumo",
+                            "im_parada", "im_abertura_cartao")
+
     def hud_avisos_esperam():
-        return any(renpy.get_screen(nome) for nome in HUD_TELAS_QUE_PAUSAM)
+        # Qualquer outra tela modal (currículo, portal, convite, guia, documentos...) também os faz esperar;
+        # sem isso os avisos (zorder 150) cobririam os campos e o texto delas.
+        return (any(renpy.get_screen(nome) for nome in HUD_TELAS_QUE_PAUSAM)
+                or sala_modal_por_cima(HUD_TELAS_COM_AVISOS))
 
     # "Objetos desta sala" (favor_objetos_entrada em favores_interacao.rpy e interior_exploracao_entrada em
     # interiores_exploracao.rpy) usa xpos 180 e ypos 130 (155 no quarto), style nb_botao, texto 25 (30 com texto maior).
@@ -650,6 +657,7 @@ screen hud_avisos():
         if no_mapa:
             $ mx, my, mw = HUD_MAPA_SLOT
             vbox:
+                id "hud_avisos_coluna"
                 xanchor 1.0 xpos mx ypos my
                 for a index a["id"] in hud_visiveis():
                     fixed:
@@ -662,6 +670,7 @@ screen hud_avisos():
                     timer (3.2 * t) action Function(hud_aviso_remover, a["id"])
         else:
             vbox:
+                id "hud_avisos_coluna"
                 xpos 16 ypos hud_avisos_topo()
                 spacing 8
                 for a index a["id"] in hud_visiveis():
