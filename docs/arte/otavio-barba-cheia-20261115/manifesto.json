@@ -1,0 +1,162 @@
+{
+  "base": "f37a95b",
+  "tool": "Codex image_gen built-in",
+  "reference": "docs/reviews/2026-11-15-feedback-paralelo-startup/proposta-npcs-01.png",
+  "prompt": "Edit image 1, Otavio game asset. Use only the left Otavio bust in image 2 as beard reference. Replace isolated moustache and goatee with the approved full connected gray beard covering cheeks and jaw, joining sideburns and moustache. Keep short gray hair, face, glasses, skin, expression, pose, objects, clothing, proportions, framing and simplified NPC style unchanged. Preserve genuine transparency. No text or other person. Each call specified the corresponding pose and objects.",
+  "assets": [
+    {
+      "path": "game/images/characters/st_techlead/neutral.png",
+      "before_sha256": "3225880b9d7b24ae8326426b36028696fcb3c78c90c71a0b6cc9885b6308e367",
+      "after_sha256": "acf19761a2b178971d2923cfac5429a706f13b267d0e9f46f25a3ac09d1e9f44",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-5ca670b6-2a89-486f-a86d-2d44ccd536cf.png",
+      "source_sha256": "acf19761a2b178971d2923cfac5429a706f13b267d0e9f46f25a3ac09d1e9f44",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        240,
+        26,
+        784,
+        1514
+      ],
+      "processing": "Nenhum"
+    },
+    {
+      "path": "game/images/characters/st_techlead/thinking.png",
+      "before_sha256": "01260d41a3d3bbacb76a817931f604a67d6345d9bf60bfaa48d676f6a07a5a7d",
+      "after_sha256": "2690288a2295879d320b3b651423a2bb2c82200d15d1716e58b5ad52f76eb3ce",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-c063b984-7bce-4357-9bf7-d1a6f64e2520.png",
+      "source_sha256": "2690288a2295879d320b3b651423a2bb2c82200d15d1716e58b5ad52f76eb3ce",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        268,
+        23,
+        757,
+        1515
+      ],
+      "processing": "Nenhum"
+    },
+    {
+      "path": "game/images/characters/st_techlead/serious.png",
+      "before_sha256": "0c1e560158c1ff6bcac81c1c57fb24c7812555af41af72f40071accdc1ab62aa",
+      "after_sha256": "d03a8fd8517a356dd57a44a3f6ed3a95c6bf2534314f176a226846d53dc586dd",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-530e8a9e-ddf0-4e67-a78a-b4add47f9c06.png",
+      "source_sha256": "d03a8fd8517a356dd57a44a3f6ed3a95c6bf2534314f176a226846d53dc586dd",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        283,
+        32,
+        740,
+        1515
+      ],
+      "processing": "Nenhum"
+    },
+    {
+      "path": "game/images/characters/st_techlead/portrait.png",
+      "before_sha256": "049252e01f21108afbc4b92352008812d511770e3107d375f9da89ab2eeb6aa0",
+      "after_sha256": "ab1141f6a20bc61ac578b14d9ad84b38cdabb2963da61787cf42d1d95dcda952",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-50a39f5c-9841-403a-82cf-d37217d41439.png",
+      "source_sha256": "683b9bd3509406ec560284afcd3d8ca89fcb9678597768859eefaaa4a642c399",
+      "dimensions": [
+        520,
+        430
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "alpha_bbox_gt128": [
+        7,
+        11,
+        515,
+        430
+      ],
+      "processing": "Downscaled from 1380x1140 to 520x430 using System.Drawing high-quality bicubic interpolation with alpha."
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno.png",
+      "before_sha256": "5612b574b7387833fd8667eb16a3974ee406621ecb366660803c88cde133be24",
+      "after_sha256": "3d890092ebeb9859f31e9cbb1eba47201db589d37b7d872aadb11fefa847c82a",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-4f6c2f39-0157-46a1-abe5-bac8eef07f8d.png",
+      "source_sha256": "3d890092ebeb9859f31e9cbb1eba47201db589d37b7d872aadb11fefa847c82a",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        248,
+        26,
+        774,
+        1516
+      ],
+      "processing": "Nenhum"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno_thinking.png",
+      "before_sha256": "d5a2ca9de7202026dc0f91cb8a36b08f67f84447a744cf24dd58b851fa89d7c9",
+      "after_sha256": "cb04c5a644444b92f7640694cc20442c3cc33c9244de73b46a03fdf5b8fb6370",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-e3cd51a8-1412-4e32-bea0-853483f595a9.png",
+      "source_sha256": "cb04c5a644444b92f7640694cc20442c3cc33c9244de73b46a03fdf5b8fb6370",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        249,
+        23,
+        721,
+        1516
+      ],
+      "processing": "Nenhum"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno_positive.png",
+      "before_sha256": "8331e6bc70f52c922ef27697585471680a441a2104246ecb6e13fe945f951bca",
+      "after_sha256": "467abef6ad2dbb943d45094eac0a9f5750088c069ff9f9aade5c3931bb9391a3",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-56f5161f-a7dc-48e4-8b29-deac6d2b918c.png",
+      "source_sha256": "467abef6ad2dbb943d45094eac0a9f5750088c069ff9f9aade5c3931bb9391a3",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        255,
+        23,
+        774,
+        1515
+      ],
+      "processing": "Nenhum"
+    }
+  ]
+}
