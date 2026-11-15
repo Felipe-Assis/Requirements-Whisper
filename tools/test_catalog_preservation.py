@@ -193,15 +193,33 @@ class CatalogPreservationTests(unittest.TestCase):
     def test_unresolved_templates_do_not_hide_neighboring_missing_literals(self):
         path = self.repo / "game/data/backgrounds.rpy"
         path.write_bytes(path.read_bytes() + b'''
-define emote = "images/emotes/{}.png"
-define named = "images/emotes/{tipo}.png"
-define percent = "images/emotes/%s.png"
-define numbered = "images/emotes/%02d.png"
+define emote = "images/emotes/{}.png".format(tipo)
+define named = "images/emotes/{tipo}.png".format(tipo=tipo)
+define percent = "images/emotes/%s.png" % tipo
+define numbered = "images/emotes/%02d.png" % numero
 define missing = "images/vizinho-ausente.png"
 define literal_percent = "images/100%.png"
+define literal_word = "images/100%completo.png"  # % tipo
+define unresolved = "images/sem-consumidor/%s.png"
+define literal_braces = "images/{literal}.png"  # .format(tipo)
 ''')
         missing = {row["path"] for row in self.findings() if row["code"] == "source.reference_missing"}
-        self.assertEqual({"game/images/vizinho-ausente.png", "game/images/100%.png"}, missing)
+        self.assertEqual({
+            "game/images/vizinho-ausente.png", "game/images/100%.png",
+            "game/images/100%completo.png", "game/images/sem-consumidor/%s.png",
+            "game/images/{literal}.png",
+        }, missing)
+
+    def test_bound_emote_template_requires_its_real_format_consumer(self):
+        path = self.repo / "game/data/backgrounds.rpy"
+        original = path.read_bytes()
+        template = b'\nVN_EMOTE_ARTE = "images/evolucao/jogabilidade/emotes/{}.png"\n'
+        path.write_bytes(original + template + b'caminho = VN_EMOTE_ARTE.format(tipo)\n')
+        self.assertNotIn("source.reference_missing", {row["code"] for row in self.findings()})
+        path.write_bytes(original + template + b'text "VN_EMOTE_ARTE.format(tipo)"\n')
+        self.assertIn("source.reference_missing", {row["code"] for row in self.findings()})
+        path.write_bytes(original + template + b'caminho = VN_EMOTE_ARTE.format(tipo)\nbruto = VN_EMOTE_ARTE\n')
+        self.assertIn("source.reference_missing", {row["code"] for row in self.findings()})
 
     def test_contacts_reject_bypass_of_helper_or_known_contact(self):
         relative = "game/scripts/mechanics/contacts_screen.rpy"
@@ -209,19 +227,41 @@ define literal_percent = "images/100%.png"
         for old, new in (
             ('_disponivel = chat_contato_disponivel(cid)', '_disponivel = True'),
             ('_disponivel = chat_contato_disponivel(cid)',
+             '_disponivel = chat_contato_disponivel(cid)\n        $ _disponivel = True'),
+            ('_disponivel = chat_contato_disponivel(cid)',
+             '_disponivel = chat_contato_disponivel(cid)\n        $ _disponivel, outro = True, None'),
+            ('_disponivel = chat_contato_disponivel(cid)',
+             '_disponivel = chat_contato_disponivel(cid)\n        $ outro = (_disponivel := True)'),
+            ('_disponivel = chat_contato_disponivel(cid)',
              '_disponivel = True\n        $ _ignorado = chat_contato_disponivel(cid)'),
             ('_contato = getattr(store, "contato_" + cid)', '_contato = True'),
+            ('_contato = getattr(store, "contato_" + cid)',
+             '_contato = getattr(store, "contato_" + cid)\n    $ _contato = True'),
             ('_contato = getattr(store, "contato_" + cid)',
              '_contato = True\n    $ _ignorado = getattr(store, "contato_" + cid)'),
             ('if _contato:', 'if True:'),
             ('if _contato:', 'if True:  # if _contato:'),
+            ('if _contato:', 'if _contato:\n        pass\n    if True:'),
             ('if _disponivel:', 'if True:'),
             ('if _disponivel:', 'if True:  # if _disponivel:'),
+            ('if _disponivel:', 'if _disponivel:\n            pass\n        if True:'),
             ('Call("chat_amigo")', 'Jump("chat_amigo")'),
+            ('Call("chat_amigo")', 'Jump("chat_amigo")  # Call("chat_amigo")'),
+            ('Call("chat_amigo")', """Text('Call("chat_amigo")')"""),
+            ('Call("chat_amigo")', 'If(False, Call("chat_amigo"), None)'),
         ):
             with self.subTest(bypass=new):
                 self.write_fixture(relative, original.replace(old, new, 1))
                 self.assertIn("contacts.flags", {row["code"] for row in self.findings()})
+
+    def test_contacts_accept_real_action_list_and_hash_inside_string(self):
+        relative = "game/scripts/mechanics/contacts_screen.rpy"
+        original = (self.repo / relative).read_text(encoding="utf-8")
+        self.write_fixture(relative, original.replace(
+            'action Call("chat_amigo")',
+            'action [SetVariable("amigo_selecionado", cid), Hide("contacts_screen"), Call("chat_amigo")]  # retorno real'
+        ).replace('if _disponivel:', '$ _legenda = "# exemplo"\n        if _disponivel:'))
+        self.assertEqual([], self.findings())
 
     def test_reviewed_asset_future_change_requires_review(self):
         relative = next(iter(self.contract["reviewed_asset_changes"]))
