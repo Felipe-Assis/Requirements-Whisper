@@ -1,0 +1,11 @@
+# Revisão documental — reprodução entre cenas 7186e36
+
+**SPEC: APROVADO. QUALIDADE: APROVADA** no escopo documental e da nova reprodução. Nenhum achado Critical, Important ou Minor identificado. O resultado não restaura nem autentica a evidência antiga sobrescrita.
+
+Examinei a retificação aa05b61, runner, patch da cópia da fixture, logs e estados em 7186e36. O runner exige cinco ocorrências do caminho antigo, substitui-as na fixture do snapshot e confere que o caminho antigo não permanece; os savedirs novo e antigos, a saída e o snapshot são próprios. As cenas 17 e 19 são trocadas só para gerar e restauradas em finally antes das cargas. Os hashes dos blobs de b6d2a0f e 4a21144 para as três cenas coincidem com a procedência; a cena 18 é idêntica entre commits. Os registros distinguem a extração CRLF dos blobs LF e identificam corretamente a combinação como snapshot 4a21144 com duas cenas anteriores, não build histórica integral.
+
+Os logs registram geração de dois casos, carga nova de dois casos e seis asserções, e carga das cópias anteriores de dois casos e seis asserções. Conferi os cinco estados versionados por variante: criado, carregado, verificado, cópia anterior carregada e cópia anterior verificada são iguais. Os valores observados preservam aprendizagem e registros vazios, hora 09:14, energia 5 e minutos livres 0; a presença de anotações determina os tópicos disponíveis e o checklist permanece indisponível. A observação cobre esses campos e a consulta indicada, não uma campanha integral.
+
+Os hashes de antes/depois relatados para os dois saves e dois JSONs contaminados coincidem nos registros, e os hashes das cópias de leitura coincidem com os saves presentes no momento da auditoria. Não há hash histórico anterior que autentique esses saves; os dois JSONs sobrescritos continuam invalidados como prova original. Não usei esses arquivos como entrada de verificação e não toquei nos caminhos fixos.
+
+O manifesto tem 23 entradas e todas conferem com os blobs Git; SHA-256 do blob manifesto.sha256 é 9d71f6352bce8ecdee7d20c7df3cf76cd03709fc7fd1d6b121a4a5c70e1a1e5c. Não executei o motor nem alterei fontes. O snapshot descartável de aproximadamente 1,6 GB permanece em X por bloqueio automático de limpeza relatado, sob responsabilidade da coordenação; a política não foi contornada.
