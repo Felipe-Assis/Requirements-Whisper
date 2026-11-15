@@ -1,0 +1,11 @@
+﻿# Re-revisão independente — Terra `e31ac42..400a44b`
+
+**Finding Important, fallback do incidente de sábado: ADDRESSED.** A continuação em `game/story/rota_startup/st_03_casa_sem1.rpy:125` usa `im_transicao_fundo`, que trata `None` e caminho não carregável com `im_mapa_base`; esta possui fallback próprio caso a arte do mapa também não carregue. O teste novo percorre a cena real com as duas artes de ônibus indisponíveis, `None` ou caminho inválido e transições ligadas ou desligadas; confere cartão/ilustração, incidente antes da fachada, horário 19h40 e preservação de minutos/energia. O teste salva na fachada depois de restaurar as funções simuladas: demonstra reload desse estado, mas não demonstra arquivos ausentes ao carregar; a limitação foi declarada corretamente.
+
+**Finding Minor, ônibus/metrô na chegada Startup: ADDRESSED.** `game/story/rota_startup/st_01_chegada.rpy:7` identifica explicitamente a saída do ônibus perto da estação de metrô, em consonância com o trajeto calculado.
+
+**SPEC do lote parcial: APROVADO para os contratos examinados, condicionado à integração. QUALIDADE: APROVADA para esta rodada de correção**, sem nova quebra identificada no diff. Não é aprovação global de E1/E2, de campanha integral ou do conjunto integrado de branches.
+
+Os novos testes de Enter enviam KEYDOWN inicial, repetição após 0,35 s e KEYUP em cartão e ilustração; o teste de auto cobre as duas apresentações. Sua execução é evidência relatada pelo autor, não repetida nesta revisão. O autor relata também regressão de sábado 4/4 antes e 4 casos/40 asserções depois, retornos 58/174, fachadas 81/354 e lint limpo; a suíte de retornos antecedeu a última asserção adicionada, reexecutada nos quatro casos direcionados. Verifiquei o diff e as dependências do fallback, `git diff --check` sem saída e o save sintético correspondente; não executei suítes, inspeção visual ou audição nesta rodada.
+
+Permanecem abertos, como informado previamente, as 18 âncoras, documentos longos, itálico/camadas, matriz global de acessibilidade e testes integrados com Sonnet, Sol e Opus. A permanência do savedir e do worktree segue sob coordenação após o bloqueio automático de limpeza; nenhuma limpeza ou modificação de outras frentes foi realizada.
