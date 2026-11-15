@@ -1,0 +1,338 @@
+{
+  "tool": "Codex image_gen built-in",
+  "model": "not disclosed",
+  "canonical_otavio": "exec-82a05e2b-db58-4a8c-923e-3fa1892f7b3f.png",
+  "canonical_edson": "exec-b2113298-8dd1-48f8-a577-ae8d09c2f703.png",
+  "assets": [
+    {
+      "path": "game/images/characters/st_techlead/neutral.png",
+      "before_sha256": "576a6844dc846fd699eef69a56a8460fb97056a1c9b78b70e61c362e94d88b4e",
+      "after_sha256": "3225880b9d7b24ae8326426b36028696fcb3c78c90c71a0b6cc9885b6308e367",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-82a05e2b-db58-4a8c-923e-3fa1892f7b3f.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        240,
+        29,
+        783,
+        1514
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "pilot",
+      "character": "ot"
+    },
+    {
+      "path": "game/images/characters/st_techlead/thinking.png",
+      "before_sha256": "ed5c48dbe38c7455207fb4a1303de1d9f3be65f9e8603682060c508f172a9bc6",
+      "after_sha256": "01260d41a3d3bbacb76a817931f604a67d6345d9bf60bfaa48d676f6a07a5a7d",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-f7877807-3000-44de-91eb-5376c4a3c8b0.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        269,
+        24,
+        755,
+        1514
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "ot_thinking",
+      "character": "ot"
+    },
+    {
+      "path": "game/images/characters/st_techlead/serious.png",
+      "before_sha256": "a61a4daa31c2f0a1c50e745db437269b04145362d6dd31f2a1edaf0c9bfaec28",
+      "after_sha256": "0c1e560158c1ff6bcac81c1c57fb24c7812555af41af72f40071accdc1ab62aa",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-994dc798-4c1b-472c-9da0-51006fcbc63c.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        284,
+        33,
+        740,
+        1514
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "ot_serious",
+      "character": "ot"
+    },
+    {
+      "path": "game/images/characters/st_techlead/portrait.png",
+      "before_sha256": "7dd253fff17a1aae525dcf2e91038a599ee46255f7de9c013656eee188bd26d6",
+      "after_sha256": "049252e01f21108afbc4b92352008812d511770e3107d375f9da89ab2eeb6aa0",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-371ea2b0-ad7a-4bd5-abac-9f8f1b4ad8e6.png",
+      "dimensions": [
+        520,
+        430
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "alpha_bbox_gt128": [
+        7,
+        12,
+        506,
+        430
+      ],
+      "process": "Proportional Lanczos resize to 520x430, preserving alpha.",
+      "generation_id": "ot_portrait",
+      "character": "ot"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno.png",
+      "before_sha256": "98b5c03996f6ce1e2fad606aeb8e92ce57bd5c3a4b6e7a68872d3a4869dde4b9",
+      "after_sha256": "5612b574b7387833fd8667eb16a3974ee406621ecb366660803c88cde133be24",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-00521d16-95ea-4519-b9d9-66919427b554.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        248,
+        27,
+        773,
+        1515
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "ot_retorno",
+      "character": "ot"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno_positive.png",
+      "before_sha256": "3c1af1ecb2ef003488429ec5fde9700037792fbdcfe4062b51552ea332e78fe6",
+      "after_sha256": "8331e6bc70f52c922ef27697585471680a441a2104246ecb6e13fe945f951bca",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-3c12527b-8773-48bc-8da4-37dca00ed298.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        258,
+        27,
+        774,
+        1514
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "ot_retorno_positive",
+      "character": "ot"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno_thinking.png",
+      "before_sha256": "5962543ac80c873ccbf41a1e5fa95582b93552e6bc74991b91c7f61567667c89",
+      "after_sha256": "d5a2ca9de7202026dc0f91cb8a36b08f67f84447a744cf24dd58b851fa89d7c9",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-8f6086c0-10b7-4a58-af72-a2a610d6df51.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        250,
+        26,
+        719,
+        1514
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "ot_retorno_thinking",
+      "character": "ot"
+    },
+    {
+      "path": "game/images/characters/co_solicitante/neutral.png",
+      "before_sha256": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8",
+      "after_sha256": "baf9286df519cab48096de1736d27f7b646428b8225e95eac5807f32707f1eb2",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-b2113298-8dd1-48f8-a577-ae8d09c2f703.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        214,
+        19,
+        810,
+        1514
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "pilot",
+      "character": "ed"
+    },
+    {
+      "path": "game/images/characters/co_solicitante/thinking.png",
+      "before_sha256": "ba2d6e4dd3d4bee46d767bdf516149e402dd3b1ced04e4463902c14c46f08c93",
+      "after_sha256": "f055305029c98e8cd8c9ee83a7be484c2e3c41cf0fcb8b330bfc6c8d1b3d8208",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-6ccdb8af-0e75-48bb-bc94-361b59fdaa7f.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        207,
+        19,
+        816,
+        1515
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "ed_thinking",
+      "character": "ed"
+    },
+    {
+      "path": "game/images/characters/co_solicitante/portrait.png",
+      "before_sha256": "a4ababa305c18c48c0d52e4f7047aa98c15ff166d3b17ebf4787c8c3eef8eece",
+      "after_sha256": "1cac72e165b202cc42ce49684861cada0570402831be26f207b5303cb7f35d1f",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-b5a2323d-7533-4e0a-8ec9-d5e8c2826d91.png",
+      "dimensions": [
+        520,
+        430
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "alpha_bbox_gt128": [
+        3,
+        8,
+        520,
+        430
+      ],
+      "process": "Proportional Lanczos resize to 520x430, preserving alpha.",
+      "generation_id": "ed_portrait",
+      "character": "ed"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_base_positive.png",
+      "before_sha256": "f07985321fb3b070c9505ebc338600f356a04426aafd8d4ba0d7a2e09e297e5e",
+      "after_sha256": "022b047f4363a88f91deaa47d9af28bc881548a6509662025fa99f2b561dcf89",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-adb4cb2e-dc6b-46a0-b0fc-81881b83e8f0.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        210,
+        16,
+        814,
+        1515
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "ed_positive",
+      "character": "ed"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno.png",
+      "before_sha256": "9f4ee2500637ef8cea5b401500b0631af5623bf996bf71eda67e9fdf0ca6925a",
+      "after_sha256": "dc5bd9e1e36f37a8c9a558fcfe6e5018a7720fc22701642db75371baf9a1b447",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-1faadd15-d0ab-4185-80d7-35eb4ac01f13.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        213,
+        19,
+        810,
+        1515
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "ed_retorno",
+      "character": "ed"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno_positive.png",
+      "before_sha256": "1a340bb9419e46703323fce6f049297cde57d2812647928a9b706cdf0895bbba",
+      "after_sha256": "da7039462125f4b58096df529140c018ac5cac54277af6997d33a95130d0ffce",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-530b310c-8924-47ea-8c20-df3d04d703de.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        201,
+        15,
+        810,
+        1515
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "ed_retorno_positive",
+      "character": "ed"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno_thinking.png",
+      "before_sha256": "92019f92392e26f203f8bc5bc19f1cf69c64473ba0d8cf4609ad9aa1d6a4c885",
+      "after_sha256": "6a65bd610d92da155003f57fc89e0adef6fdf66758383126fecd7daf3997ac23",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dca8-1e37-7a32-bd6a-0040bba4026d\\exec-6962f7ae-9f67-4c14-b0a4-c2c9270fcecd.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        221,
+        13,
+        810,
+        1515
+      ],
+      "process": "Byte-identical copy of imagegen output.",
+      "generation_id": "ed_retorno_thinking",
+      "character": "ed"
+    }
+  ],
+  "style_reference": {
+    "path": "game/images/characters/developer_requirements/neutral.png",
+    "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+  },
+  "identity_source_sha256": {
+    "otavio": "3225880b9d7b24ae8326426b36028696fcb3c78c90c71a0b6cc9885b6308e367",
+    "edson": "baf9286df519cab48096de1736d27f7b646428b8225e95eac5807f32707f1eb2"
+  }
+}
