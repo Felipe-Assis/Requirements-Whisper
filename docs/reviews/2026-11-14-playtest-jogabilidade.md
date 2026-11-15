@@ -145,6 +145,8 @@ Arquivos copiados sem edição de `X:\dev-tmp\_sys` para [anexos persistentes](2
 
 ## Referências adicionais de emotes
 
+**Complemento cumulativo:** as novas referências não substituem exclamações, interrogações ou reticências. `!`, `?`, `...`, outros símbolos, emojis estilizados e balões podem coexistir no repertório e, quando fizer sentido, na mesma composição de reação. São múltiplas ideias para selecionar e combinar conforme cada cena.
+
 Estas duas imagens complementam R23 e não são capturas do jogo nem novos defeitos. Originais preservados sem edição; a seção `referencias_emotes` do [manifesto](2026-11-14-playtest-jogabilidade/manifesto.json) registra arquivos, origem, tamanhos e hashes. Os 21 anexos do playtest mantêm a numeração original.
 
 ![Referência do autor: gatos ilustrados com afeto, tristeza, raiva, riso, cumprimento e encantamento](2026-11-14-playtest-jogabilidade/referencia-emotes-01.png)
