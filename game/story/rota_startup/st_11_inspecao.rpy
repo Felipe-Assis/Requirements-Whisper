@@ -24,6 +24,10 @@ label st_11_inspecao:
     $ rw_audio_direct("foco")
     st_qualidade "Checklist curto, quatro perguntas. Primeiro: falta alguma coisa? Segundo: dá para entender de dois jeitos?"
     st_qualidade "Terceiro: contradiz outra regra? Quarto: dá para testar?"
+    $ st_checklist_disponivel = True
+    window hide
+    call screen av_documento_tela(checklist_outra_rota("startup"))
+    window show
     st_qualidade "Se um requisito falha numa delas, a gente corrige aqui. Hoje custa uma tarde. Depois do lançamento, custa uma versão nova na loja."
     $ advance_minutes(20)
 

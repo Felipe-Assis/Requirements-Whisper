@@ -58,6 +58,55 @@ class MapaRotulosTests(unittest.TestCase):
         self.assertLess(self.ns["_im_rotulo_lugar"]("orla", self.ns["_im_caixa"]("orla"))[1][1] + 24,
                         self.ns["IM_RODAPE"])
 
+    def test_marker_points_to_its_own_place(self):
+        for lid in self.ns["MAPA_LUGARES"]:
+            with self.subTest(lid=lid):
+                box = self.ns["_im_caixa"](lid)
+                pos, anchor = self.ns["_im_pos_voce"](lid)
+                self.assertLessEqual(abs(pos[0] - box["x"]), box["w"] // 4)
+                self.assertLessEqual(box["y"] - 65, pos[1])
+                self.assertLessEqual(pos[1], box["y"] + (5 if lid == "galeria" else -20))
+                self.assertEqual((0.5, 1.0), anchor)
+                self.assertGreaterEqual(pos[1] - 100, self.ns["IM_TOPO"])
+
+    def test_balloon_does_not_cover_current_marker(self):
+        box = {"x": 810, "y": 840, "w": 128, "h": 100}
+        marker = (1000, 815)
+        pos, anchor, _ = self.ns["_im_pos_balao"](box, "direita", 1, False, marker)
+        self.assertTrue(all(isinstance(v, int) for v in pos))
+        left, top = pos[0] - 330 * anchor[0], pos[1] - 76 * anchor[1]
+        self.assertTrue(left + 330 <= marker[0] - 36 or left >= marker[0] + 36
+                        or top + 76 <= marker[1] - 100 or top >= marker[1])
+        pos, anchor, _ = self.ns["_im_pos_balao"](box, "direita", 1, False, marker, True)
+        self.assertLessEqual(pos[0] - 330 * anchor[0] + 330, marker[0] - 36)
+
+    def test_tall_balloon_can_move_horizontally(self):
+        box = {"x": 1200, "y": 530, "w": 230, "h": 200}
+        marker = (1200, 470)
+        pos, anchor, _ = self.ns["_im_pos_balao"](box, "acima", 6, True, marker)
+        left, top = pos[0] - 470 * anchor[0], pos[1] - 444 * anchor[1]
+        self.assertTrue(left + 470 <= marker[0] - 36 or left >= marker[0] + 36
+                        or top + 444 <= marker[1] - 100 or top >= marker[1])
+
+    def test_casarao_label_stays_above_nearby_market_marker(self):
+        places = self.ns["MAPA_LUGARES"]
+        places["mercado"] = {"ancora": (1055, 1195), "largura": 200}
+        marker, _ = self.ns["_im_pos_voce"]("mercado")
+        _, label = self.ns["_im_rotulo_lugar"]("casarao", self.ns["_im_caixa"]("casarao"), "mercado")
+        self.assertLessEqual(label[1] + 24, marker[1] - 100)
+
+    def test_instituto_label_stays_above_bandejao_marker(self):
+        marker, _ = self.ns["_im_pos_voce"]("bandejao")
+        _, label = self.ns["_im_rotulo_lugar"]("instituto", self.ns["_im_caixa"]("instituto"), "bandejao")
+        self.assertLessEqual(label[1] + 24, marker[1] - 100)
+
+    def test_expanded_balloon_avoids_neighbour_label(self):
+        position, anchor, detached = self.ns["_im_balao_livre"](
+            (400, 700), (0.0, 0.5), 3, [(350, 640, 650, 670)], (800, 700))
+        left, top = position[0] - 470 * anchor[0], position[1] - 234 * anchor[1]
+        self.assertTrue(left + 470 <= 350 or left >= 650 or top + 234 <= 640 or top >= 670)
+        self.assertTrue(detached)
+
 
 if __name__ == "__main__":
     unittest.main()

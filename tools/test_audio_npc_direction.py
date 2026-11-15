@@ -12,14 +12,32 @@ def load(relative):
     return json.loads((ROOT / relative).read_text(encoding="utf-8"))
 
 
-def dialogue_at(source):
-    filename, number = source.rsplit(":", 1)
-    path = ROOT / filename
-    line = path.read_text(encoding="utf-8").splitlines()[int(number) - 1]
-    match = re.fullmatch(r'\s*(?:(\w+)\s+)?("(?:[^"\\]|\\.)*")\s*', line)
+def parse_say(line):
+    match = re.fullmatch(r'\s*(?:(\w+)\s+|("(?:[^"\\]|\\.)*")\s+)?("(?:[^"\\]|\\.)*")\s*', line)
     if match is None:
-        raise AssertionError(f"Âncora não é fala/narração literal: {source}")
-    return match[1], re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[2])).strip()
+        return None
+    speaker = match[1]
+    if match[2] is not None:
+        # Fala com nome literal ("Neusa" "..."): o dono vem do manifesto.
+        literal = load("game/data/audio_local.json")["literal_speakers"]
+        speaker = literal.get(ast.literal_eval(match[2]), "?")
+    return speaker, re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[3])).strip()
+
+
+def dialogue_at(source, text=None, owner=None):
+    """Fala na linha indicada. Se outra frente deslocou a linha, aceita o mesmo
+    literal único no mesmo arquivo: o runtime compara só arquivo e texto."""
+    filename, number = source.rsplit(":", 1)
+    lines = (ROOT / filename).read_text(encoding="utf-8").splitlines()
+    index = int(number) - 1
+    parsed = parse_say(lines[index]) if index < len(lines) else None
+    if parsed is not None and (text is None or parsed[1] == text):
+        return parsed
+    if text is not None:
+        hits = [p for p in map(parse_say, lines) if p and p[1] == text and p[0] in (owner, None)]
+        if len(hits) == 1:
+            return hits[0]
+    raise AssertionError(f"Âncora não é fala/narração literal: {source}")
 
 
 class NpcDirectionTests(unittest.TestCase):
@@ -28,7 +46,7 @@ class NpcDirectionTests(unittest.TestCase):
             seen = set()
             for cue in load(relative):
                 with self.subTest(source=cue["source"], kind=relative):
-                    speaker, text = dialogue_at(cue["source"])
+                    speaker, text = dialogue_at(cue["source"], cue["text"], cue["character"])
                     self.assertEqual(text, cue["text"])
                     self.assertNotRegex(text, r"\{[^}]*\}")
                     if speaker is not None:
@@ -78,6 +96,72 @@ class NpcDirectionTests(unittest.TestCase):
         for cue in load("game/data/audio_voice_cues.json"):
             self.assertFalse(cue["reaction"] == "suspiro" and
                              "respira quando chamam seu nome" in cue["text"])
+
+
+class VoiceRulesTests(unittest.TestCase):
+    """Gestos inferidos (E7): sentido da abertura, silêncio dirigido e variantes."""
+
+    def test_rules_compile_and_only_name_reactions_of_the_bank(self):
+        rules = load("game/data/audio_voice_rules.json")
+        bank = {cell["reaction"] for cell in load("docs/design/audio-vozes-banco.json")["cells"]}
+        for rule in rules["rules"]:
+            with self.subTest(rule=rule["id"]):
+                re.compile(rule["pattern"])
+                self.assertTrue(rule["reason"].strip())
+                self.assertTrue(set(rule["reactions"]) <= bank)
+                # Palavras ditas (sim/não/certo) só valem quando escritas; a
+                # inferência usa apenas gestos não lexicais.
+                self.assertFalse(set(rule["reactions"]) & {"sim", "nao", "certo"})
+        self.assertIn("foco", rules["silent_moments"])
+        self.assertIn("vn_folha", rules["silent_screens"])
+
+    def test_inference_matches_meaning_not_punctuation_and_skips_messages(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "tools/audio"))
+        import voice_density
+        rules = load("game/data/audio_voice_rules.json")
+        rotation = {}
+        self.assertEqual(voice_density.inferred_for("Exato. Vamos ao próximo.", rules, rotation, "x")[0], "concordancia")
+        self.assertEqual(voice_density.inferred_for("Exato! De novo.", rules, rotation, "x")[0], "concordancia_aham")
+        self.assertEqual(voice_density.inferred_for("Entendi o fluxo.", rules, rotation, "x")[0], "percepcao")
+        self.assertIsNone(voice_density.inferred_for("Você entendeu?", rules, rotation, "x")[0])
+        self.assertIsNone(voice_density.inferred_for("Que dia!", rules, rotation, "x")[0])
+        self.assertIsNone(voice_density.inferred_for("(mensagem) Exato! (risos)", rules, rotation, "x")[0])
+        # Aberturas terminadas em pontuação também casam (revisão M1).
+        self.assertEqual(voice_density.inferred_for("Sério? Essa parte dura quinze segundos!", rules, rotation, "x")[0], "surpresa")
+        self.assertEqual(voice_density.inferred_for("Ai, esqueci o crachá.", rules, rotation, "x")[0], "suspiro")
+        self.assertEqual(voice_density.inferred_for("Xi, caiu de novo.", rules, rotation, "x")[0], "suspiro")
+        self.assertIsNone(voice_density.inferred_for("Aiko chegou.", rules, rotation, "x")[0])
+
+    def test_saude_s1_s4_density_stays_in_the_rehearsal_band(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "tools/audio"))
+        import voice_density
+        groups, totals = voice_density.group(voice_density.analyse())
+        saude = totals["saude_s1_s4"]
+        # Hipótese de ensaio da direção: 1 reação a cada 4–8 falas elegíveis.
+        self.assertGreaterEqual(saude["lines_per_reaction"], 4)
+        self.assertLessEqual(saude["lines_per_reaction"], 8)
+        for name in ("startup", "corporativo", "joice_favores", "saude_s5_s8"):
+            self.assertLess(totals[name]["lines_per_reaction"], 16, name)
+
+    def test_variants_are_real_bank_takes_and_start_with_the_preferred(self):
+        manifest = load("game/data/audio_local.json")
+        # Segundos takes sem escuta: instalados para A/B, desligados no jogo.
+        self.assertIs(manifest["voice_variants_ativas"], False)
+        bank = {(c["character"], c["reaction"]): c for c in load("docs/design/audio-vozes-banco.json")["cells"]}
+        files = {f["path"]: f for f in manifest["files"]}
+        self.assertTrue(manifest["voice_variants"])
+        for cid, reactions in manifest["voice_variants"].items():
+            for reaction, options in reactions.items():
+                with self.subTest(cid=cid, reaction=reaction):
+                    self.assertEqual(options[0], manifest["voices"][cid][reaction])
+                    self.assertEqual(len(set(options)), len(options))
+                    for path in options:
+                        self.assertTrue((ROOT / "game" / path).is_file(), path)
+                    alt = files[options[1]]
+                    self.assertEqual(alt["source_id"], bank[(cid, reaction)]["alternatives"][0]["id"])
+                    self.assertNotEqual(alt["sha256"], files[options[0]]["sha256"])
 
 
 if __name__ == "__main__":

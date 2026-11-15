@@ -22,7 +22,7 @@ translate english scene_13_retorno_casa_sem3_d7f7994d:
 translate english scene_13_retorno_casa_sem3_d4782c6f:
 
     # "Ao reler cada item, você lembra de uma conversa recente com [NOME_DEVELOPER_QUALITY]:"
-    "Ao reler cada item, você lembra de uma conversa recente com [NOME_DEVELOPER_QUALITY]:"
+    "{i}Ao reler cada item, você lembra de uma conversa recente com [NOME_DEVELOPER_QUALITY]:{/i}"
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:26
 translate english scene_13_retorno_casa_sem3_72e71099:
@@ -34,13 +34,13 @@ translate english scene_13_retorno_casa_sem3_72e71099:
 translate english scene_13_retorno_casa_sem3_627b7074:
 
     # "Você aproveita para anotar algumas dicas práticas que ouviu hoje:"
-    "Você aproveita para anotar algumas dicas práticas que ouviu hoje:"
+    "{i}Você aproveita para anotar algumas dicas práticas que ouviu hoje:{/i}"
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:33
 translate english scene_13_retorno_casa_sem3_8016b644:
 
     # "Abre seu aplicativo de notas e compara com o material da disciplina de Engenharia de Software. Um trecho chama a atenção:"
-    "Abre seu aplicativo de notas e compara com o material da disciplina de Engenharia de Software. Um trecho chama a atenção:"
+    "{i}Abre seu aplicativo de notas e compara com o material da disciplina de Engenharia de Software. Um trecho chama a atenção:{/i}"
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:41
 translate english scene_13_retorno_casa_sem3_62daf4a5:

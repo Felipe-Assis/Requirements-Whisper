@@ -4,6 +4,75 @@ label rw_checklist_teste:
     "Fim da consulta do checklist."
     return
 
+label rw_checklist_outras_rotas(doc_id):
+    call screen av_documento_tela(notebook_documento(doc_id))
+    "Fim da consulta do checklist."
+    return
+
+label rw_checklist_rollback(doc_id):
+    "Antes da consulta."
+    call screen av_documento_tela(notebook_documento(doc_id))
+    "Depois da consulta."
+    "Revisão concluída."
+    return
+
+testsuite documentos_legacy:
+    enabled False
+    before testcase:
+        $ renpy._rw_doc_legacy_prefs = (persistent.im_pular, _preferences.transitions, _preferences.text_cps)
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ chosen_job = "saude"
+        $ persistent.im_pular = True
+        $ _preferences.transitions = 0
+        $ _preferences.text_cps = 0
+    after testcase:
+        $ persistent.im_pular, _preferences.transitions, _preferences.text_cps = renpy._rw_doc_legacy_prefs
+    testcase exportar:
+        run Jump("scene_4_retorno_casa")
+        advance until "Etapas do ciclo de desenvolvimento" timeout 20
+        run FileSave("rw_doc_legacy_lista", confirm=False)
+        pause 0.3
+    testcase carregar:
+        run FileLoad("rw_doc_legacy_lista", confirm=False)
+        pause until screen "av_documento_tela" timeout 15
+        assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "sa_doc_anotacoes_sem1"
+        keysym "K_ESCAPE"
+        advance until "Enquanto termina de organizar"
+
+testsuite documentos_lote_inspecao:
+    enabled False
+    before testcase:
+        $ renpy._rw_doc_inspecao_maior = persistent.texto_maior
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+    after testcase:
+        $ persistent.texto_maior = renpy._rw_doc_inspecao_maior
+    testcase materiais:
+        parameter caso = [("saude", "sa_doc_revisao_rf08a"), ("saude", "sa_doc_revisao_dr01"), ("startup", "st_doc_checklist_inspecao"), ("corporativo", "co_doc_checklist_inspecao"), ("saude", "sa_doc_anotacoes_sem2"), ("startup", "st_doc_anotacoes_sem2"), ("corporativo", "co_doc_anotacoes_sem2"), ("saude", "sa_doc_dicas_sem3"), ("startup", "st_doc_riscos"), ("corporativo", "co_doc_casos_uso")]
+        parameter maior = [False, True]
+        $ chosen_job = caso[0]
+        $ persistent.texto_maior = maior
+        $ sa_revisao_documentos = {caso[1]}
+        $ anotacoes_disponiveis = {caso[1]}
+        $ st_checklist_disponivel = True
+        $ co_checklist_disponivel = True
+        run Call("rw_checklist_outras_rotas", caso[1])
+        pause until screen "av_documento_tela"
+        screenshot rw_insp.cap("material_" + caso[1], maior)
+        if eval caso[1] == "co_doc_checklist_inspecao" and maior:
+            keysym "K_PAGEDOWN"
+            screenshot rw_insp.cap("material_co_rolado", maior)
+            assert eval renpy.get_screen("av_documento_tela").scope["rolagem"].value > 0
+        keysym "K_ESCAPE"
+        pause until "Fim da consulta do checklist."
+
 label rw_doc_insp_plano(rota):
     if rota == "startup":
         call atividade_planejamento("rw_doc_plano_st", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2)
@@ -16,7 +85,7 @@ label rw_doc_insp_plano(rota):
 
 testsuite documentos:
     before testcase:
-        $ renpy._rw_doc_maior = persistent.texto_maior
+        $ renpy._rw_doc_maior = (persistent.texto_maior, persistent.im_pular, _preferences.transitions, _preferences.text_cps)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -24,7 +93,7 @@ testsuite documentos:
         pause until screen "say"
 
     after testcase:
-        $ persistent.texto_maior = renpy._rw_doc_maior
+        $ persistent.texto_maior, persistent.im_pular, _preferences.transitions, _preferences.text_cps = renpy._rw_doc_maior
 
     testcase checklist_consulta_sem_credito:
         parameter maior = [False, True]
@@ -39,6 +108,190 @@ testsuite documentos:
         click id "av_documento_voltar"
         pause until "Fim da consulta do checklist."
         assert eval (dict(aprendizagem), set(registros)) == rw_antes
+
+    testcase checklist_outras_rotas:
+        parameter caso = [("startup", "st_doc_checklist_inspecao", 4), ("corporativo", "co_doc_checklist_inspecao", 5)]
+        parameter maior = [False, True]
+        $ chosen_job = caso[0]
+        $ persistent.texto_maior = maior
+        $ st_checklist_disponivel = caso[0] == "startup"
+        $ co_checklist_disponivel = caso[0] == "corporativo"
+        $ rw_antes = (dict(aprendizagem), set(registros))
+        $ rw_checklist = notebook_documento(caso[1])
+        assert eval rw_checklist is not None and len(rw_checklist["linhas"]) == caso[2]
+        run Call("rw_checklist_outras_rotas", caso[1])
+        pause until screen "av_documento_tela"
+        run FileSave("rw_checklist_rota", confirm=False)
+        pause 0.3
+        run FileLoad("rw_checklist_rota", confirm=False)
+        pause until screen "av_documento_tela"
+        keysym "K_ESCAPE"
+        pause until "Fim da consulta do checklist."
+        assert eval (dict(aprendizagem), set(registros)) == rw_antes
+        assert eval notebook_documento(caso[1]) is not None
+
+    testcase checklist_outras_rotas_save_antigo:
+        parameter caso = [("startup", "st_doc_checklist_inspecao", "st_reg_inspecao"), ("corporativo", "co_doc_checklist_inspecao", "co_reg_inspecao")]
+        $ chosen_job = caso[0]
+        $ st_checklist_disponivel = False
+        $ co_checklist_disponivel = False
+        $ registros.add(caso[2])
+        assert eval notebook_documento(caso[1]) is not None
+
+    testcase checklist_cena_retorna_exercicio:
+        parameter caso = [("startup", "st_11_inspecao", "st_doc_checklist_inspecao"), ("corporativo", "co_11_inspecao", "co_doc_checklist_inspecao")]
+        parameter maior = [False, True]
+        $ chosen_job = caso[0]
+        $ persistent.texto_maior = maior
+        $ _preferences.text_cps = 0
+        run Jump(caso[1])
+        advance until screen "av_documento_tela"
+        assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == caso[2]
+        keysym "K_ESCAPE"
+        advance until screen "choice"
+        assert eval notebook_documento(caso[2]) is not None
+
+    testcase exemplos_saude_sao_consultaveis:
+        parameter doc = ["sa_doc_revisao_rf01", "sa_doc_revisao_rf08a", "sa_doc_revisao_dr01"]
+        parameter maior = [False, True]
+        $ chosen_job = "saude"
+        $ persistent.texto_maior = maior
+        $ sa_revisao_documentos = {doc}
+        $ rw_antes = (dict(aprendizagem), set(registros))
+        assert eval notebook_documento(doc) is not None
+        run Call("rw_checklist_outras_rotas", doc)
+        pause until screen "av_documento_tela"
+        run FileSave("rw_exemplo_saude", confirm=False)
+        pause 0.3
+        run FileLoad("rw_exemplo_saude", confirm=False)
+        pause until screen "av_documento_tela"
+        keysym "K_ESCAPE"
+        pause until "Fim da consulta do checklist."
+        assert eval (dict(aprendizagem), set(registros)) == rw_antes
+        assert eval notebook_documento(doc) is not None
+
+    testcase anotacoes_de_semana_consultaveis:
+        parameter caso = [("saude", "sa_doc_anotacoes_sem1"), ("startup", "st_doc_anotacoes_sem1"), ("corporativo", "co_doc_ciclo_legado"), ("corporativo", "co_doc_anotacoes_sem1"), ("saude", "sa_doc_anotacoes_sem2"), ("startup", "st_doc_anotacoes_sem2"), ("corporativo", "co_doc_anotacoes_sem2"), ("saude", "sa_doc_dicas_sem3"), ("startup", "st_doc_riscos"), ("corporativo", "co_doc_casos_uso")]
+        $ chosen_job = caso[0]
+        $ anotacoes_disponiveis = {caso[1]}
+        $ rw_antes = (dict(aprendizagem), set(registros))
+        assert eval notebook_documento(caso[1]) is not None
+        run Call("rw_checklist_outras_rotas", caso[1])
+        pause until screen "av_documento_tela"
+        run FileSave("rw_anotacoes_rota", confirm=False)
+        pause 0.3
+        run FileLoad("rw_anotacoes_rota", confirm=False)
+        pause until screen "av_documento_tela"
+        keysym "K_ESCAPE"
+        pause until "Fim da consulta do checklist."
+        assert eval (dict(aprendizagem), set(registros)) == rw_antes
+
+    testcase anotacoes_na_cena:
+        parameter caso = [("saude", "scene_4_retorno_casa", "sa_doc_anotacoes_sem1"), ("startup", "st_03_casa_sem1.chegou", "st_doc_anotacoes_sem1"), ("corporativo", "co_02_ciclo_legado", "co_doc_ciclo_legado"), ("corporativo", "co_03_casa_sem1", "co_doc_anotacoes_sem1"), ("saude", "scene_9_retorno_casa_sem2", "sa_doc_anotacoes_sem2"), ("startup", "st_08_casa_sem2", "st_doc_anotacoes_sem2"), ("corporativo", "co_08_casa_sem2", "co_doc_anotacoes_sem2"), ("saude", "scene_13_retorno_casa_sem3", "sa_doc_dicas_sem3"), ("corporativo", "co_09_historias", "co_doc_casos_uso")]
+        $ chosen_job = caso[0]
+        $ _preferences.text_cps = 0
+        $ _preferences.transitions = 0
+        $ persistent.im_pular = True
+        run Jump(caso[1])
+        if eval caso[1] == "co_03_casa_sem1":
+            advance until screen "choice"
+            click "Deixar a troca de contato para outra ocasião"
+        advance until screen "av_documento_tela" timeout 20
+        assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == caso[2]
+        keysym "K_ESCAPE"
+        pause until screen "say"
+        assert eval notebook_documento(caso[2]) is not None
+        $ persistent.im_pular = False
+
+    testcase riscos_na_cena:
+        $ chosen_job = "startup"
+        $ _preferences.text_cps = 0
+        $ planejamentos["st_plano"] = {"selecionados": [0, 1]}
+        $ st_plano_cobertura = len(ST_PLANO_NECESSARIOS)
+        run Jump("st_15_gestao.feedback_plano")
+        advance until screen "choice"
+        click "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade."
+        advance until screen "av_documento_tela"
+        assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "st_doc_riscos"
+        keysym "K_ESCAPE"
+        pause until screen "say"
+        assert eval notebook_documento("st_doc_riscos") is not None
+
+    testcase notebook_reabre_anotacoes:
+        parameter caso = [("saude", "sa_doc_anotacoes_sem1"), ("startup", "st_doc_anotacoes_sem1"), ("corporativo", "co_doc_ciclo_legado")]
+        $ chosen_job = caso[0]
+        $ anotacoes_disponiveis = {caso[1]}
+        $ rw_antes = (dict(aprendizagem), set(registros))
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_aba_documentos"
+        click id ("notebook_documento_" + caso[1])
+        assert eval renpy.get_screen("notebook_registros").scope["documento_id"] == caso[1]
+        click id "notebook_documento_voltar"
+        keysym "K_ESCAPE"
+        assert eval (dict(aprendizagem), set(registros)) == rw_antes
+
+    testcase anotacoes_nao_antecipam_a_cena:
+        parameter caso = [("saude", "sa_doc_anotacoes_sem1", "saude_reg_ciclo"), ("startup", "st_doc_anotacoes_sem1", "st_reg_mvp"), ("corporativo", "co_doc_anotacoes_sem1", "co_reg_manutencao"), ("saude", "sa_doc_anotacoes_sem2", "saude_reg_entrevista"), ("startup", "st_doc_anotacoes_sem2", "st_reg_elicitacao"), ("corporativo", "co_doc_anotacoes_sem2", "co_reg_elicitacao"), ("saude", "sa_doc_dicas_sem3", "saude_reg_inspecao")]
+        $ chosen_job = caso[0]
+        $ registros = {caso[2]}
+        $ anotacoes_disponiveis = set()
+        assert eval notebook_documento(caso[1]) is None
+
+    testcase anotacoes_save_antigo_com_marco_posterior:
+        parameter caso = [("saude", "sa_doc_anotacoes_sem1", "saude_reg_entrevista"), ("startup", "st_doc_anotacoes_sem1", "st_reg_elicitacao"), ("corporativo", "co_doc_anotacoes_sem1", "co_reg_elicitacao"), ("saude", "sa_doc_anotacoes_sem2", "saude_reg_inspecao"), ("startup", "st_doc_anotacoes_sem2", "st_reg_inspecao"), ("corporativo", "co_doc_anotacoes_sem2", "co_reg_inspecao"), ("saude", "sa_doc_dicas_sem3", "saude_reg_arquitetura")]
+        $ chosen_job = caso[0]
+        $ registros = {caso[2]}
+        $ anotacoes_disponiveis = set()
+        assert eval notebook_documento(caso[1]) is not None
+
+    testcase consulta_rollback_sem_credito:
+        $ chosen_job = "corporativo"
+        $ co_checklist_disponivel = True
+        $ rw_antes = (dict(aprendizagem), set(registros))
+        run Call("rw_checklist_rollback", "co_doc_checklist_inspecao")
+        pause until "Antes da consulta."
+        keysym "K_RETURN"
+        pause until screen "av_documento_tela"
+        keysym "K_ESCAPE"
+        pause until "Depois da consulta."
+        keysym "K_RETURN"
+        pause until "Revisão concluída."
+        run Rollback()
+        pause until "Depois da consulta."
+        assert eval (dict(aprendizagem), set(registros)) == rw_antes
+        run Rollback()
+        pause until screen "av_documento_tela"
+        keysym "K_ESCAPE"
+        pause until "Depois da consulta."
+        assert eval (dict(aprendizagem), set(registros)) == rw_antes
+
+    testcase exemplos_saude_na_cena:
+        $ chosen_job = "saude"
+        $ _preferences.text_cps = 0
+        run Jump("scene_12_especificacao_requisitos")
+        advance until screen "av_documento_tela"
+        assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "sa_doc_checklist_inspecao"
+        keysym "K_ESCAPE"
+        advance until screen "av_documento_tela"
+        assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "sa_doc_revisao_rf01"
+        keysym "K_ESCAPE"
+        advance until screen "choice"
+        click "Faltou dizer o que fazer se o paciente não responder todas as perguntas."
+        advance until screen "choice"
+        click "Faltam a lista de substâncias e o que fazer com uma que não está na lista."
+        advance until screen "av_documento_tela"
+        assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "sa_doc_revisao_rf08a"
+        keysym "K_ESCAPE"
+        advance until screen "choice"
+        click "Falta dizer o que fazer com pontuação fora de 0 a 10 e testar as fronteiras."
+        advance until screen "av_documento_tela"
+        keysym "K_ESCAPE"
+        advance until screen "av_documento_tela"
+        assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "sa_doc_revisao_dr01"
+        keysym "K_ESCAPE"
+        advance until screen "choice"
+        assert eval all(notebook_documento(doc) for doc in ("sa_doc_revisao_rf01", "sa_doc_revisao_rf08a", "sa_doc_revisao_dr01"))
 
     testcase editor_enter_nao_pula_e_save_restaura:
         parameter maior = [False, True]

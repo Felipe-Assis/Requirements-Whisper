@@ -1,6 +1,10 @@
 # A correspondência lê fatos do roteiro; abrir o notebook não cria entregas.
 default notebook_mensagens_lidas = set()
 default sa_checklist_disponivel = False
+default st_checklist_disponivel = False
+default co_checklist_disponivel = False
+default sa_revisao_documentos = set()
+default anotacoes_disponiveis = set()
 
 init python:
     def sa_checklist_documento():
@@ -15,6 +19,51 @@ init python:
                 (_("Contexto"), _("Algum detalhe foge do contexto ou da linguagem do usuário?")),
                 (_("Teste"), _("O requisito é testável, específico e mensurável?")),
             ],
+            "limite": _("A consulta não registra uma resposta nem comprova aprendizagem.")}
+
+    def checklist_outra_rota(rota):
+        if rota == "startup":
+            titulo, perguntas = _("GranaGo · checklist de inspeção"), [
+                _("Falta alguma coisa?"), _("Dá para entender de dois jeitos?"),
+                _("Contradiz outra regra?"), _("Dá para testar?")]
+        else:
+            titulo, perguntas = _("Compasso · checklist de inspeção"), [
+                _("Falta alguma coisa?"), _("Tem duas leituras?"),
+                _("Briga com outra regra?"), _("É estranho ao contexto?"),
+                _("Dá para testar?")]
+        return {"id": ("st" if rota == "startup" else "co") + "_doc_checklist_inspecao",
+            "rota": rota, "titulo": titulo, "origem": _("Revisão de requisitos"),
+            "estado": _("Material de consulta"), "corpo": _("Perguntas para examinar cada requisito:"),
+            "linhas": [(str(i + 1), pergunta) for i, pergunta in enumerate(perguntas)],
+            "limite": _("A consulta não registra uma resposta nem comprova aprendizagem.")}
+
+    def sa_revisao_documento(doc_id):
+        textos = {
+            "sa_doc_revisao_rf01": (_("ByeByeFumo · RF01: Cadastro de paciente"), _("O sistema deve permitir o cadastro do paciente conforme a seção de Identificação do formulário de história clínica.\n\nCritério de aceitação: Cadastro validado e paciente exibido imediatamente na listagem, com todos os campos obrigatórios destacados e verificados.")),
+            "sa_doc_revisao_rf08a": (_("ByeByeFumo · RF08A: Dependência tabágica"), _("O sistema deve permitir o cálculo automático da dependência tabágica do paciente com base na escala de Fagerström. Para informar a dependência tabágica, considerar pontuações: entre 0 e 2 == Muito baixa; 3 e 4 Baixa; 5 == Média; 6 e 7 == Elevada; entre 8 e 10 == Muito Elevada.")),
+            "sa_doc_revisao_dr01": (_("ByeByeFumo · DR01: Desempenho"), _("O sistema deve garantir que o tempo de resposta para carregamento completo das interfaces de cadastro de paciente e consulta ao prontuário clínico seja inferior a 2 segundos, em pelo menos 95% das requisições realizadas sob carga normal (até 100 usuários simultâneos), em ambiente de produção.")),
+        }
+        titulo, corpo = textos[doc_id]
+        return {"id": doc_id, "rota": "saude", "titulo": titulo,
+            "origem": _("Revisão de requisitos"), "estado": _("Texto em análise"), "corpo": corpo,
+            "linhas": [], "limite": _("A consulta não registra uma resposta nem comprova aprendizagem.")}
+
+    def anotacoes_documento(doc_id):
+        dados = {
+            "sa_doc_anotacoes_sem1": ("saude", _("ByeByeFumo · Anotações da primeira semana"), _("• Etapas do ciclo de desenvolvimento\n• Importância de requisitos bem definidos\n• Valor da comunicação e integração da equipe\n• Primeiras impressões dos colegas")),
+            "st_doc_anotacoes_sem1": ("startup", _("GranaGo · Anotações da primeira semana"), _("• Ciclo de vida inteiro, em voltas de uma semana: descobrir, especificar, construir, testar, lançar, medir.\n• MVP: pequeno no escopo, não na qualidade.\n• Quadro Kanban: no máximo duas tarefas em andamento por pessoa.\n• O desafio: versão 1.0 nas lojas em oito semanas, antes do semestre, e o demo day na mesma semana.")),
+            "co_doc_ciclo_legado": ("corporativo", _("Compasso · Ciclo do sistema legado"), _("1. Entender o que já existe\n2. Levantar o que precisa mudar\n3. Especificar\n4. Projetar a transição\n5. Implementar com testes de regressão\n6. Mudar com aprovação\n7. Operar e aprender")),
+            "co_doc_anotacoes_sem1": ("corporativo", _("Compasso · Anotações da primeira semana"), _("Tipos de manutenção: corretiva, adaptativa, evolutiva, preventiva. O Compasso é evolutiva.\n\nCaminho de uma mudança: RFC, CAB, janela de sábado, plano de volta e revisão depois.\n\nQuem é quem: [NOME_CO_MENTORA] guia, [NOME_CO_LEGADO] lembra, [NOME_CO_DEV] constrói, [NOME_CO_QUALIDADE] confere.")),
+            "sa_doc_anotacoes_sem2": ("saude", _("ByeByeFumo · Anotações da entrevista"), _("• Problemas enfrentados no sistema atual\n• Demandas prioritárias da [NOME_DOUTORA_1] e da [NOME_DOUTORA_2]\n• Dilema entre relatórios e notificações\n• Sugestões de melhoria e integrações necessárias")),
+            "st_doc_anotacoes_sem2": ("startup", _("GranaGo · Anotações da entrevista"), _("• O episódio da [NOME_ST_ESTUDANTE]: almoço de R$ 20, sinal caindo, toque repetido, total errado.\n• A regra: excluir com confirmação e ver o total atualizado.\n• O conflito: total confiável primeiro; importação do banco como hipótese.\n• As quatro colunas da parede de vidro.")),
+            "co_doc_anotacoes_sem2": ("corporativo", _("Compasso · Anotações da entrevista"), _("• O episódio do Wellington e o dia de campo perdido\n• O que o [NOME_CO_SOLICITANTE] precisa: abrir o chamado pelo número e ver estado, quem pegou e o que foi feito\n• 18% das ligações da central são cobrança de andamento\n• As quatro colunas: funcional, não funcional, restrição e desejo")),
+            "sa_doc_dicas_sem3": ("saude", _("ByeByeFumo · Dicas de especificação"), _("• Use sempre verbos no infinitivo nos requisitos (ex: 'Permitir cadastro de paciente')\n• Critérios de aceitação devem ser objetivos e fáceis de testar\n• Prefira frases curtas e sem ambiguidade\n• Separe o que é necessidade real do usuário de opiniões ou desejos")),
+            "st_doc_riscos": ("startup", _("GranaGo · Riscos do lançamento"), _("Pico de cadastros no início do semestre. Dono: Otávio. Gatilho: a lista passar de 2 segundos no teste de carga da semana 7. Plano: ajustar a API e o banco antes da semana 8.\n\nRevisão das lojas. Dono: Davi. Gatilho: qualquer rejeição. Plano: enviar a versão com uma semana de folga.\n\nTextos de consentimento e privacidade. Dono: Otávio. Gatilho: qualquer texto novo sobre dados. Plano: revisão dele antes de ir para a loja.")),
+            "co_doc_casos_uso": ("corporativo", _("Compasso · Casos de uso"), _("UC01 Consultar chamado (solicitante)\nUC02 Registrar solução e resolver (atendente)\nUC03 Reabrir chamado (solicitante)\nUC04 Consultar trilha de auditoria (supervisor)\nUC05 Gerenciar perfis (admin)")),
+        }
+        rota, titulo, corpo = dados[doc_id]
+        return {"id": doc_id, "rota": rota, "titulo": titulo, "origem": _("Anotações do projeto"),
+            "estado": _("Material de consulta"), "corpo": corpo, "linhas": [],
             "limite": _("A consulta não registra uma resposta nem comprova aprendizagem.")}
 
     def notebook_projeto_escolhido():
@@ -43,8 +92,24 @@ init python:
         """Documentos da rota, derivados somente de fatos já disponíveis."""
         rota = rota or current_route()
         documentos = []
+        anotacoes = {
+            "saude": [("sa_doc_anotacoes_sem1", "saude_reg_entrevista"), ("sa_doc_anotacoes_sem2", "saude_reg_inspecao"), ("sa_doc_dicas_sem3", "saude_reg_arquitetura")],
+            "startup": [("st_doc_anotacoes_sem1", "st_reg_elicitacao"), ("st_doc_anotacoes_sem2", "st_reg_inspecao"), ("st_doc_riscos", "st_reg_metricas")],
+            "corporativo": [("co_doc_ciclo_legado", "co_reg_manutencao"), ("co_doc_anotacoes_sem1", "co_reg_elicitacao"), ("co_doc_anotacoes_sem2", "co_reg_inspecao"), ("co_doc_casos_uso", "co_reg_criterio")],
+        }
+        for doc_id, marco in anotacoes.get(rota, []):
+            if doc_id in store.anotacoes_disponiveis or marco in store.registros:
+                documentos.append(anotacoes_documento(doc_id))
         if rota == "saude" and (store.sa_checklist_disponivel or "saude_reg_inspecao" in store.registros):
             documentos.append(sa_checklist_documento())
+        if rota == "saude":
+            for doc_id in ("sa_doc_revisao_rf01", "sa_doc_revisao_rf08a", "sa_doc_revisao_dr01"):
+                if doc_id in store.sa_revisao_documentos or "saude_reg_inspecao" in store.registros:
+                    documentos.append(sa_revisao_documento(doc_id))
+        if rota == "startup" and (store.st_checklist_disponivel or "st_reg_inspecao" in store.registros):
+            documentos.append(checklist_outra_rota(rota))
+        if rota == "corporativo" and (store.co_checklist_disponivel or "co_reg_inspecao" in store.registros):
+            documentos.append(checklist_outra_rota(rota))
         if _notebook_recebimento(rota):
             if rota == "saude":
                 documentos.append({

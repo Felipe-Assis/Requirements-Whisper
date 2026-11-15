@@ -48,9 +48,10 @@ label co_03_casa_sem1:
     show item notebook_aberto as notebook at notebook_na_mesa
     show screen memoria_do_dia
     with dissolve
-    "Tipos de manutenção: corretiva, adaptativa, evolutiva, preventiva. O Compasso é evolutiva."
-    "Caminho de uma mudança: RFC, CAB, janela de sábado, plano de volta e revisão depois."
-    "Quem é quem: [NOME_CO_MENTORA] guia, [NOME_CO_LEGADO] lembra, [NOME_CO_DEV] constrói, [NOME_CO_QUALIDADE] confere."
+    $ anotacoes_disponiveis.add("co_doc_anotacoes_sem1")
+    window hide
+    call screen av_documento_tela(anotacoes_documento("co_doc_anotacoes_sem1"))
+    window show
     hide screen memoria_do_dia
     hide notebook
     with dissolve

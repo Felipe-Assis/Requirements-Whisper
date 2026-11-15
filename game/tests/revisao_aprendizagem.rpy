@@ -30,6 +30,13 @@ label rw_review_destaque:
 init python in rw_sol_review:
     eventos = []
 
+    def sem_guia_opcional(consultar):
+        def sem_guia(nome, *args, **kwargs):
+            if nome == "tutorial_rever_botao":
+                return False
+            return consultar(nome, *args, **kwargs)
+        return sem_guia
+
     def feedback(evento):
         eventos.append(evento)
 
@@ -55,6 +62,8 @@ testsuite revisao_aprendizagem:
             _preferences.text_cps = 0
             _preferences.transitions = 0
             renpy._rw_review_feedback = getattr(store, "rw_audio_feedback", None)
+            renpy._rw_review_has_screen = renpy.has_screen
+            renpy._rw_review_guia_registrado = renpy.has_screen("tutorial_rever_botao")
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -62,6 +71,8 @@ testsuite revisao_aprendizagem:
         pause until screen "say"
 
     after testcase:
+        # Também restaura em falhas; a definição real da tela nunca sai do registro.
+        $ renpy.has_screen = renpy._rw_review_has_screen
         $ persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._rw_review_prefs
         python hide:
             if renpy._rw_review_feedback is not None:
@@ -112,30 +123,50 @@ testsuite revisao_aprendizagem:
         advance until "Com o efeito e a prioridade anotados"
         assert eval s14_acordo_escopo == acordo
 
-    testcase preferencias_funcionam_sem_tela_do_guia_isolado:
+    testcase preferencias_funcionam_com_guia_opcional:
         parameter menu_inicial = [False, True]
         parameter maior = [False, True]
+        parameter simular_ausencia = [False, True]
         $ persistent.texto_maior = maior
         $ renpy._rw_review_preferencias = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
-        assert eval not renpy.has_screen("tutorial_rever_botao")
+        if eval simular_ausencia:
+            $ renpy.has_screen = rw_sol_review.sem_guia_opcional(renpy._rw_review_has_screen)
+        assert eval renpy.has_screen("tutorial_rever_botao") == (renpy._rw_review_guia_registrado and not simular_ausencia)
+        assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
         if eval menu_inicial:
             run MainMenu(confirm=False)
             pause until screen "main_menu"
         run ShowMenu("preferences")
         pause until screen "preferences"
-        assert eval renpy.get_widget("preferences", "pref_rever_guia") is None
+        if eval renpy._rw_review_guia_registrado and not simular_ausencia:
+            assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True) is not None
+            assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True).is_sensitive() == (not menu_inicial)
+            if not eval menu_inicial:
+                $ renpy._rw_review_partida = (game_hour, game_minute, energia_diaria, dict(aprendizagem), set(registros))
+                click id "pref_rever_guia"
+                pause until screen "tutorial_passo"
+                assert eval renpy.get_screen("tutorial_passo").scope["rever"]
+                keysym "K_ESCAPE"
+                pause until screen "preferences"
+                assert not screen "tutorial_passo"
+                assert eval renpy._rw_review_partida == (game_hour, game_minute, energia_diaria, dict(aprendizagem), set(registros))
+                assert eval renpy._rw_review_preferencias == (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
+        else:
+            assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True) is None
         click id "pref_texto_maior"
         assert eval persistent.texto_maior != maior
         click id "pref_texto_maior"
         click id "pref_sem_transicoes"
         click id "pref_sem_transicoes"
         assert eval renpy._rw_review_preferencias == (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
-        screenshot rw_insp.cap("review2_preferencias_sem_guia_" + str(menu_inicial), maior)
         keysym "K_ESCAPE"
         if eval menu_inicial:
             pause until screen "main_menu"
         else:
             pause until screen "say"
+        $ renpy.has_screen = renpy._rw_review_has_screen
+        assert eval renpy.has_screen is renpy._rw_review_has_screen and renpy.has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+        assert eval renpy._rw_review_preferencias == (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
 
     testcase destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte:
         parameter tipado = [False, True]

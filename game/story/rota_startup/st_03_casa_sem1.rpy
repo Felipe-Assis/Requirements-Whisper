@@ -43,8 +43,10 @@ label .chegou:
     show screen memoria_do_dia
     with dissolve
     pause 0.5
-    "• Ciclo de vida inteiro, em voltas de uma semana: descobrir, especificar, construir, testar, lançar, medir.\n• MVP: pequeno no escopo, não na qualidade."
-    "• Quadro Kanban: no máximo duas tarefas em andamento por pessoa.\n• O desafio: versão 1.0 nas lojas em oito semanas, antes do semestre, e o demo day na mesma semana."
+    $ anotacoes_disponiveis.add("st_doc_anotacoes_sem1")
+    window hide
+    call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem1"))
+    window show
     "{i}Embaixo, você cola a anotação do ônibus. Tem horário, lugar e o que você fez. Do jeito que a Tainá pediu.{/i}"
     hide screen memoria_do_dia
     hide notebook

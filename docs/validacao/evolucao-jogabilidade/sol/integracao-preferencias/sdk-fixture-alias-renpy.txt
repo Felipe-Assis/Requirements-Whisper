@@ -1,0 +1,250 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.revisao_aprendizagem::preferencias_funcionam_com_guia_opcional
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1453, in execute
+    if (not self.condition.ready()) ^ self.xfail:
+            ~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testast.py", line 1053, in ready
+    return bool(scoped_eval(self.expr))
+                ~~~~~~~~~~~^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1624, in scoped_eval
+    return renpy.test.testexecution.scoped_eval(expr)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testexecution.py", line 202, in scoped_eval
+    return renpy.python.py_eval(expr, globals=globals, locals=scope)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1308, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1301, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 134, in <module>
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 37, in sem_guia_opcional
+    return renpy._rw_review_has_screen(nome, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'renpy' has no attribute '_rw_review_has_screen'
+
+While running game code:
+  File "game/tests/revisao_aprendizagem.rpy", line 134, in <module>
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 37, in sem_guia_opcional
+    return renpy._rw_review_has_screen(nome, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'renpy' has no attribute '_rw_review_has_screen'
+File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\script.rpy", line 7, in script call
+  call scene_1_quarto from _scene_1_quarto
+File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\story\act1_descoberta\scene_1_quarto.rpy", line 13, in script
+  "BIP BIP BIP... O som do alarme ecoa pelo quarto iluminado pela manhã."
+
+During testcase execution:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 54, in testsuite global
+    testsuite revisao_aprendizagem:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 125, in testsuite revisao_aprendizagem
+    testcase preferencias_funcionam_com_guia_opcional:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 134, in testcase preferencias_funcionam_com_guia_opcional(menu_inicial=False, maior=False, simular_ausencia=True)
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1453, in execute
+    if (not self.condition.ready()) ^ self.xfail:
+            ~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testast.py", line 1053, in ready
+    return bool(scoped_eval(self.expr))
+                ~~~~~~~~~~~^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1624, in scoped_eval
+    return renpy.test.testexecution.scoped_eval(expr)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testexecution.py", line 202, in scoped_eval
+    return renpy.python.py_eval(expr, globals=globals, locals=scope)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1308, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1301, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 134, in <module>
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 37, in sem_guia_opcional
+    return renpy._rw_review_has_screen(nome, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'renpy' has no attribute '_rw_review_has_screen'
+
+While running game code:
+  File "game/tests/revisao_aprendizagem.rpy", line 134, in <module>
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 37, in sem_guia_opcional
+    return renpy._rw_review_has_screen(nome, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'renpy' has no attribute '_rw_review_has_screen'
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\story\act1_descoberta\scene_1_quarto.rpy", line 13, in script
+    "BIP BIP BIP... O som do alarme ecoa pelo quarto iluminado pela manhã."
+
+During testcase execution:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 54, in testsuite global
+    testsuite revisao_aprendizagem:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 125, in testsuite revisao_aprendizagem
+    testcase preferencias_funcionam_com_guia_opcional:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 134, in testcase preferencias_funcionam_com_guia_opcional(menu_inicial=False, maior=True, simular_ausencia=True)
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1453, in execute
+    if (not self.condition.ready()) ^ self.xfail:
+            ~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testast.py", line 1053, in ready
+    return bool(scoped_eval(self.expr))
+                ~~~~~~~~~~~^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1624, in scoped_eval
+    return renpy.test.testexecution.scoped_eval(expr)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testexecution.py", line 202, in scoped_eval
+    return renpy.python.py_eval(expr, globals=globals, locals=scope)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1308, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1301, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 134, in <module>
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 37, in sem_guia_opcional
+    return renpy._rw_review_has_screen(nome, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'renpy' has no attribute '_rw_review_has_screen'
+
+While running game code:
+  File "game/tests/revisao_aprendizagem.rpy", line 134, in <module>
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 37, in sem_guia_opcional
+    return renpy._rw_review_has_screen(nome, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'renpy' has no attribute '_rw_review_has_screen'
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\story\act1_descoberta\scene_1_quarto.rpy", line 13, in script
+    "BIP BIP BIP... O som do alarme ecoa pelo quarto iluminado pela manhã."
+
+During testcase execution:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 54, in testsuite global
+    testsuite revisao_aprendizagem:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 125, in testsuite revisao_aprendizagem
+    testcase preferencias_funcionam_com_guia_opcional:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 134, in testcase preferencias_funcionam_com_guia_opcional(menu_inicial=True, maior=False, simular_ausencia=True)
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1453, in execute
+    if (not self.condition.ready()) ^ self.xfail:
+            ~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testast.py", line 1053, in ready
+    return bool(scoped_eval(self.expr))
+                ~~~~~~~~~~~^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1624, in scoped_eval
+    return renpy.test.testexecution.scoped_eval(expr)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testexecution.py", line 202, in scoped_eval
+    return renpy.python.py_eval(expr, globals=globals, locals=scope)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1308, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1301, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 134, in <module>
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 37, in sem_guia_opcional
+    return renpy._rw_review_has_screen(nome, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'renpy' has no attribute '_rw_review_has_screen'
+
+While running game code:
+  File "game/tests/revisao_aprendizagem.rpy", line 134, in <module>
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "game/tests/revisao_aprendizagem.rpy", line 37, in sem_guia_opcional
+    return renpy._rw_review_has_screen(nome, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'renpy' has no attribute '_rw_review_has_screen'
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\story\act1_descoberta\scene_1_quarto.rpy", line 13, in script
+    "BIP BIP BIP... O som do alarme ecoa pelo quarto iluminado pela manhã."
+
+During testcase execution:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 54, in testsuite global
+    testsuite revisao_aprendizagem:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 125, in testsuite revisao_aprendizagem
+    testcase preferencias_funcionam_com_guia_opcional:
+  File "X:\dev-tmp\Requirements-Whisper\sol-integracao-preferencias-20261115a\ensaio-sonnet\game\tests\revisao_aprendizagem.rpy", line 134, in testcase preferencias_funcionam_com_guia_opcional(menu_inicial=True, maior=True, simular_ausencia=True)
+    assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   123 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |   121 skipped |     0 not run
+[rpytest] Test cases :  2604 |     4 passed |     0 xfailed |     4 failed |     0 xpassed |  2596 skipped |     0 not run
+[rpytest] Test hooks :    17 |    17 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    44 |    44 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 4.256 s
+[rpytest] Status: FAILED

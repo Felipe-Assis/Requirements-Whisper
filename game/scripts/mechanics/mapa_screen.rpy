@@ -31,6 +31,9 @@ init python:
     def _im_escala():
         return float(config.screen_width) / MAPA_CIDADE["tamanho"][0]
 
+    def im_animacoes_ligadas():
+        return persistent.vida_movimento and im_transicoes_ligadas()
+
     def _im_img(caminho):
         return caminho if caminho and renpy.loadable(caminho) else None
 
@@ -109,13 +112,14 @@ init python:
             return {"x": x, "y": y, "w": w, "h": int(ih * z), "img": img, "zoom": z}
         return {"x": x, "y": y, "w": w, "h": int(w * 0.45), "img": None, "zoom": 1.0}
 
-    def _im_rotulo_lugar(lid, cx):
+    def _im_rotulo_lugar(lid, cx, lugar_voce=None):
         L = MAPA_LUGARES[lid]
         dx, dy = L.get("rotulo_deslocamento", (0, 0))
         s = _im_escala()
+        dy += {("casarao", "mercado"): -70, ("instituto", "bandejao"): -64}.get((lid, lugar_voce), 0)
         return __(L.get("rotulo", L["nome"])), (cx["x"] + int(dx * s), cx["y"] + 4 + int(dy * s))
 
-    def _im_pos_balao(cx, lado, n_linhas, expandido):
+    def _im_pos_balao(cx, lado, n_linhas, expandido, marcador=None, desviar_lateral=False):
         """
         Posição, âncora do balão e posição relativa da ponta, a partir do lado
         preferido; vira para o lado oposto quando a estimativa passa da borda
@@ -134,21 +138,59 @@ init python:
         elif lado == "esquerda" and x - w // 2 - 14 - bw < 8:
             lado = "direita"
         if lado == "acima":
-            return (x, topo - 12), (0.5, 1.0), (0.5, 1.0)
-        if lado == "abaixo":
-            return (x, y + 34), (0.5, 0.0), (0.5, 0.0)
-        if lado == "direita":
-            return (x + w // 2 + 14, y - h // 2), (0.0, 0.5), (0.0, 0.5)
-        return (x - w // 2 - 14, y - h // 2), (1.0, 0.5), (1.0, 0.5)
+            pos, anc = (x, topo - 12), (0.5, 1.0)
+        elif lado == "abaixo":
+            pos, anc = (x, y + 34), (0.5, 0.0)
+        elif lado == "direita":
+            pos, anc = (x + w // 2 + 14, y - h // 2), (0.0, 0.5)
+        else:
+            pos, anc = (x - w // 2 - 14, y - h // 2), (1.0, 0.5)
+        ponta = anc
+        if marcador:
+            mx, my = marcador
+            esquerda, topo_b = pos[0] - bw * anc[0], pos[1] - bh * anc[1]
+            if esquerda < mx + 36 and esquerda + bw > mx - 36 and topo_b < my and topo_b + bh > my - 100:
+                lateral = mx - 44 - bw
+                if desviar_lateral and lateral >= 8:
+                    pos = (int(lateral + bw * anc[0]), pos[1])
+                else:
+                    acima = my - 108 - bh
+                    abaixo = my + 8
+                    if acima >= IM_TOPO:
+                        topo_b = acima
+                    elif abaixo + bh <= IM_RODAPE:
+                        topo_b = abaixo
+                    elif lateral >= 8:
+                        pos = (int(lateral + bw * anc[0]), pos[1])
+                    elif mx + 44 + bw <= config.screen_width - 8:
+                        pos = (int(mx + 44 + bw * anc[0]), pos[1])
+                    pos = (pos[0], int(topo_b + bh * anc[1]))
+        return pos, anc, ponta
 
     def _im_pos_voce(lid):
         cx = _im_caixa(lid)
-        lado = MAPA_LUGARES[lid].get("voce", "esquerda")
-        if lado == "direita":
-            return (cx["x"] + cx["w"] // 2 + 8, cx["y"]), (0.0, 1.0)
-        if lado == "abaixo":
-            return (cx["x"], cx["y"] + 30), (0.5, 0.0)
-        return (cx["x"] - cx["w"] // 2 - 8, cx["y"]), (1.0, 1.0)
+        dx, dy = {"orla": (0, -22), "mercado": (35, 35), "galeria": (40, 40)}.get(lid, (0, 0))
+        return (cx["x"] + dx, max(IM_TOPO + 100, cx["y"] - 35 + dy)), (0.5, 1.0)
+
+    def _im_balao_livre(pos, anc, n_linhas, rotulos, marcador):
+        """Mantém os nomes legíveis quando o balão detalhado precisa de espaço."""
+        w, h = IM_BALAO_EXPANDIDO_W, 24 + 70 * n_linhas
+        x0, y0 = int(pos[0] - w * anc[0]), int(pos[1] - h * anc[1])
+        obstaculos = list(rotulos)
+        if marcador:
+            mx, my = marcador
+            obstaculos.append((mx - 36, my - 100, mx + 36, my))
+
+        def livre(x, y):
+            return (x >= 8 and x + w <= config.screen_width - 8 and y >= IM_TOPO and y + h <= IM_RODAPE
+                and all(x + w <= l or x >= r or y + h <= t or y >= b for l, t, r, b in obstaculos))
+
+        if livre(x0, y0):
+            return pos, anc, False
+        candidatos = ((x, y) for x in range(8, config.screen_width - w, 24)
+                      for y in range(IM_TOPO, IM_RODAPE - h, 24) if livre(x, y))
+        melhor = min(candidatos, key=lambda p: (p[0] - x0) ** 2 + (p[1] - y0) ** 2, default=None)
+        return (melhor, (0.0, 0.0), True) if melhor else (pos, anc, False)
 
     def _im_trajeto_texto(t):
         if not t["de"] or not t["para"]:
@@ -470,6 +512,8 @@ transform im_zoom_lento(t=2.0):
 screen im_mapa(semana):
     modal True
     zorder 50
+    key "shift_K_TAB" action Function(renpy.display.focus.focus_ordered, -1)
+    key "K_TAB" action Function(renpy.display.focus.focus_ordered, 1)
     default foco = im_foco_inicial(semana)
     default aberto = None
     default lista = False
@@ -558,7 +602,7 @@ screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):
                         hover_background None
                         selected_background None
                         selected_hover_background None
-                    at im_salta
+                    at (im_salta if im_animacoes_ligadas() else Transform())
                     use im_lugar_desenho(lg)
             else:
                 fixed:
@@ -571,17 +615,20 @@ screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):
         for lg in est["focaveis"]:
             $ cx = lg["cx"]
             if cx["img"]:
-                $ nome_lugar, pos_nome = _im_rotulo_lugar(lg["id"], cx)
+                $ nome_lugar, pos_nome = _im_rotulo_lugar(lg["id"], cx, est["voce"])
                 text nome_lugar style "im_nome_lugar" pos pos_nome xanchor 0.5
 
         # Marcador "Você".
         if desl is not None and desl.get("marcador") and desl["de"] in est["lugares"] and desl["para"] in est["lugares"]:
             $ ini_voce, anc0 = _im_pos_voce(desl["de"])
             $ fim_voce, anc1 = _im_pos_voce(desl["para"])
-            add im_voce_disp() anchor anc1 at im_anda(ini_voce[0], ini_voce[1], fim_voce[0], fim_voce[1], MAPA_TEMPO_MARCADOR)
+            if im_animacoes_ligadas():
+                add im_voce_disp() anchor anc1 at im_anda(ini_voce[0], ini_voce[1], fim_voce[0], fim_voce[1], MAPA_TEMPO_MARCADOR)
+            else:
+                add im_voce_disp() pos fim_voce anchor anc1
         elif est["voce"]:
             $ pos_voce, anc = _im_pos_voce(est["voce"])
-            if im_transicoes_ligadas():
+            if im_animacoes_ligadas():
                 add im_voce_disp() pos pos_voce anchor anc at im_voce_bob
             else:
                 add im_voce_disp() pos pos_voce anchor anc
@@ -590,9 +637,9 @@ screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):
         if aberto is None:
             for lg in est["focaveis"]:
                 if lg["pessoas"] and not (interativo and foco == lg["id"]):
-                    use im_balao(lg, False)
+                    use im_balao(lg, False, est["voce"], est)
             if interativo and foco in est["lugares"] and est["lugares"][foco]["pessoas"]:
-                use im_balao(est["lugares"][foco], True)
+                use im_balao(est["lugares"][foco], True, est["voce"], est)
 
 
 screen im_lugar_desenho(lg):
@@ -602,7 +649,7 @@ screen im_lugar_desenho(lg):
     if cx["img"]:
         if lg["estado_lugar"] == "fechado":
             add im_predio_imagem(cx) at im_fechado
-        elif lg["pessoas"] and im_transicoes_ligadas():
+        elif lg["pessoas"] and im_animacoes_ligadas():
             add im_predio_imagem(cx) at im_brilho
         else:
             add im_predio_imagem(cx)
@@ -617,12 +664,26 @@ screen im_lugar_desenho(lg):
                 text _("Você está aqui") style "im_lugar_text" size 14
 
 
-screen im_balao(lg, expandido):
+screen im_balao(lg, expandido, lugar_voce=None, est=None):
     # Um balão por lugar, desenhado pela tela (moldura creme, contorno escuro,
     # ponta para o lugar). Compacto: retratos empilhados, ícone e uma linha.
     # Expandido (foco): uma linha por pessoa com sala, atividade e frase.
     $ n = min(len(lg["pessoas"]), IM_BALAO_MAX)
-    $ pos_b, anc_b, anc_ponta = _im_pos_balao(lg["cx"], lg["balao"], n, expandido)
+    $ marcador = _im_pos_voce(lugar_voce)[0] if lugar_voce else None
+    $ pos_b, anc_b, anc_ponta = _im_pos_balao(lg["cx"], lg["balao"], n, expandido, marcador, lugar_voce == "galeria")
+    $ destacado = False
+    if expandido and est:
+        $ rotulos = []
+        for lugar in est["focaveis"]:
+            if lugar["cx"]["img"]:
+                $ nome, (rx, ry) = _im_rotulo_lugar(lugar["id"], lugar["cx"], lugar_voce)
+                $ metade = len(nome) * 5 + 8
+                $ rotulos.append((rx - metade, ry - 4, rx + metade, ry + 28))
+            if lugar["id"] != lg["id"] and lugar["pessoas"]:
+                $ bp, ba, ponta_outro = _im_pos_balao(lugar["cx"], lugar["balao"], min(len(lugar["pessoas"]), IM_BALAO_MAX), False, marcador, lugar_voce == "galeria")
+                $ bx, by = bp[0] - IM_BALAO_COMPACTO_W * ba[0], bp[1] - 76 * ba[1]
+                $ rotulos.append((bx - 4, by - 4, bx + IM_BALAO_COMPACTO_W + 4, by + 80))
+        $ pos_b, anc_b, destacado = _im_balao_livre(pos_b, anc_b, n, rotulos, marcador)
     $ longe = all(p["longe"] for p in lg["pessoas"])
     fixed:
         pos pos_b anchor anc_b
@@ -636,6 +697,8 @@ screen im_balao(lg, expandido):
                     vbox:
                         xsize IM_BALAO_EXPANDIDO_W - 26
                         spacing 6
+                        if destacado:
+                            text lg["nome"] style "im_balao_text" bold True
                         for p in lg["pessoas"][:IM_BALAO_MAX]:
                             hbox:
                                 spacing 8
@@ -661,9 +724,10 @@ screen im_balao(lg, expandido):
                         if im_icone(lg["pessoas"][0]["icone"]):
                             add im_icone(lg["pessoas"][0]["icone"], 32) yalign 0.5
                         text im_balao_linha(lg) style "im_balao_text" yalign 0.5 xmaximum IM_BALAO_COMPACTO_W - 140
-        add Transform(Solid("#2B2620", xysize=(16, 16)), rotate=45):
-            xpos anc_ponta[0] ypos anc_ponta[1]
-            xanchor 0.5 yanchor 0.5
+        if not destacado:
+            add Transform(Solid("#2B2620", xysize=(16, 16)), rotate=45):
+                xpos anc_ponta[0] ypos anc_ponta[1]
+                xanchor 0.5 yanchor 0.5
 
 
 screen im_painel_conteudo(lg, focar=True, entrar=True):
@@ -829,7 +893,10 @@ screen im_transicao(desl, cartao=False):
             text desl["texto_curto"] style "nb_texto" text_align 0.5 id "im_transicao_cartao"
         timer MAPA_TEMPO_CARTAO action Return(True)
     else:
-        add im_transicao_fundo(desl) at im_zoom_lento(desl["duracao"]) id "im_transicao_ilustracao"
+        if im_animacoes_ligadas():
+            add im_transicao_fundo(desl) at im_zoom_lento(desl["duracao"]) id "im_transicao_ilustracao"
+        else:
+            add im_transicao_fundo(desl) id "im_transicao_ilustracao"
         frame:
             yalign 1.0
             xfill True
