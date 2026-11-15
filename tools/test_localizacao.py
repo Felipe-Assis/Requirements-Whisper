@@ -43,6 +43,13 @@ def blocos_narrativos(text):
             if ident != "strings"]
 
 
+def placeholders_desatualizados(tl_text, source_text):
+    """IDs ativos cujo original comentado não existe mais no roteiro atual."""
+    current = {fala_recuperada(line) for line in source_text.splitlines()}
+    return [identifier for identifier, block in blocos_narrativos(tl_text)
+            if any(fala and fala not in current for fala in falas_originais(block))]
+
+
 def strings_traduzidas():
     """`old` → `new` de todos os blocos `translate english strings`."""
     pares = {}
@@ -75,6 +82,17 @@ class LocalizacaoTests(unittest.TestCase):
         divergente = '\n    # "Fala de antes"\n    "Fala de antes"\n'
         self.assertEqual([(None, '"Fala de antes"')], falas_originais(divergente))
 
+    def test_placeholder_ativo_desatualizado_continua_detectado(self):
+        roteiro = '    "{i}Fala nova.{/i}" id cena_aaaaaaaa\n    joana "Oi."\n'
+        tl = ('translate english cena_aaaaaaaa:\n\n    # "Fala nova."\n    "{i}Fala nova.{/i}"\n\n'
+              'translate english cena_bbbbbbbb:\n\n    # joana "Oi."\n    joana "Oi."\n\n'
+              '# Falas removidas em 2026-11-15:\n# cena_cccccccc  "Fala removida"\n')
+        # Só formatação divergente no original já é desatualização: o
+        # comentário precisa acompanhar a fala; arquivo comentado não conta.
+        self.assertEqual(["cena_aaaaaaaa"], placeholders_desatualizados(tl, roteiro))
+        corrigido = tl.replace('# "Fala nova."', '# "{i}Fala nova.{/i}"')
+        self.assertEqual([], placeholders_desatualizados(corrigido, roteiro))
+
     def test_placeholders_narrativos_ainda_correspondem_ao_roteiro(self):
         # O acervo recuperado repete o português; revisão editorial não pode manter a fala antiga.
         stale = []
@@ -82,10 +100,7 @@ class LocalizacaoTests(unittest.TestCase):
             source = ROOT / "game" / path.relative_to(ENGLISH)
             if not source.exists():
                 continue
-            current = {fala_recuperada(line) for line in source.read_text(encoding="utf-8-sig").splitlines()}
-            for identifier, block in blocos_narrativos(path.read_text(encoding="utf-8-sig")):
-                if any(fala and fala not in current for fala in falas_originais(block)):
-                    stale.append(identifier)
+            stale += placeholders_desatualizados(path.read_text(encoding="utf-8-sig"), source.read_text(encoding="utf-8-sig"))
         self.assertEqual([], stale, "Falas recuperadas sem correspondência no roteiro atual")
 
     def test_atributos_do_ingles_resolvem(self):
