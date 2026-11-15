@@ -1,0 +1,125 @@
+revisao_aprendizagem
+[rpytest] [exc]     - checklist_inicio_fim_e_resultado_fixo(maior=True)
+[rpytest] [exc]     - checklist_inicio_fim_e_resultado_fixo(maior=True) (0.996 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2446 |    28 passed |     0 xfailed |     0 failed |     0 xpassed |  2418 skipped |     0 not run
+[rpytest] Test hooks :    57 |    57 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :   108 |   108 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 44.828 s
+[rpytest] Status: PASSED 
+
+
+revisao_apoio_salvar
+[rpytest] [exc]     - cria_slots_e_recarrega_anterior
+[rpytest] [exc]     - cria_slots_e_recarrega_anterior (0.740 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2446 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  2445 skipped |     0 not run
+[rpytest] Test hooks :     1 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 2.330 s
+[rpytest] Status: PASSED 
+
+
+revisao_apoio_novo_processo
+[rpytest] [exc]     - carrega_slot_e_isola_partida(slot='depois')
+[rpytest] [exc]     - carrega_slot_e_isola_partida(slot='depois') (0.290 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2446 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  2444 skipped |     0 not run
+[rpytest] Test hooks :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    10 |    10 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 2.396 s
+[rpytest] Status: PASSED 
+
+
+ajuda_desafios
+[rpytest] [exc]     - sugestao_preserva_texto_ate_adotar
+[rpytest] [exc]     - sugestao_preserva_texto_ate_adotar (0.084 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2446 |    23 passed |     0 xfailed |     0 failed |     0 xpassed |  2423 skipped |     0 not run
+[rpytest] Test hooks :    47 |    47 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    87 |    87 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 30.477 s
+[rpytest] Status: PASSED 
+
+
+atividades
+[rpytest] [exc]     - planejamento_calcula_cobertura
+[rpytest] [exc]     - planejamento_calcula_cobertura (0.291 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2436 |     6 passed |     0 xfailed |     0 failed |     0 xpassed |  2430 skipped |     0 not run
+[rpytest] Test hooks :     7 |     7 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    29 |    29 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 5.278 s
+[rpytest] Status: PASSED 
+
+
+agenda_semanal
+[rpytest] [exc]     - salvar_reserva_feita_pela_interface
+[rpytest] [exc]     - salvar_reserva_feita_pela_interface (0.464 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2436 |    38 passed |     0 xfailed |     0 failed |     0 xpassed |  2398 skipped |     0 not run
+[rpytest] Test hooks :    77 |    77 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :   124 |   124 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 20.643 s
+[rpytest] Status: PASSED 
+
+
+oficina_saude
+[rpytest] [exc]     - selecionar_e_mover_mantem_bancada
+[rpytest] [exc]     - selecionar_e_mover_mantem_bancada (0.121 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2436 |    10 passed |     0 xfailed |     0 failed |     0 xpassed |  2426 skipped |     0 not run
+[rpytest] Test hooks :    11 |    11 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    36 |    36 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 4.103 s
+[rpytest] Status: PASSED 
+
+
+oficina_trocado
+[rpytest] [exc]     - tela_aplica_layout_e_teclado
+[rpytest] [exc]     - tela_aplica_layout_e_teclado (0.137 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2436 |    11 passed |     0 xfailed |     0 failed |     0 xpassed |  2425 skipped |     0 not run
+[rpytest] Test hooks :    23 |    23 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    53 |    53 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 5.207 s
+[rpytest] Status: PASSED 
+
+
+oficina_farol
+[rpytest] [exc]     - salva_motivo_nota_e_retorna
+[rpytest] [exc]     - salva_motivo_nota_e_retorna (0.581 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2436 |    12 passed |     0 xfailed |     0 failed |     0 xpassed |  2424 skipped |     0 not run
+[rpytest] Test hooks :    13 |    13 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    57 |    57 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 5.105 s
+[rpytest] Status: PASSED 
+
