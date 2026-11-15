@@ -43,11 +43,71 @@ def blocos_narrativos(text):
             if ident != "strings"]
 
 
-def placeholders_desatualizados(tl_text, source_text):
-    """IDs ativos cujo original comentado não existe mais no roteiro atual."""
+MARCACAO = re.compile(r"\[[^\]]+\]|\{/?[^{}]+\}")
+
+
+def pares_do_bloco(block):
+    """Pares (original comentado, linha ativa) de um bloco, na ordem do Ren'Py."""
+    linhas = [linha.strip() for linha in block.splitlines() if linha.strip()]
+    pares = []
+    for i, linha in enumerate(linhas):
+        if not linha.startswith("# "):
+            continue
+        seguinte = next((l for l in linhas[i + 1:] if not l.startswith("#")), None)
+        if seguinte is not None:
+            pares.append((fala_recuperada(linha[2:]), fala_recuperada(seguinte)))
+    return pares
+
+
+def texto_da_fala(fala):
+    return ast.literal_eval(fala[1]) if fala else None
+
+
+def placeholders_desatualizados(tl_text, source_text, portugues=()):
+    """IDs ativos cujo original comentado ou cuja linha ativa não acompanha o roteiro.
+
+    Esqueleto (ativo igual ao original): basta o original existir no roteiro.
+    Ativo diferente do original só é aceito como tradução se não for texto
+    português conhecido (roteiro, originais comentados ou `portugues`) e se
+    preservar tags e interpolações do original. A heurística não reconhece
+    um português antigo que não esteja em nenhuma dessas fontes.
+    """
     current = {fala_recuperada(line) for line in source_text.splitlines()}
-    return [identifier for identifier, block in blocos_narrativos(tl_text)
-            if any(fala and fala not in current for fala in falas_originais(block))]
+    blocos = blocos_narrativos(tl_text)
+    conhecido = set(portugues)
+    conhecido |= {texto_da_fala(f) for f in current if f}
+    conhecido |= {texto_da_fala(original) for _i, block in blocos for original, _a in pares_do_bloco(block) if original}
+    stale = []
+    for identifier, block in blocos:
+        for original, ativa in pares_do_bloco(block):
+            if not original or not ativa:
+                continue
+            if original not in current:
+                stale.append(identifier)
+                break
+            if ativa == original:
+                continue
+            ativo = texto_da_fala(ativa)
+            if ativo in conhecido or collections.Counter(MARCACAO.findall(ativo)) != collections.Counter(MARCACAO.findall(texto_da_fala(original))):
+                stale.append(identifier)
+                break
+    return stale
+
+
+def portugues_do_snapshot():
+    """Originais comentados das fontes recuperadas (português de 2026-11-09)."""
+    snapshot = json.loads((ROOT / "docs/validacao/recuperacao-ingles-local.json").read_text(encoding="utf-8"))
+    textos = set()
+    for item in snapshot["files"]:
+        for linha in item["source"].splitlines():
+            if linha.strip().startswith("# "):
+                fala = fala_recuperada(linha.strip()[2:])
+                if fala:
+                    try:
+                        textos.add(texto_da_fala(fala))
+                    except (ValueError, SyntaxError):
+                        pass
+    return textos
 
 
 def strings_traduzidas():
@@ -93,14 +153,40 @@ class LocalizacaoTests(unittest.TestCase):
         corrigido = tl.replace('# "Fala nova."', '# "{i}Fala nova.{/i}"')
         self.assertEqual([], placeholders_desatualizados(corrigido, roteiro))
 
+    def test_placeholder_ativo_defasado_com_comentario_correto(self):
+        # Caso da revisão: o original comentado acompanha o roteiro, mas a
+        # linha ativa (o que o jogador vê em inglês) ficou no português antigo.
+        roteiro = '    "{i}Fala nova.{/i}" id cena_aaaaaaaa\n'
+        tl = 'translate english cena_aaaaaaaa:\n\n    # "{i}Fala nova.{/i}"\n    "Fala antiga."\n'
+        self.assertEqual(["cena_aaaaaaaa"], placeholders_desatualizados(tl, roteiro))
+        # Português antigo conhecido, mesmo preservando as tags, também é defasado.
+        tl_tags = tl.replace('"Fala antiga."', '"{i}Fala antiga.{/i}"')
+        self.assertEqual(["cena_aaaaaaaa"], placeholders_desatualizados(tl_tags, roteiro, {"{i}Fala antiga.{/i}"}))
+        # Ativo de outra fala do roteiro não é tradução desta.
+        outro = '    "{i}Fala nova.{/i}" id cena_aaaaaaaa\n    "Outra fala."\n'
+        self.assertEqual(["cena_aaaaaaaa"], placeholders_desatualizados(tl.replace('"Fala antiga."', '"Outra fala."'), outro))
+
+    def test_traducao_inglesa_legitima_continua_aceita(self):
+        roteiro = '    "{i}Fala nova, [NOME_X].{/i}" id cena_aaaaaaaa\n    joana "Oi."\n'
+        tl = ('translate english cena_aaaaaaaa:\n\n    # "{i}Fala nova, [NOME_X].{/i}"\n    "{i}New line, [NOME_X].{/i}"\n\n'
+              'translate english cena_bbbbbbbb:\n\n    # joana "Oi."\n    joana "Hi."\n')
+        self.assertEqual([], placeholders_desatualizados(tl, roteiro))
+        # Esqueleto (ativo = comentário = roteiro) também passa.
+        esqueleto = tl.replace('"{i}New line, [NOME_X].{/i}"', '"{i}Fala nova, [NOME_X].{/i}"')
+        self.assertEqual([], placeholders_desatualizados(esqueleto, roteiro))
+        # Tradução que perde tag ou interpolação do original não é aceita.
+        sem_nome = tl.replace('"{i}New line, [NOME_X].{/i}"', '"{i}New line.{/i}"')
+        self.assertEqual(["cena_aaaaaaaa"], placeholders_desatualizados(sem_nome, roteiro))
+
     def test_placeholders_narrativos_ainda_correspondem_ao_roteiro(self):
         # O acervo recuperado repete o português; revisão editorial não pode manter a fala antiga.
         stale = []
+        portugues = portugues_do_snapshot()
         for path in ENGLISH.rglob("*.rpy"):
             source = ROOT / "game" / path.relative_to(ENGLISH)
             if not source.exists():
                 continue
-            stale += placeholders_desatualizados(path.read_text(encoding="utf-8-sig"), source.read_text(encoding="utf-8-sig"))
+            stale += placeholders_desatualizados(path.read_text(encoding="utf-8-sig"), source.read_text(encoding="utf-8-sig"), portugues)
         self.assertEqual([], stale, "Falas recuperadas sem correspondência no roteiro atual")
 
     def test_atributos_do_ingles_resolvem(self):
