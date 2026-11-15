@@ -6,7 +6,8 @@ Referências enviadas pelo autor em 15/11/2026. As sete capturas ficam em `2026-
 - [ ] **Em andamento:** corrigir posição das consultas e investigar enquadramento e continuidade ao terminar a semana.
 - [ ] Produzir e integrar terraço diurno com iluminação e ocupação próprias, mantendo a versão noturna.
 - [x] Apresentar nova proposta de Edson, sem substituir suas poses.
-- [ ] Obter aprovação de Edson antes de propagar seu novo desenho.
+- [x] Obter aprovação de Edson antes de propagar seu novo desenho: proposta 2 aprovada no feedback seguinte.
+- [ ] Propagar proposta 2 de Edson nas poses e retratos, mantendo traço e objetos.
 - [ ] Propagar a barba cheia de Otávio, aprovada pelo autor, preservando expressões e figurinos.
 - [ ] Revisar, testar, integrar na main local e registrar limpeza e limitações.
 

@@ -1,0 +1,22 @@
+# Celular, reações, dias e garrafa
+
+Complemento aprovado pelo autor em 15/11/2026. Capturas em `2026-11-15-feedback-celular-reacoes/`.
+
+- [x] Registrar feedback e preservar quatro capturas.
+- [ ] **Em andamento:** investigar notificações de amizade repetidas e avisos de mensagem recebida.
+- [ ] Acrescentar cerca de um segundo de “digitando…” no chat roteirizado, com histórico maior e menor espaço vazio nas opções.
+- [ ] Ampliar curadoria de emotes, variedade e presença; conferir âncoras sobre a cabeça com sprites e câmera reais.
+- [ ] Tornar mudanças de dia explícitas e reconhecíveis; continuidade pertence à frente Startup já aberta.
+- [ ] Gerar sprite de garrafa vazia e usar conforme quantidade real de água.
+- [x] Registrar aprovação da proposta 2 de Edson.
+- [ ] Gerar poses e retratos de Edson conforme proposta aprovada, revisar e integrar.
+
+## Comportamento esperado
+
+Mensagem roteirizada de personagem remoto deve ter sinal breve do celular antes da fala, com som e vibração visual coerentes e respeitando preferências. Avisos de amizade devem corresponder a ganhos reais: investigar antes de deduplicar; a captura mostra duas entradas iguais com total 2/10. A digitação local não deve bloquear indefinidamente, vazar resposta para outro contato nem conceder pontos duplicados após fechar, carregar ou retornar no histórico. Preservar o backend remoto e seu tratamento assíncrono.
+
+Emotes podem combinar sinais, faces estilizadas e balões de pensamento. `!`, `?` e `...` continuam válidos e são exemplos, sem limitar a iconografia. Ampliar reações com intenção narrativa, sem inferência cega por pontuação. Conferir densidade por rota e âncoras nos enquadramentos mais comuns; não confundir silêncio visual com falta de emoção em toda fala.
+
+A garrafa permanece na mochila quando vazia, mas sua imagem deve mostrar ausência de água. Reabastecer restaura o sprite correspondente; estado parcial também deve ser coerente com a barra.
+
+Edson aprovado conforme `../reviews/2026-11-15-feedback-paralelo-startup/proposta-npcs-02.png`: aparência perto de 35 anos, pele um pouco mais escura, olhos/sobrancelhas maduros, hairline mais baixa e camiseta sob colete. Otávio segue a primeira proposta aprovada, com barba cheia. Não alterar Joseph.
