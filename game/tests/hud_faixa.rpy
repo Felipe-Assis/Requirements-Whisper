@@ -265,7 +265,12 @@ testsuite hud_faixa_colisoes:
         screenshot rw_insp.cap("hud_simultaneos_depois", maior)
         pause until not screen "hud_avisos" timeout 25
 
+    # Com transições ligadas ainda há uma transição em curso quando a fala aparece; o clique só a encerra e o
+    # diálogo não avança (observado: `choice` não chega). Este caso mede o HUD, não a transição: fixa
+    # transitions=0 (o `after testcase` da suíte devolve o valor original).
     testcase escolha_esconde_avisos:
+        $ renpy._rw_hudc_transicoes_original = _preferences.transitions
+        $ _preferences.transitions = 0
         $ persistent.texto_maior = False
         run Jump("rw_hud_escolha")
         pause until "Antes da escolha."
@@ -282,6 +287,11 @@ testsuite hud_faixa_colisoes:
         # Retomam depois da escolha, sem duplicar.
         assert eval len(hud_fila.itens) == 2
         screenshot rw_insp.cap("hud_escolha_depois")
+
+    # O caso anterior mudou as transições; o `after testcase` precisa tê-las devolvido.
+    testcase preferencias_de_transicao_voltam_depois_da_escolha:
+        assert eval _preferences.transitions == getattr(renpy, "_rw_hudc_transicoes_original", _preferences.transitions)
+        assert eval persistent.texto_maior == renpy._rw_hudc_prefs[0]
 
     testcase avisos_no_mapa:
         parameter maior = [False, True]
