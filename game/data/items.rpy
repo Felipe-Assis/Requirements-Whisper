@@ -90,7 +90,15 @@ image item notebook_mesa = ConditionSwitch(
 
 
 # Garrafinha
-image item garrafinha = Transform("images/evolucao/objetos/garrafinha.png", xysize=(440, 440), fit="contain")
-image item garrafinha_small = Transform("images/evolucao/objetos/garrafinha.png", xysize=(220, 220), fit="contain")
-image item garrafinha_idle = Transform("images/evolucao/objetos/garrafinha.png", xysize=(128, 128), fit="contain")
-image item garrafinha_hover = Transform("images/evolucao/objetos/garrafinha.png", xysize=(128, 128), fit="contain")
+image item garrafinha = Transform(ConditionSwitch(
+    "garrafinha_cheia", "images/evolucao/objetos/garrafinha.png",
+    "True", "images/evolucao/objetos/garrafinha_vazia.png"), xysize=(440, 440), fit="contain")
+image item garrafinha_small = Transform(ConditionSwitch(
+    "garrafinha_cheia", "images/evolucao/objetos/garrafinha.png",
+    "True", "images/evolucao/objetos/garrafinha_vazia.png"), xysize=(220, 220), fit="contain")
+image item garrafinha_idle = Transform(ConditionSwitch(
+    "garrafinha_cheia", "images/evolucao/objetos/garrafinha.png",
+    "True", "images/evolucao/objetos/garrafinha_vazia.png"), xysize=(128, 128), fit="contain")
+image item garrafinha_hover = Transform(ConditionSwitch(
+    "garrafinha_cheia", "images/evolucao/objetos/garrafinha.png",
+    "True", "images/evolucao/objetos/garrafinha_vazia.png"), xysize=(128, 128), fit="contain")
