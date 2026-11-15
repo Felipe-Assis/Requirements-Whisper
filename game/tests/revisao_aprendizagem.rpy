@@ -202,6 +202,13 @@ testsuite revisao_aprendizagem:
         $ chosen_job = "corporativo"
         $ persistent.texto_maior = maior
         run Jump("co_02_ciclo_legado")
+        advance until screen "av_documento_tela"
+        assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "co_doc_ciclo_legado"
+        pause until "Ciclo do sistema legado"
+        pause until "1. Entender o que já existe"
+        pause until "7. Operar e aprender"
+        assert eval "co_ok_manutencao" not in aprendizagem
+        keysym "K_ESCAPE"
         advance until screen "choice"
         click id "choice_resolver"
         run Function(renpy.set_focus, "choice", "choice_opcao_0")

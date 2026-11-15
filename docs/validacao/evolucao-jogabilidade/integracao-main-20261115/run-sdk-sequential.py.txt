@@ -1,0 +1,72 @@
+from pathlib import Path
+import subprocess
+import os
+import json
+import hashlib
+import re
+import time
+
+RUN = Path(__file__).resolve().parent
+MANIFEST = json.loads((RUN / "proveniencia-main.json").read_text(encoding="utf-8"))
+PROJECT = Path(MANIFEST["sdk_snapshot"])
+SDK = Path("C:/Program Files (x86)/renpy-8.5.3-sdk")
+ENV = dict(os.environ, PYTHONIOENCODING="utf-8",
+           TEMP=str(RUN / "tmp"), TMP=str(RUN / "tmp"),
+           RW_INSPECAO_DIR=str(RUN / "capturas"), RW_INSPECAO_FASE="main",
+           RW_E8_MAIN_DIR=str(RUN))
+SUITES = [
+    "portal_integracao", "portal_vagas", "tutorial_preferencias", "tutorial_guiado",
+    "dispositivos", "dispositivos_feedback", "dispositivos_emote",
+    "dispositivos_sem_duplicacao", "dispositivos_mute_emotes",
+    "revisao_aprendizagem", "documentos_estudos", "audio_local", "audio_reacoes",
+    "e8_main_abertura_real",
+]
+
+def verify_sources():
+    for record in MANIFEST["tracked_source_files"]:
+        assert hashlib.sha256((PROJECT / record["path"]).read_bytes()).hexdigest() == record["sha256"], record["path"]
+
+def run_one(name):
+    verify_sources()
+    command = [str(SDK / "lib/py3-windows-x86_64/python.exe"), str(SDK / "renpy.py"), str(PROJECT)]
+    if name == "lint":
+        command += ["lint", "--savedir", str(RUN / "saves-lint")]
+    else:
+        command += ["test", name, "--savedir", str(RUN / ("saves-" + name)), "--hide-execution", "all", "--overwrite-screenshots"]
+    header = (f"source_branch=main tested_commit={MANIFEST['tested_commit']}\n"
+              f"source_files_sha256={MANIFEST['source_files_sha256']}\n"
+              f"font_DejaVuSans_sha256={MANIFEST['sdk_fonts'][0]['sha256']}\n"
+              f"command={command!r}\n")
+    print("START " + name + " | main@" + MANIFEST["tested_commit"][:7], flush=True)
+    started = time.monotonic()
+    try:
+        process = subprocess.run(command, capture_output=True, env=ENV, timeout=360)
+        output = (process.stdout + process.stderr).decode("utf-8", errors="replace")
+        code = process.returncode
+    except subprocess.TimeoutExpired as error:
+        output = ((error.stdout or b"") + (error.stderr or b"")).decode("utf-8", errors="replace")
+        output += "\nRUNNER TIMEOUT after 360 seconds; process terminated by subprocess.run.\n"
+        code = 124
+    elapsed = round(time.monotonic() - started, 3)
+    (RUN / ("sdk-" + name + ".txt")).write_text(header + output, encoding="utf-8")
+    status_match = re.search(r"\[rpytest\] Status:\s*(\w+)", output)
+    status = status_match[1] if status_match else ("PASS" if code == 0 and name == "lint" else "FAIL")
+    record = {"suite": name, "exit_code": code, "status": status, "seconds": elapsed,
+              "command": command,
+              "summary": [line.rstrip() for line in output.splitlines() if any(word in line for word in ("Test cases :", "Assertions :", "Test hooks :", "Status:", "RUNNER TIMEOUT"))]}
+    print("END " + name + " | exit=" + str(code) + " status=" + status + " seconds=" + str(elapsed), flush=True)
+    for line in record["summary"]:
+        print(line, flush=True)
+    return record
+
+results = []
+try:
+    for suite in ["lint"] + SUITES:
+        results.append(run_one(suite))
+        (RUN / "sdk-resultados.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+finally:
+    verify_sources()
+    (RUN / "sdk-finally.json").write_text(json.dumps({
+        "source_files_unchanged": True, "snapshot": str(PROJECT), "completed_suites": len(results),
+        "cleanup": "preservar evidencias pequenas; conferir e excluir somente snapshots desta execucao apos diagnostico"
+    }, indent=2) + "\n", encoding="utf-8")

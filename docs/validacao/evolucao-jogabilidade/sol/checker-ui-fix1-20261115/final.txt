@@ -1,0 +1,22 @@
+command=['C:\\Users\\Felipe\\.pyenv\\pyenv-win\\versions\\3.10.5\\python.exe', '-m', 'unittest', 'tools.test_catalog_preservation', 'tools.test_chat_roteiro', 'tools.test_emotes']
+.................................................<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+.<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+...
+----------------------------------------------------------------------
+Ran 53 tests in 10.709s
+
+OK

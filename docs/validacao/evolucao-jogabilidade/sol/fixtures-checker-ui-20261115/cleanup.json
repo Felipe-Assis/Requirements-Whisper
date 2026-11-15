@@ -1,0 +1,18 @@
+{
+  "target": "X:/dev-tmp/Requirements-Whisper/sol-e8-fixtures-20261115a",
+  "bytes_before_attempt": 109192854,
+  "reparse_points": 0,
+  "running_python_renpy_processes_using_target": 0,
+  "result": "blocked by policy before process creation",
+  "retried_or_alternate_mechanism": false,
+  "remains_confirmed": true,
+  "old_blocked_root_untouched": true,
+  "old_blocked_root_remains_confirmed": true,
+  "checked_utc": "2026-11-15T05:27:09.856758+00:00",
+  "free_bytes_after": {
+    "C": 75609763840,
+    "X": 336238469120
+  },
+  "owner": "coordinator",
+  "next_review": "independent review of task_78fb13708966"
+}

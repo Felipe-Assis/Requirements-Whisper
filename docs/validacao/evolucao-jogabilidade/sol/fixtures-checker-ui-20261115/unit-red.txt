@@ -1,0 +1,2 @@
+command=['C:/Program Files (x86)/renpy-8.5.3-sdk/lib/py3-windows-x86_64/python.exe', '-m', 'unittest', 'tools.test_catalog_preservation']
+C:\Program Files (x86)\renpy-8.5.3-sdk\lib\py3-windows-x86_64\python.exe: No module named unittest

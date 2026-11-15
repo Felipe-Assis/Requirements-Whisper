@@ -1,0 +1,192 @@
+[
+  {
+    "path": "baseline-final-finally.json",
+    "sha256": "480e3a4b08d4542ebdb56c0d63fd1c46ab410b7994f477312729939a874b5198",
+    "bytes": 127
+  },
+  {
+    "path": "baseline-final.txt",
+    "sha256": "a2de10ad0e203946b2525edd6161febec858bff8ac6f4c0acdc44abd944a57da",
+    "bytes": 375
+  },
+  {
+    "path": "baseline-lint-finally.json",
+    "sha256": "3f22bef47f020e1a189120f96df769dcef0a6b35cda3cb0134a97589bdc5e985",
+    "bytes": 128
+  },
+  {
+    "path": "baseline-lint.txt",
+    "sha256": "d3a456d609cfef020bb05f7b053ab3445b27537254fb7d460c4dccb2fcbc96ef",
+    "bytes": 966
+  },
+  {
+    "path": "baseline.json",
+    "sha256": "5d59e6a5eb1da37cab818ee301101f26c940c2a8031d76981177e2ed049d6c4e",
+    "bytes": 60167
+  },
+  {
+    "path": "checker-final.json",
+    "sha256": "7aa25335807d0c295ff0c04a54c401f0e5d8aa419bba4f8f91deeb835baaaf2c",
+    "bytes": 8072
+  },
+  {
+    "path": "checker-final.txt",
+    "sha256": "6dbad0f0bdb96453e8df694ff705e09dc6df906969e7724e58efd22473c29df8",
+    "bytes": 5144
+  },
+  {
+    "path": "checker-green1.json",
+    "sha256": "7aa25335807d0c295ff0c04a54c401f0e5d8aa419bba4f8f91deeb835baaaf2c",
+    "bytes": 8072
+  },
+  {
+    "path": "checker-green1.txt",
+    "sha256": "1d3f19c5fe63fb85e1f6fcbbf190cb4be8c1f69aedc905a21b3c51633094ab82",
+    "bytes": 5145
+  },
+  {
+    "path": "checker-red.json",
+    "sha256": "f7bd96ddf3be101f2e27b53dd36bae4e2ff710ee06941eae946ca807b76ad339",
+    "bytes": 8604
+  },
+  {
+    "path": "final-dispositivos-finally.json",
+    "sha256": "2508aa16ed27bb19b7b4e28ac3f51fb4fafd332090ad5a2b2aa5adc2893bfa9e",
+    "bytes": 141
+  },
+  {
+    "path": "final-dispositivos.txt",
+    "sha256": "e0c910dbb0222e22b44897e8d86c791bb857a9df5e843a500c6512614ae18567",
+    "bytes": 1284
+  },
+  {
+    "path": "final-lint-finally.json",
+    "sha256": "3e4438eb18f60ed9ffa030ef3ee833ae6fd4031198d30a476bf8ca9d206ee133",
+    "bytes": 140
+  },
+  {
+    "path": "final-lint.txt",
+    "sha256": "16b2b39895ca8abae13388331e3b6af54986a0f67d4a52f0e757ff835ac003e1",
+    "bytes": 963
+  },
+  {
+    "path": "final-portal_vagas-finally.json",
+    "sha256": "9044a37fc019e64b3a42143e92dacc95c7f737d5dc0983488fb5a359d677f4d7",
+    "bytes": 141
+  },
+  {
+    "path": "final-portal_vagas.txt",
+    "sha256": "3cf0ecb0e9d894dd6a5942b342f961b5c2ddb57cec35ddd93ca5531f652bc361",
+    "bytes": 1284
+  },
+  {
+    "path": "final-revisao_aprendizagem-finally.json",
+    "sha256": "d36537aed7747a3e5f5b2c6b3e56ad16f50f8ef3f0c05666eeefa301f5d7363d",
+    "bytes": 140
+  },
+  {
+    "path": "final-revisao_aprendizagem.txt",
+    "sha256": "716b843446b384bfb3a1c7fdda22f93663bb38c98d2290f6500277d999ee32ac",
+    "bytes": 1308
+  },
+  {
+    "path": "final-verification.json",
+    "sha256": "d5ac0a702365ed062e60bb9ed84daeab1f77bd0cf69122fea97f94a4790c59ea",
+    "bytes": 1090
+  },
+  {
+    "path": "green-revisao_aprendizagem-destaque_real_no_legado_com_foco_em_outra_alternativa-finally.json",
+    "sha256": "b90a23a6b7ab6a10d8ee1c94adec59686a4f90447d8ed7ba937ced6484cb3d61",
+    "bytes": 129
+  },
+  {
+    "path": "green-revisao_aprendizagem-destaque_real_no_legado_com_foco_em_outra_alternativa.txt",
+    "sha256": "c787acf964a6d4535a89fb64494ece93c64cad6a7abd4faabe56a95c62189c49",
+    "bytes": 5089
+  },
+  {
+    "path": "green2-revisao_aprendizagem-destaque_real_no_legado_com_foco_em_outra_alternativa-finally.json",
+    "sha256": "58e2cfcfc3e85b69099aa6ebf45eed62ea41e91ea62fb67047f51311c161c21d",
+    "bytes": 140
+  },
+  {
+    "path": "green2-revisao_aprendizagem-destaque_real_no_legado_com_foco_em_outra_alternativa.txt",
+    "sha256": "f139b0844a5e1d202372245535b676cbc6463c3cb55dc0c3ccc5c43b14a4ddd7",
+    "bytes": 1472
+  },
+  {
+    "path": "instrumentation-notes.txt",
+    "sha256": "6775e8077318a056503cbac6b57c54a886e901e9a3abbe475ea8b1964ecb9d3c",
+    "bytes": 910
+  },
+  {
+    "path": "lint-extra-argument-report.txt",
+    "sha256": "5b7e919a97ea2325fb0ad950f1ede9c0f76afe54d084e08ee2df089cd4123be9",
+    "bytes": 598
+  },
+  {
+    "path": "protection-verification.json",
+    "sha256": "4192b7ca2b453fccc5a0e7fa452242e95895a6e9b4b57f6acfba0f0cfbcb48b5",
+    "bytes": 529
+  },
+  {
+    "path": "red-revisao_aprendizagem-destaque_real_no_legado_com_foco_em_outra_alternativa-finally.json",
+    "sha256": "65229f603fe29ab4ef91869e2b8a8559b64fa2396fd765249e79a5cdf5a6a560",
+    "bytes": 140
+  },
+  {
+    "path": "red-revisao_aprendizagem-destaque_real_no_legado_com_foco_em_outra_alternativa.txt",
+    "sha256": "a614f854807108544331579b336b1c42c4c7000a90eadd5d2dfde2a490e35216",
+    "bytes": 5047
+  },
+  {
+    "path": "red-revisao_aprendizagem.destaque_real_no_legado_com_foco_em_outra_alternativa-finally.json",
+    "sha256": "3adb2b0ab6a38978200951141247262ba5b151a37c3ff1e511a154015c6d3efe",
+    "bytes": 140
+  },
+  {
+    "path": "red-revisao_aprendizagem.destaque_real_no_legado_com_foco_em_outra_alternativa.txt",
+    "sha256": "d1a66307e32922c8d28b3bea292626848213db8c479956c79d872840741a5baf",
+    "bytes": 1651
+  },
+  {
+    "path": "repair-report.py.txt",
+    "sha256": "985a6d71407d8c884026b522e58dd5e2a92124d1a34c940c693b872c12248591",
+    "bytes": 2656
+  },
+  {
+    "path": "report-utf8-render.png",
+    "sha256": "01ef000e604338767fa8cc49f2e0ed7123b49fd9b98cb836d103f5b61aef531c",
+    "bytes": 50937
+  },
+  {
+    "path": "sdk-run.py.txt",
+    "sha256": "a329eb8fb9eac4ca8ec075e671535c2dce77e4d33db9dec91e1ec7c444c2950b",
+    "bytes": 1549
+  },
+  {
+    "path": "unit-final.txt",
+    "sha256": "a788fe347e246795ea2befc6f65b92e9b10b65dd2a51f46a75da48349a71f9bb",
+    "bytes": 1380
+  },
+  {
+    "path": "unit-green1.txt",
+    "sha256": "264f2bfd1c7fb948284e4a2a2f4cd0ee319853be40f0eb1d4208d467d1f85b76",
+    "bytes": 257
+  },
+  {
+    "path": "unit-override-red.txt",
+    "sha256": "07ae61db55c50675ae43e15e94084a762774aa16f796ec7aed127d89e4d41a2c",
+    "bytes": 2148
+  },
+  {
+    "path": "unit-red-python310.txt",
+    "sha256": "702b0fef61ff84421ff2be4c55989d853734953d08d384fd3eee02f46b542baa",
+    "bytes": 7753
+  },
+  {
+    "path": "unit-red.txt",
+    "sha256": "4d023b96218708812e2b70bf9b711cc2019696683a40a9f90ee3eb6dbf6d0c6c",
+    "bytes": 237
+  }
+]

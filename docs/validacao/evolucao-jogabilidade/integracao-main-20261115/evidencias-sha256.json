@@ -1,0 +1,401 @@
+[
+  {
+    "source": "camadas_curriculo.json",
+    "original_sha256": "047873d76a78028a1215b522200639f89382e5971841fe5d5d54637ccedead58",
+    "preserved": "camadas_curriculo.json",
+    "preserved_sha256": "2131e67f66d4c5a872b92586840771b63def2323e2180aa319ce9e17b39c3914"
+  },
+  {
+    "source": "camadas_portal.json",
+    "original_sha256": "8b7759d9f81c1db45d223a1ea1836d21f34b0ae9e19a62cc4853ac939040537d",
+    "preserved": "camadas_portal.json",
+    "preserved_sha256": "58b72472cac63472c6ba6dd6ac28bb135c639169f246a810f66ead1033c7b732"
+  },
+  {
+    "source": "catalogo-main.json",
+    "original_sha256": "3870c3aa285f0a97d3a52b0e79aacd932710149dd1e6ce4575705985f1a51742",
+    "preserved": "catalogo-main.json",
+    "preserved_sha256": "f7bd96ddf3be101f2e27b53dd36bae4e2ff710ee06941eae946ca807b76ad339"
+  },
+  {
+    "source": "catalogo-sentinelas-diagnostico.json",
+    "original_sha256": "11b4582efe89e8002981468b81f20166d872fed0de4c2c9a115b89a6b2b1ece7",
+    "preserved": "catalogo-sentinelas-diagnostico.json",
+    "preserved_sha256": "f040ec32e4795c15ae2883794ce41221a5ec2e1db6220876b24fe05134ea3c9c"
+  },
+  {
+    "source": "fallback_sintetico.json",
+    "original_sha256": "a1baaf26489f937b893e296c6301bfe1da9c06eb994f12c1084e0fc6810b6aaf",
+    "preserved": "fallback_sintetico.json",
+    "preserved_sha256": "3f985d7b88eacbc2f2112a2852462061e9f781472d08655f969bbc5bd7113aad"
+  },
+  {
+    "source": "fluxo_real_corporativo.json",
+    "original_sha256": "2741282fb8fb3f13f8887d62aa76b2d8a56d3fc7eae6e41114e83472d7ba174e",
+    "preserved": "fluxo_real_corporativo.json",
+    "preserved_sha256": "d3d36acac342149196926124fd6254b937ff719251b7660595a608e462eb0c6d"
+  },
+  {
+    "source": "fluxo_real_saude.json",
+    "original_sha256": "d76921c4e9a4462edf424e3c3481b848987f3bb3ac8c18f7b691b0ce8f17fb17",
+    "preserved": "fluxo_real_saude.json",
+    "preserved_sha256": "a282ef937f8bd481578e7cae8af2eb05ebffc302773d6e1db430e5107a723685"
+  },
+  {
+    "source": "fluxo_real_startup.json",
+    "original_sha256": "2abd2a1a440bbf149cd6b120dde0a4dadaf81829057d683fb19f07a3fec57e88",
+    "preserved": "fluxo_real_startup.json",
+    "preserved_sha256": "ce118cf1983f37c8ee21bf5ed75b8ce7dc0221caca636d53873c95f81da82ec7"
+  },
+  {
+    "source": "proveniencia-main.json",
+    "original_sha256": "8fe5cf172804fc012da40165dc74f727ec83ef4cdf211c5053f28dc9df4a8b45",
+    "preserved": "proveniencia-main.json",
+    "preserved_sha256": "445fe1b16e0c89b5529d5f4a0f2480078e1fd854883578edd3041efaf9c204a8"
+  },
+  {
+    "source": "python-resultados.json",
+    "original_sha256": "c7150283cc19099fa8793050c4cb7e47e83fcc7468389dfbf780c905c3e2b7ea",
+    "preserved": "python-resultados.json",
+    "preserved_sha256": "610b55adef958fa3bfb379571e9d60ea7c340aa25dec87c3c48409282970b68f"
+  },
+  {
+    "source": "sdk-finally.json",
+    "original_sha256": "e70435f22013c04d92c3424c7d63e6b78a1c7f73f352a05ae44de6b99083f55a",
+    "preserved": "sdk-finally.json",
+    "preserved_sha256": "93d7a074382354248be01446b11ea8aa5853f76cd5ba67006c921ca272fbafe0"
+  },
+  {
+    "source": "sdk-resultados.json",
+    "original_sha256": "24d8c45bd406a15e40d41ee091a13cf812cfcba32a51b2bddbc9c865e729f4f3",
+    "preserved": "sdk-resultados.json",
+    "preserved_sha256": "19366628107f02444b3ebd38b5d591f596d044d7c7a526855334a3445f336879"
+  },
+  {
+    "source": "catalogo-main.txt",
+    "original_sha256": "341bb71db08ae1559842f48e3f3c30ee81b6776a509a78cd48596d369f67e3ef",
+    "preserved": "catalogo-main.txt",
+    "preserved_sha256": "14c84029a74f367afe893a7e991ba9d6da24a0c652bb1c1ede082677d9cc3453"
+  },
+  {
+    "source": "python-discover.txt",
+    "original_sha256": "9ab3cfa69156efaab79fbb04a1b85dce7b25714813924441154f9e8dba30b1c4",
+    "preserved": "python-discover.txt",
+    "preserved_sha256": "b9c590f9ccf26f668d2c74c7be2121990ebb7fddfea9fae3ee4380a38512fa24"
+  },
+  {
+    "source": "sdk-audio_local.txt",
+    "original_sha256": "387cf6365693d5ff3ccdd99f75d4f41b5e1be7a2429a72a670a1eda832abb423",
+    "preserved": "sdk-audio_local.txt",
+    "preserved_sha256": "24f78f1ab825f236e5012075a08285db3f0def4d2198addd86d5d1652e6f4c88"
+  },
+  {
+    "source": "sdk-audio_reacoes.txt",
+    "original_sha256": "2fb0a0c9150c9a6c284a29f3f7ac6172b9b3655d42d527955287056e71684e86",
+    "preserved": "sdk-audio_reacoes.txt",
+    "preserved_sha256": "90d158a68b9a886ec264b2247d1902ac1c5963511612a392e5376178d103a5a6"
+  },
+  {
+    "source": "sdk-camadas-estaveis.txt",
+    "original_sha256": "02d71277f5053edf2651acea445dbfbb4f15d4dedd370a78b6a063c42815496f",
+    "preserved": "sdk-camadas-estaveis.txt",
+    "preserved_sha256": "a3fea25ebab41b0232606d2a5edfcc88a27e8a5b7145cd35c3e754d08d5e368b"
+  },
+  {
+    "source": "sdk-dispositivos.txt",
+    "original_sha256": "c87e62deefdb139d3ca65f87b66eb9e3095214b52e828ac0704563aca2f977be",
+    "preserved": "sdk-dispositivos.txt",
+    "preserved_sha256": "a3611ad47264e5a427e28c7ffc2ad506f1518c1473a8bfb35f96aa2bdc24409a"
+  },
+  {
+    "source": "sdk-dispositivos_emote.txt",
+    "original_sha256": "c0d0cc03d4e618744ffc1b5fb9a010ac3ed485403388c89d7542745477921d8e",
+    "preserved": "sdk-dispositivos_emote.txt",
+    "preserved_sha256": "96c73cb5d6404a62f2ac2d91a08551b763d4ed4ba4bc2bc1bf3f2ef5764ae0f2"
+  },
+  {
+    "source": "sdk-dispositivos_feedback.txt",
+    "original_sha256": "eded54dcb86fbb2d75251592bbb9042ade0f10e4e1b365031393da516cbcdb45",
+    "preserved": "sdk-dispositivos_feedback.txt",
+    "preserved_sha256": "f00e3f8fd3db8810f9b2ab4ae13225d8f3f323e40f506890c5238db6868a1d12"
+  },
+  {
+    "source": "sdk-dispositivos_mute_emotes.txt",
+    "original_sha256": "ab8972b9f5d0464f89a4eb8fa81d658237ac62383ef62ca49640766d1cc86a12",
+    "preserved": "sdk-dispositivos_mute_emotes.txt",
+    "preserved_sha256": "9e0d501c95cb87c1c2f4cc20dfec5897b22ccdbd9988886cea48821cbff72661"
+  },
+  {
+    "source": "sdk-dispositivos_sem_duplicacao.txt",
+    "original_sha256": "71f484e8e560a176b81cb9f2a073ce7267bf885a46927c24269b3774acb5e066",
+    "preserved": "sdk-dispositivos_sem_duplicacao.txt",
+    "preserved_sha256": "eec3746be5b388141894c21c4562b136ccdf41dc8d10b79f27f31ff2d531f5e5"
+  },
+  {
+    "source": "sdk-documentos_estudos.txt",
+    "original_sha256": "28242d6c7ebe3099f2d4f7e58ee63f49552459e9a78e371e3b2a9554e23006c6",
+    "preserved": "sdk-documentos_estudos.txt",
+    "preserved_sha256": "23d56f9392b826120f9dd891bf18d6ce101f9e2a84421d9943ac7caff9e019d9"
+  },
+  {
+    "source": "sdk-e8_main_abertura_real.txt",
+    "original_sha256": "084e3efccd6dc6e3acd21240869b11b20cad58c54a4db7a6e7d6cac552b24f0f",
+    "preserved": "sdk-e8_main_abertura_real.txt",
+    "preserved_sha256": "231e050b46eb96522ac47bc7e3f3e72a1bc13de225bcf9f7a9569fdfc97c7c58"
+  },
+  {
+    "source": "sdk-lint.txt",
+    "original_sha256": "0bdae29e7cec09f27389d59cde175bd7d524b67e49fa9672d30cd4be794c44a3",
+    "preserved": "sdk-lint.txt",
+    "preserved_sha256": "fb1c2f0d2e1cb1f731c009a5a5a08824e593de662350829fff4572e8b9900410"
+  },
+  {
+    "source": "sdk-portal_integracao.txt",
+    "original_sha256": "49512814f0615fc60080580244ca293d65e8263686dcbd30400a69ec66066902",
+    "preserved": "sdk-portal_integracao.txt",
+    "preserved_sha256": "c7ac75a208e2d9eb38e0547823c712ed2d8c03b0583aeba6ccff1bf08be72df2"
+  },
+  {
+    "source": "sdk-portal_vagas.txt",
+    "original_sha256": "c82812989368bcb1b8010c7d2545b6dd505f4108abf9944d82b1cccdee78cc9e",
+    "preserved": "sdk-portal_vagas.txt",
+    "preserved_sha256": "0ee02176a2255eafb923ec263038696d991e49cf25e6d63648bf5a67d89cb0f0"
+  },
+  {
+    "source": "sdk-revisao_aprendizagem.txt",
+    "original_sha256": "1eae3a6d2c7659c3246795f022984831c8fd7793f0eb7398b5f75befc54049f6",
+    "preserved": "sdk-revisao_aprendizagem.txt",
+    "preserved_sha256": "fb2c9dffeb654a52f75c9f92caccaf0c10ac181fe17ba0a25ee20c0f9d8dda8c"
+  },
+  {
+    "source": "sdk-tutorial_guiado.txt",
+    "original_sha256": "995e1335c72c062bcdfe9677d643d2d1684ef52f1069d0f5fa35a00889ac1169",
+    "preserved": "sdk-tutorial_guiado.txt",
+    "preserved_sha256": "0ee9349ec3fd3f7848df018c7a04b4d5c279a22a90fc9f35d97ba4a12ed1ed43"
+  },
+  {
+    "source": "sdk-tutorial_preferencias.txt",
+    "original_sha256": "407931cfefef801a3fd6d2186d8b61e4424be3c8637f9b774c8f51b3bb5f74ca",
+    "preserved": "sdk-tutorial_preferencias.txt",
+    "preserved_sha256": "c345160bc64d86222850952152cd90b2d576b59c05b19d845bf57e79022bd97f"
+  },
+  {
+    "source": "run-python-once.py",
+    "original_sha256": "78dca99e3fbd1304821db062d01897c874a80d423eb93c0a3462825acfba12f4",
+    "preserved": "run-python-once.py.txt",
+    "preserved_sha256": "78dca99e3fbd1304821db062d01897c874a80d423eb93c0a3462825acfba12f4"
+  },
+  {
+    "source": "run-sdk-sequential.py",
+    "original_sha256": "9b8d0fcdce0f4ad4a4e89b2840ba9bc33f92d45ec59345e2fcd068fce2027fe4",
+    "preserved": "run-sdk-sequential.py.txt",
+    "preserved_sha256": "9b8d0fcdce0f4ad4a4e89b2840ba9bc33f92d45ec59345e2fcd068fce2027fe4"
+  },
+  {
+    "source": "sdk-main/game/tests/zz_e8_main_capture.rpy",
+    "original_sha256": "a19bdf0200a23ca5e28d1d2b8f93b11e4b24e95425afe05d7c8afacc40d9ed6d",
+    "preserved": "zz_e8_main_capture.rpy.txt",
+    "preserved_sha256": "a19bdf0200a23ca5e28d1d2b8f93b11e4b24e95425afe05d7c8afacc40d9ed6d"
+  },
+  {
+    "source": "sdk-main/game/tests/zz_e8_asset_searchpath.rpy",
+    "original_sha256": "565d6177203bf373161e76e95b8c449300360944303d017ec4aab148805e7753",
+    "preserved": "zz_e8_asset_searchpath.rpy.txt",
+    "preserved_sha256": "2e95f73827ff72f3b08ff2d62aaa2997f6f137bb4239ea3d37429eaa887ea0a6"
+  },
+  {
+    "source": "capturas/main/main_real_curriculo_preenchido_saude_maior.png",
+    "original_sha256": "9badbffcf45db83fdaf6fc0eef9d2fd597c64de0f8decb61cc982da6687bf848",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_curriculo_preenchido_saude_maior.jpg",
+    "preserved_sha256": "ca27495504dcf0b98b052c27917ef0d0f2108d9534ea3029242745f621a27b86",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_real_curriculo_estavel_maior.png",
+    "original_sha256": "9a6f01b79d33d6729c01eee34ea3383a824776c10686069da8e3ddc7a0a9457d",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_curriculo_estavel_maior.jpg",
+    "preserved_sha256": "6bbdd23d1e2119fa4b548a325f2d62b03d34b9f820c1423b004319afb4601598",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_real_portal_lista_saude_maior.png",
+    "original_sha256": "3db2f57126379f79be7d7e88d2593091e76682c9dabfc16cd6a1a6e467b26e6b",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_portal_lista_saude_maior.jpg",
+    "preserved_sha256": "03b8e217fba49d365d7444e7874a68510df9a7519ad9ad61f86edf1e8d9d3624",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_real_portal_estavel_maior.png",
+    "original_sha256": "61bf9a898be29cb6b2ba27d2720a47d77227d7f0ab1c290e485ee601148e9647",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_portal_estavel_maior.jpg",
+    "preserved_sha256": "02fc40e2f9cf63af8a5d5e8b4a7d60bbdb83301884bfe524ad4e16e01141cf30",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_real_convite_saude_maior.png",
+    "original_sha256": "f5f1a674058a64b4d9fc57e1d0824cb04fba591ef9b0f0493265d5059ab62d62",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_convite_saude_maior.jpg",
+    "preserved_sha256": "591bfbb89fd97ecb361d396dc8dad0b96ae1a1b5e3e29eaa41eec2543da65bc0",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_fallback_input_apos_load_maior.png",
+    "original_sha256": "fdadb18d3cbe0acaaff753086e63b3b4445d9b2458fe0a0ac132c8d88b4d37fc",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_fallback_input_apos_load_maior.jpg",
+    "preserved_sha256": "eb8e6dcdcdb0938e107099b341b336042bc905c03ce911a31ee1fdc9278d8d3b",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_fallback_vagas_legadas_maior.png",
+    "original_sha256": "70fce91eced0b74c87e26c6afd1fdda5f9d985dd322a5c3fbd098c383a610b05",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_fallback_vagas_legadas_maior.jpg",
+    "preserved_sha256": "20b5c840781ee5759acb414d6bfc1a3f456ed3a66597fe6a2afd950ff31d8193",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_real_guia_saude_maior.png",
+    "original_sha256": "74ee0621281a630e1824a2b4c2c3afcb32813ebbd67002bca562c5fa61d2fbad",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_guia_saude_maior.jpg",
+    "preserved_sha256": "72c15af6ab39011ee9cb082a2255a26594d71aba8dedcebfbf3f892009f8b894",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_real_portal_detalhe_saude_maior.png",
+    "original_sha256": "73045ba13076a7fc7087f618f222aadf57f682556dfd164d02a028c56790917c",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_portal_detalhe_saude_maior.jpg",
+    "preserved_sha256": "63bddb42c9c8489c1dda75142e68956e301943df9507e340a7b174c57e14ef22",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_real_portal_detalhe_startup_maior.png",
+    "original_sha256": "c01d9dde5e61a7a6864fdca280bb78ec9cad32e5ad8412ece1fa1c633772b77b",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_portal_detalhe_startup_maior.jpg",
+    "preserved_sha256": "cef682aba8ccc49d24aa8e3902263051d736a3e1573d2b05b255d69c76fc1462",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_real_portal_detalhe_corporativo_maior.png",
+    "original_sha256": "b01c827bbf5b8970c2149968e7b0f1343bd6bafbd45de0df6896c133fab28cd2",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_portal_detalhe_corporativo_maior.jpg",
+    "preserved_sha256": "290f6800f9d3ad94672ba3eb114cd30598393e0c78766c783ea27d77f8cef555",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_real_convite_startup_maior.png",
+    "original_sha256": "f3826f6bb17c57220f68db2a3fb96109e39685de7643676776f4b9ed6dde76d5",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_convite_startup_maior.jpg",
+    "preserved_sha256": "a3ae6709512ddb43c4b8b31b9684379656cbf743ec6517babd8e4facc9f59c0d",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  },
+  {
+    "source": "capturas/main/main_real_convite_corporativo_maior.png",
+    "original_sha256": "c37aad16fbec00967f7e64f470c2c61db01ecd4c837d76e1178367fb5da09975",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved": "capturas/main_real_convite_corporativo_maior.jpg",
+    "preserved_sha256": "abea119bb7745d29a920d827d677a23e5114ebcf9c57ab98d60695c9e01cfe8d",
+    "preserved_size": [
+      1280,
+      720
+    ],
+    "conversion": "JPEG quality88; scaled evidence, original PNG disposable"
+  }
+]

@@ -1,0 +1,2 @@
+init -999 python:
+    config.searchpath.append('X:/dev-tmp/Requirements-Whisper/sol-e8-main-20261115a/main-python/game')

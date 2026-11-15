@@ -1,0 +1,139 @@
+command=['C:\\Users\\Felipe\\.pyenv\\pyenv-win\\versions\\3.10.5\\python.exe', '-m', 'unittest', 'tools.test_catalog_preservation']
+....F..F.FFF.....F......F.
+======================================================================
+FAIL: test_baseline_passes (tools.test_catalog_preservation.CatalogPreservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 342, in test_baseline_passes
+    self.assertEqual("PASS", report["status"])
+AssertionError: 'PASS' != 'FAIL'
+- PASS
++ FAIL
+
+
+======================================================================
+FAIL: test_contacts_accept_real_action_list_and_hash_inside_string (tools.test_catalog_preservation.CatalogPreservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 321, in test_contacts_accept_real_action_list_and_hash_inside_string
+    self.assertEqual([], self.findings())
+AssertionError: Lists differ: [] != [{'code': 'intro.inventory', 'path': 'game[415 chars]d.'}]
+
+Second list contains 2 additional elements.
+First extra element 0:
+{'code': 'intro.inventory', 'path': 'game/story/act1_descoberta/scene_1_quarto.rpy', 'severity': 'error', 'message': 'A introducao precisa manter as tres vagas, coleta dos itens e acesso a mochila.'}
+
+- []
++ [{'code': 'intro.inventory',
++   'message': 'A introducao precisa manter as tres vagas, coleta dos itens e '
++              'acesso a mochila.',
++   'path': 'game/story/act1_descoberta/scene_1_quarto.rpy',
++   'severity': 'error'},
++  {'code': 'inventory.hover',
++   'message': 'Mochila preserva PNG normal e aberto ao foco, ação e máscara, '
++              'ancorada na HUD aprovada; revisão em '
++              'docs/validacao/preservacao-favores-hud.md.',
++   'path': 'game/scripts/mechanics/inventory_screen.rpy',
++   'severity': 'error'}]
+
+======================================================================
+FAIL: test_future_source_change_still_requires_review (tools.test_catalog_preservation.CatalogPreservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 229, in test_future_source_change_still_requires_review
+    self.assertEqual("REVIEW", report["status"])
+AssertionError: 'REVIEW' != 'FAIL'
+- REVIEW
++ FAIL
+
+
+======================================================================
+FAIL: test_hover_requires_real_provider_and_action_list (tools.test_catalog_preservation.CatalogPreservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 416, in test_hover_requires_real_provider_and_action_list
+    self.assertEqual([], self.findings())
+AssertionError: Lists differ: [] != [{'code': 'intro.inventory', 'path': 'game[415 chars]d.'}]
+
+Second list contains 2 additional elements.
+First extra element 0:
+{'code': 'intro.inventory', 'path': 'game/story/act1_descoberta/scene_1_quarto.rpy', 'severity': 'error', 'message': 'A introducao precisa manter as tres vagas, coleta dos itens e acesso a mochila.'}
+
+- []
++ [{'code': 'intro.inventory',
++   'message': 'A introducao precisa manter as tres vagas, coleta dos itens e '
++              'acesso a mochila.',
++   'path': 'game/story/act1_descoberta/scene_1_quarto.rpy',
++   'severity': 'error'},
++  {'code': 'inventory.hover',
++   'message': 'Mochila preserva PNG normal e aberto ao foco, ação e máscara, '
++              'ancorada na HUD aprovada; revisão em '
++              'docs/validacao/preservacao-favores-hud.md.',
++   'path': 'game/scripts/mechanics/inventory_screen.rpy',
++   'severity': 'error'}]
+
+======================================================================
+FAIL: test_intro_requires_collection_and_effective_portal_calls (tools.test_catalog_preservation.CatalogPreservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 379, in test_intro_requires_collection_and_effective_portal_calls
+    self.assertEqual([], self.findings())
+AssertionError: Lists differ: [] != [{'code': 'intro.inventory', 'path': 'game[415 chars]d.'}]
+
+Second list contains 2 additional elements.
+First extra element 0:
+{'code': 'intro.inventory', 'path': 'game/story/act1_descoberta/scene_1_quarto.rpy', 'severity': 'error', 'message': 'A introducao precisa manter as tres vagas, coleta dos itens e acesso a mochila.'}
+
+- []
++ [{'code': 'intro.inventory',
++   'message': 'A introducao precisa manter as tres vagas, coleta dos itens e '
++              'acesso a mochila.',
++   'path': 'game/story/act1_descoberta/scene_1_quarto.rpy',
++   'severity': 'error'},
++  {'code': 'inventory.hover',
++   'message': 'Mochila preserva PNG normal e aberto ao foco, ação e máscara, '
++              'ancorada na HUD aprovada; revisão em '
++              'docs/validacao/preservacao-favores-hud.md.',
++   'path': 'game/scripts/mechanics/inventory_screen.rpy',
++   'severity': 'error'}]
+
+======================================================================
+FAIL: test_portal_rejects_forced_route_and_confirmation_bypasses (tools.test_catalog_preservation.CatalogPreservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 396, in test_portal_rejects_forced_route_and_confirmation_bypasses
+    self.assertEqual([], self.findings())
+AssertionError: Lists differ: [] != [{'code': 'intro.inventory', 'path': 'game[415 chars]d.'}]
+
+Second list contains 2 additional elements.
+First extra element 0:
+{'code': 'intro.inventory', 'path': 'game/story/act1_descoberta/scene_1_quarto.rpy', 'severity': 'error', 'message': 'A introducao precisa manter as tres vagas, coleta dos itens e acesso a mochila.'}
+
+- []
++ [{'code': 'intro.inventory',
++   'message': 'A introducao precisa manter as tres vagas, coleta dos itens e '
++              'acesso a mochila.',
++   'path': 'game/story/act1_descoberta/scene_1_quarto.rpy',
++   'severity': 'error'},
++  {'code': 'inventory.hover',
++   'message': 'Mochila preserva PNG normal e aberto ao foco, ação e máscara, '
++              'ancorada na HUD aprovada; revisão em '
++              'docs/validacao/preservacao-favores-hud.md.',
++   'path': 'game/scripts/mechanics/inventory_screen.rpy',
++   'severity': 'error'}]
+
+======================================================================
+FAIL: test_reviewed_source_pair_passes_without_rewriting_history (tools.test_catalog_preservation.CatalogPreservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 219, in test_reviewed_source_pair_passes_without_rewriting_history
+    self.assertEqual("REVIEW", CHECKER.check_repository(self.repo)["status"])
+AssertionError: 'REVIEW' != 'FAIL'
+- REVIEW
++ FAIL
+
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.862s
+
+FAILED (failures=7)

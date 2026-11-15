@@ -1,0 +1,17 @@
+{
+  "target": "X:/dev-tmp/Requirements-Whisper/sol-e8-checker-fix1-20261115a",
+  "bytes_before_attempt": 24017,
+  "reparse_points_before_attempt": 0,
+  "running_python_renpy_processes_using_target": 0,
+  "fixture_files_remaining": [],
+  "result": "blocked by policy before process creation",
+  "alternate_mechanism_or_retry": false,
+  "responsible": "coordinator",
+  "review": "re-review of task_f21283ce5ea4",
+  "checked_utc": "2026-11-15T05:36:18.959069+00:00",
+  "remains_confirmed": true,
+  "free_bytes_after": {
+    "C": 75570331648,
+    "X": 329115713536
+  }
+}

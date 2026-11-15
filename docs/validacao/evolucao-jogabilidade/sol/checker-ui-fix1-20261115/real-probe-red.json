@@ -1,0 +1,8 @@
+{
+  "original_intro": true,
+  "original_hover": true,
+  "hud_mochila_disabled_accepted": true,
+  "portal_candidatar_disabled_accepted": true,
+  "portal_confirmar_disabled_accepted": true,
+  "unreachable_show_accepted": true
+}

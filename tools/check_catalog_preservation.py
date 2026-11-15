@@ -45,9 +45,10 @@ def _scope(text, header):
     if start is None:
         return ""
     end = start + 1
+    indent = len(lines[start]) - len(lines[start].lstrip())
     while end < len(lines):
         line = lines[end]
-        if line.strip() and not line.startswith((" ", "\t", "#")):
+        if line.strip() and not line.lstrip().startswith("#") and len(line) - len(line.lstrip()) <= indent:
             break
         end += 1
     return "\n".join(lines[start:end])
@@ -225,6 +226,108 @@ def _contact_tile_valid(text):
     )
 
 
+def _code_lines(text):
+    return [code for line in text.splitlines() if (code := _line_code(line)[0]).strip()]
+
+
+def _known_label(text, label, body):
+    # Forma finita dos dois adaptadores atuais; outra estrutura exige revisão.
+    return _code_lines(_scope(text, "label " + label + ":"))[1:] == body.splitlines()
+
+
+def _ui_action(text, widget_id, expected, guards):
+    """Associa ID e action ao mesmo botão, sob as guardas conhecidas."""
+    parents, matches = [], []
+    expected = ast.dump(ast.parse(expected, mode="eval").body)
+    for line in _code_lines(text):
+        indent, code = len(line) - len(line.lstrip()), line.strip()
+        while parents and parents[-1][0] >= indent:
+            parents.pop()
+        if code == 'id "' + widget_id + '"':
+            if not parents or not parents[-1][1].startswith(("textbutton ", "imagebutton:")):
+                return False
+            header = parents[-1]
+            block = _scope(text, " " * header[0] + header[1])
+            actions = [s for s in _code_lines(block) if s.strip().startswith("action ")]
+            ids = [s for s in _code_lines(block) if s.strip().startswith("id ")]
+            sensitive = [s.strip() for s in _code_lines(block) if re.match(r"\s*sensitive\b", s)]
+            # Nestes botões, só ausência ou um literal True é reconhecido.
+            if sensitive and (len(sensitive) != 1 or not re.fullmatch(r"sensitive\s+True", sensitive[0])):
+                return False
+            conditions = [s for _, s in parents if re.match(r"(?:if|elif|else)\b", s)]
+            if len(actions) != 1 or len(ids) != 1 or conditions not in guards:
+                return False
+            action = actions[0]
+            if len(action) - len(action.lstrip()) != indent:
+                return False
+            try:
+                matches.append(ast.dump(ast.parse(action.strip()[7:], mode="eval").body) == expected)
+            except SyntaxError:
+                return False
+        if code.endswith(":"):
+            parents.append((indent, code))
+    return matches == [True]
+
+
+def _intro_portal_valid(intro, portal):
+    lines = _code_lines(intro)
+    if lines.count("    show screen inventory_button") != 1:
+        return False
+    calls = ['    call ' + name + ' from ' + origin for name, origin in (
+        ("curriculo_preencher", "_scene_1_curriculo"),
+        ("portal_vagas_candidatura", "_scene_1_portal_vagas"),
+        ("convite_candidatura", "_scene_1_convite"))]
+    if any(lines.count(call) != 1 for call in calls) or [lines.index(c) for c in calls] != sorted(lines.index(c) for c in calls):
+        return False
+    if re.search(r"\bchosen_job\s*=", "\n".join(_line_code(line)[1] for line in lines)):
+        return False
+    if not _known_label(portal, "curriculo_preencher", '''    call screen curriculo_inicial
+    $ renpy.dynamic("curriculo_dados")
+    $ curriculo_dados = _return
+    if isinstance(curriculo_dados, dict) and curriculo_dados.get("genero") in CURRICULO_GENEROS:
+        $ player_name = curriculo_dados["nome"]
+        $ player_gender = curriculo_dados["genero"]
+    else:
+        call scene_1_quarto_curriculo_legado from _scene_1_curriculo_legado
+    return''') or not _known_label(portal, "portal_vagas_candidatura", '''    call screen portal_vagas
+    $ renpy.dynamic("portal_vaga_escolhida")
+    $ portal_vaga_escolhida = _return
+    if portal_vaga_escolhida in ("saude", "startup", "corporativo"):
+        $ chosen_job = portal_vaga_escolhida
+        $ inventario_feedback("confirmacao", "ui_confirm", 1)
+        return portal_vaga_escolhida
+    return None'''):
+        return False
+    screen = _scope(portal, "screen portal_vagas():")
+    confirm = _scope(portal, "screen portal_confirmacao(rota):")
+    # Não há Return em atalhos, botões vizinhos ou chamadas embrulhadas no portal.
+    masked = "\n".join(_line_code(line)[1] for line in _code_lines(screen))
+    if re.search(r"\b(?:Return|SetVariable|Function)\s*\(|\bchosen_job\s*=", masked):
+        return False
+    masked = "\n".join(_line_code(line)[1] for line in _code_lines(confirm))
+    return (len(re.findall(r"\bReturn\s*\(", masked)) == 1
+            and _ui_action(screen, "portal_candidatar", 'Show("portal_confirmacao", rota=vaga["id"])', [["else:"], ['if vista == "detalhe":']])
+            and _ui_action(confirm, "portal_confirmar", '[Hide("portal_confirmacao"), Return(rota)]', [[]]))
+
+
+def _inventory_hover_valid(screen, provider):
+    body = _scope(provider, "    def mochila_hover_imagem():")
+    try:
+        actual = ast.parse("\n".join(line[4:] for line in body.splitlines()))
+        expected = ast.parse('''def mochila_hover_imagem():
+    if mochila_estado() == "completa":
+        return "item mochila_aberta_completa_idle"
+    return "item mochila_aberta_vazia_idle"''')
+    except (SyntaxError, IndentationError):
+        return False
+    buttons = [line for line in _code_lines(screen) if line.strip() == "imagebutton:"]
+    button = _scope(screen, "        imagebutton:")
+    hovers = [line.strip() for line in _code_lines(button) if line.strip().startswith("hover ")]
+    return (ast.dump(actual) == ast.dump(expected) and len(buttons) == 1
+            and hovers == ["hover mochila_hover_imagem()"]
+            and _ui_action(screen, "hud_mochila", '[Function(hud_dica_mochila, False), ShowMenu("inventory_screen")]', [["if inventory_enabled:"]]))
+
+
 def check_repository(repo):
     repo = Path(repo).resolve()
     findings = []
@@ -309,11 +412,15 @@ def check_repository(repo):
         text = texts.get(rule["path"], "")
         if rule.get("scope"):
             text = _scope(text, rule["scope"])
-        if rule["id"] == "contacts.flags":
+        if rule["id"] in {"contacts.flags", "intro.inventory", "inventory.hover"}:
             text = "\n".join(_line_code(line)[0] for line in text.splitlines())
         valid = all(re.search(pattern, text, re.M) for pattern in rule.get("patterns", []))
         if rule["id"] == "contacts.flags":
             valid = valid and _contact_tile_valid(text)
+        elif rule["id"] == "intro.inventory":
+            valid = valid and _intro_portal_valid(text, texts.get("game/scripts/mechanics/portal_vagas.rpy", ""))
+        elif rule["id"] == "inventory.hover":
+            valid = valid and _inventory_hover_valid(text, texts.get("game/logic/inventory.rpy", ""))
         if rule.get("first_transfer"):
             first = re.search(r"^\s*(call|jump)\s+(\w+)", text, re.M)
             valid = valid and first is not None and list(first.groups()) == rule["first_transfer"]

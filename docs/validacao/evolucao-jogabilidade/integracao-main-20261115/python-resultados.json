@@ -1,0 +1,296 @@
+{
+  "source_branch": "main",
+  "tested_commit": "1ef35e044abe088e23949bdfdd8fe0ad148d3fdc",
+  "snapshot": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\main-python",
+  "source_files_sha256": "96e47257f069cfe2601f8ea1f6d08e2ea2e3ba5c9e4693d9e0df4b290d89a438",
+  "seconds": 77.141,
+  "tests": 548,
+  "failures": [
+    "test_all_visual_identities_have_a_real_playable_outfit (test_figurinos.FigurinosTests) (identity='npc_roommate')",
+    "test_clothing_stays_consistent_inside_each_selected_encounter (test_figurinos.FigurinosTests) (identity='npc_roommate')",
+    "test_new_states_are_used_in_the_same_outfit_after_menus (test_figurinos_expressoes.ExpressoesFigurinosTests)",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_1_quarto_4ba997c7')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_1_quarto_cd595708')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_1_quarto_dfc74cbf')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_1_quarto_f7c4b80f')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_1_quarto_4b5f6aa6')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_1_quarto_dabbd332')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_4_retorno_casa_8a3a301b')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_17_tarde_estudos_tecnicos_8a33bdde')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_17_tarde_estudos_tecnicos_7eb295e9')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_17_tarde_estudos_tecnicos_583d7df7')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_19_testes_seguranca_5637dbee')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_19_testes_seguranca_c6815bd5')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_19_testes_seguranca_8982b9cf')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_19_testes_seguranca_51480005')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_19_testes_seguranca_ae417230')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_19_testes_seguranca_3f323df8')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_19_testes_seguranca_404f97a2')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_19_testes_seguranca_1809d6a8')",
+    "test_orfaos_recuperaveis_ficam_fora_do_runtime (test_localizacao.LocalizacaoTests) (identifier='scene_19_testes_seguranca_c215d6a6')",
+    "test_placeholders_narrativos_ainda_correspondem_ao_roteiro (test_localizacao.LocalizacaoTests)"
+  ],
+  "errors": [
+    "test_loan_return_and_repeat_use_existing_item_state (test_interiores_exploracao.InteriorExplorationTests)"
+  ],
+  "skipped": [
+    [
+      "test_manifestos_e_monitor_na_entrega_final (test_cgs.Arte)",
+      "só com RW_CGS_FINAL=1"
+    ]
+  ],
+  "successful": false,
+  "source_changes": [],
+  "tracked_changes": "",
+  "temp_requests": [
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmptvfqexk1"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmp683csgvv"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpcrrs9zg2"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmp6f3nd0b4"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmp0zbkv81e"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpr2o0n64j"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmp5f332rj1"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpr_yw1iqs"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpps0ycpiy"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmphsxvjnto"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpwyiu70d4"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-2j3yr7_z"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-9j8brcno"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-tz7wyfoz"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-7yquyc2b"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-mdgi_n7y"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-44anw188"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-o84ijnif"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-pu5_bav1"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-qa1yt1sp"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-tbwblu6e"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-3j8tsyvc"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-zikmrnwg"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-41d4d7ub"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-v1ytoqiq"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-ydg6hfk6"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-e7_hec5m"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-chbqgzl5"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-oo3s0pnr"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-y3lq76bw"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-17hsvck_"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-004jtivb"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-sdij13q1"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\catalog-fixtures",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\case-zi62zlkt"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpvhz3sg31"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpw8e_faoh"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpmzvxva3z"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpm_mdxhy9"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpnvwdyj8_"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpnv1vrkee"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpo39ojlel"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpq4knipbr"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpsqnr4bql"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpv1f7x_p0"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpsd8ieil9"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmp3jlvpmlf"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpiebo8cu7"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmp0jydda0l"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmp489pwkzd"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpoqvu0a36"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpc78d157n"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmp3621b742"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpcvw0v_k1"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmp9_yo5enn"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmplc0dos9h"
+    },
+    {
+      "requested_parent": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpc8b3iodg"
+    },
+    {
+      "requested_parent": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpn64xczmo"
+    },
+    {
+      "requested_parent": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\tmpofsc4yp5"
+    },
+    {
+      "requested_parent": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\story-docs-9u62pk80"
+    },
+    {
+      "requested_parent": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\story-docs-euf9ia7h"
+    },
+    {
+      "requested_parent": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\story-docs-nxt1v6lm"
+    },
+    {
+      "requested_parent": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\python-temp\\story-docs-33ay6b40"
+    }
+  ],
+  "remaining_temporary_files": []
+}
