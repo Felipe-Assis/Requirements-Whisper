@@ -43,6 +43,13 @@ image item mochila_aberta_vazia_small = Transform("items/mochila_aberta_vazia.pn
 image item mochila_aberta_vazia_idle = Transform("items/mochila_aberta_vazia.png", xysize=(128, 128))
 image item mochila_aberta_vazia_hover = Transform("items/mochila_aberta_vazia.png", xysize=(128, 128))
 
+# Mochila aberta com o kit completo (cinco objetos); posse parcial usa a vazia
+# mais o resumo escrito, sem mostrar objetos que a pessoa ainda não tem.
+image item mochila_aberta_completa = Transform("images/evolucao/jogabilidade/mochila_aberta_completa.png", zoom=0.35)
+image item mochila_aberta_completa_small = Transform("images/evolucao/jogabilidade/mochila_aberta_completa.png", zoom=0.2)
+image item mochila_aberta_completa_idle = Transform("images/evolucao/jogabilidade/mochila_aberta_completa.png", xysize=(128, 128), fit="contain")
+image item mochila_aberta_completa_hover = Transform("images/evolucao/jogabilidade/mochila_aberta_completa.png", xysize=(128, 128), fit="contain")
+
 # Mochila com água
 image item mochila_com_agua = Transform("items/mochila_com_agua.png", zoom=0.35)
 image item mochila_com_agua_small = Transform("items/mochila_com_agua.png", zoom=0.2)
@@ -73,6 +80,13 @@ image item notebook_fechado = Transform("images/evolucao/objetos/notebook.png", 
 image item notebook_fechado_small = Transform("images/evolucao/objetos/notebook.png", xysize=(220, 220), fit="contain")
 image item notebook_fechado_idle = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
 image item notebook_fechado_hover = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
+
+
+# Notebook aberto sobre a mesa do quarto: luz de manhã ou à noite (18h às 6h,
+# a mesma regra de time_period). Usado só pelo transform notebook_na_mesa.
+image item notebook_mesa = ConditionSwitch(
+    "time_period() == 'noite'", "images/evolucao/jogabilidade/notebook_mesa_noite.png",
+    "True", "images/evolucao/jogabilidade/notebook_mesa_manha.png")
 
 
 # Garrafinha

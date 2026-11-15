@@ -46,8 +46,9 @@ label joice_encontro:
     show expression joice_sprite("neutral") as joice at campus_enquadramento()
     with dissolve
     if caneta_emprestada_para == "joice":
-        $ joice_devolver_caneta()
         joice "Antes que eu esqueça: sua caneta. Guardei num bolso só para ela não sumir no meio dos meus recortes. Obrigada."
+        # O aviso de devolução sai com a mutação verdadeira, junto da narração.
+        $ joice_devolver_caneta()
         "{i}A caneta volta para sua mochila. Ela abre o próprio estojo e mostra que agora trouxe uma reserva.{/i}"
     if im_semana_atual == 1:
         call joice_semana_1 from _joice_semana_1
@@ -117,7 +118,8 @@ label joice_semana_1:
         joice "Minha caneta resolveu falhar bem no título. Você pode emprestar a sua até o próximo encontro? Se precisar dela, eu uso o lápis."
         menu (tipo="conversa"):
             "Emprestar a caneta":
-                $ joice_emprestar_caneta()
+                if joice_emprestar_caneta():
+                    $ caneta_evento("emprestada", "joice")
                 show joice campus_positive
                 joice "Vou guardar no estojo. E devolver. Essa parte é importante."
             "Ficar com a caneta para suas anotações":
