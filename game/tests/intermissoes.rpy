@@ -77,7 +77,7 @@ label rw_teste_pista(pid):
 testsuite intermissoes:
     before testcase:
         python hide:
-            renpy._rw_im_prefs = (persistent.texto_maior, _preferences.transitions)
+            renpy._rw_im_prefs = (persistent.texto_maior, _preferences.transitions, MAPA_TEMPO_MARCADOR, MAPA_TEMPO_TRANSICAO, MAPA_TEMPO_CARTAO)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -89,7 +89,7 @@ testsuite intermissoes:
         $ persistent.im_pular = False
         $ persistent.im_mapa_lista = False
         python hide:
-            persistent.texto_maior, _preferences.transitions = renpy._rw_im_prefs
+            persistent.texto_maior, _preferences.transitions, store.MAPA_TEMPO_MARCADOR, store.MAPA_TEMPO_TRANSICAO, store.MAPA_TEMPO_CARTAO = renpy._rw_im_prefs
             del renpy._rw_im_prefs
 
     testcase dados_validos:
@@ -203,9 +203,11 @@ testsuite intermissoes:
         assert eval im_minutos == 210 and im_local == "mesa" and (game_hour, game_minute) == (15, 0)
         # O deslocamento entra no custo: observar no bandejão = 30 + 90.
         assert eval [o["minutos"] for o in im_opcoes(2) if o["acao"] == "observar"] == [120]
-        # Com 30 min sobrando, só conversar no mesmo prédio cabe.
+        # Com 30 min, conversas cabem no prédio; visitas curtas também podem caber.
         $ im_minutos = 30
-        assert eval im_opcoes(2) and all(o["acao"] == "conversar" and o["min_desloc"] == 0 for o in im_opcoes(2))
+        assert eval all(o["minutos"] <= 30 for o in im_opcoes(2))
+        assert eval [o for o in im_opcoes(2) if o["acao"] == "conversar"] and all(o["min_desloc"] == 0 for o in im_opcoes(2) if o["acao"] == "conversar")
+        assert eval {"visita_publica", "praia_curta"} <= {o["acao"] for o in im_opcoes(2)}
         $ im_minutos = 210
         # Com energia 1, ajudar (−2) fica fora, com o motivo escrito.
         $ energia_semana = 1
@@ -394,6 +396,9 @@ testsuite intermissoes:
         $ chosen_job = "corporativo"
         $ persistent.im_pular = True
         run Call("im_intermissao", 1)
+        pause until screen "cenario_endereco" timeout 15
+        assert eval renpy.get_screen("cenario_endereco").scope["lugar"] == "republica"
+        keysym "K_RETURN"
         pause until eval im_feitas.get("corporativo", {}).get(1, {}).get("concluida")
         assert eval im_feitas["corporativo"][1]["pulada"] and im_fim == (17, 0)
         assert eval im_feitas["corporativo"][1]["acoes"] == [] and energia_mostrar
