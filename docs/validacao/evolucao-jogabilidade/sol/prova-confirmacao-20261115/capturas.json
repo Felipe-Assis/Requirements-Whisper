@@ -1,0 +1,156 @@
+[
+  {
+    "file": "red-prova_manual_selecao.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\red\\prova_manual_selecao.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "feb625045191dc147de8439a3b487d501a52d96e8326bf240a450cceb2f63e65",
+    "sha256": "bd54c4960c7b33a1704080bf3aded157dfd8b98de03923c06fda4ff5f6b87af5",
+    "bytes": 101367
+  },
+  {
+    "file": "red-prova_manual_selecao_maior.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\red\\prova_manual_selecao_maior.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "531ca2c095c45474288c7e035ff02fdacfdb3cb9d0554ae0f0f6bb741dcd64a9",
+    "sha256": "e64e5326301aba9351a085410deb808050cdaea4b5e9bd19dda4b41c44a946f1",
+    "bytes": 118720
+  },
+  {
+    "file": "entrega-mostra_previa_direta.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\mostra_previa_direta.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "4689ae45128cd5f6b0627532e41ad0d13bcb2bb62a35d7bf040964457db0e531",
+    "sha256": "7ffdd7ea457f6a0798aaf638fe52350b831d3cec29e6a03e77a86afd7435b106",
+    "bytes": 131122
+  },
+  {
+    "file": "entrega-mostra_previa_direta_maior.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\mostra_previa_direta_maior.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "6d1e2d5d85744ea32221d708267d3b61d75bc122639db349ed689fd8db5b8727",
+    "sha256": "4763846525ef1bb9f30602ba46a7777b85828ed5665923e47b8dfcdab7725b80",
+    "bytes": 140073
+  },
+  {
+    "file": "entrega-prova_hipotese_manual.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\prova_hipotese_manual.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "b20a02d0d7f101c29a56eecb7e646de30a586f4e55cf64a90f218e8fa0f38fb2",
+    "sha256": "4ac58ee2aef3b299e05ba6ca9942d2d7f599c8b60b7f13c5ca2bcdee30a7b523",
+    "bytes": 137756
+  },
+  {
+    "file": "entrega-prova_hipotese_manual_maior.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\prova_hipotese_manual_maior.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "d071827160c0a217548a8ed28fdd0eb626014d39530c0d2ca3aafcd66fed2b6e",
+    "sha256": "22e2690f19cb7b7fb7412286596650157e253e3d06b9715cc6cbf32f7e4a22f7",
+    "bytes": 166379
+  },
+  {
+    "file": "entrega-prova_manual_selecao.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\prova_manual_selecao.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "276180c8f4e548b1e598505b41d1cb234624e9e9a1cdf6dcfa23d23551093c8c",
+    "sha256": "0f7f8872b7ecdc19f1af5355cb41d5af9e1e887192406afdb75f0428b97b60f1",
+    "bytes": 125220
+  },
+  {
+    "file": "entrega-prova_manual_selecao_maior.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\prova_manual_selecao_maior.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "9d6274681087cb49d51dbb09f26c66e80fb00de94dbbd8f72cd354332e542fce",
+    "sha256": "b00f37fbc72fa6a13e86b8258076aa6bbf31c5daa372bdb2f5adef421a8bd217",
+    "bytes": 149374
+  },
+  {
+    "file": "entrega-prova_orientacao_1.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\prova_orientacao_1.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "f4e8fc671ace9b4769ba8e149762586cbbdceba17336c6e28934a4861ac9d74e",
+    "sha256": "b5b0225923b85f1d2dbd9ae3d7e3b7e6876bf7783bc43c95a374a430666daab2",
+    "bytes": 155924
+  },
+  {
+    "file": "entrega-prova_orientacao_1_maior.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\prova_orientacao_1_maior.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "4a5aabd178aaf25c2ff5fffd83a3a6510c6920c34bfc92178591ec8bb8fd069e",
+    "sha256": "a884f658fcbf2eec15d8e0587622b741bc5b4f3d1a8ea3c1089ce52feeaf4e0e",
+    "bytes": 166557
+  },
+  {
+    "file": "entrega-prova_orientacao_2.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\prova_orientacao_2.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "ab2766154109e9720d53eb84acfb55a8947ade2a50a965545c7f393d17e36779",
+    "sha256": "89cde87353f64751cff5f136ff1029f1da5b8ddfb76b5b539c02b96611aafdce",
+    "bytes": 178103
+  },
+  {
+    "file": "entrega-prova_orientacao_2_maior.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\prova_orientacao_2_maior.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "5f0cf290aae91b91b855dd805d98d4fd562b4841571996ddfff5221b7f4c8d8e",
+    "sha256": "b711689d031ad3325d9295007f996a13a2596f8fd454ccdcd290c25ce7a7d042",
+    "bytes": 195548
+  },
+  {
+    "file": "entrega-prova_orientada_selecionada.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\prova_orientada_selecionada.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "b6b54d647dfa125b9caa73f4aed5e0687298f6dbe29d40e01f31c7cd550576fd",
+    "sha256": "79945fc300a711202953d6bcc2b65c68586cebc3e61d7f5dad084fc902bc9822",
+    "bytes": 163654
+  },
+  {
+    "file": "entrega-prova_orientada_selecionada_maior.jpg",
+    "original": "X:\\dev-tmp\\requirements-whisper\\sol-prova-confirmacao-20261115a\\captures\\entrega\\prova_orientada_selecionada_maior.png",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "original_sha256": "b8bb136e65287a236672766b87bf7b420dac13ab4cb93102ebd8a3735445b89a",
+    "sha256": "5820eb677c8205c383e1d4d479de347760e966256910b5d802248786bff02d46",
+    "bytes": 193817
+  }
+]
