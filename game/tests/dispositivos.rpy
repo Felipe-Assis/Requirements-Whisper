@@ -257,7 +257,8 @@ init python:
     def rw_emote_stub_ligar():
         # Sem a API do Opus nesta branch, simula o ícone estático; com ela, usa a real.
         if "vn_emote_icone" not in store.__dict__:
-            store.vn_emote_icone = lambda tipo, tamanho=48: Text("!", size=tamanho)
+            # Como a API real: desligado nas preferências, devolve Null.
+            store.vn_emote_icone = lambda tipo, tamanho=48: (Text("!", size=tamanho) if persistent.vn_emotes else Null())
             store._rw_emote_stub = True
 
     def rw_emote_stub_desligar():
@@ -425,3 +426,53 @@ testsuite notebook_na_mesa_contexto:
         assert eval notebook_ancora_atual() == NOTEBOOK_ANCORAS["bg cozinha_noite"]
         # Fora do quarto a base do laptop fica acima da janela de fala com texto maior (topo em ~648).
         assert eval all(ancora[1] < 648 for ancora in NOTEBOOK_ANCORAS.values())
+
+
+# Com a API real (branch integrada): mixer mudo e emotes desligados.
+testsuite dispositivos_mute_emotes:
+    before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 30
+            renpy._rw_me_prefs = (persistent.vn_emotes, _preferences.mute.get("sfx", False))
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ rw_emote_stub_ligar()
+        $ RW_AUDIO_LOG[:] = []
+        $ rw_throttle_zerar()
+        $ chosen_job = "startup"
+        $ contato_st_mentora = True
+        $ disponivel_st_mentora = True
+
+    after testcase:
+        python hide:
+            persistent.vn_emotes, _preferences.mute["sfx"] = renpy._rw_me_prefs
+            del renpy._rw_me_prefs
+            rw_emote_stub_desligar()
+
+    testcase emotes_desligados_nao_mostram_emote_no_celular:
+        $ persistent.vn_emotes = False
+        run Call("rw_chat_emote_teste", "st_mentora")
+        advance until screen "chat_with_backend"
+        click id "chat_assunto_apresentacao"
+        pause 0.3
+        # O provedor entrega o ícone da API, que respeita a preferência e devolve Null.
+        assert eval isinstance(renpy.get_widget("chat_with_backend", "chat_emote"), renpy.display.layout.Null) or renpy.get_widget("chat_with_backend", "chat_emote") is None
+        $ persistent.vn_emotes = True
+        pause 0.3
+        assert eval not isinstance(renpy.get_widget("chat_with_backend", "chat_emote"), renpy.display.layout.Null)
+
+    testcase mixer_mudo_nao_muda_o_estado_nem_repete_ao_voltar:
+        $ _preferences.mute["sfx"] = True
+        $ item_caneta = False
+        $ caneta_emprestada_para = "developer_requirements"
+        $ caneta_gestos = set()
+        $ devolver_caneta("developer_requirements")
+        assert eval item_caneta and not caneta_emprestada_para
+        assert eval rw_log_audio("item_return", "item_devolvido", "fb_item_devolvido") == 1
+        $ _preferences.mute["sfx"] = False
+        pause 0.3
+        assert eval rw_log_audio("item_return", "item_devolvido", "fb_item_devolvido") == 1
