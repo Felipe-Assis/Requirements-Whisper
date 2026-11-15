@@ -10,7 +10,11 @@ Opções:
   --anterior ARQUIVO  manifesto anterior de onde se preservam as medições históricas da proveniência do
                       instrumento (padrão: manifest.json ao lado do script, se existir).
   --comparar          compara o resultado com o manifesto anterior e os JPEG com os de ao lado do script;
-                      sai com código 1 se algo diferir.
+                      sai com código 1 se algo diferir. Exige --saida numa pasta diferente da publicada
+                      (recusado antes de ler ou gravar qualquer coisa).
+
+O commit informado precisa existir e conter o instrumento; com manifesto anterior, precisa ser o mesmo commit e o
+blob versionado precisa ter o mesmo SHA-256. Git indisponível ou commit errado terminam com erro claro, sem gravar.
 
 Lê <RW_INSPECAO_DIR>/notas.jsonl e <RW_INSPECAO_DIR>/extras/*.png (ou, se não houver a subpasta, os PNG na própria pasta).
 A ordem, a deduplicação (`igual_a`) e os hashes seguem só os arquivos de entrada; os metadados de dimensões,
@@ -71,32 +75,51 @@ def sha(caminho):
     return hashlib.sha256(Path(caminho).read_bytes()).hexdigest()
 
 
-def blob_git(commit, arquivo):
-    """SHA-256 do conteúdo versionado (LF) do instrumento no commit, ou None se o git/commit não estiver à mão."""
+def git(*args):
     try:
-        saida = subprocess.run(["git", "show", commit + ":" + arquivo], capture_output=True, check=True).stdout
+        return subprocess.run(["git", *args], capture_output=True, check=True).stdout
     except (OSError, subprocess.CalledProcessError):
         return None
-    return hashlib.sha256(saida).hexdigest()
+
+
+def resolver_commit(commit):
+    """SHA completo do commit informado; falha claro se o git ou o commit não estiverem disponíveis."""
+    saida = git("rev-parse", "--verify", "--quiet", commit + "^{commit}")
+    if not saida:
+        raise SystemExit("commit %s não encontrado: o git está indisponível ou o commit não existe neste repositório (rode na raiz do repositório)" % commit)
+    return saida.decode().strip()
+
+
+def blob_git(commit, arquivo):
+    """SHA-256 do conteúdo versionado (LF) do instrumento no commit, ou None se o commit não o contém."""
+    conteudo = git("show", commit + ":" + arquivo)
+    return None if conteudo is None else hashlib.sha256(conteudo).hexdigest()
 
 
 def instrumento(commit, teste, anterior):
-    """Proveniência do instrumento. As medições históricas (feitas na captura) são preservadas do manifesto
-    anterior; só se calculam quando ele não existe. Nenhum hash de bytes executados é inventado."""
+    """Proveniência do instrumento, validada ANTES de qualquer leitura de entrada ou gravação.
+    O commit informado precisa existir e conter o instrumento. As medições históricas (feitas na captura) só são
+    reutilizadas se o manifesto anterior for do mesmo commit e o blob versionado ainda tiver o mesmo SHA-256.
+    Nenhum hash de bytes executados é inventado."""
+    completo = resolver_commit(commit)
+    blob = blob_git(completo, teste)
+    if blob is None:
+        raise SystemExit("o commit %s não contém %s: informe o commit do instrumento que gerou as capturas" % (completo, teste))
     previo = ((anterior or {}).get("fonte") or {}).get("instrumento") or {}
     if previo.get("sha256_arquivo_fisico_worktree_crlf") and previo.get("sha256_blob_git_lf"):
-        dado = dict(previo)
-        recalculado = blob_git(dado.get("commit_do_instrumento", commit), teste)
-        if recalculado and recalculado != dado["sha256_blob_git_lf"]:
-            raise SystemExit("o blob do instrumento em %s mudou: %s != %s" % (commit, recalculado, dado["sha256_blob_git_lf"]))
-        return dado
+        if previo.get("commit_do_instrumento") != completo:
+            raise SystemExit("o commit informado (%s) difere do commit do instrumento no manifesto anterior (%s); use o commit certo ou gere sem --anterior"
+                             % (completo, previo.get("commit_do_instrumento")))
+        if previo["sha256_blob_git_lf"] != blob:
+            raise SystemExit("o blob do instrumento em %s mudou: %s != %s (manifesto anterior)" % (completo, blob, previo["sha256_blob_git_lf"]))
+        return completo, dict(previo)
     fisico = sha(teste)
-    return {
+    return completo, {
         "arquivo": teste, "sha256": fisico, "suite": "catalogo_extras_capturas", "opt_in": True,
-        "commit_do_instrumento": commit,
+        "commit_do_instrumento": completo,
         "sha256_arquivo_fisico_worktree_crlf": fisico,
         "sha256_arquivo_fisico_origem": "cópia física do arquivo no worktree desta geração, medida na regeneração (finais de linha como no checkout atual); não é a medição feita na captura original",
-        "sha256_blob_git_lf": blob_git(commit, teste),
+        "sha256_blob_git_lf": blob,
         "sha256_blob_git_origem": "conteúdo versionado no commit do instrumento, medido na regeneração com git show",
         "bytes_executados_pelo_renpy": "não medidos durante a execução; a equivalência entre a cópia física e o blob depende da normalização CRLF para LF",
         "sha256_nota": "o campo sha256 acima tem o mesmo valor de sha256_arquivo_fisico_worktree_crlf",
@@ -113,7 +136,7 @@ def somente_normal(itens):
                     % ({1: "uma", 2: "duas", 3: "três", 4: "quatro", 5: "cinco"}.get(len(solos), str(len(solos))), len(bases) - len(solos))}
 
 
-def montar(pasta, commit, branch, teste, destino, anterior):
+def montar(pasta, commit, branch, destino, anterior, instr):
     pasta = Path(pasta)
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
@@ -151,7 +174,7 @@ def montar(pasta, commit, branch, teste, destino, anterior):
     manifesto = {
         "descricao": DESCRICAO,
         "fonte": {"head_do_codigo": commit, "branch": branch, "base_main": previa_fonte.get("base_main", BASE_MAIN),
-                  "instrumento": instrumento(commit, teste, anterior),
+                  "instrumento": instr,
                   "comando": COMANDO, "ambiente": AMBIENTE},
         "total_capturas": len(itens), "capturas_publicadas": sum(1 for i in itens if i["arquivo"]),
         "capturas": itens,
@@ -185,13 +208,21 @@ def main():
     a = ap.parse_args()
     aqui = Path(__file__).parent
     destino = Path(a.saida) if a.saida else aqui
+    # Preflight: nada é lido da entrada nem gravado antes de todas as validações passarem.
+    if a.comparar and (not a.saida or destino.resolve() == aqui.resolve()):
+        raise SystemExit("--comparar exige --saida numa pasta diferente da pasta publicada (%s): comparar gravando nela sobrescreveria o que se quer comparar" % aqui)
+    entrada = Path(a.pasta)
+    pngs = entrada / "extras" if (entrada / "extras").is_dir() else entrada
+    if not (entrada / "notas.jsonl").is_file() or not any(pngs.glob("*.png")):
+        raise SystemExit("entrada sem notas.jsonl ou sem PNG: " + str(entrada))
     caminho_anterior = Path(a.anterior) if a.anterior else aqui / "manifest.json"
     anterior = json.loads(caminho_anterior.read_text(encoding="utf8")) if caminho_anterior.exists() else None
-    manifesto = montar(a.pasta, a.commit, a.branch, a.teste, destino, anterior)
+    if a.comparar and anterior is None:
+        raise SystemExit("--comparar precisa de um manifesto anterior")
+    commit, instr = instrumento(a.commit, a.teste, anterior)
+    manifesto = montar(entrada, commit, a.branch, destino, anterior, instr)
     print(manifesto["total_capturas"], "capturas;", manifesto["capturas_publicadas"], "jpegs;", len(manifesto["estados_sem_imagem"]), "estados sem imagem ->", destino)
     if a.comparar:
-        if anterior is None:
-            raise SystemExit("--comparar precisa de um manifesto anterior")
         dif, jpegs = comparar(manifesto, anterior, destino, aqui)
         print("chaves diferentes:", dif or "nenhuma", "| JPEG diferentes:", len(jpegs))
         sys.exit(1 if dif or jpegs else 0)
