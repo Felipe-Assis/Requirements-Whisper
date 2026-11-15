@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-15T05:59:48+00:00",
+  "generated_utc": "2026-11-15T06:01:04+00:00",
   "renpy": "8.5.3.26051504",
   "runner": "RenPy test",
   "captures": [
@@ -708,7 +708,7 @@
     }
   ],
   "device_capture_head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-  "main_integration_head": "b29e2ef6a60a92a59b7017c3e15d9945bd9dac01",
-  "catalog_merge_checkpoint": "1a3f476c0163929cdfb1b008737b0c58b8c9ce29",
-  "provenance_note": "R27 playtest attachment, R29 travel, Sonia offer, R30 before/after and R30 convite sources are byte-preserved and attributed. R30 modal-control fix is integrated; separate HUD notice fix is under independent review and not in this main."
+  "main_integration_head": "f126b2fe22b73062f6242f424f59ce65c54353dd",
+  "catalog_merge_checkpoint": "9dc38ad2409f4760e0470315aa7ea4bc902d280e",
+  "provenance_note": "R27 playtest attachment, R29 travel, Sonia offer, R30 before/after and invite sources are byte-preserved and attributed. R30 modal-control fix is integrated. HUD wait fix1 remains outside main after independent review found an existing Python regression still expects the removed HUD_FILA_MAX constant."
 }

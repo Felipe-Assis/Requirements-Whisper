@@ -5,6 +5,18 @@ label rw_catalogo_farol_captura:
     call screen co_oficina_farol("resolucao", em_cena=False)
     return
 
+label rw_catalogo_agenda:
+    $ chosen_job = "startup"
+    $ agenda_semana_atual = 2
+    $ agenda_preparar_semana(2)
+    call screen agenda_semanal(semana=2, fechar_com_return=True)
+    "Fim da tela de agenda."
+    return
+
+label rw_catalogo_mapa:
+    call screen im_mapa(im_semana_atual)
+    return
+
 testsuite catalogo_interacoes_capturas:
     enabled False
 
@@ -101,3 +113,40 @@ testsuite catalogo_interacoes_capturas:
         click id "oficina_orientacao_voltar"
         pause until not screen "aprendizagem_oficina_orientacao"
         keysym "K_ESCAPE"
+
+    testcase agenda_reserva_sem_presenca:
+        $ agenda_semanas.clear()
+        $ chosen_job = "startup"
+        $ agenda_semana_atual = 2
+        $ agenda_preparar_semana(2)
+        $ im_minutos = 180
+        $ energia_semana = 8
+        $ rw_agenda_antes = (im_minutos, energia_semana)
+        run Jump("rw_catalogo_agenda")
+        pause until screen "agenda_semanal"
+        screenshot rw_insp.cap("catalogo_agenda_disponivel")
+        click id "agenda_grupo_terca"
+        pause until eval agenda_estado(2)["reservas"] == {"terca": "grupo"}
+        assert eval (im_minutos, energia_semana) == rw_agenda_antes
+        assert eval not agenda_estado(2)["realizadas"]
+        screenshot rw_insp.cap("catalogo_agenda_reserva_grupo")
+        click id "agenda_fechar"
+        advance until "Fim da tela de agenda."
+
+    testcase mapa_visao_e_local:
+        $ chosen_job = "saude"
+        $ im_semana_atual = 3
+        $ im_iniciar(3)
+        $ im_minutos = 240
+        $ set_time(14, 0)
+        $ hud_avisos_limpar()
+        $ persistent.im_mapa_lista = False
+        run Jump("rw_catalogo_mapa")
+        pause until screen "im_mapa"
+        screenshot rw_insp.cap("catalogo_mapa_visao_geral")
+        click id "im_lugar_cineclube"
+        pause 0.2
+        assert screen "im_mapa"
+        screenshot rw_insp.cap("catalogo_mapa_local_cineclube")
+        assert eval im_minutos == 240
+        click id "im_encerrar"
