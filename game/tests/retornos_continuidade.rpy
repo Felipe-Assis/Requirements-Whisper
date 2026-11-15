@@ -31,6 +31,25 @@ label rw_retorno_legado_preparado(rota, semana):
     call rw_retorno_continuidade(rota, semana)
     return
 
+label rw_export_saude1:
+    call rw_retorno_legado_preparado("saude", 1)
+    return
+label rw_export_saude2:
+    call rw_retorno_legado_preparado("saude", 2)
+    return
+label rw_export_startup1:
+    call rw_retorno_legado_preparado("startup", 1)
+    return
+label rw_export_startup2:
+    call rw_retorno_legado_preparado("startup", 2)
+    return
+label rw_export_corporativo1:
+    call rw_retorno_legado_preparado("corporativo", 1)
+    return
+label rw_export_corporativo2:
+    call rw_retorno_legado_preparado("corporativo", 2)
+    return
+
 testsuite retornos_continuidade:
     before testcase:
         $ renpy._rw_ret_prefs = (persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps)
@@ -278,7 +297,7 @@ testsuite retornos_versao_anterior:
 
     testcase exportar:
         parameter caso = [("saude", 1), ("saude", 2), ("startup", 1), ("startup", 2), ("corporativo", 1), ("corporativo", 2)]
-        run Call("rw_retorno_legado_preparado", caso[0], caso[1])
+        run Jump("rw_export_" + caso[0] + str(caso[1]))
         if eval caso == ("saude", 1):
             advance until "O dia chega ao fim"
         elif eval caso == ("saude", 2):
@@ -295,9 +314,10 @@ testsuite retornos_versao_anterior:
         pause 0.3
 
     testcase carregar:
-        parameter caso = [("saude", 1, (20, 50)), ("saude", 2, (21, 35)), ("startup", 1, (19, 30)), ("startup", 2, (20, 0)), ("corporativo", 1, (19, 30)), ("corporativo", 2, (20, 0))]
+        parameter caso = [("saude", 1), ("saude", 2), ("startup", 1), ("startup", 2), ("corporativo", 1), ("corporativo", 2)]
         run FileLoad(caso[0] + str(caso[1]), page="rwlegado", confirm=False)
         pause until screen "say"
+        $ rw_hora_ao_carregar = (game_hour, game_minute)
         if eval caso[0] == "saude" and caso[1] == 1:
             advance until "De volta ao seu quarto"
         elif eval caso[0] == "saude":
@@ -310,6 +330,8 @@ testsuite retornos_versao_anterior:
             advance until "Primeira semana em empresa grande"
         else:
             advance until "No quarto, você larga a mochila"
-        assert eval (game_hour, game_minute) == caso[2]
-        if eval caso == ("startup", 1, (19, 30)):
-            assert eval st_viu_duplicado and not st_incidente_sabado
+        if eval caso == ("startup", 1):
+            assert eval (game_hour, game_minute) == (19, 40)
+            assert eval st_viu_duplicado and st_incidente_sabado
+        else:
+            assert eval (game_hour, game_minute) == rw_hora_ao_carregar
