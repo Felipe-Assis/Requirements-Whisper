@@ -308,10 +308,26 @@ testsuite figurinos:
         $ im_local = "cafe"
         run Jump("rw_teste_figurino_encontro")
         if eval indice == 19:
+            advance until screen "av_documento_tela"
+            assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "st_doc_anotacoes_sem1"
+            assert eval __(renpy.get_screen("av_documento_tela").scope["documento"]["titulo"]) == __("GranaGo · Anotações da primeira semana")
+            assert eval "MVP" in __(renpy.get_screen("av_documento_tela").scope["documento"]["corpo"])
+            assert eval "Kanban" in __(renpy.get_screen("av_documento_tela").scope["documento"]["corpo"])
+            $ renpy._rw_figurinos_antes = (dict(aprendizagem), set(registros))
+            keysym "K_ESCAPE"
+            assert eval (dict(aprendizagem), set(registros)) == renpy._rw_figurinos_antes
+            $ del renpy._rw_figurinos_antes
             advance until screen "contacts_screen"
             click id "contatos_fechar"
         advance until eval rw_figurino_visivel(rw_figurino_caso)
         assert eval rw_figurino_visivel(rw_figurino_caso)
+        if eval indice == 19:
+            advance until screen "choice"
+            click "Deixar a troca de contato para outra ocasião"
+            advance until eval renpy.showing(("npc_roommate", "retorno_thinking"))
+            assert eval renpy.showing(("npc_roommate", "retorno_thinking"))
+            advance until eval renpy.showing(("npc_roommate", "retorno_positive"))
+            assert eval renpy.showing(("npc_roommate", "retorno_positive"))
 
 # Só produz capturas quando chamada explicitamente. Destino vem de rw_insp.cap.
 testsuite inspecao_figurinos:
@@ -345,6 +361,15 @@ testsuite inspecao_figurinos:
         $ renpy.show("bg " + ("quarto_noite" if indice == 19 else {"saude": "escritorio_medica", "startup": "startup_coworking_tarde", "corporativo": "central_atendimento_tarde"}[chosen_job]))
         run Jump("rw_teste_figurino_encontro")
         if eval indice == 19:
+            advance until screen "av_documento_tela"
+            assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "st_doc_anotacoes_sem1"
+            assert eval __(renpy.get_screen("av_documento_tela").scope["documento"]["titulo"]) == __("GranaGo · Anotações da primeira semana")
+            assert eval "MVP" in __(renpy.get_screen("av_documento_tela").scope["documento"]["corpo"])
+            assert eval "Kanban" in __(renpy.get_screen("av_documento_tela").scope["documento"]["corpo"])
+            $ renpy._rw_figurinos_antes = (dict(aprendizagem), set(registros))
+            keysym "K_ESCAPE"
+            assert eval (dict(aprendizagem), set(registros)) == renpy._rw_figurinos_antes
+            $ del renpy._rw_figurinos_antes
             advance until screen "contacts_screen"
             click id "contatos_fechar"
         advance until eval renpy.showing((rw_figurino_caso["id"], rw_figurino_caso["attr"]))
