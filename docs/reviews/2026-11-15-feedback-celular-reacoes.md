@@ -7,9 +7,11 @@ Complemento aprovado pelo autor em 15/11/2026. Capturas em `2026-11-15-feedback-
 - [ ] Acrescentar cerca de um segundo de “digitando…” no chat roteirizado, com histórico maior e menor espaço vazio nas opções.
 - [ ] Ampliar curadoria de emotes, variedade e presença; conferir âncoras sobre a cabeça com sprites e câmera reais.
 - [ ] Tornar mudanças de dia explícitas e reconhecíveis; continuidade pertence à frente Startup já aberta.
-- [ ] Gerar sprite de garrafa vazia e usar conforme quantidade real de água.
+- [x] Gerar sprite de garrafa vazia e usar conforme quantidade real de água. `a2d8c80` integrado na main: painel, miniatura e hover consultam `garrafinha_cheia`. A mecânica existente é binária, sem nível parcial. Captura vazia conferida; logs/capturas antes, depois e reabastecimento preservados no relatório de arte.
 - [x] Registrar aprovação da proposta 2 de Edson.
-- [ ] Gerar poses e retratos de Edson conforme proposta aprovada, revisar e integrar.
+- [x] Gerar poses e retratos de Edson conforme proposta aprovada, revisar e integrar. Sete PNGs em `a2d8c80`; 16 testes Python repetidos na main passaram. SDK isolado reportou 42 casos/68 asserções de personagens e 12 casos/67 asserções de objetos, com logs permanentes. As amostras não representam revisão de todos os enquadramentos da campanha.
+
+Limpeza: worktree `otavio-barba-cheia` e branch removidos pelo Orca após conferir árvore limpa, commits integrados e ausência de saves/reparse points. Fontes originais imagegen permanecem na biblioteca. Nenhum Docker usado.
 
 ## Comportamento esperado
 

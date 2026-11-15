@@ -7,7 +7,7 @@ Referências enviadas pelo autor em 15/11/2026. As sete capturas ficam em `2026-
 - [x] Produzir e integrar terraço diurno com iluminação e ocupação próprias, mantendo a versão noturna. Commit `d08fe29` integrado; três testes Python repetidos na main passaram. Oito casos/15 asserções no SDK isolado têm log e capturas em `docs/arte/terraco-diurno-20261115/`; coordenação conferiu dia às 15h, noite às 18h e festa original.
 - [x] Apresentar nova proposta de Edson, sem substituir suas poses.
 - [x] Obter aprovação de Edson antes de propagar seu novo desenho: proposta 2 aprovada no feedback seguinte.
-- [ ] Propagar proposta 2 de Edson nas poses e retratos, mantendo traço e objetos.
+- [x] Propagar proposta 2 de Edson nas poses e retratos, mantendo traço e objetos. Sete PNGs em `a2d8c80`, integrados na main. Contratos de Edson/Otávio e figurinos: 16 testes Python passaram na integração; capturas de pose neutra e retorno conferidas. Evidências em `docs/arte/edson-revisao-20261115/`.
 - [x] Propagar a barba cheia de Otávio, aprovada pelo autor, preservando expressões e figurinos. Sete assets em `a14a381`, integrados na main; 15 testes Python passaram novamente na integração. Capturas de cena, retorno e chat conferidas pela coordenação; 42 casos/68 asserções no motor reportados com log preservado. Isso não cobre todos os enquadramentos da campanha.
 - [ ] Revisar, testar, integrar na main local e registrar limpeza e limitações.
 
