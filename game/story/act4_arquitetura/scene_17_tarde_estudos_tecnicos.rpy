@@ -28,9 +28,9 @@ label scene_17_tarde_estudos_tecnicos:
     $ acertos_quiz = 0
     $ acertos_extra = None
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="scene_17_tarde_estudos_tecnicos_questao_1"):
         "O que é um critério de aceitação eficaz para um requisito?"
-        "Deve ser objetivo, mensurável e validável." (ajuda=True):
+        "Deve ser objetivo, mensurável e validável." (ajuda=True, orientacao=_("Um critério de aceitação precisa permitir comparar o resultado observado com o esperado. Ser objetivo e mensurável evita aprovar o requisito apenas por gosto ou impressão.")):
             $ acertos_quiz += 1
             "Correto! Critérios claros facilitam os testes."
         "Deve ser bonito e agradar a equipe.":
@@ -38,9 +38,9 @@ label scene_17_tarde_estudos_tecnicos:
         "Serve só para a documentação ficar mais completa.":
             "Errado! O objetivo é garantir que o requisito seja atendido."
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="scene_17_tarde_estudos_tecnicos_questao_2"):
         "O que significa 'code review'?"
-        "Revisão do código por um colega para identificar melhorias e evitar bugs." (ajuda=True):
+        "Revisão do código por um colega para identificar melhorias e evitar bugs." (ajuda=True, orientacao=_("No code review, outra pessoa examina a alteração para encontrar defeitos e melhorar o entendimento. Isso complementa os testes e não se resume a comentários ou medição de desempenho.")):
             $ acertos_quiz += 1
             "Exato! Revisão colaborativa aumenta a qualidade."
         "Adicionar comentários bonitos no código.":
@@ -54,9 +54,9 @@ label scene_17_tarde_estudos_tecnicos:
         "Deseja estudar mais e fazer mais questões, ou avançar?"
         "Sim, quero responder mais perguntas!":
             $ acertos_extra = 0
-            menu (tipo="trabalho"):
+            menu (tipo="trabalho", questao="scene_17_tarde_estudos_tecnicos_questao_3"):
                 "O que é TDD (Test Driven Development)?"
-                "Desenvolver testes antes do código de produção." (ajuda=True):
+                "Desenvolver testes antes do código de produção." (ajuda=True, orientacao=_("No TDD, um teste explicita primeiro o comportamento esperado. Em seguida se escreve o código que o faz passar; testar apenas no fim não orienta a implementação da mesma forma.")):
                     $ acertos_extra += 1
                     "Correto! TDD orienta o desenvolvimento pela validação constante."
                 "Testar apenas depois de tudo pronto.":
@@ -64,9 +64,9 @@ label scene_17_tarde_estudos_tecnicos:
                 "É um relatório de bugs.":
                     "Não, TDD é uma prática de programação orientada a testes."
 
-            menu (tipo="trabalho"):
+            menu (tipo="trabalho", questao="scene_17_tarde_estudos_tecnicos_questao_4"):
                 "Qual métrica mede a facilidade de manter o software ao longo do tempo?"
-                "Manutenibilidade." (ajuda=True):
+                "Manutenibilidade." (ajuda=True, orientacao=_("Manutenibilidade trata do esforço para compreender, corrigir e evoluir o software. Eficiência mede uso de recursos; portabilidade trata da mudança de ambiente.")):
                     $ acertos_extra += 1
                     "Correto! Manutenibilidade está entre os fatores de qualidade ISO."
                 "Eficiência.":

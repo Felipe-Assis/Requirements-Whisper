@@ -1,0 +1,184 @@
+[
+  {
+    "arquivo": "ajuda_revelada_True_maior.jpg",
+    "sha256": "41e47c55297d04374bd935867ef8f3d5cae52d7064e86baeebe4858df4837d28",
+    "origem": "ajuda_revelada_True_maior.png",
+    "sha256_original": "615eff4965fdeb5a758d0f9c0e7e2608f389d62abd755353dac7396e93d40249",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_contexto_saude.jpg",
+    "sha256": "03029601ac15d863845b20a6bd807817fef15a25457959f7fd283304059082a7",
+    "origem": "orientacao_contexto_saude.png",
+    "sha256_original": "dfdde4a6022ed1757e79d85943c7dec295ea5f794e025820f9074e843f4bf6af",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_contexto_startup.jpg",
+    "sha256": "83bee213f0a2b79c50e6592c06401f194ea92a2b40c1cd3f2952fd1f8b9f44b4",
+    "origem": "orientacao_contexto_startup.png",
+    "sha256_original": "9d9ad6c9216b8b2e9c96dd87b28c7ec1c009220fa32d9ea7ea3a9cbe439c101e",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_contexto_corporativo.jpg",
+    "sha256": "200ec8bb15ee65a0fff78b9209399dfc1f47867e5b7823d2e2f292695cc15b19",
+    "origem": "orientacao_contexto_corporativo.png",
+    "sha256_original": "bdc24e08de060f494848a81a5f0c88fc71da996bc2d056096efb9a80efe9470b",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_dois_acordos.jpg",
+    "sha256": "6808af47cbd5035ad183e2be0c29543518009e724ed325d952d60ec79cb5ab16",
+    "origem": "orientacao_dois_acordos.png",
+    "sha256_original": "96ea1ce36c8eb96921b174f3ab931a0fa98aa55ac73beffd2c83958939407599",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "agenda_saude_s2_maior.jpg",
+    "sha256": "bfba4ed51d70deb3fe5fd246b005576280056e794c90cbc079a281b2733ef77b",
+    "origem": "agenda_saude_s2_maior.png",
+    "sha256_original": "835226a57d90827a3bee931d68e91798693b3fef058a2816ea67a2056cfc8e9e",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "agenda_startup_s3_maior.jpg",
+    "sha256": "c0a05f8e7c4f64936e6ae12687d18d15940ae480631fb1d8eb918536984263ff",
+    "origem": "agenda_startup_s3_maior.png",
+    "sha256_original": "cd6e937a863078ba93add512a96a91fd935d1e6f8b9fec27056c5dced464a542",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "agenda_corporativo_s5_maior.jpg",
+    "sha256": "43e5a63f8584feb5c3e59f51168cd86648cf6bfcb33b8a74fdbd49e5e4841b27",
+    "origem": "agenda_corporativo_s5_maior.png",
+    "sha256_original": "2af79b0bec417f34af86c0c14bc8247d99af0dcdc768dbebfcb640654b48e032",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "noite_corporativo_maior.jpg",
+    "sha256": "232293e0061b201f2b96901e0649044b2ab5ab83a8c9a0b891e5f6b09baccdb5",
+    "origem": "noite_corporativo_maior.png",
+    "sha256_original": "b7f0894960d083624137f6ec0f1c0677e9bb96bf38c2e6f3b0fc99e7b93ce49e",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "criterio_evidencia.jpg",
+    "sha256": "c188d5694dd2a4e74a280837564da4a9aaa38149d1736945db64ec6a66ffa231",
+    "origem": "criterio_evidencia.png",
+    "sha256_original": "7b72de70f21f9baa4d0e80fbec6c9ec86f2dd99ae8813c376ab9b59e8968194d",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_oficina_saude_maior.jpg",
+    "sha256": "7a3cf121cd69a8f556336bbd2f65df33625cd2de3eeec454bf8f7af79202463e",
+    "origem": "orientacao_oficina_saude_maior.png",
+    "sha256_original": "59d85294c03999270a97dd03531ba99de07f18ec552a82f325b166dd2429dfbe",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_oficina_startup_maior.jpg",
+    "sha256": "d37b5da6d263888a2e69cfe01ac7b3d3a5663dffc429706df5c0462183ed490c",
+    "origem": "orientacao_oficina_startup_maior.png",
+    "sha256_original": "c99a5d9ab20d8ffd58c8856ec113df84123836126f511c33e7a752d0d64acd63",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_oficina_corporativo_maior.jpg",
+    "sha256": "e9df855ceba99176fcf72c929c1b5383b0b0cfb89b88513c7f7b1602950e9b34",
+    "origem": "orientacao_oficina_corporativo_maior.png",
+    "sha256_original": "5ef349d40147524fdd84ef93777862800ad908c2badb59aba4b1ffa83c793270",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "base": "e4823e3",
+  "commit_codigo": "83e8488",
+  "contratos": [
+    {
+      "arquivo": "game/screens.rpy",
+      "tipo": "labels",
+      "preservados": 0
+    },
+    {
+      "arquivo": "game/screens.rpy",
+      "tipo": "defaults",
+      "preservados": 4
+    },
+    {
+      "arquivo": "game/screens.rpy",
+      "tipo": "ids_literais",
+      "preservados": 15
+    },
+    {
+      "arquivo": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+      "tipo": "labels",
+      "preservados": 1
+    },
+    {
+      "arquivo": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+      "tipo": "defaults",
+      "preservados": 1
+    },
+    {
+      "arquivo": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+      "tipo": "ids_literais",
+      "preservados": 0
+    }
+  ]
+}

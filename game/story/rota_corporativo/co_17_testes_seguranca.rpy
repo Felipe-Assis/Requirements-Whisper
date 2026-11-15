@@ -40,10 +40,10 @@ label co_17_testes_seguranca:
     call pista_lembrar("co_p_botao") from _pl_co17_rbac
     call rast_lembrar("co_rast_farol") from _rl_co17_rbac
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="co_ok_rbac"):
         "Como verificar os perfis?"
 
-        "Testes negativos por perfil: o atendente tenta abrir a trilha, o solicitante tenta ver chamado de outra pessoa; os dois recebem acesso negado e a tentativa fica registrada." (ajuda=True):
+        "Testes negativos por perfil: o atendente tenta abrir a trilha, o solicitante tenta ver chamado de outra pessoa; os dois recebem acesso negado e a tentativa fica registrada." (ajuda=True, orientacao=_("Testes negativos conferem o que cada perfil não pode fazer. Recusar a consulta indevida e registrar a tentativa demonstra controle de acesso, além de testar apenas os caminhos permitidos.")):
             $ co_acerto("co_ok_rbac")
             show co_qualidade neutral at compasso_posicao(left_zoom)
             with dissolve
@@ -68,10 +68,10 @@ label co_17_testes_seguranca:
         show co_qualidade thinking at compasso_posicao(left_zoom)
         with dissolve
         co_qualidade "Vamos pelo outro lado. Como provar que alguém não consegue fazer uma coisa?"
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="co_ok_rbac"):
             "Como você reformula?"
 
-            "Entrar com cada perfil e tentar o que ele não pode. O esperado é acesso negado, registrado na trilha." (ajuda=True):
+            "Entrar com cada perfil e tentar o que ele não pode. O esperado é acesso negado, registrado na trilha." (ajuda=True, orientacao=_("Testes negativos conferem o que cada perfil não pode fazer. Recusar a consulta indevida e registrar a tentativa demonstra controle de acesso, além de testar apenas os caminhos permitidos.")):
                 show co_qualidade neutral at compasso_posicao(left_zoom)
                 with dissolve
                 co_qualidade "Isso. Teste de permissão pergunta: e se tentar? Anotado no plano."
@@ -97,7 +97,7 @@ label co_17_testes_seguranca:
 
     co_qualidade "Agora a regressão. A RFC pede a lista do que roda antes da janela. O que entra?"
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="co_ok_regressao"):
         "O que entra na suíte de regressão antes do CAB?"
 
         "Só os testes do Compasso; o SGC não foi alterado.":
@@ -106,7 +106,7 @@ label co_17_testes_seguranca:
             with dissolve
             co_dev "O Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."
 
-        "Os fluxos do SGC que o Compasso toca: abrir, resolver, a rotina das 72 h e o relatório mensal da diretoria, além dos testes novos." (ajuda=True):
+        "Os fluxos do SGC que o Compasso toca: abrir, resolver, a rotina das 72 h e o relatório mensal da diretoria, além dos testes novos." (ajuda=True, orientacao=_("O módulo compartilha dados e rotinas com o SGC. Reexecutar abertura, resolução, rotina das 72 horas e relatório permite detectar efeitos sobre fluxos antigos, além de validar as funções novas.")):
             $ co_acerto("co_ok_regressao")
             show co_qualidade neutral at compasso_posicao(left_zoom)
             with dissolve
@@ -123,10 +123,10 @@ label co_17_testes_seguranca:
         show co_qualidade thinking at compasso_posicao(left_zoom)
         with dissolve
         co_qualidade "Pensa no que já funcionava e pode ser afetado."
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="co_ok_regressao"):
             "Como você reformula?"
 
-            "Tudo que usa as mesmas tabelas ou a rotina das 72 h: abrir, resolver, a rotina e o relatório mensal, mais os testes novos." (ajuda=True):
+            "Tudo que usa as mesmas tabelas ou a rotina das 72 h: abrir, resolver, a rotina e o relatório mensal, mais os testes novos." (ajuda=True, orientacao=_("O módulo compartilha dados e rotinas com o SGC. Reexecutar abertura, resolução, rotina das 72 horas e relatório permite detectar efeitos sobre fluxos antigos, além de validar as funções novas.")):
                 show co_qualidade neutral at compasso_posicao(left_zoom)
                 with dissolve
                 co_qualidade "Fechado. Lista registrada na RFC."
