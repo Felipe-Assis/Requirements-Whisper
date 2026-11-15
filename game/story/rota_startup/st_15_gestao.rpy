@@ -128,9 +128,10 @@ label .feedback_plano:
 
     show st_mobile neutral at right_zoom
     "{i}Tainá escreve três linhas no quadro:{/i}"
-    "Pico de cadastros no início do semestre. Dono: Otávio. Gatilho: a lista passar de 2 segundos no teste de carga da semana 7. Plano: ajustar a API e o banco antes da semana 8."
-    "Revisão das lojas. Dono: Davi. Gatilho: qualquer rejeição. Plano: enviar a versão com uma semana de folga."
-    "Textos de consentimento e privacidade. Dono: Otávio. Gatilho: qualquer texto novo sobre dados. Plano: revisão dele antes de ir para a loja."
+    $ anotacoes_disponiveis.add("st_doc_riscos")
+    window hide
+    call screen av_documento_tela(anotacoes_documento("st_doc_riscos"))
+    window show
     st_mobile "Três linhas. Essas eu leio."
 
     hide st_mentora

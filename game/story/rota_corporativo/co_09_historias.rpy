@@ -37,8 +37,10 @@ label co_09_historias:
     co_mentora "Chegou na hora dos casos de uso. Puxa uma cadeira, [NOME_CO_DEV]."
 
     "{i}[NOME_CO_MENTORA] lista os casos de uso do Compasso. Ao lado de cada um, o ator que faz a ação:{/i}"
-    "UC01 Consultar chamado (solicitante)\nUC02 Registrar solução e resolver (atendente)\nUC03 Reabrir chamado (solicitante)"
-    "UC04 Consultar trilha de auditoria (supervisor)\nUC05 Gerenciar perfis (admin)"
+    $ anotacoes_disponiveis.add("co_doc_casos_uso")
+    window hide
+    call screen av_documento_tela(anotacoes_documento("co_doc_casos_uso"))
+    window show
 
     show co_dev thinking at compasso_posicao(right_zoom)
     co_dev "Olha só: os atores já são os perfis. Solicitante, atendente, supervisor, admin. Metade do controle de acesso saiu daqui."

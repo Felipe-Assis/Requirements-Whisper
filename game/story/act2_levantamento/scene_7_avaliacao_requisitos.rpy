@@ -22,7 +22,7 @@ label scene_7_avaliacao_requisitos:
     developer_quality "Trouxe café pra todos? (sorri) Porque vamos precisar de energia para revisar esse material!"
     $ advance_minutes(2)
 
-    "Você abre seu notebook e compartilha o resumo dos requisitos coletados."
+    "{i}Você abre seu notebook e compartilha o resumo dos requisitos coletados.{/i}" id scene_7_avaliacao_requisitos_7812fad8
     show developer_requirements neutral at left_zoom
     # A avaliação lê as duas decisões da scene_6 (primeira tentativa).
     if aprendizagem.get("saude_d6_abertura") and aprendizagem.get("saude_d6_ambiguidade"):

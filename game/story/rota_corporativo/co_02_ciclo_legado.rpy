@@ -18,8 +18,10 @@ label co_02_ciclo_legado:
     co_mentora "Na faculdade, o ciclo de vida costuma começar do zero: levantar, especificar, projetar, codificar, testar, implantar."
     co_mentora "Aqui o sistema já existe e atende a empresa inteira todo dia. Então o ciclo muda um pouco. Vamos por partes."
     "{i}Ela escreve no quadro, uma etapa embaixo da outra:{/i}"
-    "1. Entender o que já existe\n2. Levantar o que precisa mudar\n3. Especificar\n4. Projetar a transição"
-    "5. Implementar com testes de regressão\n6. Mudar com aprovação\n7. Operar e aprender"
+    $ anotacoes_disponiveis.add("co_doc_ciclo_legado")
+    window hide
+    call screen av_documento_tela(anotacoes_documento("co_doc_ciclo_legado"))
+    window show
     co_mentora "Teste de regressão confere que o que já funcionava continua funcionando depois da mudança."
     $ advance_minutes(20)
 

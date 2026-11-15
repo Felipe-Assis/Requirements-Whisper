@@ -24,8 +24,10 @@ label co_11_inspecao:
     show co_qualidade thinking at compasso_posicao(right_zoom)
     $ rw_audio_direct("foco")
     co_qualidade "Checklist curto. Para cada requisito, cinco perguntas:"
-    "Falta alguma coisa?\nTem duas leituras?\nBriga com outra regra?"
-    "É estranho ao contexto?\nDá para testar?"
+    $ co_checklist_disponivel = True
+    window hide
+    call screen av_documento_tela(checklist_outra_rota("corporativo"))
+    window show
     co_qualidade "[player_name], começa você. Primeiro item."
 
     "\"RF-05: O solicitante pode reabrir um chamado resolvido.\""

@@ -16,7 +16,10 @@ label st_08_casa_sem2:
         play sound "audio/effects/bus.ogg"
         "{i}Sexta-feira, oito da noite. O ônibus sai de Botafogo devagar, preso no trânsito da praia. Você abre o notebook no colo.{/i}"
         "{i}As anotações da semana estão ali, em ordem:{/i}"
-        "• O episódio da [NOME_ST_ESTUDANTE]: almoço de R$ 20, sinal caindo, toque repetido, total errado.\n• A regra: excluir com confirmação e ver o total atualizado.\n• O conflito: total confiável primeiro; importação do banco como hipótese.\n• As quatro colunas da parede de vidro."
+        $ anotacoes_disponiveis.add("st_doc_anotacoes_sem2")
+        window hide
+        call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem2"))
+        window show
         "{i}Quando o ônibus entra no túnel, você olha o celular por reflexo. O app está quieto. Desta vez, nada para lançar.{/i}"
 
         if not im_retorno_apresentado(2):
