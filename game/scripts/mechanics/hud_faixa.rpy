@@ -52,9 +52,9 @@ define HUD_COR_AMIZADE = "#62cf86"
 define HUD_COR_TEXTO = "#b9d4e0"
 define HUD_COR_ENERGIA = "#f0c35a"
 define HUD_COR_CONTATO = HUD_COR_TEXTO   # mesmo accent azul-acinzentado das mensagens
-define HUD_TIPO_COR = {"entrada": HUD_COR_ENTRADA, "emprestimo": HUD_COR_EMPRESTIMO, "saida": HUD_COR_SAIDA, "amizade": HUD_COR_AMIZADE, "texto": HUD_COR_TEXTO, "energia": HUD_COR_ENERGIA, "contato": HUD_COR_CONTATO}
+define HUD_TIPO_COR = {"entrada": HUD_COR_ENTRADA, "emprestimo": HUD_COR_EMPRESTIMO, "saida": HUD_COR_SAIDA, "amizade": HUD_COR_AMIZADE, "texto": HUD_COR_TEXTO, "energia": HUD_COR_ENERGIA, "contato": HUD_COR_CONTATO, "retorno": HUD_COR_EMPRESTIMO}
 # Sinal escrito junto da cor: entrada ↓, saída ↑, amizade ♥.
-define HUD_TIPO_SINAL = {"entrada": "↓", "emprestimo": "↓", "saida": "↑", "amizade": "♥", "texto": "•", "energia": "⚡", "contato": "☎"}
+define HUD_TIPO_SINAL = {"entrada": "↓", "emprestimo": "↓", "saida": "↑", "amizade": "♥", "texto": "•", "energia": "⚡", "contato": "☎", "retorno": "↓"}
 
 # None até a primeira consulta: um save antigo marca o que já tinha sem aviso.
 default hud_conquistas_vistas = None
@@ -227,6 +227,25 @@ init 10 python:
         hud_avisar({"tipo": "entrada", "titulo": _("Na mochila"), "nome": __(nome), "img": img,
                     "voo": img is not None})
 
+    def hud_ouvinte_acesso(nome):
+        # Acesso liberado e kit preparado: avisos de texto, sem objeto entrando na própria mochila.
+        if nome == "mochila":
+            hud_avisar({"tipo": "texto", "titulo": _("Acesso liberado"), "nome": _("Mochila disponível")})
+        else:
+            hud_avisar({"tipo": "texto", "titulo": _("Mochila"), "nome": _("Kit preparado")})
+
+    def hud_ouvinte_movimento(evento, item, quem):
+        # Empréstimo e devolução são movimentos, não aquisição de objeto novo.
+        nome = ITENS_NOME.get(item, item)
+        pessoa = im_nome(quem) if quem else ""
+        img = "item " + item if renpy.has_image("item " + item) else None
+        if evento == "emprestada":
+            hud_avisar({"tipo": "emprestimo", "titulo": _("Caneta emprestada"), "nome": __(nome),
+                        "detalhe": __("Com {pessoa}").format(pessoa=pessoa) if pessoa else "", "img": img, "voo": False})
+        elif evento == "devolvida":
+            hud_avisar({"tipo": "retorno", "titulo": _("Caneta devolvida"), "nome": __(nome),
+                        "detalhe": _("De volta à mochila"), "img": img, "voo": img is not None})
+
     def hud_ouvinte_amizade(cid, antes, depois):
         delta = depois - antes
         if not delta:
@@ -381,6 +400,8 @@ init 10 python:
     HUD_CONQUISTA_SPLASH = True
 
     INVENTARIO_EVENTOS.append(hud_ouvinte_inventario)
+    INVENTARIO_ACESSO_EVENTOS.append(hud_ouvinte_acesso)
+    INVENTARIO_MOVIMENTOS.append(hud_ouvinte_movimento)
     AMIZADE_EVENTOS.append(hud_ouvinte_amizade)
     ENERGIA_EVENTOS.append(hud_ouvinte_energia)
     CONTATO_EVENTOS.append(hud_ouvinte_contato)

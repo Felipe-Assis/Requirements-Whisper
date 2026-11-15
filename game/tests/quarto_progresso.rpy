@@ -45,7 +45,7 @@ testsuite quarto_progresso:
         pause 0.2
         assert eval renpy.get_screen("quarto_objetos").scope["foco"] == ""
         click id "quarto_obj_celular"
-        advance until screen "input"
+        advance until screen "curriculo_inicial"
         assert eval item_notebook and item_celular and item_caneta and item_bloco_de_notas
         assert eval quarto_mural_progresso() == []
 

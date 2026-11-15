@@ -86,7 +86,10 @@ screen inventory_screen():
 
             hbox:
                 xfill True
-                text _("Mochila") style "nb_titulo" yalign 0.5
+                vbox:
+                    yalign 0.5
+                    text _("Mochila") style "nb_titulo"
+                    text mochila_resumo() style "nb_dica" id "mochila_resumo"
                 textbutton _("Fechar"):
                     style "nb_botao"
                     xalign 1.0
@@ -147,12 +150,21 @@ screen inventory_button():
         add Solid("#0f1a22d9") pos (16, HUD_TOPO) xysize (HUD_ALTURA, HUD_ALTURA)
         imagebutton:
             idle "item mochila_idle"
-            hover "item mochila_aberta_vazia_idle"
+            hover mochila_hover_imagem()
             action ShowMenu("inventory_screen")
-            alt _("Mochila")
+            alt (_("Mochila") + ". " + mochila_resumo())
+            tooltip mochila_resumo()
             id "hud_mochila"
             at hud_mochila_escala
             xpos 22
             ypos (HUD_TOPO + 6)
             xysize (128, 128)
             focus_mask True
+        # O mesmo resumo escrito aparece no hover e no foco por teclado.
+        $ dica_mochila = GetTooltip()
+        if dica_mochila:
+            frame:
+                background Solid("#0f1a22ee")
+                padding (12, 6)
+                pos (16, HUD_TOPO + HUD_ALTURA + 6)
+                text dica_mochila size hud_tam(18) color "#f2efe6" id "mochila_dica"
