@@ -5,13 +5,15 @@ Complemento aprovado pelo autor em 15/11/2026. Capturas em `2026-11-15-feedback-
 - [x] Registrar feedback e preservar quatro capturas.
 - [ ] **Em andamento:** investigar notificações de amizade repetidas e avisos de mensagem recebida.
 - [ ] Acrescentar cerca de um segundo de “digitando…” no chat roteirizado, com histórico maior e menor espaço vazio nas opções.
-- [ ] Ampliar curadoria de emotes, variedade e presença; conferir âncoras sobre a cabeça com sprites e câmera reais.
+- [x] Ampliar curadoria de emotes, variedade e presença; conferir âncoras sobre a cabeça com sprites e câmera reais. De 41 para 79 momentos nas três rotas, mantendo os 15 tipos. Commits `c9f2816`, `68277ea` e evidências `858ed68` integrados. Seis capturas novas conferidas pela coordenação; sete testes Python de emotes e personagens passaram na main. Os logs do SDK registram 27 casos/120 verificações de emotes e oito casos/16 verificações da nova curadoria. Timeout anterior não reproduzido, causa desconhecida e preservada como ressalva; não representa reprovação nas execuções finais.
 - [ ] Tornar mudanças de dia explícitas e reconhecíveis; continuidade pertence à frente Startup já aberta.
 - [x] Gerar sprite de garrafa vazia e usar conforme quantidade real de água. `a2d8c80` integrado na main: painel, miniatura e hover consultam `garrafinha_cheia`. A mecânica existente é binária, sem nível parcial. Captura vazia conferida; logs/capturas antes, depois e reabastecimento preservados no relatório de arte.
 - [x] Registrar aprovação da proposta 2 de Edson.
 - [x] Gerar poses e retratos de Edson conforme proposta aprovada, revisar e integrar. Sete PNGs em `a2d8c80`; 16 testes Python repetidos na main passaram. SDK isolado reportou 42 casos/68 asserções de personagens e 12 casos/67 asserções de objetos, com logs permanentes. As amostras não representam revisão de todos os enquadramentos da campanha.
 
 Limpeza: worktree `otavio-barba-cheia` e branch removidos pelo Orca após conferir árvore limpa, commits integrados e ausência de saves/reparse points. Fontes originais imagegen permanecem na biblioteca. Nenhum Docker usado.
+
+Emotes: worktree limpo, commits integrados e ausência de saves/reparse points conferidos antes da remoção pelo Orca. Temporário `X:/dev-tmp/requirements-whisper/emotes-curadoria-worker-20261115` preservado porque a revisão automática bloqueou a exclusão; não houve contorno. Responsável: coordenação; revisão no fechamento. Capturas/logs úteis estão no Git, em `docs/arte/emotes-curadoria-20261115/`.
 
 ## Comportamento esperado
 
