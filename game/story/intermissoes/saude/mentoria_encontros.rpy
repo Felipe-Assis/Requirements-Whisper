@@ -131,7 +131,8 @@ label im_saude_mentoria_3:
     # A troca só é oferecida com a Sônia presente: o jogador volta ao balcão antes de sair.
     $ cenario_exibir("saude_recepcao")
     "{i}Antes de sair, você passa de novo pelo balcão. Sônia levanta os olhos da agenda.{/i}"
-    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()
+    "{i}Ela sai pela lateral do balcão para conversar com você.{/i}"
+    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at left_zoom
     with dissolve
     call convivencia_trocar_contato("saude_npc_recepcao")
     hide saude_npc_recepcao

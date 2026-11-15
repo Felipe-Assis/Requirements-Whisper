@@ -102,17 +102,14 @@ label favor_historia_prova(etapa="preparar"):
     $ renpy.hide("favor_banco")
     return True
 
-# Reutiliza a folha e devolve o mesmo valor das respostas manuais.
+# A orientação explica o critério; a folha só devolve a escolha confirmada.
 screen prova_questao(titulo, cartoes, opcoes=(), origem="", imagem=None, solucao=""):
     modal True
     zorder 145
-    use favor_folha(titulo, cartoes, opcoes, origem, imagem)
-    textbutton _("Resolver comigo"):
-        style "nb_botao"
-        text_size (34 if texto_maior_ativo() else 28)
-        xpos 1420
-        ypos 950
-        xmaximum 370
-        id "prova_resolver"
-        alt _("Mostra uma solução e resolve este desafio para você continuar.")
-        action Return(solucao)
+    if solucao == "registro_verificacao":
+        $ orientacao = _("Retirar um dos quatro guarda-chuvas deixa três disponíveis. Registrar a retirada atualiza a informação; comparar a ficha com o suporte verifica se a próxima consulta mostra a mesma quantidade. Só mudar o título não atualiza o empréstimo.")
+    elif solucao == "ambiguidade":
+        $ orientacao = _("O enunciado não define prazo nem responsável. Perguntar os dois evita tratar uma suposição como regra. Também é defensável propor o fechamento da sala, desde que fique explícito que é uma hipótese a confirmar; escolher 18h e um destinatário sem explicar a origem não resolve a lacuna.")
+    else:
+        $ orientacao = _("Compare a proposta destacada com o caso e confira o que ela atualiza, verifica ou ainda precisa perguntar.")
+    use favor_folha(titulo, cartoes, opcoes, origem, imagem, solucao=solucao, orientacao=orientacao)
