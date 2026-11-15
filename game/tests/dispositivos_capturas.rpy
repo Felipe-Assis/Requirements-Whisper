@@ -197,3 +197,12 @@ testsuite dispositivos_capturas:
         screenshot rw_insp.cap("caneta_devolvida_voo")
         pause 1.2
         screenshot rw_insp.cap("caneta_devolvida_aviso")
+
+    testcase convite:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "startup"
+        run Jump("rw_convite_teste")
+        pause until screen "convite_resposta"
+        pause 0.4
+        screenshot rw_insp.cap("convite_resposta", maior)

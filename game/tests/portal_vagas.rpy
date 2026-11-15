@@ -176,6 +176,10 @@ testsuite portal_vagas:
         # Cobrança da cena: 4 min depois da escolha + 1 min de candidatura.
         assert eval (game_hour * 60 + game_minute) - (rw_portal_t0[0] * 60 + rw_portal_t0[1]) == 5
         click id "convite_continuar"
+        # O guia de uso (pulável) vem depois de pegar a mochila e não cobra minutos.
+        advance until screen "tutorial_passo"
+        assert eval (game_hour * 60 + game_minute) - (rw_portal_t0[0] * 60 + rw_portal_t0[1]) == 5
+        click id "tutorial_pular"
         advance until eval item_garrafinha
         assert eval item_mochila
         assert eval (game_hour * 60 + game_minute) - (rw_portal_t0[0] * 60 + rw_portal_t0[1]) == 5
