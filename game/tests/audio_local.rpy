@@ -246,9 +246,10 @@ testsuite audio_reacoes:
         $ rw_audio_n = len(RW_AUDIO_LOG)
         run Function(rw_audio_feedback, "adequado")
         run Function(rw_audio_ui, "achievement_unlocked", 3)
-        assert eval ("ui_queued", "achievement_unlocked") in RW_AUDIO_LOG[rw_audio_n:]
-        assert eval renpy.music.get_playing(channel="rw_notice") == RW_AUDIO_ASSETS["ui"]["fb_adequado"]
-        pause until eval renpy.music.get_playing(channel="rw_notice") == RW_AUDIO_ASSETS["ui"]["achievement_unlocked"] timeout 3
+        # Decisão registrada: o resultado tocou e a conquista entrou na fila,
+        # sem ter sido descartada pelo debounce nem cortar o resultado.
+        assert eval RW_AUDIO_LOG[rw_audio_n:][:2] == [("feedback", "adequado"), ("ui_queued", "achievement_unlocked")]
+        assert eval ("ui", "achievement_unlocked") not in RW_AUDIO_LOG[rw_audio_n:]
 
     testcase item_depois_de_concluir_favor_nao_corta:
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
@@ -258,7 +259,26 @@ testsuite audio_reacoes:
         pause .3
         run Function(rw_audio_feedback, "item_recebido")
         assert eval ("feedback_queued", "item_recebido") in RW_AUDIO_LOG[rw_audio_n:]
-        assert eval renpy.music.get_playing(channel="rw_notice") == RW_AUDIO_ASSETS["ui"]["favor_complete"]
+        assert eval ("feedback", "item_recebido") not in RW_AUDIO_LOG[rw_audio_n:]
+
+    testcase conclusao_real_de_favor_uma_vez_com_item_na_fila:
+        run Function(favor_iniciar, "portfolio")
+        pause .2
+        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_ui_time = -10.0
+        $ rw_audio_n = len(RW_AUDIO_LOG)
+        $ rw_audio_concluiu = favor_concluir("portfolio", "revisao_recebida_por_nara")
+        assert eval rw_audio_concluiu
+        assert eval RW_AUDIO_LOG[rw_audio_n:].count(("feedback", "conclusao")) == 1
+        assert eval RW_AUDIO["feedback"]["conclusao"]["asset"] == "favor_complete"
+        # Item entregue na mesma etapa espera a conclusão terminar.
+        run Function(rw_audio_feedback, "item_recebido")
+        assert eval ("feedback_queued", "item_recebido") in RW_AUDIO_LOG[rw_audio_n:]
+        assert eval ("feedback", "item_recebido") not in RW_AUDIO_LOG[rw_audio_n:]
+        # Reentrada não conclui nem toca de novo.
+        $ rw_audio_repetiu = favor_concluir("portfolio", "de novo")
+        assert eval not rw_audio_repetiu
+        assert eval RW_AUDIO_LOG[rw_audio_n:].count(("feedback", "conclusao")) == 1
 
     testcase acesso_e_kit_tocam_o_som_de_acesso:
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
