@@ -160,6 +160,7 @@ label im_ir_para_casa:
             $ im_registro_bloco()["retorno_apresentado"] = True
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_casa
+    $ im_local = ""
     call cenario_chegada("republica") from _cenario_chegada_casa
     $ im_tocar_som(im_desl["som_chegada"])
     $ im_registro_bloco()["retorno_apresentado"] = True

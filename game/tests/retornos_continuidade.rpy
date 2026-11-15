@@ -95,6 +95,9 @@ testsuite retornos_continuidade:
         $ rw_sabado_antes = (im_feitas["startup"][1]["minutos_usados"], energia_diaria)
         run Call("st_03_casa_sem1")
         advance until "Sábado · Semana 1"
+        assert eval (game_hour, game_minute) == (9, 0) and not cam_ativo
+        advance until "Ao anoitecer"
+        assert eval (game_hour, game_minute) == (19, 0)
         advance until screen "im_transicao"
         $ rw_sabado_info = renpy.get_screen("im_transicao").scope["desl"]
         assert eval (rw_sabado_info["de"], rw_sabado_info["para"], rw_sabado_info["meio"]) == ("casarao", "republica", "onibus")
@@ -210,6 +213,7 @@ testsuite retornos_continuidade:
         assert eval IM_DIAG.telas[rw_retorno_telas:] == ["cartao"]
         keysym "K_RETURN"
         pause until screen "im_resumo"
+        assert eval hud_local_dados() is None
         click id "im_resumo_continuar"
         pause until "Intermissão pulada concluída."
         assert eval im_retorno_apresentado(semana)

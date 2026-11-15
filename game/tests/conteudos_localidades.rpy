@@ -133,6 +133,20 @@ testsuite conteudos_localidades_visual:
     after testcase:
         $ localidades_conteudo_limpar()
 
+    testcase consulta_nao_cobre_personagem:
+        $ rw_cl_local, rw_cl_etapa, rw_cl_bg = "foyer", "preparar", "favor_cine_foyer"
+        run Jump("rw_conteudos_localidades_cena")
+        advance until "Material da cena"
+        assert eval renpy.get_widget("conteudos_localidades", "localidades_consultar") is not None
+        $ renpy.show("st_mentora")
+        $ renpy.restart_interaction()
+        pause 0.1
+        assert eval renpy.get_widget("conteudos_localidades", "localidades_consultar") is None
+        $ renpy.hide("st_mentora")
+        $ renpy.restart_interaction()
+        pause 0.1
+        assert eval renpy.get_widget("conteudos_localidades", "localidades_consultar") is not None
+
     testcase proposta_pontes_nao_e_oficina_realizada:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
