@@ -1,16 +1,16 @@
 {
   "data": "2026-11-14",
   "ferramenta": "image_gen embutido do Codex",
-  "modelo": "n?o informado",
+  "modelo": "não informado",
   "referencias": [
     "game/images/evolucao/quarto/notebook_fechado_manha.png",
     "game/images/evolucao/objetos/notebook.png",
     "game/images/evolucao/quarto/quarto_manha_base.png",
     "game/images/evolucao/quarto/quarto_noite_base.png",
-    "notebook de manh? gerado como base da vers?o noturna"
+    "notebook de manhã gerado como base da versão noturna"
   ],
-  "processamento": "Mesmo recorte retangular 1305x955 e redu??o proporcional Lanczos para 900x659 em ambas variantes.",
-  "verificacao": "Composi??o sobre cen?rio e fundos claro e escuro em notebook-qa.png; cores e enquadramento conferidos visualmente. A posi??o e a escala finais requerem ajuste e revis?o no motor. Ambas t?m pixels esparsos nas bordas; inspecionar no motor. Sem aprova??o humana.",
+  "processamento": "Mesmo recorte retangular 1305x955 e redução proporcional Lanczos para 900x659 em ambas variantes.",
+  "verificacao": "Composição sobre cenário e fundos claro e escuro em notebook-qa.png; cores e enquadramento conferidos visualmente. A posição e a escala finais requerem ajuste e revisão no motor. Ambas têm pixels esparsos nas bordas; inspecionar no motor. Sem aprovação humana.",
   "assets": [
     {
       "id": "notebook_mesa_manha",
