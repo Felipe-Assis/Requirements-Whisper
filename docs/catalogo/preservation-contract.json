@@ -882,13 +882,13 @@
   "reviewed_source_changes": {
     "game/data/backgrounds.rpy": {
       "original_sha256": "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
-      "reviewed_sha256": "4989381d6b0e54ca2e8d9fb11e3179079488d16fe6340cdc229cf88e68f9250d",
-      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
-      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "reviewed_sha256": "ab9250cd9280662e840ba47934c83c0ed150178594c69dda8ddaea9b48e8d46b",
+      "justification": "Terraço diurno: d08fe29; aliases e horário, preservando festa noturna.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
-          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
         }
       ],
       "previous_reviews": [
@@ -896,6 +896,18 @@
           "reviewed_sha256": "5689a114e85478a2583cfc1fcad1bb5f58a4003543921a151bdb25b792384b09",
           "justification": "Bases dia/noite do quarto, consultório, central Farol e sala de vidro Trocado com dimensões reais; aliases compartilhados e arquivos antigos preservados.",
           "review_document": "docs/validacao/integracao-preservacao.md"
+        },
+        {
+          "original_sha256": "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
+          "reviewed_sha256": "4989381d6b0e54ca2e8d9fb11e3179079488d16fe6340cdc229cf88e68f9250d",
+          "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+          "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+          "evidence": [
+            {
+              "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+              "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+            }
+          ]
         }
       ]
     },
@@ -925,13 +937,13 @@
     },
     "game/data/intermissoes_startup.rpy": {
       "original_sha256": "7655116c8c9c59d7c1be44dca29d23f008cf129152923cbf22ba7baa4b3eb5d5",
-      "reviewed_sha256": "66787e150dd13c97fe81145864a29f9610b7efc3470fb7583154ee7595344e50",
-      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
-      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "reviewed_sha256": "5b1018d83727601f29ae334f50d5b4cae82c5ccee04b7656a9f61f4029c75db6",
+      "justification": "Terraço diurno: d08fe29; aliases e horário, preservando festa noturna.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
-          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
         }
       ],
       "previous_reviews": [
@@ -944,6 +956,18 @@
           "reviewed_sha256": "84ace380ac331db863429d7edf95630f5f8157e2e5030cae740c0e306672e993",
           "justification": "Retornos opcionais de Ítalo; conteúdo e clube anteriores preservados.",
           "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        },
+        {
+          "original_sha256": "7655116c8c9c59d7c1be44dca29d23f008cf129152923cbf22ba7baa4b3eb5d5",
+          "reviewed_sha256": "66787e150dd13c97fe81145864a29f9610b7efc3470fb7583154ee7595344e50",
+          "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+          "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+          "evidence": [
+            {
+              "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+              "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+            }
+          ]
         }
       ]
     },
@@ -1012,14 +1036,26 @@
     },
     "game/data/items.rpy": {
       "original_sha256": "6abd8be4f19f08318d8f80da3a5d3cc274d43c569781eda3396c64cf42a156b5",
-      "reviewed_sha256": "8f3984d86bbca44bd0f6023101ad88cc5d5d95909a1369874a037384734ef499",
-      "justification": "Correção de dispositivos examinada no checkpoint a244687.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/dispositivos-fix1-review.md",
+      "reviewed_sha256": "72f7adbbb7779d8fce1682789a983ccfa09dd62dd92cc2a499164b3e5e7e89aa",
+      "justification": "Garrafa: a2d8c80; imagens cheia/vazia consultam o estado binário existente.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
       "previous_reviews": [
         {
           "reviewed_sha256": "7e43939dd88e20dc2fc549a5c04a84128598c1c3df167edebea4d372b7968dd1",
           "justification": "Objetos detalhados em caminhos novos; aliases/inventário preservados, escala própria evita notebook no chão.",
           "review_document": "docs/validacao/evolucao-integrada.md"
+        },
+        {
+          "original_sha256": "6abd8be4f19f08318d8f80da3a5d3cc274d43c569781eda3396c64cf42a156b5",
+          "reviewed_sha256": "8f3984d86bbca44bd0f6023101ad88cc5d5d95909a1369874a037384734ef499",
+          "justification": "Correção de dispositivos examinada no checkpoint a244687.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/dispositivos-fix1-review.md"
         }
       ]
     },
@@ -1089,9 +1125,15 @@
     },
     "game/story/intermissoes/startup/mentoria.rpy": {
       "original_sha256": "f200dc6000f4c516e6d431f10706ccdbcebc6c1b50c0ad3e973b45de17d84c4e",
-      "reviewed_sha256": "dff48b47552bd985f26a1242bad334aac927f7d111161054dcec6a493358e144",
-      "justification": "Ofertas opcionais após interação; ressalva de cobertura individual.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/fontes-protegidas-review.md",
+      "reviewed_sha256": "92ddd15f91b31cfd058c3053c7fac096c9c15664f912d089cd3c1ad56f57fe52",
+      "justification": "Celular: 6a408f7; entrada da mensagem com identificador string, sem mudar a fala.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
       "previous_reviews": [
         {
           "reviewed_sha256": "9ff9f5806ba76f1c44da3476a403d249a9528d15aa733278b1d6f0f8da2c8f49",
@@ -1118,6 +1160,12 @@
               "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
             }
           ]
+        },
+        {
+          "original_sha256": "f200dc6000f4c516e6d431f10706ccdbcebc6c1b50c0ad3e973b45de17d84c4e",
+          "reviewed_sha256": "dff48b47552bd985f26a1242bad334aac927f7d111161054dcec6a493358e144",
+          "justification": "Ofertas opcionais após interação; ressalva de cobertura individual.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/fontes-protegidas-review.md"
         }
       ]
     },
@@ -1745,109 +1793,235 @@
     },
     "game/images/characters/st_techlead/neutral.png": {
       "original_sha256": "576a6844dc846fd699eef69a56a8460fb97056a1c9b78b70e61c362e94d88b4e",
-      "reviewed_sha256": "3225880b9d7b24ae8326426b36028696fcb3c78c90c71a0b6cc9885b6308e367",
-      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "reviewed_sha256": "acf19761a2b178971d2923cfac5429a706f13b267d0e9f46f25a3ac09d1e9f44",
+      "justification": "Otávio: a14a381; barba cheia aprovada, mesma identidade, expressões e figurinos.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
-          "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "original_sha256": "576a6844dc846fd699eef69a56a8460fb97056a1c9b78b70e61c362e94d88b4e",
+          "reviewed_sha256": "3225880b9d7b24ae8326426b36028696fcb3c78c90c71a0b6cc9885b6308e367",
+          "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+              "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+            }
+          ]
         }
       ]
     },
     "game/images/characters/st_techlead/thinking.png": {
       "original_sha256": "ed5c48dbe38c7455207fb4a1303de1d9f3be65f9e8603682060c508f172a9bc6",
-      "reviewed_sha256": "01260d41a3d3bbacb76a817931f604a67d6345d9bf60bfaa48d676f6a07a5a7d",
-      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "reviewed_sha256": "2690288a2295879d320b3b651423a2bb2c82200d15d1716e58b5ad52f76eb3ce",
+      "justification": "Otávio: a14a381; barba cheia aprovada, mesma identidade, expressões e figurinos.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
-          "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "original_sha256": "ed5c48dbe38c7455207fb4a1303de1d9f3be65f9e8603682060c508f172a9bc6",
+          "reviewed_sha256": "01260d41a3d3bbacb76a817931f604a67d6345d9bf60bfaa48d676f6a07a5a7d",
+          "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+              "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+            }
+          ]
         }
       ]
     },
     "game/images/characters/st_techlead/serious.png": {
       "original_sha256": "a61a4daa31c2f0a1c50e745db437269b04145362d6dd31f2a1edaf0c9bfaec28",
-      "reviewed_sha256": "0c1e560158c1ff6bcac81c1c57fb24c7812555af41af72f40071accdc1ab62aa",
-      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "reviewed_sha256": "d03a8fd8517a356dd57a44a3f6ed3a95c6bf2534314f176a226846d53dc586dd",
+      "justification": "Otávio: a14a381; barba cheia aprovada, mesma identidade, expressões e figurinos.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
-          "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "original_sha256": "a61a4daa31c2f0a1c50e745db437269b04145362d6dd31f2a1edaf0c9bfaec28",
+          "reviewed_sha256": "0c1e560158c1ff6bcac81c1c57fb24c7812555af41af72f40071accdc1ab62aa",
+          "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+              "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+            }
+          ]
         }
       ]
     },
     "game/images/characters/st_techlead/portrait.png": {
       "original_sha256": "7dd253fff17a1aae525dcf2e91038a599ee46255f7de9c013656eee188bd26d6",
-      "reviewed_sha256": "049252e01f21108afbc4b92352008812d511770e3107d375f9da89ab2eeb6aa0",
-      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "reviewed_sha256": "ab1141f6a20bc61ac578b14d9ad84b38cdabb2963da61787cf42d1d95dcda952",
+      "justification": "Otávio: a14a381; barba cheia aprovada, mesma identidade, expressões e figurinos.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
-          "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "original_sha256": "7dd253fff17a1aae525dcf2e91038a599ee46255f7de9c013656eee188bd26d6",
+          "reviewed_sha256": "049252e01f21108afbc4b92352008812d511770e3107d375f9da89ab2eeb6aa0",
+          "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+              "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+            }
+          ]
         }
       ]
     },
     "game/images/evolucao/figurinos/st_techlead_retorno.png": {
       "original_sha256": "98b5c03996f6ce1e2fad606aeb8e92ce57bd5c3a4b6e7a68872d3a4869dde4b9",
-      "reviewed_sha256": "5612b574b7387833fd8667eb16a3974ee406621ecb366660803c88cde133be24",
-      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "reviewed_sha256": "3d890092ebeb9859f31e9cbb1eba47201db589d37b7d872aadb11fefa847c82a",
+      "justification": "Otávio: a14a381; barba cheia aprovada, mesma identidade, expressões e figurinos.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
-          "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "original_sha256": "98b5c03996f6ce1e2fad606aeb8e92ce57bd5c3a4b6e7a68872d3a4869dde4b9",
+          "reviewed_sha256": "5612b574b7387833fd8667eb16a3974ee406621ecb366660803c88cde133be24",
+          "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+              "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+            }
+          ]
         }
       ]
     },
     "game/images/characters/co_solicitante/neutral.png": {
       "original_sha256": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8",
-      "reviewed_sha256": "baf9286df519cab48096de1736d27f7b646428b8225e95eac5807f32707f1eb2",
-      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "reviewed_sha256": "7461131ff46b4b34ebe9c1496605cd5009bdd15d518c74dc1cd67f72a9746ae1",
+      "justification": "Edson: a2d8c80; proposta 2 aprovada, identidade visual e objetos preservados.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
-          "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "original_sha256": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8",
+          "reviewed_sha256": "baf9286df519cab48096de1736d27f7b646428b8225e95eac5807f32707f1eb2",
+          "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+              "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+            }
+          ]
         }
       ]
     },
     "game/images/characters/co_solicitante/thinking.png": {
       "original_sha256": "ba2d6e4dd3d4bee46d767bdf516149e402dd3b1ced04e4463902c14c46f08c93",
-      "reviewed_sha256": "f055305029c98e8cd8c9ee83a7be484c2e3c41cf0fcb8b330bfc6c8d1b3d8208",
-      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "reviewed_sha256": "a041e4d86df1ddde7c3ee76764366a6e75c04d8234dd66251efd0196cbeb28f5",
+      "justification": "Edson: a2d8c80; proposta 2 aprovada, identidade visual e objetos preservados.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
-          "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "original_sha256": "ba2d6e4dd3d4bee46d767bdf516149e402dd3b1ced04e4463902c14c46f08c93",
+          "reviewed_sha256": "f055305029c98e8cd8c9ee83a7be484c2e3c41cf0fcb8b330bfc6c8d1b3d8208",
+          "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+              "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+            }
+          ]
         }
       ]
     },
     "game/images/characters/co_solicitante/portrait.png": {
       "original_sha256": "a4ababa305c18c48c0d52e4f7047aa98c15ff166d3b17ebf4787c8c3eef8eece",
-      "reviewed_sha256": "1cac72e165b202cc42ce49684861cada0570402831be26f207b5303cb7f35d1f",
-      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "reviewed_sha256": "4434c4d6fa3aee5a9e845e0ee7463a62a7e2406945c480fb5ca7da5e43d2f08e",
+      "justification": "Edson: a2d8c80; proposta 2 aprovada, identidade visual e objetos preservados.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
-          "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "original_sha256": "a4ababa305c18c48c0d52e4f7047aa98c15ff166d3b17ebf4787c8c3eef8eece",
+          "reviewed_sha256": "1cac72e165b202cc42ce49684861cada0570402831be26f207b5303cb7f35d1f",
+          "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+              "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+            }
+          ]
         }
       ]
     },
     "game/images/evolucao/figurinos/co_solicitante_retorno.png": {
       "original_sha256": "9f4ee2500637ef8cea5b401500b0631af5623bf996bf71eda67e9fdf0ca6925a",
-      "reviewed_sha256": "dc5bd9e1e36f37a8c9a558fcfe6e5018a7720fc22701642db75371baf9a1b447",
-      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "reviewed_sha256": "72b4d75e24a12d15305b2620be4ce3bfa1fae37b4de6c693f55fef9f2f631c6e",
+      "justification": "Edson: a2d8c80; proposta 2 aprovada, identidade visual e objetos preservados.",
+      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
       "evidence": [
         {
-          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
-          "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "original_sha256": "9f4ee2500637ef8cea5b401500b0631af5623bf996bf71eda67e9fdf0ca6925a",
+          "reviewed_sha256": "dc5bd9e1e36f37a8c9a558fcfe6e5018a7720fc22701642db75371baf9a1b447",
+          "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+              "sha256": "55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27"
+            }
+          ]
         }
       ]
     }

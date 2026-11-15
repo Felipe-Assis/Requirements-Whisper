@@ -1,18 +1,15 @@
-# Cat?logo de intera??es ? feedback de 15/11/2026
+# Catálogo de interações — feedback de 15/11/2026
 
-Atualizei as galerias dos cart?es existentes em `docs/catalogo/interacoes-data.js` e o texto de estado em `docs/catalogo/interacoes.html`. Os 31 cart?es e as galerias preexistentes foram preservados.
+Luna atualizou as galerias em `docs/catalogo/interacoes-data.js` e o texto de estado de `interacoes.html`, preservando os 31 cartões. Commit `6279529`. A coordenação corrigiu a codificação deste relatório; o conteúdo do catálogo já preservava os acentos.
 
-As capturas versionadas agora mostram os estados atuais da garrafa cheia/vazia, espera e resposta do chat roteirizado, sinais de mensagens recebidas com e sem movimento, amizade ap?s rollback, apar?ncias revisadas de Edson e Ot?vio, amostras de emotes, estados do terra?o em hor?rios diferentes e continuidade de retorno entre dias. As imagens antigas da garrafa, da arte anterior de R28 e dos cart?es de dia foram rotuladas como hist?ricas. A captura de transi??o do snapshot de continuidade informa que o helper ainda n?o estava commitado naquela execu??o.
+As capturas versionadas mostram garrafa cheia/vazia, espera e resposta do chat, sinais de mensagens recebidas, amizade após rollback, artes aprovadas de Edson e Otávio, emotes, continuidade e terraço em horários diferentes. Imagens anteriores permanecem identificadas como históricas. Legendas distinguem fixtures, estados e limites; as amostras não representam uma campanha percorrida manualmente.
 
-As legendas identificam fixtures e seus limites. O texto n?o apresenta as amostras como uma campanha percorrida manualmente nem como cobertura completa.
+Verificações reportadas por Luna:
 
-## Verifica??es
+- Node: sintaxe de `interacoes-data.js` aprovada; 146 caminhos de imagens, nenhum ausente; 31 cartões mantidos.
+- Browser Orca em 390 px e desktop de 1440 px: sem overflow horizontal nem imagens com erro de carregamento.
+- Teclado: Enter abre a captura, foco em “Fechar captura”, Esc fecha e restaura o foco ao botão de origem.
+- Guia: 53 documentos e 3.041 links locais, zero erros; esse checker não inclui `interacoes.html`.
+- Preservação: 573 verificações, zero falhas, resultado REVIEW por 13 fontes/artes alteradas. A revisão explícita dessas mudanças e a regeneração dos inventários cabem à coordenação; o checker não as aceita automaticamente.
 
-- `node --check docs/catalogo/interacoes-data.js`: passou.
-- Verifica??o de refer?ncias das galerias: 146 caminhos de imagens, nenhum ausente; 31 cart?es mantidos.
-- Browser do Orca em 390 px e desktop (viewport 1440 px): 31 cart?es, sem overflow horizontal e sem imagens com erro de carregamento.
-- Galeria operada por teclado: Enter abriu a captura, o foco foi para ?Fechar captura?, Esc fechou e restaurou o foco ao bot?o de origem.
-- `python tools/check_game_guide.py --check`: 53 documentos e 3.041 links locais, zero erros. Esse checker n?o inclui `interacoes.html`.
-- `python tools/check_catalog_preservation.py`: 573 verifica??es, zero falhas; resultado `REVIEW` por 13 diverg?ncias de revis?o em fontes e artes de jogo existentes no workspace compartilhado. Nenhuma diverg?ncia aponta para os arquivos deste cat?logo.
-
-N?o rodei Ren?Py nem fiz playthrough; as capturas permanecem evid?ncias de estados espec?ficos conforme seus manifestos de origem.
+Luna não executou Ren'Py nem fez playthrough nesta tarefa. As imagens apontam para evidências de motor já versionadas e seus manifestos. As verificações finais da coordenação são registradas separadamente.
