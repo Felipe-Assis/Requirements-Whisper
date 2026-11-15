@@ -1090,6 +1090,6 @@
   ],
   "device_capture_head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
   "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
-  "catalog_merge_checkpoint": "59d70f18a2a1421dab76a2fbe8871b6e5e468d93",
+  "catalog_merge_checkpoint": "822761a7e574a828c01966ed4e21680ec7c9e522",
   "provenance_note": "R27, R29, R30 e R28 têm origem e hash registrados. R28 e HUD fix2 integrados na main atual; personagens/cenas capturados no motor. Agenda e mapa foram recapturados no snapshot com código main 3f406a6; reserva não confirma presença e abrir local não prova deslocamento."
 }
