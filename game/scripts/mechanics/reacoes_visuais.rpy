@@ -109,23 +109,32 @@ init 1 python:
     _vn_cabecas = _vn_dados("data/emotes_cabecas.json")
     VN_EMOTES_CABECAS = _vn_cabecas["tags"]
     VN_EMOTES_FAVOR_PESSOA = _vn_cabecas.get("arquivos_favor_pessoa", {})
-    # Quem está como favor_pessoa agora (nome, expressão); só apresentação.
-    _vn_favor_pessoa = [None]
-    if "favor_historia_pessoa" in globals():
-        _vn_favor_pessoa_mostrar = favor_historia_pessoa
+    def _vn_favor_pessoa_em_cena():
+        """(nome, expressão) da arte exibida como favor_pessoa, ou None.
 
-        def favor_historia_pessoa(nome, expressao="neutral"):
-            # Observa o helper dos favores sem mudar o que ele mostra.
-            resultado = _vn_favor_pessoa_mostrar(nome, expressao)
-            _vn_favor_pessoa[0] = (nome, expressao) if renpy.showing("favor_pessoa", layer="master") else None
-            return resultado
+        Lido da própria cena (a arte que favor_historia_pessoa mostrou), que
+        entra em save e rollback; assim load/rollback que atravessem a troca
+        de pessoa não usam uma pessoa anterior. Só apresentação.
+        """
+        if not renpy.showing("favor_pessoa", layer="master"):
+            return None
+        d = renpy.game.context().scene_lists.get_displayable_by_tag("master", "favor_pessoa")
+        for _i in range(16):
+            arquivo = getattr(d, "filename", None)
+            if isinstance(arquivo, str):
+                achado = _vn_re.match(r"images/characters/([^/]+)/([^/.]+)\.png$", arquivo.replace("\\", "/"))
+                return (achado.group(1), achado.group(2)) if achado else None
+            d = getattr(d, "child", None)
+            if d is None:
+                return None
+        return None
 
     def _vn_emote_alvo(personagem):
         """Tag em cena que representa `personagem` (id canônico), ou None."""
         if renpy.showing(personagem, layer="master"):
             return personagem
-        atual = _vn_favor_pessoa[0]
-        if atual and personagem == "favor_" + atual[0] and renpy.showing("favor_pessoa", layer="master"):
+        atual = _vn_favor_pessoa_em_cena()
+        if atual and personagem == "favor_" + atual[0]:
             return "favor_pessoa"
         return None
     VN_EMOTES_CENAS = _vn_dados("data/emotes_cenas.json")["momentos"]
@@ -161,8 +170,9 @@ init 1 python:
         if not limites:
             return None
         x, y, largura, altura = limites
-        if tag == "favor_pessoa" and _vn_favor_pessoa[0]:
-            nome, expressao = _vn_favor_pessoa[0]
+        atual = _vn_favor_pessoa_em_cena() if tag == "favor_pessoa" else None
+        if atual:
+            nome, expressao = atual
             medida = VN_EMOTES_FAVOR_PESSOA.get(nome + "/" + expressao) or VN_EMOTES_FAVOR_PESSOA.get(nome + "/neutral")
         else:
             dados = VN_EMOTES_CABECAS.get(tag, {})

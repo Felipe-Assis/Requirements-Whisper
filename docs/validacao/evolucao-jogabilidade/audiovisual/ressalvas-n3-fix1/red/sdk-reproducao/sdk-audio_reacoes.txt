@@ -1,0 +1,87 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.audio_reacoes
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+File "<tmp>/wt-red/game/tests/audio_local.rpy", line 375, in global.audio_reacoes::n3_fila_sobrevive_a_interacoes_separadas
+AssertionError: assert eval rw_n3_desde("fb_adequado") == rw_n3_caminhos("fb_adequado", "achievement_unlocked", "contact_unlocked")
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/audio_local.rpy:375)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/audio_local.rpy:375)>
+File "<tmp>/wt-red/game/script.rpy", line 7, in script call
+  call scene_1_quarto from _scene_1_quarto
+File "<tmp>/wt-red/game/tests/audio_local.rpy", line 162, in script
+  "I três."
+
+During testcase execution:
+  File "<tmp>/wt-red/game/tests/global.rpy", line 4, in None
+    testsuite global:
+  File "<tmp>/wt-red/game/tests/audio_local.rpy", line 191, in testsuite global
+    "D um."
+  File "<tmp>/wt-red/game/tests/audio_local.rpy", line 363, in testsuite audio_reacoes
+    run Function(rw_audio_ui, "contact_unlocked", 2)
+  File "<tmp>/wt-red/game/tests/audio_local.rpy", line 375, in testcase n3_fila_sobrevive_a_interacoes_separadas
+    run Jump("rw_n3_interacoes")
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/audio_local.rpy:413)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/audio_local.rpy:413)>
+  File "<tmp>/wt-red/game/script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "<tmp>/wt-red/game/tests/audio_local.rpy", line 188, in script
+    # Rollback ou load até antes do menu e outra escolha: a conquista fica
+
+During testcase execution:
+  File "<tmp>/wt-red/game/tests/global.rpy", line 4, in None
+    testsuite global:
+  File "<tmp>/wt-red/game/tests/audio_local.rpy", line 191, in testsuite global
+    "D um."
+  File "<tmp>/wt-red/game/tests/audio_local.rpy", line 393, in testsuite audio_reacoes
+    advance until "M três."
+  File "<tmp>/wt-red/game/tests/audio_local.rpy", line 413, in testcase n3_rollback_nao_ressuscita_aviso_desfeito
+    
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   161 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |   159 skipped |     0 not run
+[rpytest] Test cases :  3132 |    13 passed |     0 xfailed |     2 failed |     0 xpassed |  3117 skipped |     0 not run
+[rpytest] Test hooks :    31 |    31 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    40 |    38 passed |     0 xfailed |     2 failed |     0 xpassed | 
+
+[rpytest] Time: 51.357 s
+[rpytest] Status: FAILED 
+

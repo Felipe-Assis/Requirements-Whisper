@@ -152,6 +152,54 @@ label rw_audio_teste_silencio:
     "Fim do silêncio."
     return
 
+# N3: avisos de rw_notice em interações separadas, rollback e load.
+label rw_n3_interacoes:
+    $ rw_audio_feedback("adequado")
+    "I um."
+    $ rw_audio_ui("achievement_unlocked", 3)
+    "I dois."
+    $ rw_audio_ui("contact_unlocked", 2)
+    "I três."
+    return
+
+label rw_n3_mesmo_passo:
+    $ rw_audio_feedback("registro")
+    "M um."
+    python:
+        rw_audio_ui("favor_complete", 3)
+        renpy._rw_n3["logo_apos_play"] = renpy.music.get_playing(channel="rw_notice")
+        rw_audio_ui("achievement_unlocked", 3)
+    "M dois."
+    $ rw_audio_feedback("adequado")
+    "M três."
+    return
+
+label rw_n3_preempcoes:
+    $ rw_audio_ui("achievement_unlocked", 3)
+    "P um."
+    $ rw_audio_ui("contact_unlocked", 2)
+    "P dois."
+    $ rw_audio_feedback("adequado")
+    "P três."
+    $ rw_audio_feedback("adequado")
+    "P quatro."
+    return
+
+# Rollback ou load até antes do menu e outra escolha: a conquista fica
+# desfeita (não é refeita), e contato e resultado são eventos novos.
+label rw_n3_desfeito:
+    "D um."
+    menu:
+        "Caminho com conquista":
+            $ rw_audio_ui("achievement_unlocked", 3)
+            "D dois."
+        "Caminho com contato":
+            $ rw_audio_ui("contact_unlocked", 2)
+            "D três."
+            $ rw_audio_feedback("adequado")
+            "D quatro."
+    return
+
 testsuite audio_reacoes:
     before testcase:
         python hide:
@@ -225,7 +273,7 @@ testsuite audio_reacoes:
         assert eval renpy.music.get_playing(channel="voice") is None
 
     testcase feedback_tem_dono_prioridade_e_skip:
-        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ rw_n3_preparar(None)
         $ rw_audio_n = len(RW_AUDIO_LOG)
         run Function(rw_audio_feedback, "adequado")
         run Function(rw_audio_feedback, "confirmacao")
@@ -241,7 +289,7 @@ testsuite audio_reacoes:
         assert eval all(renpy.loadable(RW_AUDIO_ASSETS["ui"][spec["asset"]]) for spec in RW_AUDIO["feedback"].values())
 
     testcase conquista_logo_apos_resultado_entra_na_fila:
-        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ rw_n3_preparar(None)
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_n = len(RW_AUDIO_LOG)
         run Function(rw_audio_feedback, "adequado")
@@ -252,7 +300,7 @@ testsuite audio_reacoes:
         assert eval ("ui", "achievement_unlocked") not in RW_AUDIO_LOG[rw_audio_n:]
 
     testcase item_depois_de_concluir_favor_nao_corta:
-        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ rw_n3_preparar(None)
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_n = len(RW_AUDIO_LOG)
         run Function(rw_audio_ui, "favor_complete", 3)
@@ -264,7 +312,7 @@ testsuite audio_reacoes:
     testcase conclusao_real_de_favor_uma_vez_com_item_na_fila:
         run Function(favor_iniciar, "portfolio")
         pause .2
-        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ rw_n3_preparar(None)
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_n = len(RW_AUDIO_LOG)
         $ rw_audio_concluiu = favor_concluir("portfolio", "revisao_recebida_por_nara")
@@ -282,7 +330,7 @@ testsuite audio_reacoes:
 
     testcase api_real_de_aprendizagem_com_prioridade:
         $ chosen_job = "saude"
-        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ rw_n3_preparar(None)
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_n = len(RW_AUDIO_LOG)
         $ rw_audio_rid = next(r["id"] for r in route_records() if r["id"] not in registros)
@@ -298,15 +346,122 @@ testsuite audio_reacoes:
         $ decisao("rw_audio_teste_decisao", True)
         assert eval not any(k.startswith("feedback") for k, v in RW_AUDIO_LOG[rw_audio_m:])
         # Apoio revelado uma vez soa; repetir a orientação não soa de novo.
-        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ rw_n3_preparar(None)
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_m = len(RW_AUDIO_LOG)
         $ aprendizagem_orientar("rw_audio_teste_apoio")
         $ aprendizagem_orientar("rw_audio_teste_apoio")
         assert eval [e for e in RW_AUDIO_LOG[rw_audio_m:] if e[0].startswith("feedback")] == [("feedback", "apoio")]
 
+    testcase n3_resultado_preempta_sem_apagar_avisos_pendentes:
+        # Conquista (3) tocando, contato (2) na fila, resultado (4) chega na
+        # mesma interação.
+        $ rw_n3_preparar("n3_mesma_interacao")
+        pause 0.3
+        $ rw_n3_observar()
+        run Function(rw_audio_ui, "achievement_unlocked", 3)
+        run Function(rw_audio_ui, "contact_unlocked", 2)
+        run Function(rw_audio_feedback, "adequado")
+        pause 4.0
+        $ rw_n3_encerrar()
+        assert eval rw_n3_desde("fb_adequado") == rw_n3_caminhos("fb_adequado", "achievement_unlocked", "contact_unlocked")
+
+    testcase n3_fila_sobrevive_a_interacoes_separadas:
+        # I1: resultado (4) tocando; conquista (3) e contato (2) chegam em
+        # interações diferentes. Nenhum dos dois pode apagar o anterior.
+        $ rw_n3_preparar("n3_interacoes_separadas")
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_interacoes")
+        pause until "I um."
+        advance until "I dois."
+        advance until "I três."
+        pause 4.0
+        $ rw_n3_encerrar()
+        assert eval rw_n3_desde("fb_adequado") == rw_n3_caminhos("fb_adequado", "achievement_unlocked", "contact_unlocked")
+
+    testcase n3_dois_avisos_no_mesmo_passo_durante_o_fade:
+        # Registro tocando; conclusão e conquista no mesmo passo, enquanto o
+        # SDK ainda informa o registro cortado; depois um resultado.
+        $ rw_n3_preparar("n3_mesmo_passo")
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_mesmo_passo")
+        pause until "M um."
+        pause 0.1
+        advance until "M dois."
+        advance until "M três."
+        pause 5.0
+        $ rw_n3_encerrar()
+        assert eval rw_n3_desde("fb_adequado") == rw_n3_caminhos("fb_adequado", "favor_complete", "fb_registro", "achievement_unlocked")
+
+    testcase n3_preempcoes_repetidas_em_interacoes:
+        # Conquista (3), contato (2) e resultado (4) em interações separadas;
+        # outro resultado corta a conquista que voltou. Ganhos não somem.
+        $ rw_n3_preparar("n3_preempcoes_repetidas")
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_preempcoes")
+        pause until "P um."
+        advance until "P dois."
+        advance until "P três."
+        pause 0.9
+        advance until "P quatro."
+        pause 4.0
+        $ rw_n3_encerrar()
+        assert eval rw_n3_desde("fb_adequado") == rw_n3_caminhos("fb_adequado", "achievement_unlocked", "fb_adequado", "achievement_unlocked", "contact_unlocked")
+
+    testcase n3_rollback_nao_ressuscita_aviso_desfeito:
+        # I2: a conquista é desfeita por rollback; contato e resultado novos
+        # chegam antes do fim que ela teria. Só os eventos novos tocam.
+        $ rw_n3_preparar("n3_rollback")
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_desfeito")
+        pause until "D um."
+        advance until screen "choice"
+        click "Caminho com conquista"
+        pause until "D dois."
+        keysym "rollback"
+        pause until screen "choice"
+        $ rw_n3_marcar()
+        click "Caminho com contato"
+        pause until "D três."
+        advance until "D quatro."
+        pause 4.0
+        $ rw_n3_encerrar()
+        # A conquista desfeita não volta; o contato novo, cortado pelo resultado, volta depois dele.
+        assert eval RW_AUDIO_ASSETS["ui"]["achievement_unlocked"] not in rw_n3_marcado()
+        assert eval rw_n3_marcado("fb_adequado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+
+    testcase n3_load_nao_ressuscita_aviso_desfeito:
+        # Mesmo caso atravessando load: salva antes do menu, a conquista toca,
+        # carrega com ela tocando e segue pelo outro caminho.
+        $ rw_n3_preparar("n3_load")
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_desfeito")
+        pause until "D um."
+        run FileSave("rw_n3", page="rwaudio", confirm=False)
+        pause 0.3
+        advance until screen "choice"
+        click "Caminho com conquista"
+        pause until "D dois."
+        run FileLoad("rw_n3", page="rwaudio", confirm=False)
+        pause until "D um." timeout 8
+        $ rw_n3_marcar()
+        advance until screen "choice"
+        click "Caminho com contato"
+        pause until "D três."
+        advance until "D quatro."
+        pause 4.0
+        $ rw_n3_encerrar()
+        # A conquista desfeita não volta; o contato novo, cortado pelo resultado, volta depois dele.
+        assert eval RW_AUDIO_ASSETS["ui"]["achievement_unlocked"] not in rw_n3_marcado()
+        assert eval rw_n3_marcado("fb_adequado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+
     testcase acesso_e_kit_tocam_o_som_de_acesso:
-        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ rw_n3_preparar(None)
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_n = len(RW_AUDIO_LOG)
         run Function(rw_audio_feedback, "acesso")
@@ -382,3 +537,54 @@ init 21 python:
             with open(_rw_at_os.environ["RW_AUDIO_TRACE"] + ".usage.json", "w", encoding="utf-8") as stream:
                 json.dump({"sampled_playing_seconds": dict(_rw_at_playing), "dialogue_lines": dict(_rw_at_lines)}, stream, ensure_ascii=False, indent=2)
         config.quit_callbacks.append(_rw_at_export)
+
+init 21 python:
+    # Observação de rw_notice para os casos N3: o que o SDK diz estar tocando,
+    # amostrado a cada passo periódico. Só testes.
+    def rw_n3_preparar(nome):
+        _rw_audio_feedback_state.update(key=None, time=-10.0)
+        _rw_audio_notice_fila.clear()
+        _rw_audio_notice_cortado[0] = None
+        store._rw_audio_ui_time = -10.0
+        renpy.music.stop(channel="rw_notice")
+        renpy._rw_n3 = {"nome": nome, "tocados": [], "marca": None, "log": len(RW_AUDIO_LOG)}
+
+    def _rw_n3_amostra():
+        atual = renpy.music.get_playing(channel="rw_notice")
+        seq = renpy._rw_n3["tocados"]
+        if not seq or seq[-1] != atual:
+            seq.append(atual)
+
+    def rw_n3_observar():
+        config.periodic_callbacks.append(_rw_n3_amostra)
+
+    def rw_n3_marcar():
+        renpy._rw_n3["marca"] = len(renpy._rw_n3["tocados"])
+
+    def rw_n3_encerrar():
+        import json, os
+        if _rw_n3_amostra in config.periodic_callbacks:
+            config.periodic_callbacks.remove(_rw_n3_amostra)
+        dados = renpy._rw_n3
+        destino = os.environ.get("RW_N3_EVIDENCIA")
+        if destino:
+            with open(os.path.join(destino, dados["nome"] + ".json"), "w", encoding="utf-8") as saida:
+                json.dump({"tocados": dados["tocados"], "marca": dados["marca"],
+                       "logo_apos_play": dados.get("logo_apos_play"),
+                           "decisoes": [[str(k), str(v)] for k, v in RW_AUDIO_LOG[dados["log"]:]]},
+                          saida, ensure_ascii=False, indent=1)
+
+    def rw_n3_caminhos(*nomes):
+        return [RW_AUDIO_ASSETS["ui"][n] for n in nomes]
+
+    def rw_n3_desde(nome):
+        # Sequência sem lacunas a partir do primeiro `nome` tocado.
+        seq = [t for t in renpy._rw_n3["tocados"] if t]
+        alvo = RW_AUDIO_ASSETS["ui"][nome]
+        return seq[seq.index(alvo):] if alvo in seq else seq
+
+    def rw_n3_marcado(desde=None):
+        # O que tocou depois do rollback/load marcado, a partir do aviso indicado.
+        seq = [t for t in renpy._rw_n3["tocados"][renpy._rw_n3["marca"]:] if t]
+        alvo = desde and RW_AUDIO_ASSETS["ui"][desde]
+        return seq[seq.index(alvo):] if alvo in seq else seq

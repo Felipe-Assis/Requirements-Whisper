@@ -21,6 +21,7 @@ init 20 python:
     import json as _rw_audio_json
     import re as _rw_audio_re
     import time as _rw_audio_time
+    import collections as _rw_audio_collections
 
     RW_AUDIO = _rw_audio_json.loads(renpy.file("data/audio_local.json").read().decode("utf-8"))
     RW_AUDIO_ASSETS = RW_AUDIO["assets"]
@@ -31,7 +32,13 @@ init 20 python:
     _rw_audio_rule_rx = [(rule, _rw_audio_re.compile(rule["pattern"], _rw_audio_re.I)) for rule in RW_AUDIO_RULES["rules"]]
     # Alternância só da apresentação: não entra em save e reinicia com a partida.
     _rw_audio_turns = {}
-    _rw_audio_feedback_state = {"until": 0.0, "priority": 0, "key": None, "time": -10.0}
+    _rw_audio_feedback_state = {"key": None, "time": -10.0}
+    # Avisos pedidos a rw_notice, na ordem do canal: o primeiro é o que toca.
+    # Só apresentação, fora do save e do rollback. É conferido com o que o SDK
+    # diz estar tocando antes de cada decisão (_rw_audio_notice_sincronizar).
+    _rw_audio_notice_fila = _rw_audio_collections.deque()
+    # Som que o último play() de rw_notice interrompeu, enquanto o SDK o informa.
+    _rw_audio_notice_cortado = [None]
     RW_AUDIO_LOG = []
     _rw_audio_ui_time = -10.0
     _rw_audio_ui_priority = 0
@@ -46,43 +53,72 @@ init 20 python:
     def rw_audio_allowed():
         return not renpy.is_skipping() and not renpy.in_rollback()
 
-    def _rw_audio_seconds(path):
-        import wave as _rw_wave
-        try:
-            with _rw_wave.open(renpy.file(path)) as source:
-                return source.getnframes() / float(source.getframerate())
-        except Exception:
-            return .5
+    def _rw_audio_notice_sincronizar():
+        """Descarta do registro o que rw_notice já tocou ou parou; devolve o
+        que o SDK informa estar tocando.
 
-    _rw_audio_feedback_seconds = {}
+        Usa só renpy.music.get_playing: o que tocou antes do som corrente saiu
+        do canal; canal parado (fim da fila, rollback, load ou mudo, que o SDK
+        para) não tem nada pendente. Um aviso desfeito por rollback, portanto,
+        não volta. Se o mesmo arquivo aparece duas vezes, vale o primeiro:
+        no pior caso um ganho se repete, nunca some.
+        """
+        fila = _rw_audio_notice_fila
+        tocando = renpy.music.get_playing(channel="rw_notice")
+        # Logo depois de play(), o SDK ainda informa o som cortado enquanto
+        # dura o fade (config.fadeout_audio); o registro já começa no novo.
+        if tocando is not None and tocando == _rw_audio_notice_cortado[0]:
+            return tocando
+        _rw_audio_notice_cortado[0] = None
+        caminhos = [item["path"] for item in fila]
+        if tocando not in caminhos:
+            fila.clear()
+            return tocando
+        for _ in range(caminhos.index(tocando)):
+            fila.popleft()
+        return tocando
 
     def _rw_audio_notice(path, priority, kind, name, volume):
         """Único ponto que decide tocar, enfileirar ou descartar em rw_notice.
 
         Vale para avisos de interface e para eventos semânticos. Som de
-        prioridade maior em curso não é cortado; dentro de 0,22 s, uma rajada
+        prioridade maior tocando não é cortado; dentro de 0,22 s, uma rajada
         de prioridade igual ou menor também não corta o anterior. Nesses dois
-        casos, ganhos (prioridade >= 2) esperam na fila e toques de foco ou
-        confirmação (prioridade 1) são descartados.
+        casos, ganhos (prioridade >= 2) esperam no fim da fila e toques de foco
+        ou confirmação (prioridade 1) são descartados.
         """
         global _rw_audio_ui_time, _rw_audio_ui_priority
         now = _rw_audio_time.monotonic()
-        state = _rw_audio_feedback_state
-        seconds = _rw_audio_feedback_seconds.get(path)
-        if seconds is None:
-            seconds = _rw_audio_feedback_seconds[path] = _rw_audio_seconds(path)
-        busy = now < state["until"] and priority < state["priority"]
+        tocando = _rw_audio_notice_sincronizar()
+        fila = _rw_audio_notice_fila
+        busy = bool(fila) and priority < fila[0]["priority"]
         burst = now - _rw_audio_ui_time < .22 and priority <= _rw_audio_ui_priority
+        aviso = {"path": path, "volume": volume, "name": name, "priority": priority}
         if busy or burst:
             if priority < 2:
                 rw_audio_log(kind + "_suppressed", (name, "masked" if busy else "debounce"))
                 return False
-            renpy.music.queue(path, channel="rw_notice", loop=False, relative_volume=volume)
-            state["until"] = max(state["until"], now) + seconds
+            # clear_queue=False: o padrão do SDK apagaria o que outra interação
+            # já tinha enfileirado.
+            renpy.music.queue(path, channel="rw_notice", loop=False, clear_queue=False, relative_volume=volume)
+            fila.append(aviso)
             rw_audio_log(kind + "_queued", name)
             return True
+        # play() do SDK interrompe o som atual e esvazia a fila do canal. Ganhos
+        # (prioridade >= 2) ainda não iniciados voltam depois deste som, na ordem
+        # original. O ganho interrompido (o primeiro do registro) volta do início
+        # só se perdeu para uma prioridade maior; trocado por um par, não se repete.
+        voltam = [item for i, item in enumerate(fila)
+                  if item["priority"] >= 2 and (i > 0 or item["priority"] < priority)]
+        fila.clear()
+        _rw_audio_notice_cortado[0] = tocando
         renpy.music.play(path, channel="rw_notice", loop=False, relative_volume=volume)
-        state["until"], state["priority"] = now + seconds, priority
+        fila.append(aviso)
+        for item in voltam:
+            renpy.music.queue(item["path"], channel="rw_notice", loop=False, clear_queue=False, relative_volume=item["volume"])
+            fila.append(item)
+        if voltam:
+            rw_audio_log("notice_requeued", [item["name"] for item in voltam])
         _rw_audio_ui_time, _rw_audio_ui_priority = now, priority
         rw_audio_log(kind, name)
         return True
@@ -516,6 +552,8 @@ init 20 python:
     def rw_audio_after_load():
         global _rw_audio_mix
         _rw_audio_mix = None
+        _rw_audio_notice_fila.clear()
+        _rw_audio_notice_cortado[0] = None
         store.rw_audio_screens = None
         store.rw_audio_context = None
         store.rw_audio_legacy_seen = None

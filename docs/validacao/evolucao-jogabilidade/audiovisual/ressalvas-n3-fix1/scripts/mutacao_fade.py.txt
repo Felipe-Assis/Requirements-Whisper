@@ -1,0 +1,19 @@
+"""Mutação: tira a guarda do som cortado e confirma que o teste do mesmo passo falha."""
+import subprocess
+import sys
+from pathlib import Path
+
+p = Path('game/logic/audio_local.rpy')
+original = p.read_bytes()
+guarda = b'if tocando is not None and tocando == _rw_audio_notice_cortado[0]:'
+assert original.count(guarda) == 1
+try:
+    p.write_bytes(original.replace(guarda, b'if False:'))
+    r = subprocess.run([sys.executable, '-m', 'unittest', '-v',
+                        'tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_dois_avisos_no_mesmo_passo_durante_o_fade_do_cortado'],
+                       capture_output=True, text=True, env={'PYTHONDONTWRITEBYTECODE': '1', 'SYSTEMROOT': 'C:\\Windows'})
+    print(r.stderr.replace('\r', ''))
+finally:
+    p.write_bytes(original)
+assert p.read_bytes() == original
+print('restaurado')
