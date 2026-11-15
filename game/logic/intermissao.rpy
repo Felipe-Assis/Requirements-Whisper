@@ -277,6 +277,8 @@ init python:
         principal = blocos.get("principal") or blocos.get("legado") or {}
         reg["concluida"] = principal.get("concluida", False)
         reg["pulada"] = principal.get("pulada", False)
+        if "retorno_apresentado" in principal:
+            reg["retorno_apresentado"] = principal["retorno_apresentado"]
         reg["encerrou_cedo"] = principal.get("encerrou_cedo", False)
         store.im_feitas.setdefault(rota, {})[semana] = reg
         return reg
@@ -288,6 +290,16 @@ init python:
         if criar and semana not in store.im_blocos.get(rota, {}):
             im_registro_bloco(semana, rota)
         return _im_agregar(semana, rota)
+
+    def im_retorno_apresentado(semana, rota=None):
+        rota = im_rota(rota)
+        blocos = getattr(store, "im_blocos", {}).get(rota, {}).get(semana, {})
+        reg = (blocos.get("principal") or blocos.get("legado")
+               or store.im_feitas.get(rota, {}).get(semana, {}))
+        if not reg.get("concluida"):
+            return False
+        # No formato antigo, pular a intermissão não apresentava a volta.
+        return reg.get("retorno_apresentado", not reg.get("pulada", False))
 
     def _im_chave(acao, poi, alvo):
         # Limites por intermissão: conversar e ajudar, 1 por pessoa; observar,

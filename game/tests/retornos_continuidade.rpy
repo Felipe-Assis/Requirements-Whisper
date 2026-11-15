@@ -1,0 +1,315 @@
+label rw_retorno_continuidade(rota, semana):
+    if rota == "saude":
+        if semana == 1:
+            call scene_4_retorno_casa
+        else:
+            call scene_9_retorno_casa_sem2
+    elif rota == "startup":
+        if semana == 1:
+            call st_03_casa_sem1
+        else:
+            call st_08_casa_sem2
+    else:
+        if semana == 1:
+            call co_03_casa_sem1
+        else:
+            call co_08_casa_sem2
+    return
+
+label rw_inter_pulada(semana):
+    call im_intermissao(semana)
+    "Intermissão pulada concluída."
+    return
+
+label rw_retorno_legado_preparado(rota, semana):
+    $ chosen_job = rota
+    $ im_iniciar(semana)
+    $ im_encerrar(semana)
+    $ im_blocos = {}
+    $ set_time(20, 0)
+    $ rw_legado_hora = (game_hour, game_minute)
+    call rw_retorno_continuidade(rota, semana)
+    return
+
+testsuite retornos_continuidade:
+    before testcase:
+        $ renpy._rw_ret_prefs = (persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps)
+        $ renpy.set_physical_size((1920, 1080))
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ persistent.texto_maior = False
+        $ _preferences.text_cps = 0
+
+    after testcase:
+        $ persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps = renpy._rw_ret_prefs
+
+    testcase pular_ainda_apresenta_uma_volta:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter semana = [1, 2]
+        parameter preferencia = [False, True]
+        $ chosen_job = rota
+        $ persistent.im_pular = preferencia
+        $ _preferences.transitions = 0
+        $ cenarios_fachadas_vistas = []
+        $ rw_retorno_telas = len(IM_DIAG.telas)
+        run Call("rw_inter_pulada", semana)
+        if eval not preferencia:
+            pause until screen "im_abertura_cartao"
+            pause 0.2
+            click id "im_pular"
+        advance until "Intermissão pulada concluída."
+        assert eval any(lugar == "republica" for lugar, periodo in cenarios_fachadas_vistas)
+        assert eval IM_DIAG.telas[rw_retorno_telas:] == ["cartao"]
+        assert eval im_retorno_apresentado(semana)
+        assert eval im_registro_semana(semana)["pulada"]
+
+    testcase startup_incidente_e_outro_dia:
+        $ chosen_job = "startup"
+        $ im_iniciar(1)
+        $ im_encerrar(1)
+        $ set_time(17, 0)
+        $ _preferences.transitions = 0
+        $ rw_sabado_antes = (im_feitas["startup"][1]["minutos_usados"], energia_diaria)
+        run Call("st_03_casa_sem1")
+        advance until "Sábado · Semana 1"
+        advance until screen "im_transicao"
+        $ rw_sabado_info = renpy.get_screen("im_transicao").scope["desl"]
+        assert eval (rw_sabado_info["de"], rw_sabado_info["para"], rw_sabado_info["meio"]) == ("casarao", "republica", "onibus")
+        assert eval rw_sabado_info["hora_fim"] == 19 * 60 + 40
+        assert not screen "cenario_endereco"
+        advance until "É a avaliação que a Lorena leu"
+        assert not screen "cenario_endereco"
+        keysym "K_RETURN"
+        pause until screen "cenario_endereco"
+        assert eval st_viu_duplicado and st_incidente_sabado and (game_hour, game_minute) == (19, 40)
+        assert eval renpy.get_screen("cenario_endereco").scope["lugar"] == "republica"
+        run FileSave("rw_sabado_chegada", confirm=False)
+        pause 0.3
+        run FileLoad("rw_sabado_chegada", confirm=False)
+        pause until screen "cenario_endereco"
+        assert eval st_viu_duplicado and st_incidente_sabado and (game_hour, game_minute) == (19, 40)
+        keysym "K_RETURN"
+        advance until "Em casa, você larga a mochila"
+        assert eval st_viu_duplicado and (game_hour, game_minute) == (19, 40)
+        assert eval (im_feitas["startup"][1]["minutos_usados"], energia_diaria) == rw_sabado_antes
+
+    testcase startup_skip_legado_tem_sexta_e_sabado:
+        $ chosen_job = "startup"
+        $ im_iniciar(1)
+        $ im_pular(1)
+        $ im_encerrar(1)
+        $ im_blocos = {}
+        $ cenarios_fachadas_vistas = []
+        $ _preferences.transitions = 0
+        run Call("st_03_casa_sem1")
+        advance until "Na sexta, você pega o ônibus"
+        keysym "K_RETURN"
+        pause until screen "cenario_endereco"
+        assert eval renpy.get_screen("cenario_endereco").scope["lugar"] == "republica"
+        assert eval (game_hour, game_minute) == (19, 30) and not st_viu_duplicado
+        keysym "K_RETURN"
+        advance until "Sábado · Semana 1"
+        advance until "Em casa, você larga a mochila"
+        assert eval st_viu_duplicado and (game_hour, game_minute) == (19, 40)
+
+    testcase startup_relembra_dia_do_registro:
+        parameter sabado = [False, True]
+        parameter cena = ["st_04_preparacao", "st_08_casa_sem2"]
+        $ chosen_job = "startup"
+        $ st_viu_duplicado = True
+        $ st_incidente_sabado = sabado
+        if eval cena == "st_08_casa_sem2":
+            $ im_iniciar(2)
+            $ im_encerrar(2)
+        run Call(cena)
+        if eval cena == "st_04_preparacao" and sabado:
+            advance until "Você lembra do sábado no ônibus"
+        elif eval cena == "st_04_preparacao":
+            advance until "Você lembra da sexta-feira no ônibus"
+        elif eval sabado:
+            advance until "responde: sábado, por volta das 19h40"
+        else:
+            advance until "responde: sexta, por volta das 19h40"
+        assert eval st_viu_duplicado and st_incidente_sabado == sabado
+
+    testcase encerrar_cidade_apresenta_uma_volta:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter semana = [1, 2]
+        $ chosen_job = rota
+        $ persistent.im_pular = False
+        $ _preferences.transitions = 0
+        $ cenarios_fachadas_vistas = []
+        $ rw_retorno_telas = len(IM_DIAG.telas)
+        run Call("rw_inter_pulada", semana)
+        pause until screen "im_abertura_cartao"
+        click id "im_abrir_mapa"
+        advance until screen "im_mapa"
+        click id "im_encerrar"
+        pause until screen "cenario_endereco" timeout 15
+        assert eval renpy.get_screen("cenario_endereco").scope["lugar"] == "republica"
+        assert eval IM_DIAG.telas[rw_retorno_telas:] == ["cartao"]
+        keysym "K_RETURN"
+        pause until screen "im_resumo"
+        click id "im_resumo_continuar"
+        pause until "Intermissão pulada concluída."
+        assert eval im_retorno_apresentado(semana)
+        assert eval not im_registro_semana(semana)["pulada"]
+
+    testcase registro_antigo_pulado_nao_inventa_chegada:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter semana = [1, 2]
+        $ chosen_job = rota
+        $ im_iniciar(semana)
+        $ im_pular(semana)
+        $ im_encerrar(semana)
+        $ im_blocos = {}
+        assert eval not im_retorno_apresentado(semana)
+
+    testcase registro_antigo_pulado_faz_a_volta:
+        parameter caso = [("saude", 1, (20, 50)), ("saude", 2, (22, 0)), ("startup", 1, (19, 40)), ("startup", 2, (20, 50)), ("corporativo", 1, (20, 20)), ("corporativo", 2, (20, 50))]
+        $ chosen_job = caso[0]
+        $ im_iniciar(caso[1])
+        $ im_pular(caso[1])
+        $ im_encerrar(caso[1])
+        $ im_blocos = {}
+        $ cenarios_fachadas_vistas = []
+        $ _preferences.transitions = 0
+        $ set_time(20, 0)
+        run Call("rw_retorno_continuidade", caso[0], caso[1])
+        if eval caso[0] == "saude" and caso[1] == 1:
+            advance until "De volta ao seu quarto"
+        elif eval caso[0] == "saude":
+            advance until "Já no seu quarto"
+        elif eval caso[0] == "startup" and caso[1] == 1:
+            advance until "Em casa, você larga a mochila"
+        elif eval caso[0] == "startup":
+            advance until "Em casa, mochila na cadeira"
+        elif eval caso[1] == 1:
+            advance until "Primeira semana em empresa grande"
+        else:
+            advance until "No quarto, você larga a mochila"
+        assert eval (game_hour, game_minute) == caso[2]
+        assert eval any(lugar == "republica" for lugar, periodo in cenarios_fachadas_vistas)
+
+    testcase salvar_no_retorno_legado_nao_recobra:
+        parameter caso = [("saude", 1), ("saude", 2), ("startup", 1), ("startup", 2), ("corporativo", 1), ("corporativo", 2)]
+        run Call("rw_retorno_legado_preparado", caso[0], caso[1])
+        if eval caso == ("saude", 1):
+            advance until "As luzes da cidade ainda estão na memória"
+        elif eval caso == ("saude", 2):
+            advance until "Na volta, você relembrou"
+        elif eval caso == ("startup", 1):
+            advance until "De volta à república"
+        elif eval caso[0] == "startup":
+            advance until "Você relembra a volta de sexta"
+        elif eval caso[1] == 1:
+            advance until "Você relembra a volta de sexta"
+        else:
+            advance until "Na volta, você repassou"
+        run FileSave("rw_retorno_legado", confirm=False)
+        pause 0.3
+        run FileLoad("rw_retorno_legado", confirm=False)
+        pause until screen "say"
+        if eval caso[0] == "saude" and caso[1] == 1:
+            advance until "De volta ao seu quarto"
+        elif eval caso[0] == "saude":
+            advance until "Já no seu quarto"
+        elif eval caso[0] == "startup" and caso[1] == 1:
+            advance until "Em casa, você larga a mochila"
+        elif eval caso[0] == "startup":
+            advance until "Em casa, mochila na cadeira"
+        elif eval caso[1] == 1:
+            advance until "Primeira semana em empresa grande"
+        else:
+            advance until "No quarto, você larga a mochila"
+        if eval caso == ("startup", 1):
+            assert eval (game_hour, game_minute) == (19, 40)
+        else:
+            assert eval (game_hour, game_minute) == rw_legado_hora
+
+    testcase volta_concluida_nao_repete_viagem:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter semana = [1, 2]
+        parameter legado = [False, True]
+        $ chosen_job = rota
+        $ im_iniciar(semana)
+        $ im_encerrar(semana)
+        if eval legado:
+            $ im_blocos = {}
+        $ set_time(20, 0)
+        $ rw_retorno_telas = len(IM_DIAG.telas)
+        run Call("rw_retorno_continuidade", rota, semana)
+        if eval rota == "saude" and semana == 1:
+            advance until "De volta ao seu quarto"
+        elif eval rota == "saude":
+            advance until "Já no seu quarto"
+        elif eval rota == "startup" and semana == 1:
+            advance until "Em casa, você larga a mochila"
+        elif eval rota == "startup":
+            advance until "Em casa, mochila na cadeira"
+        elif eval semana == 1:
+            advance until "Primeira semana em empresa grande"
+        else:
+            advance until "No quarto, você larga a mochila"
+        if eval rota == "startup" and semana == 1:
+            assert eval (game_hour, game_minute) == (19, 40)
+            assert eval len(IM_DIAG.telas) == rw_retorno_telas + 1
+        else:
+            assert eval (game_hour, game_minute) == (20, 0)
+            assert eval len(IM_DIAG.telas) == rw_retorno_telas
+        if eval rota == "startup" and semana == 1:
+            assert eval st_viu_duplicado
+
+
+# Executar primeiro exportar com os seis roteiros anteriores; depois carregar
+# com os roteiros atuais, sempre no savedir sintético exclusivo do teste.
+testsuite retornos_versao_anterior:
+    enabled False
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ _preferences.text_cps = 0
+
+    testcase exportar:
+        parameter caso = [("saude", 1), ("saude", 2), ("startup", 1), ("startup", 2), ("corporativo", 1), ("corporativo", 2)]
+        run Call("rw_retorno_legado_preparado", caso[0], caso[1])
+        if eval caso == ("saude", 1):
+            advance until "O dia chega ao fim"
+        elif eval caso == ("saude", 2):
+            advance until "O dia da entrevista chega ao fim"
+        elif eval caso == ("startup", 1):
+            advance until "Sexta-feira, sete e meia da noite"
+        elif eval caso[0] == "startup":
+            advance until "Sexta-feira, oito da noite"
+        elif eval caso[1] == 1:
+            advance until "Sexta-feira. O ônibus anda"
+        else:
+            advance until "O ônibus sai do centro"
+        run FileSave(caso[0] + str(caso[1]), page="rwlegado", confirm=False)
+        pause 0.3
+
+    testcase carregar:
+        parameter caso = [("saude", 1, (20, 50)), ("saude", 2, (21, 35)), ("startup", 1, (19, 30)), ("startup", 2, (20, 0)), ("corporativo", 1, (19, 30)), ("corporativo", 2, (20, 0))]
+        run FileLoad(caso[0] + str(caso[1]), page="rwlegado", confirm=False)
+        pause until screen "say"
+        if eval caso[0] == "saude" and caso[1] == 1:
+            advance until "De volta ao seu quarto"
+        elif eval caso[0] == "saude":
+            advance until "Já no seu quarto"
+        elif eval caso[0] == "startup" and caso[1] == 1:
+            advance until "Em casa, você larga a mochila"
+        elif eval caso[0] == "startup":
+            advance until "Em casa, mochila na cadeira"
+        elif eval caso[1] == 1:
+            advance until "Primeira semana em empresa grande"
+        else:
+            advance until "No quarto, você larga a mochila"
+        assert eval (game_hour, game_minute) == caso[2]
+        if eval caso == ("startup", 1, (19, 30)):
+            assert eval st_viu_duplicado and not st_incidente_sabado

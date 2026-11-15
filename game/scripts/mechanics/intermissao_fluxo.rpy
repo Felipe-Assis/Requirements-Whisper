@@ -32,12 +32,16 @@ label im_intermissao(semana):
     $ npc_encontros_migrar(semana)
     if persistent.im_pular:
         $ im_pular(semana)
+        if semana in (1, 2):
+            call im_ir_para_casa from _im_ir_para_casa_pulado_preferencia
         $ im_encerrar(semana)
         return
     $ im_tocar_musica()
     call screen im_abertura_cartao(semana)
     if _return == "pular":
         $ im_pular(semana)
+        if semana in (1, 2):
+            call im_ir_para_casa from _im_ir_para_casa_pulado_cartao
         $ im_encerrar(semana)
         $ im_restaurar_musica(im_musica_antes)
         return
@@ -153,10 +157,13 @@ label im_ir_para_casa:
     $ renpy.dynamic("im_desl")
     $ im_desl = im_deslocamento_casa_info()
     if im_desl is None:
+        if im_lugar_do_poi(im_local) == MAPA_CASA:
+            $ im_registro_bloco()["retorno_apresentado"] = True
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_casa
     call cenario_chegada("republica") from _cenario_chegada_casa
     $ im_tocar_som(im_desl["som_chegada"])
+    $ im_registro_bloco()["retorno_apresentado"] = True
     return
 
 

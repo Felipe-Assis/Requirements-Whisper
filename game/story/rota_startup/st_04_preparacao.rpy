@@ -30,7 +30,10 @@ label st_04_preparacao:
     st_mentora "E outra coisa. Entrevista é uma técnica entre várias. Essas avaliações contam, o painel de métricas conta, ver alguém usando o app no bandejão também conta."
     st_qualidade "Cada fonte mostra um pedaço. A avaliação diz o que irritou. A métrica diz quantos foram embora. A conversa diz por quê."
 
-    "{i}Você lembra da sexta-feira no ônibus e conta o que aconteceu: o lanche de R$ 7, o túnel, o toque repetido em Salvar e o total subindo R$ 14.{/i}"
+    if st_incidente_sabado:
+        "{i}Você lembra do sábado no ônibus e conta o que aconteceu: o lanche de R$ 7, o túnel, o toque repetido em Salvar e o total subindo R$ 14.{/i}"
+    else:
+        "{i}Você lembra da sexta-feira no ônibus e conta o que aconteceu: o lanche de R$ 7, o túnel, o toque repetido em Salvar e o total subindo R$ 14.{/i}"
 
     show st_qualidade neutral at right_zoom
     st_qualidade "Oxe! Aconteceu com você também? Então é mais uma evidência. E com horário e lugar, que é o que quase nenhuma avaliação traz."

@@ -56,6 +56,30 @@ testsuite fachadas_transporte:
         pause until "Chegada inicial concluída."
         assert eval (game_hour, game_minute) == caso[1:]
 
+    testcase entrada_real_uma_viagem:
+        parameter caso = [("saude", "scene_2_escritorio", "predio_projeto", 13, 30), ("startup", "st_01_chegada", "casarao", 9, 0), ("corporativo", "co_01_chegada", "torre_vertice", 8, 50)]
+        $ chosen_job = caso[0]
+        $ _preferences.transitions = 2
+        $ rw_ft_telas = len(IM_DIAG.telas)
+        run Call(caso[1])
+        pause until screen "im_transicao"
+        $ rw_ft_primeiro = renpy.get_screen("im_transicao").scope["desl"]
+        assert eval (rw_ft_primeiro["de"], rw_ft_primeiro["para"]) == ("republica", caso[2])
+        assert eval rw_ft_primeiro["hora_fim"] - rw_ft_primeiro["hora_ini"] == rw_ft_primeiro["minutos"]
+        assert eval (game_hour, game_minute) == _im_hm(rw_ft_primeiro["hora_ini"])
+        pause 0.4
+        keysym "K_RETURN"
+        pause until screen "cenario_endereco"
+        assert eval renpy.get_screen("cenario_endereco").scope["lugar"] == caso[2]
+        assert eval (game_hour, game_minute) == caso[3:]
+        assert eval IM_DIAG.telas[rw_ft_telas:] == ["transicao"]
+        run FileSave("rw_primeira_chegada", confirm=False)
+        pause 0.3
+        run FileLoad("rw_primeira_chegada", confirm=False)
+        pause until screen "cenario_endereco"
+        assert eval (game_hour, game_minute) == caso[3:]
+        assert eval IM_DIAG.telas[rw_ft_telas:] == ["transicao"]
+
     testcase protege_clique_herdado:
         parameter cartao = [False, True]
         parameter teclado = [False, True]
@@ -85,7 +109,7 @@ testsuite fachadas_transporte:
         $ rw_ft_info = im_deslocamento_info({"poi": poi})
         $ rw_ft_antes = (_im_minutos_do_dia(), im_minutos, energia_diaria)
         run Jump("rw_fachadas_deslocar")
-        advance until screen "cenario_endereco"
+        pause until screen "cenario_endereco" timeout 15
         assert eval not rw_audio_in_transit
         assert eval _im_minutos_do_dia() == rw_ft_antes[0] + rw_ft_info["minutos"]
         assert eval im_minutos == rw_ft_antes[1] - rw_ft_info["minutos"]
