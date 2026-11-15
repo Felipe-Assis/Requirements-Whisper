@@ -168,10 +168,10 @@ init 10 python:
     # Telas que ocupam a interface por conta própria: os avisos esperam (a fila fica intacta, sem perder, duplicar
     # nem consumir tempo) e voltam ao sair.
     HUD_TELAS_QUE_PAUSAM = ("notebook_registros", "inventory_screen", "contacts_screen", "choice",
-                            "favor_explorar", "interior_explorar", "interior_observar", "quarto_objetos")
+                            "favor_explorar", "interior_explorar", "interior_observar", "quarto_objetos", "im_resumo")
 
     # Modais que abrigam os avisos por projeto (posição própria no mapa e no interior): não os fazem esperar.
-    HUD_TELAS_COM_AVISOS = ("im_interior", "im_mapa", "im_deslocamento", "im_transicao", "im_resumo",
+    HUD_TELAS_COM_AVISOS = ("im_interior", "im_mapa", "im_deslocamento", "im_transicao",
                             "im_parada", "im_abertura_cartao")
 
     def hud_avisos_esperam():

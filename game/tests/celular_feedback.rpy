@@ -20,6 +20,11 @@ label rw_feedback_remota:
     "Fim da mensagem remota."
     return
 
+label rw_feedback_resumo:
+    call screen im_resumo(1)
+    "Depois do resumo."
+    return
+
 testsuite celular_feedback:
     before testcase:
         python hide:
@@ -54,6 +59,32 @@ testsuite celular_feedback:
         assert eval AMIZADE_EVENTOS.count(hud_ouvinte_amizade) == 1
         screenshot rw_insp.cap("amizade_dois_ganhos")
         $ HUD_TEMPO = 1.0
+
+    testcase resumo_pausa_avisos_sem_consumir_fila:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "startup"
+        $ im_semana_atual = 1
+        $ im_local = "bandejao"
+        $ energia_semana = 8
+        $ im_registro_bloco(1)
+        $ energia_ganhar(1, "foi para casa mais cedo")
+        $ rw_resumo_ids = [a["id"] for a in hud_fila.itens]
+        run Call("rw_feedback_resumo")
+        pause until screen "im_resumo"
+        assert eval hud_avisos_esperam()
+        assert eval renpy.get_widget("hud_avisos", "hud_avisos_coluna") is None
+        pause 4.0
+        assert eval [a["id"] for a in hud_fila.itens] == rw_resumo_ids
+        assert eval energia_semana == 9
+        screenshot rw_insp.cap("resumo_sem_aviso", maior)
+        click id "im_resumo_continuar"
+        pause until "Depois do resumo."
+        assert eval not hud_avisos_esperam()
+        pause 0.4
+        assert eval [a["id"] for a in hud_fila.itens] == rw_resumo_ids
+        assert eval renpy.get_widget("hud_avisos", "hud_avisos_coluna") is not None
+        screenshot rw_insp.cap("resumo_aviso_retomado", maior)
 
     testcase resposta_local_nao_chega_no_clique:
         parameter maior = [False, True]

@@ -1,0 +1,20 @@
+{
+  "base_commit": "16cc89efc9086d10841dea71a054709445d4f5c9",
+  "snapshot_files_verified": 396,
+  "records": [
+    {
+      "path": "game/scripts/mechanics/hud_faixa.rpy",
+      "sha256": "68d0186d5565d68be42deee4feceac5f0b32299da5e138dde4bfb238ec8202f9"
+    },
+    {
+      "path": "game/tests/celular_feedback.rpy",
+      "sha256": "46389397d64be27399f1e08743f0e5142d59e100cc38edb00ff59e6c4aa29e35"
+    },
+    {
+      "path": "tools/test_hud_resumo.py",
+      "sha256": "c8dd00e0bd64f46e74ef8b6a4076573940f29a1e10b2cc96cc8cbb671dd041ca",
+      "tested_in": "Python -B in worktree"
+    }
+  ],
+  "note": "Hashes of actual changed sources tested, not historical hashes"
+}
