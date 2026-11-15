@@ -1,0 +1,73 @@
+{
+ "tocados": [
+  "audio/local/ui/achievement_unlocked.wav",
+  null,
+  "audio/local/ui/fb_adequado.wav",
+  "audio/local/ui/contact_unlocked.wav",
+  null
+ ],
+ "marca": 1,
+ "logo_apos_play": null,
+ "antes_do_mudo": null,
+ "registro_ao_desmutar": null,
+ "sondas": [
+  [
+   "antes_do_rollback",
+   "audio/local/ui/achievement_unlocked.wav",
+   0.0
+  ],
+  [
+   "troca",
+   "audio/local/ui/achievement_unlocked.wav",
+   0.016
+  ],
+  [
+   "marca",
+   null,
+   0.219
+  ],
+  [
+   "troca",
+   null,
+   0.219
+  ],
+  [
+   "no_contato",
+   null,
+   0.219
+  ],
+  [
+   "troca",
+   "audio/local/ui/fb_adequado.wav",
+   0.266
+  ],
+  [
+   "troca",
+   "audio/local/ui/contact_unlocked.wav",
+   0.875
+  ],
+  [
+   "troca",
+   null,
+   1.281
+  ]
+ ],
+ "decisoes": [
+  [
+   "ui",
+   "achievement_unlocked"
+  ],
+  [
+   "ui",
+   "contact_unlocked"
+  ],
+  [
+   "notice_requeued",
+   "['contact_unlocked']"
+  ],
+  [
+   "feedback",
+   "adequado"
+  ]
+ ]
+}

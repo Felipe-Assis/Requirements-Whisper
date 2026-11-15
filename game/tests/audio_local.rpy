@@ -185,6 +185,20 @@ label rw_n3_preempcoes:
     "P quatro."
     return
 
+# Mudo do sfx no meio da fila: o SDK para rw_notice (stop_on_mute).
+label rw_n3_mudo:
+    $ rw_audio_feedback("adequado")
+    "U um."
+    $ rw_audio_ui("achievement_unlocked", 3)
+    "U dois."
+    $ rw_audio_ui("contact_unlocked", 2)
+    "U três."
+    $ rw_audio_feedback("registro")
+    "U quatro."
+    $ rw_audio_feedback("adequado")
+    "U cinco."
+    return
+
 # Rollback ou load até antes do menu e outra escolha: a conquista fica
 # desfeita (não é refeita), e contato e resultado são eventos novos.
 label rw_n3_desfeito:
@@ -194,6 +208,7 @@ label rw_n3_desfeito:
             $ rw_audio_ui("achievement_unlocked", 3)
             "D dois."
         "Caminho com contato":
+            $ rw_n3_sondar("no_contato")
             $ rw_audio_ui("contact_unlocked", 2)
             "D três."
             $ rw_audio_feedback("adequado")
@@ -215,6 +230,10 @@ testsuite audio_reacoes:
         python hide:
             _preferences.text_cps = renpy._rw_ar_cps
             del renpy._rw_ar_cps
+            # Se um caso de mudo falhar no meio, devolve a preferência original.
+            if hasattr(renpy, "_rw_mudo_antes"):
+                _preferences.set_mute("sfx", renpy._rw_mudo_antes)
+                del renpy._rw_mudo_antes
 
     testcase gesto_pelo_sentido_alterna_takes_e_ignora_mensagem:
         run Jump("rw_audio_teste_reacoes")
@@ -422,6 +441,7 @@ testsuite audio_reacoes:
         advance until screen "choice"
         click "Caminho com conquista"
         pause until "D dois."
+        $ rw_n3_sondar("antes_do_rollback")
         keysym "rollback"
         pause until screen "choice"
         $ rw_n3_marcar()
@@ -459,6 +479,53 @@ testsuite audio_reacoes:
         # A conquista desfeita não volta; o contato novo, cortado pelo resultado, volta depois dele.
         assert eval RW_AUDIO_ASSETS["ui"]["achievement_unlocked"] not in rw_n3_marcado()
         assert eval rw_n3_marcado("fb_adequado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+
+    testcase n3_mudo_nao_ressuscita_aviso_e_preserva_ganho_novo:
+        # Resultado (4) tocando e conquista (3) na fila; o jogador põe o sfx no
+        # mudo. Um contato (2) chega no mudo. Ao tirar o mudo, nada disso volta;
+        # registro (2) e resultado (4) novos tocam, e o registro cortado volta.
+        $ rw_n3_preparar("n3_mudo")
+        python hide:
+            renpy._rw_mudo_antes = _preferences.get_mute("sfx")
+            renpy._rw_mudo_prefs = (dict(_preferences.volumes), dict(_preferences.mute),
+                                    _preferences.skip_unseen, _preferences.skip_after_choices, config.skipping)
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_mudo")
+        pause until "U um."
+        advance until "U dois."
+        python hide:
+            renpy._rw_n3["antes_do_mudo"] = (renpy.music.get_playing(channel="rw_notice"), len(_rw_audio_notice_fila))
+            _preferences.set_mute("sfx", True)
+        pause 0.3
+        # O SDK parou o canal: nem o resultado nem a conquista enfileirada seguem.
+        assert eval renpy.music.get_playing(channel="rw_notice") is None
+        advance until "U três."
+        pause 0.3
+        assert eval renpy.music.get_playing(channel="rw_notice") is None
+        python hide:
+            _preferences.set_mute("sfx", renpy._rw_mudo_antes)
+        pause 0.3
+        # Tirar o mudo não traz de volta nada do que estava na fila ou chegou no mudo.
+        assert eval renpy.music.get_playing(channel="rw_notice") is None
+        python hide:
+            renpy._rw_n3["registro_ao_desmutar"] = len(_rw_audio_notice_fila)
+        $ rw_n3_marcar()
+        $ rw_mudo_n = len(RW_AUDIO_LOG)
+        advance until "U quatro."
+        advance until "U cinco."
+        pause 3.0
+        $ rw_n3_encerrar()
+        $ rw_n3_ui = RW_AUDIO_ASSETS["ui"]
+        assert eval rw_n3_ui["achievement_unlocked"] not in rw_n3_marcado()
+        assert eval rw_n3_ui["contact_unlocked"] not in rw_n3_marcado()
+        assert eval rw_n3_marcado("fb_adequado") == rw_n3_caminhos("fb_adequado", "fb_registro")
+        # O registro novo tocou na hora: nenhum aviso antigo do registro o fez esperar.
+        assert eval ("feedback", "registro") in RW_AUDIO_LOG[rw_mudo_n:]
+        assert eval ("feedback_queued", "registro") not in RW_AUDIO_LOG[rw_mudo_n:]
+        # Preferências e skip como estavam.
+        assert eval _preferences.get_mute("sfx") == renpy._rw_mudo_antes
+        assert eval (dict(_preferences.volumes), dict(_preferences.mute), _preferences.skip_unseen, _preferences.skip_after_choices, config.skipping) == renpy._rw_mudo_prefs
 
     testcase acesso_e_kit_tocam_o_som_de_acesso:
         $ rw_n3_preparar(None)
@@ -554,12 +621,24 @@ init 21 python:
         seq = renpy._rw_n3["tocados"]
         if not seq or seq[-1] != atual:
             seq.append(atual)
+            rw_n3_sondar("troca")
 
     def rw_n3_observar():
         config.periodic_callbacks.append(_rw_n3_amostra)
 
     def rw_n3_marcar():
         renpy._rw_n3["marca"] = len(renpy._rw_n3["tocados"])
+        rw_n3_sondar("marca")
+
+    def rw_n3_sondar(ponto):
+        # (ponto, o que rw_notice informa, segundos desde o início do caso)
+        if not hasattr(renpy, "_rw_n3"):
+            return
+        dados = renpy._rw_n3
+        agora = _rw_audio_time.monotonic()
+        dados.setdefault("t0", agora)
+        dados.setdefault("sondas", []).append(
+            (ponto, renpy.music.get_playing(channel="rw_notice"), round(agora - dados["t0"], 4)))
 
     def rw_n3_encerrar():
         import json, os
@@ -571,6 +650,9 @@ init 21 python:
             with open(os.path.join(destino, dados["nome"] + ".json"), "w", encoding="utf-8") as saida:
                 json.dump({"tocados": dados["tocados"], "marca": dados["marca"],
                        "logo_apos_play": dados.get("logo_apos_play"),
+                       "antes_do_mudo": dados.get("antes_do_mudo"),
+                       "registro_ao_desmutar": dados.get("registro_ao_desmutar"),
+                       "sondas": dados.get("sondas"),
                            "decisoes": [[str(k), str(v)] for k, v in RW_AUDIO_LOG[dados["log"]:]]},
                           saida, ensure_ascii=False, indent=1)
 

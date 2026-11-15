@@ -1,0 +1,48 @@
+from pathlib import Path
+
+p = Path('game/tests/audio_local.rpy')
+s = p.read_bytes().decode('utf-8').replace('\r\n', '\n')
+
+
+def troca(a, b):
+    global s
+    assert s.count(a) == 1, a[:60]
+    s = s.replace(a, b, 1)
+
+
+# Sonda só de teste: o que o SDK informa no instante em que o contato chega.
+troca('''        "Caminho com contato":
+            $ rw_audio_ui("contact_unlocked", 2)''', '''        "Caminho com contato":
+            $ rw_n3_sondar("no_contato")
+            $ rw_audio_ui("contact_unlocked", 2)''')
+
+troca('''        keysym "rollback"
+        pause until screen "choice"
+        $ rw_n3_marcar()''', '''        $ rw_n3_sondar("antes_do_rollback")
+        keysym "rollback"
+        pause until screen "choice"
+        $ rw_n3_marcar()''')
+
+troca('''    def rw_n3_marcar():
+        renpy._rw_n3["marca"] = len(renpy._rw_n3["tocados"])
+''', '''    def rw_n3_marcar():
+        renpy._rw_n3["marca"] = len(renpy._rw_n3["tocados"])
+        rw_n3_sondar("marca")
+
+    def rw_n3_sondar(ponto):
+        # (ponto, o que rw_notice informa, segundos desde o início do caso)
+        if not hasattr(renpy, "_rw_n3"):
+            return
+        dados = renpy._rw_n3
+        agora = _rw_audio_time.monotonic()
+        dados.setdefault("t0", agora)
+        dados.setdefault("sondas", []).append(
+            (ponto, renpy.music.get_playing(channel="rw_notice"), round(agora - dados["t0"], 4)))
+''')
+
+troca('''                       "registro_ao_desmutar": dados.get("registro_ao_desmutar"),
+''', '''                       "registro_ao_desmutar": dados.get("registro_ao_desmutar"),
+                       "sondas": dados.get("sondas"),
+''')
+
+p.write_bytes(s.replace('\n', '\r\n').encode('utf-8'))
