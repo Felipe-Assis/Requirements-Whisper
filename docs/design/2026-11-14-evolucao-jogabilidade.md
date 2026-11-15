@@ -109,7 +109,7 @@ Hipótese de densidade para ensaio: uma reação a cada 4–8 falas elegíveis n
 
 ### Emotes de personagem — iconografia própria
 
-Criar uma pequena família desenhada para o jogo, com traço, espessura, contorno e proporções consistentes com a arte e legibilidade sobre fundos claros/escuros. Núcleo inicial: **exclamação** para surpresa/percepção súbita; **interrogação** para dúvida; **três pontos** para reflexão/hesitação. A distinção vem da forma e do contexto, não apenas da cor. Não depender de emoji do sistema ou de fonte colorida. Ícones simples podem ser vetoriais ou formas desenhadas pelo motor; não exigem geração de imagem raster.
+Criar uma família desenhada para o jogo, com traço, espessura, contorno e proporções consistentes com a arte e legibilidade sobre fundos claros/escuros. **`!`, `?` e `...` são apenas exemplos, não uma lista fechada, limite ou conjunto obrigatório.** Explorar outros símbolos e gestos gráficos conforme as reações das cenas: descoberta, constrangimento, frustração, alegria, afeto ou alívio, por exemplo. A seleção final nasce da revisão das interações e da identidade visual própria; não precisa se restringir a sinais de pontuação. A distinção vem da forma e do contexto, não apenas da cor. Não depender de emoji do sistema ou de fonte colorida. Ícones simples podem ser vetoriais ou formas desenhadas pelo motor; não exigem geração de imagem raster.
 
 O emote pertence à pessoa que reage, que pode ser diferente de quem fala. Fica acima e ligeiramente ao lado da cabeça, ancorado à pose/posição real; acompanha entrada, mudança de posição, zoom e câmera. Respeitar margens da tela e desviar da HUD, do rosto e de outros balões. Metadados de cabeça só onde os limites do sprite, inclusive margens transparentes e penteados, não bastarem. Personagem ausente não recebe emote solto no cenário. No celular, usar o retrato ou o próprio balão como contexto, se necessário, em vez de procurar uma cabeça inexistente.
 
@@ -129,7 +129,7 @@ Reutilizar `game/scripts/mechanics/reacoes_visuais.rpy`, preservando o sinal de 
 | Notebook na mesa | Fundo e objeto existente | Recortes com luz/perspectiva manhã/noite se ajuste não bastar |
 | Transporte | Fundos e meios cadastrados | Completar lacunas reais; conferir os cartões vazios das capturas |
 | Feedback | Eventos e canais locais | Nova família de sinais e variantes de reações selecionadas |
-| Emotes | Reações visuais e testes existentes | Família própria de exclamação, interrogação e reflexão; âncoras e animações leves |
+| Emotes | Reações visuais e testes existentes | Família própria definida pelas reações das cenas, além dos exemplos `!`, `?` e `...`; âncoras e animações leves |
 
 Para cada novo asset, registrar origem, licença/consentimento aplicável, dimensões/duração, uso e revisão; aproveitar `docs/arte/` e os manifests existentes. Nunca substituir um original por um teste sem preservar a fonte. Assets de dispositivo não precisam de texto rasterizado.
 
