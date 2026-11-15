@@ -1,0 +1,72 @@
+# Execução da evolução da jogabilidade
+
+Plano: `docs/superpowers/plans/2026-11-14-evolucao-jogabilidade.md`.
+Direção: `docs/design/2026-11-14-evolucao-jogabilidade.md`.
+Autorização: autor aprovou o plano e pediu implementação orquestrada com Sol, Terra, Sonnet, Opus, subagentes e múltiplos workers. Data: 14/11/2026. Base inicial: `d350072`.
+
+## Acompanhamento
+
+TodoWrite não está exposto nesta sessão. Esta lista e as tarefas do Orca registram o andamento persistente.
+
+- [x] Conferir autorização, plano, dependências e alterações preexistentes.
+- [ ] **Em andamento:** implementar as quatro frentes isoladas, com testes e relatórios próprios.
+- [ ] Revisar cada frente e corrigir achados antes da integração.
+- [ ] Integrar as frentes, completar E8 e validar as três campanhas.
+- [ ] Revisar o conjunto, integrar na `main` local e limpar recursos próprios.
+
+## Orquestração e propriedade
+
+Run Orca: `run_1468f91d1609`. Briefs e relatórios de coordenação: `X:\dev-tmp\Requirements-Whisper\evolucao-jogabilidade-20261114-coordenacao\`. Evidências úteis serão incorporadas aqui antes da limpeza. Worktrees são criados pelo Orca; alterações preexistentes na `main` não serão incluídas nos commits dos workers.
+
+| Frente | Modelo solicitado | Responsabilidade | Estado |
+|---|---|---|---|
+| Continuidade | Terra (`gpt-6.1-terra`) | E2; E1 em documentos, checklist e narração | A despachar |
+| Aprendizagem e agenda | Sol (`gpt-6.1-sol`) | E5/E6; E1 em janela e painel das noites | A despachar |
+| Dispositivos | Sonnet | E3/E4, abertura, tutorial, celular, notebook e objetos | A despachar |
+| Audiovisual | Opus | E7, sons, vocalizações, emotes próprios e curadoria | A despachar |
+| Revisão e integração | Coordenador + revisor independente | Revisão por frente e E8 | Pendente |
+
+Cada implementador faz commits na própria branch e reporta evidências. O coordenador integra na branch principal local somente após revisão; sem push. Workers não iniciam outros reviewers ou subagentes para evitar duplicação. A revisão independente é disparada pelo coordenador sobre o diff completo da frente.
+
+## Conferência prévia do plano
+
+| Entrega | Consistência interna / encaminhamento |
+|---|---|
+| E1 | Corte e sobreposição exigem inspeção no motor; tarefas repartidas entre documentos (Terra), objetos (Sonnet) e noites (Sol). |
+| E2 | Ordem de viagem, custo e save legado devem ser testados juntos; Terra possui os chamadores de chegada/retorno. |
+| E3 | Retorno da tela só confirma rota ao candidatar; saves no menu anterior precisam continuar. Sonnet possui a abertura. |
+| E4 | UI não altera estado por renderização; retorno de item e som dependem de mutação real. Sonnet possui os dispositivos. |
+| E5 | Revelar ajuda não chama action nem marca tentativa; Sol deve adaptar testes que esperavam avanço automático. |
+| E6 | Editabilidade deve corresponder a oportunidade real sem apagar acordos legados; Sol possui toda a agenda. |
+| E7 | Curadoria, playback e impressão humana são evidências distintas. Opus implementa e relata limitações sem alegar escuta não feita. |
+| E8 | Compartilhar componentes não comprova cobertura; inventário, percursos e revisão final após integração. |
+
+| Entregas com arquivo/interface compartilhado | Decisão de propriedade / integração |
+|---|---|
+| E1/E2 | Terra possui cenas e continuidade; preserva labels e pontos de retorno. |
+| E1/E3 | Sonnet possui `scene_1_quarto`; Terra não a edita. |
+| E1/E4 | Sonnet possui notebook, objetos e transforms; Terra entrega necessidade de documento por interface existente. |
+| E1/E5 | Terra possui material/checklist; Sol possui exercício e estado de aprendizagem; comunicar interface necessária. |
+| E1/E6 | Sol possui `agenda_semanal` e ocultação/restauração da janela da noite. |
+| E2/E3 | Portal em Sonnet; chegada em Terra. Conferir continuidade no conjunto. |
+| E2/E4 | Retornos em Terra, UI/objetos em Sonnet; pequenas alterações coincidentes serão integradas explicitamente. |
+| E2/E6 | Viagens em Terra, horários/reservas em Sol; não alterar orçamento sem conferência cruzada. |
+| E2/E7 | Terra possui duração e chamadas de transporte; Opus possui motor de áudio/caudas. |
+| E3/E4 | Mesma frente Sonnet, implementação sequencial dentro dela. |
+| E3/E5/E7 | Sol possui `screens.rpy`; entradas de preferências de Sonnet/Opus em tela própria ou hook solicitado ao coordenador. |
+| E4/E5 | Sonnet possui estilos `nb_*`; Sol consome e verifica layout integrado. |
+| E4/E6 | Sonnet conserva destino Agenda; Sol conserva API de agenda. |
+| E4/E7 | Sonnet emite eventos existentes de item/mensagem; Opus possui manifests e reprodução. |
+| E5/E7 | Sol emite eventos semânticos de resultado; Opus implementa a família sonora e emotes. |
+| E6/E7 | Não emitir som por consulta/calendário; preferência visual mantém propriedade do respectivo worker. |
+| E8/E1–E7 | Integração e inventário final depois dos commits; nenhum worker marca E8 concluída isoladamente. |
+
+Decisão: executar frentes em paralelo em worktrees separados, conforme o pedido explícito de múltiplos workers. A ordem linear do plano passa a ser ordem de integração; dependências de estado e API continuam sendo verificadas antes de aceitar cada integração. Custo se houver incompatibilidade: rebase/correção dirigida, sem sobrescrever trabalho de outra frente.
+
+Decisão: considerar aprovada a direção e suas variantes reversíveis dentro da implementação. Protótipos e capturas serão produzidos para revisão concreta; não interromper o trabalho para pedir aprovação de cada cor, símbolo ou duração já delimitada pelo plano.
+
+## Evidências e limites
+
+Ainda não há implementação nem resultado de teste desta execução. Cada frente deve regenerar baseline e validar seu código. Não confundir os resultados documentais da revisão com validação de runtime.
+
+Nenhum Docker é necessário. Não remover recursos de outras sessões. O checkout principal já continha arquivos e alterações de outras atividades, registrados pelo `git status` inicial; permanecem sob responsabilidade de seus autores.
