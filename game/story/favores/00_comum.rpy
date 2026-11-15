@@ -12,10 +12,11 @@ transform favor_banco_pose:
     zoom 0.5
 
 # Folha local: selecionar mostra a proposta; confirmar é a única saída que a aplica.
-screen favor_folha(titulo, cartoes, opcoes=(), origem="", imagem=None, interface=None):
+screen favor_folha(titulo, cartoes, opcoes=(), origem="", imagem=None, interface=None, solucao="", orientacao=""):
     modal True
     zorder 145
     default selecionada = None
+    default orientada = False
     $ tam = 34 if texto_maior_ativo() else 28
     key "game_menu" action Return(False)
     add Solid("#000000c0")
@@ -44,6 +45,15 @@ screen favor_folha(titulo, cartoes, opcoes=(), origem="", imagem=None, interface
                     vbox:
                         xsize 910
                         spacing 18
+                        if orientada:
+                            frame:
+                                style "nb_documento"
+                                padding (26, 22)
+                                vbox:
+                                    spacing 12
+                                    text _("Orientação · compare antes de escolher") style "nb_documento_titulo" size tam
+                                    text orientacao style "nb_documento_texto" size tam substitute False
+                                    text _("A solução possível está destacada. Escolha uma proposta e confirme; você pode seguir outro caminho.") style "nb_documento_meta" size (tam - 2)
                         if selecionada is not None:
                             frame:
                                 style "nb_documento"
@@ -54,7 +64,7 @@ screen favor_folha(titulo, cartoes, opcoes=(), origem="", imagem=None, interface
                                     text _("Sua proposta · ainda não confirmada") style "nb_documento_titulo" size tam
                                     for valor, titulo_opcao, previa in opcoes:
                                         if valor == selecionada:
-                                            text previa style "nb_documento_texto" size tam substitute False
+                                            text previa id "favor_previa" style "nb_documento_texto" size tam substitute False
                         if isinstance(imagem, (tuple, list)):
                             hbox:
                                 spacing 15
@@ -91,14 +101,27 @@ screen favor_folha(titulo, cartoes, opcoes=(), origem="", imagem=None, interface
                     vbox:
                         xsize 650
                         spacing 18
+                        if solucao:
+                            textbutton _("Ver uma orientação"):
+                                id "prova_resolver"
+                                style "nb_botao"
+                                xfill True
+                                text_size tam
+                                alt _("Revela uma solução possível e explica o motivo, sem escolher por você.")
+                                # O foco permanece aqui: repetir Enter só revela a orientação.
+                                action SetLocalVariable("orientada", True)
                         for indice, (valor, titulo_opcao, previa) in enumerate(opcoes):
-                            textbutton titulo_opcao:
+                            $ recomendada = orientada and valor == solucao
+                            textbutton (_("Solução possível · %s") % titulo_opcao if recomendada else titulo_opcao):
                                 id ("favor_opcao_" + str(indice))
                                 style "nb_botao"
                                 xfill True
                                 text_size tam
+                                text_bold recomendada
+                                text_idle_color (gui.accent_color if recomendada else "#ffffff")
                                 selected selecionada == valor
-                                action SetScreenVariable("selecionada", valor)
+                                # A folha também é usada dentro de prova_questao.
+                                action SetLocalVariable("selecionada", valor)
                         if opcoes:
                             text _("Escolha uma proposta para ler a prévia. Você pode trocar antes de confirmar. Ao carregar um save, selecione novamente.") style "nb_dica" size (tam - 2)
                         else:
@@ -117,7 +140,7 @@ screen favor_folha(titulo, cartoes, opcoes=(), origem="", imagem=None, interface
                         style "nb_botao"
                         text_size tam
                         sensitive selecionada is not None
-                        action SetScreenVariable("selecionada", None)
+                        action SetLocalVariable("selecionada", None)
                 textbutton _("Voltar à conversa"):
                     id "favor_voltar"
                     style "nb_botao"

@@ -259,6 +259,10 @@ testsuite ajuda_desafios:
         run Jump("rw_teste_ajuda_prova")
         advance until screen "prova_questao"
         click id "prova_resolver"
+        assert screen "prova_questao"
+        assert eval not renpy.get_widget("prova_questao", "favor_confirmar", base=True).is_sensitive()
+        click id "favor_opcao_0"
+        click id "favor_confirmar"
         advance until "Fim da ajuda na prova."
         assert eval rw_ajuda_prova == "registro_verificacao"
 
