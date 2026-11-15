@@ -9,7 +9,7 @@ label co_12_casa_sem3:
 
     play music music_streets_focused fadein 1.0
     scene bg transito_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
 
     "{i}Sexta-feira, sete da noite. O ônibus anda devagar pela avenida, e você consegue um lugar na janela.{/i}"
 
@@ -26,7 +26,7 @@ label co_12_casa_sem3:
 
     play music music_home_reflecting fadein 1.5
     scene bg quarto_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
     $ set_time(20, 15)
 
     "{i}Em casa, você larga a mochila e abre o notebook. Antes de esquecer, escreve na primeira página da semana:{/i}"

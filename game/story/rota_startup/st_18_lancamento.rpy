@@ -142,7 +142,7 @@ label st_18_lancamento:
     $ set_available()
     $ localidades_conteudo_limpar()
     scene bg transito_manha
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
     $ set_time(14, 20)
 
     "{i}Quinta-feira. A equipe vai de ônibus até a Aceleradora Maré. Davi segura o celular da demo com as duas mãos, como quem carrega um bolo.{/i}"
@@ -150,7 +150,7 @@ label st_18_lancamento:
 
     $ localidades_conteudo_limpar()
     scene bg demo_day_auditorio
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
     $ set_time(15, 0)
 
     "{i}O auditório é pequeno e está cheio. No telão, a logo da aceleradora. Na primeira fila, gente de fundo de investimento com caderno no colo.{/i}"
