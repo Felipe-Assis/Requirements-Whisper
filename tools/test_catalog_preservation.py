@@ -5,7 +5,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import tempfile
 import unittest
 
@@ -19,55 +18,122 @@ class CatalogPreservationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         SPEC.loader.exec_module(CHECKER)
-        cls.contract = json.loads((REPO / "docs/catalogo/preservation-contract.json").read_text(encoding="utf-8"))
-        cls.temp_root = Path("X:/dev-tmp/Requirements-Whisper/atlas-original/preservation-tests")
+        cls.product_contract = json.loads((REPO / "docs/catalogo/preservation-contract.json").read_text(encoding="utf-8"))
+        cls.temp_root = Path(os.environ.get(
+            "RW_CATALOG_TEST_DIR", "X:/dev-tmp/Requirements-Whisper/atlas-original/preservation-tests"))
         if not Path("X:/").is_dir():
             raise RuntimeError("O X: precisa estar disponível para os temporários dos testes.")
+        cls.created_temp_root = not cls.temp_root.exists()
         cls.temp_root.mkdir(parents=True, exist_ok=True)
         cls.addClassCleanup(cls.cleanup_temp_root)
-        cls.asset_temp = tempfile.TemporaryDirectory(prefix="assets-", dir=cls.temp_root)
-        cls.addClassCleanup(cls.asset_temp.cleanup)
-        cls.asset_root = Path(cls.asset_temp.name)
-        # A main fica no C: e as fixtures no X:. Copiar os assets uma vez
-        # permite reutilizá-los por hardlink entre casos no mesmo volume.
-        cls.media = set(cls.contract["assets"])
-        for review in cls.contract.get("reviewed_asset_changes", {}).values():
-            if review.get("preserved_original"):
-                cls.media.add(review["preserved_original"]["path"])
-        for relative in cls.contract["source_files"]:
-            cls.media.update(CHECKER._source_file_references((REPO / relative).read_text(encoding="utf-8-sig")))
-        for relative in cls.media:
-            target = cls.asset_root / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(REPO / relative, target)
 
     @classmethod
     def cleanup_temp_root(cls):
-        if cls.temp_root.is_dir() and not any(cls.temp_root.iterdir()):
+        if cls.created_temp_root and cls.temp_root.is_dir() and not any(cls.temp_root.iterdir()):
             cls.temp_root.rmdir()
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="case-", dir=self.temp_root)
         self.addCleanup(self.temporary.cleanup)
         self.repo = Path(self.temporary.name)
-        paths = set(self.contract["source_files"])
-        paths.update(self.contract["documents"])
-        paths.update(review["review_document"] for review in self.contract.get("reviewed_source_changes", {}).values())
-        paths.update(review["review_document"] for review in self.contract.get("reviewed_asset_changes", {}).values())
-        paths.add("docs/catalogo/preservation-contract.json")
-        for review in list(self.contract.get("reviewed_source_changes", {}).values()) + list(self.contract.get("reviewed_asset_changes", {}).values()):
-            paths.update(e["path"] for e in review.get("evidence", []))
-        paths.update(e["manifest"] for e in self.contract.get("archived_references", {}).values())
-        for relative in paths:
-            target = self.repo / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(REPO / relative, target)
-        # Só os assets imutáveis usam hardlinks. O teste de ausência remove o
-        # link da fixture; nunca escreve no conteúdo nem remove o original.
-        for relative in self.media:
-            target = self.repo / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            os.link(self.asset_root / relative, target)
+        self.create_canonical_fixture()
+
+    def write_fixture(self, relative, data):
+        path = self.repo / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data if isinstance(data, bytes) else data.encode("utf-8"))
+
+    def create_canonical_fixture(self):
+        # Estes bytes são sintéticos. Nenhum hash do checkout é aprovado para
+        # fazer o teste passar; a checagem real continua sendo um comando à parte.
+        sha = lambda data: hashlib.sha256(data).hexdigest()
+        original_source = b'image bg quarto = "images/bg/quarto_manha.png"\n'
+        current_source = b'image bg quarto = "images/evolucao/quarto/quarto_manha_base.png"\n'
+        original_asset, current_asset = b"original sintetico", b"revisado sintetico"
+        background = "game/data/backgrounds.rpy"
+        active_asset = "game/images/evolucao/quarto/quarto_manha_base.png"
+        original_path = "docs/arte/original-fixture.png"
+        archived_path = "game/images/bg/quarto_manha.png"
+        review_doc = "docs/validacao/revisao-fixture.md"
+        evidence_path = "docs/validacao/evidencia-fixture.json"
+        archive_manifest = "docs/arte/arquivamento-fixture.json"
+        sources = {
+            background: current_source,
+            "game/data/characters.rpy": b"",
+            "game/data/items.rpy": b"",
+            "game/script.rpy": b"label start:\n    call scene_1_quarto from _scene_1_quarto\n    return\n",
+            "game/scripts/mechanics/inventory_screen.rpy": '''screen inventory_button():
+    imagebutton:
+        idle "item mochila_idle"
+        hover "item mochila_aberta_vazia_idle"
+        action ShowMenu("inventory_screen")
+        focus_mask True
+        id "hud_mochila"
+        at hud_mochila_escala
+        xpos 22
+        ypos (HUD_TOPO + 6)
+''',
+            "game/scripts/mechanics/contacts_screen.rpy": '''screen contact_tile(cid):
+    $ _contato = getattr(store, "contato_" + cid)
+    if _contato:
+        $ _disponivel = chat_contato_disponivel(cid)
+        if _disponivel:
+            action Call("chat_amigo")
+''',
+            "game/python/chat_backend.rpy": '''init python:
+    def __reset_chat_transient():
+        chat_fechar()
+        chat_restaurar_historico()
+    config.after_load_callbacks = config.after_load_callbacks + [__reset_chat_transient]
+''',
+            "game/data/intermissoes_saude.rpy": '''init python:
+    ROUTES["saude"]["intermissoes"] = {
+        1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {}, 7: {}, 8: {
+        },
+    }
+''',
+        }
+        for relative, data in sources.items():
+            self.write_fixture(relative, data)
+        self.write_fixture(active_asset, current_asset)
+        self.write_fixture(original_path, original_asset)
+        metro = "game/images/bg/transicao_metro.png"
+        self.write_fixture(metro, b"metro sintetico")
+        self.write_fixture(review_doc, "Revisão exclusivamente sintética do teste.")
+        self.write_fixture(evidence_path, json.dumps({"reviewed_sha256": sha(current_source)}))
+        self.write_fixture(archive_manifest, json.dumps({"moves": [
+            {"from": archived_path, "to": original_path, "sha256": sha(original_asset)}]}))
+        manifests = {
+            "docs/catalogo/visual-manifest.json": {"sources": [
+                {"path": "data/backgrounds.rpy", "sha256": sha(original_source)},
+                {"path": "images/bg/quarto_manha.png", "sha256": sha(original_asset)}]},
+            "docs/catalogo/map-manifest.json": {"map": {"base": "images/bg/transicao_metro.png"}},
+        }
+        for relative, data in manifests.items():
+            self.write_fixture(relative, json.dumps(data))
+        self.original_background_sha = sha(original_source)
+        rules = {"entry.intro", "inventory.hover", "contacts.flags", "chat.after_load"}
+        self.contract = {
+            "schema_version": 1, "baseline_commit": "fixture-canonica-sem-aceite-do-produto",
+            "source_files": list(sources),
+            "documents": {p: sha((self.repo / p).read_bytes()) for p in manifests},
+            "assets": {active_asset: sha(original_asset), metro: sha(b"metro sintetico")},
+            "text_rules": [r for r in self.product_contract["text_rules"] if r["id"] in rules],
+            "literal_rules": [r for r in self.product_contract["literal_rules"] if r["id"] == "intermissions.saude"],
+            "alias_groups": [],
+            "reviewed_source_changes": {background: {
+                "original_sha256": sha(original_source), "reviewed_sha256": sha(current_source),
+                "justification": "Evolução sintética.", "review_document": review_doc,
+                "evidence": [{"path": evidence_path, "sha256": sha((self.repo / evidence_path).read_bytes())}]}},
+            "reviewed_asset_changes": {active_asset: {
+                "original_sha256": sha(original_asset), "reviewed_sha256": sha(current_asset),
+                "justification": "Arte sintética.", "review_document": review_doc,
+                "preserved_original": {"path": original_path, "sha256": sha(original_asset)}}},
+            "archived_references": {archived_path: {
+                "path": original_path, "sha256": sha(original_asset), "manifest": archive_manifest,
+                "manifest_sha256": sha((self.repo / archive_manifest).read_bytes())}},
+        }
+        self.write_fixture("docs/catalogo/preservation-contract.json", json.dumps(self.contract))
 
     def findings(self):
         return CHECKER.check_repository(self.repo)["findings"]
@@ -86,7 +152,7 @@ class CatalogPreservationTests(unittest.TestCase):
         path = self.repo / "docs/catalogo/preservation-contract.json"
         contract = json.loads(path.read_text(encoding="utf-8"))
         contract.setdefault("reviewed_source_changes", {})[relative] = {
-            "original_sha256": original or "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
+            "original_sha256": original or self.original_background_sha,
             "reviewed_sha256": hashlib.sha256((self.repo / relative).read_bytes()).hexdigest(),
             "justification": "Cenários revistos com a geometria e os lugares originais.",
             "review_document": doc,
@@ -96,6 +162,9 @@ class CatalogPreservationTests(unittest.TestCase):
 
     def test_reviewed_source_pair_passes_without_rewriting_history(self):
         original = (self.repo / "docs/catalogo/visual-manifest.json").read_bytes()
+        path = self.repo / "game/data/backgrounds.rpy"
+        path.write_bytes(path.read_bytes() + b"\n# Intentional synthetic revision.\n")
+        self.assertEqual("REVIEW", CHECKER.check_repository(self.repo)["status"])
         self.review_background()
         self.assertEqual([], self.findings())
         self.assertEqual(original, (self.repo / "docs/catalogo/visual-manifest.json").read_bytes())
@@ -121,6 +190,39 @@ class CatalogPreservationTests(unittest.TestCase):
         self.change("game/data/backgrounds.rpy", 'images/evolucao/quarto/quarto_manha_base.png', 'images/evolucao/quarto/ausente.png')
         self.assertIn("source.reference_missing", {f["code"] for f in self.findings()})
 
+    def test_unresolved_templates_do_not_hide_neighboring_missing_literals(self):
+        path = self.repo / "game/data/backgrounds.rpy"
+        path.write_bytes(path.read_bytes() + b'''
+define emote = "images/emotes/{}.png"
+define named = "images/emotes/{tipo}.png"
+define percent = "images/emotes/%s.png"
+define numbered = "images/emotes/%02d.png"
+define missing = "images/vizinho-ausente.png"
+define literal_percent = "images/100%.png"
+''')
+        missing = {row["path"] for row in self.findings() if row["code"] == "source.reference_missing"}
+        self.assertEqual({"game/images/vizinho-ausente.png", "game/images/100%.png"}, missing)
+
+    def test_contacts_reject_bypass_of_helper_or_known_contact(self):
+        relative = "game/scripts/mechanics/contacts_screen.rpy"
+        original = (self.repo / relative).read_text(encoding="utf-8")
+        for old, new in (
+            ('_disponivel = chat_contato_disponivel(cid)', '_disponivel = True'),
+            ('_disponivel = chat_contato_disponivel(cid)',
+             '_disponivel = True\n        $ _ignorado = chat_contato_disponivel(cid)'),
+            ('_contato = getattr(store, "contato_" + cid)', '_contato = True'),
+            ('_contato = getattr(store, "contato_" + cid)',
+             '_contato = True\n    $ _ignorado = getattr(store, "contato_" + cid)'),
+            ('if _contato:', 'if True:'),
+            ('if _contato:', 'if True:  # if _contato:'),
+            ('if _disponivel:', 'if True:'),
+            ('if _disponivel:', 'if True:  # if _disponivel:'),
+            ('Call("chat_amigo")', 'Jump("chat_amigo")'),
+        ):
+            with self.subTest(bypass=new):
+                self.write_fixture(relative, original.replace(old, new, 1))
+                self.assertIn("contacts.flags", {row["code"] for row in self.findings()})
+
     def test_reviewed_asset_future_change_requires_review(self):
         relative = next(iter(self.contract["reviewed_asset_changes"]))
         target = self.repo / relative
@@ -139,7 +241,9 @@ class CatalogPreservationTests(unittest.TestCase):
         self.assertIn("contract.review_invalid", {row["code"] for row in report["findings"]})
 
     def test_baseline_passes(self):
-        self.assertEqual([], self.findings())
+        report = CHECKER.check_repository(self.repo)
+        self.assertEqual("PASS", report["status"])
+        self.assertEqual([], report["findings"])
 
     def test_archive_mapping_must_match_preserved_manifest(self):
         path = self.repo / "docs/catalogo/preservation-contract.json"
@@ -162,7 +266,7 @@ class CatalogPreservationTests(unittest.TestCase):
         review = next(r for r in self.contract["reviewed_asset_changes"].values() if r.get("preserved_original"))
         target = self.repo / review["preserved_original"]["path"]
         original = target.read_bytes()
-        target.unlink()  # Não escrever pelo hardlink compartilhado da fixture.
+        target.unlink()  # Só troca o original sintético desta fixture.
         target.write_bytes(original + b"changed")
         self.assertIn("contract.review_invalid", {f["code"] for f in self.findings()})
 

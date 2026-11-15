@@ -119,8 +119,9 @@ def _file_references(value):
 def _source_file_references(text):
     # Só caminhos literais de mídia. Nomes montados em runtime continuam
     # dependendo do lint e dos testes do motor.
-    return {"game/" + path for path in re.findall(
-        r'''["']((?:images|audio)/[^"'\n]+\.(?:png|ogg|mp3))["']''', _active(text))}
+    paths = re.findall(r'''["']((?:images|audio)/[^"'\n]+\.(?:png|ogg|mp3))["']''', _active(text))
+    template = r"\{[^{}]*\}|%(?:\([^)]+\))?[-+#0 ]*(?:\d+|\*)?(?:\.\d+)?[diouxXeEfFgGcrsa]"
+    return {"game/" + path for path in paths if not re.search(template, path)}
 
 
 def check_repository(repo):

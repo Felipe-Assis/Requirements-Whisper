@@ -592,10 +592,10 @@
       "path": "game/scripts/mechanics/contacts_screen.rpy",
       "description": "Contatos precisam continuar separados de disponibilidade e o chat deve voltar a cena com Call.",
       "patterns": [
-        "getattr\\(store, \"contato_\" \\+ cid\\)",
-        "if _contato:",
-        "getattr\\(store, \"disponivel_\" \\+ cid\\)",
-        "if _disponivel:",
+        "^\\s*\\$ _contato = getattr\\(store, \"contato_\" \\+ cid\\)\\s*$",
+        "^\\s*if _contato:\\s*$",
+        "^\\s*\\$ _disponivel = chat_contato_disponivel\\(cid\\)\\s*$",
+        "^\\s*if _disponivel:\\s*$",
         "Call\\(\"chat_amigo\"\\)"
       ],
       "scope": "screen contact_tile("
