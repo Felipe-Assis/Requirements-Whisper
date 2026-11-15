@@ -158,7 +158,7 @@ class MusicDirectionTests(unittest.TestCase):
         ns.update(store=SimpleNamespace(rw_audio_context=None, rw_audio_music_gain=.4),
                   renpy=renpy, _rw_audio_time=SimpleNamespace(monotonic=lambda: 100.),
                   _rw_audio_voice_time=0., _rw_audio_mix=None, rw_audio_music_volume=Mock(),
-                  _rw_audio_notice_fila=[{'path': 'antigo.wav'}])
+                  _rw_audio_notice_fila=[{'path': 'antigo.wav'}], _rw_audio_notice_cortado=['antigo.wav'])
         renpy.music.get_playing.return_value = None
         ns['rw_audio_volumes']()
         ns['rw_audio_music_volume'].assert_any_call(.4, delay=.6)
@@ -169,6 +169,7 @@ class MusicDirectionTests(unittest.TestCase):
         self.assertIsNone(ns['_rw_audio_mix'])
         # Avisos pendentes de antes do load não voltam depois dele.
         self.assertEqual(ns['_rw_audio_notice_fila'], [])
+        self.assertEqual(ns['_rw_audio_notice_cortado'], [None])
 
     def test_late_terrace_conversation_lowers_the_same_celebration(self):
         ns = rules(); f = ns['rw_audio_direction']
