@@ -235,3 +235,25 @@ testsuite catalogo_interacoes_capturas:
         screenshot rw_insp.cap("catalogo_mapa_local_cineclube")
         assert eval im_minutos == 240
         click id "im_encerrar"
+
+
+    testcase resumo_rota_final_estado_simulado:
+        $ chosen_job = "saude"
+        $ registrar("saude_reg_ciclo")
+        $ inventario.append("medalha_estudioso")
+        $ decisao("rw_catalogo_d1", True)
+        $ escritas["rw_catalogo"] = {"req": "Requisito de ensaio", "crit": "Criterio de ensaio", "checks": 1, "status": "confirmado"}
+        run Jump("scene_epilogo_conquistas_final")
+        advance until screen "projeto_painel"
+        assert eval projeto_avaliar("saude")["status"] == "nao_avaliado"
+        click "Continuar"
+        advance until screen "resumo_rota"
+        assert eval "1 de 8" in renpy.get_widget("resumo_rota", "resumo_registros").text[0]
+        assert eval len([a for a in route_achievements() if achievement_unlocked(a)]) == 1
+        pause 0.3
+        screenshot rw_insp.cap("catalogo_resumo_rota_estado_simulado")
+        keysym "K_PAGEDOWN"
+        pause 0.3
+        screenshot rw_insp.cap("catalogo_resumo_rota_rolado_simulado")
+        click id "resumo_continuar"
+        pause until not screen "resumo_rota"
