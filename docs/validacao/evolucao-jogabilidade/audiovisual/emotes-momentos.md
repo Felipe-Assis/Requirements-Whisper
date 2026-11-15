@@ -41,3 +41,15 @@ Critério: o momento precisa de um sinal que a fala ou o rosto não deixam claro
 ## Favores com `favor_historia_pessoa`
 
 As histórias de favor exibem a pessoa com a tag genérica `favor_pessoa`. Essa tag não tem medida de cabeça própria e não corresponde ao id canônico, por isso esses momentos não foram curados. Encontros de convivência mostram a pessoa por helper chamado em outro label. A conferência estática não os enxerga, então ficaram fora até haver teste de runtime por cena.
+
+## Capturas do motor (inspeção feita nesta entrega)
+
+Capturas geradas por `test inspecao_emotes` e reduzidas para 1280 px:
+
+- [Saúde, três personagens](emotes_saude.jpg): `?`, rosto de riso e balão de reticências, cada um junto à cabeça de quem reage.
+- [Compasso, texto maior, antes da correção](emotes_corporativo_maior_antes-correcao.jpg): com Jorge à frente de Ingrid, os sinais cruzavam e caíam sobre a cabeça vizinha.
+- [Compasso, texto maior, depois](emotes_corporativo_maior.jpg): o lado livre é escolhido para cada pessoa.
+- [Reação com documento (Saúde)](emote_documento_saude.jpg): a lâmpada de Daiana vai para o lado sem o sinal de releitura.
+- [Joice devolve a caneta](emote_joice_caneta.jpg): balão com caneta e reticências no encontro real. O fundo de escritório é do teste, não do campus.
+
+Essas capturas mostram posição, sobreposição e legibilidade no tamanho real. Elas não substituem a avaliação de ritmo, de excesso ao longo de uma campanha ou de clareza para quem joga.

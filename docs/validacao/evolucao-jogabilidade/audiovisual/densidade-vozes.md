@@ -53,3 +53,15 @@ Medição estática de `tools/audio/voice_density.py`. Ela segue a ordem textual
 - GranaGo, Compasso, Saúde S5–S8 e Joice/favores passaram de 17–40 para cerca de 13–14 falas por reação. A curadoria dessas campanhas foi parcial e priorizou riso, suspiro e surpresa já escritos no texto. Mais densidade exige nova leitura das cenas, sem forçar gesto em toda fala.
 - Das 101 deixas novas, 76 são risos (`risadinha` 50, `risada_contida` 18, `risada_curta` 8) e 19 são suspiros. A variedade de takes e o espaçamento reduzem repetição imediata, mas a predominância de riso precisa de escuta humana para avaliar fadiga.
 - `comum` reúne convivência e presença de elenco, com poucas falas e personagens variados. A medição desse grupo é a menos representativa.
+
+## Trace de runtime (autopiloto `primeira`, 14/11/2026)
+
+`RW_AUDIO_TRACE` com o autopiloto, um percurso por rota (`SDL_AUDIODRIVER=dummy`), mostra o que **disparou de fato** num caminho real. O autopiloto é acelerado e segue um único ramo, então não serve para julgar ritmo nem volume.
+
+| Rota | Epílogo | Erros | Falas de personagem | Gestos tocados | Falas por gesto | Takes `_b` tocados | Supressões | Feedback semântico |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| Saúde | sim | 0 | 487 | 47 | 10,4 | 12 | espaçamento 5, momento 4 | item_recebido 6, fim_dia 3 |
+| GranaGo | sim | 0 | 618 | 43 | 14,4 | 12 | espaçamento 1, momento 2 | item_recebido 6, fim_dia 1 |
+| Compasso | sim | 0 | 632 | 42 | 15,0 | 12 | espaçamento 3, global 1, momento 6 | item_recebido 6, fim_dia 2 |
+
+Os gestos mais tocados em todas as rotas foram `concordancia`/`concordancia_aham`, seguidos de riso (Saúde) ou percepção (GranaGo, Compasso). As supressões por `momento` confirmam o silêncio dirigido em foco/problema.
