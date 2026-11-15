@@ -145,7 +145,11 @@ init python:
             _favor_evento("concluido", favor_id, None)
         else:
             renpy.show_screen("favor_concluido_aviso", favor_id=favor_id)
-        if "rw_audio_ui" in globals():
+        # Evento semântico único: o manifesto mantém favor_complete e a fila
+        # de prioridade evita que um item na mesma etapa corte a conclusão.
+        if "rw_audio_feedback" in globals():
+            rw_audio_feedback("conclusao")
+        elif "rw_audio_ui" in globals():
             rw_audio_ui("favor_complete", 3)
         else:
             renpy.sound.play("audio/effects/recompensa.ogg")

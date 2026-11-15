@@ -1,0 +1,117 @@
+{
+ "ferramenta": "tools/emotes_camera_evidencia.py",
+ "captura_px": [
+  2880,
+  1620
+ ],
+ "escala_tela": 1.5,
+ "camera": {
+  "x": 0.3,
+  "z": 1.2
+ },
+ "estado": {
+  "a": {
+   "cam_ativo": false,
+   "camera_master_transforms": 0,
+   "vida_movimento": true,
+   "transicoes": 2
+  },
+  "b": {
+   "cam_ativo": false,
+   "camera_master_transforms": 0,
+   "vida_movimento": true,
+   "transicoes": 2
+  },
+  "c": {
+   "cam_ativo": true,
+   "camera_master_transforms": 1,
+   "vida_movimento": true,
+   "transicoes": 2
+  },
+  "d": {
+   "cam_ativo": true,
+   "camera_master_transforms": 1,
+   "vida_movimento": true,
+   "transicoes": 2
+  }
+ },
+ "fundo": {
+  "mae_identidade_b_c": 47.988,
+  "mae_camera_prevista_b_c": 1.303,
+  "mae_por_zoom": {
+   "1.0": 47.988,
+   "1.05": 43.534,
+   "1.1": 39.94,
+   "1.15": 30.639,
+   "1.2": 1.303,
+   "1.25": 29.45,
+   "1.3": 38.531
+  },
+  "melhor_zoom": 1.2
+ },
+ "emote_px": {
+  "sem_camera": [
+   564,
+   210,
+   674,
+   343
+  ],
+  "com_camera": [
+   504,
+   139,
+   636,
+   298
+  ],
+  "previsto_pela_camera": [
+   504.0,
+   138.6,
+   636.0,
+   298.2
+  ],
+  "erro_bordas": [
+   0.0,
+   0.4,
+   0.0,
+   0.2
+  ]
+ },
+ "cabeca_px": {
+  "sem_camera": [
+   322.19,
+   259.17,
+   543.56,
+   480.53
+  ],
+  "com_camera": [
+   213.83,
+   197.6,
+   479.47,
+   463.24
+  ]
+ },
+ "emote_vs_cabeca_px": {
+  "sem_camera": {
+   "dx_emote_esq_menos_cabeca_dir": 20.44,
+   "dy_emote_base_menos_topo_cabeca": 83.83
+  },
+  "com_camera": {
+   "dx_emote_esq_menos_cabeca_dir": 24.53,
+   "dy_emote_base_menos_topo_cabeca": 100.4
+  },
+  "razao_dx": 1.2
+ },
+ "capturas_sha256": {
+  "a_sem_camera_com_emote": "88683e3c4171ac39cd3cb6238a80539999c6faac1a270a044aa47b5ba3394446",
+  "b_sem_camera_sem_emote": "16fd4477cd47105588d4ea7bada4cb05d46dc40540580d43a8433db1fdb5f0d0",
+  "c_com_camera_sem_emote": "12ce162c20e2c0b224c22b1a2d2b2e1e31e8ea868a0a19070d7005532ff50c55",
+  "d_com_camera_com_emote": "41f38d7fd9f51155619ae2f105fa562757b25ff7892b2482f8c6b62114b933d3"
+ },
+ "criterios": {
+  "camera_ativa": true,
+  "emote_sob_camera": true
+ },
+ "arquivos": {
+  "camera_emote_comparacao.jpg": "44d23802ad9537f7eb545a6650f3e75a390259785b22bb299f680fd21dbddb45",
+  "camera_fundo_diferenca.jpg": "314bc1943719d8332b329db8d2172dd81c69f81da6fcdd4c0a6f16c0ba16c5de"
+ }
+}

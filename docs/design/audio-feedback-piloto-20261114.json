@@ -1,0 +1,105 @@
+{
+ "tool": "tools/audio/feedback_family.py",
+ "seed": 20261114,
+ "sample_rate": 48000,
+ "human_listening": "not_claimed",
+ "license": "Original do projeto (síntese própria, sem samples de terceiros).",
+ "files": {
+  "fb_confirmacao": {
+   "path": "audio/local/ui/fb_confirmacao.wav",
+   "sha256": "0ef3340e181a15f6664a9976956f358ea162b1c1254f35b142305cb7bd87f2e8",
+   "seconds": 0.16,
+   "peak_dbfs": -18.0,
+   "true_peak_4x_dbtp": -17.93,
+   "rms_dbfs": -31.62
+  },
+  "fb_adequado": {
+   "path": "audio/local/ui/fb_adequado.wav",
+   "sha256": "54173641db840b5dac2cc2330a5d1ddffe2ebb62b3629d9e2702cc1771e298d9",
+   "seconds": 0.62,
+   "peak_dbfs": -12.0,
+   "true_peak_4x_dbtp": -11.98,
+   "rms_dbfs": -25.83
+  },
+  "fb_revisar": {
+   "path": "audio/local/ui/fb_revisar.wav",
+   "sha256": "20ceef4cc2b10ede0d31778723b2ebeb0bcc1d59f6c97f29aab3d3d3242c3281",
+   "seconds": 0.46,
+   "peak_dbfs": -15.0,
+   "true_peak_4x_dbtp": -15.0,
+   "rms_dbfs": -26.78
+  },
+  "fb_apoio": {
+   "path": "audio/local/ui/fb_apoio.wav",
+   "sha256": "0f4333f27e75243676c8871f0ec2ef941c40318ca872097419aa39ae0aec80c3",
+   "seconds": 0.42,
+   "peak_dbfs": -17.0,
+   "true_peak_4x_dbtp": -16.99,
+   "rms_dbfs": -31.1
+  },
+  "fb_registro": {
+   "path": "audio/local/ui/fb_registro.wav",
+   "sha256": "fb3a7da131fc69f4bfd26dd4c495ea1127c0548b863215ef0cd880cff34c534f",
+   "seconds": 0.4,
+   "peak_dbfs": -16.0,
+   "true_peak_4x_dbtp": -15.94,
+   "rms_dbfs": -30.58
+  },
+  "fb_item_recebido": {
+   "path": "audio/local/ui/fb_item_recebido.wav",
+   "sha256": "a9eefeed9a58dfca9891f22298fd0ae32305ffd69a3ef2f67a35b71dc6d1e035",
+   "seconds": 0.48,
+   "peak_dbfs": -14.0,
+   "true_peak_4x_dbtp": -13.99,
+   "rms_dbfs": -27.45
+  },
+  "fb_item_emprestado": {
+   "path": "audio/local/ui/fb_item_emprestado.wav",
+   "sha256": "52bc20a3876626011ed1f740da5fd8055d4e44c2707963a689ea182f926aa5f0",
+   "seconds": 0.44,
+   "peak_dbfs": -15.0,
+   "true_peak_4x_dbtp": -15.0,
+   "rms_dbfs": -27.72
+  },
+  "fb_item_devolvido": {
+   "path": "audio/local/ui/fb_item_devolvido.wav",
+   "sha256": "e10d6f7463d0900caa7f9804bd2f36c5bcb96bd606f5bf3d92467179e31a8252",
+   "seconds": 0.52,
+   "peak_dbfs": -14.0,
+   "true_peak_4x_dbtp": -13.99,
+   "rms_dbfs": -28.05
+  },
+  "fb_missao": {
+   "path": "audio/local/ui/fb_missao.wav",
+   "sha256": "b705052a08db2d72eb119ebb16d3164fe2fa4f07fd7a1d20004dbc2326a5390a",
+   "seconds": 0.38,
+   "peak_dbfs": -15.0,
+   "true_peak_4x_dbtp": -15.0,
+   "rms_dbfs": -27.37
+  },
+  "fb_conclusao": {
+   "path": "audio/local/ui/fb_conclusao.wav",
+   "sha256": "f4c6bbe0b05e178ef61d8e34fa91848618782c487371c7f875a0282613751756",
+   "seconds": 1.25,
+   "peak_dbfs": -11.0,
+   "true_peak_4x_dbtp": -11.0,
+   "rms_dbfs": -25.72
+  },
+  "fb_fim_dia": {
+   "path": "audio/local/ui/fb_fim_dia.wav",
+   "sha256": "11664ed5edaa81fd934033cf7ba6d96bd26dca3d2d49225599c8e423ca7162fe",
+   "seconds": 1.75,
+   "peak_dbfs": -15.0,
+   "true_peak_4x_dbtp": -15.0,
+   "rms_dbfs": -27.36
+  },
+  "fb_mensagem": {
+   "path": "audio/local/ui/fb_mensagem.wav",
+   "sha256": "5ce5984ee07160e939822ee586c552ecbf2fbc1325a16d4c2bfba5052d5bdf46",
+   "seconds": 0.7,
+   "peak_dbfs": -14.0,
+   "true_peak_4x_dbtp": -13.95,
+   "rms_dbfs": -29.7
+  }
+ }
+}

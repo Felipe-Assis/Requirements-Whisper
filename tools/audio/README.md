@@ -128,3 +128,16 @@ As 59 referências estão fixadas em `audio-casting-escolhas.json`: seis escolha
 `--voice-batch-size 8` foi testado no Qwen Base nesta RTX 5070 Ti; o lote nunca cruza personagem ou referência. O VoiceDesign foi testado até quatro. O Base registra seed efetiva, IDs e posição no lote; reproduzir exige conservar a composição do lote. Os seis bancos existentes são reutilizados quando hash e referência continuam iguais.
 
 Cada pessoa tem oito palavras/interjeições, dois takes cada, e cinco famílias de vocalização, dois takes cada. As três famílias novas de riso usam tags suportadas, temperatura e edição de duração/intensidade. `prepare_vocalization` não muda o pitch; raw preserva a geração completa. Alterar receita de riso torna a entrega pendente, mesmo com a mesma referência.
+
+## Reações e feedback — 14/11/2026 (E7)
+
+Tudo em CPU e sem modelo. A ordem de retomada é:
+
+```powershell
+py -3 tools/audio/apply_voice_curation.py            # deixas da curadoria -> audio_voice_cues.json
+py -3 tools/audio/apply_voice_curation.py --refresh  # reancora linhas deslocadas por outras edições
+py -3 tools/audio/install_reacoes.py                 # fb_* + 2º take do banco; idempotente
+py -3 tools/audio/voice_density.py --md saida.md     # densidade estática por grupo/cena
+```
+
+`feedback_family.py` sintetiza a família `fb_*` com semente fixa (motivos próprios em Ré maior, timbre de lâmina de madeira, ruído filtrado). Não usa samples nem melodias de terceiros. A seleção de variantes usa apenas o segundo take de `audio-vozes-banco.json` que cumpre duração e pico. `install_game.py` reaplica essas adições ao reconstruir o manifesto. Nenhuma escuta humana é alegada nesses arquivos.

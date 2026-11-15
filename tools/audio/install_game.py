@@ -110,6 +110,12 @@ def install():
     if (REPO / 'docs/design/audio-favores-selecao.json').exists():
         from favor_tracks import install as install_story_tracks
         install_story_tracks()
+    if (REPO / 'docs/design/audio-vozes-variantes-20261114.json').exists():
+        # Feedback fb_* e variantes de voz (E7) são reaplicados sobre o manifesto.
+        import sys
+        sys.argv = sys.argv[:1]
+        from install_reacoes import main as install_reactions
+        install_reactions()
 
 
 if __name__=='__main__':install()
