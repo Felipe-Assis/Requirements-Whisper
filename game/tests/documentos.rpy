@@ -16,6 +16,33 @@ label rw_checklist_rollback(doc_id):
     "Revisão concluída."
     return
 
+testsuite documentos_legacy:
+    enabled False
+    before testcase:
+        $ renpy._rw_doc_legacy_prefs = (persistent.im_pular, _preferences.transitions, _preferences.text_cps)
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ chosen_job = "saude"
+        $ persistent.im_pular = True
+        $ _preferences.transitions = 0
+        $ _preferences.text_cps = 0
+    after testcase:
+        $ persistent.im_pular, _preferences.transitions, _preferences.text_cps = renpy._rw_doc_legacy_prefs
+    testcase exportar:
+        run Jump("scene_4_retorno_casa")
+        advance until "Etapas do ciclo de desenvolvimento" timeout 20
+        run FileSave("rw_doc_legacy_lista", confirm=False)
+        pause 0.3
+    testcase carregar:
+        run FileLoad("rw_doc_legacy_lista", confirm=False)
+        pause until screen "av_documento_tela" timeout 15
+        assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "sa_doc_anotacoes_sem1"
+        keysym "K_ESCAPE"
+        advance until "Enquanto termina de organizar"
+
 testsuite documentos_lote_inspecao:
     enabled False
     before testcase:
