@@ -67,9 +67,13 @@ testsuite ajuda_desafios:
         click id "choice_resolver"
         assert screen "choice"
         assert eval rw_ajuda_chamadas == 0 and "rw_ajuda" not in aprendizagem
-        keysym "K_RETURN"
-        keysym "K_RETURN"
-        keysym "K_RETURN"
+        python hide:
+            import renpy.pygame as pygame
+            # Eventos de repetição de Enter, como ao manter a tecla pressionada.
+            for repeticao in range(3):
+                pygame.event.post(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, scancode=pygame.K_RETURN, unicode="\r", mod=0, repeat=True, test=True))
+            pygame.event.post(pygame.event.Event(pygame.KEYUP, key=pygame.K_RETURN, scancode=pygame.K_RETURN, mod=0, repeat=False, test=True))
+        pause 0.2
         assert eval rw_ajuda_chamadas == 0
         run FileSave("rw_ajuda_apoio", confirm=False)
         pause 0.2
