@@ -1,0 +1,9 @@
+# Revisão R30 — controles de sala sob modais
+
+**SPEC: APROVADO para o checkpoint 0349ed9; QUALIDADE: APROVADA no escopo.** Nenhum achado Critical, Important ou Minor novo para este fix. O merge posterior 02ae497 inclui a mesma implementação, com R29; não é aprovação global da interface.
+
+O helper em game/scripts/mechanics/interiores_exploracao.rpy verifica telas exibidas na camada screens, excetua im_interior e suspende os controles para modalidade verdadeira; os três consumidores preservam as listas anteriores e não alteram estado. A implementação de Ren'Py 8.5.3 em display/screen.py avalia a propriedade modal e get_screen retorna o objeto exibido; o atributo modal é interno e não documentado. Callables são explicitamente ignorados pelo helper embora o SDK possa utilizá-los; nas declarações de produção inspecionadas a modalidade é True, e a limitação para futuras modais condicionais permanece aberta, sem demonstrar quebra atual.
+
+Os logs preservados registram RED e GREEN: 4 casos e 84 asserções no fluxo real, 24 casos e 151 asserções nas salas com modais de zorders variados, fechamento, restauração e não modal; lint pós-merge sem órfãos. Examinei os testes e as imagens antes/depois do portal em tamanhos normal e maior: o botão some, mas os cartões HUD ainda encobrem texto. O teste exercita clique em passagem e restauração; não repeti suítes nem executei fixtures compartilhadas. Relato também a primeira falha intermitente de fachadas e posterior 144/144 e as três falhas de favores_integracao relatadas como reproduzidas na base; não afirmo suíte global verde.
+
+O HUD zorder 150 permanece defeito real, em frente separada pela coordenação, sem bloquear este fix. Foco de teclado, escuta, campanha integral e aprovação humana não foram observados. Antes/depois são evidência visual do estado capturado, não aprovação do layout completo.
