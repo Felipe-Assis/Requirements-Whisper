@@ -21,7 +21,7 @@ init 3 python:
              "abre": 1, "acoes": ["estudar"], "icone": "reuniao"},
             {"id": "cafe", "nome": _("Café da esquina"), "lugar": "cafe_esquina", "sub": _("térreo, na esquina"), "bg": "cafe_esquina_tarde",
              "abre": 1, "acoes": ["descansar"], "icone": "cafe"},
-            {"id": "terraco", "nome": _("Terraço"), "lugar": "casarao", "sub": _("terraço"), "bg": "startup_terraco_noite",
+            {"id": "terraco", "nome": _("Terraço"), "lugar": "casarao", "sub": _("terraço"), "bg": "startup_terraco_dia", "bg_noite": "startup_terraco_noite",
              "abre": 1, "acoes": ["descansar"], "icone": "descansando"},
             {"id": "ponto", "nome": _("Ponto de ônibus"), "lugar": "orla", "sub": _("calçadão junto ao ponto"), "bg": "favor_orla_tarde",
              "abre": 1, "acoes": ["descansar"], "icone": "descansando"},

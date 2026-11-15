@@ -1,0 +1,82 @@
+[
+  {
+    "runtime_png": "terraco_festa_original.png",
+    "size": [
+      2880,
+      1620
+    ],
+    "runtime_png_sha256": "df0aaea1afce89143d985cd07a43a16029a62351029c4b70ad7d866d477db4bd",
+    "archived_jpg": "terraco_festa_original.jpg",
+    "archived_jpg_sha256": "22da7ebd4614add728afd0e24452c7dbf711dc2cee07444eb7c609cf06a3e51d"
+  },
+  {
+    "runtime_png": "terraco_s1_05h_noite.png",
+    "size": [
+      2880,
+      1620
+    ],
+    "runtime_png_sha256": "9022984199dae6e32f62c9e58b31584e3e9f65d390b1f67b30a095c7dc2d9b4f",
+    "archived_jpg": "terraco_s1_05h_noite.jpg",
+    "archived_jpg_sha256": "4e5bd4bd2dae9c35c6acbb1ed6121ed379304cb5e80e7c25d7b254a2899ca338"
+  },
+  {
+    "runtime_png": "terraco_s1_06h_dia.png",
+    "size": [
+      2880,
+      1620
+    ],
+    "runtime_png_sha256": "3a831c691c3603f52e905e25e734bbbcb0f8882ab6fe9eaffe6dfb243eea1aa0",
+    "archived_jpg": "terraco_s1_06h_dia.jpg",
+    "archived_jpg_sha256": "9ae1c74a31f86fea0dfd85a5d9fa254b4033f553e5b0ea760dc3d4755da3512a"
+  },
+  {
+    "runtime_png": "terraco_s1_15h_dia.png",
+    "size": [
+      2880,
+      1620
+    ],
+    "runtime_png_sha256": "f00947c07b21545358e2d3cbde4845ce659c78c3ce0f0c4ae495532f5a96ec12",
+    "archived_jpg": "terraco_s1_15h_dia.jpg",
+    "archived_jpg_sha256": "ba98b14d140f70da7e356f0f71b6b3cfbc0f712f9821eac86d103b152e334a2d"
+  },
+  {
+    "runtime_png": "terraco_s1_17h_dia.png",
+    "size": [
+      2880,
+      1620
+    ],
+    "runtime_png_sha256": "d9c2520f9391e5941c6c87400523e487329d86885263100a8a3e7e279ad08aed",
+    "archived_jpg": "terraco_s1_17h_dia.jpg",
+    "archived_jpg_sha256": "52e68ecabb39f5a2eb10ce497d482d4846fdf8c4a5912fda07ccf4d51b5a1fe0"
+  },
+  {
+    "runtime_png": "terraco_s1_18h_noite.png",
+    "size": [
+      2880,
+      1620
+    ],
+    "runtime_png_sha256": "f099c8ab6b8cd45b515c5a80075285d148aeceb17b9ec87dcfc355dc61bc9e32",
+    "archived_jpg": "terraco_s1_18h_noite.jpg",
+    "archived_jpg_sha256": "52d7b5ff69aeb6f9466d1fcc04c895244096f57b5cfc1e07e5caaa3b95fdf5b2"
+  },
+  {
+    "runtime_png": "terraco_s6_15h_dia.png",
+    "size": [
+      2880,
+      1620
+    ],
+    "runtime_png_sha256": "04443f05ed3770781c89e8f827815fd5c4d1067859bcafc304088a0c648768f3",
+    "archived_jpg": "terraco_s6_15h_dia.jpg",
+    "archived_jpg_sha256": "e77b5998a10464521fbd3a704865229e0e3fcd1ca3d74773c94916190379e252"
+  },
+  {
+    "runtime_png": "terraco_s6_18h_noite.png",
+    "size": [
+      2880,
+      1620
+    ],
+    "runtime_png_sha256": "96f84d17ac8e05c36acdc238f4a9e2ebf1c85483df61da7bd448fe8855a545c7",
+    "archived_jpg": "terraco_s6_18h_noite.jpg",
+    "archived_jpg_sha256": "a57efccbefdc81a32b9c6667bfd92583bd9e0bbcc1c0e15a3f7fead582d49aaf"
+  }
+]
