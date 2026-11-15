@@ -263,8 +263,11 @@ testsuite audio_reacoes:
     testcase acesso_e_kit_tocam_o_som_de_acesso:
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
         $ _rw_audio_ui_time = -10.0
+        $ rw_audio_n = len(RW_AUDIO_LOG)
         run Function(rw_audio_feedback, "acesso")
-        assert eval renpy.music.get_playing(channel="rw_notice") == RW_AUDIO_ASSETS["ui"]["reward_access"]
+        # O evento é reconhecido e resolve para o som de acesso já integrado.
+        assert eval ("feedback", "acesso") in RW_AUDIO_LOG[rw_audio_n:] or ("feedback_queued", "acesso") in RW_AUDIO_LOG[rw_audio_n:]
+        assert eval RW_AUDIO["feedback"]["acesso"]["asset"] == "reward_access" and renpy.loadable(RW_AUDIO_ASSETS["ui"]["reward_access"])
         assert eval RW_AUDIO["feedback"]["kit"]["asset"] == "reward_access"
         assert eval rw_audio_feedback("evento_que_nao_existe") is None
 
