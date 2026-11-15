@@ -93,10 +93,13 @@ testsuite catalogo_entregas_capturas:
         $ st_gastos_iniciar()
         $ st_gastos_patch("confirmar")
         $ st_gastos_ensaiar()
-        assert eval projeto_avaliar("startup")["status"] != "nao_avaliado"
+        assert eval projeto_avaliar("startup")["status"] == "nao_avaliado"
         run Show("projeto_painel", em_cena=True, publicar=True)
         pause until screen "projeto_painel"
-        screenshot rw_catalogo_entregas.captura("entrega_painel")
+        screenshot rw_catalogo_entregas.captura("entrega_antes")
+        click id "projeto_incorporar"
+        assert eval projeto_avaliar("startup")["status"] == "consistente"
+        screenshot rw_catalogo_entregas.captura("entrega_incorporada")
 
     testcase documentos_consulta:
         parameter rota = ["saude", "startup", "corporativo"]
