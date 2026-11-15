@@ -114,7 +114,7 @@ testsuite catalogo_extras_capturas:
         advance until "Retorno da aula."
         pause 0.3
         screenshot rw_insp.cap("universidade_resultado_" + rota, maior)
-        $ rw_ce_nota("universidade_resultado_" + rota, "universidade", rota, estado="aula concluída: 60 min e 1 energia cobrados uma vez; registro anotado", registro_novo=bool([r for r in registros if r.startswith("universidade_")]), aplicacao=None)
+        $ rw_ce_nota("universidade_resultado_" + rota, "universidade", rota, estado="aula concluída: o relógio avança 60 min (18:30 para 19:30); minutos do tempo livre e energia já tinham sido cobrados ao abrir a aula, uma única vez; registro anotado", registro_novo=bool([r for r in registros if r.startswith("universidade_")]), aplicacao=None)
 
     testcase universidade_aula_saude:
         parameter maior = [False, True]
