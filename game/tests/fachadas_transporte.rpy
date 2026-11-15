@@ -18,6 +18,11 @@ label rw_fachadas_transicao_direta:
     "Trajeto encerrado."
     return
 
+label rw_fachadas_viagem_inicial(caso):
+    call im_viagem_inicial(*caso)
+    "Chegada inicial concluída."
+    return
+
 testsuite fachadas_transporte:
     enabled False
     before testcase:
@@ -38,6 +43,18 @@ testsuite fachadas_transporte:
         $ im_minutos = 240
     after testcase:
         $ _preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, MAPA_TEMPO_CARTAO = renpy._rw_ft_prefs
+
+    testcase chegada_inicial_tem_percurso:
+        parameter caso = [("predio_projeto", 13, 30), ("casarao", 9, 0), ("torre_vertice", 8, 50)]
+        assert eval renpy.has_label("im_viagem_inicial")
+        run Call("rw_fachadas_viagem_inicial", caso)
+        pause until screen "im_transicao"
+        assert eval renpy.get_screen("im_transicao").scope["desl"]["de"] == "republica"
+        assert eval renpy.get_screen("im_transicao").scope["desl"]["para"] == caso[0]
+        pause 0.4
+        keysym "K_RETURN"
+        pause until "Chegada inicial concluída."
+        assert eval (game_hour, game_minute) == caso[1:]
 
     testcase protege_clique_herdado:
         parameter cartao = [False, True]

@@ -1,15 +1,8 @@
 label st_01_chegada:
     # Contatos da equipe ainda não existem: ninguém disponível no celular.
     $ set_available()
-    $ set_time(9, 0)
-
+    call im_viagem_inicial("casarao", 9, 0) from _im_viagem_inicial_startup
     play music music_office_motivated fadein 1.5
-    $ localidades_conteudo_limpar()
-    scene bg transito_botafogo_manha
-    with fade
-
-    "{i}Segunda-feira, nove da manhã. O ônibus avança devagar pelas ruas de Botafogo, parando em cada ponto.{/i}"
-    "{i}No celular, o e-mail da GranaGo: “Segundo andar do casarão amarelo. Pode subir direto, a gente te espera.”{/i}"
     call cenario_chegada("casarao", forcar=True) from _cn_st_chegada
     "{i}Você desce perto do metrô e encontra o casarão: fachada antiga, janelas em arco e uma plaquinha de coworking no portão.{/i}"
     $ localidades_conteudo_limpar()

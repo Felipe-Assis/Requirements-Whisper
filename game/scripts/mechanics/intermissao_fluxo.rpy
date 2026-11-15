@@ -135,6 +135,18 @@ label im_deslocar(op):
     return
 
 
+label im_viagem_inicial(destino, hora, minuto):
+    # A hora combinada é a de chegada; o custo pertence só a este trajeto.
+    $ renpy.dynamic("im_primeiro_minutos", "im_primeiro_meio", "im_primeiro_desl")
+    $ im_primeiro_minutos, im_primeiro_meio = im_trajeto_lugares(MAPA_CASA, destino)
+    $ set_time(*_im_hm(hora * 60 + minuto - im_primeiro_minutos))
+    $ im_primeiro_desl = _im_desl_info({"minutos": im_primeiro_minutos, "meio": im_primeiro_meio, "de": MAPA_CASA, "para": destino}, __(MAPA_LUGARES[MAPA_CASA]["nome"]), __(MAPA_LUGARES[destino]["nome"]), None, cobra=True)
+    $ im_primeiro_desl["marcador"] = False
+    call im_trajeto_telas(im_primeiro_desl) from _im_trajeto_inicial
+    $ advance_minutes(im_primeiro_minutos)
+    return
+
+
 label im_ir_para_casa:
     # "Encerrar o tempo livre" = ir para casa: mesma sequência, sem cobrar
     # minutos (o tempo livre acabou), com a porta no fim.

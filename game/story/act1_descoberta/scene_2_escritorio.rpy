@@ -1,10 +1,7 @@
 label scene_2_escritorio:
 
     if chosen_job == "saude":
-        # Redefinir relógio para tarde (ex: 13h30)
-        $ game_hour = 13
-        $ game_minute = 30
-
+        call im_viagem_inicial("predio_projeto", 13, 30) from _im_viagem_inicial_saude
         call cenario_chegada("predio_projeto", forcar=True) from _cn_sa_chegada
         play music music_office_motivated fadein 1.5
 
