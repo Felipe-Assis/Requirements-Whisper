@@ -141,50 +141,14 @@ translate english scene_1_quarto_d4e9639c:
 # game/story/act1_descoberta/scene_1_quarto.rpy:135
 translate english scene_1_quarto_a31140ae:
 
-    # "Depois de terminar, sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio."
-    "Depois de terminar, sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio."
+    # "Depois de ler, você sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio."
+    "Depois de ler, você sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:138
 translate english scene_1_quarto_ed422a09:
 
     # "Você pega sua mochila preferida, pronta para receber todos os itens essenciais."
     "Você pega sua mochila preferida, pronta para receber todos os itens essenciais."
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:140
-translate english scene_1_quarto_4ba997c7:
-
-    # "Ao acessar a MOCHILA (canto esquerdo superior) você verá seus itens"
-    "Ao acessar a MOCHILA (canto esquerdo superior) você verá seus itens"
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:141
-translate english scene_1_quarto_cd595708:
-
-    # "Na mochila, você pode acessar seu CELULAR e visualizar seus CONTATOS"
-    "Na mochila, você pode acessar seu CELULAR e visualizar seus CONTATOS"
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:142
-translate english scene_1_quarto_dfc74cbf:
-
-    # "Pode clicar em um CONTATO para conversar com seu amigo!"
-    "Pode clicar em um CONTATO para conversar com seu amigo!"
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:143
-translate english scene_1_quarto_f7c4b80f:
-
-    # "E também é possível visualizar o seu nível de AMIZADE."
-    "E também é possível visualizar o seu nível de AMIZADE."
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:144
-translate english scene_1_quarto_4b5f6aa6:
-
-    # "No entanto, você não pode mandar mensagens em alguns momentos."
-    "No entanto, você não pode mandar mensagens em alguns momentos."
-
-# game/story/act1_descoberta/scene_1_quarto.rpy:145
-translate english scene_1_quarto_dabbd332:
-
-    # "Exemplo, não faz sentido enviar mensagens quando estiver no mesmo cômodo que a pessoa."
-    "Exemplo, não faz sentido enviar mensagens quando estiver no mesmo cômodo que a pessoa."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:151
 translate english scene_1_quarto_33a1a6a3:
@@ -207,8 +171,8 @@ translate english scene_1_quarto_524d2920:
 # game/story/act1_descoberta/scene_1_quarto.rpy:165
 translate english scene_1_quarto_1cfa7337:
 
-    # "Agora é só esperar a resposta das empresas..."
-    "Agora é só esperar a resposta das empresas..."
+    # "Tudo pronto. Agora é só sair a tempo para o convite."
+    "Tudo pronto. Agora é só sair a tempo para o convite."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:168
 translate english scene_1_quarto_a20cefa7:
@@ -266,3 +230,12 @@ translate english strings:
     old "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional"
     new "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional"
 
+# Falas removidas de scene_1_quarto em 2026-11-15: o tutorial por texto foi substituído
+# pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy). Eram blocos de
+# esqueleto (tradução idêntica ao original); o texto fica aqui para consulta.
+# scene_1_quarto_4ba997c7  "Ao acessar a MOCHILA (canto esquerdo superior) você verá seus itens"
+# scene_1_quarto_cd595708  "Na mochila, você pode acessar seu CELULAR e visualizar seus CONTATOS"
+# scene_1_quarto_dfc74cbf  "Pode clicar em um CONTATO para conversar com seu amigo!"
+# scene_1_quarto_f7c4b80f  "E também é possível visualizar o seu nível de AMIZADE."
+# scene_1_quarto_4b5f6aa6  "No entanto, você não pode mandar mensagens em alguns momentos."
+# scene_1_quarto_dabbd332  "Exemplo, não faz sentido enviar mensagens quando estiver no mesmo cômodo que a pessoa."

@@ -101,7 +101,7 @@ label scene_1_quarto:
     call portal_vagas_candidatura from _scene_1_portal_vagas
     if _return == "saude":
         "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
-        "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}"
+        "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}" id scene_1_quarto_391c4e45
         "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com app móvel."
         "A possibilidade de aprendizado técnico e impacto social é ainda maior."
     elif _return == "startup":
@@ -122,7 +122,7 @@ label scene_1_quarto:
 
     "Pouco depois, uma resposta chega à sua caixa de entrada."
     call convite_candidatura from _scene_1_convite
-    "Depois de ler, você sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio."
+    "Depois de ler, você sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio." id scene_1_quarto_a31140ae
     # Adicionando a mochila agora, como gesto simbólico de se preparar para sair
     show expression "images/items/mochila.png" as mochila at left_zoom
     "Você pega sua mochila preferida, pronta para receber todos os itens essenciais."
@@ -149,7 +149,7 @@ label scene_1_quarto:
     $ advance_minutes(2)
 
     stop music fadeout 1.5
-    "Tudo pronto. Agora é só sair a tempo para o convite."
+    "Tudo pronto. Agora é só sair a tempo para o convite." id scene_1_quarto_1cfa7337
     pause 0.8
     hide screen quarto_ambiente
     scene black with fade
@@ -186,7 +186,7 @@ label scene_1_quarto_vaga_legado:
         "1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade":
             $ chosen_job = "saude"
             "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
-            "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}" id scene_1_quarto_391c4e45
+            "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}"
             "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com app móvel."
             "A possibilidade de aprendizado técnico e impacto social é ainda maior."
         "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira":
@@ -197,6 +197,6 @@ label scene_1_quarto_vaga_legado:
         "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional":
             $ chosen_job = "corporativo"
             "{i}Vaga: estágio no Grupo Vértice, distribuidora de energia, na equipe que mantém o SGC, o sistema de chamados internos usado desde 2008.{/i}"
-            "Estabilidade, benefícios e a experiência de atuar em uma empresa tradicional."
+            "Estabilidade, benefícios e a experiência de atuar em uma empresa tradicional." id scene_1_quarto_824b7f29
             "Talvez seja uma boa forma de entender a rotina e os processos de equipes grandes."
     return

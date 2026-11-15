@@ -75,7 +75,10 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
     # Saves com o chat aberto podem conservar o caminho antigo no argumento.
     $ retrato_atual = AMIGOS_DATA.get(chat_contato_ativo, {}).get("portrait", char_image)
     $ remoto = chat_remoto_ativado and not chat_is_offline(chat_contato_ativo)
-    $ pode_enviar = (remoto and not is_waiting and user_input.strip() != "")
+    # Presença real: contato conhecido e disponível agora. O modo remoto só diz
+    # por onde a conversa trafega; não comprova que a pessoa possa receber mensagem.
+    $ contato_disponivel = chat_roteiro_acessivel(chat_contato_ativo)
+    $ pode_enviar = (remoto and contato_disponivel and not is_waiting and user_input.strip() != "")
     $ assuntos = chat_roteiro_assuntos(chat_contato_ativo)
     $ opcoes = chat_roteiro_opcoes(chat_contato_ativo)
 
@@ -88,7 +91,6 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
     # Aparelho: corpo escuro, barra de estado (hora ficcional, sinal e bateria
     # ilustrativos; nada disso é mecânica) e o conteúdo da conversa. O status
     # do contato e o modo da conversa são os dados reais.
-    $ contato_disponivel = chat_roteiro_acessivel(chat_contato_ativo) or remoto
     frame:
         align (0.5, 0.5)
         background Solid("#05080b")
@@ -209,10 +211,10 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     # Compositor: assuntos e respostas ficam numa área própria,
                     # visível também quando o histórico está vazio.
                     add Solid("#99ccff55") ysize 2 xsize 784
-                    if not remoto:
-                        if not chat_roteiro_acessivel(chat_contato_ativo):
-                            text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "nb_dica"
-                        elif opcoes or assuntos:
+                    if not contato_disponivel:
+                        text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "nb_dica"
+                    elif not remoto:
+                        if opcoes or assuntos:
                             text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "nb_texto" size tam
                             viewport:
                                 id "chat_escolhas_rolagem"
@@ -243,7 +245,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                         else:
                             text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "nb_texto" size tam
 
-                    if remoto:
+                    if remoto and contato_disponivel:
                       hbox:
                         xfill True
                         spacing 12

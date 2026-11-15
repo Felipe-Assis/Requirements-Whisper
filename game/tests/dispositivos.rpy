@@ -343,3 +343,85 @@ testsuite dispositivos_sem_duplicacao:
         click id "portal_confirmar"
         advance until "Teste concluído."
         assert eval rw_log_audio("confirmacao", "ui_confirm", "fb_confirmacao") == 1
+
+# Resumo da mochila no hover/foco: área própria, sem ficar atrás dos avisos.
+init python:
+    def rw_dica_altura():
+        # Altura real do quadro do resumo: texto renderizado + o padding vertical (6 + 6).
+        return int(renpy.render(Text(mochila_resumo(), size=hud_tam(18)), 900, 200, 0, 0).height) + 12
+
+testsuite mochila_dica:
+    before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 30
+            renpy._rw_dica_prefs = persistent.texto_maior
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ rw_hud_limpar()
+        python:
+            for _i in ITENS_ORDER + ["mochila"]:
+                setattr(store, "item_" + _i, False)
+            store.item_mochila = True
+            store.item_notebook = True
+            store.item_celular = True
+            store.inventory_enabled = True
+        $ renpy.show_screen("inventory_button")
+
+    after testcase:
+        python hide:
+            persistent.texto_maior = renpy._rw_dica_prefs
+            del renpy._rw_dica_prefs
+            hud_avisos_limpar()
+
+    testcase hover_reserva_a_area_e_empurra_os_avisos:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ hud_avisar({"tipo": "texto", "titulo": "Aviso de teste", "nome": "Primeira linha"})
+        pause 0.3
+        $ rw_topo_base = hud_avisos_topo()
+        assert eval not hud_fila.dica_mochila
+        move pos (56, 50)
+        pause 0.4
+        assert eval hud_fila.dica_mochila
+        assert eval renpy.get_widget("inventory_button", "mochila_dica") is not None
+        # A coluna de avisos começa abaixo do resumo (chip termina em 90, resumo em 96 + altura).
+        assert eval hud_avisos_topo() >= HUD_TOPO + HUD_ALTURA + 6 + rw_dica_altura()
+        assert eval hud_avisos_topo() > rw_topo_base
+        screenshot rw_insp.cap("mochila_dica_com_aviso", maior)
+        move pos (900, 600)
+        pause 0.4
+        assert eval not hud_fila.dica_mochila
+        assert eval hud_avisos_topo() == rw_topo_base
+
+# notebook_na_mesa escolhe a superfície pelo fundo em cena (o quarto é o padrão).
+label rw_notebook_fundo(fundo):
+    scene black
+    $ renpy.show(fundo)
+    show item notebook_aberto as notebook at notebook_na_mesa
+    "Notebook no cenário."
+    return
+
+testsuite notebook_na_mesa_contexto:
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    testcase cada_fundo_tem_a_sua_ancora_e_o_quarto_e_o_padrao:
+        run Call("rw_notebook_fundo", "bg quarto_noite")
+        pause until "Notebook no cenário."
+        assert eval notebook_ancora_atual() == NOTEBOOK_ANCORA_PADRAO
+        run Call("rw_notebook_fundo", "bg escritorio_interior_tarde_ocupado")
+        pause until "Notebook no cenário."
+        assert eval notebook_ancora_atual() == NOTEBOOK_ANCORAS["bg escritorio_interior_tarde_ocupado"]
+        run Call("rw_notebook_fundo", "bg cozinha_noite")
+        pause until "Notebook no cenário."
+        assert eval notebook_ancora_atual() == NOTEBOOK_ANCORAS["bg cozinha_noite"]
+        # Fora do quarto a base do laptop fica acima da janela de fala com texto maior (topo em ~648).
+        assert eval all(ancora[1] < 648 for ancora in NOTEBOOK_ANCORAS.values())

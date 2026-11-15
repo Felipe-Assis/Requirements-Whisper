@@ -151,9 +151,11 @@ screen inventory_button():
         imagebutton:
             idle "item mochila_idle"
             hover mochila_hover_imagem()
-            action ShowMenu("inventory_screen")
+            action [Function(hud_dica_mochila, False), ShowMenu("inventory_screen")]
             alt (_("Mochila") + ". " + mochila_resumo())
             tooltip mochila_resumo()
+            hovered Function(hud_dica_mochila, True)
+            unhovered Function(hud_dica_mochila, False)
             id "hud_mochila"
             at hud_mochila_escala
             xpos 22
@@ -166,5 +168,5 @@ screen inventory_button():
             frame:
                 background Solid("#0f1a22ee")
                 padding (12, 6)
-                pos (HUD_ALTURA + 26, HUD_TOPO + 24)
+                pos (16, HUD_TOPO + HUD_ALTURA + 6)
                 text dica_mochila size hud_tam(18) color "#f2efe6" id "mochila_dica"

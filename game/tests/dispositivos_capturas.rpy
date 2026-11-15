@@ -11,6 +11,13 @@ label rw_notebook_mesa_captura:
     "Notebook sobre a mesa."
     return
 
+label rw_notebook_outro_cenario_captura:
+    $ renpy.scene()
+    $ renpy.show(rw_cenario)
+    show item notebook_aberto as notebook at notebook_na_mesa
+    "Notebook em outro cenário."
+    return
+
 testsuite dispositivos_capturas:
     enabled False
 
@@ -246,3 +253,14 @@ testsuite dispositivos_capturas:
         click id "chat_assunto_apresentacao"
         pause 0.5
         screenshot rw_insp.cap("celular_emote", maior)
+
+    testcase notebook_em_outros_cenarios:
+        parameter cenario = ["escritorio_interior_tarde_ocupado", "cozinha_noite"]
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ set_time(15 if cenario.startswith("escritorio") else 20, 0)
+        $ rw_cenario = "bg " + cenario
+        run Jump("rw_notebook_outro_cenario_captura")
+        pause until "Notebook em outro cenário."
+        pause 0.4
+        screenshot rw_insp.cap("notebook_" + cenario, maior)

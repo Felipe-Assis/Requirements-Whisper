@@ -67,6 +67,8 @@ init 10 python:
         def __init__(self):
             self.itens = []
             self.seq = 0
+            # Resumo da mochila (hover/foco) aberto: a coluna de avisos desce abaixo dele.
+            self.dica_mochila = False
 
     hud_fila = _HudFila()
 
@@ -189,9 +191,22 @@ init 10 python:
             _hud_altura_botao[tam] = altura + margem
         return _hud_altura_botao[tam]
 
+    def hud_dica_altura():
+        # Quadro do resumo da mochila: uma linha de texto e o padding vertical.
+        return int(hud_tam(18) * 1.4) + 12
+
+    def hud_dica_mochila(ativa):
+        # Chamado pelo hover e pelo foco por teclado da mochila.
+        if hud_fila.dica_mochila != ativa:
+            hud_fila.dica_mochila = ativa
+            renpy.restart_interaction()
+
     def hud_avisos_topo():
         """y da coluna de avisos na cena: abaixo da HUD e, se o botão de objetos da sala estiver na tela, abaixo dele."""
         topo = HUD_TOPO + HUD_ALTURA + (60 if renpy.get_screen("im_interior") else 14)
+        if hud_fila.dica_mochila:
+            # O resumo da mochila ocupa a faixa logo abaixo do chip: os avisos esperam abaixo dele.
+            topo = max(topo, HUD_TOPO + HUD_ALTURA + 6 + hud_dica_altura() + 6)
         y_botao = None
         if favor_objetos_botao_visivel():
             y_botao = 130
@@ -209,6 +224,7 @@ init 10 python:
         hud_avisar({"tipo": "texto", "nome": mensagem})
 
     def hud_avisos_limpar(*_args):
+        hud_fila.dica_mochila = False
         del hud_fila.itens[:]
         renpy.hide_screen("hud_avisos")
 
