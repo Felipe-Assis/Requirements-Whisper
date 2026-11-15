@@ -1,4 +1,10 @@
 translate english strings:
+    old "Anotações do projeto"
+    new "Project notes"
+    old "Material de consulta"
+    new "Reference material"
+    old "A consulta não registra uma resposta nem comprova aprendizagem."
+    new "Reading this does not record an answer or demonstrate learning."
     old "ByeByeFumo · Tópicos de estudo"
     new "ByeByeFumo · Study topics"
     old "ByeByeFumo · Checklist de testes"
