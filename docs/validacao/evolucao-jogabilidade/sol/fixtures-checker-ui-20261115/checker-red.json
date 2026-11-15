@@ -1,0 +1,212 @@
+{
+  "status": "FAIL",
+  "scope": "static_only",
+  "baseline_commit": "d6b9403b341b700b5cc899c1b53a4928ea640cfa",
+  "error_count": 2,
+  "drift_count": 31,
+  "checks": 546,
+  "limitations": [
+    "Confere declarações, referências e hashes; não demonstra execução ou acessibilidade.",
+    "Não testa save/load no motor, a resposta da API nem a experiência de jogo."
+  ],
+  "findings": [
+    {
+      "code": "source.review_drift",
+      "path": "game/logic/intermissao.rpy",
+      "severity": "review",
+      "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+    },
+    {
+      "code": "source.review_drift",
+      "path": "game/data/items.rpy",
+      "severity": "review",
+      "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+    },
+    {
+      "code": "source.review_drift",
+      "path": "game/story/intermissoes/startup/mentoria.rpy",
+      "severity": "review",
+      "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+    },
+    {
+      "code": "source.review_drift",
+      "path": "game/story/intermissoes/saude/mentoria_encontros.rpy",
+      "severity": "review",
+      "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+    },
+    {
+      "code": "source.review_drift",
+      "path": "game/data/friends_data.rpy",
+      "severity": "review",
+      "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+    },
+    {
+      "code": "source.review_drift",
+      "path": "game/data/mapa_cidade.rpy",
+      "severity": "review",
+      "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+    },
+    {
+      "code": "source.review_drift",
+      "path": "game/images/characters/co_supervisora/neutral.png",
+      "severity": "review",
+      "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+    },
+    {
+      "code": "source.review_drift",
+      "path": "game/images/characters/co_supervisora/portrait.png",
+      "severity": "review",
+      "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+    },
+    {
+      "code": "source.review_drift",
+      "path": "game/images/characters/co_supervisora/thinking.png",
+      "severity": "review",
+      "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+    },
+    {
+      "code": "intro.inventory",
+      "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
+      "severity": "error",
+      "message": "A introducao precisa manter as tres vagas, coleta dos itens e acesso a mochila."
+    },
+    {
+      "code": "inventory.hover",
+      "path": "game/scripts/mechanics/inventory_screen.rpy",
+      "severity": "error",
+      "message": "Mochila preserva PNG normal e aberto ao foco, ação e máscara, ancorada na HUD aprovada; revisão em docs/validacao/preservacao-favores-hud.md."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/amigo/base.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/amigo/portrait.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/co_qualidade/neutral.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/co_qualidade/portrait.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/co_qualidade/serious.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/co_qualidade/thinking.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/st_ceo/neutral.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/st_ceo/portrait.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/st_ceo/thinking.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/evolucao/figurinos/co_qualidade_retorno.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/evolucao/figurinos/co_supervisora_retorno.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/evolucao/figurinos/npc_roommate_retorno.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/evolucao/figurinos/st_ceo_retorno.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/amigo/base.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/amigo/portrait.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/st_ceo/neutral.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/st_ceo/portrait.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/st_ceo/thinking.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/co_qualidade/neutral.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/co_qualidade/portrait.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/co_qualidade/serious.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/co_qualidade/thinking.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    }
+  ]
+}

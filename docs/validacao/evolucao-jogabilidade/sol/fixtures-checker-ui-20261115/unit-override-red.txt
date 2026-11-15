@@ -1,0 +1,29 @@
+........................
+======================================================================
+FAIL: test_hover_requires_real_provider_and_action_list (tools.test_catalog_preservation.CatalogPreservationTests) (mutation='hover mochila_hover_imagem()\n            hover "item mochila_idle"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 438, in test_hover_requires_real_provider_and_action_list
+    self.assertIn("inventory.hover", {f["code"] for f in self.findings()})
+AssertionError: 'inventory.hover' not found in set()
+
+======================================================================
+FAIL: test_hover_requires_real_provider_and_action_list (tools.test_catalog_preservation.CatalogPreservationTests) (mutation='id "hud_mochila"\n            id "ignorado"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 438, in test_hover_requires_real_provider_and_action_list
+    self.assertIn("inventory.hover", {f["code"] for f in self.findings()})
+AssertionError: 'inventory.hover' not found in set()
+
+======================================================================
+FAIL: test_portal_rejects_forced_route_and_confirmation_bypasses (tools.test_catalog_preservation.CatalogPreservationTests) (mutation='id "portal_confirmar"\n        id "outro"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 416, in test_portal_rejects_forced_route_and_confirmation_bypasses
+    self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+AssertionError: 'intro.inventory' not found in set()
+
+----------------------------------------------------------------------
+Ran 26 tests in 2.442s
+
+FAILED (failures=3)

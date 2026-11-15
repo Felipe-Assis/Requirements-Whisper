@@ -1,0 +1,33 @@
+command=['C:\\Users\\Felipe\\.pyenv\\pyenv-win\\versions\\3.10.5\\python.exe', 'tools/check_catalog_preservation.py', '--repo', '.', '--report', 'X:\\dev-tmp\\Requirements-Whisper\\sol-e8-checker-fix1-20261115a\\checker-real.json']
+REVIEW: 549 verificações estáticas; 0 falhas; 31 alterações a revisar. Não é playtest.
+source.review_drift: game/logic/intermissao.rpy: A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.
+source.review_drift: game/data/items.rpy: A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.
+source.review_drift: game/story/intermissoes/startup/mentoria.rpy: A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.
+source.review_drift: game/story/intermissoes/saude/mentoria_encontros.rpy: A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.
+source.review_drift: game/data/friends_data.rpy: A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.
+source.review_drift: game/data/mapa_cidade.rpy: A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.
+source.review_drift: game/images/characters/co_supervisora/neutral.png: A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.
+source.review_drift: game/images/characters/co_supervisora/portrait.png: A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.
+source.review_drift: game/images/characters/co_supervisora/thinking.png: A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.
+asset.drift: game/images/characters/amigo/base.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/characters/amigo/portrait.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/characters/co_qualidade/neutral.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/characters/co_qualidade/portrait.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/characters/co_qualidade/serious.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/characters/co_qualidade/thinking.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/characters/st_ceo/neutral.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/characters/st_ceo/portrait.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/characters/st_ceo/thinking.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/evolucao/figurinos/co_qualidade_retorno.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/evolucao/figurinos/co_supervisora_retorno.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/evolucao/figurinos/npc_roommate_retorno.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+asset.drift: game/images/evolucao/figurinos/st_ceo_retorno.png: O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.
+manifest.reference_drift: game/images/characters/amigo/base.png: Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.
+manifest.reference_drift: game/images/characters/amigo/portrait.png: Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.
+manifest.reference_drift: game/images/characters/st_ceo/neutral.png: Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.
+manifest.reference_drift: game/images/characters/st_ceo/portrait.png: Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.
+manifest.reference_drift: game/images/characters/st_ceo/thinking.png: Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.
+manifest.reference_drift: game/images/characters/co_qualidade/neutral.png: Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.
+manifest.reference_drift: game/images/characters/co_qualidade/portrait.png: Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.
+manifest.reference_drift: game/images/characters/co_qualidade/serious.png: Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.
+manifest.reference_drift: game/images/characters/co_qualidade/thinking.png: Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.

@@ -1,0 +1,16 @@
+from pathlib import Path
+import subprocess,os,sys,json
+r=Path(__file__).resolve().parent
+phase=sys.argv[1]
+env=os.environ.copy();env.update(PYTHONIOENCODING="utf-8",RW_CATALOG_TEST_DIR=str(r/"fixtures"),TEMP=str(r),TMP=str(r))
+cmd=[sys.executable,"-m","unittest","tools.test_catalog_preservation"]
+if phase=="final":cmd += ["tools.test_chat_roteiro","tools.test_emotes"]
+result=None
+try:
+ result=subprocess.run(cmd,env=env,capture_output=True)
+ (r/(phase+".txt")).write_bytes(("command="+repr(cmd)+"\n").encode()+result.stdout+result.stderr)
+ print("exit",result.returncode)
+ print(result.stderr.decode("utf-8")[-4200:])
+finally:
+ (r/(phase+"-finally.json")).write_text(json.dumps({"exit":result.returncode if result else None,"remaining_fixture_files":[str(p.relative_to(r)) for p in (r/"fixtures").rglob("*") if p.is_file()],"cleanup":"suite TemporaryDirectory cleanups; archive evidence before deleting exact execution root"})+"\n")
+raise SystemExit(result.returncode)

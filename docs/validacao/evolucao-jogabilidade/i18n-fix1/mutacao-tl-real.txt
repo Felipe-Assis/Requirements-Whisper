@@ -1,0 +1,6 @@
+arquivo: game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy | bloco: scene_3_reuniao_inicial_32918e0b | TL no disco não é alterado
+real_sem_mutacao: []
+ativo_sem_italico (portugues antigo): ['scene_3_reuniao_inicial_32918e0b']
+ativo_com_outra_fala_portuguesa: ['scene_3_reuniao_inicial_32918e0b']
+ativo_traducao_inglesa_legitima: []
+ativo_ingles_sem_tag: ['scene_3_reuniao_inicial_32918e0b']

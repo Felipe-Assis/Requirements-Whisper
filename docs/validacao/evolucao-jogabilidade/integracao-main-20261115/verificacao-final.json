@@ -1,0 +1,19 @@
+{
+  "tested_commit": "1ef35e044abe088e23949bdfdd8fe0ad148d3fdc",
+  "sdk_tracked_sources_checked": 393,
+  "changed_sdk_sources": [],
+  "python_source_changes": [],
+  "frozen_python_git_status_tracked": "",
+  "canonical_game_saves_count_after": 116,
+  "canonical_game_saves_before": {
+    "exists": true,
+    "count": 116,
+    "digest": "e0cada17a326d44696c607df81eaf3e541cc606b303d5e495ec5d6556c31ca46"
+  },
+  "canonical_game_saves_metadata_after_sha256": "c687cd02c3cd2545fc3d5e8c330faeadb50662f8e891d5efde0bde710cdb395d",
+  "canonical_game_saves_max_mtime_ns": 1794717783997095300,
+  "execution_manifest_mtime_ns": 1794717803683302000,
+  "frozen_python_game_saves_exists": false,
+  "sdk_secondary_saves_exists": true,
+  "canonical_never_launched_in_this_task": true
+}

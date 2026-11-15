@@ -1,0 +1,19 @@
+from pathlib import Path
+import re
+
+path = Path('docs/validacao/evolucao-jogabilidade/integracao-main-20261115/e8-main-curriculo-report.md')
+words = '''órfãos Asserções Catálogo Conferência Coordenação Correção Currículo Espaço Evidência Evidências Exploração Há Inspeção Localização Não Necessário Produção Responsável Revisão Sônia São Saída Saúde Validação Verificação ações ação alcança alteração após apresentação aprovação asserções atribuições atualização audição ausência avançou botão código cópia canônico catálogo classificação comparação conferência confirmação contém conteúdo conveniência coordenação correspondência currículo dependência dependências diagnóstico diretório documentação duráveis específica está estão estática evidências evolução execução explícita exploração físicos gênero há histórico início inspeção instantânea instantâneo instrução instrumentação integração inventário já liberação mídia método métodos mantém manutenção migração mudança mudanças não necessárias notificações notificação observação ocorrência ocorrências pós padrões pedagógica pendências persistência política próprio próxima preferência preservação produção proveniência questão reconciliação recuperáveis referências regressões relação remoção repetição reproduzíveis resíduos responsável restauração revisão só são saída saídas secundário sintético sintéticos sobreposição título também temporários três tradução transições transitório unitário validação versão'''.split()
+words += 'índice índices única únicas último última único área'.split()
+mapping = {''.join('?' if ord(c) > 127 else c for c in word): word for word in words}
+text = re.sub(r'[\w?]+', lambda match: mapping.get(match[0], match[0]), path.read_text(encoding='utf-8'))
+text = text.replace('acrescentada ? cena', 'acrescentada à cena').replace('chegam ? comparação', 'chegam à comparação')
+text = text.replace('exclusivamente ? pasta', 'exclusivamente à pasta')
+text = text.replace('`emprestar_caneta` ? `caneta_evento`', '`emprestar_caneta` → `caneta_evento`')
+text = text.replace('2880?1620', '2880×1620').replace('1280?720', '1280×720')
+text = text.replace('**?Objetos desta sala?', '**“Objetos desta sala”')
+text = text.replace('| lint | PASS | ? | ? |', '| lint | PASS | — | — |')
+text = text.replace(' ? ', ' é ')
+path.write_text(text, encoding='utf-8', newline='\n')
+for n, line in enumerate(text.splitlines(), 1):
+    if '?' in line:
+        print(n, line)

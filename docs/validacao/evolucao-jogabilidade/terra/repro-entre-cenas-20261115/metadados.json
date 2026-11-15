@@ -1,0 +1,79 @@
+{
+  "snapshot": "4a21144",
+  "fontes_antigas": "b6d2a0f",
+  "fonte_scene18_igual": true,
+  "fontes": {
+    "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy": {
+      "b6d2a0f": "15f204da60e9a415abb1308fcac1845661cef04340ab36dd45dafa097e7e10b8",
+      "4a21144": "675e4db4995824b1dbffc0f898c23b1e0e45ac6e695bc6cffd229b76a9409697"
+    },
+    "game/story/act5_implementacao/scene_19_testes_seguranca.rpy": {
+      "b6d2a0f": "54d1077556fd54ade877d89a59a073533f4305b4e9d30c5b39a1f56e07096c16",
+      "4a21144": "b80df7c20fcd7daf9434f6c0ce1a4d1361fb785718c39dcfbd4acf3206aad4ad"
+    }
+  },
+  "fixture_copiada_sha256": "19014b3240ae990bc9979df4287bd1a610a63cce6aaf0be318fa27fce540203c",
+  "saida": "X:\\dev-tmp\\requirements-whisper\\terra-legado-entre-cenas-20261115b",
+  "comandos": [
+    [
+      "C:/Program Files (x86)/renpy-8.5.3-sdk/lib/py3-windows-x86_64/python.exe",
+      "C:/Program Files (x86)/renpy-8.5.3-sdk/renpy.py",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\terra-legado-entre-cenas-20261115b\\novo",
+      "X:\\dev-tmp\\requirements-whisper\\terra-legado-entre-cenas-20261115b\\snapshot",
+      "test",
+      "documentos_estudos_legado::gerar_saves_entre_cenas",
+      "--hide-execution",
+      "testcases"
+    ],
+    [
+      "C:/Program Files (x86)/renpy-8.5.3-sdk/lib/py3-windows-x86_64/python.exe",
+      "C:/Program Files (x86)/renpy-8.5.3-sdk/renpy.py",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\terra-legado-entre-cenas-20261115b\\novo",
+      "X:\\dev-tmp\\requirements-whisper\\terra-legado-entre-cenas-20261115b\\snapshot",
+      "test",
+      "documentos_estudos_legado::carregar_entre_cenas",
+      "--hide-execution",
+      "testcases"
+    ],
+    [
+      "C:/Program Files (x86)/renpy-8.5.3-sdk/lib/py3-windows-x86_64/python.exe",
+      "C:/Program Files (x86)/renpy-8.5.3-sdk/renpy.py",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\terra-legado-entre-cenas-20261115b\\antigos",
+      "X:\\dev-tmp\\requirements-whisper\\terra-legado-entre-cenas-20261115b\\snapshot",
+      "test",
+      "documentos_estudos_legado::observar_anteriores",
+      "--hide-execution",
+      "testcases"
+    ]
+  ],
+  "originais_apos": {
+    "entre_False.json": "5c26d5b8b327a21f663050ed8d418844f98c001e053fd2da776d041fc3b70891",
+    "entre_True.json": "28682cbe4b014306742e589c7c282244e63cc070a6a2490b70688fa344613f33",
+    "rwlegado-entre_False-LT1.save": "267a70863f2b20d9f42bc3391afda4fc6403e8bf8fae4649027d3d0a9822725a",
+    "rwlegado-entre_True-LT1.save": "7d75cb44ee56f727f96fd02cf0951fb75afb796f135b3ee8b2cb49a3f01e77f8"
+  },
+  "originais_iguais": true,
+  "arquivos_evidencia": {
+    "01-gerar.log": "4a0309aea7de74d0f59b99319ce22dd5ddda15f9ffaeb84a59014e457d7e37a4",
+    "02-carregar.log": "ea088be4276434feabfcc1d367cd0326d9e986467eb8416f5c95aed879ccff66",
+    "03-anteriores.log": "39348306abed2a25cf7c7d37f8afeef630d1ef815b1b0b2c08bb35e8e3d2214e",
+    "anterior_carregado_False.json": "1312115f4ff1bfc90f0e500cdee10e2bf04aefd5a5a9dc85e6d73e9eeabfb7ad",
+    "anterior_carregado_True.json": "b8e4a1b6ab9704cf58b9384bf2e5c0acce21a94cd8488fcf0ef6c0f53998ed98",
+    "anterior_verificado_False.json": "1312115f4ff1bfc90f0e500cdee10e2bf04aefd5a5a9dc85e6d73e9eeabfb7ad",
+    "anterior_verificado_True.json": "b8e4a1b6ab9704cf58b9384bf2e5c0acce21a94cd8488fcf0ef6c0f53998ed98",
+    "antigos_hashes_antes.json": "dc9b3dc71f26a8220fa6fdb387c7ae32534fcb7dab44360dcf2c8c1c2d0fea85",
+    "carregado_False.json": "1312115f4ff1bfc90f0e500cdee10e2bf04aefd5a5a9dc85e6d73e9eeabfb7ad",
+    "carregado_True.json": "b8e4a1b6ab9704cf58b9384bf2e5c0acce21a94cd8488fcf0ef6c0f53998ed98",
+    "comparacao.json": "03025f4c8f47bd8fef9ab2c780fc637dd6648a4ae3e1f29693689e7b4d126eda",
+    "criado_False.json": "1312115f4ff1bfc90f0e500cdee10e2bf04aefd5a5a9dc85e6d73e9eeabfb7ad",
+    "criado_True.json": "b8e4a1b6ab9704cf58b9384bf2e5c0acce21a94cd8488fcf0ef6c0f53998ed98",
+    "entre_False.json": "5c26d5b8b327a21f663050ed8d418844f98c001e053fd2da776d041fc3b70891",
+    "entre_True.json": "28682cbe4b014306742e589c7c282244e63cc070a6a2490b70688fa344613f33",
+    "instrumentacao.patch": "b743183adec3fcb2ef3edc8ef00a575a7581e7520e154ef3bb94026ea01478e6",
+    "verificado_False.json": "1312115f4ff1bfc90f0e500cdee10e2bf04aefd5a5a9dc85e6d73e9eeabfb7ad",
+    "verificado_True.json": "b8e4a1b6ab9704cf58b9384bf2e5c0acce21a94cd8488fcf0ef6c0f53998ed98"
+  }
+}

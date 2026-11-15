@@ -1,0 +1,39 @@
+source_branch=main tested_commit=1ef35e044abe088e23949bdfdd8fe0ad148d3fdc
+source_files_sha256=e0bdfee2bb9002a55ddaeabf9f32f8cda257073408ebed3f22202f431046e078
+font_DejaVuSans_sha256=3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22
+command=['C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe', 'C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py', 'X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main', 'test', 'dispositivos_sem_duplicacao', '--savedir', 'X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-dispositivos_sem_duplicacao', '--hide-execution', 'all', '--overwrite-screenshots']
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+
+[rpytest] [log] - global.dispositivos_sem_duplicacao
+
+
+
+[rpytest] Starting test run
+
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+
+[rpytest] Python:        3.12.7
+
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+
+[rpytest] Game Version:  1.8.0-trilhas
+
+
+
+
+
+[rpytest] Test outcomes (Summary)
+
+[rpytest] Test suites:   151 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   149 skipped |     0 not run
+
+[rpytest] Test cases :  2961 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  2959 skipped |     0 not run
+
+[rpytest] Test hooks :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+
+[rpytest] Assertions :     4 |     4 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+
+
+[rpytest] Time: 5.063 s
+
+[rpytest] Status: PASSED

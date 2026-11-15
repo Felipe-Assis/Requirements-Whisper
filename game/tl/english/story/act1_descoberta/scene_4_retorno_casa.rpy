@@ -3,31 +3,31 @@
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:9
 translate english scene_4_retorno_casa_c297cdbb:
 
-    # "O dia chega ao fim e, depois de um longo expediente, você embarca no ônibus para casa."
+    # "{i}O dia chega ao fim e, depois de um longo expediente, você embarca no ônibus para casa.{/i}"
     "{i}O dia chega ao fim e, depois de um longo expediente, você embarca no ônibus para casa.{/i}"
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:10
 translate english scene_4_retorno_casa_5f756954:
 
-    # "As luzes da cidade passam rápido pela janela enquanto você relembra tudo o que aconteceu hoje no escritório."
+    # "{i}As luzes da cidade passam rápido pela janela enquanto você relembra tudo o que aconteceu hoje no escritório.{/i}"
     "{i}As luzes da cidade passam rápido pela janela enquanto você relembra tudo o que aconteceu hoje no escritório.{/i}"
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:21
 translate english scene_4_retorno_casa_4c537678:
 
-    # "De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia."
+    # "{i}De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia.{/i}"
     "{i}De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia.{/i}"
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:25
 translate english scene_4_retorno_casa_86be03de:
 
-    # "Você abre o arquivo de anotações:"
+    # "{i}Você abre o arquivo de anotações:{/i}"
     "{i}Você abre o arquivo de anotações:{/i}"
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:34
 translate english scene_4_retorno_casa_39927bd5:
 
-    # "Enquanto termina de organizar as ideias, seu celular vibra com uma notificação de mensagem."
+    # "{i}Enquanto termina de organizar as ideias, seu celular vibra com uma notificação de mensagem.{/i}"
     "{i}Enquanto termina de organizar as ideias, seu celular vibra com uma notificação de mensagem.{/i}"
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:39
@@ -45,13 +45,13 @@ translate english scene_4_retorno_casa_f89e8a78:
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:50
 translate english scene_4_retorno_casa_815554b9:
 
-    # "Decide tomar um banho rápido e fazer um lanche, refletindo sobre os desafios e aprendizados do dia."
+    # "{i}Decide tomar um banho rápido e fazer um lanche, refletindo sobre os desafios e aprendizados do dia.{/i}"
     "{i}Decide tomar um banho rápido e fazer um lanche, refletindo sobre os desafios e aprendizados do dia.{/i}"
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:55
 translate english scene_4_retorno_casa_5e3a40e0:
 
-    # "No caminho para a cozinha, você cruza com seu colega de república."
+    # "{i}No caminho para a cozinha, você cruza com seu colega de república.{/i}"
     "{i}No caminho para a cozinha, você cruza com seu colega de república.{/i}"
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:57
@@ -63,7 +63,7 @@ translate english scene_4_retorno_casa_d48278f8:
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:59
 translate english scene_4_retorno_casa_054ba4dc:
 
-    # "Vocês conversam rapidamente e logo você volta para o quarto."
+    # "{i}Vocês conversam rapidamente e logo você volta para o quarto.{/i}"
     "{i}Vocês conversam rapidamente e logo você volta para o quarto.{/i}"
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:65

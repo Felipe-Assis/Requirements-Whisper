@@ -1,0 +1,72 @@
+[
+  {
+    "path": "checker-real.json",
+    "sha256": "7aa25335807d0c295ff0c04a54c401f0e5d8aa419bba4f8f91deeb835baaaf2c",
+    "bytes": 8072
+  },
+  {
+    "path": "checker-real.txt",
+    "sha256": "126e27732c0417d47e09f4abf176b3250a9a5ea5a5c2ebad0c06516b7ec64e06",
+    "bytes": 5147
+  },
+  {
+    "path": "execution.json",
+    "sha256": "a9e39571fa3fbe3c46c37d1084f212fac494fa60f4186454881d1e99ca047dcd",
+    "bytes": 338
+  },
+  {
+    "path": "final-finally.json",
+    "sha256": "14cb229ed466a725f87747db9bda1602bae8456226422eca2e105ebbacbb9902",
+    "bytes": 146
+  },
+  {
+    "path": "final.txt",
+    "sha256": "5dd0f582f189778719ab6415122a045c6d8d1a8a4d2d57431faeb8d30c58f92f",
+    "bytes": 1325
+  },
+  {
+    "path": "green-finally.json",
+    "sha256": "14cb229ed466a725f87747db9bda1602bae8456226422eca2e105ebbacbb9902",
+    "bytes": 146
+  },
+  {
+    "path": "green.txt",
+    "sha256": "a66e0f721c4d5b3b9809ae21f596012e6f0deae11fc0cd6253862f26ed4270ee",
+    "bytes": 260
+  },
+  {
+    "path": "preservation-verification.json",
+    "sha256": "d9dd253f3a1fec11f2d2269c9e1fa6b891d6b2890974cfe847c0dbbef21613d2",
+    "bytes": 290
+  },
+  {
+    "path": "probe-real.py.txt",
+    "sha256": "68040f6370f5dbfaf5f694e17d111ebda5609da5dc6540c4e21804c27398a0f9",
+    "bytes": 1556
+  },
+  {
+    "path": "real-probe-green.json",
+    "sha256": "757e47c84e68032b1f92e52b75c08cf51f1813af37176d919ef14d17094d71d9",
+    "bytes": 230
+  },
+  {
+    "path": "real-probe-red.json",
+    "sha256": "6a73c1a3e625c667c5a23e8b5d98dbd5ce6e86f303febdbd791e6e234a0b105f",
+    "bytes": 226
+  },
+  {
+    "path": "red-finally.json",
+    "sha256": "0ead94e20f9fa881fc40aafa92ccdef70046ec5e0f6a7bd2a5619d628f754eb9",
+    "bytes": 146
+  },
+  {
+    "path": "red.txt",
+    "sha256": "7283bf142cee2bf217fa4be55577b0ba5d0cad707b79025bfcb6daceffc49e06",
+    "bytes": 4773
+  },
+  {
+    "path": "run-targeted.py.txt",
+    "sha256": "4bbe49dabb3a22873e8ddcb4b7b054d46d511d7c68f04115118c207bab3cda60",
+    "bytes": 972
+  }
+]

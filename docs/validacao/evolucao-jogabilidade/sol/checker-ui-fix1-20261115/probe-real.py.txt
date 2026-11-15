@@ -1,0 +1,19 @@
+from pathlib import Path
+import importlib.util,json,sys
+r=Path(__file__).resolve().parent
+s=importlib.util.spec_from_file_location("checker","tools/check_catalog_preservation.py");c=importlib.util.module_from_spec(s);s.loader.exec_module(c)
+intro=c._scope(Path("game/story/act1_descoberta/scene_1_quarto.rpy").read_text(encoding="utf-8"),"label scene_1_quarto:")
+portal=Path("game/scripts/mechanics/portal_vagas.rpy").read_text(encoding="utf-8")
+inventory=c._scope(Path("game/scripts/mechanics/inventory_screen.rpy").read_text(encoding="utf-8"),"screen inventory_button():")
+provider=Path("game/logic/inventory.rpy").read_text(encoding="utf-8")
+results={"original_intro":c._intro_portal_valid(intro,portal),"original_hover":c._inventory_hover_valid(inventory,provider)}
+for widget in ("hud_mochila","portal_candidatar","portal_confirmar"):
+ text=inventory if widget=="hud_mochila" else portal
+ line=next(line for line in text.splitlines() if line.strip()=='id "'+widget+'"')
+ indent=line[:len(line)-len(line.lstrip())]
+ changed=text.replace(line,line+"\n"+indent+"sensitive False")
+ results[widget+"_disabled_accepted"]=c._inventory_hover_valid(changed,provider) if widget=="hud_mochila" else c._intro_portal_valid(intro,changed)
+changed=intro.replace("    show screen inventory_button","    if False:\n        show screen inventory_button")
+results["unreachable_show_accepted"]=c._intro_portal_valid(changed,portal)
+(r/("real-probe-"+sys.argv[1]+".json")).write_text(json.dumps(results,indent=2)+"\n",encoding="utf-8")
+print(json.dumps(results,indent=2))

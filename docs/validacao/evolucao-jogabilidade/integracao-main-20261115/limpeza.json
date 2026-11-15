@@ -1,0 +1,17 @@
+{
+  "target": "X:/dev-tmp/Requirements-Whisper/sol-e8-main-20261115a",
+  "attempt": "Remove-Item -LiteralPath <verified exact execution root> -Recurse -Force",
+  "result": "blocked by policy before process creation",
+  "retried_or_alternate_mechanism": false,
+  "remains_confirmed": true,
+  "checked_utc": "2026-11-15T05:04:05.2493081Z",
+  "bytes_before_attempt": 5401166028,
+  "reparse_points_before_attempt": 0,
+  "running_python_or_renpy_processes_using_target_before_attempt": 0,
+  "free_bytes_after": {
+    "C": 75750608896,
+    "X": 330515095552
+  },
+  "owner": "coordinator",
+  "review": "next review of task_b48efa006ff8"
+}

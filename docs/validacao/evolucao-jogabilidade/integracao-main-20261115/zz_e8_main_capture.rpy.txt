@@ -1,0 +1,127 @@
+# Observação opt-in para esta validação. Fontes de produção são o snapshot main.
+init python in rw_e8_main:
+    enabled = False
+    labels = []
+
+    def label_seen(label, abnormal):
+        if enabled and not label.startswith("_"):
+            labels.append(label)
+
+    def record(name, data):
+        import os
+        import json
+        path = os.path.join(os.environ["RW_E8_MAIN_DIR"], name + ".json")
+        with open(path, "w", encoding="utf-8") as stream:
+            json.dump(data, stream, ensure_ascii=False, indent=2)
+
+init 999 python:
+    config.label_callbacks.append(rw_e8_main.label_seen)
+
+label rw_e8_legacy_profile_probe:
+    call scene_1_quarto_curriculo_legado
+    call scene_1_quarto_vaga_legado
+    "Fim do fallback salvo."
+    return
+
+testsuite e8_main_abertura_real:
+    enabled False
+
+    before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 90
+            renpy._e8_capture_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions)
+            _preferences.text_cps = 0
+            _preferences.transitions = 0
+            persistent.texto_maior = True
+            renpy.set_physical_size((1920, 1080))
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ rw_e8_main.labels[:] = []
+        $ rw_e8_main.enabled = True
+
+    after testcase:
+        $ rw_e8_main.enabled = False
+        $ persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._e8_capture_prefs
+
+    testcase curriculo_portal_convite_e_guia_desde_start:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ IM_DIAG.telas[:] = []
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until eval renpy.get_screen("curriculo_inicial") is not None or renpy.get_screen("input") is not None
+        assert screen "curriculo_inicial"
+        assert not screen "input"
+        screenshot rw_insp.cap("main_real_curriculo_vazio_" + rota, True)
+        type "Ana Beatriz de Oliveira"
+        click id "curriculo_genero_Feminino"
+        screenshot rw_insp.cap("main_real_curriculo_preenchido_" + rota, True)
+        click id "curriculo_continuar"
+        advance until screen "choice"
+        click "Responder depois"
+        advance until screen "portal_vagas"
+        assert eval player_name == "Ana Beatriz de Oliveira" and player_gender == "Feminino"
+        assert eval not chosen_job
+        assert eval "scene_1_quarto_curriculo_legado" not in rw_e8_main.labels and "scene_1_quarto_vaga_legado" not in rw_e8_main.labels
+        screenshot rw_insp.cap("main_real_portal_lista_" + rota, True)
+        click id ("portal_detalhes_" + rota)
+        screenshot rw_insp.cap("main_real_portal_detalhe_" + rota, True)
+        click id "portal_candidatar"
+        click id "portal_confirmar"
+        advance until screen "convite_resposta"
+        assert eval chosen_job == rota
+        screenshot rw_insp.cap("main_real_convite_" + rota, True)
+        click id "convite_continuar"
+        advance until screen "tutorial_passo"
+        screenshot rw_insp.cap("main_real_guia_" + rota, True)
+        click id "tutorial_pular"
+        advance until eval rw_trajeto_visto() timeout 60
+        advance until eval rw_minutos() >= portal_vaga(rota)["convite_hora"][0] * 60 + portal_vaga(rota)["convite_hora"][1] timeout 60
+        assert eval rw_minutos() == portal_vaga(rota)["convite_hora"][0] * 60 + portal_vaga(rota)["convite_hora"][1]
+        assert eval "scene_1_quarto_curriculo_legado" not in rw_e8_main.labels and "scene_1_quarto_vaga_legado" not in rw_e8_main.labels
+        $ rw_e8_main.record("fluxo_real_" + rota, {"rota": rota, "labels": list(rw_e8_main.labels), "hora_chegada": [game_hour, game_minute], "nome": player_name, "genero": player_gender, "texto_maior": persistent.texto_maior, "legacy_profile": "scene_1_quarto_curriculo_legado" in rw_e8_main.labels, "legacy_vaga": "scene_1_quarto_vaga_legado" in rw_e8_main.labels})
+
+    testcase fallback_da_caixa_antiga_salvo_e_carregado:
+        run Jump("rw_e8_legacy_profile_probe")
+        advance until screen "input"
+        run FileSave("e8_legacy_profile", confirm=False)
+        pause 0.3
+        run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run FileLoad("e8_legacy_profile", confirm=False)
+        pause until screen "input"
+        assert not screen "curriculo_inicial"
+        screenshot rw_insp.cap("main_fallback_input_apos_load", True)
+        type "Perfil legado"
+        keysym "K_RETURN"
+        advance until screen "choice"
+        click "Outro"
+        advance until screen "choice"
+        screenshot rw_insp.cap("main_fallback_vagas_legadas", True)
+        click id "choice_opcao_0"
+        advance until "Fim do fallback salvo."
+        assert eval player_name == "Perfil legado" and player_gender == "Outro" and chosen_job == "saude"
+        $ rw_e8_main.record("fallback_sintetico", {"tipo": "slot criado nesta revisao dentro do label legado; nao save historico de outra versao", "nome": player_name, "genero": player_gender, "rota": chosen_job})
+
+    testcase sobreposicao_apos_expirar_avisos:
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until screen "curriculo_inicial"
+        pause 6.0
+        screenshot rw_insp.cap("main_real_curriculo_estavel", True)
+        $ rw_e8_main.record("camadas_curriculo", {"objetos": renpy.get_screen("interior_exploracao_entrada") is not None, "favor_objetos": renpy.get_screen("favor_objetos_entrada") is not None, "curriculo": renpy.get_screen("curriculo_inicial") is not None})
+        click id "curriculo_genero_Outro"
+        click id "curriculo_continuar"
+        advance until screen "choice"
+        click "Responder depois"
+        advance until screen "portal_vagas"
+        pause 6.0
+        screenshot rw_insp.cap("main_real_portal_estavel", True)
+        $ rw_e8_main.record("camadas_portal", {"objetos": renpy.get_screen("interior_exploracao_entrada") is not None, "favor_objetos": renpy.get_screen("favor_objetos_entrada") is not None, "portal": renpy.get_screen("portal_vagas") is not None})

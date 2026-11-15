@@ -1,0 +1,17 @@
+{
+  "contract_changed_fields": [
+    "limitations",
+    "source_files",
+    "text_rules"
+  ],
+  "changed_rules": [
+    "intro.inventory",
+    "inventory.hover"
+  ],
+  "historical_fields_unchanged": true,
+  "old_47_evidence_hashes_unchanged": true,
+  "old_report_readable_utf8": true,
+  "old_report_original_commit": "d547ae9",
+  "old_report_original_sha256": "bcf0a39a661f088f494b43fec63e6196566c3d834bfb902a4c96dde495b7ebae",
+  "old_report_corrected_sha256": "cf049b40f29295e8bae015e243bf6ce180d9f492454619a0760265e91f191f8e"
+}
