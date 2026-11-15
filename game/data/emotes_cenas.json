@@ -444,6 +444,198 @@
    "emote": "confusao",
    "text": "E 'retorno', para elas, é a consulta de acompanhamento. Para o [NOME_DEVELOPER_CODING], já foi o valor que uma função devolve. Imagina a confusão numa reunião.",
    "reason": "Compara sentidos diferentes da palavra retorno."
+  },
+  {
+   "source": "game/story/rota_startup/st_01_chegada.rpy:67",
+   "speaker": "st_qualidade",
+   "character": "st_qualidade",
+   "emote": "duvida",
+   "text": "Primeiro eu leio, segundo eu agrupo, terceiro eu trago para a equipe. E já aviso: minha pergunta favorita é “cadê a evidência?”.",
+   "reason": "Pergunta por evidencias ao conhecer a equipe."
+  },
+  {
+   "source": "game/story/rota_startup/st_02_reuniao_ciclo.rpy:111",
+   "speaker": "st_mentora",
+   "character": "st_mentora",
+   "emote": "reflexao",
+   "text": "Um MVP que só lança gasto e mostra o total certo já responde a pergunta que importa: o estudante confia e volta a usar? Isso a gente mede.",
+   "reason": "Pondera como medir a confianca no MVP."
+  },
+  {
+   "source": "game/story/rota_startup/st_11_inspecao.rpy:86",
+   "speaker": "st_qualidade",
+   "character": "st_qualidade",
+   "emote": "surpresa",
+   "text": "Dá para testar e passar com o total errado. É exatamente o problema que a Bia contou.",
+   "reason": "Percebe que o teste pode passar com o total errado."
+  },
+  {
+   "source": "game/story/rota_corporativo/co_01_chegada.rpy:118",
+   "speaker": "co_legado",
+   "character": "co_legado",
+   "emote": "riso",
+   "text": "Por que Tia Neide? Não pergunte. Essa história fica para quando você tiver crachá definitivo.",
+   "reason": "Brinca com a origem do apelido da maquina."
+  },
+  {
+   "source": "game/story/rota_corporativo/co_02_ciclo_legado.rpy:103",
+   "speaker": "co_legado",
+   "character": "co_legado",
+   "emote": "riso",
+   "text": "E tem o quarto jeito: a memória deste senhor aqui. É o menos confiável. Pergunte à minha esposa, [player_name].",
+   "reason": "Brinca com a propria memoria."
+  },
+  {
+   "source": "game/story/rota_corporativo/co_09_historias.rpy:137",
+   "speaker": "co_dev",
+   "character": "co_dev",
+   "emote": "constrangimento",
+   "text": "Lembra do protótipo que eu te mostrei no primeiro dia? Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo.",
+   "reason": "Confessa ter trabalhado no prototipo no domingo."
+  },
+  {
+   "source": "game/story/rota_corporativo/co_10_almoco.rpy:52",
+   "speaker": "co_legado",
+   "character": "co_legado",
+   "emote": "reflexao",
+   "text": "Tem lugar que vira casa sem a gente perceber. Pergunta difícil para uma terça. Come, que esfria.",
+   "reason": "Reflete sobre o lugar que virou casa."
+  },
+  {
+   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:136",
+   "speaker": "co_qualidade",
+   "character": "co_qualidade",
+   "emote": "riso",
+   "text": "Autor: [NOME_CO_DEV]. Comentário dele: \"brincadeira, mas e se?\". Estranho ao contexto, sem necessidade de ninguém. Cortado.",
+   "reason": "Le a brincadeira registrada no requisito."
+  },
+  {
+   "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:51",
+   "speaker": "developer_quality",
+   "character": "developer_quality",
+   "emote": "frustracao",
+   "text": "Já vi projetos em que ignoraram testes ou documentação... Foi só problema! O segredo é não pular etapas, como ficou claro no nosso plano de testes e nas reuniões de sprint.",
+   "reason": "Lembra de projetos que ignoraram testes e documentacao."
+  },
+  {
+   "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:68",
+   "speaker": "developer_test",
+   "character": "developer_test",
+   "emote": "alegria",
+   "text": "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes.",
+   "reason": "Se anima com a perspectiva de testar os casos de uso."
+  },
+  {
+   "source": "game/story/intermissoes/startup/s02.rpy:40",
+   "speaker": "st_mobile",
+   "character": "st_mobile",
+   "emote": "surpresa",
+   "text": "Pô, achei que tinha sido ideia sua.",
+   "reason": "Descobre que a ideia nao veio do colega."
+  },
+  {
+   "source": "game/story/intermissoes/startup/s03.rpy:23",
+   "speaker": "st_mobile",
+   "character": "st_mobile",
+   "emote": "constrangimento",
+   "text": "Você fez umas três perguntas que eu fingi que sabia responder. Fui pesquisar. Agora eu sei de verdade.",
+   "reason": "Admite ter fingido saber responder."
+  },
+  {
+   "source": "game/story/intermissoes/startup/s04.rpy:140",
+   "speaker": "st_estudante",
+   "character": "st_estudante",
+   "emote": "preocupacao",
+   "text": "Agora eu tô com medo. Tipo assim: se duplicar pra elas, eu mudo de república.",
+   "reason": "Teme que as despesas das colegas dupliquem."
+  },
+  {
+   "source": "game/story/intermissoes/corporativo/s02.rpy:36",
+   "speaker": "co_dev",
+   "character": "co_dev",
+   "emote": "ideia",
+   "text": "Verdade! Plaquinha embaixo: \"Patrimônio tombado\". Vou pedir para a [NOME_CO_QUALIDADE] registrar como ativo.",
+   "reason": "Inventa uma placa para a maquina antiga."
+  },
+  {
+   "source": "game/story/intermissoes/corporativo/s02.rpy:204",
+   "speaker": "co_legado",
+   "character": "co_legado",
+   "emote": "alegria",
+   "text": "Por isso hoje eu fico feliz quando alguém pergunta antes de apagar. Como vocês fizeram com a rotina das 72 h.",
+   "reason": "Fica feliz quando a equipe pergunta antes de apagar."
+  },
+  {
+   "source": "game/story/intermissoes/corporativo/s03.rpy:222",
+   "speaker": "co_legado",
+   "character": "co_legado",
+   "emote": "riso",
+   "text": "Lançamento do SGC, 2008. Achei no armário. Repara no cabelo. Eu também tinha.",
+   "reason": "Brinca sobre o cabelo na foto antiga."
+  },
+  {
+   "source": "game/story/intermissoes/saude/s03.rpy:85",
+   "speaker": "doutora_2",
+   "character": "doutora_2",
+   "emote": "frustracao",
+   "text": "O senhor me desculpa. O sistema perdeu o que a gente fez. Vou precisar perguntar tudo de novo.",
+   "reason": "Pede desculpas ao paciente pelo historico perdido."
+  },
+  {
+   "source": "game/story/intermissoes/saude/s04.rpy:59",
+   "speaker": "doutora_1",
+   "character": "doutora_1",
+   "emote": "afeto",
+   "text": "Obrigada por não prometer o que ninguém sabia se dava. Prefiro esperar uns dias pela investigação a descobrir o problema na véspera.",
+   "reason": "Agradece a honestidade sobre a investigacao."
+  },
+  {
+   "source": "game/story/intermissoes/saude/s02.rpy:50",
+   "speaker": "developer_coding",
+   "character": "developer_coding",
+   "emote": "riso",
+   "text": "Brincadeira. Metade é minha.",
+   "reason": "Esclarece a brincadeira sobre a culpa."
+  },
+  {
+   "source": "game/story/intermissoes/saude/s02.rpy:121",
+   "speaker": "doutora_1",
+   "character": "doutora_1",
+   "emote": "constrangimento",
+   "text": "Tive que escrever para os organizadores corrigindo o dado. Você imagina a vergonha.",
+   "reason": "Conta a vergonha de corrigir o dado enviado."
+  },
+  {
+   "source": "game/story/intermissoes/corporativo/s04.rpy:66",
+   "speaker": "co_supervisora",
+   "character": "co_supervisora",
+   "emote": "alegria",
+   "text": "Catorze abas. Se essa trilha funcionar, eu apago essa planilha com prazer.",
+   "reason": "Imagina aposentar a planilha de auditoria."
+  },
+  {
+   "source": "game/story/intermissoes/corporativo/s04.rpy:150",
+   "speaker": "co_dev",
+   "character": "co_dev",
+   "emote": "reflexao",
+   "text": "Mas pensei nisso a semana toda. Talvez os serviços sejam o destino, e a figueira do [NOME_CO_LEGADO] seja o caminho. Um não precisa matar o outro.",
+   "reason": "Pondera a relacao entre reescrita e sistema legado."
+  },
+  {
+   "source": "game/story/intermissoes/startup/s03.rpy:66",
+   "speaker": "st_techlead",
+   "character": "st_techlead",
+   "emote": "afeto",
+   "text": "E obrigado pelo horário. Sem ele, eu estaria procurando agulha num palheiro de três semanas.",
+   "reason": "Agradece a anotacao que ajudou a procurar o problema."
+  },
+  {
+   "source": "game/story/intermissoes/corporativo/s02.rpy:127",
+   "speaker": "co_solicitante",
+   "character": "co_solicitante",
+   "emote": "frustracao",
+   "text": "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo. Dessa vez eu não liguei. Vim pessoalmente.",
+   "reason": "Relata que a VPN voltou a parar o trabalho do tecnico."
   }
  ]
 }
