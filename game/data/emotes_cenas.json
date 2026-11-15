@@ -50,7 +50,7 @@
    "reason": "Confessa ter tentado hackear o próprio sistema."
   },
   {
-   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:202",
+   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:205",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "cansaco",

@@ -263,7 +263,7 @@
     "text": "Perfeito. Com uma história de verdade, os números ganham sentido.",
     "reaction": "concordancia",
     "reason": "Confirma a reformulação do roteiro pelo jogador para episódios recentes, após corrigir perguntas fechadas.",
-    "source": "game/story/rota_startup/st_04_preparacao.rpy:72"
+    "source": "game/story/rota_startup/st_04_preparacao.rpy:75"
   },
   {
     "character": "st_mentora",
@@ -473,7 +473,7 @@
     "text": "Começou pelo lugar certo.",
     "reaction": "concordancia",
     "reason": "Aprova o interesse inicial do jogador pelas avaliações dos estudantes.",
-    "source": "game/story/rota_startup/st_01_chegada.rpy:139"
+    "source": "game/story/rota_startup/st_01_chegada.rpy:132"
   },
   {
     "character": "st_qualidade",
@@ -876,7 +876,7 @@
     "text": "Revisar é chato, mas um requisito mal especificado causa problemas por meses!",
     "reaction": "suspiro",
     "reason": "Admite que revisar é chato antes de defender a revisão.",
-    "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:202",
+    "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:205",
     "curation": "e7-20261114"
   },
   {
@@ -1116,7 +1116,7 @@
     "text": "Oi, [player_name], prazer. Desculpa a cara, tô no meio de uma avaliação de uma estrela.",
     "reaction": "risada_contida",
     "reason": "Pede desculpa pela cara de quem lê avaliação ruim.",
-    "source": "game/story/rota_startup/st_01_chegada.rpy:71",
+    "source": "game/story/rota_startup/st_01_chegada.rpy:64",
     "curation": "e7-20261114"
   },
   {

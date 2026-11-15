@@ -22,7 +22,39 @@ from emotes_visibilidade import visible_at  # noqa: E402
 SAY = re.compile(r'^\s*(?:(\w+)\s+)?("(?:[^"\\]|\\.)*")\s*$')
 
 
+def refresh(source):
+    """Reancora linhas deslocadas: o mesmo texto, único no arquivo."""
+    data = json.loads(source.read_text(encoding="utf-8"))
+    moved = 0
+    for item in data["items"]:
+        lines = (ROOT / item[0]).read_text(encoding="utf-8").splitlines()
+        current = lines[item[1] - 1] if item[1] <= len(lines) else ""
+        original = None
+        out = ROOT / "game/data/emotes_cenas.json"
+        for m in json.loads(out.read_text(encoding="utf-8"))["momentos"]:
+            if m["source"] == f"{item[0]}:{item[1]}":
+                original = m["text"]
+        if original is None:
+            continue
+        def texto(raw):
+            match = SAY.match(raw)
+            return re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[2])).strip() if match else None
+        if texto(current) == original:
+            continue
+        hits = [n for n, raw in enumerate(lines, 1) if texto(raw) == original]
+        if len(hits) != 1:
+            raise SystemExit(f"Texto não encontrado ou ambíguo: {item[0]}:{item[1]}")
+        item[1] = hits[0]
+        moved += 1
+    source.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return moved
+
+
 def main():
+    if "--refresh" in sys.argv:
+        sys.argv.remove("--refresh")
+        moved = refresh(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tools/curadoria_emotes_20261114.json")
+        print(json.dumps({"reanchored": moved}))
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tools/curadoria_emotes_20261114.json"
     catalog = json.loads((ROOT / "game/data/emotes.json").read_text(encoding="utf-8"))["emotes"]
     moments = []
