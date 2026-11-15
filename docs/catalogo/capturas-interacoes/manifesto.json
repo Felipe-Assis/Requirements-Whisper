@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-15T05:12:49+00:00",
+  "generated_utc": "2026-11-15T05:54:45+00:00",
   "renpy": "8.5.3.26051504",
   "runner": "RenPy test",
   "captures": [
@@ -321,7 +321,7 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / saude_entrada_interacao_ajuda_resultado",
-      "state": "Bancada de cadastro ByeByeFumo; ficha fict?cia e a??es de verifica??o dispon?veis."
+      "state": "Bancada de cadastro ByeByeFumo; ficha ficticia e acoes de verificacao disponiveis."
     },
     {
       "file": "oficina_saude_ordem.png",
@@ -349,7 +349,7 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / saude_entrada_interacao_ajuda_resultado",
-      "state": "Orienta??o aberta durante o exerc?cio."
+      "state": "Orientacao aberta durante o exercicio."
     },
     {
       "file": "oficina_startup_entrada.png",
@@ -363,7 +363,7 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / startup_entrada_interacao_ajuda_resultado",
-      "state": "Oficina Trocado com m?dulos e a??es dispon?veis."
+      "state": "Oficina Trocado com modulos e acoes disponiveis."
     },
     {
       "file": "oficina_startup_confirmacao.png",
@@ -377,7 +377,7 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / startup_entrada_interacao_ajuda_resultado",
-      "state": "Confirma??o antes de excluir a linha selecionada."
+      "state": "Confirmacao antes de excluir a linha selecionada."
     },
     {
       "file": "oficina_startup_ajuda.png",
@@ -391,7 +391,7 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / startup_entrada_interacao_ajuda_resultado",
-      "state": "Orienta??o aberta durante o exerc?cio."
+      "state": "Orientacao aberta durante o exercicio."
     },
     {
       "file": "oficina_startup_resultado.png",
@@ -405,7 +405,7 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / startup_entrada_interacao_ajuda_resultado",
-      "state": "Lista ap?s confirmar opera??o na oficina Trocado."
+      "state": "Lista apos confirmar operacao na oficina Trocado."
     },
     {
       "file": "oficina_farol_entrada.png",
@@ -433,7 +433,7 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / corporativo_entrada_interacao_ajuda_resultado",
-      "state": "Patch at?mico selecionado na oficina Farol."
+      "state": "Patch atomico selecionado na oficina Farol."
     },
     {
       "file": "oficina_farol_ajuda.png",
@@ -447,7 +447,7 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / corporativo_entrada_interacao_ajuda_resultado",
-      "state": "Orienta??o aberta durante o exerc?cio."
+      "state": "Orientacao aberta durante o exercicio."
     },
     {
       "file": "oficina_farol_resultado.png",
@@ -581,10 +581,98 @@
       "source_manifest_sha256": "91d9f34767e7fb69622c8e23478210c7dfeeb8d12c60c3162ce2cb06462a0e8e",
       "source_test": null,
       "command": "Captura manual de playtest anexada a revisao"
+    },
+    {
+      "file": "oficina_saude_resultado.png",
+      "sha256": "67f33b2a9079b04971c9c3bc342a9a3253be6b597d14b7f352e962cc570e5bfd",
+      "width": 3651,
+      "height": 2053,
+      "bytes": 816368,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "c1947d43bec684c3c538b9f3187b96b980218fa0c9f67324577b99ee303dcbdb",
+      "head": "77940b798f3e425ea183a99c4e2a4fea374d039a",
+      "method": "RenPy 8.5.3 opt-in test runner; screenshot only after state assertions; offline; copied unchanged",
+      "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/saude-resultado-validado/savedir --overwrite-screenshots",
+      "scene": "testsuite catalogo_interacoes_capturas / saude_entrada_interacao_ajuda_resultado",
+      "state": "Caso duplicata na ordem gravar-validar-duplicidade: a tela recusa apos gravar e mostra a ficha F-DEMO-03 ainda na copia de ensaio.",
+      "production_head": "ee6257640fffece26a5becaf25cdd116b21057de",
+      "instrumentation_commit": "77940b798f3e425ea183a99c4e2a4fea374d039a",
+      "asserted_result": "duplicata; indevida=true; ficha F-DEMO-03 permanece na copia de ensaio"
+    },
+    {
+      "file": "r27_orientacao_destaque.png",
+      "sha256": "3e651338684720d347d63504eb22a73bb3698a900e28ec0dd35de5021a8ee60b",
+      "width": 2619,
+      "height": 1390,
+      "bytes": 2697034,
+      "source_path": "docs/reviews/2026-11-14-playtest-jogabilidade/complemento-orientacao-destaque.png",
+      "source_sha256": "3e651338684720d347d63504eb22a73bb3698a900e28ec0dd35de5021a8ee60b",
+      "head": "06d6d1a58698b22bbbb982c42964aeadd4ae8e91",
+      "scene": "Playtest attached screenshot / choice with guidance on the corporate route",
+      "state": "The recommended alternative remains highlighted; the player still has to activate Resolver comigo before choosing.",
+      "method": "PNG copied byte-for-byte from the playtest attachment; not altered",
+      "source_manifest": "docs/reviews/2026-11-14-playtest-jogabilidade/manifesto.json",
+      "source_manifest_sha256": "91d9f34767e7fb69622c8e23478210c7dfeeb8d12c60c3162ce2cb06462a0e8e",
+      "source_test": null,
+      "command": "Captured in the review package; original capture command is not recorded."
+    },
+    {
+      "file": "r30_portal_detalhe_antes.jpg",
+      "sha256": "140b67efc6d5220ee09784fe311154b622be2001a65a11be10719b444a848b99",
+      "width": 1440,
+      "height": 810,
+      "bytes": 103812,
+      "source_path": "docs/validacao/evolucao-jogabilidade/sonnet-objetos-modal/antes_portal_detalhe.jpg",
+      "source_sha256": "140b67efc6d5220ee09784fe311154b622be2001a65a11be10719b444a848b99",
+      "head": "06d6d1a58698b22bbbb982c42964aeadd4ae8e91",
+      "source_package_head": "0349ed9",
+      "source_test": "game/tests/objetos_sala_modal_capturas.rpy",
+      "source_test_head": "0349ed9",
+      "source_test_sha256": "3c671fcc8cbfeef4afaf882ab955ae5780e2bd7e9351d2b579a7a525011da479",
+      "scene": "portal modal detail, corporate internship route",
+      "state": "Pre-fix portal detail: room objects button overlaps the vacancy heading.",
+      "method": "RenPy 8.5.3 test-runner screenshot, JPEG reduced from 1920x1080 to 1440x810; copied unchanged",
+      "command": "test objetos_sala_modal_capturas; RW_INSPECAO_FASE=antes|depois; output preserved in the integrated validation package"
+    },
+    {
+      "file": "r30_portal_detalhe_depois.jpg",
+      "sha256": "d7fa3bf64a2c6800da39a4fcca535a430b4f4f9b240fffcc5a15114c28e50861",
+      "width": 1440,
+      "height": 810,
+      "bytes": 106470,
+      "source_path": "docs/validacao/evolucao-jogabilidade/sonnet-objetos-modal/depois_portal_detalhe.jpg",
+      "source_sha256": "d7fa3bf64a2c6800da39a4fcca535a430b4f4f9b240fffcc5a15114c28e50861",
+      "head": "f780350",
+      "source_package_head": "0349ed9",
+      "source_test": "game/tests/objetos_sala_modal_capturas.rpy",
+      "source_test_head": "0349ed9",
+      "source_test_sha256": "3c671fcc8cbfeef4afaf882ab955ae5780e2bd7e9351d2b579a7a525011da479",
+      "scene": "portal modal detail, corporate internship route",
+      "state": "After fix portal detail: room objects button is hidden under the modal; HUD notices still overlap text.",
+      "method": "RenPy 8.5.3 test-runner screenshot, JPEG reduced from 1920x1080 to 1440x810; copied unchanged",
+      "command": "test objetos_sala_modal_capturas; RW_INSPECAO_FASE=antes|depois; output preserved in the integrated validation package"
+    },
+    {
+      "file": "r30_portal_detalhe_depois_maior.jpg",
+      "sha256": "8aab9b631a118d48b4d250ab54d76d22b6f2305cad02ac67be65108ddedc0121",
+      "width": 1440,
+      "height": 810,
+      "bytes": 116488,
+      "source_path": "docs/validacao/evolucao-jogabilidade/sonnet-objetos-modal/depois_portal_detalhe_maior.jpg",
+      "source_sha256": "8aab9b631a118d48b4d250ab54d76d22b6f2305cad02ac67be65108ddedc0121",
+      "head": "f780350",
+      "source_package_head": "0349ed9",
+      "source_test": "game/tests/objetos_sala_modal_capturas.rpy",
+      "source_test_head": "0349ed9",
+      "source_test_sha256": "3c671fcc8cbfeef4afaf882ab955ae5780e2bd7e9351d2b579a7a525011da479",
+      "scene": "portal modal detail, corporate internship route",
+      "state": "After fix portal detail in larger text; HUD notices remain visible over page content.",
+      "method": "RenPy 8.5.3 test-runner screenshot, JPEG reduced from 1920x1080 to 1440x810; copied unchanged",
+      "command": "test objetos_sala_modal_capturas; RW_INSPECAO_FASE=antes|depois; output preserved in the integrated validation package"
     }
   ],
   "device_capture_head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-  "main_integration_head": "a916c5b768e079f5da53b9642e4d3883523844d0",
-  "catalog_merge_checkpoint": "7673be1491877c44e5f74b87aa7498d5cfc2a1ec",
-  "provenance_note": "R29 travel and reduced-motion images and Sonia offer captures are copied unchanged from the current integrated repository, with original source commit/test hashes. R30 image is the byte-identical screenshot attached to the review manifest and documents a visual overlap pending refresh after its fix."
+  "main_integration_head": "b29e2ef6a60a92a59b7017c3e15d9945bd9dac01",
+  "catalog_merge_checkpoint": "1a3f476c0163929cdfb1b008737b0c58b8c9ce29",
+  "provenance_note": "R27 playtest attachment, R29 travel, Sonia offer, and R30 before/after sources are byte-preserved and attributed. R30 modal-control fix is integrated; separate HUD notice fix is under independent review and not in this main."
 }
