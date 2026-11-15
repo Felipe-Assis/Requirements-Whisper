@@ -1,0 +1,93 @@
+{
+  "data": "2026-11-14",
+  "ferramenta": "image_gen embutido do Codex",
+  "modelo": "nao informado",
+  "processamento": "Conversao mecanica RGB e ajuste proporcional central para 1920x1080 com Lanczos; sem alteracao criativa posterior.",
+  "folha": "transicoes-folha.png: ordem onibus dia, onibus noite, metro dia, metro noite.",
+  "assets": [
+    {
+      "id": "onibus_dia_azul",
+      "arquivo": "game/images/evolucao/jogabilidade/transicoes/onibus_dia_azul.png",
+      "meio": "onibus",
+      "periodo": "dia",
+      "dimensoes": [
+        1920,
+        1080
+      ],
+      "formato": "PNG RGB opaco",
+      "dimensoes_geradas": [
+        1672,
+        941
+      ],
+      "sha256": "b1cd163944ad67d7dff9e0b969240263b1868c1d12f32be180262b8189ebed31",
+      "referencias": [
+        "game/images/bg/transito_manha.png",
+        "game/images/bg/transicao_onibus_dia.png"
+      ],
+      "prompt": "Use case: illustration-story. Create a new 16:9 background for a Brazilian visual novel travel transition. References are only for the established illustrated game style, contemporary tropical city, bus design and gentle lighting; do not copy composition. Daytime, street-level view from the sidewalk, looking at the SIDE of a blue city bus at a stop, doors open for boarding, bus in three-quarter side profile, landscaped urban neighborhood and trees beyond. No main character, no legible text, no route numbers, no logos, no signage lettering or watermarks. The bottom quarter is a calm, simple pavement region suitable for an overlaid information card. Detailed clean outlines, warm painterly shading, grounded perspective, opaque full-frame scenery."
+    },
+    {
+      "id": "onibus_noite_vermelho",
+      "arquivo": "game/images/evolucao/jogabilidade/transicoes/onibus_noite_vermelho.png",
+      "meio": "onibus",
+      "periodo": "noite",
+      "dimensoes": [
+        1920,
+        1080
+      ],
+      "formato": "PNG RGB opaco",
+      "dimensoes_geradas": [
+        1672,
+        941
+      ],
+      "sha256": "a2817c54183093b4e8830dabd1f3be40245da60c84a4026ad1f3bcdadaa2c522",
+      "referencias": [
+        "game/images/bg/transito_noite.png",
+        "game/images/bg/transicao_onibus_noite.png"
+      ],
+      "prompt": "Use case: illustration-story. New 16:9 Brazilian visual novel travel transition, references are style, city and night lighting only, do not copy their camera angle. Nighttime, a RED city bus shown from a rear three-quarter street-level angle driving along a tree-lined urban avenue, lit apartment windows and amber streetlights, dark blue night sky, subtle reflections. Empty/simple roadway occupies bottom quarter for an overlaid HUD card. No protagonist, no readable text, no route numbers, logos, signs, brand names or watermark. Clean illustrated contours, restrained painted shading, detailed but calm scene, opaque full-frame artwork."
+    },
+    {
+      "id": "metro_dia_plataforma",
+      "arquivo": "game/images/evolucao/jogabilidade/transicoes/metro_dia_plataforma.png",
+      "meio": "metro",
+      "periodo": "dia",
+      "dimensoes": [
+        1920,
+        1080
+      ],
+      "formato": "PNG RGB opaco",
+      "dimensoes_geradas": [
+        1672,
+        941
+      ],
+      "sha256": "8715c040720596e567356d206e6b540b17d74149d9cd7cca69a410380dffa486",
+      "referencias": [
+        "game/images/bg/transicao_metro.png",
+        "game/images/bg/transito_manha.png"
+      ],
+      "prompt": "Use case: illustration-story. Create a new 16:9 visual novel travel transition background in the established Brazilian contemporary city illustration style of the references, without copying their composition. Daytime metro station platform open to diffuse natural light, platform-level oblique view toward a stationary modern train and station access, clean architectural lines and subdued blue accents, slight view of tropical greenery outside. No main character, no readable signs, letters, numbers, maps, logos or watermarks. Leave bottom quarter relatively simple platform flooring to support an overlaid HUD card. Clean outlined painted game background, soft light, opaque full-frame scene."
+    },
+    {
+      "id": "metro_noite_vagao",
+      "arquivo": "game/images/evolucao/jogabilidade/transicoes/metro_noite_vagao.png",
+      "meio": "metro",
+      "periodo": "noite",
+      "dimensoes": [
+        1920,
+        1080
+      ],
+      "formato": "PNG RGB opaco",
+      "dimensoes_geradas": [
+        1672,
+        941
+      ],
+      "sha256": "1f53f2b1bf2a82a221a744a6e09d31312eec093fedb8f993e4c26a3d62f9675b",
+      "referencias": [
+        "game/images/bg/transicao_metro.png",
+        "game/images/bg/transito_noite.png"
+      ],
+      "prompt": "Use case: illustration-story. New 16:9 background for a Brazilian visual novel travel transition. Use reference images for drawing and night palette only, do not copy the existing centered vanishing-point view. NIGHT: inside a modern metro carriage, angled view across two blue seats toward a large side window showing softly blurred city lights, door and handrail off to one side, warm interior lighting against cool darkness outside. No protagonist, no readable text, no route maps, logos, symbols, signs, watermark. Bottom quarter uncluttered seat or floor area suitable for an overlay card. Clean detailed drawn outlines and restrained painted shading, full opaque scene."
+    }
+  ]
+}

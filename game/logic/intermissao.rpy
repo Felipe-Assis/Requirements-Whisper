@@ -58,6 +58,8 @@ default im_bloco_atual = "principal"
 default im_hora_extra = 0
 # POI onde o jogador está agora ("" fora do tempo livre).
 default im_local = ""
+# Última arte realmente escolhida por meio; pertence à partida e ao rollback.
+default im_ultima_variante = {}
 # Registros do notebook já mostrados num ponto de parada (para listar os novos).
 default im_registros_vistos = set()
 
@@ -277,6 +279,8 @@ init python:
         principal = blocos.get("principal") or blocos.get("legado") or {}
         reg["concluida"] = principal.get("concluida", False)
         reg["pulada"] = principal.get("pulada", False)
+        if "retorno_apresentado" in principal:
+            reg["retorno_apresentado"] = principal["retorno_apresentado"]
         reg["encerrou_cedo"] = principal.get("encerrou_cedo", False)
         store.im_feitas.setdefault(rota, {})[semana] = reg
         return reg
@@ -288,6 +292,16 @@ init python:
         if criar and semana not in store.im_blocos.get(rota, {}):
             im_registro_bloco(semana, rota)
         return _im_agregar(semana, rota)
+
+    def im_retorno_apresentado(semana, rota=None):
+        rota = im_rota(rota)
+        blocos = getattr(store, "im_blocos", {}).get(rota, {}).get(semana, {})
+        reg = (blocos.get("principal") or blocos.get("legado")
+               or store.im_feitas.get(rota, {}).get(semana, {}))
+        if not reg.get("concluida"):
+            return False
+        # No formato antigo, pular a intermissão não apresentava a volta.
+        return reg.get("retorno_apresentado", not reg.get("pulada", False))
 
     def _im_chave(acao, poi, alvo):
         # Limites por intermissão: conversar e ajudar, 1 por pessoa; observar,
@@ -479,6 +493,27 @@ init python:
             if minutos <= limite:
                 return segundos
         return MAPA_TEMPO_TRANSICAO[-1][1]
+
+    def im_preparar_variante(desl, disponivel=None):
+        """Escolhe uma vez para o segmento, sem alterar tempo, destino ou som."""
+        if desl.get("_variante_aplicada"):
+            return desl.get("imagem")
+        meio = desl.get("meio")
+        if meio not in ("onibus", "metro"):
+            return desl.get("imagem")
+        disponivel = disponivel or renpy.loadable
+        noite = cenario_periodo(desl["hora_fim"]) == "noite"
+        nomes = {("onibus", False): "onibus_dia_azul", ("onibus", True): "onibus_noite_vermelho",
+                 ("metro", False): "metro_dia_plataforma", ("metro", True): "metro_noite_vagao"}
+        nova = "images/evolucao/jogabilidade/transicoes/" + nomes[(meio, noite)] + ".png"
+        candidatas = [p for p in (nova, desl.get("imagem")) if p and disponivel(p)]
+        if candidatas:
+            anterior = store.im_ultima_variante.get(meio)
+            escolhida = next((p for p in candidatas if p != anterior), candidatas[0])
+            desl["imagem"] = escolhida
+            store.im_ultima_variante[meio] = escolhida
+        desl["_variante_aplicada"] = True
+        return desl.get("imagem")
 
     def im_deslocamento_info(op, rota=None):
         """

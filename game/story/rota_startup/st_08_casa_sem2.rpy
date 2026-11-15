@@ -3,19 +3,26 @@
 
 label st_08_casa_sem2:
     $ set_available("all")
-    $ set_time(20, 0)
+    if im_retorno_apresentado(2):
+        "{i}Você relembra a volta de sexta e confere as anotações: o almoço duplicado da [NOME_ST_ESTUDANTE], a exclusão com confirmação, o total confiável e as quatro colunas da parede de vidro.{/i}"
+        "{i}No túnel, você havia olhado o celular por reflexo. O app estava quieto; desta vez não havia nada para lançar.{/i}"
+    else:
+        $ set_time(20, 0)
 
-    play music music_streets_focused fadein 1.0
-    scene bg transito_noite
-    with fade
+        play music music_streets_focused fadein 1.0
+        scene bg transito_noite
+        with fade
 
-    play sound "audio/effects/bus.ogg"
-    "{i}Sexta-feira, oito da noite. O ônibus sai de Botafogo devagar, preso no trânsito da praia. Você abre o notebook no colo.{/i}"
-    "{i}As anotações da semana estão ali, em ordem:{/i}"
-    "• O episódio da [NOME_ST_ESTUDANTE]: almoço de R$ 20, sinal caindo, toque repetido, total errado.\n• A regra: excluir com confirmação e ver o total atualizado.\n• O conflito: total confiável primeiro; importação do banco como hipótese.\n• As quatro colunas da parede de vidro."
-    "{i}Quando o ônibus entra no túnel, você olha o celular por reflexo. O app está quieto. Desta vez, nada para lançar.{/i}"
+        play sound "audio/effects/bus.ogg"
+        "{i}Sexta-feira, oito da noite. O ônibus sai de Botafogo devagar, preso no trânsito da praia. Você abre o notebook no colo.{/i}"
+        "{i}As anotações da semana estão ali, em ordem:{/i}"
+        "• O episódio da [NOME_ST_ESTUDANTE]: almoço de R$ 20, sinal caindo, toque repetido, total errado.\n• A regra: excluir com confirmação e ver o total atualizado.\n• O conflito: total confiável primeiro; importação do banco como hipótese.\n• As quatro colunas da parede de vidro."
+        "{i}Quando o ônibus entra no túnel, você olha o celular por reflexo. O app está quieto. Desta vez, nada para lançar.{/i}"
 
-    $ advance_minutes(50)
+        if not im_retorno_apresentado(2):
+            $ advance_minutes(50)
+            call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada
+
     play music music_home_dreamy fadein 1.5
     scene bg quarto_noite
     with fade
@@ -37,7 +44,10 @@ label st_08_casa_sem2:
     with dissolve
     st_techlead "(mensagem) Boa noite, [player_name]. A [NOME_ST_QUALIDADE] me contou do gasto duplicado no túnel."
     st_techlead "(mensagem) Veja bem: fiquei curioso. Você lembra o horário exato? Se tiver, quero cruzar com os registros do servidor."
-    "{i}Você confere a anotação da semana passada e responde: sexta, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
+    if st_incidente_sabado:
+        "{i}Você confere a anotação da semana passada e responde: sábado, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
+    else:
+        "{i}Você confere a anotação da semana passada e responde: sexta, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
     st_techlead "(mensagem) Perfeito. Com horário, um bug deixa de ser fantasma. Vou cruzar com os registros e te chamo quando tiver uma resposta."
     $ add_friendship_point("st_techlead", 1)
     hide st_techlead

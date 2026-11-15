@@ -18,7 +18,10 @@ label scene_12_especificacao_requisitos:
     window show
 
     $ rw_audio_direct("foco")
-    "Checklist de inspeção:\n• Alguma informação importante está ausente?\n• Existe ambiguidade (dupla interpretação)?\n• Alguma regra está inconsistente ou contraditória?\n• Tem algum detalhe estranho, que foge do contexto ou da linguagem do usuário?\n• O requisito é testável, específico e mensurável?"
+    $ sa_checklist_disponivel = True
+    window hide
+    call screen av_documento_tela(sa_checklist_documento())
+    window show
 
     "{i}Vocês abrem juntos o documento de requisitos e começam a analisar linha por linha.{/i}"
     developer_requirements "Vamos revisar juntos alguns exemplos reais? Em cada um, procure o problema que mais pesa."

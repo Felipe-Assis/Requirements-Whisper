@@ -152,6 +152,16 @@
                        "sha256":  "68d0bc0c3308ed711bf7ddc18575c2529fa2f658caaf6ee703d54c39c7cb66a3"
                    }
                ],
+    "complementos_playtest": [
+        {
+            "requisito": "R27",
+            "arquivo": "complemento-orientacao-destaque.png",
+            "original": "orca-paste-1794707543562-e584b311-9bde-49b0-bf30-2292e9122846.png",
+            "bytes": 2697034,
+            "sha256": "3e651338684720d347d63504eb22a73bb3698a900e28ec0dd35de5021a8ee60b",
+            "finalidade": "Destaque persistente da alternativa recomendada após orientação, sem autoescolha"
+        }
+    ],
     "referencias_emotes":  [
                                {
                                    "referencia":  1,

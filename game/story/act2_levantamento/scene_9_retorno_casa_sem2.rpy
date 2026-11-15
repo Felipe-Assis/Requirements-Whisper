@@ -3,26 +3,33 @@ label scene_9_retorno_casa_sem2:
     call im_intermissao(2) from _im_saude_s2
     $ time_at_least(18, 0)
     $ set_available('all')
+    if im_retorno_apresentado(2):
+        "{i}Na volta, você relembrou as conversas com as profissionais e os pontos levantados na entrevista.{/i}"
+    else:
 
-    $ game_hour = 21
-    $ game_minute = 00
-    play music music_streets_focused fadein 1.0
-    scene bg transito_noite
-    with dissolve
+        if not im_retorno_apresentado(2):
+            $ game_hour = 21
+            $ game_minute = 00
+        play music music_streets_focused fadein 1.0
+        scene bg transito_noite
+        with dissolve
 
-    $ advance_minutes(35)
-    "{i}O dia da entrevista chega ao fim. Você embarca em um ônibus lotado, o cansaço pesando nas costas, mas a mente cheia de ideias.{/i}"
-    play sound "audio/effects/bus.ogg"
-    pause 1.0
+        if not im_retorno_apresentado(2):
+            $ advance_minutes(35)
+        "{i}O dia da entrevista chega ao fim. Você embarca em um ônibus lotado, o cansaço pesando nas costas, mas a mente cheia de ideias.{/i}"
+        play sound "audio/effects/bus.ogg"
+        pause 1.0
 
-    "{i}Enquanto olha pela janela e observa as luzes da cidade, você relembra os principais pontos levantados nas conversas com os stakeholders.{/i}"
-    "{i}Aos poucos, o trajeto para casa se torna um momento de reflexão silenciosa.{/i}"
-    $ advance_minutes(25)
+        "{i}Enquanto olha pela janela e observa as luzes da cidade, você relembra os principais pontos levantados nas conversas com os stakeholders.{/i}"
+        "{i}Aos poucos, o trajeto para casa se torna um momento de reflexão silenciosa.{/i}"
+        if not im_retorno_apresentado(2):
+            $ advance_minutes(25)
+            call cenario_chegada("republica", forcar=True) from _sa_s2_casa_legada
+
 
     play music music_home_reflecting fadein 1.5
     scene bg quarto_noite
     with fade
-    $ advance_minutes(10)
 
     "{i}Já no seu quarto, você coloca a mochila sobre a cama, abre o notebook e revisa cada anotação feita ao longo do dia.{/i}"
     show item notebook_aberto as notebook at notebook_na_mesa

@@ -77,7 +77,7 @@ label rw_teste_pista(pid):
 testsuite intermissoes:
     before testcase:
         python hide:
-            renpy._rw_im_prefs = (persistent.texto_maior, _preferences.transitions)
+            renpy._rw_im_prefs = (persistent.texto_maior, _preferences.transitions, MAPA_TEMPO_MARCADOR, MAPA_TEMPO_TRANSICAO, MAPA_TEMPO_CARTAO)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -89,7 +89,7 @@ testsuite intermissoes:
         $ persistent.im_pular = False
         $ persistent.im_mapa_lista = False
         python hide:
-            persistent.texto_maior, _preferences.transitions = renpy._rw_im_prefs
+            persistent.texto_maior, _preferences.transitions, store.MAPA_TEMPO_MARCADOR, store.MAPA_TEMPO_TRANSICAO, store.MAPA_TEMPO_CARTAO = renpy._rw_im_prefs
             del renpy._rw_im_prefs
 
     testcase dados_validos:
@@ -145,28 +145,31 @@ testsuite intermissoes:
         assert eval im_mapa_estado(1)["lugares"]["aterro"]["estado_lugar"] == "fechado"
         assert eval im_mapa_estado(1)["lugares"]["subestacao"]["estado_lugar"] == "fechado"
 
+    testcase duracao_do_trajeto:
+        assert eval all(_im_duracao_transicao(m) == 2.5 for m in (0, 10, 25, 40))
+
     # Tela e sons por trajeto (§4.3).
     testcase transicoes_e_sons:
         $ chosen_job = "saude"
         $ im_iniciar(2)
         assert eval rw_desl("cafe") == (None, 0, None, None, 1.0, MAPA_SOM_CAFE)
         assert eval im_deslocamento_info({"poi": "cafe"})["tela"] is False
-        assert eval rw_desl("ambulatorio") == ("campus", 10, "images/bg/transicao_campus.png", "audio/effects/steps.ogg", 1.0, MAPA_SOM_PORTA)
+        assert eval rw_desl("ambulatorio") == ("campus", 10, "images/bg/transicao_campus.png", RW_AUDIO_ASSETS["sfx"]["walk_campus"], 1.0, MAPA_SOM_PORTA)
         assert eval rw_desl("praca")[5] is None
         $ chosen_job = "startup"
         $ im_iniciar(6)
-        assert eval rw_desl("cafe") == ("escada", 0, "images/bg/transicao_escada.png", "audio/effects/passos.ogg", 1.0, MAPA_SOM_CAFE)
-        assert eval rw_desl("terraco") == ("escada", 0, "images/bg/transicao_escada.png", "audio/effects/passos.ogg", 1.0, None)
-        assert eval rw_desl("ponto")[:3] == ("calcada", 10, "images/bg/transicao_calcada.png")
-        assert eval rw_desl("aceleradora") == ("metro", 25, "images/bg/transicao_metro.png", "audio/effects/bus.ogg", 0.6, MAPA_SOM_PORTA)
-        assert eval rw_desl("bandejao")[:4] == ("onibus", 30, "images/bg/transicao_onibus.png", "audio/effects/bus.ogg")
-        assert eval [d for lim, d in MAPA_TEMPO_TRANSICAO] == [1.0, 1.5, 1.8, 2.0]
-        assert eval im_deslocamento_info({"poi": "bandejao"})["duracao"] == 2.0 and im_deslocamento_info({"poi": "aceleradora"})["duracao"] == 1.8
+        assert eval rw_desl("cafe") == ("escada", 0, "images/bg/transicao_escada_noite.png", RW_AUDIO_ASSETS["sfx"]["walk_stairs"], 1.0, MAPA_SOM_CAFE)
+        assert eval rw_desl("terraco") == ("escada", 0, "images/bg/transicao_escada_noite.png", RW_AUDIO_ASSETS["sfx"]["walk_stairs"], 1.0, None)
+        assert eval rw_desl("ponto")[:3] == ("calcada", 10, "images/bg/transicao_calcada_noite.png")
+        assert eval rw_desl("aceleradora") == ("metro", 25, "images/bg/transicao_metro.png", RW_AUDIO_ASSETS["ambience"]["metro"], 0.6, MAPA_SOM_PORTA)
+        assert eval rw_desl("bandejao")[:4] == ("onibus", 30, "images/bg/transicao_onibus_noite.png", RW_AUDIO_ASSETS["ambience"]["onibus"])
+        assert eval all(d == 2.5 for lim, d in MAPA_TEMPO_TRANSICAO)
+        assert eval im_deslocamento_info({"poi": "bandejao"})["duracao"] == 2.5 and im_deslocamento_info({"poi": "aceleradora"})["duracao"] == 2.5
         assert eval im_deslocamento_info({"poi": "bandejao"})["texto"] == "Ônibus · Casarão amarelo (GranaGo) → Bandejão da universidade · 30 min"
         $ chosen_job = "corporativo"
         $ im_iniciar(2)
-        assert eval rw_desl("cafe") == ("elevador", 0, "images/bg/transicao_elevador.png", "audio/effects/ambiente_reuniao.ogg", 1.0, MAPA_SOM_CAFE)
-        assert eval rw_desl("aterro") == ("calcada", 15, "images/bg/transicao_calcada.png", "audio/effects/passos.ogg", 1.0, None)
+        assert eval rw_desl("cafe") == ("elevador", 0, "images/bg/transicao_elevador_noite.png", RW_AUDIO_ASSETS["sfx"]["elevator_move"], 1.0, MAPA_SOM_CAFE)
+        assert eval rw_desl("aterro") == ("calcada", 15, None, RW_AUDIO_ASSETS["sfx"]["walk_sidewalk"], 1.0, None)
 
     # Ir para casa: mesma tela do meio, sem cobrar minutos; porta no fim.
     testcase volta_para_casa:
@@ -200,9 +203,11 @@ testsuite intermissoes:
         assert eval im_minutos == 210 and im_local == "mesa" and (game_hour, game_minute) == (15, 0)
         # O deslocamento entra no custo: observar no bandejão = 30 + 90.
         assert eval [o["minutos"] for o in im_opcoes(2) if o["acao"] == "observar"] == [120]
-        # Com 30 min sobrando, só conversar no mesmo prédio cabe.
+        # Com 30 min, conversas cabem no prédio; visitas curtas também podem caber.
         $ im_minutos = 30
-        assert eval im_opcoes(2) and all(o["acao"] == "conversar" and o["min_desloc"] == 0 for o in im_opcoes(2))
+        assert eval all(o["minutos"] <= 30 for o in im_opcoes(2))
+        assert eval [o for o in im_opcoes(2) if o["acao"] == "conversar"] and all(o["min_desloc"] == 0 for o in im_opcoes(2) if o["acao"] == "conversar")
+        assert eval {"visita_publica", "praia_curta"} <= {o["acao"] for o in im_opcoes(2)}
         $ im_minutos = 210
         # Com energia 1, ajudar (−2) fica fora, com o motivo escrito.
         $ energia_semana = 1
@@ -327,7 +332,10 @@ testsuite intermissoes:
         pause until screen "im_deslocamento"
         click pos (960, 540)
         pause until screen "im_transicao" timeout 5
+        pause 0.4
         click pos (960, 540)
+        pause until screen "cenario_endereco" timeout 5
+        keysym "K_RETURN"
         pause until screen "say" timeout 5
         assert eval IM_DIAG.telas[rw_telas:] == ["deslocamento", "transicao"]
         assert eval im_local == "bandejao" and (game_hour, game_minute) == (15, 30)
@@ -342,7 +350,10 @@ testsuite intermissoes:
         click "Conversar com Davi"
         pause until screen "im_transicao" timeout 5
         assert eval IM_DIAG.telas[-1] == "cartao"
+        pause 0.4
         click pos (960, 540)
+        pause until screen "cenario_endereco" timeout 5
+        keysym "K_RETURN"
         advance until screen "im_interior"
         assert eval im_local == "mesa" and im_minutos == 90
         click id "im_interior_mapa"
@@ -351,7 +362,10 @@ testsuite intermissoes:
         click id "im_encerrar"
         pause until screen "im_transicao" timeout 5
         assert eval IM_DIAG.telas[-1] == "cartao" and (game_hour, game_minute) == (17, 0)
+        pause 0.4
         click pos (960, 540)
+        pause until screen "cenario_endereco" timeout 5
+        keysym "K_RETURN"
         pause until screen "im_resumo" timeout 5
         assert eval (game_hour, game_minute) == (17, 0)
         click id "im_resumo_continuar"
@@ -361,28 +375,30 @@ testsuite intermissoes:
         assert eval im_feitas["startup"][2]["acoes"] == [["bandejao", "conversar", "st_estudante"], ["mesa", "conversar", "st_mobile"]]
 
     testcase mapa_como_lista:
+        parameter maior = [False, True]
         $ chosen_job = "corporativo"
+        $ persistent.texto_maior = maior
         $ persistent.im_mapa_lista = True
         run Call("im_intermissao", 1)
         pause until screen "im_abertura_cartao"
         click id "im_abrir_mapa"
         advance until screen "im_mapa"
+        assert eval not renpy.get_screen("im_mapa").scope["lista"]
+        click id "im_lista"
         assert eval renpy.get_screen("im_mapa").scope["lista"]
         click "Conversar com Kauã"
         advance until screen "im_interior"
         assert eval im_feitas["corporativo"][1]["acoes"] == [["baia", "conversar", "co_dev"]]
         click id "im_interior_mapa"
         pause until screen "im_mapa"
-        # A volta para casa (marcador + metrô) fecha sozinha em ~3 s.
-        click id "im_encerrar"
-        pause until screen "im_resumo" timeout 10
-        click id "im_resumo_continuar"
-        pause until eval im_semana_atual == 0
-
+        assert eval not renpy.get_screen("im_mapa").scope["lista"]
     testcase pular_pela_preferencia:
         $ chosen_job = "corporativo"
         $ persistent.im_pular = True
         run Call("im_intermissao", 1)
+        pause until screen "cenario_endereco" timeout 15
+        assert eval renpy.get_screen("cenario_endereco").scope["lugar"] == "republica"
+        keysym "K_RETURN"
         pause until eval im_feitas.get("corporativo", {}).get(1, {}).get("concluida")
         assert eval im_feitas["corporativo"][1]["pulada"] and im_fim == (17, 0)
         assert eval im_feitas["corporativo"][1]["acoes"] == [] and energia_mostrar

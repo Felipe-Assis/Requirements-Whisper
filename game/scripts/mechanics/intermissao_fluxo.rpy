@@ -32,12 +32,16 @@ label im_intermissao(semana):
     $ npc_encontros_migrar(semana)
     if persistent.im_pular:
         $ im_pular(semana)
+        if semana in (1, 2):
+            call im_ir_para_casa from _im_ir_para_casa_pulado_preferencia
         $ im_encerrar(semana)
         return
     $ im_tocar_musica()
     call screen im_abertura_cartao(semana)
     if _return == "pular":
         $ im_pular(semana)
+        if semana in (1, 2):
+            call im_ir_para_casa from _im_ir_para_casa_pulado_cartao
         $ im_encerrar(semana)
         $ im_restaurar_musica(im_musica_antes)
         return
@@ -118,7 +122,7 @@ label im_visitar(semana, pid):
 
 
 label im_deslocar(op):
-    # O marcador anda no mapa (~1 s), depois a tela de transição (1-2 s) com
+    # O marcador anda no mapa (~1 s), depois a tela de transição (2,5 s) com
     # som e relógio correndo (mapa-cidade.md §7). Clique, Enter ou Espaço
     # pulam. Com "Transições: desligadas": sem caminhada nem imagem, só um
     # cartão de texto de 1 s.
@@ -135,22 +139,39 @@ label im_deslocar(op):
     return
 
 
+label im_viagem_inicial(destino, hora, minuto):
+    # A hora combinada é a de chegada; o custo pertence só a este trajeto.
+    $ renpy.dynamic("im_primeiro_minutos", "im_primeiro_meio", "im_primeiro_desl")
+    $ im_primeiro_minutos, im_primeiro_meio = im_trajeto_lugares(MAPA_CASA, destino)
+    $ set_time(*_im_hm(hora * 60 + minuto - im_primeiro_minutos))
+    $ im_primeiro_desl = _im_desl_info({"minutos": im_primeiro_minutos, "meio": im_primeiro_meio, "de": MAPA_CASA, "para": destino}, __(MAPA_LUGARES[MAPA_CASA]["nome"]), __(MAPA_LUGARES[destino]["nome"]), None, cobra=True)
+    $ im_primeiro_desl["marcador"] = False
+    call im_trajeto_telas(im_primeiro_desl) from _im_trajeto_inicial
+    $ advance_minutes(im_primeiro_minutos)
+    return
+
+
 label im_ir_para_casa:
     # "Encerrar o tempo livre" = ir para casa: mesma sequência, sem cobrar
     # minutos (o tempo livre acabou), com a porta no fim.
     $ renpy.dynamic("im_desl")
     $ im_desl = im_deslocamento_casa_info()
     if im_desl is None:
+        if im_lugar_do_poi(im_local) == MAPA_CASA:
+            $ im_registro_bloco()["retorno_apresentado"] = True
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_casa
     call cenario_chegada("republica") from _cenario_chegada_casa
     $ im_tocar_som(im_desl["som_chegada"])
+    $ im_registro_bloco()["retorno_apresentado"] = True
     return
 
 
 label im_trajeto_telas(desl):
     # Caminhada do marcador e tela do meio (som com fade de 0,2 s), ou o
     # cartão de texto com as transições desligadas.
+    if desl.get("tela") and im_transicoes_ligadas() and not renpy.is_skipping():
+        $ im_preparar_variante(desl)
     $ rw_audio_transport(desl)
     if im_transicoes_ligadas():
         if desl["marcador"]:

@@ -22,7 +22,7 @@ Há dois pedidos sonoros diferentes: sons de ações e resultados com mais perso
 
 ## Registro dos pontos e conferência técnica
 
-IDs R01–R20 seguem os vinte tópicos numerados do relato, não a numeração das imagens. R21 e R22 preservam os dois pedidos gerais de áudio/feedback; R23 registra o complemento sobre emotes dos personagens. **Prioridades:** P0 = conteúdo ou controle prejudicado; P1 = orientação e consequência; P2 = acabamento e variedade. São prioridades propostas para execução, não defeitos já reproduzidos em uma nova partida.
+IDs R01–R20 seguem os vinte tópicos numerados do relato, não a numeração das imagens. R21 e R22 preservam os dois pedidos gerais de áudio/feedback; R23 registra o complemento sobre emotes dos personagens e R24 o relato posterior sobre fundos de deslocamento. **Prioridades:** P0 = conteúdo ou controle prejudicado; P1 = orientação e consequência; P2 = acabamento e variedade. São prioridades propostas para execução, não defeitos já reproduzidos em uma nova partida.
 
 | ID | Evidência e pedido | O que foi conferido | Encaminhamento e prioridade |
 |---|---|---|---|
@@ -49,6 +49,7 @@ IDs R01–R20 seguem os vinte tópicos numerados do relato, não a numeração d
 | R21 | Pedido geral: poucas pistas de acerto e sons de HUD fracos/sem personalidade; referência de sensação a Zelda. | `decisao` guarda primeira tentativa; `rw_audio_ui` já fornece eventos e priorização. Existir evento/arquivo não comprova que uma escolha dê retorno claro. Não houve audição nesta revisão. | Resposta adequada, revisão, apoio, registro e conclusão devem ter sinais diferentes; retorno no contexto e som curto original. Escolhas pessoais não recebem certo/errado. P1. |
 | R22 | **Complemento do autor:** até S4 da Saúde, poucas interjeições, “humns”, risos e longos intervalos sem feedback sonoro. | `rw_audio_character` usa prefixos de texto, cues com correspondência exata e espaçamento mínimo de três linhas por pessoa. Os logs distinguem reprodução/supressão; edição de texto pode deixar um cue sem correspondência. Não foi medida a densidade real. | Revisar cobertura e disparo, escutar S1–S4 e depois todas as rotas; adicionar gestos de voz contextualizados e variantes por personagem. Não resolver só aumentando volume ou tocando voz a cada fala. P1. |
 | R23 | **Complemento do autor:** em algumas reações, exibir emotes acima da cabeça, como exclamação, dúvida e pensamento; desenvolver iconografia própria e revisar as interações para introduzi-la. Duas referências visuais adicionais anexadas abaixo. | `reacoes_visuais.rpy` já contém reações de cena e `vn_sinal_releitura`, três pontos desenhados em posição fixa junto de um documento. Isso não constitui um sistema de emotes ancorados à cabeça. Há testes em `game/tests/reacoes_visuais.rpy` que verificam exibição/remoção sem mudar o estado. | Ampliar essa base com família visual própria, âncoras por personagem/pose e inserção editorial nas três rotas e encontros comuns; sincronizar com expressão e vocalização quando fizer sentido. P1 para expressividade, sem sinal obrigatório a cada fala. |
+| R24 | **Relato posterior do autor:** algumas transições de localidade aparecem sem fundo; também autorizou variantes de ônibus e metrô. | Com transições ligadas, `cenario_transicao` retornava `None` para alguns trajetos sem arte geograficamente adequada, e a tela mostrava só um cartão; um caminho inválido produzia erro. Com transições desligadas, o cartão estático é intencional. | Manter um fundo contextual quando faltar uma arte apropriada, sem representar outra rua ou hall como se fosse o lugar real. Alternar variantes disponíveis do mesmo meio e período sem repetição imediata, preservando a escolha do segmento em save/load e rollback. P1. |
 
 **Esclarecimento do autor sobre R23:** `?`, `!` e `...` são apenas exemplos. A iconografia deve explorar outras reações, símbolos e gestos gráficos conforme as interações do jogo, sem ficar limitada a esses três sinais ou à pontuação. No complemento seguinte, o autor também admite emojis redesenhados e simplificados na direção de arte do jogo e balões de pensamento com conteúdo. As duas cartelas anexadas abaixo são referências de possibilidades, sem obrigação de usar tudo.
 
@@ -156,6 +157,20 @@ Estas duas imagens complementam R23 e não são capturas do jogo nem novos defei
 A proposta usa dessas referências a clareza e a variedade das reações. Formas, cores e simplificação serão próprias do jogo. Emojis estilizados, sinais abstratos e balões de pensamento são alternativas a selecionar conforme cada interação; a inclusão das cartelas não significa copiar seus desenhos ou aplicar todos os exemplos.
 
 ## Verificação desta entrega documental
+
+### Complementos durante a implementação
+
+- **R27 — orientação com alternativa destacada:** o autor aprovou a orientação e pediu que, ao revelá-la, a alternativa recomendada também fique destacada, por exemplo com texto no accent vigente (amarelo em Trabalho) e/ou negrito. O destaque deve continuar visível quando o hover/foco muda, sem depender só de cor. Não selecionar nem avançar automaticamente; o jogador confirma com clique. Quando houver mais de uma solução defensável declarada, preservar essa pluralidade. Conferir contraste, teclado, texto maior e limpeza do destaque no menu seguinte.
+
+![Complemento do autor: alternativa recomendada em um menu da Compasso, com destaque azul atual e categoria Trabalho amarela](2026-11-14-playtest-jogabilidade/complemento-orientacao-destaque.png)
+
+O PNG original foi preservado separadamente no manifesto, sem renumerar as 21 capturas iniciais.
+
+- **R24 — transições sem fundo:** o autor relata telas sem imagem entre localidades. Investigar o caminho real, horário, preferência e carregamento antes de atribuir causa. Com transições habilitadas, todo percurso deve ter fundo válido e alternativa visual compatível com o meio e o período.
+- **R25 — ações no notebook:** o autor aprovou a direção atual do chat como referência de interação. O notebook ainda precisa evoluir nas ações: mensagem, anexo, documento, evidência e próximo passo devem formar fluxos compreensíveis, com retorno ao contexto e consequência real. Consultar um arquivo não concede conclusão ou acerto.
+- **R26 — variedade de transporte:** criar mais imagens de ônibus e metrô, variando ângulo, veículo, cor e cenário, além de dia/noite. Selecionar conforme o trajeto, evitando repetição imediata sem trocar o meio de transporte ou mudar a imagem de uma mesma viagem durante load/rollback. São novos pedidos textuais, sem novos anexos de playtest.
+
+Os resultados abaixo registram a entrega documental inicial; a implementação e suas revisões são acompanhadas no [registro de execução](../validacao/evolucao-jogabilidade-execucao.md).
 
 - 21 PNGs originais, total de 81.288.753 bytes; hashes SHA-256 e tamanhos conferidos contra os anexos de origem. O manifesto fica junto das imagens.
 - Duas referências adicionais de emotes preservadas e verificadas separadamente no mesmo manifesto, sem alterar os 21 números das capturas originais.
