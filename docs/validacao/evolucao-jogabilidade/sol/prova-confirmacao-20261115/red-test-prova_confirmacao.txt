@@ -1,0 +1,256 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.prova_confirmacao
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 45, in global.prova_confirmacao::duas_respostas_manuais_previa_desfazer_confirmar(maior=False)
+AssertionError: assert eval renpy.get_widget("prova_questao", "favor_confirmar", base=True).is_sensitive()
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/prova_confirmacao.rpy:45)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/prova_confirmacao.rpy:45)>
+File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\script.rpy", line 7, in script call
+  call scene_1_quarto from _scene_1_quarto
+File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 3, in script call
+  call favor_historia_prova("evento")
+File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\story\favores\02_prova.rpy", line 33, in script
+  call screen prova_questao(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_historia_asset("folha_prova", "artefatos"), solucao="registro_verificacao")
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 13, in testsuite global
+    testsuite prova_confirmacao:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 38, in testsuite prova_confirmacao
+    testcase duas_respostas_manuais_previa_desfazer_confirmar:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 45, in testcase duas_respostas_manuais_previa_desfazer_confirmar(maior=False)
+    assert eval renpy.get_widget("prova_questao", "favor_confirmar", base=True).is_sensitive()
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/prova_confirmacao.rpy:45)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/prova_confirmacao.rpy:45)>
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 3, in script call
+    call favor_historia_prova("evento")
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\story\favores\02_prova.rpy", line 33, in script
+    call screen prova_questao(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_historia_asset("folha_prova", "artefatos"), solucao="registro_verificacao")
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 13, in testsuite global
+    testsuite prova_confirmacao:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 38, in testsuite prova_confirmacao
+    testcase duas_respostas_manuais_previa_desfazer_confirmar:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 45, in testcase duas_respostas_manuais_previa_desfazer_confirmar(maior=True)
+    assert eval renpy.get_widget("prova_questao", "favor_confirmar", base=True).is_sensitive()
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/prova_confirmacao.rpy:75)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/prova_confirmacao.rpy:75)>
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 3, in script call
+    call favor_historia_prova("evento")
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\story\favores\02_prova.rpy", line 40, in script
+    "Você registra três guarda-chuvas disponíveis e compara a ficha com o suporte: a próxima consulta precisa mostrar a retirada."
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 13, in testsuite global
+    testsuite prova_confirmacao:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 68, in testsuite prova_confirmacao
+    testcase orientacao_nao_seleciona_nem_entrega_e_aceita_alternativa:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 75, in testcase orientacao_nao_seleciona_nem_entrega_e_aceita_alternativa(maior=False)
+    assert screen "prova_questao"
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/prova_confirmacao.rpy:75)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/prova_confirmacao.rpy:75)>
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 3, in script call
+    call favor_historia_prova("evento")
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\story\favores\02_prova.rpy", line 40, in script
+    "Você registra três guarda-chuvas disponíveis e compara a ficha com o suporte: a próxima consulta precisa mostrar a retirada."
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 13, in testsuite global
+    testsuite prova_confirmacao:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 68, in testsuite prova_confirmacao
+    testcase orientacao_nao_seleciona_nem_entrega_e_aceita_alternativa:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 75, in testcase orientacao_nao_seleciona_nem_entrega_e_aceita_alternativa(maior=True)
+    assert screen "prova_questao"
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 462, in execute
+    self.check_for_timeout(now)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "renpy/test/testexecution.py", line 508, in check_for_timeout
+    raise RenpyTestTimeoutError(f"TestCase timed out after {_test.timeout} seconds.")
+renpy.test.types.RenpyTestTimeoutError: TestCase timed out after 5.0 seconds.
+
+While running game code:
+renpy.test.types.RenpyTestTimeoutError: TestCase timed out after 5.0 seconds.
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 3, in script call
+    call favor_historia_prova("evento")
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\story\favores\02_prova.rpy", line 40, in script
+    "Você registra três guarda-chuvas disponíveis e compara a ficha com o suporte: a próxima consulta precisa mostrar a retirada."
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 13, in testsuite global
+    testsuite prova_confirmacao:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 101, in testsuite prova_confirmacao
+    testcase escape_e_carga_nao_entregam_rascunho:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 107, in testcase escape_e_carga_nao_entregam_rascunho
+    click id "favor_opcao_2"
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 462, in execute
+    self.check_for_timeout(now)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "renpy/test/testexecution.py", line 508, in check_for_timeout
+    raise RenpyTestTimeoutError(f"TestCase timed out after {_test.timeout} seconds.")
+renpy.test.types.RenpyTestTimeoutError: TestCase timed out after 5.0 seconds.
+
+While running game code:
+renpy.test.types.RenpyTestTimeoutError: TestCase timed out after 5.0 seconds.
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 9, in script call
+    call favor_historia_mostra("preparar")
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\story\favores\01_mostra.rpy", line 20, in script
+    menu (tipo="conversa"):
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 13, in testsuite global
+    testsuite prova_confirmacao:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 120, in testsuite prova_confirmacao
+    testcase mostra_chamada_direta_conserva_previa_e_cancelamento:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 126, in testcase mostra_chamada_direta_conserva_previa_e_cancelamento(maior=False)
+    click "Aceitar este favor"
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 462, in execute
+    self.check_for_timeout(now)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "renpy/test/testexecution.py", line 508, in check_for_timeout
+    raise RenpyTestTimeoutError(f"TestCase timed out after {_test.timeout} seconds.")
+renpy.test.types.RenpyTestTimeoutError: TestCase timed out after 5.0 seconds.
+
+While running game code:
+renpy.test.types.RenpyTestTimeoutError: TestCase timed out after 5.0 seconds.
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 9, in script call
+    call favor_historia_mostra("preparar")
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\story\favores\01_mostra.rpy", line 20, in script
+    menu (tipo="conversa"):
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 13, in testsuite global
+    testsuite prova_confirmacao:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 120, in testsuite prova_confirmacao
+    testcase mostra_chamada_direta_conserva_previa_e_cancelamento:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 126, in testcase mostra_chamada_direta_conserva_previa_e_cancelamento(maior=True)
+    click "Aceitar este favor"
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   162 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |   160 skipped |     0 not run
+[rpytest] Test cases :  3132 |     0 passed |     0 xfailed |     7 failed |     0 xpassed |  3125 skipped |     0 not run
+[rpytest] Test hooks :    15 |    15 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     4 |     0 passed |     0 xfailed |     4 failed |     0 xpassed |
+
+[rpytest] Time: 20.458 s
+[rpytest] Status: FAILED

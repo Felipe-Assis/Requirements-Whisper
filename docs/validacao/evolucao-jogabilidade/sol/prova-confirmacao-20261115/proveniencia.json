@@ -1,0 +1,35 @@
+{
+  "base": "f065f4fdc2588eba9481d5182d5542d8565d7fe6",
+  "branch": "Felipe-Assis/jogabilidade-sol",
+  "snapshot": "X:\\dev-tmp\\Requirements-Whisper\\sol-prova-confirmacao-20261115a\\snapshot",
+  "base_sources_digest": "96a7930f18bbb54d0d2bd687d97e852405c0a60a9b98dab29299457dcbb8b674",
+  "final_sources_digest": "6196d71b7773e4b2b03ad14ea0d4d57e050efd09205ff4b52e851161fe48c51c",
+  "base_sources_count": 423,
+  "final_sources_count": 424,
+  "changed_existing": [
+    "game/story/favores/00_comum.rpy",
+    "game/story/favores/02_prova.rpy",
+    "game/tests/ajuda_desafios.rpy"
+  ],
+  "new_test": "game/tests/prova_confirmacao.rpy",
+  "fonts_sha256": {
+    "DejaVuSans.ttf": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+    "DejaVuSans-Bold.ttf": "b184b89e3c1075f22f6b71575b6fc20d4972b3cfd3b23322ca6fd596dcaef167",
+    "TwemojiCOLRv0.ttf": "9a893e9fe925b66e0cde8dd9cc4d4dfb76491aec8c549387a4db7ffc379de22d"
+  },
+  "source_deltas": {
+    "game/story/favores/00_comum.rpy": "956421b2d874cf2c812fdbdcf5555b6a1937a7262d4435b64c0ed9fc25e319a3",
+    "game/story/favores/02_prova.rpy": "d3567affcff1333d0f3280ba39d138f73660e4c59fef15dc4b175d764f5e75bd",
+    "game/tests/ajuda_desafios.rpy": "08ffa817781e26dedc4a107e05116959bdc9e0fc47bda8e0e0c056c50d3a7548",
+    "game/tests/prova_confirmacao.rpy": "ca40a47a7cc9ab31d2fc72a0f36145b4a9a5508e110cb003ee7a26e02ce65ade"
+  },
+  "assets_searchpath_readonly": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game",
+  "savedirs": "primary explicit saves-* and secondary snapshot/game/saves, both exclusive X root",
+  "product_commit": "67b1085497c47761b99dd2c6ce96c4269e6008c8",
+  "python_test_sha256": "ab410b86725ccff12c0fb927a7a4fb75ba44335d8b5b989d4653e22d4677ba7a",
+  "representative_assets_sha256": {
+    "images\\favores\\objetos\\cartoes_mostra_amarelo.png": "7517ee6ed85903113c0ac651fa5a9095c36f521adec386bebdf640e9742d6ae3",
+    "images\\favores\\objetos\\cartoes_mostra_branco.png": "f67a3a83bb7eeea1d3948c7a5aac0a5a6527630d233bb5534b29be454d46a6c1",
+    "images\\favores\\objetos\\cartoes_mostra_petroleo.png": "76663f02047d47af3125e175a0f92efe4693da14b91d196542a180996a6a4f8e"
+  }
+}

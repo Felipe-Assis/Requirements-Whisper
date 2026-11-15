@@ -1,0 +1,107 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.prova_confirmacao::orientacao_nao_seleciona_nem_entrega_e_aceita_alternativa
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1453, in execute
+    if (not self.condition.ready()) ^ self.xfail:
+            ~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testast.py", line 1053, in ready
+    return bool(scoped_eval(self.expr))
+                ~~~~~~~~~~~^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1624, in scoped_eval
+    return renpy.test.testexecution.scoped_eval(expr)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testexecution.py", line 202, in scoped_eval
+    return renpy.python.py_eval(expr, globals=globals, locals=scope)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1308, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1301, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/tests/prova_confirmacao.rpy", line 90, in <module>
+    assert eval renpy.get_widget("prova_questao", "favor_confirmar", base=True).is_sensitive()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'is_sensitive'
+
+While running game code:
+  File "game/tests/prova_confirmacao.rpy", line 90, in <module>
+    assert eval renpy.get_widget("prova_questao", "favor_confirmar", base=True).is_sensitive()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'is_sensitive'
+File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\script.rpy", line 7, in script call
+  call scene_1_quarto from _scene_1_quarto
+File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 3, in script call
+  call favor_historia_prova("evento")
+File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\story\favores\02_prova.rpy", line 40, in script
+  "Você registra três guarda-chuvas disponíveis e compara a ficha com o suporte: a próxima consulta precisa mostrar a retirada."
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 13, in testsuite global
+    testsuite prova_confirmacao:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 68, in testsuite prova_confirmacao
+    testcase orientacao_nao_seleciona_nem_entrega_e_aceita_alternativa:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 90, in testcase orientacao_nao_seleciona_nem_entrega_e_aceita_alternativa(maior=False)
+    assert eval renpy.get_widget("prova_questao", "favor_confirmar", base=True).is_sensitive()
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/prova_confirmacao.rpy:76)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/prova_confirmacao.rpy:76)>
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 3, in script call
+    call favor_historia_prova("evento")
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\story\favores\02_prova.rpy", line 40, in script
+    "Você registra três guarda-chuvas disponíveis e compara a ficha com o suporte: a próxima consulta precisa mostrar a retirada."
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 13, in testsuite global
+    testsuite prova_confirmacao:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 68, in testsuite prova_confirmacao
+    testcase orientacao_nao_seleciona_nem_entrega_e_aceita_alternativa:
+  File "X:\dev-tmp\requirements-whisper\sol-prova-confirmacao-20261115a\snapshot\game\tests\prova_confirmacao.rpy", line 76, in testcase orientacao_nao_seleciona_nem_entrega_e_aceita_alternativa(maior=True)
+    assert screen "prova_questao"
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   162 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |   160 skipped |     0 not run
+[rpytest] Test cases :  3132 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |  3130 skipped |     0 not run
+[rpytest] Test hooks :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     6 |     5 passed |     0 xfailed |     1 failed |     0 xpassed |
+
+[rpytest] Time: 3.271 s
+[rpytest] Status: FAILED

@@ -368,11 +368,11 @@ class AjudaTests(unittest.TestCase):
         self.f("st_gastos_resolver")
         self.assertTrue(self.f("st_gastos_pronto"))
 
-    def test_prova_e_copa_reutilizam_respostas_e_revisao_reais(self):
+    def test_prova_orienta_e_copa_mantem_revisao_real(self):
         source = (ROOT / "game/story/favores/02_prova.rpy").read_text(encoding="utf-8-sig")
         self.assertIn('solucao="registro_verificacao"', source)
         self.assertIn('solucao="ambiguidade"', source)
-        self.assertIn('action Return(solucao)', source)
+        self.assertNotIn('action Return(solucao)', source)
         copa = (ROOT / "game/scripts/mechanics/campeonato.rpy").read_text(encoding="utf-8-sig")
         self.assertIn('Return(("revisao" if etapa == "conferir" else "delegar", aba))', copa)
 
