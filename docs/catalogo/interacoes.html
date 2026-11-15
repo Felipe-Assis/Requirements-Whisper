@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guia das interfaces e atividades interativas de The Requirements Whisperer, com estado e evidências identificados.">
+  <title>Interações do jogo — The Requirements Whisperer</title>
+  <link rel="stylesheet" href="integral.css">
+  <link rel="stylesheet" href="interacoes.css">
+  <script defer src="interacoes-data.js"></script>
+  <script defer src="interacoes.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o catálogo</a>
+  <header class="catalog-head"><a href="index.html" class="back-link">← Catálogo</a><p class="eyebrow">THE REQUIREMENTS WHISPERER · GUIA DE JOGO</p></header>
+  <main id="conteudo">
+    <section class="interaction-hero">
+      <p class="eyebrow">TELAS, ATIVIDADES E ESCOLHAS</p>
+      <h1>O que você pode fazer<br>em cada etapa.</h1>
+      <p>Um guia das interfaces que aparecem durante as três rotas. As descrições vêm do código integrado; cada galeria identifica o que foi capturado no motor e o que ainda aguarda evidência.</p>
+      <div class="proof-note"><strong>Estado do catálogo:</strong> capturas feitas no Ren’Py são provas de um estado específico. Uma reserva não confirma presença, e abrir um documento não registra acerto por si só.</div>
+      <nav class="quick-links" aria-label="Documentação relacionada">
+        <a href="integral.html">Atlas integral</a><a href="oficinas.html">Oficinas e minigames</a><a href="sidequests.html">Sidequests</a><a href="navegacao.html">Navegação</a><a href="audio.html">Áudio e favores</a>
+      </nav>
+    </section>
+    <section class="catalog-tools" aria-label="Busca e filtros">
+      <label class="search-label" for="interaction-search">Buscar uma interação</label>
+      <input id="interaction-search" type="search" placeholder="Ex.: notebook, reserva, Farol" autocomplete="off">
+      <div class="filter-row"><label for="family-filter">Família</label><select id="family-filter"><option value="">Todas as famílias</option></select><label for="route-filter">Rota</label><select id="route-filter"><option value="">Todas as rotas</option></select></div>
+      <p id="result-count" role="status" aria-live="polite"></p>
+    </section>
+    <nav id="catalog-index" class="catalog-index" aria-label="Índice de interações"></nav>
+    <section id="interaction-cards" class="interaction-grid" aria-label="Interações"></section>
+    <section class="pending-panel" id="pendencias">
+      <p class="eyebrow">AINDA SEM EVIDÊNCIA NESTA VERSÃO</p>
+      <h2>Integrações em andamento</h2>
+      <p>R28 (Otávio, Edson e CGs) e R29 (viagens estáticas contextuais) seguem em desenvolvimento. As telas finais e capturas dependem da integração; nenhuma imagem de substituição foi criada.</p>
+      <ul><li><strong>R28 · personagens e CGs:</strong> pendente de integração na main e de captura do estado jogável.</li><li><strong>R29 · viagens contextuais:</strong> pendente de integração na main e de captura dos contextos finais.</li></ul>
+    </section>
+    <details class="evidence-box"><summary>Como ler as evidências</summary><p>“Capturado” significa que a imagem veio de uma execução do Ren’Py; não valida escolhas que não aparecem nela. “Documentado” aponta para uma página existente que detalha o fluxo. “Pendente” identifica a parte que ainda não foi integrada ou que não foi capturada nesta rodada.</p><p>O manifesto em <a href="capturas-interacoes/manifesto.json">capturas-interacoes/manifesto.json</a> registra origem, hashes, HEAD, cena/estado, dimensões e método. Arquivos de captura não são mockups do jogo.</p></details>
+  </main>
+  <footer class="interaction-footer"><a href="index.html">Voltar ao catálogo</a><span>The Requirements Whisperer · documentação local</span></footer>
+</body>
+</html>
