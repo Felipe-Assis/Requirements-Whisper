@@ -37,12 +37,25 @@ testsuite catalogo_interacoes_capturas:
         run Jump("rw_teste_oficina_saude_ui")
         pause until screen "sa_oficina_cadastro_tela"
         screenshot rw_insp.cap("catalogo_saude_entrada")
-        click id "sa_cadastro_passo_gravar"
+        click id "sa_cadastro_passo_validar"
+        pause until eval sa_cadastro_selecionado == "validar"
         click id "sa_cadastro_posicao_0"
-        pause 0.2
+        pause until eval sa_cadastro_ordem == ["validar", "gravar", "duplicidade"]
+        assert eval sa_cadastro_ordem == ["validar", "gravar", "duplicidade"]
         screenshot rw_insp.cap("catalogo_saude_ordem")
+
+        # Retorna a ordem observada antes de ensaiar a duplicata: gravar antes de validar.
+        click id "sa_cadastro_passo_gravar"
+        pause until eval sa_cadastro_selecionado == "gravar"
+        click id "sa_cadastro_posicao_0"
+        pause until eval sa_cadastro_ordem == ["gravar", "validar", "duplicidade"]
+        run Function(renpy.get_widget("sa_oficina_cadastro_tela", "sa_cadastro_rolagem").yadjustment.change, 520)
         click id "sa_cadastro_teste_duplicata"
-        pause 0.2
+        pause until eval sa_cadastro_caso == "duplicata" and "duplicata" in sa_cadastro_resultados
+        assert eval sa_cadastro_resultados["duplicata"]["resultado"] == "duplicata"
+        assert eval sa_cadastro_resultados["duplicata"]["indevida"] is True
+        assert eval len(sa_cadastro_resultados["duplicata"]["depois"]) > len(sa_cadastro_resultados["duplicata"]["antes"])
+        pause until eval renpy.get_widget("sa_oficina_cadastro_tela", "sa_cadastro_resultado") is not None
         screenshot rw_insp.cap("catalogo_saude_resultado")
         click id "sa_cadastro_resolver"
         pause until screen "aprendizagem_oficina_orientacao"
