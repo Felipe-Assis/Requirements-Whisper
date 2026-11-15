@@ -1,4 +1,9 @@
 # Complementa atividades/mecanicas com persistência e interação dos documentos.
+label rw_checklist_teste:
+    call screen av_documento_tela(sa_checklist_documento())
+    "Fim da consulta do checklist."
+    return
+
 label rw_doc_insp_plano(rota):
     if rota == "startup":
         call atividade_planejamento("rw_doc_plano_st", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2)
@@ -20,6 +25,20 @@ testsuite documentos:
 
     after testcase:
         $ persistent.texto_maior = renpy._rw_doc_maior
+
+    testcase checklist_consulta_sem_credito:
+        parameter maior = [False, True]
+        $ chosen_job = "saude"
+        $ persistent.texto_maior = maior
+        $ sa_checklist_disponivel = True
+        $ rw_antes = (dict(aprendizagem), set(registros))
+        $ rw_checklist = notebook_documento("sa_doc_checklist_inspecao")
+        assert eval rw_checklist is not None and len(rw_checklist["linhas"]) == 5
+        run Call("rw_checklist_teste")
+        pause until screen "av_documento_tela"
+        click id "av_documento_voltar"
+        pause until "Fim da consulta do checklist."
+        assert eval (dict(aprendizagem), set(registros)) == rw_antes
 
     testcase editor_enter_nao_pula_e_save_restaura:
         parameter maior = [False, True]

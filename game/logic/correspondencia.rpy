@@ -1,7 +1,22 @@
 # A correspondência lê fatos do roteiro; abrir o notebook não cria entregas.
 default notebook_mensagens_lidas = set()
+default sa_checklist_disponivel = False
 
 init python:
+    def sa_checklist_documento():
+        return {"id": "sa_doc_checklist_inspecao", "rota": "saude",
+            "titulo": _("ByeByeFumo · checklist de inspeção"),
+            "origem": _("Revisão de requisitos"), "estado": _("Material de consulta"),
+            "corpo": _("Perguntas para examinar cada requisito:"),
+            "linhas": [
+                (_("Informação ausente"), _("Alguma informação importante está ausente?")),
+                (_("Ambiguidade"), _("Existe dupla interpretação?")),
+                (_("Consistência"), _("Alguma regra é inconsistente ou contraditória?")),
+                (_("Contexto"), _("Algum detalhe foge do contexto ou da linguagem do usuário?")),
+                (_("Teste"), _("O requisito é testável, específico e mensurável?")),
+            ],
+            "limite": _("A consulta não registra uma resposta nem comprova aprendizagem.")}
+
     def notebook_projeto_escolhido():
         if getattr(store, "chosen_job", "") in ROUTES:
             return True
@@ -28,6 +43,8 @@ init python:
         """Documentos da rota, derivados somente de fatos já disponíveis."""
         rota = rota or current_route()
         documentos = []
+        if rota == "saude" and (store.sa_checklist_disponivel or "saude_reg_inspecao" in store.registros):
+            documentos.append(sa_checklist_documento())
         if _notebook_recebimento(rota):
             if rota == "saude":
                 documentos.append({
