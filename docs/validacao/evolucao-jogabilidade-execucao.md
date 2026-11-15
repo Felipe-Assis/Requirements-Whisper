@@ -20,10 +20,10 @@ Run Orca: `run_1468f91d1609`. Briefs e relatórios de coordenação: `X:\dev-tmp
 
 | Frente | Modelo solicitado | Responsabilidade | Estado |
 |---|---|---|---|
-| Continuidade | Terra (`gpt-6.1-terra`) | E2; E1 em documentos, checklist e narração | A despachar |
-| Aprendizagem e agenda | Sol (`gpt-6.1-sol`) | E5/E6; E1 em janela e painel das noites | A despachar |
-| Dispositivos | Sonnet | E3/E4, abertura, tutorial, celular, notebook e objetos | A despachar |
-| Audiovisual | Opus | E7, sons, vocalizações, emotes próprios e curadoria | A despachar |
+| Continuidade | Terra (`gpt-6.1-terra`) | E2; E1 em documentos, checklist e narração | Despachado: `task_ce48205da7bb` / `ctx_943efdd9a2f8` |
+| Aprendizagem e agenda | Sol (`gpt-6.1-sol`) | E5/E6; E1 em janela e painel das noites | Início ainda não confirmado: `task_83ce84ccb6ca` / `ctx_b075e1ef0d34` |
+| Dispositivos | Sonnet | E3/E4, abertura, tutorial, celular, notebook e objetos | Despachado: `task_c485113ad3ab` / `ctx_999dfb850d3d` |
+| Audiovisual | Opus | E7, sons, vocalizações, emotes próprios e curadoria | Despachado: `task_fed5b6cd9a3d` / `ctx_ff6d9b82c010` |
 | Revisão e integração | Coordenador + revisor independente | Revisão por frente e E8 | Pendente |
 
 Cada implementador faz commits na própria branch e reporta evidências. O coordenador integra na branch principal local somente após revisão; sem push. Workers não iniciam outros reviewers ou subagentes para evitar duplicação. A revisão independente é disparada pelo coordenador sobre o diff completo da frente.
@@ -68,5 +68,7 @@ Decisão: considerar aprovada a direção e suas variantes reversíveis dentro d
 ## Evidências e limites
 
 Ainda não há implementação nem resultado de teste desta execução. Cada frente deve regenerar baseline e validar seu código. Não confundir os resultados documentais da revisão com validação de runtime.
+
+Os quatro checkouts Orca estão em `C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-{terra,sol,sonnet,opus}`. Sonnet/Opus retornaram `ready`; Terra consta `ready` no inventário. Sol consta vivo, mas o Orca ainda não observou o início do turno; uma leitura da tela mostrou o brief no compositor. Não reenviar o brief nem criar substituto sem prova do estado. Acompanhar a recuperação pela mesma tarefa/dispatch, conforme os recibos do Orca.
 
 Nenhum Docker é necessário. Não remover recursos de outras sessões. O checkout principal já continha arquivos e alterações de outras atividades, registrados pelo `git status` inicial; permanecem sob responsabilidade de seus autores.
