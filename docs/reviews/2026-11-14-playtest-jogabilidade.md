@@ -157,6 +157,14 @@ A proposta usa dessas referências a clareza e a variedade das reações. Formas
 
 ## Verificação desta entrega documental
 
+### Complementos durante a implementação
+
+- **R24 — transições sem fundo:** o autor relata telas sem imagem entre localidades. Investigar o caminho real, horário, preferência e carregamento antes de atribuir causa. Com transições habilitadas, todo percurso deve ter fundo válido e alternativa visual compatível com o meio e o período.
+- **R25 — ações no notebook:** o autor aprovou a direção atual do chat como referência de interação. O notebook ainda precisa evoluir nas ações: mensagem, anexo, documento, evidência e próximo passo devem formar fluxos compreensíveis, com retorno ao contexto e consequência real. Consultar um arquivo não concede conclusão ou acerto.
+- **R26 — variedade de transporte:** criar mais imagens de ônibus e metrô, variando ângulo, veículo, cor e cenário, além de dia/noite. Selecionar conforme o trajeto, evitando repetição imediata sem trocar o meio de transporte ou mudar a imagem de uma mesma viagem durante load/rollback. São novos pedidos textuais, sem novos anexos de playtest.
+
+Os resultados abaixo registram a entrega documental inicial; a implementação e suas revisões são acompanhadas no [registro de execução](../validacao/evolucao-jogabilidade-execucao.md).
+
 - 21 PNGs originais, total de 81.288.753 bytes; hashes SHA-256 e tamanhos conferidos contra os anexos de origem. O manifesto fica junto das imagens.
 - Duas referências adicionais de emotes preservadas e verificadas separadamente no mesmo manifesto, sem alterar os 21 números das capturas originais.
 - Links locais dos três documentos conferidos e `git diff --check` sem erros. R01–R23 cobertos no registro e nas entregas do plano, incluindo o complemento de emotes.

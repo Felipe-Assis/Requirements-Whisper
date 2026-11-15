@@ -21,10 +21,10 @@ Run Orca: `run_1468f91d1609`. Briefs e relatórios de coordenação: `X:\dev-tmp
 | Frente | Modelo solicitado | Responsabilidade | Estado |
 |---|---|---|---|
 | Continuidade | Terra (`gpt-6.1-terra`) | E2; E1 em documentos, checklist e narração | Parcial/falhou; continuação solicitada ao mesmo worker |
-| Aprendizagem e agenda | Sol (`gpt-6.1-sol`) | E5/E6; E1 em janela e painel das noites | Trabalho observado no terminal: `task_83ce84ccb6ca` / `ctx_b075e1ef0d34` |
+| Aprendizagem e agenda | Sol (`gpt-6.1-sol`) | E5/E6; E1 em janela e painel das noites | Implementação reportada; revisão independente em andamento |
 | Dispositivos | Sonnet | E3/E4, abertura, tutorial, celular, notebook e objetos | Despachado: `task_c485113ad3ab` / `ctx_999dfb850d3d` |
-| Audiovisual | Opus | E7, sons, vocalizações, emotes próprios e curadoria | Despachado: `task_fed5b6cd9a3d` / `ctx_ff6d9b82c010` |
-| Arte gerada | Codex Terra (`gpt-6.1-terra`) + imagegen | Bitmaps padronizados para objetos/emotes e lacunas reais das interfaces | Despachado: `task_b9d3f439321d` / `ctx_a047704822b6` |
+| Audiovisual | Opus | E7, sons, vocalizações, emotes próprios e curadoria | Implementação reportada; revisão independente em andamento |
+| Arte gerada | Codex Terra (`gpt-6.1-terra`) + imagegen | Bitmaps padronizados para objetos/emotes e lacunas reais das interfaces | Assets revisados e integrados; ensaio nos consumidores pendente |
 | Revisão e integração | Coordenador + revisor independente | Revisão por frente e E8 | Pendente |
 
 Cada implementador faz commits na própria branch e reporta evidências. O coordenador integra na branch principal local somente após revisão; sem push. Workers não iniciam outros reviewers ou subagentes para evitar duplicação. A revisão independente é disparada pelo coordenador sobre o diff completo da frente.
@@ -100,17 +100,37 @@ Foi preparada revisão independente Terra sobre todo o diff `02d33fc..HEAD` da f
 
 Revisão `task_0ec85dcac249` / `ctx_30d82a657397`, HEAD `4fef5dc`: **SPEC aprovado; QUALIDADE aprovada**, sem achados Critical/Important. Menores a acompanhar no conjunto: consolidar o estado final de `direcao-inventario.md`; conferir contraste dos pequenos traços do emote de riso no escuro; conferir notebook/caneta da mochila junto ao resumo textual a 128 px. As margens de alpha não demonstraram corte visível. Pacote de assets liberado para integração; calibração/ensaio no motor continuam requisitos dos consumidores.
 
+Assets integrados na `main` local pelos commits `06c0a2b`, `c5162c3`, `42ff263`, `26d017a`, `871ddfe` e merge da branch de origem, com `git merge-base --is-ancestor 4fef5dc main` confirmado. Revisão independente permanente em [arte-review.md](evolucao-jogabilidade/arte-review.md). Sonnet e Opus foram autorizados a incorporar a `main` em suas próprias branches após checkpoint para consumir os arquivos reais, sem cópias soltas ou substituição por fallback no aceite final. O worktree de arte ainda não foi removido: os consumidores podem precisar consultá-lo e existem os arquivos não rastreados `0` e `n` de origem preexistente a esclarecer antes de qualquer limpeza.
+
 Contrato Sol → Terra: `escrita_evidencias_tela` associa `ESCRITA_PERGUNTAS` a trecho exato do requisito/critério em `escritas[eid]`; localizar trecho não marca checklist nem julga semântica. O documento de checklist permanece consulta, sem conceder aprovação. Sol foi orientado a usar a API semântica de áudio acordada, sem som duplicado pelo caminho legado.
 
 ## Evidências e limites
 
-Ainda não há implementação nem resultado de teste desta execução. Cada frente deve regenerar baseline e validar seu código. Não confundir os resultados documentais da revisão com validação de runtime.
+Há implementação e verificações intermediárias relatadas abaixo, mas ainda não há aceite integrado das três campanhas. Cada frente deve regenerar baseline e validar seu código. Não confundir os resultados documentais da revisão com validação de runtime.
+
+### Revisões independentes de aprendizagem/agenda e audiovisual
+
+Sol entregou E5/E6 e composição da noite em `ad16763`, `aa4e883`, `8c7d0d4`, `d1bd098`, com checkout limpo. Relatou 54 testes Python e 104 casos dirigidos no SDK passando, quatro casos SDL repeat adicionais e lint baseline/final limpos. A revisão independente Terra é `task_3470db43d8a0` / `ctx_5ceffa4a781e`; pacote do código cobre `983d1df..8c7d0d4`, com atualização documental posterior a conferir. Nenhuma campanha integral ou audição foi alegada. Hooks de Opus/Terra precisam de verificação integrada.
+
+Limpeza Sol bloqueada por política: `X:\dev-tmp\Requirements-Whisper\sol-aprendizagem-agenda-20261114a` permanece com saves sintéticos e saídas reproduzíveis; evidências pequenas já estão na branch. O coordenador recusou repetir a exclusão em outro terminal como contorno e autorizou retenção identificada com responsabilidade/revisão no fechamento. A implementação pode ser revisada com essa pendência ambiental explícita, sem alegar entrega totalmente limpa.
+
+Opus entregou `db5f3d1..83f4e0d` (incluindo merge dos assets da `main`): API semântica, regras vocais, 101 deixas curadas, 70 takes alternados, SFX originais, runtime de emotes, âncoras e 31 momentos nas três rotas/Joice. Relatou lint limpo, 72 testes Python, suítes de áudio/reação/emotes no motor e autopiloto das três rotas até epílogo sem erros. Trace acelerado/dummy comprova cobertura, não audibilidade/ritmo; escuta humana permanece não realizada. `tools/audio/test_bindings` também falha na base, conforme reprodução relatada.
+
+Revisão independente Opus do audiovisual: `task_f888c925b350` / `ctx_b4ad32976f69`, intervalo `22a4737..83f4e0d`. Pendências de cobertura registradas para E7/E8: favores com tag genérica `favor_pessoa` e convivência ainda sem emotes; câmera precisa ser confrontada com a direção; hooks dos outros owners e catálogo final dependem da integração. Saúde S1–S4 ficou em 6,2 falas por reação na medida estática; outras partes em 13–14, sem impor a hipótese de densidade como quota. A curadoria precisa ser julgada também por contexto, especialmente os risos.
 
 ### Retorno parcial de continuidade
 
 Terra reportou `task_ce48205da7bb` / `ctx_943efdd9a2f8` como `failed`/parcial, com commits `a36993d`, `f2072c1`, `21e32b2`, `bfbb804`, `52b2e44`, `8e083b2`. Implementou mapa por padrão, checklist consultável, duração/proteção de trajetos e primeira viagem nas três rotas. Relatou lint limpo, regressões dirigidas no motor e 16 testes Python passando. `intermissoes::transicoes_e_sons` falhou; não há aceite da suíte nem da frente.
 
 Pendências declaradas: retornos S1/S2, 18 âncoras, documentos/narrações equivalentes e validações de acessibilidade/continuidade. A próxima rodada foi reduzida a diagnosticar a falha, fechar retornos S1/S2 e verificar custo/ordem de viagem no motor. Mantida a mesma frente; nenhum commit parcial será tratado como E1/E2 completos. Relatório detalhado no arquivo `terra-continuidade-report.md` da coordenação.
+
+Continuação de Terra iniciada como `task_16681026ebb7` / `ctx_9974bbd1586f`, no mesmo terminal/checkout. Sua tarefa é o lote focado acima; as outras pendências permanecem abertas para rodada posterior, não foram descartadas.
+
+Decisão narrativa para GranaGo S1: o encerramento do tempo livre de sexta pode já levar à República por outro meio. O incidente obrigatório do lançamento duplicado passa a sábado da mesma semana, numa volta de saída pessoal de ônibus, com cartão explícito antes do novo percurso; não pressupõe expediente no sábado nem participação em atividade opcional. Preservar 19h40 no registro, ajustar sexta → sábado e compra na saída do coworking → compra nessa saída pessoal. Não cobrar outra vez o bloco de sexta. Conferir referências posteriores e cues por texto exato. Segunda da entrevista permanece futura. Essa solução mantém o evento de aprendizagem sem duplicar uma mesma volta.
+
+Terra informou alteração das referências em `st_03_casa_sem1`, `st_04_preparacao` e `st_08_casa_sem2`, com novo label `st_incidente_onibus`. Encaminhado a Opus para conferir cues editoriais/heurísticos e os manifests de voz, SFX e transições após integrar o diff final. Na base há cue de voz em `st_04` e de fim de dia em `st_08`; os textos desses cues parecem preservados, mas números de linha não devem ser tratados como identidade de evento. O teste de continuidade deve verificar transporte real, estado e horário em caminho novo/legado.
+
+Contrato de acessibilidade de emotes: Opus fornece `persistent.vn_emotes` (True por padrão) e `screen vn_emote_preferencia()`, botão `pref_vn_emotes`. Sol adiciona `use vn_emote_preferencia` nas Preferências junto de `pref_vida_movimento`, com tratamento da dependência enquanto as branches estão separadas. Não criar outro default/controle para a mesma preferência.
 
 Contrato E5/E4 → E7: Opus expõe `rw_audio_feedback(evento)` para `confirmacao`, `adequado`, `revisar`, `apoio`, `registro`, `item_recebido`, `item_emprestado`, `item_devolvido`, `mensagem`, `missao`, `conclusao`, `fim_dia`. O dono do retorno/mutação chama a API, sem som duplicado por outro caminho; não criar novo bus de ouvintes. `INVENTARIO_EVENTOS` atual recebe apenas `item_name`, sem tipo. Consumidores devem preservar idempotência e a distinção entre consulta e evento real.
 
@@ -121,3 +141,12 @@ Bloqueio informado pelo Terra: a revisão automática rejeitou o comando combina
 Os quatro checkouts iniciais Orca estão em `C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-{terra,sol,sonnet,opus}`. Sonnet/Opus retornaram `ready`; Terra consta `ready` no inventário. Sol inicialmente constava `start_unknown`, com brief no compositor. Uma leitura posterior do mesmo terminal confirmou implementação e execução de regressões, sem necessidade de reenvio do brief nem criação de substituto. O estado inicial do Orca estava desatualizado; não deve ser usado como prova de ausência de trabalho. A frente de arte adicional está registrada acima.
 
 Nenhum Docker é necessário. Não remover recursos de outras sessões. O checkout principal já continha arquivos e alterações de outras atividades, registrados pelo `git status` inicial; permanecem sob responsabilidade de seus autores.
+# Atualização de coordenação: R24–R26 e correções de revisão
+
+Pedidos adicionais preservados na revisão, direção e plano: transições sem fundo (diagnóstico aberto), chat aprovado como referência e aprofundamento das ações do notebook, variações ilustradas de ônibus/metrô. Terra recebeu responsabilidade pelo diagnóstico e seleção; Sonnet pelo fluxo de ações; arte Codex produziu quatro fundos no commit `258aefe`, ainda sem aceite independente ou integração.
+
+Continuação Sol: `task_4d8cf50797dd` / `ctx_6873cc11c00e`. Rodada 1/5 de correção após SPEC/QUALIDADE não aprovados: separar adequação de autonomia, impedir conquista independente após apoio, contextualizar dicas; verificar reentrada sonora, recarga de save anterior ao apoio e modal com Enter mantido. Três Important abertos; clipping Minor e limites de save precisam de triagem e evidência, sem inventar estado global persistente.
+
+Revisão audiovisual recebida: SPEC parcial, QUALIDADE com cinco Important e nenhum Critical. Rodada 1/5 enviada ao implementador original como `task_61db9d8828e9` / `ctx_ce8bd11ef4cf`, base de revisão `83f4e0d`: eventos acesso/kit incompatíveis, fila/prioridades sonoras, câmera dos emotes, riso fora de contexto e alternância de takes ainda sem conteúdo ouvido. Decisão de liberação: os novos takes alternados ficam desligados por padrão até verificação de conteúdo; arquivos/proveniência permanecem para escuta A/B, sem alegar audição feita. Cobertura de missão/conclusão/confirmação, favores/convivência/celular e integração continua aberta. Minor M1–M9 do relatório devem ser triados na revisão final, incluindo HUD, sobreposição, regex, i18n e contagens documentais.
+
+Arte de transportes: `task_cee7d5f2bad4` / `ctx_022f59298673` entregue, quatro PNGs opacos 1920×1080 e folha comparativa. Relatório `codex-transicoes-report.md` na coordenação; pendentes revisão independente e ensaio da HUD no motor. Não tratar geração dos fundos como comprovação de correção das transições vazias.
