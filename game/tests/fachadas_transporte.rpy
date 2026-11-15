@@ -46,6 +46,19 @@ init python:
             fila.extend(item.visit())
         return textos
 
+    def rw_ft_tem_dinamico(nome):
+        raiz = renpy.get_screen(nome)
+        fila, vistos = ([raiz] if raiz else []), set()
+        while fila:
+            item = fila.pop()
+            if item is None or id(item) in vistos:
+                continue
+            vistos.add(id(item))
+            if isinstance(item, renpy.display.layout.DynamicDisplayable):
+                return True
+            fila.extend(item.visit())
+        return False
+
 label rw_fachadas_deslocar:
     call im_deslocar({"poi": rw_ft_poi})
     $ im_mostrar_local({"poi": rw_ft_poi})
@@ -95,7 +108,8 @@ label rw_variantes_save:
 testsuite fachadas_transporte:
     enabled False
     before testcase:
-        $ renpy._rw_ft_prefs = (_preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO, _preferences.get_mute("sfx"), persistent.vida_movimento)
+        $ renpy._rw_ft_prefs = (_preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO, _preferences.get_mute("sfx"), persistent.vida_movimento, persistent.texto_maior)
+        $ renpy.stop_skipping()
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -112,7 +126,7 @@ testsuite fachadas_transporte:
         $ im_minutos = 240
     after testcase:
         run Function(rw_ft_restaurar_fontes)
-        $ _preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO, rw_ft_mute_antigo, persistent.vida_movimento = renpy._rw_ft_prefs
+        $ _preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO, rw_ft_mute_antigo, persistent.vida_movimento, persistent.texto_maior = renpy._rw_ft_prefs
         $ _preferences.set_mute("sfx", rw_ft_mute_antigo)
 
     testcase chegada_inicial_tem_percurso:
@@ -129,13 +143,17 @@ testsuite fachadas_transporte:
 
     testcase transicao_sem_arte_tem_fundo:
         parameter imagem = [None, "images/arquivo_inexistente.png"]
+        parameter cartao = [False, True]
         $ rw_ft_info = im_deslocamento_info({"poi": "bandejao"})
         $ rw_ft_info["imagem"] = imagem
         $ rw_ft_info["duracao"] = 30.0
-        $ rw_ft_cartao = False
+        $ MAPA_TEMPO_CARTAO = 30.0
+        $ rw_ft_cartao = cartao
         run Call("rw_fachadas_transicao_sem_arte")
         pause until screen "im_transicao"
         assert eval renpy.get_displayable("im_transicao", "im_transicao_ilustracao") is not None
+        if eval cartao:
+            assert eval not rw_ft_tem_dinamico("im_transicao")
         pause 0.4
         keysym "K_RETURN"
         pause until "Transição sem arte específica concluída."
@@ -146,7 +164,33 @@ testsuite fachadas_transporte:
         run Call("rw_fachadas_transicao_sem_arte")
         pause until screen "im_transicao"
         assert eval renpy.get_displayable("im_transicao", "im_transicao_cartao") is not None
-        assert eval renpy.get_displayable("im_transicao", "im_transicao_ilustracao") is None
+        assert eval renpy.get_displayable("im_transicao", "im_transicao_ilustracao") is not None
+        assert eval not rw_ft_tem_dinamico("im_transicao")
+
+    testcase cartao_contexto_meios_periodos:
+        parameter meio = ["onibus", "metro", "calcada", "campus", "elevador", "escada"]
+        parameter hora = [9, 16, 19]
+        $ _preferences.transitions = 0
+        $ MAPA_TEMPO_CARTAO = 30.0
+        $ set_time(hora, 0)
+        $ rw_ft_info = _im_desl_info({"meio": meio, "minutos": 10, "de": "casarao", "para": "republica"}, "Casarão", "República", None, True)
+        $ rw_ft_cartao = True
+        run Call("rw_fachadas_transicao_direta")
+        pause until screen "im_transicao"
+        assert eval renpy.get_displayable("im_transicao", "im_transicao_ilustracao") is not None
+        assert eval renpy.get_displayable("im_transicao", "im_transicao_cartao") is not None
+        assert eval not rw_ft_tem_dinamico("im_transicao")
+
+    testcase movimento_reduzido_sem_relogio_animado:
+        $ _preferences.transitions = 2
+        $ persistent.vida_movimento = False
+        $ rw_ft_info = im_deslocamento_info({"poi": "bandejao"})
+        $ rw_ft_info["duracao"] = 30.0
+        $ rw_ft_cartao = False
+        run Call("rw_fachadas_transicao_direta")
+        pause until screen "im_transicao"
+        assert eval renpy.get_displayable("im_transicao", "im_transicao_ilustracao") is not None
+        assert eval not rw_ft_tem_dinamico("im_transicao")
 
     testcase fundos_por_meio_e_periodo:
         parameter meio = ["onibus", "metro", "calcada", "campus", "elevador", "escada"]
@@ -195,6 +239,7 @@ testsuite fachadas_transporte:
         pause 0.3
         advance until "Segundo trajeto escolhido."
         assert eval rw_var_b["imagem"] != rw_var_salva
+
         run Rollback()
         pause until "Primeiro trajeto escolhido."
         advance until "Segundo trajeto escolhido."
@@ -205,8 +250,20 @@ testsuite fachadas_transporte:
         advance until "Segundo trajeto escolhido."
         assert eval rw_var_b["imagem"] != rw_var_salva
 
+    testcase previsao_nao_escolhe_variante:
+        $ _preferences.transitions = 0
+        $ im_ultima_variante = {}
+        $ rw_ft_info = _im_desl_info({"meio": "onibus", "minutos": 15, "de": "casarao", "para": "republica"}, "Casarão", "República", None, True)
+        $ renpy._rw_ft_antes = dict(rw_ft_info)
+        $ renpy.start_predict_screen("im_transicao", rw_ft_info, cartao=True)
+        pause 0.3
+        $ renpy.stop_predict_screen("im_transicao")
+        assert eval rw_ft_info == renpy._rw_ft_antes and not im_ultima_variante
+
     testcase viagem_real_conserva_variante_no_save:
-        $ _preferences.transitions = 2
+        parameter modo = [(0, False), (2, True), (2, False)]
+        $ _preferences.transitions, persistent.vida_movimento = modo
+        $ MAPA_TEMPO_CARTAO = 30.0
         $ rw_ft_poi = "favor_republica_cozinha"
         run Jump("rw_fachadas_deslocar")
         pause until screen "im_transicao" timeout 15
@@ -333,7 +390,8 @@ testsuite fachadas_transporte:
         assert eval im_deslocamento_info({"poi": poi}) is None
 
     testcase skip_preserva_chegada_e_custo:
-        $ _preferences.transitions = 2
+        parameter transicoes = [0, 2]
+        $ _preferences.transitions = transicoes
         $ _preferences.skip_unseen = True
         $ rw_ft_poi = "favor_cine_foyer"
         $ rw_ft_info = im_deslocamento_info({"poi": rw_ft_poi})
@@ -348,6 +406,34 @@ testsuite fachadas_transporte:
         assert eval _im_minutos_do_dia() == rw_ft_inicio + rw_ft_info["minutos"]
         assert eval not rw_audio_in_transit
         assert eval "exterior" not in rw_audio_background()
+
+    testcase capturas_contexto:
+        parameter caso = [("onibus", 9, False), ("onibus", 19, False), ("metro", 9, False), ("metro", 19, False), ("calcada", 16, False), ("campus", 16, False), ("elevador", 9, False), ("escada", 19, False), ("onibus", 9, True)]
+        parameter modo = ["normal", "estatico", "maior"]
+        $ _preferences.transitions = 2 if modo == "normal" else 0
+        $ persistent.vida_movimento = True
+        $ persistent.texto_maior = modo == "maior"
+        $ MAPA_TEMPO_CARTAO = 30.0
+        $ set_time(caso[1], 0)
+        $ im_ultima_variante = {}
+        $ rw_ft_rota = {"onibus": ("casarao", "republica", "Casarão", "República", 15), "metro": ("torre_vertice", "republica", "Torre Vértice", "República", 20), "calcada": ("casarao", "orla", "Casarão", "Orla", 10), "campus": ("praca_campus", "instituto", "Praça do campus", "Instituto", 10), "elevador": ("torre_vertice", "torre_vertice", "Café do térreo", "Baia do Compasso", 0), "escada": ("casarao", "casarao", "Mesa da equipe", "Terraço", 0)}[caso[0]]
+        $ rw_ft_info = _im_desl_info({"meio": caso[0], "minutos": rw_ft_rota[4], "de": rw_ft_rota[0], "para": rw_ft_rota[1]}, rw_ft_rota[2], rw_ft_rota[3], None, True)
+        if eval caso[0] == "elevador":
+            $ rw_ft_info["imagem"] = cenario_transicao("elevador", rw_ft_info["hora_ini"], rw_ft_info["hora_fim"])
+        $ im_preparar_variante(rw_ft_info)
+        if eval caso[2]:
+            $ rw_ft_info["imagem"] = "images/arquivo_inexistente.png"
+        $ rw_ft_info["duracao"] = 30.0
+        $ rw_ft_cartao = modo != "normal"
+        run Call("rw_fachadas_transicao_direta")
+        pause until screen "im_transicao"
+        assert eval renpy.get_displayable("im_transicao", "im_transicao_ilustracao") is not None
+        if eval modo != "normal":
+            assert eval not rw_ft_tem_dinamico("im_transicao")
+        screenshot rw_insp.cap("r29_" + caso[0] + "_" + str(caso[1]) + ("_fallback" if caso[2] else "") + "_" + modo)
+        pause 0.4
+        keysym "K_RETURN"
+        pause until "Trajeto encerrado."
 
     testcase mute_nao_altera_trajeto:
         parameter mudo = [False, True]
