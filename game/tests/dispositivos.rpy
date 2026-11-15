@@ -312,3 +312,34 @@ testsuite dispositivos_emote:
         assert eval chat_emote_roteiro("st_mentora", []) is None
         assert eval chat_emote_roteiro("st_mentora", [("user", "oi")]) is None
         assert eval chat_emote_roteiro("st_mentora", [("assistant", "texto que não está no roteiro")]) is None
+
+# Sem duplicação, com ou sem a API do Opus: cada evento real gera um único som
+# (cue de interface ou feedback), contado pelo registro de áudio.
+testsuite dispositivos_sem_duplicacao:
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ RW_AUDIO_LOG[:] = []
+        $ rw_throttle_zerar()
+
+    testcase devolver_caneta_toca_um_som_so:
+        $ item_caneta = False
+        $ caneta_emprestada_para = "developer_requirements"
+        $ caneta_gestos = set()
+        $ devolver_caneta("developer_requirements")
+        assert eval rw_log_audio("item_return", "item_devolvido", "fb_item_devolvido") == 1
+        $ devolver_caneta("developer_requirements")
+        assert eval rw_log_audio("item_return", "item_devolvido", "fb_item_devolvido") == 1
+
+    testcase candidatura_confirmada_toca_um_som_so:
+        run Jump("rw_portal_candidatura_teste")
+        pause until screen "portal_vagas"
+        click id "portal_detalhes_startup"
+        click id "portal_candidatar"
+        assert eval rw_log_audio("confirmacao", "ui_confirm", "fb_confirmacao") == 0
+        click id "portal_confirmar"
+        advance until "Teste concluído."
+        assert eval rw_log_audio("confirmacao", "ui_confirm", "fb_confirmacao") == 1

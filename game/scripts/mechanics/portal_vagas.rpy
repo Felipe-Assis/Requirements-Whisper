@@ -124,6 +124,8 @@ init 2 python:
         # A cena pode definir outros horários (partida, trajeto): basta que o
         # horário de chegada prometido seja um deles.
         horarios = {(int(h), int(m)) for h, m in _portal_re.findall(r"set_time\((\d+),\s*(\d+)\)", fonte)}
+        # A viagem inicial (Terra) recebe o destino e a hora de chegada.
+        horarios |= {(int(h), int(m)) for h, m in _portal_re.findall(r'im_viagem_inicial\(\s*"[^"]+",\s*(\d+),\s*(\d+)', fonte)}
         h = _portal_re.search(r"game_hour = (\d+)", fonte)
         m = _portal_re.search(r"game_minute = (\d+)", fonte)
         if h and m:

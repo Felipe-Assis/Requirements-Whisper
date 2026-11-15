@@ -233,3 +233,16 @@ testsuite dispositivos_capturas:
         $ renpy.get_screen("notebook_registros").scope["rolagem"].change(500)
         pause 0.4
         screenshot rw_insp.cap("notebook_leitura_rolada", maior)
+
+    testcase celular_emote:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "startup"
+        $ contato_st_mentora = True
+        $ disponivel_st_mentora = True
+        $ amigo_selecionado = "st_mentora"
+        run Jump("chat_amigo")
+        advance until screen "chat_with_backend"
+        click id "chat_assunto_apresentacao"
+        pause 0.5
+        screenshot rw_insp.cap("celular_emote", maior)
