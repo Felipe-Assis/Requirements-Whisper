@@ -1,0 +1,110 @@
+{
+  "status": "REVIEW",
+  "scope": "static_only",
+  "baseline_commit": "d6b9403b341b700b5cc899c1b53a4928ea640cfa",
+  "error_count": 0,
+  "drift_count": 16,
+  "checks": 562,
+  "limitations": [
+    "Confere declarações, referências e hashes; não demonstra execução ou acessibilidade.",
+    "Não testa save/load no motor, a resposta da API nem a experiência de jogo."
+  ],
+  "findings": [
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/co_solicitante/neutral.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/co_solicitante/portrait.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/co_solicitante/thinking.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/st_techlead/neutral.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/st_techlead/portrait.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/st_techlead/serious.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/characters/st_techlead/thinking.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "asset.drift",
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno.png",
+      "severity": "review",
+      "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/st_techlead/neutral.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/st_techlead/portrait.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/st_techlead/serious.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/st_techlead/thinking.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/co_solicitante/neutral.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/co_solicitante/portrait.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    },
+    {
+      "code": "manifest.reference_drift",
+      "path": "game/images/characters/co_solicitante/thinking.png",
+      "severity": "review",
+      "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+    }
+  ]
+}
