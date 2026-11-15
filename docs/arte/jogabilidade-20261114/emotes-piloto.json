@@ -1,0 +1,61 @@
+{
+  "data": "2026-11-14",
+  "ferramenta": "image_gen embutido do Codex",
+  "modelo": "n?o informado",
+  "referencia_estilo": "game/images/characters/developer_requirements/thinking.png",
+  "processamento": "Recorte retangular para remover margem excedente e pontos isolados fora da arte; redu??o Lanczos proporcional e coloca??o em canvas transparente 256x256, centro inferior. Sem altera??o criativa.",
+  "ancora": [
+    128,
+    244
+  ],
+  "assets": [
+    {
+      "id": "surpresa",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/surpresa.png",
+      "sha256": "4b6551ecb3ae045951750dd747c2e25190b5bcaee82f44702942333e50bf906e",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        43,
+        27,
+        214,
+        234
+      ],
+      "prompt": "Use case: illustration-story. Use the reference only for line and color mood. Design a single isolated hand-drawn visual-novel reaction sticker: a rounded cream badge with a bold tilted dark-brown exclamation mark inside and two small impact lines above. Dark warm brown clean outline, muted terracotta accent, no yellow emoji, no character. Readable at 112 pixels. Centered with generous completely empty transparent margins. Actual transparent background outside the sticker, no halo, no vignette, no shading outside its outline, no shadow, no labels or other text."
+    },
+    {
+      "id": "reflexao",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/reflexao.png",
+      "sha256": "6023cec11016183b19e5bb651c9b2785dc324ada09d2e0997cd4a8a8627c57a3",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        35,
+        29,
+        226,
+        233
+      ],
+      "prompt": "Use case: illustration-story. Reference is ONLY the line style and quiet colors of a game character; do not include the character. Draw one isolated thought-bubble reaction sprite: a compact cream cloud with three dark dots inside, two small descending round bubbles centered exactly underneath. Warm dark-brown 2D ink outline, restrained teal shading, simple and readable at 112 pixels, suitable for game above a head. Entire icon centered with wide empty transparent margins. The entire background and all space outside the ink silhouette must be perfectly transparent, including between the little circles. No dark backdrop, glow, cast shadow, lettering, or paper texture."
+    },
+    {
+      "id": "riso",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/riso.png",
+      "sha256": "42144da12edaf9f2d39a4dc0965e658206ce2287ae8c6ca93c64173cb322334c",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        25,
+        64,
+        233,
+        232
+      ],
+      "prompt": "Use case: illustration-story. Reference is only line style and soft colors. Create one compact, isolated laughing expression as a small peach-cream face with eyes closed into two curved arcs and a friendly open smiling mouth, tiny motion accents at sides. Elegant warm dark-brown outlines, simplified hand-drawn visual-novel reaction sticker, no hair, no yellow emoji, no body. Shape readable at 112 pixels. Center the whole illustration within generous empty transparent margins. Absolutely no background, vignette, halo, glow, cast shadow, text or additional objects. True transparent alpha outside the ink."
+    }
+  ]
+}
