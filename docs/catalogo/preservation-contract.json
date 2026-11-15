@@ -1723,8 +1723,8 @@
     "game/images/evolucao/figurinos/co_supervisora_retorno.png": {
       "original_sha256": "a19294ea2e982fbf01de6dc140c52178596c66386c930406b66b3bd2427b4ffc",
       "reviewed_sha256": "5bfbf20415b203bf15f7577e612c9b253b7b0f4f47c4388fb70e97ea5e0ca0b1",
-      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+      "justification": "Arte examinada no motor; região entre as pernas revisada com janela oculta.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-supervisora-fix1/README.md"
     },
     "game/images/evolucao/figurinos/npc_roommate_retorno.png": {
       "original_sha256": "41fb72e1ffcfad5b574ee6b259cfe9052f7dbf584047c7a63bc9f333fc2158cd",
