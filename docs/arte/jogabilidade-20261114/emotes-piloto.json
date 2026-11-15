@@ -1,0 +1,265 @@
+{
+  "data": "2026-11-14",
+  "ferramenta": "image_gen embutido do Codex",
+  "modelo": "não informado",
+  "referencia_estilo": "game/images/characters/developer_requirements/thinking.png",
+  "processamento": "Recorte retangular para remover margem excedente e pontos isolados fora da arte; redução Lanczos proporcional e colocação em canvas transparente 256x256, centro inferior. Sem alteração criativa.",
+  "ancora": [
+    128,
+    244
+  ],
+  "assets": [
+    {
+      "id": "surpresa",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/surpresa.png",
+      "sha256": "4b6551ecb3ae045951750dd747c2e25190b5bcaee82f44702942333e50bf906e",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        43,
+        27,
+        214,
+        234
+      ],
+      "prompt": "Use case: illustration-story. Use the reference only for line and color mood. Design a single isolated hand-drawn visual-novel reaction sticker: a rounded cream badge with a bold tilted dark-brown exclamation mark inside and two small impact lines above. Dark warm brown clean outline, muted terracotta accent, no yellow emoji, no character. Readable at 112 pixels. Centered with generous completely empty transparent margins. Actual transparent background outside the sticker, no halo, no vignette, no shading outside its outline, no shadow, no labels or other text."
+    },
+    {
+      "id": "duvida",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/duvida.png",
+      "sha256": "539146a9a5e5fc7c626c998c5c3deda32cc64f84ec47ce6d43504e0c82cdd61e",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        27,
+        30,
+        228,
+        234
+      ],
+      "prompt": "Use case: precise-object-edit. Keep the reference's exact rounded cream badge, warm dark brown outline, visual style and restrained terracotta accent. Change the large central exclamation mark to a large dark brown rounded question mark with a clearly separated dot, for an expression of doubt; remove the two little impact marks above. Entire badge centered with generous empty transparent margins. No shadows, glow, background, or lettering beyond the question mark.",
+      "referencia": "surpresa.png"
+    },
+    {
+      "id": "reflexao",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/reflexao.png",
+      "sha256": "6023cec11016183b19e5bb651c9b2785dc324ada09d2e0997cd4a8a8627c57a3",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        35,
+        29,
+        226,
+        233
+      ],
+      "prompt": "Use case: illustration-story. Reference is ONLY the line style and quiet colors of a game character; do not include the character. Draw one isolated thought-bubble reaction sprite: a compact cream cloud with three dark dots inside, two small descending round bubbles centered exactly underneath. Warm dark-brown 2D ink outline, restrained teal shading, simple and readable at 112 pixels, suitable for game above a head. Entire icon centered with wide empty transparent margins. The entire background and all space outside the ink silhouette must be perfectly transparent, including between the little circles. No dark backdrop, glow, cast shadow, lettering, or paper texture."
+    },
+    {
+      "id": "ideia",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/ideia.png",
+      "sha256": "3a579ae48bb4b5085ce0b5df257b31c4abda35f0047ff18f7a77b62e7319eef1",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        24,
+        57,
+        230,
+        232
+      ],
+      "prompt": "Use case: illustration-story. Draw one small light bulb reaction sticker for a visual novel, using the same illustrated dark warm brown outlines and cream, muted teal colors as reference. One simple pale-cream light bulb with small gray base and four short rays. Nothing else, centered with generous empty transparent margins, readable at 112 pixels. No shadow, halo, words, person, background, or extra objects.",
+      "referencia": "reflexao.png"
+    },
+    {
+      "id": "riso",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/riso.png",
+      "sha256": "42144da12edaf9f2d39a4dc0965e658206ce2287ae8c6ca93c64173cb322334c",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        25,
+        64,
+        233,
+        232
+      ],
+      "prompt": "Use case: illustration-story. Reference is only line style and soft colors. Create one compact, isolated laughing expression as a small peach-cream face with eyes closed into two curved arcs and a friendly open smiling mouth, tiny motion accents at sides. Elegant warm dark-brown outlines, simplified hand-drawn visual-novel reaction sticker, no hair, no yellow emoji, no body. Shape readable at 112 pixels. Center the whole illustration within generous empty transparent margins. Absolutely no background, vignette, halo, glow, cast shadow, text or additional objects. True transparent alpha outside the ink."
+    },
+    {
+      "id": "alegria",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/alegria.png",
+      "sha256": "801bb3589b4c2167da67ae7a34931452b69f9b5b231846c1f315d2b549fce62f",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        37,
+        28,
+        221,
+        232
+      ],
+      "prompt": "Use case: illustration-story. One joyful reaction sticker for a visual novel, matching reference's warm dark brown outline and cream color: three distinct four-point sparkles in different sizes, soft muted gold and cream. Fine cream keyline around dark contours for contrast over dark backgrounds. Simple and readable at 112 pixels; centered with ample fully transparent margins. No background, glow, shadow, characters or lettering.",
+      "referencia": "reflexao.png"
+    },
+    {
+      "id": "preocupacao",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/preocupacao.png",
+      "sha256": "78b49dad4d6d58696338a1e6d5bcf825f3ff3fce541f1180f6240e8de727e9a9",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        23,
+        32,
+        232,
+        235
+      ],
+      "prompt": "Use case: illustration-story. Create one worried visual novel reaction face matching the reference's warm brown outline and peach-cream fill: eyebrows lifted inward, worried small eyes, wavy mouth, a tiny pale blue sweat drop beside the face. No hair, no body, no text, not yellow. Simple silhouette readable at 112 pixels. Transparent background, centered with generous empty margins; no halo, no cast shadow.",
+      "referencia": "riso.png"
+    },
+    {
+      "id": "constrangimento",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/constrangimento.png",
+      "sha256": "9fa93d1d79242090780e867381242e394d0364586525d22290357ab5a68cc72d",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        55,
+        26,
+        200,
+        236
+      ],
+      "prompt": "Use case: illustration-story. Asset type: transparent game emote sprite atlas, for small reaction icons above character heads. Create a cohesive set of six distinct individual emotes in a precise regular 3-column by 2-row grid, each centered entirely within its own equal cell with generous empty margins, nothing crossing cell boundaries. Row 1: surprise as a bold exclamation mark, doubt as a bold question mark, reflection as three dots inside a simple thought bubble. Row 2: discovery as a small four-point glint, embarrassment as a sweat drop, affection as a heart. Legible silhouette at 64 pixels. Soft cream interior, dark warm brown outline with fine pale outer keyline for contrast over both light and dark scenes; subtle muted teal and terracotta accents. Warm hand-drawn illustrated visual novel style, clean consistent outlines, restrained simple shading. No faces, cats, yellow emoji, lettering, labels, frames, scenery or shadows outside symbols. Actual fully transparent background.",
+      "referencia": "geração original de cartela"
+    },
+    {
+      "id": "frustracao",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/frustracao.png",
+      "sha256": "fc3922af0de5bc77c0143c4c7b766622efea329486a60c749302a9b8df9d28e9",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        27,
+        28,
+        230,
+        232
+      ],
+      "prompt": "Use case: illustration-story. Draw one frustration reaction for visual novel, matching reference's warm brown outlines and cream and muted teal palette: a simple rounded cream badge containing a single tangled dark line scribble, not an anger symbol. Simple legible at 112 pixels; a fine cream outline around the dark badge outline. Centered with generous fully transparent margins; no background, glow, shadow, faces or letters.",
+      "referencia": "reflexao.png"
+    },
+    {
+      "id": "alivio",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/alivio.png",
+      "sha256": "b3566264aa32f5cdeff6519bfdeec27831fda1a8be0bf2c3ee474b65c8984098",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        25,
+        103,
+        233,
+        234
+      ],
+      "prompt": "Use case: illustration-story. Draw one relief sigh reaction sticker for visual novel, matching reference's warm dark brown outlines, cream fill and muted teal details: a small puffy cream cloud and two short curved exhalation lines, no face. Put a fine cream outer keyline around every dark outline for contrast on a dark background. Simple legible at 112 pixels; centered with generous transparent margins; no background, glow, shadow, or lettering.",
+      "referencia": "reflexao.png"
+    },
+    {
+      "id": "afeto",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/afeto.png",
+      "sha256": "22cf4f4335d4b233e2b1952a3ac2a77aa8bad61ab1c33c750458fdb2b07c6b72",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        23,
+        44,
+        231,
+        235
+      ],
+      "prompt": "Use case: illustration-story. Asset type: transparent game emote sprite atlas, for small reaction icons above character heads. Create a cohesive set of six distinct individual emotes in a precise regular 3-column by 2-row grid, each centered entirely within its own equal cell with generous empty margins, nothing crossing cell boundaries. Row 1: surprise as a bold exclamation mark, doubt as a bold question mark, reflection as three dots inside a simple thought bubble. Row 2: discovery as a small four-point glint, embarrassment as a sweat drop, affection as a heart. Legible silhouette at 64 pixels. Soft cream interior, dark warm brown outline with fine pale outer keyline for contrast over both light and dark scenes; subtle muted teal and terracotta accents. Warm hand-drawn illustrated visual novel style, clean consistent outlines, restrained simple shading. No faces, cats, yellow emoji, lettering, labels, frames, scenery or shadows outside symbols. Actual fully transparent background.",
+      "referencia": "geração original de cartela"
+    },
+    {
+      "id": "confusao",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/confusao.png",
+      "sha256": "6e8e4360f88fd0fab2cc5440b41d41d34ba431c4353f540e10babdcf0cdb1307",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        26,
+        27,
+        230,
+        236
+      ],
+      "prompt": "Use case: illustration-story. Visual novel reaction icon in reference style: a confused peach-cream face with unequal eyes and neutral mouth, and a question mark above at right. The question mark must have CREAM INTERIOR and a thick dark brown outline, so it remains visible on a dark background. No hair, no body, no yellow emoji, no lettering except that question mark. A narrow cream outer keyline surrounds the entire icon including question mark and face. Single sticker, centered with plenty of transparent empty margins. No background, halo or shadow.",
+      "referencia": "riso.png"
+    },
+    {
+      "id": "lembranca_caneta",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/lembranca_caneta.png",
+      "sha256": "3dd3a13b713300071727ab565718a120d16878c96d37ea51f01de30e857e512a",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        32,
+        26,
+        222,
+        234
+      ],
+      "prompt": "Use case: illustration-story. Draw one single thought-bubble reaction for this visual novel, matching the reference cream cloud, dark warm brown outline, restrained teal shading and centered vertical two-bubble tail. Inside the cloud is a small diagonally oriented blue ballpoint pen plus three small dark dots, no other objects. Keep legible at 112 pixels, centered with comfortable empty margins. True transparent background, no text, no shadow, no glow.",
+      "referencia": "reflexao.png"
+    },
+    {
+      "id": "cansaco",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/cansaco.png",
+      "sha256": "5d7162bc24c96145994d4bef4fce505335ea49f92a3fcb9678769ea54e996263",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        78,
+        30,
+        178,
+        236
+      ],
+      "prompt": "Use case: illustration-story. One tiredness reaction sticker for visual novel matching reference's cream fills and warm dark brown outlines: three separate hand-drawn lowercase z sleep symbols in descending sizes, pale cream interior, dark brown outline with a thin cream outer keyline to show on dark backgrounds. Cluster them upright and centered with generous empty transparent margins. No background, halo, shadow, face or other words.",
+      "referencia": "reflexao.png"
+    },
+    {
+      "id": "determinacao",
+      "arquivo": "game/images/evolucao/jogabilidade/emotes/determinacao.png",
+      "sha256": "ecce1fcc34793b539bc88790004e93e96a25bd52afd711a4b4d06390d342a648",
+      "dimensoes": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        41,
+        26,
+        215,
+        236
+      ],
+      "prompt": "Use case: illustration-story. One small determination reaction icon for visual novel in the reference's warm dark-brown outlined cream and muted teal style: an orange-cream flame with a small lighter core. Clear silhouette, fine cream outer keyline for legibility on dark background. Centered with generous empty transparent margins; no background, glow, shadow or lettering.",
+      "referencia": "reflexao.png"
+    }
+  ]
+}
