@@ -1,5 +1,11 @@
 init python:
+    def rw_universidade_semana(rota):
+        # Na Saúde a semana 2 não tem noites de agenda (agenda_noite_disponivel; a semana mantém os
+        # encontros do roteiro). A primeira com terça e quinta é a 3; nas outras rotas é a 2.
+        return 3 if rota == "saude" else 2
+
     def rw_universidade_preparar(rota):
+        semana = rw_universidade_semana(rota)
         store.chosen_job = rota
         renpy.hide_screen("quarto_ambiente")
         store.universidade_caderno.clear()
@@ -10,13 +16,15 @@ init python:
         store.im_noites_inicio.clear()
         store.agenda_semanas.clear()
         store.energia_semana = 8
-        agenda_preparar_semana(2)
-        agenda_reservar(2, "quinta", "aula")
+        agenda_preparar_semana(semana)
+        # Sem a reserva a aula nem é oferecida (im_opcoes) e o fluxo volta sem abrir a folha.
+        if not agenda_reservar(semana, "quinta", "aula"):
+            raise Exception("fixture da universidade: reserva da aula recusada na rota %s, semana %d" % (rota, semana))
         set_time(18, 30)
-        im_iniciar(2, bloco="quinta")
+        im_iniciar(semana, bloco="quinta")
 
 label rw_universidade_executar:
-    call im_executar(2, ("acao", "campus_sala", "aula", "campus_sala")) from _rw_universidade_executar
+    call im_executar(im_semana_atual, ("acao", "campus_sala", "aula", "campus_sala")) from _rw_universidade_executar
     "Retorno da aula."
     return
 
@@ -41,6 +49,10 @@ testsuite universidade:
         parameter rota = ["saude", "startup", "corporativo"]
         $ rw_universidade_preparar(rota)
         run Jump("rw_universidade_executar")
+        # Nas semanas 3 e 4, depois das 18h, a aula oferece antes a bancada do laboratório.
+        advance until eval renpy.get_screen("choice") or renpy.get_screen("universidade_aula")
+        if eval renpy.get_screen("choice"):
+            click "Ficar na mesa da sala de estudo"
         advance until screen "universidade_aula"
         click id "uni_modo_exemplo"
         click id "uni_ideia_foco"
@@ -49,7 +61,7 @@ testsuite universidade:
         assert eval (game_hour, game_minute, im_minutos, energia_semana) == (19, 30, 30, 7)
         assert eval ("universidade_" + rota + "_hierarquia") in registros
         assert eval universidade_caderno[rota]["hierarquia"]["aplicacao"] is None
-        assert eval im_registro_semana(2)["acoes"] == [["campus_sala", "aula", "campus_sala"]]
+        assert eval im_registro_semana(rw_universidade_semana(rota))["acoes"] == [["campus_sala", "aula", "campus_sala"]]
 
     testcase criterio_compara_dados_e_sobrevive_save:
         $ rw_universidade_preparar("startup")
