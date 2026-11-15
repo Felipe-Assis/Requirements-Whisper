@@ -206,3 +206,30 @@ testsuite dispositivos_capturas:
         pause until screen "convite_resposta"
         pause 0.4
         screenshot rw_insp.cap("convite_resposta", maior)
+
+    testcase notebook_leitura:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "startup"
+        $ contato_st_mentora = True
+        $ contato_st_qualidade = True
+        $ registrar("st_reg_mvp")
+        $ st_gastos_iniciar()
+        $ st_gastos_ensaiar()
+        $ escritas["st_escrita_valor"] = {"req": " ".join("Parágrafo %d do requisito, escrito para ocupar espaço e exigir rolagem da leitura." % n for n in range(1, 60)), "crit": "Critério de aceitação curto.", "checks": 0, "status": "confirmado"}
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_aba_mensagens"
+        click id "notebook_mensagem_st_msg_beta"
+        pause 0.4
+        screenshot rw_insp.cap("notebook_leitura_mensagem", maior)
+        click id "notebook_aba_documentos"
+        pause 0.3
+        screenshot rw_insp.cap("notebook_documentos_lista", maior)
+        $ renpy.get_screen("notebook_registros").scope["documento_id"] = "st_doc_rascunho"
+        $ renpy.restart_interaction()
+        pause 0.4
+        screenshot rw_insp.cap("notebook_leitura_documento", maior)
+        $ renpy.get_screen("notebook_registros").scope["rolagem"].change(500)
+        pause 0.4
+        screenshot rw_insp.cap("notebook_leitura_rolada", maior)

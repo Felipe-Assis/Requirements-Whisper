@@ -14,6 +14,42 @@ init python:
     # aparece. O balão do retrato é o contexto; não há emote em toda mensagem.
     CHAT_EMOTE_PROVEDORES = []
 
+    # Respostas roteirizadas curadas que ganham um emote ao lado do retrato:
+    # (contato, assunto, escolha ou None) -> tipo de VN_EMOTES. Autoral e curto:
+    # só vale para a última mensagem do contato, nunca por inferência do texto e
+    # nunca para resposta remota. Para ampliar, acrescente a chave e o tipo.
+    CHAT_EMOTES_ROTEIRO = {
+        ("developer_requirements", "apresentacao", None): "alegria",
+        ("st_mentora", "apresentacao", None): "riso",
+        ("st_mobile", "apresentacao", None): "alegria",
+    }
+
+    def _chat_resposta_curada(cid, assunto_id, escolha_id):
+        assunto = next((a for a in CHAT_ROTEIROS.get(cid, []) if a["id"] == assunto_id), None)
+        if not assunto:
+            return None
+        if escolha_id is None:
+            return assunto["resposta"]
+        opcao = next((o for o in assunto["opcoes"] if o["id"] == escolha_id), None)
+        return opcao["resposta"] if opcao else None
+
+    def chat_emote_roteiro(contato_id, historico):
+        icone = globals().get("vn_emote_icone")
+        if not icone or (store.chat_remoto_ativado and not chat_is_offline(contato_id)):
+            return None
+        if not historico or historico[-1][0] != "assistant":
+            return None
+        ultima = historico[-1][1]
+        for (cid, assunto_id, escolha_id), tipo in CHAT_EMOTES_ROTEIRO.items():
+            if cid != contato_id:
+                continue
+            texto = _chat_resposta_curada(cid, assunto_id, escolha_id)
+            if texto is not None and __(texto) == ultima:
+                return icone(tipo, 56)
+        return None
+
+    CHAT_EMOTE_PROVEDORES.append(chat_emote_roteiro)
+
     def chat_emote(contato_id):
         for provedor in CHAT_EMOTE_PROVEDORES:
             emote = provedor(contato_id, store.chat_history)

@@ -23,11 +23,15 @@ init python:
     KIT_ESSENCIAL = ["notebook", "celular", "bloco_de_notas", "caneta", "garrafinha"]
 
     def inventario_feedback(evento, alternativa, prioridade=2):
-        # Um único som por evento: a API de feedback quando existir; senão o
-        # cue de interface equivalente (que já respeita skip e rollback).
+        # Um único som por evento. Com rw_audio_feedback: True tocou/enfileirou e
+        # False foi suprimido (duplicata, skip, rollback): em ambos o assunto
+        # acaba, sem cair em outro som. Só None (evento fora da tabela do áudio)
+        # usa o cue de interface equivalente.
         api = globals().get("rw_audio_feedback")
         if api:
-            return api(evento)
+            resultado = api(evento)
+            if resultado is not None:
+                return resultado
         if "rw_audio_ui" in globals():
             return rw_audio_ui(alternativa, prioridade)
 

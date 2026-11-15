@@ -383,6 +383,8 @@ screen portal_confirmacao(rota):
                     style "nb_botao"
                     text_size tam
                     id "portal_confirmar"
+                    # O som da candidatura sai uma vez, no label; sem o clique genérico por cima.
+                    activate_sound None
                     action [Hide("portal_confirmacao"), Return(rota)]
 
 
@@ -505,5 +507,7 @@ label portal_vagas_candidatura:
     $ portal_vaga_escolhida = _return
     if portal_vaga_escolhida in ("saude", "startup", "corporativo"):
         $ chosen_job = portal_vaga_escolhida
+        # Abrir, comparar e voltar não chegam aqui: só a candidatura confirmada.
+        $ inventario_feedback("confirmacao", "ui_confirm", 1)
         return portal_vaga_escolhida
     return None

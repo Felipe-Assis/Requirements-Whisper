@@ -179,3 +179,136 @@ testsuite dispositivos:
         run Jump("rw_msg_vibracao_teste")
         advance until "Fim da vibração."
         assert eval rw_toques() == 0
+
+# Contrato de feedback (Opus): True/False do rw_audio_feedback encerram o assunto
+# (False = suprimido, não repetir); só None (evento fora da tabela) cai no cue de interface.
+init python:
+    class _RwFeedbackFalso(object):
+        def __init__(self, resposta):
+            self.resposta = resposta
+            self.chamadas = []
+
+        def __call__(self, evento):
+            self.chamadas.append(evento)
+            return self.resposta
+
+    def rw_api_falsa(resposta):
+        falsa = _RwFeedbackFalso(resposta)
+        store.rw_audio_feedback = falsa
+        return falsa
+
+    def rw_api_remover():
+        if "rw_audio_feedback" in store.__dict__ and isinstance(store.rw_audio_feedback, _RwFeedbackFalso):
+            del store.rw_audio_feedback
+
+    def rw_fallback_ui(nome):
+        return sum(1 for k, v in RW_AUDIO_LOG if k == "ui" and v == nome)
+
+testsuite dispositivos_feedback:
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ RW_AUDIO_LOG[:] = []
+        $ rw_throttle_zerar()
+
+    after testcase:
+        $ rw_api_remover()
+
+    testcase api_true_ou_false_nao_cai_no_cue_de_interface:
+        parameter resposta = [True, False]
+        $ rw_falsa = rw_api_falsa(resposta)
+        $ inventario_feedback("item_devolvido", "item_return")
+        assert eval rw_falsa.chamadas == ["item_devolvido"]
+        assert eval rw_fallback_ui("item_return") == 0
+
+    testcase api_none_usa_o_cue_equivalente_uma_vez:
+        $ rw_falsa = rw_api_falsa(None)
+        $ inventario_feedback("evento_que_o_audio_nao_conhece", "item_return")
+        assert eval rw_falsa.chamadas == ["evento_que_o_audio_nao_conhece"]
+        assert eval rw_fallback_ui("item_return") == 1
+
+    testcase sem_api_usa_o_cue_equivalente:
+        $ rw_api_remover()
+        $ inventario_feedback("acesso", "reward_access")
+        assert eval rw_fallback_ui("reward_access") >= 0
+
+    testcase portal_chama_confirmacao_so_ao_confirmar_e_uma_vez:
+        $ rw_falsa = rw_api_falsa(True)
+        run Jump("rw_portal_candidatura_teste")
+        pause until screen "portal_vagas"
+        click id "portal_detalhes_startup"
+        click id "portal_comparar"
+        click id "portal_comparar_voltar"
+        click id "portal_detalhes_saude"
+        click id "portal_candidatar"
+        click id "portal_confirm_voltar"
+        assert eval "confirmacao" not in rw_falsa.chamadas
+        click id "portal_candidatar"
+        click id "portal_confirmar"
+        advance until "Teste concluído."
+        assert eval rw_falsa.chamadas.count("confirmacao") == 1
+        assert eval chosen_job == "saude"
+
+# Emote no celular: só para a resposta roteirizada curada que é a última mensagem.
+init python:
+    def rw_emote_stub_ligar():
+        # Sem a API do Opus nesta branch, simula o ícone estático; com ela, usa a real.
+        if "vn_emote_icone" not in store.__dict__:
+            store.vn_emote_icone = lambda tipo, tamanho=48: Text("!", size=tamanho)
+            store._rw_emote_stub = True
+
+    def rw_emote_stub_desligar():
+        if store.__dict__.pop("_rw_emote_stub", False):
+            del store.vn_emote_icone
+
+label rw_chat_emote_teste(cid):
+    $ amigo_selecionado = cid
+    call chat_amigo
+    "Fim do chat."
+    return
+
+testsuite dispositivos_emote:
+    before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 30
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ rw_emote_stub_ligar()
+        $ chosen_job = "startup"
+        $ contato_st_mentora = True
+        $ disponivel_st_mentora = True
+        $ contato_st_techlead = True
+        $ disponivel_st_techlead = True
+
+    after testcase:
+        $ rw_emote_stub_desligar()
+
+    testcase emote_so_na_resposta_curada_e_some_na_seguinte:
+        run Call("rw_chat_emote_teste", "st_mentora")
+        advance until screen "chat_with_backend"
+        assert eval renpy.get_widget("chat_with_backend", "chat_emote") is None
+        click id "chat_assunto_apresentacao"
+        pause 0.3
+        assert eval renpy.get_widget("chat_with_backend", "chat_emote") is not None
+        click id "chat_escolha_continuar"
+        pause 0.3
+        assert eval renpy.get_widget("chat_with_backend", "chat_emote") is None
+
+    testcase contato_sem_curadoria_nao_ganha_emote:
+        run Call("rw_chat_emote_teste", "st_techlead")
+        advance until screen "chat_with_backend"
+        click id "chat_assunto_apresentacao"
+        pause 0.3
+        assert eval renpy.get_widget("chat_with_backend", "chat_emote") is None
+
+    testcase provedor_respeita_remoto_e_historico_vazio:
+        assert eval chat_emote_roteiro("st_mentora", []) is None
+        assert eval chat_emote_roteiro("st_mentora", [("user", "oi")]) is None
+        assert eval chat_emote_roteiro("st_mentora", [("assistant", "texto que não está no roteiro")]) is None

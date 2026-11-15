@@ -177,6 +177,7 @@ screen notebook_registros():
     default documento_id = None
     default mensagem_id = None
     default rolagem = ui.adjustment()
+    default rolagem_lista = ui.adjustment()
 
     $ fechar = If(_menu, Return(), Hide("notebook_registros"))
     $ projeto_escolhido = notebook_projeto_escolhido()
@@ -265,150 +266,200 @@ screen notebook_registros():
                         use nb_icone("agenda")
                         text _("Agenda") style "nb_botao_text" size (tam_texto - 4)
 
-            viewport:
-                style_prefix "nb"
-                id "notebook_lista"
-                ysize (470 if texto_maior_ativo() else 500)
-                yadjustment rolagem
-                xfill True
-                mousewheel True
-                draggable True
-                pagekeys True
-                scrollbars "vertical"
-                vscrollbar_unscrollable "hide"
-
-                vbox:
-                    spacing 14
-                    xsize 1360
-
-                    if documento:
-                        textbutton (_("Voltar à mensagem") if aba == "mensagens" else _("Voltar aos documentos")):
-                            style "nb_botao"
-                            id "notebook_documento_voltar"
-                            action [SetScreenVariable("documento_id", None), Function(rolagem.change, 0)]
-                        for acao in notebook_documento_acoes(documento_id):
-                            textbutton acao["rotulo"]:
-                                style "nb_botao"
-                                id acao["id"]
-                                action acao["acao"]
-                        frame:
-                            style "nb_documento"
-                            vbox:
-                                spacing 20
-                                if "linhas" in documento:
-                                    use av_documento_conteudo(documento, tam_texto, papel=True)
-                                else:
-                                    text documento["titulo"] style "nb_documento_titulo" size (tam_texto + 8)
-                                    text documento["origem"] style "nb_documento_meta" size tam_texto
-                                    text documento["estado"] style "nb_documento_meta" size tam_texto bold True
-                                    add Solid("#82918d") ysize 2
-                                    text documento["corpo"]:
-                                        style "nb_documento_texto"
-                                        id "notebook_documento_corpo"
-                                        size tam_texto
-                                        xmaximum 1260
-
-                    elif aba == "documentos":
-                        if not documentos:
-                            text _("Os materiais aparecem aqui conforme as conversas e o trabalho da sua rota avançam.") style "nb_texto" size tam_texto
-                        for doc in documentos:
-                            frame:
-                                style "nb_cartao"
-                                vbox:
-                                    spacing 10
-                                    text doc["titulo"] style "nb_secao" size (tam_texto + 2)
-                                    text doc["origem"] style "nb_texto" size tam_texto
-                                    # O destino da ação entra na mesma linha do estado, sem alongar o cartão.
-                                    $ rotulos_acao = [__(x["rotulo"]) for x in notebook_documento_acoes(doc["id"])]
-                                    text (doc["estado"] + ((" · " + __("Abre: ") + ", ".join(rotulos_acao)) if rotulos_acao else "")) style "nb_dica" size tam_texto
-                                    textbutton _("Abrir documento"):
+            # Documento ou mensagem aberta: a lista fica ao lado, com rolagem própria,
+            # e a leitura rola sozinha. Abrir outro item troca só a leitura.
+            $ dividido = bool(documento) or (aba == "mensagens" and bool(mensagem))
+            $ larg = 840 if dividido else 1360
+            hbox:
+                spacing 20
+                if dividido:
+                    viewport:
+                        style_prefix "nb"
+                        id "notebook_lista_lateral"
+                        xsize 470
+                        ysize (470 if texto_maior_ativo() else 500)
+                        yadjustment rolagem_lista
+                        mousewheel True
+                        draggable True
+                        pagekeys True
+                        scrollbars "vertical"
+                        vscrollbar_unscrollable "hide"
+                        vbox:
+                            spacing 10
+                            xsize 430
+                            if aba == "mensagens":
+                                for msg in mensagens:
+                                    button:
                                         style "nb_botao"
-                                        id ("notebook_documento_" + doc["id"])
+                                        xsize 430
+                                        padding (16, 10)
+                                        id ("notebook_lateral_msg_" + msg["id"])
+                                        selected msg["id"] == mensagem_id
+                                        alt (msg["remetente"] + ". " + msg["assunto"])
+                                        action [Function(ui_manter_tela, notebook_ler_mensagem, msg["id"]), SetScreenVariable("mensagem_id", msg["id"]), SetScreenVariable("documento_id", None), Function(rolagem.change, 0)]
+                                        vbox:
+                                            spacing 2
+                                            text msg["remetente"] style "nb_botao_text" size (tam_texto - 6) xmaximum 390
+                                            text msg["assunto"] style "nb_botao_text" size (tam_texto - 4) bold True xmaximum 390
+                                            text (_("Lida") if msg["id"] in notebook_mensagens_lidas else _("Não lida")) style "nb_botao_text" size (tam_texto - 8) xmaximum 390
+                            else:
+                                for doc in documentos:
+                                    button:
+                                        style "nb_botao"
+                                        xsize 430
+                                        padding (16, 10)
+                                        id ("notebook_lateral_doc_" + doc["id"])
+                                        selected doc["id"] == documento_id
+                                        alt (doc["titulo"] + ". " + doc["estado"])
                                         action [SetScreenVariable("documento_id", doc["id"]), Function(rolagem.change, 0)]
+                                        vbox:
+                                            spacing 2
+                                            text doc["titulo"] style "nb_botao_text" size (tam_texto - 4) bold True xmaximum 390
+                                            text doc["estado"] style "nb_botao_text" size (tam_texto - 8) xmaximum 390
+                viewport:
+                    style_prefix "nb"
+                    id "notebook_lista"
+                    ysize (470 if texto_maior_ativo() else 500)
+                    yadjustment rolagem
+                    xsize (920 if dividido else 1420)
+                    mousewheel True
+                    draggable True
+                    pagekeys True
+                    scrollbars "vertical"
+                    vscrollbar_unscrollable "hide"
 
-                    elif aba == "mensagens" and mensagem:
-                        textbutton _("Voltar às mensagens"):
-                            style "nb_botao"
-                            id "notebook_mensagem_voltar"
-                            action [SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
-                        frame:
-                            style "nb_cartao"
-                            vbox:
-                                spacing 18
-                                text mensagem["remetente"] style "nb_secao" size tam_texto
-                                text mensagem["assunto"] style "nb_texto" size (tam_texto + 2) bold True
-                                text mensagem["corpo"]:
-                                    style "nb_texto"
-                                    id "notebook_mensagem_corpo"
-                                    size tam_texto
-                                    xmaximum 1300
-                                if mensagem["anexo_id"] and notebook_documento(mensagem["anexo_id"]):
-                                    textbutton _("Abrir anexo"):
-                                        style "nb_botao"
-                                        id "notebook_anexo"
-                                        action [SetScreenVariable("documento_id", mensagem["anexo_id"]), Function(rolagem.change, 0)]
-                                    for acao in notebook_documento_acoes(mensagem["anexo_id"]):
-                                        textbutton (_("Próxima ação: ") + __(acao["rotulo"])):
-                                            style "nb_botao"
-                                            id ("notebook_msg_" + acao["id"])
-                                            action acao["acao"]
+                    vbox:
+                        spacing 14
+                        xsize larg
 
-                    elif aba == "mensagens":
-                        if not mensagens:
-                            text _("Nenhuma mensagem recebida ainda. Continue a história para conhecer sua equipe e receber os materiais do projeto.") style "nb_texto" size tam_texto
-                        for msg in mensagens:
+                        if documento:
+                            textbutton (_("Voltar à mensagem") if aba == "mensagens" else _("Voltar aos documentos")):
+                                style "nb_botao"
+                                id "notebook_documento_voltar"
+                                action [SetScreenVariable("documento_id", None), Function(rolagem.change, 0)]
+                            for acao in notebook_documento_acoes(documento_id):
+                                textbutton acao["rotulo"]:
+                                    style "nb_botao"
+                                    id acao["id"]
+                                    action acao["acao"]
                             frame:
-                                style "nb_cartao"
+                                style "nb_documento"
                                 vbox:
-                                    spacing 10
-                                    text msg["remetente"] style "nb_secao" size tam_texto
-                                    text msg["assunto"] style "nb_texto" size (tam_texto + 2) bold True
-                                    text (_("Lida") if msg["id"] in notebook_mensagens_lidas else _("Não lida")) style "nb_dica" size tam_texto
-                                    textbutton _("Ler mensagem"):
-                                        style "nb_botao"
-                                        id ("notebook_mensagem_" + msg["id"])
-                                        action [Function(ui_manter_tela, notebook_ler_mensagem, msg["id"]), SetScreenVariable("mensagem_id", msg["id"]), Function(rolagem.change, 0)]
-
-                    elif aba == "conquistas":
-                        use conquistas_consulta()
-
-                    elif aba == "favores":
-                        use favores_lista()
-
-                    else:
-                        if not projeto_escolhido:
-                            text _("Escolha uma vaga na história para abrir a agenda e os registros do projeto."):
-                                style "nb_texto"
-                                size tam_texto
-                                id "notebook_sem_projeto"
-                        elif not dados:
-                            text _("Esta rota ainda não tem registros.") style "nb_texto"
-                        for rec, ok in dados:
-                            frame:
-                                style "nb_cartao"
-                                padding (28, (22 if ok else 8))
-                                vbox:
-                                    spacing 8
-                                    if ok:
-                                        text (__(rec["title"]) + __(" · registrado")):
-                                            style "nb_texto"
-                                            color gui.accent_color
-                                            bold True
-                                            size (tam_texto + 2)
-                                        text rec["text"] style "nb_texto" size tam_texto xmaximum 1300
-                                        $ evidencia = notebook_evidencia_doc(rec["id"])
-                                        if evidencia:
-                                            textbutton _("Ver evidência no projeto"):
-                                                style "nb_botao"
-                                                text_size (tam_texto - 2)
-                                                id ("notebook_evidencia_" + rec["id"])
-                                                action [SetScreenVariable("aba", "documentos"), SetScreenVariable("documento_id", evidencia), SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
+                                    spacing 20
+                                    if "linhas" in documento:
+                                        use av_documento_conteudo(documento, tam_texto, papel=True)
                                     else:
-                                        # Pendente fica compacto: uma linha, sem dominar a primeira tela.
-                                        text (__(rec["title"]) + __(" · pendente")):
-                                            style "nb_texto"
-                                            color "#c0c8d0"
+                                        text documento["titulo"] style "nb_documento_titulo" size (tam_texto + 8)
+                                        text documento["origem"] style "nb_documento_meta" size tam_texto
+                                        text documento["estado"] style "nb_documento_meta" size tam_texto bold True
+                                        add Solid("#82918d") ysize 2
+                                        text documento["corpo"]:
+                                            style "nb_documento_texto"
+                                            id "notebook_documento_corpo"
                                             size tam_texto
+                                            xmaximum (larg - 80)
+
+                        elif aba == "documentos":
+                            if not documentos:
+                                text _("Os materiais aparecem aqui conforme as conversas e o trabalho da sua rota avançam.") style "nb_texto" size tam_texto
+                            for doc in documentos:
+                                frame:
+                                    style "nb_cartao"
+                                    vbox:
+                                        spacing 10
+                                        text doc["titulo"] style "nb_secao" size (tam_texto + 2)
+                                        text doc["origem"] style "nb_texto" size tam_texto
+                                        # O destino da ação entra na mesma linha do estado, sem alongar o cartão.
+                                        $ rotulos_acao = [__(x["rotulo"]) for x in notebook_documento_acoes(doc["id"])]
+                                        text (doc["estado"] + ((" · " + __("Abre: ") + ", ".join(rotulos_acao)) if rotulos_acao else "")) style "nb_dica" size tam_texto
+                                        textbutton _("Abrir documento"):
+                                            style "nb_botao"
+                                            id ("notebook_documento_" + doc["id"])
+                                            action [SetScreenVariable("documento_id", doc["id"]), Function(rolagem.change, 0)]
+
+                        elif aba == "mensagens" and mensagem:
+                            textbutton _("Voltar às mensagens"):
+                                style "nb_botao"
+                                id "notebook_mensagem_voltar"
+                                action [SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
+                            frame:
+                                style "nb_cartao"
+                                vbox:
+                                    spacing 18
+                                    text mensagem["remetente"] style "nb_secao" size tam_texto
+                                    text mensagem["assunto"] style "nb_texto" size (tam_texto + 2) bold True
+                                    text mensagem["corpo"]:
+                                        style "nb_texto"
+                                        id "notebook_mensagem_corpo"
+                                        size tam_texto
+                                        xmaximum (larg - 40)
+                                    if mensagem["anexo_id"] and notebook_documento(mensagem["anexo_id"]):
+                                        textbutton _("Abrir anexo"):
+                                            style "nb_botao"
+                                            id "notebook_anexo"
+                                            action [SetScreenVariable("documento_id", mensagem["anexo_id"]), Function(rolagem.change, 0)]
+                                        for acao in notebook_documento_acoes(mensagem["anexo_id"]):
+                                            textbutton (_("Próxima ação: ") + __(acao["rotulo"])):
+                                                style "nb_botao"
+                                                id ("notebook_msg_" + acao["id"])
+                                                action acao["acao"]
+
+                        elif aba == "mensagens":
+                            if not mensagens:
+                                text _("Nenhuma mensagem recebida ainda. Continue a história para conhecer sua equipe e receber os materiais do projeto.") style "nb_texto" size tam_texto
+                            for msg in mensagens:
+                                frame:
+                                    style "nb_cartao"
+                                    vbox:
+                                        spacing 10
+                                        text msg["remetente"] style "nb_secao" size tam_texto
+                                        text msg["assunto"] style "nb_texto" size (tam_texto + 2) bold True
+                                        text (_("Lida") if msg["id"] in notebook_mensagens_lidas else _("Não lida")) style "nb_dica" size tam_texto
+                                        textbutton _("Ler mensagem"):
+                                            style "nb_botao"
+                                            id ("notebook_mensagem_" + msg["id"])
+                                            action [Function(ui_manter_tela, notebook_ler_mensagem, msg["id"]), SetScreenVariable("mensagem_id", msg["id"]), Function(rolagem.change, 0)]
+
+                        elif aba == "conquistas":
+                            use conquistas_consulta()
+
+                        elif aba == "favores":
+                            use favores_lista()
+
+                        else:
+                            if not projeto_escolhido:
+                                text _("Escolha uma vaga na história para abrir a agenda e os registros do projeto."):
+                                    style "nb_texto"
+                                    size tam_texto
+                                    id "notebook_sem_projeto"
+                            elif not dados:
+                                text _("Esta rota ainda não tem registros.") style "nb_texto"
+                            for rec, ok in dados:
+                                frame:
+                                    style "nb_cartao"
+                                    padding (28, (22 if ok else 8))
+                                    vbox:
+                                        spacing 8
+                                        if ok:
+                                            text (__(rec["title"]) + __(" · registrado")):
+                                                style "nb_texto"
+                                                color gui.accent_color
+                                                bold True
+                                                size (tam_texto + 2)
+                                            text rec["text"] style "nb_texto" size tam_texto xmaximum 1300
+                                            $ evidencia = notebook_evidencia_doc(rec["id"])
+                                            if evidencia:
+                                                textbutton _("Ver evidência no projeto"):
+                                                    style "nb_botao"
+                                                    text_size (tam_texto - 2)
+                                                    id ("notebook_evidencia_" + rec["id"])
+                                                    action [SetScreenVariable("aba", "documentos"), SetScreenVariable("documento_id", evidencia), SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
+                                        else:
+                                            # Pendente fica compacto: uma linha, sem dominar a primeira tela.
+                                            text (__(rec["title"]) + __(" · pendente")):
+                                                style "nb_texto"
+                                                color "#c0c8d0"
+                                                size tam_texto
 
             text _("Role com a roda do mouse ou Page Up / Page Down."):
                 style "nb_dica"
