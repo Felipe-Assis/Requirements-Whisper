@@ -269,6 +269,24 @@ testsuite emotes_personagens:
         assert eval vn_emote_ativos() == []
         $ VN_EMOTES_CENAS.pop()
 
+    testcase momento_registrado_nas_reacoes_das_tres_rotas:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ rw_vn_rota = rota
+        $ rw_vn_tags = rw_vn_preparar(rota)
+        $ rw_emote_esperado = {"saude": ("developer_quality", "ideia"), "startup": ("st_mentora", "ideia"), "corporativo": ("co_qualidade", "alivio")}[rota]
+        $ rw_vn_antes = rw_vn_estado()
+        run Jump("rw_vn_teste")
+        advance until screen "vn_folha"
+        pause .1
+        assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [rw_emote_esperado]
+        assert eval rw_emote_caixas_validas(rw_emote_caixas())
+        # Não pousa sobre o sinal de releitura do documento.
+        $ rw_emote_cx = rw_emote_caixas()[0]
+        assert eval rw_emote_cx[3] <= 1392 or rw_emote_cx[1] >= 1492 or rw_emote_cx[4] <= 137 or rw_emote_cx[2] >= 201
+        assert eval rw_vn_estado() == rw_vn_antes
+        advance until "Fim do teste de reação."
+        assert eval vn_emote_ativos() == []
+
     testcase todo_tipo_tem_arte_real:
         assert eval all(renpy.loadable(VN_EMOTE_ARTE.format(t)) for t in VN_EMOTES)
 
@@ -288,6 +306,15 @@ testsuite inspecao_emotes:
         python hide:
             persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps = renpy._rw_em_insp
             del renpy._rw_em_insp
+
+    testcase reacao_documento:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ rw_vn_rota = rota
+        $ rw_vn_tags = rw_vn_preparar(rota)
+        run Jump("rw_vn_teste")
+        advance until screen "vn_folha"
+        pause 0.5
+        screenshot rw_insp.cap("emote_documento_" + rota)
 
     testcase tres_personagens:
         parameter rota = ["saude", "startup", "corporativo"]

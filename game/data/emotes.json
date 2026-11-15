@@ -5,26 +5,111 @@
   "margem_topo": 100,
   "margem_lateral": 16,
   "modais": [
-    "inventory_screen", "notebook_registros", "contacts_screen", "chat_with_backend", "im_mapa",
-    "agenda_semanal", "objeto_uso", "av_documento_tela", "artefatos_vivos_tela", "escrita_input",
-    "escrita_revisao", "planejamento_quadro", "co_oficina_farol", "sa_oficina_cadastro_tela",
-    "st_gastos_tela", "st_interface_tela", "favores_screen"
+    "inventory_screen",
+    "notebook_registros",
+    "contacts_screen",
+    "chat_with_backend",
+    "im_mapa",
+    "agenda_semanal",
+    "objeto_uso",
+    "av_documento_tela",
+    "artefatos_vivos_tela",
+    "escrita_input",
+    "escrita_revisao",
+    "planejamento_quadro",
+    "co_oficina_farol",
+    "sa_oficina_cadastro_tela",
+    "st_gastos_tela",
+    "st_interface_tela",
+    "favores_screen"
+  ],
+  "obstaculos": [
+    {
+      "screen": "vn_sinal_releitura",
+      "box": [
+        1392,
+        137,
+        1492,
+        201
+      ],
+      "motivo": "Sinal de releitura do documento: pertence ao papel, não a uma pessoa."
+    }
   ],
   "emotes": {
-    "surpresa": {"familia": "sinal", "glifo": "!", "uso": "Percepção de um problema, notícia inesperada."},
-    "duvida": {"familia": "sinal", "glifo": "?", "uso": "Pergunta inesperada, regra pouco clara."},
-    "reflexao": {"familia": "balao", "glifo": "...", "uso": "Pausa antes de decisão, ponderação silenciosa."},
-    "ideia": {"familia": "objeto", "glifo": "!", "uso": "Compreensão após explicação."},
-    "riso": {"familia": "rosto", "glifo": "^^", "uso": "Riso curto em brincadeira."},
-    "alegria": {"familia": "sinal", "glifo": "*", "uso": "Encantamento, comemoração, boa notícia pessoal."},
-    "preocupacao": {"familia": "rosto", "glifo": "~", "uso": "Tensão antes de prazo ou risco percebido."},
-    "constrangimento": {"familia": "sinal", "glifo": ";", "uso": "Sem graça, gafe leve."},
-    "frustracao": {"familia": "sinal", "glifo": "#", "uso": "Frustração com retrabalho ou sistema legado."},
-    "alivio": {"familia": "sinal", "glifo": "~", "uso": "Alívio depois de resolver."},
-    "afeto": {"familia": "sinal", "glifo": "<3", "uso": "Carinho e gratidão em encontros pessoais."},
-    "confusao": {"familia": "composicao", "glifo": "?", "uso": "Confusão com termo técnico (rosto + ?)."},
-    "lembranca_caneta": {"familia": "composicao", "glifo": "...", "uso": "Lembrança de objeto que o protagonista conhece (balão + caneta + reticências)."},
-    "cansaco": {"familia": "sinal", "glifo": "z", "uso": "Fim de dia puxado."},
-    "determinacao": {"familia": "sinal", "glifo": "!", "uso": "Decisão tomada, retomar após revisão."}
+    "surpresa": {
+      "familia": "sinal",
+      "glifo": "!",
+      "uso": "Percepção de um problema, notícia inesperada."
+    },
+    "duvida": {
+      "familia": "sinal",
+      "glifo": "?",
+      "uso": "Pergunta inesperada, regra pouco clara."
+    },
+    "reflexao": {
+      "familia": "balao",
+      "glifo": "...",
+      "uso": "Pausa antes de decisão, ponderação silenciosa."
+    },
+    "ideia": {
+      "familia": "objeto",
+      "glifo": "!",
+      "uso": "Compreensão após explicação."
+    },
+    "riso": {
+      "familia": "rosto",
+      "glifo": "^^",
+      "uso": "Riso curto em brincadeira."
+    },
+    "alegria": {
+      "familia": "sinal",
+      "glifo": "*",
+      "uso": "Encantamento, comemoração, boa notícia pessoal."
+    },
+    "preocupacao": {
+      "familia": "rosto",
+      "glifo": "~",
+      "uso": "Tensão antes de prazo ou risco percebido."
+    },
+    "constrangimento": {
+      "familia": "sinal",
+      "glifo": ";",
+      "uso": "Sem graça, gafe leve."
+    },
+    "frustracao": {
+      "familia": "sinal",
+      "glifo": "#",
+      "uso": "Frustração com retrabalho ou sistema legado."
+    },
+    "alivio": {
+      "familia": "sinal",
+      "glifo": "~",
+      "uso": "Alívio depois de resolver."
+    },
+    "afeto": {
+      "familia": "sinal",
+      "glifo": "<3",
+      "uso": "Carinho e gratidão em encontros pessoais."
+    },
+    "confusao": {
+      "familia": "composicao",
+      "glifo": "?",
+      "uso": "Confusão com termo técnico (rosto + ?)."
+    },
+    "lembranca_caneta": {
+      "familia": "composicao",
+      "glifo": "...",
+      "uso": "Lembrança de objeto que o protagonista conhece (balão + caneta + reticências)."
+    },
+    "cansaco": {
+      "familia": "sinal",
+      "glifo": "z",
+      "uso": "Fim de dia puxado."
+    },
+    "determinacao": {
+      "familia": "sinal",
+      "glifo": "!",
+      "uso": "Decisão tomada, retomar após revisão."
+    }
   }
 }

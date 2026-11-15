@@ -166,6 +166,7 @@ init 1 python:
         margem = VN_EMOTES_CONF["margem_lateral"]
         vizinhas = [c for outro in renpy.get_showing_tags("master") if outro != tag
                     for c in [vn_emote_cabeca(outro)] if c and outro in VN_EMOTES_CABECAS]
+        vizinhas += [tuple(o["box"]) for o in VN_EMOTES_CONF.get("obstaculos", ()) if renpy.get_screen(o["screen"])]
         acima = topo - 6 - tamanho >= VN_EMOTES_CONF["margem_topo"]
         preferido = 1 if cabeca_x < config.screen_width / 2 else -1
 

@@ -10,6 +10,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOW = re.compile(r"^\s*show\s+(\w+)")
+SHOW_AS = re.compile(r"^\s*show\s+expression\s+.*\bas\s+(\w+)")
 HIDE = re.compile(r"^\s*hide\s+(\w+)")
 SCENE = re.compile(r"^\s*scene\b")
 LABEL = re.compile(r"^label\s+")
@@ -25,6 +26,8 @@ def visible_at(relative, line):
             tags = set()
         elif SCENE.match(raw):
             tags = set()
+        elif m := SHOW_AS.match(raw):
+            tags.add(m[1])
         elif (m := SHOW.match(raw)) and m[1] not in ("screen", "layer", "expression"):
             tags.add(m[1])
         elif (m := HIDE.match(raw)) and m[1] not in ("screen", "layer"):
