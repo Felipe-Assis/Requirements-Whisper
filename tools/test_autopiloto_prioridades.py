@@ -37,14 +37,19 @@ class AutopilotoCompatibilidadeTests(unittest.TestCase):
         fixture = chat_fixture.RoteiroTests()
         fixture.setUp()
         fixture.open("st_mentora")
-        for nome in ("chat_is_offline", "chat_roteiro_assuntos", "chat_roteiro_opcoes", "chat_roteiro_escolher"):
+        for nome in ("chat_is_offline", "chat_roteiro_assuntos", "chat_roteiro_opcoes", "chat_roteiro_escolher", "chat_roteiro_pendente"):
             setattr(fixture.store, nome, fixture.ns[nome])
         fixture.store.send_and_update_chat = Mock()
         ns = {"store": fixture.store, "ap": SimpleNamespace(chat_enviado=False), "_erro": Mock()}
         chat = funcao_piloto("_chat", ns)
-        for _ in range(4):
-            if chat() is True:
-                break
+        for esperado in (1, 3):
+            self.assertIsNone(chat())
+            self.assertEqual(esperado, len(fixture.store.chat_history))
+            self.assertIsNone(chat(), "O piloto precisa aguardar o timer da resposta")
+            self.assertEqual(esperado, len(fixture.store.chat_history))
+            pendente = fixture.ns["chat_roteiro_pendente"]("st_mentora")
+            self.assertTrue(fixture.ns["chat_roteiro_entregar"]("st_mentora", pendente))
+        self.assertTrue(chat())
         self.assertEqual(4, len(fixture.store.chat_history))
         self.assertIn("apresentacao", fixture.store.chat_roteiro_progresso["st_mentora"]["concluidos"])
         fixture.store.send_and_update_chat.assert_not_called()

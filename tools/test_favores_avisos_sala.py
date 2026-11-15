@@ -27,7 +27,7 @@ class AvisosEBotaoDeObjetosTests(unittest.TestCase):
         nomes = re.findall(r'"(\w+)"', lista)
         antigas = ["notebook_registros", "inventory_screen", "contacts_screen", "choice"]
         novas = ["favor_explorar", "interior_explorar", "interior_observar", "quarto_objetos"]
-        self.assertEqual(antigas + novas, nomes)
+        self.assertEqual(antigas + novas + ["im_resumo"], nomes)
 
     def test_cada_tela_que_pausa_existe(self):
         todos = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "game").rglob("*.rpy") if "tests" not in p.parts)

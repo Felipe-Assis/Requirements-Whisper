@@ -532,6 +532,8 @@ init 999 python in autopiloto:
     def _chat():
         if not store.chat_remoto_ativado:
             cid = store.amigo_selecionado
+            if store.chat_roteiro_pendente(cid):
+                return None
             if not ap.chat_enviado:
                 ap.chat_enviado = True
                 assuntos = store.chat_roteiro_assuntos(cid)
