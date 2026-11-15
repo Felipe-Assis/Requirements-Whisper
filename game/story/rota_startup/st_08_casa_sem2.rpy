@@ -11,7 +11,7 @@ label st_08_casa_sem2:
 
         play music music_streets_focused fadein 1.0
         scene bg transito_noite
-        with fade
+        with (fade if im_animacoes_ligadas() else None)
 
         play sound "audio/effects/bus.ogg"
         "{i}Sexta-feira, oito da noite. O ônibus sai de Botafogo devagar, preso no trânsito da praia. Você abre o notebook no colo.{/i}"
@@ -28,7 +28,7 @@ label st_08_casa_sem2:
 
     play music music_home_dreamy fadein 1.5
     scene bg quarto_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
 
     "{i}Em casa, mochila na cadeira, tênis largados no canto. O celular vibra antes de você sentar.{/i}"
     play sound "audio/effects/cell_vibration.ogg"

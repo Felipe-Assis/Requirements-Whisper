@@ -59,6 +59,21 @@ init python:
             fila.extend(item.visit())
         return False
 
+    def rw_ft_observar_transicao(trans, paired):
+        import os
+        arquivo, linha = renpy.get_filename_line()
+        caminho = os.path.join(config.basedir, arquivo)
+        if arquivo.startswith("game/story/") and os.path.isfile(caminho):
+            with open(caminho, encoding="utf-8") as fonte:
+                linhas = fonte.readlines()
+            explicita = 0 < linha <= len(linhas) and linhas[linha - 1].strip().startswith("with ")
+            if explicita and (renpy.showing("bg transito_noite") or renpy.showing("bg transito_manha") or renpy.showing("bg transito_tarde")):
+                renpy._rw_ft_fades.append(trans is not None)
+            if explicita and (renpy.showing("bg quarto_noite") or renpy.showing("bg escritorio_interior_manha_ocupado")):
+                renpy._rw_ft_chegadas.append(trans is not None)
+        anterior = renpy._rw_ft_with_anterior
+        return anterior(trans, paired) if anterior else trans
+
 label rw_fachadas_deslocar:
     call im_deslocar({"poi": rw_ft_poi})
     $ im_mostrar_local({"poi": rw_ft_poi})
@@ -109,6 +124,7 @@ testsuite fachadas_transporte:
     enabled False
     before testcase:
         $ renpy._rw_ft_prefs = (_preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO, _preferences.get_mute("sfx"), persistent.vida_movimento, persistent.texto_maior)
+        $ renpy._rw_ft_with_anterior = config.with_callback
         $ renpy.stop_skipping()
         if not screen "main_menu":
             run MainMenu(confirm=False)
@@ -126,6 +142,7 @@ testsuite fachadas_transporte:
         $ im_minutos = 240
     after testcase:
         run Function(rw_ft_restaurar_fontes)
+        $ config.with_callback = renpy._rw_ft_with_anterior
         $ _preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO, rw_ft_mute_antigo, persistent.vida_movimento, persistent.texto_maior = renpy._rw_ft_prefs
         $ _preferences.set_mute("sfx", rw_ft_mute_antigo)
 
@@ -191,6 +208,27 @@ testsuite fachadas_transporte:
         pause until screen "im_transicao"
         assert eval renpy.get_displayable("im_transicao", "im_transicao_ilustracao") is not None
         assert eval not rw_ft_tem_dinamico("im_transicao")
+
+    testcase narrativa_viagem_sem_fade:
+        parameter cena = [("scene_5_preparacao_entrevista", "Enquanto espera o ônibus", "Achei que você não ia chegar", (12, 2), (12, 17)), ("st_12_casa_sem3", "Sexta à noite. O ônibus", "Em casa, você larga a mochila na cadeira", (20, 30), (21, 25)), ("co_12_casa_sem3", "Sexta-feira, sete da noite.", "Em casa, você larga a mochila e abre o notebook", (19, 0), (20, 15))]
+        parameter modo = [(2, True), (2, False), (0, True)]
+        $ _preferences.transitions, persistent.vida_movimento = modo
+        $ chosen_job = {"scene_5_preparacao_entrevista": "saude", "st_12_casa_sem3": "startup", "co_12_casa_sem3": "corporativo"}[cena[0]]
+        $ im_semana_atual = 0
+        $ renpy._rw_ft_custo = (energia_diaria, im_minutos)
+        $ renpy._rw_ft_fades = []
+        $ renpy._rw_ft_chegadas = []
+        $ config.with_callback = rw_ft_observar_transicao
+        run Jump(cena[0])
+        advance until eval cena[1] in (_last_say_what or "") timeout 12
+        assert eval (any(renpy._rw_ft_fades) if modo == (2, True) else not any(renpy._rw_ft_fades))
+        assert eval (game_hour, game_minute) == cena[3]
+        assert eval (energia_diaria, im_minutos) == renpy._rw_ft_custo and hud_local_dados() is None
+        screenshot rw_insp.cap("r29_narrativa_" + cena[0] + "_" + ("normal" if modo == (2, True) else ("reduzido" if modo == (2, False) else "desligado")))
+        advance until eval cena[2] in (_last_say_what or "") timeout 12
+        assert eval (any(renpy._rw_ft_chegadas) if modo == (2, True) else not any(renpy._rw_ft_chegadas))
+        assert eval (game_hour, game_minute) == cena[4]
+        assert eval (energia_diaria, im_minutos) == renpy._rw_ft_custo
 
     testcase fundos_por_meio_e_periodo:
         parameter meio = ["onibus", "metro", "calcada", "campus", "elevador", "escada"]

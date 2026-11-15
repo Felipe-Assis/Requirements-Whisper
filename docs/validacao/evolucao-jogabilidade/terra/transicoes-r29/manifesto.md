@@ -10,3 +10,9 @@ Capturas Ren'Py 8.5.3; copias JPEG reduzidas a 960 px. Arquivos PNG originais pe
 - `campus.jpg` SHA-256 `7cbb166de9d3de233d33fe15df71d8f48de7de7adae87c29848f71879dbc6d34`; original `X:/dev-tmp/Requirements-Whisper/terra-r29-20261115/final/r29_campus_16_estatico.png` SHA-256 `1b2f1042ca9ad80af0125e3d1c6e1681335f4ed2f0cbff8df0512799c5d6142a`.
 - `elevador.jpg` SHA-256 `b8f50427f3903e0525ec73fe42fd8b902cf3495a29a8e3efc6498e9657776c06`; original `X:/dev-tmp/Requirements-Whisper/terra-r29-20261115/final/r29_elevador_9_estatico.png` SHA-256 `f9838118902654a395c635877ba081275a35221c5d46495a0cd9e6f0893353cf`.
 - `mapa_fallback_maior.jpg` SHA-256 `43146c6f414453b825097ac749bda59bb25c018f26170d2c9fb84c7567f1ebf1`; original `X:/dev-tmp/Requirements-Whisper/terra-r29-20261115/final/r29_onibus_9_fallback_maior.png` SHA-256 `1ae3fd4e3866e9eb125bf445e88ce3e1ed285c411ec84c9b19aabcf21440f3fe`.
+
+## Cenas narrativas
+
+- `narrativa_saude_reduzido.jpg` SHA-256 `bbeb9428be67c03d6babe8a7306575cde0ea610da4c8ec27852a3d5c05aee3f6`; original `X:/dev-tmp/Requirements-Whisper/terra-r29-20261115/narrativas-estado-real/r29_narrativa_scene_5_preparacao_entrevista_reduzido.png` SHA-256 `5afc16fecee9459173b30709569d3b903ccf4a6bbcfe689c99bcda495e61636a`.
+- `narrativa_startup_reduzido.jpg` SHA-256 `dd69a71e94b820caaaf80c33969291ecad55d32e65358600862823bac26a14b1`; original `X:/dev-tmp/Requirements-Whisper/terra-r29-20261115/narrativas-estado-real/r29_narrativa_st_12_casa_sem3_reduzido.png` SHA-256 `081ac8e9d639225d44997c690b603fcc1eb88f97de74e8cfa5061bd92b566437`.
+- `narrativa_corporativo_desligado.jpg` SHA-256 `8c505200b6c1b882c78bdac62522029a7fb0a4c4850f8c52b4257ba930e4e387`; original `X:/dev-tmp/Requirements-Whisper/terra-r29-20261115/narrativas-estado-real/r29_narrativa_co_12_casa_sem3_desligado.png` SHA-256 `28365579171af8a003882acce8e08e42c888c50e27f0205241770e5770fea7df`.

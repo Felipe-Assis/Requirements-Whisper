@@ -13,7 +13,7 @@ label .retorno_legado:
 
     play music music_streets_focused fadein 1.5
     scene bg transito_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
 
     "{i}Sexta-feira, sete e meia da noite. O ônibus de volta está cheio, mas você consegue um lugar na janela.{/i}"
     "{i}No colo, um pacote de biscoito comprado na saída do coworking: R$ 7. Hora de cumprir o combinado com a Tainá e lançar tudo no beta.{/i}"
@@ -36,7 +36,7 @@ label .retorno_legado:
 label .chegou:
     play music music_home_reflecting fadein 2.0
     scene bg quarto_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
 
     "{i}Em casa, você larga a mochila na cadeira e abre o notebook para revisar a semana.{/i}"
     show item notebook_aberto as notebook at notebook_na_mesa
@@ -103,12 +103,12 @@ label .chegou:
 label st_03_casa_sem1.volta_pulada_legada:
     $ set_time(19, 15)
     scene bg transito_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
     "{i}Na sexta, você pega o ônibus para voltar do coworking à república.{/i}"
     $ advance_minutes(15)
     call cenario_chegada("republica", forcar=True) from _st_s1_casa_legada
     scene bg quarto_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
     "{i}Em casa, você guarda as coisas e descansa depois da semana.{/i}"
     jump st_03_casa_sem1.sabado
 

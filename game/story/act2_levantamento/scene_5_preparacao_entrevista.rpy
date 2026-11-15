@@ -23,7 +23,7 @@ label scene_5_preparacao_entrevista:
     $ advance_minutes(5)
 
     scene bg transito_manha
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
     $ advance_minutes(20)
     "{i}Enquanto espera o ônibus, você sente aquele frio na barriga: hoje é dia de entrevistar os stakeholders do projeto.{/i}" id scene_5_preparacao_entrevista_fff45538
     "{i}O trânsito parece mais lento que o normal. Você aproveita para revisar rapidamente suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto.{/i}" id scene_5_preparacao_entrevista_093ee42c
@@ -33,7 +33,7 @@ label scene_5_preparacao_entrevista:
 
     play music music_office_relaxed fadein 1.0
     scene bg escritorio_interior_manha_ocupado
-    with dissolve
+    with (dissolve if im_animacoes_ligadas() else None)
     $ advance_minutes(5)
 
     # Chegada ao escritório, developer_requirements já está lá

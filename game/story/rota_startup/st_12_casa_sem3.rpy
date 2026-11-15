@@ -8,7 +8,7 @@ label st_12_casa_sem3:
 
     play music music_streets_focused fadein 1.0
     scene bg transito_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
 
     "{i}Sexta à noite. O ônibus anda devagar pela praia de Botafogo, e as luzes dos prédios tremem no vidro.{/i}"
     "{i}Uma frase da Lorena não sai da cabeça: \"dá para testar e passar com o total errado\".{/i}"
@@ -18,7 +18,7 @@ label st_12_casa_sem3:
 
     play music music_home_reflecting fadein 1.5
     scene bg quarto_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
     $ advance_minutes(15)
 
     "{i}Em casa, você larga a mochila na cadeira e abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}"
