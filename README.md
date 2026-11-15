@@ -44,7 +44,7 @@ Testado com Ren'Py 8.5.3. Nesta máquina, abra **Jogar.cmd** na
 3. Clique em **Launch Project**.
 
 O celular oferece conversas roteirizadas com assuntos e escolhas nas três rotas, sem depender
-de rede. O cliente remoto permanece para integração futura, com ativação explícita.
+de rede. Todas as respostas e escolhas fazem parte do roteiro do jogo.
 O [guia de convivência](docs/roteiros/convivencia.md) apresenta os reencontros e as trocas de contato.
 
 ## Desenvolvimento
@@ -52,7 +52,9 @@ O [guia de convivência](docs/roteiros/convivencia.md) apresenta os reencontros 
 - Lint: `& "<sdk>\lib\py3-windows-x86_64\python.exe" "<sdk>\renpy.py" "<projeto>" lint`
 - Testes no motor: `... "<projeto>" test --savedir "X:\dev-tmp\requirements-whisper\testes\saves"`. Defina também `RENPY_PATH_TO_SAVES` para essa pasta temporária: o SDK usa essa variável para direcionar seus backups.
 - Partidas automáticas das três rotas: `powershell -File game/tests/autopiloto.ps1`
-- Pacote Windows: `./tools/build-windows.ps1 -SdkPath '<sdk>' -OutputDirectory 'X:\dev-tmp\requirements-whisper\entregas\1.4-campus'` (ZIP e SHA256).
+- Pacotes desktop: `python tools/build-itch.py --output X:/Releases/Requirements-Whisper/1.8.0-trilhas` (Windows, Linux, macOS e SHA256, em cópia isolada dos saves).
+- Versão web: `python tools/build-itch-web.py --output X:/Releases/Requirements-Whisper/1.8.0-trilhas` (requer Pillow).
+- Publicação: [procedimento e checklist do itch.io](docs/itch-release.md). [Jogar no navegador](https://felipe-assis.itch.io/requirement-whisper).
 
 O [guia técnico](docs/guia/README.md) descreve o estado atual. As convenções de manutenção estão em
 `CLAUDE.md` e `docs/restricoes-e-decisoes.md`; os planos concluídos registram a produção histórica.

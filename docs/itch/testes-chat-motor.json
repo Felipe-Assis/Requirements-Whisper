@@ -1,0 +1,10 @@
+[
+  {
+    "suite": "chat_contextual",
+    "exit": 0
+  },
+  {
+    "suite": "chat_presenca",
+    "exit": 0
+  }
+]

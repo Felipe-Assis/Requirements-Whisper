@@ -1,0 +1,88 @@
+# Publicação no itch.io — 1.8.0-trilhas
+
+- [x] Localizar o arquivo local de credenciais e excluir `.env` do Git.
+- [x] Identificar a conta e o projeto no itch.io: `Felipe-Assis/requirement-whisper`.
+- [x] Gerar distribuições em uma cópia isolada, preservando os saves locais.
+- [x] Verificar conteúdo dos pacotes e calcular SHA256.
+- [ ] Enviar os pacotes e confirmar os canais no itch.io.
+- [x] Gerar e testar a versão web, respeitando os limites de HTML5 do itch.io.
+- [x] Adicionar capa, descrição, instruções e capturas.
+- [x] Tornar a página pública e verificar o acesso sem login.
+- [x] Remover o chat HTTP e suas dependências; manter somente conversas predefinidas.
+
+Etapa em andamento: concluir os envios dos downloads desktop. A versão HTML5 já foi publicada e verificada.
+
+## Verificação da versão web
+
+- Canal `web`, upload `20555053`, build `2396302`, versão `1.8.0-trilhas`; processamento confirmado pelo Butler.
+- ZIP: 394.765.364 bytes; 672 arquivos extraídos, total 394.645.828 bytes; maior arquivo 94.453.029 bytes. SHA256 `faf90ee68953aa40690e360136ceda1b6713f10c207f19a0a1f87b4dbc58da34`.
+- Abertura no navegador local e dentro do iframe do itch.io; menu, objetos, currículo, portal e conversa predefinida com resposta/histórico verificados. O contato foi preparado pelo bridge de testes do motor para verificar o chat sem atravessar a campanha inteira.
+- Acesso anônimo à página: HTTP 200, título correto, botão `Run game` e iframe HTML5 presentes. Descrição confirmada na resposta pública, além do editor.
+- 587 testes Python aprovados, sem falhas ou skips; testes no Ren'Py: `chat_contextual` 7 casos/42 asserções e `chat_presenca` 4 casos/10 asserções. Evidências resumidas em `docs/itch/`.
+
+## Arquivos e limpeza
+
+Pacotes finais e SHA256 ficam em `X:/Releases/Requirements-Whisper/1.8.0-trilhas` como entregáveis. Não contêm `.env`, saves, testes ou documentação de desenvolvimento. Os snapshots usados na geração foram removidos; nenhum worktree ou recurso Docker foi criado nesta publicação.
+
+Os servidores locais de teste nas portas 8767 e 8820 foram encerrados. A revisão automática bloqueou a exclusão recursiva de `X:/dev-tmp/Requirements-Whisper/itch-web-smoke` com o motivo `blocked by policy`; a cópia temporária ficou preservada, sem servidor ativo. A remoção da pasta vazia `itch-web-build` também foi bloqueada no worker. Não houve tentativa de contornar esses bloqueios. Logs compactos de validação ficam preservados como evidência desta publicação; saves reais e trabalho anterior de outros agentes foram mantidos.
+
+## Repetir a publicação
+
+```powershell
+C:\Python312\python.exe tools/build-itch-web.py --output X:/Releases/Requirements-Whisper/1.8.0-trilhas
+C:\Python312\python.exe tools/upload-itch.py Felipe-Assis/requirement-whisper --packages X:/Releases/Requirements-Whisper/1.8.0-trilhas --channel web
+```
+
+O build web requer Pillow. Instala apenas o complemento web oficial compatível com o SDK 8.5.3 e confere seu SHA256. Os originais das imagens ficam intactos: a compactação ocorre numa cópia temporária. As regras de carregamento progressivo mantêm o pacote dentro dos limites padrão de HTML5 do itch.io. Use `--reuse-media` somente quando as imagens estiverem comprovadamente inalteradas; a opção reaproveita o conteúdo de uma versão anterior.
+
+Para desktop, execute `tools/build-itch.py --output <pasta-no-X>` e o uploader sem `--channel`. Ele confere os SHA256 antes de enviar. A API key é lida do `.env` local e passada ao Butler pelo ambiente.
+
+No editor do itch.io, selecione HTML, marque o arquivo do canal web como jogável, habilite tela cheia e publique a página. As configurações da página exigem uma sessão autenticada no site; a API de envio não altera sua visibilidade.
+
+## Arte de divulgação
+
+Capa: [capa-1.8.0.png](itch/capa-1.8.0.png). Criada com a ferramenta integrada `imagegen`, usando `game/gui/main_menu_cidade_2026.png` como referência, sem substituir os assets do jogo.
+
+Direção do prompt: capa de visual novel educativa no estilo ilustrado atual; duas personagens colaborando à mesa com o Rio ao fundo, luz dourada e sombras verde-petróleo; título legível “The Requirements Whisperer” e subtítulo “Escolhas, amizades e software”; composição horizontal próxima de 630:500, legível em miniatura, sem realismo fotográfico ou botões de interface.
+
+O texto HTML salvo em [descricao.html](itch/descricao.html) reproduz a descrição publicada. A galeria usa capturas reais já existentes, todas abaixo de 3 MB; a captura `cidade_oficina_daiana.png` foi rejeitada pelo tamanho e substituída por `hud_dialogo.jpg`.
+
+Credenciais ficam apenas no `.env` local, fora do Git e dos pacotes. O usuário autorizou a publicação pública, incluindo a versão web como principal forma de jogar.
+
+## Texto da página
+
+**Título:** The Requirements Whisperer
+
+**Resumo:** Viva um estágio em software: faça escolhas, construa amizades e descubra três histórias no Rio de Janeiro.
+
+Você chegou para um estágio e logo percebeu: criar software envolve muito mais do que escrever código. É preciso ouvir pessoas, negociar prioridades, entender o problema e cuidar das relações ao longo do caminho.
+
+**The Requirements Whisperer** é uma visual novel educativa em português brasileiro. Entre reuniões, conversas no celular e passeios pela cidade, suas escolhas acompanham o desenvolvimento de um produto — dos requisitos à entrega.
+
+### Escolha sua história
+
+- **Saúde:** colabore no ByeByeFumo, um sistema clínico desenvolvido em parceria com uma universidade.
+- **Startup:** entre para a equipe do GranaGo, um aplicativo de finanças para estudantes, e prepare-se para o demo day.
+- **Corporativo:** conheça o Grupo Vértice e os desafios de evoluir um sistema legado sem perder o conhecimento de quem o utiliza.
+
+### Explore, converse e experimente
+
+- Conheça equipes diferentes e desenvolva amizades.
+- Explore a cidade, organize seu tempo e acompanhe sua energia.
+- Use o celular, o notebook, o calendário e a mochila dentro do jogo.
+- Participe de atividades e minigames sobre planejamento, requisitos, testes e decisões de projeto.
+- Receba orientações e reveja suas escolhas enquanto aprende.
+
+### Como jogar
+
+Clique em **Run game / Jogar** para iniciar no navegador. Recomendamos jogar em um computador, em tela cheia. O primeiro carregamento pode levar algum tempo; imagens e músicas adicionais são carregadas durante a partida.
+
+Use o mouse para escolher e interagir; **Enter/Espaço** avança o diálogo e **Esc** abre o menu. Você pode salvar seu progresso pelo menu do jogo. Os saves da versão web ficam no navegador: evite limpar os dados do site e use a exportação de saves antes de trocar de navegador.
+
+As conversas do celular são roteirizadas e não exigem serviços externos de IA. A versão web precisa de internet para carregar os arquivos do jogo.
+
+Também há versões para Windows, Linux e macOS. Extraia o pacote antes de executar; no Windows, abra `TheRequirementsWhisperer.exe`.
+
+Projeto educativo desenvolvido no contexto da disciplina de Game Design da UFRJ, com Ren'Py. O jogo oferece situações para reflexão e prática; seu resultado final não é uma certificação de domínio profissional.
+
+**Versão:** 1.8.0-trilhas. **Idioma:** português brasileiro.

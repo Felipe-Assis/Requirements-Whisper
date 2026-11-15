@@ -530,33 +530,20 @@ init 999 python in autopiloto:
         return None
 
     def _chat():
-        if not store.chat_remoto_ativado:
-            cid = store.amigo_selecionado
-            if store.chat_roteiro_pendente(cid):
-                return None
-            if not ap.chat_enviado:
-                ap.chat_enviado = True
-                assuntos = store.chat_roteiro_assuntos(cid)
-                if assuntos:
-                    store.chat_roteiro_escolher(cid, assuntos[0]["id"])
-                    return None
-            opcoes = store.chat_roteiro_opcoes(cid)
-            if opcoes:
-                opcao = opcoes[0]
-                store.chat_roteiro_escolher(cid, opcao["assunto_id"], opcao["id"])
-                return None
-            return True
-        if not store.chat_is_offline(store.amigo_selecionado):
-            # Nunca usa a rede: fecha sem enviar.
-            return True
+        cid = store.amigo_selecionado
+        if store.chat_roteiro_pendente(cid):
+            return None
         if not ap.chat_enviado:
             ap.chat_enviado = True
-            store.send_and_update_chat("Oi! Como foi seu dia?")
+            assuntos = store.chat_roteiro_assuntos(cid)
+            if assuntos:
+                store.chat_roteiro_escolher(cid, assuntos[0]["id"])
+                return None
+        opcoes = store.chat_roteiro_opcoes(cid)
+        if opcoes:
+            opcao = opcoes[0]
+            store.chat_roteiro_escolher(cid, opcao["assunto_id"], opcao["id"])
             return None
-        if store.is_waiting or store.pending_response is not None:
-            return None
-        if len(store.chat_history) < 2:
-            _erro("chat", "chat offline sem resposta de %s" % store.amigo_selecionado)
         return True
 
     # ---------------- tempo livre ----------------

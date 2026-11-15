@@ -1,0 +1,47 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.chat_contextual
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + chat_contextual
+[rpytest] [exc]     - historico_reabre_sem_misturar_contatos
+[rpytest] [exc]     - historico_reabre_sem_misturar_contatos (2.616 s)
+[rpytest] [exc]     - contexto_e_save_load_com_texto_maior(maior=False)
+[rpytest] [exc]     - contexto_e_save_load_com_texto_maior(maior=False) (2.803 s)
+[rpytest] [exc]     - contexto_e_save_load_com_texto_maior(maior=True)
+[rpytest] [exc]     - contexto_e_save_load_com_texto_maior(maior=True) (2.749 s)
+[rpytest] [exc]     - marco_explicito_e_conhecimento_do_contato
+[rpytest] [exc]     - marco_explicito_e_conhecimento_do_contato (0.036 s)
+[rpytest] [exc]     - acordo_confirmado_nao_vira_reserva_nova
+[rpytest] [exc]     - acordo_confirmado_nao_vira_reserva_nova (0.004 s)
+[rpytest] [exc]     - tags_completas_e_incompletas_sao_texto_literal
+[rpytest] [exc]     - tags_completas_e_incompletas_sao_texto_literal (0.067 s)
+[rpytest] [exc]     - fechar_limpa_estado_antigo_sem_alterar_historico
+[rpytest] [exc]     - fechar_limpa_estado_antigo_sem_alterar_historico (1.079 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] PASSED  global               - (21.836 s)
+[rpytest]   PASSED  chat_contextual      - (20.313 s)
+[rpytest]     PASSED  historico_reabre_sem_misturar_contatos - (2.616 s)
+[rpytest]     PASSED  contexto_e_save_load_com_texto_maior(maior=False) - (2.803 s)
+[rpytest]     PASSED  contexto_e_save_load_com_texto_maior(maior=True) - (2.749 s)
+[rpytest]     PASSED  marco_explicito_e_conhecimento_do_contato - (0.036 s)
+[rpytest]     PASSED  acordo_confirmado_nao_vira_reserva_nova - (0.004 s)
+[rpytest]     PASSED  tags_completas_e_incompletas_sao_texto_literal - (0.067 s)
+[rpytest]     PASSED  fechar_limpa_estado_antigo_sem_alterar_historico - (1.079 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   168 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   166 skipped |     0 not run
+[rpytest] Test cases :  3215 |     7 passed |     0 xfailed |     0 failed |     0 xpassed |  3208 skipped |     0 not run
+[rpytest] Test hooks :    15 |    15 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    42 |    42 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 21.836 s
+[rpytest] Status: PASSED

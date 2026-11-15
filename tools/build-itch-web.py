@@ -1,0 +1,181 @@
+"""Build a compact itch.io HTML5 release without touching the author's saves.
+
+Requires Pillow for staging-only WebP encoding. The official 8.5.3 web runtime
+is installed into the matching SDK after its published SHA256 is verified.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import subprocess
+import tempfile
+import urllib.request
+import zipfile
+
+from PIL import Image
+
+
+RUNTIME_URL = 'https://www.renpy.org/dl/8.5.3/renpy-8.5.3-web.zip'
+# https://www.renpy.org/dl/8.5.3/checksums.txt
+RUNTIME_SHA256 = '954db897e65f51ea63cb2fb7b203d02be0447f4e22069514020bbe6c6691fdfc'
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        sha = hashlib.sha256()
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            sha.update(block)
+        return sha.hexdigest()
+
+
+def forbidden(name):
+    p = PurePosixPath(name)
+    return p.is_absolute() or '..' in p.parts or any(
+        part.startswith('.env') or part in ('saves', '.git', '.test-saves', 'tests', 'docs', 'tools')
+        for part in p.parts)
+
+
+def compact_image(path):
+    # SDL_image detects the image signature, so existing .png paths remain valid.
+    # Keep GUI art exact; stage-only conversion preserves canonical source assets.
+    if 'gui' in path.parts:
+        return
+    with Image.open(path) as image:
+        import io
+        stream = io.BytesIO()
+        image.save(stream, format='WEBP', quality=85, method=4)
+        encoded = stream.getvalue()
+    if len(encoded) < path.stat().st_size:
+        path.write_bytes(encoded)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sdk', type=Path, default=Path(r'C:\Program Files (x86)\renpy-8.5.3-sdk'))
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--reuse-media', type=Path,
+                        help='Reuse PNGs from a verified prior web ZIP when source media is unchanged.')
+    args = parser.parse_args()
+    repo = Path(__file__).resolve().parents[1]
+    if not Path('X:/').is_dir():
+        raise SystemExit('X: unavailable; refusing to create intermediates on C:.')
+    temp_root = Path('X:/dev-tmp/Requirements-Whisper/itch-web-build')
+    temp_root.mkdir(parents=True, exist_ok=True)
+    args.output.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='release-', dir=temp_root) as temp:
+        stage = Path(temp)
+        sdk_hash = (args.sdk / 'launcher/game/web_hash.txt').read_text().strip()
+        runtime = args.sdk / 'web'
+        if not runtime.is_dir():
+            download = stage / 'runtime.zip'
+            urllib.request.urlretrieve(RUNTIME_URL, download)
+            if digest(download) != RUNTIME_SHA256:
+                raise RuntimeError('Official web runtime checksum mismatch.')
+            with zipfile.ZipFile(download) as archive:
+                if any(not n.startswith('web/') or forbidden(n) for n in archive.namelist()):
+                    raise RuntimeError('Unexpected path in official runtime.')
+                archive.extractall(stage / 'runtime')
+            if (stage / 'runtime/web/hash.txt').read_text().strip() != sdk_hash:
+                raise RuntimeError('Web runtime does not match installed SDK.')
+            shutil.copytree(stage / 'runtime/web', runtime)
+        if (runtime / 'hash.txt').read_text().strip() != sdk_hash:
+            raise RuntimeError('Installed web runtime does not match SDK.')
+        project = stage / 'project'
+        tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=repo).decode().split('\0')
+        root_files = {'project.json', 'icon.ico', 'icon.icns', 'progressive_download.txt',
+                      'web-icon.png', 'web-presplash.png', 'web-presplash.jpg', 'web-presplash.webp'}
+        for name in tracked:
+            p = PurePosixPath(name)
+            if not name or not (name.startswith('game/') or name in root_files):
+                continue
+            if any(part.startswith('.') or part in ('saves', 'cache', 'tests', '__pycache__') for part in p.parts):
+                continue
+            source = repo / name
+            if source.is_symlink() or not source.is_file():
+                raise RuntimeError('Missing or linked runtime file: ' + name)
+            target = project / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+        images = list((project / 'game').rglob('*.png'))
+        before = sum(p.stat().st_size for p in images)
+        if args.reuse_media:
+            expected = args.reuse_media.with_name(args.reuse_media.name + '.sha256').read_text().split()[0]
+            if digest(args.reuse_media) != expected:
+                raise RuntimeError('Cached media ZIP checksum mismatch.')
+            with zipfile.ZipFile(args.reuse_media) as previous:
+                cached_game = stage / 'cached-game.zip'
+                with previous.open('game.zip') as source, cached_game.open('wb') as target:
+                    shutil.copyfileobj(source, target)
+                with zipfile.ZipFile(cached_game) as inner:
+                    for image in images:
+                        name = image.relative_to(project).as_posix()
+                        archive = previous if name in previous.namelist() else inner
+                        with archive.open(name) as source, image.open('wb') as target:
+                            shutil.copyfileobj(source, target)
+        else:
+            with ThreadPoolExecutor(max_workers=4) as workers:
+                list(workers.map(compact_image, images))
+        # Use the game's existing artwork for the HTML loader as well.
+        shutil.copy2(project / 'game/gui/main_menu_conceitual_2026.png', project / 'web-presplash.png')
+        print('PNG payload:', before, '->', sum(p.stat().st_size for p in images), flush=True)
+        # Bound the outer file count. Smaller images stay in the engine's game.zip;
+        # the original music/voice progressive rules remain intact below these.
+        progressive = {p for p in sorted(images, key=lambda p: p.stat().st_size, reverse=True)
+                       if 'gui' not in p.parts}
+        progressive = set(sorted(progressive, key=lambda p: p.stat().st_size, reverse=True)[:500])
+        rules = project / 'progressive_download.txt'
+        original = rules.read_text(encoding='utf-8')
+        prefix = ''.join('- image ' + p.relative_to(project).as_posix() + '\n'
+                         for p in images if p not in progressive)
+        # The project's broad music rule also matches its 978 WAV sound effects.
+        # Bundle short effects instead of spending an outer HTML5 file per cue.
+        rules.write_text('- music **.wav\n- voice **.wav\n' + prefix + original, encoding='utf-8')
+        env = dict(os.environ, RENPY_PATH_TO_SAVES=str(stage / 'saves'), TEMP=str(stage), TMP=str(stage))
+        python = args.sdk / 'lib/py3-windows-x86_64/python.exe'
+        renpy = args.sdk / 'renpy.py'
+        lint = subprocess.run([str(python), str(renpy), str(project), 'lint'], env=env,
+                              capture_output=True, text=True, check=True)
+        print(lint.stdout, flush=True)
+        if any(line.strip() and 'lint report, generated at' not in line
+               for line in lint.stdout.split('Statistics:')[0].splitlines()):
+            raise RuntimeError('Lint reported problems.')
+        web = stage / 'web'
+        build = subprocess.run([str(python), str(renpy), str(args.sdk / 'launcher'), 'web_build',
+                                str(project), '--destination', str(web)], env=env,
+                               capture_output=True, text=True)
+        if build.returncode:
+            print((build.stdout + build.stderr)[-12000:], flush=True)
+            build.check_returncode()
+        archive_path = web.with_suffix('.zip')
+        with zipfile.ZipFile(archive_path) as archive:
+            entries = [p for p in archive.infolist() if not p.is_dir()]
+            if archive.testzip() or 'index.html' not in archive.namelist() or 'game.zip' not in archive.namelist():
+                raise RuntimeError('Invalid web ZIP or missing entry point.')
+            total = sum(p.file_size for p in entries)
+            largest = max(p.file_size for p in entries)
+            print('HTML5 limits:', len(entries), 'files;', total, 'bytes total;', largest, 'largest file', flush=True)
+            if len(entries) > 1000 or total > 500_000_000 or largest > 200_000_000:
+                raise RuntimeError('Web release exceeds itch.io default HTML5 limits.')
+            if any(forbidden(p.filename) or len(p.filename) > 240 for p in entries):
+                raise RuntimeError('Forbidden entry or overlong web path.')
+        with zipfile.ZipFile(web / 'game.zip') as inner:
+            if inner.testzip() or 'game/script.rpyc' not in inner.namelist():
+                raise RuntimeError('Invalid nested game.zip or missing compiled entry point.')
+            if any(forbidden(n) for n in inner.namelist()):
+                raise RuntimeError('Forbidden nested game.zip entry.')
+        options = (project / 'game/options.rpy').read_text(encoding='utf-8')
+        match = re.search(r'^define config\.version = "([^"/\\]+)"', options, re.MULTILINE)
+        if not match:
+            raise RuntimeError('Cannot determine release version.')
+        destination = args.output / ('TheRequirementsWhisperer-' + match.group(1) + '-web.zip')
+        shutil.copy2(archive_path, destination)
+        sha = digest(destination)
+        destination.with_name(destination.name + '.sha256').write_text(sha + '  ' + destination.name + '\n')
+        print('VERIFIED', destination, destination.stat().st_size, sha, flush=True)
+
+
+if __name__ == '__main__':
+    main()

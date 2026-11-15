@@ -1,7 +1,7 @@
 default chat_roteiro_progresso = {}
 default chat_conhecidos = set()
 default chat_conhecidos_semana = {}
-# O cliente antigo só pode ser usado por uma integração explicitamente ativada.
+# Campo antigo preservado para saves; não altera o modo roteirizado.
 default chat_remoto_ativado = False
 
 init python:

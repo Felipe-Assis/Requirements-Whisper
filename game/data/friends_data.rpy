@@ -1,10 +1,8 @@
 # friends_data.rpy
 # -------------------------------
-# DICIONÁRIO DE AMIGOS E ASSISTANT_IDS
+# DICIONÁRIO DE CONTATOS
 # -------------------------------
-# AMIGOS_DATA mapeia cada id de contato -> {name, portrait, assistant_id, desc}.
-# O celular usa CHAT_ROTEIROS por padrão. assistant_id e listas "offline"
-# permanecem para compatibilidade; não autorizam uma conexão de rede.
+# AMIGOS_DATA reúne nomes, retratos e descrições. As conversas usam CHAT_ROTEIROS.
 # Fica em `init python` prio 0 porque referencia os defines NOME_* (também
 # prio 0, em data/character_names.rpy) — NÃO usar `python early`.
 
@@ -13,68 +11,57 @@ init python:
         "developer_ai": {
             "name": NOME_DEVELOPER_AI,
             "portrait": "images/characters/developer_ai/portrait.png",
-            "assistant_id": "asst_fbVtwWljzUZhHtmllEphxkYn",
             "desc": _("Especialista em IA e ML. Animado, detalhista, sempre com ideias inovadoras.")
         },
         "developer_requirements": {
             "name": NOME_DEVELOPER_REQUIREMENTS,
             "portrait": "images/characters/developer_requirements/portrait.png",
-            "assistant_id": "asst_t5wjZ9SCpAbHNCg7utEcY2et",
             "desc": _("Especialista em requisitos, comunicativa, detalhista e proativa.")
         },
         "developer_coding": {
             "name": NOME_DEVELOPER_CODING,
             "portrait": "images/characters/developer_coding/portrait.png",
-            "assistant_id": "asst_d8n3ntyqOsHfdBkJA2LqrZFh",
             "desc": _("Desenvolvedor sênior, crítico e experiente, já liderou vários projetos.")
         },
         "developer_management": {
             "name": NOME_DEVELOPER_MANAGEMENT,
             "portrait": "images/characters/developer_management/portrait.png",
-            "assistant_id": "asst_DzfYAhfiHWBPKborojHC50lZ",
             "desc": _("Gerente jovem, organizado, querido pela equipe.")
         },
         "developer_quality": {
             "name": NOME_DEVELOPER_QUALITY,
             "portrait": "images/characters/developer_quality/portrait.png",
-            "assistant_id": "asst_YkbAOJa4eudUqFL1NMTLkEAA",
             "desc": _("Apaixonada por ensinar e qualidade de software.")
         },
         "developer_project": {
             "name": NOME_DEVELOPER_PROJECT,
             "portrait": "images/characters/developer_project/portrait.png",
-            "assistant_id": "asst_UrbLbKIjf7i5bBzDpvwTkAWn",
             "desc": _("Arquiteto de software e bancos, fala pouco, mas certeiro.")
         },
         "developer_security": {
             "name": NOME_DEVELOPER_SECURITY,
             "portrait": "images/characters/developer_security/portrait.png",
-            "assistant_id": "asst_FylyYRTtZVHXYpVpqCxVk6AX",
             "desc": _("Senior, fala devagar e preza segurança dos sistemas.")
         },
         "developer_test": {
             "name": NOME_DEVELOPER_TEST,
             "portrait": "images/characters/developer_test/portrait.png",
-            "assistant_id": "asst_r5MMYuijOxJHRmqdynMewgWA",
             "desc": _("Jovem prodígio dos testes, faz tudo com eficiência.")
         },
         "doutora_1": {
             "name": NOME_DOUTORA_1,
             "portrait": "images/characters/doutora_1/portrait.png",
-            "assistant_id": "asst_nUAGJlGDbfdxhxpADXSRdLwC",
             "desc": _("Experiente médica.")
         },
         "doutora_2": {
             "name": NOME_DOUTORA_2,
             "portrait": "images/characters/doutora_2/portrait.png",
-            "assistant_id": "asst_0RVJbliiBedg7ADSndhb1BnS",
             "desc": _("Jovem médica.")
         },
         # Dados antigos das rotas Startup e Corporativo, preservados nos saves.
         "st_mentora": {
             "name": NOME_ST_MENTORA,
             "portrait": "images/characters/st_mentora/portrait.png",
-            "assistant_id": None,
             "desc": _("Head de produto. Te ajuda a transformar queixa em requisito."),
             "offline": [
                 _("Oi! Tô no meio de uma call, mas me conta: qual foi a última dúvida que apareceu?"),
@@ -90,7 +77,6 @@ init python:
         "st_techlead": {
             "name": NOME_ST_TECHLEAD,
             "portrait": "images/characters/st_techlead/portrait.png",
-            "assistant_id": None,
             "desc": _("CTO e cofundador. Arquitetura, dados e segurança."),
             "offline": [
                 _("Veja bem: antes de escolher a ferramenta, desenha o caminho do dado."),
@@ -106,7 +92,6 @@ init python:
         "st_mobile": {
             "name": NOME_ST_MOBILE,
             "portrait": "images/characters/st_mobile/portrait.png",
-            "assistant_id": None,
             "desc": _("Dev mobile. Topa um pair programming a qualquer hora."),
             "offline": [
                 _("Fala! Tô esperando o build terminar, pode mandar kkk"),
@@ -122,7 +107,6 @@ init python:
         "st_qualidade": {
             "name": NOME_ST_QUALIDADE,
             "portrait": "images/evolucao/harmonizacao/lorena_portrait.png",
-            "assistant_id": None,
             "desc": _("Qualidade e pesquisa com usuários. Lê todas as avaliações da loja."),
             "offline": [
                 _("Oi! Tô lendo avaliação da loja. Hoje tem 3 novas, uma falando de total errado."),
@@ -138,7 +122,6 @@ init python:
         "st_ceo": {
             "name": NOME_ST_CEO,
             "portrait": "images/characters/st_ceo/portrait.png",
-            "assistant_id": None,
             "desc": _("CEO da GranaGo. Sempre com um investidor na outra linha."),
             "offline": [
                 _("Fala! Saindo de uma reunião com fundo agora. O que manda?"),
@@ -154,7 +137,6 @@ init python:
         "st_estudante": {
             "name": NOME_ST_ESTUDANTE,
             "portrait": "images/evolucao/harmonizacao/bia_portrait.png",
-            "assistant_id": None,
             "desc": _("Estudante e beta tester. Anota tudo, até o cafezinho."),
             "offline": [
                 _("Oi! Tô entre uma aula e outra, pode falar."),
@@ -170,7 +152,6 @@ init python:
         "co_mentora": {
             "name": NOME_CO_MENTORA,
             "portrait": "images/characters/co_mentora/portrait.png",
-            "assistant_id": None,
             "desc": _("Analista sênior de requisitos. Sua mentora no Projeto Compasso. Começou atendendo telefone na central."),
             "offline": [
                 _("Oi! Tô fechando uma ata aqui. Vamos por partes: o que te deixou com dúvida hoje?"),
@@ -186,7 +167,6 @@ init python:
         "co_legado": {
             "name": NOME_CO_LEGADO,
             "portrait": "images/characters/co_legado/portrait.png",
-            "assistant_id": None,
             "desc": _("Desenvolvedor do SGC desde 2008. Sabe onde cada regra nasceu. Caneca de 2008 inclusa."),
             "offline": [
                 _("Isso aí tem história. Em 2008 o SGC rodava num servidor que a gente chamava de Tia Neide. Não pergunte."),
@@ -202,7 +182,6 @@ init python:
         "co_dev": {
             "name": NOME_CO_DEV,
             "portrait": "images/characters/co_dev/portrait.png",
-            "assistant_id": None,
             "desc": _("Dev do módulo Compasso. Fã de código novo, aprendendo a respeitar o velho. Topa pair a qualquer hora."),
             "offline": [
                 _("Bora! Tô com três abas de documentação do Oracle abertas e nenhuma me ajudando kkk"),
@@ -218,7 +197,6 @@ init python:
         "co_qualidade": {
             "name": NOME_CO_QUALIDADE,
             "portrait": "images/characters/co_qualidade/portrait.png",
-            "assistant_id": None,
             "desc": _("Qualidade, testes e gestão de mudanças. Se não está registrado, não aconteceu."),
             "offline": [
                 _("Se não está registrado, não aconteceu. Vale para requisito, teste e mudança."),
@@ -234,7 +212,6 @@ init python:
         "co_supervisora": {
             "name": NOME_CO_SUPERVISORA,
             "portrait": "images/characters/co_supervisora/portrait.png",
-            "assistant_id": None,
             "desc": _("Supervisora da central de atendimento. Conhece cada fila do SGC e cada número do SLA."),
             "offline": [
                 _("Oi, tudo bem? Tô no pico das nove, respondo direitinho depois."),
@@ -250,7 +227,6 @@ init python:
         "co_solicitante": {
             "name": NOME_CO_SOLICITANTE,
             "portrait": "images/characters/co_solicitante/portrait.png",
-            "assistant_id": None,
             "desc": _("Coordenador de manutenção de campo. Abre chamado toda semana e quer saber o que foi feito."),
             "offline": [
                 _("Fala! Tô na estrada indo pra uma subestação. Se eu sumir, é falta de sinal."),
@@ -280,7 +256,3 @@ init python:
         "doutora_1",
         "doutora_2",
     ]
-
-    # Inicializa o assistant_id global para uso no backend
-    if not hasattr(renpy.store, "current_assistant_id"):
-        renpy.store.current_assistant_id = "asst_default"

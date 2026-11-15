@@ -1,0 +1,38 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.chat_presenca
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + chat_presenca
+[rpytest] [exc]     - roteirizado_indisponivel_diz_indisponivel_e_nao_oferece_assuntos
+[rpytest] [exc]     - roteirizado_indisponivel_diz_indisponivel_e_nao_oferece_assuntos (0.057 s)
+[rpytest] [exc]     - flag_antiga_nao_ativa_entrada_livre
+[rpytest] [exc]     - flag_antiga_nao_ativa_entrada_livre (1.050 s)
+[rpytest] [exc]     - troca_de_contato_nao_transfere_resposta_pendente
+[rpytest] [exc]     - troca_de_contato_nao_transfere_resposta_pendente (0.040 s)
+[rpytest] [exc]     - carregar_estado_antigo_preserva_conversa_sem_travar
+[rpytest] [exc]     - carregar_estado_antigo_preserva_conversa_sem_travar (1.196 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] PASSED  global               - (10.207 s)
+[rpytest]   PASSED  chat_presenca        - (8.627 s)
+[rpytest]     PASSED  roteirizado_indisponivel_diz_indisponivel_e_nao_oferece_assuntos - (0.057 s)
+[rpytest]     PASSED  flag_antiga_nao_ativa_entrada_livre - (1.050 s)
+[rpytest]     PASSED  troca_de_contato_nao_transfere_resposta_pendente - (0.040 s)
+[rpytest]     PASSED  carregar_estado_antigo_preserva_conversa_sem_travar - (1.196 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   168 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   166 skipped |     0 not run
+[rpytest] Test cases :  3215 |     4 passed |     0 xfailed |     0 failed |     0 xpassed |  3211 skipped |     0 not run
+[rpytest] Test hooks :     9 |     9 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    10 |    10 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 10.208 s
+[rpytest] Status: PASSED

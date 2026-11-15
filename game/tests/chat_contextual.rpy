@@ -110,31 +110,28 @@ testsuite chat_contextual:
         advance until screen "chat_with_backend"
         # Históricos anteriores e respostas futuras permanecem texto literal.
         $ chat_guardar(amigo_selecionado, "user", texto)
-        pause 0.2
+        # A entrega roteirizada atualiza a tela; esta injeção de teste também.
+        $ renpy.restart_interaction()
+        pause until eval renpy.get_widget("chat_with_backend", "chat_mensagem_0") is not None
         assert eval renpy.get_widget("chat_with_backend", "chat_mensagem_0").text[0] == texto.replace("{", "{{")
         $ chat_guardar(amigo_selecionado, "assistant", texto)
-        pause 0.2
+        $ renpy.restart_interaction()
+        pause until eval renpy.get_widget("chat_with_backend", "chat_mensagem_1") is not None
         assert eval renpy.get_widget("chat_with_backend", "chat_mensagem_1").text[0] == texto.replace("{", "{{")
         keysym "K_ESCAPE"
         assert not screen "chat_with_backend"
 
-    testcase botao_local_ignora_callback_antigo:
+    testcase fechar_limpa_estado_antigo_sem_alterar_historico:
         run Call("chat_amigo")
         advance until screen "chat_with_backend"
-        $ chat_guardar(amigo_selecionado, "user", "Pergunta de teste")
-        $ rw_chat_request = {"cid": amigo_selecionado, "token": "rw_sem_rede", "fallback": "Resposta local de teste"}
-        $ _chat_runtime.token = "rw_sem_rede"
-        $ _chat_runtime.request = rw_chat_request
-        $ chat_request_token = "rw_sem_rede"
-        $ is_waiting = True
-        pause 0.2
-        click id "chat_usar_local"
-        pause 0.2
+        click id "chat_assunto_apresentacao"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         $ rw_chat_local = list(chat_history)
-        assert eval len(chat_history) == 2 and not is_waiting
-        assert eval "local" in chat_mode_status
-        $ process_respostas(["Resposta tardia"], rw_chat_request)
-        $ drain_pending_response()
+        $ is_waiting = True
+        $ pending_response = ["Resposta antiga"]
+        $ chat_request_token = "pedido_antigo"
+        $ chat_fechar()
+        assert eval not is_waiting and pending_response is None and not chat_request_token
         assert eval chat_history == rw_chat_local
         keysym "K_ESCAPE"
         assert not screen "chat_with_backend"

@@ -37,7 +37,7 @@ init 4 python:
         "largura": 190, "balao": "esquerda", "voce": "direita", "interno": None, "predio": True,
     }
     AMIGOS_DATA["joice"] = {
-        "name": NOME_JOICE, "portrait": "images/characters/joice/portrait.png", "assistant_id": None,
+        "name": NOME_JOICE, "portrait": "images/characters/joice/portrait.png",
         "desc": _("Sua amiga do campus. Moda, design, estudo e conversas sem pressa."),
         "offline": [_("Pode me contar. A gente não precisa resolver tudo numa mensagem.")],
     }

@@ -8,6 +8,6 @@ default user_input = ""
 default server_response = ""
 default chat_history = []  # lista de tuplas (autor, mensagem)
 default is_waiting = False
-default pending_response = None  # buffer transitório: worker thread publica aqui; main thread drena
+default pending_response = None  # compatibilidade com saves; sem requisições pendentes
 default chat_offline_idx = {}  # id do contato -> próxima fala da lista "offline" (rodízio)
 default chat_amizade_dada = set()  # contatos que já deram +1 no chat desde o último set_available

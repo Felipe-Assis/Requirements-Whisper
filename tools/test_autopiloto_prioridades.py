@@ -39,7 +39,6 @@ class AutopilotoCompatibilidadeTests(unittest.TestCase):
         fixture.open("st_mentora")
         for nome in ("chat_is_offline", "chat_roteiro_assuntos", "chat_roteiro_opcoes", "chat_roteiro_escolher", "chat_roteiro_pendente"):
             setattr(fixture.store, nome, fixture.ns[nome])
-        fixture.store.send_and_update_chat = Mock()
         ns = {"store": fixture.store, "ap": SimpleNamespace(chat_enviado=False), "_erro": Mock()}
         chat = funcao_piloto("_chat", ns)
         for esperado in (1, 3):
@@ -52,8 +51,12 @@ class AutopilotoCompatibilidadeTests(unittest.TestCase):
         self.assertTrue(chat())
         self.assertEqual(4, len(fixture.store.chat_history))
         self.assertIn("apresentacao", fixture.store.chat_roteiro_progresso["st_mentora"]["concluidos"])
-        fixture.store.send_and_update_chat.assert_not_called()
-        fixture.network.post.assert_not_called()
+        self.assertEqual(["user", "assistant", "user", "assistant"],
+                         [autor for autor, _ in fixture.store.chat_history])
+        self.assertIsNone(fixture.ns["chat_roteiro_pendente"]("st_mentora"))
+        self.assertFalse(fixture.store.is_waiting)
+        self.assertEqual("", fixture.store.chat_request_token)
+        self.assertNotIn("send_and_update_chat", fixture.ns)
         ns["_erro"].assert_not_called()
 
 

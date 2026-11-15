@@ -110,13 +110,9 @@ init python:
         chat_fechar()
         store.chat_contato_ativo = cid
         store.chat_history = store.chat_historicos.setdefault(cid, [])
-        info = AMIGOS_DATA.get(cid, {})
-        store.current_assistant_id = info.get("assistant_id")
-        store.chat_mode_status = (_("Conversa pelo celular") if chat_is_offline(cid) or is_web()
-                                  else _("IA online · conversa sobre o projeto"))
+        store.chat_mode_status = _("Conversa pelo celular")
 
     def chat_fechar():
-        _chat_cancelar_requisicao()
         store.user_input = ""
         store.is_waiting = False
         store.pending_response = None

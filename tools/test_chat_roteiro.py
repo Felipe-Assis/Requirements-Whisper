@@ -1,7 +1,7 @@
 """Conversa autoral: gates, persistência, cadastro e ausência de rede."""
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import Mock
 import re
 import unittest
 
@@ -18,12 +18,10 @@ class RoteiroTests(unittest.TestCase):
             chat_conhecidos_semana={}, chat_remoto_ativado=False, contacts=set(), chat_amizade_dada=set(),
             favores_estado={}, joice_fatos=set(), joice_encontros={})
         self.route = 'startup'
-        self.network = SimpleNamespace(post=Mock())
         self.ns = {'store': self.store, '_': lambda s: s, '__': lambda s: s,
             'renpy': SimpleNamespace(store=self.store, variant=lambda k: False,
                 retain_after_load=lambda: None, restart_interaction=lambda: None, notify=lambda s: None,
                 log=lambda s: None), 'config': SimpleNamespace(after_load_callbacks=[]),
-            'BACKEND_BASE_URL': 'https://example.invalid',
             'current_route': lambda: self.route,
             'route_data': lambda: {'contacts_order': ['st_mentora', 'st_mobile'], 'produto': 'GranaGo'},
             'route_contacts_order': lambda: ['st_mentora', 'st_mobile', 'joice'],
@@ -32,14 +30,13 @@ class RoteiroTests(unittest.TestCase):
         for file in (ROOT / 'game/data').glob('*.rpy'):
             for name, value in re.findall(r'^define (NOME_\w+) = _\("([^"]+)"\)', file.read_text(encoding='utf-8-sig'), re.M):
                 self.ns[name] = value
-        with patch.dict('sys.modules', {'requests': self.network}):
-            for file in ('game/data/friends_data.rpy', 'game/data/contatos_cidade.rpy',
-                         'game/data/chat_fatos.rpy', 'game/data/chat_roteiros.rpy',
-                         'game/logic/chat_contexto.rpy', 'game/logic/chat_roteiro.rpy',
-                         'game/python/chat_backend.rpy'):
-                load_init(file, self.ns)
+        for file in ('game/data/friends_data.rpy', 'game/data/contatos_cidade.rpy',
+                     'game/data/chat_fatos.rpy', 'game/data/chat_roteiros.rpy',
+                     'game/logic/chat_contexto.rpy', 'game/logic/chat_roteiro.rpy',
+                     'game/python/chat_backend.rpy'):
+            load_init(file, self.ns)
         # Joice é registrada pelo módulo próprio, com dependências de mapa.
-        self.ns['AMIGOS_DATA']['joice'] = {'name': 'Joice', 'assistant_id': None,
+        self.ns['AMIGOS_DATA']['joice'] = {'name': 'Joice',
             'portrait': 'images/characters/joice/portrait.png'}
         for cid in self.ns['AMIGOS_DATA']:
             setattr(self.store, 'contato_' + cid, False)
@@ -127,11 +124,12 @@ class RoteiroTests(unittest.TestCase):
         self.store.contato_favor_nina = True
         self.assertFalse(self.ns['chat_contato_pode_trocar']('favor_nina'))
 
-    def test_remote_assistant_is_not_consent_to_send_http(self):
-        self.open('developer_test')
-        self.ns['send_and_update_chat']('Oi')
-        self.assertTrue(self.ns['chat_is_offline']('developer_test'))
-        self.network.post.assert_not_called()
+    def test_old_remote_flag_cannot_enable_a_transport(self):
+        self.store.chat_remoto_ativado = True
+        self.open('st_mentora')
+        self.assertTrue(self.ns['chat_roteiro_assuntos']('st_mentora'))
+        self.assertNotIn('send_and_update_chat', self.ns)
+        self.assertTrue(all('assistant_id' not in data for data in self.ns['AMIGOS_DATA'].values()))
         self.assertFalse(self.store.is_waiting)
 
     def test_first_introduction_and_pending_node_survive_reopening(self):
@@ -185,7 +183,6 @@ class RoteiroTests(unittest.TestCase):
         self.assertFalse(self.store.is_waiting)
         self.assertFalse(self.store.chat_remoto_ativado)
         self.assertEqual({}, self.store.chat_roteiro_progresso)
-        self.network.post.assert_not_called()
 
     def test_every_registered_character_has_individual_script_and_weekly_progression(self):
         scripts = self.ns['CHAT_ROTEIROS']

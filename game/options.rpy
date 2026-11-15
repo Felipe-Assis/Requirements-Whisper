@@ -185,6 +185,9 @@ init python:
     ## Classify files as None to exclude them from the built distributions.
 
     build.classify('**~', None)
+    build.classify('**/.env', None)
+    build.classify('**/.env.*', None)
+    build.classify('game/**.md', None)
     build.classify('**.bak', None)
     build.classify('**/.**', None)
     build.classify('**/#**', None)

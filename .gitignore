@@ -28,3 +28,8 @@ __pycache__/
 
 # Diagnóstico descartável do Chromium usado nas prévias locais
 /debug.log
+
+# Credenciais locais (inclusive em subpastas)
+.env
+.env.*
+!.env.example

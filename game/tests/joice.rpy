@@ -44,7 +44,7 @@ testsuite joice:
         assert eval contato_joice and joice_conhece()
         assert eval "joice" in route_contacts_order()
         assert eval "joice" not in route_team()
-        assert eval AMIGOS_DATA["joice"]["assistant_id"] is None
+        assert eval "assistant_id" not in AMIGOS_DATA["joice"]
 
     testcase save_antigo_primeiro_encontro_futuro:
         $ joice_preparar_legado(6)
