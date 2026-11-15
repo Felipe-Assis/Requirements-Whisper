@@ -81,10 +81,15 @@ class CanalFalso:
             return self.cortado
         return self.atual
 
+    def _reportado(self):
+        if self.cortado is not None and self.clock[0] < self.fade_ate:
+            return self.cortado
+        return self.atual
+
     def play(self, path, channel=None, **kw):
         self._avancar()
         self.calls.append(('play', path))
-        self.cortado, self.fade_ate = self.atual, self.clock[0] + self.FADE
+        self.cortado, self.fade_ate = self._reportado(), self.clock[0] + self.FADE
         self.fila, self.keep = [], 0
         self._iniciar(path, self.clock[0])
 
@@ -103,9 +108,16 @@ class CanalFalso:
         self._avancar()
         self.keep = 0
 
-    def rollback(self):
+    def rollback(self, fade=0.0):
+        # audio.rollback(): fadeout(config.fadeout_audio) nos canais sem loop.
+        # Durante o fade o SDK ainda informa o som antigo (até ele acabar).
         self._avancar()
-        self.atual, self.fila, self.keep, self.cortado = None, [], 0, None
+        if self.atual is not None and fade > 0:
+            self.cortado = self.atual
+            self.fade_ate = min(self.clock[0] + fade, self.inicio + self.dur[self.atual])
+        else:
+            self.cortado = None
+        self.atual, self.fila, self.keep = None, [], 0
 
 
 DURACOES = {'audio/local/ui/fb_adequado.wav': .62,
@@ -124,8 +136,10 @@ class FeedbackPriorityTests(unittest.TestCase):
         source = (Path(__file__).resolve().parents[1]/'game/logic/audio_local.rpy').read_text(encoding='utf-8')
         tree = ast.parse(textwrap.dedent(source.split('init 20 python:\n', 1)[1]))
         names = ('_rw_audio_notice_sincronizar', '_rw_audio_notice', 'rw_audio_ui', 'rw_audio_feedback')
-        functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
-        self.assertEqual(len(functions), 4)
+        opcionais = ('_rw_audio_notice_limpar', '_rw_audio_notice_ao_interagir')
+        functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names + opcionais]
+        self.assertEqual(len([n for n in functions if n.name in names]), 4)
+        self.rollback = [False]
         calls, clock, line = [], [100.0], [('game/story/x.rpy', 1)]
         feedback = {'adequado': {'asset': 'fb_adequado', 'priority': 4},
                     'confirmacao': {'asset': 'fb_confirmacao', 'priority': 1},
@@ -136,7 +150,8 @@ class FeedbackPriorityTests(unittest.TestCase):
         self.canal = CanalFalso(calls, clock, DURACOES)
         ns = {'RW_AUDIO': {'feedback': feedback},
               'RW_AUDIO_ASSETS': {'ui': {k: f'audio/local/ui/{k}.wav' for k in ui}},
-              'renpy': SimpleNamespace(get_filename_line=lambda: line[0], music=self.canal),
+              'renpy': SimpleNamespace(get_filename_line=lambda: line[0], music=self.canal,
+                                       in_rollback=lambda: self.rollback[0]),
               '_rw_audio_time': SimpleNamespace(monotonic=lambda: clock[0]),
               '_rw_audio_feedback_state': {'key': None, 'time': -10.0},
               '_rw_audio_notice_fila': _collections.deque(), '_rw_audio_notice_cortado': [None],
@@ -305,6 +320,65 @@ class NoticePreemptionQueueTests(unittest.TestCase):
         canal.get_playing()
         self.assertEqual(canal.tocados, self.caminhos('fb_registro', 'favor_complete', 'fb_adequado',
                                                       'favor_complete', 'fb_registro', 'achievement_unlocked'))
+
+    def interacao_em_rollback(self, ns):
+        # O que o motor chama ao começar uma interação depois do rollback.
+        self.rollback[0] = True
+        ns.get('_rw_audio_notice_ao_interagir', lambda: None)()
+        self.rollback[0] = False
+
+    def limpar_no_load(self, ns):
+        # rw_audio_after_load: o helper de limpeza, ou o que o load fazia antes.
+        limpar = ns.get('_rw_audio_notice_limpar')
+        if limpar:
+            limpar()
+        else:
+            ns['_rw_audio_notice_fila'].clear()
+            ns['_rw_audio_notice_cortado'][0] = None
+
+    def test_rollback_com_fade_nao_ressuscita_e_preserva_contato(self):
+        # O SDK ainda informa a conquista desfeita quando contato e resultado chegam.
+        ns, calls, clock, line, canal = self.runtime()
+        ns['rw_audio_ui']('achievement_unlocked', 3)
+        canal.interagir()
+        clock[0] += .05
+        canal.rollback(fade=3.0)
+        self.interacao_em_rollback(ns)
+        clock[0] += .05
+        self.assertEqual(canal.get_playing(), 'audio/local/ui/achievement_unlocked.wav')
+        line[0] = ('game/story/x.rpy', 2)
+        self.assertTrue(ns['rw_audio_ui']('contact_unlocked', 2))
+        canal.interagir()
+        clock[0] += .05
+        line[0] = ('game/story/x.rpy', 3)
+        self.assertTrue(ns['rw_audio_feedback']('adequado'))
+        self.assertEqual([i['path'] for i in ns['_rw_audio_notice_fila']], self.caminhos('fb_adequado', 'contact_unlocked'))
+        clock[0] += 5
+        canal.get_playing()
+        self.assertEqual(canal.tocados, self.caminhos('achievement_unlocked', 'contact_unlocked',
+                                                      'fb_adequado', 'contact_unlocked'))
+        self.assertFalse(any(c[:2] == ('log', 'notice_requeued') and 'achievement_unlocked' in c[2] for c in calls))
+
+    def test_load_com_fade_contato_em_rajada_nao_se_perde(self):
+        # Load logo depois da conquista: o SDK ainda a informa; o contato chega
+        # dentro da rajada de 0,22 s dela e o resultado logo depois.
+        ns, calls, clock, line, canal = self.runtime()
+        ns['rw_audio_ui']('achievement_unlocked', 3)
+        canal.interagir()
+        clock[0] += .05
+        canal.rollback(fade=3.0)
+        self.limpar_no_load(ns)
+        clock[0] += .05
+        line[0] = ('game/story/x.rpy', 2)
+        self.assertTrue(ns['rw_audio_ui']('contact_unlocked', 2))
+        canal.interagir()
+        clock[0] += .05
+        line[0] = ('game/story/x.rpy', 3)
+        self.assertTrue(ns['rw_audio_feedback']('adequado'))
+        clock[0] += 5
+        canal.get_playing()
+        self.assertEqual(canal.tocados[-2:], self.caminhos('fb_adequado', 'contact_unlocked'))
+        self.assertNotIn('audio/local/ui/achievement_unlocked.wav', canal.tocados[1:])
 
     def test_confirmacao_interrompida_nao_volta_e_fila_terminada_nao_repete(self):
         ns, calls, clock, line, canal = self.runtime()

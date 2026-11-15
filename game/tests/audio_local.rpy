@@ -210,8 +210,10 @@ label rw_n3_desfeito:
         "Caminho com contato":
             $ rw_n3_sondar("no_contato")
             $ rw_audio_ui("contact_unlocked", 2)
+            $ rw_n3_sondar_fila("apos_contato")
             "D três."
             $ rw_audio_feedback("adequado")
+            $ rw_n3_sondar_fila("apos_resultado")
             "D quatro."
     return
 
@@ -230,6 +232,9 @@ testsuite audio_reacoes:
         python hide:
             _preferences.text_cps = renpy._rw_ar_cps
             del renpy._rw_ar_cps
+            if hasattr(renpy, "_rw_fade_antes"):
+                config.fadeout_audio = renpy._rw_fade_antes
+                del renpy._rw_fade_antes
             # Se um caso de mudo falhar no meio, devolve a preferência original.
             if hasattr(renpy, "_rw_mudo_antes"):
                 _preferences.set_mute("sfx", renpy._rw_mudo_antes)
@@ -451,7 +456,8 @@ testsuite audio_reacoes:
         pause 4.0
         $ rw_n3_encerrar()
         # A conquista desfeita não volta; o contato novo, cortado pelo resultado, volta depois dele.
-        assert eval RW_AUDIO_ASSETS["ui"]["achievement_unlocked"] not in rw_n3_marcado()
+        assert eval rw_n3_sem_desfeito("achievement_unlocked")
+        assert eval rw_n3_apos_antigo("achievement_unlocked")[-2:] == rw_n3_caminhos("fb_adequado", "contact_unlocked")
         assert eval rw_n3_marcado("fb_adequado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
 
     testcase n3_load_nao_ressuscita_aviso_desfeito:
@@ -477,8 +483,64 @@ testsuite audio_reacoes:
         pause 4.0
         $ rw_n3_encerrar()
         # A conquista desfeita não volta; o contato novo, cortado pelo resultado, volta depois dele.
-        assert eval RW_AUDIO_ASSETS["ui"]["achievement_unlocked"] not in rw_n3_marcado()
+        assert eval rw_n3_sem_desfeito("achievement_unlocked")
+        assert eval rw_n3_apos_antigo("achievement_unlocked")[-2:] == rw_n3_caminhos("fb_adequado", "contact_unlocked")
         assert eval rw_n3_marcado("fb_adequado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+
+    testcase n3_rollback_com_fade_aberto:
+        # Fixture: o rollback usa um fade longo (só aqui), então o SDK ainda
+        # informa a conquista desfeita quando contato e resultado novos chegam.
+        $ rw_n3_preparar("n3_rollback_fade")
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_desfeito")
+        pause until "D um."
+        advance until screen "choice"
+        click "Caminho com conquista"
+        pause until "D dois."
+        $ rw_n3_fade_abrir(3.0)
+        keysym "rollback"
+        pause until screen "choice"
+        $ rw_n3_fade_fechar()
+        $ rw_n3_marcar()
+        click "Caminho com contato"
+        pause until "D três."
+        advance until "D quatro."
+        pause 3.0
+        $ rw_n3_encerrar()
+        # A janela estava aberta: o contato chegou com o SDK informando a conquista.
+        assert eval rw_n3_sonda("no_contato") == RW_AUDIO_ASSETS["ui"]["achievement_unlocked"]
+        assert eval rw_n3_sem_desfeito("achievement_unlocked")
+        assert eval rw_n3_fila("apos_resultado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+        assert eval rw_n3_apos_antigo("achievement_unlocked")[-2:] == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+
+    testcase n3_load_com_fade_aberto:
+        # Mesmo caso atravessando load: salva no menu, toca a conquista, carrega
+        # com fade longo e escolhe o contato enquanto o SDK ainda a informa.
+        $ rw_n3_preparar("n3_load_fade")
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_desfeito")
+        pause until "D um."
+        advance until screen "choice"
+        run FileSave("rw_n3_fade", page="rwaudio", confirm=False)
+        pause 0.3
+        click "Caminho com conquista"
+        pause until "D dois."
+        $ rw_n3_fade_abrir(3.0)
+        run FileLoad("rw_n3_fade", page="rwaudio", confirm=False)
+        pause until screen "choice" timeout 8
+        $ rw_n3_fade_fechar()
+        $ rw_n3_marcar()
+        click "Caminho com contato"
+        pause until "D três."
+        advance until "D quatro."
+        pause 3.0
+        $ rw_n3_encerrar()
+        assert eval rw_n3_sonda("no_contato") == RW_AUDIO_ASSETS["ui"]["achievement_unlocked"]
+        assert eval rw_n3_sem_desfeito("achievement_unlocked")
+        assert eval rw_n3_fila("apos_resultado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+        assert eval rw_n3_apos_antigo("achievement_unlocked")[-2:] == rw_n3_caminhos("fb_adequado", "contact_unlocked")
 
     testcase n3_mudo_nao_ressuscita_aviso_e_preserva_ganho_novo:
         # Resultado (4) tocando e conquista (3) na fila; o jogador põe o sfx no
@@ -628,7 +690,51 @@ init 21 python:
 
     def rw_n3_marcar():
         renpy._rw_n3["marca"] = len(renpy._rw_n3["tocados"])
+        renpy._rw_n3["log_marca"] = len(RW_AUDIO_LOG)
         rw_n3_sondar("marca")
+
+    def rw_n3_fade_abrir(segundos):
+        # Fade longo só na fixture: abre a janela em que o SDK ainda informa o som antigo.
+        renpy._rw_fade_antes = config.fadeout_audio
+        config.fadeout_audio = segundos
+
+    def rw_n3_fade_fechar():
+        config.fadeout_audio = renpy._rw_fade_antes
+        del renpy._rw_fade_antes
+
+    def rw_n3_sondar_fila(ponto):
+        # Registro do decisor (caminhos, na ordem) num ponto; só leitura.
+        if hasattr(renpy, "_rw_n3"):
+            renpy._rw_n3.setdefault("filas", {})[ponto] = [i["path"] for i in _rw_audio_notice_fila]
+
+    def rw_n3_fila(ponto):
+        return renpy._rw_n3.get("filas", {}).get(ponto)
+
+    def rw_n3_sonda(ponto):
+        for nome, tocando, _t in renpy._rw_n3.get("sondas", []):
+            if nome == ponto:
+                return tocando
+
+    def rw_n3_decisoes_marca():
+        return RW_AUDIO_LOG[renpy._rw_n3["log_marca"]:]
+
+    def rw_n3_sem_desfeito(nome):
+        # Depois da marca, nenhuma decisão toca ou reenfileira o aviso desfeito.
+        for tipo, valor in rw_n3_decisoes_marca():
+            if tipo == "notice_requeued" and nome in valor:
+                return False
+            if tipo in ("ui", "ui_queued", "feedback", "feedback_queued") and valor == nome:
+                return False
+        return True
+
+    def rw_n3_apos_antigo(nome):
+        # Canal depois da marca, sem lacunas e sem a amostra inicial do som
+        # antigo (o fade do SDK); o que vier depois é emissão nova.
+        seq = [t for t in renpy._rw_n3["tocados"][renpy._rw_n3["marca"]:] if t]
+        antigo = RW_AUDIO_ASSETS["ui"][nome]
+        while seq and seq[0] == antigo:
+            seq.pop(0)
+        return seq
 
     def rw_n3_sondar(ponto):
         # (ponto, o que rw_notice informa, segundos desde o início do caso)
@@ -653,6 +759,8 @@ init 21 python:
                        "antes_do_mudo": dados.get("antes_do_mudo"),
                        "registro_ao_desmutar": dados.get("registro_ao_desmutar"),
                        "sondas": dados.get("sondas"),
+                       "filas": dados.get("filas"),
+                       "log_marca": dados.get("log_marca"),
                            "decisoes": [[str(k), str(v)] for k, v in RW_AUDIO_LOG[dados["log"]:]]},
                           saida, ensure_ascii=False, indent=1)
 
