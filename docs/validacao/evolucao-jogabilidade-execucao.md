@@ -76,6 +76,8 @@ Pedidos recebidos do Sonnet: mochila aberta completa; notebook apoiado na mesa e
 
 Emotes continuam repertório cumulativo: pontuação, outros símbolos, rostos estilizados e balões podem coexistir. Opus possui semântica, curadoria e runtime; Codex produz os bitmaps necessários sem duplicar a implementação do renderer. Não gerar uma imagem apenas para substituir um ícone simples que já funciona de modo consistente em vetor/código.
 
+Contrato de emotes recebido do Opus: 15 IDs curados (13 P1 e 2 P2), PNG RGBA 256×256, âncora centro-inferior `(128,244)`, contorno `#2b211c` de 9–11 px, sem texto essencial rasterizado e sem rabicho lateral. Destino: `game/images/evolucao/jogabilidade/emotes/<id>.png`. O piloto compara pontuação, rosto/gesto e balão antes de expandir os ilustrativos P1. Fallbacks do motor permitem desenvolver em paralelo, mas não substituem a integração dos assets finais selecionados.
+
 ## Evidências e limites
 
 Ainda não há implementação nem resultado de teste desta execução. Cada frente deve regenerar baseline e validar seu código. Não confundir os resultados documentais da revisão com validação de runtime.
