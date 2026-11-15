@@ -392,6 +392,49 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
                 self.write_fixture(relative, original.replace(old, new))
                 self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
 
+    def test_intro_requires_backpack_activation_at_supported_level(self):
+        self.assertEqual([], self.findings())
+        relative = "game/story/act1_descoberta/scene_1_quarto.rpy"
+        original = (self.repo / relative).read_text(encoding="utf-8")
+        self.write_fixture(relative, original.replace(
+            "    show screen inventory_button",
+            "    if False:\n        show screen inventory_button"))
+        self.assertFalse(CHECKER._intro_portal_valid(
+            CHECKER._scope((self.repo / relative).read_text(encoding="utf-8"), "label scene_1_quarto:"),
+            (self.repo / "game/scripts/mechanics/portal_vagas.rpy").read_text(encoding="utf-8")))
+        self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+
+    def test_known_buttons_reject_disabled_interaction(self):
+        self.assertEqual([], self.findings())
+        for relative, widget_id, finding in (
+            ("game/scripts/mechanics/inventory_screen.rpy", "hud_mochila", "inventory.hover"),
+            ("game/scripts/mechanics/portal_vagas.rpy", "portal_candidatar", "intro.inventory"),
+            ("game/scripts/mechanics/portal_vagas.rpy", "portal_confirmar", "intro.inventory"),
+        ):
+            original = (self.repo / relative).read_text(encoding="utf-8")
+            line = next(line for line in original.splitlines() if line.strip() == f'id "{widget_id}"')
+            indent = line[:len(line) - len(line.lstrip())]
+            for property_line in ("sensitive False", "sensitive\tFalse # sensitive True"):
+                with self.subTest(widget=widget_id, property=property_line):
+                    self.write_fixture(relative, original.replace(line, line + "\n" + indent + property_line))
+                    self.assertIn(finding, {f["code"] for f in self.findings()})
+            self.write_fixture(relative, original)
+
+    def test_known_buttons_accept_enabled_literal_and_comment(self):
+        self.assertEqual([], self.findings())
+        for relative, widget_id in (
+            ("game/scripts/mechanics/inventory_screen.rpy", "hud_mochila"),
+            ("game/scripts/mechanics/portal_vagas.rpy", "portal_candidatar"),
+            ("game/scripts/mechanics/portal_vagas.rpy", "portal_confirmar"),
+        ):
+            original = (self.repo / relative).read_text(encoding="utf-8")
+            line = next(line for line in original.splitlines() if line.strip() == f'id "{widget_id}"')
+            indent = line[:len(line) - len(line.lstrip())]
+            with self.subTest(widget=widget_id):
+                self.write_fixture(relative, original.replace(line, line + "\n" + indent + "sensitive True # sensitive False"))
+                self.assertEqual([], self.findings())
+            self.write_fixture(relative, original)
+
     def test_portal_rejects_forced_route_and_confirmation_bypasses(self):
         self.assertEqual([], self.findings())
         relative = "game/scripts/mechanics/portal_vagas.rpy"

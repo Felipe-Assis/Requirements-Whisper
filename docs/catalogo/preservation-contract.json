@@ -550,7 +550,7 @@
       "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
       "description": "A introdução mantém coleta e mochila, currículo real e portal que só grava uma das três rotas após confirmar a candidatura.",
       "patterns": [
-        "show screen inventory_button",
+        "^    show screen inventory_button\\s*$",
         "jump scene_2_escritorio",
         "^    \\$ add_to_inventory\\(\"notebook\"\\)\\s*$",
         "^    \\$ add_to_inventory\\(\"celular\"\\)\\s*$",

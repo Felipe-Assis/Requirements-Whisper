@@ -250,6 +250,10 @@ def _ui_action(text, widget_id, expected, guards):
             block = _scope(text, " " * header[0] + header[1])
             actions = [s for s in _code_lines(block) if s.strip().startswith("action ")]
             ids = [s for s in _code_lines(block) if s.strip().startswith("id ")]
+            sensitive = [s.strip() for s in _code_lines(block) if re.match(r"\s*sensitive\b", s)]
+            # Nestes botões, só ausência ou um literal True é reconhecido.
+            if sensitive and (len(sensitive) != 1 or not re.fullmatch(r"sensitive\s+True", sensitive[0])):
+                return False
             conditions = [s for _, s in parents if re.match(r"(?:if|elif|else)\b", s)]
             if len(actions) != 1 or len(ids) != 1 or conditions not in guards:
                 return False
@@ -267,6 +271,8 @@ def _ui_action(text, widget_id, expected, guards):
 
 def _intro_portal_valid(intro, portal):
     lines = _code_lines(intro)
+    if lines.count("    show screen inventory_button") != 1:
+        return False
     calls = ['    call ' + name + ' from ' + origin for name, origin in (
         ("curriculo_preencher", "_scene_1_curriculo"),
         ("portal_vagas_candidatura", "_scene_1_portal_vagas"),
