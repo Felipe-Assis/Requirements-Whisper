@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tarfile
+import tempfile
 
 
 def main():
@@ -51,7 +53,26 @@ def main():
         version = archive.name.removeprefix('TheRequirementsWhisperer-').removesuffix(suffix)
         archives.append((channel, archive, version))
     for channel, archive, version in archives:
-        subprocess.run([args.butler, 'push', str(archive), args.project + ':' + channel, '--userversion', version], env=env, check=True)
+        command = [args.butler, 'push']
+        target = args.project + ':' + channel
+        root = Path('X:/dev-tmp/Requirements-Whisper/itch-upload')
+        if not Path('X:/').is_dir():
+            raise SystemExit('X: unavailable for isolated upload intermediates.')
+        root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=channel + '-', dir=root) as temporary:
+            push_env = dict(env, TEMP=temporary, TMP=temporary)
+            if channel == 'linux':
+                # Butler accepts ZIPs and directories. Passing a tar.bz2 would
+                # publish one opaque archive instead of an installable game tree.
+                source = Path(temporary) / 'source'
+                source.mkdir()
+                with tarfile.open(archive) as package:
+                    package.extractall(source, filter='data')
+                # NTFS cannot retain POSIX executable bits; Butler detects
+                # ELF binaries and launcher scripts when building its manifest.
+                subprocess.run(command + [str(source), target, '--userversion', version, '--fix-permissions'], env=push_env, check=True)
+            else:
+                subprocess.run(command + [str(archive), target, '--userversion', version], env=push_env, check=True)
     for channel in selected:
         subprocess.run([args.butler, 'status', args.project + ':' + channel], env=env, check=True)
 

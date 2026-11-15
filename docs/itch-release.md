@@ -4,13 +4,23 @@
 - [x] Identificar a conta e o projeto no itch.io: `Felipe-Assis/requirement-whisper`.
 - [x] Gerar distribuições em uma cópia isolada, preservando os saves locais.
 - [x] Verificar conteúdo dos pacotes e calcular SHA256.
-- [ ] Enviar os pacotes e confirmar os canais no itch.io.
+- [x] Enviar os pacotes e confirmar os canais no itch.io.
 - [x] Gerar e testar a versão web, respeitando os limites de HTML5 do itch.io.
 - [x] Adicionar capa, descrição, instruções e capturas.
 - [x] Tornar a página pública e verificar o acesso sem login.
 - [x] Remover o chat HTTP e suas dependências; manter somente conversas predefinidas.
+- [ ] Excluir as cópias e os logs residuais listados abaixo: exclusão bloqueada pela revisão automática.
 
-Etapa em andamento: concluir os envios dos downloads desktop. A versão HTML5 já foi publicada e verificada.
+Publicação concluída. Web, Windows, Linux e macOS estão disponíveis e com processamento confirmado no itch.io. Resta apenas a limpeza residual bloqueada, registrada abaixo.
+
+| Canal | Upload | Build | Versão |
+| --- | --- | --- | --- |
+| web | 20555053 | 2396302 | 1.8.0-trilhas |
+| windows | 20554972 | 2396351 | 1.8.0-trilhas |
+| linux | 20556388 | 2396586 | 1.8.0-trilhas |
+| osx | 20556536 | 2396562 | 1.8.0-trilhas |
+
+[publicacao.json](itch/publicacao.json) registra a conferência anônima final: HTTP 200, título, descrição, botão para jogar, iframe HTML5 e os três downloads presentes.
 
 ## Verificação da versão web
 
@@ -22,9 +32,13 @@ Etapa em andamento: concluir os envios dos downloads desktop. A versão HTML5 j�
 
 ## Arquivos e limpeza
 
-Pacotes finais e SHA256 ficam em `X:/Releases/Requirements-Whisper/1.8.0-trilhas` como entregáveis. Não contêm `.env`, saves, testes ou documentação de desenvolvimento. Os snapshots usados na geração foram removidos; nenhum worktree ou recurso Docker foi criado nesta publicação.
+Pacotes finais e SHA256 ficam em `X:/Releases/Requirements-Whisper/1.8.0-trilhas` como entregáveis, listados em [pacotes.json](itch/pacotes.json). Não contêm `.env`, saves, testes ou documentação de desenvolvimento. Os snapshots usados na geração foram removidos; nenhum worktree ou recurso Docker foi criado nesta publicação.
 
 Os servidores locais de teste nas portas 8767 e 8820 foram encerrados. A revisão automática bloqueou a exclusão recursiva de `X:/dev-tmp/Requirements-Whisper/itch-web-smoke` com o motivo `blocked by policy`; a cópia temporária ficou preservada, sem servidor ativo. A remoção da pasta vazia `itch-web-build` também foi bloqueada no worker. Não houve tentativa de contornar esses bloqueios. Logs compactos de validação ficam preservados como evidência desta publicação; saves reais e trabalho anterior de outros agentes foram mantidos.
+
+A revisão automática também bloqueou a exclusão dos sete logs descartáveis de build/upload em `X:/dev-tmp/Requirements-Whisper/itch-build`, com o mesmo motivo. Responsável pelos resíduos desta publicação: coordenador/Felipe; revisar na próxima limpeza autorizada, até 22/11/2026. Os diretórios temporários de geração, extração Linux e fixtures foram limpos automaticamente pelos próprios processos; não há upload nem servidor de teste ativo.
+
+Conferência final: `docker ps -a` e `docker image ls` responderam; nenhum recurso Docker foi criado, removido ou alterado. Nenhum worktree foi criado nesta publicação; os cinco worktrees anteriores foram preservados. Espaço livre ao concluir: C: 75,20 GiB; X: 282,08 GiB. Os pacotes finais no X: são entregáveis e ficam preservados.
 
 ## Repetir a publicação
 
@@ -35,7 +49,7 @@ C:\Python312\python.exe tools/upload-itch.py Felipe-Assis/requirement-whisper --
 
 O build web requer Pillow. Instala apenas o complemento web oficial compatível com o SDK 8.5.3 e confere seu SHA256. Os originais das imagens ficam intactos: a compactação ocorre numa cópia temporária. As regras de carregamento progressivo mantêm o pacote dentro dos limites padrão de HTML5 do itch.io. Use `--reuse-media` somente quando as imagens estiverem comprovadamente inalteradas; a opção reaproveita o conteúdo de uma versão anterior.
 
-Para desktop, execute `tools/build-itch.py --output <pasta-no-X>` e o uploader sem `--channel`. Ele confere os SHA256 antes de enviar. A API key é lida do `.env` local e passada ao Butler pelo ambiente.
+Para desktop, execute `tools/build-itch.py --output <pasta-no-X>` e o uploader sem `--channel`. Ele confere os SHA256 antes de enviar. Linux é extraído numa pasta isolada e enviado com `--fix-permissions`, para que o itch.io receba o jogo instalável; os ZIPs de Windows e macOS são enviados diretamente. A API key é lida do `.env` local e passada ao Butler pelo ambiente. `--status-only --channel web` permite conferir um canal sem novo envio.
 
 No editor do itch.io, selecione HTML, marque o arquivo do canal web como jogável, habilite tela cheia e publique a página. As configurações da página exigem uma sessão autenticada no site; a API de envio não altera sua visibilidade.
 
