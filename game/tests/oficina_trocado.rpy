@@ -65,6 +65,90 @@ testsuite oficina_trocado:
         $ st_gastos_ensaiar()
         assert eval not st_oficina_gastos["antes"]["casos"]["cancelar"]["ok"]
 
+    testcase criterio_da_aula_na_cena:
+        parameter percurso = ["ausente", "guardada", "preparada", "falha", "sucesso"]
+        $ im_semana_atual = 3
+        if eval percurso == "sucesso":
+            $ energia_semana = 8
+            $ agenda_preparar_semana(3)
+            $ agenda_reservar(3, "quinta", "aula")
+            $ set_time(18, 30)
+            $ im_iniciar(3, bloco="quinta")
+            run Jump("rw_universidade_executar")
+            advance until "Ficar na mesa da sala de estudo"
+            click "Ficar na mesa da sala de estudo"
+            advance until screen "universidade_aula"
+            click id "uni_tema_criterio"
+            click id "uni_modo_experimentar"
+            scroll amount 5 pos (1400, 500)
+            click id "uni_trocar_versao"
+            click id "uni_cancelar"
+            assert eval universidade_atividade["depois"] == 2
+            click id "uni_ideia_resposta_visivel"
+            click id "uni_concluir_apoiar"
+            advance until "Retorno da aula."
+            run FileSave("rw_st16_antes", confirm=False)
+            pause 0.3
+            $ universidade_caderno.clear()
+            run FileLoad("rw_st16_antes", confirm=False)
+            pause until "Retorno da aula."
+            assert eval universidade_estado_tema("criterio") == "preparada"
+            assert eval (game_hour, game_minute, im_minutos, energia_semana) == (19, 30, 30, 7)
+            assert eval im_registro_semana(3)["acoes"] == [["campus_sala", "aula", "campus_sala"]]
+        elif eval percurso != "ausente":
+            $ universidade_iniciar("criterio")
+            $ universidade_modo("exemplo")
+            $ universidade_ideia("antes_depois")
+            $ universidade_concluir(preparar=percurso != "guardada")
+        $ agenda_entrar_semana(6)
+        run Jump("st_16_codificacao")
+        advance until screen "choice"
+        click "Escrevo primeiro os testes"
+        if eval percurso in ("preparada", "falha", "sucesso"):
+            advance until "Reler a pergunta da aula"
+            click "Reler a pergunta da aula"
+            if eval percurso == "sucesso":
+                advance until "A tela diz que cancelou"
+            else:
+                advance until "O que acontece com o almoço"
+        advance until screen "st_gastos_tela"
+        # O valor de referência precisa ficar fora do rollback exercitado pelo teste.
+        $ renpy._rw_st16_credito = (set(registros), dict(aprendizagem), energia_semana, im_minutos)
+        if eval percurso == "sucesso":
+            click id "st_gastos_patch_confirmar"
+        if eval percurso != "preparada":
+            click id "st_gastos_testar"
+            pause until eval bool(st_oficina_gastos["testes"])
+        if eval percurso in ("ausente", "guardada"):
+            click id "st_gastos_patch_confirmar"
+            click id "st_gastos_testar"
+            pause until eval st_gastos_pronto()
+        click id "st_gastos_guardar"
+        if eval percurso == "falha":
+            advance until "AL-18 sumiu da lista"
+            assert "R$ 100,00 para R$ 80,00"
+        if eval percurso == "sucesso":
+            advance until "AL-18 continuou na lista"
+            assert "R$ 100,00 antes e R$ 100,00 depois"
+            run FileSave("rw_st16_depois", confirm=False)
+            pause 0.3
+            $ universidade_caderno.clear()
+            run FileLoad("rw_st16_depois", confirm=False)
+            pause until "AL-18 continuou na lista"
+            assert eval universidade_estado_tema("criterio") == "aplicada"
+        if eval percurso in ("ausente", "guardada"):
+            pause until "Aí sim"
+            assert eval st_oficina_gastos["concluido"]
+        elif eval percurso == "preparada":
+            pause until "Guardei a bancada como pendente"
+        else:
+            advance until "Guardei a bancada como pendente"
+        if eval percurso in ("ausente", "guardada", "preparada"):
+            assert eval universidade_estado_tema("criterio") == {"ausente": "nova", "guardada": "guardada", "preparada": "preparada"}[percurso]
+        assert eval (game_hour, game_minute) == (10, 40)
+        assert eval renpy._rw_st16_credito == (registros, aprendizagem, energia_semana, im_minutos)
+        $ del renpy._rw_st16_credito
+
     testcase candidato_preserva_cancelamento_e_identidade:
         $ st_gastos_patch("confirmar")
         $ rw_acao_resultado = st_gastos_acao("abrir", "AL-18")
@@ -81,6 +165,23 @@ testsuite oficina_trocado:
         assert eval rw_acao_resultado
         $ st_gastos_acao("editar", "TR-09", 1500)
         assert eval st_oficina_gastos["desfazer"][-1]["valor"] == 2000
+
+    testcase comparacao_exige_alvo_e_conserva_primeira_amostra:
+        $ universidade_iniciar("criterio")
+        $ universidade_modo("exemplo")
+        $ universidade_ideia("antes_depois")
+        $ universidade_concluir(preparar=True)
+        $ st_gastos_acao("abrir", "AL-18")
+        $ st_gastos_acao("cancelar")
+        $ st_gastos_ensaiar()
+        assert eval universidade_estado_tema("criterio") == "preparada"
+        $ st_gastos_acao("repor")
+        $ st_gastos_acao("editar", "TR-09", 1500)
+        $ st_gastos_ensaiar()
+        assert eval st_gastos_primeira_comparacao() == {"alvo": "AL-18", "presente": False, "total_antes": 9500, "total_depois": 7500}
+        $ st_gastos_resolver()
+        assert eval st_gastos_pronto()
+        assert eval "AL-18 sumiu da lista. Total antes: R$ 95,00. Total depois: R$ 75,00." in st_gastos_documentos()[0]["corpo"]
 
     testcase entradas_invalidas_nao_mutam:
         $ st_gastos_patch("confirmar")

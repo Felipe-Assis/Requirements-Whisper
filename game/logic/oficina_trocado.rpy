@@ -110,6 +110,7 @@ init python:
             return False
         estado = deepcopy(store.st_oficina_gastos)
         casos = {}
+        alvo = "AL-18"
         for caso, operacoes in (("cancelar", ("abrir", "cancelar")),
                 ("confirmar", ("abrir", "confirmar")), ("desfazer", ("abrir", "confirmar", "desfazer"))):
             copia = deepcopy(estado)
@@ -117,11 +118,11 @@ init python:
             rastro = []
             executado = True
             for acao in operacoes:
-                executado = _st_gastos_operar(copia, acao, "AL-18") and executado
+                executado = _st_gastos_operar(copia, acao, alvo) and executado
                 rastro.append(__(acao) + ": " + ", ".join(l["id"] for l in copia["linhas"])
                     + " · " + st_gastos_dinheiro(sum(l["valor"] for l in copia["linhas"])))
             total = sum(l["valor"] for l in copia["linhas"])
-            esperado = [l for l in st_gastos_fixture() if caso != "confirmar" or l["id"] != "AL-18"]
+            esperado = [l for l in st_gastos_fixture() if caso != "confirmar" or l["id"] != alvo]
             casos[caso] = {"ok": executado and copia["linhas"] == esperado,
                 "total": total, "rastro": rastro, "antes": deepcopy(estado["linhas"]), "depois": deepcopy(copia["linhas"])}
         relatorio = {"revisao": estado["revisao"], "patch": estado["patch"], "amostra": deepcopy(estado["linhas"]), "casos": casos}
@@ -134,10 +135,19 @@ init python:
             _("A amostra mudou. Os casos ainda esperam R$ 100,00; desfaça ou reponha antes de comparar."))
         store.st_oficina_gastos = estado
         projeto_registrar_ensaio("startup")
-        if "universidade_registrar_operacao" in globals():
+        cancelar = casos["cancelar"]
+        if "universidade_registrar_operacao" in globals() and any(l["id"] == alvo for l in cancelar["antes"]):
             universidade_registrar_operacao("startup", "ensaio", {"revisao": estado["revisao"], "patch": estado["patch"],
-                "casos": {c: r["ok"] for c, r in casos.items()}})
+                "casos": {c: r["ok"] for c, r in casos.items()}, "cancelamento": {
+                    "alvo": alvo, "presente": any(l["id"] == alvo for l in cancelar["depois"]),
+                    "total_antes": sum(l["valor"] for l in cancelar["antes"]), "total_depois": cancelar["total"]}})
         return True
+
+    def st_gastos_primeira_comparacao():
+        nota = store.universidade_caderno.get("startup", {}).get("criterio", {})
+        aplicacao = nota.get("aplicacao") or {}
+        if aplicacao.get("operacao") == "ensaio":
+            return aplicacao["detalhe"].get("cancelamento")
 
     def st_gastos_antes_valido(relatorio):
         amostra = st_gastos_fixture()
@@ -223,6 +233,11 @@ init python:
             for caso, resultado in rel.get("casos", {}).items():
                 corpo += caso + (__(" · passou\n") if resultado["ok"] else __(" · falhou\n"))
                 corpo += "\n".join(resultado["rastro"]) + "\n"
+        comparacao = st_gastos_primeira_comparacao()
+        if comparacao:
+            corpo += __("\nPrimeira comparação com a folha da aula · Cancelar\n{alvo} {efeito}. Total antes: {antes}. Total depois: {depois}.\n").format(
+                alvo=comparacao["alvo"], efeito=(__("continuou na lista") if comparacao["presente"] else __("sumiu da lista")),
+                antes=st_gastos_dinheiro(comparacao["total_antes"]), depois=st_gastos_dinheiro(comparacao["total_depois"]))
         return [{"id": "st_doc_oficina_gastos", "titulo": _("GranaGo · ensaio de exclusão"),
             "origem": _("Bancada com Davi e Lorena"),
             "estado": (_("Ensaio concluído") if estado["concluido"] and st_gastos_pronto() else _("Ensaio pendente")), "corpo": corpo}]

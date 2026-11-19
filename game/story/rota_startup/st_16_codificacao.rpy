@@ -88,13 +88,33 @@ label st_16_codificacao:
     st_mobile "Vermelho é bom nessa hora, viu? Prova que o teste testa alguma coisa."
     st_mobile "Separei uma bancada com dados fictícios. O recibo é um só, mas AL-17 e AL-18 repetem o almoço. O transporte tem o mesmo preço e está certo."
     st_mobile "Na versão antiga, o erro está no momento de remover. Dá para abrir, cancelar, confirmar e desfazer; depois comparar os casos no candidato."
+    if universidade_estado_tema("criterio", "startup") == "preparada":
+        menu:
+            "Reler a pergunta da aula antes de abrir a bancada.":
+                if universidade_caderno["startup"]["criterio"]["ideia"] == "resposta_visivel":
+                    "Na margem da folha você lê: “A tela diz que cancelou. O que a lista e o total da Bia mostram?”"
+                else:
+                    "Na margem da folha você lê: “O que acontece com o almoço e com o total quando eu comparo a lista antes e depois de cancelar?”"
+            "Abrir a bancada.":
+                pass
     hide st_mobile
     with dissolve
 
     call st_oficina_exclusao from _st16_oficina_exclusao
 
     show st_mobile neutral at left_zoom
-    if _return == "concluido":
+    $ renpy.dynamic("_st_comparacao", "_st_alvo", "_st_antes", "_st_depois", "_st_concluido")
+    $ _st_concluido = _return == "concluido"
+    $ _st_comparacao = st_gastos_primeira_comparacao()
+    if _st_comparacao:
+        $ _st_alvo = _st_comparacao["alvo"]
+        $ _st_antes = st_gastos_dinheiro(_st_comparacao["total_antes"])
+        $ _st_depois = st_gastos_dinheiro(_st_comparacao["total_depois"])
+        if _st_comparacao["presente"]:
+            st_mobile "Lembra da pergunta da aula? Olha o recibo do seu primeiro teste. Você cancelou e o almoço [_st_alvo] continuou na lista. Deu [_st_antes] antes e [_st_depois] depois."
+        else:
+            st_mobile "Lembra da pergunta da aula? Olha o recibo do seu primeiro teste. A tela disse que cancelou, mas o almoço [_st_alvo] sumiu da lista. O total passou de [_st_antes] para [_st_depois]."
+    if _st_concluido:
         st_mobile "Aí sim: na versão antiga, abrir já removia. No candidato, cancelar preservou as quatro linhas; confirmar tirou só AL-18 e desfazer trouxe de volta. Está no rastro."
     else:
         st_mobile "Guardei a bancada como pendente. Não vou apresentar isso como um ensaio concluído. O PR da equipe segue em revisão, e o rastro mostra o que você ainda precisa conferir."
