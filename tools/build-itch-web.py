@@ -52,12 +52,33 @@ def compact_image(path):
         path.write_bytes(encoded)
 
 
+def recode_audio_sample(project, ffmpeg):
+    # Stable sample across runs. UI sounds and music stay in the control group.
+    local = project / 'game/audio/local'
+    sample = [path for group in ('voice', 'sfx')
+              for path in sorted((local / group).rglob('*.wav'))[::3]]
+    if not sample:
+        raise RuntimeError('No voice or effect WAVs in the staging directory.')
+    before = sum(path.stat().st_size for path in sample)
+    for path in sample:
+        encoded = path.with_suffix('.adpcm.wav')
+        subprocess.run([str(ffmpeg), '-nostdin', '-v', 'error', '-i', str(path),
+                        '-map_metadata', '-1', '-c:a', 'adpcm_ima_wav', '-block_size', '128',
+                        str(encoded)], check=True)
+        encoded.replace(path)
+    print('Experimental IMA ADPCM:', len(sample), 'WAVs,', before, '->',
+          sum(path.stat().st_size for path in sample), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, default=Path(r'C:\Program Files (x86)\renpy-8.5.3-sdk'))
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--reuse-media', type=Path,
                         help='Reuse PNGs from a verified prior web ZIP when source media is unchanged.')
+    parser.add_argument('--experimental-audio-sample', metavar='FFMPEG', type=Path,
+                        help='Benchmark only: recode staged voice and effect WAVs to IMA ADPCM '
+                             '(decoding failed in Chromium 156).')
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
     if not Path('X:/').is_dir():
@@ -121,6 +142,8 @@ def main():
         # Use the game's existing artwork for the HTML loader as well.
         shutil.copy2(project / 'game/gui/main_menu_conceitual_2026.png', project / 'web-presplash.png')
         print('PNG payload:', before, '->', sum(p.stat().st_size for p in images), flush=True)
+        if args.experimental_audio_sample:
+            recode_audio_sample(project, args.experimental_audio_sample)
         # Bound the outer file count. Smaller images stay in the engine's game.zip;
         # the original music/voice progressive rules remain intact below these.
         progressive = {p for p in sorted(images, key=lambda p: p.stat().st_size, reverse=True)
