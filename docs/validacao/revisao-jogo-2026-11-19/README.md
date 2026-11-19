@@ -2,6 +2,8 @@
 
 19 de novembro de 2026 · versão **1.8.0-trilhas** · Ren'Py **8.5.3.26051504**
 
+A revisão complementar acompanha as oito semanas de cada campanha e segue os efeitos de frequentar, repetir ou pular as atividades da faculdade. O plano reúne esses resultados com os problemas de entrada no celular, arte e áudio e propõe uma ordem de execução por agentes. [Transições nas três rotas](transicoes.md) · [Retorno da universidade](universidade.md) · [Plano de evolução](../../superpowers/plans/2026-11-19-evolucao-jogabilidade-campus-e-transicoes.md)
+
 **Corrigir primeiro o currículo no celular.** Ele antecede a escolha de vaga nas três campanhas. No teste por toque, selecionar “Outro” acrescentou um caractere ao nome. A segunda prioridade é a noite no campus, onde tentar abrir o menu pode encerrar uma atividade e registrar uma falta. Os dois problemas passam por caminhos que o percurso automático consegue completar.
 
 ## 1. Digitação no celular
@@ -87,3 +89,9 @@ O lint do SDK passou sem diagnósticos e contou 6.619 blocos de diálogo, 418 me
 | Save antigo da Saúde durante o estudo | Usamos uma cópia da partida sintética `fala_saude` da base `76dda90`, conferida pelo SHA-256 do arquivo de QA. O teste de compatibilidade expirou à espera da primeira fala prevista, antes de verificar o retorno ao interior ou as recompensas. A retomada desse ponto na versão atual ficou inconclusiva. [Teste](../../../game/tests/compatibilidade_continuidade.rpy#L148) · [Origem do save](../compatibilidade-saves.md) |
 
 A captura do currículo veio do iframe público. A reprodução local gerou o mesmo PNG, byte a byte, depois do toque em “Outro” e no Enter virtual. A captura da escrita veio da cópia local do pacote de release, com a tela preparada diretamente no motor. Os demais achados indicam os ramos, arquivos ou medições que os sustentam. Permanecem para validação manual teclado de sistema, rotação, Safari em iPhone, Chrome em aparelho Android e escuta durante uma partida real. Os cinco pilotos são propostas de design.
+
+### Verificação complementar de transições e campus
+
+No SDK 8.5.3, em cópia isolada, passaram os seis casos de universidade, o caso da Saúde sem noite adicional e os seis casos de narração em tamanho normal e ampliado. Os 44 testes Python de universidade, agenda e rotina também passaram. As 24 combinações de rota e semana foram acompanhadas no roteiro. Os testes dirigidos não percorreram cada combinação em tela.
+
+A cópia de teste no X: foi removida e sua ausência foi conferida. Esta etapa usou a branch principal e preservou os cinco worktrees preexistentes de outras frentes. Não criou branches, worktrees ou recursos Docker. O daemon do Docker estava indisponível para inventário. Espaço livre na conferência, em GiB, de 90,7 em C, 603,1 em D, 241,3 em E e 355,1 em X.
