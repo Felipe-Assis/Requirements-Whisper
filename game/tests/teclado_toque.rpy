@@ -189,15 +189,17 @@ testsuite teclado_toque:
         assert not screen "_touch_keyboard"
         click id "co_farol_motivo"
         pause until screen "_touch_keyboard"
-        $ rw_toque_digitar("A VPN ainda cai na subestação.")
-        pause until eval rw_toque_rascunho() == "A VPN ainda cai na subestação."
+        $ rw_toque_digitar("A VPN ainda cai.")
+        click id "teclado_nova_linha"
+        $ rw_toque_digitar("Na subestação.")
+        pause until eval rw_toque_rascunho() == "A VPN ainda cai.\nNa subestação."
         screenshot rw_insp.cap("toque_editor_farol")
         click id "editor_toque_concluir"
         pause until not screen "_touch_keyboard"
-        assert eval co_farol_motivo == "A VPN ainda cai na subestação."
+        assert eval co_farol_motivo == "A VPN ainda cai.\nNa subestação."
         click id "co_farol_reabrir"
         assert eval co_farol_resumo()["reaberto"]
-        assert eval co_farol_motivo == "A VPN ainda cai na subestação."
+        assert eval co_farol_motivo == "A VPN ainda cai.\nNa subestação."
         click id "co_farol_sair"
         pause until "Retorno ao mesmo roteiro após a bancada do Compasso."
 

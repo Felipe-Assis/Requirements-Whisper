@@ -95,6 +95,8 @@ screen _touch_keyboard():
                 for c in linhas[1]:
                     $ ch = teclado_tecla(c, maiusc)
                     textbutton ch style "teclado_tecla" id ("teclado_tecla_%d" % ord(c)) selected False action [_TouchKeyboardTextInput(ch), SetScreenVariable("maiusc", False)]
+                if renpy.get_screen("editor_toque") and renpy.get_screen_variable("multilinha", screen="editor_toque"):
+                    textbutton _("Nova linha") style "teclado_especial" xsize 240 id "teclado_nova_linha" action _TouchKeyboardTextInput("\n")
             hbox:
                 spacing 8
                 if simbolos:
