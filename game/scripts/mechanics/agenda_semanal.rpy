@@ -27,7 +27,7 @@ screen agenda_semanal(semana=None, fechar_com_return=False):
                     vbox:
                         xsize 780
                         text agenda_noite_nome(noite) style "nb_titulo" size 38
-                        text (agenda_janela(pagina, noite) if agenda_noite_disponivel(pagina, noite) else _("Consulta · sem encontro executável")) style "nb_dica" size 25
+                        text agenda_cabecalho_noite(pagina, noite, estado) style "nb_dica" size 25
             viewport:
                 ypos 270
                 ysize 550
@@ -193,32 +193,116 @@ label agenda_noite(semana, noite, mesmo_dia=False):
     $ im_restaurar_musica(agenda_musica)
     return
 
+init python:
+    def agenda_cabecalho_noite(semana, noite, estado):
+        if not agenda_noite_disponivel(semana, noite):
+            return __("Consulta · sem encontro executável")
+        janela = agenda_janela(semana, noite)
+        if noite in estado["realizadas"]:
+            return __("{janela} · presença registrada").format(janela=janela)
+        if noite in estado["fechadas"]:
+            return __("{janela} · noite encerrada").format(janela=janela)
+        return __("{janela} · disponível").format(janela=janela)
+
+    def agenda_noite_opcoes_tela(semana):
+        # Ids estáveis por ação para teclado, testes e leitores de tela.
+        vistos = {}
+        linhas = []
+        for opcao in im_opcoes(semana, todas=True):
+            n = vistos.get(opcao["acao"], 0)
+            vistos[opcao["acao"]] = n + 1
+            linhas.append((("noite_" + opcao["acao"]) + (("_%d" % n) if n else ""), opcao))
+        return linhas
+
+    def agenda_noite_nota_aula(opcao):
+        if opcao["acao"] != "aula":
+            return ""
+        tema = universidade_tema_inicial()
+        if tema is None:
+            return "\n" + __("Três folhas já no caderno · a aula não cria nota nova")
+        return "\n" + __("Folha nova nesta aula: {titulo}").format(titulo=__(UNIVERSIDADE_TEMAS[tema]["titulo"]))
+
+# Esc abre o menu do jogo e volta a esta escolha com os mesmos minutos e a
+# mesma reserva. Só o botão explícito encerra a noite.
 screen im_noite_escolha(semana, noite):
     modal True
     zorder 180
+    default confirmar_saida = False
+    default confirmar_aula = None
+    $ estado = agenda_estado(semana, criar=False) or {"reservas": {}, "realizadas": {}}
+    $ reserva = estado["reservas"].get(noite)
+    $ realizada = estado["realizadas"].get(noite)
+    $ falta = bool(reserva and not realizada)
+    $ folhas = len(universidade_caderno.get(current_route(), {}))
+    $ custo_min, custo_energia = universidade_custo_aula()
+    $ tam = 34 if texto_maior_ativo() else 28
     frame:
         style "nb_painel"
         xalign 0.5
         yalign 0.5
         xsize 1300
-        ysize 850
+        ysize 900
         vbox:
-            spacing 18
-            text (_("Semana {n} · {dia} · campus").format(n=semana, dia=agenda_noite_nome(noite))) style "nb_titulo"
+            spacing 16
+            hbox:
+                xfill True
+                text (_("Semana {n} · {dia} · campus").format(n=semana, dia=agenda_noite_nome(noite))) style "nb_titulo"
+                # No toque não há Esc: o menu abre e volta a esta mesma escolha.
+                textbutton _("Menu") style "nb_botao" text_size (tam - 6) xalign 1.0 id "noite_menu" action ShowMenu()
             text (__ ("{n} min disponíveis · fim às {hora}").format(n=im_minutos, hora=im_hora_texto(im_fim))) style "nb_texto"
-            viewport:
-                mousewheel True
-                draggable True
-                arrowkeys True
-                scrollbars "vertical"
-                style_prefix "nb"
-                ysize 520
-                vbox:
-                    spacing 12
-                    for opcao in im_opcoes(semana, todas=True):
-                        textbutton (agenda_rotulo_atividade(opcao) + "\n" + opcao["detalhe"] + ((" · " + opcao["motivo"]) if opcao["motivo"] else "")) style "nb_botao" text_size (34 if texto_maior_ativo() else 28) text_xmaximum 1150 xfill True sensitive opcao["ok"] action Return(opcao["valor"])
-            textbutton _("Encerrar a noite") style "nb_botao" action Return("encerrar")
-    key "game_menu" action Return("encerrar")
+            if realizada:
+                text (__("Presença registrada: {atividade}. O restante da noite é livre.").format(atividade=agenda_resumo_escolha(realizada))) style "nb_dica" size (tam - 4) xmaximum 1220
+            elif reserva:
+                text (__("Reserva desta noite: {atividade}. A presença só conta ao participar.").format(atividade=agenda_resumo_escolha(reserva))) style "nb_dica" size (tam - 4) xmaximum 1220
+            else:
+                text _("Sem compromisso reservado para esta noite. Aula e grupo dependem de uma reserva na agenda; a sala continua aberta para descanso e consulta.") style "nb_dica" size (tam - 4) xmaximum 1220
+            if confirmar_saida:
+                frame:
+                    style "nb_cartao"
+                    xfill True
+                    padding (26, 22)
+                    vbox:
+                        spacing 16
+                        text _("Encerrar a noite sem participar?") style "nb_secao" size tam
+                        text (__("A reserva de {atividade} fica como falta no calendário. Nada é cobrado, e faltar não impede concluir o estágio. Na próxima conversa com a mentoria dá para combinar outra ocasião.").format(atividade=agenda_resumo_escolha(reserva))) style "nb_texto" size tam xmaximum 1180
+                        textbutton _("Encerrar e voltar para casa") style "nb_botao" text_size tam id "noite_encerrar_confirmar" action Return("encerrar")
+                        textbutton _("Continuar no campus") style "nb_botao" text_size tam id "noite_continuar" action SetScreenVariable("confirmar_saida", False)
+            elif confirmar_aula is not None:
+                frame:
+                    style "nb_cartao"
+                    xfill True
+                    padding (26, 22)
+                    vbox:
+                        spacing 16
+                        text _("Revisitar a aula aberta?") style "nb_secao" size tam
+                        text (__("As três folhas já estão no seu caderno. Entrar na aula usa {n} min e {e} de energia para rever o encontro, sem criar uma nota nova.").format(n=custo_min, e=custo_energia)) style "nb_texto" size tam xmaximum 1180
+                        text _("Consultar as folhas e preparar uma ideia para o estágio não usa tempo nem energia.") style "nb_texto" size tam xmaximum 1180
+                        textbutton (__("Entrar na aula · {n} min").format(n=custo_min)) style "nb_botao" text_size tam id "noite_aula_confirmar" action Return(confirmar_aula)
+                        textbutton _("Consultar as folhas · sem custo") style "nb_botao" text_size tam id "noite_aula_consultar" action Show("universidade_apoio", rota=current_route(), origem="campus")
+                        textbutton _("Voltar às opções da noite") style "nb_botao" text_size tam id "noite_aula_voltar" action SetScreenVariable("confirmar_aula", None)
+            else:
+                viewport:
+                    mousewheel True
+                    draggable True
+                    arrowkeys True
+                    scrollbars "vertical"
+                    style_prefix "nb"
+                    ysize (420 if folhas else 500)
+                    vbox:
+                        spacing 12
+                        for wid, opcao in agenda_noite_opcoes_tela(semana):
+                            textbutton (agenda_rotulo_atividade(opcao) + "\n" + opcao["detalhe"] + ((" · " + opcao["motivo"]) if opcao["motivo"] else "") + agenda_noite_nota_aula(opcao)):
+                                style "nb_botao"
+                                text_size tam
+                                text_xmaximum 1150
+                                xfill True
+                                id wid
+                                sensitive opcao["ok"]
+                                action (SetScreenVariable("confirmar_aula", opcao["valor"]) if opcao["acao"] == "aula" and folhas == len(UNIVERSIDADE_TEMAS) else Return(opcao["valor"]))
+                if folhas:
+                    textbutton _("Consultar as folhas da aula · sem custo") style "nb_botao" text_size (tam - 4) id "noite_consultar" action Show("universidade_apoio", rota=current_route(), origem="campus")
+                textbutton _("Encerrar a noite") style "nb_botao" text_size (tam - 4) id "noite_encerrar" action (SetScreenVariable("confirmar_saida", True) if falta else Return("encerrar"))
+                text (_("Sair agora deixa a reserva como falta. Não custa minutos nem energia.") if falta else __("Você volta para casa; os {n} min que sobram não são usados.").format(n=im_minutos)) style "nb_dica" size (tam - 6) xmaximum 1220
 
 label campus_descansar:
     "{i}Você fecha o caderno, bebe água e descansa por uma hora. Não é preciso preencher todos os espaços do calendário.{/i}"

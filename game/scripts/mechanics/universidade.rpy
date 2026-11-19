@@ -1,16 +1,59 @@
+init python:
+    # A folha começa pelo que a pessoa já viu: quem observou o defeito na
+    # bancada abre a comparação com a versão corrigida.
+    def universidade_tema_inicial():
+        bancada = getattr(store, "laboratorio_defeito_visto", False) or getattr(store, "laboratorio_observado", False)
+        if bancada and universidade_estado_tema("criterio") == "nova":
+            return "criterio"
+        return universidade_tema_sugerido()
+
+    def universidade_comparar_bancada():
+        a = store.universidade_atividade
+        if not a or a.get("tema") != "criterio":
+            return False
+        if not a["modo"]:
+            universidade_modo("experimentar")
+        if a["defeito"]:
+            universidade_experimentar("defeito")
+        universidade_experimentar("cancelar")
+        a["feedback"] = _("Na bancada sobraram dois de três. Nesta versão corrigida, os três continuam depois de cancelar. Escolha a ideia que quer guardar.")
+        return True
+
+    def universidade_custo_aula():
+        dados = IM_ACOES.get("aula", {})
+        return dados.get("min", 60), abs(dados.get("energia", -1))
+
+    def universidade_rotulo_estado(estado):
+        return {"nova": _("Folha nova"), "guardada": _("No caderno · rever"),
+                "preparada": _("Preparada para o estágio · rever"),
+                "aplicada": _("Aplicada no estágio · rever")}[estado]
+
+    def universidade_corpo_nota(tema, rota=None):
+        rota = rota or current_route()
+        alvo = "universidade_%s_%s" % (rota, tema)
+        return next((d["corpo"] for d in universidade_documentos(rota) if d["id"] == alvo), "")
+
 label universidade_aula_aberta:
+    $ renpy.dynamic("uni_nova")
     show campus_aula_material
     "{i}[NOME_DEVELOPER_QUALITY] conduz a atividade como convidada da aula aberta. A experiência dela com qualidade ajuda a propor os exemplos de hoje.{/i}"
+    $ uni_nova = universidade_iniciar(universidade_tema_inicial())
     show developer_quality positive at campus_pessoa
-    developer_quality "Escolha uma folha para experimentar. Os exemplos são fictícios: você pode testar uma ideia sem expor o projeto do estágio."
-    hide developer_quality
-    "{i}Na mesa da aula aberta, três folhas convidam você a comparar, experimentar e escolher. Uma delas cabe na hora de hoje.{/i}"
-    $ universidade_iniciar(universidade_tema_sugerido())
-    call screen universidade_aula
+    if uni_nova:
+        developer_quality "Escolha uma folha para experimentar. Os exemplos são fictícios: você pode testar uma ideia sem expor o projeto do estágio."
+        hide developer_quality
+        "{i}Na mesa da aula aberta, três folhas convidam você a comparar, experimentar e escolher. Uma delas cabe na hora de hoje.{/i}"
+    else:
+        developer_quality "Você já passou pelas três folhas. Hoje dá para rever o que guardou e escolher o que levar ao estágio."
+        hide developer_quality
+        "{i}As três folhas já estão no seu caderno. Rever não cria uma nota nova; preparar uma ideia deixa o apoio pronto para a próxima operação.{/i}"
+    call screen universidade_aula(nova=uni_nova)
     if _return == "concluida":
         "{i}Você guarda uma ideia da aula. Ela ainda precisa encontrar uma situação real: a folha não alterou o projeto do estágio.{/i}"
+    elif _return == "revisitada":
+        "{i}Você fecha o caderno. O encontro usou o tempo da aula e conta como presença; as notas continuam como estavam.{/i}"
     else:
-        "{i}Você fecha a folha por enquanto. A aula e o restante da noite continuam sendo escolhas suas.{/i}"
+        "{i}Você deixa a folha para depois, sem guardar nota. O encontro já usou o tempo da aula e conta como presença; a folha continua nova para outra noite.{/i}"
     hide campus_aula_material
     return
 
@@ -50,6 +93,21 @@ screen universidade_folha_criterio(a, tam):
     vbox:
         spacing 18
         text _("Teste de cancelamento · três lembretes fictícios") style "nb_documento_titulo" size 30
+        if a.get("laboratorio_anterior"):
+            frame:
+                background Solid("#f2e5c9")
+                padding (18, 12)
+                xfill True
+                vbox:
+                    spacing 8
+                    text _("Da bancada do laboratório: Cancelar deixou dois dos três lembretes.") style "nb_documento_titulo" size tam
+                    text _("Esta folha usa a versão corrigida. Cancele e compare com o que você viu.") style "nb_documento_texto" size tam
+                    textbutton _("Comparar com a versão corrigida"):
+                        style "nb_botao"
+                        text_size 24
+                        id "uni_comparar_bancada"
+                        sensitive not a["testado"]
+                        action Function(ui_manter_tela, universidade_comparar_bancada)
         text (_("Resultado do cancelamento nesta versão") if a["testado"] else _("Ainda sem cancelamento nesta versão")) style "nb_documento_meta" size 23
         hbox:
             spacing 35
@@ -125,13 +183,48 @@ screen universidade_folha_capacidade(a, tam):
                         text (str(custo) + _(" min") + (_(" · escolhido") if cid in a["cartoes"] else _(" · fora do plano"))) color "#405a54" size 22
         text (_("O plano ultrapassa a linha vermelha. Retire um cartão ou renegocie antes de prometer.") if minutos > 90 else _("Clique nos cartões para incluir ou retirar tarefas. A linha marca o prazo combinado.")) style "nb_documento_texto" size 24
 
-screen universidade_aula():
+# A ação fica fora da rolagem: com texto ampliado a nota ocupa mais que o quadro.
+screen universidade_revisao(tema, tam):
+    $ estado = universidade_estado_tema(tema)
+    frame:
+        style "nb_documento"
+        xsize 1764 ysize 460
+        padding (26, 20)
+        vbox:
+            spacing 12
+            hbox:
+                spacing 24
+                text (__("Sua folha · {titulo}").format(titulo=__(UNIVERSIDADE_TEMAS[tema]["titulo"]))) style "nb_documento_titulo" size 30 yalign 0.5
+                if estado == "guardada":
+                    textbutton _("Levar esta ideia ao projeto"):
+                        style "nb_botao"
+                        text_size 25
+                        id ("uni_rever_apoiar_" + tema)
+                        action Function(ui_manter_tela, universidade_apoiar, tema)
+                elif estado == "preparada":
+                    text _("Preparada para a próxima operação no estágio") style "nb_documento_meta" size 25 yalign 0.5
+                else:
+                    text _("Já aplicada no estágio · primeira aplicação registrada") style "nb_documento_meta" size 25 yalign 0.5
+            text _("Rever não cria outra nota e não muda o que você guardou.") style "nb_documento_meta" size 23
+            viewport:
+                mousewheel True
+                draggable True
+                pagekeys True
+                scrollbars "vertical"
+                style_prefix "nb"
+                vbox:
+                    xsize 1680
+                    text universidade_corpo_nota(tema) style "nb_documento_texto" size tam substitute False
+
+# nova=False: as três folhas já estão no caderno; a aula só permite rever e preparar.
+# Esc abre o menu do jogo e volta à mesma folha. Adiar é sempre um botão explícito.
+screen universidade_aula(nova=True):
     modal True
     zorder 140
+    default revendo = (None if nova else next(iter(UNIVERSIDADE_TEMAS)))
     $ a = universidade_atividade
-    $ dado = UNIVERSIDADE_TEMAS[a["tema"]]
     $ tam = 32 if texto_maior_ativo() else 27
-    key "game_menu" action Return("adiada")
+    $ custo_min, custo_energia = universidade_custo_aula()
     add Solid("#07131bd9")
     frame:
         style "nb_painel"
@@ -142,100 +235,128 @@ screen universidade_aula():
             spacing 15
             hbox:
                 spacing 24
-                text _("Aula aberta · uma ideia para experimentar") style "nb_titulo" size 40 xsize 1400
-                text _("Encontro\nde 60 min") style "nb_dica" size 23
+                text (_("Aula aberta · uma ideia para experimentar") if nova else _("Aula aberta · rever as folhas guardadas")) style "nb_titulo" size 40 xsize 1400
+                text (__("Encontro\nde {n} min").format(n=custo_min)) style "nb_dica" size 23
+                # No toque não há Esc: o menu abre e volta à mesma folha.
+                textbutton _("Menu") style "nb_botao" text_size 23 id "uni_menu" action ShowMenu()
             hbox:
                 spacing 15
                 for tema, tema_dados in UNIVERSIDADE_TEMAS.items():
-                    textbutton tema_dados["titulo"]:
+                    $ estado_tema = universidade_estado_tema(tema)
+                    textbutton (__(tema_dados["titulo"]) + "\n" + __(universidade_rotulo_estado(estado_tema))):
                         style "nb_botao"
                         xsize 575
                         text_size 23
-                        selected a["tema"] == tema
+                        selected ((revendo == tema) if revendo else (nova and a["tema"] == tema))
                         id ("uni_tema_" + tema)
-                        action Function(ui_manter_tela, universidade_iniciar, tema)
-            hbox:
-                spacing 24
-                frame:
-                    style "nb_cartao"
-                    xsize 630 ysize 460
-                    padding (22, 20)
-                    viewport:
-                        mousewheel True
-                        draggable True
-                        pagekeys True
-                        scrollbars "vertical"
-                        style_prefix "nb"
-                        vbox:
-                            xsize 565
-                            spacing 18
-                            text dado["pergunta"] style "nb_texto" size tam
-                            for modo, titulo in UNIVERSIDADE_MODOS:
-                                textbutton titulo:
+                        action ([SetScreenVariable("revendo", None), Function(ui_manter_tela, universidade_iniciar, tema)]
+                                if estado_tema == "nova" else SetScreenVariable("revendo", tema))
+            if revendo:
+                use universidade_revisao(revendo, tam)
+            else:
+                $ dado = UNIVERSIDADE_TEMAS[a["tema"]]
+                hbox:
+                    spacing 24
+                    frame:
+                        style "nb_cartao"
+                        xsize 630 ysize 460
+                        padding (22, 20)
+                        viewport:
+                            mousewheel True
+                            draggable True
+                            pagekeys True
+                            scrollbars "vertical"
+                            style_prefix "nb"
+                            vbox:
+                                xsize 565
+                                spacing 18
+                                text dado["pergunta"] style "nb_texto" size tam
+                                for modo, titulo in UNIVERSIDADE_MODOS:
+                                    textbutton titulo:
+                                        style "nb_botao"
+                                        xfill True
+                                        selected a["modo"] == modo
+                                        id ("uni_modo_" + modo)
+                                        action Function(ui_manter_tela, universidade_modo, modo)
+                                textbutton _("Resolver comigo"):
                                     style "nb_botao"
                                     xfill True
-                                    selected a["modo"] == modo
-                                    id ("uni_modo_" + modo)
-                                    action Function(ui_manter_tela, universidade_modo, modo)
-                            textbutton _("Resolver comigo"):
-                                style "nb_botao"
-                                xfill True
-                                id "uni_resolver"
-                                alt _("Mostra uma solução e resolve este desafio para você continuar.")
-                                action Function(ui_manter_tela, universidade_modo, "exemplo")
-                            text a["feedback"] style "nb_texto" size tam id "uni_feedback"
-                frame:
-                    style "nb_documento"
-                    xsize 1110 ysize 460
-                    padding (26, 20)
-                    viewport:
-                        mousewheel True
-                        draggable True
-                        pagekeys True
-                        scrollbars "vertical"
-                        style_prefix "nb"
-                        vbox:
-                            xsize 1010
-                            if a["tema"] == "hierarquia":
-                                use universidade_folha_hierarquia(a, tam)
-                            elif a["tema"] == "criterio":
-                                use universidade_folha_criterio(a, tam)
-                            else:
-                                use universidade_folha_capacidade(a, tam)
-            text _("Que ideia você quer guardar?") style "nb_secao" size 27
-            hbox:
-                spacing 20
-                for ideia, titulo in dado["ideias"]:
-                    textbutton titulo:
+                                    id "uni_resolver"
+                                    alt _("Mostra uma solução e resolve este desafio para você continuar.")
+                                    action Function(ui_manter_tela, universidade_modo, "exemplo")
+                                text a["feedback"] style "nb_texto" size tam id "uni_feedback"
+                    frame:
+                        style "nb_documento"
+                        xsize 1110 ysize 460
+                        padding (26, 20)
+                        viewport:
+                            mousewheel True
+                            draggable True
+                            pagekeys True
+                            scrollbars "vertical"
+                            style_prefix "nb"
+                            vbox:
+                                xsize 1010
+                                if a["tema"] == "hierarquia":
+                                    use universidade_folha_hierarquia(a, tam)
+                                elif a["tema"] == "criterio":
+                                    use universidade_folha_criterio(a, tam)
+                                else:
+                                    use universidade_folha_capacidade(a, tam)
+            if revendo and nova:
+                hbox:
+                    spacing 24
+                    textbutton _("Voltar à folha nova"):
                         style "nb_botao"
                         text_size 25
-                        selected a["ideia"] == ideia
-                        id ("uni_ideia_" + ideia)
-                        action Function(ui_manter_tela, universidade_ideia, ideia)
-            hbox:
-                spacing 24
-                textbutton _("Guardar ideia e encerrar"):
+                        id "uni_voltar_folha"
+                        action SetScreenVariable("revendo", None)
+                    text _("A folha nova continua aberta do jeito que você deixou.") style "nb_dica" size 22 yalign 0.5
+            elif revendo:
+                text _("Escolha uma folha acima para rever. Preparar uma ideia deixa o apoio pronto para a próxima operação no estágio; nenhuma folha nova é criada.") style "nb_texto" size 25 xmaximum 1760
+                textbutton _("Encerrar a aula e voltar à sala"):
                     style "nb_botao"
                     text_size 25
-                    sensitive universidade_pode_concluir()
-                    id "uni_concluir"
-                    action [Function(ui_manter_tela, universidade_concluir), Return("concluida")]
-                textbutton _("Guardar e levar ao projeto"):
-                    style "nb_botao"
-                    text_size 25
-                    sensitive universidade_pode_concluir()
-                    id "uni_concluir_apoiar"
-                    action [Function(ui_manter_tela, universidade_concluir, True), Return("concluida")]
-                textbutton _("Deixar para depois · Esc"):
-                    style "nb_botao"
-                    text_size 25
-                    id "uni_adiar"
-                    action Return("adiada")
-            text _("Guarde sua ideia no caderno. Depois, experimente-a na bancada do estágio.") style "nb_dica" size 22
+                    id "uni_sair_revisita"
+                    action Return("revisitada")
+                text (__("O encontro já usou {n} min e {e} de energia. Rever e preparar não custam mais nada.").format(n=custo_min, e=custo_energia)) style "nb_dica" size 22
+            else:
+                text _("Que ideia você quer guardar?") style "nb_secao" size 27
+                hbox:
+                    spacing 20
+                    for ideia, titulo in dado["ideias"]:
+                        textbutton titulo:
+                            style "nb_botao"
+                            text_size 25
+                            selected a["ideia"] == ideia
+                            id ("uni_ideia_" + ideia)
+                            action Function(ui_manter_tela, universidade_ideia, ideia)
+                hbox:
+                    spacing 24
+                    textbutton _("Guardar ideia e encerrar"):
+                        style "nb_botao"
+                        text_size 25
+                        sensitive universidade_pode_concluir()
+                        id "uni_concluir"
+                        action [Function(ui_manter_tela, universidade_concluir), Return("concluida")]
+                    textbutton _("Guardar e levar ao projeto"):
+                        style "nb_botao"
+                        text_size 25
+                        sensitive universidade_pode_concluir()
+                        id "uni_concluir_apoiar"
+                        action [Function(ui_manter_tela, universidade_concluir, True), Return("concluida")]
+                    textbutton _("Deixar a folha para depois"):
+                        style "nb_botao"
+                        text_size 25
+                        id "uni_adiar"
+                        action Return("adiada")
+                text (__("O encontro já usou {n} min e {e} de energia e conta como presença. Deixar a folha para depois não devolve esse tempo; ela continua nova para outra noite.").format(n=custo_min, e=custo_energia)) style "nb_dica" size 22 xmaximum 1760
 
-screen universidade_apoio(rota):
+# origem="campus": consulta na noite do campus, antes de decidir entrar na aula.
+screen universidade_apoio(rota, origem="bancada"):
     modal True
-    zorder 155
+    # Acima da escolha da noite (zorder 180) e das bancadas.
+    zorder 190
     $ tam = 32 if texto_maior_ativo() else 27
     key "game_menu" action Hide("universidade_apoio")
     add Solid("#000000ba")
@@ -245,10 +366,14 @@ screen universidade_apoio(rota):
         xsize 1440 ysize 940
         vbox:
             spacing 20
-            text _("Ideias da aula · apoio opcional") style "nb_titulo"
-            text UNIVERSIDADE_APOIO[rota] style "nb_texto" size tam
+            text (_("Folhas da aula · consulta sem custo") if origem == "campus" else _("Ideias da aula · apoio opcional")) style "nb_titulo"
+            if origem == "campus":
+                text _("Consultar e preparar uma ideia não usa minutos nem energia. A aplicação acontece depois, numa operação do estágio.") style "nb_texto" size tam
+            else:
+                text UNIVERSIDADE_APOIO[rota] style "nb_texto" size tam
             viewport:
-                yfill True
+                # Altura fixa: com yfill o botão de voltar saía do painel no texto ampliado.
+                ysize (520 if texto_maior_ativo() else 600)
                 mousewheel True
                 draggable True
                 pagekeys True
@@ -266,16 +391,17 @@ screen universidade_apoio(rota):
                                 spacing 14
                                 text UNIVERSIDADE_TEMAS[tema]["titulo"] style "nb_secao" size tam
                                 text UNIVERSIDADE_TEMAS[tema]["nota"] style "nb_texto" size tam
+                                text (__("Ideia que escolhi: {ideia}").format(ideia=__(dict(UNIVERSIDADE_TEMAS[tema]["ideias"]).get(nota["ideia"], "")))) style "nb_dica" size 24
                                 textbutton (_("Apoio preparado · faça a próxima operação") if tema in universidade_apoios.get(rota, set()) else _("Levar esta ideia à próxima operação")):
                                     style "nb_botao"
                                     text_size tam
                                     id ("uni_apoio_" + tema)
                                     action Function(ui_manter_tela, universidade_apoiar, tema, rota)
-                                if tema == "capacidade":
+                                if tema == "capacidade" and origem == "bancada":
                                     text _("A aplicação acontece ao conferir um planejamento real. Esta bancada não muda o prazo por você.") style "nb_dica" size 24
                                 if nota["aplicacao"]:
                                     text _("Primeira aplicação acompanhada guardada. Ela não aprova a revisão atual do produto.") style "nb_dica" size 24
-            textbutton _("Voltar à bancada · Esc"):
+            textbutton (_("Voltar à noite no campus · Esc") if origem == "campus" else _("Voltar à bancada · Esc")):
                 style "nb_botao"
                 id "uni_apoio_voltar"
                 action Hide("universidade_apoio")

@@ -78,7 +78,7 @@ testsuite mundo_rotina:
         pause until screen "im_interior"
         click id "im_acao_campus_sala_aula_campus_sala"
         advance until screen "universidade_aula"
-        keysym "K_ESCAPE"
+        click id "uni_adiar"
         advance until screen "im_interior"
         assert eval (game_hour, game_minute, im_minutos, energia_semana) == (17, 0, 60, 7)
         assert eval registros == rw_mundo_registros

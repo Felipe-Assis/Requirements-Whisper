@@ -29,6 +29,11 @@ label rw_agenda_noite_inspecao:
     "Fim da noite de inspeção."
     return
 
+label rw_agenda_quinta_inspecao:
+    call agenda_noite(3, "quinta", mesmo_dia=True)
+    "Fim da quinta de inspeção."
+    return
+
 testsuite agenda_semanal:
     before testcase:
         python hide:
@@ -92,10 +97,70 @@ testsuite agenda_semanal:
         advance until screen "im_noite_escolha"
         assert not screen "say"
         screenshot rw_insp.cap("noite_" + rota, maior)
+        # Esc abre o menu do jogo; voltar conserva minutos, reserva e a noite aberta.
         keysym "K_ESCAPE"
+        pause until screen "save"
+        keysym "K_ESCAPE"
+        pause until screen "im_noite_escolha"
+        assert eval im_minutos == 90 and agenda_estado(3)["reservas"] == {"terca": "grupo"}
+        assert eval "terca" not in agenda_estado(3)["fechadas"]
+        # Mesmo caminho por toque: botão Menu e Voltar do menu.
+        click id "noite_menu"
+        pause until screen "save"
+        click "Voltar"
+        pause until screen "im_noite_escolha"
+        assert eval im_minutos == 90 and agenda_estado(3)["reservas"] == {"terca": "grupo"}
+        assert eval "terca" not in agenda_estado(3)["fechadas"]
+        click id "noite_encerrar"
+        pause until eval renpy.get_widget("im_noite_escolha", "noite_encerrar_confirmar") is not None
+        screenshot rw_insp.cap("noite_sair_" + rota, maior)
+        click id "noite_continuar"
+        pause until eval renpy.get_widget("im_noite_escolha", "noite_encerrar") is not None
+        assert eval "terca" not in agenda_estado(3)["fechadas"]
+        click id "noite_encerrar"
+        pause until eval renpy.get_widget("im_noite_escolha", "noite_encerrar_confirmar") is not None
+        click id "noite_encerrar_confirmar"
         advance until "Fim da noite de inspeção."
         assert screen "say"
         assert eval "terca" in agenda_estado(3)["fechadas"] and not agenda_estado(3)["realizadas"]
+        assert eval agenda_estado(3)["reservas"] == {"terca": "grupo"}
+
+    testcase aula_revisitada_confirma_e_consulta_sem_custo:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter maior = [False, True]
+        $ chosen_job = rota
+        $ persistent.texto_maior = maior
+        $ energia_semana = 8
+        python:
+            for tema, dado in UNIVERSIDADE_TEMAS.items():
+                universidade_caderno.setdefault(rota, {})[tema] = {"semana": 2, "modo": "debater",
+                    "ideia": dado["ideias"][0][0], "experimento": {}, "aplicacao": None}
+        $ agenda_preparar_semana(3)
+        $ agenda_reservar(3, "quinta", "aula")
+        $ set_time(18, 30)
+        run Jump("rw_agenda_quinta_inspecao")
+        advance until screen "im_noite_escolha"
+        click id "noite_aula"
+        pause until eval renpy.get_widget("im_noite_escolha", "noite_aula_confirmar") is not None
+        screenshot rw_insp.cap("noite_aula_revisita_" + rota, maior)
+        click id "noite_aula_consultar"
+        pause until screen "universidade_apoio"
+        pause 0.3
+        screenshot rw_insp.cap("noite_consulta_" + rota, maior)
+        click id "uni_apoio_hierarquia"
+        pause until eval "hierarquia" in universidade_apoios.get(rota, set())
+        assert eval (im_minutos, energia_semana) == (90, 8)
+        click id "uni_apoio_voltar"
+        pause until not screen "universidade_apoio"
+        click id "noite_aula_voltar"
+        pause until eval renpy.get_widget("im_noite_escolha", "noite_consultar") is not None
+        click id "noite_encerrar"
+        pause until eval renpy.get_widget("im_noite_escolha", "noite_encerrar_confirmar") is not None
+        click id "noite_encerrar_confirmar"
+        advance until "Fim da quinta de inspeção."
+        assert eval energia_semana == 8
+        assert eval not agenda_estado(3)["realizadas"] and "quinta" in agenda_estado(3)["fechadas"]
+        assert eval not im_registro_semana(3)["acoes"]
 
     testcase participar_cobra_custo_e_guarda_presenca_uma_vez:
         parameter rota = ["saude", "startup", "corporativo"]

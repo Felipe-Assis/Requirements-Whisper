@@ -16,12 +16,24 @@ init python:
         store.im_noites_inicio.clear()
         store.agenda_semanas.clear()
         store.energia_semana = 8
+        store.laboratorio_defeito_visto = False
+        store.laboratorio_observado = False
         agenda_preparar_semana(semana)
         # Sem a reserva a aula nem é oferecida (im_opcoes) e o fluxo volta sem abrir a folha.
         if not agenda_reservar(semana, "quinta", "aula"):
             raise Exception("fixture da universidade: reserva da aula recusada na rota %s, semana %d" % (rota, semana))
         set_time(18, 30)
         im_iniciar(semana, bloco="quinta")
+
+    def rw_universidade_tres_folhas(rota):
+        # Mesma forma da nota gravada por universidade_concluir.
+        for tema, dado in UNIVERSIDADE_TEMAS.items():
+            rw_universidade_nota(rota, tema)
+
+    def rw_universidade_nota(rota, tema):
+        dado = UNIVERSIDADE_TEMAS[tema]
+        store.universidade_caderno.setdefault(rota, {})[tema] = {"semana": 1, "modo": "experimentar",
+            "ideia": dado["ideias"][0][0], "experimento": {}, "aplicacao": None}
 
 label rw_universidade_executar:
     call im_executar(im_semana_atual, ("acao", "campus_sala", "aula", "campus_sala")) from _rw_universidade_executar
@@ -112,12 +124,89 @@ testsuite universidade:
         advance until "Retorno da aula."
         assert eval universidade_caderno["corporativo"]["capacidade"]["aplicacao"] is None
 
-    testcase fonte_maior_e_adiamento_nao_concedem_registro:
+    testcase fonte_maior_esc_abre_menu_e_adiar_explica_custo:
         $ rw_universidade_preparar("startup")
         $ persistent.texto_maior = True
         run Jump("rw_universidade_executar")
         advance until screen "universidade_aula"
-        assert eval renpy.get_widget("universidade_aula", "uni_adiar") is not None
+        assert eval (im_minutos, energia_semana) == (30, 7)
+        click id "uni_modo_debater"
+        pause until eval universidade_atividade.get("modo") == "debater"
         keysym "K_ESCAPE"
+        pause until screen "save"
+        keysym "K_ESCAPE"
+        pause until screen "universidade_aula"
+        assert eval universidade_atividade["modo"] == "debater" and not universidade_caderno
+        click id "uni_menu"
+        pause until screen "save"
+        click "Voltar"
+        pause until screen "universidade_aula"
+        assert eval universidade_atividade["modo"] == "debater" and (im_minutos, energia_semana) == (30, 7)
+        pause 0.5
+        screenshot rw_insp.cap("universidade_aula_adiar", True)
+        click id "uni_adiar"
         advance until "Retorno da aula."
         assert eval not universidade_caderno
+        assert eval (im_minutos, energia_semana) == (30, 7)
+        assert eval agenda_estado(2)["realizadas"].get("quinta") == "aula"
+
+    testcase revisita_tres_folhas_so_rever_e_preparar:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter maior = [False, True]
+        $ rw_universidade_preparar(rota)
+        $ persistent.texto_maior = maior
+        $ rw_universidade_tres_folhas(rota)
+        $ rw_uni_registros = set(registros)
+        run Jump("rw_universidade_executar")
+        advance until eval renpy.get_screen("choice") or renpy.get_screen("universidade_aula")
+        if eval renpy.get_screen("choice"):
+            click "Ficar na mesa da sala de estudo"
+        advance until screen "universidade_aula"
+        assert eval renpy.get_widget("universidade_aula", "uni_concluir") is None
+        assert eval renpy.get_widget("universidade_aula", "uni_adiar") is None
+        click id "uni_tema_criterio"
+        pause until eval renpy.get_widget("universidade_aula", "uni_rever_apoiar_criterio") is not None
+        screenshot rw_insp.cap("universidade_revisita_" + rota, maior)
+        click id "uni_rever_apoiar_criterio"
+        pause until eval "criterio" in universidade_apoios.get(rota, set())
+        assert screen "universidade_aula"
+        click id "uni_sair_revisita"
+        advance until "Retorno da aula."
+        assert eval set(registros) == rw_uni_registros
+        assert eval all(n["aplicacao"] is None and n["semana"] == 1 for n in universidade_caderno[rota].values())
+        assert eval universidade_estado_tema("criterio") == "preparada"
+
+    testcase folha_parcial_rever_e_voltar_preserva_folha_nova:
+        $ rw_universidade_preparar("startup")
+        $ rw_universidade_nota("startup", "hierarquia")
+        run Jump("rw_universidade_executar")
+        advance until screen "universidade_aula"
+        assert eval universidade_atividade["tema"] == "criterio"
+        click id "uni_modo_experimentar"
+        pause until eval universidade_atividade.get("modo") == "experimentar"
+        click id "uni_tema_hierarquia"
+        pause until eval renpy.get_widget("universidade_aula", "uni_voltar_folha") is not None
+        assert eval renpy.get_widget("universidade_aula", "uni_rever_apoiar_hierarquia") is not None
+        click id "uni_voltar_folha"
+        pause until eval renpy.get_widget("universidade_aula", "uni_modo_experimentar") is not None
+        assert eval universidade_atividade["tema"] == "criterio" and universidade_atividade["modo"] == "experimentar"
+        click id "uni_adiar"
+        advance until "Retorno da aula."
+        assert eval list(universidade_caderno["startup"]) == ["hierarquia"]
+
+    testcase bancada_vista_abre_comparacao_corrigida:
+        parameter maior = [False, True]
+        $ rw_universidade_preparar("startup")
+        $ persistent.texto_maior = maior
+        $ laboratorio_defeito_visto = True
+        run Jump("rw_universidade_executar")
+        advance until screen "universidade_aula"
+        assert eval universidade_atividade["tema"] == "criterio" and universidade_atividade["laboratorio_anterior"]
+        screenshot rw_insp.cap("universidade_bancada_vista", maior)
+        click id "uni_comparar_bancada"
+        pause until eval universidade_atividade.get("testado")
+        assert eval universidade_atividade["depois"] == 3 and universidade_atividade["modo"] == "experimentar"
+        click id "uni_ideia_antes_depois"
+        click id "uni_concluir"
+        advance until "Retorno da aula."
+        assert eval universidade_caderno["startup"]["criterio"]["experimento"]["laboratorio_anterior"]
