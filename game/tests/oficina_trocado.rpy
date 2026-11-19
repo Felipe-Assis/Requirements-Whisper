@@ -67,26 +67,40 @@ testsuite oficina_trocado:
 
     testcase criterio_da_aula_na_cena:
         parameter percurso = ["ausente", "guardada", "preparada", "falha", "sucesso"]
-        $ im_semana_atual = 3
-        if eval percurso == "sucesso":
-            $ energia_semana = 8
-            $ agenda_preparar_semana(3)
-            $ agenda_reservar(3, "quinta", "aula")
-            $ set_time(18, 30)
-            $ im_iniciar(3, bloco="quinta")
+        $ energia_semana = 8
+        $ agenda_preparar_semana(3)
+        $ agenda_reservar(3, "quinta", "aula")
+        $ set_time(18, 30)
+        $ im_iniciar(3, bloco="quinta")
+        if eval percurso == "ausente":
+            $ im_pular(3)
+            assert eval im_registro_semana(3)["acoes"] == []
+        else:
             run Jump("rw_universidade_executar")
             advance until "Ficar na mesa da sala de estudo"
             click "Ficar na mesa da sala de estudo"
             advance until screen "universidade_aula"
             click id "uni_tema_criterio"
-            click id "uni_modo_experimentar"
-            scroll amount 5 pos (1400, 500)
-            click id "uni_trocar_versao"
-            click id "uni_cancelar"
-            assert eval universidade_atividade["depois"] == 2
-            click id "uni_ideia_resposta_visivel"
-            click id "uni_concluir_apoiar"
+            if eval percurso == "guardada":
+                click id "uni_modo_exemplo"
+            else:
+                click id "uni_modo_experimentar"
+                scroll amount 5 pos (1400, 500)
+                click id "uni_trocar_versao"
+                click id "uni_cancelar"
+                assert eval universidade_atividade["depois"] == 2
+            if eval percurso == "sucesso":
+                click id "uni_ideia_resposta_visivel"
+            else:
+                click id "uni_ideia_antes_depois"
+            if eval percurso == "guardada":
+                click id "uni_concluir"
+            else:
+                click id "uni_concluir_apoiar"
             advance until "Retorno da aula."
+            assert eval (game_hour, game_minute, im_minutos, energia_semana) == (19, 30, 30, 7)
+            assert eval im_registro_semana(3)["acoes"] == [["campus_sala", "aula", "campus_sala"]]
+        if eval percurso == "sucesso":
             run FileSave("rw_st16_antes", confirm=False)
             pause 0.3
             $ universidade_caderno.clear()
@@ -95,12 +109,9 @@ testsuite oficina_trocado:
             assert eval universidade_estado_tema("criterio") == "preparada"
             assert eval (game_hour, game_minute, im_minutos, energia_semana) == (19, 30, 30, 7)
             assert eval im_registro_semana(3)["acoes"] == [["campus_sala", "aula", "campus_sala"]]
-        elif eval percurso != "ausente":
-            $ universidade_iniciar("criterio")
-            $ universidade_modo("exemplo")
-            $ universidade_ideia("antes_depois")
-            $ universidade_concluir(preparar=percurso != "guardada")
+        $ im_encerrar(3)
         $ agenda_entrar_semana(6)
+        assert eval im_semana_atual == 0 and agenda_semana_atual == 6
         run Jump("st_16_codificacao")
         advance until screen "choice"
         click "Escrevo primeiro os testes"
@@ -145,6 +156,8 @@ testsuite oficina_trocado:
             advance until "Guardei a bancada como pendente"
         if eval percurso in ("ausente", "guardada", "preparada"):
             assert eval universidade_estado_tema("criterio") == {"ausente": "nova", "guardada": "guardada", "preparada": "preparada"}[percurso]
+        else:
+            assert eval universidade_caderno["startup"]["criterio"]["aplicacao"]["semana"] == 6
         assert eval (game_hour, game_minute) == (10, 40)
         assert eval renpy._rw_st16_credito == (registros, aprendizagem, energia_semana, im_minutos)
         $ del renpy._rw_st16_credito

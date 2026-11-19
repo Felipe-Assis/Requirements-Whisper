@@ -148,7 +148,11 @@ init python:
                 copia = deepcopy({k: v for k, v in detalhe.items() if k != "observacoes"})
                 if observacao:
                     copia["observacao"] = observacao
-                nota["aplicacao"] = {"operacao": operacao, "semana": store.im_semana_atual, "detalhe": copia}
+                semana = store.im_semana_atual
+                # Entre blocos, só uma agenda já iniciada comprova a semana do estágio.
+                if not semana and rota in store.im_noites_inicio:
+                    semana = store.agenda_semana_atual
+                nota["aplicacao"] = {"operacao": operacao, "semana": semana, "detalhe": copia}
                 mudou = True
         return mudou
 
