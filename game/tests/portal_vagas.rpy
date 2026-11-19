@@ -129,15 +129,30 @@ testsuite portal_vagas:
         advance until "Teste concluído."
         assert eval rw_curriculo_retorno == {"nome": "Ana", "genero": "Outro"}
 
-    testcase curriculo_sem_nome_usa_alex_e_exige_genero:
+    testcase curriculo_sem_nome_usa_alex:
         run Jump("rw_curriculo_teste")
         pause until screen "curriculo_inicial"
-        assert eval not curriculo_pode_continuar("", "")
-        assert eval curriculo_pode_continuar("", "Feminino")
         click id "curriculo_genero_Feminino"
         click id "curriculo_continuar"
         advance until "Teste concluído."
         assert eval rw_curriculo_retorno == {"nome": "Alex", "genero": "Feminino"}
+
+    testcase curriculo_tratamento_e_opcional:
+        run Jump("rw_curriculo_teste")
+        pause until screen "curriculo_inicial"
+        click id "curriculo_continuar"
+        advance until "Teste concluído."
+        assert eval rw_curriculo_retorno == {"nome": "Alex", "genero": ""}
+
+    testcase curriculo_sem_tratamento_segue_para_as_vagas:
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until screen "curriculo_inicial"
+        click id "curriculo_continuar"
+        advance until "Você se levanta, pega o notebook e se senta à escrivaninha para começar a procurar as melhores vagas."
+        assert eval player_name == "Alex" and player_gender == ""
 
     testcase convite_mostra_dia_hora_e_local_da_rota:
         parameter rota = ["saude", "startup", "corporativo"]

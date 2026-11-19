@@ -234,6 +234,7 @@ label .escolher:
     if _return == "revisar":
         jump .escolher
     window auto
+    call universidade_conversar_plano(pid, itens) from _universidade_retorno_plano
     return planejamento_resultado["cobertura"]
 
 screen aprendizagem_oficina_orientacao(rota, etapa="resolucao", em_cena=True):
@@ -274,6 +275,7 @@ screen escrita_input(prompt, pedido="", etapa=1, inicial="", eid=""):
     $ texto = escrita_texto_editor
     $ tam = 34 if texto_maior_ativo() else 28
     $ empresa = __(route_data()["empresa"])
+    $ toque = teclado_virtual_ativo()
     add Solid("#101f24d9")
     frame:
         style "doc_painel"
@@ -312,17 +314,28 @@ screen escrita_input(prompt, pedido="", etapa=1, inicial="", eid=""):
                             background Solid("#e0e8e2")
                             padding (3, 3)
                             xfill True
-                            frame:
-                                style "doc_folha"
-                                ysize 260
-                                input:
+                            if toque:
+                                button:
                                     id "input"
-                                    value VariableInputValue("escrita_texto_editor", returnable=False)
-                                    length 400
-                                    exclude ""
-                                    size tam
-                                    color "#24332f"
-                                    xmaximum 1050
+                                    style "doc_folha"
+                                    ysize 260
+                                    xfill True
+                                    hover_background Solid("#eef4ef")
+                                    alt (_("Editar: ") + (texto or prompt))
+                                    action Show("editor_toque", alvo=VariableInputValue("escrita_texto_editor", default=False), titulo=(_("RQ · Requisito") if etapa == 1 else _("CA · Critério de aceitação")), limite=400, excluir="")
+                                    text (texto or _("Toque aqui para escrever.")) size tam color ("#24332f" if texto else "#6b7d75") xmaximum 1050
+                            else:
+                                frame:
+                                    style "doc_folha"
+                                    ysize 260
+                                    input:
+                                        id "input"
+                                        value VariableInputValue("escrita_texto_editor", returnable=False)
+                                        length 400
+                                        exclude ""
+                                        size tam
+                                        color "#24332f"
+                                        xmaximum 1050
                         text _("[len(texto)] / 400 caracteres") style "doc_meta" size (tam - 6)
                 frame:
                     style "doc_margem"
@@ -348,7 +361,10 @@ screen escrita_input(prompt, pedido="", etapa=1, inicial="", eid=""):
             vbox:
                 ypos 850
                 spacing 12
-                text _("Escreva livremente. Para seguir, use o botão ou Ctrl + Enter. Enter sozinho mantém este campo aberto.") style "doc_meta" size (tam - 6)
+                if toque:
+                    text _("Toque no campo para escrever. Concluir guarda o texto; depois use o botão para seguir.") style "doc_meta" size (tam - 6)
+                else:
+                    text _("Escreva livremente. Para seguir, use o botão ou Ctrl + Enter. Enter sozinho mantém este campo aberto.") style "doc_meta" size (tam - 6)
                 textbutton (_("Ir para o critério →") if etapa == 1 else _("Revisar o documento →")):
                     style "doc_botao"
                     text_size tam
@@ -516,7 +532,17 @@ screen escrita_evidencias_tela():
                             text escrita_atual.get("req", "") style "nb_documento_texto" size tam xmaximum 1360
                             text escrita_atual.get("crit", "") style "nb_documento_texto" size tam xmaximum 1360
                     text _("Aponte um trecho exato do requisito ou do critério acima:") style "nb_texto" size tam
-                    input value ScreenVariableInputValue("trecho") length 400 size tam xmaximum 1370
+                    if teclado_virtual_ativo():
+                        button:
+                            id "evidencia_trecho"
+                            style "nb_documento"
+                            xsize 1450
+                            hover_background Solid("#e8eef2")
+                            alt (_("Editar trecho: ") + trecho)
+                            action Show("editor_toque", alvo=ScreenVariableInputValue("trecho", default=False), titulo=_("Trecho exato do requisito ou do critério"), limite=400, excluir=None)
+                            text (trecho or _("Toque aqui para escrever o trecho.")) style "nb_documento_texto" size tam xmaximum 1360
+                    else:
+                        input value ScreenVariableInputValue("trecho") length 400 size tam xmaximum 1370
                     textbutton _("Conferir associação") style "nb_botao" id "evidencia_conferir" action Function(ui_manter_tela, escrita_conferir_associacao, criterio, trecho)
             add Solid("#46606c") xysize (1450, 2) ypos 725
             text (retorno or _("Associe um trecho exato; localizar palavras não marca o checklist nem aprova seu significado.")) style "nb_texto" size tam xmaximum 1450 ypos 745 id "evidencia_resultado"

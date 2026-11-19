@@ -1,10 +1,10 @@
 ﻿# TODO: Translation updated at 2026-06-06 18:51
 
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:5
-translate english scene_epilogo_conquistas_final_df02c86b:
+translate english scene_epilogo_conquistas_final_4953bb6a:
 
-    # "Parabéns, [player_name]! Você concluiu o ciclo do projeto e deixou sua marca como engenheiro(a) de software."
-    "Parabéns, [player_name]! Você concluiu o ciclo do projeto e deixou sua marca como engenheiro(a) de software."
+    # "Parabéns, [player_name]! Você concluiu o ciclo do projeto e deixou sua marca na equipe de software."
+    "Congratulations, [player_name]! You completed the project cycle and left your mark on the software team."
 
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:73
 translate english scene_epilogo_conquistas_final_9fb5837e:

@@ -4,9 +4,10 @@
 
 init offset = -1
 
-## Acessibilidade: texto maior nas falas, nomes, escolhas e histórico. Fica em
-## persistent para valer em todos os saves. A variante "small" já usa a escala
-## de texto do celular, então o ajuste só vale fora dela.
+## Acessibilidade: texto maior nas falas, nomes, escolhas, histórico e telas de
+## atividade. Fica em persistent para valer em todos os saves. Vale também na
+## variante "small": lá a base do celular já é maior, então falas, escolhas e
+## histórico crescem a partir dela (tamanho_texto_maior).
 default persistent.texto_maior = False
 
 ## Destacar quem fala (escurece os outros sprites; ui/styles/fala_destaque.rpy)
@@ -16,7 +17,17 @@ default persistent.vida_movimento = True
 
 init python:
     def texto_maior_ativo():
-        return bool(persistent.texto_maior) and not renpy.variant("small")
+        return bool(persistent.texto_maior)
+
+    def tamanho_texto_maior(base, maior):
+        # No celular a base (gui.rpy, variante small) passa do tamanho "maior"
+        # do computador; sem o max, ligar a opção diminuiria o texto.
+        return max(maior, base + 5)
+
+    def altura_caixa_fala(maior):
+        if not maior:
+            return gui.textbox_height
+        return 440 if renpy.variant("small") else 390
 
 
 ################################################################################
@@ -120,8 +131,8 @@ screen say(who, what):
         xfill False
         xsize 1840
         yoffset -42
-        ysize (390 if maior else gui.textbox_height)
-        background moldura_dialogo(390 if maior else gui.textbox_height)
+        ysize altura_caixa_fala(maior)
+        background moldura_dialogo(altura_caixa_fala(maior))
 
         if retrato:
             add Transform(retrato, xysize=(220, 220), fit="contain"):
@@ -144,7 +155,7 @@ screen say(who, what):
             xpos inicio_texto
             ypos (92 if who is not None else 48)
             xsize (1320 if retrato else 1480)
-            size (42 if maior else gui.text_size)
+            size (tamanho_texto_maior(gui.text_size, 42) if maior else gui.text_size)
             color "#f5f0e7"
 
 
@@ -212,7 +223,14 @@ style say_dialogue:
 screen input(prompt):
     style_prefix "input"
 
+    ## Com o teclado virtual (web com toque), a caixa sobe para o topo e ganha
+    ## Cancelar/Concluir; o teclado ocupa a parte de baixo (teclado_toque.rpy).
+    ## Cancelar devolve texto vazio, que as cenas tratam como "nada mudou".
+    $ toque = teclado_virtual_ativo()
+
     window:
+        if toque:
+            yalign 0.0
 
         vbox:
             xanchor gui.dialogue_text_xalign
@@ -222,6 +240,11 @@ screen input(prompt):
 
             text prompt style "input_prompt"
             input id "input"
+            if toque:
+                hbox:
+                    spacing 24
+                    textbutton _("Cancelar") style "nb_botao" id "input_cancelar" action Return("")
+                    textbutton _("Concluir") style "nb_botao" id "input_concluir" action Function(teclado_input_texto)
 
 style input_prompt is default
 
@@ -292,7 +315,7 @@ screen choice(items, tipo=None, questao=None):
     style_prefix "choice"
 
     $ maior = texto_maior_ativo()
-    $ altura_fala = (390 if maior else gui.textbox_height) + 42
+    $ altura_fala = altura_caixa_fala(maior) + 42
     default orientacao_visivel = False
     default orientacao_menu = None
     # Usa o identificador da instrução, não seu tipo ("menu"/"say").
@@ -345,7 +368,7 @@ screen choice(items, tipo=None, questao=None):
                                 text menu_legenda(i, recomendada, tipo):
                                     id ("choice_texto_%d" % indice)
                                     style "choice_button_text"
-                                    size (42 if maior else gui.choice_button_text_size)
+                                    size (tamanho_texto_maior(gui.choice_button_text_size, 42) if maior else gui.choice_button_text_size)
                                     xalign 0.5
                                     text_align 0.5
                 else:
@@ -358,7 +381,7 @@ screen choice(items, tipo=None, questao=None):
                         text menu_legenda(i, recomendada):
                             id ("choice_texto_%d" % indice)
                             style "choice_button_text"
-                            size (42 if maior else gui.choice_button_text_size)
+                            size (tamanho_texto_maior(gui.choice_button_text_size, 42) if maior else gui.choice_button_text_size)
                             xalign 0.5
                             text_align 0.5
             if orientada and menu_ajudas(items):
@@ -1180,7 +1203,7 @@ screen history():
                     label h.who:
                         style "history_name"
                         substitute False
-                        text_size (44 if maior else gui.label_text_size)
+                        text_size (tamanho_texto_maior(gui.label_text_size, 44) if maior else gui.label_text_size)
 
                         ## Take the color of the who text from the Character, if
                         ## set.
@@ -1190,7 +1213,7 @@ screen history():
                 $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
                 text what:
                     substitute False
-                    size (40 if maior else gui.interface_text_size)
+                    size (tamanho_texto_maior(gui.interface_text_size, 40) if maior else gui.interface_text_size)
 
         if not _history_list:
             label _("Nenhuma fala ainda.")

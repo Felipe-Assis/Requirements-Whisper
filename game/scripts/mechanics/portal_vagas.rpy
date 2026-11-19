@@ -22,11 +22,8 @@ init 2 python:
     def curriculo_sanitizar(nome, genero):
         nome = "".join(c for c in (nome or "") if c not in CURRICULO_NOME_PROIBIDOS and c.isprintable())
         nome = nome.strip()[:CURRICULO_NOME_MAX].strip() or CURRICULO_NOME_PADRAO
+        # Nome e tratamento são opcionais: a narração não depende do tratamento.
         return {"nome": nome, "genero": genero if genero in CURRICULO_GENEROS else ""}
-
-    def curriculo_pode_continuar(nome, genero):
-        # O nome é opcional (vazio vira Alex); o gênero sempre foi obrigatório.
-        return genero in CURRICULO_GENEROS
 
     # O convite promete o horário que a primeira cena da rota usa de fato.
     PORTAL_VAGAS = [
@@ -430,13 +427,23 @@ screen curriculo_inicial():
     zorder 60
     default nome = ""
     default genero = ""
-    $ tam = 32 if texto_maior_ativo() else 26
+    # No celular (variante small) a tela inteira vira poucos centímetros:
+    # janela quase cheia, letra maior e botões largos.
+    $ celular = renpy.variant("small")
+    if celular:
+        $ tam = 54 if texto_maior_ativo() else 46
+        $ largura, altura, campo = 1720, 940, 1620
+    else:
+        $ tam = 32 if texto_maior_ativo() else 26
+        $ largura, altura, campo = 1320, (700 if texto_maior_ativo() else 620), 760
     $ previa = curriculo_sanitizar(nome, genero)["nome"]
-    $ pronto = curriculo_pode_continuar(nome, genero)
+    # Com o teclado virtual, o nome só fica ativo no editor por toque; assim a
+    # grade nunca cobre o tratamento nem o botão de salvar.
+    $ toque = teclado_virtual_ativo()
 
     add Solid("#000000b0")
 
-    use janela_notebook(_("Currículo"), largura=1320, altura=(700 if texto_maior_ativo() else 620)):
+    use janela_notebook(_("Currículo"), largura=largura, altura=altura):
         vbox:
             spacing 22
             text _("Atualize o currículo antes de procurar vagas.") style "nb_texto" size tam
@@ -446,41 +453,61 @@ screen curriculo_inicial():
                 frame:
                     background Solid("#99ccff")
                     padding (3, 3)
-                    xsize 760
-                    frame:
-                        background Solid("#1f2730")
-                        padding (16, 12)
-                        xfill True
-                        input:
+                    xsize campo
+                    if toque:
+                        button:
                             id "curriculo_nome"
-                            value ScreenVariableInputValue("nome", default=True)
-                            length CURRICULO_NOME_MAX
-                            exclude CURRICULO_NOME_PROIBIDOS
-                            size tam
-                            color "#ffffff"
+                            background Solid("#1f2730")
+                            hover_background Solid("#2f4252")
+                            padding (16, 12)
+                            xfill True
+                            alt (_("Editar nome: ") + previa)
+                            action Show("editor_toque", alvo=ScreenVariableInputValue("nome", default=False), titulo=_("Nome no currículo"), limite=CURRICULO_NOME_MAX, excluir=CURRICULO_NOME_PROIBIDOS)
+                            hbox:
+                                spacing 16
+                                text (nome or _("Toque para escrever")) size tam color ("#ffffff" if nome else "#9fb3c4") xsize (campo - 320)
+                                text _("Editar nome") size (tam - 4) color "#99ccff" yalign 0.5
+                    else:
+                        frame:
+                            background Solid("#1f2730")
+                            padding (16, 12)
+                            xfill True
+                            input:
+                                id "curriculo_nome"
+                                value ScreenVariableInputValue("nome", default=True)
+                                length CURRICULO_NOME_MAX
+                                exclude CURRICULO_NOME_PROIBIDOS
+                                size tam
+                                color "#ffffff"
                 text _("Até [CURRICULO_NOME_MAX] caracteres. Na história você será [previa!q].") style "nb_dica" size (tam - 4)
             vbox:
                 spacing 8
-                text _("Como você prefere ser tratado") style "nb_secao" size (tam - 2)
+                text _("Tratamento (opcional)") style "nb_secao" size (tam - 2)
                 hbox:
                     spacing 18
                     for g, rotulo in (("Feminino", _("Feminino")), ("Masculino", _("Masculino")), ("Outro", _("Outro"))):
                         textbutton rotulo:
                             style "nb_botao"
                             text_size tam
+                            if celular:
+                                xsize 520
+                                ysize 110
+                                text_xalign 0.5
+                                text_yalign 0.5
                             id ("curriculo_genero_" + g)
                             selected genero == g
-                            action SetScreenVariable("genero", g)
-            hbox:
-                spacing 24
-                textbutton _("Salvar currículo e procurar vagas"):
-                    style "nb_botao"
-                    text_size tam
-                    id "curriculo_continuar"
-                    sensitive pronto
-                    action Return(curriculo_sanitizar(nome, genero))
-                if not pronto:
-                    text _("Escolha uma opção de tratamento para continuar.") style "nb_dica" size (tam - 4) yalign 0.5
+                            # Tocar de novo desmarca: a escolha continua opcional.
+                            action SetScreenVariable("genero", "" if genero == g else g)
+            textbutton _("Salvar currículo e procurar vagas"):
+                style "nb_botao"
+                text_size tam
+                if celular:
+                    xsize campo
+                    ysize 110
+                    text_xalign 0.5
+                    text_yalign 0.5
+                id "curriculo_continuar"
+                action Return(curriculo_sanitizar(nome, genero))
 
 
 # Currículo: devolve nome e gênero ao store. Se a tela devolver algo inválido,
@@ -489,7 +516,7 @@ label curriculo_preencher:
     call screen curriculo_inicial
     $ renpy.dynamic("curriculo_dados")
     $ curriculo_dados = _return
-    if isinstance(curriculo_dados, dict) and curriculo_dados.get("genero") in CURRICULO_GENEROS:
+    if isinstance(curriculo_dados, dict) and curriculo_dados.get("genero") in CURRICULO_GENEROS + ("",):
         $ player_name = curriculo_dados["nome"]
         $ player_gender = curriculo_dados["genero"]
     else:

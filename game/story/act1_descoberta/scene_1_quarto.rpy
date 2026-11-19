@@ -81,7 +81,7 @@ label scene_1_quarto:
     "Ótimo, [player_name]! Currículo atualizado. Agora sim, hora de procurar vagas de estágio."
     play sound "audio/effects/computer_typing.ogg"
     $ advance_minutes(4)
-    "Você se levanta, pega o notebook e senta à escrivaninha, decidido(a) a começar a busca pelas melhores vagas."
+    "Você se levanta, pega o notebook e se senta à escrivaninha para começar a procurar as melhores vagas."
     $ advance_minutes(1)
 
 #     # --- CHAT INTEGRADO ---
@@ -145,7 +145,7 @@ label scene_1_quarto:
     with dissolve
 
     "Em seguida, confere no espelho se está apresentável para o dia."
-    "Troca de roupa, arruma o cabelo, respira fundo e se sente pronto(a) para essa nova fase!"
+    "Troca de roupa, arruma o cabelo e respira fundo. Chegou a hora dessa nova fase!"
     $ advance_minutes(2)
 
     stop music fadeout 1.5

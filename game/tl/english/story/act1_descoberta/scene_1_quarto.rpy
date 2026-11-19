@@ -73,10 +73,10 @@ translate english scene_1_quarto_586be544:
     "Ótimo, [player_name]! Currículo atualizado. Agora sim, hora de procurar vagas de estágio."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:98
-translate english scene_1_quarto_1401eedf:
+translate english scene_1_quarto_89391fc9:
 
-    # "Você se levanta, pega o notebook e senta à escrivaninha, decidido(a) a começar a busca pelas melhores vagas."
-    "Você se levanta, pega o notebook e senta à escrivaninha, decidido(a) a começar a busca pelas melhores vagas."
+    # "Você se levanta, pega o notebook e se senta à escrivaninha para começar a procurar as melhores vagas."
+    "You get up, take the laptop and sit at the desk to start looking for the best openings."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:109
 translate english scene_1_quarto_1ace9201:
@@ -163,10 +163,10 @@ translate english scene_1_quarto_f0ff787f:
     "Em seguida, confere no espelho se está apresentável para o dia."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:161
-translate english scene_1_quarto_524d2920:
+translate english scene_1_quarto_dfd7546f:
 
-    # "Troca de roupa, arruma o cabelo, respira fundo e se sente pronto(a) para essa nova fase!"
-    "Troca de roupa, arruma o cabelo, respira fundo e se sente pronto(a) para essa nova fase!"
+    # "Troca de roupa, arruma o cabelo e respira fundo. Chegou a hora dessa nova fase!"
+    "You change clothes, fix your hair and take a deep breath. Time for this new chapter!"
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:165
 translate english scene_1_quarto_1cfa7337:

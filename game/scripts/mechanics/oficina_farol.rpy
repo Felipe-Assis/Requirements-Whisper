@@ -128,17 +128,28 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                 else:
                                     text _("Edson / solicitante · #48213") style "nb_texto" size tam bold True
                                     text _("Descreva o que continua impedindo o uso. O motivo não comprova reparo.") style "nb_texto" size tam
-                                    frame:
-                                        style "compasso_documento"
-                                        padding (18, 16)
-                                        input:
+                                    if teclado_virtual_ativo():
+                                        # O teclado virtual cobriria o campo; o motivo é escrito no editor por toque.
+                                        button:
                                             id "co_farol_motivo"
-                                            value VariableInputValue("co_farol_motivo")
-                                            length 500
-                                            multiline True
-                                            style "compasso_texto"
-                                            size tam
-                                            xmaximum 440
+                                            style "compasso_documento"
+                                            padding (18, 16)
+                                            xfill True
+                                            alt (_("Editar motivo: ") + co_farol_motivo)
+                                            action Show("editor_toque", alvo=VariableInputValue("co_farol_motivo", default=False), titulo=_("Motivo da reabertura · #48213"), limite=500, excluir=None, multilinha=True)
+                                            text (co_farol_motivo or _("Toque aqui para escrever o motivo.")) style "compasso_texto" size tam xmaximum 440
+                                    else:
+                                        frame:
+                                            style "compasso_documento"
+                                            padding (18, 16)
+                                            input:
+                                                id "co_farol_motivo"
+                                                value VariableInputValue("co_farol_motivo")
+                                                length 500
+                                                multiline True
+                                                style "compasso_texto"
+                                                size tam
+                                                xmaximum 440
                                     textbutton _("Reabrir com este motivo"):
                                         id "co_farol_reabrir"
                                         style "compasso_botao"
@@ -194,7 +205,7 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                 style "compasso_botao"
                                 text_size tam
                                 selected visao == "publica"
-                                action SetScreenVariable("visao", "publica")
+                                action [SetScreenVariable("visao", "publica"), Function(ui_manter_tela, co_farol_conferir_consulta, chamado_id, etapa)]
                         viewport:
                             id "co_farol_chamado_rolagem"
                             style_prefix "nb"

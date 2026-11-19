@@ -2,7 +2,7 @@ label scene_epilogo_conquistas_final:
     scene bg tela_conquistas
     with fade
 
-    "Parabéns, [player_name]! Você concluiu o ciclo do projeto e deixou sua marca como engenheiro(a) de software."
+    "Parabéns, [player_name]! Você concluiu o ciclo do projeto e deixou sua marca na equipe de software."
 
     $ projeto_registrar_resultado_historico(current_route())
     call screen projeto_painel(em_cena=True)
