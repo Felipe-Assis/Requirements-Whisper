@@ -68,6 +68,8 @@ testsuite ponta_a_ponta:
         $ set_available("st_mentora")
         $ renpy.pop_call()
         run Jump("st_03_casa_sem1")
+        advance until screen "av_documento_tela"
+        click id "av_documento_voltar"
         advance until screen "contacts_screen"
         click "Tainá"
         advance until screen "chat_with_backend"
