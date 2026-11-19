@@ -43,7 +43,9 @@ Os registros das duas rodadas de análise confirmam que os oito agentes usaram `
 | G · Playtest com estreantes | Claude Opus 5.5 | Prepara o protocolo de UX e analisa observações reais. Pessoas jogam os trechos e respondem às perguntas. |
 | H · Mapa, chat e epílogo | Claude Opus 5.5 na interface e GPT-6.2 Astra na lógica | Opus cuida da navegação, dos controles e dos textos de interface. GPT cuida das regras de disponibilidade, histórico e conquistas. |
 
-Ao despachar, usar os IDs `gpt-6.2-astra` e `claude-opus-5-5`. Em pacotes mistos, os dois agentes contam para o limite de três simultâneos. Se a rodada estiver cheia, encaminhar a parte complementar quando abrir uma vaga. Para Claude a partir de um coordenador Codex, usar um worker Claude pelo Orca com o modelo explícito.
+O coordenador pode escolher **GPT-6.2 Sol** (`gpt-6.2-sol`) para subtarefas gerais simples, como conferir as referências de cenas em B ou executar uma suíte de regressão já definida em F. O diagnóstico de falhas complexas em F cabe ao Astra.
+
+Ao despachar, usar o ID do modelo escolhido (`gpt-6.2-astra`, `gpt-6.2-sol` ou `claude-opus-5-5`). Em pacotes mistos, os dois agentes contam para o limite de três simultâneos. Se a rodada estiver cheia, encaminhar a parte complementar quando abrir uma vaga. Para Claude a partir de um coordenador Codex, usar um worker Claude pelo Orca com o modelo explícito.
 
 **Claude Fable 5.2 (`claude-fable-5-2`) fica reservado para parecer excepcional.** Por exemplo, F poderia consultá-lo caso uma incompatibilidade entre saves e o retorno de cenas continuasse sem explicação depois de reproduzida e de testadas as hipóteses do responsável. O coordenador envia a evidência e uma pergunta delimitada. O responsável testa a hipótese devolvida. Uma falha isolada de teste ou indisponibilidade de aparelho é tratada pela própria frente.
 
