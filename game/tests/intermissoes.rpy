@@ -382,20 +382,33 @@ testsuite intermissoes:
         parameter maior = [False, True]
         $ chosen_job = "corporativo"
         $ persistent.texto_maior = maior
-        $ persistent.im_mapa_lista = True
+        $ persistent.im_mapa_lista = False
         run Call("im_intermissao", 1)
         pause until screen "im_abertura_cartao"
         click id "im_abrir_mapa"
         advance until screen "im_mapa"
         assert eval not renpy.get_screen("im_mapa").scope["lista"]
         click id "im_lista"
-        assert eval renpy.get_screen("im_mapa").scope["lista"]
+        assert eval renpy.get_screen("im_mapa").scope["lista"] and persistent.im_mapa_lista
         click "Conversar com Kauã"
         advance until screen "im_interior"
         assert eval im_feitas["corporativo"][1]["acoes"] == [["baia", "conversar", "co_dev"]]
+        # A preferência sobrevive à volta do interior.
         click id "im_interior_mapa"
         pause until screen "im_mapa"
-        assert eval not renpy.get_screen("im_mapa").scope["lista"]
+        assert eval renpy.get_screen("im_mapa").scope["lista"]
+        click id "im_lista"
+        assert eval not renpy.get_screen("im_mapa").scope["lista"] and not persistent.im_mapa_lista
+
+    testcase mapa_lista_entre_semanas:
+        $ chosen_job = "startup"
+        $ persistent.im_mapa_lista = True
+        $ im_iniciar(3)
+        run Function(renpy.stop_skipping)
+        run Jump("rw_localidades_finais_mapa")
+        pause until screen "im_mapa"
+        assert eval renpy.get_screen("im_mapa").scope["lista"]
+        assert eval renpy.get_widget("im_mapa", "im_lista_vp") is not None
 
     testcase mapa_teclado:
         parameter maior = [False, True]

@@ -384,10 +384,10 @@ desenho, rótulo diferente), para caber nos 8 ícones e liberar `conversando`.
 - Teclado: Tab e setas percorrem os lugares acesos na ordem dos POIs da rota (lugar-base primeiro, casa por último);
   Enter abre o painel com foco na primeira ação; "Voltar ao mapa" devolve o foco ao lugar. O primeiro lugar aberto
   recebe o foco inicial (`default_focus`).
-- **Modo lista** ("Ver como lista", e automático com "Texto maior"): lista vertical rolável com um bloco por lugar
+- **Modo lista** ("Ver como lista"; "Texto maior" não o ativa): lista vertical rolável com um bloco por lugar
   aceso: nome, bairro, "A 30 min de ônibus" ou "Você está aqui", estado, uma linha por pessoa (nome · sub-local ·
-  atividade · frase) e as ações com o custo somado. Mesma ordem do teclado. Preferência guardada em
-  `persistent.im_mapa_lista`.
+  atividade · frase) e as ações com o custo somado. Mesma ordem do teclado. A escolha fica em
+  `persistent.im_mapa_lista` e vale nas próximas aberturas, inclusive na volta do interior e na semana seguinte.
 - Nada só por cor ou forma: estado, custo, trajeto e atividade sempre escritos.
 - Leitor de tela: `alt` de cada lugar com tudo em uma frase: "Bandejão da universidade, Cidade Universitária. A 30
   minutos daqui, de ônibus. Aqui: Bia, observando usuários, testando o app com calouros; Lorena, conversando, mentoria

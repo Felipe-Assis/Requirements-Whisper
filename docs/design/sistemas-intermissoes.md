@@ -393,7 +393,7 @@ função que o autopiloto usa.
 - Nada só por cor: estado, custo e recompensa sempre em texto; ícones têm forma diferente por ação.
 - Leitor de tela (self-voicing): cada botão tem `alt` completo ("Café da esquina. Aqui: Tainá. Ações: descansar,
   60 minutos; conversar com Tainá, 30 minutos.").
-- "Texto maior" ou a opção "Ver como lista" troca o mapa por uma lista vertical rolável dos locais, com as mesmas
+- A opção "Ver como lista" troca o mapa por uma lista vertical rolável dos locais, com as mesmas
   informações.
 - Mochila e notebook continuam acessíveis por cima do mapa.
 

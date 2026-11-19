@@ -20,7 +20,7 @@ Não há evidência de que `d6b9403` tenha perdido seu mapa. A falha foi trabalh
 
 Há **oito intermissões por rota**, entre cenas obrigatórias. O jogador escolhe onde passar o tempo livre, com quem conversar, quem ajudar e o que observar, estudar ou descansar. Lugares e pessoas mudam conforme a semana. O cartão de abertura avisa que não cabe fazer tudo e que as atividades obrigatórias de aprendizagem continuam nas cenas.
 
-O mapa mostra base ilustrada, sprites de lugares, marcador “Você”, balões de pessoas e atividades, painel de ações e barra com semana/dia/hora/minutos livres/energia/local atual. Lugar fechado recebe foco para explicar o motivo; lugares de outras rotas ficam apagados e sem foco. Cada entrada abre o mapa; o modo lista equivalente pode ser escolhido explicitamente, inclusive com texto maior. `persistent.im_mapa_lista` permanece legível em saves antigos, mas não determina a abertura. Os estados são escritos, além de usar cor e ícones.
+O mapa mostra base ilustrada, sprites de lugares, marcador “Você”, balões de pessoas e atividades, painel de ações e barra com semana/dia/hora/minutos livres/energia/local atual. Lugar fechado recebe foco para explicar o motivo; lugares de outras rotas ficam apagados e sem foco. Cada entrada abre o mapa; o modo lista equivalente pode ser escolhido explicitamente, inclusive com texto maior. Depois que a pessoa escolhe a lista, `persistent.im_mapa_lista` a mantém nas próximas aberturas até ela voltar ao mapa (revisão de 19/11/2026). Os estados são escritos, além de usar cor e ícones.
 
 Fontes principais:
 

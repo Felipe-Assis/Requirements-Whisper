@@ -53,8 +53,8 @@ testsuite localidades_finais:
         $ rw_lf_antes = im_minutos
         run Jump("rw_localidades_finais_mapa")
         pause until screen "im_mapa"
-        if eval maior:
-            click "Ver como mapa"
+        # Texto maior não força a lista; ela só abre por escolha da pessoa.
+        assert eval not renpy.get_screen("im_mapa").scope["lista"]
         screenshot rw_insp.cap("localidades_mapa_" + rota, maior)
         click id "im_lugar_cineclube"
         click id "im_entrar_favor_cine_foyer"

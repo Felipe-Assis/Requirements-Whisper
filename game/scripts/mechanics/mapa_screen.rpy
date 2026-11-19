@@ -512,7 +512,8 @@ screen im_mapa(semana):
     key "K_TAB" action Function(renpy.display.focus.focus_ordered, 1)
     default foco = im_foco_inicial(semana)
     default aberto = None
-    default lista = False
+    # A lista só abre por escolha explícita da pessoa; texto maior não a força.
+    default lista = bool(persistent.im_mapa_lista)
     $ est = im_mapa_estado(semana)
 
     if lista:
@@ -559,7 +560,10 @@ screen im_mapa(semana):
             background Solid("#101820cc")
             padding (12, 8)
             yalign 0.5
-            text _("Tab ou setas escolhem; Enter abre o lugar; Backspace volta ao mapa.") style "nb_dica"
+            if renpy.variant("touch"):
+                text (_("Role a lista e toque numa ação.") if lista else _("Toque num lugar para abrir; toque fora do painel para voltar ao mapa.")) style "nb_dica" id "im_mapa_dica"
+            else:
+                text _("Tab ou setas escolhem; Enter abre o lugar; Backspace volta ao mapa.") style "nb_dica" id "im_mapa_dica"
 
 
 screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):

@@ -95,7 +95,9 @@ testsuite compatibilidade_base:
         advance until screen "im_abertura_cartao"
         click id "im_abrir_mapa"
         advance until screen "im_mapa"
-        click id "im_lista"
+        # O estado preparado escolhe a lista; o mapa já abre nela.
+        if eval not renpy.get_screen("im_mapa").scope["lista"]:
+            click id "im_lista"
         $ renpy.get_displayable("im_mapa", "im_lista_vp").yadjustment.change(800)
         pause 0.2
         click id "im_acao_sala_reunioes_estudar_sala_reunioes"
