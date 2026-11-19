@@ -165,6 +165,10 @@ init python:
         minutos = dados.get("min", 60 if atividade == "aula" else 45)
         energia = abs(dados.get("energia", -1))
         efeito = __("Vivência universitária") if atividade == "aula" else __("Conversa e amizade, dentro do limite semanal")
+        if atividade == "grupo" and campus_ultima_visita("grupo"):
+            efeito = __("Reencontro de acompanhamento com o colega")
+        elif atividade == "aula" and len(getattr(store, "universidade_caderno", {}).get(current_route(), {})) == 3:
+            efeito = __("Você já guardou as três folhas. Pode consultá-las e preparar uma ideia antes de entrar na aula")
         return __("Ao participar: {min} min · {energia} de energia · {efeito}. Não aprova exercícios técnicos.").format(min=minutos, energia=energia, efeito=efeito)
 
     def agenda_rotulo_atividade(opcao):

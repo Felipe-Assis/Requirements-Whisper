@@ -102,6 +102,11 @@ init python:
             store.sa_cadastro_revisao += 1
             store.sa_cadastro_resultados = {}
             store.sa_cadastro_caso = ""
+            if "universidade_registrar_operacao" in globals():
+                universidade_registrar_operacao("saude", "organizar", {
+                    "revisao": store.sa_cadastro_revisao, "ordem": list(ordem),
+                    "observacoes": {"foco": __("Ao reorganizar a ficha, deixei as etapas nesta ordem: {ordem}.").format(
+                        ordem=" → ".join(__(SA_CADASTRO_PASSOS[p]) for p in ordem))}})
         return True
 
     def sa_cadastro_evidencia_atual(relatorio):
@@ -119,8 +124,16 @@ init python:
         store.sa_cadastro_caso = caso_id
         projeto_registrar_ensaio("saude")
         if "universidade_registrar_operacao" in globals():
+            r = resultados[caso_id]
+            resposta = __("{caso}. A ficha mostrou “{mensagem}”.").format(
+                caso=__(SA_CADASTRO_CASOS[caso_id]), mensagem=__(SA_CADASTRO_SITUACOES[r["resultado"]]))
+            contagem = __("Fichas antes: {antes}. Fichas depois: {depois}.").format(antes=len(r["antes"]), depois=len(r["depois"]))
+            if r["indevida"]:
+                contagem += " " + __("A ficha recusada ficou gravada.")
             universidade_registrar_operacao("saude", "ensaio", {"caso": caso_id, "revisao": store.sa_cadastro_revisao,
-                "resultado": resultados[caso_id]["resultado"], "indevida": resultados[caso_id]["indevida"]})
+                "resultado": r["resultado"], "indevida": r["indevida"], "observacoes": {
+                    "feedback": resposta, "antes_depois": __(SA_CADASTRO_CASOS[caso_id]) + ". " + contagem,
+                    "resposta_visivel": resposta + " " + contagem}})
         return True
 
     def sa_cadastro_pronto():

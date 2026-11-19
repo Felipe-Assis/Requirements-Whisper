@@ -2,6 +2,7 @@
 default cenarios_fachadas_vistas = []
 default biblioteca_nota = ""
 default laboratorio_observado = False
+default laboratorio_defeito_visto = False
 default biblioteca_convite = None
 default biblioteca_companhia_vista = False
 default cenario_local_ativo = None
@@ -45,16 +46,6 @@ init python:
 
     def clinica_recepcionista():
         return recepcao_balcao if store.cenario_local_ativo == "saude_recepcao" else left_zoom
-
-    def cenario_retomo_aula():
-        notas = store.universidade_caderno.get(current_route(), {})
-        if not any(nota.get("aplicacao") for nota in notas.values()):
-            return None
-        return {
-            "saude": _("Você conseguiu comparar as fichas no ensaio? A primeira aplicação ficou no caderno; uma mudança depois disso pede outra conferência."),
-            "startup": _("Na operação que você guardou, a lista e o total ficaram como esperado? O caderno conserva aquela revisão, não garante as próximas."),
-            "corporativo": _("E a mensagem, o estado e o histórico depois da operação? O registro da aula ajuda a lembrar o que foi conferido naquela versão."),
-        }[current_route()]
 
     def campus_enquadramento():
         if renpy.showing("bg campus_sala_dia") or renpy.showing("bg campus_sala_noite"):

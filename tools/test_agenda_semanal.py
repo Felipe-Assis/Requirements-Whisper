@@ -216,6 +216,31 @@ class NightBlocksTests(unittest.TestCase):
         self.assertEqual((19, 30), (self.store.game_hour, self.store.game_minute))
         self.assertEqual(1, len(self.ns['im_registro_semana'](3)['acoes']))
 
+    def test_leaving_before_class_and_deferring_the_sheet_have_different_costs(self):
+        for entrou in (False, True):
+            with self.subTest(entrou=entrou):
+                self.setUp()
+                self.store.universidade_caderno = {}
+                self.store.universidade_atividade = {}
+                self.store.universidade_apoios = {}
+                for route in self.ns['ROUTES'].values():
+                    route['extras'] = []
+                load_init('game/data/universidade.rpy', self.ns)
+                load_init('game/logic/universidade.rpy', self.ns)
+                self.ns['agenda_reservar'](3, 'quinta', 'aula')
+                self.ns['im_iniciar'](3, bloco='quinta')
+                estado = self.ns['agenda_estado'](3)
+                if entrou:
+                    op = self.ns['im_preparar'](3, ('acao', 'campus_sala', 'aula', 'campus_sala'))
+                    self.ns['im_pagar_acao'](op)
+                    self.ns['universidade_iniciar']('criterio')
+                    self.ns['im_aplicar_recompensa'](op)
+                self.ns['agenda_fechar_noite'](3, 'quinta')
+                self.assertEqual({'quinta': 'aula'}, estado['reservas'])
+                self.assertEqual({'quinta': 'aula'} if entrou else {}, estado['realizadas'])
+                self.assertEqual((30, 7) if entrou else (90, 8), (self.store.im_minutos, self.store.energia_semana))
+                self.assertEqual({}, self.store.universidade_caderno)
+
 
 if __name__ == '__main__':
     unittest.main()

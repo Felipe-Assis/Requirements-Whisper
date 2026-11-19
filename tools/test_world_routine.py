@@ -93,6 +93,49 @@ class CampusRoutineTests(unittest.TestCase):
         self.assertEqual([], self.ns["im_opcoes"](1))
         self.assertEqual((16, 0), (self.store.game_hour, self.store.game_minute))
 
+    def test_group_recognizes_attendance_and_each_new_subject_once(self):
+        self.store.campus_assuntos_conversados = {}
+        self.store.universidade_caderno = {}
+        self.store.biblioteca_convite = None
+        self.assertIsNone(self.ns["campus_novidade"]())
+        self.assertNotIn("acompanhamento", self.ns["campus_titulo_grupo"]())
+        self.ns['add_contact'] = lambda cid: None
+        self.ns['add_friendship_point'] = lambda cid, delta: None
+        op = self.ns["im_preparar"](1, ("acao", "campus_sala", "grupo", "campus_sala"))
+        self.ns["im_pagar_acao"](op)
+        self.ns["im_aplicar_recompensa"](op)
+        self.assertEqual((75, 7), (self.store.im_minutos, self.store.energia_semana))
+        self.assertIn("acompanhamento", self.ns["campus_titulo_grupo"]())
+        # Recusar o convite deixa apenas o reencontro, sem lembrança de leitura.
+        self.assertIsNone(self.ns["campus_novidade"]())
+        self.assertFalse(self.ns["campus_convite_pendente"]())
+        self.store.biblioteca_convite = ("saude", 2, "principal")
+        self.assertTrue(self.ns["campus_convite_pendente"]())
+        chave, texto = self.ns["campus_novidade"]()
+        self.assertEqual(("convite", 2), chave)
+        self.ns["campus_registrar_assunto"](chave)
+        self.assertIsNone(self.ns["campus_novidade"]())
+        self.store.im_semana_atual = 3
+        self.assertEqual(("convite_passado", 2), self.ns["campus_novidade"]()[0])
+        self.assertFalse(self.ns["campus_convite_pendente"]())
+        self.store.biblioteca_convite = None
+        self.store.im_feitas["saude"][2] = {"acoes": [["biblioteca", "biblioteca_companhia", "biblioteca"]]}
+        chave, texto = self.ns["campus_novidade"]()
+        self.assertEqual(("leitura", 2), chave)
+        self.ns["campus_registrar_assunto"](chave)
+        self.assertIsNone(self.ns["campus_novidade"]())
+        self.ns["UNIVERSIDADE_TEMAS"] = {"criterio": {"ideias": [("antes_depois", "Comparar os dados")]}}
+        nota = {"ideia": "antes_depois", "aplicacao": None}
+        self.store.universidade_caderno = {"saude": {"criterio": nota}}
+        self.assertIsNone(self.ns["campus_novidade"]())
+        nota["aplicacao"] = {"semana": 2, "operacao": "ensaio"}
+        chave, texto = self.ns["campus_novidade"]()
+        self.assertIn("Comparar os dados", texto)
+        self.ns["campus_registrar_assunto"](chave)
+        self.assertIsNone(self.ns["campus_novidade"]())
+        self.ns["current_route"] = lambda: "startup"
+        self.assertIsNone(self.ns["campus_novidade"]())
+
     def test_agenda_starts_at_actual_block_time_after_late_scene(self):
         self.route['intermissoes'][2] = {'inicio': (16, 30), 'bloco': 180, 'mesmo_dia': True}
         self.store.im_hora_extra = 0

@@ -112,6 +112,7 @@ label cenario_laboratorio_rever:
 
 label cenario_laboratorio_amostra:
     "{i}Na amostra fictícia da bancada, há três lembretes. Depois de cancelar, a mensagem diz ‘Cancelado’, mas a lista só mostra dois.{/i}"
+    $ laboratorio_defeito_visto = True
     menu:
         "Comparar a lista antes e depois":
             "{i}Você aponta o terceiro item: o cancelamento não preservou o estado inicial. A mensagem sozinha não basta.{/i}"

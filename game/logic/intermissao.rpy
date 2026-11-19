@@ -640,6 +640,10 @@ init python:
             r = favor_rotulo(alvo)
         elif acao == "convivencia":
             r = __("Conversar de passagem com {nome}").format(nome=convivencia_nome(alvo))
+        elif acao == "grupo":
+            r = campus_titulo_grupo(rota)
+        elif acao == "aula" and len(getattr(store, "universidade_caderno", {}).get(im_rota(rota), {})) == 3:
+            r = __("Revisitar a aula aberta · três folhas já guardadas")
         else:
             r = __(IM_ACOES[acao]["nome"])
         if com_local and poi and acao in ("observar", "estudar", "descansar", "aula", "grupo"):

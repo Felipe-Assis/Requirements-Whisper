@@ -5,16 +5,32 @@ default universidade_apoios = {}
 
 init python:
     def universidade_iniciar(tema):
-        if tema not in UNIVERSIDADE_TEMAS:
+        if tema not in UNIVERSIDADE_TEMAS or universidade_estado_tema(tema) != "nova":
             return False
+        laboratorio = tema == "criterio" and (getattr(store, "laboratorio_defeito_visto", False)
+                                              or getattr(store, "laboratorio_observado", False))
         store.universidade_atividade = {"rota": current_route(), "tema": tema, "modo": "", "ideia": "",
             "ordem": ["enfeite", "lista", "resposta"], "pendente": False, "antes": 3, "depois": 3,
-            "defeito": False, "testado": False, "guardado": False, "cartoes": [], "interacoes": 0, "feedback": _("Escolha como quer participar da aula.")}
+            "defeito": False, "testado": False, "guardado": False, "cartoes": [], "interacoes": 0,
+            "laboratorio_anterior": laboratorio, "feedback": (universidade_pergunta_bancada() if laboratorio
+                else _("Escolha como quer participar da aula."))}
         return True
+
+    def universidade_pergunta_bancada():
+        return _("Na bancada, Cancelar deixou só dois dos três lembretes. Aqui a versão foi corrigida. Cancele e confira quantos ficam.")
+
+    def universidade_estado_tema(tema, rota=None):
+        rota = rota or current_route()
+        nota = store.universidade_caderno.get(rota, {}).get(tema)
+        if nota is None:
+            return "nova"
+        if nota.get("aplicacao"):
+            return "aplicada"
+        return "preparada" if tema in store.universidade_apoios.get(rota, set()) else "guardada"
 
     def universidade_tema_sugerido():
         conhecidos = store.universidade_caderno.get(current_route(), {})
-        return next((t for t in UNIVERSIDADE_TEMAS if t not in conhecidos), "hierarquia")
+        return next((t for t in UNIVERSIDADE_TEMAS if t not in conhecidos), None)
 
     def universidade_modo(modo):
         a = store.universidade_atividade
@@ -23,6 +39,8 @@ init python:
         a["modo"] = modo
         a["feedback"] = (_("Faça uma escolha na folha e observe o que muda.") if modo == "experimentar" else
             UNIVERSIDADE_TEMAS[a["tema"]]["debate"])
+        if a.get("laboratorio_anterior"):
+            a["feedback"] = universidade_pergunta_bancada()
         if modo == "exemplo":
             if a["tema"] == "hierarquia":
                 a["ordem"] = ["resposta", "lista", "enfeite"]
@@ -31,7 +49,8 @@ init python:
             elif a["tema"] == "criterio":
                 a["antes"], a["depois"] = 3, 3
                 a["defeito"], a["testado"] = False, True
-                a["feedback"] = _("Exemplo: ao cancelar, os mesmos três lembretes continuam na lista. Essa comparação pode ser repetida.")
+                a["feedback"] = (_("Na bancada sobraram dois. Na versão corrigida, os três lembretes continuam na lista depois de cancelar.")
+                    if a.get("laboratorio_anterior") else _("Exemplo: ao cancelar, os mesmos três lembretes continuam na lista. Essa comparação pode ser repetida."))
             else:
                 a["cartoes"] = ["amostra", "rotulos"]
                 a["feedback"] = _("Exemplo: 45 + 30 = 75 minutos. O ensaio de feedback ficou de fora e precisa de outra combinação.")
@@ -87,7 +106,8 @@ init python:
 
     def universidade_pode_concluir():
         a = store.universidade_atividade
-        return bool(a and a["rota"] == current_route() and a["modo"] and a["ideia"] and a["interacoes"])
+        return bool(a and a["rota"] == current_route() and universidade_estado_tema(a["tema"]) == "nova"
+                    and a["modo"] and a["ideia"] and a["interacoes"])
 
     def universidade_concluir(preparar=False):
         if not universidade_pode_concluir():
@@ -95,10 +115,6 @@ init python:
         from copy import deepcopy
         a = store.universidade_atividade
         por_rota = store.universidade_caderno.setdefault(current_route(), {})
-        if a["tema"] in por_rota:
-            if preparar:
-                universidade_apoiar(a["tema"])
-            return False
         por_rota[a["tema"]] = {"semana": store.im_semana_atual, "modo": a["modo"],
             "ideia": a["ideia"], "experimento": deepcopy(a), "aplicacao": None}
         im_registrar_extra("universidade_%s_%s" % (current_route(), a["tema"]))
@@ -118,15 +134,32 @@ init python:
             return False
         from copy import deepcopy
         mudou = False
-        permitidas = {"hierarquia": {"saude": ("ensaio",), "startup": ("organizar",), "corporativo": ("ensaio", "operacao")},
-                      "criterio": {"saude": ("ensaio",), "startup": ("ensaio",), "corporativo": ("ensaio", "operacao")},
-                      "capacidade": {"saude": ("planejamento",), "startup": ("planejamento",), "corporativo": ("planejamento",)}}
+        observacoes = detalhe.get("observacoes", {})
         for tema in store.universidade_apoios.get(rota, set()):
             nota = store.universidade_caderno.get(rota, {}).get(tema)
-            if nota and nota["aplicacao"] is None and operacao in permitidas[tema][rota]:
-                nota["aplicacao"] = {"operacao": operacao, "semana": store.im_semana_atual, "detalhe": deepcopy(detalhe)}
+            if not nota or nota.get("aplicacao"):
+                continue
+            observacao = observacoes.get(nota["ideia"])
+            planejamento = (operacao == "planejamento" and nota["ideia"] == "cortar_escopo"
+                            and detalhe.get("plano") and "selecionados" in detalhe)
+            startup = rota == "startup" and ((tema == "hierarquia" and operacao == "organizar" and detalhe.get("ordem"))
+                                            or (tema == "criterio" and operacao == "ensaio" and detalhe.get("casos")))
+            if observacao or planejamento or startup:
+                copia = deepcopy({k: v for k, v in detalhe.items() if k != "observacoes"})
+                if observacao:
+                    copia["observacao"] = observacao
+                nota["aplicacao"] = {"operacao": operacao, "semana": store.im_semana_atual, "detalhe": copia}
                 mudou = True
         return mudou
+
+    def universidade_itens_a_combinar(pid, itens):
+        nota = store.universidade_caderno.get(current_route(), {}).get("capacidade", {})
+        if nota.get("ideia") != "renegociar" or universidade_estado_tema("capacidade") != "preparada":
+            return []
+        plano = store.planejamentos.get(pid)
+        if not plano:
+            return []
+        return [item for i, item in enumerate(itens) if i not in plano["selecionados"]]
 
     def universidade_documentos(rota=None):
         rota = rota or current_route()
@@ -137,14 +170,20 @@ init python:
                 modo=__(dict(UNIVERSIDADE_MODOS)[nota["modo"]]), ideia=__(dict(dado["ideias"])[nota["ideia"]]))
             aplicacao = nota["aplicacao"]
             if aplicacao:
-                texto += __ ("\n\nAplicação acompanhada\nOperação realizada: {op}. Esta é a primeira aplicação registrada, em uma revisão do ensaio; não certifica o produto atual.").format(op=aplicacao["operacao"])
+                operacoes = {"organizar": _("Reorganização"), "ensaio": _("Ensaio"), "operacao": _("Operação no chamado"),
+                             "consulta_publica": _("Consulta pública"), "planejamento": _("Planejamento"), "renegociar": _("Conversa sobre o plano")}
+                texto += __("\n\nPrimeira aplicação · {op}").format(op=__(operacoes.get(aplicacao["operacao"], aplicacao["operacao"])))
                 detalhe = aplicacao["detalhe"]
+                if detalhe.get("observacao"):
+                    texto += "\n" + __(detalhe["observacao"])
+                if "chamado" in detalhe:
+                    texto += "\n" + universidade_descrever_chamado(detalhe)
                 if "revisao" in detalhe:
                     texto += __ ("\nRevisão observada: {n}.").format(n=detalhe["revisao"])
-                if "ordem" in detalhe:
+                if "ordem" in detalhe and rota == "startup":
                     nomes = {"total": _("Total do mês"), "lancamentos": _("Lançamentos"), "acoes": _("Ações e recuperação")}
                     texto += __("\nComposição observada: ") + " → ".join(__(nomes.get(m, m)) for m in detalhe["ordem"])
-                if "caso" in detalhe:
+                if "caso" in detalhe and not detalhe.get("observacao"):
                     texto += __ ("\nCaso executado: {caso}. Resultado observado: {resultado}.").format(
                         caso=detalhe["caso"], resultado=detalhe.get("resultado", _("consulte o rastro da bancada")))
                 if "casos" in detalhe:
@@ -158,3 +197,28 @@ init python:
             documentos.append({"id": "universidade_" + rota + "_" + tema, "titulo": dado["titulo"],
                 "origem": _("Aula aberta da faculdade"), "estado": (_("Aplicação acompanhada") if aplicacao else _("Ideia da aula")), "corpo": texto})
         return documentos
+
+    def universidade_descrever_chamado(detalhe):
+        acoes = {"reabrir": _("Reabertura"), "consultar": _("Consulta"), "trilha": _("Acesso à trilha"),
+                 "resolver": _("Resolução"), "rotina72": _("Resolução após 72 h")}
+        resultados = {"recusado": _("recusada"), "negado": _("acesso negado"), "reaberto": _("chamado reaberto"),
+            "consultado": _("consulta autorizada"), "trilha": _("trilha autorizada"), "publicado": _("publicada"),
+            "divergente": _("estados divergentes"), "passou": _("passou no ensaio"), "falhou": _("falhou no ensaio")}
+        acao = acoes.get(detalhe.get("operacao"), _("Ensaio"))
+        resultado = detalhe.get("resposta", detalhe.get("resultado", ""))
+        return __("{acao} · chamado {id} · {resultado}.").format(
+            acao=__(acao), id=detalhe["chamado"], resultado=__(resultados.get(resultado, resultado)))
+
+label universidade_conversar_plano(pid, itens):
+    $ renpy.dynamic("uni_pendentes", "uni_item", "uni_mentor")
+    $ uni_pendentes = universidade_itens_a_combinar(pid, itens)
+    if uni_pendentes:
+        $ uni_item = uni_pendentes[0]
+        $ uni_mentor = getattr(store, AGENDA_MENTORES[current_route()])
+        menu:
+            "Combinar com a equipe quando retomar “[uni_item]”.":
+                $ renpy.say(uni_mentor, __("Vamos levar “{item}” para a próxima revisão de prioridades. Por enquanto, seguimos com o que coube.").format(item=uni_item))
+                $ universidade_registrar_operacao(current_route(), "renegociar", {"plano": pid, "observacoes": {"renegociar": __("Combinei com {nome} retomar “{item}” na próxima revisão.").format(nome=im_nome(AGENDA_MENTORES[current_route()]), item=uni_item)}})
+            "Seguir com o plano atual.":
+                pass
+    return

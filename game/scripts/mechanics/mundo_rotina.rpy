@@ -16,28 +16,48 @@ label campus_grupo:
             pass
         "Usar a biblioteca · os mesmos 45 min" if im_semana_atual >= 2:
             $ cenario_exibir("biblioteca")
-    $ renpy.dynamic("campus_nome", "campus_quem", "campus_cid", "campus_attr", "campus_final")
+    $ renpy.dynamic("campus_nome", "campus_quem", "campus_cid", "campus_attr", "campus_final", "campus_retorno", "campus_assunto")
     $ campus_cid = campus_colega()
     $ campus_nome = im_nome(campus_colega())
     $ campus_quem = getattr(store, campus_colega())
-    if biblioteca_companhia_vista:
-        $ renpy.say(campus_quem, _("Gostei daquele tempo de leitura em silêncio. Não precisamos preencher toda pausa com uma tarefa."))
-    "{i}[campus_nome] passa pelo campus para um encontro com estudantes. Vocês abrem o caderno na mesa e combinam quarenta e cinco minutos de conversa.{/i}"
+    $ campus_retorno = campus_ultima_visita("grupo")
+    $ campus_assunto = campus_novidade()
+    if not campus_retorno:
+        "{i}[campus_nome] passa pelo campus para um encontro com estudantes. Vocês abrem o caderno na mesa e combinam quarenta e cinco minutos de conversa.{/i}"
+    else:
+        "{i}[campus_nome] guarda um lugar para você na mesa do grupo.{/i}"
     $ campus_attr = "retorno_thinking" if im_semana_atual >= 3 else "thinking"
     $ config.show(campus_cid + " " + campus_attr, at_list=[campus_pessoa], tag=campus_cid)
-    $ renpy.say(campus_quem, _("O estágio traz exemplos bons, mas também precisamos dar espaço às aulas e ao descanso. O que você conseguiu aprender esta semana?"))
-    if cenario_retomo_aula():
-        $ renpy.say(campus_quem, cenario_retomo_aula())
+    if campus_assunto:
+        if campus_assunto[0][0] in ("folha", "bancada"):
+            "{i}Você abre o caderno na sua anotação e o passa para [campus_nome].{/i}"
+        $ renpy.say(campus_quem, campus_assunto[1])
+        $ campus_registrar_assunto(campus_assunto[0])
+        if campus_assunto[0][0] == "folha":
+            $ renpy.dynamic("campus_observacao")
+            $ campus_observacao = universidade_caderno[current_route()][campus_assunto[0][1]]["aplicacao"]["detalhe"].get("observacao")
+            if campus_observacao:
+                "{i}Vocês leem o que ficou na folha: [campus_observacao!q]{/i}"
+            else:
+                "{i}Vocês conferem na folha a primeira aplicação registrada.{/i}"
+    elif not campus_retorno:
+        $ renpy.say(campus_quem, _("O estágio traz exemplos bons, mas também precisamos dar espaço às aulas e ao descanso. O que você conseguiu aprender esta semana?"))
+        "{i}Você conta um problema sem expor ninguém. Quer entender como a teoria ajuda a explicar o que viu.{/i}"
+    elif not interior_retornos_disponiveis(campus_cid, campus=True):
+        $ renpy.say(campus_quem, _("Hoje trouxe meu texto. Quer ler aqui comigo ou prefere conversar um pouco?"))
+        menu:
+            "Ler na mesma mesa.":
+                "{i}Vocês passam o encontro lendo. De vez em quando, um aponta uma passagem para o outro.{/i}"
+            "Conversar sobre a semana.":
+                "{i}Os cadernos ficam de lado enquanto vocês põem a conversa em dia.{/i}"
     call interior_retomo_campus from _campus_retomo_anotacao
-    "{i}Você conta um problema sem expor ninguém. Quer entender como a teoria ajuda a explicar o que viu.{/i}"
     $ campus_final = "retorno_positive" if im_semana_atual >= 3 else "positive"
     if renpy.has_image(campus_cid + " " + campus_final, exact=True):
         $ config.show(campus_cid + " " + campus_final, tag=campus_cid)
-    $ renpy.say(campus_quem, _("Fechado. Quando nosso tempo acabar, a gente continua outro dia."))
-    "{i}O grupo compara exemplos e encerra no horário combinado. Você volta à rotina com uma conversa a mais, sem empilhar outro compromisso.{/i}"
+    $ renpy.say(campus_quem, _("Chegou minha hora. Até a próxima!"))
     $ renpy.hide(campus_cid)
     $ im_mostrar_local({"poi": "campus_sala"})
-    if im_semana_atual < 8:
+    if im_semana_atual < 8 and not campus_convite_pendente():
         menu:
             "Combinar leitura silenciosa na biblioteca na próxima semana · 30 min no tempo livre":
                 $ biblioteca_convite = (current_route(), im_semana_atual + 1, "principal")

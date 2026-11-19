@@ -10,6 +10,7 @@ default co_farol_auditoria = []
 default co_farol_amostra = {}
 default co_farol_reproduzido = False
 default co_farol_reabertura_preparada = False
+default co_farol_ultimas_operacoes = {}
 default co_farol_feedback = "Execute o legado e compare com a mudança escolhida."
 default co_farol_descricao = "VPN configurada; confira a conexão na subestação."
 default co_farol_motivo = ""
@@ -108,9 +109,9 @@ init python:
             "reaberto": "Reaberto: Em atendimento. Solução anterior preservada; a central precisa investigar o motivo.",
             "consultado": "Consulta autorizada.", "trilha": "Trilha autorizada para supervisão.",
         }[resultado]
-        if "universidade_registrar_operacao" in globals():
-            universidade_registrar_operacao("corporativo", "operacao", {"operacao": operacao, "chamado": chamado_id,
-                "resultado": resultado, "revisao": store.co_farol_revisao})
+        if chamado_id in alterados and "universidade_registrar_operacao" in globals():
+            co_farol_registrar_comparacao("operacao", chamado_id, operacao, resultado, resultado,
+                store.co_farol_registros[chamado_id], alterados[chamado_id])
         if resultado not in ("negado", "recusado"):
             store.co_farol_registros = alterados
             return True
@@ -161,9 +162,43 @@ init python:
             projeto_registrar_ensaio("corporativo")
         store.co_farol_feedback = ("Legado: " if legado else "Mudança: ") + dict(CO_FAROL_CASOS + CO_FAROL_PERFIS)[caso] + " — " + resultado + "."
         if "universidade_registrar_operacao" in globals():
-            universidade_registrar_operacao("corporativo", "ensaio", {"caso": caso, "resultado": resultado,
-                "revisao": store.co_farol_revisao, "patch": patch, "legado": bool(legado)})
+            if caso not in dict(CO_FAROL_PERFIS):
+                operacao = "rotina72" if caso == "rotina72" else "resolver"
+            co_farol_registrar_comparacao("ensaio", chamado, operacao, resposta, resultado,
+                antes[chamado], depois[chamado], caso=caso, patch=patch, legado=bool(legado),
+                outros_alterados=[cid for cid in antes if cid != chamado and antes[cid] != depois[cid]])
         return resultado
+
+    def co_farol_registrar_comparacao(tipo, chamado, operacao, resposta, resultado, antes, depois, **contexto):
+        estados = __("Estado interno: {i1} → {i2}. Estado público: {p1} → {p2}. Histórico: {h1} → {h2} entradas.").format(
+            i1=antes["estado"], i2=depois["estado"], p1=antes["estado_publico"], p2=depois["estado_publico"],
+            h1=len(antes["historico"]), h2=len(depois["historico"]))
+        detalhe = dict(contexto, chamado=chamado, operacao=operacao, resposta=resposta,
+            resultado=resultado, revisao=store.co_farol_revisao)
+        if "caso" in contexto:
+            estados = __(dict(CO_FAROL_CASOS + CO_FAROL_PERFIS)[contexto["caso"]]) + ". " + estados
+            if contexto["caso"] == "outro":
+                outros = ", ".join(contexto["outros_alterados"]) or __("nenhum")
+                estados += " " + __("Outros chamados alterados: {outros}.").format(outros=outros)
+            if resultado in ("passou", "falhou"):
+                estados += " " + (__("O caso passou.") if resultado == "passou" else __("O caso falhou."))
+        store.co_farol_ultimas_operacoes[tipo] = dict(detalhe)
+        detalhe["observacoes"] = {"antes_depois": estados, "resposta_visivel": __("Comparei a resposta da operação com a ficha. ") + estados}
+        universidade_registrar_operacao("corporativo", tipo, detalhe)
+
+    def co_farol_conferir_consulta(chamado_id, etapa):
+        tipo = "operacao" if etapa == "reabertura" else "ensaio"
+        ultimo = store.co_farol_ultimas_operacoes.get(tipo)
+        if not ultimo or ultimo["chamado"] != chamado_id or ultimo["revisao"] != store.co_farol_revisao:
+            return False
+        registros = store.co_farol_registros if tipo == "operacao" else store.co_farol_amostra
+        chamado = registros[chamado_id]
+        detalhe = dict(ultimo)
+        detalhe["observacoes"] = {
+            "foco": __("Abri a consulta do solicitante. O primeiro dado do chamado abaixo do título é o estado público: {estado}.").format(estado=chamado["estado_publico"]),
+            "feedback": __("Conferi a resposta na consulta pública: {publico}. Na gestão interna, o estado era {interno}.").format(
+                publico=chamado["estado_publico"], interno=chamado["estado"])}
+        return universidade_registrar_operacao("corporativo", "consulta_publica", detalhe)
 
     def _co_farol_casos_atuais_prontos():
         return store.co_farol_patch == "atomico" and all(store.co_farol_testes.get(caso) == esperado for caso, esperado in (("normal", "publicado"), ("vazio", "passou"), ("outro", "passou"), ("rotina72", "passou")))
