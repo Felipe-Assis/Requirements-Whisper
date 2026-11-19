@@ -41,6 +41,9 @@ init python:
     def chat_semana_contexto():
         if store.im_semana_atual:
             return store.im_semana_atual
+        if current_route() in store.im_noites_inicio:
+            return store.agenda_semana_atual
+        # Saves anteriores à agenda só têm os marcos e as intermissões.
         semanas = {"saude": (1, 2, 2, 3, 3, 4, 7, 8),
                    "startup": (1, 2, 2, 3, 3, 4, 5, 7),
                    "corporativo": (1, 1, 2, 2, 3, 3, 4, 7)}

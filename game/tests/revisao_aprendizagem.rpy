@@ -258,6 +258,30 @@ testsuite revisao_aprendizagem:
         assert eval planejamentos["st_plano"]["primeira_cobertura"] == (0 if caso == "erro_depois" else 2)
         assert eval planejamentos["st_plano"]["primeira_com_apoio"] == (caso == "apoio_antes")
 
+    testcase guardiao_dos_dados_concorda_com_resumo:
+        parameter apoios = [(), ("st_d17_token",), ("st_d17_exclusao",), ("st_d17_token", "st_d17_exclusao")]
+        $ chosen_job = "startup"
+        $ rw_decisoes_antes = resumo_decisoes()
+        if eval "st_d17_token" in apoios:
+            $ aprendizagem_orientar("st_d17_token")
+        $ st_decidir("st_d17_token", True)
+        if eval "st_d17_exclusao" in apoios:
+            $ aprendizagem_orientar("st_d17_exclusao")
+        $ st_decidir("st_d17_exclusao", True)
+        $ st_checar_conquistas()
+        assert eval st_d17_token and st_d17_exclusao
+        assert eval resumo_decisoes() == (rw_decisoes_antes[0] + 2 - len(apoios), rw_decisoes_antes[1] + len(apoios))
+        assert eval st_conq_guardiao == (not apoios)
+
+    testcase guardiao_ja_concedido_no_save_permanece:
+        $ chosen_job = "startup"
+        $ st_conq_guardiao = True
+        $ aprendizagem_orientar("st_d17_token")
+        $ st_decidir("st_d17_token", True)
+        $ st_decidir("st_d17_exclusao", True)
+        $ st_checar_conquistas(final=True)
+        assert eval st_conq_guardiao and not aprendizagem["st_d17_token"]
+
     testcase enter_mantido_nao_aplica_exemplo_de_oficina:
         parameter rota = ["saude", "startup", "corporativo"]
         parameter maior = [False, True]

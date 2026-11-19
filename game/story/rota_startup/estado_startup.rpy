@@ -161,7 +161,7 @@ init 2 python:
          "desc": _("Começou pelos testes com PR pequeno e deixou um review adequado, antes do feedback.")},
         {"id": "st_conq_guardiao", "var": "st_conq_guardiao", "pedagogica": True,
          "title": _("Guardião dos dados"),
-         "desc": _("Acertou o armazenamento do token e a exclusão de conta antes do feedback.")},
+         "desc": _("Acertou de primeira, sem orientação, onde guardar o token e como excluir os dados da conta.")},
         {"id": "st_conq_lancamento", "var": "st_conq_lancamento", "pedagogica": False,
          "title": _("Lançamento gradual"),
          "desc": _("Liberou a 1.0 em etapas antes do feedback.")},
@@ -267,7 +267,8 @@ init 2 python:
                 and s.aprendizagem.get("st_d15_plano", True)
                 and s.aprendizagem.get("st_d15_metrica", True)),
             "st_conq_revisor": s.st_abordagem_primeira == "teste_pr" and s.st_d16_review,
-            "st_conq_guardiao": s.st_d17_token and s.st_d17_exclusao,
+            "st_conq_guardiao": (s.aprendizagem.get("st_d17_token", False)
+                and s.aprendizagem.get("st_d17_exclusao", False)),
             "st_conq_lancamento": s.st_d18_rollout,
             "st_conq_equipe": final and all(get_friendship_point(cid) >= 5 for cid in route_team("startup")),
         }

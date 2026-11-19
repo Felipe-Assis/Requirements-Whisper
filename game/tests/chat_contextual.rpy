@@ -95,6 +95,51 @@ testsuite chat_contextual:
         $ contato_st_mentora = False
         assert eval chat_contexto_publico("st_mentora")["fatos"] == []
 
+    testcase bia_despedida_na_segunda_e_no_intervalo:
+        $ contato_st_estudante = True
+        $ set_available("st_estudante")
+        $ chat_roteiro_progresso["st_estudante"] = {"concluidos": {"apresentacao"}, "atual": None}
+        $ registros = set(r["id"] for r in route_records())
+        $ im_feitas = {"startup": {7: {"concluida": True}}}
+        $ agenda_entrar_semana(7)
+        assert eval "despedida" not in [a["id"] for a in chat_roteiro_assuntos("st_estudante")]
+        $ agenda_entrar_semana(8)
+        assert eval "despedida" in [a["id"] for a in chat_roteiro_assuntos("st_estudante")]
+        $ im_semana_atual = 8
+        assert eval "despedida" in [a["id"] for a in chat_roteiro_assuntos("st_estudante")]
+
+    testcase historico_presencial_adia_resposta_e_amizade:
+        $ chat_abrir("st_mentora")
+        $ chat_roteiro_escolher("st_mentora", "apresentacao")
+        $ chat_roteiro_entregar("st_mentora", chat_roteiro_pendente("st_mentora"))
+        $ chat_roteiro_escolher("st_mentora", "apresentacao", "continuar")
+        $ rw_entrega = chat_roteiro_pendente("st_mentora")
+        assert eval rw_entrega and rw_entrega["amizade"]
+        $ rw_mensagens = list(chat_history)
+        $ rw_antes = (game_hour, game_minute, get_friendship_point("st_mentora"))
+        $ chat_fechar()
+        $ set_available("st_mobile")
+        assert eval not chat_roteiro_acessivel("st_mentora") and bool(chat_historicos.get("st_mentora"))
+        assert eval not chat_historicos.get("st_mobile")
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        assert eval chat_history == rw_mensagens and not chat_roteiro_pendente("st_mentora")
+        assert eval not chat_roteiro_assuntos("st_mentora") and not chat_roteiro_opcoes("st_mentora")
+        assert eval not chat_roteiro_escolher("st_mentora", "semana_1")
+        # O timer normal entrega em um segundo. Reabrir só para ler não o arma.
+        pause 1.2
+        assert eval chat_history == rw_mensagens
+        click id "chat_fechar"
+        assert not screen "chat_with_backend"
+        assert eval chat_historicos["st_mentora"] == rw_mensagens
+        assert eval (game_hour, game_minute, get_friendship_point("st_mentora")) == rw_antes
+        $ set_available("st_mentora")
+        assert eval chat_roteiro_pendente("st_mentora") == rw_entrega
+        $ chat_roteiro_entregar("st_mentora", rw_entrega)
+        assert eval len(chat_history) == len(rw_mensagens) + 1
+        assert eval get_friendship_point("st_mentora") == min(10, rw_antes[2] + 1)
+        assert eval not chat_roteiro_entregar("st_mentora", rw_entrega)
+
     testcase acordo_confirmado_nao_vira_reserva_nova:
         $ agenda_semanas = {"startup": {2: {"reservas": {"quinta": "aula"}, "acordo": {"terca": "grupo"}, "realizadas": {}, "pedido_quinta": True}}}
         $ rw_chat_antes = dict(agenda_semanas["startup"][2]["acordo"])

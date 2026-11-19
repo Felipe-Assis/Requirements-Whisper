@@ -65,7 +65,10 @@ init python:
         return store.chat_roteiro_progresso.get(cid, {"concluidos": set(), "atual": None})
 
     def chat_roteiro_pendente(cid):
-        return _chat_roteiro_estado(cid).get("pendente")
+        # A releitura não inicia o timer de resposta nem concede amizade.
+        if chat_roteiro_acessivel(cid):
+            return _chat_roteiro_estado(cid).get("pendente")
+        return None
 
     def chat_roteiro_entregar(cid, pendente):
         # O timer pertence ao contato e à escolha que o criaram. Fechar,
