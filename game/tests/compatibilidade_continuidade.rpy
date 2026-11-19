@@ -132,6 +132,10 @@ testsuite compatibilidade_continuidade:
         assert eval not agenda_noite_disponivel(3, "terca") and not agenda_editavel(3, "quinta")
         assert eval im_bloco_atual == "legado" and set(im_blocos[rota][3]) == {"legado"}
         click id "im_encerrar"
+        pause until eval renpy.get_screen("cenario_endereco") or renpy.get_screen("im_resumo") timeout 15
+        if screen "cenario_endereco":
+            assert eval renpy.get_screen("cenario_endereco").scope["lugar"] == "republica"
+            keysym "K_RETURN"
         pause until screen "im_resumo" timeout 15
         click id "im_resumo_continuar"
         pause until "Intermissão antiga concluída sem perder o retorno."
