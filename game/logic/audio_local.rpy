@@ -44,7 +44,6 @@ init 20 python:
     _rw_audio_ui_priority = 0
     _rw_audio_duck = False
     _rw_audio_mix = None
-    _rw_audio_voice_time = -10.0
 
     def rw_audio_log(kind, value):
         RW_AUDIO_LOG.append((kind, value))
@@ -200,12 +199,10 @@ init 20 python:
         return RW_AUDIO["voices"].get(cid, {}).get(reaction)
 
     def rw_audio_speak(cid, reaction):
-        global _rw_audio_voice_time
         if not RW_AUDIO["voices"].get(cid, {}).get(reaction) or not rw_audio_allowed():
             return False
         path = rw_audio_voice_file(cid, reaction)
         store.voice(path, tag=cid)
-        _rw_audio_voice_time = _rw_audio_time.monotonic()
         rw_audio_log("voice", (cid, reaction))
         rw_audio_log("voice_file", path)
         return True
@@ -384,7 +381,7 @@ init 20 python:
             return {"saude": "saude_escritorio", "startup": "startup", "corporativo": "corporativo"}.get(route, "saude_escritorio"), .55, 1.5
         if label == "st_18_lancamento" and bg == "bg demo_day_auditorio":
             return ("epilogo_reflexivo", .38, 1.8) if moment == "resultado" else ("startup_apresentacao", .44, 1.5)
-        if label == "co_18_implantacao_avaliacao" and bg == "bg central_atendimento_tarde":
+        if label == "co_18_implantacao_avaliacao" and bg in ("bg central_atendimento_tarde", "bg torre_vertice_exterior_noite"):
             return "epilogo_reflexivo", .38, 1.8
         if label == "scene_21_avaliacao_final" and bg == "bg escritorio_medica":
             return "epilogo_reflexivo", .38, 1.8
@@ -428,11 +425,17 @@ init 20 python:
         return "", .55, 1.
 
     def rw_audio_resolve(bg, route, label, stage=None, cinema=None, moment=None, activity=False, projection=None):
-        binding = RW_AUDIO["bindings"].get(bg)
+        # As fachadas têm arte própria e compartilham o som do campus ou da rua.
+        alias = {"bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
+                 "bg fachada_instituto_manha": "bg fachada_instituto_tarde",
+                 "bg fachada_instituto_noite": "bg fachada_instituto_tarde"}.get(bg, bg)
+        binding = RW_AUDIO["bindings"].get(alias)
         if not binding:
             return None
         music = binding["route_music"].get(route) or binding["music"]
         ambience = binding["ambience"]
+        if bg == "bg fachada_instituto_noite":
+            ambience = RW_AUDIO_ASSETS["ambience"]["campus_noite"]
         detail = None
         if bg == "bg escritorio_medica" and route == "saude":
             music = RW_AUDIO_ASSETS["music"]["saude_escuta"]
@@ -555,7 +558,10 @@ init 20 python:
         global _rw_audio_duck, _rw_audio_mix
         if not hasattr(store, "rw_audio_context"):
             return
-        speaking = bool(renpy.music.get_playing(channel="voice")) or _rw_audio_time.monotonic() - _rw_audio_voice_time < .15
+        # O nome já aparece na fila antes de tocar; posição só existe durante a reprodução.
+        speaking = (renpy.music.get_pos(channel="voice") is not None
+                    and all(_preferences.get_volume(m) > 0 and not _preferences.get_mute(m)
+                            for m in ("voice", "main")))
         gain = getattr(store, "rw_audio_music_gain", .55)
         mix = (speaking, gain)
         if mix == _rw_audio_mix:

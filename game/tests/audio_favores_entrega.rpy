@@ -35,7 +35,8 @@ testsuite audio_favores_entrega:
         $ rw_player_owned = True
         run Function(rw_player_choose, family)
         assert eval rw_player_selected == family
-        run Function(rw_audio_speak, "st_mentora", "percepcao")
+        run Play("voice", RW_AUDIO["voices"]["st_mentora"]["percepcao"])
+        pause until eval renpy.music.get_pos(channel="voice") is not None timeout 3
         run Function(rw_audio_volumes)
         assert eval _rw_audio_mix == (True, .45)
         assert eval renpy.music.get_loop() == [rw_ae_file]

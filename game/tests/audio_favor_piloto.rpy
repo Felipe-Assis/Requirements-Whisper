@@ -28,7 +28,8 @@ testsuite audio_favor_piloto:
         run Function(rw_audio_music_play, rw_ap_file, .3)
         pause until eval renpy.music.get_playing() == rw_ap_file and (renpy.music.get_pos() or 0) > .1 timeout 6
         assert eval renpy.music.get_playing() == rw_ap_file
-        run Function(rw_audio_speak, rw_ap_voice, "percepcao")
+        run Play("voice", RW_AUDIO["voices"][rw_ap_voice]["percepcao"])
+        pause until eval renpy.music.get_pos(channel="voice") is not None timeout 3
         run Function(rw_audio_volumes)
         assert eval _rw_audio_mix == (True, .45)
         $ rw_ap_position = renpy.music.get_pos()

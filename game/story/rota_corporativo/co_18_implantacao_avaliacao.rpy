@@ -238,7 +238,8 @@ label co_18_implantacao_avaliacao:
     with dissolve
 
     $ set_time(18, 0)
-    scene expression cenario_cobrir(cenario_fachada("torre_vertice"))
+    scene
+    $ renpy.show("bg torre_vertice_exterior_noite", what=cenario_cobrir(cenario_fachada("torre_vertice")))
     with fade
 
     "{i}Seis da tarde. A equipe sai junta pela porta giratória da torre de vidro. O Rio começa a acender as luzes.{/i}"

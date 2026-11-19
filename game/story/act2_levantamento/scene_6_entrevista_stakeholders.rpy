@@ -158,8 +158,8 @@ label scene_6_entrevista_stakeholders:
     hide doutora_2
     with dissolve
 
-    play music music_streets_focused fadein 0.8
-    scene expression cenario_cobrir(cenario_fachada("instituto"))
+    scene
+    $ renpy.show("bg fachada_instituto_" + time_period(), what=cenario_cobrir(cenario_fachada("instituto")))
     with fade
     $ advance_minutes(20)
     "{i}Na volta pelo campus, você para num banco da praça e relê as anotações. A entrevista rendeu mais do que o roteiro previa, e quase tudo de importante veio das histórias que elas contaram.{/i}"

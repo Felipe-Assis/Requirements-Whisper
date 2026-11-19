@@ -5,7 +5,7 @@ from pathlib import Path
 import textwrap
 import unittest
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, call
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,6 +130,15 @@ class MusicDirectionTests(unittest.TestCase):
             self.assertEqual(f(bg, route, label)[0], m[expected])
         self.assertNotEqual(f('bg quarto_noite', 'startup', 'st_16_codificacao')[0], m['startup_foco'])
 
+    def test_institute_facade_keeps_the_interview_score_across_clock_periods(self):
+        ns = rules()
+        assets = ns['RW_AUDIO_ASSETS']
+        for period, ambience in [('manha', 'campus'), ('tarde', 'campus'), ('noite', 'campus_noite')]:
+            with self.subTest(period=period):
+                mix = ns['rw_audio_resolve']('bg fachada_instituto_' + period, 'saude',
+                                             'scene_6_entrevista_stakeholders')
+                self.assertEqual(mix, (assets['music']['saude_escuta'], assets['ambience'][ambience], None))
+
     def test_context_switches_keep_same_track_and_apply_gain(self):
         ns = rules()
         store = SimpleNamespace(rw_audio_context=None, rw_audio_label='st_16_codificacao',
@@ -155,15 +164,19 @@ class MusicDirectionTests(unittest.TestCase):
 
     def test_voice_ducking_follows_scene_gain_and_load_refreshes_mix(self):
         ns = rules(); renpy = Mock()
+        prefs = Mock()
+        prefs.get_volume.return_value = 1.
+        prefs.get_mute.return_value = False
         ns.update(store=SimpleNamespace(rw_audio_context=None, rw_audio_music_gain=.4),
-                  renpy=renpy, _rw_audio_time=SimpleNamespace(monotonic=lambda: 100.),
-                  _rw_audio_voice_time=0., _rw_audio_mix=None, rw_audio_music_volume=Mock(),
+                  renpy=renpy, _preferences=prefs, _rw_audio_mix=None, rw_audio_music_volume=Mock(),
                   _rw_audio_notice_fila=[{'path': 'antigo.wav'}], _rw_audio_notice_cortado=['antigo.wav'],
                   _rw_audio_feedback_state={'key': ('adequado', 1), 'time': 99.}, _rw_audio_ui_time=99., _rw_audio_ui_priority=3)
         renpy.music.get_playing.return_value = None
+        renpy.music.get_pos.return_value = None
         ns['rw_audio_volumes']()
         ns['rw_audio_music_volume'].assert_any_call(.4, delay=.6)
         renpy.music.get_playing.return_value = 'voice.ogg'
+        renpy.music.get_pos.return_value = .1
         ns['rw_audio_volumes']()
         ns['rw_audio_music_volume'].assert_any_call(.4 * .44, delay=.18)
         ns['rw_audio_after_load']()
@@ -174,6 +187,46 @@ class MusicDirectionTests(unittest.TestCase):
         # A rajada e a repetição de antes do load também não seguram avisos novos.
         self.assertEqual((ns['_rw_audio_ui_time'], ns['_rw_audio_ui_priority']), (-10.0, 0))
         self.assertEqual(ns['_rw_audio_feedback_state'], {'key': None, 'time': -10.0})
+
+    def test_requested_voice_only_ducks_during_audible_playback(self):
+        ns = rules()
+        renpy = Mock()
+        volumes = {'voice': 1., 'main': 1.}
+        muted = {'voice': False, 'main': False}
+        ns.update(store=Mock(rw_audio_music_gain=.55), renpy=renpy,
+                  _preferences=SimpleNamespace(get_volume=volumes.get, get_mute=muted.get),
+                  _rw_audio_mix=None, rw_audio_music_volume=Mock(), rw_audio_allowed=lambda: True,
+                  rw_audio_voice_file=Mock(return_value='voice.wav'), rw_audio_log=Mock())
+        tick = ns['rw_audio_volumes']
+        renpy.music.get_playing.return_value = None
+        renpy.music.get_pos.return_value = None
+        tick()
+        volumes['voice'] = 0.
+        ns['rw_audio_speak']('developer_requirements', 'concordancia')
+        tick()
+        renpy.music.get_playing.return_value = 'voice.wav'
+        renpy.music.get_pos.return_value = .05
+        tick()
+        volumes['voice'] = .8
+        muted['voice'] = True
+        tick()
+        muted['voice'] = False
+        volumes['main'] = 0.
+        tick()
+        volumes['main'] = 1.
+        renpy.music.get_pos.return_value = None  # Nome já na fila, PCM ainda parado.
+        tick()
+        ns['rw_audio_music_volume'].assert_called_once_with(.55, delay=.6)
+        renpy.music.get_pos.return_value = .10
+        tick()
+        muted['voice'] = True
+        tick()
+        self.assertEqual(ns['rw_audio_music_volume'].call_args_list,
+                         [call(.55, delay=.6), call(.55 * .44, delay=.18), call(.55, delay=.6)])
+        for channel, normal, low in [('rw_ambience', .55, .30), ('rw_atmosphere', .30, .15)]:
+            self.assertEqual([c for c in renpy.music.set_volume.call_args_list if c.kwargs['channel'] == channel],
+                             [call(normal, delay=.6, channel=channel), call(low, delay=.18, channel=channel),
+                              call(normal, delay=.6, channel=channel)])
 
     def test_late_terrace_conversation_lowers_the_same_celebration(self):
         ns = rules(); f = ns['rw_audio_direction']

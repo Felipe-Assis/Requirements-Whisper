@@ -20,7 +20,7 @@ testsuite audio_direction:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
         run Jump("rw_audio_teste_base")
         pause until "Base de áudio."
