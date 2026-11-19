@@ -4,6 +4,8 @@
 
 A revisão complementar acompanha as oito semanas de cada campanha e segue os efeitos de frequentar, repetir ou pular as atividades da faculdade. O plano reúne esses resultados com os problemas de entrada no celular, arte e áudio e propõe uma ordem de execução por agentes. [Transições nas três rotas](transicoes.md) · [Retorno da universidade](universidade.md) · [Plano de evolução](../../superpowers/plans/2026-11-19-evolucao-jogabilidade-campus-e-transicoes.md)
 
+As observações abaixo descrevem a versão publicada examinada. O acompanhamento registra os commits locais, a repetição dos percursos e as questões que dependem de jogadores. [Implementação e resultados](implementacao.md)
+
 **Corrigir primeiro o currículo no celular.** Ele antecede a escolha de vaga nas três campanhas. No teste por toque, selecionar “Outro” acrescentou um caractere ao nome. A segunda prioridade é a noite no campus, onde tentar abrir o menu pode encerrar uma atividade e registrar uma falta. Os dois problemas passam por caminhos que o percurso automático consegue completar.
 
 ## 1. Digitação no celular
