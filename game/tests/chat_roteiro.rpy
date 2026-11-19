@@ -98,7 +98,8 @@ testsuite chat_roteiro:
         $ contato_st_mentora = True
         $ disponivel_st_mentora = True
         $ chat_amizade_dada = set()
-        $ rw_chat_afinidade = get_friendship_point("st_mentora")
+        # O valor de referência do teste precisa sobreviver ao rollback do store.
+        $ renpy._rw_chat_afinidade_antes_do_rollback = get_friendship_point("st_mentora")
         run Call("chat_amigo")
         advance until screen "chat_with_backend"
         click id "chat_assunto_apresentacao"
@@ -107,18 +108,18 @@ testsuite chat_roteiro:
         pause until eval not chat_roteiro_pendente(amigo_selecionado)
         assert eval len(chat_history) == 4
         assert eval "apresentacao" in chat_roteiro_progresso["st_mentora"]["concluidos"]
-        assert eval get_friendship_point("st_mentora") == min(10, rw_chat_afinidade + 1)
+        assert eval get_friendship_point("st_mentora") == min(10, renpy._rw_chat_afinidade_antes_do_rollback + 1)
         run Rollback()
         pause until not screen "chat_with_backend"
         pause until screen "say"
         assert eval chat_history == []
         assert eval "apresentacao" not in chat_roteiro_progresso.get("st_mentora", {}).get("concluidos", set())
-        assert eval get_friendship_point("st_mentora") == rw_chat_afinidade
+        assert eval get_friendship_point("st_mentora") == renpy._rw_chat_afinidade_antes_do_rollback
         advance until screen "chat_with_backend"
         click id "chat_assunto_apresentacao"
         pause until eval not chat_roteiro_pendente(amigo_selecionado)
         click id "chat_escolha_continuar"
         pause until eval not chat_roteiro_pendente(amigo_selecionado)
         assert eval len(chat_history) == 4
-        assert eval get_friendship_point("st_mentora") == min(10, rw_chat_afinidade + 1)
+        assert eval get_friendship_point("st_mentora") == min(10, renpy._rw_chat_afinidade_antes_do_rollback + 1)
         keysym "K_ESCAPE"
