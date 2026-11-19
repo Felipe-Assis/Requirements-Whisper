@@ -350,8 +350,23 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_1401eedf",
-      "current_id": "scene_1_quarto_1401eedf",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_1_quarto_1401eedf",
+      "reason": "A fala foi reescrita para aceitar o tratamento opcional do currículo.",
+      "historico": [
+        {
+          "data": "2026-11-19",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_1401eedf"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A fala foi reescrita para aceitar o tratamento opcional do currículo.",
+          "prova": "bf3a858 registra o novo texto e sua tradução em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy com o ID scene_1_quarto_89391fc9."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
@@ -572,8 +587,23 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_524d2920",
-      "current_id": "scene_1_quarto_524d2920",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_1_quarto_524d2920",
+      "reason": "A fala foi reescrita para aceitar o tratamento opcional do currículo.",
+      "historico": [
+        {
+          "data": "2026-11-19",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_524d2920"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A fala foi reescrita para aceitar o tratamento opcional do currículo.",
+          "prova": "bf3a858 registra o novo texto e sua tradução em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy com o ID scene_1_quarto_dfd7546f."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
@@ -4815,8 +4845,23 @@
     {
       "path": "story/epilogue/scene_epilogo_conquistas_final.rpy",
       "legacy_id": "scene_epilogo_conquistas_final_df02c86b",
-      "current_id": "scene_epilogo_conquistas_final_df02c86b",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_epilogo_conquistas_final_df02c86b",
+      "reason": "A fala foi reescrita para aceitar o tratamento opcional do currículo.",
+      "historico": [
+        {
+          "data": "2026-11-19",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_epilogo_conquistas_final_df02c86b"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A fala foi reescrita para aceitar o tratamento opcional do currículo.",
+          "prova": "bf3a858 registra o novo texto e sua tradução em game/tl/english/story/epilogue/scene_epilogo_conquistas_final.rpy com o ID scene_epilogo_conquistas_final_4953bb6a."
+        }
+      ]
     },
     {
       "path": "story/epilogue/scene_epilogo_conquistas_final.rpy",
@@ -4861,5 +4906,5 @@
       "status": "mantido"
     }
   ],
-  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado."
+  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado. Em 2026-11-19, três falas substituídas na abertura e no epílogo foram arquivadas. O histórico de cada entrada identifica a frase sucessora."
 }
