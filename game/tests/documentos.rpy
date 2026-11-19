@@ -9,6 +9,12 @@ label rw_checklist_outras_rotas(doc_id):
     "Fim da consulta do checklist."
     return
 
+# O save precisa de uma fala anterior na mesma sequência, como nas cenas do jogo.
+label rw_checklist_com_save(doc_id):
+    "Abrir o documento."
+    call rw_checklist_outras_rotas(doc_id) from _rw_checklist_com_save
+    return
+
 label rw_checklist_rollback(doc_id):
     "Antes da consulta."
     call screen av_documento_tela(notebook_documento(doc_id))
@@ -119,8 +125,8 @@ testsuite documentos:
         $ rw_antes = (dict(aprendizagem), set(registros))
         $ rw_checklist = notebook_documento(caso[1])
         assert eval rw_checklist is not None and len(rw_checklist["linhas"]) == caso[2]
-        run Call("rw_checklist_outras_rotas", caso[1])
-        pause until screen "av_documento_tela"
+        run Call("rw_checklist_com_save", caso[1])
+        advance until screen "av_documento_tela"
         run FileSave("rw_checklist_rota", confirm=False)
         pause 0.3
         run FileLoad("rw_checklist_rota", confirm=False)
@@ -159,8 +165,8 @@ testsuite documentos:
         $ sa_revisao_documentos = {doc}
         $ rw_antes = (dict(aprendizagem), set(registros))
         assert eval notebook_documento(doc) is not None
-        run Call("rw_checklist_outras_rotas", doc)
-        pause until screen "av_documento_tela"
+        run Call("rw_checklist_com_save", doc)
+        advance until screen "av_documento_tela"
         run FileSave("rw_exemplo_saude", confirm=False)
         pause 0.3
         run FileLoad("rw_exemplo_saude", confirm=False)
@@ -176,8 +182,8 @@ testsuite documentos:
         $ anotacoes_disponiveis = {caso[1]}
         $ rw_antes = (dict(aprendizagem), set(registros))
         assert eval notebook_documento(caso[1]) is not None
-        run Call("rw_checklist_outras_rotas", caso[1])
-        pause until screen "av_documento_tela"
+        run Call("rw_checklist_com_save", caso[1])
+        advance until screen "av_documento_tela"
         run FileSave("rw_anotacoes_rota", confirm=False)
         pause 0.3
         run FileLoad("rw_anotacoes_rota", confirm=False)
@@ -255,8 +261,7 @@ testsuite documentos:
         pause until screen "av_documento_tela"
         keysym "K_ESCAPE"
         pause until "Depois da consulta."
-        keysym "K_RETURN"
-        pause until "Revisão concluída."
+        advance until "Revisão concluída."
         run Rollback()
         pause until "Depois da consulta."
         assert eval (dict(aprendizagem), set(registros)) == rw_antes
