@@ -139,9 +139,115 @@ label st_03_casa_sem1.sabado:
 
 label st_incidente_onibus:
     "{i}No ônibus, você abre o GranaGo para lançar o pacote de biscoito de R$ 7 que comprou nessa saída pessoal.{/i}"
-    "{i}Você toca no mais, digita 7,00, escolhe Lanche e toca em Salvar. No túnel, a tela congela; depois de esperar, você toca em Salvar outra vez.{/i}"
+    # Quem joga dá os dois toques. No avanço rápido a cena continua narrada.
+    if renpy.is_skipping():
+        "{i}Você toca no mais, digita 7,00, escolhe Lanche e toca em Salvar. No túnel, a tela congela; depois de esperar, você toca em Salvar outra vez.{/i}"
+    else:
+        window hide
+        call screen st_onibus_salvar
+        window auto
     "{i}Quando o sinal volta, o lanche aparece duas vezes e o total subiu R$ 14. Arrastar, segurar e abrir o item não revela uma opção de excluir.{/i}"
     "{i}É a avaliação que a Lorena leu na segunda, agora com o seu próprio lanche. Você anota: sábado, 19h40, no túnel, sem sinal, dois toques em Salvar e gasto duplicado.{/i}"
     $ st_incidente_sabado = True
     $ st_viu_duplicado = True
     return
+
+
+# Piloto do sábado: o primeiro Salvar fica preso no túnel; o segundo gera o
+# lançamento repetido. A tela não grava nada: as flags do incidente continuam
+# no label que a chama.
+screen st_onibus_salvar():
+    modal True
+    zorder 130
+    default toques = 0
+    default apontou = False
+    $ tam = 32 if texto_maior_ativo() else 26
+    # Clicar fora do botão ou avançar como numa fala também dá o próximo toque.
+    key "dismiss" action If(toques < 2, SetScreenVariable("toques", toques + 1), Return(apontou))
+    add Solid("#0b1016b0")
+    vbox:
+        align (0.5, 0.5)
+        spacing 18
+        frame:
+            xalign 0.5
+            xsize 600
+            background Solid("#0c1216")
+            padding (16, 16)
+            vbox:
+                xfill True
+                frame:
+                    style "miudo_cabecalho"
+                    xfill True
+                    padding (26, 14)
+                    hbox:
+                        xfill True
+                        text _("GranaGo") style "miudo_marca" size (tam + 4)
+                        if toques != 1:
+                            text _("4G") style "miudo_marca" size tam xalign 1.0 yalign 0.5
+                frame:
+                    style "miudo_documento"
+                    xfill True
+                    vbox:
+                        spacing 16
+                        if toques < 2:
+                            text _("Novo gasto") style "st_app_titulo" size (tam + 8)
+                            frame:
+                                style "miudo_cartao"
+                                vbox:
+                                    text _("Lanche · biscoito") style "st_app_texto" size tam
+                                    text _("R$ 7,00") style "st_app_texto" size (tam + 14) bold True
+                                    text _("Sábado · 19h40") style "miudo_meta" size (tam - 4)
+                            hbox:
+                                spacing 18
+                                textbutton _("Salvar"):
+                                    id "st_onibus_salvar_botao"
+                                    style "miudo_botao"
+                                    text_size (tam + 4)
+                                    default_focus True
+                                    action SetScreenVariable("toques", toques + 1)
+                                if toques == 1:
+                                    frame:
+                                        yalign 0.5
+                                        background Solid("#b3261e")
+                                        padding (14, 8)
+                                        text _("sem sinal") style "miudo_marca" size (tam - 4)
+                        else:
+                            text _("Lançamentos de hoje") style "st_app_titulo" size (tam + 8)
+                            for _n in range(2):
+                                button:
+                                    style "miudo_botao"
+                                    xfill True
+                                    selected apontou
+                                    id ("st_onibus_lancamento_%d" % _n)
+                                    action SetScreenVariable("apontou", True)
+                                    hbox:
+                                        xfill True
+                                        text _("Lanche · 19h40") style "miudo_botao_text" size tam
+                                        text _("R$ 7,00") style "miudo_botao_text" size tam xalign 1.0
+                            if apontou:
+                                text _("Os dois são o mesmo biscoito: uma compra, dois lançamentos.") style "st_app_texto" size tam
+                            frame:
+                                style "miudo_cartao"
+                                hbox:
+                                    xfill True
+                                    text _("Total de hoje") style "st_app_texto" size tam
+                                    text _("R$ 14,00") style "st_app_texto" size (tam + 6) bold True xalign 1.0
+        frame:
+            xalign 0.5
+            xmaximum 900
+            background Solid("#101820e8")
+            padding (24, 14)
+            vbox:
+                spacing 12
+                if toques == 0:
+                    text _("Toque em Salvar para registrar o lanche.") style "nb_texto" size tam text_align 0.5 xalign 0.5
+                elif toques == 1:
+                    text _("O ônibus entrou no túnel e a tela parou. Toque em Salvar de novo.") style "nb_texto" size tam text_align 0.5 xalign 0.5
+                else:
+                    text _("O sinal voltou. Toque num dos lançamentos para apontar o repetido, ou continue.") style "nb_texto" size tam text_align 0.5 xalign 0.5
+                    textbutton _("Continuar"):
+                        id "st_onibus_continuar"
+                        style "nb_botao"
+                        xalign 0.5
+                        default_focus True
+                        action Return(apontou)

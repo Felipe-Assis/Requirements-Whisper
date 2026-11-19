@@ -90,3 +90,42 @@ screen mensagem_recebida_aviso(cid):
                 spacing 4
                 text _("Nova mensagem") style "hud_texto" size hud_tam(26)
                 text __(AMIGOS_DATA.get(cid, {}).get("name", cid)) style "hud_dica" size hud_tam(22)
+
+# Chamada de voz: o aviso nomeia quem liga, separado de quem atende na cena.
+# Um único sinal de vibração; com movimento reduzido o "brr" fica parado e,
+# em mudo, o aviso continua dizendo quem ligou.
+label chamada_recebida_entrada(cid):
+    if not (renpy.is_skipping() or renpy.in_rollback()):
+        play sound "audio/effects/cell_vibration.ogg"
+    show screen chamada_recebida_aviso(cid)
+    return
+
+transform chamada_brr_vibra:
+    xoffset 0
+    linear 0.05 xoffset -5
+    linear 0.05 xoffset 5
+    linear 0.05 xoffset -3
+    linear 0.05 xoffset 3
+    linear 0.05 xoffset 0
+
+screen chamada_recebida_aviso(cid, atendida=False):
+    zorder 140
+    $ nome = __(AMIGOS_DATA.get(cid, {}).get("name", cid))
+    frame:
+        xalign 0.5
+        ypos 470
+        background Solid("#16212bf2")
+        padding (30, 18)
+        hbox:
+            spacing 20
+            add Transform("images/evolucao/objetos/celular.png", xysize=(64, 64), fit="contain") yalign 0.5
+            vbox:
+                yalign 0.5
+                spacing 2
+                text _("Chamada de [nome]") style "hud_texto" size hud_tam(28)
+                text (_("No viva-voz da sala") if atendida else _("Chamando…")) style "hud_dica" size hud_tam(22)
+            if not atendida:
+                if hud_movimento():
+                    text _("brr") style "hud_texto" size hud_tam(34) italic True yalign 0.5 at chamada_brr_vibra
+                else:
+                    text _("brr") style "hud_texto" size hud_tam(34) italic True yalign 0.5

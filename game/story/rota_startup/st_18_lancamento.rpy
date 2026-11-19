@@ -154,9 +154,10 @@ label st_18_lancamento:
     $ localidades_conteudo_limpar()
     $ set_time(15, 0)
     scene bg demo_day_auditorio
+    $ demoday_telao("marca")
     with (fade if im_animacoes_ligadas() else None)
 
-    "{i}O auditório é pequeno e está cheio. No telão, a logo da aceleradora. Na primeira fila, gente de fundo de investimento com caderno no colo.{/i}"
+    "{i}O auditório é pequeno, e as cadeiras ainda vão sendo ocupadas. No telão, a logo da aceleradora. Perto do palco, gente de fundo de investimento com caderno no colo.{/i}"
 
     show st_ceo neutral at left_zoom
     show st_estudante neutral at right_zoom
@@ -220,9 +221,12 @@ label st_18_lancamento:
     with dissolve
 
     $ advance_minutes(25)
+    show bg demo_day_auditorio at demoday_luz(0.62)
+    with (Dissolve(0.6) if im_animacoes_ligadas() else None)
     "{i}As luzes baixam. Vinícius sobe ao palco.{/i}"
 
-    show st_ceo neutral at center_zoom
+    # O telão fica à direita: quem apresenta ocupa o lado do púlpito.
+    show st_ceo neutral at demoday_palco
     with dissolve
 
     st_ceo "Boa tarde! Eu quase larguei a faculdade por falta de dinheiro. A GranaGo é o app que eu queria ter tido."
@@ -248,7 +252,7 @@ label st_18_lancamento:
     st_ceo "Mas quem melhor explica a GranaGo não sou eu."
 
     hide st_ceo
-    show st_estudante neutral at center_zoom
+    show st_estudante neutral at demoday_palco
     with dissolve
 
     $ cg_mostrar("u5")
@@ -282,7 +286,12 @@ label st_18_lancamento:
     $ st_checar_conquistas(final=True)
 
     $ advance_minutes(60)
-    "{i}Depois das apresentações, a equipe se junta no corredor, entre copos de café e crachás pendurados.{/i}"
+    # A despedida fica no auditório: o projetor apaga e o painel sai junto com ele.
+    hide screen informacoes_demoday
+    show bg demo_day_auditorio at demoday_luz(1.0)
+    $ demoday_telao("apagado")
+    with (Dissolve(0.6) if im_animacoes_ligadas() else None)
+    "{i}Depois das apresentações, o projetor se apaga e as luzes voltam. A equipe se junta perto do palco, entre copos de café e crachás pendurados.{/i}"
 
     show st_mentora neutral at center_zoom
     with dissolve

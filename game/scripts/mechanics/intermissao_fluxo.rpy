@@ -259,7 +259,7 @@ screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=N
         $ titulo = _("Semana {n} · {fase}").format(n=semana, fase=fase)
     else:
         $ nome_dia = {"segunda": _("Segunda-feira"), "terca": _("Terça-feira"), "quarta": _("Quarta-feira"), "quinta": _("Quinta-feira"), "sexta": _("Sexta-feira"), "sabado": _("Sábado"), "domingo": _("Domingo")}[dia]
-        $ titulo = nome_dia + " - " + _("Semana {n}").format(n=semana)
+        $ titulo = nome_dia + " · " + _("Semana {n}").format(n=semana)
     frame:
         style "nb_painel"
         xalign 0.5
@@ -273,7 +273,7 @@ screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=N
                 id "im_dia_titulo"
                 style "nb_titulo"
                 text_align 0.5
-            text ((contexto or _("República")) + " - " + im_hora_texto((game_hour, game_minute))) style "nb_texto" text_align 0.5 xalign 0.5
+            text ((contexto or _("República")) + " · " + im_hora_texto((game_hour, game_minute))) style "nb_texto" text_align 0.5 xalign 0.5
     timer (2.8 if im_animacoes_ligadas() else 1.4) action Return()
     key "dismiss" action Return()
     button:

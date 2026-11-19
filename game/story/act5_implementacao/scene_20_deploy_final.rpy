@@ -133,13 +133,16 @@ label scene_20_deploy_final:
                 $ inventario.append("badge_devops")
 
     # Intervenção divertida: ligação do stakeholder (mensagem no celular)
+    # Quem liga é a doutora; a colega está na sala e atende no viva-voz.
     show item celular as celular_deploy at objeto_detalhe
+    call chamada_recebida_entrada("doutora_1") from _feedback_scene_20_deploy_final_140
     "{i}Seu celular vibra: é a [NOME_DOUTORA_1], ansiosa, querendo saber do deploy.{/i}"
     hide celular_deploy
-    call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_20_deploy_final_140
-    show developer_requirements portrait at retrato_remoto
+    show screen chamada_recebida_aviso("doutora_1", atendida=True)
+    show developer_requirements positive at left_zoom
     developer_requirements "(no viva-voz) Pode ficar tranquila, [NOME_DOUTORA_1]! A equipe está conferindo tudo, logo estará no ar!"
     hide developer_requirements
+    hide screen chamada_recebida_aviso
 
     "{i}O time troca olhares e sorri, sentindo a pressão e a responsabilidade do momento. Hora de unir forças para o grande push final!{/i}"
 

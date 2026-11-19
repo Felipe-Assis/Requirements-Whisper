@@ -112,13 +112,29 @@ init python:
         atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "servico_local")]
         renpy.show("servico_local", what=DynamicDisplayable(cenario_servico_material), behind=atores)
 
-    def demoday_slide_mostrar():
-        material = Composite((1200, 620), (0, 0), Solid("#e0edf3", xysize=(1200, 620)),
-            (65, 50), Text(_("GranaGo · beta\n\nRetenção semanal: 41% → 57%\n312 estudantes conferiram o total do mês\n\nNovos calouros: coorte ainda sem resultado"),
-                size=46, color="#214b63", xmaximum=1060))
+    def demoday_telao(etapa="dados"):
+        # O fundo traz um gráfico pintado no telão. A chegada cobre esse
+        # gráfico com a marca da aceleradora; os dados só entram no pitch.
+        if etapa == "marca":
+            material = Fixed(Solid("#16324a"),
+                Text(_("ACELERADORA MARÉ"), size=92, color="#f2efe6", xalign=0.5, ypos=170),
+                Transform(Solid("#e8a45a"), xysize=(760, 6), xalign=0.5, ypos=300),
+                Text(_("Demo Day · turma do semestre"), size=50, color="#a9d6ff", xalign=0.5, ypos=340),
+                xysize=(1200, 620))
+        elif etapa == "apagado":
+            material = Solid("#2b2f36", xysize=(1200, 620))
+        else:
+            material = Composite((1200, 620), (0, 0), Solid("#e0edf3", xysize=(1200, 620)),
+                (65, 50), Text(_("GranaGo · beta\n\nRetenção semanal: 41% → 57%\n312 estudantes conferiram o total do mês\n\nNovos calouros: coorte ainda sem resultado"),
+                    size=46, color="#214b63", xmaximum=1060))
+        # Marca e projetor apagado cobrem a tela inteira, inclusive a borda azul pintada.
+        quad = (((618, 198), (1296, 198), (1296, 549), (618, 549)) if etapa == "dados"
+                else ((608, 185), (1300, 185), (1300, 556), (608, 556)))
         atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "demoday_slide")]
-        renpy.show("demoday_slide", what=localidade_material_projetado(material,
-            ((618, 198), (1296, 198), (1296, 549), (618, 549))), behind=atores)
+        renpy.show("demoday_slide", what=localidade_material_projetado(material, quad), behind=atores)
+
+    def demoday_slide_mostrar():
+        demoday_telao("dados")
 
     def mostra_ordem_cartoes():
         primeira = favor_historia_valor("mostra", "ordem")
@@ -162,9 +178,11 @@ screen informacoes_cenarios():
 
 screen cenario_aviso(titulo, texto):
     default aberto = False
+    # No centro da faixa superior: a coluna de avisos ocupa o alto à esquerda.
     textbutton (_("Fechar leitura") if aberto else _("Ler painel")):
-        xpos 220
-        ypos 72
+        id "cenario_ler_painel"
+        xalign 0.5
+        ypos (HUD_TOPO + 12)
         padding (18, 8)
         background Solid("#16252de8")
         hover_background Solid("#31596bee")
@@ -173,9 +191,9 @@ screen cenario_aviso(titulo, texto):
         action ToggleLocalVariable("aberto")
     if aberto:
         frame:
-            xpos 220
-            ypos 130
-            xsize 1300
+            xalign 0.5
+            ypos (HUD_TOPO + 72)
+            xsize 1000
             padding (20, 12)
             background Solid("#16252de8")
             vbox:
@@ -187,6 +205,17 @@ screen informacoes_mostra(etapa):
     zorder 3
     if cenario_informacao_visivel():
         use cenario_aviso(_("Mostra · três cartões"), _("Problema: guarda-chuvas livres. Tentativa: etiquetas no suporte. Observado: duas retiradas; devolução ainda não observada. Crédito: grupo da optativa."))
+
+# Quem apresenta no Demo Day: rosto entre a coluna de avisos e o texto do telão.
+transform demoday_palco:
+    xanchor 0.5
+    xpos 0.31
+    yalign 1.0
+    zoom 0.6
+
+# Luz da plateia no Demo Day. O telão é outra camada e continua aceso.
+transform demoday_luz(luz=1.0):
+    matrixcolor TintMatrix(Color(rgb=(luz, luz, luz)))
 
 screen informacoes_demoday():
     zorder 3
