@@ -722,6 +722,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     textbutton _("Voltar"):
         style "return_button"
+        id "menu_voltar"
 
         action Return()
 
@@ -834,19 +835,19 @@ screen save():
 
     tag menu
 
-    use file_slots(_("Save"))
+    use file_slots(_("Salvar"))
 
 
 screen load():
 
     tag menu
 
-    use file_slots(_("Load"))
+    use file_slots(_("Carregar"))
 
 
 screen file_slots(title):
 
-    default page_name_value = FilePageNameInputValue(pattern=_("Page {}"), auto=_("Automatic saves"), quick=_("Quick saves"))
+    default page_name_value = FilePageNameInputValue(pattern=_("Página {}"), auto=_("Salvamentos automáticos"), quick=_("Salvamentos rápidos"))
 
     use game_menu(title):
 
@@ -882,13 +883,15 @@ screen file_slots(title):
                     $ slot = i + 1
 
                     button:
+                        id ("slot_" + str(slot))
                         action FileAction(slot)
 
                         has vbox
 
                         add FileScreenshot(slot) xalign 0.5
 
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
+                        # Data numérica: o SDK escreveria dia e mês em inglês.
+                        text FileTime(slot, format=_("{#file_time}%d/%m/%Y, %H:%M"), empty=_("Espaço vazio")):
                             style "slot_time_text"
 
                         text FileSaveName(slot):
@@ -912,10 +915,10 @@ screen file_slots(title):
                     key "save_page_prev" action FilePagePrevious()
 
                     if config.has_autosave:
-                        textbutton _("{#auto_page}A") action FilePage("auto")
+                        textbutton _("{#auto_page}Automáticos") action FilePage("auto") id "pagina_automaticos"
 
                     if config.has_quicksave:
-                        textbutton _("{#quick_page}Q") action FilePage("quick")
+                        textbutton _("{#quick_page}Rápidos") action FilePage("quick") id "pagina_rapidos"
 
                     ## range(1, 10) gives the numbers from 1 to 9.
                     for page in range(1, 10):
@@ -926,11 +929,11 @@ screen file_slots(title):
 
                 if config.has_sync:
                     if CurrentScreenName() == "save":
-                        textbutton _("Upload Sync"):
+                        textbutton _("Enviar ao Ren'Py Sync"):
                             action UploadSync()
                             xalign 0.5
                     else:
-                        textbutton _("Download Sync"):
+                        textbutton _("Baixar do Ren'Py Sync"):
                             action DownloadSync()
                             xalign 0.5
 
@@ -1437,6 +1440,17 @@ style help_label_text:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#confirm
 
+init python:
+    # Mensagens do SDK em salvar, carregar e sair; as demais seguem como vêm.
+    CONFIRMACOES_PT = {
+        layout.ARE_YOU_SURE: _("Tem certeza?"),
+        layout.DELETE_SAVE: _("Apagar este salvamento? Não será possível recuperá-lo."),
+        layout.OVERWRITE_SAVE: _("Substituir o salvamento deste espaço?"),
+        layout.LOADING: _("Ao carregar, o progresso que não foi salvo se perde.\nDeseja continuar?"),
+        layout.QUIT: _("Deseja sair do jogo?"),
+        layout.MAIN_MENU: _("Ao voltar ao menu principal, o progresso que não foi salvo se perde.\nDeseja continuar?"),
+    }
+
 screen confirm(message, yes_action, no_action):
 
     ## Ensure other screens do not get input while this screen is displayed.
@@ -1455,7 +1469,7 @@ screen confirm(message, yes_action, no_action):
             yalign .5
             spacing 45
 
-            label _(message):
+            label _(CONFIRMACOES_PT.get(message, message)):
                 style "confirm_prompt"
                 xalign 0.5
 
@@ -1463,8 +1477,8 @@ screen confirm(message, yes_action, no_action):
                 xalign 0.5
                 spacing 150
 
-                textbutton _("Yes") action yes_action
-                textbutton _("No") action no_action
+                textbutton _("Sim") action yes_action
+                textbutton _("Não") action no_action
 
     ## Right-click and escape answer "no".
     key "game_menu" action no_action

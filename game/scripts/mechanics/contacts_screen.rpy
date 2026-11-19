@@ -32,15 +32,26 @@ screen contact_tile(cid):
     if _contato:
         $ _maior = texto_maior_ativo()
         $ _disponivel = chat_contato_disponivel(cid)
+        # Com conversa salva, quem está indisponível abre só para leitura;
+        # o chat decide o envio por chat_roteiro_acessivel.
+        $ _reler = not _disponivel and bool(chat_historicos.get(cid))
         $ _amizade = getattr(store, "amizade_" + cid)
         $ _nome = AMIGOS_DATA[cid]["name"]
         $ _desc = AMIGOS_DATA[cid]["desc"]
         button:
             style "contato_tile"
             id ("contato_" + cid)
-            alt (_nome if _disponivel else __("{nome}, indisponível agora").format(nome=_nome))
             if _disponivel:
-                hovered [SetVariable("selected_contact_description", "{b}%s{/b}\n%s" % (_nome, _desc))]
+                alt _nome
+            elif _reler:
+                alt __("{nome}, indisponível agora. Ver histórico da conversa.").format(nome=_nome)
+            else:
+                alt __("{nome}, indisponível agora").format(nome=_nome)
+            if _disponivel or _reler:
+                if _disponivel:
+                    hovered [SetVariable("selected_contact_description", "{b}%s{/b}\n%s" % (_nome, _desc))]
+                else:
+                    hovered [SetVariable("selected_contact_description", "{b}%s{/b}\n%s" % (_nome, __("Indisponível agora. Você pode reler a conversa, mas não enviar mensagem.")))]
                 unhovered [SetVariable("selected_contact_description", "")]
                 # Call, não Jump: aberta por "call screen" numa cena, o
                 # return de chat_amigo volta para a cena; com Jump ele
@@ -62,6 +73,8 @@ screen contact_tile(cid):
                     text _("Disponível") style "contato_tile_text" size (24 if _maior else 20)
                 else:
                     text _("Indisponível agora") style "contato_tile_text" size (24 if _maior else 20) color "#c0c8d0"
+                    if _reler:
+                        text _("Ver histórico") style "contato_tile_text" size (24 if _maior else 20) underline True id ("contato_reler_" + cid)
                 hbox:
                     spacing 6
                     xalign 0.5
@@ -136,7 +149,7 @@ screen contacts_screen():
                 if selected_contact_description:
                     text "[selected_contact_description]" style "nb_texto" size (28 if maior else 22)
                 else:
-                    text _("Escolha alguém disponível para conversar. Quem está indisponível não pode receber mensagem agora.") style "nb_texto" size (28 if maior else 22) color "#c0c8d0"
+                    text _("Escolha alguém disponível para conversar. De quem está indisponível, você pode reler a conversa, mas não enviar mensagem agora.") style "nb_texto" size (28 if maior else 22) color "#c0c8d0"
 
             text _("Setas escolhem · Enter conversa · PgUp/PgDn rolam · Esc fecha."):
                 style "nb_dica"

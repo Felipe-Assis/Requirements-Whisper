@@ -253,7 +253,10 @@ label chat_amigo:
         else:
             char_name = _("Contato")
             char_image = "images/characters/doutora_1/portrait.png"
-    "Você decide conversar com [char_name]."
+    if chat_roteiro_acessivel(amigo_selecionado):
+        "Você decide conversar com [char_name]."
+    else:
+        "Você abre a conversa com [char_name] para reler. Não dá para mandar mensagem agora."
     call screen chat_with_backend(char_name=char_name, char_image=char_image)
     $ chat_fechar()
     "Você fecha o app de conversas."

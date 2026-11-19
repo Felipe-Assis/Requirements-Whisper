@@ -165,6 +165,10 @@ screen resumo_rota():
                     if adequadas or com_apoio:
                         text _("Adequadas na primeira tentativa, sem apoio: [adequadas]") style "nb_texto" size tam
                         text _("Ajustadas depois de uma revisão orientada: [com_apoio]") style "nb_texto" size tam
+                        # Explica por que uma conquista "de primeira" pode faltar
+                        # mesmo com a decisão adequada no fim (ex.: Guardião dos dados).
+                        if com_apoio:
+                            text _("Conquistas que pedem acerto de primeira não incluem as decisões ajustadas com orientação. Elas continuam registradas aqui: pedir ajuda não é falha.") style "nb_texto" size tam color "#cccccc" xmaximum 1340 id "resumo_nota_apoio"
                     else:
                         text _("Nenhuma decisão com feedback registrada nesta rota.") style "nb_texto" size tam
 
