@@ -2,6 +2,8 @@
 
 Preparado em 19/11/2026 para a versão 1.8.0-trilhas. Este documento descreve como conduzir as sessões. Ele não contém resultados: até esta data não houve participantes nem aparelhos físicos. [Plano, seção G](../../superpowers/plans/2026-11-19-evolucao-jogabilidade-campus-e-transicoes.md#g--playtest-de-orientação-e-valor-da-universidade) · [Comparação do campus](universidade.md#piloto-jogável-e-critério-para-expandir) · [Matriz de transições](transicoes.md)
 
+Os três estados da oficina da Startup podem ser carregados na mesma fala de Davi. O guia identifica o pacote Windows, os arquivos e a condição preparada em cada slot. [Partidas do piloto](partidas-piloto.md)
+
 ## Estado da evidência
 
 | Item | Situação em 19/11/2026 |

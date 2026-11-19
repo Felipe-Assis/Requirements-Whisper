@@ -14,9 +14,9 @@ O run local do Orca foi `run_ed14ae1a3bee`. Até três agentes trabalharam ao me
 | D | GPT-6.2 Astra | Ensaio de cancelamento, recibo e fala de Davi |
 | E | Claude Opus 5.5 e GPT-6.2 Astra | Direção visual pelo Opus. Mixagem, amostras e ambiências pelo Astra. |
 | F | GPT-6.2 Astra | Comparação das duas exportações, QA e correção da regressão de rotina |
-| G e H | Claude Opus 5.5 e GPT-6.2 Astra | Pesquisa e interface pelo Opus. Disponibilidade, histórico e condições de conquista pelo Astra. |
+| G e H | Claude Opus 5.5 e GPT-6.2 Astra | Protocolo e interface pelo Opus. Disponibilidade, histórico e condições de conquista pelo Astra. |
 
-As diretrizes globais de Codex e Claude registram GPT-6.2 Sol como opção para tarefas simples e Claude Fable 5.2 como consultor excepcional. Os diagnósticos desta execução foram resolvidos pelos responsáveis. A análise anterior à execução usou oito agentes GPT-6.2 Astra.
+O GPT-6.2 Sol, confirmado no registro do provedor, preparou e conferiu os três slots do estudo do campus em `79205b24`. Os três retomaram a mesma fala na versão Windows, com o mesmo total e os mesmos gastos. A releitura apareceu somente com a folha preparada. As diretrizes globais de Codex e Claude registram GPT-6.2 Sol como opção para tarefas simples e Claude Fable 5.2 como consultor excepcional. Os diagnósticos desta execução foram resolvidos pelos responsáveis. A análise anterior à execução usou oito agentes GPT-6.2 Astra.
 
 ## Resultados por frente
 
@@ -28,9 +28,12 @@ As diretrizes globais de Codex e Claude registram GPT-6.2 Sol como opção para 
 | C · Agenda e releitura | Em `24178b7`, o menu da noite e da aula tem um botão por toque. Esc e Voltar mantêm a reserva. Se há reserva pendente, “Encerrar a noite” mostra a falta e permite continuar. A pessoa pode consultar as folhas gratuitamente antes de aceitar uma revisita de 60 minutos e 1 de energia. A suíte da agenda passou com 44 casos e 184 asserções, e a da universidade com 15 casos e 71 asserções. |
 | D · Da faculdade à oficina | Em `11aac65` e `9630e46`, o jogador pode recuperar a pergunta de critério antes da oficina da semana 6. O recibo e a fala de Davi mostram o gasto e o total antes e depois do primeiro cancelamento observado, inclusive quando o teste falha. Quem pulou a faculdade continua podendo usar a mesma bancada e testar o cancelamento. O agente confirmou os cinco percursos do plano, 17 casos do Trocado, seis de universidade e 70 testes Python. |
 | E · Áudio | Em `5a2049c`, a voz no mudo conserva o ganho musical em 0,55. Com uma reação audível, o ganho medido foi de 0,55 a 0,242 e voltou a 0,55. As saídas do Instituto e da Torre trocam a ambiência interna pela externa. Preferências oferece amostras de voz e efeito. Foram 81 testes Python e 47 casos no SDK, com captura digital de áudio. A comparação em fones e no alto-falante de um celular depende de escuta em aparelho. |
+| E · Direção visual | Em `f176523c`, o telão do Demo Day acompanha a chegada, a apresentação e o fim da projeção. Na apresentação, a luz baixa sobre o público e “Ler painel” fica acessível entre os avisos e o slide. Na saída, o painel deixa de responder. Na Saúde, o ônibus acompanha a volta da avaliação e a ligação identifica a doutora, inclusive no mudo. Na Startup, tocar outra vez depois da perda de sinal mostra duas cobranças de R$ 7. O avanço normal segue disponível. O fundo de epílogo e créditos identifica o jogo pelo título correto. [Seis momentos capturados no motor](direcao-cena.jpg) · [Casos de direção de cena](../../../game/tests/direcao_cena.rpy) |
 | F · Tamanho e áudio do Web | Em três pares de visitas com cache frio, comprimir 303 WAVs reduziu o arquivo inicial em 9.543.654 bytes e a mediana até a primeira fala passou de 52,85 s a 51,52 s. O Chromium perdeu a voz e o efeito testados nas três sessões experimentais. A exportação padrão continua em PCM. [Medição, amplitudes e método](desempenho-web.md) |
 | F · Retorno do chat | O teste passa pelo documento da cozinha antes de abrir os contatos e exige chegar à fala seguinte ao chat. Caso isolado aprovado no SDK. Commit `c76cd0b`. |
 | H · Estado e reconhecimento | Em `0149118`, Bia tem o assunto da despedida na segunda da semana 8, e o histórico de um contato ausente pode ser relido sem enviar, avançar o relógio ou dar amizade. “Guardião dos dados” usa as duas decisões autônomas e preserva conquistas antigas. O agente confirmou 68 testes Python, 30 casos no SDK e retomada de save. O rollback também apagava a variável usada para comparar a afinidade no próprio teste. Em `1f23bd4`, essa referência sobrevive ao rollback. As suítes de chat passaram em sequência com 19 casos e 134 asserções. |
+| H · Interface | Em `1c5a60ba` e `fc50cac0`, o mapa conserva a escolha de lista entre semanas. O telefone permite reler conversas de contatos ausentes. A tela de partidas mostra página, espaço vazio, data e confirmações em português. O teste tocou no slot, cancelou e depois confirmou para voltar à fala salva. |
+| G · Pesquisa | O protocolo de `e3e1815c` contém estados de partida, perguntas, condições de comparação e fichas para registrar respostas. O roteiro compara aula ausente, folha guardada e folha preparada na mesma oficina. Foram feitos ensaios técnicos, com zero participantes humanos. [Protocolo de playtest](playtest.md) · [Guia dos três slots](partidas-piloto.md) |
 
 ### Onde a aula aparece no estágio
 
@@ -47,6 +50,15 @@ Na quinta da semana 3 da Startup, a folha de critério propõe conferir o que so
 | Startup, semana do lançamento | O relógio atravessava uma montagem de vários dias e o ônibus da tarde podia parecer noturno. | O relógio se recolhe durante a montagem, reaparece na quarta ao meio-dia e indica 14h20 na viagem de quinta com luz da tarde. |
 
 Os casos no SDK cobrem quem participou, reservou e faltou, pulou a noite ou carregou uma partida anterior. O efeito sobre a orientação de um estreante depende da observação descrita no plano. [Casos de cronologia](../../../game/tests/cronologia_semanal.rpy) · [Matriz das 24 semanas de campanha](transicoes.md)
+
+#### Do último sinal à primeira ação
+
+| Corte | Último sinal antes da saída | Primeiro quadro e som | O que se pode fazer na chegada |
+|---|---|---|---|
+| Saúde, semanas 4 e 8 | A semana anterior se encerra na parada de retomada, inclusive com as noites puladas. | A cartela identifica escritório e fase às 9h. A conversa começa no escritório ocupado, às 9h10 na arquitetura e às 9h09 na implantação. Há som de reunião nas duas cenas. | Dispensar a cartela e seguir a reunião. O Histórico recupera o compromisso se a pessoa avançou rápido ou carregou a partida. |
+| Startup, lançamento | Com a exclusão pronta ou atrasada, o texto chega à quarta às 8h e o relógio fica recolhido durante a montagem. | Às 12h, o relógio volta, o coworking aparece à luz da tarde e entra a música de trabalho concentrado. | Acompanhar os cadastros e ver no painel o efeito do pico. O histórico de testes da equipe determina o resultado. |
+| Startup, Demo Day | O teste do túnel deixa um único café de R$ 5 no aplicativo às 14h20 de quinta. | Às 15h, as cadeiras do auditório começam a encher e o telão mostra a marca da aceleradora. | Escolher quem ajudar antes da apresentação. Durante a fala, tocar em “Ler painel”. Na despedida, a projeção se apaga. |
+| Corporativo, revisão | Na quarta às 22h30, o segundo ensaio zera os registros corrompidos. Os dois ramos chegam a esse resultado, com preparos diferentes. | O escritório iluminado e o relógio das 15h acompanham a devolutiva de sexta. O corte respeita a preferência de movimento. | Ler os comentários da RFC e entrar no tempo livre de sexta se ele estiver habilitado. |
 
 ### Retomada de saves e percurso de Joice
 
@@ -68,6 +80,14 @@ Na versão com a nova agenda, o teste reservou o grupo pelo notebook, entrou pel
 
 No Windows, o WebKit disponível para emulação de iPhone parou ao carregar até mesmo a versão publicada, com `ReferenceError: Can't find variable: AudioContext`. O perfil de iPhone no Chromium cobre dimensões, toque e rotação. A execução em Safari/iOS continua pendente. A rotação emulada e os resultados do SDK também não medem o conforto de leitura nem a precisão dos toques de uma pessoa.
 
+### Como repetir o teste de navegador
+
+Sirva a pasta extraída do ZIP HTML5 em HTTP local. O teste abre um iframe e perfis descartáveis para as três candidaturas. Ele usa Node.js, Playwright e Chromium. Quando a instalação está fora do caminho padrão, `RW_PLAYWRIGHT` aponta para o módulo e `RW_CHROMIUM` para o executável. O último argumento é opcional e recebe as capturas. [Teste de toque](../../../tools/verificar-toque-web.cjs)
+
+```powershell
+node tools/verificar-toque-web.cjs http://127.0.0.1:8000/index.html X:/dev-tmp/requirements-whisper/minha-verificacao/capturas
+```
+
 ### O menu antigo de vagas
 
 O SDK gerou uma partida sintética na revisão `983d1df`, recolhendo os objetos do quarto, usando o nome padrão, selecionando “Feminino” e salvando no menu antigo de vagas. O mesmo perfil descartável carregou o slot em `d080c6a`. A história retornou à apresentação das três oportunidades às 7h20 com nome, tratamento e inventário preservados. O portal abriu às 7h24 sem candidatura antecipada. O caso de compatibilidade passou com sete asserções.
@@ -76,6 +96,24 @@ A suíte de documentos por vezes voltava à fala do despertador após carregar. 
 
 O agente da regressão de rotina reproduziu cinco falhas ao testar grupo e deslocamento. Os testes saltavam as escolhas do grupo e as fachadas do Polo e da República. Em `0ba8668`, percorrem esses controles e cobram os mesmos valores esperados de tempo, energia e afinidade. Os 20 casos passaram, com 100 asserções.
 
+### Candidato local
+
+O ZIP HTML5 foi gerado a partir de `f176523c732d47670e7e6cf86f579ddb1247a4d9` e preservado em `X:/Releases/Requirements-Whisper/candidatos/f176523c/TheRequirementsWhisperer-1.8.0-trilhas-web.zip`. O pacote tem 394.907.049 bytes, dos quais 94.606.408 bytes correspondem ao tamanho do arquivo inicial `game.zip` após extrair a distribuição. O SHA-256 da cópia preservada é `19833cc040481b8a26f7002b0d57740d25cf7ea7ff2f64bb9500363856fe841b`. A página pública do itch.io continua na versão anterior.
+
+### Verificação da revisão distribuída
+
+Os testes abaixo usaram cópias isoladas da revisão do ZIP. O lint passou tanto no projeto com testes quanto no que entrou na distribuição. O SDK executou 296 casos selecionados, com 1.272 asserções aprovadas. Os seis percursos de campanha chegaram ao epílogo nas três rotas, usando o tempo livre e pulando-o. Os outros dois casos de ponta a ponta verificaram a noite virada na Saúde e o retorno do chat à cozinha.
+
+| Suítes do SDK 8.5.3 | Casos aprovados | Asserções aprovadas |
+|---|---:|---:|
+| Campanhas e retorno do chat (`ponta_a_ponta`) | 8 | 58 |
+| Agenda, universidade, intermissões e oficina do Trocado | 122 | 593 |
+| Direção de cena, cronologia, narração, teclado, saídas com áudio e interface de retomada | 61 | 199 |
+| Rotina, documentos, chat contextual e roteiro do chat | 100 | 366 |
+| Quatro saves históricos assinados e um quinto criado no menu de vagas de `983d1df` | 5 | 56 |
+
+No Python, os 600 testes passaram com as ilustrações finais obrigatórias (`RW_CGS_FINAL=1`) e FFmpeg 6.0 disponível para o teste do codificador. No Chromium, a mesma exportação passou pelas três candidaturas com toque e rotação, e pelos editores e pela agenda. O perfil Pixel 7 foi usado para Startup e Corporativo e o perfil iPhone 13 para Saúde. As dimensões de teste foram 390 × 844 e 844 × 390 nas três sessões.
+
 ### Resíduos identificados
 
 A revisão automática bloqueou a remoção de três pastas temporárias desta execução com a mensagem `blocked by policy`. O coordenador conferiu o conteúdo em 19/11/2026. A primeira contém a cópia isolada e os dados sintéticos de um teste encerrado. A segunda contém as 11 capturas reproduzíveis do agente de digitação. A captura do apelido usada neste relatório está no repositório. A terceira pasta pertence ao agente da regressão de rotina e contém a cópia de teste, perfis e logs. Os processos que os usavam terminaram.
@@ -83,3 +121,5 @@ A revisão automática bloqueou a remoção de três pastas temporárias desta e
 - `X:\dev-tmp\requirements-whisper\evolucao-1911-qa-ma7xf7w_` — 1.618.547.318 bytes.
 - `X:\dev-tmp\Requirements-Whisper\pacote-a` — 3.865.852 bytes.
 - `X:\dev-tmp\Requirements-Whisper\task-13bcda835a17` — 1.630.484.297 bytes.
+
+O diretório `X:/dev-tmp/Requirements-Whisper/partidas-piloto` ficou vazio. A revisão automática também bloqueou sua remoção. Esses quatro caminhos ficam registrados para Felipe e o coordenador local. O worktree temporário da frente de toque foi removido. Os cinco worktrees preexistentes de outras frentes foram preservados com suas branches. O candidato HTML5 e o kit Windows com os três saves são entregas para Felipe. Os SHA-256 foram conferidos após a cópia. Os testes usaram o SDK local, sem criar recursos Docker. A listagem final de containers e imagens encontrou o serviço Docker Desktop indisponível. Espaço livre ao encerrar, em GiB: C 87,4 · D 603,1 · E 241,3 · X 350,2.
