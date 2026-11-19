@@ -14,7 +14,10 @@ não cria relógio, calendário, professor ou nota final próprios.
 Debater oferece uma pergunta com caminhos possíveis; experimentar permite mexer
 na folha; ver um exemplo mostra uma configuração e sua consequência. Todos
 continuam permitindo comparar e experimentar. Não há resposta obrigatória ou
-certificação de competência. É possível adiar.
+certificação de competência. Adiar a folha depois de entrar conserva o custo
+da aula. Na noite do campus, consultar folhas já guardadas e preparar uma
+ideia são ações gratuitas. Com as três folhas guardadas, o jogo avisa antes
+de cobrar uma nova aula. Abrir o menu e voltar conserva a noite e sua reserva.
 
 ## Registro e aplicação
 
@@ -47,10 +50,16 @@ A aplicação conserva a primeira operação acompanhada e sua revisão; não
 certifica a versão atual. Editar depois continua invalidando os ensaios pela
 regra existente das bancadas, sem apagar a memória da aula.
 
+Na terça da semana 6 da Startup, é possível recuperar a pergunta da aula de
+critério. Davi comenta o que aconteceu no primeiro cancelamento observado. O
+recibo identifica o gasto e compara os dois totais, inclusive quando o ensaio
+encontrou uma falha. Quem faltou à aula também pode resolver o mesmo caso.
+[Percursos de presença, ausência e aplicação](../validacao/revisao-jogo-2026-11-19/implementacao.md)
+
 ## Integração e limites de validação
 
-`campus_aula` chama `universidade_aula_aberta`; o grupo de estudo e suas falas
-continuam com o fluxo existente. Joice não aparece por inferência de contato:
+`campus_aula` chama `universidade_aula_aberta`. O grupo de estudos consulta
+o histórico de participação para retomar conversas e convites. Joice não aparece por inferência de contato:
 conhecê-la não prova que esteja presente numa aula. Seu arco e sua rotina são
 integrados separadamente.
 

@@ -1,5 +1,7 @@
 # O que volta da universidade para o jogo
 
+Este levantamento registra a versão anterior à implementação. As mudanças e os percursos verificados estão no [relatório do candidato](implementacao.md).
+
 A aula aberta tem uma consequência jogável. Quem vê o botão *Cancelar* perder um lembrete pode levar a ideia para o estágio e testar se cancelar a exclusão de um gasto preserva a lista e o total. O grupo permite conhecer alguém, combinar uma leitura e ser reconhecido depois. A sensação de repetição tem fundamento. É possível ouvir a solução e resolver o mesmo exemplo na mesma hora, guardar uma folha que já estava no caderno e passar por um reencontro que repete a pergunta da semana passada. A frequência dessa sensação entre jogadores ainda precisa de observação. [Folha](../../../game/data/universidade.rpy#L2) · [Oficina da Startup](../../../game/story/rota_startup/st_16_codificacao.rpy#L94) · [Grupo](../../../game/scripts/mechanics/mundo_rotina.rpy#L13)
 
 ## Percursos que o jogo oferece hoje
