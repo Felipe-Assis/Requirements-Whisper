@@ -3,8 +3,8 @@
 # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:9
 translate english scene_14_discussao_arquitetura_8670431f:
 
-    # "{i}Logo cedo, você encontra parte da equipe reunida na sala de reuniões. No quadro branco, rabiscos de fluxos e caixas já começam a aparecer.{/i}"
-    "{i}Logo cedo, você encontra parte da equipe reunida na sala de reuniões. No quadro branco, rabiscos de fluxos e caixas já começam a aparecer.{/i}"
+    # "{i}Na manhã que abre a semana 4, a equipe se reúne no escritório para desenhar a arquitetura do sistema. No quadro branco já aparecem as primeiras caixas.{/i}"
+    "{i}Na manhã que abre a semana 4, a equipe se reúne no escritório para desenhar a arquitetura do sistema. No quadro branco já aparecem as primeiras caixas.{/i}"
 
 # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:15
 translate english scene_14_discussao_arquitetura_62f4b182:

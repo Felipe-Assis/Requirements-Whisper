@@ -3,8 +3,8 @@
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:11
 translate english scene_20_deploy_final_4cc5659b:
 
-    # "{i}O clima no escritório é de expectativa: hoje é dia de deploy! Todos estão presentes — a energia contagia.{/i}"
-    "{i}O clima no escritório é de expectativa: hoje é dia de deploy! Todos estão presentes — a energia contagia.{/i}"
+    # "{i}Na manhã que abre a semana 8, toda a equipe está no escritório. Chegou o dia de implantar o sistema do Instituto.{/i}"
+    "{i}Na manhã que abre a semana 8, toda a equipe está no escritório. Chegou o dia de implantar o sistema do Instituto.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:14
 translate english scene_20_deploy_final_ed5d3359:

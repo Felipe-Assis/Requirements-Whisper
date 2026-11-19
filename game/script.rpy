@@ -23,8 +23,6 @@ label start:
         call im_ponto_parada(2) from _pp_saude_s2
         $ agenda_entrar_semana(3)
         call agenda_noite(3, "terca") from _agenda_saude_s3_terca
-        if agenda_noite_disponivel(3, "terca"):
-            "{i}Quinta-feira · semana 3. Depois do intervalo da terça no campus, você volta ao escritório para os casos de uso e a especificação.{/i}"
         call scene_10_criacao_casos_uso from _scene_10_criacao_casos_uso
         call scene_11_almoco_equipe from _scene_11_almoco_equipe
         call scene_12_especificacao_requisitos from _scene_12_especificacao_requisitos

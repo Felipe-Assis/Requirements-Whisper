@@ -7,7 +7,7 @@ label scene_15_aniversario_surpresa:
     with dissolve
 
     $ set_time(15, 0)
-    "{i}Depois do almoço...{/i}"
+    "{i}Depois do almoço de sexta, o escritório começa a encher de novo.{/i}"
     "{i}O expediente da tarde segue animado, mas um grupo cochicha ao lado da impressora: hoje é aniversário de [NOME_DEVELOPER_SECURITY].{/i}"
     "{i}Você percebe que a equipe está querendo organizar algo especial, mas ninguém se prontificou ainda.{/i}"
 

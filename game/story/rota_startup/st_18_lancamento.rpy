@@ -77,10 +77,12 @@ label st_18_lancamento:
     if st_d17_exclusao:
         st_qualidade "Oxe, mas já está lá! Configurações, Minha conta, Excluir conta. A gente fez semana passada por causa da pergunta da Bia."
         st_techlead "Mando o passo a passo com as telas. Às vezes o revisor só não achou."
+        $ show_clock = False
         "{i}Às 16h, a loja do Google aprova. Às 17h, a 1.0 chega a 10%% dos estudantes.{/i}"
     else:
         st_techlead "Está quase. A tela existe desde que a gente revisou o que acontece quando a Bia apaga a conta. Falta o atalho no menu e o texto com o prazo."
         st_mobile "Meio dia de ajuste. Dá tempo."
+        $ show_clock = False
         "{i}Davi termina o ajuste no fim da tarde. A loja do Google aprova na terça cedo, e a 1.0 chega a 10%% dos estudantes logo depois.{/i}"
 
     "{i}Na terça, o painel fica limpo: nenhuma falha nova, a lista abrindo em menos de 2 segundos. Metade dos estudantes recebe a 1.0 à tarde, e o restante na quarta às 8h.{/i}"
@@ -93,9 +95,10 @@ label st_18_lancamento:
 
     play music music_office_concentrated_2 fadein 1.0
     $ localidades_conteudo_limpar()
-    scene bg startup_coworking_manha
-    with fade
     $ set_time(12, 0)
+    $ show_clock = True
+    scene bg startup_coworking_tarde
+    with fade
 
     "{i}Quarta-feira, meio-dia. Primeiro dia do semestre.{/i}"
 
@@ -141,17 +144,17 @@ label st_18_lancamento:
     # Quinta: todos estão juntos no demo day.
     $ set_available()
     $ localidades_conteudo_limpar()
-    scene bg transito_manha
-    with (fade if im_animacoes_ligadas() else None)
     $ set_time(14, 20)
+    scene bg transito_tarde
+    with (fade if im_animacoes_ligadas() else None)
 
-    "{i}Quinta-feira. A equipe vai de ônibus até a Aceleradora Maré. Davi segura o celular da demo com as duas mãos, como quem carrega um bolo.{/i}"
+    "{i}Quinta-feira, 14h20. A equipe vai de ônibus até a Aceleradora Maré. Davi segura o celular da demo com as duas mãos, como quem carrega um bolo.{/i}"
     "{i}Na altura do túnel, todo mundo fica quieto. O sinal some e volta. Lorena lança um café de R$ 5 de propósito. Aparece uma vez só.{/i}"
 
     $ localidades_conteudo_limpar()
+    $ set_time(15, 0)
     scene bg demo_day_auditorio
     with (fade if im_animacoes_ligadas() else None)
-    $ set_time(15, 0)
 
     "{i}O auditório é pequeno e está cheio. No telão, a logo da aceleradora. Na primeira fila, gente de fundo de investimento com caderno no colo.{/i}"
 

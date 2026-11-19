@@ -3,20 +3,20 @@
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:9
 translate english scene_13_retorno_casa_sem3_b8360a73:
 
-    # "{i}Mais um fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
-    "{i}Mais um fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
+    # "{i}Sexta, fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
+    "{i}Sexta, fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:10
 translate english scene_13_retorno_casa_sem3_406ccac4:
 
-    # "{i}A cabeça ainda gira com as revisões feitas na especificação dos requisitos, as dicas dos colegas e as pequenas conquistas do dia.{/i}"
-    "{i}A cabeça ainda gira com as revisões feitas na especificação dos requisitos, as dicas dos colegas e as pequenas conquistas do dia.{/i}"
+    # "{i}Você ainda pensa na revisão de quinta. Como será que alguém de fora da equipe vai entender a especificação?{/i}"
+    "{i}Você ainda pensa na revisão de quinta. Como será que alguém de fora da equipe vai entender a especificação?{/i}"
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:17
 translate english scene_13_retorno_casa_sem3_d7f7994d:
 
-    # "{i}De volta ao seu quarto, você larga a mochila e liga o notebook para revisar o documento finalizado durante o expediente.{/i}"
-    "{i}De volta ao seu quarto, você larga a mochila e liga o notebook para revisar o documento finalizado durante o expediente.{/i}"
+    # "{i}No seu quarto, você abre o documento de ontem no notebook.{/i}"
+    "{i}No seu quarto, você abre o documento de ontem no notebook.{/i}"
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:21
 translate english scene_13_retorno_casa_sem3_d4782c6f:
@@ -33,8 +33,8 @@ translate english scene_13_retorno_casa_sem3_72e71099:
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:28
 translate english scene_13_retorno_casa_sem3_627b7074:
 
-    # "{i}Você aproveita para anotar algumas dicas práticas que ouviu hoje:{/i}"
-    "{i}Você aproveita para anotar algumas dicas práticas que ouviu hoje:{/i}"
+    # "{i}Você aproveita para anotar algumas dicas práticas daquela conversa.{/i}"
+    "{i}Você aproveita para anotar algumas dicas práticas daquela conversa.{/i}"
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:33
 translate english scene_13_retorno_casa_sem3_8016b644:

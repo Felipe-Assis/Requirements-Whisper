@@ -48,7 +48,7 @@ class CronologiaQuartoTests(unittest.TestCase):
         self.ns["set_time"](14, 0)
         frames = self.fundos("game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
             "    # Reflexão e aprendizado final", '    "{i}De volta ao quarto')
-        self.assertEqual([("bg quarto_manha", 14, 0)], frames)
+        self.assertEqual([("bg transito_tarde", 14, 0), ("bg quarto_manha", 14, 0)], frames)
 
     def test_startup_codificacao_define_hora_antes_do_fade(self):
         frames = self.fundos("game/story/rota_startup/st_16_codificacao.rpy",

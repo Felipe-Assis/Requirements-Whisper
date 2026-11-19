@@ -9,7 +9,10 @@ label scene_10_criacao_casos_uso:
     with fade
 
     $ advance_minutes(8)
-    "{i}Novo dia, novas tarefas. Você chega cedo ao escritório, com vontade de estruturar os primeiros casos de uso do sistema.{/i}"
+    if (agenda_estado(3, criar=False) or {}).get("realizadas", {}).get("terca") == "grupo":
+        "{i}Quinta-feira da semana 3. Depois do grupo de estudos de terça, você volta ao escritório. Hoje a equipe vai escrever os casos de uso e revisar a especificação.{/i}"
+    else:
+        "{i}Quinta-feira da semana 3. Você chega cedo ao escritório para escrever os primeiros casos de uso e revisar a especificação com a equipe.{/i}"
     "{i}O ambiente está silencioso, exceto pelo som de teclados e o aroma do café recém-passado.{/i}"
     with dissolve
 

@@ -175,7 +175,10 @@ label co_15_gestao:
         "{i}Quarta, 22h30. O ensaio entrou no plano depois da revisão de segunda, e a cópia de produção ficou pronta em cima da hora.{/i}"
     "{i}Na primeira rodada, a validação acusa 2,7\% de descrições com acentos de outro padrão. Texto antigo, de antes de alguém trocar a codificação do banco.{/i}"
     "{i}O script é corrigido ali mesmo e roda de novo. Zero registro corrompido. A equipe transforma o resultado no critério de parada da janela: um único registro corrompido, e a carga volta.{/i}"
-    "{i}Na sexta, [NOME_CO_QUALIDADE] lê a RFC de ponta a ponta e devolve com dois comentários pequenos. Nenhum sobre o plano de volta.{/i}"
+    $ set_time(15, 0)
+    scene bg compasso_escritorio_tarde_ocupado
+    with (fade if im_animacoes_ligadas() else None)
+    "{i}Na sexta, às três da tarde, [NOME_CO_QUALIDADE] devolve a RFC com dois comentários pequenos. Nenhum sobre o plano de volta.{/i}"
 
     # Tempo livre da semana 5 (gancho B): sexta à tarde, antes do cartão.
     call im_intermissao(5) from _im_corporativo_s5

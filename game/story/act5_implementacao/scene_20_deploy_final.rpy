@@ -9,7 +9,7 @@ label scene_20_deploy_final:
     $ set_time(9, 0)
     $ advance_minutes(9)
     play sound "audio/effects/ambiente_reuniao.ogg"
-    "{i}O clima no escritório é de expectativa: hoje é dia de deploy! Todos estão presentes — a energia contagia.{/i}"
+    "{i}Na manhã que abre a semana 8, toda a equipe está no escritório. Chegou o dia de implantar o sistema do Instituto.{/i}" id scene_20_deploy_final_4cc5659b
 
     show developer_management serious at left_zoom
     developer_management "Atenção, equipe! Chegou o grande momento. Vamos garantir que tudo esteja em ordem antes de ir para produção."

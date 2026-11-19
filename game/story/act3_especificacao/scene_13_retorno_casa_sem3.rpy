@@ -4,20 +4,25 @@ label scene_13_retorno_casa_sem3:
     $ time_at_least(18, 0)
     $ set_available('all')
 
-    play music music_streets_focused fadein 1.0
-    scene bg transito_noite
-    with (dissolve if im_animacoes_ligadas() else None)
+    if im_retorno_apresentado(3):
+        scene bg quarto_noite
+        "{i}É sexta, fim de tarde. Já em casa, você tira o notebook da mochila.{/i}"
+    else:
+        play music music_streets_focused fadein 1.0
+        scene bg transito_noite
+        with (dissolve if im_animacoes_ligadas() else None)
 
-    $ advance_minutes(32)
-    "{i}Mais um fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
-    "{i}A cabeça ainda gira com as revisões feitas na especificação dos requisitos, as dicas dos colegas e as pequenas conquistas do dia.{/i}"
+        $ advance_minutes(32)
+        "{i}Sexta, fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}" id scene_13_retorno_casa_sem3_b8360a73
+    "{i}Você ainda pensa na revisão de quinta. Como será que alguém de fora da equipe vai entender a especificação?{/i}" id scene_13_retorno_casa_sem3_406ccac4
 
     play music music_home_reflecting fadein 1.5
-    scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
-    $ advance_minutes(20)
+    if not im_retorno_apresentado(3):
+        $ advance_minutes(20)
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
 
-    "{i}De volta ao seu quarto, você larga a mochila e liga o notebook para revisar o documento finalizado durante o expediente.{/i}"
+    "{i}No seu quarto, você abre o documento de ontem no notebook.{/i}" id scene_13_retorno_casa_sem3_d7f7994d
     show item notebook_aberto as notebook at notebook_na_mesa
     pause 0.6
 
@@ -28,7 +33,7 @@ label scene_13_retorno_casa_sem3:
 
     "\"Requisito bom não é só texto bonito, é clareza para todo mundo. Se o tester e o programador entendem igual, já ganhou metade da batalha!\""
 
-    "{i}Você aproveita para anotar algumas dicas práticas que ouviu hoje:{/i}" id scene_13_retorno_casa_sem3_627b7074
+    "{i}Você aproveita para anotar algumas dicas práticas daquela conversa.{/i}" id scene_13_retorno_casa_sem3_627b7074
     window hide
     pause 0.7
     window show

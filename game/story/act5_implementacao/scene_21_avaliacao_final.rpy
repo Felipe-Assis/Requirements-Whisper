@@ -147,6 +147,8 @@ label scene_21_avaliacao_final:
     "{i}A reunião termina com os resultados e os próximos passos registrados. O semestre foi cheio de encontros, tentativas e revisões.{/i}"
 
     # Reflexão e aprendizado final
+    scene bg transito_tarde
+    with (dissolve if im_animacoes_ligadas() else None)
     "{i}No ônibus, a cidade passa pela janela. Você pensa em tudo que viveu: erros, acertos, amizades, superações, aprendizado e, principalmente, a confiança que foi ganhando pelo caminho.{/i}"
 
     scene expression interior_exploracao_fundo("quarto") as bg

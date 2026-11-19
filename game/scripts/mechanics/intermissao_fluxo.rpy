@@ -201,15 +201,19 @@ label im_ponto_parada(semana):
         if (game_hour, game_minute) <= im_proxima_cena[1]:
             $ rw_player_new_day()
         $ set_time(*im_proxima_cena[1])
-        call im_indicador_dia(im_proxima_cena[0], semana + 1, im_proxima_cena[2], im_proxima_cena[3]) from _im_dia_proxima_semana
+        call im_indicador_dia(im_proxima_cena[0], semana + 1, *im_proxima_cena[2:]) from _im_dia_proxima_semana
 
     return
 
 
 init python:
     def im_cena_semana_seguinte(rota, semana):
-        # Dia, hora, fundo e lugar correspondem à primeira cena realmente datada.
+        # Dia, hora, fundo, lugar. Sem dia civil, o quinto campo nomeia a fase.
         cenas = {
+            "saude": {
+                3: (None, (9, 0), "escritorio_interior_manha_ocupado", _("Escritório"), _("Arquitetura")),
+                7: (None, (9, 0), "escritorio_interior_manha_ocupado", _("Escritório"), _("Implantação")),
+            },
             "startup": {
                 1: ("segunda", (9, 30), "startup_coworking_manha", _("Coworking")),
                 2: ("segunda", (9, 0), "startup_coworking_manha", _("Coworking")),
@@ -233,17 +237,17 @@ init python:
             return ("terca", (18, 30), "campus_sala_noite", _("Campus"))
         return cenas.get(rota, {}).get(semana)
 
-label im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None):
+label im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=None):
     # O avanço rápido não deve ficar preso em cartões temporizados.
     if not renpy.is_skipping():
-        call screen im_indicador_dia(dia, semana, fundo, contexto)
+        call screen im_indicador_dia(dia, semana, fundo, contexto, fase)
     return
 
 transform im_dia_entrada:
     alpha 0.0
     linear 0.8 alpha 1.0
 
-screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None):
+screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=None):
     modal True
     zorder 200
     add ("bg " + fundo)
@@ -251,7 +255,11 @@ screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None):
         add Solid("#15212b55") at im_dia_entrada
     else:
         add Solid("#15212b55")
-    $ nome_dia = {"sabado": _("Sábado"), "segunda": _("Segunda-feira"), "terca": _("Terça-feira"), "quarta": _("Quarta-feira"), "sexta": _("Sexta-feira")}[dia]
+    if dia is None:
+        $ titulo = _("Semana {n} · {fase}").format(n=semana, fase=fase)
+    else:
+        $ nome_dia = {"segunda": _("Segunda-feira"), "terca": _("Terça-feira"), "quarta": _("Quarta-feira"), "quinta": _("Quinta-feira"), "sexta": _("Sexta-feira"), "sabado": _("Sábado"), "domingo": _("Domingo")}[dia]
+        $ titulo = nome_dia + " - " + _("Semana {n}").format(n=semana)
     frame:
         style "nb_painel"
         xalign 0.5
@@ -261,7 +269,7 @@ screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None):
         vbox:
             spacing 8
             xalign 0.5
-            text (nome_dia + " - " + _("Semana {n}").format(n=semana)):
+            text titulo:
                 id "im_dia_titulo"
                 style "nb_titulo"
                 text_align 0.5

@@ -74,7 +74,10 @@ label st_05_entrevista:
 
     show st_mentora neutral at left_zoom
     st_mentora "(baixinho) Agora a gente sabe quem, o quê e qual consequência."
-    "{i}O ônibus, o sinal caindo, o toque repetido. É a mesma história do seu lanche de sexta.{/i}"
+    if st_incidente_sabado:
+        "{i}O ônibus, o sinal caindo, o toque repetido. Foi assim com o seu lanche de sábado.{/i}"
+    else:
+        "{i}O ônibus, o sinal caindo, o toque repetido. É a mesma história do seu lanche de sexta.{/i}"
 
     st_estudante "Se fosse fácil, isso não acontecia."
 

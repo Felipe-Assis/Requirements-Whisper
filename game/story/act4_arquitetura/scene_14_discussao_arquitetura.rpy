@@ -11,7 +11,7 @@ label scene_14_discussao_arquitetura:
 
     $ set_time(9, 0)
     $ advance_minutes(10)
-    "{i}Logo cedo, você encontra parte da equipe reunida na sala de reuniões. No quadro branco, rabiscos de fluxos e caixas já começam a aparecer.{/i}"
+    "{i}Na manhã que abre a semana 4, a equipe se reúne no escritório para desenhar a arquitetura do sistema. No quadro branco já aparecem as primeiras caixas.{/i}" id scene_14_discussao_arquitetura_8670431f
     play sound "audio/effects/ambiente_reuniao.ogg"
 
     show developer_project serious at left_zoom
