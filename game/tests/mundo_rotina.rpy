@@ -115,6 +115,10 @@ testsuite mundo_rotina:
         run Jump("rw_teste_mundo_interior")
         pause until screen "im_interior"
         click id "im_acao_campus_sala_grupo_campus_sala"
+        advance until screen "choice"
+        click "Estudar na sala de sempre"
+        advance until screen "choice"
+        click "Encerrar por hoje, sem marcar outro encontro"
         advance until screen "im_interior"
         assert eval (game_hour, game_minute, im_minutos, energia_semana) == (16, 45, 75, 7)
         assert eval get_friendship_point(rw_mundo_colega) == rw_mundo_amizade + 0.5
@@ -133,6 +137,9 @@ testsuite mundo_rotina:
         $ rw_mundo_energia = energia_semana
         click id "im_lugar_predio_projeto"
         click id "im_entrar_campus_sala"
+        pause until screen "cenario_endereco" timeout 10
+        assert eval renpy.get_screen("cenario_endereco").scope["lugar"] == "predio_projeto"
+        keysym "K_RETURN"
         pause until screen "im_interior" timeout 10
         assert eval im_local == "campus_sala" and im_minutos == 0
         assert eval (game_hour, game_minute) == (15, 30)
@@ -150,6 +157,9 @@ testsuite mundo_rotina:
             click id "im_encerrar"
         else:
             click id "im_interior_encerrar"
+        pause until screen "cenario_endereco" timeout 10
+        assert eval renpy.get_screen("cenario_endereco").scope["lugar"] == "republica"
+        keysym "K_RETURN"
         pause until screen "im_resumo" timeout 10
         assert eval im_registro_semana()["acoes"] == []
         assert eval im_registro_semana()["trajeto_min"] == 30
