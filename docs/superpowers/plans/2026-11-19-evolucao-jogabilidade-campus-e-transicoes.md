@@ -28,6 +28,25 @@ O coordenador mantém um quadro com tarefa, responsável, arquivos, dependência
 
 Em A, `learning_activities.rpy` fica com a pessoa responsável pela escrita. C usa o ponto de registro já disponível nesse arquivo. Se precisar mudá-lo, entrega a alteração depois da integração de A. Na segunda rodada, D trabalha na oficina e na cena de uso acordada. E recebe as cenas finais da Startup e da Saúde e os arquivos de áudio. O coordenador reserva ao H qualquer edição posterior de `screens.rpy`. Cada agente devolve caminho de reprodução, diferença visível, testes executados, limites e risco de save. Para executar o plano numa sessão futura, usar `superpowers:subagent-driven-development` ou `superpowers:executing-plans`.
 
+### Modelos por tarefa
+
+Os registros das duas rodadas de análise confirmam que os oito agentes usaram `gpt-6.2-astra` com esforço `high`, inclusive nas revisões visual e de UX. A distribuição abaixo vale para a execução do plano. O coordenador usa GPT-6.2 Astra e registra, por tarefa, o modelo solicitado e o confirmado pelo provedor.
+
+| Tarefa | Modelo responsável | Divisão do trabalho |
+|---|---|---|
+| A · Primeiro acesso em celular | Claude Opus 5.5 | Implementa e revisa currículo, foco do teclado, edição por toque e texto ampliado. F verifica o percurso no build. |
+| B · Transições e cronologia | GPT-6.2 Astra | Confere datas, ramos, relógio e continuidade do roteiro. Opus assume a apresentação da cartela quando o ajuste envolver interface. |
+| C · Universidade e agenda | GPT-6.2 Astra | Corrige atribuição, custos, presença e persistência. Opus cuida das ações visíveis de adiar, rever e sair da noite. |
+| D · Piloto de retorno da aula | GPT-6.2 Astra | Liga a escolha da aula à operação real e à fala de retorno. Se a evidência pedir uma mudança na tela da oficina, Opus faz essa parte. |
+| E · Direção de cena e som | Claude Opus 5.5 no visual e GPT-6.2 Astra no áudio | Opus revisa composição, telão, efeitos e legibilidade. GPT cuida de disparos de som, ambiência, volume e sincronização. |
+| F · QA, saves e desempenho web | GPT-6.2 Astra | Reproduz falhas, testa compatibilidade e compara os builds. |
+| G · Playtest com estreantes | Claude Opus 5.5 | Prepara o protocolo de UX e analisa observações reais. Pessoas jogam os trechos e respondem às perguntas. |
+| H · Mapa, chat e epílogo | Claude Opus 5.5 na interface e GPT-6.2 Astra na lógica | Opus cuida da navegação, dos controles e dos textos de interface. GPT cuida das regras de disponibilidade, histórico e conquistas. |
+
+Ao despachar, usar os IDs `gpt-6.2-astra` e `claude-opus-5-5`. Em pacotes mistos, os dois agentes contam para o limite de três simultâneos. Se a rodada estiver cheia, encaminhar a parte complementar quando abrir uma vaga. Para Claude a partir de um coordenador Codex, usar um worker Claude pelo Orca com o modelo explícito.
+
+**Claude Fable 5.2 (`claude-fable-5-2`) fica reservado para parecer excepcional.** Por exemplo, F poderia consultá-lo caso uma incompatibilidade entre saves e o retorno de cenas continuasse sem explicação depois de reproduzida e de testadas as hipóteses do responsável. O coordenador envia a evidência e uma pergunta delimitada. O responsável testa a hipótese devolvida. Uma falha isolada de teste ou indisponibilidade de aparelho é tratada pela própria frente.
+
 ### A · Primeiro acesso em celular
 
 - [ ] Reproduzir pelo caminho quarto → currículo → vagas. Corrigir o foco inicial em `game/scripts/mechanics/portal_vagas.rpy`. O nome padrão permite avançar. Editar, concluir ou cancelar devolve o foco ao formulário. Escolher como implementar a edição depois de verificar teclado Ren'Py e teclado do aparelho.
