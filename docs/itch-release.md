@@ -1,5 +1,20 @@
 # Publicação no itch.io — 1.8.0-trilhas
 
+## Atualização de Windows, Linux e web em 20/11/2026
+
+Todos os canais do itch.io agora têm o jogo da revisão `f176523c732d47670e7e6cf86f579ddb1247a4d9`, com a versão exibida `1.8.0-trilhas`. O Butler confirmou os builds abaixo nos mesmos uploads.
+
+| Canal | Upload | Build ativo | Build anterior |
+| --- | --- | --- | --- |
+| Windows | 20554972 | 2449400 | 2396351 |
+| Linux | 20556388 | 2449406 | 2396586 |
+| Web | 20555053 | 2449357 | 2396302 |
+| macOS | 20556536 | 2449118 | 2396562 |
+
+O Ren’Py 8.5.3 gerou Windows e Linux em uma cópia isolada após o lint. O envio Linux usou a extração temporária e `--fix-permissions` do uploader. O canal web recebeu o arquivo já validado por toque na revisão do jogo. Os SHA-256 dos quatro arquivos foram conferidos em `X:/Releases/Requirements-Whisper/candidatos/f176523c/`. A execução em Safari/iOS e em Linux físico ficou sem teste nesta publicação.
+
+As cópias temporárias desta atualização foram removidas. Nenhum worktree ou recurso Docker foi criado. O daemon do Docker estava indisponível na conferência. Espaço livre em GiB ao encerrar — C 77,5 · D 603,1 · E 241,3 · X 346,0.
+
 ## Atualização do macOS em 20/11/2026
 
 O canal `osx` do itch.io recebeu o build `2449118`, derivado de `2396562`, no upload `20556536`. O Butler confirmou o processamento. A versão exibida continua `1.8.0-trilhas`. A revisão do jogo no ZIP é `f176523c732d47670e7e6cf86f579ddb1247a4d9`.
