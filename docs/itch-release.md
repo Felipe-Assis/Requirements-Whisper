@@ -1,5 +1,17 @@
 # Publicação no itch.io — 1.8.0-trilhas
 
+## Atualização do macOS em 20/11/2026
+
+O canal `osx` do itch.io recebeu o build `2449118`, derivado de `2396562`, no upload `20556536`. O Butler confirmou o processamento. A versão exibida continua `1.8.0-trilhas`. A revisão do jogo no ZIP é `f176523c732d47670e7e6cf86f579ddb1247a4d9`.
+
+Foi usado o SDK Ren’Py 8.5.3 no Windows, selecionando só o pacote `mac` no procedimento de `tools/build-itch.py`. O lint passou. Foram conferidos a integridade do ZIP, o executável universal Intel e Apple Silicon, a permissão de execução e os 280 roteiros fonte em relação ao commit. A abertura em um Mac e a notarização continuam sem verificação. O Butler aplicou um patch de 6,85 MiB ao canal existente.
+
+O ZIP de 1.585.181.268 bytes e seu SHA-256 foram preservados em `X:/Releases/Requirements-Whisper/candidatos/f176523c/`. SHA-256 do ZIP `a8a574bb4487eb3ec0c4368c593e3a46d5ac43241bd2b768d9d43f12ae80db36`. A distribuição anterior permanece arquivada na pasta da publicação original.
+
+As cópias temporárias da geração e do envio foram removidas. Os cinco worktrees preexistentes foram preservados. O ambiente local fez todo o trabalho sem recursos Docker e o daemon estava indisponível na conferência. Espaço livre ao encerrar em GiB — C 76,0 · D 603,1 · E 241,3 · X 348,9.
+
+## Publicação original
+
 - [x] Localizar o arquivo local de credenciais e excluir `.env` do Git.
 - [x] Identificar a conta e o projeto no itch.io: `Felipe-Assis/requirement-whisper`.
 - [x] Gerar distribuições em uma cópia isolada, preservando os saves locais.
