@@ -1,5 +1,26 @@
 # Primeiro lote revisado de navegação. As rotas continuam parcialmente em português.
 translate english strings:
+
+    old "Salvamento"
+    new "Saving"
+
+    old "Salvamento automático ligado"
+    new "Autosave on"
+
+    old "Salvamento automático desligado"
+    new "Autosave off"
+
+    old "Guarda conquistas e semanas concluídas na página Automáticos."
+    new "Saves achievements and completed weeks on the Autosaves page."
+
+    old "Conquista · {nome}"
+    new "Achievement · {nome}"
+
+    old "Favor concluído · {nome}"
+    new "Favor completed · {nome}"
+
+    old "Semana {n} concluída"
+    new "Week {n} completed"
     old "Voltar"
     new "Back"
     old "Histórico"

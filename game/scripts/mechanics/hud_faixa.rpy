@@ -305,6 +305,8 @@ init 10 python:
             # Aceite e conclusão entram na mesma fila, com o símbolo e a cor do favor.
             if favor_id in FAVORES:
                 f = FAVORES[favor_id]
+                if evento == "concluido":
+                    autosave_solicitar(_("Favor concluído · {nome}").format(nome=__(f["titulo"])))
                 hud_avisar({"tipo": "conquista", "rotulo": _("Favor aceito") if evento == "aceito" else _("Favor concluído"),
                             "titulo": "", "nome": __(f["titulo"]), "icone": f["icone"],
                             "cor": HUD_FAVOR_CORES.get(favor_id, "#44505c")})
@@ -419,6 +421,7 @@ init 10 python:
         if not novos:
             return
         store.hud_conquistas_vistas = store.hud_conquistas_vistas | set(c["id"] for c in novos)
+        autosave_solicitar(_("Conquista · {nome}").format(nome=__(novos[0]["title"])))
         na_fila = set(a.get("conquista_id") for a in hud_fila.itens)
         for c in novos:
             if c["id"] in na_fila:

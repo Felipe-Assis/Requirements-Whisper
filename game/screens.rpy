@@ -1009,6 +1009,14 @@ screen preferences():
                     textbutton _("English (parcial)") action Language("english")
                     text _("As três rotas ainda não foram revisadas em inglês.") size 22 xmaximum 410
 
+                vbox:
+                    style_prefix "check"
+                    label _("Salvamento")
+                    textbutton (_("Salvamento automático ligado") if persistent.autosave_marcos else _("Salvamento automático desligado")):
+                        id "pref_autosave_marcos"
+                        action ToggleField(persistent, "autosave_marcos")
+                    text _("Guarda conquistas e semanas concluídas na página Automáticos.") size 22 xmaximum 420
+
                 ## Acessibilidade: o estado vem escrito no botão, não só na cor.
                 ## A explicação fica ao lado dos botões, visível sem rolar.
                 vbox:

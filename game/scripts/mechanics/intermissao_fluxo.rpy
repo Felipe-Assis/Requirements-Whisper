@@ -192,7 +192,7 @@ label im_ponto_parada(semana):
     call agenda_planejar_proxima(semana + 1) from _agenda_proxima_semana
     $ renpy.dynamic("im_parada_novos")
     $ im_parada_novos = im_parada_preparar(semana)
-    $ renpy.force_autosave()
+    $ autosave_solicitar(_("Semana {n} concluída").format(n=semana))
     call screen im_parada(semana, im_parada_novos)
     $ renpy.dynamic("im_proxima_cena")
     $ im_proxima_cena = im_cena_semana_seguinte(current_route(), semana)
