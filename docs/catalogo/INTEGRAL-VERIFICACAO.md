@@ -1,4 +1,14 @@
-# Verificação do atlas integral — 9 de novembro de 2026
+# Verificação do atlas integral
+
+## Atualização do guia — 20 de novembro de 2026
+
+O guia `integral.html` foi atualizado para o jogo `f176523c` (1.8.0-trilhas) e os relatórios até `c0dfffa8`. Entraram os capítulos **Finais, conquistas e opcionais**, **Novidades** (currículo e toque, passagem dos dias, campus, folha de critério e Trocado, Demo Day, ônibus e chamada, mixagem, mapa e chat), o quadro **Onde encontrar cada pessoa**, as **dez famílias de atividades**, abertura guiada e Preferências, acervo visual e sonoro com imagens e players locais, e a **Cobertura**. Corrigido o texto antigo de “treze lugares”: o cadastro tem 18, com a Subestação Caju restrita. Cenas, fichas e galeria existentes foram preservadas, com seus âncoras.
+
+Conferências: as 58 cenas das três cadeias têm ficha; as 47 fichas do elenco têm âncora e linha no quadro; 640 referências locais resolvem; sem ids duplicados nem tags desbalanceadas; `check_game_guide.py --check` sem erros. No navegador (Chromium, servidor local encerrado depois), em desktop e 390×844: sem overflow da página, sem imagem quebrada nas seções novas, 11 players com metadados carregados, abertura dos blocos recolhidos e navegação por âncora. Nenhum erro de console. Safari/iOS e leitores de tela não foram testados.
+
+O inventário de mídia (`integral-data.js`), a galeria (`localidades-data.js`) e a matriz de uso foram regenerados com `build_full_catalog.py` e `build_locality_catalog.py`; o inventário estava desatualizado em relação ao jogo. `check_catalog_preservation.py` já falhava antes desta alteração, com 3 divergências e 4 alterações a revisar (`intermissao.rpy`, `friends_data.rpy`, `tela_conquistas.png`, mudados depois da última revisão registrada); o contrato não foi alterado. Não houve playtest nem execução do jogo para este guia.
+
+## Histórico anterior
 
 ## Estado mais recente
 

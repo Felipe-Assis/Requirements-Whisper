@@ -226,9 +226,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/bg/transicao_onibus_dia.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus_dia | seletor dinâmico identificado |  |
 | game/images/bg/transicao_onibus_noite.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus_noite | seletor dinâmico identificado |  |
 | game/images/bg/transito_botafogo_manha.png | cenário /  | bg transito_botafogo_manha, transito_botafogo_manha | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/bg/transito_manha.png | cenário / aceleradora, casarao, predio_projeto, republica | bg transito_manha, transito_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/transito_manha.png | cenário / predio_projeto, republica | bg transito_manha, transito_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/transito_noite.png | cenário / predio_projeto, republica | bg transito_noite, transito_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/bg/transito_tarde.png | cenário / instituto, predio_projeto | bg transito_tarde, transito_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/transito_tarde.png | cenário / aceleradora, casarao, instituto, predio_projeto, republica | bg transito_tarde, transito_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/brands/byebyefumo_icon.png | objeto /  | byebyefumo_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/brands/compasso_icon.png | objeto /  | compasso_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/brands/granago_icon.png | objeto /  | granago_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -352,7 +352,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/developer_quality/thinking.png | personagem / predio_projeto, republica | developer_quality thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/enthusiastic.png | personagem / instituto, predio_projeto, republica | developer_requirements enthusiastic, developer_requirements positive, enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/neutral.png | personagem / instituto, predio_projeto | developer_requirements neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/developer_requirements/portrait.png | personagem / predio_projeto, republica | developer_requirements portrait | seletor dinâmico identificado |  |
+| game/images/characters/developer_requirements/portrait.png | personagem / republica | developer_requirements portrait | seletor dinâmico identificado |  |
 | game/images/characters/developer_requirements/serious.png | personagem / predio_projeto | developer_requirements serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/thinking.png | personagem / instituto, predio_projeto, republica | developer_requirements thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_security/portrait.png | personagem /  | developer_security portrait | seletor dinâmico identificado |  |
@@ -654,7 +654,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/interiores/saude_prancheta.png | objeto / torre_vertice | saude_prancheta | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/interiores/saude_recepcao_dia.png | cenário / instituto | bg saude_recepcao_dia, saude_recepcao_dia | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/saude_recepcao_noite.png | cenário / instituto | bg saude_recepcao_noite, saude_recepcao_noite | seletor dinâmico identificado |  |
-| game/images/evolucao/interiores/startup_terraco_dia.png | objeto / casarao | bg startup_terraco_dia | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/interiores/startup_terraco_dia.png | objeto / casarao | bg startup_terraco_dia | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/trocado_entrevista_dia.png | cenário / casarao | bg startup_sala_vidro_dia, trocado_entrevista_dia | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/trocado_entrevista_noite.png | cenário / casarao | bg startup_sala_vidro_noite, trocado_entrevista_noite | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/trocado_pasta_recibo.png | objeto / torre_vertice | trocado_pasta_recibo | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -667,7 +667,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/jogabilidade/emotes/determinacao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/jogabilidade/emotes/duvida.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/jogabilidade/emotes/frustracao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/jogabilidade/emotes/ideia.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/ideia.png | objeto / casarao, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/jogabilidade/emotes/lembranca_caneta.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/jogabilidade/emotes/preocupacao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/jogabilidade/emotes/reflexao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |

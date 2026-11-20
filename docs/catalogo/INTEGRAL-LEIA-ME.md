@@ -2,13 +2,14 @@
 
 Abra [integral.html](integral.html) em um navegador, mantendo `docs/catalogo` dentro da cópia completa do projeto. Não precisa instalar pacotes nem iniciar servidor. As imagens e os sons usam caminhos relativos para o repositório; o HTML não é um arquivo autônomo com todas as mídias embutidas.
 
-O guia apresenta a versão **1.8.0-trilhas**: abertura, três rotas profissionais de oito semanas, encerramentos, cidade, Joice, quinze favores, mecânicas, personagens, recursos e direção audiovisual. Serve para conhecer a história e consultar a estrutura usada ao expandi-la. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
+O guia apresenta a versão **1.8.0-trilhas** (revisão do jogo `f176523c`): abertura, três rotas profissionais de oito semanas, finais, conquistas e opcionais, cidade, elenco com onde encontrar cada pessoa, Joice, quinze favores, mecânicas, as novidades da revisão de 19/11, acervo visual e sonoro com amostras locais, blueprint e uma auditoria de cobertura. Serve para conhecer a história e consultar a estrutura usada ao expandi-la. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
 
 ## Por onde entrar
 
 | Página | Consulta |
 | --- | --- |
-| [Guia completo](integral.html) | Premissa, percursos cena a cena, escolhas, finais, elenco, mecânicas, favores, arte, som e blueprint |
+| [Guia completo](integral.html) | Premissa, percursos cena a cena, finais e conquistas, elenco, mecânicas, novidades, favores, acervo de arte e som, cobertura e blueprint |
+| [Cobertura](integral.html#cobertura) | Fonte de cada eixo, o que o guia enumera e os limites |
 | [Linha do tempo](integral.html#linha-do-tempo) | Oito semanas por rota, cenas, ramos, Joice, atividades, artefatos, itens e janelas dos favores |
 | [Galeria por lugar](integral.html#lugares) | Imagens por endereço, busca, filtros, ampliação e arquivo original |
 | [Navegação](navegacao.html) | Mapa, viagem, salas, objetos, horários, convites e exemplos documentais |
@@ -32,6 +33,8 @@ A linha do tempo permite escolher a rota e mostrar ou ocultar as camadas de Joic
 O quadro de decisões distingue caminhos excludentes de configurações revisáveis numa oficina. Os marcadores levam às fichas e fontes. Disponibilidade nominal, aceite e conclusão são estados diferentes. O quadro de viabilidade demonstra que concluir os quinze favores numa campanha excede o calendário das três rotas, mesmo com variantes curtas. Ele separa limites de orçamento de uma agenda realizável e não afirma um máximo de aceites. A prova detalhada está em [alcance e ramificações](../roteiros/alcance-e-ramificacoes.md).
 
 ## Fontes e manutenção
+
+Os capítulos **Finais e conquistas**, **Novidades**, **Acervo visual**, **Acervo sonoro** e **Cobertura** são texto editorial escrito a partir do código e dos relatórios; não têm gerador. Parte dos números vem de fontes que se podem recontar: conquistas em `game/data/routes.rpy`, `estado_startup.rpy` e `estado_corporativo.rpy`; arquivos com `git ls-files game/images` e `game/audio/local`; deixas em `game/data/audio_*_cues.json`; agendas em `intermissoes_*.rpy` e reencontros em `game/data/convivencia.rpy` (base do quadro **Onde encontrar cada pessoa**). Ao mudar uma dessas fontes, revise o capítulo correspondente à mão. As fichas do elenco ganharam o âncora `pessoa-<id>`, usada pelo quadro; os marcadores `npc-counts` continuam como estão. O áudio dos players aponta para `game/audio/local` e `game/audio/effects`; a prévia de transições vem de `amostras-audio/`.
 
 Os 47 cartões de personagem incluem falas estáticas e quantidade de arquivos com fala. Os oito falantes episódicos ficam numa tabela separada. Os valores vêm de `docs/guia/falas-por-falante.csv`; `personagens.md` explica a unidade de contagem. Esses números somam alternativas, excluem narração e prompts por personagem e não representam uma partida.
 
