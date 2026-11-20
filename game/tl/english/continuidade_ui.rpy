@@ -21,6 +21,10 @@ translate english strings:
 
     old "Semana {n} concluída"
     new "Week {n} completed"
+
+    old "Jogo salvo"
+    new "Game saved"
+
     old "Voltar"
     new "Back"
     old "Histórico"

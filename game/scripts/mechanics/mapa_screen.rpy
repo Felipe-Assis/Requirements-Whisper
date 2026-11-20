@@ -1029,7 +1029,6 @@ screen im_parada(semana, novos):
             text _("Notebook: [n_reg] de [total_reg] registros · Extras: {a} de {b}").format(a=tl["extras"][0], b=tl["extras"][1]) style "nb_texto" size 24
             text _("Decisões adequadas na primeira tentativa: [adequadas] · com revisão orientada: [com_apoio]") style "nb_texto" size 24
             text _("Pistas: {a} · {energia}").format(a=tl["pistas"], energia=energia_hud_texto()) style "nb_texto" size 24
-            text _("Bom ponto para parar: o jogo já guardou um salvamento automático.") style "nb_dica"
             hbox:
                 spacing 20
                 textbutton _("Continuar"):
