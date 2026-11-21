@@ -497,6 +497,30 @@ init 999 python in autopiloto:
             store.escrita_marcas = [ap.rng.random() < 0.5 for i in range(4)]
         return acao
 
+    # ---------------- caso da reserva (Startup) ----------------
+
+    def _reserva():
+        # Um passo por tick, com as mesmas funções dos botões. No modo "ultima" sai
+        # pelo botão "Guardar pendente e voltar" sem rodar nada (a Lorena confere).
+        # O ensaio completo (previsão, versão da equipe, versão corrigida) fica nos outros modos.
+        if ap.modo == "ultima":
+            return True
+        estado = store.st_reserva
+        if set(estado["previsoes"]) != set(store.ST_RESERVA_CASOS):
+            for caso, situacao in store.ST_RESERVA_CASOS.items():
+                store.st_reserva_prever(caso, store.ST_RESERVA_CODIGOS[caso][situacao["reserva"]])
+            return None
+        if not estado["tentativas"]:
+            store.st_reserva_rodar()
+            return None
+        if store.st_reserva_pronto():
+            return True
+        if estado["versao"] != "corrigida":
+            store.st_reserva_versao("corrigida")
+        else:
+            store.st_reserva_rodar()
+        return None
+
     # ---------------- contatos e chat ----------------
 
     def _botoes_contato():
@@ -759,6 +783,13 @@ init 999 python in autopiloto:
             _tela("universidade_apoio")
             renpy.hide_screen("universidade_apoio")
             valor = None
+        elif renpy.get_screen("agenda_virada"):
+            # Mesmo retorno do botão agenda_virada_comecar; rever e conversar ficam para a suíte da agenda.
+            _tela("agenda_virada")
+            valor = "comecar"
+        elif renpy.get_screen("st_reserva_tela"):
+            _tela("st_reserva_tela")
+            valor = _reserva()
         elif renpy.get_screen("agenda_semanal"):
             agenda_chamada = renpy.get_screen("agenda_semanal").scope.get("fechar_com_return", False)
             _tela("agenda_semanal")

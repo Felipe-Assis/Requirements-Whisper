@@ -60,5 +60,25 @@ class AutopilotoCompatibilidadeTests(unittest.TestCase):
         ns["_erro"].assert_not_called()
 
 
+    def test_reserva_ensaia_e_sai_por_acao_visivel(self):
+        casos = {"com": {"reserva": "18h30"}, "sem": {"reserva": None}}
+        codigos = {"com": {"18h30": "manter", None: "perder"}, "sem": {None: "nada"}}
+        estado = {"previsoes": {}, "versao": "equipe", "tentativas": []}
+        store = SimpleNamespace(
+            st_reserva=estado, ST_RESERVA_CASOS=casos, ST_RESERVA_CODIGOS=codigos,
+            st_reserva_prever=lambda caso, codigo: estado["previsoes"].__setitem__(caso, codigo),
+            st_reserva_rodar=lambda: estado["tentativas"].append(estado["versao"]),
+            st_reserva_versao=lambda v: estado.update(versao=v),
+            st_reserva_pronto=lambda: bool(estado["tentativas"]) and estado["tentativas"][-1] == "corrigida")
+        ns = {"store": store, "ap": SimpleNamespace(modo="primeira")}
+        reserva = funcao_piloto("_reserva", ns)
+        passos = [reserva() for _ in range(5)]
+        self.assertEqual([None, None, None, None, True], passos)
+        self.assertEqual({"com": "manter", "sem": "nada"}, estado["previsoes"])
+        self.assertEqual(["equipe", "corrigida"], estado["tentativas"])
+        ns["ap"].modo = "ultima"
+        self.assertTrue(reserva())
+
+
 if __name__ == "__main__":
     unittest.main()
