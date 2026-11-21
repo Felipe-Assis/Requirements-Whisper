@@ -39,7 +39,7 @@ label favor_historia_catalogo(etapa="preparar"):
                 $ favor_escolher("catalogo", "aprovado", True)
                 $ favor_retornar("catalogo", "preparar")
             "Guardar apenas o rascunho":
-                favor_sergio "Fica separado da versão que as pessoas consultam."
+                favor_sergio "Fica na gaveta, separado. Na página que as pessoas abrem, a luminária segue com aquele ‘Comprar’ de cinco letras."
                 return False
     elif etapa == "retorno":
         "{i}A luminária saiu do balcão. Sérgio tenta limpar a espiral de poeira com a manga, percebe e busca um pano.{/i}"

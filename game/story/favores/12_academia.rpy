@@ -1,3 +1,5 @@
+# Evolução H3, linha da academia no plano 2026-11-20: pedido, visita a combinar e presença são estados
+# diferentes. Os fatos ficam em formato, acesso, visita e carimbo; a continuidade só marca carimbo com cartão.
 label favor_historia_academia(etapa="preparar"):
     $ set_available("all")
     $ cenario_servico_mostrar()
@@ -70,8 +72,11 @@ label favor_historia_academia(etapa="preparar"):
             "Participar da conversa de apresentação":
                 "{i}Cada pessoa conta o que quis combinar antes de vir. Você se apresenta sem precisar relatar informações de saúde.{/i}"
                 $ favor_escolher("academia", "visita", "conversa")
-        favor_malu "Agora, se trouxe o cartão, posso marcar esta visita. Antes dela, ele estava certo em ficar vazio."
         $ favor_escolher("academia", "carimbo", bool(favor_historia_valor("academia", "presente_academia_cartao")))
+        if favor_historia_valor("academia", "carimbo"):
+            favor_malu "Pronto, carimbo de hoje. Ele diz que você veio, não que a vaga é sua. Antes da visita, estava certo em ficar vazio."
+        else:
+            favor_malu "Sem o cartão, não tenho onde carimbar. Anoto no quadro que você veio hoje. Quem vale é a presença, não o papel."
         $ favor_retornar("academia", "continuidade")
     $ renpy.hide("favor_pessoa")
     $ renpy.hide("favor_banco")

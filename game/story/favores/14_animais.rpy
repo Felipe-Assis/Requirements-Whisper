@@ -49,7 +49,7 @@ label favor_historia_animais_cena(etapa="preparar"):
                 $ favor_escolher("animais", "legenda", "bola")
             "Um momento no acolhimento; conheça também sua rotina":
                 $ favor_escolher("animais", "legenda", "rotina")
-        call screen favor_folha(_("Revisão com Bento"), [(_("Aproximação"), _("Demora com pessoas novas. Esta informação fica junto da foto, não escondida no fim.")), (_("Ainda precisamos conversar"), _("Convivência com outros animais permanece em aberto.")), (_("Próxima ação"), _("Combinar uma conversa com a equipe. Isso não confirma visita, adoção nem retirada."))], [("aprovado", _("Conferir os três blocos com Bento"), _("Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele."))], origem=_("Aprovação da apresentação, não decisão sobre o animal"))
+        call screen favor_folha(_("Revisão com Bento"), [(_("Aproximação"), _("Demora com pessoas novas. Esta informação fica junto da foto, não escondida no fim.")), (_("Ainda precisamos conversar"), _("Convivência com outros animais permanece em aberto.")), (_("Onde Jujuba está"), _("Em lar temporário, com alguém da equipe, até aparecer um lar que combine. Esta apresentação não muda isso.")), (_("Próxima ação"), _("Combinar uma conversa com a equipe. Isso não confirma visita, adoção nem retirada."))], [("aprovado", _("Conferir os três blocos com Bento"), _("Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele."))], origem=_("Aprovação da apresentação, não decisão sobre o animal"))
         if _return is False:
             return False
         $ favor_escolher("animais", "apresentacao_revisada", True)
@@ -77,6 +77,7 @@ label favor_historia_animais_cena(etapa="preparar"):
             favor_bento "Alguém perguntou como funciona conhecer a Jujuba. Ainda pensa no horário. Combinamos conversar de novo, não uma chegada surpresa."
         $ favor_historia_pessoa("bento", "retorno_thinking")
         favor_bento "A pergunta sobre outros animais continua. Não vou preencher só para o cartaz parecer pronto."
+        favor_bento "E ela segue no lar temporário, com a equipe. Hoje ninguém levou bicho nenhum, só ideia."
         $ favor_historia_pessoa("bento", "retorno_neutral")
         if favor_historia_valor("animais", "pingo") == "foto_autorizada":
             favor_bento "A foto ficou a cara da despedida. Ele dormiu até eu guardar os folhetos."
@@ -112,6 +113,7 @@ label favor_historia_animais_cena(etapa="preparar"):
             show favor_animal pingo_deitado at favor_chao(790, 688, 0.13)
         if favor_historia_valor("animais", "passeio") != "banco":
             favor_bento "Acho que o passeio dele tem capítulos. Sempre relê esse canto."
+            favor_bento "Ele volta pra casa comigo, claro. Hoje você só veio de acompanhante."
             if favor_historia_valor("animais", "presente_bento_caderno_campo"):
                 menu (tipo="conversa"):
                     "Anotar o pequeno percurso no caderno recebido":
