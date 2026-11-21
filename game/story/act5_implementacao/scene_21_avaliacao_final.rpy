@@ -120,20 +120,26 @@ label scene_21_avaliacao_final:
         doutora_1 "Obrigada por terem mantido a conversa aberta. Vamos combinar a próxima revisão juntos."
     else:
         doutora_1 "Obrigada pelo trabalho. O relatório ajuda a próxima conversa a começar pelos fatos."
+    # Fechamento: o que foi observado, o que segue aberto e a próxima checagem.
+    $ _sa_fecho = sa_evo_fechamento()
+    $ _sa_evid = _sa_fecho["evidencia"]
+    $ _sa_pend = _sa_fecho["pendencia"]
+    $ _sa_prox = _sa_fecho["proxima"]
     show developer_requirements positive at left_zoom
-    developer_requirements "Seu caminho está registrado, inclusive as revisões com ajuda. Uma correção não apaga o que você tentou primeiro."
-
-    # Mini feedback da equipe
-    show developer_coding positive at left_zoom_2
-    if _sa_avaliacao["status"] == "consistente":
-        developer_coding "Conseguimos conferir a correção. Guarde o rastro para o próximo desafio."
+    if _sa_fecho["nivel"] == "propria":
+        developer_requirements "O que está no relatório você rodou e conferiu na sua sequência. Isso é evidência sua, e uma correção não apaga o que você tentou primeiro."
+    elif _sa_fecho["nivel"] == "com_ajuda":
+        developer_requirements "Parte do caminho teve orientação, e o relatório diz isso. O que você aplicou com apoio já é prática; falta repetir sozinho para virar evidência sua."
     else:
-        developer_coding "O documento separa o que conseguimos conferir do que ficou para revisar. Vamos começar por ele."
+        developer_requirements "Você leu, anotou e conversou, mas a cópia não chegou a ser demonstrada. Isso é revisão, e o relatório mantém essa diferença."
+    developer_requirements "[_sa_evid]"
+
+    show developer_coding positive at left_zoom_2
+    developer_coding "O que ainda está aberto: [_sa_pend]"
     show developer_test positive at center_zoom
+    developer_test "E a próxima checagem: [_sa_prox]"
     if projeto_relacoes("saude")["proxima"]:
         developer_test "Gostei de trabalhar com você. Podemos continuar essa conversa depois da apresentação."
-    else:
-        developer_test "Registrei os próximos passos. Quando retomarmos, cada caso já tem um ponto de partida."
 
     # Final especial se amizade total máxima
     if amizade_total >= 50:

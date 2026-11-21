@@ -83,6 +83,7 @@ label scene_18_codificacao_implementacao:
             developer_test "Detectei falhas inesperadas. Melhor simplificar antes de entregar!"
 
     call sa_oficina_cadastro from _s18_oficina_cadastro
+    call sa_evo_comparar_fichas from _s18_evo_comparar
 
     # Simulação de avanço do tempo
     if tempo_gasto <= 2:
