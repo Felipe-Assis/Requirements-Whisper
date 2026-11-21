@@ -20,13 +20,14 @@ label convivencia_encontro(encontro_id=None):
     $ renpy.dynamic("cv_encontro", "cv_id", "cv_disponivel")
     $ cv_id = encontro_id or im_op["alvo"]
     $ cv_encontro = convivencia_agenda().get(cv_id)
-    if cv_encontro is None or cv_id in convivencia_memoria:
+    if cv_encontro is None or convivencia_encerrado(cv_id):
         return
     $ cv_disponivel = getattr(store, "disponivel_" + cv_encontro["cid"], False)
     $ setattr(store, "disponivel_" + cv_encontro["cid"], False)
     $ convivencia_mostrar(cv_encontro["cid"])
     call expression cv_encontro["label"]
     $ convivencia_registrar(cv_id)
+    $ convivencia_assunto_registrar(cv_id)
     call convivencia_trocar_contato(cv_encontro["cid"])
     $ setattr(store, "disponivel_" + cv_encontro["cid"], cv_disponivel)
     $ favor_cena_limpar()
@@ -166,7 +167,14 @@ label convivencia_sergio_feira:
             favor_sergio "Essa emenda. A pessoa deixou a junção aparecendo. Não fingiu que o objeto nunca tinha quebrado."
         "Você consegue passear sem avaliar tudo?":
             favor_sergio "Consigo. Às vezes demora uns cinco minutos. Depois encontro uma coisa de que gosto e perco o rigor."
-    favor_sergio "Não comprei nada ainda. Estou fazendo a parte mais demorada, que é escolher uma só."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("sergio_feira")
+    if cv_lembranca == "catalogo":
+        favor_sergio "Lembra da luminária verde? Já passei pro arquivo. A caixa continua lá na frente."
+    elif cv_lembranca == "vitrine":
+        favor_sergio "A luminária verde já foi. Deixei a história lá e escrevi ‘Já entregue’ do lado."
+    else:
+        favor_sergio "Não comprei nada ainda. Estou fazendo a parte mais demorada, que é escolher uma só."
     return
 
 
@@ -246,7 +254,14 @@ label convivencia_nair_galeria:
             favor_nair "Vou pôr do lado para comparar. Se eu escolher só pela moldura, acabo comprando um lugar para pendurar um lugar."
         "Onde ele vai ficar?":
             favor_nair "Perto da cadeira em que tomo café. É onde tenho tempo de olhar. Não vou enfeitar só a passagem."
-    favor_nair "Hoje ninguém precisa carregar nada para mim. Vim com a bolsa vazia justamente para não sair daqui com uma estante."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("nair_galeria")
+    if cv_lembranca == "devolvida":
+        favor_nair "Obrigada por trazer a luminária de volta. Hoje eu só quero carregar uma moldura."
+    elif cv_lembranca == "pendente":
+        favor_nair "Da luminária a gente ainda precisa combinar a entrega. Hoje eu vim escolher a moldura."
+    else:
+        favor_nair "Hoje ninguém precisa carregar nada para mim. Vim com a bolsa vazia justamente para não sair daqui com uma estante."
     return
 
 
@@ -279,7 +294,14 @@ label convivencia_danilo_cafe:
             copa_danilo "O que eu estiver com vontade de comer. Se eu começar a montar uma planilha, pode tomar a caneta."
         "Podemos pedir dois pedaços e dividir":
             copa_danilo "Essa é uma proposta forte. Só vamos conferir o tamanho antes de prometer metade de uma lasca."
-    copa_danilo "Brincadeiras à parte, gostei de sair para conversar sem precisar conferir uma tabela antes."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("danilo_cafe")
+    if cv_lembranca == "ordem_completos":
+        copa_danilo "Lembra do time que ficou na fila? Mostrei a hora em que cada pedido ficou completo. Agora, se me dá licença, é a minha vez de pedir bolo."
+    elif cv_lembranca == "janela_sorteio":
+        copa_danilo "Mostrei o registro do sorteio pro quinto time. Eles ainda queriam a vaga, claro. Bom, de bolo acho que tem pra todo mundo."
+    else:
+        copa_danilo "Brincadeiras à parte, gostei de sair para conversar sem precisar conferir uma tabela antes."
     return
 
 

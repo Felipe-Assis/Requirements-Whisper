@@ -1,4 +1,8 @@
 default convivencia_memoria = {}
+# {encontro: {assunto, variante, semana}}: o que a despedida já contou.
+default convivencia_assuntos = {}
+# {encontro: {semana, bloco}}: o último passeio, para não cobrar duas vezes no mesmo bloco.
+default convivencia_visitas = {}
 
 init python:
     def convivencia_primeira_semana(cid, favor_id):
@@ -46,6 +50,23 @@ init python:
             ocupados.update(CONVIVENCIA_MENTORIAS.get(current_route(), {}).get(mentoria[0], ()))
         return ocupados
 
+    def convivencia_reabre(encontro_id):
+        """Visita feita sem fato a lembrar não gasta a lembrança que nasce depois.
+        Só volta com fato novo, ainda não contado e em outro momento que a visita anterior."""
+        memoria = getattr(store, "convivencia_memoria", {})
+        if (encontro_id not in memoria or encontro_id in getattr(store, "convivencia_assuntos", {})
+                or convivencia_lembranca(encontro_id) is None):
+            return False
+        semana, bloco = getattr(store, "im_semana_atual", 0), getattr(store, "im_bloco_atual", "principal")
+        visita = getattr(store, "convivencia_visitas", {}).get(encontro_id)
+        if visita is None:
+            # Save anterior ao registro de bloco: só uma semana posterior é certamente outro momento.
+            return memoria[encontro_id] < semana
+        return (visita["semana"], visita["bloco"]) != (semana, bloco)
+
+    def convivencia_encerrado(encontro_id):
+        return encontro_id in getattr(store, "convivencia_memoria", {}) and not convivencia_reabre(encontro_id)
+
     def convivencia_agenda():
         semana = getattr(store, "im_semana_atual", 0)
         if not 1 <= semana <= 8 or getattr(store, "im_bloco_atual", "principal") not in FAVORES_BLOCOS:
@@ -66,7 +87,7 @@ init python:
             cid = encontro["cid"]
             if encontro.get("rota") and encontro["rota"] != current_route():
                 continue
-            if eid in memoria or cid in presentes:
+            if (eid in memoria and not convivencia_reabre(eid)) or cid in presentes:
                 continue
             primeira = convivencia_primeira_semana(cid, encontro["favor"])
             if primeira is None:
@@ -83,16 +104,18 @@ init python:
         return agenda
 
     def convivencia_elegiveis(lugar_id):
-        memoria = getattr(store, "convivencia_memoria", {})
         return [dict(e) for eid, e in convivencia_agenda().items()
-                if e["poi"] == lugar_id and eid not in memoria]
+                if e["poi"] == lugar_id and not convivencia_encerrado(eid)]
 
     def convivencia_registrar(encontro_id):
-        if encontro_id in getattr(store, "convivencia_memoria", {}) or encontro_id not in convivencia_agenda():
+        if convivencia_encerrado(encontro_id) or encontro_id not in convivencia_agenda():
             return False
         memoria = dict(getattr(store, "convivencia_memoria", {}))
         memoria[encontro_id] = store.im_semana_atual
         store.convivencia_memoria = memoria
+        visitas = dict(getattr(store, "convivencia_visitas", {}))
+        visitas[encontro_id] = {"semana": store.im_semana_atual, "bloco": store.im_bloco_atual}
+        store.convivencia_visitas = visitas
         return True
 
     def convivencia_nome(encontro_id):
@@ -115,3 +138,63 @@ init python:
             celina_mostrar("sessao", "acolher")
         else:
             favor_historia_pessoa(cid[len("favor_"):], "retorno_neutral")
+
+    # ---------------- lembranças do que a pessoa viveu num favor ----------------
+    # Resolvedores só leem o registro do favor e a posse. Devolvem uma variante
+    # fechada de CONVIVENCIA_LEMBRANCAS, ou None quando o fato não está no save.
+
+    def _cv_sergio():
+        escolhas = favor_estado("catalogo")
+        if "retorno" not in escolhas["etapas"] or not escolhas["escolhas"].get("atualizado_por_sergio"):
+            return None
+        return escolhas["escolhas"].get("formato")
+
+    def _cv_nair():
+        favor = favor_estado("feira")
+        if "retorno" not in favor["etapas"]:
+            return None
+        item = getattr(store, "favores_itens", {}).get("feira_luminaria", {}).get("estado")
+        devolvida = favor["escolhas"].get("luminaria_devolvida")
+        if devolvida is True and item == "devolvido":
+            return "devolvida"
+        if devolvida is False and item == "emprestado":
+            return "pendente"
+        return None
+
+    def _cv_danilo():
+        favor = favor_estado("copa_aterro")
+        site = favor["escolhas"].get("site")
+        if "retorno" not in favor["etapas"] or not isinstance(site, dict) or site.get("publica", 0) < 2:
+            return None
+        return site.get("politica")
+
+    CONVIVENCIA_RESOLVEDORES = {"sergio_feira": _cv_sergio, "nair_galeria": _cv_nair, "danilo_cafe": _cv_danilo}
+
+    def convivencia_lembranca(encontro_id):
+        regra = CONVIVENCIA_LEMBRANCAS.get(encontro_id)
+        if regra is None or encontro_id not in CONVIVENCIA_ENCONTROS:
+            return None
+        variante = CONVIVENCIA_RESOLVEDORES[encontro_id]()
+        return variante if variante in regra["variantes"] else None
+
+    def convivencia_assunto_visto(cid, assunto):
+        return any(r.get("assunto") == assunto and CONVIVENCIA_ENCONTROS.get(eid, {}).get("cid") == cid
+                   for eid, r in getattr(store, "convivencia_assuntos", {}).items())
+
+    def convivencia_tem_novidade(encontro_id):
+        # O mapa só precisa saber se há algo novo, nunca o que é.
+        return (encontro_id not in getattr(store, "convivencia_assuntos", {})
+                and convivencia_lembranca(encontro_id) is not None)
+
+    def convivencia_assunto_registrar(encontro_id):
+        """Chamada pela despedida, antes de registrar o encontro. Grava uma vez só."""
+        if encontro_id in getattr(store, "convivencia_assuntos", {}) or encontro_id not in convivencia_agenda():
+            return None
+        variante = convivencia_lembranca(encontro_id)
+        if variante is None:
+            return None
+        assuntos = dict(getattr(store, "convivencia_assuntos", {}))
+        assuntos[encontro_id] = {"assunto": CONVIVENCIA_LEMBRANCAS[encontro_id]["assunto"],
+                                 "variante": variante, "semana": store.im_semana_atual}
+        store.convivencia_assuntos = assuntos
+        return variante

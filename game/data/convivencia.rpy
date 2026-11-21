@@ -57,3 +57,12 @@ init python:
             "semana_min": 4, "semana_max": 8, "favor": "", "etapa": None,
             "label": "convivencia_" + _cv_id, "atividade": _cv_atividade,
         }
+
+    # Despedidas que lembram o que a pessoa fez num favor. Uma lembrança por
+    # encontro, só com variantes fechadas: texto digitado nunca entra aqui.
+    # O assunto é compartilhado por quem tiver outro encontro sobre o mesmo fato.
+    CONVIVENCIA_LEMBRANCAS = {
+        "sergio_feira": {"assunto": "catalogo:atualizacao", "variantes": ("catalogo", "vitrine")},
+        "nair_galeria": {"assunto": "feira:luminaria", "variantes": ("devolvida", "pendente")},
+        "danilo_cafe": {"assunto": "copa_aterro:espera", "variantes": ("ordem_completos", "janela_sorteio")},
+    }
