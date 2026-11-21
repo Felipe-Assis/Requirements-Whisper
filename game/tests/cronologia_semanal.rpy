@@ -18,8 +18,8 @@ testsuite cronologia_semanal:
         parameter caso = [(4, "_scene_13_retorno_casa_sem3", "Arquitetura", "desenhar a arquitetura"), (8, "_scene_19_testes_seguranca", "Implantação", "implantar o sistema")]
         $ chosen_job = "saude"
         run Jump(caso[1])
-        pause until screen "choice"
-        click "Continuar com a agenda atual."
+        pause until screen "agenda_virada"
+        click id "agenda_virada_comecar"
         pause until screen "im_parada"
         click id "im_parada_continuar"
         pause until screen "im_indicador_dia"

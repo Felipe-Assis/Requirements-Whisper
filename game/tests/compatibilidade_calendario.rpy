@@ -37,9 +37,9 @@ testsuite calendario_carregado:
         $ persistent.im_pular = True
     testcase saude:
         run FileLoad("saude", page="calendario76", confirm=False)
-        pause until eval renpy.get_screen("im_parada") or renpy.get_screen("choice")
-        if screen "choice":
-            click "Continuar com a agenda atual."
+        pause until eval renpy.get_screen("im_parada") or renpy.get_screen("agenda_virada")
+        if screen "agenda_virada":
+            click id "agenda_virada_comecar"
         pause until screen "im_parada"
         click id "im_parada_continuar"
         advance until "Quinta-feira da semana 3"

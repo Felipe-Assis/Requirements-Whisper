@@ -24,6 +24,11 @@ label rw_agenda_inspecao:
     "Fim da consulta à agenda."
     return
 
+label rw_agenda_virada:
+    call agenda_planejar_proxima(rw_agenda_semana)
+    "Fim da virada."
+    return
+
 label rw_agenda_noite_inspecao:
     call agenda_noite(3, "terca", mesmo_dia=True)
     "Fim da noite de inspeção."
@@ -84,6 +89,141 @@ testsuite agenda_semanal:
             assert eval renpy.get_widget("agenda_semanal", "agenda_grupo_terca") is not None
         keysym "K_ESCAPE"
         advance until "Fim da consulta à agenda."
+
+    testcase virada_sem_decisao_passa_de_uma_vez:
+        parameter caso = [("saude", 2), ("startup", 6), ("corporativo", 8)]
+        parameter maior = [False, True]
+        $ chosen_job = caso[0]
+        $ persistent.texto_maior = maior
+        $ rw_agenda_semana = caso[1]
+        run Jump("rw_agenda_virada")
+        pause until screen "agenda_virada"
+        assert not screen "choice"
+        assert eval renpy.get_widget("agenda_virada", "agenda_virada_rever") is None
+        assert eval renpy.get_widget("agenda_virada", "agenda_virada_mentora") is None
+        assert eval renpy.get_screen("agenda_virada").scope["abertura"]["titulo"].startswith("Semana %d · " % caso[1])
+        screenshot rw_insp.cap("virada_%s_s%d" % caso, maior)
+        click id "agenda_virada_comecar"
+        advance until "Fim da virada."
+        assert eval not agenda_estado(caso[1])["reservas"] and agenda_estado(caso[1])["acordo"] is None
+
+    testcase virada_com_noite_reserva_e_confirma:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ chosen_job = rota
+        $ rw_agenda_semana = 3
+        run Jump("rw_agenda_virada")
+        pause until screen "agenda_virada"
+        assert eval renpy.get_widget("agenda_virada", "agenda_virada_mentora") is None
+        click id "agenda_virada_rever"
+        pause until screen "agenda_semanal"
+        click id "agenda_aula_quinta"
+        click id "agenda_fechar"
+        pause until screen "choice"
+        click "Confirmar a semana"
+        advance until screen "agenda_virada"
+        assert eval agenda_estado(3)["acordo"] == {"quinta": "aula"} and not agenda_pendente(3)
+        assert eval any(AGENDA_FALAS_MENTORA[rota]["aula"] in h.what for h in _history_list)
+        click id "agenda_virada_comecar"
+        advance until "Fim da virada."
+        assert eval not agenda_estado(3)["realizadas"]
+
+    testcase quinta_startup_pedido_aceito_vira_grupo:
+        $ rw_agenda_semana = 2
+        run Jump("rw_agenda_virada")
+        pause until screen "agenda_virada"
+        assert eval "19:00–20:30" in renpy.get_screen("agenda_virada").scope["abertura"]["noites"]
+        screenshot rw_insp.cap("virada_startup_s2_decisao")
+        click id "agenda_virada_rever"
+        pause until screen "agenda_semanal"
+        click id "agenda_aula_quinta"
+        click id "agenda_pedir_quinta"
+        click id "agenda_fechar"
+        pause until screen "choice"
+        assert screen "say"
+        screenshot rw_insp.cap("pedido_quinta_startup")
+        click "Quero essa opção"
+        advance until screen "agenda_semanal"
+        assert eval agenda_estado(2)["quinta_autorizada"] and agenda_estado(2)["reservas"] == {"quinta": "aula"}
+        click id "agenda_liberar_quinta"
+        click id "agenda_grupo_quinta"
+        click id "agenda_fechar"
+        pause until screen "choice"
+        click "Confirmar a semana"
+        advance until screen "agenda_virada"
+        assert eval agenda_estado(2)["acordo"] == {"quinta": "grupo"}
+        assert eval any("quinta é da turma" in h.what for h in _history_list)
+        click id "agenda_virada_comecar"
+        advance until "Fim da virada."
+
+    testcase quinta_pedido_retirado_preserva_tudo:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ chosen_job = rota
+        $ agenda_preparar_semana(3)
+        $ agenda_reservar(3, "quinta", "aula")
+        $ agenda_confirmar(3)
+        $ rw_agenda_amizade = dict((c, get_friendship_point(c)) for c in route_contact_ids())
+        $ rw_agenda_semana = 3
+        run Jump("rw_agenda_virada")
+        pause until screen "agenda_virada"
+        click id "agenda_virada_rever"
+        pause until screen "agenda_semanal"
+        click id "agenda_pedir_quinta"
+        click id "agenda_fechar"
+        pause until screen "choice"
+        click "Retirar o pedido"
+        advance until screen "agenda_virada"
+        assert eval agenda_estado(3)["reservas"] == agenda_estado(3)["acordo"] == {"quinta": "aula"}
+        assert eval not agenda_estado(3)["quinta_autorizada"] and not agenda_pendente(3)
+        assert eval rw_agenda_amizade == dict((c, get_friendship_point(c)) for c in route_contact_ids())
+        click id "agenda_virada_comecar"
+        advance until "Fim da virada."
+
+    testcase combinar_depois_mantem_acordo_e_oferece_conversa:
+        $ rw_agenda_semana = 3
+        run Jump("rw_agenda_virada")
+        pause until screen "agenda_virada"
+        click id "agenda_virada_rever"
+        pause until screen "agenda_semanal"
+        click id "agenda_grupo_terca"
+        click id "agenda_fechar"
+        pause until screen "choice"
+        click "Combinar depois"
+        advance until screen "agenda_virada"
+        assert eval agenda_estado(3)["acordo"] is None and agenda_pendente(3)
+        assert eval renpy.get_widget("agenda_virada", "agenda_virada_mentora") is not None
+        click id "agenda_virada_mentora"
+        pause until screen "choice"
+        click "Confirmar a semana"
+        advance until screen "agenda_virada"
+        assert eval agenda_estado(3)["acordo"] == {"terca": "grupo"}
+        click id "agenda_virada_comecar"
+        advance until "Fim da virada."
+
+    testcase falta_lembrada_com_nova_janela:
+        $ agenda_preparar_semana(3)
+        $ agenda_reservar(3, "quinta", "aula")
+        $ agenda_confirmar(3)
+        $ agenda_fechar_noite(3, "quinta")
+        $ energia_semana = 8
+        $ rw_agenda_semana = 4
+        run Jump("rw_agenda_virada")
+        pause until screen "agenda_virada"
+        assert eval renpy.get_screen("agenda_virada").scope["abertura"]["aviso"] == AGENDA_FALAS_MENTORA["startup"]["falta"]
+        assert eval energia_semana == 8 and not agenda_estado(3)["realizadas"]
+        click id "agenda_virada_comecar"
+        advance until "Fim da virada."
+
+    testcase virada_save_load_comeca_uma_vez:
+        $ rw_agenda_semana = 3
+        run Jump("rw_agenda_virada")
+        pause until screen "agenda_virada"
+        run FileSave("rw_agenda_virada", confirm=False)
+        pause 0.3
+        run FileLoad("rw_agenda_virada", confirm=False)
+        pause until screen "agenda_virada"
+        click id "agenda_virada_comecar"
+        advance until "Fim da virada."
+        assert not screen "agenda_virada"
 
     testcase noite_oculta_fala_e_retorna:
         parameter rota = ["saude", "startup", "corporativo"]

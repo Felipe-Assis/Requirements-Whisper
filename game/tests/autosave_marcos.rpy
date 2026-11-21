@@ -41,9 +41,9 @@ testsuite autosave_marcos:
             pause until not screen "autosave_feedback"
         else:
             assert not screen "autosave_feedback"
-        advance until screen "choice"
+        advance until screen "agenda_virada"
         pause 0.3
-        click "Continuar com a agenda atual."
+        click id "agenda_virada_comecar"
         pause until screen "im_parada"
         assert eval renpy.can_load("rw-autosave-marcos-2") == ligado
         if eval ligado:

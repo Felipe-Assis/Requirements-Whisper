@@ -455,8 +455,8 @@ testsuite intermissoes:
         $ chosen_job = caso[0]
         $ set_time(*hora_anterior)
         run Call("im_ponto_parada", caso[1])
-        pause until screen "choice"
-        click "Continuar com a agenda atual."
+        pause until screen "agenda_virada"
+        click id "agenda_virada_comecar"
         pause until screen "im_parada"
         assert eval str(caso[1] + 1) in save_name
         click id "im_parada_continuar"
@@ -473,8 +473,8 @@ testsuite intermissoes:
         $ chosen_job = "startup"
         $ set_time(21, 45)
         run Call("im_ponto_parada", 2)
-        pause until screen "choice"
-        click "Continuar com a agenda atual."
+        pause until screen "agenda_virada"
+        click id "agenda_virada_comecar"
         pause until screen "im_parada"
         run FileSave("rw_virada_ponto", confirm=False)
         pause 0.3

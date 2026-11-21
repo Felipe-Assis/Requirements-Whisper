@@ -131,6 +131,188 @@ class AgendaTests(unittest.TestCase):
         self.assertFalse(self.ns['agenda_noite_disponivel'](8, 'quinta'))
 
 
+CINCO_TEMAS = {t: {'titulo': 'Título ' + t, 'ideias': [('a', 'A')]}
+               for t in ('hierarquia', 'criterio', 'capacidade', 'fila', 'ia')}
+
+
+class AgendaOrientacaoTests(unittest.TestCase):
+    """Abertura da semana: compromisso, noites, fala da mentora e próxima janela."""
+
+    def setUp(self):
+        self.store = SimpleNamespace(agenda_semanas={}, agenda_semana_atual=1,
+                                     im_noites_inicio={'saude': 1, 'startup': 1, 'corporativo': 1},
+                                     im_feitas={}, im_semana_atual=0, aprendizagem={},
+                                     universidade_caderno={}, IM_ACOES={})
+        self.rota = 'startup'
+        self.ns = dict(store=self.store, current_route=lambda: self.rota,
+                       _=lambda s: s, __=lambda s: s, im_nome=lambda cid: cid,
+                       UNIVERSIDADE_TEMAS=dict(CINCO_TEMAS),
+                       universidade_tema_inicial=lambda: next(
+                           (t for t in CINCO_TEMAS if t not in self.store.universidade_caderno.get(self.rota, {})), None),
+                       campus_ultima_visita=lambda acao, rota=None: 0,
+                       campus_novidade=lambda: None)
+        load_init('game/logic/agenda_semanal.rpy', self.ns)
+
+    def abrir(self, semana, rota):
+        self.rota = rota
+        self.ns['agenda_preparar_semana'](semana, rota)
+        return self.ns['agenda_abertura'](semana, rota)
+
+    def test_each_route_names_the_announced_work_of_the_week(self):
+        for rota in ('saude', 'startup', 'corporativo'):
+            for semana in range(2, 9):
+                with self.subTest(rota=rota, semana=semana):
+                    abertura = self.abrir(semana, rota)
+                    self.assertTrue(abertura['titulo'].startswith('Semana %d · ' % semana))
+                    self.assertTrue(abertura['fala'])
+                    self.assertEqual(self.ns['AGENDA_MENTORES'][rota], abertura['mentora'])
+        self.assertEqual('Semana 8 · implantação do Compasso', self.abrir(8, 'corporativo')['titulo'])
+
+    def test_three_mentors_do_not_share_the_same_lines(self):
+        for semana in range(2, 9):
+            falas = {self.abrir(semana, r)['fala'] for r in ('saude', 'startup', 'corporativo')}
+            self.assertEqual(3, len(falas), semana)
+
+    def test_mentor_recalls_the_recorded_decision_or_stays_neutral(self):
+        casos = (('startup', 3, 'st_d05_ambiguidade', 'almoço só', 'pro quadro'),
+                 ('saude', 4, 'saude_d12_had', 'resposta em branco', None),
+                 ('corporativo', 4, 'co_ok_caso_limite', 'pergunta pra central', None))
+        for rota, semana, did, adequada, revisada in casos:
+            with self.subTest(rota=rota):
+                self.store.aprendizagem = {}
+                neutra = self.abrir(semana, rota)['fala']
+                self.assertNotIn(adequada, neutra)
+                self.store.aprendizagem = {did: True}
+                self.assertIn(adequada, self.abrir(semana, rota)['fala'])
+                self.store.aprendizagem = {did: False}
+                fala = self.abrir(semana, rota)['fala']
+                self.assertNotIn(adequada, fala)
+                if revisada:
+                    self.assertIn(revisada, fala)
+
+    def test_decision_only_where_a_night_can_still_be_booked(self):
+        self.assertTrue(self.abrir(3, 'startup')['decisao'])
+        self.assertTrue(self.abrir(2, 'corporativo')['decisao'])
+        self.assertFalse(self.abrir(2, 'saude')['decisao'])
+        for rota in ('saude', 'startup', 'corporativo'):
+            for semana in (5, 6, 7, 8):
+                self.assertFalse(self.abrir(semana, rota)['decisao'], (rota, semana))
+
+    def test_nights_summary_shows_real_windows_and_exceptions(self):
+        startup2 = self.abrir(2, 'startup')['noites']
+        self.assertIn('18:30–20:00', startup2)
+        self.assertIn('19:00–20:30', startup2)
+        self.assertNotIn('19:00', self.abrir(3, 'startup')['noites'])
+        self.assertNotIn('19:00', self.abrir(2, 'corporativo')['noites'])
+        self.assertIn('mesmo dia', self.abrir(2, 'saude')['noites'])
+        self.assertIn('Sem noite no campus', self.abrir(6, 'startup')['noites'])
+
+    def test_next_window_points_to_the_next_bookable_week(self):
+        self.assertIn('semana 3', self.abrir(2, 'saude')['proxima'])
+        self.assertEqual('', self.abrir(3, 'startup')['proxima'])
+        self.assertNotIn('semana', self.abrir(6, 'startup')['proxima'])
+
+    def test_legacy_save_without_nights_gets_neutral_opening(self):
+        self.store.im_noites_inicio = {}
+        self.store.im_semana_atual = 3
+        self.rota = 'saude'
+        abertura = self.ns['agenda_abertura'](3, 'saude')
+        self.assertFalse(abertura['decisao'])
+        self.assertTrue(abertura['fala'])
+        self.assertEqual({}, self.store.agenda_semanas)
+
+    def test_missed_reservation_is_recalled_once_with_new_window_and_no_cost(self):
+        self.abrir(3, 'startup')
+        self.ns['agenda_reservar'](3, 'quinta', 'aula')
+        self.ns['agenda_confirmar'](3)
+        self.ns['agenda_fechar_noite'](3, 'quinta')
+        antes = deepcopy(self.store.agenda_semanas)
+        aviso = self.abrir(4, 'startup')['aviso']
+        self.assertTrue(aviso)
+        self.assertEqual(antes['startup'][3], self.store.agenda_semanas['startup'][3])
+        self.assertEqual('', self.abrir(5, 'startup')['aviso'])
+
+    def test_attended_or_free_night_is_not_called_a_miss(self):
+        self.abrir(3, 'saude')
+        self.ns['agenda_reservar'](3, 'quinta', 'aula')
+        self.ns['agenda_realizar'](3, 'quinta', 'aula')
+        self.ns['agenda_fechar_noite'](3, 'quinta')
+        self.ns['agenda_fechar_noite'](3, 'terca')
+        self.assertEqual('', self.abrir(4, 'saude')['aviso'])
+
+    def test_confirmation_line_follows_what_changed(self):
+        self.abrir(2, 'startup')
+        self.ns['agenda_solicitar_quinta'](2)
+        self.ns['agenda_renegociar_quinta'](2, True)
+        self.ns['agenda_reservar'](2, 'quinta', 'grupo')
+        self.assertIn('quinta é da turma', self.ns['agenda_fala_confirmacao'](2, 'startup'))
+        self.abrir(3, 'saude')
+        self.ns['agenda_reservar'](3, 'quinta', 'aula')
+        self.assertIn('Depois me conta como foi?', self.ns['agenda_fala_confirmacao'](3, 'saude'))
+        self.abrir(3, 'corporativo')
+        self.ns['agenda_reservar'](3, 'terca', 'grupo')
+        self.ns['agenda_confirmar'](3, 'corporativo')
+        self.ns['agenda_liberar'](3, 'terca', 'corporativo')
+        self.assertIn('deixar essa noite livre', self.ns['agenda_fala_confirmacao'](3, 'corporativo'))
+
+    def test_change_shows_what_was_agreed_and_what_is_proposed(self):
+        self.abrir(3, 'startup')
+        self.ns['agenda_reservar'](3, 'quinta', 'aula')
+        self.ns['agenda_confirmar'](3)
+        self.ns['agenda_liberar'](3, 'quinta')
+        self.ns['agenda_reservar'](3, 'terca', 'grupo')
+        texto = self.ns['agenda_descrever_mudanca'](3)
+        self.assertIn('Estava combinado', texto)
+        self.assertIn('Você propõe', texto)
+        self.assertIn('Curso aberto → Livre', texto)
+
+    def test_thursday_hint_names_the_mentor_at_each_step(self):
+        self.abrir(2, 'startup')
+        estado = self.ns['agenda_estado'](2)
+        self.assertIn('st_mentora', self.ns['agenda_dica_quinta'](2, estado))
+        self.ns['agenda_solicitar_quinta'](2)
+        self.assertIn('st_mentora', self.ns['agenda_dica_quinta'](2, estado))
+        self.ns['agenda_renegociar_quinta'](2, True)
+        self.assertIn('st_mentora', self.ns['agenda_dica_quinta'](2, estado))
+        self.assertEqual(3, len({self.ns['agenda_dica_quinta'](2, dict(estado, pedido_quinta=p, quinta_autorizada=a))
+                                 for p, a in ((False, False), (True, False), (False, True))}))
+
+    def test_declining_thursday_request_keeps_reservation_and_agreement(self):
+        self.abrir(2, 'startup')
+        self.ns['agenda_reservar'](2, 'quinta', 'aula')
+        self.ns['agenda_confirmar'](2)
+        self.ns['agenda_solicitar_quinta'](2)
+        self.assertFalse(self.ns['agenda_renegociar_quinta'](2, False))
+        estado = self.ns['agenda_estado'](2)
+        self.assertEqual(({'quinta': 'aula'}, {'quinta': 'aula'}, False), (estado['reservas'], estado['acordo'], estado['quinta_autorizada']))
+        self.assertFalse(self.ns['agenda_pendente'](2))
+
+    def test_course_suggestion_uses_real_topic_list_without_fixed_count(self):
+        self.abrir(3, 'startup')
+        caderno = self.store.universidade_caderno.setdefault('startup', {})
+        for tema in ('hierarquia', 'criterio', 'capacidade'):
+            caderno[tema] = {'ideia': 'a'}
+        self.assertFalse(self.ns['agenda_todas_folhas_guardadas']())
+        self.assertIn('Título fila', self.ns['agenda_efeito']('aula'))
+        caderno.update(fila={'ideia': 'a'}, ia={'ideia': 'a'})
+        self.assertTrue(self.ns['agenda_todas_folhas_guardadas']())
+        efeito = self.ns['agenda_efeito']('aula')
+        self.assertIn('caderno', efeito)
+        self.assertNotIn('três', efeito)
+
+    def test_published_helper_from_course_takes_precedence(self):
+        self.ns['universidade_todas_guardadas'] = lambda rota=None: True
+        self.assertTrue(self.ns['agenda_todas_folhas_guardadas']())
+
+    def test_group_effect_names_the_concrete_reason_to_return(self):
+        self.abrir(3, 'saude')
+        self.assertIn('45 min', self.ns['agenda_efeito']('grupo'))
+        self.ns['campus_ultima_visita'] = lambda acao, rota=None: 2
+        self.assertIn('Sentar com a turma', self.ns['agenda_efeito']('grupo'))
+        self.ns['campus_novidade'] = lambda: (('bancada',), 'fala')
+        self.assertIn('lembrete que sumiu', self.ns['agenda_efeito']('grupo'))
+
+
 class NightBlocksTests(unittest.TestCase):
     def setUp(self):
         world.CampusRoutineTests.setUp(self)
