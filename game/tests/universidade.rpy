@@ -30,6 +30,11 @@ init python:
         for tema, dado in UNIVERSIDADE_TEMAS.items():
             rw_universidade_nota(rota, tema)
 
+    def rw_universidade_ate(rota, *temas):
+        # Guarda as folhas pedidas; a próxima nova passa a abrir a aula.
+        for tema in temas:
+            rw_universidade_nota(rota, tema)
+
     def rw_universidade_nota(rota, tema):
         dado = UNIVERSIDADE_TEMAS[tema]
         store.universidade_caderno.setdefault(rota, {})[tema] = {"semana": 1, "modo": "experimentar",
@@ -210,3 +215,102 @@ testsuite universidade:
         click id "uni_concluir"
         advance until "Retorno da aula."
         assert eval universidade_caderno["startup"]["criterio"]["experimento"]["laboratorio_anterior"]
+
+    testcase fila_hipotese_resultado_e_comparacao:
+        $ rw_universidade_preparar("startup")
+        $ rw_universidade_ate("startup", "hierarquia", "criterio", "capacidade")
+        run Jump("rw_universidade_executar")
+        advance until screen "universidade_aula"
+        assert eval universidade_atividade["tema"] == "fila"
+        click id "uni_modo_experimentar"
+        pause until eval universidade_atividade.get("modo") == "experimentar"
+        # Sem aposta a fila não roda: a folha pede a hipótese antes.
+        click id "uni_fila_rodar_pilha"
+        pause 0.2
+        assert eval universidade_atividade["rodadas"] == {} and "P-09" in universidade_atividade["feedback"]
+        click id "uni_fila_hip_p09"
+        pause until eval universidade_atividade.get("hipotese") == "P-09"
+        click id "uni_fila_rodar_pilha"
+        pause until eval "pilha" in universidade_atividade["rodadas"]
+        assert eval universidade_atividade["rodadas"]["pilha"]["ordem"][0] == "P-12"
+        run FileSave("rw_uni_fila", confirm=False)
+        pause 0.3
+        $ universidade_atividade["rodadas"].clear()
+        run FileLoad("rw_uni_fila", confirm=False)
+        pause until screen "universidade_aula"
+        pause until eval "pilha" in universidade_atividade.get("rodadas", {})
+        click id "uni_fila_rodar_chegada"
+        pause until eval "chegada" in universidade_atividade["rodadas"]
+        assert eval renpy.get_widget("universidade_aula", "uni_fila_coluna_pilha") is not None
+        assert eval renpy.get_widget("universidade_aula", "uni_fila_coluna_chegada") is not None
+        pause 0.3
+        screenshot rw_insp.cap("universidade_fila_comparacao", False)
+        click id "uni_ideia_desempate"
+        click id "uni_concluir"
+        advance until "Retorno da aula."
+        assert eval (game_hour, game_minute, im_minutos, energia_semana) == (19, 30, 30, 7)
+        assert eval "universidade_startup_fila" in registros
+        assert eval "P-09" in universidade_caderno["startup"]["fila"]["observacao"]
+        assert eval universidade_caderno["startup"]["fila"]["primeira_acao"].startswith("Montei minha fila")
+
+    testcase ia_mesma_taxa_erros_diferentes:
+        parameter maior = [False, True]
+        $ rw_universidade_preparar("corporativo")
+        $ persistent.texto_maior = maior
+        $ rw_universidade_ate("corporativo", "hierarquia", "criterio", "capacidade", "fila")
+        run Jump("rw_universidade_executar")
+        advance until screen "universidade_aula"
+        assert eval universidade_atividade["tema"] == "ia"
+        click id "uni_modo_experimentar"
+        pause until eval universidade_atividade.get("modo") == "experimentar"
+        click id "uni_ia_hip_igual"
+        pause until eval universidade_atividade.get("hipotese") == "igual"
+        click id "uni_ia_abrir_a"
+        pause until eval universidade_atividade["abertos"] == ["a"]
+        click id "uni_ia_abrir_b"
+        pause until eval universidade_atividade["abertos"] == ["a", "b"]
+        assert eval "tanto fazia" in universidade_atividade["feedback"]
+        click id "uni_ia_usar_a"
+        pause until eval universidade_atividade.get("uso") == "a"
+        pause 0.3
+        screenshot rw_insp.cap("universidade_ia_conferencia", maior)
+        click id "uni_ideia_tipo_erro"
+        click id "uni_concluir"
+        advance until "Retorno da aula."
+        assert eval "dois urgentes" in universidade_caderno["corporativo"]["ia"]["observacao"]
+        assert eval universidade_todas_guardadas("corporativo")
+
+    testcase cinco_folhas_no_toque_e_ementa_so_leitura:
+        parameter maior = [False, True]
+        $ rw_universidade_preparar("saude")
+        $ persistent.texto_maior = maior
+        run Jump("rw_universidade_executar")
+        advance until eval renpy.get_screen("choice") or renpy.get_screen("universidade_aula")
+        if eval renpy.get_screen("choice"):
+            click "Ficar na mesa da sala de estudo"
+        advance until screen "universidade_aula"
+        assert eval all(renpy.get_widget("universidade_aula", "uni_tema_" + t) is not None for t in UNIVERSIDADE_TEMAS)
+        click id "uni_tema_ia"
+        pause until eval universidade_atividade.get("tema") == "ia"
+        click id "uni_tema_fila"
+        pause until eval universidade_atividade.get("tema") == "fila"
+        $ rw_uni_antes = (dict(universidade_caderno), set(registros), im_minutos, energia_semana)
+        click id "uni_ementa"
+        pause until eval renpy.get_widget("universidade_aula", "uni_ementa_corpo") is not None
+        pause 0.3
+        screenshot rw_insp.cap("universidade_ementa_aula", maior)
+        click id "uni_ementa"
+        pause until eval renpy.get_widget("universidade_aula", "uni_ementa_corpo") is None
+        assert eval universidade_atividade["tema"] == "fila"
+        click id "uni_adiar"
+        advance until "Retorno da aula."
+        assert eval (dict(universidade_caderno), set(registros), im_minutos, energia_semana) == rw_uni_antes
+        # A tela que o caderno abre não tem ação além de fechar.
+        run Show("universidade_ementa_tela", rota="saude")
+        pause until screen "universidade_ementa_tela"
+        assert eval "Curso aberto de Computação Aplicada" in universidade_ementa("saude")["titulo"]
+        pause 0.3
+        screenshot rw_insp.cap("universidade_ementa_tela", maior)
+        click id "uni_ementa_fechar"
+        pause until not screen "universidade_ementa_tela"
+        assert eval set(registros) == rw_uni_antes[1]

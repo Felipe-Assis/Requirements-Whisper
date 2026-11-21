@@ -12,9 +12,179 @@ init python:
         store.universidade_atividade = {"rota": current_route(), "tema": tema, "modo": "", "ideia": "",
             "ordem": ["enfeite", "lista", "resposta"], "pendente": False, "antes": 3, "depois": 3,
             "defeito": False, "testado": False, "guardado": False, "cartoes": [], "interacoes": 0,
+            "hipotese": "", "juntar": False, "rodadas": {}, "abertos": [], "uso": "",
+            "primeira_acao": "", "observacao": "",
             "laboratorio_anterior": laboratorio, "feedback": (universidade_pergunta_bancada() if laboratorio
                 else _("Escolha como quer participar da aula."))}
         return True
+
+    def universidade_rotulo_estado(estado):
+        return {"nova": _("Folha nova"), "guardada": _("No caderno · rever"),
+                "preparada": _("Preparada para o estágio · rever"),
+                "aplicada": _("Aplicada no estágio · rever")}[estado]
+
+    def universidade_rotulo_modo(tema, modo):
+        return UNIVERSIDADE_TEMAS[tema].get("modos", {}).get(modo) or dict(UNIVERSIDADE_MODOS)[modo]
+
+    def universidade_folhas_novas(rota=None):
+        return [t for t in UNIVERSIDADE_TEMAS if universidade_estado_tema(t, rota) == "nova"]
+
+    def universidade_todas_guardadas(rota=None):
+        return not universidade_folhas_novas(rota)
+
+    def universidade_convite(rota=None):
+        # Fala de boas-vindas: a folha que abre primeiro e, se houver, uma das folhas novas do catálogo.
+        novas = universidade_folhas_novas(rota)
+        if not novas:
+            return ""
+        if len(novas) == 1:
+            return __("Hoje a mesa é sua. Falta só uma folha: quer {a}?").format(a=__(UNIVERSIDADE_TEMAS[novas[0]]["convite"]))
+        outra = next((t for t in UNIVERSIDADE_NOVIDADES if t in novas[1:]), novas[1])
+        return __("Hoje a mesa é sua. Quer {a} ou {b}?").format(
+            a=__(UNIVERSIDADE_TEMAS[novas[0]]["convite"]), b=__(UNIVERSIDADE_TEMAS[outra]["convite"]))
+
+    # Primeira ação com resultado e a observação que ela produziu. Nada sobrescreve
+    # o primeiro registro; atividades de saves antigos ganham as chaves aqui.
+    def universidade_marcar(a, acao, observacao):
+        if not a.get("primeira_acao"):
+            a["primeira_acao"] = acao
+        if not a.get("observacao"):
+            a["observacao"] = observacao
+
+    def universidade_hora(minutos):
+        return "%d:%02d" % (18 + minutos // 60, minutos % 60)
+
+    def universidade_fila_rodar(regra, juntar=False):
+        repetido = UNIVERSIDADE_FILA_REPETIDO[1]
+        pedidos = [p for p in UNIVERSIDADE_FILA if not (juntar and p["id"] == repetido)]
+        # sorted é estável: sem desempate declarado, vale a ordem da pilha.
+        if regra == "chegada":
+            ordem = sorted(pedidos, key=lambda p: (p["prioridade"], p["chegada"]))
+        else:
+            ordem = sorted(pedidos, key=lambda p: p["prioridade"])
+        inicio, espera = {}, {}
+        for i, p in enumerate(ordem):
+            inicio[p["id"]] = UNIVERSIDADE_FILA_INICIO + i * UNIVERSIDADE_FILA_ATENDIMENTO
+            espera[p["id"]] = inicio[p["id"]] - p["chegada"]
+        return {"regra": regra, "juntar": bool(juntar), "ordem": [p["id"] for p in ordem],
+                "inicio": inicio, "espera": espera, "fora": [repetido] if juntar else []}
+
+    def universidade_fila_pedido(pid):
+        return next(p for p in UNIVERSIDADE_FILA if p["id"] == pid)
+
+    def universidade_fila_resultado(a, regra):
+        r = universidade_fila_rodar(regra, a.get("juntar"))
+        a.setdefault("rodadas", {})[regra] = r
+        p9, p12 = UNIVERSIDADE_FILA_EMPATE
+        e9, e12 = r["espera"][p9], r["espera"][p12]
+        hip = a.get("hipotese")
+        if not hip:
+            texto = __("Exemplo: com desempate por chegada, o {a} ({ha}) passa na frente do {b} ({hb}). Troque a regra e compare quem espera.").format(
+                a=p9, b=p12, ha=universidade_hora(universidade_fila_pedido(p9)["chegada"]), hb=universidade_hora(universidade_fila_pedido(p12)["chegada"]))
+        elif regra == "pilha" and hip == p9:
+            texto = __("A fila chamou o {b} primeiro. O {a} chegou antes e esperou {ea} min; o {b}, {eb}. Ninguém escolheu isso: o empate ficou com a ordem da pilha.").format(a=p9, b=p12, ea=e9, eb=e12)
+        elif regra == "pilha":
+            texto = __("Deu {b}, como você previu, mas por acaso: o empate ficou com a ordem da pilha. O {a} chegou antes e esperou {ea} min.").format(a=p9, b=p12, ea=e9)
+        elif hip == p9:
+            texto = __("Deu {a}, como você previu: chegou às {ha}, antes do {b}. Esperou {ea} min; o {b}, {eb}.").format(
+                a=p9, b=p12, ea=e9, eb=e12, ha=universidade_hora(universidade_fila_pedido(p9)["chegada"]))
+        else:
+            texto = __("A fila chamou o {a}: no desempate por chegada, quem chegou às {ha} passa na frente do {b}, das {hb}.").format(
+                a=p9, b=p12, ha=universidade_hora(universidade_fila_pedido(p9)["chegada"]), hb=universidade_hora(universidade_fila_pedido(p12)["chegada"]))
+        mais = max(r["ordem"], key=lambda pid: r["espera"][pid])
+        texto += " " + __("Quem mais esperou: {id}, {n} min.").format(id=mais, n=r["espera"][mais])
+        if r["fora"]:
+            sumido = universidade_fila_pedido(r["fora"][0])
+            texto += " " + __("Surpresa: o {id} sumiu da fila. A {quem} ia embora sem o cartaz só porque o pedido tinha a mesma descrição do {outro}.").format(
+                id=sumido["id"], quem=__(sumido["quem"]).lower(), outro=UNIVERSIDADE_FILA_REPETIDO[0])
+        if len(a["rodadas"]) > 1:
+            texto += " " + _("Compare as duas colunas: só o desempate mudou.")
+        a["feedback"] = texto
+        if hip:
+            universidade_marcar(a, __("Montei minha fila: apostei no {hip} e rodei {regra}.").format(
+                hip=hip, regra=__(dict(UNIVERSIDADE_FILA_REGRAS)[regra])), texto)
+        else:
+            universidade_marcar(a, _("Vi um exemplo pronto da fila."), texto)
+        return True
+
+    def universidade_ia_placar(sugestao):
+        perdidos = [c["id"] for c in UNIVERSIDADE_CHAMADOS if c["urgente"] and not c[sugestao]]
+        alarmes = [c["id"] for c in UNIVERSIDADE_CHAMADOS if c[sugestao] and not c["urgente"]]
+        total = len(UNIVERSIDADE_CHAMADOS)
+        return {"acertos": total - len(perdidos) - len(alarmes), "total": total, "perdidos": perdidos, "alarmes": alarmes}
+
+    def universidade_ia_conferencia(sugestao):
+        # A sugestão só põe os alertas na frente; todos os chamados continuam abertos.
+        ordem = ([c for c in UNIVERSIDADE_CHAMADOS if c[sugestao]]
+                 + [c for c in UNIVERSIDADE_CHAMADOS if not c[sugestao]])
+        posicoes = [i + 1 for i, c in enumerate(ordem) if c["urgente"]]
+        return {"ordem": [c["id"] for c in ordem], "posicoes_urgentes": posicoes,
+                "minutos_ultimo_urgente": (posicoes[-1] - 1) * UNIVERSIDADE_IA_CONFERENCIA,
+                "minutos_alarmes": len(universidade_ia_placar(sugestao)["alarmes"]) * UNIVERSIDADE_IA_CONFERENCIA}
+
+    def universidade_ia_texto_erros(sugestao):
+        if sugestao == "a":
+            return _("A sugestão A não deu nenhum alarme falso, mas deixou passar dois urgentes: o vazamento perto do quadro de luz e o cheiro de queimado na copa.")
+        return _("A sugestão B marcou os três urgentes, mas errou dois chamados comuns: o projetor da sala 12 e a senha do wi-fi viraram alarme falso.")
+
+    def universidade_ia_abrir(a, sugestao):
+        abertos = a.setdefault("abertos", [])
+        if sugestao not in abertos:
+            abertos.append(sugestao)
+        texto = universidade_ia_texto_erros(sugestao)
+        if len(abertos) > 1:
+            texto += " " + _("Mesmos seis de oito, erros bem diferentes.") + " " + {
+                "igual": _("Você achou que tanto fazia: a taxa é igual, o custo do erro não."),
+                "a": _("Você apostou na A: ela não incomoda ninguém à toa, mas duas urgências ficam sem alerta."),
+                "b": _("Você apostou na B: ela faz alguém conferir dois chamados à toa, mas nenhuma urgência fica sem alerta."),
+                }.get(a.get("hipotese"), "")
+        a["feedback"] = texto
+        apostas = {"a": _("na sugestão A"), "b": _("na sugestão B"), "igual": _("que tanto fazia")}
+        universidade_marcar(a, __("Abri os erros: apostei {aposta} e comecei pela {sugestao}.").format(
+            aposta=__(apostas[a["hipotese"]]), sugestao=__(dict(UNIVERSIDADE_IA_SUGESTOES)[sugestao])), texto)
+
+    def universidade_ia_usar(a, sugestao):
+        a["uso"] = sugestao
+        c = universidade_ia_conferencia(sugestao)
+        ultimo = c["posicoes_urgentes"][-1]
+        if c["minutos_alarmes"]:
+            texto = __("Com a {s}, o último urgente é conferido em {p}º lugar, uns {m} minutos depois. Os alarmes falsos custaram {f} minutos de conferência. Nenhum chamado foi fechado.").format(
+                s=sugestao.upper(), p=ultimo, m=c["minutos_ultimo_urgente"], f=c["minutos_alarmes"])
+        else:
+            texto = __("Com a {s} ordenando a conferência, o último urgente só é conferido em {p}º lugar, uns {m} minutos depois. Nenhum chamado foi fechado: a fila só mudou de ordem.").format(
+                s=sugestao.upper(), p=ultimo, m=c["minutos_ultimo_urgente"])
+        a["feedback"] = texto
+        universidade_marcar(a, __("Ordenei a conferência pela {sugestao}.").format(
+            sugestao=__(dict(UNIVERSIDADE_IA_SUGESTOES)[sugestao])), texto)
+
+    def universidade_tem_resultado(a):
+        if a["tema"] == "fila":
+            return bool(a.get("rodadas"))
+        if a["tema"] == "ia":
+            return bool(a.get("abertos") or a.get("uso"))
+        return bool(a["interacoes"])
+
+    def universidade_observacao(tema, rota=None):
+        # Para retomadas: {} quando a nota não existe ou veio de um save sem histórico.
+        nota = store.universidade_caderno.get(rota or current_route(), {}).get(tema)
+        if not nota or not (nota.get("primeira_acao") or nota.get("observacao")):
+            return {}
+        return {"primeira_acao": nota.get("primeira_acao", ""), "observacao": nota.get("observacao", "")}
+
+    def universidade_ementa(rota=None):
+        # Só leitura: mesma forma de universidade_documentos, para o caderno anexar.
+        rota = rota or current_route()
+        dados = getattr(store, "IM_ACOES", {}).get("aula", {})
+        texto = _("Curso de extensão aberto a quem cursa a faculdade, nas quintas reservadas na agenda. Aqui dá para montar uma fila de pedidos, comparar as sugestões de uma IA ou experimentar outra versão de uma tela. Você escolhe uma folha por vez.")
+        texto += "\n\n" + __("Cada encontro usa {n} min e {e} de energia, cobrados uma vez na noite. Ler esta ementa não gasta tempo nem energia.").format(
+            n=dados.get("min", 60), e=abs(dados.get("energia", -1)))
+        texto += "\n\n" + _("Folhas")
+        for tema, dado in UNIVERSIDADE_TEMAS.items():
+            texto += "\n• " + __(dado["titulo"]) + " · " + __(universidade_rotulo_estado(universidade_estado_tema(tema, rota)))
+            texto += "\n  " + __(dado["resumo"])
+        texto += "\n\n" + _("Os exemplos são fictícios. Guardar uma folha não aprova nada no estágio: a ideia só vira aplicação numa operação de verdade.")
+        return {"id": "universidade_ementa_" + rota, "titulo": _("Curso aberto de Computação Aplicada"),
+                "origem": _("Aula aberta da faculdade"), "estado": _("Ementa"), "corpo": texto}
 
     def universidade_pergunta_bancada():
         return _("Na bancada, Cancelar deixou só dois dos três lembretes. Aqui a versão foi corrigida. Cancele e confira quantos ficam.")
@@ -37,12 +207,19 @@ init python:
         if not a or modo not in dict(UNIVERSIDADE_MODOS):
             return False
         a["modo"] = modo
-        a["feedback"] = (_("Faça uma escolha na folha e observe o que muda.") if modo == "experimentar" else
-            UNIVERSIDADE_TEMAS[a["tema"]]["debate"])
+        a["feedback"] = ((UNIVERSIDADE_TEMAS[a["tema"]].get("inicio") or _("Faça uma escolha na folha e observe o que muda."))
+            if modo == "experimentar" else UNIVERSIDADE_TEMAS[a["tema"]]["debate"])
         if a.get("laboratorio_anterior"):
             a["feedback"] = universidade_pergunta_bancada()
         if modo == "exemplo":
-            if a["tema"] == "hierarquia":
+            if a["tema"] == "fila":
+                universidade_fila_resultado(a, "chegada")
+            elif a["tema"] == "ia":
+                for sugestao, _rotulo in UNIVERSIDADE_IA_SUGESTOES:
+                    if sugestao not in a.setdefault("abertos", []):
+                        a["abertos"].append(sugestao)
+                a["feedback"] = _("Exemplo: as duas acertaram seis de oito. A deixou passar dois urgentes; B deu dois alarmes falsos. Numa fila de conferência, perder uma urgência custa mais. Ordene a conferência pelas duas e compare.")
+            elif a["tema"] == "hierarquia":
                 a["ordem"] = ["resposta", "lista", "enfeite"]
                 a["guardado"] = True
                 a["feedback"] = _("Exemplo: a resposta da ação vem antes do enfeite. Agora compare com a ordem anterior.")
@@ -54,6 +231,7 @@ init python:
             else:
                 a["cartoes"] = ["amostra", "rotulos"]
                 a["feedback"] = _("Exemplo: 45 + 30 = 75 minutos. O ensaio de feedback ficou de fora e precisa de outra combinação.")
+            universidade_marcar(a, _("Vi um exemplo pronto."), a["feedback"])
             a["interacoes"] += 1
         return True
 
@@ -62,13 +240,41 @@ init python:
         if not a or not a["modo"]:
             return False
         tema = a["tema"]
-        if tema == "hierarquia" and acao == "organizar" and valor in a["ordem"]:
+        if tema == "fila" and acao == "hipotese" and valor in UNIVERSIDADE_FILA_EMPATE:
+            a["hipotese"] = valor
+            a["feedback"] = __("Você chamaria o {id}. Agora escolha uma regra e rode a fila.").format(id=valor)
+        elif tema == "fila" and acao == "juntar":
+            a["juntar"] = not a.get("juntar")
+            a["feedback"] = (__("Os dois cartazes viraram um pedido só. Rode a fila e veja o que acontece com a {quem}.").format(
+                quem=__(universidade_fila_pedido(UNIVERSIDADE_FILA_REPETIDO[1])["quem"]).lower()) if a["juntar"]
+                else __("Os cartazes voltaram a ser dois pedidos: {a} e {b}.").format(a=UNIVERSIDADE_FILA_REPETIDO[0], b=UNIVERSIDADE_FILA_REPETIDO[1]))
+        elif tema == "fila" and acao == "rodar" and valor in dict(UNIVERSIDADE_FILA_REGRAS):
+            if not a.get("hipotese"):
+                a["feedback"] = UNIVERSIDADE_TEMAS["fila"]["inicio"]
+                return False
+            universidade_fila_resultado(a, valor)
+        elif tema == "ia" and acao == "hipotese" and valor in ("a", "b", "igual"):
+            a["hipotese"] = valor
+            a["feedback"] = (_("Você acha que tanto faz. Abra os erros de cada uma e confira.") if valor == "igual"
+                else __("Você apostou na sugestão {s}. Abra os erros de cada uma antes de decidir.").format(s=valor.upper()))
+        elif tema == "ia" and acao in ("abrir", "usar") and valor in dict(UNIVERSIDADE_IA_SUGESTOES):
+            if not a.get("hipotese"):
+                a["feedback"] = UNIVERSIDADE_TEMAS["ia"]["inicio"]
+                return False
+            if acao == "abrir":
+                universidade_ia_abrir(a, valor)
+            else:
+                universidade_ia_usar(a, valor)
+        elif tema == "hierarquia" and acao == "organizar" and valor in a["ordem"]:
             a["ordem"] = [valor] + [i for i in a["ordem"] if i != valor]
             a["feedback"] = (_("A confirmação apareceu primeiro. Ela ajuda a conferir o clique; os dados da lista ainda precisam ser observados.")
                 if valor == "resposta" else _("A ordem mudou. Tente encontrar a tarefa e a resposta sem procurar por toda a folha."))
+            nomes = {"resposta": _("a resposta da ação"), "lista": _("a lista"), "enfeite": _("o enfeite")}
+            universidade_marcar(a, __("Tentativa própria: pus {item} no topo da folha.").format(item=__(nomes[valor])), a["feedback"])
         elif tema == "hierarquia" and acao == "guardar":
             a["guardado"] = True
             a["feedback"] = _("Lembrete guardado · apareceu na lista. A mesma resposta precisa ser perceptível sem depender só da cor.")
+            universidade_marcar(a, _("Tentativa própria: guardei um lembrete e procurei a resposta."), a["feedback"])
         elif tema == "criterio" and acao == "defeito":
             a["defeito"] = not a["defeito"]
             a["antes"], a["depois"], a["testado"] = 3, 3, False
@@ -79,6 +285,8 @@ init python:
             a["depois"] = 2 if a["defeito"] else 3
             a["feedback"] = (_("A tela disse Cancelado, mas um lembrete sumiu. A mensagem não basta para conferir os dados.")
                 if a["defeito"] else _("Cancelado: os mesmos três lembretes continuam. Situação, ação e resultado ficaram verificáveis."))
+            universidade_marcar(a, (_("Tentativa própria: cancelei na versão que perde um item.") if a["defeito"]
+                else _("Tentativa própria: cancelei na versão que preserva a lista.")), a["feedback"])
         elif tema == "criterio" and acao == "criterio" and valor in ("impressao", "observavel"):
             a["feedback"] = (_("'Funcionar bem' ainda depende da impressão de quem lê. Que dado outra pessoa poderia comparar?")
                 if valor == "impressao" else _("'Ao cancelar, conservar os mesmos lembretes' permite comparar a lista antes e depois. Experimente as duas versões."))
@@ -88,6 +296,7 @@ init python:
             a["feedback"] = (__ ("{n} de 90 minutos. {consequencia}").format(n=minutos, consequencia=(
                 _("Passou do tempo: escolha o que fica de fora ou combine outro prazo.") if minutos > 90 else
                 _("Cabe no tempo. O que ficou de fora continua precisando de uma conversa."))))
+            universidade_marcar(a, _("Tentativa própria: montei a tarde com os cartões."), a["feedback"])
         else:
             return False
         a["interacoes"] += 1
@@ -107,7 +316,7 @@ init python:
     def universidade_pode_concluir():
         a = store.universidade_atividade
         return bool(a and a["rota"] == current_route() and universidade_estado_tema(a["tema"]) == "nova"
-                    and a["modo"] and a["ideia"] and a["interacoes"])
+                    and a["modo"] and a["ideia"] and a["interacoes"] and universidade_tem_resultado(a))
 
     def universidade_concluir(preparar=False):
         if not universidade_pode_concluir():
@@ -116,7 +325,8 @@ init python:
         a = store.universidade_atividade
         por_rota = store.universidade_caderno.setdefault(current_route(), {})
         por_rota[a["tema"]] = {"semana": store.im_semana_atual, "modo": a["modo"],
-            "ideia": a["ideia"], "experimento": deepcopy(a), "aplicacao": None}
+            "ideia": a["ideia"], "experimento": deepcopy(a), "aplicacao": None,
+            "primeira_acao": a.get("primeira_acao", ""), "observacao": a.get("observacao", "")}
         im_registrar_extra("universidade_%s_%s" % (current_route(), a["tema"]))
         if preparar:
             universidade_apoiar(a["tema"])
@@ -171,7 +381,11 @@ init python:
         for tema, nota in store.universidade_caderno.get(rota, {}).items():
             dado = UNIVERSIDADE_TEMAS[tema]
             texto = __(dado["nota"]) + __ ("\n\nComo participei: {modo}\nIdeia que escolhi: {ideia}").format(
-                modo=__(dict(UNIVERSIDADE_MODOS)[nota["modo"]]), ideia=__(dict(dado["ideias"])[nota["ideia"]]))
+                modo=__(universidade_rotulo_modo(tema, nota["modo"])), ideia=__(dict(dado["ideias"])[nota["ideia"]]))
+            if nota.get("primeira_acao"):
+                texto += "\n" + __("Primeira ação: {acao}").format(acao=nota["primeira_acao"])
+            if nota.get("observacao"):
+                texto += "\n" + __("O que observei: {obs}").format(obs=nota["observacao"])
             aplicacao = nota["aplicacao"]
             if aplicacao:
                 operacoes = {"organizar": _("Reorganização"), "ensaio": _("Ensaio"), "operacao": _("Operação no chamado"),
