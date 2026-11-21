@@ -71,6 +71,8 @@ label co_18_implantacao_avaliacao:
     show co_qualidade serious at compasso_posicao(center_zoom)
     with dissolve
     co_qualidade "Critério de parada: zero registro corrompido. Não deu zero."
+    if co_ensaio_reversao:
+        co_qualidade "O registro do ensaio dizia: filiais só por amostra, sem Belém. A janela achou o que a amostra não leu."
     co_qualidade "[player_name], faltam menos de duas horas de janela. Fala o que você faria."
 
     # Pista de ajudar a Ingrid no ensaio (semana 7). Fora da contagem.
@@ -115,7 +117,8 @@ label co_18_implantacao_avaliacao:
 
     co_qualidade "Registrando. Não é incidente: nada parou, ninguém ficou sem serviço. É problema: tem uma causa para investigar com calma."
     co_legado "Rodando o script de reversão do passo quatro. O mesmo que a gente testou no ensaio."
-    "{i}Em seis minutos, a tabela de histórico volta ao estado de antes da carga. O resto do Compasso continua no lugar.{/i}"
+    # O texto depende da reversão escolhida no ensaio da semana 5 (co_ensaio.rpy).
+    call co_janela_reversao from _co18_janela_reversao
 
     $ rw_audio_direct("recuperacao")
     $ set_time(2, 30)
@@ -165,6 +168,8 @@ label co_18_implantacao_avaliacao:
     show co_qualidade neutral at compasso_posicao(left_zoom)
     show co_legado neutral at compasso_posicao(right_zoom)
     with dissolve
+    if co_ensaio_reversao == "pausa":
+        co_legado "Rotina das 72 h religada às 4h10. Já está fechando as senhas que venceram."
     co_qualidade "Mudança dentro da janela. Registro fechado às 4h15. Se não está registrado, não aconteceu. Está registrado."
     co_legado "Vão para casa. A Tia Neide e eu cuidamos do resto. Brincadeira, eu também vou."
     $ energia_gastar(3, _("janela de madrugada"))
@@ -231,6 +236,9 @@ label co_18_implantacao_avaliacao:
         co_dev "Sobre o WhatsApp: como combinamos, a investigação começa na próxima rodada. [NOME_CO_SOLICITANTE], sua equipe ajuda a testar antes de a gente estimar data."
         co_solicitante "Fechado. Prefiro data certa a promessa bonita."
     co_dev "E a carga do histórico já tem nova janela marcada, com o script corrigido e outro ensaio."
+
+    call co_acompanhamento_cena from _co18_acompanhamento
+    call co_retrospectiva_fila from _co18_retrospectiva_fila
 
     hide co_supervisora
     hide co_solicitante

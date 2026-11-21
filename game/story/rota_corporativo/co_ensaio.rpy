@@ -1,0 +1,366 @@
+# co_ensaio.rpy
+# Frente G (Corporativo). Três peças que ligam as semanas 5 e 8 pelo mesmo dado:
+#
+#  1. co_ensaio_registro (chamado em co_15): o registro do ensaio de quarta traz a carga e duas
+#     formas de desfazê-la. Quem ficou no ensaio lê o registro e escolhe a reversão da janela.
+#     Quem foi descansar recebe o resultado por mensagem e a equipe escolhe pela marca.
+#  2. co_janela_reversao e co_acompanhamento (chamados em co_18): a mesma escolha muda o que a
+#     equipe observa na madrugada e o que fica com dono depois da implantação.
+#  3. co_retrospectiva_fila (opcional, fim da co_18): fila e triagem de chamados. Funciona sem aula.
+#     Só cita a aula se a nota do caderno tiver aplicação registrada.
+#
+# Estado novo (todos com default; save antigo cai no texto antigo da co_18):
+#   co_ensaio_papel, co_ensaio_reversao, co_ensaio_decidido_por, co_ensaio_dados_vistos,
+#   co_retro_fila_primeira, co_retro_fila, co_retro_fila_regras, co_retro_triagem.
+# Nada aqui mexe em co_ok_*, co_score, conquistas ou aprendizagem: a nota final não muda.
+
+default co_ensaio_papel = ""
+default co_ensaio_reversao = ""
+default co_ensaio_decidido_por = ""
+default co_ensaio_dados_vistos = []
+default co_retro_fila_primeira = ""
+default co_retro_fila = ""
+default co_retro_fila_regras = []
+default co_retro_triagem = ""
+
+# Linhas que a rotina das 72 h grava entre 1h e 2h da janela, e senhas vencidas com a rotina pausada.
+define CO_JANELA_LINHAS_ROTINA = 9
+define CO_JANELA_CHAMADOS_PAUSA = 12
+
+# Os mesmos quatro itens da co_15, agora também lidos por universidade_conversar_plano.
+define CO_PLANO_ITENS = [
+    _("Consulta do solicitante com estado, atendente e solução"),
+    _("Bloquear resolução sem descrição, com a exceção registrada da rotina das 72 h"),
+    _("Tema de cores personalizável no painel da supervisão"),
+    _("Relatório mensal de chamados em PDF"),
+]
+
+# Fila de sábado, 8h. Minutos contados a partir das 8h; cada atendimento leva 30 min a partir das 8h15.
+define CO_FILA_CHAMADOS = [
+    {"id": "48301", "titulo": _("Impressora do 3º andar sem toner"), "chegada": 2, "prioridade": 3, "prazo": 1440},
+    {"id": "48302", "titulo": _("Folha sem acesso ao fechamento"), "chegada": 5, "prioridade": 1, "prazo": 120},
+    {"id": "48303", "titulo": _("VPN caiu na subestação"), "chegada": 9, "prioridade": 1, "prazo": 45},
+    {"id": "48304", "titulo": _("Senha bloqueada na contabilidade"), "chegada": 14, "prioridade": 2, "prazo": 240},
+]
+define CO_FILA_PRIORIDADES = {1: _("Alta"), 2: _("Média"), 3: _("Baixa")}
+
+# Oito chamados de teste da triagem automática. Urgentes: 1, 2 e 3.
+define CO_TRIAGEM_CHAMADOS = {
+    1: _("Servidor de arquivos da diretoria fora do ar"),
+    2: _("Folha sem acesso ao fechamento"),
+    3: _("VPN caiu na subestação"),
+    4: _("Newsletter com URGENTE no assunto"),
+    5: _("Pedido de teste com \"crítico\" na descrição"),
+    6: _("Troca de monitor"),
+    7: _("Senha expirada de quem está de férias"),
+    8: _("Ramal do 2º andar mudo"),
+}
+
+init python:
+    def co_ensaio_registro_dados():
+        """Registro do ensaio de quarta, na cópia de produção. Dados fictícios do Compasso."""
+        return {
+            "carga": {"total": 200000, "rejeitadas": 5400, "matriz_2008_2012": 4200, "matriz_2013_2019": 1200,
+                      "filiais_lidas": 2000, "sem_cobertura": "Belém"},
+            "restauracao": {"minutos": 6, "linhas_rotina_apagadas": 14},
+            "marca": {"minutos": 4, "linhas_rotina_apagadas": 0},
+        }
+
+    def co_janela_efeito(reversao):
+        """O que a reversão escolhida no ensaio causa na madrugada da janela (co_18).
+        reversao vazia: partida sem registro de ensaio, vale o texto antigo."""
+        base = {"linhas_perdidas": 0, "chamados_abertos": 0, "pendencia": None}
+        if reversao == "restauracao":
+            base["linhas_perdidas"] = CO_JANELA_LINHAS_ROTINA
+            base["pendencia"] = ("co_legado", _("Reaplicar a rotina das 72 h nos nove chamados da madrugada e conferir na trilha. Hoje eles estão fechados, mas sem a linha de quem fechou."))
+        elif reversao == "pausa":
+            base["chamados_abertos"] = CO_JANELA_CHAMADOS_PAUSA
+            base["pendencia"] = ("co_qualidade", _("Pausar a rotina custou doze senhas abertas até as cinco da manhã. No próximo ensaio, testar a reversão pela marca e decidir se ainda precisa pausar."))
+        elif reversao == "marca":
+            base["pendencia"] = ("co_legado", _("A marca id_carga entra em toda carga futura. Ela só desfaz inserção: se a carga um dia atualizar linha antiga, a marca não basta."))
+        return base
+
+    def co_fila_hora(minutos):
+        return "%dh%02d" % (8 + minutos // 60, minutos % 60)
+
+    def co_fila_simular(regra):
+        """Ordena a fila de sábado pela regra ("chegada", "prioridade" ou "prazo") e confere os prazos."""
+        chaves = {"chegada": lambda c: (c["chegada"],),
+                  "prioridade": lambda c: (c["prioridade"], c["chegada"]),
+                  "prazo": lambda c: (c["prioridade"], c["prazo"])}
+        ordem = sorted(CO_FILA_CHAMADOS, key=chaves[regra])
+        atrasados, espera, atraso_max = [], {}, 0
+        for pos, c in enumerate(ordem):
+            inicio = 15 + 30 * pos
+            fim = inicio + 30
+            espera[c["id"]] = inicio - c["chegada"]
+            atraso = fim - (c["chegada"] + c["prazo"])
+            if atraso > 0:
+                atrasados.append(c["id"])
+                atraso_max = max(atraso_max, atraso)
+        return {"ordem": ordem, "atrasados": atrasados, "atraso_max": atraso_max, "espera": espera}
+
+    def co_fila_quadro():
+        linhas = []
+        for c in CO_FILA_CHAMADOS:
+            prazo = c["chegada"] + c["prazo"]
+            limite = (_("prazo {h}").format(h=co_fila_hora(prazo)) if c["prazo"] < 720 else _("prazo no dia seguinte"))
+            linhas.append(_("{id} · {prio} · chegou {h} · {limite} · {titulo}").format(
+                id=c["id"], prio=__(CO_FILA_PRIORIDADES[c["prioridade"]]), h=co_fila_hora(c["chegada"]),
+                limite=limite, titulo=__(c["titulo"])))
+        return "\n".join(linhas)
+
+    def co_fila_resultado(regra):
+        r = co_fila_simular(regra)
+        ordem = ", ".join(c["id"] for c in r["ordem"])
+        if not r["atrasados"]:
+            return _("Ordem: {ordem}. Todos saem dentro do prazo.").format(ordem=ordem)
+        c = next(c for c in CO_FILA_CHAMADOS if c["id"] == r["atrasados"][0])
+        return _("Ordem: {ordem}. O {id} ({titulo}) termina {m} min depois do prazo.").format(
+            ordem=ordem, id=c["id"], titulo=__(c["titulo"]), m=r["atraso_max"])
+
+    def co_triagem_comparar():
+        """Duas sugestões de triagem sobre os mesmos oito chamados; as duas acertam seis."""
+        urgentes = {1, 2, 3}
+        marcou = {"a": {1}, "b": {1, 2, 3, 4, 5}}
+        saida = {"total": len(CO_TRIAGEM_CHAMADOS), "urgentes": len(urgentes)}
+        for k, m in marcou.items():
+            erros = sorted((urgentes - m) | (m - urgentes))
+            saida[k] = {"acertos": saida["total"] - len(erros), "urgentes_achados": len(urgentes & m),
+                        "alarmes_falsos": len(m - urgentes), "erros": erros}
+        return saida
+
+    def co_retro_aula_nota(tema):
+        return store.universidade_caderno.get("corporativo", {}).get(tema)
+
+    def co_retro_aula_vista(tema):
+        return co_retro_aula_nota(tema) is not None
+
+    def co_retro_aula_aplicada(tema):
+        nota = co_retro_aula_nota(tema)
+        return bool(nota and nota.get("aplicacao"))
+
+    def co_acompanhamento():
+        """O que continua aberto depois da implantação, com dono: (id do personagem, texto)."""
+        itens = []
+        if co_ok_risco:
+            itens.append(("co_legado", _("A carga do histórico volta com o script corrigido e outro ensaio. Já sabemos que o problema é Belém, então a cópia leva o servidor deles.")))
+        else:
+            itens.append(("co_legado", _("A carga do histórico volta com o script corrigido e outro ensaio. Os registros que falharam vão separados por causa: acento, aspas do Word e texto cortado.")))
+        pendencia = co_janela_efeito(store.co_ensaio_reversao)["pendencia"]
+        if pendencia:
+            itens.append(pendencia)
+        av = projeto_avaliar("corporativo")
+        if av["status"] == "consistente":
+            texto = _("Os sete casos passaram numa cópia, não na produção inteira. Falta ver o relatório mensal da diretoria com a rotina nova. Eu confiro na primeira virada de mês.")
+        elif av["status"] == "pendente":
+            texto = _("A bancada deixou casos sem comprovar: {casos}. Eu conferiria isso antes de pedir a próxima janela.").format(
+                casos="; ".join(__(p) for p in av["pendencias"][:2]))
+        elif av["status"] == "revisao":
+            texto = _("A bancada registrou uma falha crítica. A correção vem antes de qualquer pedido de nova janela.")
+        else:
+            texto = _("A bancada não entrou na demonstração. Sem ela, o que vale é o relato da janela, e relato não prova o que a cópia faria.")
+        itens.append(("co_qualidade", texto))
+        return itens
+
+
+# Semana 5 · quarta à noite. Chamado por co_15 logo depois da abertura "Quarta, 22h30".
+label co_ensaio_registro:
+    if co_ensaio_reversao:
+        return
+
+    "{i}Na primeira rodada, a validação acusa 2,7\% de descrições com acentos de outro padrão. Texto antigo, de antes de alguém trocar a codificação do banco.{/i}"
+    "{i}O script é corrigido ali mesmo e roda de novo. Zero registro corrompido. A equipe transforma o resultado no critério de parada da janela: um único registro corrompido, e a carga volta.{/i}"
+
+    if co_ensaio_papel == "descanso" or not co_ensaio_papel:
+        "{i}Do sofá, você recebe a mensagem de [NOME_CO_QUALIDADE]: \"Carga ok na segunda rodada. Testamos a reversão de dois jeitos. Restaurar a tabela apagou 14 linhas da rotina das 72 h, que grava na mesma tabela. Apagar pela marca da carga não apagou nenhuma. O roteiro da janela fica com a marca.\"{/i}"
+        $ co_ensaio_reversao = "marca"
+        $ co_ensaio_decidido_por = "equipe"
+        return
+
+    if co_ensaio_papel == "rollback":
+        show co_legado neutral at compasso_posicao(center_zoom)
+        with dissolve
+        "{i}Na mesa de [NOME_CO_LEGADO], o registro do ensaio chega em tempo real no notebook. Ao lado, os dois scripts de reversão que ele escreveu.{/i}"
+        co_legado "Escrevi os dois e só confio em um. Não vou dizer qual. Deixa o registro responder."
+    else:
+        show co_qualidade neutral at compasso_posicao(center_zoom)
+        with dissolve
+        "{i}[NOME_CO_QUALIDADE] projeta o registro do ensaio na parede. Além da carga, há duas linhas que ninguém pediu na segunda: a reversão testada de dois jeitos.{/i}"
+
+label .abrir:
+    menu (tipo="trabalho"):
+        "O que você abre no registro do ensaio?"
+
+        "A carga: o que foi rejeitado e por quê." if "carga" not in co_ensaio_dados_vistos:
+            $ co_ensaio_dados_vistos.append("carga")
+            "{i}Carga, rodada 1 · 200 mil descrições, só INSERT, nenhum UPDATE. Matriz de 2008 a 2012: 4.200 rejeitadas, acento de outro padrão. Matriz de 2013 a 2019: 1.200, aspas coladas do Word. Total: 5.400, os 2,7\%.{/i}"
+            "{i}Linha das filiais: 0 rejeitadas em 2.000 lidas. Anotação ao lado: \"amostra; a cópia de produção não trouxe o servidor de Belém\".{/i}"
+            if co_ensaio_papel == "rollback":
+                co_legado "Belém tinha servidor próprio em 2009. Eu devia ter lembrado de pedir a cópia."
+            else:
+                co_qualidade "O ensaio não prova o que não leu. Filial sem cobertura entra na RFC como risco aberto."
+            jump .abrir
+
+        "A reversão A: restaurar a tabela de antes da carga." if "restauracao" not in co_ensaio_dados_vistos:
+            $ co_ensaio_dados_vistos.append("restauracao")
+            "{i}Reversão A, restaurar a tabela de antes da carga · 6 minutos. A tabela volta idêntica ao que era. Só que a rotina das 72 h roda a cada hora cheia, na mesma tabela, e gravou 14 linhas enquanto a carga rodava. As 14 sumiram junto.{/i}"
+            jump .abrir
+
+        "A reversão B: apagar só as linhas com a marca da carga." if "marca" not in co_ensaio_dados_vistos:
+            $ co_ensaio_dados_vistos.append("marca")
+            "{i}Reversão B, apagar as linhas com a marca da carga (id_carga E-0618) · 4 minutos. A carga só insere, então tirar as linhas marcadas devolve a tabela ao que era. As 14 linhas da rotina das 72 h continuam lá, com autor \"sistema\".{/i}"
+            jump .abrir
+
+        "Já vi o bastante: escolher a reversão da janela." if "restauracao" in co_ensaio_dados_vistos and "marca" in co_ensaio_dados_vistos:
+            pass
+
+    if co_ensaio_papel == "rollback":
+        co_legado "Qual vai no roteiro da sexta à noite?"
+    else:
+        co_qualidade "Qual reversão entra no roteiro da janela?"
+
+    menu (tipo="trabalho"):
+        "Qual reversão vai no roteiro?"
+
+        "Restaurar a tabela como estava antes da carga.":
+            $ co_ensaio_reversao = "restauracao"
+            if co_ensaio_papel == "rollback":
+                co_legado "A mais simples. Foi a primeira que eu escrevi também."
+            else:
+                co_qualidade "Registrado. No ensaio ela apagou 14 linhas da rotina. Na janela a conta pode ser outra."
+
+        "Apagar só as linhas com a marca da carga.":
+            $ co_ensaio_reversao = "marca"
+            if co_ensaio_papel == "rollback":
+                co_legado "Foi esse que eu escolheria. Só vale porque a carga só insere. Se um dia ela atualizar linha antiga, a marca não basta."
+            else:
+                co_qualidade "Entra no roteiro: reversão pela marca id_carga. Só vale enquanto a carga só inserir."
+
+        "Pausar a rotina das 72 h durante a janela e restaurar a tabela.":
+            $ co_ensaio_reversao = "pausa"
+            if co_ensaio_papel == "rollback":
+                co_legado "Funciona. Mas alguém precisa lembrar de religar a rotina antes das quatro. Anoto como passo sete."
+            else:
+                co_qualidade "Dá certo, mas vira um passo a mais na RFC e quatro horas sem o fechamento automático da central. Eu mexo na RFC."
+
+    $ co_ensaio_decidido_por = "voce"
+    $ advance_minutes(20)
+    "{i}A reversão escolhida vai para a seção de plano de volta da RFC.{/i}"
+    hide co_legado
+    hide co_qualidade
+    with dissolve
+    return
+
+
+# Semana 5 · depois do planejamento com capacidade. Só aparece se a aula de capacidade preparou o assunto.
+label co_plano_retomada:
+    call universidade_conversar_plano("co_plano", CO_PLANO_ITENS) from _co15_plano_retomada
+    return
+
+
+# Semana 8 · 2h30, depois de decidir o que fazer com a carga que passou do critério de parada.
+label co_janela_reversao:
+    if co_ensaio_reversao == "marca":
+        "{i}Em quatro minutos, as linhas com a marca E-0618 saem da tabela. As nove que a rotina das 72 h gravou à 1h e às 2h continuam lá, com autor \"sistema\".{/i}"
+        co_qualidade "Conferi a trilha: nove linhas da rotina, nenhuma a menos."
+    elif co_ensaio_reversao == "restauracao":
+        "{i}Em seis minutos, a tabela volta ao estado das 23h30. A rotina das 72 h tinha gravado nove linhas depois disso, à 1h e às 2h, e as nove saem junto.{/i}"
+        co_qualidade "Conferi a trilha: nove fechamentos automáticos sem a linha de quem fechou. Os chamados continuam fechados, mas a trilha não diz por quê."
+        co_legado "Anoto. Amanhã cedo eu reaplico a rotina nesses nove, com a data certa, e confiro na trilha."
+    elif co_ensaio_reversao == "pausa":
+        "{i}A rotina das 72 h está pausada desde a meia-noite, então não há linha dela para perder. A restauração leva seis minutos e só desfaz o que era da carga.{/i}"
+        co_qualidade "A pausa fez o serviço dela. O preço é a fila da central: até as quatro, senha vencida vai juntando sem ninguém fechar."
+    else:
+        "{i}Em seis minutos, a tabela de histórico volta ao estado de antes da carga. O resto do Compasso continua no lugar.{/i}"
+    return
+
+
+# Semana 8 · segunda à tarde, na central. O que a equipe observa e o que fica com dono.
+label co_acompanhamento_cena:
+    if co_ensaio_reversao == "marca":
+        co_supervisora "Conferi a trilha de sábado: as linhas da madrugada estão todas, com \"sistema\" e a hora. Nada para explicar em planilha."
+    elif co_ensaio_reversao == "restauracao":
+        co_supervisora "A trilha de sábado tem um buraco entre 1h e 2h: nove senhas fechadas sem dizer por quem. Em 2021 eu gastei uma semana de planilha com isso. Desta vez [NOME_CO_LEGADO] já me mandou a lista."
+    elif co_ensaio_reversao == "pausa":
+        co_supervisora "Doze senhas passaram das 72 h e ficaram abertas na fila até as cinco, com a rotina pausada. Meu pessoal fechou duas à mão e eu deixei o resto. Foi combinado, mas conta como custo."
+
+    if co_ensaio_reversao:
+        co_qualidade "Fica em aberto, cada coisa com dono."
+        $ _co_itens = co_acompanhamento()
+        $ _co_i = 0
+        while _co_i < len(_co_itens):
+            $ renpy.say(getattr(store, _co_itens[_co_i][0]), __(_co_itens[_co_i][1]))
+            $ _co_i += 1
+    return
+
+
+# Semana 8 · opcional, depois do acompanhamento. Sem nota, conquista ou efeito no final.
+label co_retrospectiva_fila:
+    co_supervisora "Antes de vocês saírem: trouxe a fila de sábado de manhã. Quer olhar comigo? É coisa de dez minutos."
+
+    menu (tipo="conversa"):
+        "Olhar a fila com [NOME_CO_SUPERVISORA].":
+            pass
+        "Deixar para outro dia.":
+            co_supervisora "Fica anotado. A fila não foge."
+            return
+
+    $ advance_minutes(10)
+    $ co_retro_fila_regras = []
+    "{i}Sábado, 8h15. Quatro chamados na fila e um atendente livre, trinta minutos para cada um.{/i}"
+    $ _co_quadro = co_fila_quadro()
+    "[_co_quadro]"
+    $ _co_pergunta = _("Qual regra você usaria para chamar o próximo?")
+
+label .regra:
+    menu (tipo="trabalho"):
+        "[_co_pergunta]"
+
+        "Ordem de chegada: quem chegou primeiro é chamado primeiro." if "chegada" not in co_retro_fila_regras:
+            $ _co_regra = "chegada"
+        "Prioridade; no empate, quem chegou primeiro." if "prioridade" not in co_retro_fila_regras:
+            $ _co_regra = "prioridade"
+        "Prioridade; no empate, quem tem o prazo mais curto." if "prazo" not in co_retro_fila_regras:
+            $ _co_regra = "prazo"
+        "Ficar com esta regra." if co_retro_fila_regras:
+            jump .fim_fila
+
+    if not co_retro_fila_primeira:
+        $ co_retro_fila_primeira = _co_regra
+    $ co_retro_fila = _co_regra
+    $ co_retro_fila_regras.append(_co_regra)
+    $ _co_resultado = co_fila_resultado(_co_regra)
+    co_supervisora "[_co_resultado]"
+    if _co_regra == "chegada" and co_fila_simular("chegada")["atrasados"]:
+        co_solicitante "A VPN da subestação ficou esperando a impressora. O Wellington ficava sem notebook até as 9h45."
+    if len(co_retro_fila_regras) < 3:
+        $ _co_pergunta = _("Quer testar outra regra com os mesmos quatro chamados?")
+        jump .regra
+
+label .fim_fila:
+    if co_retro_aula_aplicada("fila"):
+        co_supervisora "Fila e desempate você já tinha mexido na aula e levou isso para o projeto. Aqui o desempate tem nome e prazo."
+    co_supervisora "Regra de fila é decisão sobre quem espera. Quando duas coisas empatam, alguém escolhe o desempate, mesmo que não saiba."
+
+    $ _co_t = co_triagem_comparar()
+    co_supervisora "Segunda história. A central testou duas sugestões automáticas de triagem em oito chamados de teste, três deles urgentes."
+    "{i}A sugestão A marcou como urgente só o servidor da diretoria. A sugestão B marcou os três urgentes e mais dois: a newsletter com URGENTE no assunto e o pedido de teste com \"crítico\" na descrição.{/i}"
+    co_supervisora "As duas acertaram seis de oito. Só que as seis de A deixam a folha e a VPN na fila normal. As seis de B têm dois alarmes falsos."
+
+    menu (tipo="trabalho"):
+        "Qual sugestão orienta a fila de segunda?"
+
+        "A: não dá alarme falso, mesmo deixando dois urgentes passarem.":
+            $ co_retro_triagem = "a"
+            co_supervisora "A fila fica limpa. A folha e a VPN esperam até alguém abrir. Boa regra se tiver quem abra todo chamado."
+        "B: pega os três urgentes, e alguém confere os cinco que ela marcou.":
+            $ co_retro_triagem = "b"
+            co_supervisora "Cinco conferências curtas. Dois alarmes falsos descem e três urgentes sobem na hora. A sugestão orienta a fila. Quem fecha o chamado continua sendo gente."
+        "Nenhuma: abrir os oito à mão.":
+            $ co_retro_triagem = "manual"
+            co_supervisora "Nada escapa. Em compensação, oito conferências, e a sugestão nem poupou trabalho. Dá certo com oito. Com oitocentos, não."
+
+    if co_retro_aula_aplicada("ia"):
+        co_supervisora "Isso você já tinha comparado na aula e aplicou no projeto. Aqui ficou com chamado de verdade."
+    return

@@ -38,7 +38,7 @@ label co_15_gestao:
     co_mentora "Agora a capacidade. A camada, a trilha e a reabertura de chamado já estão em andamento. Até a janela, cabem só mais dois itens grandes, e temos quatro candidatos."
     co_mentora "[player_name], monta o plano. Depois a gente confere junto."
 
-    call atividade_planejamento("co_plano", [_("Consulta do solicitante com estado, atendente e solução"), _("Bloquear resolução sem descrição, com a exceção registrada da rotina das 72 h"), _("Tema de cores personalizável no painel da supervisão"), _("Relatório mensal de chamados em PDF")], [0, 1], capacidade=2)
+    call atividade_planejamento("co_plano", CO_PLANO_ITENS, [0, 1], capacidade=2)
     $ co_plano_cobertura = _return
     $ co_plano_selecionados = list(planejamentos["co_plano"]["selecionados"])
     $ co_plano_completo = True
@@ -55,6 +55,8 @@ label co_15_gestao:
         else:
             co_mentora "Nenhum dos dois necessários entrou. O tema de cores ninguém pediu. E o SGC já emite um relatório mensal parecido. O [NOME_CO_SOLICITANTE] e a [NOME_CO_SUPERVISORA] continuariam com o mesmo problema de antes."
         co_mentora "O comitê de produto fechou o recorte com a consulta e o bloqueio, que vieram da entrevista. A gente segue com os dois, e o seu plano fica anotado para a conversa de revisão."
+    # Se a aula de capacidade preparou o assunto, o item que ficou de fora vira conversa com a mentora.
+    call co_plano_retomada from _co15_plano_retomada_cena
     $ advance_minutes(25)
 
     show co_qualidade thinking at compasso_posicao(right_zoom)
@@ -132,15 +134,18 @@ label co_15_gestao:
     menu (tipo="conversa"):
         "Quem fica no ensaio de quarta à noite?"
         "\"Eu fico com você no ensaio.\"":
+            $ co_ensaio_papel = "ensaio"
             $ add_friendship_point("co_qualidade", 1)
             $ energia_gastar(2, _("ensaio de quarta até tarde"))
             $ im_hora_extra_somar(30)
             co_qualidade "Ótimo. Eu levo o checklist, você leva a paciência. Pizza por conta do projeto, já pedi."
         "\"Reviso o roteiro de rollback com o [NOME_CO_LEGADO].\"":
+            $ co_ensaio_papel = "rollback"
             $ add_friendship_point("co_legado", 1)
             $ energia_gastar(1, _("revisão do rollback depois do expediente"))
             co_legado "Combinado. Te mostro onde o script costuma escorregar. Traz caneta, que eu falo rápido quando o assunto é PL/SQL."
         "\"Vou descansar; tenho prova na quinta.\"":
+            $ co_ensaio_papel = "descanso"
             co_qualidade "Descanso também é gestão de risco. Boa prova. Eu te mando o resultado do ensaio."
 
     hide co_mentora
@@ -173,8 +178,8 @@ label co_15_gestao:
         "{i}Quarta, 22h30. O ensaio estava no plano desde segunda, e a cópia de produção ficou pronta a tempo.{/i}"
     else:
         "{i}Quarta, 22h30. O ensaio entrou no plano depois da revisão de segunda, e a cópia de produção ficou pronta em cima da hora.{/i}"
-    "{i}Na primeira rodada, a validação acusa 2,7\% de descrições com acentos de outro padrão. Texto antigo, de antes de alguém trocar a codificação do banco.{/i}"
-    "{i}O script é corrigido ali mesmo e roda de novo. Zero registro corrompido. A equipe transforma o resultado no critério de parada da janela: um único registro corrompido, e a carga volta.{/i}"
+    # Rodadas, registro da reversão e escolha (quem ficou no ensaio) ou mensagem (quem descansou).
+    call co_ensaio_registro from _co15_ensaio_registro
     $ set_time(15, 0)
     scene bg compasso_escritorio_tarde_ocupado
     with (fade if im_animacoes_ligadas() else None)
