@@ -36,8 +36,9 @@ label favor_historia_prova(etapa="preparar"):
             "{i}Você chega sem pressa. O resumo básico já está na mesa.{/i}"
         $ renpy.dynamic("fh_prova_entregue")
         $ fh_prova_entregue = False
+        favor_helena "Na primeira questão, faz no suporte o que você escreveria. Eu leio o que ficou na ficha."
         while not fh_prova_entregue:
-            call screen prova_questao(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_prova_folha("branco"), solucao="registro_verificacao")
+            call screen prova_questao(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_prova_folha("branco"), solucao="registro_verificacao", mesa=True)
             if _return is False:
                 favor_helena "Guardo como rascunho. Se quiser, combine a reposição; isto ainda não é uma prova entregue."
                 $ favor_escolher("prova", "interrompida", True)
@@ -173,8 +174,8 @@ init python:
               "regra": _("Questão 2: você definiu 18h sem dizer de onde vieram o horário e o destinatário.")}.get(segunda)
         return "\n".join([t for t in (q1, q2) if t] + [_("Meu enunciado não definia prazo nem responsável.")])
 
-# A orientação explica o critério; a folha só devolve a escolha confirmada.
-screen prova_questao(titulo, cartoes, opcoes=(), origem="", imagem=None, solucao="", tema="prova"):
+# A orientação explica o critério; a folha (ou a mesa) só devolve a escolha confirmada.
+screen prova_questao(titulo, cartoes, opcoes=(), origem="", imagem=None, solucao="", tema="prova", mesa=False):
     modal True
     zorder 145
     if solucao == "registro_verificacao":
@@ -183,4 +184,8 @@ screen prova_questao(titulo, cartoes, opcoes=(), origem="", imagem=None, solucao
         $ orientacao = _("O enunciado não define prazo nem responsável. Perguntar os dois evita tratar uma suposição como regra. Também é defensável propor o fechamento da sala, desde que fique explícito que é uma hipótese a confirmar; escolher 18h e um destinatário sem explicar a origem não resolve a lacuna.")
     else:
         $ orientacao = _("Compare a proposta destacada com o caso e confira o que ela atualiza, verifica ou ainda precisa perguntar.")
-    use favor_folha(titulo, cartoes, opcoes, origem, imagem, solucao=solucao, orientacao=orientacao, tema=tema)
+    # Na questão 1 o caso vira mesa (scripts/mechanics/prova_mesa.rpy); ids, escopo e retorno são os mesmos.
+    if mesa:
+        use prova_mesa(titulo, cartoes, opcoes, origem, imagem, solucao=solucao, orientacao=orientacao)
+    else:
+        use favor_folha(titulo, cartoes, opcoes, origem, imagem, solucao=solucao, orientacao=orientacao, tema=tema)
