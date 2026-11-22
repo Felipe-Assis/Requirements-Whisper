@@ -90,10 +90,12 @@ screen favor_folha(titulo, cartoes, opcoes=(), origem="", imagem=None, interface
                                     text cabecalho style "nb_documento_titulo" size (tam + 2) substitute False
                                     text corpo style "nb_documento_texto" size tam substitute False
                 viewport:
+                    id "favor_folha_opcoes"
                     style_prefix "nb"
                     xsize 700
                     ysize 730
                     mousewheel True
+                    draggable True
                     arrowkeys True
                     pagekeys True
                     scrollbars "vertical"

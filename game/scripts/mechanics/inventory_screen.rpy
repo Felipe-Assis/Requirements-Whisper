@@ -101,6 +101,7 @@ screen inventory_screen():
                 ymaximum (460 if tam > 24 else 520)
                 xfill True
                 mousewheel True
+                draggable True
                 arrowkeys True
                 pagekeys True
                 scrollbars "vertical"

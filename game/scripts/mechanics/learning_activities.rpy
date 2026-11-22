@@ -455,6 +455,7 @@ screen escrita_revisao(pedido):
                     viewport:
                         style_prefix "doc"
                         mousewheel True
+                        draggable True
                         pagekeys True
                         scrollbars "vertical"
                         vbox:
@@ -515,6 +516,7 @@ screen escrita_evidencias_tela():
                 ypos 85
                 ysize 640
                 mousewheel True
+                draggable True
                 pagekeys True
                 scrollbars "vertical"
                 style_prefix "nb"

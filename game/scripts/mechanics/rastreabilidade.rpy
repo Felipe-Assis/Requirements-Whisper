@@ -546,6 +546,7 @@ screen rast_escolher(qid, cid, campo):
                 ymaximum 650
                 xfill True
                 mousewheel True
+                draggable True
                 pagekeys True
                 scrollbars "vertical"
                 vbox:

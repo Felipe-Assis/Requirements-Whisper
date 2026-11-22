@@ -97,6 +97,13 @@ label rw_rol_resumo:
     "Fim do resumo de rolagem."
     return
 
+label rw_rol_folha:
+    $ rw_rol_retorno = None
+    call screen favor_folha("Folha de teste", [("Contexto", "Escolhas fictícias.")], tuple((i, "Proposta %d" % i, "Prévia.") for i in range(1, 14)))
+    $ rw_rol_retorno = _return
+    "Fim da folha de rolagem."
+    return
+
 
 testsuite rolagem_toque:
     before testcase:
@@ -239,3 +246,23 @@ testsuite rolagem_toque:
         click pos rw_toque
         pause until "Fim do interior de rolagem." timeout 5
         assert eval rw_rol_retorno == ("visitar", rw_botao[len("im_sala_"):])
+
+    testcase propostas_do_favor_arrastam_sem_selecionar:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        run Jump("rw_rol_folha")
+        pause until screen "favor_folha"
+        pause 0.2
+        assert eval rw_rol_vp("favor_folha", "favor_folha_opcoes").yadjustment.range > 0
+        $ rw_ini, rw_fim, rw_botao = rw_rol_gesto("favor_folha", "favor_folha_opcoes", "favor_opcao_", 200)
+        $ rw_valor = rw_rol_vp("favor_folha", "favor_folha_opcoes").yadjustment.value
+        drag pos rw_ini to pos rw_fim steps 14
+        pause 0.3
+        assert eval renpy.get_screen("favor_folha").scope["selecionada"] is None
+        assert eval rw_rol_vp("favor_folha", "favor_folha_opcoes").yadjustment.value > rw_valor
+        $ rw_toque, rw_botao = rw_rol_toque("favor_folha", "favor_folha_opcoes", "favor_opcao_")
+        click pos rw_toque
+        assert eval renpy.get_screen("favor_folha").scope["selecionada"] == int(rw_botao[len("favor_opcao_"):]) + 1
+        click id "favor_confirmar"
+        pause until "Fim da folha de rolagem." timeout 5
+        assert eval rw_rol_retorno == int(rw_botao[len("favor_opcao_"):]) + 1
