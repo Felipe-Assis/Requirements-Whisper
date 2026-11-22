@@ -142,7 +142,12 @@ screen mostra_mesa_cartoes(titulo, cartoes, opcoes=(), origem="", imagem=None):
                 xfill True
                 text titulo style "nb_titulo" substitute False
                 text origem style "nb_dica" size (tam - 4) xalign 1.0 yalign 0.5 substitute False
-            text _("Toque num cartão para começar por ele. Os outros dois seguem na ordem combinada para esse começo.") style "nb_dica" size (tam - 4)
+            # Antes da escolha, a tela diz que são só três ordens e mostra quais.
+            text _("Escolha por onde começar. O cartão tocado vai primeiro e os outros dois seguem numa ordem já combinada, então há três ordens possíveis:") style "nb_dica" size (tam - 4)
+            hbox:
+                spacing 40
+                for k in ("problema", "tentativa", "resultado"):
+                    text " → ".join(__(textos.get(c, (c, ""))[0]) for c in MOSTRA_ORDENS[k]) style "nb_dica" size (tam - 6) color "#d7dee0" xsize 540 substitute False
             frame:
                 background Solid(MOSTRA_MESA)
                 xfill True
@@ -184,23 +189,27 @@ screen mostra_mesa_cartoes(titulo, cartoes, opcoes=(), origem="", imagem=None):
             else:
                 text _("Nenhum começo escolhido. Os cartões estão na ordem em que Helena os deixou.") style "nb_texto" size (tam - 2)
             text _("Mexer nos cartões não grava nada. A ordem só muda quando você confirmar. Ao carregar um save, escolha novamente.") style "nb_dica" size (tam - 4)
+            # Voltar à esquerda e confirmar à direita, como na Prova; cada saída com sua forma.
             hbox:
-                spacing 22
-                textbutton _("Confirmar esta ordem"):
-                    id "favor_confirmar"
-                    style "nb_botao"
-                    text_size tam
-                    sensitive selecionada is not None
-                    action Return(selecionada)
-                textbutton _("Desfazer"):
-                    id "favor_desfazer"
-                    style "nb_botao"
-                    text_size tam
-                    sensitive selecionada is not None
-                    selected False
-                    action SetScreenVariable("selecionada", None)
+                xfill True
                 textbutton _("Voltar à conversa"):
                     id "favor_voltar"
-                    style "nb_botao"
+                    style "pal_acao_voltar"
                     text_size tam
                     action Return(False)
+                hbox:
+                    xalign 1.0
+                    spacing 22
+                    textbutton _("Desfazer"):
+                        id "favor_desfazer"
+                        style "pal_acao_secundaria"
+                        text_size tam
+                        sensitive selecionada is not None
+                        selected False
+                        action SetScreenVariable("selecionada", None)
+                    textbutton _("Confirmar esta ordem"):
+                        id "favor_confirmar"
+                        style "pal_acao_primaria"
+                        text_size tam
+                        sensitive selecionada is not None
+                        action Return(selecionada)

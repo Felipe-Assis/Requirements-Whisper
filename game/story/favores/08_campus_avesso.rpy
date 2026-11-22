@@ -439,13 +439,13 @@ screen campus_mesa_montagem(quadros):
                     text _("Pegue um cartão ou use Antes e Depois. Nada é gravado até fechar.") size (tam_d - 2) color "#d7dee0"
             textbutton _("Fechar a série nesta ordem"):
                 id "campus_fechar_serie"
-                style "nb_botao"
+                style "pal_acao_primaria"
                 yalign 0.5
                 text_size tam_b
                 action Return(tuple(ordem))
             textbutton _("Voltar à conversa"):
                 id "campus_voltar"
-                style "nb_botao"
+                style "pal_acao_voltar"
                 yalign 0.5
                 text_size tam_b
                 action Return(False)

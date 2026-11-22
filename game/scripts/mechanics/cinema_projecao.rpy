@@ -376,14 +376,12 @@ screen cinema_janela(atual="inteira"):
             hbox:
                 spacing 24
                 textbutton _("Usar nas sessões alternativas"):
-                    style "cinema_cabine_botao"
-                    text_style "cinema_cabine_botao_text"
+                    style "pal_acao_primaria"
                     text_size tam
                     yminimum 88
                     action Return(escolha)
                 textbutton _("Voltar sem mudar"):
-                    style "cinema_cabine_botao"
-                    text_style "cinema_cabine_botao_text"
+                    style "pal_acao_voltar"
                     text_size tam
                     yminimum 88
                     action Return(None)
