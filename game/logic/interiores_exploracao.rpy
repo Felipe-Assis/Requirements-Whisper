@@ -2,6 +2,9 @@ default interior_exploracao_notas = {}
 default interior_exploracao_retornos = set()
 default interior_joice_agua_autorizada = False
 default interior_exploracao_selecoes = {}
+# Objetos de cena (CENA_OLHAR): "cena:objeto" já olhado e "cena:gesto" já feito.
+default cena_olhar_vistos = set()
+default cena_olhar_gestos = set()
 
 init python:
     def interior_pode_acessar(sala):
@@ -223,3 +226,70 @@ init python:
             documentos.append({"id": "interior_nota_" + sala, "titulo": dados["nota_titulo"],
                 "origem": dados["nome"], "estado": (_("Retomada em conversa") if respostas else _("Pergunta guardada")), "corpo": texto})
         return documentos
+
+
+# Objetos de uma cena da campanha (sem mapa). Só o gesto altera a sala; olhar
+# não concede item, amizade, registro nem minutos.
+init python:
+    def cena_olhar_tela(x, y):
+        # Arte 1536x1024 coberta em 1920x1080: escala 1,25 e 80 px cortados em cima.
+        return (int(round(x * 1.25)), int(round((y - 80) * 1.25)))
+
+    def cena_olhar_objetos(cena):
+        dados = CENA_OLHAR.get(cena)
+        return list(dados["ordem"]) if dados else []
+
+    def _cena_olhar_obj(cena, obj):
+        return CENA_OLHAR[cena]["objetos"][obj]
+
+    def cena_olhar_feito(cena, gesto):
+        return (cena + ":" + gesto) in store.cena_olhar_gestos
+
+    def cena_olhar_depois(cena, obj):
+        gesto = _cena_olhar_obj(cena, obj).get("apos")
+        return bool(gesto and cena_olhar_feito(cena, gesto))
+
+    def _cena_olhar_campo(cena, obj, campo):
+        dado = _cena_olhar_obj(cena, obj)
+        if cena_olhar_depois(cena, obj) and (campo + "_feito") in dado:
+            return dado[campo + "_feito"]
+        return dado.get(campo)
+
+    def cena_olhar_area(cena, obj):
+        """Retângulo tocável na sala (coordenadas de tela) ou None se só aparece na lista."""
+        area = _cena_olhar_campo(cena, obj, "area")
+        if not area:
+            return None
+        x, y, w, h = area
+        tx, ty = cena_olhar_tela(x, y)
+        return (tx, ty, int(round(w * 1.25)), int(round(h * 1.25)))
+
+    def cena_olhar_nome(cena, obj):
+        return __(_cena_olhar_campo(cena, obj, "nome"))
+
+    def cena_olhar_texto(cena, obj):
+        return __(_cena_olhar_campo(cena, obj, "texto"))
+
+    def cena_olhar_visto(cena, obj):
+        return (cena + ":" + obj) in store.cena_olhar_vistos
+
+    def cena_olhar_examinar(cena, obj):
+        if obj not in cena_olhar_objetos(cena):
+            return False
+        store.cena_olhar_vistos.add(cena + ":" + obj)
+        return True
+
+    def cena_olhar_gesto(cena, obj):
+        """Gesto ainda disponível neste objeto (dict com id e botão) ou None."""
+        gesto = _cena_olhar_obj(cena, obj).get("gesto")
+        if not gesto or cena_olhar_feito(cena, gesto["id"]):
+            return None
+        return gesto
+
+    def cena_olhar_fazer(cena, gesto):
+        if cena not in CENA_OLHAR or cena_olhar_feito(cena, gesto):
+            return False
+        if not any((d.get("gesto") or {}).get("id") == gesto for d in CENA_OLHAR[cena]["objetos"].values()):
+            return False
+        store.cena_olhar_gestos.add(cena + ":" + gesto)
+        return True

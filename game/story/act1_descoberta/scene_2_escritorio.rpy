@@ -9,6 +9,7 @@ label scene_2_escritorio:
         $ advance_minutes(15)
 
         scene bg escritorio_interior_tarde
+        $ cena_olhar_adereco_mostrar("saude_escritorio")
         with fade
 
         "{i}Na recepção, uma jovem de sorriso simpático te espera, já segurando uma prancheta digital com anotações do projeto.{/i}"
@@ -98,7 +99,20 @@ label scene_2_escritorio:
         developer_requirements "O time todo está animado com o projeto! Vamos desenvolver um sistema inovador para acompanhamento de pacientes, baseado nos formulários do NETT e focado em saúde pulmonar."
         developer_requirements "Logo você vai participar de reuniões e poderá dar sugestões. O segredo aqui é colaboração, curiosidade e organização!"
         $ advance_minutes(4)
+        developer_requirements "Fica à vontade para olhar a sala. O quadro da sprint é aquele ali, e as cópias do NETT estão na estante."
         hide developer_requirements
+
+        # Olhar é opcional e não muda progresso; só o post-it colado de volta muda a sala.
+        call cena_olhar("saude_escritorio") from _cena_olhar_saude_escritorio
+        if cena_olhar_feito("saude_escritorio", "colar"):
+            show developer_management thinking at right_zoom
+            with dissolve
+            developer_management "Alguém colou o lembrete da reunião de volta? Valeu. Sem ele, metade do time ia chegar atrasada."
+            hide developer_management
+            with dissolve
+        elif cena_olhar_visto("saude_escritorio", "postit"):
+            $ cena_olhar_fazer("saude_escritorio", "colar")
+            "{i}Você aponta o post-it no chão para [NOME_DEVELOPER_REQUIREMENTS], que o devolve ao quadro: é o aviso da reunião de abertura, ainda hoje.{/i}"
 
         "{i}Você sente um misto de ansiedade e empolgação ao olhar para aquela equipe diversa e acolhedora.{/i}"
         "{i}O dia passa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}"
