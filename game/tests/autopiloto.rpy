@@ -762,6 +762,9 @@ init 999 python in autopiloto:
             # O percurso cobre o retorno pendente. Os ensaios completos são
             # exercitados nas suítes próprias, sem fabricar evidências aqui.
             _tela("sa_oficina_cadastro_tela")
+        elif renpy.get_screen("sa_evo_notebook"):
+            # Só leitura: o mesmo Return(True) de "Seguir a conversa".
+            _tela("sa_evo_notebook")
         elif renpy.get_screen("st_gastos_tela"):
             _tela("st_gastos_tela")
         elif renpy.get_screen("st_interface_tela"):

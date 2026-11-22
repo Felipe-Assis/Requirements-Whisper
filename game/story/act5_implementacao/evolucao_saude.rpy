@@ -24,11 +24,16 @@ label sa_evo_comparar_fichas:
     $ _sa_antes = len(_sa_cmp["recusada"]["antes"])
     $ _sa_depois = len(_sa_cmp["recusada"]["depois"])
 
-    developer_test "Ficha A, completa: entrou. O cadastro foi de [_sa_antes] para [_sa_antes + 1] fichas."
-    if _sa_cmp["intacto"]:
-        developer_test "Ficha B, sem nome: recusada. O cadastro ficou com as [_sa_antes] fichas de antes, sem mexer em nenhuma."
+    # O notebook mostra as contagens; as falas ficam com a reação. Ao pular,
+    # uma linha resume o resultado e a tela não abre.
+    if renpy.is_skipping():
+        developer_test "Na cópia da ficha B, o cadastro foi de [_sa_antes] para [_sa_depois] fichas."
     else:
-        developer_test "Ficha B, sem nome: o aviso apareceu, mas ela já tinha entrado. O cadastro foi de [_sa_antes] para [_sa_depois] fichas."
+        developer_test "Virei o notebook pra você: a cópia A recebeu a ficha completa e a cópia B, a ficha sem nome."
+        window hide
+        call screen sa_evo_notebook(_sa_cmp, sa_evo_comparacao["previsao"])
+        window auto
+        show developer_test confident at right_zoom
 
     if _sa_previsao == "mensagem":
         developer_test "O aviso diz que recusou. Não diz o que ficou gravado. Só olhando as fichas de antes e de depois dá pra saber."

@@ -5,6 +5,18 @@ label rw_teste_evo_comparar:
     "Comparação encerrada."
     return
 
+# Pular a cena narra o resultado numa linha e não abre o notebook.
+label rw_teste_evo_pular:
+    $ renpy.dynamic("rw_prefs_pular")
+    $ rw_prefs_pular = (_preferences.skip_unseen, _preferences.skip_after_choices)
+    $ _preferences.skip_unseen = True
+    $ _preferences.skip_after_choices = True
+    call sa_evo_comparar_fichas
+    $ config.skipping = None
+    $ _preferences.skip_unseen, _preferences.skip_after_choices = rw_prefs_pular
+    "Comparação pulada."
+    return
+
 testsuite evolucao_saude:
     before testcase:
         if not screen "main_menu":
@@ -161,6 +173,9 @@ testsuite evolucao_saude:
         run Jump("rw_teste_evo_comparar")
         advance until screen "choice"
         click "Só as duas fichas de antes: a recusa não deixa nada."
+        advance until screen "sa_evo_notebook"
+        assert eval renpy.get_screen("sa_evo_notebook").scope["dados"]["copias"][1]["delta"] == "2 → 2 fichas (sem mudança)"
+        click id "sa_evo_nb_continuar"
         advance until "Comparação encerrada."
         assert eval sa_evo_comparacao["previsao"] == "intacto" and sa_evo_comparacao["acertou"]
         assert eval aprendizagem["saude_d18_recusa"] is True
@@ -170,6 +185,8 @@ testsuite evolucao_saude:
         run Jump("rw_teste_evo_comparar")
         advance until screen "choice"
         click "Depende só do aviso que aparecer na tela."
+        advance until screen "sa_evo_notebook"
+        click id "sa_evo_nb_continuar"
         advance until "Comparação encerrada."
         assert eval sa_evo_comparacao["previsao"] == "mensagem" and not sa_evo_comparacao["acertou"]
         assert eval sa_evo_comparacao["observado"] == "intacto"
@@ -178,6 +195,8 @@ testsuite evolucao_saude:
         run Jump("rw_teste_evo_comparar")
         advance until screen "choice"
         click "As duas de antes mais a ficha em branco, porque ela chegou a ser gravada."
+        advance until screen "sa_evo_notebook"
+        click id "sa_evo_nb_continuar"
         advance until screen "choice"
         click "Deixar anotado como pendência."
         advance until "Comparação encerrada."
@@ -191,3 +210,77 @@ testsuite evolucao_saude:
         run Jump("rw_teste_evo_comparar")
         advance until "Comparação encerrada."
         assert eval sa_evo_comparacao["previsao"] == "intacto"
+
+    # Notebook da comparação (scripts/mechanics/evidencia_notebook_saude.rpy).
+    testcase notebook_mostra_as_duas_copias_com_a_diferenca_real:
+        $ rw_dados = sa_evo_notebook_dados(sa_evo_comparar(), "intacto")
+        assert eval [c["rotulo"] for c in rw_dados["copias"]] == ["Cópia A", "Cópia B"]
+        assert eval [len(c["antes"]) for c in rw_dados["copias"]] == [2, 2]
+        assert eval [len(c["depois"]) for c in rw_dados["copias"]] == [3, 3]
+        assert eval rw_dados["copias"][0]["depois"][2]["marca"] == "nova"
+        assert eval rw_dados["copias"][1]["depois"][2]["marca"] == "indevida"
+        assert eval rw_dados["copias"][1]["delta"] == "2 → 3 fichas (+1)"
+        assert eval rw_dados["copias"][1]["aviso"] == SA_CADASTRO_SITUACOES["nome_ausente"]
+        assert eval rw_dados["previsao"] == "Sua previsão: 2 fichas." and not rw_dados["acertou"]
+        assert eval rw_dados["veredito"].startswith("Diferente")
+        $ sa_cadastro_ordem = ["validar", "duplicidade", "gravar"]
+        $ rw_dados = sa_evo_notebook_dados(sa_evo_comparar(), "intacto")
+        assert eval [len(c["depois"]) for c in rw_dados["copias"]] == [3, 2]
+        assert eval all(i["marca"] is None for i in rw_dados["copias"][1]["depois"])
+        assert eval rw_dados["veredito"].startswith("Igual") and rw_dados["acertou"]
+        $ rw_dados = sa_evo_notebook_dados(sa_evo_comparar(), "mensagem")
+        assert eval "aviso" in rw_dados["previsao"] and not rw_dados["acertou"]
+
+    testcase notebook_nao_mostra_evidencia_registrada_se_falta_rodar:
+        $ rw_banc = sa_evo_notebook_bancada()
+        assert eval not rw_banc["rodado"] and rw_banc["selo"] == "Ainda falta rodar na bancada"
+        assert eval "0 de 5" in rw_banc["texto"] and "não conta" in rw_banc["texto"]
+        $ sa_cadastro_aberta = True
+        $ sa_cadastro_ensaiar("nome_ausente")
+        $ rw_banc = sa_evo_notebook_bancada()
+        assert eval rw_banc["rodado"] and rw_banc["selo"] == "Registrado na bancada" and "1 de 5" in rw_banc["texto"]
+        # Trocar a ordem invalida a evidência: volta a faltar rodar.
+        $ sa_cadastro_selecionar("validar")
+        $ sa_cadastro_posicionar(0)
+        assert eval not sa_evo_notebook_bancada()["rodado"]
+
+    testcase notebook_detalhe_por_toque_nao_regrava_nada:
+        run Jump("rw_teste_evo_comparar")
+        advance until screen "choice"
+        click "As duas de antes mais a ficha em branco, porque ela chegou a ser gravada."
+        advance until screen "sa_evo_notebook"
+        $ rw_antes = (dict(sa_evo_comparacao), list(sa_cadastro_ordem), dict(sa_cadastro_resultados), sa_cadastro_revisao, dict(aprendizagem), dict(projeto_primeiros_ensaios))
+        assert eval renpy.get_screen("sa_evo_notebook").scope["dados"]["copias"][1]["delta"] == "2 → 3 fichas (+1)"
+        click id "sa_evo_nb_b_depois_f-demo-03"
+        assert eval renpy.get_screen_variable("detalhe", screen="sa_evo_notebook") == ("b", "depois", "F-DEMO-03")
+        click id "sa_evo_nb_b_depois_f-demo-03"
+        assert eval renpy.get_screen_variable("detalhe", screen="sa_evo_notebook") is None
+        click id "sa_evo_nb_a_antes_f-demo-02"
+        assert eval renpy.get_screen_variable("detalhe", screen="sa_evo_notebook") == ("a", "antes", "F-DEMO-02")
+        assert eval renpy.get_screen("sa_evo_notebook") is not None
+        assert eval rw_antes == (dict(sa_evo_comparacao), list(sa_cadastro_ordem), dict(sa_cadastro_resultados), sa_cadastro_revisao, dict(aprendizagem), dict(projeto_primeiros_ensaios))
+        click id "sa_evo_nb_continuar"
+        advance until screen "choice"
+        click "Deixar anotado como pendência."
+        advance until "Comparação encerrada."
+
+    testcase notebook_fecha_pelo_menu_do_jogo:
+        $ sa_cadastro_ordem = ["validar", "duplicidade", "gravar"]
+        run Jump("rw_teste_evo_comparar")
+        advance until screen "choice"
+        click "Só as duas fichas de antes: a recusa não deixa nada."
+        advance until screen "sa_evo_notebook"
+        keysym "K_ESCAPE"
+        advance until "Comparação encerrada."
+        assert eval renpy.get_screen("sa_evo_notebook") is None
+
+    testcase notebook_pular_nao_abre_a_tela:
+        $ sa_cadastro_ordem = ["validar", "duplicidade", "gravar"]
+        run Jump("rw_teste_evo_pular")
+        advance until screen "choice"
+        # Ligado só aqui: o advance acima dispensa falas e desligaria o skip.
+        $ config.skipping = "slow"
+        click "Só as duas fichas de antes: a recusa não deixa nada."
+        pause until "Comparação pulada." timeout 20
+        assert eval renpy.get_screen("sa_evo_notebook") is None
+        assert eval sa_evo_comparacao["previsao"] == "intacto" and sa_evo_comparacao["acertou"]
