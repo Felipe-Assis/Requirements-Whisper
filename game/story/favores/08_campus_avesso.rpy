@@ -59,7 +59,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ favor_escolher("campus_avesso", "segundo_passeio", True)
         $ favor_retornar("campus_avesso", "evento")
     elif etapa == "selecionar":
-        $ renpy.dynamic("fh_quadros", "fh_opcoes_ordem", "fh_legenda")
+        $ renpy.dynamic("fh_quadros", "fh_legenda")
         $ fh_quadros = favor_historia_valor("campus_avesso", "quadros", ())
         if len(fh_quadros) != 3:
             joice "Ainda falta nosso segundo passeio. Não vou preencher os espaços com fotos que a gente não tirou."
@@ -72,14 +72,22 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         "{i}Você muda a legenda para ‘O campus que eu passei sem ver’. Ela sorri.{/i}"
         joice "Agora parece você falando."
         hide screen campus_mesa_quadros
-        $ cg_retirar()
-        $ fh_opcoes_ordem = [(ordem, " → ".join(FAVOR_CAMPUS_QUADROS[q][0] for q in ordem), "\n\n".join(FAVOR_CAMPUS_QUADROS[q][1] for q in ordem)) for ordem in (fh_quadros, (fh_quadros[1], fh_quadros[0], fh_quadros[2]), (fh_quadros[2], fh_quadros[1], fh_quadros[0]))]
-        call screen favor_folha(_("Três lugares na série"), [(FAVOR_CAMPUS_QUADROS[q][0], FAVOR_CAMPUS_QUADROS[q][1]) for q in fh_quadros], fh_opcoes_ordem, origem=_("Escolha a ordem das fotografias realmente feitas"), imagem=campus_fotos_reais(fh_quadros))
+        joice "Põe na mesa. A ordem conta outra coisa."
+        # A CG fica durante a montagem; só a ordem confirmada é gravada.
+        call screen campus_mesa_montagem(fh_quadros)
         if _return is False:
+            $ cg_retirar()
             hide joice
             return False
         $ favor_escolher("campus_avesso", "ordem", _return)
         $ fh_legenda = " → ".join(FAVOR_CAMPUS_QUADROS[q][0] for q in _return)
+        # A pose troca antes de a CG sair, para a transição já chegar nela.
+        show expression favor_joice_imagem("positive") as joice at campus_enquadramento()
+        $ cg_retirar()
+        $ renpy.dynamic("fh_abre", "fh_fecha")
+        $ fh_abre, fh_fecha = CAMPUS_REACAO[_return[0]][0], CAMPUS_REACAO[_return[-1]][1]
+        joice "[fh_abre!t]"
+        joice "[fh_fecha!t]"
         menu (tipo="conversa"):
             "Concurso e exposição dentro do campus":
                 $ favor_escolher("campus_avesso", "destino", "concurso")
@@ -104,6 +112,10 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
     elif etapa == "retorno":
         if favor_historia_valor("campus_avesso", "destino") == "concurso":
             joice "Olhei a lista duas vezes. Nossos nomes continuaram sem aparecer. Eu ainda gosto das fotos. Quer deixar até o fim da mostra?"
+        elif favor_historia_valor("campus_avesso", "destino") == "mural" and len(favor_historia_valor("campus_avesso", "ordem", ())) == 3:
+            $ renpy.dynamic("fh_ultima")
+            $ fh_ultima = FAVOR_CAMPUS_QUADROS[favor_historia_valor("campus_avesso", "ordem")[-1]][0]
+            joice "Vi alguém voltar para olhar a última, “[fh_ultima!t]”. Reconheci nossa ordem de longe."
         elif favor_historia_valor("campus_avesso", "destino") == "mural":
             joice "Vi alguém voltar para olhar a última. Reconheci nossa ordem de longe."
         elif favor_historia_valor("campus_avesso", "destino") == "privado":
@@ -163,11 +175,24 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
     hide joice
     return True
 
-# Cada quadro é um cartão de lugar: a foto real só quando ela mostra aquele quadro; nos demais, um desenho
-# simples do lugar com título e descrição. Fotos novas entram em CAMPUS_FOTO_QUADRO quando existirem.
+# Cada quadro é um cartão de lugar: a foto real quando o arquivo campus_foto_<quadro>.png existe; nos demais,
+# um desenho simples do lugar com título e descrição. Basta o arquivo chegar para a foto entrar no cartão.
 init python:
     CAMPUS_PRIMEIRA_BORDA = ("banco", "silencio", "janelas")
-    CAMPUS_FOTO_QUADRO = {"banco": "images/favores/artefatos/campus_foto_banco.png"}
+    CAMPUS_FOTO_QUADRO = dict((q, "images/favores/artefatos/campus_foto_%s.png" % q) for q in
+                              ("banco", "corrimao", "sala", "silencio", "cadeiras", "cartaz", "janelas", "sombra", "reflexo"))
+    # Joice comenta só a primeira e a última imagem da série confirmada. As frases não comparam ordens.
+    CAMPUS_REACAO = {
+        "banco": (_("Começa com alguém que já cuidou do lugar."), _("Termina sentado. Gosto.")),
+        "corrimao": (_("Abre pela mão de quem passa."), _("Fecha com um caminho que continua.")),
+        "sala": (_("Começa convidando."), _("A porta aberta no fim fica parecendo pergunta.")),
+        "silencio": (_("Começar pela placa é quase uma piada."), _("Termina pedindo silêncio. Quem olhar vai rir baixo.")),
+        "cadeiras": (_("Abre com uma plateia sem palco."), _("Fecha olhando para uma parede vazia. Corajoso.")),
+        "cartaz": (_("Começa torto de propósito."), _("O torto no fim fica parecendo assinatura.")),
+        "janelas": (_("Abre pela repetição."), _("A persiana no fim quebra tudo de um jeito bom.")),
+        "sombra": (_("Começa pela hora do dia."), _("Termina quando a luz muda.")),
+        "reflexo": (_("Abre pelo lado de dentro do vidro."), _("Fecha com o corredor olhando de volta.")),
+    }
     _CAMPUS_TINTA = "#293b43"
     _CAMPUS_LAPIS = "#8a9a9e"
     _CAMPUS_DESTAQUE = "#2f6f6a"
@@ -200,11 +225,21 @@ init python:
             return None
         return fotos[0] if len(fotos) == 1 else fotos
 
-    def campus_quadro_figura(quadro):
-        """Foto real do quadro ou desenho do lugar, sempre em 360×120."""
+    def campus_quadro_figura(quadro, tamanho=None):
+        """Foto real do quadro ou desenho do lugar. Sem tamanho: 360×120, como na mesa de leitura."""
         foto = CAMPUS_FOTO_QUADRO.get(quadro)
         if foto and renpy.loadable(foto):
+            if tamanho:
+                # Cobre o espaço e corta o excesso pelo centro; "cover" sozinho transborda o cartão.
+                w, h = renpy.image_size(foto)
+                escala = max(tamanho[0] / float(w), tamanho[1] / float(h))
+                sobra_x, sobra_y = (w * escala - tamanho[0]) / 2.0, (h * escala - tamanho[1]) / 2.0
+                return Transform(Transform(foto, zoom=escala), crop=(int(sobra_x), int(sobra_y), tamanho[0], tamanho[1]))
             return Transform(foto, xysize=(360, 120), fit="contain")
+        if tamanho:
+            # O desenho cresce até caber e fica centrado num papel levemente mais escuro que o cartão.
+            escala = min(tamanho[0] / 360.0, tamanho[1] / 120.0) * 0.92
+            return Fixed(Solid("#e6dcc8"), Transform(campus_quadro_figura(quadro), zoom=escala, align=(0.5, 0.5)), xysize=tamanho)
         pecas = []
         for peca in CAMPUS_DESENHO.get(quadro, ()):
             x, y, w, h, cor = peca[:5]
@@ -219,6 +254,25 @@ init python:
 
     def campus_movimento():
         return bool(persistent.vida_movimento) and _preferences.transitions != 0
+
+    def campus_trocar(ordem, a, b):
+        """Troca dois cartões de vaga."""
+        o = list(ordem)
+        i, j = o.index(a), o.index(b)
+        o[i], o[j] = o[j], o[i]
+        return tuple(o)
+
+    def campus_mover(ordem, quadro, passo):
+        """Leva o cartão uma vaga para o lado; na borda da mesa, fica onde está."""
+        o = list(ordem)
+        i = o.index(quadro)
+        j = i + passo
+        if 0 <= j < len(o):
+            o[i], o[j] = o[j], o[i]
+        return tuple(o)
+
+    def campus_legenda(ordem):
+        return " → ".join(__(FAVOR_CAMPUS_QUADROS[q][0]) for q in ordem)
 
 transform campus_cartao_entra(x, y, giro, atraso):
     xcenter x
@@ -257,3 +311,141 @@ screen campus_mesa_quadros(quadros):
                 spacing 8
                 add campus_quadro_figura(quadro) xalign 0.5
                 text FAVOR_CAMPUS_QUADROS[quadro][0] color _CAMPUS_TINTA size tam bold True xalign 0.5 substitute False
+
+transform campus_vaga_fixa(x, y, ergue):
+    xcenter x
+    ycenter y
+    yoffset (-18 if ergue else 0)
+
+# Usada só depois do primeiro gesto: o cartão parte de onde estava (estado herdado) até a vaga nova.
+transform campus_vaga_anima(x, y, ergue):
+    easein 0.25 xcenter x ycenter y yoffset (-18 if ergue else 0)
+
+# Mesa de montagem: os três quadros feitos, sobre o tampo da CG, em três vagas. Tocar num cartão o pega;
+# tocar em outro troca os dois. Com o cartão na mão, as setas o levam de vaga em vaga. Os botões Antes e
+# Depois fazem o mesmo sem pegar nada. Só "Fechar a série" devolve a ordem; Esc e Voltar devolvem False.
+screen campus_mesa_montagem(quadros):
+    modal True
+    zorder 140
+    default ordem = tuple(quadros)
+    default mao = None
+    default mexeu = False
+    $ grande = texto_maior_ativo() or renpy.variant("small")
+    $ tam_t = 34 if grande else 30
+    $ tam_d = 27 if grande else 24
+    $ tam_b = 28 if grande else 25
+    $ figura = (420, 170) if grande else (420, 210)
+    $ cy = 722 if grande else 740
+    $ anima = mexeu and campus_movimento()
+    $ legenda = campus_legenda(ordem)
+
+    if mao is not None:
+        key "game_menu" action SetScreenVariable("mao", None)
+        for tecla, passo in (("K_LEFT", -1), ("K_KP4", -1), ("K_RIGHT", 1), ("K_KP6", 1)):
+            key tecla action [SetScreenVariable("ordem", campus_mover(ordem, mao, passo)), SetScreenVariable("mexeu", True)]
+    else:
+        key "game_menu" action Return(False)
+
+    # Número da vaga na borda da mesa: a primeira abre e a última fecha a série.
+    for vaga, rotulo in enumerate((_("1 · abre a série"), _("2"), _("3 · fecha a série"))):
+        frame:
+            xcenter (420, 960, 1500)[vaga]
+            ycenter (cy - (250 if grande else 232))
+            background Solid("#141b1ed9")
+            padding (16, 5)
+            text rotulo size (tam_d - 2) color "#f4f0e6"
+
+    for quadro in quadros:
+        $ vaga = ordem.index(quadro)
+        $ titulo, descricao = FAVOR_CAMPUS_QUADROS[quadro]
+        $ na_mao = mao == quadro
+        $ x = (420, 960, 1500)[vaga]
+        vbox:
+            at (campus_vaga_anima(x, cy, na_mao) if anima else campus_vaga_fixa(x, cy, na_mao))
+            xsize 470
+            spacing 8
+            button:
+                id ("campus_mesa_" + quadro)
+                xfill True
+                padding (6, 6)
+                # Moldura: âmbar no foco, tinta escura quando o cartão está na mão.
+                background Solid("#2a1a0f66")
+                hover_background Solid("#ffd166")
+                selected_background Solid("#16232a")
+                selected_hover_background Solid("#ffd166")
+                selected na_mao
+                alt (_("Posição {vaga} de 3: {titulo}. {descricao}").format(vaga=vaga + 1, titulo=__(titulo), descricao=__(descricao))
+                     + (" " + _("Na mão; use as setas para mudar de vaga.") if na_mao else ""))
+                action (SetScreenVariable("mao", None) if na_mao else
+                        SetScreenVariable("mao", quadro) if mao is None else
+                        [SetScreenVariable("ordem", campus_trocar(ordem, mao, quadro)), SetScreenVariable("mao", None), SetScreenVariable("mexeu", True)])
+                frame:
+                    background Solid("#f4f0e6")
+                    xfill True
+                    padding (12, 12)
+                    vbox:
+                        spacing 8
+                        fixed:
+                            xysize figura
+                            add campus_quadro_figura(quadro, figura)
+                            if na_mao:
+                                frame:
+                                    align (0.0, 0.0)
+                                    background Solid("#16232a")
+                                    padding (12, 4)
+                                    text _("Na mão") size (tam_d - 2) color "#ffffff" bold True
+                        text titulo color _CAMPUS_TINTA size tam_t bold True
+                        text descricao color "#3d4b50" size tam_d
+            hbox:
+                xalign 0.5
+                spacing 12
+                textbutton _("← Antes"):
+                    id ("campus_antes_" + quadro)
+                    style "nb_botao"
+                    padding (22, 10)
+                    text_size tam_b
+                    selected False
+                    sensitive vaga > 0
+                    alt _("Mover {titulo} para antes").format(titulo=__(titulo))
+                    action [SetScreenVariable("ordem", campus_mover(ordem, quadro, -1)), SetScreenVariable("mexeu", True)]
+                textbutton _("Depois →"):
+                    id ("campus_depois_" + quadro)
+                    style "nb_botao"
+                    padding (22, 10)
+                    text_size tam_b
+                    selected False
+                    sensitive vaga < 2
+                    alt _("Mover {titulo} para depois").format(titulo=__(titulo))
+                    action [SetScreenVariable("ordem", campus_mover(ordem, quadro, 1)), SetScreenVariable("mexeu", True)]
+
+    # Faixa de baixo: a série como está agora e as duas saídas.
+    frame:
+        xfill True
+        yalign 1.0
+        ysize (124 if grande else 112)
+        background Solid("#141b1ef0")
+        padding (40, 12)
+        hbox:
+            yalign 0.5
+            spacing 30
+            vbox:
+                xsize (980 if grande else 1080)
+                yalign 0.5
+                spacing 4
+                text legenda id "campus_legenda" size tam_t color "#ffffff" bold True
+                if mao is not None:
+                    text _("{titulo} na mão: toque em outro cartão ou use ← →. Esc solta.").format(titulo=__(FAVOR_CAMPUS_QUADROS[mao][0])) size (tam_d - 2) color "#d7dee0"
+                else:
+                    text _("Pegue um cartão ou use Antes e Depois. Nada é gravado até fechar.") size (tam_d - 2) color "#d7dee0"
+            textbutton _("Fechar a série nesta ordem"):
+                id "campus_fechar_serie"
+                style "nb_botao"
+                yalign 0.5
+                text_size tam_b
+                action Return(tuple(ordem))
+            textbutton _("Voltar à conversa"):
+                id "campus_voltar"
+                style "nb_botao"
+                yalign 0.5
+                text_size tam_b
+                action Return(False)

@@ -62,6 +62,9 @@ init 998 python in rw_ev:
             renpy.end_interaction(valor)
         elif renpy.get_screen("cinema_quadro"):
             renpy.end_interaction(True)
+        elif renpy.get_screen("campus_mesa_montagem"):
+            estado.eventos.append(("mesa", "campus"))
+            renpy.end_interaction(tuple(renpy.get_screen("campus_mesa_montagem").scope["ordem"]))
         elif menu:
             itens = [i for i in menu.scope.get("items", ()) if i.action is not None]
             if not itens:

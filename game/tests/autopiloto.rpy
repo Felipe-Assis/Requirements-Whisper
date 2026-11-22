@@ -826,6 +826,9 @@ init 999 python in autopiloto:
             _tela("favor_folha")
             opcoes = renpy.get_screen("favor_folha").scope.get("opcoes", ())
             valor = opcoes[0][0] if opcoes else False
+        elif renpy.get_screen("campus_mesa_montagem"):
+            _tela("campus_mesa_montagem")
+            valor = tuple(renpy.get_screen("campus_mesa_montagem").scope["ordem"])
         elif renpy.get_screen("im_interior"):
             _tela("im_interior")
             if _pausar_se_favor():
