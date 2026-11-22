@@ -168,18 +168,56 @@ init python:
             return None
         return site.get("politica")
 
-    CONVIVENCIA_RESOLVEDORES = {"sergio_feira": _cv_sergio, "nair_galeria": _cv_nair, "danilo_cafe": _cv_danilo}
+    def _cv_escolha(favor_id, etapa, chave, exigidas=(), ausentes=()):
+        """Escolha de um favor, só se a etapa foi vivida e a prova que a sustenta está no registro.
+        Devolve o valor cru; convivencia_lembranca o confere contra as variantes fechadas."""
+        favor = favor_estado(favor_id)
+        if etapa not in favor["etapas"] or any(a in favor["etapas"] for a in ausentes):
+            return None
+        escolhas = favor["escolhas"]
+        if any(escolhas.get(prova) is not True for prova in exigidas):
+            return None
+        valor = escolhas.get(chave)
+        return valor if isinstance(valor, str) else None
+
+    def _cv_celina():
+        formato = _cv_escolha("cineclube", "evento", "formato")
+        # O trecho separado só conta se a autorização foi confirmada na sessão.
+        if formato == "comentada" and favor_estado("cineclube")["escolhas"].get("trecho_autorizado") is not True:
+            return None
+        return formato
+
+    CONVIVENCIA_RESOLVEDORES = {
+        "sergio_feira": _cv_sergio, "nair_galeria": _cv_nair, "danilo_cafe": _cv_danilo,
+        # Nina já conta no ateliê, em "continuidade", como foi observada.
+        "nina_cafe": lambda: _cv_escolha("concurso_joice", "preparar", "observacao", ("observacao_entregue",), ("continuidade",)),
+        "nina_cine": lambda: _cv_escolha("concurso_joice", "preparar", "observacao", ("observacao_entregue",), ("continuidade",)),
+        # Só quem ajudou a fechar a refeição é lembrado dela; quem faltou fica na conversa de sempre.
+        "guto_praca": lambda: _cv_escolha("jantar", "preparar", "cardapio", ("tarefa_encerrada",)),
+        "guto_cine": lambda: _cv_escolha("jantar", "preparar", "cardapio", ("tarefa_encerrada",)),
+        "lia_praca": lambda: _cv_escolha("jantar", "preparar", "tarefa", ("tarefa_encerrada",)),
+        "celina_praca": _cv_celina,
+        "nara_aterro": lambda: _cv_escolha("portfolio", "preparar", "abertura", ("aprovado",)),
+        "antonio_orla": lambda: _cv_escolha("academia", "preparar", "formato", ("fluxo_conferido",)),
+        "antonio_cafe": lambda: _cv_escolha("academia", "continuidade", "visita"),
+        "bento_aterro": lambda: _cv_escolha("animais", "continuidade", "passeio"),
+    }
 
     def convivencia_lembranca(encontro_id):
         regra = CONVIVENCIA_LEMBRANCAS.get(encontro_id)
         if regra is None or encontro_id not in CONVIVENCIA_ENCONTROS:
             return None
         variante = CONVIVENCIA_RESOLVEDORES[encontro_id]()
-        return variante if variante in regra["variantes"] else None
+        if variante not in regra["variantes"]:
+            return None
+        # Outro encontro da mesma pessoa já contou este assunto: aqui vale a conversa de sempre.
+        if convivencia_assunto_visto(CONVIVENCIA_ENCONTROS[encontro_id]["cid"], regra["assunto"], exceto=encontro_id):
+            return None
+        return variante
 
-    def convivencia_assunto_visto(cid, assunto):
+    def convivencia_assunto_visto(cid, assunto, exceto=None):
         return any(r.get("assunto") == assunto and CONVIVENCIA_ENCONTROS.get(eid, {}).get("cid") == cid
-                   for eid, r in getattr(store, "convivencia_assuntos", {}).items())
+                   for eid, r in getattr(store, "convivencia_assuntos", {}).items() if eid != exceto)
 
     def convivencia_tem_novidade(encontro_id):
         # O mapa só precisa saber se há algo novo, nunca o que é.

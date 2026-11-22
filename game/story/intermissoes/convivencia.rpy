@@ -25,7 +25,11 @@ label convivencia_encontro(encontro_id=None):
     $ cv_disponivel = getattr(store, "disponivel_" + cv_encontro["cid"], False)
     $ setattr(store, "disponivel_" + cv_encontro["cid"], False)
     $ convivencia_mostrar(cv_encontro["cid"])
-    call expression cv_encontro["label"]
+    # Reabertura: o passeio já foi vivido sem esta novidade; entra só a conversa curta, se houver.
+    if cv_id in convivencia_memoria and renpy.has_label(cv_encontro["label"] + "_reabertura"):
+        call expression cv_encontro["label"] + "_reabertura"
+    else:
+        call expression cv_encontro["label"]
     $ convivencia_registrar(cv_id)
     $ convivencia_assunto_registrar(cv_id)
     call convivencia_trocar_contato(cv_encontro["cid"])
@@ -45,6 +49,12 @@ label convivencia_nina_cafe:
         "Eu escolheria um salgado e guardaria o retalho":
             favor_nina "Finalmente uma orientação que cabe no meu intervalo. Vou seguir essa."
             favor_nina "Só não me deixa acrescentar 'olhar uma costura rapidinho' depois do café."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("nina_cafe")
+    if cv_lembranca == "repetir":
+        favor_nina "Aliás, combinei de repetir o braço uma vez só, devagar, e foi só uma. Hoje o único movimento dele é alcançar a vitrine."
+    elif cv_lembranca == "relato":
+        favor_nina "Aliás, gostei de só poder contar onde a roupa puxava, sem levantar o braço de novo. Hoje ele só vai até a vitrine."
     favor_nina "E você? Conseguiu ter algum pedaço da semana que não virou tarefa? Não precisa trazer nada pronto para sentar aqui."
     "{i}Você conta uma coisa pequena do seu dia. Ela ouve antes de voltar à disputa da vitrine.{/i}"
     return
@@ -61,6 +71,12 @@ label convivencia_nina_cine:
         "Eu gosto de terminar a sessão em silêncio":
             favor_nina "Também vale. A gente pode guardar a primeira impressão sem defender uma tese na porta."
             favor_nina "Depois, se quiser, me manda uma cena que ficou na cabeça. Uma cena já dá conversa."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("nina_cine")
+    if cv_lembranca == "repetir":
+        favor_nina "Já fui peça de prova uma vez, repetindo o braço devagar. Hoje só quero ser plateia: poltrona boa é a que não puxa costura."
+    elif cv_lembranca == "relato":
+        favor_nina "Já tive minha rodada de contar onde a roupa puxava. Hoje só quero ser plateia e não apontar nada para ninguém."
     favor_nina "Ainda vou conferir o horário antes de comprar. Ter vontade de ir e ter ingresso são duas etapas diferentes."
     return
 
@@ -104,6 +120,14 @@ label convivencia_guto_praca:
         "Qual vai ser a próxima invenção na cozinha?":
             favor_guto "Quero aprender uma massa que eu possa fazer sem ocupar todas as panelas da casa."
             favor_guto "Receita em que a pia aparece antes do prato principal não me representa esta semana."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("guto_praca")
+    if cv_lembranca == "prato":
+        favor_guto "Depois daquele jantar de um prato só, aprendi a perguntar quem cozinha antes de chamar gente. Até para ler na praça eu pergunto se o banco é de alguém."
+    elif cv_lembranca == "partes":
+        favor_guto "Desde o jantar, eu pergunto o que cada um traz antes de mandar o convite. Promessa não entra na conta do pão."
+    elif cv_lembranca == "turnos":
+        favor_guto "Desde o jantar, combino o segundo grupo antes de mandar o convite. É bem mais fácil do que correr atrás de cadeira depois."
     favor_guto "Se conhecer um livro curto, me indica depois. Curto de verdade, sem contar o tamanho da letra."
     return
 
@@ -118,6 +142,14 @@ label convivencia_guto_cine:
         "Eu escolheria pelo cartaz":
             favor_guto "Eu já fiz isso e saí de um filme muito diferente. O cartaz sabia guardar segredo."
             favor_guto "Hoje vou ler a sinopse. Pelo menos saber em que tipo de confusão estou entrando."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("guto_cine")
+    if cv_lembranca == "prato":
+        favor_guto "O jantar de um prato só me deixou um hábito: antes de chamar alguém para qualquer coisa, pergunto quem vem. Até para sessão de filme."
+    elif cv_lembranca == "partes":
+        favor_guto "Outro hábito do jantar: perguntar o que cada um traz. Para o cinema, a pergunta vira quem leva a pipoca."
+    elif cv_lembranca == "turnos":
+        favor_guto "Desde o jantar, eu combino o horário antes de convidar. Sessão com chegada combinada é outro nível de conforto."
     return
 
 
@@ -144,6 +176,12 @@ label convivencia_antonio_orla:
         "Você costuma vir aqui?":
             favor_malu "Quando consigo sair sem arrastar uma conversa de trabalho comigo. Gosto de ouvir os barcos e errar o nome deles."
             favor_malu "Não repare: todos os barcos, para mim, acabam se chamando 'aquele ali'."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("antonio_orla")
+    if cv_lembranca == "horarios":
+        favor_malu "A página do grupo agora mostra horário e contato antes de qualquer botão. Meu dedo ainda procura o botão no lugar antigo, mas está aprendendo."
+    elif cv_lembranca == "pedido":
+        favor_malu "Na página do grupo, o pedido fica registrado e a resposta vem depois. Quem pede sabe que aquilo ainda não é vaga. Aqui na mureta, pelo menos, ninguém me pede confirmação."
     return
 
 
@@ -156,6 +194,12 @@ label convivencia_antonio_cafe:
         "Uma música para cantar junto":
             favor_malu "A janela do ônibus vai conhecer minha carreira. Prometo cantar baixo no primeiro refrão."
             favor_malu "Me manda a sua sugestão depois. Vale música que você gosta, não precisa impressionar ninguém."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("antonio_cafe")
+    if cv_lembranca == "observar":
+        favor_malu "Lembrei da sua visita ao grupo: você só observou a montagem, sem atrapalhar a circulação. Foi um ótimo jeito de chegar."
+    elif cv_lembranca == "conversa":
+        favor_malu "Lembrei da sua visita ao grupo: você entrou na conversa sem precisar contar nada de saúde. Foi um ótimo jeito de chegar."
     return
 
 
@@ -187,6 +231,14 @@ label convivencia_bento_aterro:
         "Qual é a melhor parte deste caminho?":
             favor_bento "O pedaço em que não preciso atravessar rua. Posso pensar numa coisa até o fim sem procurar sinal."
             favor_bento "Hoje a coisa é o que vou fazer para o jantar. Nada grandioso."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("bento_aterro")
+    if cv_lembranca == "caminhar":
+        favor_bento "O Pingo ainda relê aquele cantinho da rua de acesso. Hoje a guia ficou em casa, e a pressa também."
+    elif cv_lembranca == "curto":
+        favor_bento "Naquele trechinho que você acompanhou, o Pingo escolheu o ritmo. Hoje o ritmo é meu, e eu escolhi esta sombra."
+    elif cv_lembranca == "banco":
+        favor_bento "Aquele dia no banco, só conversando, foi bom. Não registrei passeio nenhum por isso, e ninguém ficou devendo nada ao Pingo."
     return
 
 
@@ -198,6 +250,12 @@ label convivencia_nara_aterro:
             favor_nara "É o que vou fazer. Uma curva que eu consiga reconhecer depois, sem precisar levar o parque inteiro."
         "Posso olhar o desenho?":
             favor_nara "Pode. Mas sem procurar a árvore certa: eu já misturei três. Isso aqui não serve de mapa."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("nara_aterro")
+    if cv_lembranca == "tema":
+        favor_nara "A plaquinha da galeria abre pela janela às seis. Desde então eu olho sombra de árvore como se fosse começo de história."
+    elif cv_lembranca == "processo":
+        favor_nara "A plaquinha da galeria abre pelas duas impressões, a torta e a outra. Sombra de árvore também é tentativa: nenhuma sai igual."
     favor_nara "Gosto de desenhar uma coisa que não precisa virar vitrine. Posso errar e continuar gostando dela."
     return
 
@@ -232,6 +290,12 @@ label convivencia_lia_praca:
             favor_lia "Andar sem escolher o caminho mais curto. Descobri uma rua de que eu gosto porque uma vez errei a saída."
         "A cozinha vai sobreviver sem você":
             favor_lia "Espero que sim. E se ninguém achar uma tampa, é uma oportunidade de investigação independente."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("lia_praca")
+    if cv_lembranca == "mesa":
+        favor_lia "Sabe o que ficou daquele jantar? Agora olho o caminho até a pia antes de sentar em qualquer mesa. A passagem livre foi mérito seu."
+    elif cv_lembranca == "lavar":
+        favor_lia "Fiquei com uma mania do jantar: se os utensílios do preparo já estão secando quando a gente levanta, a noite foi boa. Você deixou o padrão alto."
     favor_lia "E você, está passeando ou atravessando a praça no caminho de outra tarefa? Pode me dar a resposta honesta."
     return
 
@@ -272,6 +336,14 @@ label convivencia_celina_praca:
             favor_celina "Consigo, mas primeiro passo cinco minutos pensando no som. Depois uma cena me pega e eu lembro por que gosto disso."
         "Hoje o som está vindo das árvores":
             favor_celina "E não fui eu que precisei ligar. Essa parte é excelente."
+    $ renpy.dynamic("cv_lembranca")
+    $ cv_lembranca = convivencia_lembranca("celina_praca")
+    if cv_lembranca == "curta":
+        favor_celina "A sessão curta fechou como o cartaz prometia: doze minutos, o ônibus encerrando, nenhum minuto escondido. Gosto de programa que cumpre o que diz."
+    elif cv_lembranca == "comentada":
+        favor_celina "Na sessão comentada, o intervalo ficou à mostra: de um lado o filme da Rita, do outro o trecho autorizado depois dos créditos. Eu gosto de programa que não mistura as coisas."
+    elif cv_lembranca == "roda":
+        favor_celina "A roda aconteceu, e é isso que está no cartaz. A longa da Rita segue sem cópia e sem data. Não marco como assistida o que ninguém viu."
     favor_celina "Vou ficar mais um pouco aqui. O programa de hoje aceita atraso e ninguém precisa correr para uma cabine."
     return
 
@@ -294,6 +366,17 @@ label convivencia_danilo_cafe:
             copa_danilo "O que eu estiver com vontade de comer. Se eu começar a montar uma planilha, pode tomar a caneta."
         "Podemos pedir dois pedaços e dividir":
             copa_danilo "Essa é uma proposta forte. Só vamos conferir o tamanho antes de prometer metade de uma lasca."
+    call convivencia_danilo_cafe_lembranca
+    return
+
+
+label convivencia_danilo_cafe_reabertura:
+    copa_danilo "Chegou na hora certa. Ainda estou entre os dois bolos, mas queria te contar uma coisa."
+    call convivencia_danilo_cafe_lembranca
+    return
+
+
+label convivencia_danilo_cafe_lembranca:
     $ renpy.dynamic("cv_lembranca")
     $ cv_lembranca = convivencia_lembranca("danilo_cafe")
     if cv_lembranca == "ordem_completos":

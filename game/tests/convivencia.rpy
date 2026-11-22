@@ -77,6 +77,76 @@ init python:
         store.energia_semana = 8
         store.rw_cv_semana = 7
 
+    # ---- H4: passado dos favores dos três lotes ----
+
+    def rw_cv_passado_nina(observacao="repetir", semana=6):
+        im_iniciar(4)
+        favor_iniciar("concurso_joice")
+        favor_escolher("concurso_joice", "observacao", observacao)
+        favor_escolher("concurso_joice", "observacao_entregue", True)
+        favor_retornar("concurso_joice", "preparar")
+        rw_cv_chegada("favor_nina", "favor_cafe_esquina", semana, "nina_cafe")
+
+    def rw_cv_passado_jantar(cardapio="turnos", tarefa="mesa", ajudou=True, semana=6, cid="favor_guto", eid="guto_praca"):
+        # Com a missão em aberto a pessoa fica na missão (prioridade); por isso o retorno já foi feito.
+        # Sem ajuda: o convite foi recusado, então o jantar não conta nada ao jogador.
+        im_iniciar(4)
+        if ajudou:
+            favor_iniciar("jantar")
+            favor_escolher("jantar", "cardapio", cardapio)
+            favor_escolher("jantar", "tarefa", tarefa)
+            favor_escolher("jantar", "tarefa_encerrada", True)
+            favor_retornar("jantar", "preparar")
+            favor_retornar("jantar", "retorno")
+        else:
+            favor_escolher("jantar", "convite", "recusado")
+        rw_cv_chegada(cid, "favor_praca", semana, eid)
+
+    def rw_cv_passado_cineclube(formato="roda", trecho=False, semana=7):
+        im_iniciar(5)
+        favor_iniciar("cineclube")
+        favor_escolher("cineclube", "formato", formato)
+        favor_retornar("cineclube", "preparar")
+        if trecho:
+            favor_escolher("cineclube", "trecho_autorizado", True)
+        if formato == "roda":
+            favor_escolher("cineclube", "longa", "pendente")
+        favor_retornar("cineclube", "evento")
+        favor_retornar("cineclube", "retorno")
+        rw_cv_chegada("favor_celina", "favor_praca", semana, "celina_praca")
+
+    def rw_cv_passado_nara(abertura="tema", semana=6):
+        im_iniciar(5)
+        favor_iniciar("portfolio")
+        favor_escolher("portfolio", "abertura", abertura)
+        favor_escolher("portfolio", "aprovado", True)
+        favor_retornar("portfolio", "preparar")
+        favor_retornar("portfolio", "retorno")
+        rw_cv_chegada("favor_nara", "favor_aterro", semana, "nara_aterro")
+
+    def rw_cv_passado_antonio(formato="pedido", semana=5, visita=None):
+        im_iniciar(4)
+        favor_iniciar("academia")
+        favor_escolher("academia", "formato", formato)
+        favor_escolher("academia", "fluxo_conferido", True)
+        favor_retornar("academia", "preparar")
+        favor_retornar("academia", "retorno")
+        if visita:
+            favor_escolher("academia", "visita", visita)
+            favor_retornar("academia", "continuidade")
+            rw_cv_chegada("favor_malu", "favor_cafe_esquina", semana, "antonio_cafe")
+        else:
+            rw_cv_chegada("favor_malu", "favor_orla", semana, "antonio_orla")
+
+    def rw_cv_passado_bento(passeio="caminhar", semana=7):
+        im_iniciar(5)
+        favor_iniciar("animais")
+        favor_retornar("animais", "preparar")
+        favor_retornar("animais", "retorno")
+        favor_escolher("animais", "passeio", passeio)
+        favor_retornar("animais", "continuidade")
+        rw_cv_chegada("favor_bento", "favor_aterro", semana, "bento_aterro")
+
 
 testsuite convivencia:
     before testcase:
@@ -369,12 +439,249 @@ testsuite convivencia:
         $ rw_cv_danilo_fato_novo()
         assert eval convivencia_tem_novidade("danilo_cafe")
         assert eval any(o["acao"] == "convivencia" and o["alvo"] == "danilo_cafe" for o in im_opcoes(7))
+        $ rw_cv_minutos = im_minutos
+        $ rw_cv_energia = energia_semana
         run Jump("rw_cv_encontro")
-        advance until screen "choice"
-        click "Podemos pedir dois pedaços e dividir"
+        # Reabertura: sem repetir a abertura e o menu do passeio, só a conversa curta.
+        advance until "Chegou na hora certa. Ainda estou entre os dois bolos, mas queria te contar uma coisa."
         advance until "Lembra do time que ficou na fila? Mostrei a hora em que cada pedido ficou completo. Agora, se me dá licença, é a minha vez de pedir bolo."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
         advance until "Fim do reencontro."
         assert eval convivencia_assuntos["danilo_cafe"] == {"assunto": "copa_aterro:espera", "variante": "ordem_completos", "semana": 7}
+        assert eval im_minutos == rw_cv_minutos and energia_semana == rw_cv_energia
         assert eval not any(o["acao"] == "convivencia" and o["alvo"] == "danilo_cafe" for o in im_opcoes(7))
+
+    # ---- H4: reencontros que leem fatos já provados dos três lotes de favores ----
+
+    testcase nina_lembra_a_repeticao_do_braco_sem_custo_extra_e_cala_no_cineclube:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_nina("repetir")
+        $ rw_cv_minutos = im_minutos
+        $ rw_cv_energia = energia_semana
+        $ rw_cv_favor = favor_estado("concurso_joice")
+        assert eval convivencia_tem_novidade("nina_cafe")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Você também gosta de costurar para si?"
+        advance until "Aliás, combinei de repetir o braço uma vez só, devagar, e foi só uma. Hoje o único movimento dele é alcançar a vitrine."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval convivencia_assuntos["nina_cafe"] == {"assunto": "concurso_joice:observacao", "variante": "repetir", "semana": 6}
+        assert eval im_minutos == rw_cv_minutos and energia_semana == rw_cv_energia
+        assert eval favor_estado("concurso_joice") == rw_cv_favor
+        # Semana 8, no cineclube: o assunto já foi contado, então vale a conversa de sempre.
+        $ rw_cv_chegada("favor_nina", "favor_cine_foyer", 8, "nina_cine")
+        assert eval not convivencia_tem_novidade("nina_cine")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Você prefere sair discutindo o final?"
+        advance until "Ainda vou conferir o horário antes de comprar. Ter vontade de ir e ter ingresso são duas etapas diferentes."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval list(convivencia_assuntos) == ["nina_cafe"]
+
+    testcase nina_relato_tem_fala_diferente_da_repeticao:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_nina("relato")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Eu escolheria um salgado e guardaria o retalho"
+        advance until "Aliás, gostei de só poder contar onde a roupa puxava, sem levantar o braço de novo. Hoje ele só vai até a vitrine."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval convivencia_assuntos["nina_cafe"]["variante"] == "relato"
+
+    testcase nina_rollback_desfaz_o_assunto_e_repetir_grava_uma_vez:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_nina("repetir")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Você também gosta de costurar para si?"
+        advance until "Aliás, combinei de repetir o braço uma vez só, devagar, e foi só uma. Hoje o único movimento dele é alcançar a vitrine."
+        assert eval not convivencia_assuntos
+        advance until screen "choice"
+        assert eval list(convivencia_assuntos) == ["nina_cafe"]
+        run Rollback()
+        pause until "Você conta uma coisa pequena do seu dia. Ela ouve antes de voltar à disputa da vitrine."
+        assert eval not convivencia_assuntos
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval list(convivencia_assuntos) == ["nina_cafe"]
+        assert eval not convivencia_registrar("nina_cafe") and not convivencia_tem_novidade("nina_cafe")
+
+    testcase guto_lembra_o_jantar_que_ajudou_a_fechar_sem_custo_extra:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_jantar("turnos")
+        $ rw_cv_minutos = im_minutos
+        $ rw_cv_energia = energia_semana
+        $ rw_cv_favor = favor_estado("jantar")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "O que você está lendo?"
+        advance until "Desde o jantar, combino o segundo grupo antes de mandar o convite. É bem mais fácil do que correr atrás de cadeira depois."
+        advance until "Se conhecer um livro curto, me indica depois. Curto de verdade, sem contar o tamanho da letra."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval convivencia_assuntos["guto_praca"] == {"assunto": "jantar:cardapio", "variante": "turnos", "semana": 6}
+        assert eval im_minutos == rw_cv_minutos and energia_semana == rw_cv_energia
+        assert eval favor_estado("jantar") == rw_cv_favor
+
+    testcase guto_sem_ter_fechado_o_jantar_fica_na_conversa_de_sempre:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_jantar(ajudou=False)
+        assert eval convivencia_lembranca("guto_praca") is None
+        assert eval not convivencia_tem_novidade("guto_praca")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "O que você está lendo?"
+        advance until "Se conhecer um livro curto, me indica depois. Curto de verdade, sem contar o tamanho da letra."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval "guto_praca" in convivencia_memoria and not convivencia_assuntos
+
+    testcase celina_nao_marca_a_longa_como_assistida_depois_da_roda:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_cineclube("roda")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Você consegue assistir a um filme sem trabalhar?"
+        advance until "A roda aconteceu, e é isso que está no cartaz. A longa da Rita segue sem cópia e sem data. Não marco como assistida o que ninguém viu."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval convivencia_assuntos["celina_praca"]["variante"] == "roda"
+        assert eval favor_estado("cineclube")["escolhas"]["longa"] == "pendente"
+        assert eval "mare_estrelas_assistido" not in favor_estado("cineclube")["escolhas"]
+
+    testcase celina_sem_autorizacao_do_trecho_confirmada_fica_na_conversa_de_sempre:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_cineclube("comentada", trecho=False)
+        assert eval not convivencia_tem_novidade("celina_praca")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Hoje o som está vindo das árvores"
+        advance until "Vou ficar mais um pouco aqui. O programa de hoje aceita atraso e ninguém precisa correr para uma cabine."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval not convivencia_assuntos
+
+    testcase celina_lembra_o_trecho_autorizado_da_sessao_comentada:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_cineclube("comentada", trecho=True)
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Hoje o som está vindo das árvores"
+        advance until "Na sessão comentada, o intervalo ficou à mostra: de um lado o filme da Rita, do outro o trecho autorizado depois dos créditos. Eu gosto de programa que não mistura as coisas."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval convivencia_assuntos["celina_praca"]["variante"] == "comentada"
+
+    testcase nara_lembra_a_abertura_aprovada_da_placa:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_nara("tema")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Posso olhar o desenho?"
+        advance until "A plaquinha da galeria abre pela janela às seis. Desde então eu olho sombra de árvore como se fosse começo de história."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval convivencia_assuntos["nara_aterro"]["variante"] == "tema"
+
+    testcase antonio_lembra_a_pagina_do_pedido_na_orla:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_antonio("pedido")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "O que veio no pote?"
+        advance until "Na página do grupo, o pedido fica registrado e a resposta vem depois. Quem pede sabe que aquilo ainda não é vaga. Aqui na mureta, pelo menos, ninguém me pede confirmação."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval convivencia_assuntos["antonio_orla"]["variante"] == "pedido"
+
+    testcase antonio_lembra_a_visita_de_quem_so_conversou:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_antonio(semana=7, visita="conversa")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Uma música calma para desacelerar"
+        advance until "Lembrei da sua visita ao grupo: você entrou na conversa sem precisar contar nada de saúde. Foi um ótimo jeito de chegar."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval convivencia_assuntos["antonio_cafe"]["variante"] == "conversa"
+
+    testcase bento_lembra_o_passeio_que_a_pessoa_fez_sem_custo_extra:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_bento("caminhar")
+        $ rw_cv_minutos = im_minutos
+        $ rw_cv_energia = energia_semana
+        $ rw_cv_favor = favor_estado("animais")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Qual é a melhor parte deste caminho?"
+        advance until "O Pingo ainda relê aquele cantinho da rua de acesso. Hoje a guia ficou em casa, e a pressa também."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval convivencia_assuntos["bento_aterro"]["variante"] == "caminhar"
+        assert eval im_minutos == rw_cv_minutos and energia_semana == rw_cv_energia
+        assert eval favor_estado("animais") == rw_cv_favor
+
+    testcase bento_nao_conta_passeio_para_quem_so_sentou_no_banco:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_bento("banco")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Qual é a melhor parte deste caminho?"
+        advance until "Aquele dia no banco, só conversando, foi bom. Não registrei passeio nenhum por isso, e ninguém ficou devendo nada ao Pingo."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        assert eval convivencia_assuntos["bento_aterro"]["variante"] == "banco"
+        assert eval favor_estado("animais")["escolhas"]["passeio"] == "banco"
+
+    testcase bento_save_load_conserva_o_assunto_visto:
+        $ convivencia_assuntos = {}
+        $ rw_cv_passado_bento("curto")
+        run Jump("rw_cv_encontro")
+        advance until screen "choice"
+        click "Você também precisa passear sem organizar passeio?"
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until "Fim do reencontro."
+        run FileSave("rw_convivencia_bento", confirm=False)
+        pause 0.2
+        $ convivencia_assuntos = {}
+        run FileLoad("rw_convivencia_bento", confirm=False)
+        pause until eval convivencia_assunto_visto("favor_bento", "animais:passeio")
+        assert eval not convivencia_tem_novidade("bento_aterro")
+        assert eval convivencia_assuntos["bento_aterro"]["variante"] == "curto"
+
+    testcase recordacao_do_favor_continua_para_quem_nao_passou_pelo_local:
+        # O fio já existe no fechamento do favor; passear pelo local não é condição para tê-lo.
+        $ im_iniciar(5)
+        $ favor_iniciar("academia")
+        $ favor_escolher("academia", "visita", "conversa")
+        $ favor_retornar("academia", "continuidade")
+        $ favor_concluir("academia", "pagina_e_quadro_conferidos")
+        $ favor_iniciar("cineclube")
+        $ favor_escolher("cineclube", "formato", "roda")
+        $ favor_concluir("cineclube", "formato_realizado")
+        $ favor_iniciar("portfolio")
+        $ favor_escolher("portfolio", "abertura", "tema")
+        $ favor_concluir("portfolio", "revisao_recebida_por_nara")
+        assert eval not convivencia_memoria and not convivencia_assuntos
+        assert eval "Antônio reconhece sua visita ao grupo" in favor_historia_recordacao("academia")
+        assert eval "registra a roda realizada" in favor_historia_recordacao("cineclube")
+        assert eval "a janela apresenta as histórias de Nara" in favor_historia_recordacao("portfolio")

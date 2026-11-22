@@ -65,4 +65,16 @@ init python:
         "sergio_feira": {"assunto": "catalogo:atualizacao", "variantes": ("catalogo", "vitrine")},
         "nair_galeria": {"assunto": "feira:luminaria", "variantes": ("devolvida", "pendente")},
         "danilo_cafe": {"assunto": "copa_aterro:espera", "variantes": ("ordem_completos", "janela_sorteio")},
+        # Segundo grupo: só entram fatos que o jogador viveu e que o favor registra.
+        # Encontros da mesma pessoa compartilham o assunto, então ela o conta uma vez só.
+        "nina_cafe": {"assunto": "concurso_joice:observacao", "variantes": ("repetir", "relato")},
+        "nina_cine": {"assunto": "concurso_joice:observacao", "variantes": ("repetir", "relato")},
+        "guto_praca": {"assunto": "jantar:cardapio", "variantes": ("prato", "partes", "turnos")},
+        "guto_cine": {"assunto": "jantar:cardapio", "variantes": ("prato", "partes", "turnos")},
+        "lia_praca": {"assunto": "jantar:tarefa", "variantes": ("mesa", "lavar")},
+        "celina_praca": {"assunto": "cineclube:sessao", "variantes": ("curta", "comentada", "roda")},
+        "nara_aterro": {"assunto": "portfolio:abertura", "variantes": ("tema", "processo")},
+        "antonio_orla": {"assunto": "academia:pagina", "variantes": ("horarios", "pedido")},
+        "antonio_cafe": {"assunto": "academia:visita", "variantes": ("observar", "conversa")},
+        "bento_aterro": {"assunto": "animais:passeio", "variantes": ("caminhar", "curto", "banco")},
     }

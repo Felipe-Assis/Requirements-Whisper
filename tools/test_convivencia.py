@@ -370,9 +370,22 @@ class ConvivenciaTests(unittest.TestCase):
                            ("nair_galeria", ("Obrigada por trazer a luminária de volta.", "Da luminária a gente ainda precisa combinar a entrega.", "Hoje ninguém precisa carregar nada para mim.")),
                            ("danilo_cafe", ("Lembra do time que ficou na fila?", "Mostrei o registro do sorteio pro quinto time.", "Brincadeiras à parte, gostei de sair"))):
             corpo = texto.split("label convivencia_" + eid + ":")[1].split("\nlabel ")[0]
+            if eid == "danilo_cafe":
+                # A despedida de Danilo é compartilhada pela cena completa e pela reabertura curta.
+                self.assertIn("call convivencia_danilo_cafe_lembranca", corpo)
+                corpo = texto.split("label convivencia_danilo_cafe_lembranca:")[1].split("\nlabel ")[0]
             self.assertIn('convivencia_lembranca("%s")' % eid, corpo)
             for fala in falas:
                 self.assertIn(fala, corpo)
+
+    def test_reabertura_curta_so_existe_para_quem_ja_teve_o_passeio_completo(self):
+        texto = (ROOT / "game/story/intermissoes/convivencia.rpy").read_text(encoding="utf-8-sig")
+        corpo = texto.split("label convivencia_encontro(")[1].split("\nlabel ")[0]
+        self.assertIn('cv_id in convivencia_memoria and renpy.has_label(cv_encontro["label"] + "_reabertura")', corpo)
+        reabertura = texto.split("label convivencia_danilo_cafe_reabertura:")[1].split("\nlabel ")[0]
+        self.assertNotIn("menu", reabertura)
+        self.assertIn("call convivencia_danilo_cafe_lembranca", reabertura)
+        self.assertEqual(1, texto.count("label convivencia_danilo_cafe_lembranca:"))
 
     def test_encontro_registra_o_passeio_e_depois_o_assunto(self):
         texto = (ROOT / "game/story/intermissoes/convivencia.rpy").read_text(encoding="utf-8-sig")
@@ -471,6 +484,268 @@ class ConvivenciaTests(unittest.TestCase):
         self.ocupados.add('favor_celina')
         self.assertNotIn('celina_praca', self.ns['convivencia_agenda']())
         self.assertIn(('celina', ('preparo', 'conferir')), self.mostrar_foyer())
+
+
+    # ---- H4: reencontros que leem fatos já provados dos três lotes de favores ----
+
+    def favor(self, fid, etapas, semana=5, **escolhas):
+        self.favores[fid] = {"etapas": list(etapas), "semanas": {e: semana for e in etapas}, "escolhas": escolhas}
+
+    def nina(self, observacao="repetir", etapas=("preparar",), semana=6, **extra):
+        escolhas = {"observacao": observacao, "observacao_entregue": True, **extra}
+        self.favor("concurso_joice", etapas, 4, **escolhas)
+        self.conhecer("favor_nina", 4)
+        self.store.im_semana_atual = semana
+
+    def jantar(self, cardapio="turnos", tarefa="mesa", etapas=("preparar",), encerrada=True, semana=6):
+        self.favor("jantar", etapas, 4, cardapio=cardapio, tarefa=tarefa, **({"tarefa_encerrada": True} if encerrada else {}))
+        for cid in ("favor_guto", "favor_lia"):
+            self.conhecer(cid, 4)
+        self.store.im_semana_atual = semana
+
+    def cineclube(self, formato="curta", etapas=("preparar", "evento"), semana=7, **extra):
+        self.favor("cineclube", etapas, 5, formato=formato, **extra)
+        self.conhecer("favor_celina", 5)
+        self.store.im_semana_atual = semana
+
+    def portfolio(self, abertura="tema", aprovado=True, etapas=("preparar",), semana=6):
+        self.favor("portfolio", etapas, 5, abertura=abertura, **({"aprovado": True} if aprovado else {}))
+        self.conhecer("favor_nara", 5)
+        self.store.im_semana_atual = semana
+
+    def academia(self, etapas=("preparar",), semana=6, **escolhas):
+        self.favor("academia", etapas, 5, **escolhas)
+        self.conhecer("favor_malu", 5)
+        self.store.im_semana_atual = semana
+
+    def animais(self, passeio="caminhar", etapas=("preparar", "retorno", "continuidade"), semana=7):
+        self.favor("animais", etapas, 5, **({"passeio": passeio} if passeio else {}))
+        self.conhecer("favor_bento", 5)
+        self.store.im_semana_atual = semana
+
+    def lembranca(self, eid):
+        return self.ns["convivencia_lembranca"](eid)
+
+    def test_h4_cobre_os_tres_lotes_de_favores(self):
+        regras = self.ns["CONVIVENCIA_LEMBRANCAS"]
+        favores_por_lote = {"01-05": {"concurso_joice", "jantar"}, "06-10": {"cineclube", "portfolio"},
+                            "11-16": {"academia", "animais"}}
+        usados = {self.ns["CONVIVENCIA_ENCONTROS"][e]["favor"] for e in regras}
+        for lote, favores in favores_por_lote.items():
+            self.assertTrue(favores & usados, lote)
+        self.assertGreaterEqual(len({self.ns["CONVIVENCIA_ENCONTROS"][e]["cid"] for e in regras}), 7)
+
+    def test_pessoas_de_joice_e_foto_privada_nao_ganham_lembranca(self):
+        proibidos = [e for e, d in self.ns["CONVIVENCIA_ENCONTROS"].items() if d["favor"] in ("foto_joice", "campus_avesso")]
+        for eid in ["rafa_praca"] + proibidos:
+            self.assertNotIn(eid, self.ns["CONVIVENCIA_LEMBRANCAS"])
+        for regra in self.ns["CONVIVENCIA_LEMBRANCAS"].values():
+            self.assertFalse({"foto", "nota", "visita_privada", "destino", "versao"} & set(regra["assunto"].split(":")))
+
+    def test_nina_distingue_repetir_de_contar_o_relato(self):
+        self.nina("repetir")
+        self.assertEqual("repetir", self.lembranca("nina_cafe"))
+        self.nina("relato")
+        self.assertEqual("relato", self.lembranca("nina_cafe"))
+
+    def test_nina_so_lembra_com_a_observacao_entregue_e_sem_ajuda_fica_neutra(self):
+        for kwargs in ({"etapas": ()}, {"observacao": None}, {"observacao": "esconder"}, {"observacao": "texto livre"}):
+            with self.subTest(kwargs=kwargs):
+                self.nina(**kwargs)
+                self.assertIsNone(self.lembranca("nina_cafe"))
+        self.nina()
+        self.favores["concurso_joice"]["escolhas"].pop("observacao_entregue")
+        self.assertIsNone(self.lembranca("nina_cafe"))
+        self.favores["concurso_joice"] = {"etapas": [], "semanas": {}, "escolhas": {"convite": "recusado"}}
+        self.assertIsNone(self.lembranca("nina_cine"))
+
+    def test_nina_nao_repete_no_parque_o_que_ja_disse_no_atelie(self):
+        self.nina(etapas=("preparar", "continuidade"))
+        self.assertIsNone(self.lembranca("nina_cafe"))
+
+    def test_nina_fala_uma_vez_so_entre_o_cafe_e_o_cineclube(self):
+        self.nina("repetir", semana=6)
+        self.assertEqual("repetir", self.ns["convivencia_assunto_registrar"]("nina_cafe"))
+        self.assertEqual("concurso_joice:observacao", self.store.convivencia_assuntos["nina_cafe"]["assunto"])
+        self.assertEqual("repetir", self.lembranca("nina_cafe"))
+        self.store.im_semana_atual = 8
+        self.assertIsNone(self.lembranca("nina_cine"))
+        self.assertFalse(self.ns["convivencia_tem_novidade"]("nina_cine"))
+        self.assertIsNone(self.ns["convivencia_assunto_registrar"]("nina_cine"))
+
+    def test_nina_no_cineclube_lembra_se_nao_passou_pelo_cafe(self):
+        self.nina("relato", semana=8)
+        self.assertEqual("relato", self.lembranca("nina_cine"))
+
+    def test_guto_e_lia_lembram_o_jantar_que_o_jogador_ajudou_a_fechar(self):
+        for cardapio in ("prato", "partes", "turnos"):
+            self.jantar(cardapio=cardapio)
+            self.assertEqual(cardapio, self.lembranca("guto_praca"), cardapio)
+        for tarefa in ("mesa", "lavar"):
+            self.jantar(tarefa=tarefa)
+            self.assertEqual(tarefa, self.lembranca("lia_praca"), tarefa)
+
+    def test_guto_e_lia_sem_participar_do_jantar_nao_agradecem(self):
+        # Quem faltou à refeição pode ter ouvido o relato, mas não recebe agradecimento por tarefa.
+        for kwargs in ({"etapas": ()}, {"encerrada": False}, {"etapas": ("retorno",)}):
+            with self.subTest(kwargs=kwargs):
+                self.jantar(**kwargs)
+                self.assertIsNone(self.lembranca("guto_praca"))
+                self.assertIsNone(self.lembranca("lia_praca"))
+        self.jantar(cardapio="macarrao", tarefa="cozinhar")
+        self.assertIsNone(self.lembranca("guto_praca"))
+        self.assertIsNone(self.lembranca("lia_praca"))
+
+    def test_guto_fala_uma_vez_entre_a_praca_e_o_cine(self):
+        self.jantar("partes", semana=6)
+        self.assertEqual("partes", self.ns["convivencia_assunto_registrar"]("guto_praca"))
+        self.store.im_semana_atual = 7
+        self.assertIsNone(self.lembranca("guto_cine"))
+        self.assertEqual("partes", self.lembranca("guto_praca"))
+        # Lia é outra pessoa: o assunto dela segue livre.
+        self.store.im_semana_atual = 6
+        self.assertEqual("mesa", self.lembranca("lia_praca"))
+
+    def test_celina_separa_roda_realizada_trecho_autorizado_e_sessao_curta(self):
+        for formato, extra in (("roda", {}), ("comentada", {"trecho_autorizado": True}), ("curta", {})):
+            self.cineclube(formato, **extra)
+            self.assertEqual(formato, self.lembranca("celina_praca"), formato)
+
+    def test_celina_nao_confirma_o_que_o_save_nao_prova(self):
+        self.cineclube("comentada")
+        self.assertIsNone(self.lembranca("celina_praca"))
+        self.cineclube("roda", etapas=("preparar",))
+        self.assertIsNone(self.lembranca("celina_praca"))
+        self.cineclube("sorteio")
+        self.assertIsNone(self.lembranca("celina_praca"))
+        self.favores["cineclube"] = {"etapas": [], "semanas": {}, "escolhas": {"convite": "recusado"}}
+        self.assertIsNone(self.lembranca("celina_praca"))
+
+    def test_nara_lembra_a_abertura_aprovada_e_nao_o_rascunho(self):
+        for abertura in ("tema", "processo"):
+            self.portfolio(abertura)
+            self.assertEqual(abertura, self.lembranca("nara_aterro"), abertura)
+        self.portfolio("tema", aprovado=False)
+        self.assertIsNone(self.lembranca("nara_aterro"))
+        self.portfolio("tema", etapas=())
+        self.assertIsNone(self.lembranca("nara_aterro"))
+
+    def test_antonio_lembra_a_pagina_na_orla_e_a_visita_no_cafe(self):
+        for formato in ("horarios", "pedido"):
+            self.academia(formato=formato, fluxo_conferido=True)
+            self.assertEqual(formato, self.lembranca("antonio_orla"), formato)
+        self.assertIsNone(self.lembranca("antonio_cafe"))
+        for visita in ("observar", "conversa"):
+            self.academia(etapas=("preparar", "retorno", "continuidade"), semana=7, visita=visita)
+            self.assertEqual(visita, self.lembranca("antonio_cafe"), visita)
+
+    def test_antonio_nao_lembra_pagina_nao_conferida_nem_visita_nao_feita(self):
+        self.academia(formato="pedido")
+        self.assertIsNone(self.lembranca("antonio_orla"))
+        self.academia(etapas=("preparar", "retorno"), semana=7, visita="observar")
+        self.assertIsNone(self.lembranca("antonio_cafe"))
+        self.academia(etapas=("continuidade",), semana=7, visita="massagem")
+        self.assertIsNone(self.lembranca("antonio_cafe"))
+
+    def test_bento_respeita_o_passeio_que_a_pessoa_escolheu(self):
+        for passeio in ("caminhar", "curto", "banco"):
+            self.animais(passeio)
+            self.assertEqual(passeio, self.lembranca("bento_aterro"), passeio)
+
+    def test_bento_so_lembra_depois_do_passeio_combinado(self):
+        self.animais(passeio=None)
+        self.assertIsNone(self.lembranca("bento_aterro"))
+        self.animais("caminhar", etapas=("preparar", "retorno"))
+        self.assertIsNone(self.lembranca("bento_aterro"))
+        self.animais("adotar")
+        self.assertIsNone(self.lembranca("bento_aterro"))
+
+    def test_lembrancas_novas_nao_alteram_favor_nem_tempo_e_leem_sem_gravar(self):
+        self.nina()
+        self.jantar()
+        self.cineclube()
+        self.portfolio()
+        self.academia(formato="pedido", fluxo_conferido=True)
+        self.animais()
+        antes = deepcopy((self.favores, self.store.__dict__))
+        for eid in ("nina_cafe", "nina_cine", "guto_praca", "guto_cine", "lia_praca", "celina_praca",
+                    "nara_aterro", "antonio_orla", "antonio_cafe", "bento_aterro"):
+            self.lembranca(eid)
+            self.ns["convivencia_tem_novidade"](eid)
+        self.assertEqual(antes, (self.favores, self.store.__dict__))
+
+    def test_save_antigo_sem_escolhas_usa_a_fala_neutra_nas_pessoas_novas(self):
+        for fid in ("concurso_joice", "jantar", "cineclube", "portfolio", "academia", "animais"):
+            self.favores[fid] = {"etapas": ["preparar", "evento", "retorno", "continuidade"], "semanas": {}}
+        for eid in ("nina_cafe", "guto_praca", "lia_praca", "celina_praca", "nara_aterro", "antonio_orla", "antonio_cafe", "bento_aterro"):
+            self.assertIsNone(self.lembranca(eid), eid)
+
+    def test_texto_digitado_nunca_vira_lembranca(self):
+        self.nina("<b>repetir</b>")
+        self.assertIsNone(self.lembranca("nina_cafe"))
+        self.animais("{i}caminhar{/i}")
+        self.assertIsNone(self.lembranca("bento_aterro"))
+
+    def test_variantes_novas_sao_fechadas_e_o_assunto_e_compartilhado_so_entre_encontros_da_mesma_pessoa(self):
+        regras = self.ns["CONVIVENCIA_LEMBRANCAS"]
+        self.assertEqual(("repetir", "relato"), regras["nina_cafe"]["variantes"])
+        self.assertEqual(regras["nina_cafe"]["assunto"], regras["nina_cine"]["assunto"])
+        self.assertEqual(regras["guto_praca"]["assunto"], regras["guto_cine"]["assunto"])
+        self.assertNotEqual(regras["lia_praca"]["assunto"], regras["guto_praca"]["assunto"])
+        self.assertNotEqual(regras["antonio_orla"]["assunto"], regras["antonio_cafe"]["assunto"])
+        for eid, regra in regras.items():
+            self.assertTrue(all(isinstance(v, str) for v in regra["variantes"]), eid)
+
+    def test_cada_pessoa_nova_fica_no_mesmo_endereco_entre_blocos(self):
+        self.nina(semana=6)
+        self.jantar(semana=6)
+        self.cineclube()
+        self.portfolio()
+        self.academia(formato="pedido", fluxo_conferido=True)
+        self.animais()
+        for semana in range(5, 9):
+            self.store.im_semana_atual = semana
+            agenda = self.ns["convivencia_agenda"]()
+            for cid in ("favor_nina", "favor_guto", "favor_lia", "favor_celina", "favor_nara", "favor_malu", "favor_bento"):
+                self.assertLessEqual(len([e for e in agenda.values() if e["cid"] == cid]), 1, (semana, cid))
+
+    def test_reencontro_neutro_reabre_quando_o_fato_de_bento_nasce_depois(self):
+        self.animais(passeio=None, etapas=("preparar", "retorno"))
+        self.assertTrue(self.ns["convivencia_registrar"]("bento_aterro"))
+        self.store.im_bloco_atual = "legado"
+        self.assertFalse(self.ns["convivencia_reabre"]("bento_aterro"))
+        self.animais("banco", etapas=("preparar", "retorno", "continuidade"))
+        self.store.im_bloco_atual = "legado"
+        self.assertTrue(self.ns["convivencia_reabre"]("bento_aterro"))
+        self.assertTrue(self.ns["convivencia_tem_novidade"]("bento_aterro"))
+
+    def test_despedidas_novas_conservam_abertura_e_fala_neutra(self):
+        texto = (ROOT / "game/story/intermissoes/convivencia.rpy").read_text(encoding="utf-8-sig")
+        esperado = {
+            "nina_cafe": ("compara dois salgados na vitrine", "E você? Conseguiu ter algum pedaço da semana"),
+            "nina_cine": ("Hoje escolho pelo filme.", "Ter vontade de ir e ter ingresso são duas etapas diferentes."),
+            "guto_praca": ("Eu vinha só ler um capítulo.", "Se conhecer um livro curto, me indica depois."),
+            "guto_cine": ("Hoje eu escolhi a sessão.", "Mandar um áudio para o grupo errado"),
+            "lia_praca": ("Saí da cozinha e consegui passar uma hora", "E você, está passeando ou atravessando a praça"),
+            "celina_praca": ("Se ouvir um estalo, hoje é o banco da praça.", "Vou ficar mais um pouco aqui."),
+            "nara_aterro": ("A sombra muda mais rápido do que eu desenho.", "Gosto de desenhar uma coisa que não precisa virar vitrine."),
+            "antonio_orla": ("Se você veio pedir uma série de exercícios", "Uma sobra muito bem tratada"),
+            "antonio_cafe": ("Estou montando uma lista de músicas", "Uma música calma para desacelerar"),
+            "bento_aterro": ("Hoje saí sem uma pauta.", "O pedaço em que não preciso atravessar rua."),
+        }
+        for eid, fragmentos in esperado.items():
+            corpo = texto.split("label convivencia_" + eid + ":")[1].split("\nlabel ")[0]
+            self.assertIn('convivencia_lembranca("%s")' % eid, corpo)
+            for fragmento in fragmentos:
+                self.assertIn(fragmento, corpo, eid)
+
+    def test_cada_variante_tem_uma_fala_contextual_na_cena(self):
+        texto = (ROOT / "game/story/intermissoes/convivencia.rpy").read_text(encoding="utf-8-sig")
+        for eid, regra in self.ns["CONVIVENCIA_LEMBRANCAS"].items():
+            rotulo = "convivencia_danilo_cafe_lembranca" if eid == "danilo_cafe" else "convivencia_" + eid
+            corpo = texto.split("label " + rotulo + ":")[1].split("\nlabel ")[0]
+            for variante in regra["variantes"]:
+                self.assertIn('cv_lembranca == "%s"' % variante, corpo, (eid, variante))
 
 
 if __name__ == "__main__":
