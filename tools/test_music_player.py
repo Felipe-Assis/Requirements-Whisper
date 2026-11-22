@@ -19,6 +19,7 @@ def player():
                             rw_player_silence=None, rw_audio_context='old', main_menu=False,
                             favores_dados={}, rw_audio_label='favor_historia_animais')
     renpy = Mock()
+    renpy.variant.return_value = False
     renpy.music.get_playing.return_value = 'a.ogg'
     renpy.music.get_pos.return_value = None
     renpy.music.get_pause.return_value = False
@@ -83,6 +84,27 @@ class MusicPlayerTests(unittest.TestCase):
         self.assertIsNone(s.rw_player_selected)
         self.assertIsNone(ns['rw_player_choose']('a'))
         self.assertEqual(s.rw_player_selected, 'a')
+        ns['rw_audio_music_stop'].assert_not_called()
+        r.music.pump.assert_not_called()
+
+    def test_web_manual_switch_releases_the_previous_buffer(self):
+        ns, s, r = player()
+        r.variant.side_effect = lambda variant: variant == 'web'
+        s.rw_player_owned = True
+        s.rw_player_found = ['a', 'b']
+        s.rw_player_selected = 'a'
+        events = []
+        ns['rw_audio_music_stop'].side_effect = lambda **kwargs: events.append(('stop', kwargs['fadeout']))
+        r.music.pump.side_effect = lambda: events.append(('pump', None))
+        ns['rw_audio_tick'].side_effect = lambda: events.append(('tick', s.rw_player_selected))
+        self.assertTrue(ns['rw_player_select']('b'))
+        self.assertEqual(events, [('stop', 0), ('pump', None), ('tick', 'b')])
+        events.clear()
+        self.assertTrue(ns['rw_player_select']('b'))
+        self.assertEqual(events, [('tick', 'b')])
+        events.clear()
+        ns['rw_player_devolver_roteiro']()
+        self.assertEqual(events, [('stop', 0), ('pump', None), ('tick', None)])
 
     def test_silence_suspends_then_resumes_and_day_end_clears(self):
         ns, s, r = player()

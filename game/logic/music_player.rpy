@@ -23,11 +23,19 @@ init 21 python:
         rw_audio_ui("reward_object", 2)
         return True
 
+    def rw_player_liberar_fila_web(destino):
+        # O WebAudio pode manter o buffer anterior tocando após a troca.
+        # Na escolha explícita, esvazia a fila antes de o roteiro enfileirar a nova faixa.
+        if store.rw_player_selected != destino and renpy.variant("web"):
+            rw_audio_music_stop(fadeout=0)
+            renpy.music.pump()
+
     def rw_player_select(key):
         if not store.rw_player_owned:
             return False
         if key is not None and (key not in store.rw_player_found or key == "menu" or key not in RW_AUDIO_ASSETS["music"]):
             return False
+        rw_player_liberar_fila_web(key)
         store.rw_player_selected = key
         store.rw_audio_context = None
         # A Mochila usa ShowMenu: salvar nesta mesma visita deve conservar
@@ -170,6 +178,7 @@ init 21 python:
     def rw_player_devolver_roteiro():
         # Contrato com o quarto do epílogo: ao seguir, a trilha volta a ser do
         # roteiro. A coleção e a posse ficam como estão.
+        rw_player_liberar_fila_web(None)
         store.rw_player_selected = None
         store.rw_player_silence = None
         store.rw_audio_context = None
