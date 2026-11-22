@@ -50,7 +50,7 @@
 <a href="#lugares">Galeria por lugar</a>
 </nav>
 <section id="historia" class="guide-section">
-<p class="eyebrow">Guia do jogo · 1.8.0-trilhas · revisão f176523c</p>
+<p class="eyebrow">Guia do jogo · 1.9.0-demais-levas · revisão c06bf860</p>
 <h1>O estágio, as pessoas<br>e a cidade.</h1>
 <p class="lead">Oito semanas para descobrir o que um software precisa fazer — e aprender a trabalhar com quem vai usá-lo.</p>
 <p>The Requirements Whisperer é uma visual novel educacional em português. Você é estudante universitário e escolhe um estágio: um sistema clínico, um app financeiro ou um módulo corporativo. O trabalho passa por entrevistas, requisitos, especificação, arquitetura, planejamento, código, testes e entrega. As escolhas mudam o que fica registrado, o que foi demonstrado e os vínculos com as pessoas.</p>
@@ -58,7 +58,7 @@
 <p>
 <strong>Como consultar:</strong> comece pelas rotas e mecânicas; abra uma ficha para o percurso cena a cena. Use a galeria por lugar para ampliar fundos, objetos e personagens. As referências de fonte permitem conferir regras e recursos. Este HTML é um guia offline: suas demonstrações não executam o jogo nem alteram saves.</p>
 <div class="notice" id="como-ler">
-<p><strong>Como abrir e como ler.</strong> Abra este arquivo direto no navegador, com a pasta <code>docs/catalogo</code> dentro da cópia completa do projeto: imagens, sons e fontes usam caminhos relativos para <code>game/</code> e <code>docs/</code>, e nada precisa de servidor, instalação ou rede. O guia descreve a versão <strong>1.8.0-trilhas</strong>, revisão do jogo <code>f176523c</code> da <code>main</code>, com os relatórios de validação até <code>c0dfffa8</code>.</p>
+<p><strong>Como abrir e como ler.</strong> Abra este arquivo direto no navegador, com a pasta <code>docs/catalogo</code> dentro da cópia completa do projeto: imagens, sons e fontes usam caminhos relativos para <code>game/</code> e <code>docs/</code>, e nada precisa de servidor, instalação ou rede. O guia descreve a versão <strong>1.9.0-demais-levas</strong>, revisão do jogo <code>c06bf860</code> da <code>main</code>, integrando a segunda leva de interações.</p>
 <p><strong>Spoilers por escolha.</strong> O percurso cena a cena de cada rota, a lista de conquistas e os desfechos ficam em blocos recolhidos. Cada bloco só se abre quando você pede. As conquistas que você ainda não obteve também ficam ocultas dentro do jogo, no notebook.</p>
 <ul>
 <li><a href="#rotas">Três rotas</a> e <a href="#finais-conquistas">finais, conquistas e opcionais</a>: o que acontece e o que muda o resultado.</li>
@@ -3319,9 +3319,9 @@
 </article>
 </section>
 <section id="novidades" class="guide-section">
-<p class="eyebrow">Revisão de 19 de novembro de 2026</p>
+<p class="eyebrow">Revisão de 22 de novembro de 2026 · demais-levas</p>
 <h2>O que mudou nesta versão.</h2>
-<p>A revisão de jogabilidade de 19/11 acompanhou as oito semanas das três campanhas e o efeito de ir, repetir ou faltar às atividades do campus. Estas são as mudanças que o jogador percebe, cada uma com um exemplo do que aparece em cena. Os relatórios com testes e capturas estão em <a href="../validacao/revisao-jogo-2026-11-19/README.md">revisão de jogabilidade</a>, <a href="../validacao/revisao-jogo-2026-11-19/implementacao.md">implementação e resultados</a>, <a href="../validacao/revisao-jogo-2026-11-19/transicoes.md">transições</a> e <a href="../validacao/revisao-jogo-2026-11-19/universidade.md">universidade</a>. Uma mudança desenhada e testada no motor não prova que um jogador novato a entende; essa parte ainda depende do <a href="../validacao/revisao-jogo-2026-11-19/playtest.md">protocolo de playtest</a>.</p>
+<p>A revisão de 22/11 integrou interações da segunda leva: paletas, quadros vivos, objetos exploráveis, monitoramento do Compasso, fila de sábado, mesa de montagem do Campus, oito fotos, Portfólio e Jantar, Varal, fichas DEMO do ByeByeFumo, cabine de projeção, primeira questão da Prova, avisos da Copa e cartões da Mostra. Os relatórios com validação estão em <a href="../design/demonstracoes-visuais/execucao-demais-levas.md">execução demais-levas</a>. Uma mudança desenhada e testada no motor não prova que um jogador novato a entende; isso depende de observação com novatos e da coerência visual em tela.</p>
 <nav class="guide-nav" aria-label="Novidades">
 <a href="#nov-curriculo">Currículo e toque</a>
 <a href="#nov-dias">Passagem dos dias</a>
@@ -3331,6 +3331,19 @@
 <a href="#nov-onibus">Ônibus e chamada</a>
 <a href="#nov-mixagem">Mixagem</a>
 <a href="#nov-interface">Mapa, chat e saves</a>
+<a href="#nov-paletas">Paletas e ações reconhecíveis</a>
+<a href="#nov-quadros">Quadros vivos</a>
+<a href="#nov-lugares">Mais lugares para explorar</a>
+<a href="#nov-compasso-monitor">Monitor do Compasso</a>
+<a href="#nov-compasso-fila">Fila de sábado</a>
+<a href="#nov-campus-avesso">Campus Avesso: mesa de montagem</a>
+<a href="#nov-campus-fotos">Campus: oito fotos</a>
+<a href="#nov-portfolio-jantar">Portfólio e Jantar</a>
+<a href="#nov-varal">Varal: ensaio interativo</a>
+<a href="#nov-byebyefumo">Fichas DEMO do ByeByeFumo</a>
+<a href="#nov-cabine">Cabine de projeção</a>
+<a href="#nov-prova">Prova: primeira questão manipulável</a>
+<a href="#nov-copa-mostra">Copa e Mostra: avisos e cartões</a>
 </nav>
 
 <article id="nov-curriculo" class="mechanic">
@@ -3397,7 +3410,7 @@
 <p class="small">Fonte: <a href="../../game/logic/audio_local.rpy">audio_local.rpy</a>. A comparação em fones e em alto-falante de celular ainda depende de escuta humana.</p>
 </article>
 
-<article id="nov-interface" class="mechanic">
+<article id=”nov-interface” class=”mechanic”>
 <h3>Mapa, chat, saves e resumo</h3>
 <ul>
 <li><strong>Mapa em lista.</strong> A escolha “Ver como lista” agora persiste entre visitas e semanas; “Ver como mapa” continua disponível.</li>
@@ -3408,7 +3421,85 @@
 <li><strong>Guardião dos dados</strong> exige as duas decisões sobre token e exclusão acertadas sem orientação; conquistas antigas são preservadas.</li>
 <li><strong>Epílogo e créditos</strong> mostram o título correto do jogo.</li>
 </ul>
-<p class="small">Fontes: <a href="../../game/scripts/mechanics/mapa_screen.rpy">mapa_screen.rpy</a>, <a href="../../game/scripts/mechanics/contacts_screen.rpy">contacts_screen.rpy</a>, <a href="../../game/screens.rpy">screens.rpy</a>, <a href="../../game/story/rota_startup/estado_startup.rpy">estado_startup.rpy</a>.</p>
+<p class=”small”>Fontes: <a href=”../../game/scripts/mechanics/mapa_screen.rpy”>mapa_screen.rpy</a>, <a href=”../../game/scripts/mechanics/contacts_screen.rpy”>contacts_screen.rpy</a>, <a href=”../../game/screens.rpy”>screens.rpy</a>, <a href=”../../game/story/rota_startup/estado_startup.rpy”>estado_startup.rpy</a>.</p>
+</article>
+
+<article id=”nov-paletas” class=”mechanic”>
+<h3>Paletas e ações reconhecíveis</h3>
+<p>A revisão de cores estabelece uma direção visual coerente para cada superfície do jogo. A navegação mantém petróleo e latão; o conteúdo do ByeByeFumo usa azul; a Prova e documentos usam papel fosco com grafite. Caixa de fala, seleção, foco e estados ligados ganham contorno consistente e rótulos. Capturas com texto maior e em cinza ajudaram a corrigir contrastes.</p>
+<p class=”small”>Fonte: <a href=”../../guia/paletas-interface.md”>Guia das paletas</a>.</p>
+</article>
+
+<article id=”nov-quadros” class=”mechanic”>
+<h3>Quadros vivos</h3>
+<p>Duas quadros dinâmicas aparecem durante as rotinas de triagem. No GranaGo (Startup), a parede de vidro acumula as decisões do chamado. Na Saúde, o quadro mostra o caminho de arquitetura escolhido e o que ficou para depois. Ambas permitem leitura ampliada e foram testadas em tela pequena.</p>
+<p class=”small”>Fonte: <a href=”../../game/scripts/mechanics/quadros_cena.rpy”>quadros_cena.rpy</a>.</p>
+</article>
+
+<article id=”nov-lugares” class=”mechanic”>
+<h3>Mais lugares para explorar</h3>
+<p>Objetos novos ganham interatividade em cenários já existentes. Na chegada ao Compasso, calendário, manual e plaquinha com o nome do jogador aguardam exploração. No refeitório da Saúde, o relógio da cozinha fica visível no celular. Na noite de estudo, o botão <strong>Olhar a sala</strong> permite marcar uma página e reencontrar uma tira amarela em outras noites. Todos os lugares reaproveitam a arte e ajustam enquadramento ao cenário.</p>
+<p class=”small”>Fonte: <a href=”../../game/data/interiores_exploracao.rpy”>interiores_exploracao.rpy</a>.</p>
+</article>
+
+<article id=”nov-compasso-monitor” class=”mechanic”>
+<h3>Monitor do Compasso</h3>
+<p>Na implantação do Corporativo, a consulta de Wellington abre no chamado correto. O monitor mostra somente o que a partida observou no ensaio, com comparação opcional. Estados como dado pendente, retorno e leitura não modificam o registro.</p>
+<p class=”small”>Fonte: <a href=”../../game/scripts/mechanics/co_ensaio_monitor.rpy”>co_ensaio_monitor.rpy</a>.</p>
+</article>
+
+<article id=”nov-compasso-fila” class=”mechanic”>
+<h3>Fila de sábado na retrospectiva</h3>
+<p>Na retrospectiva do Compasso, a TV da central mostra o prazo e o horário previsto de cada chamado. Trocar a ordem de dois cartões muda quem termina a tempo; Edson reage quando o atraso da VPN de Wellington adia a entrega. A ordem pode ser registrada na retrospectiva sem alterar o chamado em produção nem a avaliação.</p>
+<p class=”small”>Fonte: <a href=”../../game/scripts/mechanics/co_fila_tela.rpy”>co_fila_tela.rpy</a>.</p>
+</article>
+
+<article id=”nov-campus-avesso” class=”mechanic”>
+<h3>Campus Avesso: mesa de montagem</h3>
+<p>As três fotos tiradas na partida entram na mesa de montagem. É possível testar as seis ordens possíveis, trocar pelo toque, teclado ou botões e conferir o que fica na abertura e no fechamento. Joice comenta a montagem e o retorno do mural cita a imagem que fechou a série. A confirmação da montagem fica separada do destino das fotos.</p>
+<p class=”small”>Fonte: <a href=”../../game/story/favores/08_campus_avesso.rpy”>08_campus_avesso.rpy</a>.</p>
+</article>
+
+<article id=”nov-campus-fotos” class=”mechanic”>
+<h3>Campus: oito fotos</h3>
+<p>ImageGen gerou oito imagens do campus para complementar as duas existentes. As novas fotos mantêm traço, enquadramento e acabamento: impressões ilustradas 3:2 de arquitetura universitária, sem interface nem pessoas, com borda branca fina. Os originals têm 1536 × 1024; as versões de jogo são 960 × 640. As fotos aparecem conforme os registros dos passeios: <em>corrimão, sala, placa de silêncio, cadeiras, cartaz, janelas, sombra, reflexo</em>.</p>
+<p class=”small”>Fonte: <a href=”../../game/story/favores/”>favores</a> (oito arquivos <code>campus_foto_*.png</code>).</p>
+</article>
+
+<article id=”nov-portfolio-jantar” class=”mechanic”>
+<h3>Portfólio e Jantar</h3>
+<p>Na preparação do Portfólio, o jogador compara duas vitrines com as obras de Nara e ensaia o percurso de um visitante. No Jantar, o teste com uma panela revela espaço ocupado e permite recolher a mesa para liberar espaço. A confirmação aplica a escolha que já fazia parte do favor.</p>
+<p class=”small”>Fonte: <a href=”../../game/story/favores/gestos_portfolio_jantar.rpy”>gestos_portfolio_jantar.rpy</a>.</p>
+</article>
+
+<article id=”nov-varal” class=”mechanic”>
+<h3>Varal: ensaio interativo</h3>
+<p>Antes de decidir o que cabe no abrigo, o jogador pode pendurar três impressões, testar sua ordem e ver como ficam ao vento. Iara comenta a sequência e a saída descarta o ensaio. O protótipo usa seleção por toque em vez de arrastar para funcionar com teclado e em tela pequena.</p>
+<p class=”small”>Fonte: <a href=”../../game/story/favores/07_varal.rpy”>07_varal.rpy</a>.</p>
+</article>
+
+<article id=”nov-byebyefumo” class=”mechanic”>
+<h3>Fichas DEMO do ByeByeFumo</h3>
+<p>As cenas de implementação da Saúde deixaram de usar capturas antigas para mostrar uma ficha DEMO e a listagem do ensaio do próprio ByeByeFumo. A listagem distingue a cópia inicial dos resultados da sequência atual e indica quando um caso não foi ensaiado. O cartão acompanha a conversa e sai com ela.</p>
+<p class=”small”>Fonte: <a href=”../../game/scripts/mechanics/sa_cadastro_demonstracao.rpy”>sa_cadastro_demonstracao.rpy</a>.</p>
+</article>
+
+<article id=”nov-cabine” class=”mechanic”>
+<h3>Cabine de projeção</h3>
+<p>Na cabine do cineclube, o jogador compara três quadros de <em>Maré de Estrada</em> em dois modos: “Imagem inteira” e “Preencher a tela”. A área perdida pelo corte fica marcada. É possível sair da comparação ou guardar o enquadramento para a sessão. As imagens e texturas da primeira leva continuam em uso.</p>
+<p class=”small”>Fonte: <a href=”../../game/scripts/mechanics/cinema_projecao.rpy”>cinema_projecao.rpy</a>.</p>
+</article>
+
+<article id=”nov-prova” class=”mechanic”>
+<h3>Prova: primeira questão manipulável</h3>
+<p>Na primeira questão da Prova, retirar um guarda-chuva, atualizar a ficha e conferir o balcão mostra a diferença entre alterar um registro e verificar se ele corresponde à situação. O jogador pode responder por escrito, pedir orientação ou consultar. A entrega, revisão e nota usam as mesmas respostas de antes.</p>
+<p class=”small”>Fonte: <a href=”../../game/scripts/mechanics/prova_mesa.rpy”>prova_mesa.rpy</a>.</p>
+</article>
+
+<article id=”nov-copa-mostra” class=”mechanic”>
+<h3>Copa e Mostra: avisos e cartões</h3>
+<p>Na Copa, Renato lê cada modelo de aviso e a tela marca onde se chega ao novo horário, ajudando a escolher o formato da proposta. A publicação continua sendo uma ação separada. Na Mostra, tocar em um cartão põe sua peça na abertura; a ordem confirmada vira a sequência da projeção e muda o que a plateia pergunta primeiro.</p>
+<p class=”small”>Fonte: <a href=”../../game/story/favores/gestos_copa_mostra.rpy”>gestos_copa_mostra.rpy</a>.</p>
 </article>
 </section>
 <section id="favores" class="guide-section">

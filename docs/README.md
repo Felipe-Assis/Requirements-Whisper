@@ -2,7 +2,7 @@
 
 ## Ler o jogo
 
-O guia descreve a versão **1.8.0-trilhas**, declarada em `game/options.rpy`. As histórias e os recursos são apresentados como funcionam no jogo, com fontes para consulta. Resultados de testes e decisões de produção ficam separados.
+O guia descreve a versão **1.9.0-demais-levas**, declarada em `game/options.rpy`. As histórias e os recursos são apresentados como funcionam no jogo, com fontes para consulta. Resultados de testes e decisões de produção ficam separados. A revisão de 22/11 integrou interações da segunda leva: paletas, quadros vivos, objetos exploráveis, monitoramento do Compasso, fila de sábado, mesa de montagem do Campus, oito fotos, Portfólio e Jantar, Varal, fichas DEMO do ByeByeFumo, cabine de projeção, primeira questão da Prova, avisos da Copa e cartões da Mostra.
 
 | Quero entender… | Onde começar |
 | --- | --- |
