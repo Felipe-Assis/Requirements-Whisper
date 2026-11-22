@@ -128,7 +128,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         if fh_foto == "grupo_autorizado":
             favor_celina "A lembrança do grupo ficou no arquivo do cineclube porque todo mundo que aparece autorizou. Fora dali, eu não mostro."
         elif fh_foto == "cadeiras":
-            favor_celina "Você preferiu a foto das cadeiras vazias. Ninguém precisa explicar por que está ali."
+            favor_celina "Ficamos com a foto das cadeiras vazias. Quem estava na sessão pode ficar à vontade."
         if fh_relato is True:
             "{i}A transcrição autorizada do relato de Ademar está no seu caderno, do jeito que ele deixou.{/i}"
         elif fh_relato is False:

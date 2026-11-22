@@ -151,7 +151,7 @@ init python:
         if pri["ordem"] == prazo["ordem"] and pri["atrasados"] == prazo["atrasados"]:
             return None
         if pri["atrasados"] and not prazo["atrasados"]:
-            return _("Na amostra da fila de sábado, comparei os dois desempates. Pela chegada, o {id} terminou {m} min depois do prazo; pelo prazo mais curto, ninguém passou.").format(
+            return __("Na amostra da fila de sábado, comparei dois desempates. Pela hora de chegada, o {id} terminou {m} min depois do prazo. Pelo prazo mais curto, todo mundo ficou a tempo.").format(
                 id=pri["atrasados"][0], m=pri["atraso_max"])
         return _("Na amostra da fila de sábado, comparei os dois desempates e a ordem mudou de {a} para {b}.").format(
             a=", ".join(c["id"] for c in pri["ordem"]), b=", ".join(c["id"] for c in prazo["ordem"]))
@@ -375,13 +375,13 @@ label .regra:
 
 label .fim_fila:
     if co_retro_aula_aplicada("fila"):
-        co_supervisora "Fila e desempate você já tinha mexido na aula e levou isso para o projeto. Aqui o desempate tem nome e prazo."
+        co_supervisora "Você já tinha mexido com desempate na aula. Olha como ele muda a espera nessa fila."
     co_supervisora "Regra de fila é decisão sobre quem espera. Quando duas coisas empatam, alguém escolhe o desempate, mesmo que não saiba."
     $ _co_obs = co_fila_observacao()
     if _co_obs:
         $ _co_novo = co_retro_aplicar("fila", _co_obs, {"desempate": _co_obs}, {"retrospectiva": "fila", "regras": list(co_retro_fila_regras)})
         if _co_novo:
-            co_supervisora "Anotei no seu caderno como você chegou nessa regra, com a amostra da fila na mão."
+            "{i}Você anota como o desempate mudou a espera na amostra.{/i}"
 
     $ _co_t = co_triagem_comparar()
     co_supervisora "Segunda história. A central testou duas sugestões automáticas de triagem numa amostra de oito chamados, três deles urgentes."
@@ -402,7 +402,7 @@ label .fim_fila:
             co_supervisora "Nada escapa. Em compensação, oito conferências, e a sugestão nem poupou trabalho. Dá certo com oito. Com oitocentos, não."
 
     if co_retro_aula_aplicada("ia"):
-        co_supervisora "Isso você já tinha comparado na aula e aplicou no projeto. Aqui ficou com chamado de verdade."
+        co_supervisora "Você já tinha comparado os erros na aula. Nesta amostra dá pra ver quem ficaria esperando."
     $ _co_obs = co_triagem_observacoes(co_retro_triagem)
     $ _co_novo = co_retro_aplicar("ia", _co_obs["tipo_erro"], _co_obs, {"retrospectiva": "ia", "escolha": co_retro_triagem})
     if _co_novo:

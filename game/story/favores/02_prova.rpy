@@ -33,7 +33,7 @@ label favor_historia_prova(etapa="preparar"):
         elif favor_historia_valor("prova", "estudo") == "fluxo":
             "{i}O desenho do empréstimo está no seu resumo, com o fechamento da sala marcado como lacuna.{/i}"
         elif favor_historia_valor("prova", "estudo") == "descanso":
-            "{i}Você chega sem pressa, com o resumo básico na mesa. Descansar não tirou nada da nota.{/i}"
+            "{i}Você chega sem pressa. O resumo básico já está na mesa.{/i}"
         $ renpy.dynamic("fh_prova_entregue")
         $ fh_prova_entregue = False
         while not fh_prova_entregue:

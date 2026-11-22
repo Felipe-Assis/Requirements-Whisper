@@ -86,7 +86,7 @@ label favor_historia_mostra(etapa="preparar"):
         else:
             "{i}A retirada e o que falta saíram em falas separadas, uma de cada voz. Quem chegou no meio olhou os cartões para entender o começo.{/i}"
         if favor_historia_valor("mostra", "papel") == "apresentar":
-            favor_helena "Sua parte terminou. Obrigada por falar os seus três minutos e pelo cuidado com o que a gente podia dizer."
+            favor_helena "Obrigada pela apresentação. Você cuidou do tempo e do que a gente podia dizer."
         else:
             favor_helena "Sua parte terminou. Obrigada por ficar na montagem e pelo cuidado com o que a gente podia dizer."
         $ favor_escolher("mostra", "pergunta", "devolucao_outra_sala")

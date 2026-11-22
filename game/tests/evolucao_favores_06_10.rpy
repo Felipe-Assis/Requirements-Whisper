@@ -436,7 +436,7 @@ testsuite evolucao_favores_06_10:
             assert eval "do zine As casas acordadas" in rw_ev.cartao("Placa para Nara aprovar", "Legenda")
         assert eval ("janela" in rw_ev.cartao("Placa para Nara aprovar", "O que a revisão mudou").lower()) == (abertura == "tema")
         assert eval "duas páginas" in rw_ev.cartao("Placa para Nara aprovar", "Amostra")
-        assert eval rw_ev.disse("Nara aprova: abertura")
+        assert eval rw_ev.disse("Vou pôr a mesma abertura na plaquinha")
 
     testcase portfolio_rascunho_nao_conclui:
         $ rw_ev_label, rw_ev_etapa = "favor_historia_portfolio", "preparar"
@@ -445,7 +445,7 @@ testsuite evolucao_favores_06_10:
         pause until eval rw_ev_fim timeout 60
         assert eval rw_ev_retorno is False
         assert eval not favor_historia_valor("portfolio", "aprovado", False)
-        assert eval not rw_ev.disse("Nara aprova: abertura")
+        assert eval not rw_ev.disse("Vou pôr a mesma abertura na plaquinha")
 
     testcase portfolio_retorno_conta_como_a_legenda_foi_lida:
         parameter legenda = ["sombra", "zine"]

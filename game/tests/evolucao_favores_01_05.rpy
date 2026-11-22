@@ -62,7 +62,7 @@ testsuite evolucao_favores_01_05:
     # ---------------------------------------------------------------- Mostra dos três minutos
 
     testcase mostra_evento_crédito_pendente_e_agradecimento_do_papel:
-        parameter caso = [("apresentar", "Obrigada por falar os seus três minutos"), ("montagem", "Obrigada por ficar na montagem")]
+        parameter caso = [("apresentar", "Obrigada pela apresentação"), ("montagem", "Obrigada por ficar na montagem")]
         $ rw_ef_preparar("mostra", "evento", 4, {"papel": caso[0], "credito": "coletivo_nomes_pendentes", "ordem": "problema"})
         run Jump("rw_ef_chamar")
         advance until screen "favor_folha"
@@ -121,7 +121,7 @@ testsuite evolucao_favores_01_05:
     # ---------------------------------------------------------------- Prova de consulta
 
     testcase prova_evento_lembra_como_a_pessoa_se_preparou:
-        parameter caso = [("simulado", "quem recebe o guarda-chuva quando a sala fecha"), ("fluxo", "desenho do empréstimo"), ("descanso", "Descansar não tirou nada da nota")]
+        parameter caso = [("simulado", "quem recebe o guarda-chuva quando a sala fecha"), ("fluxo", "desenho do empréstimo"), ("descanso", "O resumo básico já está na mesa")]
         $ rw_ef_preparar("prova", "evento", 5, {"estudo": caso[0]})
         run Jump("rw_ef_chamar")
         advance until eval caso[1] in (_last_say_what or "")

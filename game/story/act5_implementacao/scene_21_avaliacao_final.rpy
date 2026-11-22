@@ -129,15 +129,15 @@ label scene_21_avaliacao_final:
     if _sa_fecho["nivel"] == "propria":
         developer_requirements "O que está no relatório você rodou e conferiu na sua sequência. Isso é evidência sua, e uma correção não apaga o que você tentou primeiro."
     elif _sa_fecho["nivel"] == "com_ajuda":
-        developer_requirements "Parte do caminho teve orientação, e o relatório diz isso. O que você aplicou com apoio já é prática; falta repetir sozinho para virar evidência sua."
+        developer_requirements "Você conferiu uma parte com a equipe. Na próxima, tenta repetir sem apoio. Assim a gente vê o que já ficou claro."
     else:
         developer_requirements "Você leu, anotou e conversou, mas a cópia não chegou a ser demonstrada. Isso é revisão, e o relatório mantém essa diferença."
     developer_requirements "[_sa_evid]"
 
     show developer_coding positive at left_zoom_2
-    developer_coding "O que ainda está aberto: [_sa_pend]"
+    developer_coding "Ainda temos trabalho pela frente. [_sa_pend]"
     show developer_test positive at center_zoom
-    developer_test "E a próxima checagem: [_sa_prox]"
+    developer_test "Já deixei o próximo passo anotado. [_sa_prox]"
     if projeto_relacoes("saude")["proxima"]:
         developer_test "Gostei de trabalhar com você. Podemos continuar essa conversa depois da apresentação."
 

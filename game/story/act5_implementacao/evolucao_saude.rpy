@@ -6,7 +6,8 @@ label sa_evo_comparar_fichas:
         return
 
     show developer_test thinking at right_zoom
-    developer_test "Antes de guardar o dia, uma comparação rápida. Duas fichas passam pela mesma cópia do cadastro, que já tem duas fichas de antes."
+    with dissolve
+    developer_test "Antes de ir, vamos passar duas fichas novas numa cópia do cadastro. Já deixei duas fichas lá pra gente comparar."
     developer_test "A ficha A veio completa. A ficha B veio com o nome em branco. Com a sequência que está na bancada agora, o que sobra no cadastro depois da ficha B?"
 
     menu (tipo="trabalho"):
@@ -62,4 +63,5 @@ label sa_evo_comparar_fichas:
                 developer_test "Anotado. Na demonstração, isso aparece como o que ainda precisa ser corrigido."
 
     hide developer_test
+    with dissolve
     return
