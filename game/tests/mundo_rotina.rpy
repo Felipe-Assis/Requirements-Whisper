@@ -174,7 +174,7 @@ testsuite mundo_rotina:
         click id "im_acao_campus_sala_grupo_campus_sala"
         advance until screen "choice"
         click "Estudar na sala de sempre"
-        advance until "Senti sua falta na terça"
+        advance until "Senti sua falta na terça. Que bom que hoje deu."
         advance until screen "choice"
         click "Ler na mesma mesa"
         advance until screen "choice"

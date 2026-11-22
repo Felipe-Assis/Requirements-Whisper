@@ -35,7 +35,7 @@ label campus_grupo:
     $ renpy.dynamic("campus_falta")
     $ campus_falta = campus_falta_grupo() if campus_retorno else 0
     if campus_falta:
-        $ renpy.say(campus_quem, _("Senti sua falta na terça. Quer sentar aqui?"))
+        $ renpy.say(campus_quem, _("Senti sua falta na terça. Que bom que hoje deu."))
         $ campus_registrar_assunto(("falta", campus_falta))
     if campus_assunto:
         if campus_assunto[0][0] in ("folha", "bancada"):
@@ -87,12 +87,12 @@ screen im_agenda_rotina(semana, largura=1000):
         spacing 6
         xmaximum largura
         if novidades:
-            text _("O que tem de novo") style "nb_secao" size 24
+            text _("O que tem de novo") style "nb_secao" size (30 if texto_maior_ativo() else 26)
             for novidade in novidades:
                 vbox:
                     spacing 0
-                    text novidade["texto"] style "nb_texto" size (26 if texto_maior_ativo() else 21)
-                    text novidade["custo"] style "nb_dica" size (24 if texto_maior_ativo() else 19) color ("#a8e6a1" if novidade["gratis"] else "#ffcf8a")
+                    text novidade["texto"] style "nb_texto" size (30 if texto_maior_ativo() else 24)
+                    text novidade["custo"] style "nb_dica" size (27 if texto_maior_ativo() else 22) color ("#a8e6a1" if novidade["gratis"] else "#ffcf8a")
         text _("Faculdade · escolhas opcionais") style "nb_secao" size 24
         for compromisso in campus_agenda(semana):
             text (compromisso["titulo"] + " · " + compromisso["janela"] + " · " + str(compromisso["minutos"]) + _(" min · −1 energia") + (_(" · concluída") if compromisso["feita"] else "")) style "nb_dica" size (26 if texto_maior_ativo() else 21)
