@@ -23,8 +23,9 @@ As janelas abaixo são oportunidades, não cenas garantidas nem prova de partici
 | Rafa | Praça, leitura e conversa antes de voltar à república | 4–8 |
 | Sônia / Ivo / Célia | Café, praça e galeria, conforme a Saúde e seus compromissos | 4–8 |
 | Joana / Rayane / Ítalo | Café e orla, conforme a Startup e os encontros do clube | 4–8 |
+| Rosângela | Feira da praça, atrás de um disco na folga depois de conhecer o jogador na Central | 8 |
 
-Há 28 ocasiões escritas. Nina só comenta a observação da peça se ela ocorreu; o segundo encontro não presume que o jogador foi a uma sessão. Aline não recruta o jogador durante a folga. Bento não conclui adoção por conversar. Passear com Sérgio não abre a bancada e visitar a galeria não entrega automaticamente uma obra. Esses encontros não alteram a etapa do favor.
+Há 29 ocasiões escritas. Nina só comenta a observação da peça se ela ocorreu; o segundo encontro não presume que o jogador foi a uma sessão. Aline não recruta o jogador durante a folga. Bento não conclui adoção por conversar. Passear com Sérgio não abre a bancada e visitar a galeria não entrega automaticamente uma obra. Esses encontros não alteram a etapa do favor.
 
 ## Troca de contato
 

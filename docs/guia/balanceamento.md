@@ -15,7 +15,7 @@ As contagens não incluem todo texto de telas, tabelas de dados ou funções aux
 | --- | --- | --- | --- |
 | Saúde · campanha própria | 22 | 827 | 145 |
 | Startup · campanha própria | 18 | 1020 | 109 |
-| Corporativo · campanha própria | 19 | 978 | 130 |
+| Corporativo · campanha própria | 19 | 977 | 130 |
 | Saúde · intermissões próprias | 11 | 817 | 84 |
 | Startup · intermissões próprias | 10 | 928 | 17 |
 | Corporativo · intermissões próprias | 9 | 939 | 5 |

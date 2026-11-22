@@ -243,6 +243,7 @@ ui;bag_open;game/audio/local/ui/bag_open.wav;True
 ui;camera_shutter;game/audio/local/ui/camera_shutter.wav;True
 ui;document_close;game/audio/local/ui/document_close.wav;True
 ui;document_open;game/audio/local/ui/document_open.wav;True
+ui;epilogo_interruptor;game/audio/local/ui/epilogo_interruptor.wav;True
 ui;notebook_close;game/audio/local/ui/notebook_close.wav;True
 ui;notebook_open;game/audio/local/ui/notebook_open.wav;True
 ui;fb_confirmacao;game/audio/local/ui/fb_confirmacao.wav;True

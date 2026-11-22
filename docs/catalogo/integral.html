@@ -638,10 +638,16 @@
 <p><strong>Despedida.</strong> A equipe da rota soma a amizade de cada pessoa (0 a 10). Com <strong>30 pontos ou mais na Saúde</strong> (oito pessoas) ou <strong>15 ou mais na Startup e no Corporativo</strong> a relação é considerada próxima e a equipe combina uma próxima conversa. Joice e os contatos da cidade não entram na soma. Os textos de despedida são seis: consistente com ou sem relação próxima; sem avaliação; pendência ou revisão com relação próxima; revisão sem relação próxima; pendência sem relação próxima. Acolhimento não aprova um caso que falhou.</p>
 <p><strong>Saúde.</strong> Na apresentação às doutoras, a tecnologia que você destacou escolhe a conversa final (DevOps, trabalho em equipe ou escuta dos usuários) e o acordo de escopo da semana 4 volta em uma fala. Com <strong>50 pontos ou mais</strong> de amizade somados, Robert acrescenta uma fala extra. Depois vêm o ônibus de volta e o quarto, com a viagem mostrada em cena.</p>
 <p><strong>Startup e Corporativo.</strong> A Startup termina no Demo Day (apresentação, painel de métricas, despedida e a mentoria que lê o limite da oficina). O Corporativo fecha a janela de implantação e a avaliação na central. Nas duas, o estado da entrega escolhe as falas de fechamento. Na Startup, a conquista de equipe também é avaliada nesse momento.</p>
-<details>
-<summary>O que o epílogo mostra e oferece</summary>
-<p>O epílogo compartilhado abre o painel do projeto e o <strong>Resumo da sua jornada</strong>: empresa, conquistas obtidas (N de M), registros do notebook (N de 8), decisões adequadas na primeira tentativa sem apoio e ajustadas depois de uma orientação, exercícios de escrita confirmados e pendentes. O texto avisa que o resumo descreve o que aconteceu no jogo e não certifica domínio de engenharia de software. Pedir ajuda não é falha: a decisão ajustada com orientação fica registrada, só não conta para as conquistas que exigem acerto de primeira.</p>
-<p>No fim, o menu oferece <strong>Jogar novamente</strong> (reinicia o jogo e todos os estados), <strong>Ver créditos finais</strong> e <strong>Encerrar</strong>. O fundo do epílogo e dos créditos mostra o título correto, <em>The Requirements Whisperer</em>.</p>
+<details id="quarto-final">
+<summary>Oito semanas depois · objetos do quarto</summary>
+<p>A capa <strong>Oito semanas depois</strong> mostra a empresa e a revisão técnica. No quarto à noite, toque nos objetos ou use as setas e Enter. Todas as consultas são opcionais.</p>
+<ul>
+<li><strong>Notebook.</strong> Consulte o estado técnico, as evidências que sustentam a devolutiva e o próximo passo. O painel da entrega e o <em>Resumo da sua jornada</em> continuam acessíveis, com conquistas, registros, primeiras tentativas, ajustes com orientação e escrita. As lembranças dos favores concluídos também podem ser revistas.</li>
+<li><strong>Celular.</strong> Os contatos conhecidos que chegaram a 10/10 deixam recados. Sem um laço máximo, o contato conhecido mais próximo escreve. A amizade muda a despedida e a avaliação técnica continua lendo os casos demonstrados.</li>
+<li><strong>Mural.</strong> Escolha uma cena vista na sua campanha ou a manhã da abertura. <em>Ver na moldura</em> abre a arte sem HUD nem caixa de fala para uma captura pelo aparelho. Se desejar, deixe uma foto no quarto inicial para a próxima partida. A lembrança local guarda apenas a imagem e a rota e pode ser retirada no mural.</li>
+<li><strong>Tocador.</strong> Se você recebeu o aparelho, pode ouvir outra vez uma faixa descoberta na partida.</li>
+</ul>
+<p>Ao escolher <strong>Apagar a luz</strong>, o portal sugere outra vaga com uma pergunta própria daquela campanha. Você pode recomeçar pelo currículo, ver os créditos ou encerrar. No novo jogo, a escolha de empresa continua aberta.</p>
 </details>
 <div class="source-links">
 <a href="../../game/logic/avaliacao_projeto.rpy">Regras da avaliação</a>
@@ -649,6 +655,7 @@
 <a href="../../game/story/rota_startup/st_18_lancamento.rpy">Final da Startup</a>
 <a href="../../game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy">Final do Corporativo</a>
 <a href="../../game/story/epilogue/scene_epilogo_conquistas_final.rpy">Epílogo</a>
+<a href="../../game/scripts/mechanics/epilogo_vivo.rpy">Objetos do quarto final</a>
 <a href="../roteiros/abertura-e-epilogo.md">Abertura e epílogo (roteiro)</a>
 </div>
 </article>
@@ -772,7 +779,7 @@
 <p class="count-method"><strong>Como ler as contagens:</strong> são statements literais de fala sob labels dos arquivos de produção, incluindo alternativas mutuamente exclusivas e helpers. Não são falas vistas numa partida nem medida de importância narrativa. Texto de telas, opções de menu, chat, narração e prompts ficam fora dos números de cada personagem. O <a href="../guia/personagens.md">inventário de personagens</a> explica o método; <a href="../guia/falas-por-fonte.csv">falas por fonte</a> localiza labels e linhas; <a href="../guia/aparicoes-visuais.csv">aparições visuais</a> inclui referências de presença silenciosa, sem tratá-las como execução.</p>
 <article id="onde-encontrar" class="mechanic">
 <h3>Onde encontrar cada pessoa e o que fazer</h3>
-<p>Resumo dos 47 personagens nomeados. A coluna <strong>Onde</strong> combina três fontes: a agenda de cada semana nas três rotas (<code>game/data/intermissoes_*.rpy</code>), os 28 reencontros públicos opcionais (<code>game/data/convivencia.rpy</code>) e as cenas onde a pessoa fala. Estar numa agenda não garante que ela esteja livre: o mapa mostra quem está presente em cada bloco, e quem está na mesma sala fica indisponível no celular. As semanas indicadas são as da agenda; abra a ficha de cada pessoa, abaixo, para retratos, roupas e quantidade de falas.</p>
+<p>Resumo dos 47 personagens nomeados. A coluna <strong>Onde</strong> combina a agenda das três rotas, os 29 reencontros públicos opcionais e as cenas onde a pessoa fala. O mapa mostra quem está presente em cada bloco. Quem está na mesma sala fica indisponível no celular. Abra a ficha de cada pessoa para ver retratos, roupas e quantidade de falas.</p>
 <div class="table-wrap"><table class="source-table guia-elenco">
 <caption class="small">Elenco: rota, onde aparece no mapa e o que a pessoa oferece.</caption>
 <thead><tr><th scope="col">Pessoa</th><th scope="col">Rota e papel</th><th scope="col">Onde</th><th scope="col">O que fazer</th></tr></thead>
@@ -801,7 +808,7 @@
 <tr><th scope="row"><a href="#pessoa-co_legado">Jorge</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 4); Sala do arquivo (sem. 1–3, 5–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala. Abre a mentoria «Causos do SGC» (cinco encontros).</td></tr>
 <tr><th scope="row"><a href="#pessoa-co_dev">Kauã</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 1–2, 5–8); Café do térreo (sem. 3); Refeitório (sem. 4)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
 <tr><th scope="row"><a href="#pessoa-co_qualidade">Ingrid</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 2, 8); Café do térreo (sem. 4); Refeitório (sem. 3); Sala de servidores (sem. 7); Sala do CAB (sem. 5–6)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-co_supervisora">Rosângela</a></th><td>Corporativo<br><small>stakeholder</small></td><td><strong>Torre do Grupo Vértice</strong>: Central de atendimento (sem. 1–7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a href="#pessoa-co_supervisora">Rosângela</a></th><td>Corporativo<br><small>stakeholder</small></td><td><strong>Torre do Grupo Vértice</strong>: Central de atendimento (sem. 1–7). Feira da praça, na folga (sem. 8).</td><td>Converse, observe ou ajude conforme a agenda. Depois de conhecê-la na Central, procure-a na feira.</td></tr>
 <tr><th scope="row"><a href="#pessoa-co_solicitante">Edson</a></th><td>Corporativo<br><small>stakeholder</small></td><td><strong>Torre do Grupo Vértice</strong>: Café do térreo (sem. 2, 6); Central de atendimento (sem. 3, 5); Refeitório (sem. 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
 <tr><th scope="row"><a href="#pessoa-saude_npc_recepcao">Sônia</a></th><td>Saúde<br><small>recepção do ambulatório</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 4–8 (tomando um café fora do intervalo do balcão)</td><td>Participa da mentoria de Nathalia (encontro 3) e volta ao ambulatório nas semanas 4–5.</td></tr>
 <tr><th scope="row"><a href="#pessoa-saude_npc_ivo">Seu Ivo</a></th><td>Saúde<br><small>participante do atendimento</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 4–8 (passeando e olhando as árvores)</td><td>Participa da mentoria de Nathalia (encontro 2) e volta ao ambulatório nas semanas 4–5.</td></tr>
@@ -1717,7 +1724,7 @@
 <article class="guide-person" id="pessoa-co_supervisora">
 <h3>Rosângela</h3>
 <!-- npc-counts:co_supervisora:begin -->
-<p class="character-count"><strong>126 falas estáticas</strong> · 13 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Rosângela</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>129 falas estáticas</strong> · 14 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Rosângela</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:co_supervisora:end -->
 <img loading="lazy" src="../../game/images/characters/co_supervisora/portrait.png" alt="Rosângela">
 <p>stakeholder</p>
@@ -2727,7 +2734,8 @@
 <li>As 24 pessoas da cidade e dos favores oferecem troca explícita de contato. Recusar não impede aceitar a missão.</li>
 <li>Uma pessoa presente na cena, retorno ou mentoria fica indisponível para mensagem naquele local.</li>
 </ul>
-<p>Há 28 reencontros públicos opcionais, com roupas alternativas e falas próprias, incluindo Nina, Aline e os homens da cidade. Eles respeitam missões e compromissos, sem abrir salas reservadas. A conversa breve não acrescenta custo; a viagem mantém seu custo normal. Depois de conversar, a pessoa continua na atividade daquele lugar. Consulte a <a href="../roteiros/convivencia.md">agenda e os roteiros de convivência</a>.</p>
+<p>Há 29 reencontros públicos opcionais, com falas próprias. Eles respeitam missões e compromissos, sem abrir salas reservadas. A conversa breve não acrescenta custo; a viagem mantém seu custo normal. Depois de conversar, a pessoa continua na atividade daquele lugar. Consulte a <a href="../roteiros/convivencia.md">agenda e os roteiros de convivência</a>.</p>
+<p id="passagens-da-cidade">No Corporativo, você pode encontrar Rosângela à procura de um disco na feira da praça, na semana 8, depois de conhecê-la na Central. Na galeria, a placa da abertura permite reler a legenda de Portfólio caso Nara a tenha aprovado. Na primeira chegada ao Centro Pontes, a entrada situa o prédio antes da sala. Na semana 8 do Corporativo, a volta do plantão apresenta a segunda-feira à tarde assim que a Central aparece.</p>
 <p>O que fica na partida: Históricos separados e ramos em andamento são salvos. Concluir um assunto inédito pode conceder amizade uma vez por contato e momento; reabrir não repete o ganho. Fila e requisições antigas são transitórias e invalidadas ao carregar. Texto de resposta não altera progresso ou agenda.</p>
 <details>
 <summary>Fontes e recursos</summary>
@@ -3326,11 +3334,12 @@
 <p class="eyebrow">Revisão de 22 de novembro de 2026 · demais-levas</p>
 <h2>O que mudou nesta revisão</h2>
 <p>Veja as interações que entraram nas campanhas e nos favores e os gestos disponíveis em cada cena. Consulte os <a href="../design/demonstracoes-visuais/execucao-demais-levas.md">resultados e testes das levas</a>.</p>
-<nav class="guide-nav" aria-label="Amizade, cidade e som">
+<nav class="guide-nav" aria-label="Amizade, cidade, som e encerramento">
 <a href="#amizade">Amizade 10/10</a>
 <a href="#pistas-de-favor">Pistas de favor</a>
 <a href="#aparelho-de-som">Aparelho de som</a>
-<!-- Inserir aqui os links para o encerramento e as passagens quando os trechos entrarem no guia. -->
+<a href="#quarto-final">Quarto final e lembranças</a>
+<a href="#passagens-da-cidade">Encontros e chegadas</a>
 </nav>
 <nav class="guide-nav" aria-label="Novidades">
 <a href="#nov-curriculo">Currículo e toque</a>
@@ -3430,7 +3439,7 @@
 <li><strong>Texto maior</strong> amplia também a escrita na tela pequena. As Preferências têm ainda texto instantâneo, transições desligadas, destaque de quem fala e movimento dos personagens.</li>
 <li><strong>Bia, semana 8.</strong> O assunto “Antes de terminar estas semanas...” aparece na segunda da semana 8, não só no intervalo.</li>
 <li><strong>Guardião dos dados</strong> exige as duas decisões sobre token e exclusão acertadas sem orientação; conquistas antigas são preservadas.</li>
-<li><strong>Epílogo e créditos</strong> mostram o título correto do jogo.</li>
+<li><strong>Epílogo.</strong> A capa apresenta a devolutiva da rota. O quarto permite revisitar a entrega e guardar uma foto.</li>
 </ul>
 <p class="small">Fontes: <a href="../../game/scripts/mechanics/mapa_screen.rpy">mapa_screen.rpy</a>, <a href="../../game/scripts/mechanics/contacts_screen.rpy">contacts_screen.rpy</a>, <a href="../../game/screens.rpy">screens.rpy</a>, <a href="../../game/story/rota_startup/estado_startup.rpy">estado_startup.rpy</a>.</p>
 </article>

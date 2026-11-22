@@ -4,7 +4,9 @@ O protagonista começa no quarto. Nome, tratamento, mochila, notebook e celular 
 
 `scene_1_quarto` salta para `scene_2_escritorio`. Na Saúde essa cena encena a recepção e as apresentações; nas outras vagas retorna, para que a primeira cena da cadeia própria faça a chegada. O retorno mantém o mesmo ponto de chamada de `start`; não há mistura automática das três equipes.
 
-No encerramento, o painel do projeto e o resumo mostram revisão entregue, aprendizagem, escritas e conquistas da rota jogada. O epílogo dos favores é oferecido separadamente e representa apenas acontecimentos realizados. O jogador pode recomeçar com reset completo, ver créditos ou encerrar.
+No encerramento, **Oito semanas depois** situa a avaliação técnica da rota. No quarto à noite, o notebook abre a devolutiva da entrega e dá acesso ao painel, ao resumo e às lembranças dos favores concluídos. O celular recebe os recados dos laços máximos ou do contato conhecido mais próximo. O mural permite escolher uma cena vista, ou a manhã da abertura, e abrir a imagem numa moldura para captura pelo próprio aparelho. Salvar uma foto para exibição no quarto inicial preserva apenas sua identidade e rota. Quem recebeu o tocador pode ouvir uma música da coleção.
+
+O jogador pode apagar a luz sem consultar os objetos. Depois vem uma sugestão de outra vaga e a opção de recomeçar pelo currículo, ver créditos ou encerrar. A [cena do quarto final](../../game/scripts/mechanics/epilogo_vivo.rpy) define os objetos, a moldura e o convite.
 
 ## Escolhas, condições e recursos
 
