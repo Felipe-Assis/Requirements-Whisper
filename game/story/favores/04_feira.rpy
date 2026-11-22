@@ -27,7 +27,7 @@ label favor_historia_feira_cena(etapa="preparar"):
         favor_nair "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar."
         $ cg_retirar()
         show favor_nair reacao at favor_corpo_feira
-        $ renpy.dynamic("fh_feira_feita", "fh_trocas", "fh_oferecido", "fh_recebido")
+        $ renpy.dynamic("fh_feira_feita", "fh_trocas", "fh_oferecido", "fh_recebido", "fh_nome_oferecido", "fh_nome_recebido")
         $ fh_feira_feita = False
         while not fh_feira_feita:
             menu (tipo="conversa"):
@@ -59,6 +59,11 @@ label favor_historia_feira_cena(etapa="preparar"):
                                     $ fh_feira_feita = favor_trocar("feira", fh_oferecido, fh_recebido)
                                     if fh_feira_feita:
                                         $ favor_escolher("feira", "escolha", fh_recebido)
+                                        # Guarda o que saiu: o retorno diz o que ficou na mesa, sem inventar outro destino.
+                                        $ favor_escolher("feira", "oferecido", fh_oferecido)
+                                        $ fh_nome_oferecido = __(FAVORES_HISTORIAS_ITENS[fh_oferecido]["nome"])
+                                        $ fh_nome_recebido = __(FAVORES_HISTORIAS_ITENS[fh_recebido]["nome"])
+                                        "{i}Troca feita. Com [NOME_FAVOR_NAIR]: [fh_nome_oferecido]. Com você: [fh_nome_recebido].{/i}"
                                 "Ficar com meu objeto e escolher outra lembrança":
                                     pass
                 "Desenhar a curva da luminária":
@@ -75,6 +80,7 @@ label favor_historia_feira_cena(etapa="preparar"):
         $ favor_retornar("feira", "preparar")
         $ favor_concluir("feira", "visita_e_escolha_final")
     elif etapa == "retorno":
+        $ renpy.dynamic("fh_nome_oferecido")
         show favor_nair alternativo_neutral at favor_corpo_feira
         favor_nair "Chegou. Hoje deixei espaço na mesa para conferir as devoluções."
         call convivencia_trocar_contato("favor_nair")
@@ -88,17 +94,29 @@ label favor_historia_feira_cena(etapa="preparar"):
                     $ favor_devolver("feira", "feira_luminaria")
                     $ favor_escolher("feira", "luminaria_devolvida", True)
                     "{i}Ela confere a luminária e a põe de volta na mesa. O canto do quarto fica sem o objeto emprestado.{/i}"
+                    "{i}Ela risca a linha da luminária onde vocês tinham anotado dona e prazo.{/i}"
                 "Explicar que ainda preciso combinar a entrega":
                     $ favor_escolher("feira", "luminaria_devolvida", False)
                     favor_nair "Então continua emprestada. Não vou transformar o prazo numa troca que não fizemos."
+                    "{i}A linha da luminária continua aberta no papel, com o prazo combinado ao lado. A luminária segue sendo dela.{/i}"
         elif favor_historia_valor("feira", "escolha") == "feira_porta_retrato":
             favor_nair "O apoio ficou firme? Pode deixar vazia até escolher uma imagem que possa guardar."
         elif favor_historia_valor("feira", "escolha") == "feira_caixa_costura":
-            favor_nair "A divisória e os botões fizeram as pazes? O que você trouxe seguiu para alguém que precisava."
+            if favor_historia_valor("feira", "oferecido") in FAVORES_HISTORIAS_ITENS:
+                favor_nair "A divisória e os botões fizeram as pazes?"
+            else:
+                # Save anterior à troca registrada: mantém a fala original.
+                favor_nair "A divisória e os botões fizeram as pazes? O que você trouxe seguiu para alguém que precisava."
         elif favor_historia_valor("feira", "escolha") == "desenho":
             favor_nair "Ficou com a curva da luminária, né? Ela mesma continua por aqui."
-        else:
+        elif favor_historia_valor("feira", "escolha") == "receita":
             favor_nair "Ainda estou procurando o tempo do forno debaixo daquela mancha. Sua cópia ficou mais honesta que a minha."
+        else:
+            favor_nair "Pode olhar à vontade. Nada saiu da mesa sem combinar."
+        if (favor_historia_valor("feira", "escolha") in ("feira_porta_retrato", "feira_caixa_costura")
+                and favor_historia_valor("feira", "oferecido") in FAVORES_HISTORIAS_ITENS):
+            $ fh_nome_oferecido = __(FAVORES_HISTORIAS_ITENS[favor_historia_valor("feira", "oferecido")]["nome"])
+            favor_nair "Aqui na mesa continua o que você deixou: [fh_nome_oferecido]."
         show favor_nair alternativo_reacao at favor_corpo_feira
         favor_nair "Quando quiser olhar de novo, pode chegar sem trazer nada. O que ficou combinado continua valendo."
         $ favor_retornar("feira", "retorno")

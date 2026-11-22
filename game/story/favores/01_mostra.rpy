@@ -56,7 +56,7 @@ label favor_historia_mostra(etapa="preparar"):
         call convivencia_trocar_contato("favor_helena")
         "{i}Você lê a frase grande: ‘Resolve o empréstimo’. Só a retirada foi observada. Você troca a frase antes de apresentar.{/i}"
         $ mostra_cartoes_mostrar()
-        call screen favor_folha(_("O que podemos afirmar"), [(_("Promessa corrigida"), _("Observamos duas retiradas. A devolução ainda é uma pergunta.")), (_("Crédito"), _("Exemplo do grupo da optativa; apresentação e montagem identificadas separadamente."))], [("mesa", _("Chamar para a mesa"), _("As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois.")), ("seta", _("Desenhar um percurso grande"), _("Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala.")), ("dupla", _("Dividir a demonstração com Helena"), _("Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo."))], origem=_("Mostra dos três minutos · formato da participação"))
+        call screen favor_folha(_("O que podemos afirmar"), [(_("Promessa corrigida"), _("Observamos duas retiradas. A devolução ainda é uma pergunta.")), (_("Crédito"), _("Exemplo do grupo da optativa. Os nomes ainda estão por confirmar; vale o crédito coletivo.") if favor_historia_valor("mostra", "credito") == "coletivo_nomes_pendentes" else _("Exemplo do grupo da optativa; apresentação e montagem identificadas separadamente."))], [("mesa", _("Chamar para a mesa"), _("As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois.")), ("seta", _("Desenhar um percurso grande"), _("Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala.")), ("dupla", _("Dividir a demonstração com Helena"), _("Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo."))], origem=_("Mostra dos três minutos · formato da participação"))
         if _return is False:
             favor_helena "Posso segurar seu lugar enquanto você decide. Não vou anunciar que você apresentou."
             $ renpy.hide("mostra_cartoes")
@@ -78,7 +78,17 @@ label favor_historia_mostra(etapa="preparar"):
             $ cg_retirar()
         "Visitante" "Tenho um guarda-chuva em casa que nunca descobri de quem era."
         "{i}Uma segunda pessoa olha para a própria mochila. A sala ri antes da próxima mesa.{/i}"
-        favor_helena "Sua parte terminou. Obrigada por ficar na montagem e pelo cuidado com o que a gente podia dizer."
+        # O formato escolhido decide o que quem estava na sala conseguiu acompanhar.
+        if favor_historia_valor("mostra", "formato") == "mesa":
+            "{i}No fundo, as duas pessoas leem os cartões ampliados e conseguem ver o que foi observado: duas retiradas. Da devolução, ninguém tem notícia.{/i}"
+        elif favor_historia_valor("mostra", "formato") == "seta":
+            "{i}Da última fileira dá para seguir a seta inteira, mas o segundo exemplo ficou na mesa e quase ninguém chegou a vê-lo.{/i}"
+        else:
+            "{i}A retirada e o que falta saíram em falas separadas, uma de cada voz. Quem chegou no meio olhou os cartões para entender o começo.{/i}"
+        if favor_historia_valor("mostra", "papel") == "apresentar":
+            favor_helena "Sua parte terminou. Obrigada por falar os seus três minutos e pelo cuidado com o que a gente podia dizer."
+        else:
+            favor_helena "Sua parte terminou. Obrigada por ficar na montagem e pelo cuidado com o que a gente podia dizer."
         $ favor_escolher("mostra", "pergunta", "devolucao_outra_sala")
         $ favor_retornar("mostra", "evento")
         $ favor_concluir("mostra", "contribuicao_confirmada")
@@ -101,8 +111,15 @@ label favor_historia_mostra(etapa="preparar"):
             favor_helena "A seta gigante aparece na foto do mural. Ocupa quase tanto espaço quanto a caixa."
         elif favor_historia_valor("mostra", "formato") == "mesa":
             favor_helena "Na foto, dá para ver o semicírculo que vocês fizeram em volta da mesa."
-        else:
+        elif favor_historia_valor("mostra", "formato") == "dupla":
             favor_helena "Na foto ficaram nossos dois lugares de fala e os cartões entre eles."
+        else:
+            favor_helena "Na foto, os três cartões aparecem em cima da mesa, na ordem em que vocês os deixaram."
+        # A legenda segue o que foi confirmado: sem confirmação de nomes, continua coletiva.
+        if favor_historia_valor("mostra", "credito") == "coletivo_nomes_pendentes":
+            favor_helena "A legenda do mural diz ‘grupo da optativa’. Os nomes entram quando cada pessoa confirmar; não escrevi nenhum por palpite."
+        elif favor_historia_valor("mostra", "credito") == "grupo_optativa_montagem":
+            favor_helena "A legenda do mural diz ‘grupo da optativa’, com a montagem identificada. Os outros nomes continuam coletivos."
         $ favor_historia_pessoa("helena", "retorno_neutral")
         call favor_historia_acesso("mostra", _("Helena oferece uma visita acompanhada de vinte minutos à próxima montagem. A reserva depende da agenda; o passe sozinho não abre a área."))
         $ favor_retornar("mostra", "retorno")
@@ -116,7 +133,13 @@ label favor_historia_mostra(etapa="preparar"):
                 "{i}Você desloca a base até o primeiro cartão deixar de esconder o segundo.{/i}"
             "Observar a leitura da entrada":
                 "{i}Você fica na porta e conta o que consegue ler. Helena ajusta a base.{/i}"
-        favor_helena "Hoje o primeiro cartão não precisa gritar. Obrigada."
+        # O primeiro cartão é o da ordem que a pessoa escolheu no ensaio.
+        if favor_historia_valor("mostra", "ordem") == "tentativa":
+            favor_helena "A etiqueta vem primeiro e ninguém sabe ainda o que está sendo emprestado. Hoje a gente cola uma frase embaixo dela. Obrigada."
+        elif favor_historia_valor("mostra", "ordem") == "resultado":
+            favor_helena "O resultado vem primeiro, então o ‘duas de quantas?’ chega antes do problema. Hoje a gente deixa o problema mais perto da frente. Obrigada."
+        else:
+            favor_helena "Hoje o primeiro cartão não precisa gritar. Obrigada."
         $ favor_retornar("mostra", "continuidade")
     $ renpy.hide("favor_pessoa")
     $ renpy.hide("favor_banco")

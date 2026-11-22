@@ -89,7 +89,15 @@ label favor_historia_jantar_cena(etapa="preparar"):
         $ favor_escolher("jantar", "tarefa_encerrada", True)
         $ favor_retornar("jantar", "preparar")
         $ favor_concluir("jantar", "refeicao_e_tarefa")
-        call favor_historia_presente("jantar", "jantar_receita", _("Lia oferece a receita do que foi servido, com quantidades e a salada já pronta anotada. A receita não produz ingredientes."))
+        # A receita descreve o que a refeição teve de verdade: só o confirmado, sem inventar prato.
+        $ renpy.dynamic("fh_receita_texto")
+        if favor_historia_valor("jantar", "cardapio") == "partes":
+            $ fh_receita_texto = _("Lia oferece a receita do que foi servido, só com o que ficou confirmado: pão, fruta e a salada que já estava pronta. A receita não produz ingredientes.")
+        elif favor_historia_valor("jantar", "cardapio") == "turnos":
+            $ fh_receita_texto = _("Lia oferece a receita do que foi servido, com quantidades, a salada já pronta anotada e a ordem dos dois momentos. A receita não produz ingredientes.")
+        else:
+            $ fh_receita_texto = _("Lia oferece a receita do que foi servido: arroz com legumes e a salada já pronta, com as quantidades. A receita não produz ingredientes.")
+        call favor_historia_presente("jantar", "jantar_receita", fh_receita_texto)
         menu (tipo="conversa"):
             "Deixar a panela lavada na cozinha":
                 $ favor_escolher("jantar", "panela", "ficou")
@@ -100,6 +108,10 @@ label favor_historia_jantar_cena(etapa="preparar"):
                 $ favor_escolher("jantar", "panela", "emprestada" if fh_panela else "ficou")
                 if not fh_panela:
                     npc_roommate "Vamos deixar por aqui. Assim não fica uma entrega que não cabe no seu horário."
+                else:
+                    $ renpy.dynamic("fh_prazo_panela")
+                    $ fh_prazo_panela = favores_itens["jantar_panela_funda"]["prazo"]
+                    npc_roommate "Combinado. Volta limpa até a semana [fh_prazo_panela]."
         hide npc_roommate
     elif etapa == "retorno":
         show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda
@@ -127,6 +139,11 @@ label favor_historia_jantar_cena(etapa="preparar"):
             npc_roommate "O segundo grupo veio depois que você saiu. Guardamos as cadeiras, como combinado."
         else:
             favor_lia "Sobrou pão. Não sobrou tudo para mim."
+        # A tarefa escolhida deixou a mesa ou a pia diferentes.
+        if favor_historia_valor("jantar", "tarefa") == "mesa":
+            favor_lia "Ninguém esbarrou em cadeira para chegar na pia. A mesa ficou onde precisava."
+        elif favor_historia_valor("jantar", "tarefa") == "lavar":
+            favor_lia "Os utensílios do preparo já estavam secos no escorredor quando a gente levantou. Deu para sentar sem olhar para a pia."
         show favor_guto alternativo_explicando at favor_corpo_cozinha_direita(19)
         if favor_historia_valor("jantar", "cardapio") == "turnos":
             favor_guto "O segundo grupo foi combinado. Quero fazer isso antes do convite da próxima vez."
@@ -153,6 +170,14 @@ label favor_historia_jantar_cena(etapa="preparar"):
         elif favor_historia_valor("jantar", "panela") == "emprestada":
             show npc_roommate neutral at favor_colega_cozinha
             npc_roommate "Antes de outra, precisamos acertar quando a minha volta."
+            # A pendência só se resolve se a panela voltar de fato; combinar para depois deixa o empréstimo aberto.
+            menu (tipo="conversa"):
+                "Devolver a panela limpa agora":
+                    $ favor_devolver("jantar", "jantar_panela_funda")
+                    $ favor_escolher("jantar", "panela", "devolvida")
+                    npc_roommate "Agora sim. A minha já está em casa; a gente planeja com a pequena."
+                "Combinar a devolução depois":
+                    npc_roommate "Então fica para antes da próxima refeição."
         call screen favor_folha(_("Prateleira comunitária"), [(_("Compartilhado"), _("Só alimentos identificados e autorizados. A próxima contribuição ainda será combinada.")), (_("Particular"), _("Nome e destino continuam valendo. Participar não libera todos os potes."))], origem=_("Planejamento; nenhuma refeição ou ingrediente criado"), imagem=favor_historia_asset("jantar_prateleira_comunitaria"))
         $ favor_retornar("jantar", "continuidade")
     return True

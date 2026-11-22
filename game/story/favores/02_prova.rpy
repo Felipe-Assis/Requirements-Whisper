@@ -27,6 +27,13 @@ label favor_historia_prova(etapa="preparar"):
         favor_helena "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês."
         call convivencia_trocar_contato("favor_helena")
         $ favor_historia_pessoa("helena", "neutral")
+        # O que a pessoa fez no estudo aparece na mesa, sem mexer na nota.
+        if favor_historia_valor("prova", "estudo") == "simulado":
+            "{i}No topo do seu resumo está a pergunta que vocês anotaram: quem recebe o guarda-chuva quando a sala fecha?{/i}"
+        elif favor_historia_valor("prova", "estudo") == "fluxo":
+            "{i}O desenho do empréstimo está no seu resumo, com o fechamento da sala marcado como lacuna.{/i}"
+        elif favor_historia_valor("prova", "estudo") == "descanso":
+            "{i}Você chega sem pressa, com o resumo básico na mesa. Descansar não tirou nada da nota.{/i}"
         $ renpy.dynamic("fh_prova_entregue")
         $ fh_prova_entregue = False
         while not fh_prova_entregue:
@@ -77,14 +84,21 @@ label favor_historia_prova(etapa="preparar"):
         else:
             favor_helena "Sua pergunta deixou visível o que faltava."
         $ cg_retirar()
-        call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · não altera a avaliação do estágio.")), (_("Anotação de Helena"), _("Questão 1: retirar, atualizar e comparar. Questão 2: faltaram prazo e papel responsável no enunciado."))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_historia_asset("folha_prova", "artefatos"))
-        menu (tipo="conversa"):
-            "Completar a resposta com verificação e pergunta explícita":
-                $ favor_escolher("prova", "revisao", "registro_verificacao_ambiguidade")
-                $ favor_escolher("prova", "nota_revisada", 10)
-                favor_helena "Vou considerar esta versão. A primeira continua aqui para a gente ver o caminho."
-            "Guardar a primeira versão para pensar depois":
-                favor_helena "Pode. Não precisa resolver tudo sentando aqui."
+        call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · fica entre você e Helena; não altera a avaliação do estágio.")), (_("Anotação de Helena"), favor_prova_anotacao(favor_historia_valor("prova", "resposta_1"), favor_historia_valor("prova", "resposta_2")))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_historia_asset("folha_prova", "artefatos"))
+        if favor_historia_valor("prova", "nota_original", 0) >= 10:
+            # Com a nota cheia não há o que completar: oferecer a revisão seria prometer uma melhora que não existe.
+            favor_helena "Não sobrou ponto para completar. Suas duas respostas já mostram o que verificar e o que ainda falta confirmar."
+        else:
+            menu (tipo="conversa"):
+                "Completar a resposta com verificação e pergunta explícita":
+                    $ renpy.dynamic("fh_nota_antes")
+                    $ fh_nota_antes = favor_historia_valor("prova", "nota_original", 0)
+                    $ favor_escolher("prova", "revisao", "registro_verificacao_ambiguidade")
+                    $ favor_escolher("prova", "nota_revisada", 10)
+                    favor_helena "Vou considerar esta versão. A primeira continua aqui para a gente ver o caminho."
+                    "{i}Na folha, a revisão fica ao lado da primeira: [fh_nota_antes] de 10 de um lado, 10 de 10 do outro. Nada foi apagado.{/i}"
+                "Guardar a primeira versão para pensar depois":
+                    favor_helena "Pode. Não precisa resolver tudo sentando aqui."
         $ favor_retornar("prova", "retorno")
         $ favor_concluir("prova", "entrega_e_devolutiva")
         call favor_historia_presente("prova", "folha_prova", _("Helena oferece a folha corrigida, com sua primeira resposta e a revisão, quando feita, ao lado."))
@@ -92,15 +106,33 @@ label favor_historia_prova(etapa="preparar"):
     elif etapa == "continuidade":
         if favor_historia_valor("prova", "resposta_2") == "regra":
             favor_helena "Trouxe o exemplo para conferir de onde veio aquele horário?"
+        elif favor_historia_valor("prova", "resposta_2") == "hipotese":
+            favor_helena "Vamos pegar sua hipótese do fechamento. Quem poderia confirmar?"
         else:
             favor_helena "Vamos pegar sua pergunta sobre o fechamento. Quem poderia responder?"
         call convivencia_trocar_contato("favor_helena")
-        "{i}Vocês comparam o suporte e a ficha numa retirada fictícia. Helena faz o papel de quem recebe; você percebe que ainda precisa combinar onde registrar a devolução.{/i}"
+        # Caso novo: a devolução. O que a pessoa fez na Questão 1 decide se Helena pede ou só acompanha o caminho.
+        if favor_historia_valor("prova", "resposta_1") == "registro_verificacao":
+            "{i}Dessa vez o caso é uma devolução. Você já sabe o caminho: registrar, atualizar e comparar a ficha com o suporte.{/i}"
+        else:
+            "{i}Dessa vez o caso é uma devolução. Helena pede que você diga como conferiria o número depois de atualizar.{/i}"
+        "{i}Vocês comparam o suporte e a ficha num balcão fictício. Helena faz o papel de quem recebe; você percebe que ainda precisa combinar onde registrar a devolução.{/i}"
         favor_helena "E, na próxima prova, vou pedir que alguém leia meu enunciado primeiro."
         $ favor_retornar("prova", "continuidade")
     $ renpy.hide("favor_pessoa")
     $ renpy.hide("favor_banco")
     return True
+
+init python:
+    def favor_prova_anotacao(primeira, segunda):
+        """Anotação de Helena na folha devolvida: o que cada resposta entregue fez. Sem resposta registrada, não comenta."""
+        q1 = {"registro_verificacao": _("Questão 1: você registrou três disponíveis e comparou a ficha com o suporte."),
+              "registro": _("Questão 1: você registrou a retirada e atualizou para três. Faltou dizer como conferir."),
+              "aparencia": _("Questão 1: o título mudou, mas o registro continuou anunciando quatro guarda-chuvas.")}.get(primeira)
+        q2 = {"ambiguidade": _("Questão 2: você perguntou prazo e responsável antes de definir o aviso."),
+              "hipotese": _("Questão 2: você propôs o fechamento da sala e disse que era uma hipótese."),
+              "regra": _("Questão 2: você definiu 18h sem dizer de onde vieram o horário e o destinatário.")}.get(segunda)
+        return "\n".join([t for t in (q1, q2) if t] + [_("Meu enunciado não definia prazo nem responsável.")])
 
 # A orientação explica o critério; a folha só devolve a escolha confirmada.
 screen prova_questao(titulo, cartoes, opcoes=(), origem="", imagem=None, solucao=""):

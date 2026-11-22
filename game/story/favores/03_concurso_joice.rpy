@@ -79,7 +79,13 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         "{i}Ela encontra um fio na lateral do vestido, tira e respira quando chamam seu nome.{/i}"
         $ cg_retirar()
         if favor_historia_valor("concurso_joice", "modalidade") == "acabada":
-            joice "Reduzi os recortes para acompanhar dois movimentos que observamos."
+            # No palco ninguém é nomeado: Nina aceitou ser observada, não ser citada diante do júri.
+            if favor_historia_valor("concurso_joice", "observacao") == "repetir":
+                joice "Reduzi os recortes para acompanhar os dois movimentos que observamos: sentar e levantar o braço."
+            elif favor_historia_valor("concurso_joice", "observacao") == "relato":
+                joice "Reduzi os recortes que o relato de quem provou apontou, conferindo no desenho."
+            else:
+                joice "Reduzi os recortes que mais prendiam."
             "{i}O júri elogia a clareza e pede mais variedade. A peça não fica entre as premiadas.{/i}"
             joice "Era justamente o que tirei para conseguir terminar. Estou um pouco frustrada. Ainda gosto dela."
             $ favor_escolher("concurso_joice", "resultado", "sem_classificacao")
@@ -94,11 +100,22 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             joice "Você tem cinco minutos?"
             "Visitante" "Tenho."
             joice "Finalmente uma resposta perigosa."
+            if favor_historia_valor("concurso_joice", "observacao") == "repetir":
+                joice "Foi por causa de um movimento que observamos: sentar e levantar o braço, e a costura puxou."
+            elif favor_historia_valor("concurso_joice", "observacao") == "relato":
+                joice "Foi por um relato de quem provou a peça: contou onde puxava e eu conferi no desenho."
             $ favor_escolher("concurso_joice", "resultado", "mostra_sem_juri")
         $ favor_escolher("concurso_joice", "presenca_evento", True)
         $ favor_retornar("concurso_joice", "evento")
     elif etapa == "relato":
         joice "Senti falta da sua companhia, mas consegui apresentar. Levei os dois desenhos e a peça no manequim. Depois quero te mostrar o comentário que recebi."
+        # Quem não foi ao evento ouve o resultado de Joice; o jogo não o registra como visto.
+        if favor_historia_valor("concurso_joice", "modalidade") == "acabada":
+            joice "O júri elogiou a clareza e pediu mais variedade. Não fiquei entre as premiadas."
+        elif favor_historia_valor("concurso_joice", "modalidade") == "prototipo":
+            joice "O júri reconheceu o processo e apontou o acabamento pendente. Também sem prêmio."
+        elif favor_historia_valor("concurso_joice", "modalidade") == "aberta":
+            joice "Foi uma mostra sem júri. Conversei bastante com quem parou para olhar."
         "{i}Você recebe o relato dela. Não ganha foto de bastidores nem presença no evento.{/i}"
         $ favor_escolher("concurso_joice", "presenca_evento", False)
         $ favor_escolher("concurso_joice", "relato_recebido", True)
@@ -126,6 +143,11 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         $ localidades_conteudo_mostrar("atelie", "continuidade")
         show favor_nina alternativo_reacao at favor_corpo_atelie
         favor_nina "Assim eu acompanho sem virar prova outra vez."
+        # Nina lembra como foi observada na primeira vez.
+        if favor_historia_valor("concurso_joice", "observacao") == "repetir":
+            favor_nina "Da outra vez eu repeti o braço e a barra puxou de novo. Hoje o retalho faz isso por mim."
+        elif favor_historia_valor("concurso_joice", "observacao") == "relato":
+            favor_nina "Da outra vez eu só contei onde puxava. Hoje dá para ver sem eu precisar contar."
         joice "Foi bom terminar uma sequência dos estudos. Não virou uma coleção inteira de repente."
         $ favor_retornar("concurso_joice", "continuidade")
     hide joice
