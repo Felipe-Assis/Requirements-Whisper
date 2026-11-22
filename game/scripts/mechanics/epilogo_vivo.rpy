@@ -308,7 +308,8 @@ screen epilogo_quarto():
         style "epi_luz"
         id "epi_luz"
         anchor (1.0, 1.0)
-        pos (1880, 1040)
+        # O canto de baixo recebe o aviso do autosave da semana 8.
+        pos (1880, 945)
         action Return("luz")
 
 screen epilogo_painel(tipo):
