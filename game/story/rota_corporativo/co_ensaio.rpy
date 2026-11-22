@@ -27,6 +27,8 @@ default co_retro_fila_regras = []
 default co_retro_triagem = ""
 # Primeira devolutiva de cada folha, guardada mesmo sem aula ou sem nota preparada: {"fila": texto, "ia": texto}.
 default co_retro_notas = {}
+# Última ordem montada na TV da central (piloto 3). Save antigo fica com a lista vazia.
+default co_retro_fila_ordem = []
 
 # Linhas que a rotina das 72 h grava entre 1h e 2h da janela, e senhas vencidas com a rotina pausada.
 define CO_JANELA_LINHAS_ROTINA = 9
@@ -93,17 +95,48 @@ init python:
         chaves = {"chegada": lambda c: (c["chegada"],),
                   "prioridade": lambda c: (c["prioridade"], c["chegada"]),
                   "prazo": lambda c: (c["prioridade"], c["prazo"])}
-        ordem = sorted(CO_FILA_CHAMADOS, key=chaves[regra])
-        atrasados, espera, atraso_max = [], {}, 0
+        return co_fila_simular_ordem([c["id"] for c in sorted(CO_FILA_CHAMADOS, key=chaves[regra])])
+
+    def co_fila_simular_ordem(ids):
+        """Confere os prazos de uma ordem qualquer dos quatro chamados (lista de ids)."""
+        por_id = {c["id"]: c for c in CO_FILA_CHAMADOS}
+        ordem = [por_id[i] for i in ids]
+        atrasados, espera, atraso_max, fim, atraso_de = [], {}, 0, {}, {}
         for pos, c in enumerate(ordem):
             inicio = 15 + 30 * pos
-            fim = inicio + 30
+            fim[c["id"]] = inicio + 30
             espera[c["id"]] = inicio - c["chegada"]
-            atraso = fim - (c["chegada"] + c["prazo"])
+            atraso = fim[c["id"]] - (c["chegada"] + c["prazo"])
+            atraso_de[c["id"]] = max(0, atraso)
             if atraso > 0:
                 atrasados.append(c["id"])
                 atraso_max = max(atraso_max, atraso)
-        return {"ordem": ordem, "atrasados": atrasados, "atraso_max": atraso_max, "espera": espera}
+        return {"ordem": ordem, "atrasados": atrasados, "atraso_max": atraso_max, "espera": espera,
+                "fim": fim, "atraso": atraso_de}
+
+    def co_fila_regra_da_ordem(ids):
+        """A regra que produz exatamente esta ordem, ou None."""
+        for regra in ("chegada", "prioridade", "prazo"):
+            if [c["id"] for c in co_fila_simular(regra)["ordem"]] == list(ids):
+                return regra
+        return None
+
+    def co_fila_aplicar(ids, acao):
+        """Nova ordem depois de uma ação da TV: ("trocar", i, j) ou ("regra", nome). Não altera ids."""
+        ids = list(ids)
+        if acao[0] == "trocar":
+            i, j = acao[1], acao[2]
+            if 0 <= i < len(ids) and 0 <= j < len(ids):
+                ids[i], ids[j] = ids[j], ids[i]
+        elif acao[0] == "regra":
+            ids = [c["id"] for c in co_fila_simular(acao[1])["ordem"]]
+        return ids
+
+    def co_fila_fala_edson(ids):
+        r = co_fila_simular_ordem(ids)
+        if ids.index("48301") < ids.index("48303"):
+            return _("A VPN da subestação ficou esperando a impressora. O Wellington ficava sem notebook até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+        return _("A VPN da subestação ainda passa do prazo. O Wellington ficava sem notebook até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
 
     def co_fila_quadro():
         linhas = []
@@ -331,6 +364,8 @@ label co_acompanhamento_cena:
 
 
 # Semana 8 · opcional, depois do acompanhamento. Sem nota, conquista ou efeito no final.
+# A TV da central (piloto 3) é a terceira opção do primeiro menu: as duas primeiras e o laço
+# .regra continuam iguais. Na TV, ordem que coincide com uma regra conta como aquela regra.
 label co_retrospectiva_fila:
     co_supervisora "Antes de vocês saírem: trouxe a fila de sábado de manhã. Quer olhar comigo? É coisa de dez minutos."
 
@@ -340,13 +375,19 @@ label co_retrospectiva_fila:
         "Deixar para outro dia.":
             co_supervisora "Fica anotado. A fila não foge."
             return
+        "Montar a manhã na TV da central, trocando os quatro de lugar.":
+            $ _co_tv = True
 
     $ advance_minutes(10)
     $ co_retro_fila_regras = []
     "{i}Sábado, 8h15. Na amostra da fila, quatro chamados e um atendente livre, trinta minutos para cada um.{/i}"
+    $ _co_pergunta = _("Qual regra você usaria para chamar o próximo?")
+    # Pulando, a TV cai no menu de regras de sempre.
+    if getattr(store, "_co_tv", False) and not renpy.is_skipping():
+        $ _co_tv = False
+        jump .tv
     $ _co_quadro = co_fila_quadro()
     "[_co_quadro]"
-    $ _co_pergunta = _("Qual regra você usaria para chamar o próximo?")
 
 label .regra:
     menu (tipo="trabalho"):
@@ -373,7 +414,50 @@ label .regra:
         $ _co_pergunta = _("Quer testar outra regra com os mesmos quatro chamados?")
         jump .regra
 
+# TV da central: trocar dois cartões de lugar ou usar um atalho de regra. Amostra, sem chamado real.
+label .tv:
+    co_supervisora "Quatro chamados, um atendente. Monta a manhã. Toca num cartão e depois noutro para trocar os dois."
+    $ _co_ordem = [c["id"] for c in CO_FILA_CHAMADOS]
+    $ _co_edson = False
+    window hide
+
+label .tv_laco:
+    call screen co_fila_tela(_co_ordem)
+    $ _co_acao = _return
+    if _co_acao[0] == "voltar":
+        window auto
+        $ _co_quadro = co_fila_quadro()
+        "[_co_quadro]"
+        jump .regra
+    if _co_acao[0] == "fim":
+        $ co_retro_fila_ordem = list(_co_ordem)
+        window auto
+        if not co_fila_simular_ordem(_co_ordem)["atrasados"]:
+            if co_fila_regra_da_ordem(_co_ordem) == "prazo":
+                co_supervisora "Agora todo mundo cabe. Repara que a regra não mudou. Mudou o desempate."
+            else:
+                co_supervisora "Agora todo mundo cabe."
+        jump .fim_fila
+    $ _co_ordem = co_fila_aplicar(_co_ordem, _co_acao)
+    $ _co_regra = co_fila_regra_da_ordem(_co_ordem)
+    if _co_regra:
+        if not co_retro_fila_primeira:
+            $ co_retro_fila_primeira = _co_regra
+        $ co_retro_fila = _co_regra
+        if _co_regra not in co_retro_fila_regras:
+            $ co_retro_fila_regras.append(_co_regra)
+    if not _co_edson and "48303" in co_fila_simular_ordem(_co_ordem)["atrasados"]:
+        $ _co_edson = True
+        $ _co_fala = co_fila_fala_edson(_co_ordem)
+        show screen co_fila_vista(_co_ordem)
+        window auto
+        co_solicitante "[_co_fala]"
+        window hide
+        hide screen co_fila_vista
+    jump .tv_laco
+
 label .fim_fila:
+    $ _co_tv = False
     if co_retro_aula_aplicada("fila"):
         co_supervisora "Você já tinha mexido com desempate na aula. Olha como ele muda a espera nessa fila."
     co_supervisora "Regra de fila é decisão sobre quem espera. Quando duas coisas empatam, alguém escolhe o desempate, mesmo que não saiba."
