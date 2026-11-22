@@ -177,12 +177,10 @@ label co_18_implantacao_avaliacao:
     $ energia_gastar(3, _("janela de madrugada"))
 
     play music music_office_motivated fadein 1.5
+    $ set_time(15, 0)
     scene bg central_atendimento_tarde
     $ cenario_servico_mostrar()
-    with fade
-    $ set_time(15, 0)
-
-    "{i}Segunda-feira, três da tarde. Na central, o painel de filas parece mais calmo do que na semana passada.{/i}"
+    "{i}Segunda-feira, três da tarde.{fast} Na central, o painel de filas parece mais calmo do que na semana passada.{/i}" id co_18_implantacao_avaliacao_52255fb9 with (fade if im_animacoes_ligadas() else None)
 
     show co_supervisora neutral at compasso_posicao(left_zoom)
     show co_mentora neutral at compasso_posicao(center_zoom)
