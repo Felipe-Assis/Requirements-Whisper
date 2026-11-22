@@ -11,9 +11,9 @@ label st_reserva_transferencia:
     st_qualidade "Ninguém testou ainda. São uns vinte minutos, e ninguém é obrigado. Quer olhar comigo?"
 
     menu:
-        "Olhar a agenda da sala com a Lorena.":
+        "Olhar a agenda da sala com [NOME_ST_QUALIDADE].":
             pass
-        "Deixar com a Lorena.":
+        "Deixar com [NOME_ST_QUALIDADE].":
             st_qualidade "Beleza. Eu mesma confiro a agenda da sala antes de sexta."
             hide st_qualidade
             with dissolve
@@ -39,7 +39,7 @@ label st_reserva_transferencia:
     if _st_resumo["estado"] == "nao_feito":
         st_qualidade "Sem problema. Eu mesma confiro a agenda da sala antes de sexta."
     elif _st_res != "concluido":
-        st_qualidade "Rodou, mas ainda falta provar a versão corrigida nas duas situações. Deixo como pendente. Não vou dizer ao Davi que a troca está testada."
+        st_qualidade "Rodou, mas ainda falta provar a versão corrigida nas duas situações. Deixo como pendente. Não vou dizer ao [NOME_ST_MOBILE] que a troca está testada."
     else:
         if _st_resumo["defeito_visto"]:
             st_qualidade "Olha só: com a reserva das 18h30, a versão da equipe mostrava Cancelado e perdia o horário. Sem reserva, passava lisa."
@@ -53,7 +53,7 @@ label st_reserva_transferencia:
         if st_reserva_acesso() == "aula":
             st_qualidade "Lembra da folha da aula? O que o Cancelar do gasto e o Desistir da troca têm em comum?"
             menu:
-                "Os dois precisam deixar tudo como estava antes de eu abrir a pergunta.":
+                "Os dois têm que deixar tudo como estava antes do pedido.":
                     $ st_reserva_registrar_relacao(True)
                     st_qualidade "Isso. Cancelar é voltar ao que havia antes, tenha a reserva ou não."
                 "Os dois sempre apagam o item. Só muda o botão.":
@@ -72,7 +72,7 @@ label st_reserva_transferencia:
     return
 
 
-screen st_reserva_caso(caso, titulo, linhas, tam):
+screen st_reserva_caso(caso, titulo, linhas, tam, editando):
     $ estado = st_reserva
     $ ultima = estado["tentativas"][-1] if estado["tentativas"] else None
     frame:
@@ -83,29 +83,40 @@ screen st_reserva_caso(caso, titulo, linhas, tam):
             text titulo style "nb_secao" size (tam + 2)
             for linha in linhas:
                 text linha style "nb_texto" size tam
-            text _("Ao tocar em Desistir da troca, o que deve sobrar?") style "nb_texto" size tam bold True
-            for codigo, texto in ST_RESERVA_OPCOES[caso]:
-                textbutton texto:
-                    style "miudo_botao"
-                    text_size tam
-                    id ("st_reserva_prever_" + caso + "_" + codigo)
-                    selected estado["previsoes"].get(caso) == codigo
-                    action Function(ui_manter_tela, st_reserva_prever, caso, codigo)
             if ultima:
+                # O resultado vem antes das previsões; elas recolhem depois de rodar.
                 add Solid("#d5ccef") ysize 2
-                text (_("Resultado ({versao}): {texto}").format(
-                    versao=(_("versão da equipe") if ultima["versao"] == "equipe" else _("versão corrigida")),
-                    texto=st_reserva_texto(ultima["resultado"][caso]))) style "nb_texto" size tam bold True
-                text (_("O app devolveu o que existia antes · passou") if ultima["app_ok"][caso]
-                    else _("O app não devolveu o que existia antes · falhou")) style "nb_texto" size tam
-                text (_("Sua previsão estava certa.") if ultima["previsao_ok"][caso]
-                    else _("Sua previsão era outra.")) style "nb_texto" size tam
+                text _("Aviso do app · Cancelado") style "nb_texto" size tam bold True id ("st_reserva_aviso_" + caso)
+                text (_("Resultado visível ({versao}): {texto}").format(
+                    versao=(_("equipe") if ultima["versao"] == "equipe" else _("corrigida")),
+                    texto=st_reserva_texto(ultima["resultado"][caso]))) style "nb_texto" size tam bold True id ("st_reserva_resultado_" + caso)
+                text (_("Voltou ao que existia · passou") if ultima["app_ok"][caso]
+                    else _("Não voltou ao que existia · falhou")) style "nb_texto" size tam
+                text (_("Sua previsão: {texto} · estava certa.") if ultima["previsao_ok"][caso]
+                    else _("Sua previsão: {texto} · era outra.")).format(
+                    texto=dict(ST_RESERVA_OPCOES[caso])[ultima["previsao"][caso]]) style "nb_texto" size tam
+                if not editando[caso]:
+                    textbutton _("Mudar previsão"):
+                        style "miudo_botao"
+                        text_size tam
+                        id ("st_reserva_mudar_" + caso)
+                        action ToggleDict(editando, caso)
+            if not ultima or editando[caso]:
+                text _("Ao tocar em Desistir da troca, o que deve sobrar?") style "nb_texto" size tam bold True
+                for codigo, texto in ST_RESERVA_OPCOES[caso]:
+                    textbutton texto:
+                        style "miudo_botao"
+                        text_size tam
+                        id ("st_reserva_prever_" + caso + "_" + codigo)
+                        selected estado["previsoes"].get(caso) == codigo
+                        action Function(ui_manter_tela, st_reserva_prever, caso, codigo)
 
 screen st_reserva_tela():
     modal True
     zorder 130
     $ estado = st_reserva
     $ tam = 34 if texto_maior_ativo() else 30
+    default editando = {"com": False, "sem": False}
     key "K_s" action ShowMenu("save")
     key "game_menu" action Return()
     add Solid("#000000c0")
@@ -130,7 +141,7 @@ screen st_reserva_tela():
             viewport:
                 style_prefix "nb"
                 xsize 1680
-                ysize 540
+                ysize 590
                 mousewheel True
                 draggable True
                 pagekeys True
@@ -141,9 +152,9 @@ screen st_reserva_tela():
                     hbox:
                         spacing 28
                         use st_reserva_caso("com", _("Com reserva · quinta, 18h30"),
-                            [_("Reserva atual: 18h30."), _("Pedido de troca: 19h.")], tam)
+                            [_("Reserva atual: 18h30."), _("Pedido de troca: 19h.")], tam, editando)
                         use st_reserva_caso("sem", _("Sem reserva · pedido novo"),
-                            [_("Reserva atual: nenhuma."), _("Pedido de reserva: 19h.")], tam)
+                            [_("Reserva atual: nenhuma."), _("Pedido de reserva: 19h.")], tam, editando)
                     if not set(estado["previsoes"]) == set(ST_RESERVA_OPCOES):
                         text _("Escolha uma previsão em cada situação para poder rodar.") style "nb_dica" size (tam - 4)
                     if estado["dica"]:
@@ -174,7 +185,7 @@ screen st_reserva_tela():
                     id "st_reserva_rodar"
                     sensitive set(estado["previsoes"]) == set(ST_RESERVA_OPCOES)
                     alt _("Roda Desistir da troca nas duas situações e compara com a sua previsão. Exige uma previsão em cada situação.")
-                    action Function(ui_manter_tela, st_reserva_rodar)
+                    action [Function(ui_manter_tela, st_reserva_rodar), SetDict(editando, "com", False), SetDict(editando, "sem", False)]
             hbox:
                 spacing 22
                 if not estado["dica"]:

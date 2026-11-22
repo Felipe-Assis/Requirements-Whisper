@@ -155,7 +155,7 @@ testsuite transferencia_reserva:
         $ rw_antes = (game_hour, game_minute, dict(aprendizagem), rw_reserva_fora_do_projeto())
         run Jump("rw_teste_reserva_oferta")
         advance until screen "choice"
-        click "Deixar com a Lorena"
+        click "Deixar com Lorena"
         advance until "Eu mesma confiro a agenda da sala antes de sexta"
         advance until "Retorno da reserva."
         assert eval (game_hour, game_minute, dict(aprendizagem), rw_reserva_fora_do_projeto()) == rw_antes
@@ -173,6 +173,7 @@ testsuite transferencia_reserva:
         click id "st_reserva_rodar"
         pause until eval len(st_reserva["tentativas"]) == 1
         assert eval aprendizagem["st_d16_reserva"] is False
+        click id "st_reserva_mudar_com"
         click id "st_reserva_prever_com_manter"
         click id "st_reserva_versao_corrigida"
         click id "st_reserva_rodar"
@@ -201,7 +202,7 @@ testsuite transferencia_reserva:
         pause until eval st_reserva_pronto()
         click id "st_reserva_guardar"
         advance until screen "choice"
-        click "Os dois precisam deixar tudo como estava"
+        click "Os dois têm que deixar tudo como estava antes do pedido"
         advance until "Retorno da reserva."
         assert eval st_reserva["relacao"] is True
 
@@ -303,3 +304,36 @@ testsuite transferencia_reserva:
         advance until "Três coisas diferentes"
         $ persistent.im_pular, _preferences.transitions, _preferences.text_cps = renpy._rw_reserva_prefs
         $ del renpy._rw_reserva_prefs
+
+    testcase cartoes_mostram_o_aviso_e_o_resultado_antes_das_previsoes:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        run Jump("rw_teste_reserva_oferta")
+        advance until screen "choice"
+        click "Olhar a agenda da sala"
+        advance until screen "st_reserva_tela"
+        assert eval renpy.get_widget("st_reserva_tela", "st_reserva_aviso_com") is None
+        click id "st_reserva_prever_com_manter"
+        click id "st_reserva_prever_sem_nada"
+        click id "st_reserva_rodar"
+        pause until eval len(st_reserva["tentativas"]) == 1
+        assert eval "Aviso do app · Cancelado" in "".join(renpy.get_widget("st_reserva_tela", "st_reserva_aviso_com").text)
+        assert eval "Aviso do app · Cancelado" in "".join(renpy.get_widget("st_reserva_tela", "st_reserva_aviso_sem").text)
+        assert eval "sem reserva" in "".join(renpy.get_widget("st_reserva_tela", "st_reserva_resultado_com").text)
+        assert eval "sem reserva" in "".join(renpy.get_widget("st_reserva_tela", "st_reserva_resultado_sem").text)
+        assert eval renpy.get_widget("st_reserva_tela", "st_reserva_prever_com_manter") is None
+        assert eval renpy.get_widget("st_reserva_tela", "st_reserva_mudar_com") is not None
+        click id "st_reserva_mudar_com"
+        pause 0.3
+        assert eval renpy.get_screen("st_reserva_tela").scope["editando"]["com"]
+        assert eval not renpy.get_screen("st_reserva_tela").scope["editando"]["sem"]
+        assert eval renpy.get_widget("st_reserva_tela", "st_reserva_prever_sem_nada") is None
+        click id "st_reserva_versao_corrigida"
+        click id "st_reserva_rodar"
+        pause until eval st_reserva_pronto()
+        pause 0.3
+        assert eval not renpy.get_screen("st_reserva_tela").scope["editando"]["com"]
+        assert eval "reserva às 18h30" in "".join(renpy.get_widget("st_reserva_tela", "st_reserva_resultado_com").text)
+        keysym "K_ESCAPE"
+        advance until "Retorno da reserva."
+        $ persistent.texto_maior = False
