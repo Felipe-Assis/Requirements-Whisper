@@ -3,6 +3,8 @@ label cenario_chegada(lugar, forcar=False):
     $ cn_fachada = cenario_fachada(lugar)
     $ cn_chave = (lugar, "entrada" if lugar == "pontes" else time_period())
     if (cn_fachada or lugar == "pontes") and (forcar or cn_chave not in cenarios_fachadas_vistas):
+        if cn_fachada and not renpy.loadable(cn_fachada):
+            $ renpy.error("Fachada ainda não entregue: " + cn_fachada)
         $ renpy.scene()
         if lugar == "pontes":
             $ renpy.show("bg " + favor_sala_bg("favor_pontes_entrada", im_semana_atual))
