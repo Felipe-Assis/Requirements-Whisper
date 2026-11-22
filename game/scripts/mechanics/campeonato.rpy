@@ -145,8 +145,8 @@ screen copa_site(etapa="consulta", aba_inicial="Inscrições", em_cena=True):
                                     $ recebido = site["recebimentos"].get(time, "pendente")
                                     text (__(COPA_TIMES[time]) + ": " + (_("sem confirmação") if recebido == "pendente" else _("ciente · conversa confirmada por Renato"))) style "nb_documento_texto" size tam
                             if etapa == "remarcar" and versao == 1:
-                                textbutton _("Antigo e novo lado a lado; motivo depois") style "nb_botao" text_size tam action Return(("formato", "comparacao_curta"))
-                                textbutton _("Contexto primeiro; resumo dos horários no fim") style "nb_botao" text_size tam action Return(("formato", "contexto_resumo"))
+                                # As duas versões no celular de Renato; os botões de formato ficam embaixo de cada uma.
+                                use copa_aviso_celulares(site["formato"], tam)
                                 textbutton _("Conferir com Renato pelo canal do time") style "nb_botao" text_size tam action Return(("recebimento", aba))
                                 textbutton _("Aguardar resposta e guardar proposta") style "nb_botao" text_size tam action Return(("aguardar", aba))
                                 textbutton _("Deixar Renato concluir a confirmação") style "nb_botao" text_size tam action Return(("delegar", aba))
