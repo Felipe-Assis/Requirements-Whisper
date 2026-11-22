@@ -11,7 +11,10 @@
 #
 # Estado novo (todos com default; save antigo cai no texto antigo da co_18):
 #   co_ensaio_papel, co_ensaio_reversao, co_ensaio_decidido_por, co_ensaio_dados_vistos,
-#   co_retro_fila_primeira, co_retro_fila, co_retro_fila_regras, co_retro_triagem.
+#   co_retro_fila_primeira, co_retro_fila, co_retro_fila_regras, co_retro_triagem, co_retro_notas.
+# Aplicação na aula: a retrospectiva chama universidade_registrar_operacao("corporativo", "ensaio", ...)
+# só com evidência (fila: comparou prioridade com prazo; IA: escolheu e ouviu a consequência).
+# O mecanismo do B só grava se a nota estava preparada e ainda sem aplicação; a primeira vale.
 # Nada aqui mexe em co_ok_*, co_score, conquistas ou aprendizagem: a nota final não muda.
 
 default co_ensaio_papel = ""
@@ -22,6 +25,8 @@ default co_retro_fila_primeira = ""
 default co_retro_fila = ""
 default co_retro_fila_regras = []
 default co_retro_triagem = ""
+# Primeira devolutiva de cada folha, guardada mesmo sem aula ou sem nota preparada: {"fila": texto, "ia": texto}.
+default co_retro_notas = {}
 
 # Linhas que a rotina das 72 h grava entre 1h e 2h da janela, e senhas vencidas com a rotina pausada.
 define CO_JANELA_LINHAS_ROTINA = 9
@@ -50,7 +55,7 @@ define CO_TRIAGEM_CHAMADOS = {
     2: _("Folha sem acesso ao fechamento"),
     3: _("VPN caiu na subestação"),
     4: _("Newsletter com URGENTE no assunto"),
-    5: _("Pedido de teste com \"crítico\" na descrição"),
+    5: _("Pedido com \"crítico\" na descrição"),
     6: _("Troca de monitor"),
     7: _("Senha expirada de quem está de férias"),
     8: _("Ramal do 2º andar mudo"),
@@ -139,6 +144,45 @@ init python:
     def co_retro_aula_aplicada(tema):
         nota = co_retro_aula_nota(tema)
         return bool(nota and nota.get("aplicacao"))
+
+    def co_fila_observacao():
+        """Devolutiva de quem comparou prioridade com prazo e viu a ordem ou o atraso mudar; None sem isso."""
+        regras = store.co_retro_fila_regras
+        if "prioridade" not in regras or "prazo" not in regras:
+            return None
+        pri, prazo = co_fila_simular("prioridade"), co_fila_simular("prazo")
+        if pri["ordem"] == prazo["ordem"] and pri["atrasados"] == prazo["atrasados"]:
+            return None
+        if pri["atrasados"] and not prazo["atrasados"]:
+            return _("Na amostra da fila de sábado, comparei os dois desempates. Pela chegada, o {id} terminou {m} min depois do prazo; pelo prazo mais curto, ninguém passou.").format(
+                id=pri["atrasados"][0], m=pri["atraso_max"])
+        return _("Na amostra da fila de sábado, comparei os dois desempates e a ordem mudou de {a} para {b}.").format(
+            a=", ".join(c["id"] for c in pri["ordem"]), b=", ".join(c["id"] for c in prazo["ordem"]))
+
+    def co_triagem_observacoes(escolha):
+        """Devolutiva da triagem por ideia da folha de IA: tipo_erro vale para qualquer escolha;
+        conferencia só quando uma sugestão ordenou a fila."""
+        t = co_triagem_comparar()
+        obs = {"tipo_erro": _("Na amostra de {n} chamados, as duas sugestões acertaram {k}. A A deixou passar {pa} urgentes sem alarme falso; a B achou os {u} urgentes e deu {fb} alarmes falsos.").format(
+            n=t["total"], k=t["a"]["acertos"], pa=t["urgentes"] - t["a"]["urgentes_achados"],
+            u=t["urgentes"], fb=t["b"]["alarmes_falsos"])}
+        obs["tipo_erro"] += " " + {"a": _("Escolhi a A."), "b": _("Escolhi a B e conferi à mão os cinco que ela marcou."),
+                                    "manual": _("Abri os oito à mão.")}[escolha]
+        if escolha == "a":
+            obs["conferencia"] = _("Usei a sugestão A só para ordenar a conferência da amostra, sem fechar chamado. Dois urgentes ficaram esperando até alguém abrir.")
+        elif escolha == "b":
+            obs["conferencia"] = _("Usei a sugestão B só para ordenar a conferência da amostra, sem fechar chamado. Foram cinco conferências curtas: três urgentes subiram e dois alarmes falsos desceram.")
+        return obs
+
+    def co_retro_aplicar(tema, texto, observacoes, detalhe):
+        """Guarda a primeira devolutiva do tema e, se a nota do caderno estava preparada, registra a
+        primeira aplicação pelo mecanismo da aula. Devolve True se a nota passou a aplicada agora."""
+        store.co_retro_notas.setdefault(tema, texto)
+        if "universidade_registrar_operacao" not in globals():
+            return False
+        antes = co_retro_aula_aplicada(tema)
+        universidade_registrar_operacao("corporativo", "ensaio", dict(detalhe, observacoes=observacoes))
+        return co_retro_aula_aplicada(tema) and not antes
 
     def co_acompanhamento():
         """O que continua aberto depois da implantação, com dono: (id do personagem, texto)."""
@@ -308,7 +352,7 @@ label co_retrospectiva_fila:
 
     $ advance_minutes(10)
     $ co_retro_fila_regras = []
-    "{i}Sábado, 8h15. Quatro chamados na fila e um atendente livre, trinta minutos para cada um.{/i}"
+    "{i}Sábado, 8h15. Na amostra da fila, quatro chamados e um atendente livre, trinta minutos para cada um.{/i}"
     $ _co_quadro = co_fila_quadro()
     "[_co_quadro]"
     $ _co_pergunta = _("Qual regra você usaria para chamar o próximo?")
@@ -342,10 +386,15 @@ label .fim_fila:
     if co_retro_aula_aplicada("fila"):
         co_supervisora "Fila e desempate você já tinha mexido na aula e levou isso para o projeto. Aqui o desempate tem nome e prazo."
     co_supervisora "Regra de fila é decisão sobre quem espera. Quando duas coisas empatam, alguém escolhe o desempate, mesmo que não saiba."
+    $ _co_obs = co_fila_observacao()
+    if _co_obs:
+        $ _co_novo = co_retro_aplicar("fila", _co_obs, {"desempate": _co_obs}, {"retrospectiva": "fila", "regras": list(co_retro_fila_regras)})
+        if _co_novo:
+            co_supervisora "Anotei no seu caderno como você chegou nessa regra, com a amostra da fila na mão."
 
     $ _co_t = co_triagem_comparar()
-    co_supervisora "Segunda história. A central testou duas sugestões automáticas de triagem em oito chamados de teste, três deles urgentes."
-    "{i}A sugestão A marcou como urgente só o servidor da diretoria. A sugestão B marcou os três urgentes e mais dois: a newsletter com URGENTE no assunto e o pedido de teste com \"crítico\" na descrição.{/i}"
+    co_supervisora "Segunda história. A central testou duas sugestões automáticas de triagem numa amostra de oito chamados, três deles urgentes."
+    "{i}A sugestão A marcou como urgente só o servidor da diretoria. A sugestão B marcou os três urgentes e mais dois: a newsletter com URGENTE no assunto e o pedido com \"crítico\" na descrição.{/i}"
     co_supervisora "As duas acertaram seis de oito. Só que as seis de A deixam a folha e a VPN na fila normal. As seis de B têm dois alarmes falsos."
 
     menu (tipo="trabalho"):
@@ -363,4 +412,8 @@ label .fim_fila:
 
     if co_retro_aula_aplicada("ia"):
         co_supervisora "Isso você já tinha comparado na aula e aplicou no projeto. Aqui ficou com chamado de verdade."
+    $ _co_obs = co_triagem_observacoes(co_retro_triagem)
+    $ _co_novo = co_retro_aplicar("ia", _co_obs["tipo_erro"], _co_obs, {"retrospectiva": "ia", "escolha": co_retro_triagem})
+    if _co_novo:
+        co_supervisora "Essa escolha também entrou no seu caderno, com os dois tipos de erro da amostra."
     return

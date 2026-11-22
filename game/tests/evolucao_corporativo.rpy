@@ -191,6 +191,125 @@ testsuite evolucao_corporativo:
         advance until "Fim do teste da retrospectiva."
         assert eval co_retro_fila_primeira == co_retro_fila == "prazo" and co_retro_triagem == "manual"
 
+    # ---- Aplicação na aula: só com evidência, só de nota preparada, só a primeira vez ----
+
+    testcase fila_so_vira_evidencia_depois_de_comparar_prioridade_com_prazo:
+        $ co_retro_fila_regras = ["chegada", "prioridade"]
+        assert eval co_fila_observacao() is None
+        $ co_retro_fila_regras = ["prazo"]
+        assert eval co_fila_observacao() is None
+        $ co_retro_fila_regras = ["prioridade", "prazo"]
+        assert eval "amostra" in co_fila_observacao() and "48303" in co_fila_observacao() and "21 min" in co_fila_observacao()
+
+    testcase triagem_explica_tipo_de_erro_em_qualquer_escolha_e_conferencia_so_com_sugestao:
+        assert eval sorted(co_triagem_observacoes("manual")) == ["tipo_erro"]
+        assert eval sorted(co_triagem_observacoes("a")) == ["conferencia", "tipo_erro"]
+        assert eval "amostra" in co_triagem_observacoes("b")["tipo_erro"] and "sem fechar chamado" in co_triagem_observacoes("b")["conferencia"]
+
+    testcase retrospectiva_aplica_fila_e_ia_nas_notas_preparadas:
+        $ universidade_caderno = {"corporativo": {
+            "fila": {"ideia": "desempate", "modo": "experimentar", "aplicacao": None},
+            "ia": {"ideia": "tipo_erro", "modo": "debater", "aplicacao": None}}}
+        $ universidade_apoios = {"corporativo": {"fila", "ia"}}
+        run Jump("rw_teste_co_retro")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until "Fim do teste da retrospectiva."
+        $ fila = universidade_caderno["corporativo"]["fila"]["aplicacao"]
+        $ ia = universidade_caderno["corporativo"]["ia"]["aplicacao"]
+        assert eval fila["operacao"] == "ensaio" and "amostra" in fila["detalhe"]["observacao"]
+        assert eval ia["operacao"] == "ensaio" and "amostra" in ia["detalhe"]["observacao"]
+        assert eval any("amostra" in d["corpo"] and d["estado"] == "Aplicação acompanhada" for d in universidade_documentos("corporativo"))
+        assert eval set(co_retro_notas) == {"fila", "ia"}
+        $ universidade_caderno, universidade_apoios, co_retro_notas = {}, {}, {}
+
+    testcase retrospectiva_sem_comparar_prazo_nao_aplica_fila_nem_conferencia_sem_sugestao:
+        $ universidade_caderno = {"corporativo": {
+            "fila": {"ideia": "desempate", "modo": "experimentar", "aplicacao": None},
+            "ia": {"ideia": "conferencia", "modo": "debater", "aplicacao": None}}}
+        $ universidade_apoios = {"corporativo": {"fila", "ia"}}
+        run Jump("rw_teste_co_retro")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        # chegada vista: prioridade (0), prazo (1), fechar (2)
+        click id "choice_opcao_2"
+        advance until screen "choice"
+        click id "choice_opcao_2"
+        advance until "Fim do teste da retrospectiva."
+        assert eval universidade_caderno["corporativo"]["fila"]["aplicacao"] is None
+        assert eval universidade_caderno["corporativo"]["ia"]["aplicacao"] is None
+        assert eval set(co_retro_notas) == {"ia"} and co_retro_triagem == "manual"
+        $ universidade_caderno, universidade_apoios, co_retro_notas = {}, {}, {}
+
+    testcase retrospectiva_conferencia_aplica_quando_a_sugestao_ordenou_a_fila:
+        $ universidade_caderno = {"corporativo": {"ia": {"ideia": "conferencia", "modo": "debater", "aplicacao": None}}}
+        $ universidade_apoios = {"corporativo": {"ia"}}
+        run Jump("rw_teste_co_retro")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_2"
+        advance until screen "choice"
+        # prazo visto: chegada (0), prioridade (1), fechar (2)
+        click id "choice_opcao_2"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until "Fim do teste da retrospectiva."
+        assert eval "sem fechar chamado" in universidade_caderno["corporativo"]["ia"]["aplicacao"]["detalhe"]["observacao"]
+        $ universidade_caderno, universidade_apoios, co_retro_notas = {}, {}, {}
+
+    testcase retrospectiva_nao_aplica_nota_so_guardada_nem_troca_a_primeira_evidencia:
+        $ universidade_caderno = {"corporativo": {
+            "fila": {"ideia": "desempate", "modo": "experimentar", "aplicacao": {"operacao": "planejamento", "semana": 3, "detalhe": {}}},
+            "ia": {"ideia": "tipo_erro", "modo": "debater", "aplicacao": None}}}
+        $ universidade_apoios = {"corporativo": {"fila"}}
+        run Jump("rw_teste_co_retro")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until "Fim do teste da retrospectiva."
+        assert eval universidade_caderno["corporativo"]["fila"]["aplicacao"]["operacao"] == "planejamento"
+        assert eval universidade_caderno["corporativo"]["ia"]["aplicacao"] is None
+        assert eval set(co_retro_notas) == {"fila", "ia"}
+        $ universidade_caderno, universidade_apoios, co_retro_notas = {}, {}, {}
+
+    testcase retrospectiva_sem_aula_guarda_o_resultado_sem_criar_nota:
+        $ universidade_caderno = {}
+        $ universidade_apoios = {}
+        run Jump("rw_teste_co_retro")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until "Fim do teste da retrospectiva."
+        assert eval universidade_caderno == {} and set(co_retro_notas) == {"fila", "ia"}
+        assert eval co_retro_triagem == "a" and "amostra" in co_retro_notas["ia"]
+        $ co_retro_notas = {}
+
 label rw_teste_co_ensaio:
     "Início do teste do ensaio."
     call co_ensaio_registro
