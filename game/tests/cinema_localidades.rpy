@@ -12,6 +12,14 @@ label rw_cinema_quadro:
     "Fim da projeção."
     return
 
+label rw_cinema_quadro_publico:
+    scene bg favor_cine_sala_projecao_publico
+    call screen cinema_quadro(rw_cinema_arquivo, rw_cinema_legenda, abertura=rw_cinema_abre)
+    $ rw_cinema_resultado = _return
+    show bg favor_cine_sala_acesa_publico
+    "Fim da projeção com público."
+    return
+
 label rw_cinema_evento:
     $ rw_fh_piloto.ligar(0)
     call favor_historia_cineclube("evento")
@@ -261,3 +269,42 @@ testsuite cinema_localidades:
         assert eval rw_cinema_resultado is True
         assert eval (game_hour, game_minute, im_minutos) == (19, 0, 20)
         assert not screen "cinema_quadro"
+
+    # Três quadros que puxam o tratamento para lados opostos: noturno saturado,
+    # claro com altas estouradas e a curta quente de preto levantado.
+    testcase projecao_tratada:
+        parameter caso = [
+            ("images/favores/cinema/mare_estrelas_01_nave.png", "Uma nave atravessa o silêncio", True),
+            ("images/favores/cinema/ponte_nuvens_03.png", "A cidade-jardim aparece na neblina · fim", True),
+            ("images/favores/artefatos/cine_quadro_portao.png", "Quando a rua acorda · o portão se levanta", False)]
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_cinema_arquivo, rw_cinema_legenda, rw_cinema_abre = caso
+        run Jump("rw_cinema_quadro_publico")
+        pause until screen "cinema_quadro"
+        pause 0.6
+        screenshot rw_insp.cap("tratada_" + rw_cinema_arquivo.rsplit("/", 1)[-1][:-4], maior)
+        click "Próximo quadro"
+        advance until "Fim da projeção com público"
+        assert eval rw_cinema_resultado is True
+        assert not screen "cinema_quadro"
+
+    # Com o foco em "Encerrar exibição", Enter encerra em vez de avançar. As
+    # teclas da tela ficam atrás dos botões; sem foco, Enter continua avançando.
+    testcase enter_respeita_botao_focado:
+        $ rw_cinema_arquivo, rw_cinema_legenda, rw_cinema_abre = ("images/favores/cinema/mare_estrelas_01_nave.png", "Uma nave atravessa o silêncio", True)
+        run Jump("rw_cinema_quadro_publico")
+        pause until screen "cinema_quadro"
+        keysym "K_RETURN" id "cinema_encerrar"
+        advance until "Fim da projeção com público"
+        assert eval rw_cinema_resultado is False
+        run Jump("rw_cinema_quadro_publico")
+        pause until screen "cinema_quadro"
+        keysym "K_RETURN" id "cinema_proximo"
+        advance until "Fim da projeção com público"
+        assert eval rw_cinema_resultado is True
+        run Jump("rw_cinema_quadro_publico")
+        pause until screen "cinema_quadro"
+        keysym "K_SPACE" pos (20, 20)
+        advance until "Fim da projeção com público"
+        assert eval rw_cinema_resultado is True

@@ -54,31 +54,93 @@ label cinema_sessao(filme):
     $ favor_escolher("cineclube", filme + "_assistido", True)
     return True
 
+init python:
+    # A mesma matriz vale para o quadro e para o preto das faixas: o preto dos dois
+    # fica igual (cerca de 13 de 255) e a imagem deixa de parecer um painel aceso.
+    # Saturação e contraste um pouco menores tiram o brilho de tela de celular dos
+    # filmes noturnos; o tom quente imita a lâmpada. Curta e filmes usam a mesma.
+    CINEMA_COR = SaturationMatrix(0.88) * ContrastMatrix(0.90) * TintMatrix("#fff6ec")
+
+    # Cor da luz que a tela joga na sala, por quadro. Gerada por tools/arte/cinema_fx.py.
+    CINEMA_LUZ = {
+        "mare_estrelas_01_nave": "#48a8d0",
+        "mare_estrelas_02_observatorio": "#826faa",
+        "mare_estrelas_03_aurora": "#528cc7",
+        "ponte_nuvens_01": "#5599c3",
+        "ponte_nuvens_02": "#6badad",
+        "ponte_nuvens_03": "#6aa9ae",
+        "cidade_orbital_01": "#a47476",
+        "cidade_orbital_02": "#a07985",
+        "cidade_orbital_03": "#9f807a",
+        "cine_quadro_portao": "#ae906a",
+        "cine_quadro_toalha": "#c28e57",
+        "cine_quadro_frutas": "#b09969",
+        "cine_quadro_onibus": "#a29a76",
+    }
+
+    def cinema_luz(arquivo):
+        nome = arquivo.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+        return CINEMA_LUZ.get(nome, "#b8a890")
+
+transform cinema_cor:
+    matrixcolor CINEMA_COR
+
+transform cinema_halo(cor):
+    matrixcolor TintMatrix(cor)
+    alpha 0.30
+    blend "add"
+
+# A caixa fica sobre a tela pintada de cine_sala_* (x 556-1572, y 121-556). A capa
+# preta passa 10 px da caixa, com rampa nos 6 px de fora: cobre o filete claro da
+# tela pintada e tira a quina de monitor. O quadro continua 1010 x 435, sem esticar.
 screen cinema_quadro(arquivo, legenda, abertura=False):
     modal True
     zorder 110
+    $ maior = persistent.texto_maior
+    $ pequeno = renpy.variant("small")
+    # As teclas vêm antes dos botões: o botão focado recebe o Enter primeiro.
+    key "K_RETURN" action Return(True)
+    key "K_SPACE" action Return(True)
+    key "K_ESCAPE" action Return(False if abertura else True)
+    add "images/favores/cinema/fx/cinema_fx_halo.png":
+        xpos 215
+        ypos -14
+        xysize (1700, 900)
+        at cinema_halo(cinema_luz(arquivo))
+    add AlphaMask(Solid("#000", xysize=(1030, 455)), "images/favores/cinema/fx/cinema_fx_borda.png"):
+        xpos 550
+        ypos 112
+        at cinema_cor
     fixed:
         xpos 560
         ypos 122
         xysize (1010, 435)
-        add Solid("#080808")
-        add Transform(arquivo, fit="contain", xysize=(1010, 435)) xalign 0.5 yalign 0.5
+        add Solid("#000") at cinema_cor
+        add Transform(arquivo, fit="contain", xysize=(1010, 435)) xalign 0.5 yalign 0.5 at cinema_cor
     frame:
         xalign 0.5
         yalign 0.88
-        xmaximum 1400
+        xmaximum (1800 if pequeno else 1400)
         padding (28, 20)
         vbox:
             spacing 15
-            text legenda size (34 if persistent.texto_maior else 28)
+            text legenda size (tamanho_texto_maior(gui.text_size, 42) if maior else gui.text_size)
             hbox:
-                spacing 36
-                textbutton _("Próximo quadro") action Return(True)
+                spacing (48 if pequeno else 36)
+                box_wrap True
+                box_wrap_spacing 15
+                textbutton _("Próximo quadro"):
+                    id "cinema_proximo"
+                    action Return(True)
+                    default_focus True
+                    yminimum (88 if pequeno else 0)
+                    text_size (tamanho_texto_maior(gui.interface_text_size, 40) if maior else gui.interface_text_size)
                 if abertura:
-                    textbutton _("Encerrar exibição") action Return(False)
-    key "K_RETURN" action Return(True)
-    key "K_SPACE" action Return(True)
-    key "K_ESCAPE" action Return(False if abertura else True)
+                    textbutton _("Encerrar exibição"):
+                        id "cinema_encerrar"
+                        action Return(False)
+                        yminimum (88 if pequeno else 0)
+                        text_size (tamanho_texto_maior(gui.interface_text_size, 40) if maior else gui.interface_text_size)
 
 label cinema_abertura:
     $ renpy.dynamic("rw_audio_projection")
