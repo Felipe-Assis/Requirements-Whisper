@@ -8,7 +8,7 @@ Este arquivo detalha uma parte do mapa geral de [demonstrações visuais em cena
 
 As outras semanas dessas campanhas aparecem como segunda leva, com referência e motivo. O Kanban do GranaGo (semana 5) e os cartões de capacidade da Saúde (semana 5) ficam com a frente de quadros, que é de outro worker.
 
-A referência do jogo é o checkout em `1fb00535`. Os links apontam para linhas conferidas nesse estado. Nada aqui foi implementado: são propostas com custo, estado e validação descritos para quem for construir.
+A referência deste caderno é o checkout em `1fb00535`. Os links de linha e as propostas retratam aquele estado. As [entregas da primeira leva](execucao-primeira-leva.md) e das [levas seguintes](execucao-demais-levas.md) registram o que entrou no jogo e como foi validado.
 
 ## Resumo
 

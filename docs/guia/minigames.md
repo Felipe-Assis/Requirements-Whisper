@@ -4,6 +4,8 @@ As atividades usam três formas de resposta: escolhas com feedback escrito, mani
 
 O inventário [perguntas-e-respostas.csv](perguntas-e-respostas.csv) relaciona menus de trabalho a enunciado anterior, pergunta, opção, feedback literal, efeito, label e linha. O enunciado preserva, por exemplo, o item concreto antes de “Como você classifica?”. Feedbacks e efeitos aninhados mantêm possibilidades condicionais; não significam que todos ocorram juntos. [minigames-dados.md](minigames-dados.md) contém todas as reescritas de ambiguidade e os quadros completos de requisitos, critérios e testes. As [fichas das campanhas](../roteiros/README.md) mostram onde cada atividade entra e o que acontece antes e depois.
 
+No guia HTML, dá para localizar as novas demonstrações pela cena. Na Startup, corte o sinal no [notebook do GranaGo](../catalogo/integral.html#nov-duplicado). No Corporativo, compare ordens de atendimento na [fila de sábado](../catalogo/integral.html#nov-compasso-fila). Nos favores, confira uma mudança no balcão da [Prova](../catalogo/integral.html#nov-prova) ou descubra como muda a leitura de uma [série de fotos](../catalogo/integral.html#nov-campus-avesso).
+
 ## Ajuda para continuar
 
 **Resolver comigo** fica disponível desde o começo dos desafios com solução definida. O botão aplica uma solução válida pelas mesmas regras da atividade e apresenta o resultado; não exige tentativas erradas nem cria penalidade por pedir ajuda. Um erro anterior permanece registrado como primeira tentativa. Nas oficinas, a ajuda executa os ensaios reais; incorporar ou publicar a entrega continua sendo o passo explícito do projeto.

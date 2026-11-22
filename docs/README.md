@@ -2,7 +2,7 @@
 
 ## Ler o jogo
 
-O guia descreve a versão **1.9.0-demais-levas**, declarada em `game/options.rpy`. As histórias e os recursos são apresentados como funcionam no jogo, com fontes para consulta. Resultados de testes e decisões de produção ficam separados. A revisão de 22/11 integrou interações da segunda leva: paletas, quadros vivos, objetos exploráveis, monitoramento do Compasso, fila de sábado, mesa de montagem do Campus, oito fotos, Portfólio e Jantar, Varal, fichas DEMO do ByeByeFumo, cabine de projeção, primeira questão da Prova, avisos da Copa e cartões da Mostra.
+O guia descreve a versão **1.8.0-trilhas**, declarada em `game/options.rpy`, com as mudanças locais de 22 de novembro de 2026. As histórias e os recursos têm fontes para consulta. As interações novas estão no [guia HTML](catalogo/integral.html#novidades) e a execução está no [registro das levas](design/demonstracoes-visuais/execucao-demais-levas.md).
 
 | Quero entender… | Onde começar |
 | --- | --- |

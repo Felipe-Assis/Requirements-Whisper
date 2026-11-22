@@ -13,10 +13,10 @@ As contagens não incluem todo texto de telas, tabelas de dados ou funções aux
 <!-- guide:campaign:start -->
 | Conjunto | Arquivos | Falas estáticas | Alternativas estáticas |
 | --- | --- | --- | --- |
-| Saúde · campanha própria | 21 | 858 | 140 |
-| Startup · campanha própria | 18 | 995 | 107 |
-| Corporativo · campanha própria | 18 | 924 | 112 |
-| Saúde · intermissões próprias | 11 | 815 | 84 |
+| Saúde · campanha própria | 22 | 827 | 145 |
+| Startup · campanha própria | 18 | 1020 | 109 |
+| Corporativo · campanha própria | 19 | 978 | 130 |
+| Saúde · intermissões próprias | 11 | 817 | 84 |
 | Startup · intermissões próprias | 10 | 928 | 17 |
 | Corporativo · intermissões próprias | 9 | 939 | 5 |
 <!-- guide:campaign:end -->
@@ -41,20 +41,20 @@ As três rotas possuem oito registros centrais. As conquistas centrais diferem: 
 | História | Etapas-base | Minutos-base somados | Falas | Alternativas | Etapa de conclusão |
 | --- | --- | --- | --- | --- | --- |
 | A tabela também joga | 4 | 105 | 124 | 17 | retorno |
-| Mostra dos três minutos | 4 | 125 | 36 | 8 | evento |
-| Prova de consulta | 4 | 135 | 27 | 5 | retorno |
-| Bonita quando se move | 5 | 165 | 40 | 2 | retorno |
-| Feira das coisas que ainda servem | 2 | 75 | 25 | 10 | preparar |
-| Jantar para sete, panelas para três | 3 | 90 | 49 | 6 | preparar |
-| O filme que termina antes da hora | 4 | 140 | 28 | 4 | evento |
-| O varal depois da chuva | 3 | 75 | 33 | 4 | preparar |
-| Campus pelo avesso | 5 | 120 | 31 | 8 | selecionar |
-| Uma foto só minha | 3 | 75 | 46 | 26 | preparar |
-| Uma vitrine, duas histórias | 3 | 90 | 26 | 10 | preparar |
-| O catálogo que ficou grande demais | 3 | 90 | 24 | 8 | retorno |
-| Tem lugar para mim nessa aula? | 3 | 90 | 20 | 4 | preparar |
-| Sábado não tem gente infinita | 3 | 120 | 25 | 8 | retorno |
-| Conhecer antes de levar | 3 | 80 | 26 | 12 | retorno |
+| Mostra dos três minutos | 4 | 125 | 45 | 8 | evento |
+| Prova de consulta | 4 | 135 | 34 | 13 | retorno |
+| Bonita quando se move | 5 | 165 | 49 | 2 | retorno |
+| Feira das coisas que ainda servem | 2 | 75 | 31 | 10 | preparar |
+| Jantar para sete, panelas para três | 3 | 90 | 54 | 8 | preparar |
+| O filme que termina antes da hora | 4 | 140 | 37 | 6 | evento |
+| O varal depois da chuva | 3 | 75 | 40 | 4 | preparar |
+| Campus pelo avesso | 5 | 120 | 52 | 26 | selecionar |
+| Uma foto só minha | 3 | 75 | 54 | 26 | preparar |
+| Uma vitrine, duas histórias | 3 | 90 | 30 | 10 | preparar |
+| O catálogo que ficou grande demais | 3 | 90 | 25 | 8 | retorno |
+| Tem lugar para mim nessa aula? | 3 | 90 | 21 | 4 | preparar |
+| Sábado não tem gente infinita | 3 | 120 | 26 | 8 | retorno |
+| Conhecer antes de levar | 3 | 80 | 28 | 12 | retorno |
 <!-- guide:favors:end -->
 
 Etapas e minutos vêm de `_FAVOR_ETAPAS_HISTORIAS` em [favores_historias.rpy](../../game/data/favores_historias.rpy). Os minutos somam os custos declarados de todas as etapas-base, incluindo continuidade, e **não** incluem viagens, etapas extras, ações da bancada ou variantes. Não são tempo mínimo até a conclusão nem duração de leitura. Falas e alternativas pertencem ao arquivo principal da história; escolhas de telas e helpers comuns ficam fora.

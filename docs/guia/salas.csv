@@ -18,7 +18,7 @@ saude;campus_sala;Sala de estudo da faculdade;predio_projeto;térreo · sala abe
 startup;mesa;Mesa da equipe;casarao;2º andar · mesa da equipe;1;startup_coworking_tarde;;"{""6"": ""startup_coworking_noite""}";;game/data/intermissoes_startup.rpy
 startup;sala_vidro;Sala de vidro;casarao;2º andar · sala de vidro;1;startup_sala_vidro_dia;startup_sala_vidro_noite;{};estudar;game/data/intermissoes_startup.rpy
 startup;cafe;Café da esquina;cafe_esquina;térreo, na esquina;1;cafe_esquina_tarde;;{};descansar;game/data/intermissoes_startup.rpy
-startup;terraco;Terraço;casarao;terraço;1;startup_terraco_noite;;{};descansar;game/data/intermissoes_startup.rpy
+startup;terraco;Terraço;casarao;terraço;1;startup_terraco_dia;startup_terraco_noite;{};descansar;game/data/intermissoes_startup.rpy
 startup;ponto;Ponto de ônibus;orla;calçadão junto ao ponto;1;favor_orla_tarde;;{};descansar;game/data/intermissoes_startup.rpy
 startup;bandejao;Bandejão da universidade;bandejao;salão do bandejão;2;bandejao_universitario_tarde;;{};observar;game/data/intermissoes_startup.rpy
 startup;aceleradora;Aceleradora Maré;aceleradora;auditório do galpão;6;demo_day_auditorio;;{};;game/data/intermissoes_startup.rpy

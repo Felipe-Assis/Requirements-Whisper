@@ -10,6 +10,8 @@
 
 A [primeira leva de implementação](execucao-primeira-leva.md) reúne os despachos, os pilotos de objetos e a correção de rolagem por toque.
 
+As [levas seguintes](execucao-demais-levas.md) acompanham as novas interações, a revisão de paletas, as ilustrações e o fechamento do guia.
+
 ## Cadernos para produção
 
 | Caderno | O que o executor encontra |
