@@ -16,6 +16,7 @@ Todo pacote começa com brainstorming. O worker compara ao menos duas formas de 
 | 3 | FAV · Escolhas e consequências pela cidade | Começar pelas duas aberturas do Portfólio, pelo caminho da panela no Jantar e por um aviso visível na Copa ou pela ordem dos cartões na Mostra. Após cada intervenção, conferir a reação e o retorno. | [Expansões dos favores](escolhas-e-favores.md#expansões) |
 | 3 | PRO · Prova manipulável | Resolver a primeira questão atualizando o registro e conferindo o que o balcão mostra. Manter os resultados aceitos, a entrega e a devolutiva. Depende da linguagem de superfície da Prova. | [Questão jogável](escolhas-e-favores.md#questão-1-com-o-suporte-na-mão) |
 | 3 | CIN · Cabine opcional | Comparar enquadramentos com Celina e ver onde um corte perde parte do quadro. A sessão principal mantém o ritmo, o custo e as saídas. | [Cabine](cinema-e-projecao.md#piloto-cin-2--janela-da-projeção-na-cabine) |
+| 3 | NOV · Experimentos jogáveis | Comparar mecânicas novas e encaixar um protótipo curto que responda ao gesto do jogador. O experimento deve caber numa cena existente com saída fácil. | [Repertório](repertorio-de-interacoes.md) |
 | Final | REV · Ritmo e integração | Jogar trechos no contexto, conferir texturas, leitura, toque, saída, consequências e o contraste entre escolhas reais e exercícios. Documentar a decisão sobre as oportunidades que sobraram. | [Validação da primeira leva](execucao-primeira-leva.md) |
 
 O Orca coordena esta execução no run `run_ea8dd1f78626`. Claude Code Opus 5.5 conduz direção, UI e encenação. Codex integra, confere a lógica e gera arte raster com ImageGen onde houver espaço e propósito definidos. Executores usam checkouts isolados para patches simultâneos, com responsabilidade por arquivos definida no despacho.
@@ -32,3 +33,11 @@ Antes de incorporar cada tela, verificar:
 4. Em um teste curto, perguntar o que a pessoa tentou, o que mudou e o que quis fazer em seguida. Separar execução técnica, avaliação editorial e evidência obtida com jogadores.
 
 As alternativas que exigem fotos novas, mudanças amplas de elenco ou novos minigames passam primeiro pelo protótipo. A decisão final deve indicar o que entrou, o que a mecânica existente já cobre e o que depende de outra proposta.
+
+## Imagens da série do Campus Avesso
+
+O Codex gerou oito imagens com ImageGen para que as três séries tenham material visual distinto. São impressões ilustradas em 1536 × 1024, sem interface e sem pessoas. A [foto do banco](../../../game/images/favores/artefatos/campus_foto_banco.png) e a [foto existente do corredor](../../../game/images/favores/artefatos/campus_foto_corredor.png) definiram traço, campus e acabamento da borda. Os quadros novos aparecem conforme os registros dos passeios.
+
+- Lugares cuidados · [corrimão](../../../game/images/favores/artefatos/campus_foto_corrimao.png) e [sala](../../../game/images/favores/artefatos/campus_foto_sala.png).
+- O que quebra a rotina · [placa de silêncio](../../../game/images/favores/artefatos/campus_foto_silencio.png), [cadeiras](../../../game/images/favores/artefatos/campus_foto_cadeiras.png) e [cartaz](../../../game/images/favores/artefatos/campus_foto_cartaz.png).
+- Linhas e luz · [janelas](../../../game/images/favores/artefatos/campus_foto_janelas.png), [sombra](../../../game/images/favores/artefatos/campus_foto_sombra.png) e [reflexo](../../../game/images/favores/artefatos/campus_foto_reflexo.png).
