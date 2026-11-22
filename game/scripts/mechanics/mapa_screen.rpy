@@ -815,6 +815,7 @@ screen im_mapa_painel(est, lg):
             viewport:
                 id "im_painel_vp"
                 mousewheel True
+                draggable True
                 scrollbars "vertical"
                 style_prefix "nb"
                 ysize IM_RODAPE - IM_TOPO - 230
@@ -839,6 +840,7 @@ screen im_mapa_lista(est):
         viewport:
             id "im_lista_vp"
             mousewheel True
+            draggable True
             scrollbars "vertical"
             style_prefix "nb"
             vbox:
@@ -967,7 +969,9 @@ screen im_resumo(semana):
             spacing 12
             text _("Fim do tempo livre · Semana [semana]") style "nb_titulo"
             viewport:
+                id "im_resumo_vp"
                 mousewheel True
+                draggable True
                 scrollbars "vertical"
                 style_prefix "nb"
                 ymaximum 640
