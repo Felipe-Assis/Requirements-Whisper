@@ -87,6 +87,29 @@ init 2 python:
     _CENA_POSTIT_TEXTO = _("Reunião de abertura\nhoje, depois do tour\ncada um traz uma dúvida")
     _CENA_POSTIT_QUADRO = {"tipo": "nota", "rect": (501, 348, 82, 40), "cor": "#f2d65c", "texto": _CENA_POSTIT_TEXTO, "giro": 3, "tam": 15}
 
+    # Peças das cenas novas. "sala" desenha a peça também na escala da sala;
+    # "sala_texto" mantém o texto nela (só onde ele cabe legível, como o relógio).
+    _CENA_CALENDARIO_CO = [
+        {"tipo": "nota", "rect": (642, 270, 100, 92), "cor": "#f4f1ea"},
+        {"tipo": "selo", "rect": (642, 270, 100, 16), "texto": _("JANELAS · NOVEMBRO"), "tam": 17, "sala": True},
+        {"tipo": "nota", "rect": (650, 292, 12, 11), "cor": "#c8443c"},
+        {"tipo": "nota", "rect": (650, 306, 12, 11), "cor": "#c8443c"},
+        {"tipo": "nota", "rect": (650, 320, 12, 11), "cor": "#9a9a96", "texto": "X", "tam": 22},
+        {"tipo": "nota", "rect": (650, 334, 12, 11), "cor": "#c8443c"},
+        {"tipo": "rotulo", "pos": (667, 292), "texto": _("sáb 1 · SGC 4.12"), "cor": "#28241d", "tam": 20},
+        {"tipo": "rotulo", "pos": (667, 306), "texto": _("sáb 8 · folha"), "cor": "#28241d", "tam": 20},
+        {"tipo": "rotulo", "pos": (667, 320), "texto": _("sáb 15 · voltou"), "cor": "#28241d", "tam": 20},
+        {"tipo": "rotulo", "pos": (667, 334), "texto": _("sáb 22 · rede"), "cor": "#28241d", "tam": 20},
+        {"tipo": "rotulo", "pos": (648, 349), "texto": _("plano de volta funcionou · I."), "cor": "#2f5aa8", "tam": 17},
+    ]
+    _CENA_PLACA_CO = {"tipo": "nota", "rect": (1192, 668, 82, 22), "cor": "#f4f1ea",
+                      "texto": _("[player_name]\nestágio · 12º andar"), "giro": -12, "tam": 20}
+    _CENA_MARCADOR_LIVRO = {"tipo": "nota", "rect": (1372, 562, 22, 36), "cor": "#f2d65c", "giro": 4}
+    _CENA_RELOGIO_REFEITORIO = {"tipo": "selo", "rect": (1196, 212, 70, 28), "texto": "12:58", "tam": 40,
+                                "tam_sala": 24, "sala": True, "sala_texto": True}
+    _CENA_PUDIM = {"tipo": "nota", "rect": (676, 280, 30, 18), "cor": "#f2d65c", "texto": _("pudim?"), "giro": 8, "tam": 18}
+    _CENA_ADESIVO_FUMO = {"tipo": "selo", "rect": (744, 324, 40, 9), "texto": _("área livre de fumo"), "tam": 14, "sala": True}
+
     CENA_OLHAR = {
         "saude_escritorio": {
             "nome": _("Sala da equipe ByeByeFumo"),
@@ -161,6 +184,102 @@ init 2 python:
                          "texto": _("De onde vem o total?\napp → API → banco")},
                     ],
                     "texto": _("Café frio e um nome na fita crepe. Colado nela, um post-it com a pergunta preferida do Otávio: que caminho o dado faz até virar o total da tela."),
+                },
+            },
+        },
+        # co_01: o calendário que Ingrid aponta e a mesa que Valéria oferece.
+        "corporativo_andar": {
+            "nome": _("12º andar · Sistemas Corporativos"),
+            "arquivo": "images/bg/compasso_escritorio_manha_ocupado.png",
+            "ordem": ["calendario", "mesa", "manual"],
+            "adereco": _CENA_CALENDARIO_CO + [_CENA_PLACA_CO],
+            "adereco_feito": _CENA_CALENDARIO_CO + [dict(_CENA_PLACA_CO, giro=0)],
+            "adereco_gesto": "endireitar",
+            "objetos": {
+                "calendario": {
+                    "nome": _("Calendário de mudanças"), "area": (636, 262, 114, 104), "zoom": (614, 250, 158, 128),
+                    "desenho": _CENA_CALENDARIO_CO,
+                    "texto": _("Quatro sábados por mês, três em vermelho: são as janelas em que alguma mudança sobe para produção. Um deles está cinza, com um X. Embaixo, na letra da Ingrid: “voltou · plano de volta funcionou”."),
+                },
+                "mesa": {
+                    "nome": _("Sua mesa"), "area": (1164, 650, 154, 52), "zoom": (1130, 590, 230, 140),
+                    "desenho": [_CENA_PLACA_CO], "desenho_feito": [dict(_CENA_PLACA_CO, giro=0)], "apos": "endireitar",
+                    "gesto": {"id": "endireitar", "botao": _("Endireitar a plaquinha")},
+                    "texto": _("A mesa perto da janela tem uma plaquinha dobrada com seu nome, impressa às pressas junto com o crachá. Ficou torta, meio caída para o lado do monitor."),
+                    "texto_feito": _("A plaquinha fica de pé, de frente para o corredor. Por enquanto é só papel dobrado, mas quem passa já sabe quem senta aqui."),
+                },
+                "manual": {
+                    "nome": _("Manual do SGC"), "area": (1040, 622, 96, 38), "zoom": (1016, 590, 150, 100),
+                    "desenho": [{"tipo": "folha", "rect": (1022, 596, 138, 88), "giro": -2, "tam": 27,
+                                 "texto": _("SGC · Manual do usuário\nRevisão 3 · 2011\n\nCap. 4 · Encerrar chamado\nO preenchimento do campo Solução é recomendado.")}],
+                    "texto": _("Um manual de 2011 na bandeja, com a lombada intacta. No capítulo de encerramento, o campo Solução aparece como “recomendado”. Ninguém era obrigado a escrever o que fez, e o chamado 48213 mostra o resultado."),
+                },
+            },
+        },
+        # Noite de estudo no campus (agenda_noite), nas três rotas. Arte 1672x941 em cover.
+        "campus_noite": {
+            "nome": _("Sala de estudo · noite"),
+            "arquivo": "images/evolucao/campus/campus_noite_mesa.png",
+            "escala": 1920 / 1672.0, "corte": (0, 0),
+            "ordem": ["quadro_branco", "mural", "postits"],
+            "adereco_feito": [_CENA_MARCADOR_LIVRO],
+            "adereco_gesto": "marcar",
+            "objetos": {
+                "quadro_branco": {
+                    "nome": _("Quadro branco"), "area": (950, 38, 505, 262), "zoom": (930, 25, 545, 300),
+                    "desenho": [{"tipo": "rotulo", "pos": (972, 252), "cor": "#b4b8ba", "tam": 21,
+                                 "texto": _("grupo · 19h · traga um caso real (sem nomes)")}],
+                    "texto": _("Alguém apagou o quadro com pressa. No canto de baixo sobrou, bem fraco: grupo às 19h, traga um caso real, sem nomes."),
+                },
+                "mural": {
+                    "nome": _("Mural de cortiça"), "area": (1558, 118, 114, 166), "zoom": (1520, 105, 152, 190),
+                    "desenho": [
+                        {"tipo": "nota", "rect": (1564, 150, 46, 40), "cor": "#9fd3e6", "texto": _("Monitoria\nter · qui 19h"), "giro": -2, "tam": 16},
+                        {"tipo": "nota", "rect": (1608, 182, 48, 44), "cor": "#f6a6c1", "texto": _("Vende-se\ncalculadora"), "giro": 2, "tam": 16},
+                        {"tipo": "nota", "rect": (1562, 214, 44, 46), "cor": "#f2d65c", "texto": _("Biblioteca\naté 22h"), "giro": 1, "tam": 16},
+                    ],
+                    "texto": _("Monitoria às terças e quintas, uma calculadora à venda e o aviso de que a biblioteca fecha às dez. Nada aqui pede inscrição: é só aparecer."),
+                },
+                "postits": {
+                    "nome": _("Bloquinho de post-its"), "nome_feito": _("Página marcada"),
+                    "area": (1428, 744, 122, 76), "zoom": (1150, 540, 522, 330),
+                    "desenho": [], "desenho_feito": [_CENA_MARCADOR_LIVRO], "apos": "marcar",
+                    "gesto": {"id": "marcar", "botao": _("Marcar a página do livro")},
+                    "texto": _("Um bloquinho amarelo e duas tiras coloridas ao lado do livro aberto. A página é a do capítulo que a turma ainda não terminou."),
+                    "texto_feito": _("Uma tira amarela fica para fora do livro. Se a noite se enrolar, você sabe por onde recomeçar."),
+                },
+            },
+        },
+        # scene_11: almoço da Saúde. Placa de oferta é desenhada pelo serviço do cenário.
+        "saude_refeitorio": {
+            "nome": _("Refeitório do Instituto"),
+            "arquivo": "images/bg/refeitorio_tarde_ocupado.png",
+            "escala": 1920 / 1672.0, "corte": (0, 0),
+            "ordem": ["relogio", "oferta", "gravuras"],
+            "adereco": [_CENA_RELOGIO_REFEITORIO, _CENA_PUDIM, _CENA_ADESIVO_FUMO],
+            "objetos": {
+                "relogio": {
+                    "nome": _("Relógio da cozinha"), "area": (1182, 202, 100, 50), "zoom": (1110, 160, 250, 160),
+                    "desenho": [_CENA_RELOGIO_REFEITORIO],
+                    "desenho_feito": [_CENA_RELOGIO_REFEITORIO,
+                                      {"tipo": "selo", "rect": (1292, 238, 44, 66), "texto": _("celular\n13:24"), "giro": -6, "tam": 22}],
+                    "apos": "conferir",
+                    "gesto": {"id": "conferir", "botao": _("Conferir no celular")},
+                    "texto": _("Sobre a porta da cozinha, um relógio digital marca 12:58. Parece cedo para a hora em que a equipe costuma sair para almoçar."),
+                    "texto_feito": _("O celular marca 13:24. O relógio da parede está quase meia hora atrasado, e quem confiar nele vai voltar tarde para a sala."),
+                },
+                "oferta": {
+                    "nome": _("Placa da oferta"), "area": (574, 240, 126, 58), "zoom": (545, 215, 200, 105),
+                    "desenho": [
+                        {"tipo": "folha", "rect": (580, 245, 115, 47), "tam": 24, "texto": _("OFERTA\nArroz · feijão · legumes")},
+                        _CENA_PUDIM,
+                    ],
+                    "texto": _("Arroz, feijão e legumes. Num canto da placa, um post-it com letra caprichada pergunta: pudim? Ninguém respondeu ainda."),
+                },
+                "gravuras": {
+                    "nome": _("Gravuras de folhas"), "area": (732, 228, 212, 92), "zoom": (700, 205, 260, 130),
+                    "desenho": [_CENA_ADESIVO_FUMO],
+                    "texto": _("Duas gravuras de folhas, num verde calmo. Embaixo, um adesivo discreto avisa que o prédio é área livre de fumo: o mesmo assunto do sistema que a equipe está construindo."),
                 },
             },
         },
