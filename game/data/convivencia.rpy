@@ -58,6 +58,12 @@ init python:
             "label": "convivencia_" + _cv_id, "atividade": _cv_atividade,
         }
 
+    CONVIVENCIA_ENCONTROS["rosangela_praca"] = {
+        "id": "rosangela_praca", "cid": "co_supervisora", "rota": "corporativo",
+        "poi": "favor_praca", "semana_min": 5, "semana_max": 8, "favor": "", "etapa": None,
+        "label": "convivencia_rosangela_praca", "atividade": _("Procurando um disco nas mesas da feira"),
+    }
+
     # Despedidas que lembram o que a pessoa fez num favor. Uma lembrança por
     # encontro, só com variantes fechadas: texto digitado nunca entra aqui.
     # O assunto é compartilhado por quem tiver outro encontro sobre o mesmo fato.

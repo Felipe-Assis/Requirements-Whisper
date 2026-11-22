@@ -1,12 +1,13 @@
 label cenario_chegada(lugar, forcar=False):
     $ renpy.dynamic("cn_fachada", "cn_chave", "cn_nome")
     $ cn_fachada = cenario_fachada(lugar)
-    $ cn_chave = (lugar, time_period())
-    if cn_fachada and (forcar or cn_chave not in cenarios_fachadas_vistas):
-        if not renpy.loadable(cn_fachada):
-            $ renpy.error("Fachada ainda não entregue: " + cn_fachada)
+    $ cn_chave = (lugar, "entrada" if lugar == "pontes" else time_period())
+    if (cn_fachada or lugar == "pontes") and (forcar or cn_chave not in cenarios_fachadas_vistas):
         $ renpy.scene()
-        $ renpy.show("bg " + cn_fachada.rsplit("/", 1)[-1][:-4], what=cenario_cobrir(cn_fachada))
+        if lugar == "pontes":
+            $ renpy.show("bg " + favor_sala_bg("favor_pontes_entrada", im_semana_atual))
+        else:
+            $ renpy.show("bg " + cn_fachada.rsplit("/", 1)[-1][:-4], what=cenario_cobrir(cn_fachada))
         $ cn_nome = __(MAPA_LUGARES[lugar]["nome"])
         window hide
         call screen cenario_endereco(lugar, cn_nome)
@@ -49,6 +50,8 @@ screen cenario_endereco(lugar, nome):
                 text _("Galeria Estação. O corredor reúne a vitrine e o balcão de consulta.") style "nb_texto" size 26
             elif lugar == "academia":
                 text _("Academia Passo Livre. A recepção orienta o acesso ao estúdio.") style "nb_texto" size 26
+            elif lugar == "pontes":
+                text _("A rampa ao lado da escada leva à sala comunitária.") style "nb_texto" size tamanho_texto_maior(26, 32)
             textbutton _("Continuar · Enter") style "nb_botao" action Return()
     key "dismiss" action Return()
     key "K_ESCAPE" action Return()

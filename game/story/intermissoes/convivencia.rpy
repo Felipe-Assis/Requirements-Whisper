@@ -1,6 +1,8 @@
 # Conversas de passagem: a visita já cobre o deslocamento; não há prêmio
 # de missão nem custo adicional por parar para conversar.
 label convivencia_trocar_contato(cid):
+    if cid not in CONTATOS_CIDADE:
+        return
     $ chat_conhecer(cid)
     $ setattr(store, "disponivel_" + cid, False)
     if not chat_contato_pode_trocar(cid):
@@ -473,4 +475,16 @@ label convivencia_italo_cafe:
         "Escolheu um lanche ou continua discutindo as opções?":
             st_npc_italo "Fui descoberto. Vou pegar o primeiro que eu estava com vontade de comer, antes de inventar outra reunião."
     st_npc_italo "Senta um pouco? Prometo uma conversa que não vale nota."
+    return
+
+
+label convivencia_rosangela_praca:
+    "{i}[NOME_CO_SUPERVISORA] vira uma capa de disco na mesa da feira e passa o dedo pela lista de faixas.{/i}"
+    co_supervisora "Minha irmã gravou uma fita pra mim com esse disco. Bem no meio da minha música preferida, entrou a voz dela pedindo pra virar o lado."
+    menu (tipo="conversa"):
+        "Você lembra qual era a música?":
+            co_supervisora "Eu sei cantar até o ponto em que ela fala. Depois dali, alguém vai ter que me ensinar."
+        "E a fita, ainda toca?":
+            co_supervisora "Toca, mas o radinho agora mastiga a fita. Já tive que salvar minha irmã com uma caneta duas vezes."
+    "{i}Ela pede para ouvir o disco. Quando chega o refrão, você vê os lábios dela formando as palavras da irmã.{/i}"
     return

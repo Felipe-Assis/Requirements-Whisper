@@ -257,6 +257,15 @@ init 6 python:
     def _fitem(item_id):
         return _favor_itens().get(item_id, {}).get("estado")
 
+    def _nara_placa(descricao):
+        if favor_aceito("portfolio") and _fe("portfolio", "aprovado") is True:
+            legenda = _fe("portfolio", "legenda")
+            if legenda == "sombra":
+                return descricao + "\n\n" + _("“Às seis, a sombra recolhe a roupa”.")
+            if legenda == "zine":
+                return descricao + "\n\n" + _("“Janela às seis — do zine As casas acordadas”.")
+        return descricao
+
     # (id, arquivo, pasta, (x do centro, y do pé), (largura, altura), nome, visível, texto)
     FAVORES_OBJETOS = {
         "favor_galeria_corredor": [
@@ -267,10 +276,10 @@ init 6 python:
                       _("A vitrine segue a abertura combinada com Nara. Ela decide o que expor; sua parte foi a revisão que ela aceitou."))),
             ("placa", "nara_placa_tema", "objetos", (900, 790), (240, 170), _("Placa da abertura"),
              lambda: _fetapa("portfolio", "preparar") and _fe("portfolio", "abertura") == "tema",
-             lambda: _("Placa da abertura por tema: as histórias pequenas aparecem primeiro, antes da seção de encomendas.")),
+             lambda: _nara_placa(_("Placa da abertura por tema: as histórias pequenas aparecem primeiro, antes da seção de encomendas."))),
             ("placa", "nara_placa_processo", "objetos", (900, 790), (240, 170), _("Placa da abertura"),
              lambda: _fetapa("portfolio", "preparar") and _fe("portfolio", "abertura") not in (None, "tema"),
-             lambda: _("Placa da abertura pelo processo: duas impressões abrem a conversa sobre como as histórias de Nara são feitas.")),
+             lambda: _nara_placa(_("Placa da abertura pelo processo: duas impressões abrem a conversa sobre como as histórias de Nara são feitas."))),
         ],
         "favor_galeria_balcao": [
             ("luminaria", "sergio_luminaria", "objetos", (700, 940), (330, 240), _("Luminária reservada"),

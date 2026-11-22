@@ -6,6 +6,9 @@ default convivencia_visitas = {}
 
 init python:
     def convivencia_primeira_semana(cid, favor_id):
+        if cid == "co_supervisora":
+            # A entrevista da segunda semana termina com a apresentação e o registro.
+            return 2 if "co_reg_elicitacao" in getattr(store, "registros", set()) else None
         semana = getattr(store, "chat_conhecidos_semana", {}).get(cid)
         # Uma etapa vivida comprova apresentação em saves anteriores ao celular
         # ampliado. Consultar essa prova não adiciona telefone nem altera o favor.
@@ -41,6 +44,9 @@ init python:
 
     def convivencia_ocupados(semana):
         ocupados = set(favor_convivencia_ocupados(semana))
+        if current_route() == "corporativo":
+            for pessoas in (im_dados(semana) or {}).get("agenda", {}).values():
+                ocupados.update(pessoas)
         if "route_data" in globals() and "npc_retorno_disponivel" in globals():
             retornos = route_data().get("retornos_pessoas", {}).get(semana, {})
             ocupados.update(cid for pessoas in retornos.values() for cid in pessoas
@@ -132,6 +138,8 @@ init python:
             renpy.show(cid + " alternativo_neutral", at_list=[center_zoom])
         elif cid == "npc_roommate":
             renpy.show("npc_roommate retorno", at_list=[center_zoom])
+        elif cid == "co_supervisora":
+            renpy.show("co_supervisora retorno", tag="favor_pessoa", at_list=[center_zoom])
         elif cid.startswith(("saude_npc_", "st_npc_")):
             renpy.show(npc_sprite(cid, "neutral"), at_list=[center_zoom])
         elif cid == "favor_celina":
