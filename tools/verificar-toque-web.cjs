@@ -136,10 +136,34 @@ async function verificar(browser, url, perfil, rota, pasta) {
     await botao('notebook_registros', 'notebook_aba_documentos');
     await botao('notebook_registros', 'notebook_ementa_curso');
     assert.equal(await ler("result=renpy.get_screen('universidade_ementa_tela').scope['doc']['id']"), 'universidade_ementa_' + rota);
-    assert.equal(await ler('result="Quem é o próximo da fila?" in renpy.get_screen("universidade_ementa_tela").scope["doc"]["corpo"]'), true);
+    const ementa = await ler("result=renpy.get_screen('universidade_ementa_tela').scope['doc']['corpo']");
+    assert.match(ementa, /Quem é o próximo da fila\?/);
     await botao('universidade_ementa_tela', 'uni_ementa_fechar');
     await botao('notebook_registros', 'notebook_fechar');
     assert.deepEqual(await situacaoCurso(), antesDaLeitura);
+
+    // Cenários dirigidos das duas folhas. As hipóteses e os ensaios vêm dos toques.
+    if (rota === 'startup') {
+      await ler("universidade_iniciar('fila'); renpy.show_screen('universidade_aula'); renpy.restart_interaction(); result=True");
+      await botao('universidade_aula', 'uni_modo_experimentar');
+      await botao('universidade_aula', 'uni_fila_hip_p09');
+      await botao('universidade_aula', 'uni_fila_rodar_pilha');
+      await botao('universidade_aula', 'uni_fila_rodar_chegada');
+      assert.deepEqual(await ler("result=[universidade_atividade['rodadas'][r]['ordem'][0] for r in ('pilha','chegada')]"), ['P-12', 'P-09']);
+      assert.equal(await ler("result=bool(renpy.get_widget('universidade_aula','uni_resumo_faixa'))"), true);
+      await captura('folha-fila-resultado');
+      const textoMaior = await ler('result=bool(persistent.texto_maior)');
+      await ler("renpy.hide_screen('universidade_aula'); persistent.texto_maior=True; universidade_iniciar('ia'); renpy.show_screen('universidade_aula'); renpy.restart_interaction(); result=True");
+      await botao('universidade_aula', 'uni_modo_experimentar');
+      await botao('universidade_aula', 'uni_ia_hip_a');
+      await botao('universidade_aula', 'uni_ia_abrir_a');
+      await botao('universidade_aula', 'uni_ia_abrir_b');
+      await botao('universidade_aula', 'uni_ia_usar_a');
+      assert.equal(await ler("result=universidade_atividade['uso']"), 'a');
+      assert.equal(await ler("result=bool(renpy.get_widget('universidade_aula','uni_resumo_faixa'))"), true);
+      await captura('folha-ia-resultado-texto-maior');
+      await ler("renpy.hide_screen('universidade_aula'); persistent.texto_maior=" + (textoMaior ? 'True' : 'False') + "; renpy.restart_interaction(); result=True");
+    }
 
     // As oficinas são abertas em estados isolados para testar o texto depois do currículo.
     await ler("renpy.show_screen('escrita_input',prompt='Requisito',pedido='Pedido da equipe.',etapa=1,eid='saude_escrita'); renpy.restart_interaction(); result=True");
