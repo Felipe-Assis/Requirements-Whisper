@@ -39,7 +39,7 @@ class AgendaTests(unittest.TestCase):
         before = deepcopy(self.store.agenda_semanas)
         self.assertFalse(self.ns['agenda_reservar'](2, 'quinta', 'aula'))
         self.assertFalse(self.ns['agenda_realizar'](2, 'terca', 'grupo'))
-        self.assertIn('sem encontro executável', self.ns['agenda_documentos']()[0]['corpo'])
+        self.assertIn('Sem noite no campus', self.ns['agenda_documentos']()[0]['corpo'])
         self.assertEqual(before, self.store.agenda_semanas)
 
     def test_night_label_does_not_repeat_duration_from_detail(self):

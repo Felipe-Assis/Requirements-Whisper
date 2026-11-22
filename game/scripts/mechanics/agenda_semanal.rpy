@@ -20,6 +20,8 @@ screen agenda_semanal(semana=None, fechar_com_return=False):
                 textbutton _("Anterior") style "nb_botao" sensitive pagina > 1 action [SetScreenVariable("pagina", pagina - 1), SetScreenVariable("historico", False)]
                 textbutton _("Próxima") style "nb_botao" sensitive pagina < 8 action [SetScreenVariable("pagina", pagina + 1), SetScreenVariable("historico", False)]
             text agenda_motivo_semana(pagina) style "nb_dica" size tamanho ypos 85 xmaximum 1600
+            if not any(agenda_noite_disponivel(pagina, noite) for noite in AGENDA_NOITES):
+                text agenda_proxima_oportunidade(pagina) style "nb_dica" size (tamanho - 2) ypos 130 xmaximum 1600
             hbox:
                 ypos 180
                 spacing 24
@@ -48,11 +50,10 @@ screen agenda_semanal(semana=None, fechar_com_return=False):
                                 padding (28, 24)
                                 vbox:
                                     spacing 12
+                                    if noite == "quinta" and agenda_editavel(pagina, noite) and not estado["quinta_autorizada"]:
+                                        textbutton _("Pedir o grupo na quinta") style "nb_botao" id "agenda_pedir_quinta" sensitive not estado["pedido_quinta"] action Function(ui_manter_tela, agenda_solicitar_quinta, pagina)
                                     if agenda_noite_disponivel(pagina, noite) and noite in estado["reservas"]:
                                         use agenda_faixa_horarios(estado["reservas"].get(noite), agenda_janela(pagina, noite))
-                                    elif not agenda_noite_disponivel(pagina, noite):
-                                        text _("Sem encontro executável correspondente. Reservas e acordos antigos continuam como histórico; nada será realizado retroativamente.") style "nb_documento_texto" size tamanho xmaximum 700
-                                        text agenda_proxima_oportunidade(pagina) style "nb_documento_meta" size tamanho xmaximum 700
                                     if agenda_editavel(pagina, noite):
                                         if noite in estado["reservas"]:
                                             text agenda_efeito(estado["reservas"][noite]) style "nb_documento_meta" size tamanho xmaximum 700
@@ -66,20 +67,16 @@ screen agenda_semanal(semana=None, fechar_com_return=False):
                                                 textbutton _("Reservar aula") style "nb_botao" id "agenda_aula_quinta" action Function(ui_manter_tela, agenda_reservar, pagina, noite, "aula")
                                     if noite == "quinta" and agenda_editavel(pagina, noite):
                                         text agenda_dica_quinta(pagina, estado) style "nb_documento_meta" size tamanho xmaximum 700
-                                        if not estado["quinta_autorizada"]:
-                                            textbutton _("Pedir o grupo na quinta") style "nb_botao" id "agenda_pedir_quinta" sensitive not estado["pedido_quinta"] action Function(ui_manter_tela, agenda_solicitar_quinta, pagina)
                                         if agenda_todas_folhas_guardadas():
                                             textbutton _("Abrir meu caderno · sem gastar tempo nem energia") style "nb_botao" id "agenda_caderno" action Show("universidade_apoio", rota=current_route(), origem="campus")
                                     text _("Reserva · sua escolha") style "nb_documento_titulo" size tamanho
                                     text agenda_resumo_escolha(estado["reservas"].get(noite)) style "nb_documento_texto" size tamanho
-                                    text _("Acordo · confirmado na conversa") style "nb_documento_titulo" size tamanho
-                                    text (agenda_resumo_escolha(estado["acordo"].get(noite)) if estado["acordo"] is not None else _("Ainda não combinado")) style "nb_documento_texto" size tamanho
+                                    text (__("Combinado com {nome}").format(nome=agenda_mentora_nome())) style "nb_documento_titulo" size tamanho
+                                    text (agenda_resumo_escolha(estado["acordo"].get(noite)) if estado["acordo"] is not None else _("Nada combinado ainda")) style "nb_documento_texto" size tamanho
                                     if noite in estado["realizadas"]:
                                         text (_("Presença registrada: ") + agenda_resumo_escolha(estado["realizadas"][noite])) style "nb_documento_texto" size tamanho bold True
                                     elif noite in estado["fechadas"]:
                                         text (_("Ausência · compromisso reservado não realizado") if noite in estado["reservas"] else _("Noite encerrada · sem presença registrada")) style "nb_documento_texto" size tamanho xmaximum 700
-                                    elif agenda_noite_disponivel(pagina, noite):
-                                        text _("Presença: somente ao participar. Faltar não impede concluir o estágio.") style "nb_documento_meta" size tamanho xmaximum 700
                     if agenda_pendente(pagina):
                         text (__("Mudança a combinar. O acordo anterior continua valendo até você falar com {nome}.").format(nome=agenda_mentora_nome())) style "nb_texto" size tamanho xmaximum 1540
                     textbutton (_("Ocultar notas históricas") if historico else _("Ver notas históricas")) style "nb_botao" action ToggleScreenVariable("historico")
@@ -240,7 +237,7 @@ label agenda_noite(semana, noite, mesmo_dia=False):
 init python:
     def agenda_cabecalho_noite(semana, noite, estado):
         if not agenda_noite_disponivel(semana, noite):
-            return __("Consulta · sem encontro executável")
+            return __("Sem atividade marcada")
         janela = agenda_janela(semana, noite)
         if noite in estado["realizadas"]:
             return __("{janela} · presença registrada").format(janela=janela)

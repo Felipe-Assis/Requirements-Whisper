@@ -24,25 +24,25 @@ init python:
     }
     AGENDA_FALAS_SEMANA = {
         "saude": {
-            2: _("Semana que vem a gente ouve as médicas. Pensa em perguntas sobre o dia a dia delas, não em telas prontas."),
+            2: _("Essa semana a gente ouve as médicas. Pensa em perguntas sobre o dia a dia delas, não em telas prontas."),
             3: _("Agora o cadastro de paciente vira caso de uso. As exceções também entram, tá?"),
-            4: _("Semana que vem a gente senta com a equipe de arquitetura. Traz suas anotações da especificação."),
+            4: _("Essa semana a gente senta com a equipe de arquitetura. Traz suas anotações da especificação."),
             5: _("Semana de plano: o que cabe no prazo, o que é risco e o que fica pra depois. Nada de prometer no escuro."),
             6: _("Chegou a hora do código. Escolher bem a abordagem agora poupa retrabalho lá na frente."),
             7: _("Semana de testes e segurança. A gente tenta quebrar o sistema antes que alguém de fora tente."),
             8: _("Última semana: implantação e apresentação. Respira, que você já sabe mais do que imagina.")},
         "startup": {
-            2: _("Semana que vem a gente entrevista quem usa o app. Bora chegar com pergunta aberta, nada de vender feature."),
-            3: _("Semana que vem é de histórias e critérios. Aquele gasto repetido vai virar regra escrita."),
-            4: _("Semana que vem a gente abre o capô e descobre por que o gasto duplica quando sincroniza."),
+            2: _("Essa semana a gente entrevista quem usa o app. Bora chegar com pergunta aberta, nada de vender ideia pronta."),
+            3: _("Essa semana, aquele gasto repetido vai parar no quadro. Vamos escrever o que o app tem que fazer."),
+            4: _("Agora a gente abre o capô e descobre por que o gasto duplica quando sincroniza."),
             5: _("Hora de fazer caber no quadro. Muita ideia, pouca gente. Vamos escolher o que entra."),
             6: _("Semana de código! PR pequeno, teste junto e revisão sem drama."),
-            7: _("Semana que vem a gente testa o app como se o semestre já tivesse começado. Carga, token, tudo."),
+            7: _("Vamos testar o app como se o semestre já tivesse começado. Carga, token, tudo."),
             8: _("Semana de lançamento, com demo day no fim. Eu tô animada. E você?")},
         "corporativo": {
-            2: _("Na semana que vem vamos ouvir o atendimento e quem abre os chamados. Anote o que fazem, não só o que pedem."),
+            2: _("Nesta semana vamos ouvir o atendimento e quem abre os chamados. Anote o que fazem, não só o que pedem."),
             3: _("Vamos transformar o que ouvimos em histórias e critérios. Reabertura de chamado vai render conversa."),
-            4: _("Semana que vem vamos abrir o desenho do sistema antigo com a equipe. Tem muita coisa ligada a ele."),
+            4: _("Nesta semana vamos abrir o desenho do sistema antigo com a equipe. Tem muita coisa ligada a ele."),
             5: _("Semana de planejamento. Toda mudança passa pelo comitê, então dependência e risco precisam estar no papel."),
             6: _("Vamos mexer no código do legado. Devagar e sem perder histórico."),
             7: _("Semana de testes: perfis, permissões e regressão. O legado não perdoa pressa."),
@@ -51,8 +51,8 @@ init python:
     # (semana de abertura, decisão, fala se acertou sozinha, fala após revisão guiada)
     AGENDA_FALAS_FATO = {
         "startup": (3, "st_d05_ambiguidade",
-                    _("Era um almoço só, lembra? Semana que vem a gente escreve como apagar o repetido sem mexer no outro."),
-                    _("Vamos levar o caso do almoço pro quadro na semana que vem.")),
+                    _("Era um almoço só, lembra? Essa semana a gente escreve como apagar o repetido sem mexer no outro."),
+                    _("Vamos levar o caso do almoço pro quadro nessa semana.")),
         "saude": (4, "saude_d12_had",
                   _("Fiquei pensando na sua pergunta. Se alguém deixar uma resposta em branco, o que a gente faz com o formulário?"),
                   None),
@@ -289,7 +289,7 @@ init python:
             return __("{nome} liberou o grupo na quinta. Se a aula estiver reservada, libere a noite antes de trocar.").format(nome=nome)
         if estado.get("pedido_quinta"):
             return __("Pedido enviado. {nome} responde quando você fechar a agenda; a reserva atual continua valendo.").format(nome=nome)
-        return __("Grupo na quinta só combinando antes com {nome}. Peça aqui e ela responde quando você fechar a agenda.").format(nome=nome)
+        return __("Para estudar em grupo na quinta, combine com {nome}.").format(nome=nome)
 
     def agenda_todas_folhas_guardadas(rota=None):
         # O curso publica o helper; até lá, compara com a lista real de temas.
@@ -321,18 +321,18 @@ init python:
     def agenda_motivo_semana(semana, rota=None):
         rota = rota or current_route()
         if rota == "saude" and semana == 2:
-            return __("Planejamento: entrevista, café e volta para casa acontecem no mesmo dia. Esta semana mantém os encontros do roteiro.")
+            return __("A entrevista e o café são no mesmo dia. Nesta semana, não há noite no campus.")
         if semana in AGENDA_SEMANAS_NOITES:
             if agenda_noite_disponivel(semana, "terca", rota):
                 return __("Duas noites no campus · 90 min por noite · chegada depois do expediente")
-            return __("Planejamento: as noites desta semana não são inseridas em uma partida já iniciada.")
-        return __("Planejamento: esta semana mantém os encontros do roteiro. A agenda não cria novas noites.")
+            return __("A semana já começou nesta partida. Se houver outra noite, ela aparece na próxima virada.")
+        return __("Sem noite no campus nesta semana.")
 
     def agenda_proxima_oportunidade(semana, rota=None):
         for proxima in range(max(semana + 1, agenda_semana_visivel()), 9):
             if any(agenda_editavel(proxima, noite, rota) for noite in AGENDA_NOITES):
                 return __("Próxima oportunidade: semana {n}, terça e quinta no campus.").format(n=proxima)
-        return __("Não há outra noite de campus disponível nesta partida. Os encontros do roteiro continuam.")
+        return __("As noites de estudo desta partida já ficaram para trás.")
 
     def agenda_efeito(atividade):
         # Usa o mesmo custo da execução; reservar não o cobra.
@@ -367,7 +367,7 @@ init python:
             for noite in AGENDA_NOITES:
                 linhas.append("\n" + agenda_noite_nome(noite))
                 if not agenda_noite_disponivel(semana, noite, rota):
-                    linhas.append(__("Consulta histórica · sem encontro executável correspondente. Reservas e acordos antigos foram preservados."))
+                    linhas.append(__("Sem noite no campus. As reservas antigas ficam guardadas."))
                 linhas.append(__("Reserva: {atividade}").format(atividade=agenda_resumo_escolha(estado["reservas"].get(noite))))
                 acordo = estado["acordo"]
                 linhas.append(__("Acordo: {atividade}").format(atividade=(agenda_resumo_escolha(acordo.get(noite)) if acordo is not None else __("Ainda não confirmado"))))
