@@ -311,12 +311,14 @@ init python:
             return Transform(Text(__(item["texto"]), size=int(item.get("tam", 21) * (1.12 if maior else 1)),
                                   color=item.get("cor", "#f4eee3"), bold=True),
                              pos=(int((x - ox) * escala), int((y - oy) * escala)))
-        # Na escala da sala só os cartões aparecem, sem texto.
-        if not com_texto and tipo != "nota":
+        # Na escala da sala só os cartões (e peças marcadas com "sala") aparecem, sem texto.
+        if not com_texto and tipo != "nota" and not item.get("sala"):
             return None
         x, y, w, h = item["rect"]
         pw, ph = max(1, int(w * escala)), max(1, int(h * escala))
         tam = int(item.get("tam", 18) * (1.12 if maior else 1))
+        if not com_texto and item.get("sala_texto"):
+            com_texto, tam = True, item.get("tam_sala", tam)
         if tipo == "marca":
             # Marca de fita de um papel que não está mais aqui.
             cor = "#e8eef080"
@@ -361,11 +363,13 @@ init python:
         dados = CENA_OLHAR[cena]
         feito = cena_olhar_feito(cena, dados.get("adereco_gesto", ""))
         lista = dados.get("adereco_feito" if feito else "adereco") or []
-        return _cena_olhar_desenhar(lista, (0, 80), 1.25, False, (config.screen_width, config.screen_height)), None
+        escala, corte = cena_olhar_escala(cena)
+        return _cena_olhar_desenhar(lista, corte, escala, False, (config.screen_width, config.screen_height)), None
 
     def cena_olhar_adereco_mostrar(cena):
         # Fica na camada master: sai com o próximo `scene` e os personagens passam na frente.
-        if CENA_OLHAR.get(cena, {}).get("adereco"):
+        dados = CENA_OLHAR.get(cena, {})
+        if dados.get("adereco") or dados.get("adereco_feito"):
             renpy.show("cena_olhar_adereco", what=DynamicDisplayable(cena_olhar_adereco_dd, cena))
 
     def cena_olhar_cantos(w, h, forte=False):
@@ -386,7 +390,8 @@ transform cena_olhar_pulso:
 
 
 label cena_olhar(cena):
-    if cena not in CENA_OLHAR:
+    # Avanço rápido não para numa sala opcional.
+    if cena not in CENA_OLHAR or renpy.is_skipping():
         return
     window hide
     call screen cena_olhar(cena)

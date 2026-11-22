@@ -7,12 +7,28 @@ label scene_11_almoco_equipe:
 
     scene bg refeitorio_tarde_ocupado
     $ cenario_servico_mostrar()
+    $ cena_olhar_adereco_mostrar("saude_refeitorio")
     with fade
 
     $ advance_minutes(12)
     "{i}O relógio marca o início da tarde. A equipe se reúne no refeitório para o almoço. As mesas estão cheias de bandejas, risadas e conversas paralelas.{/i}"
     "{i}Você percebe [NOME_DEVELOPER_TEST] e [NOME_DEVELOPER_AI] discutindo animados sobre scripts; [NOME_DEVELOPER_CODING] trocando ideias com [NOME_DEVELOPER_PROJECT]; [NOME_DEVELOPER_QUALITY] ouvindo uma história engraçada de [NOME_DEVELOPER_SECURITY]; enquanto [NOME_DEVELOPER_REQUIREMENTS] revisa algo no notebook, de olho nas conversas.{/i}"
     "{i}Você pega sua comida e pode escolher onde sentar.{/i}"
+
+    show developer_quality positive at right_zoom
+    with dissolve
+    developer_quality "Sem pressa, [player_name]. Ainda dá tempo, se aquele relógio da cozinha estiver certo. E confere se a placa fala de pudim!"
+    hide developer_quality
+    with dissolve
+
+    # Olhar é opcional e não muda progresso; só conferir a hora gera a reação de Robert.
+    call cena_olhar("saude_refeitorio") from _cena_olhar_saude_refeitorio
+    if cena_olhar_feito("saude_refeitorio", "conferir"):
+        show developer_management thinking at left_zoom
+        with dissolve
+        developer_management "Atrasado de novo? Esse relógio já me fez perder o começo de uma reunião. Valeu por conferir no celular."
+        hide developer_management
+        with dissolve
 
     menu (tipo="conversa"):
         "Você pode escolher com quem iniciar a conversa:"

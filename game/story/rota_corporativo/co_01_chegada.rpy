@@ -30,6 +30,7 @@ label co_01_chegada:
 
     $ advance_minutes(10)
     scene bg compasso_escritorio_manha_ocupado
+    $ cena_olhar_adereco_mostrar("corporativo_andar")
     with fade
 
     "{i}O andar é amplo, com baias cinzentas, ar-condicionado forte e um quadro cheio de post-its perto da janela.{/i}"
@@ -97,10 +98,28 @@ label co_01_chegada:
     show co_qualidade thinking at compasso_posicao(right_zoom)
     with dissolve
     "{i}[NOME_CO_QUALIDADE] não diz nada. Só aponta com a caneta para um calendário grande na parede, cheio de sábados marcados em vermelho e siglas escritas à mão.{/i}"
-    hide co_mentora
     hide co_legado
     hide co_qualidade
     with dissolve
+
+    co_mentora "Enquanto eu peço suas senhas, fica à vontade. A mesa da janela é sua, e o manual do SGC está na bandeja, caso bata a coragem."
+    hide co_mentora
+    with dissolve
+
+    # Olhar é opcional e não muda progresso; só a plaquinha endireitada muda a mesa.
+    call cena_olhar("corporativo_andar") from _cena_olhar_corporativo_andar
+    if cena_olhar_feito("corporativo_andar", "endireitar"):
+        show co_mentora neutral at compasso_posicao(left_zoom)
+        with dissolve
+        co_mentora "Plaquinha de pé. Agora a mesa é oficialmente sua, pelo menos até o crachá definitivo sair."
+        hide co_mentora
+        with dissolve
+    if cena_olhar_visto("corporativo_andar", "manual"):
+        show co_legado thinking at compasso_posicao(right_zoom)
+        with dissolve
+        co_legado "Achou o capítulo quatro? “Recomendado.” Eu escrevi essa palavra em 2011. Não me orgulho dela."
+        hide co_legado
+        with dissolve
 
     $ advance_minutes(95)
     "{i}O resto da manhã passa entre senhas de acesso, e-mails de boas-vindas e um manual de 2011 que ninguém parece abrir.{/i}"

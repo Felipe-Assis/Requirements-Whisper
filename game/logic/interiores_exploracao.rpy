@@ -231,9 +231,14 @@ init python:
 # Objetos de uma cena da campanha (sem mapa). Só o gesto altera a sala; olhar
 # não concede item, amizade, registro nem minutos.
 init python:
-    def cena_olhar_tela(x, y):
-        # Arte 1536x1024 coberta em 1920x1080: escala 1,25 e 80 px cortados em cima.
-        return (int(round(x * 1.25)), int(round((y - 80) * 1.25)))
+    def cena_olhar_escala(cena):
+        # Padrão: arte 1536x1024 coberta em 1920x1080 (escala 1,25, 80 px cortados em cima).
+        dados = CENA_OLHAR.get(cena, {})
+        return dados.get("escala", 1.25), dados.get("corte", (0, 80))
+
+    def cena_olhar_tela(x, y, cena=None):
+        escala, (cx, cy) = cena_olhar_escala(cena)
+        return (int(round((x - cx) * escala)), int(round((y - cy) * escala)))
 
     def cena_olhar_objetos(cena):
         dados = CENA_OLHAR.get(cena)
@@ -261,8 +266,9 @@ init python:
         if not area:
             return None
         x, y, w, h = area
-        tx, ty = cena_olhar_tela(x, y)
-        return (tx, ty, int(round(w * 1.25)), int(round(h * 1.25)))
+        tx, ty = cena_olhar_tela(x, y, cena)
+        escala = cena_olhar_escala(cena)[0]
+        return (tx, ty, int(round(w * escala)), int(round(h * escala)))
 
     def cena_olhar_nome(cena, obj):
         return __(_cena_olhar_campo(cena, obj, "nome"))

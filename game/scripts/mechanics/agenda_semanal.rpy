@@ -206,7 +206,7 @@ label agenda_noite(semana, noite, mesmo_dia=False):
         $ agenda_fechar_noite(semana, noite)
         $ im_encerrar(semana)
         return
-    $ renpy.dynamic("agenda_dia", "agenda_musica", "agenda_sair")
+    $ renpy.dynamic("agenda_dia", "agenda_musica", "agenda_sair", "agenda_marcado")
     $ agenda_dia = agenda_noite_nome(noite)
     $ agenda_musica = renpy.music.get_playing()
     $ renpy.say(None, __("{dia} · semana {n}\nNoite no campus").format(dia=agenda_dia, n=semana))
@@ -215,8 +215,9 @@ label agenda_noite(semana, noite, mesmo_dia=False):
     $ im_iniciar(semana, bloco=noite)
     call cenario_chegada("predio_projeto") from _cenario_chegada_noite
     scene bg campus_sala_noite
+    $ cena_olhar_adereco_mostrar("campus_noite")
     with fade
-    "{i}Você chega à sala de estudo. Há noventa minutos livres. A reserva organiza a noite; participar continua sendo uma escolha.{/i}"
+    "{i}Você chega à sala de estudo. Há noventa minutos livres. A reserva organiza a noite; participar continua sendo uma escolha. Na mesa, alguém deixou um bloquinho de post-its ao lado de um livro aberto.{/i}"
     if agenda_pendente(semana):
         $ renpy.say(None, __("{{i}}Sua agenda mudou desde a última conversa. O acordo anterior continua no notebook; dá para combinar a mudança com {nome} pelo celular.{{/i}}").format(nome=agenda_mentora_nome()))
     $ agenda_sair = False
@@ -225,7 +226,13 @@ label agenda_noite(semana, noite, mesmo_dia=False):
         call screen im_noite_escolha(semana, noite)
         window auto
         $ agenda_sair = _return == "encerrar"
-        if not agenda_sair:
+        if _return == "olhar":
+            # Olhar a sala não gasta minutos nem conta presença.
+            $ agenda_marcado = cena_olhar_feito("campus_noite", "marcar")
+            call cena_olhar("campus_noite") from _cena_olhar_campus_noite
+            if not agenda_marcado and cena_olhar_feito("campus_noite", "marcar"):
+                "{i}A tira amarela fica para fora do livro. Seja qual for a escolha da noite, você sabe por onde recomeçar.{/i}"
+        elif not agenda_sair:
             call im_executar(semana, _return) from _agenda_executar_noite
     if not agenda_estado(semana)["realizadas"].get(noite) and agenda_estado(semana)["reservas"].get(noite):
         "{i}Você não participou do compromisso reservado. A falta fica no calendário. Na próxima conversa, dá para organizar outra ocasião.{/i}"
@@ -289,7 +296,11 @@ screen im_noite_escolha(semana, noite):
                 xfill True
                 text (_("Semana {n} · {dia} · campus").format(n=semana, dia=agenda_noite_nome(noite))) style "nb_titulo"
                 # No toque não há Esc: o menu abre e volta a esta mesma escolha.
-                textbutton _("Menu") style "nb_botao" text_size (tam - 6) xalign 1.0 id "noite_menu" action ShowMenu()
+                hbox:
+                    xalign 1.0
+                    spacing 12
+                    textbutton _("Olhar a sala") style "nb_botao" text_size (tam - 6) id "noite_olhar" action Return("olhar")
+                    textbutton _("Menu") style "nb_botao" text_size (tam - 6) id "noite_menu" action ShowMenu()
             text (__ ("{n} min disponíveis · fim às {hora}").format(n=im_minutos, hora=im_hora_texto(im_fim))) style "nb_texto"
             if realizada:
                 text (__("Presença registrada: {atividade}. O restante da noite é livre.").format(atividade=agenda_resumo_escolha(realizada))) style "nb_dica" size (tam - 4) xmaximum 1220
