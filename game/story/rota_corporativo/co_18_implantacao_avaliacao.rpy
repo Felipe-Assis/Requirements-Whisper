@@ -117,6 +117,8 @@ label co_18_implantacao_avaliacao:
 
     co_qualidade "Registrando. Não é incidente: nada parou, ninguém ficou sem serviço. É problema: tem uma causa para investigar com calma."
     co_legado "Rodando o script de reversão do passo quatro. O mesmo que a gente testou no ensaio."
+    # Leitura do registro do ensaio, sem escolha: o que cada reversão mostrou na quarta.
+    call co_janela_registro_monitor from _co18_janela_registro_monitor
     # O texto depende da reversão escolhida no ensaio da semana 5 (co_ensaio.rpy).
     call co_janela_reversao from _co18_janela_reversao
 
@@ -196,10 +198,11 @@ label co_18_implantacao_avaliacao:
     co_solicitante "Fala! Minha vez. Sábado à tarde, o notebook do Wellington voltou a perder a VPN."
     co_solicitante "O chamado dizia Resolvido, com a solução escrita. Só que não resolveu. Reabri pelo celular, na porta da subestação, com o motivo."
 
-    show expression "images/artifacts/co_farol_consulta.png" as tela_farol at artefato_tela
+    # Cartão nativo: o PNG antigo mostrava o 48213 Resolvido e com outra solicitante.
+    show screen co_consulta_solicitante
     with dissolve
     "{i}Na tela, o chamado do Wellington aparece de volta Em atendimento. A solução anterior continua guardada no histórico.{/i}"
-    hide tela_farol
+    hide screen co_consulta_solicitante
     with dissolve
     co_solicitante "Ninguém ligou para ninguém. Pela primeira vez."
 

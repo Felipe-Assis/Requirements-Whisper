@@ -776,6 +776,9 @@ init 999 python in autopiloto:
         elif renpy.get_screen("co_oficina_farol"):
             _tela("co_oficina_farol")
             valor = "pendente"
+        elif renpy.get_screen("co_ensaio_monitor"):
+            # Só leitura: o mesmo Return(True) de "Seguir a janela".
+            _tela("co_ensaio_monitor")
         elif renpy.get_screen("joice_caderno"):
             _tela("joice_caderno")
         elif renpy.get_screen("joice_previa_projeto"):
