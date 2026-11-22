@@ -36,17 +36,20 @@ screen contact_tile(cid):
         # o chat decide o envio por chat_roteiro_acessivel.
         $ _reler = not _disponivel and bool(chat_historicos.get(cid))
         $ _amizade = getattr(store, "amizade_" + cid)
+        $ _laco = amizade_no_maximo(_amizade)
+        $ _fracao = __("{v}/10").format(v=amizade_fmt(_amizade))
+        $ _alt_amizade = __("amizade {v} de 10").format(v=amizade_fmt(_amizade)) + (", " + __("laço firme") if _laco else "")
         $ _nome = AMIGOS_DATA[cid]["name"]
         $ _desc = AMIGOS_DATA[cid]["desc"]
         button:
             style "contato_tile"
             id ("contato_" + cid)
             if _disponivel:
-                alt _nome
+                alt (_nome + ", " + _alt_amizade)
             elif _reler:
-                alt __("{nome}, indisponível agora. Ver histórico da conversa.").format(nome=_nome)
+                alt (__("{nome}, indisponível agora. Ver histórico da conversa.").format(nome=_nome) + " " + _alt_amizade)
             else:
-                alt __("{nome}, indisponível agora").format(nome=_nome)
+                alt (__("{nome}, indisponível agora").format(nome=_nome) + ", " + _alt_amizade)
             if _disponivel or _reler:
                 if _disponivel:
                     hovered [SetVariable("selected_contact_description", "{b}%s{/b}\n%s" % (_nome, _desc))]
@@ -88,7 +91,10 @@ screen contact_tile(cid):
                         right_bar "#55606b"
                         thumb None
                         yalign 0.5
-                    text ("%d/10" % round(_amizade)) style "contato_tile_text" size (22 if _maior else 18) yalign 0.5
+                    text _fracao style "contato_tile_text" size (22 if _maior else 18) yalign 0.5 id ("contato_amizade_" + cid)
+                # Marca escrita do máximo: não depende da cor da barra.
+                if _laco:
+                    text _("Laço firme") style "contato_tile_text" size (22 if _maior else 18) italic True id ("contato_laco_" + cid)
 
 
 screen contacts_screen():
