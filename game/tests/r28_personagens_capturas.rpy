@@ -121,6 +121,8 @@ testsuite r28_personagens_capturas:
         run Jump("co_18_implantacao_avaliacao")
         advance until screen "choice"
         click "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga."
+        advance until screen "co_ensaio_monitor"
+        click id "co_monitor_seguir"
         advance until screen "choice"
         click "\"Seguimos o roteiro. Foi para isso que ensaiamos.\""
         advance until "Fala! Minha vez. Sábado à tarde"
