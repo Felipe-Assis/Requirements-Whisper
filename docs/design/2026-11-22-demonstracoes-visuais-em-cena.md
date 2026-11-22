@@ -4,6 +4,8 @@ A ideia é cortar falas que descrevem uma ação e deixar o jogador ver o que mu
 
 A revisão cobre as oito semanas de Saúde, Startup e Corporativo, os 15 favores e as cenas recorrentes de campus, república e Joice. A referência do jogo é `edbecccf`. As propostas descrevem pontos de encaixe, mudanças de enquadramento e novas imagens possíveis.
 
+O [plano de implementação e os cadernos de produção](demonstracoes-visuais/README.md) detalham as interações, atuação, mecânicas e prompts para cada frente.
+
 ## A ideia já tem uma base no jogo
 
 - **Monitor do SGC.** Na chegada ao Corporativo, a CG C1 encaixa o artefato original dentro do monitor. A tela contém o chamado 48213, com estado **Resolvido** e sem solução escrita. A cena dá um motivo concreto para o Compasso existir. Esse é o precedente visual para alguém mostrar um sistema durante uma conversa. [Chegada ao Corporativo](../../game/story/rota_corporativo/co_01_chegada.rpy#L65) · [Composição do monitor](../../game/data/cgs.rpy#L11)
