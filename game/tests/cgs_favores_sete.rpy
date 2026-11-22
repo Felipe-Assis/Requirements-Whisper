@@ -115,6 +115,13 @@ testsuite cgs_favores_sete:
         screenshot rw_insp.cap(rw_sete_id + "_h" + str(hora), maior)
         if eval rw_sete_id == "feira":
             advance until screen "choice"
+        elif eval rw_sete_id == "campus_avesso":
+            # A mesa de montagem fica sobre a CG; desistir dela retira a CG.
+            advance until screen "campus_mesa_montagem"
+            assert eval cg_ativa == rw_lote2_cg
+            keysym "K_ESCAPE"
+            advance until "Fim da cena de teste."
+            assert eval rw_pv_retorno is False and not favor_historia_valor("campus_avesso", "ordem")
         else:
             advance until screen "favor_folha"
         assert eval cg_ativa is None and not renpy.get_showing_tags("cg")
@@ -122,6 +129,8 @@ testsuite cgs_favores_sete:
         screenshot rw_insp.cap(rw_sete_id + "_saida_h" + str(hora), maior)
         if eval rw_sete_id == "feira":
             assert eval not favor_historia_valor("feira", "escolha") and not favor_estado("feira")["concluido"]
+        elif eval rw_sete_id == "campus_avesso":
+            assert eval not favor_estado("campus_avesso")["concluido"]
         else:
             if eval rw_sete_id == "varal_chuva":
                 click id "favor_voltar"
