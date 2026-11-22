@@ -136,7 +136,8 @@ label co_09_historias:
     with dissolve
     co_dev "Lembra do protótipo que eu te mostrei no primeiro dia? Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo."
 
-    show expression "images/artifacts/co_farol_consulta.png" as tela_farol at artefato_tela
+    # Cartão nativo no lugar do PNG antigo, que punha outra solicitante no 48213.
+    show screen co_cartao_chamado("prototipo")
     with dissolve
     "{i}Na tela, um cartão limpo com o chamado 48213: linha do tempo, nome do atendente, uma caixa \"Solução registrada\" e um botão \"Reabrir chamado\".{/i}"
     co_dev "Linha do tempo, quem pegou, o que foi feito. Bem diferente do cinza de 2008, né?"
@@ -145,7 +146,7 @@ label co_09_historias:
     with dissolve
     co_mentora "Ficou bonito, [NOME_CO_DEV]. Manda um print para o [NOME_CO_SOLICITANTE] ainda hoje. Ele prefere testar a imaginar."
     co_mentora "Só lembra: protótipo serve para conversar. Ele mostra a ideia e ajuda a achar o que falta. Não vai para produção."
-    hide tela_farol
+    hide screen co_cartao_chamado
     with dissolve
 
     show co_dev thinking at compasso_posicao(right_zoom)
