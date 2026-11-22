@@ -10,12 +10,13 @@ label st_06_classificacao:
     scene bg startup_coworking_manha
     with fade
 
-    "{i}Terça de manhã. As anotações da entrevista viraram uma pilha de post-its amarelos, cada um com uma frase curta. A parede de vidro está limpa, esperando.{/i}"
+    "{i}Terça de manhã. As anotações da entrevista viraram uma pilha de post-its amarelos, cada um com uma frase curta. Na parede de vidro ainda sobram post-its da rodada passada.{/i}"
 
     show st_mentora thinking at left_zoom
     with dissolve
     st_mentora "Bora organizar isso. Quatro colunas."
-    "{i}[NOME_ST_MENTORA] escreve com caneta para vidro, em letra grande:{/i}"
+    "{i}[NOME_ST_MENTORA] recolhe os post-its antigos e escreve com caneta para vidro, em letra grande:{/i}"
+    $ quadro_cena_mostrar("st06", 0)
     "Funcional · Não funcional · Restrição (lei, lojas, parceiros) · Ideia a validar"
     st_mentora "Funcional é o que o app faz. Não funcional é como ele faz: rapidez, segurança, acessibilidade. Restrição é regra que vem de fora e a gente não escolhe. E ideia a validar é aposta, ainda sem evidência."
 
@@ -57,6 +58,7 @@ label st_06_classificacao:
                     show st_qualidade neutral at right_zoom
                     st_qualidade "Funcional. Ideia a validar é para o que ninguém contou ainda. Esse a [NOME_ST_ESTUDANTE] contou com valor e tudo."
 
+    $ quadro_cena_mostrar("st06", 1)
     $ advance_minutes(25)
     "{i}Segundo post-it, com a letra apressada de quem anotou durante a entrevista:{/i}"
     "\"A lista de gastos deve abrir rápido no 4G.\""
@@ -87,6 +89,7 @@ label st_06_classificacao:
                 "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A rapidez descreve uma qualidade da lista, não uma ação nova. O tempo, a frequência de atendimento e o aparelho/rede definidos tornam essa qualidade mensurável em condições reproduzíveis.")):
                     st_qualidade "A coluna estava certa; faltava a medida. Até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Agora dá para medir."
 
+    $ quadro_cena_mostrar("st06", 2)
     $ advance_minutes(25)
     "{i}O terceiro post-it é o mais disputado da entrevista.{/i}"
     "\"Importar gastos do banco automaticamente.\""
@@ -119,8 +122,10 @@ label st_06_classificacao:
                     show st_qualidade neutral at right_zoom
                     st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Fica na parede até a gente ter evidência para um lado ou para o outro."
 
+    $ quadro_cena_mostrar("st06", 3)
     $ st_classif_acertos = st_contar("st_d06_funcional", "st_d06_nao_funcional", "st_d06_ideia")
 
+    $ quadro_cena_mostrar("st06", 4)
     "{i}Os outros post-its vão mais rápido. O modo escuro vai para ideia a validar. \"Apagar a conta e os dados\" vai para funcional, com um post-it de restrição ao lado: LGPD e regras das lojas.{/i}"
     $ rw_audio_direct("social")
     hide st_mentora
@@ -130,6 +135,7 @@ label st_06_classificacao:
     $ advance_minutes(150)
     play music music_office_focused fadein 1.0
     scene bg startup_coworking_tarde
+    $ quadro_cena_mostrar("st06", 4)
     with fade
 
     "{i}Depois do almoço, a luz laranja entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.{/i}"
@@ -188,6 +194,7 @@ label st_06_classificacao:
     hide st_mentora
     hide st_qualidade
     with dissolve
+    $ quadro_cena_mostrar("st06", QUADRO_ST06_FOTO)
     "{i}Você tira uma foto da parede para o notebook. Os post-its de exclusão e de total confiável estão na coluna mais cheia.{/i}"
     $ registrar("st_reg_tipos")
 
