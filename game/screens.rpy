@@ -497,14 +497,20 @@ default quick_menu = True
 style quick_button is default
 style quick_button_text is button_text
 
+# Foco = texto em latão sobre fundo levemente claro; ligado (Auto, Pular) =
+# sublinhado de latão com texto claro. Antes os dois usavam a mesma cor.
 style quick_button:
     properties gui.button_properties("quick_button")
+    hover_background Solid("#ffffff1f")
+    selected_background pal_sublinhado(PAL["latao"])
+    selected_hover_background pal_sublinhado(PAL["latao"], "#ffffff1f")
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
     color "#dae7e7"
     hover_color "#f7cc7e"
-    selected_color "#f7cc7e"
+    selected_color "#ffffff"
+    selected_hover_color "#f7cc7e"
     insensitive_color "#819699"
 
 
@@ -778,10 +784,18 @@ style game_menu_label_text:
     color gui.accent_color
     yalign 0.5
 
+# Voltar com contorno: a saída dos menus se reconhece sem ler a lista inteira.
 style return_button:
     xpos gui.navigation_xpos
     yalign 1.0
     yoffset -45
+    background pal_caixa("#0f1a1e", PAL["contorno_voltar"], 2)
+    hover_background pal_caixa("#0f1a1e", PAL["latao"], 4)
+    padding (24, 8, 24, 8)
+
+style return_button_text:
+    color PAL["papel_texto"]
+    hover_color PAL["latao_claro"]
 
 
 ## About screen ################################################################

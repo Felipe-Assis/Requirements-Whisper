@@ -13,7 +13,7 @@ label favor_historia_prova(etapa="preparar"):
         "{i}Na mesa de revisão, um colega chega com a mochila ainda no ombro.{/i}"
         "Colega da optativa" "Não consegui vir na explicação. Podemos voltar ao começo?"
         "{i}Você abre o exemplo do guarda-chuva. Seu resumo repete ‘confirmar com a pessoa’ seis vezes, sem dizer o quê.{/i}"
-        call screen favor_folha(_("Trinta minutos antes da prova"), [(_("A folha disponível para todos"), _("Observar o que muda; registrar; perguntar o que falta; conferir com um exemplo.")), (_("Sobre a avaliação"), _("Questão 1: atualização, 2 pontos; verificação, 2. Questão 2: explicitar informação faltante, 3; pergunta ou hipótese coerente, 3. Descanso e amizade não entram na nota."))], [("simulado", _("Fazer perguntas um ao outro"), _("Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha.")), ("fluxo", _("Reconstruir o empréstimo num desenho"), _("Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna.")), ("descanso", _("Guardar a folha e descansar"), _("Você conserva o resumo básico e confere o horário. Não há erro automático por descansar."))], origem=_("Projeto e Sociedade · estudo opcional"), imagem=favor_historia_asset("aviso_prova", "artefatos"))
+        call screen favor_folha(_("Trinta minutos antes da prova"), [(_("A folha disponível para todos"), _("Observar o que muda; registrar; perguntar o que falta; conferir com um exemplo.")), (_("Sobre a avaliação"), _("Questão 1: atualização, 2 pontos; verificação, 2. Questão 2: explicitar informação faltante, 3; pergunta ou hipótese coerente, 3. Descanso e amizade não entram na nota."))], [("simulado", _("Fazer perguntas um ao outro"), _("Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha.")), ("fluxo", _("Reconstruir o empréstimo num desenho"), _("Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna.")), ("descanso", _("Guardar a folha e descansar"), _("Você conserva o resumo básico e confere o horário. Não há erro automático por descansar."))], origem=_("Projeto e Sociedade · estudo opcional"), imagem=favor_historia_asset("aviso_prova", "artefatos"), tema="prova")
         if _return is False:
             return False
         $ favor_escolher("prova", "estudo", _return)
@@ -87,7 +87,7 @@ label favor_historia_prova(etapa="preparar"):
         else:
             favor_helena "Sua pergunta deixou visível o que faltava."
         $ cg_retirar()
-        call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · fica entre você e Helena; não altera a avaliação do estágio.")), (_("Anotação de Helena"), favor_prova_anotacao(favor_historia_valor("prova", "resposta_1"), favor_historia_valor("prova", "resposta_2")))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_prova_folha("devolvida"))
+        call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · fica entre você e Helena; não altera a avaliação do estágio.")), (_("Anotação de Helena"), favor_prova_anotacao(favor_historia_valor("prova", "resposta_1"), favor_historia_valor("prova", "resposta_2")))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_prova_folha("devolvida"), tema="prova")
         if favor_historia_valor("prova", "nota_original", 0) >= 10:
             # Com a nota cheia não há o que completar: oferecer a revisão seria prometer uma melhora que não existe.
             favor_helena "Não sobrou ponto para completar. Suas duas respostas já mostram o que verificar e o que ainda falta confirmar."
@@ -174,7 +174,7 @@ init python:
         return "\n".join([t for t in (q1, q2) if t] + [_("Meu enunciado não definia prazo nem responsável.")])
 
 # A orientação explica o critério; a folha só devolve a escolha confirmada.
-screen prova_questao(titulo, cartoes, opcoes=(), origem="", imagem=None, solucao=""):
+screen prova_questao(titulo, cartoes, opcoes=(), origem="", imagem=None, solucao="", tema="prova"):
     modal True
     zorder 145
     if solucao == "registro_verificacao":
@@ -183,4 +183,4 @@ screen prova_questao(titulo, cartoes, opcoes=(), origem="", imagem=None, solucao
         $ orientacao = _("O enunciado não define prazo nem responsável. Perguntar os dois evita tratar uma suposição como regra. Também é defensável propor o fechamento da sala, desde que fique explícito que é uma hipótese a confirmar; escolher 18h e um destinatário sem explicar a origem não resolve a lacuna.")
     else:
         $ orientacao = _("Compare a proposta destacada com o caso e confira o que ela atualiza, verifica ou ainda precisa perguntar.")
-    use favor_folha(titulo, cartoes, opcoes, origem, imagem, solucao=solucao, orientacao=orientacao)
+    use favor_folha(titulo, cartoes, opcoes, origem, imagem, solucao=solucao, orientacao=orientacao, tema=tema)
