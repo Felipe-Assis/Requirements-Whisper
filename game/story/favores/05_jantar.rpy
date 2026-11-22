@@ -71,13 +71,25 @@ label favor_historia_jantar_cena(etapa="preparar"):
         else:
             favor_guto "Corto os legumes. Se alguém mostrar o tamanho."
             favor_lia "Mostro. E depois sento."
-        menu (tipo="conversa"):
-            "Pôr a mesa mantendo a passagem livre":
-                $ favor_escolher("jantar", "tarefa", "mesa")
-                "{i}Você distribui os pratos. Uma pessoa testa a passagem até a pia antes de todo mundo sentar.{/i}"
-            "Lavar os utensílios usados no preparo":
-                $ favor_escolher("jantar", "tarefa", "lavar")
-                "{i}Você lava e guarda os utensílios do preparo. O pote privado continua fechado.{/i}"
+        # Olhar a mesa é opcional e aparece uma vez; voltar dela reabre a mesma escolha de tarefa.
+        $ renpy.dynamic("fh_tarefa", "fh_mesa_vista")
+        $ fh_tarefa, fh_mesa_vista = None, False
+        while fh_tarefa is None:
+            menu (tipo="conversa"):
+                "Pôr a mesa mantendo a passagem livre":
+                    $ fh_tarefa = "mesa"
+                "Lavar os utensílios usados no preparo":
+                    $ fh_tarefa = "lavar"
+                "Olhar a mesa e passar com a panela antes de decidir" if not fh_mesa_vista:
+                    $ fh_mesa_vista = True
+                    call screen jantar_mesa_passagem(_("A mesa e o caminho da panela"), [], [("mesa", _("Pôr a mesa assim"), _("Mesa recolhida e passagem livre até a pia."))], origem=_("Ensaio na cozinha · nada muda até você escolher"))
+                    if _return == "mesa":
+                        $ fh_tarefa = "mesa"
+        $ favor_escolher("jantar", "tarefa", fh_tarefa)
+        if fh_tarefa == "mesa":
+            "{i}Você distribui os pratos. Uma pessoa testa a passagem até a pia antes de todo mundo sentar.{/i}"
+        else:
+            "{i}Você lava e guarda os utensílios do preparo. O pote privado continua fechado.{/i}"
         hide favor_lia
         hide favor_guto
         "{i}[NOME_FAVOR_LIA] se senta. Por alguns segundos, só se ouvem os talheres.{/i}"
