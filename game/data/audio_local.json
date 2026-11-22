@@ -251,6 +251,7 @@
       "camera_shutter": "audio/local/ui/camera_shutter.wav",
       "document_close": "audio/local/ui/document_close.wav",
       "document_open": "audio/local/ui/document_open.wav",
+      "epilogo_interruptor": "audio/local/ui/epilogo_interruptor.wav",
       "notebook_close": "audio/local/ui/notebook_close.wav",
       "notebook_open": "audio/local/ui/notebook_open.wav",
       "fb_confirmacao": "audio/local/ui/fb_confirmacao.wav",
@@ -8432,6 +8433,12 @@
       "path": "audio/local/ui/fb_item_devolvido.wav",
       "sha256": "e10d6f7463d0900caa7f9804bd2f36c5bcb96bd606f5bf3d92467179e31a8252",
       "source_id": "e7_feedback__fb_item_devolvido",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/ui/epilogo_interruptor.wav",
+      "sha256": "d6ff5206de1ec67b81c1d18241a381a14aa76e997554c9fa9e4e11b4d764851c",
+      "source_id": "stable_audio3__epilogo_interruptor__a",
       "reference_sha256": null
     },
     {

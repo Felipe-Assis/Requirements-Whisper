@@ -43,6 +43,10 @@ O sinal de mapa fica reservado para ações que podem ser feitas agora. O painel
 - [ ] Conferir mapa/lista, relógio, energia, familiaridade e cabeçalhos de chegada com movimento reduzido.
 - [ ] Atualizar o guia HTML e os inventários e registrar o que ainda depende de jogadores e aparelhos reais.
 
+### Som do quarto
+
+O [interruptor](../../game/audio/local/ui/epilogo_interruptor.wav) foi gerado localmente com Stable Audio 3 Small SFX, revisão `05ca3857881c94a2b84026b1111c537d78f5f9f0`, tomada A, seed `221126`, 5 s, 8 passos e CFG 1. O prompt pediu um único clique mecânico de interruptor num quarto silencioso, gravado de perto, sem fala, música, fundo ou segundo clique. As tentativas de 1,2 s retornaram ruído quase contínuo. Nas tomadas de 5 s, o ataque isolado de A foi extraído em mono a partir do pico em 2,007 s, com `extract_ui_cue` e janela de 160 ms. O arquivo final tem 111 ms em PCM16 a 44,1 kHz, pico de −14,9 dBFS e um ataque concentrado em 11 ms. A composição reaproveita as CGs, a música, a vibração e os gestos do jogo.
+
 ## Verificações de base
 
 - Em `50a65ce8`, a variante small do SDK passou em `avaliacao_projeto` (11) e `favores_avisos_sala` (10).

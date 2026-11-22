@@ -80,6 +80,9 @@ def install():
                 continue
             assert hashlib.sha256(Path(m['file']).read_bytes()).hexdigest()==m['sha256']
             paths[kind][name]=copy(m['file'],f'audio/local/{kind}/{name}{Path(m["file"]).suffix}',m['job']['id'])
+    # A versão curta do epílogo viaja com o jogo. As tomadas brutas ficam fora dele.
+    interruptor = 'audio/local/ui/epilogo_interruptor.wav'
+    paths['ui']['epilogo_interruptor'] = copy(REPO/'game'/interruptor, interruptor, 'stable_audio3__epilogo_interruptor__a')
     bank=json.loads((REPO/'docs/design/audio-vozes-banco.json').read_text(encoding='utf-8'))
     assert not bank['errors'] and not bank['missing'] and not bank['needs_retry']
     voices={}
