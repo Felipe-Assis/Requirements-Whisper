@@ -74,7 +74,13 @@ Redes e Privacidade continuam como folhas de expansão. A Saúde já aplica crit
 
 - Verificação do SDK com arquivos de teste isolados. O teste de ponta a ponta em `e39486aa` aprovou 8 casos e 58 asserções. No mesmo checkout, cronologia aprovou 17 casos e autosave aprovou 4. As duas partidas históricas foram geradas em `76dda90` e carregadas com o mesmo diretório exclusivo de saves.
 - Verificação da correção editorial. As suites de Saúde, Corporativo e dos três lotes de favores aprovaram 21, 25, 43, 49 e 9 casos, respectivamente. A mudança de contato antes do convite passou em 31 casos. O varal passou em 44, incluindo save, load e rollback.
-- Verificação do código final em `ee2a2af6`. Universidades, reserva, rotina, reencontros e oficina somam 130 casos e 549 asserções aprovados. Outros dois casos carregaram as partidas históricas da Saúde e da Startup. A espera pela tela da Saúde oscilou também na revisão de comparação, `e39486aa`. As duas partidas passaram ao repetir no perfil de teste.
+- Verificação do código final em `ee2a2af6`. Universidade, reserva, rotina, reencontros e oficina somam 130 casos e 549 asserções aprovados. Os dois casos históricos, com quatro asserções, passaram em duas repetições com o perfil original. A espera pela tela da Saúde também oscilou com perfil vazio em `e39486aa`. O teste usa um limite de cinco segundos. A hipótese de efeito da confiança do save é compatível com os resultados, e o diagnóstico não isolou seu mecanismo.
 - Pacote HTML5 local da produção `ee2a2af6aa6cd5dae5f61d57150732094af20822`. A exportação validada no navegador tem 395.185.264 bytes no ZIP, com SHA-256 `3e40fbe69ba3d261650a1e9a92fa5d2b4c0dc3a7a3e27cc8a466b8062075f09c`. O teste foi feito em iframe local, em 390 × 844 e 844 × 390. [Verificador de toque](../../../tools/verificar-toque-web.cjs)
 - Safari/iOS, Android físico, conforto de leitura e aprendizagem por estreantes ficam para uma rodada em aparelho e com jogadores. A sessão em Chromium cobre tamanhos, toque, teclado do jogo e rotação.
+
+### Fechamento local
+
+A execução usou a main local, snapshots isolados em X: e o SDK já instalado. Os cinco worktrees preexistentes foram preservados. Os processos de teste terminaram e os workers removeram seus snapshots descartáveis, incluindo os três do reteste final. Nenhum recurso Docker foi usado.
+
+A política do ambiente rejeitou o comando de remoção recursiva de pastas temporárias. Em `X:\dev-tmp\requirements-whisper\` ficaram `evolucao-run_40acc4afef69` (inclui o ZIP verificado), `frente-a`, `B2-faixa`, `revisao-inicial-abfg`, `revisao-I-task_895c`, `qa-matriz-20261121`, `j2-regressao-e39486aa` e apenas logs do `j3-focal-ee2a2af6`. Os snapshots de preparação usam junctions para os assets da main, que devem ser tratados como links independentes em qualquer limpeza posterior.
 
