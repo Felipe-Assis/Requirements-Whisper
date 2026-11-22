@@ -93,6 +93,8 @@ testsuite favores_integracao:
         pause until screen "im_interior"
         click id "im_acao_campus_sala_favor_mostra:preparar"
         advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until screen "choice"
         click "Conferir a agenda e decidir depois"
         advance until screen "im_interior"
         assert eval (game_hour, game_minute, im_minutos, energia_semana) == rw_fi_antes
@@ -117,6 +119,8 @@ testsuite favores_integracao:
         pause until screen "im_interior"
         click id "im_acao_favor_galeria_corredor_favor_portfolio:preparar"
         advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until screen "choice"
         click "Aceitar este favor"
         advance until screen "favor_folha"
         keysym "K_ESCAPE"
@@ -138,6 +142,8 @@ testsuite favores_integracao:
         run Jump("rw_fi_interior")
         pause until screen "im_interior"
         click id "im_acao_campus_sala_favor_prova:preparar"
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
         advance until screen "choice"
         click "Recusar este favor"
         advance until screen "im_interior"
