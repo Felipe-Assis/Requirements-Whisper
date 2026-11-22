@@ -1,15 +1,16 @@
 label scene_epilogo_conquistas_final:
     scene bg tela_conquistas
+    show screen epilogo_titulo
     with fade
 
-    "Parabéns, [player_name]! Você concluiu o ciclo do projeto e deixou sua marca na equipe de software."
+    # Chegar ao fim das oito semanas é fato; aprovação técnica fica no cartão ao lado.
+    "Parabéns por chegar ao fim das oito semanas, [player_name]."
+    hide screen epilogo_titulo
 
     $ projeto_registrar_resultado_historico(current_route())
     $ autosave_solicitar(_("Semana {n} concluída").format(n=8))
-    call screen projeto_painel(em_cena=True)
-
-    # Resumo da rota jogada (tela resumo_rota, no fim deste arquivo).
-    call screen resumo_rota
+    # Demonstração completa (projeto_painel) e resumo da jornada (resumo_rota,
+    # no fim deste arquivo) viraram consultas no notebook do quarto.
 
     call favores_epilogo_oferecer from _epilogo_favores_oferecer
 
@@ -76,22 +77,31 @@ label scene_epilogo_conquistas_final:
 #     developer_security "Você nunca esqueceu da segurança. O mundo precisa de devs assim. Parabéns!"
 #     hide developer_security
 
-    # Reflexão final do protagonista e sugestão de replay
-    scene bg quarto_noite
-    with fade
-    "Você sente orgulho de sua jornada, das amizades e de tudo que construiu — mas sabe que sempre há espaço para crescer."
+    # O quarto à noite: objetos opcionais e "Apagar a luz" (scripts/mechanics/epilogo_vivo.rpy).
+    call epilogo_quarto from _epilogo_quarto
 
-    "Cada escolha levou a um final diferente. Que tal experimentar outros caminhos, focar em outras competências ou explorar alternativas técnicas na próxima vez?"
+    # No escuro, a vaga que ficou para trás. Recomeçar é uma candidatura nova.
+    $ epi_vaga = epi_outra_vaga()
+    $ rw_audio_sfx("cell_vibration")
+    show screen epilogo_convite(epi_vaga)
+    "No escuro, o celular acende uma vez. É o portal de vagas."
+    # O cartão sai antes do menu para nunca cobrir as opções; a pergunta fica na fala.
+    hide screen epilogo_convite
 
-    "Obrigado por jogar! Continue aprendendo, colaborando e desenvolvendo — dentro e fora dos projetos."
-
+label epilogo_menu_final:
+    $ epi_vaga_fala = "{}: {}".format(epi_vaga["nome"], epi_vaga["pergunta"]) if epi_vaga else ""
     menu:
-        "O que deseja fazer agora?"
-        "Jogar novamente (novo ciclo, novos desafios)":
+        "[epi_vaga_fala]"
+        "Responder a esta vaga (nova partida)":
+            "Uma nova partida começa no quarto, na manhã do primeiro dia. O portal mostra as três vagas outra vez, e a candidatura é feita como da primeira vez."
             $ renpy.full_restart()
-        "Ver créditos finais":
-            jump creditos_finais
-        "Encerrar":
+        "Ver os créditos":
+            call creditos_finais from _epilogo_creditos
+            scene bg quarto_noite
+            show epi_escuro
+            with fade
+            jump epilogo_menu_final
+        "Encerrar por hoje":
             return
 
 label creditos_finais:
@@ -109,9 +119,12 @@ label creditos_finais:
 # -------------------------------
 # Lê o contrato de logic/learning.rpy: conquistas da rota, registros do
 # notebook, decisões (primeira tentativa) e exercícios de escrita.
-screen resumo_rota():
+# consulta=True: aberto pelo notebook do quarto; fecha sem encerrar a cena.
+screen resumo_rota(consulta=False):
     modal True
     zorder 110
+    if consulta:
+        key "game_menu" action Hide("resumo_rota")
 
     $ empresa = route_data()["empresa"]
     $ conquistas = route_achievements()
@@ -184,9 +197,9 @@ screen resumo_rota():
                         color "#cccccc"
                         xmaximum 1340
 
-            textbutton _("Continuar"):
+            textbutton (_("Voltar ao quarto") if consulta else _("Continuar")):
                 style "nb_botao"
                 xalign 1.0
                 id "resumo_continuar"
                 default_focus True
-                action Return()
+                action (Hide("resumo_rota") if consulta else Return())

@@ -49,5 +49,5 @@ label start:
         call scene_20_deploy_final from _scene_20_deploy_final
         call scene_21_avaliacao_final from _scene_21_avaliacao_final
     call scene_epilogo_conquistas_final from _scene_epilogo_conquistas_final
-
-    "Fim do jogo!"
+    # "Encerrar por hoje" já fecha a noite no quarto; daqui volta ao menu principal.
+    return

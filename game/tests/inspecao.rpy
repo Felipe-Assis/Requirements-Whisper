@@ -148,7 +148,11 @@ testsuite inspecao:
         $ decisao("rw_insp_d2", False)
         $ escritas["rw_insp"] = {"req": "x", "crit": "y", "checks": 4, "status": "confirmado"}
         run Jump("scene_epilogo_conquistas_final")
-        advance until screen "resumo_rota"
+        advance until screen "epilogo_quarto"
+        click id "epi_notebook"
+        pause until screen "epilogo_painel"
+        click id "epi_resumo"
+        pause until screen "resumo_rota"
         pause 0.3
         screenshot rw_insp.cap("resumo", maior)
         keysym "K_PAGEDOWN"

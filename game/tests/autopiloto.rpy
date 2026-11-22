@@ -750,6 +750,24 @@ init 999 python in autopiloto:
         elif renpy.get_screen("quarto_objetos"):
             _tela("quarto_objetos")
             valor = renpy.get_screen("quarto_objetos").scope["alvo"]
+        elif renpy.get_screen("epilogo_quarto") and not renpy.get_screen("epilogo_painel"):
+            # O resumo virou consulta do notebook: o piloto o abre como o botão
+            # faz, lê os registros, fecha e apaga a luz.
+            _tela("epilogo_quarto")
+            if renpy.get_screen("resumo_rota"):
+                _tela("resumo_rota")
+                w = renpy.get_widget("resumo_rota", "resumo_registros")
+                if w is None:
+                    return
+                ap.resumo_registros = w.text[0]
+                renpy.hide_screen("resumo_rota")
+                renpy.restart_interaction()
+                return
+            if ap.resumo_registros is None:
+                renpy.show_screen("resumo_rota", consulta=True)
+                renpy.restart_interaction()
+                return
+            valor = "luz"
         elif renpy.get_screen("interior_observar"):
             _tela("interior_observar")
             valor = "seguir"
