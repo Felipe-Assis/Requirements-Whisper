@@ -119,19 +119,21 @@ init python:
         dy += {("casarao", "mercado"): -70, ("instituto", "bandejao"): -64}.get((lid, lugar_voce), 0)
         return __(L.get("rotulo", L["nome"])), (cx["x"] + int(dx * s), cx["y"] + 4 + int(dy * s))
 
-    def _im_pos_balao(cx, lado, n_linhas, expandido, marcador=None, desviar_lateral=False):
+    def _im_pos_balao(cx, lado, n_linhas, expandido, marcador=None, desviar_lateral=False, folga=0):
         """
         Posição, âncora do balão e posição relativa da ponta, a partir do lado
         preferido; vira para o lado oposto quando a estimativa passa da borda
-        (mapa-cidade.md §2.1).
+        (mapa-cidade.md §2.1). folga: espaço extra abaixo do nome, ocupado
+        pela etiqueta da pista.
         """
         bw = IM_BALAO_EXPANDIDO_W if expandido else IM_BALAO_COMPACTO_W
         bh = (24 + 70 * n_linhas) if expandido else 76
         x, y, w, h = cx["x"], cx["y"], cx["w"], cx["h"]
+        y_abaixo = y + 34 + folga
         topo = y - h
         if lado == "acima" and topo - 12 - bh < IM_TOPO:
             lado = "abaixo"
-        elif lado == "abaixo" and y + 34 + bh > IM_RODAPE:
+        elif lado == "abaixo" and y_abaixo + bh > IM_RODAPE:
             lado = "acima"
         elif lado == "direita" and x + w // 2 + 14 + bw > config.screen_width - 8:
             lado = "esquerda"
@@ -140,7 +142,7 @@ init python:
         if lado == "acima":
             pos, anc = (x, topo - 12), (0.5, 1.0)
         elif lado == "abaixo":
-            pos, anc = (x, y + 34), (0.5, 0.0)
+            pos, anc = (x, y_abaixo), (0.5, 0.0)
         elif lado == "direita":
             pos, anc = (x + w // 2 + 14, y - h // 2), (0.0, 0.5)
         else:
@@ -272,6 +274,7 @@ init python:
                                     "atividade": __(MAPA_ATIVIDADES.get(icone, ("", ""))[0]),
                                     "frase": __(frase), "marcas": [], "desc": "", "longe": True})
             casa = lid == MAPA_CASA
+            estado_alt = None
             if lid in fechados_lugar:
                 estado_lugar = "fechado"
                 estado = __(fechados_lugar[lid])
@@ -294,8 +297,10 @@ init python:
                 else:
                     acoes_lugar = sorted(set(__(IM_ACOES[o["acao"]]["nome"]) for s in salas for o in s["ops"]))
                     estado = __("Ninguém agora") + ((" · " + " · ".join(acoes_lugar)) if acoes_lugar else "")
+                    estado_alt = __("Ninguém agora")
             minhas = [o for s in salas for o in s["ops"]]
             ok = [o for o in minhas if o["ok"]]
+            pista = im_pista_lugar(ok)
             if any(o["acao"] == "mentoria" and o["ok"] for o in minhas):
                 estado += " · " + __("★ Mentoria {k} de {n}").format(
                     k=mentoria_proximo(rota), n=len(mentoria_dados(rota)["passos"]))
@@ -315,17 +320,19 @@ init python:
             if pessoas:
                 alt += __("Aqui: {quem}.").format(quem="; ".join(
                     "%s, %s%s" % (p["nome"], p["atividade"], (", " + p["frase"]) if p["frase"] else "") for p in pessoas)) + " "
-            elif estado:
-                alt += estado + ". "
-            if ok:
-                alt += __("Ações: {lista}.").format(lista="; ".join(
-                    "%s, %s" % (o["rotulo"], __("{n} minutos").format(n=o["minutos"])) for o in ok))
+            elif estado_alt or estado:
+                alt += (estado_alt or estado) + ". "
+            # O alt lê o que o desenho mostra: nome, estado e a pista. As ações
+            # ficam no painel, onde cada botão tem o próprio texto.
+            if pista:
+                alt += im_pista_rotulo(pista) + "."
             lugares[lid] = {
                 "id": lid, "nome": __(L["nome"]), "bairro": __(MAPA_BAIRROS[L["bairro"]]["nome"]),
                 "cx": cx, "balao": L.get("balao", "acima"),
                 "estado_lugar": estado_lugar, "focavel": estado_lugar != "apagado",
                 "estado": estado, "trajeto": trajeto, "pessoas": pessoas, "salas": salas,
                 "n_ok": len(ok), "alt": alt, "voce": lid == lugar_voce, "casa": casa,
+                "pista": pista, "pista_rotulo": im_pista_rotulo(pista),
             }
 
         # Desenho: apagados primeiro (por y), depois os focáveis na ordem de foco.
@@ -440,6 +447,16 @@ style im_nome_lugar is text:
     bold True
     outlines [(2, "#101820", 0, 0)]
     text_align 0.5
+
+style im_pista_botao is button:
+    background None
+    hover_background None
+    padding (0, 0)
+
+style im_pista_text is text:
+    color "#2B2620"
+    bold True
+    size 18
 
 style im_balao_borda is frame:
     background Solid("#2B2620")
@@ -617,6 +634,24 @@ screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):
             if cx["img"]:
                 $ nome_lugar, pos_nome = _im_rotulo_lugar(lg["id"], cx, est["voce"])
                 text nome_lugar style "im_nome_lugar" pos pos_nome xanchor 0.5
+                # A pista fica presa ao nome, com ou sem gente no lugar.
+                if lg.get("pista"):
+                    $ px, py, pw, ph = im_pista_caixa(lg["pista_rotulo"], pos_nome)
+                    if interativo and aberto is None:
+                        # Toque ou clique abrem o lugar; o teclado continua só nos prédios.
+                        button:
+                            style "im_pista_botao"
+                            id ("im_pista_" + lg["id"])
+                            pos (px, py) xysize (pw, ph)
+                            keyboard_focus False
+                            action [SetScreenVariable("foco", lg["id"]), SetScreenVariable("aberto", lg["id"])]
+                            hovered SetScreenVariable("foco", lg["id"])
+                            alt lg["alt"]
+                            use im_pista_etiqueta(lg["pista_rotulo"], pw, ph)
+                    else:
+                        fixed:
+                            pos (px, py) xysize (pw, ph)
+                            use im_pista_etiqueta(lg["pista_rotulo"], pw, ph)
 
         # Marcador "Você".
         if desl is not None and desl.get("marcador") and desl["de"] in est["lugares"] and desl["para"] in est["lugares"]:
@@ -662,6 +697,24 @@ screen im_lugar_desenho(lg):
                 text lg["estado"] style "im_lugar_text" size 14 xmaximum cx["w"] - 12
             if lg["voce"]:
                 text _("Você está aqui") style "im_lugar_text" size 14
+            if lg.get("pista"):
+                $ pw, ph = im_pista_caixa(lg["pista_rotulo"], (0, 0))[2:]
+                fixed:
+                    xysize (pw, ph) xalign 0.5
+                    use im_pista_etiqueta(lg["pista_rotulo"], pw, ph)
+
+
+screen im_pista_etiqueta(rotulo, w, h):
+    # Etiqueta de papel com a ponta dobrada. A palavra é o sinal; a cor só
+    # repete o papel dos balões, para ler igual em cinza e com tela pequena.
+    fixed:
+        xysize (w, h)
+        add Solid("#2B2620")
+        add Solid("#FBF6EC") pos (2, 2) xysize (w - 4, h - 4)
+        # Dobra no canto: o triângulo escuro some dentro da borda.
+        add Solid("#C9BC9F") pos (2, 2) xysize (14, 14)
+        add Transform(Solid("#2B2620", xysize=(20, 3)), rotate=-45) pos (9, 9) anchor (0.5, 0.5)
+        text rotulo style "im_pista_text" size im_pista_tamanho() xpos 22 yalign 0.5
 
 
 screen im_balao(lg, expandido, lugar_voce=None, est=None):
@@ -670,7 +723,7 @@ screen im_balao(lg, expandido, lugar_voce=None, est=None):
     # Expandido (foco): uma linha por pessoa com sala, atividade e frase.
     $ n = min(len(lg["pessoas"]), IM_BALAO_MAX)
     $ marcador = _im_pos_voce(lugar_voce)[0] if lugar_voce else None
-    $ pos_b, anc_b, anc_ponta = _im_pos_balao(lg["cx"], lg["balao"], n, expandido, marcador, lugar_voce == "galeria")
+    $ pos_b, anc_b, anc_ponta = _im_pos_balao(lg["cx"], lg["balao"], n, expandido, marcador, lugar_voce == "galeria", im_pista_folga(lg))
     $ destacado = False
     if expandido and est:
         $ rotulos = []
@@ -679,8 +732,11 @@ screen im_balao(lg, expandido, lugar_voce=None, est=None):
                 $ nome, (rx, ry) = _im_rotulo_lugar(lugar["id"], lugar["cx"], lugar_voce)
                 $ metade = len(nome) * 5 + 8
                 $ rotulos.append((rx - metade, ry - 4, rx + metade, ry + 28))
+                if lugar.get("pista"):
+                    $ px, py, pw, ph = im_pista_caixa(lugar["pista_rotulo"], (rx, ry))
+                    $ rotulos.append((px - 4, py - 4, px + pw + 4, py + ph + 4))
             if lugar["id"] != lg["id"] and lugar["pessoas"]:
-                $ bp, ba, ponta_outro = _im_pos_balao(lugar["cx"], lugar["balao"], min(len(lugar["pessoas"]), IM_BALAO_MAX), False, marcador, lugar_voce == "galeria")
+                $ bp, ba, ponta_outro = _im_pos_balao(lugar["cx"], lugar["balao"], min(len(lugar["pessoas"]), IM_BALAO_MAX), False, marcador, lugar_voce == "galeria", im_pista_folga(lugar))
                 $ bx, by = bp[0] - IM_BALAO_COMPACTO_W * ba[0], bp[1] - 76 * ba[1]
                 $ rotulos.append((bx - 4, by - 4, bx + IM_BALAO_COMPACTO_W + 4, by + 80))
         $ pos_b, anc_b, destacado = _im_balao_livre(pos_b, anc_b, n, rotulos, marcador)
@@ -851,7 +907,14 @@ screen im_mapa_lista(est):
                         style "nb_cartao"
                         vbox:
                             spacing 6
-                            text lg["nome"] style "nb_titulo" size 28
+                            hbox:
+                                spacing 16
+                                text lg["nome"] style "nb_titulo" size 28 yalign 0.5
+                                if lg.get("pista"):
+                                    $ pw, ph = im_pista_caixa(lg["pista_rotulo"], (0, 0))[2:]
+                                    fixed:
+                                        xysize (pw, ph) yalign 0.5
+                                        use im_pista_etiqueta(lg["pista_rotulo"], pw, ph)
                             text (" · ".join([x for x in (lg["bairro"], lg["trajeto"], lg["estado"]) if x])) style "nb_dica"
                             use im_painel_conteudo(lg, i == 0)
 
