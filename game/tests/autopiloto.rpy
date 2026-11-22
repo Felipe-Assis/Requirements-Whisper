@@ -779,6 +779,10 @@ init 999 python in autopiloto:
         elif renpy.get_screen("co_ensaio_monitor"):
             # Só leitura: o mesmo Return(True) de "Seguir a janela".
             _tela("co_ensaio_monitor")
+        elif renpy.get_screen("co_fila_tela"):
+            # O mesmo retorno de Voltar, que abre o menu das regras.
+            _tela("co_fila_tela")
+            valor = ("voltar",)
         elif renpy.get_screen("joice_caderno"):
             _tela("joice_caderno")
         elif renpy.get_screen("joice_previa_projeto"):
