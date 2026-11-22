@@ -747,6 +747,7 @@
 <p class="eyebrow">Lugares, horários e pessoas</p>
 <h2>Uma cidade entre as semanas.</h2>
 <p id="mundo">A cidade é ficcional e inspirada no Rio de Janeiro. Os marcadores representam endereços; os pontos de interesse são salas e atividades dentro deles. O painel do mapa mostra quem está presente, o que está aberto e as ações disponíveis naquele bloco. Existe uma alternativa em lista.</p>
+<p id="pistas-de-favor">Procure <strong>Convite</strong>, <strong>Combinado</strong> ou <strong>Voltar para conversar</strong> junto ao nome do endereço, tanto no mapa quanto na lista. A etiqueta aparece quando há uma ação pública de favor que cabe no bloco, considerando horário, trajeto, energia e acesso. Abra o painel do endereço para encontrar a sala e a ação, mesmo quando o convite aparece sem retrato.</p>
 <ol>
 <li>Escolha um endereço e confira a previsão de chegada. O trajeto cobra minutos conforme os bairros e o meio.</li>
 <li>No lugar, escolha a sala ou atividade disponível. A agenda depende de rota, semana, horário, convite e decisões.</li>
@@ -760,6 +761,7 @@
 <a href="navegacao.html">Guia de navegação interna</a>
 <a href="#lugares">Todos os lugares e imagens</a>
 <a href="../../game/data/mapa_cidade.rpy">Lugares e trajetos</a>
+<a href="../../game/logic/mapa_convites.rpy">Regras das pistas de favor</a>
 <a href="../../game/logic/intermissao.rpy">Tempo livre e agenda</a>
 </div>
 </section>
@@ -2684,6 +2686,7 @@
 <article id="amizade" class="mechanic">
 <h3>Pessoas, amizade e mentoria</h3>
 <p>Escolhas sociais, ajuda e conversas constroem relação com personagens. Cada contato tem amizade entre 0 e 10. Tempo livre oferece ganhos limitados por pessoa e por bloco; os finais usam a equipe própria da rota. As três mentorias têm cinco encontros sequenciais, com semana mínima, pequenas histórias e conquistas extras.</p>
+<p>No <a href="../../game/scripts/mechanics/contacts_screen.rpy">celular, em Contatos</a>, a fração mostra o valor da amizade: 9,5 aparece como <strong>9,5/10</strong>. Ao chegar a <strong>10/10</strong> pela primeira vez, o aviso de ganho inclui <strong>Laço firme</strong>. O contato também mostra esse texto enquanto a amizade estiver no máximo.</p>
 <ul>
 <li>Escolha pessoas na agenda, converse ou ajude quando a ação estiver disponível.</li>
 <li>Saúde: acompanhe Nathalia em Um dia de ambulatório.</li>
@@ -3310,7 +3313,8 @@
 <article id="preferencias" class="mechanic">
 <h3>Preferências, acessibilidade e tocador</h3>
 <p>As Preferências têm tela ou janela, pular texto lido ou não lido, idioma (português; inglês parcial) e quatro ajustes de acessibilidade: <strong>Texto maior</strong> (falas, nomes, escolhas, histórico e telas de atividade), <strong>Texto instantâneo</strong>, <strong>Transições desligadas</strong>, destaque de quem fala e movimento dos personagens. Há também velocidade do texto, tempo do avanço automático, volume de música, efeitos e voz (os dois últimos com botão <em>Testar</em>) e <em>Silenciar tudo</em>. A Mochila e o notebook funcionam por teclado; Esc fecha uma camada por vez.</p>
-<p>O <strong>tocador</strong> é oferecido na mochila depois do primeiro favor concluído. Ele lista as músicas já encontradas na partida e deixa escolher uma até o fim do dia; silêncios da história interrompem a escolha, e o volume segue as Preferências. Não pode ser enviado ao quarto nem trocado.</p>
+<p id="aparelho-de-som">Depois do primeiro favor concluído, escolha <strong>Recompensa disponível · receber o tocador</strong> na Mochila. Abra o aparelho ali mesmo. A coleção tem até <strong>55 faixas</strong>. Cada música entra na lista após começar a tocar na partida, mesmo com o volume mudo. O aparelho fica na Mochila.</p>
+<p>Use <strong>Anterior</strong> e <strong>Próxima</strong> para folhear as fichas ilustradas do visor. <strong>Tocar</strong> põe a faixa do visor para ouvir. Escolher uma faixa na lista inicia a reprodução direto. O visor distingue a faixa em exibição da que está tocando. Sua escolha vale até o fim do dia. A história pode fazer silêncio, e o volume segue as Preferências.</p>
 <div class="source-links">
 <a href="../../game/screens.rpy">screens.rpy</a>
 <a href="../../game/scripts/mechanics/music_player.rpy">music_player.rpy</a>
@@ -3322,6 +3326,12 @@
 <p class="eyebrow">Revisão de 22 de novembro de 2026 · demais-levas</p>
 <h2>O que mudou nesta revisão</h2>
 <p>Veja as interações que entraram nas campanhas e nos favores e os gestos disponíveis em cada cena. Consulte os <a href="../design/demonstracoes-visuais/execucao-demais-levas.md">resultados e testes das levas</a>.</p>
+<nav class="guide-nav" aria-label="Amizade, cidade e som">
+<a href="#amizade">Amizade 10/10</a>
+<a href="#pistas-de-favor">Pistas de favor</a>
+<a href="#aparelho-de-som">Aparelho de som</a>
+<!-- Inserir aqui os links para o encerramento e as passagens quando os trechos entrarem no guia. -->
+</nav>
 <nav class="guide-nav" aria-label="Novidades">
 <a href="#nov-curriculo">Currículo e toque</a>
 <a href="#nov-dias">Passagem dos dias</a>
@@ -3833,6 +3843,7 @@
 <p>A música distingue trabalho, casa, convivência, foco, tensão e celebração. A direção atual reúne 44 trilhas e combina o contexto do lugar com a atividade e o ramo da cena. Entrar numa oficina pode assumir o foco e devolver o contexto anterior ao sair. O anúncio de aposentadoria de Jorge interrompe a música; a conversa tardia no terraço reduz sua presença. O projetor para antes da conversa depois do filme.</p>
 <p>Ambiência, detalhes, deslocamento, efeitos de objetos, avisos e voz ocupam camadas próprias. Transições usam fades e mesclagem; a música e a ambiência baixam durante a voz. As vocalizações são interjeições e gestos dirigidos, não dublagem integral. O banco de alternativas preservado na audioteca é maior que o conjunto de tomadas efetivamente chamadas pelo jogo.</p>
 <p>Confira a trilha junto de diálogo e ambiência: reproduzir um arquivo isolado não demonstra o volume final da cena. O áudio só começa por ação nos players deste guia. As amostras locais funcionam sem serviço externo.</p>
+<p>Para ouvir durante a partida, veja como abrir o <a href="#aparelho-de-som">aparelho de som na Mochila</a>. Entre os efeitos curtos, ouça o <a href="../../game/audio/local/ui/epilogo_interruptor.wav">clique do interruptor do quarto</a>.</p>
 <article id="acervo-som" class="mechanic">
 <h3>Acervo sonoro: o que toca em jogo e o que é alternativa</h3>
 <p>O jogo instala em <code>game/audio/local</code> <strong>56 trilhas</strong>, <strong>60 ambiências</strong>, <strong>73 efeitos de objetos e gestos</strong>, <strong>69 sons de interface</strong> e <strong>837 vocalizações</strong> de 59 vozes (risadas, suspiros, concordância, dúvida e outras interjeições, não dublagem), além de 15 efeitos e 11 músicas mais antigas em <code>game/audio/effects</code> e <code>game/audio/music</code>. A direção liga isso à cena por dados: 202 deixas de voz, 28 ações com efeito próprio e 8 transições, em <code>game/data/audio_*_cues.json</code>. Não existe som aleatório a cada fala.</p>

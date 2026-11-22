@@ -13,6 +13,7 @@ O guia descreve a versão **1.8.0-trilhas**, declarada em `game/options.rpy`, co
 | Perguntas, respostas, bancadas e artefatos dos produtos | [Minigames](guia/minigames.md) e [identidade dos projetos](guia/produtos-e-artefatos.md) |
 | Relevância da energia e regras para balancear | [Diagnóstico de energia](guia/energia.md) |
 | Mecânicas, mapa, itens, estado e notebook | [Guia e blueprint](guia/README.md) |
+| Como aparece o 10/10, onde procurar favores e como ouvir as faixas da partida | [Amizade](catalogo/integral.html#amizade), [pistas no mapa e na lista](catalogo/integral.html#pistas-de-favor) e [aparelho de som](catalogo/integral.html#aparelho-de-som) |
 | Personagens, figurinos, cenários e recursos visuais | [Atlas HTML](catalogo/integral.html) e [guia de recursos](guia/README.md) |
 | Música, ambiência e reações | [Guia de áudio](guia/README.md) e [audioteca](catalogo/audio.html) |
 | O que foi validado e o que precisa de playtest | [Validação integral](validacao/revisao-integral-2026-11-14.md) |
