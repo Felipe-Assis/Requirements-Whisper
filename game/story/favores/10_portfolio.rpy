@@ -19,7 +19,7 @@ label favor_historia_portfolio(etapa="preparar"):
         $ cg_mostrar("favor_portfolio")
         favor_nara "Gosto da arara. Só não quero morar dentro do bico pelo resto da vida."
         $ cg_retirar()
-        call screen favor_folha(_("Abertura da vitrine"), [(_("O que a primeira imagem promete"), _("A próxima página precisa continuar a mesma conversa. A arara permanece na apresentação."))], [("tema", _("Abrir pela janela e organizar por tema"), _("Janela às seis → histórias pequenas → arara em Encomendas. A amostra fica identificada antes do limite.")), ("processo", _("Abrir pelas impressões e organizar por processo"), _("Duas tentativas → janela → outro uso da técnica na arara. Não chamar de antes/depois: as duas têm valor para Nara."))], origem=_("Prévia local · nenhuma publicação"))
+        call screen nara_vitrines(_("Abertura da vitrine"), [(_("O que a primeira imagem promete"), _("A próxima página precisa continuar a mesma conversa. A arara permanece na apresentação."))], [("tema", _("Abrir pela janela e organizar por tema"), _("Janela às seis → histórias pequenas → arara em Encomendas. A amostra fica identificada antes do limite.")), ("processo", _("Abrir pelas impressões e organizar por processo"), _("Duas tentativas → janela → outro uso da técnica na arara. Não chamar de antes/depois: as duas têm valor para Nara."))], origem=_("Prévia local · nenhuma publicação"))
         if _return is False:
             favor_nara "Guardo como rascunho. A placa ainda fica como estava."
             return False
