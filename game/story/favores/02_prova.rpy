@@ -37,7 +37,7 @@ label favor_historia_prova(etapa="preparar"):
         $ renpy.dynamic("fh_prova_entregue")
         $ fh_prova_entregue = False
         while not fh_prova_entregue:
-            call screen prova_questao(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_historia_asset("folha_prova", "artefatos"), solucao="registro_verificacao")
+            call screen prova_questao(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_prova_folha("branco"), solucao="registro_verificacao")
             if _return is False:
                 favor_helena "Guardo como rascunho. Se quiser, combine a reposição; isto ainda não é uma prova entregue."
                 $ favor_escolher("prova", "interrompida", True)
@@ -45,7 +45,7 @@ label favor_historia_prova(etapa="preparar"):
             $ favor_escolher("prova", "resposta_1", _return)
             if _return == "registro_verificacao":
                 "Você registra três guarda-chuvas disponíveis e compara a ficha com o suporte: a próxima consulta precisa mostrar a retirada."
-            call screen prova_questao(_("Questão 2 · atraso de quem?"), [(_("Enunciado"), _("Quando uma devolução for atrasada, avisar a pessoa responsável.")), (_("Esclarecimento de Helena"), _("O horário e a pessoa responsável não foram definidos. Anote a dúvida ou declare sua hipótese."))], [("ambiguidade", _("Perguntar prazo e responsável antes de definir o aviso"), _("Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações.")), ("hipotese", _("Propor fechamento da sala, explicitamente como hipótese"), _("Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar.")), ("regra", _("Definir aviso a quem pegou emprestado, às 18h"), _("Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário."))], origem=_("Mesmo esclarecimento para toda a turma"), solucao="ambiguidade")
+            call screen prova_questao(_("Questão 2 · atraso de quem?"), [(_("Enunciado"), _("Quando uma devolução for atrasada, avisar a pessoa responsável.")), (_("Esclarecimento de Helena"), _("O horário e a pessoa responsável não foram definidos. Anote a dúvida ou declare sua hipótese."))], [("ambiguidade", _("Perguntar prazo e responsável antes de definir o aviso"), _("Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações.")), ("hipotese", _("Propor fechamento da sala, explicitamente como hipótese"), _("Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar.")), ("regra", _("Definir aviso a quem pegou emprestado, às 18h"), _("Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário."))], origem=_("Mesmo esclarecimento para toda a turma"), imagem=favor_prova_folha("branco"), solucao="ambiguidade")
             if _return is False:
                 $ favor_escolher("prova", "interrompida", True)
                 return False
@@ -64,7 +64,10 @@ label favor_historia_prova(etapa="preparar"):
         $ favor_escolher("prova", "entregue", True)
         $ favor_escolher("prova", "nota_original", favor_prova_nota(favor_historia_valor("prova", "resposta_1"), favor_historia_valor("prova", "resposta_2")))
         $ favor_retornar("prova", "evento")
+        # A folha sai da sua mão com as respostas a lápis; a correção só aparece na devolutiva.
+        $ favor_prova_mostrar_folha("entregue")
         favor_helena "Recebi. Vou devolver com os comentários ao lado das suas respostas."
+        $ renpy.hide("prova_folha")
     elif etapa == "retorno":
         if biblioteca_nota:
             favor_helena "Sua nota da biblioteca separa fonte, interpretação e pergunta. Pode ajudar a reler meus comentários; a nota da prova continua dependendo das respostas que você entregou."
@@ -84,7 +87,7 @@ label favor_historia_prova(etapa="preparar"):
         else:
             favor_helena "Sua pergunta deixou visível o que faltava."
         $ cg_retirar()
-        call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · fica entre você e Helena; não altera a avaliação do estágio.")), (_("Anotação de Helena"), favor_prova_anotacao(favor_historia_valor("prova", "resposta_1"), favor_historia_valor("prova", "resposta_2")))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_historia_asset("folha_prova", "artefatos"))
+        call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · fica entre você e Helena; não altera a avaliação do estágio.")), (_("Anotação de Helena"), favor_prova_anotacao(favor_historia_valor("prova", "resposta_1"), favor_historia_valor("prova", "resposta_2")))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_prova_folha("devolvida"))
         if favor_historia_valor("prova", "nota_original", 0) >= 10:
             # Com a nota cheia não há o que completar: oferecer a revisão seria prometer uma melhora que não existe.
             favor_helena "Não sobrou ponto para completar. Suas duas respostas já mostram o que verificar e o que ainda falta confirmar."
@@ -96,7 +99,9 @@ label favor_historia_prova(etapa="preparar"):
                     $ favor_escolher("prova", "revisao", "registro_verificacao_ambiguidade")
                     $ favor_escolher("prova", "nota_revisada", 10)
                     favor_helena "Vou considerar esta versão. A primeira continua aqui para a gente ver o caminho."
+                    $ favor_prova_mostrar_folha("devolvida")
                     "{i}Na folha, a revisão fica ao lado da primeira: [fh_nota_antes] de 10 de um lado, 10 de 10 do outro. Nada foi apagado.{/i}"
+                    $ renpy.hide("prova_folha")
                 "Guardar a primeira versão para pensar depois":
                     favor_helena "Pode. Não precisa resolver tudo sentando aqui."
         $ favor_retornar("prova", "retorno")
@@ -121,9 +126,43 @@ label favor_historia_prova(etapa="preparar"):
         $ favor_retornar("prova", "continuidade")
     $ renpy.hide("favor_pessoa")
     $ renpy.hide("favor_banco")
+    $ renpy.hide("prova_folha")
     return True
 
+# A folha acompanha a prova: em branco para resolver, com as respostas a lápis ao entregar e corrigida só
+# quando Helena devolve. Depois da revisão, a corrigida e a revisada ficam lado a lado.
+# Acima da caixa de fala também com texto maior.
+transform prova_folha_mesa:
+    xpos 160
+    ypos 50
+
 init python:
+    FAVOR_PROVA_FOLHAS = {
+        "branco": ("folha_prova_em_branco",),
+        "entregue": ("folha_prova_respostas",),
+        "corrigida": ("folha_prova_corrigida",),
+        "par": ("folha_prova_corrigida", "folha_prova_revisada"),
+    }
+
+    def favor_prova_folha(momento):
+        """Caminho (ou par de caminhos) da folha daquele momento; None se faltar alguma peça.
+        "devolvida" vira o par quando a revisão já existe."""
+        if momento == "devolvida":
+            momento = "par" if favor_historia_valor("prova", "nota_revisada") is not None else "corrigida"
+        caminhos = tuple("images/favores/artefatos/%s.png" % nome for nome in FAVOR_PROVA_FOLHAS[momento])
+        if not all(renpy.loadable(c) for c in caminhos):
+            return None
+        return caminhos[0] if len(caminhos) == 1 else caminhos
+
+    def favor_prova_mostrar_folha(momento):
+        """A folha na cena, ao lado de Helena. Sem arte, a cena segue só com a fala."""
+        folha = favor_prova_folha(momento)
+        if folha is None:
+            return
+        pecas = folha if isinstance(folha, tuple) else (folha,)
+        caixa = HBox(*[Transform(c, xysize=(420, 580), fit="contain") for c in pecas], spacing=24)
+        renpy.show("prova_folha", what=caixa, at_list=[prova_folha_mesa])
+
     def favor_prova_anotacao(primeira, segunda):
         """Anotação de Helena na folha devolvida: o que cada resposta entregue fez. Sem resposta registrada, não comenta."""
         q1 = {"registro_verificacao": _("Questão 1: você registrou três disponíveis e comparou a ficha com o suporte."),

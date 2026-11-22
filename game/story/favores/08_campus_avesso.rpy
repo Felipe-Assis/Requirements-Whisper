@@ -24,7 +24,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             joice "O campus aguenta ficar sem nosso ensaio."
             hide joice
             return False
-        call screen favor_folha(_("A primeira borda"), [(_("Prévia, ainda sem foto"), _("Banco reparado, placa de silêncio e janelas do corredor. Escolha o que fez você parar."))], [("lugar", _("O banco visto entre as plantas"), _("Um remendo aparece no assento. Alguém cuidou dele antes de você reparar.")), ("engracado", _("A placa de silêncio e o carrinho"), _("Placa enorme, carrinho refletido, nenhuma pessoa identificável. Parece uma fotografia que faz barulho.")), ("linhas", _("As janelas e a persiana pela metade"), _("Uma persiana interrompe a repetição. Mantê-la conta outra coisa sobre o lugar."))], origem=_("Primeiro passeio · não fotografar antes de confirmar"), imagem=favor_historia_asset("campus_fotos_serie", "artefatos"))
+        call screen favor_folha(_("A primeira borda"), [(_("Prévia, ainda sem foto"), _("Banco reparado, placa de silêncio e janelas do corredor. Escolha o que fez você parar."))] + [FAVOR_CAMPUS_QUADROS[q] for q in CAMPUS_PRIMEIRA_BORDA], [("lugar", _("O banco visto entre as plantas"), _("Um remendo aparece no assento. Alguém cuidou dele antes de você reparar.")), ("engracado", _("A placa de silêncio e o carrinho"), _("Placa enorme, carrinho refletido, nenhuma pessoa identificável. Parece uma fotografia que faz barulho.")), ("linhas", _("As janelas e a persiana pela metade"), _("Uma persiana interrompe a repetição. Mantê-la conta outra coisa sobre o lugar."))], origem=_("Primeiro passeio · não fotografar antes de confirmar"))
         if _return is False:
             hide joice
             return False
@@ -66,12 +66,15 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             hide joice
             return False
         $ cg_mostrar("favor_campus_avesso")
+        # Os três quadros feitos vão para a mesa, na ordem em que foram fotografados.
+        show screen campus_mesa_quadros(fh_quadros)
         joice "‘O campus que ninguém vê’? Tem alguém que consertou esse banco."
         "{i}Você muda a legenda para ‘O campus que eu passei sem ver’. Ela sorri.{/i}"
         joice "Agora parece você falando."
+        hide screen campus_mesa_quadros
         $ cg_retirar()
         $ fh_opcoes_ordem = [(ordem, " → ".join(FAVOR_CAMPUS_QUADROS[q][0] for q in ordem), "\n\n".join(FAVOR_CAMPUS_QUADROS[q][1] for q in ordem)) for ordem in (fh_quadros, (fh_quadros[1], fh_quadros[0], fh_quadros[2]), (fh_quadros[2], fh_quadros[1], fh_quadros[0]))]
-        call screen favor_folha(_("Três lugares na série"), [(FAVOR_CAMPUS_QUADROS[q][0], FAVOR_CAMPUS_QUADROS[q][1]) for q in fh_quadros], fh_opcoes_ordem, origem=_("Escolha a ordem das fotografias realmente feitas"), imagem=favor_historia_asset("campus_fotos_serie", "artefatos"))
+        call screen favor_folha(_("Três lugares na série"), [(FAVOR_CAMPUS_QUADROS[q][0], FAVOR_CAMPUS_QUADROS[q][1]) for q in fh_quadros], fh_opcoes_ordem, origem=_("Escolha a ordem das fotografias realmente feitas"), imagem=campus_fotos_reais(fh_quadros))
         if _return is False:
             hide joice
             return False
@@ -159,3 +162,98 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ favor_retornar("campus_avesso", "continuidade")
     hide joice
     return True
+
+# Cada quadro é um cartão de lugar: a foto real só quando ela mostra aquele quadro; nos demais, um desenho
+# simples do lugar com título e descrição. Fotos novas entram em CAMPUS_FOTO_QUADRO quando existirem.
+init python:
+    CAMPUS_PRIMEIRA_BORDA = ("banco", "silencio", "janelas")
+    CAMPUS_FOTO_QUADRO = {"banco": "images/favores/artefatos/campus_foto_banco.png"}
+    _CAMPUS_TINTA = "#293b43"
+    _CAMPUS_LAPIS = "#8a9a9e"
+    _CAMPUS_DESTAQUE = "#2f6f6a"
+    # Retângulos (x, y, largura, altura, cor[, giro]) numa área de 360×120.
+    CAMPUS_DESENHO = {
+        "banco": [(20, 30, 14, 70, _CAMPUS_DESTAQUE), (326, 30, 14, 70, _CAMPUS_DESTAQUE), (70, 58, 220, 12, _CAMPUS_TINTA),
+                  (162, 58, 36, 12, _CAMPUS_LAPIS), (86, 70, 10, 36, _CAMPUS_TINTA), (264, 70, 10, 36, _CAMPUS_TINTA)],
+        "corrimao": [(30, 54, 300, 10, _CAMPUS_TINTA, -12), (150, 54, 60, 10, _CAMPUS_LAPIS, -12),
+                     (60, 70, 8, 44, _CAMPUS_TINTA), (176, 46, 8, 70, _CAMPUS_TINTA), (292, 20, 8, 94, _CAMPUS_TINTA)],
+        "sala": [(120, 10, 8, 104, _CAMPUS_TINTA), (232, 10, 8, 104, _CAMPUS_TINTA), (120, 10, 120, 8, _CAMPUS_TINTA),
+                 (240, 14, 46, 100, _CAMPUS_LAPIS), (160, 80, 34, 8, _CAMPUS_DESTAQUE), (186, 56, 8, 54, _CAMPUS_DESTAQUE)],
+        # Placa com o volume diminuindo e o carrinho ao lado.
+        "silencio": [(110, 8, 110, 76, _CAMPUS_TINTA), (118, 16, 94, 60, "#f4f0e6"), (132, 28, 66, 8, _CAMPUS_TINTA),
+                     (142, 42, 46, 8, _CAMPUS_TINTA), (152, 56, 26, 8, _CAMPUS_TINTA), (250, 74, 70, 30, _CAMPUS_LAPIS),
+                     (256, 104, 10, 10, _CAMPUS_TINTA), (304, 104, 10, 10, _CAMPUS_TINTA)],
+        "cadeiras": [(328, 6, 10, 110, _CAMPUS_TINTA)] + [(30 + 58 * i, 70, 36, 8, _CAMPUS_DESTAQUE) for i in range(5)]
+                    + [(30 + 58 * i, 40, 8, 74, _CAMPUS_DESTAQUE) for i in range(5)],
+        "cartaz": [(20, 20 + 24 * i, 320, 3, _CAMPUS_LAPIS) for i in range(5)] + [(140, 22, 80, 84, _CAMPUS_TINTA, 9), (148, 30, 64, 68, "#f4f0e6", 9)],
+        "janelas": [(18 + 70 * i, 24, 54, 72, _CAMPUS_TINTA) for i in range(5)] + [(24 + 70 * i, 30, 42, 60, "#f4f0e6") for i in range(5)]
+                   + [(164, 30, 42, 30, _CAMPUS_LAPIS)],
+        "sombra": [(20, 10, 320, 104, "#e4dccb")] + [(60 + 7 * i * i, 16 + 16 * i, 70, 12, _CAMPUS_LAPIS) for i in range(6)],
+        "reflexo": [(30, 10, 300, 104, _CAMPUS_LAPIS), (36, 16, 288, 92, "#f4f0e6")]
+                   + [(52 + 72 * i, 30, 44, 78, _CAMPUS_DESTAQUE) for i in range(4)] + [(36, 60, 288, 3, _CAMPUS_TINTA)],
+    }
+
+    def campus_fotos_reais(quadros):
+        """Só as fotos que mostram quadros realmente feitos, na ordem dada; None quando nenhum tem foto."""
+        fotos = tuple(CAMPUS_FOTO_QUADRO[q] for q in quadros if q in CAMPUS_FOTO_QUADRO and renpy.loadable(CAMPUS_FOTO_QUADRO[q]))
+        if not fotos:
+            return None
+        return fotos[0] if len(fotos) == 1 else fotos
+
+    def campus_quadro_figura(quadro):
+        """Foto real do quadro ou desenho do lugar, sempre em 360×120."""
+        foto = CAMPUS_FOTO_QUADRO.get(quadro)
+        if foto and renpy.loadable(foto):
+            return Transform(foto, xysize=(360, 120), fit="contain")
+        pecas = []
+        for peca in CAMPUS_DESENHO.get(quadro, ()):
+            x, y, w, h, cor = peca[:5]
+            giro = peca[5] if len(peca) > 5 else 0
+            forma = Solid(cor, xysize=(w, h))
+            if giro:
+                forma = Transform(forma, rotate=giro, rotate_pad=False, anchor=(0.5, 0.5), pos=(x + w // 2, y + h // 2))
+            else:
+                forma = Transform(forma, pos=(x, y))
+            pecas.append(forma)
+        return Fixed(*pecas, xysize=(360, 120))
+
+    def campus_movimento():
+        return bool(persistent.vida_movimento) and _preferences.transitions != 0
+
+transform campus_cartao_entra(x, y, giro, atraso):
+    xcenter x
+    ycenter y
+    rotate giro
+    rotate_pad False
+    alpha 0.0
+    yoffset -120
+    pause atraso
+    easein 0.25 alpha 1.0 yoffset 0
+
+transform campus_cartao_parado(x, y, giro):
+    xcenter x
+    ycenter y
+    rotate giro
+    rotate_pad False
+
+# Os quadros na mesa da CG: só leitura, nada é escolhido aqui. Cartão curto (desenho e título) para caber entre
+# o rosto de Joice e a caixa de fala; as descrições completas vêm na folha seguinte. Fica abaixo da fala.
+screen campus_mesa_quadros(quadros):
+    zorder -5
+    $ maior = texto_maior_ativo()
+    $ tam = 34 if maior else 30
+    $ y = 555 if maior else 625
+    $ mexe = campus_movimento()
+    for indice, quadro in enumerate(quadros[:3]):
+        $ x = (420, 960, 1500)[indice]
+        $ giro = (-1.5, 0.8, -0.6)[indice]
+        frame:
+            id ("campus_cartao_" + quadro)
+            at (campus_cartao_entra(x, y, giro, indice * 0.08) if mexe else campus_cartao_parado(x, y, giro))
+            background Solid("#f4f0e6")
+            xsize 400
+            padding (20, 14)
+            vbox:
+                spacing 8
+                add campus_quadro_figura(quadro) xalign 0.5
+                text FAVOR_CAMPUS_QUADROS[quadro][0] color _CAMPUS_TINTA size tam bold True xalign 0.5 substitute False
