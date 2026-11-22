@@ -1,4 +1,17 @@
-# Publicação no itch.io — 1.8.0-trilhas
+# Publicações no itch.io
+
+## Edição 1.8.1-epilogo · 22/11/2026
+
+A edição publicada inclui o quarto interativo do fim do estágio, as pistas de favor, o tocador e as correções de áudio e de toque. A versão `1.8.1-epilogo` vem de `game/options.rpy` na revisão `e6b4c779`. O Butler e a consulta pública do itch.io confirmaram a edição nos quatro canais.
+
+| Canal | Arquivo local | Build ativo |
+| --- | --- | --- |
+| Web | `TheRequirementsWhisperer-1.8.1-epilogo-web.zip` | `2466869` |
+| Windows | `TheRequirementsWhisperer-1.8.1-epilogo-win.zip` | `2466912` |
+| Linux | `TheRequirementsWhisperer-1.8.1-epilogo-linux.tar.bz2` | `2466922` |
+| macOS | `TheRequirementsWhisperer-1.8.1-epilogo-mac.zip` | `2466929` |
+
+Os pacotes e seus SHA-256 ficam em `X:/Releases/Requirements-Whisper/1.8.1-epilogo/`. O Ren’Py 8.5.3 gerou as distribuições em cópias isoladas. A edição web passou no Chromium em tela pequena antes do envio. A página pública continua com `1.8.0-trilhas` no texto descritivo. Os downloads e o canal web já apontam para a nova edição. O [build para iOS](ios-build.md) tem fluxo próprio.
 
 ## Atualização de Windows, Linux e web em 20/11/2026
 
