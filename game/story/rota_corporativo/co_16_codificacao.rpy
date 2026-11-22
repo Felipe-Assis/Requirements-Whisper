@@ -131,11 +131,12 @@ label co_16_codificacao:
     with dissolve
     co_dev "Abri meu pull request da tela de consulta. Revisa para mim? Segundo olhar sempre acha alguma coisa."
 
-    show expression "images/artifacts/co_farol_consulta.png" as tela_farol at artefato_tela
+    # Lê a amostra da bancada logo acima; o PNG antigo mostrava outra solicitante e outro estado.
+    show screen co_cartao_chamado("homologacao")
     with dissolve
     "{i}Na homologação, o Compasso mostra o chamado 48213: linha do tempo, nome do atendente, caixa de solução registrada e o botão Reabrir chamado.{/i}"
     "{i}O título do pull request diz: \"Exibir estado e solução; desabilitar Resolver com descrição vazia.\" Todos os testes estão verdes.{/i}"
-    hide tela_farol
+    hide screen co_cartao_chamado
     with dissolve
 
     menu (tipo="trabalho", questao="co_ok_review"):
@@ -214,10 +215,10 @@ label co_16_codificacao:
 
     "{i}Quarta-feira, fim da tarde. Os testes de caracterização rodam a cada commit. O fuso do Norte segue registrado como problema: sem pressa e sem esquecimento.{/i}"
 
-    show expression "images/artifacts/co_farol_consulta.png" as tela_farol at artefato_tela
+    show screen co_cartao_chamado("corrigido")
     with dissolve
     "{i}Na homologação, o chamado 48213 aparece como deveria: Resolvido, com atendente e solução. Um chamado de teste com três espaços na descrição é recusado e fica Em atendimento.{/i}"
-    hide tela_farol
+    hide screen co_cartao_chamado
     with dissolve
 
     show co_legado neutral at compasso_posicao(left_zoom)
