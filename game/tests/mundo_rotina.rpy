@@ -124,6 +124,67 @@ testsuite mundo_rotina:
         assert eval get_friendship_point(rw_mundo_colega) == rw_mundo_amizade + 0.5
         assert eval rw_mundo_colega in contacts
 
+    testcase novidades_mostram_folha_grupo_e_preco_sem_cobrar:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ chosen_job = rota
+        $ im_iniciar(1)
+        $ im_local = "campus_sala"
+        $ rw_mundo_antes = (game_hour, game_minute, im_minutos, energia_semana)
+        $ rw_mundo_novos = mundo_novidades(1)
+        assert eval [n["id"] for n in rw_mundo_novos] == ["grupo", "aula"]
+        assert eval UNIVERSIDADE_TEMAS["fila"]["titulo"] in rw_mundo_novos[1]["texto"]
+        assert eval rw_mundo_novos[1]["custo"] == "60 min · −1 energia"
+        assert eval im_nome(campus_colega()) in rw_mundo_novos[0]["texto"] and rw_mundo_novos[0]["custo"] == "45 min · −1 energia"
+        run Jump("rw_teste_mundo_interior")
+        pause until screen "im_interior"
+        assert eval (game_hour, game_minute, im_minutos, energia_semana) == rw_mundo_antes
+        click id "im_interior_mapa"
+        advance until "Retorno das salas."
+
+    testcase releitura_sem_folha_nova_e_gratuita:
+        $ im_local = "campus_sala"
+        $ universidade_caderno = {"saude": {t: {"ideia": "", "aplicacao": None} for t in UNIVERSIDADE_TEMAS}}
+        $ rw_mundo_novos = mundo_novidades(1)
+        assert eval rw_mundo_novos[-1]["id"] == "aula" and rw_mundo_novos[-1]["gratis"]
+        assert eval "não gasta tempo nem energia" in rw_mundo_novos[-1]["custo"]
+        assert eval im_rotulo("aula", "campus_sala") == "Rever as folhas do curso aberto"
+
+    testcase grupo_lembra_a_falta_uma_vez_e_cobra_uma_vez:
+        $ im_local = "campus_sala"
+        run Jump("rw_teste_mundo_interior")
+        pause until screen "im_interior"
+        click id "im_acao_campus_sala_grupo_campus_sala"
+        advance until screen "choice"
+        click "Estudar na sala de sempre"
+        advance until screen "choice"
+        click "Encerrar por hoje, sem marcar outro encontro"
+        advance until screen "im_interior"
+        click id "im_interior_mapa"
+        advance until "Retorno das salas."
+        $ im_iniciar(2)
+        $ im_local = "campus_sala"
+        $ agenda_semanas.setdefault("saude", {})[2] = {"reservas": {"terca": "grupo"}, "acordo": None, "realizadas": {},
+            "quinta_autorizada": False, "pedido_quinta": False, "fechadas": ["terca"]}
+        assert eval campus_falta_grupo() == 2 and campus_novidade() is None
+        assert eval "só companhia" in campus_titulo_grupo()
+        assert eval not interior_retornos_disponiveis(campus_colega(), campus=True)
+        $ rw_mundo_antes = (im_minutos, energia_semana)
+        run Jump("rw_teste_mundo_interior")
+        pause until screen "im_interior"
+        click id "im_acao_campus_sala_grupo_campus_sala"
+        advance until screen "choice"
+        click "Estudar na sala de sempre"
+        advance until "Senti sua falta na terça"
+        advance until screen "choice"
+        click "Ler na mesma mesa"
+        advance until screen "choice"
+        click "Encerrar por hoje, sem marcar outro encontro"
+        advance until screen "im_interior"
+        assert eval (im_minutos, energia_semana) == (rw_mundo_antes[0] - 45, rw_mundo_antes[1] - 1)
+        assert eval campus_falta_grupo() == 0
+        assert eval ("falta", 2) in campus_assuntos_conversados["saude"]
+        assert eval "grupo" not in [n["id"] for n in mundo_novidades(2)]
+
     testcase trajeto_usa_saldo_exato_e_mantem_interior_e_saidas:
         parameter maior = [False, True]
         parameter saida = ["mapa", "encerrar"]

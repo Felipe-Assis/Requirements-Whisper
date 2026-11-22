@@ -3,7 +3,11 @@ label campus_aula:
         menu:
             "Ficar na mesa da sala de estudo":
                 pass
-            "Ir à bancada do laboratório · dentro dos mesmos 60 min":
+            "Ir à bancada do laboratório · dentro dos mesmos 60 min" if not laboratorio_defeito_visto:
+                $ cenario_exibir("laboratorio")
+                call cenario_laboratorio_amostra from _cenario_lab_aula_primeira
+                $ im_mostrar_local({"poi": "campus_sala"})
+            "Voltar à bancada do lembrete que sumiu · dentro dos mesmos 60 min" if laboratorio_defeito_visto:
                 $ cenario_exibir("laboratorio")
                 call cenario_laboratorio_amostra from _cenario_lab_aula
                 $ im_mostrar_local({"poi": "campus_sala"})
@@ -25,9 +29,14 @@ label campus_grupo:
     if not campus_retorno:
         "{i}[campus_nome] passa pelo campus para um encontro com estudantes. Vocês abrem o caderno na mesa e combinam quarenta e cinco minutos de conversa.{/i}"
     else:
-        "{i}[campus_nome] guarda um lugar para você na mesa do grupo.{/i}"
+        "{i}[campus_nome] passa pela mesa do grupo, larga a mochila na cadeira ao lado e senta com você.{/i}"
     $ campus_attr = "retorno_thinking" if im_semana_atual >= 3 else "thinking"
     $ config.show(campus_cid + " " + campus_attr, at_list=[campus_pessoa], tag=campus_cid)
+    $ renpy.dynamic("campus_falta")
+    $ campus_falta = campus_falta_grupo() if campus_retorno else 0
+    if campus_falta:
+        $ renpy.say(campus_quem, _("Senti sua falta na terça. Quer sentar aqui?"))
+        $ campus_registrar_assunto(("falta", campus_falta))
     if campus_assunto:
         if campus_assunto[0][0] in ("folha", "bancada"):
             "{i}Você abre o caderno na sua anotação e o passa para [campus_nome].{/i}"
@@ -44,12 +53,16 @@ label campus_grupo:
         $ renpy.say(campus_quem, _("O estágio traz exemplos bons, mas também precisamos dar espaço às aulas e ao descanso. O que você conseguiu aprender esta semana?"))
         "{i}Você conta um problema sem expor ninguém. Quer entender como a teoria ajuda a explicar o que viu.{/i}"
     elif not interior_retornos_disponiveis(campus_cid, campus=True):
-        $ renpy.say(campus_quem, _("Hoje trouxe meu texto. Quer ler aqui comigo ou prefere conversar um pouco?"))
+        # Só companhia: o mapa já avisou. As duas opções cabem nos 45 min pagos
+        # e não rendem mais que o encontro.
+        $ renpy.say(campus_quem, _("Hoje não tenho nada para te mostrar, só trouxe meu texto. Quer ler aqui comigo ou prefere conversar um pouco?"))
         menu:
-            "Ler na mesma mesa.":
+            "Ler na mesma mesa · nos mesmos 45 min":
                 "{i}Vocês passam o encontro lendo. De vez em quando, um aponta uma passagem para o outro.{/i}"
-            "Conversar sobre a semana.":
-                "{i}Os cadernos ficam de lado enquanto vocês põem a conversa em dia.{/i}"
+                $ renpy.say(campus_quem, _("Essa frase aqui eu vou roubar para a minha apresentação. Com crédito, prometo."))
+            "Pôr a conversa em dia · nos mesmos 45 min":
+                "{i}Os cadernos ficam de lado. Vocês comparam a semana de cada um e descobrem que os dois almoçaram em pé pelo menos uma vez.{/i}"
+                $ renpy.say(campus_quem, _("Ninguém avisa que estudar e trabalhar ao mesmo tempo é basicamente um esporte."))
     call interior_retomo_campus from _campus_retomo_anotacao
     $ campus_final = "retorno_positive" if im_semana_atual >= 3 else "positive"
     if renpy.has_image(campus_cid + " " + campus_final, exact=True):
@@ -57,18 +70,29 @@ label campus_grupo:
     $ renpy.say(campus_quem, _("Chegou minha hora. Até a próxima!"))
     $ renpy.hide(campus_cid)
     $ im_mostrar_local({"poi": "campus_sala"})
-    if im_semana_atual < 8 and not campus_convite_pendente():
+    if campus_pode_convidar():
+        $ renpy.dynamic("campus_convite_rotulo")
+        $ campus_convite_rotulo = __("Combinar leitura silenciosa na biblioteca na próxima semana · {n} min do tempo livre, sem gastar energia").format(n=IM_ACOES["biblioteca_companhia"]["min"])
         menu:
-            "Combinar leitura silenciosa na biblioteca na próxima semana · 30 min no tempo livre":
+            "[campus_convite_rotulo]":
                 $ biblioteca_convite = (current_route(), im_semana_atual + 1, "principal")
-                "{i}Vocês combinam se encontrar na biblioteca no bloco de tempo livre da próxima semana. A visita continua opcional e aparece com duração de trinta minutos.{/i}"
+                "{i}Vocês combinam se encontrar na biblioteca no bloco de tempo livre da próxima semana. A visita continua opcional e aparece no mapa com o tempo que vai usar.{/i}"
             "Encerrar por hoje, sem marcar outro encontro":
                 pass
     return
 
-screen im_agenda_rotina(semana):
+screen im_agenda_rotina(semana, largura=1000):
+    $ novidades = mundo_novidades(semana, limite=3)
     vbox:
         spacing 6
+        xmaximum largura
+        if novidades:
+            text _("O que tem de novo") style "nb_secao" size 24
+            for novidade in novidades:
+                vbox:
+                    spacing 0
+                    text novidade["texto"] style "nb_texto" size (26 if texto_maior_ativo() else 21)
+                    text novidade["custo"] style "nb_dica" size (24 if texto_maior_ativo() else 19) color ("#a8e6a1" if novidade["gratis"] else "#ffcf8a")
         text _("Faculdade · escolhas opcionais") style "nb_secao" size 24
         for compromisso in campus_agenda(semana):
             text (compromisso["titulo"] + " · " + compromisso["janela"] + " · " + str(compromisso["minutos"]) + _(" min · −1 energia") + (_(" · concluída") if compromisso["feita"] else "")) style "nb_dica" size (26 if texto_maior_ativo() else 21)
@@ -120,7 +144,7 @@ screen im_interior(semana):
                 spacing 18
                 use im_painel_conteudo(painel, entrar=False)
                 if im_local == "campus_sala":
-                    use im_agenda_rotina(semana)
+                    use im_agenda_rotina(semana, largura=550)
 
     if len(salas) > 1:
         frame:

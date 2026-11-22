@@ -106,14 +106,14 @@ class CampusRoutineTests(unittest.TestCase):
         self.store.universidade_caderno = {}
         self.store.biblioteca_convite = None
         self.assertIsNone(self.ns["campus_novidade"]())
-        self.assertNotIn("acompanhamento", self.ns["campus_titulo_grupo"]())
+        self.assertNotIn("companhia", self.ns["campus_titulo_grupo"]())
         self.ns['add_contact'] = lambda cid: None
         self.ns['add_friendship_point'] = lambda cid, delta: None
         op = self.ns["im_preparar"](1, ("acao", "campus_sala", "grupo", "campus_sala"))
         self.ns["im_pagar_acao"](op)
         self.ns["im_aplicar_recompensa"](op)
         self.assertEqual((75, 7), (self.store.im_minutos, self.store.energia_semana))
-        self.assertIn("acompanhamento", self.ns["campus_titulo_grupo"]())
+        self.assertIn("só companhia", self.ns["campus_titulo_grupo"]())
         # Recusar o convite deixa apenas o reencontro, sem lembrança de leitura.
         self.assertIsNone(self.ns["campus_novidade"]())
         self.assertFalse(self.ns["campus_convite_pendente"]())
