@@ -55,46 +55,63 @@ label st_13_arquitetura:
         "{i}Você lembra do túnel, do lanche de R$ 7 e do total que subiu R$ 14 de uma vez.{/i}"
     else:
         "{i}Você lembra das anotações sobre o ônibus e o sinal que some no túnel.{/i}"
-    st_techlead "Fui no registro daquele minuto. Dois pedidos iguais, com poucos segundos de diferença. Mesmo valor, mesma descrição, mesmo celular."
-    st_mobile "Deixa eu reproduzir. Lancei um café de R$ 5... toquei em Salvar..."
-    st_mobile "Agora corto a rede bem no meio do envio, igual no túnel. O pedido chega no servidor, mas a resposta não volta."
-    "{i}No notebook de Otávio, o banco recebe o café. Davi religa a rede, o app tenta de novo, e o banco recebe o café outra vez. O total no celular de teste salta de R$ 5 para R$ 10.{/i}"
+    # Bancada no notebook (st_fluxo_duplicado.rpy). Skip, autopiloto ou saída
+    # sem ver o corte na volta seguem pela narração e pelo menu de sempre.
+    $ renpy.dynamic("_st13_bancada")
+    $ _st13_bancada = False
+    if not renpy.is_skipping():
+        st_mobile "Deixa eu reproduzir. Ou melhor: escolhe você onde o sinal cai."
+        call st_fluxo_bancada("rastro") from _st13_fluxo_rastro
+        $ _st13_bancada = (_return == "visto")
+    if not _st13_bancada:
+        st_techlead "Fui no registro daquele minuto. Dois pedidos iguais, com poucos segundos de diferença. Mesmo valor, mesma descrição, mesmo celular."
+        "{i}Davi corta a rede na volta, igual no túnel: o banco recebe o café, a resposta se perde, o app reenvia e o banco recebe o café outra vez. O total salta de R$ 5 para R$ 10.{/i}"
     st_techlead "Aí está. O app enviou, a resposta se perdeu no caminho e ele não sabe se o servidor recebeu. Na dúvida, reenvia."
     st_techlead "E o servidor acha que cada envio é um gasto novo. É como pedir uma pizza, a ligação cair e você ligar de novo. Se a pizzaria não perguntar o número do pedido, chegam duas."
     st_mobile "E a Bia paga as duas, pelo menos na tela."
-    st_techlead "Então, [player_name]. Como você evitaria o gasto duplicado?"
+    if _st13_bancada:
+        st_techlead "Então, [player_name]. Como você evitaria o gasto duplicado? Testa antes de me responder."
+    else:
+        st_techlead "Então, [player_name]. Como você evitaria o gasto duplicado?"
     call pista_lembrar("st_p_tunel") from _pl_st13_idempotencia
 
-    menu (tipo="trabalho", questao="st_d13_idempotencia"):
-        "Como evitar o gasto duplicado?"
+    if _st13_bancada and not renpy.is_skipping():
+        call st_fluxo_bancada("correcao") from _st13_fluxo_correcao
+        $ _st13_bancada = (_return == "id")
+    else:
+        $ _st13_bancada = False
 
-        "Bloquear lançamentos quando o celular estiver sem internet.":
-            $ st_decidir("st_d13_idempotencia", False)
-            show st_mobile serious at right_zoom
-            st_mobile "A Bia lança no ônibus e no bandejão, justamente onde o sinal some. Sem poder salvar, ela esquece o gasto e o total fica errado para menos."
-            st_techlead "Trocamos um total alto demais por um total baixo demais. Pensa no número do pedido da pizza."
-            menu (tipo="trabalho", questao="st_d13_idempotencia"):
-                "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
-                    st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido."
+    if not _st13_bancada:
+        menu (tipo="trabalho", questao="st_d13_idempotencia"):
+            "Como evitar o gasto duplicado?"
 
-        "O celular gera um identificador único no momento do lançamento; o servidor ignora repetições com o mesmo id." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
-            $ st_decidir("st_d13_idempotencia", True)
-            show st_techlead neutral at center_zoom
-            st_techlead "Isso tem nome: idempotência. Pode repetir à vontade que o resultado é o mesmo."
+            "Bloquear lançamentos quando o celular estiver sem internet.":
+                $ st_decidir("st_d13_idempotencia", False)
+                show st_mobile serious at right_zoom
+                st_mobile "A Bia lança no ônibus e no bandejão, justamente onde o sinal some. Sem poder salvar, ela esquece o gasto e o total fica errado para menos."
+                st_techlead "Trocamos um total alto demais por um total baixo demais. Pensa no número do pedido da pizza."
+                menu (tipo="trabalho", questao="st_d13_idempotencia"):
+                    "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
+                        st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido."
 
-        "O servidor apaga gastos com o mesmo valor e a mesma data.":
-            $ st_decidir("st_d13_idempotencia", False)
-            show st_techlead thinking at center_zoom
-            st_techlead "E os dois cafés de R$ 5 que a Bia toma no mesmo dia? Viram um só. Trocamos um erro por outro."
-            st_mobile "Valor e data não dizem quem é quem. Precisa de algo que seja só daquele lançamento."
-            menu (tipo="trabalho", questao="st_d13_idempotencia"):
-                "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
-                    st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido."
+            "O celular gera um identificador único no momento do lançamento; o servidor ignora repetições com o mesmo id." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
+                $ st_decidir("st_d13_idempotencia", True)
+                show st_techlead neutral at center_zoom
+                st_techlead "Isso tem nome: idempotência. Pode repetir à vontade que o resultado é o mesmo."
+
+            "O servidor apaga gastos com o mesmo valor e a mesma data.":
+                $ st_decidir("st_d13_idempotencia", False)
+                show st_techlead thinking at center_zoom
+                st_techlead "E os dois cafés de R$ 5 que a Bia toma no mesmo dia? Viram um só. Trocamos um erro por outro."
+                st_mobile "Valor e data não dizem quem é quem. Precisa de algo que seja só daquele lançamento."
+                menu (tipo="trabalho", questao="st_d13_idempotencia"):
+                    "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
+                        st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido."
 
     show st_techlead neutral at center_zoom
     show st_mobile neutral at right_zoom
     st_techlead "O id nasce no celular, antes do primeiro envio. Se o mesmo pedido chegar três vezes, o servidor vê que já conhece aquele id e devolve a mesma resposta, sem criar gasto novo."
-    if not st_d13_idempotencia:
+    if _st13_bancada or not st_d13_idempotencia:
         st_techlead "Isso tem nome: idempotência. Pode repetir o pedido quantas vezes for, o resultado é o mesmo."
     st_mobile "Tipo o número do pedido da pizza. Fechou, eu monto isso na fila."
 
