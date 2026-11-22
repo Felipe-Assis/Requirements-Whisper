@@ -7,6 +7,7 @@ label scene_14_discussao_arquitetura:
 
     play music music_office_concentrated_2 fadein 1.0
     scene bg escritorio_interior_manha_ocupado
+    $ quadro_cena_mostrar("s14", "inicio")
     with fade
 
     $ set_time(9, 0)
@@ -30,6 +31,7 @@ label scene_14_discussao_arquitetura:
         developer_test "(baixinho) Tá com cara de sono, [player_name]. Pega um café; essa discussão vai longe."
 
     $ advance_minutes(4)
+    $ quadro_cena_mostrar("s14", "caixas")
     "{i}A conversa esquenta. No quadro, caixas e setas ligam cadastro, prontuário, escalas e relatórios, enquanto os argumentos se multiplicam.{/i}"
 
     window hide
@@ -93,6 +95,7 @@ label scene_14_discussao_arquitetura:
             play sound "audio/effects/feedback_positive.ogg"
 
     $ registrar("saude_reg_arquitetura")
+    $ quadro_cena_mostrar("s14", "escolha")
     "{i}Você faz um esboço no notebook e projeta para o grupo: os módulos, o banco e por onde passam os dados do paciente. O diagrama vira o centro da discussão.{/i}"
 
     # Debate extra: prós e contras (pode exibir dicas)
@@ -113,6 +116,7 @@ label scene_14_discussao_arquitetura:
     hide developer_ai
 
     scene bg escritorio_interior_tarde_ocupado
+    $ quadro_cena_mostrar("s14", "escolha")
     with dissolve
     $ set_time(14, 0)
     "{i}Horas se passam, a luz do escritório muda. O grupo faz pausas para café e logo todos voltam animados para finalizar os detalhes.{/i}"
@@ -194,6 +198,7 @@ label scene_14_discussao_arquitetura:
                     "Rever o acordo antes de confirmar.":
                         pass
 
+    $ quadro_cena_mostrar("s14", "acordo")
     show developer_coding neutral at left_zoom
     developer_coding "Com o efeito e a prioridade anotados, a equipe sabe o que está assumindo."
     doutora_1 "E eu sei o que ainda vou ter que fazer à mão enquanto isso. Obrigada pela franqueza."
