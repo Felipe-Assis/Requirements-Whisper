@@ -8,6 +8,8 @@
 
 **Base e ferramentas.** Ren’Py 8.5.3, arte original do jogo e validação em desktop e no navegador móvel. O trabalho parte do [mapa das campanhas e dos 15 favores](../2026-11-22-demonstracoes-visuais-em-cena.md) e do [guia de arte](../../guia/arte.md).
 
+A [primeira leva de implementação](execucao-primeira-leva.md) reúne os despachos, os pilotos de objetos e a correção de rolagem por toque.
+
 ## Cadernos para produção
 
 | Caderno | O que o executor encontra |
