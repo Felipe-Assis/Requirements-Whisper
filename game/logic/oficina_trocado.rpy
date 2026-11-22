@@ -251,3 +251,150 @@ init python:
             "corpo": (_("Cancelar, confirmar e desfazer passaram na amostra desta revisão. O rastro está no anexo; isso não substitui os testes de sincronização e segurança.")
                 if st_gastos_pronto() else _("O ensaio ainda tem pendências. Confira a revisão e os casos no anexo antes de apresentar uma conclusão.")),
             "anexo_id": "st_doc_oficina_gastos"}]
+
+
+# Caso da reserva: desistir de uma troca de horário. Amostra fictícia; só este dicionário
+# muda, nunca a agenda real, o caderno da aula nem a entrega.
+default st_reserva = {}
+
+init python:
+    ST_RESERVA_CASOS = {
+        "com": {"reserva": "18h30", "troca": "19h"},
+        "sem": {"reserva": None, "troca": "19h"},
+    }
+    # (código, texto) de cada previsão possível. "erro" nunca é resultado do app.
+    ST_RESERVA_OPCOES = {
+        "com": [("manter", _("Continua confirmada às 18h30")), ("perder", _("Fica sem nenhuma reserva")),
+            ("trocar", _("Passa para as 19h"))],
+        "sem": [("nada", _("Continua sem reserva")), ("criar", _("Fica reservada às 19h")),
+            ("erro", _("Dá erro: não havia o que desistir"))],
+    }
+    ST_RESERVA_CODIGOS = {
+        "com": {"18h30": "manter", None: "perder", "19h": "trocar"},
+        "sem": {None: "nada", "19h": "criar"},
+    }
+    ST_RESERVA_VERSOES = ("equipe", "corrigida")
+
+    def st_reserva_situacao(caso):
+        return dict(ST_RESERVA_CASOS[caso])
+
+    def st_reserva_iniciar():
+        if not store.st_reserva:
+            store.st_reserva = {"previsoes": {}, "versao": "equipe", "tentativas": [], "dica": False,
+                "tempo": False, "concluido": False, "relacao": None,
+                "feedback": _("Amostra fictícia. Preveja o que sobra depois de Desistir da troca, nas duas situações, e rode a versão da equipe.")}
+        return store.st_reserva
+
+    def st_reserva_prever(caso, codigo):
+        if not store.st_reserva or caso not in ST_RESERVA_OPCOES or codigo not in dict(ST_RESERVA_OPCOES[caso]):
+            return False
+        estado = deepcopy(store.st_reserva)
+        estado["previsoes"][caso] = codigo
+        store.st_reserva = estado
+        return True
+
+    def st_reserva_versao(versao):
+        if not store.st_reserva or versao not in ST_RESERVA_VERSOES:
+            return False
+        if versao != store.st_reserva["versao"]:
+            estado = deepcopy(store.st_reserva)
+            estado["versao"] = versao
+            estado["concluido"] = False
+            estado["feedback"] = (_("Versão corrigida: Desistir da troca devolve a reserva que existia antes. Rode de novo as duas situações.")
+                if versao == "corrigida" else _("Versão da equipe selecionada. Rode as duas situações para ver o que ela faz."))
+            store.st_reserva = estado
+        return True
+
+    def _st_reserva_desistir(situacao, versao):
+        # Na versão da equipe, desistir limpa a reserva, exista ou não uma original.
+        return situacao["reserva"] if versao == "corrigida" else None
+
+    def st_reserva_texto(reserva):
+        return __("reserva às {hora}").format(hora=reserva) if reserva else __("sem reserva")
+
+    def st_reserva_rodar():
+        if not store.st_reserva or set(store.st_reserva["previsoes"]) != set(ST_RESERVA_CASOS):
+            return False
+        estado = deepcopy(store.st_reserva)
+        tentativa = {"versao": estado["versao"], "previsao": dict(estado["previsoes"]),
+            "resultado": {}, "previsao_ok": {}, "app_ok": {}}
+        for caso, situacao in ST_RESERVA_CASOS.items():
+            reserva = _st_reserva_desistir(situacao, estado["versao"])
+            tentativa["resultado"][caso] = reserva
+            tentativa["app_ok"][caso] = reserva == situacao["reserva"]
+            tentativa["previsao_ok"][caso] = estado["previsoes"][caso] == ST_RESERVA_CODIGOS[caso][situacao["reserva"]]
+        estado["tentativas"].append(tentativa)
+        estado["concluido"] = False
+        if tentativa["app_ok"]["com"] and tentativa["app_ok"]["sem"]:
+            estado["feedback"] = _("Nas duas situações, Desistir da troca deixou tudo como estava: com reserva, as 18h30 continuam; sem reserva, continua sem reserva.")
+        elif tentativa["app_ok"]["sem"]:
+            estado["feedback"] = _("Defeito: com a reserva das 18h30, a tela disse Cancelado, mas a reserva sumiu. Sem reserva o resultado saiu certo e esconde o problema.")
+        else:
+            estado["feedback"] = _("O resultado não bate com o que existia antes do pedido de troca. Confira o rastro das duas situações.")
+        if not all(tentativa["previsao_ok"].values()):
+            estado["feedback"] += " " + _("Sua previsão era outra em pelo menos uma situação: compare com o rastro.")
+        store.st_reserva = estado
+        # Só a primeira tentativa entra no registro de aprendizagem; a dica o torna "com apoio".
+        decisao("st_d16_reserva", all(tentativa["previsao_ok"].values()))
+        return True
+
+    def st_reserva_pronto():
+        estado = store.st_reserva
+        if not estado or not estado["tentativas"]:
+            return False
+        ultima = estado["tentativas"][-1]
+        return bool(ultima["versao"] == estado["versao"] == "corrigida" and all(ultima["app_ok"].values()))
+
+    def st_reserva_defeito_visto():
+        return bool(store.st_reserva) and any(not t["app_ok"]["com"] for t in store.st_reserva["tentativas"])
+
+    def st_reserva_guardar():
+        if not store.st_reserva:
+            return "pendente"
+        estado = deepcopy(store.st_reserva)
+        estado["concluido"] = st_reserva_pronto()
+        store.st_reserva = estado
+        return "concluido" if estado["concluido"] else "pendente"
+
+    def st_reserva_acesso():
+        return "sem_aula" if universidade_estado_tema("criterio", "startup") == "nova" else "aula"
+
+    def st_reserva_dica_texto():
+        if st_reserva_acesso() == "aula":
+            return _("Volte à folha da aula, \"Como outra pessoa confere isso?\": o que a lista mostrava antes e depois de cancelar? Aqui é igual. Compare o que havia antes do pedido de troca com o que sobrou depois de desistir.")
+        return _("Pense no que havia antes de alguém pedir a troca. Desistir deveria devolver exatamente isso: as 18h30, se a reserva existia, ou nada, se não existia. Confira a lista, não só o aviso.")
+
+    def st_reserva_dica():
+        st_reserva_iniciar()
+        estado = deepcopy(store.st_reserva)
+        estado["dica"] = True
+        store.st_reserva = estado
+        aprendizagem_orientar("st_d16_reserva")
+        return st_reserva_dica_texto()
+
+    def st_reserva_cobrar_tempo(minutos=20):
+        st_reserva_iniciar()
+        if store.st_reserva["tempo"]:
+            return False
+        estado = deepcopy(store.st_reserva)
+        estado["tempo"] = True
+        store.st_reserva = estado
+        advance_minutes(minutos)
+        return True
+
+    def st_reserva_registrar_relacao(adequada):
+        st_reserva_iniciar()
+        if store.st_reserva["relacao"] is not None:
+            return False
+        estado = deepcopy(store.st_reserva)
+        estado["relacao"] = bool(adequada)
+        store.st_reserva = estado
+        return True
+
+    def st_reserva_resumo():
+        estado = store.st_reserva
+        if not estado or not estado["tentativas"]:
+            return {"estado": "nao_feito", "previu_certo": None, "dica": False, "defeito_visto": False, "relacao": None}
+        return {"estado": "concluido" if estado["concluido"] and st_reserva_pronto() else "pendente",
+            "previu_certo": all(estado["tentativas"][0]["previsao_ok"].values()), "dica": estado["dica"],
+            "defeito_visto": st_reserva_defeito_visto(), "relacao": estado["relacao"]}

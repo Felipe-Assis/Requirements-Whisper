@@ -281,6 +281,12 @@ label st_16_codificacao:
 
     st_techlead "Ninguém fez nada heroico hoje. Foi teste, PR pequeno e revisão. É assim que dá certo."
 
+    # Caso opcional da reserva: mesma ideia do cancelamento, em outro contexto.
+    hide st_mobile
+    hide st_techlead
+    with dissolve
+    call st_reserva_transferencia from _st16_reserva_transferencia
+
     $ st_checar_conquistas()
 
     hide st_mobile

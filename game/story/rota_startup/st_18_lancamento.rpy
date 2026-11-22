@@ -305,6 +305,17 @@ label st_18_lancamento:
         st_mentora "A demonstração ficou com pendências. O próximo ciclo começa pelos casos sem comprovação, sem prometer que já passaram."
     else:
         st_mentora "A oficina não entrou na demonstração. O painel registra esse limite, separado do relato da Bia sobre o app."
+    # Retomada do caso da reserva (semana 6) e do que veio da aula: estudo, ensaio e lançamento são coisas diferentes.
+    $ _st_reserva = st_reserva_resumo()
+    if _st_reserva["estado"] == "concluido":
+        if _st_reserva["defeito_visto"]:
+            st_mentora "A Lorena me contou da agenda da sala. Com a reserva das 18h30, a versão da equipe perdia o horário; sem reserva, passava. Você viu a diferença antes de alguém precisar contar."
+        else:
+            st_mentora "A Lorena me contou da agenda da sala. A versão corrigida manteve as 18h30 e, sem reserva, continuou sem. O defeito antigo você não chegou a ver acontecer."
+    elif _st_reserva["estado"] == "pendente":
+        st_mentora "A agenda da sala ficou pendente: o ensaio rodou, mas a versão corrigida ainda não passou nas duas situações. Não conto como testada."
+    if _st_reserva["estado"] != "nao_feito" or universidade_estado_tema("criterio", "startup") != "nova":
+        st_mentora "Três coisas diferentes: o que você estudou na aula, o que você provou nos ensaios e o que foi para o ar. O relatório se apoia só no que foi ensaiado."
     $ _st_despedida = projeto_epilogo_texto("startup")
     "[_st_despedida]"
     hide st_mentora
