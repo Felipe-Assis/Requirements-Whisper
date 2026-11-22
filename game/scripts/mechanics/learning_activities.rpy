@@ -155,6 +155,16 @@ init python:
                 "plano": pid, "selecionados": sel, "cobertura": cobertura, "total": len(idx)})
         return {"cobertura": cobertura, "total": len(idx), "faltando": ", ".join(faltando)}
 
+    def planejamento_retomada(pid, itens, capacidade):
+        # Seleção do último plano conferido, só se ainda for válida; senão, vazio.
+        sel = (store.planejamentos.get(pid) or {}).get("selecionados")
+        limite = min(capacidade, len(itens))
+        if not isinstance(sel, (list, tuple)) or len(sel) > limite or len(set(sel)) != len(sel):
+            return []
+        if not all(type(i) is int and 0 <= i < len(itens) for i in sel):
+            return []
+        return list(sel)
+
     def planejamento_resolver(pid, itens, necessarios, capacidade):
         indices = planejamento_indices(itens, necessarios)
         limite = min(capacidade, len(itens))
@@ -211,13 +221,15 @@ label .redigir:
 # -------------------------------
 # Planejamento com capacidade (ex.: 2 de 4 itens)
 # -------------------------------
-label atividade_planejamento(pid, itens, necessarios, capacidade=2):
+label atividade_planejamento(pid, itens, necessarios, capacidade=2, retomar=False):
     $ renpy.dynamic("rw_audio_activity")
     $ rw_audio_activity = True
     # O quadro mantém candidatos e compromisso da entrega lado a lado.
     # Devolve a cobertura (0..len(necessarios)) em _return e grava em
     # planejamentos[pid]. necessarios = índices (ou textos) de itens.
-    $ planejamento_sel = []
+    # retomar=True reabre com o último plano conferido, quando ele ainda cabe.
+    $ planejamento_sel = planejamento_retomada(pid, itens, capacidade) if retomar else []
+    $ planejamento_escolha = None
 
 label .escolher:
     window hide
@@ -561,115 +573,118 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False, necessario
     $ limite = min(capacidade, len(itens))
     $ empresa = __(route_data()["empresa"])
     add Solid("#101f24d9")
-    frame:
-        style "doc_painel"
-        align (0.5, 0.5)
-        xsize 1800
-        ysize 1000
-        fixed:
-            vbox:
-                spacing 8
-                text _("Plano da próxima entrega") style "doc_titulo"
-                text _("[empresa]  /  Cada cartão ocupa uma vaga  /  [len(planejamento_sel)] de [limite] vagas usadas") style "doc_meta" size (tam - 4)
-            hbox:
-                ypos 110
-                spacing 26
-                for coluna in (False, True):
-                    frame:
-                        style "doc_folha"
-                        xsize 846
-                        ysize (555 if conferido else 680)
-                        vbox:
-                            spacing 16
-                            text (_("SELECIONADO · compromisso da entrega") if coluna else _("CANDIDATO · fora desta entrega")) style "doc_secao" size (tam - 2) xmaximum 780
-                            if coluna:
-                                hbox:
-                                    spacing 8
-                                    for vaga in range(limite):
-                                        frame:
-                                            background Solid("#426a59" if vaga < len(planejamento_sel) else "#dce5e1")
-                                            padding (12, 6)
-                                            text str(vaga + 1) color ("#ffffff" if vaga < len(planejamento_sel) else "#4b625a") size (tam - 2)
+    if pid == "st_plano":
+        use planejamento_kanban_granago(pid, itens, limite, conferido, necessarios, rolagem_candidatos, orientacao)
+    else:
+        frame:
+            style "doc_painel"
+            align (0.5, 0.5)
+            xsize 1800
+            ysize 1000
+            fixed:
+                vbox:
+                    spacing 8
+                    text _("Plano da próxima entrega") style "doc_titulo"
+                    text _("[empresa]  /  Cada cartão ocupa uma vaga  /  [len(planejamento_sel)] de [limite] vagas usadas") style "doc_meta" size (tam - 4)
+                hbox:
+                    ypos 110
+                    spacing 26
+                    for coluna in (False, True):
+                        frame:
+                            style "doc_folha"
+                            xsize 846
+                            ysize (555 if conferido else 680)
+                            vbox:
+                                spacing 16
+                                text (_("SELECIONADO · compromisso da entrega") if coluna else _("CANDIDATO · fora desta entrega")) style "doc_secao" size (tam - 2) xmaximum 780
+                                if coluna:
+                                    hbox:
+                                        spacing 8
+                                        for vaga in range(limite):
+                                            frame:
+                                                background Solid("#426a59" if vaga < len(planejamento_sel) else "#dce5e1")
+                                                padding (12, 6)
+                                                text str(vaga + 1) color ("#ffffff" if vaga < len(planejamento_sel) else "#4b625a") size (tam - 2)
+                                viewport:
+                                    style_prefix "doc"
+                                    id ("planejamento_selecionados" if coluna else "planejamento_candidatos")
+                                    yadjustment (None if coluna else rolagem_candidatos)
+                                    ysize (395 if conferido else 520)
+                                    mousewheel True
+                                    draggable True
+                                    pagekeys True
+                                    scrollbars "vertical"
+                                    vbox:
+                                        spacing 14
+                                        xsize 765
+                                        if not coluna and (orientacao or ("st_d15_plano" if pid == "st_plano" else pid) in aprendizagem_apoios):
+                                            text (_("Solução possível: ") + ", ".join(__(itens[i]) for i in planejamento_indices(itens, necessarios or [])) + _(". Preserve as necessidades antes dos extras; selecione os cartões e confira o plano.")) style "doc_meta" size (tam - 4) xmaximum 710
+                                        for i, item in enumerate(itens):
+                                            if (i in planejamento_sel) == coluna:
+                                                frame:
+                                                    background Solid("#edf2ee")
+                                                    padding (16, 10)
+                                                    xfill True
+                                                    vbox:
+                                                        spacing 8
+                                                        text (_("ITEM %02d") % (i + 1)) style "doc_meta" size (tam - 6)
+                                                        text __(item) style "doc_texto" size tam xmaximum 710
+                                                        if not conferido:
+                                                            textbutton (_("Retirar deste plano") if coluna else _("Selecionar para entrega →")):
+                                                                style "doc_botao"
+                                                                text_size (tam - 4)
+                                                                padding (14, 8)
+                                                                id ("planejamento_item_%d" % i)
+                                                                sensitive (coluna or len(planejamento_sel) < limite)
+                                                                action Return(("del" if coluna else "add", i))
+                                        if coluna and not planejamento_sel:
+                                            text _("A entrega ainda está vazia. Selecione os cartões que atendem à necessidade confirmada.") style "doc_meta" size tam xmaximum 710
+                                        if not coluna and len(planejamento_sel) == len(itens):
+                                            text _("Todos os candidatos estão no plano.") style "doc_meta" size tam xmaximum 710
+                vbox:
+                    ypos (690 if conferido else 820)
+                    spacing 12
+                    if conferido:
+                        frame:
+                            style "doc_margem"
+                            xsize 1718
+                            ysize 164
                             viewport:
                                 style_prefix "doc"
-                                id ("planejamento_selecionados" if coluna else "planejamento_candidatos")
-                                yadjustment (None if coluna else rolagem_candidatos)
-                                ysize (395 if conferido else 520)
                                 mousewheel True
-                                draggable True
                                 pagekeys True
                                 scrollbars "vertical"
                                 vbox:
-                                    spacing 14
-                                    xsize 765
-                                    if not coluna and (orientacao or ("st_d15_plano" if pid == "st_plano" else pid) in aprendizagem_apoios):
-                                        text (_("Solução possível: ") + ", ".join(__(itens[i]) for i in planejamento_indices(itens, necessarios or [])) + _(". Preserve as necessidades antes dos extras; selecione os cartões e confira o plano.")) style "doc_meta" size (tam - 4) xmaximum 710
-                                    for i, item in enumerate(itens):
-                                        if (i in planejamento_sel) == coluna:
-                                            frame:
-                                                background Solid("#edf2ee")
-                                                padding (16, 10)
-                                                xfill True
-                                                vbox:
-                                                    spacing 8
-                                                    text (_("ITEM %02d") % (i + 1)) style "doc_meta" size (tam - 6)
-                                                    text __(item) style "doc_texto" size tam xmaximum 710
-                                                    if not conferido:
-                                                        textbutton (_("Retirar deste plano") if coluna else _("Selecionar para entrega →")):
-                                                            style "doc_botao"
-                                                            text_size (tam - 4)
-                                                            padding (14, 8)
-                                                            id ("planejamento_item_%d" % i)
-                                                            sensitive (coluna or len(planejamento_sel) < limite)
-                                                            action Return(("del" if coluna else "add", i))
-                                    if coluna and not planejamento_sel:
-                                        text _("A entrega ainda está vazia. Selecione os cartões que atendem à necessidade confirmada.") style "doc_meta" size tam xmaximum 710
-                                    if not coluna and len(planejamento_sel) == len(itens):
-                                        text _("Todos os candidatos estão no plano.") style "doc_meta" size tam xmaximum 710
-            vbox:
-                ypos (690 if conferido else 820)
-                spacing 12
-                if conferido:
-                    frame:
-                        style "doc_margem"
-                        xsize 1718
-                        ysize 164
-                        viewport:
-                            style_prefix "doc"
-                            mousewheel True
-                            pagekeys True
-                            scrollbars "vertical"
-                            vbox:
-                                spacing 8
-                                text _("Cobertura da necessidade: [planejamento_resultado['cobertura']] de [planejamento_resultado['total']]") style "doc_secao" size tam
-                                if planejamento_resultado["faltando"]:
-                                    text _("Fora do plano: [planejamento_resultado['faltando']]") style "doc_aviso" size (tam - 2) xmaximum 1610
-                                else:
-                                    text _("O plano inclui todas as partes da necessidade confirmada para esta entrega.") style "doc_texto" size (tam - 2) xmaximum 1610
-                                text _("Extras podem voltar em outra rodada. A equipe ainda conferiria tamanho, dependências e riscos antes de assumir a entrega.") style "doc_meta" size (tam - 4) xmaximum 1610
-                    hbox:
-                        spacing 24
-                        textbutton _("Revisar os itens escolhidos"):
+                                    spacing 8
+                                    text _("Cobertura da necessidade: [planejamento_resultado['cobertura']] de [planejamento_resultado['total']]") style "doc_secao" size tam
+                                    if planejamento_resultado["faltando"]:
+                                        text _("Fora do plano: [planejamento_resultado['faltando']]") style "doc_aviso" size (tam - 2) xmaximum 1610
+                                    else:
+                                        text _("O plano inclui todas as partes da necessidade confirmada para esta entrega.") style "doc_texto" size (tam - 2) xmaximum 1610
+                                    text _("Extras podem voltar em outra rodada. A equipe ainda conferiria tamanho, dependências e riscos antes de assumir a entrega.") style "doc_meta" size (tam - 4) xmaximum 1610
+                        hbox:
+                            spacing 24
+                            textbutton _("Revisar os itens escolhidos"):
+                                style "doc_botao"
+                                text_size tam
+                                id "planejamento_revisar"
+                                action Return("revisar")
+                            textbutton _("Continuar com este plano"):
+                                style "doc_botao"
+                                text_size tam
+                                id "planejamento_concluir"
+                                action Return("concluir")
+                    else:
+                        text (_("Capacidade preenchida. Retire um cartão para abrir vaga. Alt + setas rola candidatos.") if len(planejamento_sel) == limite else _("Preencha as vagas para conferir. Alt + setas rola candidatos; Page Up / Down rola selecionados.")) style "doc_meta" size (tam - 4) xmaximum 1680
+                        textbutton _("Ver uma orientação"):
                             style "doc_botao"
                             text_size tam
-                            id "planejamento_revisar"
-                            action Return("revisar")
-                        textbutton _("Continuar com este plano"):
+                            id "planejamento_resolver"
+                            alt _("Revela uma solução possível sem selecionar cartões nem conferir o plano.")
+                            action [Function(aprendizagem_orientar, ("st_d15_plano" if pid == "st_plano" else pid)), SetScreenVariable("orientacao", True)]
+                        textbutton _("Conferir este plano"):
                             style "doc_botao"
                             text_size tam
-                            id "planejamento_concluir"
-                            action Return("concluir")
-                else:
-                    text (_("Capacidade preenchida. Retire um cartão para abrir vaga. Alt + setas rola candidatos.") if len(planejamento_sel) == limite else _("Preencha as vagas para conferir. Alt + setas rola candidatos; Page Up / Down rola selecionados.")) style "doc_meta" size (tam - 4) xmaximum 1680
-                    textbutton _("Ver uma orientação"):
-                        style "doc_botao"
-                        text_size tam
-                        id "planejamento_resolver"
-                        alt _("Revela uma solução possível sem selecionar cartões nem conferir o plano.")
-                        action [Function(aprendizagem_orientar, ("st_d15_plano" if pid == "st_plano" else pid)), SetScreenVariable("orientacao", True)]
-                    textbutton _("Conferir este plano"):
-                        style "doc_botao"
-                        text_size tam
-                        id "planejamento_conferir"
-                        sensitive (len(planejamento_sel) == limite)
-                        action [Function(aprendizagem_submeter, ("st_d15_plano" if pid == "st_plano" else pid)), Return(("conferir", None))]
+                            id "planejamento_conferir"
+                            sensitive (len(planejamento_sel) == limite)
+                            action [Function(aprendizagem_submeter, ("st_d15_plano" if pid == "st_plano" else pid)), Return(("conferir", None))]

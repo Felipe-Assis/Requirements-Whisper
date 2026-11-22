@@ -26,27 +26,30 @@ label st_15_gestao:
     hide st_mobile
     with dissolve
 
-    show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at artefato_tela
+    # Pré-quadro nativo: cada fala acende a parte de que a Tainá está falando.
+    show screen st_kanban_previa("fazendo")
     with dissolve
 
-    st_mentora "Esse é o quadro de hoje. A correção do duplicado já está em “Fazendo”, com o id único que o Davi montou na fila."
-    st_mentora "Agora a capacidade real. O Davi está sozinho no app. O Otávio divide a semana entre a API e os investidores."
+    st_mentora "Esse é o quadro de hoje. O duplicado já está em Fazendo, com o id único que o Davi montou na fila."
+    show screen st_kanban_previa("investigacao")
     if st_acordo_opcao == "investigar_agora":
-        st_mentora "E, pelo acordo da semana passada, uma dessas semanas do Otávio vai inteira para a investigação da parceria do Open Finance."
+        st_mentora "E, pelo acordo da semana passada, uma semana do Otávio vai inteira para a investigação da parceria do Open Finance."
     else:
-        st_mentora "A importação ficou como investigação, como combinamos. Ela não ocupa vaga neste ciclo. O protótipo do consentimento para o demo day são umas telas sem dados reais, coisa de uma tarde."
-    st_mentora "Fazendo a conta com honestidade: além do duplicado, cabem dois itens. Dois. E tem quatro pedidos em cima da mesa."
-
-    hide st_kanban
-    with dissolve
-
+        st_mentora "A importação ficou como investigação, como combinamos: não ocupa vaga. O protótipo do consentimento é coisa de uma tarde."
+    show screen st_kanban_previa("vagas")
+    st_mentora "Davi sozinho no app, Otávio dividido com os investidores. Fazendo a conta com honestidade: cabem dois. E tem quatro pedidos na mesa."
+    hide screen st_kanban_previa
     show st_mentora thinking at left_zoom
     show st_qualidade neutral at right_zoom
     with dissolve
     st_qualidade "Primeiro, os quatro pedidos. Segundo, de onde veio cada um. Tem coisa que veio da Bia e das avaliações, e tem coisa que veio de reunião."
+    hide st_mentora
+    hide st_qualidade
+    show screen st_kanban_previa("origem")
+    with dissolve
     st_mentora "[player_name], monta o plano. Duas vagas. Depois a gente confere junto."
 
-    hide st_qualidade
+    hide screen st_kanban_previa
     with dissolve
 
     call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2) from _st_15_plano_primeiro
@@ -72,20 +75,22 @@ label .feedback_plano:
         st_mentora "Antes de fechar, deixa eu mostrar pra quem vai usar."
         $ advance_minutes(10)
         call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_gestao_75
+        # A pessoa repete o gesto da Bia no app que este plano entregaria.
+        call st_kanban_ensaio_bia(st_plano_selecionados) from _st_15_ensaio_bia
         show st_estudante portrait at retrato_remoto
         if st_plano_cobertura == 0:
-            st_estudante "(mensagem) Medalha e post nas redes? Égua. Com esse plano eu ainda veria o almoço duas vezes no total, sem conseguir apagar. Medalha não paga almoço."
+            st_estudante "(mensagem) Medalha e post nas redes? Égua. Medalha não paga almoço."
         elif 0 not in st_plano_selecionados:
-            st_estudante "(mensagem) E se eu tocar em Excluir sem querer? Sem a confirmação, o almoço some sem perguntar, e se eu desistir não tem volta. Aí eu volto pro caderno."
+            st_estudante "(mensagem) E se eu tocar em Excluir sem querer? Aí eu volto pro caderno."
         else:
-            st_estudante "(mensagem) Consigo apagar, mas o total não muda? Eu apago o almoço de R$ 20 e continuo vendo R$ 100. Aí não adianta nada."
+            st_estudante "(mensagem) Consigo apagar, mas o total não muda? Aí não adianta nada."
         hide st_estudante
         show st_mentora serious at left_zoom
         st_mentora "Viu? Cada vaga que foi para um extra tirou uma parte do que a Bia confirmou como necessidade. O extra não é ruim; só não é para agora."
         menu (tipo="trabalho", questao="st_d15_plano"):
             "Refaço o plano com os dois itens que a Bia confirmou como necessidade." (ajuda=True, orientacao=_("Confirmação/cancelamento e lista/total atendem ao problema confirmado da estudante. Priorizar esses dois itens usa as vagas para restaurar a confiança nos gastos; medalhas e compartilhamento ficam para outra rodada.")):
                 pass
-        call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2) from _st_15_plano_revisao
+        call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2, retomar=True) from _st_15_plano_revisao
         $ st_registrar_plano(_return)
         jump .feedback_plano
 
