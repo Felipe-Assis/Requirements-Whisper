@@ -104,10 +104,10 @@ label scene_18_2_codificacao_final:
     hide developer_test
     with dissolve
 
-    # Exibe a tela de listagem de pacientes após merge/entrega
-    show expression "images/artifacts/main_screen_old.png" as tela_final at artefato_tela
+    # Listagem lida do ensaio da bancada após a entrega, sem a captura antiga.
+    show screen sa_cadastro_demonstracao("entrega")
     "{i}Após a entrega para revisão, você acessa a listagem do módulo. A bancada conserva a sequência e os testes ensaiados; suas pendências seguem no notebook.{/i}"
-    hide tela_final
+    hide screen sa_cadastro_demonstracao
     pause 0.7
 
     # Estatísticas finais e feedback

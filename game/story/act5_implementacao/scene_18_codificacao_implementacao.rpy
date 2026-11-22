@@ -18,10 +18,10 @@ label scene_18_codificacao_implementacao:
     show developer_test confident at right_zoom
     developer_test "Qualquer coisa, já me chama — quero testar cada pedaço assim que ficar pronto!"
 
-    # Placeholder de UI: Exibe tela de cadastro de paciente após início da codificação
-    show expression "images/artifacts/cadastro_screen.png" as tela_ui at artefato_tela
+    # Ficha DEMO e controles de validação, sem a captura antiga.
+    show screen sa_cadastro_demonstracao("ficha")
     "{i}Você revisa o layout da tela de cadastro de paciente, planejando cada campo e interação conforme os requisitos levantados. Essa interface será seu desafio do dia!{/i}"
-    hide tela_ui
+    hide screen sa_cadastro_demonstracao
     pause 0.8
 
     # Mini-game: Escolha de abordagem técnica
@@ -109,10 +109,10 @@ label scene_18_codificacao_implementacao:
         show developer_test enthusiastic at right_zoom
         developer_test "Na abordagem que você escolheu, os testes previstos passaram de primeira. As pendências da bancada continuam registradas à parte."
 
-    # Placeholder de UI: tela final após revisão
-    show expression "images/artifacts/main_screen.png" as tela_ui_final at artefato_tela
+    # Listagem lida do ensaio da bancada, sem a captura antiga.
+    show screen sa_cadastro_demonstracao("listagem")
     "{i}Após os ajustes e revisões, você confere a listagem do módulo. O ensaio de cadastro continua no notebook, com os resultados e as pendências que você deixou.{/i}"
-    hide tela_ui_final
+    hide screen sa_cadastro_demonstracao
     pause 0.7
 
     # Tempo livre da semana 6, para todos os caminhos. Depois dele, a cena
