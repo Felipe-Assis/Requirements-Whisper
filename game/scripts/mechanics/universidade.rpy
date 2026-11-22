@@ -23,6 +23,84 @@ init python:
         dados = IM_ACOES.get("aula", {})
         return dados.get("min", 60), abs(dados.get("energia", -1))
 
+    # Ação de fila e IA pela tela: guarda a última ação para a faixa de resultado.
+    def universidade_agir(acao, valor=None):
+        a = store.universidade_atividade
+        ok = universidade_experimentar(acao, valor)
+        if a:
+            a["ultima"] = [acao, valor, bool(ok)]
+        return ok
+
+    # Trocar o modo (ou pedir o exemplo) recomeça a faixa a partir do estado da folha.
+    def universidade_escolher_modo(modo):
+        ok = universidade_modo(modo)
+        if ok:
+            store.universidade_atividade.pop("ultima", None)
+        return ok
+
+    # Frase curta da faixa fixa: espera, troca do 1º lugar ou custo dos alarmes.
+    # Os detalhes ficam na área rolável e no texto do painel esquerdo.
+    def universidade_resumo(a):
+        if not a:
+            return ""
+        acao, valor, ok = (a.get("ultima") or [None, None, True])
+        if a.get("tema") == "fila":
+            rodadas = a.get("rodadas", {})
+            p9, p12 = UNIVERSIDADE_FILA_EMPATE
+            if acao == "rodar" and not ok:
+                return __("Antes de rodar, escolha quem você chama: {a} ou {b}?").format(a=p9, b=p12)
+            if acao == "hipotese":
+                return __("Sua aposta: {id}. Agora rode a fila e veja quem espera.").format(id=valor)
+            if acao == "juntar":
+                return (__("Cartazes juntos. Rode a fila e veja o que acontece com a {quem}.").format(
+                    quem=__(universidade_fila_pedido(UNIVERSIDADE_FILA_REPETIDO[1])["quem"]).lower()) if a.get("juntar")
+                    else __("Cartazes separados: {a} e {b} voltam a ser dois pedidos.").format(a=UNIVERSIDADE_FILA_REPETIDO[0], b=UNIVERSIDADE_FILA_REPETIDO[1]))
+            regra = valor if acao == "rodar" else ("chegada" if "chegada" in rodadas else next(iter(rodadas), None))
+            if not regra or regra not in rodadas:
+                return _("Aposte em quem vai primeiro e rode a fila. O resultado aparece aqui.")
+            r = rodadas[regra]
+            primeiro = r["ordem"][0]
+            if r["fora"]:
+                sumido = universidade_fila_pedido(r["fora"][0])
+                return __("O {id} saiu sem atendimento: a {quem} ficou sem cartaz. 1º lugar: {p}.").format(
+                    id=sumido["id"], quem=__(sumido["quem"]).lower(), p=primeiro)
+            outra = next((rodadas[k] for k in rodadas if k != regra), None)
+            if outra and outra["ordem"][0] != primeiro and not outra["fora"]:
+                # Espaços não separáveis: a mudança "10 → 5 min" não quebra no meio.
+                return __("1º lugar mudou: {antes} → {agora}. O {a} esperou {ea} → {eb} min.").format(
+                    antes=outra["ordem"][0], agora=primeiro, a=p9, ea=outra["espera"][p9], eb=r["espera"][p9])
+            if regra == "pilha":
+                return __("Pela pilha, o {b} vai primeiro. O {a} chegou antes e esperou {e} min.").format(a=p9, b=p12, e=r["espera"][p9])
+            return __("Por chegada, o {a} vai primeiro e espera {ea} min; o {b}, {eb}.").format(
+                a=p9, b=p12, ea=r["espera"][p9], eb=r["espera"][p12])
+        if a.get("tema") == "ia":
+            if acao in ("abrir", "usar") and not ok:
+                return _("Antes, faça sua aposta: A, B ou tanto faz?")
+            if acao == "hipotese":
+                return (_("Sua aposta: tanto faz. Agora abra os erros de cada uma.") if valor == "igual"
+                    else __("Sua aposta: sugestão {s}. Agora abra os erros de cada uma.").format(s=valor.upper()))
+            abertos = a.get("abertos", [])
+            if (acao == "usar" or (acao is None and a.get("uso"))) and a.get("uso"):
+                c = universidade_ia_conferencia(a["uso"])
+                ultimo = c["posicoes_urgentes"][-1]
+                if c["minutos_alarmes"]:
+                    return __("Pela {s}, o último urgente sai em {p}º, após {m} min; os alarmes custam {f} min.").format(
+                        s=a["uso"].upper(), p=ultimo, m=c["minutos_ultimo_urgente"], f=c["minutos_alarmes"])
+                return __("Pela {s}, o último urgente só é conferido em {p}º, depois de {m} min.").format(
+                    s=a["uso"].upper(), p=ultimo, m=c["minutos_ultimo_urgente"])
+            if len(abertos) > 1:
+                perdidos = len(universidade_ia_placar("a")["perdidos"])
+                return __("Mesmo 6 de 8: A deixa {n} urgentes sem alerta; B gasta {m} min com alarmes falsos.").format(
+                    n=perdidos, m=universidade_ia_conferencia("b")["minutos_alarmes"])
+            if abertos:
+                s = abertos[0]
+                p = universidade_ia_placar(s)
+                if p["perdidos"]:
+                    return __("{s}: {n} de {t}, mas {k} urgentes ficaram sem alerta.").format(s=s.upper(), n=p["acertos"], t=p["total"], k=len(p["perdidos"]))
+                return __("{s}: {n} de {t}, nenhum urgente perdido e {k} alarmes falsos.").format(s=s.upper(), n=p["acertos"], t=p["total"], k=len(p["alarmes"]))
+            return _("Faça sua aposta e abra os erros. O resultado aparece aqui.")
+        return ""
+
     def universidade_corpo_nota(tema, rota=None):
         rota = rota or current_route()
         alvo = "universidade_%s_%s" % (rota, tema)
@@ -179,16 +257,13 @@ screen universidade_folha_capacidade(a, tam):
                         text (str(custo) + _(" min") + (_(" · escolhido") if cid in a["cartoes"] else _(" · fora do plano"))) color "#405a54" size 22
         text (_("O plano ultrapassa a linha vermelha. Retire um cartão ou renegocie antes de prometer.") if minutos > 90 else _("Clique nos cartões para incluir ou retirar tarefas. A linha marca o prazo combinado.")) style "nb_documento_texto" size 24
 
+# Fila e IA dividem a folha em três partes: comandos e faixa de resultado ficam
+# fixos (visíveis no toque sem rolar); os detalhes rolam embaixo.
 # Prioridade e resultado vão também em texto: a cor só reforça.
-screen universidade_folha_fila(a, tam):
+screen universidade_fila_controles(a, tam):
     $ rodadas = a.get("rodadas", {})
-    $ repetido = UNIVERSIDADE_FILA_REPETIDO[1]
     vbox:
-        spacing 14
-        text _("Balcão da mostra · cinco pedidos fictícios") style "nb_documento_titulo" size 30
-        text (__("Atendimento a partir das {h}, {n} min por pedido.").format(
-            h=universidade_hora(UNIVERSIDADE_FILA_INICIO), n=UNIVERSIDADE_FILA_ATENDIMENTO)) style "nb_documento_meta" size 22
-        # Aposta e comandos no topo: aparecem sem rolar, também no toque.
+        spacing 10
         hbox:
             spacing 14
             text _("Quem você chama agora?") style "nb_documento_titulo" size tam yalign 0.5
@@ -199,23 +274,30 @@ screen universidade_folha_fila(a, tam):
                     selected a.get("hipotese") == pid
                     id ("uni_fila_hip_" + pid.replace("-", "").lower())
                     sensitive bool(a["modo"])
-                    action Function(ui_manter_tela, universidade_experimentar, "hipotese", pid)
+                    action Function(ui_manter_tela, universidade_agir, "hipotese", pid)
         hbox:
             spacing 12
-            for regra, rotulo in UNIVERSIDADE_FILA_REGRAS:
-                textbutton (__("Rodar {regra}").format(regra=__(rotulo))):
+            for regra, rotulo in ((UNIVERSIDADE_FILA_REGRAS[0][0], _("Rodar pela pilha")), (UNIVERSIDADE_FILA_REGRAS[1][0], _("Rodar por chegada"))):
+                textbutton rotulo:
                     style "nb_botao"
                     text_size 23
                     selected regra in rodadas
                     id ("uni_fila_rodar_" + regra)
                     sensitive bool(a["modo"])
-                    action Function(ui_manter_tela, universidade_experimentar, "rodar", regra)
-        textbutton (_("Separar de novo os dois cartazes") if a.get("juntar") else _("Tratar os dois cartazes como o mesmo pedido")):
-            style "nb_botao"
-            text_size 23
-            id "uni_fila_juntar"
-            sensitive bool(a["modo"])
-            action Function(ui_manter_tela, universidade_experimentar, "juntar")
+                    action Function(ui_manter_tela, universidade_agir, "rodar", regra)
+            textbutton (_("Separar os cartazes") if a.get("juntar") else _("Juntar cartazes iguais")):
+                style "nb_botao"
+                text_size 23
+                selected a.get("juntar")
+                id "uni_fila_juntar"
+                sensitive bool(a["modo"])
+                action Function(ui_manter_tela, universidade_agir, "juntar")
+
+screen universidade_folha_fila(a, tam):
+    $ rodadas = a.get("rodadas", {})
+    $ repetido = UNIVERSIDADE_FILA_REPETIDO[1]
+    vbox:
+        spacing 14
         if rodadas:
             hbox:
                 spacing 24
@@ -234,7 +316,9 @@ screen universidade_folha_fila(a, tam):
                                     bold (pid in UNIVERSIDADE_FILA_EMPATE)
                             for pid in r["fora"]:
                                 text (__("{id} · saiu sem atendimento").format(id=pid)) color "#9b372e" size (tam - 4) bold True
-        text _("Pilha do balcão · prioridade Agora, Hoje ou Quando der") style "nb_documento_titulo" size (tam - 2)
+        text _("Balcão da mostra · cinco pedidos fictícios") style "nb_documento_titulo" size (tam - 2)
+        text (__("Atendimento a partir das {h}, {n} min por pedido. Prioridade: Agora, Hoje ou Quando der.").format(
+            h=universidade_hora(UNIVERSIDADE_FILA_INICIO), n=UNIVERSIDADE_FILA_ATENDIMENTO)) style "nb_documento_meta" size 22
         for p in UNIVERSIDADE_FILA:
             $ fora = a.get("juntar") and p["id"] == repetido
             frame:
@@ -247,14 +331,10 @@ screen universidade_folha_fila(a, tam):
                     text (__(p["pedido"]) + " · " + __(p["quem"]) + (__(" · juntado ao {id}").format(id=UNIVERSIDADE_FILA_REPETIDO[0]) if fora else "")) style "nb_documento_texto" size (tam - 3) xsize 560
                     text (universidade_hora(p["chegada"]) + " · " + __(UNIVERSIDADE_FILA_PRIORIDADES[p["prioridade"]])) style "nb_documento_meta" size 22 yalign 0.5
 
-screen universidade_folha_ia(a, tam):
+screen universidade_ia_controles(a, tam):
     $ abertos = a.get("abertos", [])
-    $ chamados = {c["id"]: c for c in UNIVERSIDADE_CHAMADOS}
     vbox:
-        spacing 14
-        text _("Triagem de oito chamados fictícios do campus") style "nb_documento_titulo" size 30
-        text _("Três são urgentes. A sugestão só acende um alerta; nenhum chamado é fechado por ela.") style "nb_documento_meta" size 22
-        # Aposta e comandos no topo: aparecem sem rolar, também no toque.
+        spacing 10
         hbox:
             spacing 12
             text _("Sua aposta:") style "nb_documento_titulo" size tam yalign 0.5
@@ -265,19 +345,24 @@ screen universidade_folha_ia(a, tam):
                     selected a.get("hipotese") == valor
                     id ("uni_ia_hip_" + valor)
                     sensitive bool(a["modo"])
-                    action Function(ui_manter_tela, universidade_experimentar, "hipotese", valor)
-        for acao, modelo in (("abrir", _("Abrir os erros da {s}")), ("usar", _("Ordenar a conferência pela {s}"))):
-            hbox:
-                spacing 12
+                    action Function(ui_manter_tela, universidade_agir, "hipotese", valor)
+        hbox:
+            spacing 10
+            for acao, modelo in (("abrir", _("Ver erros da {s}")), ("usar", _("Ordenar pela {s}"))):
                 for s, nome in UNIVERSIDADE_IA_SUGESTOES:
                     textbutton (__(modelo).format(s=s.upper())):
                         style "nb_botao"
-                        text_size 23
-                        xsize 490
+                        text_size 22
                         selected ((s in abertos) if acao == "abrir" else (a.get("uso") == s))
                         id ("uni_ia_" + acao + "_" + s)
                         sensitive bool(a["modo"])
-                        action Function(ui_manter_tela, universidade_experimentar, acao, s)
+                        action Function(ui_manter_tela, universidade_agir, acao, s)
+
+screen universidade_folha_ia(a, tam):
+    $ abertos = a.get("abertos", [])
+    $ chamados = {c["id"]: c for c in UNIVERSIDADE_CHAMADOS}
+    vbox:
+        spacing 14
         if abertos:
             hbox:
                 spacing 24
@@ -305,7 +390,8 @@ screen universidade_folha_ia(a, tam):
                         style "nb_documento_texto"
                         size (tam - 5)
                         bold ch["urgente"]
-        text _("Os oito chamados e o que cada sugestão marcou") style "nb_documento_titulo" size (tam - 2)
+        text _("Triagem de oito chamados fictícios do campus") style "nb_documento_titulo" size (tam - 2)
+        text _("Três são urgentes. A sugestão só acende um alerta; nenhum chamado é fechado por ela.") style "nb_documento_meta" size 22
         for c in UNIVERSIDADE_CHAMADOS:
             hbox:
                 spacing 14
@@ -313,6 +399,29 @@ screen universidade_folha_ia(a, tam):
                 text c["texto"] style "nb_documento_texto" size (tam - 4) xsize 600
                 for s, nome in UNIVERSIDADE_IA_SUGESTOES:
                     text ((s.upper() + _(": alerta")) if c[s] else (s.upper() + ": —")) style "nb_documento_meta" size 21 xsize 120
+
+# Altura fixa: a frase muda sem empurrar comandos nem detalhes. Antes da primeira
+# ação, a faixa diz onde o resultado vai aparecer.
+screen universidade_resumo_faixa(a, tam):
+    $ pronto = bool(a.get("ultima") or a.get("rodadas") or a.get("abertos") or a.get("uso"))
+    frame:
+        id "uni_resumo_faixa"
+        xfill True
+        ysize (100 if texto_maior_ativo() else 88)
+        padding (20, 10)
+        background Solid("#dce8e1" if pronto else "#ece7da")
+        hbox:
+            spacing 16
+            yalign 0.5
+            text (_("Resultado") if pronto else _("Ainda sem resultado")) style "nb_documento_meta" size 20 bold True xsize 150 yalign 0.5
+            text universidade_resumo(a):
+                id "uni_resumo"
+                style "nb_documento_texto"
+                size (29 if texto_maior_ativo() else 26)
+                bold pronto
+                xmaximum 820
+                yalign 0.5
+                substitute False
 
 # Só leitura: o caderno pode abrir com Show("universidade_ementa_tela", rota=...).
 screen universidade_ementa_tela(rota=None):
@@ -441,11 +550,13 @@ screen universidade_aula(nova=True):
                 use universidade_revisao(revendo, tam)
             else:
                 $ dado = UNIVERSIDADE_TEMAS[a["tema"]]
+                # Fila e IA ganham altura para a faixa fixa sem encolher os detalhes.
+                $ alto_folha = 530 if a["tema"] in ("fila", "ia") else 460
                 hbox:
                     spacing 24
                     frame:
                         style "nb_cartao"
-                        xsize 630 ysize 460
+                        xsize 630 ysize alto_folha
                         padding (22, 20)
                         viewport:
                             mousewheel True
@@ -463,36 +574,54 @@ screen universidade_aula(nova=True):
                                         xfill True
                                         selected a["modo"] == modo
                                         id ("uni_modo_" + modo)
-                                        action Function(ui_manter_tela, universidade_modo, modo)
+                                        action Function(ui_manter_tela, universidade_escolher_modo, modo)
                                 textbutton _("Resolver comigo"):
                                     style "nb_botao"
                                     xfill True
                                     id "uni_resolver"
                                     alt _("Mostra uma solução e resolve este desafio para você continuar.")
-                                    action Function(ui_manter_tela, universidade_modo, "exemplo")
+                                    action Function(ui_manter_tela, universidade_escolher_modo, "exemplo")
                                 text a["feedback"] style "nb_texto" size tam id "uni_feedback"
                     frame:
                         style "nb_documento"
-                        xsize 1110 ysize 460
+                        xsize 1110 ysize alto_folha
                         padding (26, 20)
-                        viewport:
-                            mousewheel True
-                            draggable True
-                            pagekeys True
-                            scrollbars "vertical"
-                            style_prefix "nb"
+                        if a["tema"] in ("fila", "ia"):
                             vbox:
-                                xsize 1010
-                                if a["tema"] == "hierarquia":
-                                    use universidade_folha_hierarquia(a, tam)
-                                elif a["tema"] == "criterio":
-                                    use universidade_folha_criterio(a, tam)
-                                elif a["tema"] == "fila":
-                                    use universidade_folha_fila(a, tam)
-                                elif a["tema"] == "ia":
-                                    use universidade_folha_ia(a, tam)
+                                spacing 10
+                                if a["tema"] == "fila":
+                                    use universidade_fila_controles(a, tam)
                                 else:
-                                    use universidade_folha_capacidade(a, tam)
+                                    use universidade_ia_controles(a, tam)
+                                use universidade_resumo_faixa(a, tam)
+                                viewport:
+                                    id "uni_folha_detalhes"
+                                    mousewheel True
+                                    draggable True
+                                    pagekeys True
+                                    scrollbars "vertical"
+                                    style_prefix "nb"
+                                    vbox:
+                                        xsize 1010
+                                        if a["tema"] == "fila":
+                                            use universidade_folha_fila(a, tam)
+                                        else:
+                                            use universidade_folha_ia(a, tam)
+                        else:
+                            viewport:
+                                mousewheel True
+                                draggable True
+                                pagekeys True
+                                scrollbars "vertical"
+                                style_prefix "nb"
+                                vbox:
+                                    xsize 1010
+                                    if a["tema"] == "hierarquia":
+                                        use universidade_folha_hierarquia(a, tam)
+                                    elif a["tema"] == "criterio":
+                                        use universidade_folha_criterio(a, tam)
+                                    else:
+                                        use universidade_folha_capacidade(a, tam)
             if revendo and nova:
                 hbox:
                     spacing 24

@@ -40,6 +40,27 @@ init python:
         store.universidade_caderno.setdefault(rota, {})[tema] = {"semana": 1, "modo": "experimentar",
             "ideia": dado["ideias"][0][0], "experimento": {}, "aplicacao": None}
 
+    def rw_uni_caixa(wid):
+        # Retângulo realmente desenhado (x, y, w, h) em pixels da tela virtual.
+        import renpy.test.testfocus as testfocus
+        d = renpy.get_widget("universidade_aula", wid)
+        f = d and testfocus.focus_from_displayable(d)
+        return (int(f.x), int(f.y), int(f.w), int(f.h)) if f else None
+
+    def rw_uni_faixa_visivel(botao):
+        # A faixa fica fora da rolagem, logo abaixo dos comandos e inteira na tela.
+        faixa, detalhes, b = rw_uni_caixa("uni_resumo_faixa"), rw_uni_caixa("uni_folha_detalhes"), rw_uni_caixa(botao)
+        if not (faixa and detalhes and b):
+            raise Exception("caixas ausentes: faixa=%r detalhes=%r botao=%r" % (faixa, detalhes, b))
+        fx, fy, fw, fh = faixa
+        if not (fy + fh <= detalhes[1] and fy >= b[1] + b[3] and fy - (b[1] + b[3]) <= 40
+                and fy + fh <= config.screen_height and fh >= 80):
+            raise Exception("faixa fora do lugar: faixa=%r detalhes=%r botao=%r" % (faixa, detalhes, b))
+        texto = "".join(str(t) for t in renpy.get_widget("universidade_aula", "uni_resumo").text)
+        if universidade_resumo(store.universidade_atividade) != texto:
+            raise Exception("faixa mostra %r" % texto)
+        return fh
+
 label rw_universidade_executar:
     call im_executar(im_semana_atual, ("acao", "campus_sala", "aula", "campus_sala")) from _rw_universidade_executar
     "Retorno da aula."
@@ -171,6 +192,8 @@ testsuite universidade:
         assert eval renpy.get_widget("universidade_aula", "uni_adiar") is None
         click id "uni_tema_criterio"
         pause until eval renpy.get_widget("universidade_aula", "uni_rever_apoiar_criterio") is not None
+        # Espera o realce do clique assentar; sem isso a captura variava entre execuções.
+        pause 0.3
         screenshot rw_insp.cap("universidade_revisita_" + rota, maior)
         click id "uni_rever_apoiar_criterio"
         pause until eval "criterio" in universidade_apoios.get(rota, set())
@@ -314,3 +337,77 @@ testsuite universidade:
         click id "uni_ementa_fechar"
         pause until not screen "universidade_ementa_tela"
         assert eval set(registros) == rw_uni_antes[1]
+
+    # P1 da revisão I: depois de Rodar/Ordenar, o que mudou aparece sem rolar,
+    # numa faixa de altura estável logo abaixo dos comandos.
+    testcase faixa_de_resultado_visivel_sem_rolar_fila:
+        parameter maior = [False, True]
+        $ rw_universidade_preparar("startup")
+        $ persistent.texto_maior = maior
+        $ rw_universidade_ate("startup", "hierarquia", "criterio", "capacidade")
+        run Jump("rw_universidade_executar")
+        advance until screen "universidade_aula"
+        click id "uni_modo_experimentar"
+        pause until eval universidade_atividade.get("modo") == "experimentar"
+        pause 0.2
+        $ rw_uni_altura = rw_uni_faixa_visivel("uni_fila_rodar_pilha")
+        click id "uni_fila_rodar_pilha"
+        pause until eval "P-09 ou P-12" in universidade_resumo(universidade_atividade)
+        click id "uni_fila_hip_p09"
+        pause until eval "P-09" in universidade_resumo(universidade_atividade) and universidade_atividade.get("hipotese")
+        click id "uni_fila_rodar_pilha"
+        pause until eval "pilha" in universidade_atividade["rodadas"]
+        pause 0.2
+        assert eval "esperou 10 min" in universidade_resumo(universidade_atividade)
+        assert eval rw_uni_faixa_visivel("uni_fila_rodar_pilha") == rw_uni_altura
+        click id "uni_fila_rodar_chegada"
+        pause until eval "chegada" in universidade_atividade["rodadas"]
+        pause 0.2
+        assert eval "1º lugar mudou: P-12 → P-09" in universidade_resumo(universidade_atividade)
+        assert eval "10 → 5 min" in universidade_resumo(universidade_atividade)
+        assert eval rw_uni_faixa_visivel("uni_fila_rodar_chegada") == rw_uni_altura
+        screenshot rw_insp.cap("universidade_fila_faixa", maior)
+        click id "uni_fila_juntar"
+        pause until eval universidade_atividade.get("juntar")
+        click id "uni_fila_rodar_chegada"
+        pause until eval universidade_atividade["rodadas"]["chegada"]["fora"]
+        pause 0.2
+        assert eval "P-11 saiu sem atendimento" in universidade_resumo(universidade_atividade)
+        assert eval rw_uni_faixa_visivel("uni_fila_rodar_chegada") == rw_uni_altura
+        click id "uni_adiar"
+        advance until "Retorno da aula."
+
+    testcase faixa_de_resultado_visivel_sem_rolar_ia:
+        parameter maior = [False, True]
+        $ rw_universidade_preparar("corporativo")
+        $ persistent.texto_maior = maior
+        $ rw_universidade_ate("corporativo", "hierarquia", "criterio", "capacidade", "fila")
+        run Jump("rw_universidade_executar")
+        advance until screen "universidade_aula"
+        click id "uni_modo_experimentar"
+        pause until eval universidade_atividade.get("modo") == "experimentar"
+        pause 0.2
+        $ rw_uni_altura = rw_uni_faixa_visivel("uni_ia_usar_b")
+        click id "uni_ia_hip_a"
+        pause until eval universidade_atividade.get("hipotese") == "a"
+        click id "uni_ia_abrir_a"
+        pause until eval universidade_atividade["abertos"] == ["a"]
+        pause 0.2
+        assert eval "2 urgentes ficaram sem alerta" in universidade_resumo(universidade_atividade)
+        click id "uni_ia_abrir_b"
+        pause until eval universidade_atividade["abertos"] == ["a", "b"]
+        pause 0.2
+        assert eval "8 min com alarmes falsos" in universidade_resumo(universidade_atividade)
+        assert eval rw_uni_faixa_visivel("uni_ia_abrir_b") == rw_uni_altura
+        click id "uni_ia_usar_a"
+        pause until eval universidade_atividade.get("uso") == "a"
+        pause 0.2
+        assert eval "8º" in universidade_resumo(universidade_atividade) and "28 min" in universidade_resumo(universidade_atividade)
+        click id "uni_ia_usar_b"
+        pause until eval universidade_atividade.get("uso") == "b"
+        pause 0.2
+        assert eval "alarmes custam 8 min" in universidade_resumo(universidade_atividade)
+        assert eval rw_uni_faixa_visivel("uni_ia_usar_b") == rw_uni_altura
+        screenshot rw_insp.cap("universidade_ia_faixa", maior)
+        click id "uni_adiar"
+        advance until "Retorno da aula."
