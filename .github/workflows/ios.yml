@@ -46,10 +46,15 @@ jobs:
           project="$RUNNER_TEMP/requirements-whisper"
           xcode="$RUNNER_TEMP/xcode"
           mkdir "$project"
-          git archive HEAD game project.json | tar -x -C "$project" --exclude=game/tests
+          if [[ "$GITHUB_REF_NAME" == build/ios ]]; then
+            python3 tools/ios-itch-source.py "$project"
+            cp project.json "$project/"
+          else
+            git archive HEAD game project.json | tar -x -C "$project" --exclude=game/tests
+          fi
           export RENPY_PATH_TO_SAVES="$RUNNER_TEMP/renpy-saves"
           "$sdk/renpy.sh" launcher ios_create "$project" "$xcode"
-          version=$(sed -nE 's/^define config\.version = "([^":/]+)"$/\1/p' "$project/game/options.rpy")
+          version=$(tr -d '\r' < "$project/game/options.rpy" | sed -nE 's/^define config\.version = "([^":/]+)"$/\1/p')
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9-]+)?$ ]]
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${version%%-*}" "$xcode/Info.plist"
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" "$xcode/Info.plist"
