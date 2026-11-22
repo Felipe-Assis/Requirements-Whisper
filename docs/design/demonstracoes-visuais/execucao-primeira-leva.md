@@ -30,4 +30,8 @@ Reaproveitar os dados e os padrões de [exploração de interiores](../../../gam
 - Os testes do recorte cobrem cancelar, confirmar e revisitar quando aplicável. O carregamento e o rollback conservam as regras vigentes.
 - Conferir lint do SDK, testes do recorte e a partida integrada. Documentar onde a observação foi por captura, execução da tela ou emulação.
 
+## Imagem do notebook da Saúde
+
+A [moldura ilustrada](../../../game/images/evolucao/jogabilidade/notebook_bancada_saude.png) foi feita no Codex com ImageGen, usando o [enquadramento da avaliação](../../../game/images/cgs/s6.png) e o [notebook da república](../../../game/images/evolucao/jogabilidade/notebook_mesa_manha.png) como referências de traço e material. O arquivo tem 1536 × 1024 px com transparência. O painel interno útil vai aproximadamente de (174, 54) a (1361, 769). Ele deve receber conteúdo nativo do Ren’Py. Se o tamanho da tela exigir, a variante compacta preserva a mesma informação e usa menos moldura.
+
 O controle de implementação fica no run do Orca `run_750105403d39`. As evidências e os limites da leva são registrados na entrega.
