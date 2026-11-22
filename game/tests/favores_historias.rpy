@@ -56,7 +56,7 @@ init 998 python in rw_fh_piloto:
         if estado.passos > 1200:
             estado.ativo = False
             raise AssertionError("Percurso de favor sem término após 1200 interações")
-        folha = renpy.get_screen("favor_folha")
+        folha = renpy.get_screen("prova_questao") or renpy.get_screen("favor_folha")
         menu = renpy.get_screen("choice")
         if folha:
             opcoes = folha.scope.get("opcoes", ())
@@ -98,7 +98,7 @@ testsuite favores_historias:
         run Start()
         pause until screen "say"
         # O primeiro say do jogo é o T1, com a CG do quarto aberta: fecha antes de montar a cena de teste.
-        run Function(cg_retirar)
+        run Function(cg_retirar, False, False)
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ chosen_job = "saude"
@@ -215,7 +215,7 @@ testsuite favores_historias_fluxo:
         run Start()
         pause until screen "say"
         # O primeiro say do jogo é o T1, com a CG do quarto aberta: fecha antes de montar a cena de teste.
-        run Function(cg_retirar)
+        run Function(cg_retirar, False, False)
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ _preferences.text_cps = 0
