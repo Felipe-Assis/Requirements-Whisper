@@ -277,9 +277,10 @@ init 10 python:
             return
         dados = AMIGOS_DATA.get(cid)
         nome = __(dados["name"]) if dados else cid.replace("_", " ").capitalize()
+        # O primeiro 10 do contato vira uma frase a mais no mesmo cartão: sem outro aviso nem som.
         hud_avisar({"tipo": "amizade", "nome": nome, "img": dados.get("portrait") if dados else None,
-                    "delta": ("+" if delta > 0 else "−") + hud_num(abs(delta)),
-                    "total": hud_num(depois)})
+                    "delta": ("+" if delta > 0 else "−") + amizade_fmt(abs(delta)),
+                    "total": amizade_fmt(depois), "laco": amizade_laco_novo(cid)})
 
     def hud_ouvinte_energia(antes, depois, motivo):
         delta = depois - antes
@@ -628,7 +629,10 @@ screen hud_aviso_cartao(a, w=HUD_COLUNA_W):
                         text a["delta"] style "hud_texto" color cor size hud_tam(26) bold True
                         text _("amizade") style "hud_texto" color cor size hud_tam(20) yalign 0.7
                     text hud_curto(a["nome"]) style "hud_texto" size hud_tam(20)
-                    text _("Total {t} de 10").format(t=a["total"]) style "hud_dica" size hud_tam(16)
+                    if a.get("laco"):
+                        text _("Chegou a 10 de 10: laço firme") style "hud_dica" size hud_tam(16) bold True
+                    else:
+                        text _("Total {t} de 10").format(t=a["total"]) style "hud_dica" size hud_tam(16)
                 else:
                     text (sinal + " " + __(a["titulo"])) style "hud_texto" color cor size hud_tam(18) bold True prefer_emoji False
                     text hud_curto(a["nome"]) style "hud_texto" size hud_tam(21)
