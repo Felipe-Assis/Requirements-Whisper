@@ -64,7 +64,7 @@ testsuite autosave_marcos:
         $ persistent.autosave_marcos = True
         $ renpy.unlink_save("rw-autosave-marcos-1")
         run Start("scene_epilogo_conquistas_final")
-        advance until screen "projeto_painel"
+        advance until screen "epilogo_quarto"
         assert eval renpy.slot_json("rw-autosave-marcos-1")["_save_name"] == "Semana 8 concluída"
         assert screen "autosave_feedback"
 

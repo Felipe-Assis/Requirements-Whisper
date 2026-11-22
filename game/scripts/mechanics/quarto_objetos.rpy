@@ -54,6 +54,23 @@ screen quarto_ambiente(oculto=None):
     for oid, dados in QUARTO_OBJETOS.items():
         if oid != oculto and not getattr(store, "item_" + oid, False):
             add quarto_objeto_imagem(oid) pos dados["pos"]
+    # Foto que o jogador deixou no mural numa partida anterior (epilogo_vivo.rpy).
+    # Não dá item, ponto nem registro; sai com um toque.
+    $ lembranca = epi_lembranca()
+    if lembranca:
+        frame:
+            pos (152, 146)
+            background Solid("#efe6d2")
+            padding (8, 8)
+            add epi_foto(lembranca["cg"], 300, 169)
+        textbutton _("Tirar a foto do mural"):
+            style "epi_etiqueta"
+            id "quarto_foto_tirar"
+            anchor (0.5, 0.0)
+            pos (307, 392)
+            text_size epi_tam(22)
+            action Function(epi_tirar_lembranca)
+            alt (_("Tirar a foto do mural: {legenda}").format(legenda=epi_legenda(lembranca["cg"])))
 
 screen quarto_objetos(alvo):
     modal True
