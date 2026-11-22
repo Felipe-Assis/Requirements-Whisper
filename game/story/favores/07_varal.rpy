@@ -34,10 +34,16 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         $ cg_retirar()
         show favor_dora reacao at favor_corpo_varal_esquerda
         favor_dora "As molhadas vão para secagem. Não vou pendurar só para parecer que coube tudo."
+        # Ensaio opcional na corda: aberto por um botão durante estas falas, sem pausar o roteiro
+        # nem gravar nada no favor. A decisão continua na folha "O que aparece hoje".
+        show screen varal_ensaio_convite
         show favor_iara explicando at favor_corpo_varal_direita
+        "{i}Iara abre o envelope sobre o banco. Na corda, três pregadores continuam livres.{/i}"
         favor_iara "Quero comparar as três. Uma sozinha conta outra coisa."
         show favor_iara reacao at favor_corpo_varal_direita
         favor_iara "Se não couber hoje, prefiro combinar o que acontece depois."
+        hide screen varal_ensaio_convite
+        hide screen varal_ensaio
         call screen favor_folha(_("O que cabe no abrigo"), [(_("Passagem central"), _("Manter livre. Uma pessoa com carrinho precisa atravessar.")), (_("Linha disponível"), _("Três impressões leves. Molduras pesadas ficam fora do varal.")), (_("Materiais e autoria"), _("Aquarelas úmidas ficam com as autoras. Etiquetas são refeitas consultando o registro e quem fez a obra.")), (_("Três janelas"), _("Manhã, tarde e noite; a comparação pertence ao conjunto de Iara."))], origem=_("Montagem coberta · chuva desta cena"), imagem=favor_historia_asset("varal_impressoes", "artefatos"))
         call screen favor_folha(_("O que aparece hoje"), [(_("Nenhuma composição mostra tudo"), _("Guardar uma obra exige combinar o que acontece com ela depois."))], [("rodizio", _("Rodízio anunciado, com as três janelas juntas depois"), _("Primeiro grupo agora. Dora assume a troca; o segundo inclui as três janelas quando a mãe de Iara chegar.")), ("historia", _("Foto da tarde e história contada por Iara"), _("Iara escolhe uma foto. Você acompanha o começo da conversa até seu horário; ela pode parar.")), ("segunda_etapa", _("Guardar o conjunto para uma etapa a confirmar"), _("Obras menores hoje. As três janelas ficam protegidas, com data explicitamente pendente."))], origem=_("Decisão conversada com Dora e Iara"))
         if _return is False:
