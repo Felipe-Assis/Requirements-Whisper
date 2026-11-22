@@ -19,6 +19,7 @@ Este guia descreve o conteúdo implementado. Os planos e as pesquisas em outras 
 | Ver todos os personagens, aparições e quantidade de falas | [Fichas do elenco e falantes episódicos](personagens.md) |
 | Consultar perguntas, alternativas, gabaritos e bancadas | [Minigames e oficinas](minigames.md) · [gabaritos em dados](minigames-dados.md) |
 | Reaproveitar a identidade visual dos projetos | [Produtos e artefatos](produtos-e-artefatos.md) |
+| Escolher cores, foco e ações das telas | [Paletas e ações reconhecíveis](paletas-interface.md) |
 | Entender a pressão real da energia | [Diagnóstico de energia](energia.md) |
 | Entender trilha, ambiência, vozes e efeitos | [Direção de áudio](audio.md) |
 | Comparar o detalhamento entre partes | [Cobertura e balanceamento](balanceamento.md) |

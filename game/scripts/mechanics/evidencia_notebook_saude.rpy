@@ -87,22 +87,22 @@ init python:
             mae=(ficha["mae"] or __("(em branco)")))
 
 
+# A ficha aberta ganha a barra azul do produto além do fundo: o estado continua
+# visível em cinza e com o foco em outra linha.
 style sa_evo_nb_linha is byebyefumo_botao:
     padding (12, 6)
     xfill True
+    selected_background pal_caixa("#d6e0ec", barra="#173b74", barra_larg=8)
+    selected_hover_background pal_caixa("#173b74", "#d4ad5a", 3)
 
 style sa_evo_nb_linha_text is byebyefumo_botao_text
 
-# A saída precisa se destacar do painel claro, inclusive sem foco.
-style sa_evo_nb_saida is byebyefumo_botao:
-    background Solid("#173b74")
-    hover_background Solid("#2563eb")
+# A saída é navegação do jogo, não um botão do ByeByeFumo: petróleo cheio com
+# foco em latão (docs/guia/paletas-interface.md), separado do azul da marca.
+style sa_evo_nb_saida is pal_acao_primaria_clara:
     padding (26, 14)
 
-style sa_evo_nb_saida_text is byebyefumo_botao_text:
-    color "#ffffff"
-    hover_color "#ffffff"
-    bold True
+style sa_evo_nb_saida_text is pal_acao_primaria_clara_text
 
 # Uma ficha da cópia. A marca escrita ("nova", "indevida") acompanha a barra
 # lateral, para que o estado não dependa só da cor.
