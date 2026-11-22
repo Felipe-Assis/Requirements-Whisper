@@ -19,7 +19,8 @@ label favor_historia_catalogo(etapa="preparar"):
             return False
         call screen favor_folha(_("Três objetos, três condições"), [(_("Luminária verde"), _("Reservada até sexta. Fio trocado por Rosa; cúpula original com marca visível.")), (_("Caixa de costura"), _("Disponível para consulta. Fecho reparado e risco visível na tampa.")), (_("Vaso azul"), _("Exemplo já entregue. A foto mostra um reparo feito; não uma peça em estoque."))], origem=_("Informações confirmadas por Sérgio"), imagem=favor_historia_asset("sergio_cartoes", "artefatos"))
         favor_sergio "O botão diz ‘Comprar’. Temos uma mentira de cinco letras. Ninguém compra por essa página, sempre combina comigo."
-        call screen favor_folha(_("Duas maneiras de abrir a loja"), [(_("Ações reais"), _("Caixa: perguntar sobre a peça. Luminária: perguntar sobre a reserva, sem guardar lugar. Vaso: conhecer o reparo."))], [("catalogo", _("Abrir pelo que pode ser consultado agora"), _("Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra.")), ("vitrine", _("Manter peças e histórias com estados ao lado"), _("Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue."))], origem=_("Página local · sem checkout nem publicação"))
+        favor_sergio "Fiz duas páginas. As duas dizem a verdade; só não dizem na mesma ordem."
+        call screen catalogo_paginas(_("Duas maneiras de abrir a loja"), [(_("Ações reais"), _("Caixa: perguntar sobre a peça. Luminária: perguntar sobre a reserva, sem guardar lugar. Vaso: conhecer o reparo."))], [("catalogo", _("Abrir pelo que pode ser consultado agora"), _("Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra.")), ("vitrine", _("Manter peças e histórias com estados ao lado"), _("Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue."))], origem=_("Página local · sem checkout nem publicação"))
         if _return is False:
             return False
         $ favor_escolher("catalogo", "formato", _return)
@@ -47,6 +48,7 @@ label favor_historia_catalogo(etapa="preparar"):
         favor_sergio "Foi embora. E olha: troquei sozinho."
         call convivencia_trocar_contato("favor_sergio")
         $ favor_historia_pessoa("sergio", "retorno_neutral")
+        $ catalogo_mostrar_expositor()
         if favor_historia_valor("catalogo", "formato") == "catalogo":
             favor_sergio "A caixa continua na abertura. A luminária foi para ‘Peças que passaram por aqui’."
         else:
@@ -85,4 +87,5 @@ label favor_historia_catalogo(etapa="preparar"):
         $ favor_retornar("catalogo", "continuidade")
     $ renpy.hide("favor_pessoa")
     $ renpy.hide("favor_banco")
+    $ renpy.hide("catalogo_expositor")
     return True
