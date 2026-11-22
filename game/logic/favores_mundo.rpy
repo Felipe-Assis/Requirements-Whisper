@@ -276,9 +276,19 @@ init 6 python:
             ("luminaria", "sergio_luminaria", "objetos", (700, 940), (330, 240), _("Luminária reservada"),
              lambda: not _fetapa("catalogo", "retorno"),
              lambda: _("Luminária de haste flexível, reservada. Olhar não guarda outra igual nem compra: a loja combina tudo por telefone ou no balcão.")),
+            # Depois do retorno, o expositor ocupa o lugar da luminária com o arranjo da abertura confirmada.
+            ("expositor", "sergio_expositor_catalogo", "objetos", (650, 960), (400, 270), _("Expositor de cartões"),
+             lambda: _fetapa("catalogo", "retorno") and _fe("catalogo", "formato") == "catalogo",
+             lambda: _("Na frente, os cartões do que dá para consultar hoje. No outro compartimento, Reservados e Peças que passaram por aqui. Sérgio troca um cartão de lugar quando a peça muda.")),
+            ("expositor", "sergio_expositor_vitrine", "objetos", (650, 960), (400, 270), _("Expositor de cartões"),
+             lambda: _fetapa("catalogo", "retorno") and _fe("catalogo", "formato") == "vitrine",
+             lambda: _("Cada peça tem o cartão grande e uma tira com a história e o estado. ‘Já entregue’ fica escrito, não escondido.")),
             ("caixa", "sergio_caixa", "objetos", (960, 960), (230, 150), _("Caixa de costura"),
              lambda: True,
-             lambda: _("Caixa de costura com um risco na tampa. Perguntar sobre ela é uma conversa com Sérgio.")),
+             lambda: {"visivel": _("Na etiqueta da caixa: ‘Risco visível na tampa; ver foto’. A palavra ‘pequeno’ saiu."),
+                      "detalhe_pendente": _("Na etiqueta da caixa: ‘Foto de detalhe pendente’. Sérgio não finge que já tirou.")}.get(
+                          _fe("catalogo", "risco") if _fetapa("catalogo", "retorno") else None,
+                          _("Caixa de costura com um risco na tampa. Perguntar sobre ela é uma conversa com Sérgio."))),
             ("vaso", "sergio_vaso", "objetos", (1140, 950), (170, 190), _("Vaso reparado"),
              lambda: True,
              lambda: _("Vaso com uma emenda visível. A condição fica escrita, não escondida.")),
@@ -488,7 +498,10 @@ init 6 python:
             return __("{base}\n\nReceita do que foi servido, com as quantidades. Ela não produz ingredientes.").format(base=base)
         if item_id == "sergio_folha_catalogo":
             e = _favor_ler("catalogo")["escolhas"]
-            return __("{base}\n\nFolha dobrada com as anotações da revisão. A atualização da loja é feita por Sérgio; esta folha não reserva nenhuma peça.").format(base=base)
+            abertura = {"catalogo": __("Abertura: pelo que dá para consultar agora. Caixa primeiro, luminária em Reservados, vaso no arquivo de reparos."),
+                        "vitrine": __("Abertura: peças e histórias juntas, com o estado escrito ao lado de cada uma.")}.get(e.get("formato"), "")
+            return __("{base}\n\n{abertura}\n\nFolha dobrada com as anotações da revisão. A atualização da loja é feita por Sérgio; esta folha não reserva nenhuma peça.").format(
+                base=base, abertura=abertura).replace("\n\n\n\n", "\n\n")
         return base
 
     def favores_documentos(rota=None):
