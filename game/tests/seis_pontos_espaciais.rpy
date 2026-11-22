@@ -75,7 +75,7 @@ testsuite seis_pontos_espaciais:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         run Jump("rw_espacial_campus")
-        advance until "três folhas"
+        advance until "conduz a atividade como convidada da aula aberta"
         assert eval renpy.showing("campus_aula_material")
         $ hud_avisos_limpar()
         pause .2

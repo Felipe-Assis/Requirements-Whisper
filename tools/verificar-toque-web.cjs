@@ -129,6 +129,18 @@ async function verificar(browser, url, perfil, rota, pasta) {
     await esperar(() => visivel('say'), 'A candidatura não retornou à história');
     assert.equal(await ler('result=chosen_job'), rota);
 
+    // Abrir a ementa no notebook não muda tempo, energia nem presença.
+    const situacaoCurso = () => ler("result=[game_hour,game_minute,energia_semana,im_minutos,dict(universidade_caderno)]");
+    const antesDaLeitura = await situacaoCurso();
+    await ler("renpy.show_screen('notebook_registros'); renpy.restart_interaction(); result=True");
+    await botao('notebook_registros', 'notebook_aba_documentos');
+    await botao('notebook_registros', 'notebook_ementa_curso');
+    assert.equal(await ler("result=renpy.get_screen('universidade_ementa_tela').scope['doc']['id']"), 'universidade_ementa_' + rota);
+    assert.equal(await ler('result="Quem é o próximo da fila?" in renpy.get_screen("universidade_ementa_tela").scope["doc"]["corpo"]'), true);
+    await botao('universidade_ementa_tela', 'uni_ementa_fechar');
+    await botao('notebook_registros', 'notebook_fechar');
+    assert.deepEqual(await situacaoCurso(), antesDaLeitura);
+
     // As oficinas são abertas em estados isolados para testar o texto depois do currículo.
     await ler("renpy.show_screen('escrita_input',prompt='Requisito',pedido='Pedido da equipe.',etapa=1,eid='saude_escrita'); renpy.restart_interaction(); result=True");
     await editar('escrita_input', 'input');

@@ -223,6 +223,11 @@ screen notebook_registros():
                     style "nb_texto"
                     id "notebook_progresso"
                     yalign 0.5
+                if aba == "documentos" and projeto_escolhido:
+                    textbutton _("Ementa do curso aberto"):
+                        style "nb_botao"
+                        id "notebook_ementa_curso"
+                        action Show("universidade_ementa_tela", rota=current_route())
                 textbutton _("Fechar (Esc ou N)"):
                     style "nb_botao"
                     xalign 1.0

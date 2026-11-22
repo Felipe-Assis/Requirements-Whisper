@@ -69,6 +69,25 @@ testsuite notebook_acoes:
         assert eval notebook_documento_acoes("st_doc_beta") == []
         assert eval rw_nb_estado()[:6] == rw_nb_antes[:6]
 
+    testcase ementa_abre_sem_entrar_na_aula:
+        $ rw_nb_antes = (rw_nb_estado(), energia_semana, im_minutos)
+        $ rw_nb_curso = (dict(universidade_caderno), dict(universidade_apoios), dict(universidade_atividade))
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_aba_documentos"
+        click id "notebook_ementa_curso"
+        pause until screen "universidade_ementa_tela"
+        $ rw_nb_ementa = renpy.get_screen("universidade_ementa_tela").scope["doc"]
+        assert eval rw_nb_ementa["id"] == "universidade_ementa_startup"
+        assert eval "Quem é o próximo da fila?" in rw_nb_ementa["corpo"]
+        assert not screen "universidade_aula"
+        click id "uni_ementa_fechar"
+        assert not screen "universidade_ementa_tela"
+        assert screen "notebook_registros"
+        assert eval renpy.get_screen("notebook_registros").scope["aba"] == "documentos"
+        assert eval rw_nb_antes == (rw_nb_estado(), energia_semana, im_minutos)
+        assert eval rw_nb_curso == (universidade_caderno, universidade_apoios, universidade_atividade)
+
 # Documento ou mensagem aberta: lista e leitura rolam separadas.
 init python:
     def rw_nb_texto_longo():

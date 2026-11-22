@@ -55,6 +55,7 @@ class CampusRoutineTests(unittest.TestCase):
                    "current_route": lambda: "saude", "route_data": lambda rota=None: self.route,
                    "renpy": SimpleNamespace(log=lambda *a: None, notify=lambda *a: None, has_image=lambda *a: False),
                    "energia_cansaco": lambda: False, "energia_gastar": self.spend,
+                   "universidade_todas_guardadas": lambda rota=None: False,
                    "mentoria_dados": lambda rota=None: None, "mentoria_proximo": lambda rota=None: None,
                    "MAPA_LUGARES": {"predio_projeto": {"bairro": "campus"}},
                    "MAPA_ICONE_ACAO": {}, "MAPA_MEIOS": {}, "ROUTES": {"saude": self.route, "startup": {"mapa": {"pois": []}}, "corporativo": {"mapa": {"pois": []}}}}
@@ -70,6 +71,13 @@ class CampusRoutineTests(unittest.TestCase):
 
     def spend(self, n, reason):
         self.store.energia_semana -= n
+
+    def test_class_preview_stays_an_invitation_until_the_last_sheet(self):
+        todas_guardadas = {"saude": False, "startup": True}
+        self.ns["universidade_todas_guardadas"] = todas_guardadas.get
+        rotulo = self.ns["im_rotulo"]
+        self.assertEqual(self.ns["IM_ACOES"]["aula"]["nome"], rotulo("aula", None, rota="saude"))
+        self.assertEqual("Rever as folhas do curso aberto", rotulo("aula", None, rota="startup"))
 
     def test_two_optional_commitments_use_same_time_and_week_record(self):
         self.assertEqual(["aula", "grupo"], [o["acao"] for o in self.ns["im_opcoes"](1)])

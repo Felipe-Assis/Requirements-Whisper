@@ -642,8 +642,8 @@ init python:
             r = __("Conversar de passagem com {nome}").format(nome=convivencia_nome(alvo))
         elif acao == "grupo":
             r = campus_titulo_grupo(rota)
-        elif acao == "aula" and len(getattr(store, "universidade_caderno", {}).get(im_rota(rota), {})) == 3:
-            r = __("Revisitar a aula aberta · três folhas já guardadas")
+        elif acao == "aula" and universidade_todas_guardadas(im_rota(rota)):
+            r = __("Rever as folhas do curso aberto")
         else:
             r = __(IM_ACOES[acao]["nome"])
         if com_local and poi and acao in ("observar", "estudar", "descansar", "aula", "grupo"):
