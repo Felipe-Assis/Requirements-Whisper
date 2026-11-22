@@ -308,3 +308,57 @@ testsuite oficina_trocado:
         assert eval renpy.get_widget("st_gastos_tela", "st_gastos_feedback").style.size == 34
         keysym "K_ESCAPE"
         pause until "Retorno da bancada"
+
+    # Folha "Quem é o próximo da fila?" preparada com a ideia da identidade (observação
+    # só com evidência da amostra; ver st_gastos_ensaiar).
+    testcase identidade_da_fila_registra_a_evidencia_do_ensaio_real:
+        $ universidade_caderno.setdefault("startup", {})["fila"] = {"semana": 3, "modo": "exemplo", "ideia": "identidade", "experimento": {}, "aplicacao": None, "primeira_acao": "", "observacao": ""}
+        $ universidade_apoiar("fila")
+        $ st_gastos_patch("confirmar")
+        $ st_gastos_ensaiar()
+        assert eval universidade_caderno["startup"]["fila"]["aplicacao"]["operacao"] == "ensaio"
+        assert eval "AL-18" in universidade_caderno["startup"]["fila"]["aplicacao"]["detalhe"]["observacao"]
+        assert eval "AL-17" in universidade_caderno["startup"]["fila"]["aplicacao"]["detalhe"]["observacao"] and "TR-09" in universidade_caderno["startup"]["fila"]["aplicacao"]["detalhe"]["observacao"]
+        assert eval "observacoes" not in universidade_caderno["startup"]["fila"]["aplicacao"]["detalhe"]
+
+    testcase identidade_nao_credita_leitura_nem_exemplo_mostrado:
+        $ universidade_caderno.setdefault("startup", {})["fila"] = {"semana": 3, "modo": "exemplo", "ideia": "identidade", "experimento": {}, "aplicacao": None, "primeira_acao": "", "observacao": ""}
+        $ universidade_apoiar("fila")
+        $ aprendizagem_orientar("oficina_startup_exclusao")
+        assert eval universidade_caderno["startup"]["fila"]["aplicacao"] is None
+        $ st_gastos_resolver()
+        assert eval st_gastos_pronto()
+        assert eval universidade_caderno["startup"]["fila"]["aplicacao"] is None
+
+    testcase identidade_nao_credita_versao_anterior_configuracao_nem_resto_errado:
+        parameter caso = ["versao_anterior", "preco_do_transporte", "outro_valor", "entrada_ausente"]
+        $ universidade_caderno.setdefault("startup", {})["fila"] = {"semana": 3, "modo": "exemplo", "ideia": "identidade", "experimento": {}, "aplicacao": None, "primeira_acao": "", "observacao": ""}
+        $ universidade_apoiar("fila")
+        if eval caso != "versao_anterior":
+            $ st_gastos_patch("confirmar")
+        if eval caso == "preco_do_transporte":
+            $ st_gastos_acao("editar", "TR-09", 1500)
+        if eval caso == "outro_valor":
+            $ st_gastos_acao("editar", "LI-04", 3500)
+        if eval caso == "entrada_ausente":
+            $ st_gastos_acao("abrir", "AL-18")
+            $ st_gastos_acao("confirmar")
+        $ st_gastos_ensaiar()
+        assert eval universidade_caderno["startup"]["fila"]["aplicacao"] is None
+
+    testcase identidade_guarda_so_a_primeira_aplicacao_e_nao_toma_o_lugar_do_criterio:
+        $ universidade_caderno.setdefault("startup", {})["criterio"] = {"semana": 3, "modo": "exemplo", "ideia": "antes_depois", "experimento": {}, "aplicacao": None, "primeira_acao": "", "observacao": ""}
+        $ universidade_caderno["startup"]["fila"] = {"semana": 3, "modo": "exemplo", "ideia": "identidade", "experimento": {}, "aplicacao": None, "primeira_acao": "", "observacao": ""}
+        $ universidade_apoiar("criterio")
+        $ universidade_apoiar("fila")
+        $ st_gastos_ensaiar()
+        assert eval universidade_caderno["startup"]["criterio"]["aplicacao"]["detalhe"]["patch"] == "abrir"
+        assert eval universidade_caderno["startup"]["fila"]["aplicacao"] is None
+        $ st_gastos_patch("confirmar")
+        $ st_gastos_ensaiar()
+        $ rw_primeira = repr(universidade_caderno["startup"]["fila"]["aplicacao"])
+        assert eval "AL-18" in rw_primeira
+        assert eval universidade_caderno["startup"]["criterio"]["aplicacao"]["detalhe"]["patch"] == "abrir"
+        $ st_gastos_acao("repor")
+        $ st_gastos_ensaiar()
+        assert eval repr(universidade_caderno["startup"]["fila"]["aplicacao"]) == rw_primeira

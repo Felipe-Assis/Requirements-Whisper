@@ -105,7 +105,7 @@ init python:
         store.st_oficina_gastos = estado
         return True
 
-    def st_gastos_ensaiar():
+    def st_gastos_ensaiar(apoio=False):
         if not store.st_oficina_gastos or store.st_oficina_gastos["pendente"]:
             return False
         estado = deepcopy(store.st_oficina_gastos)
@@ -137,11 +137,23 @@ init python:
         projeto_registrar_ensaio("startup")
         cancelar = casos["cancelar"]
         if "universidade_registrar_operacao" in globals() and any(l["id"] == alvo for l in cancelar["antes"]):
-            universidade_registrar_operacao("startup", "ensaio", {"revisao": estado["revisao"], "patch": estado["patch"],
+            detalhe = {"revisao": estado["revisao"], "patch": estado["patch"],
                 "casos": {c: r["ok"] for c, r in casos.items()}, "cancelamento": {
                     "alvo": alvo, "presente": any(l["id"] == alvo for l in cancelar["depois"]),
-                    "total_antes": sum(l["valor"] for l in cancelar["antes"]), "total_depois": cancelar["total"]}})
+                    "total_antes": sum(l["valor"] for l in cancelar["antes"]), "total_depois": cancelar["total"]}}
+            if not apoio and _st_gastos_identidade_ok(estado, casos["confirmar"]):
+                detalhe["observacoes"] = {"identidade": __("Conferi pelo ID, não pela descrição: ao confirmar, saiu só o AL-18, o segundo lançamento do recibo C-071. O AL-17 e o transporte TR-09, que custa o mesmo {valor}, continuaram na lista.").format(
+                    valor=st_gastos_dinheiro(2000))}
+            universidade_registrar_operacao("startup", "ensaio", detalhe)
         return True
+
+    def _st_gastos_identidade_ok(estado, confirmar):
+        # Só vale a amostra original (AL-17 e TR-09 com o mesmo preço), a versão candidata
+        # e um exemplo que a própria pessoa rodou; mostrar a solução não entra aqui.
+        amostra = st_gastos_fixture()
+        return bool(estado["patch"] == "confirmar" and estado["linhas"] == amostra and confirmar["ok"]
+            and confirmar["antes"] == amostra
+            and confirmar["depois"] == [l for l in amostra if l["id"] != "AL-18"])
 
     def st_gastos_primeira_comparacao():
         nota = store.universidade_caderno.get("startup", {}).get("criterio", {})
@@ -189,9 +201,9 @@ init python:
         # Falhar por ausência de AL-18 não demonstra a remoção prematura.
         if not st_gastos_antes_valido(antes):
             st_gastos_patch("abrir")
-            st_gastos_ensaiar()
+            st_gastos_ensaiar(apoio=True)
         st_gastos_patch("confirmar")
-        st_gastos_ensaiar()
+        st_gastos_ensaiar(apoio=True)
         st_gastos_guardar()
         store.st_oficina_gastos["feedback"] = _("Antes, cancelar perdia o gasto. Agora só a confirmação remove AL-18; cancelar e desfazer preservam a lista e o total. Veja os rastros e incorpore esta revisão em Revisar entrega.")
         return st_gastos_pronto()
