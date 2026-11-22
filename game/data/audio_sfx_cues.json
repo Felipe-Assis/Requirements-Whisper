@@ -11,7 +11,7 @@
   {
     "character": null,
     "actor": "st_mentora",
-    "text": "[NOME_ST_MENTORA] escreve com caneta para vidro, em letra grande:",
+    "text": "[NOME_ST_MENTORA] recolhe os post-its antigos e escreve com caneta para vidro, em letra grande:",
     "sfx": "pen_mark",
     "volume": 0.32,
     "reason": "Escreve agora as quatro colunas no vidro; não sonorizar os post-its só por serem citados.",

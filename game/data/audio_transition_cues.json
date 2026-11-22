@@ -50,8 +50,8 @@
   },
   {
     "character": null,
-    "text": "Você chega à sala de estudo. Há noventa minutos livres. A reserva organiza a noite; participar continua sendo uma escolha.",
-    "source": "game/scripts/mechanics/agenda_semanal.rpy:156",
+    "text": "Você chega à sala de estudo. Há noventa minutos livres. A reserva organiza a noite; participar continua sendo uma escolha. Na mesa, alguém deixou um bloquinho de post-its ao lado de um livro aberto.",
+    "source": "game/scripts/mechanics/agenda_semanal.rpy:220",
     "event": "scene_arrive",
     "reason": "Chegada explícita à noite do campus; agenda_noite inicia diretamente na sala, sem chamar im_trajeto_telas. Apenas sinal de chegada, uma vez na entrada, sem sons durante reservas ou redraws."
   }
