@@ -24,8 +24,17 @@ def player():
     renpy.music.get_pause.return_value = False
     ns.update(store=store, renpy=renpy, RW_AUDIO_ASSETS={'music': {'a': 'a.ogg', 'b': 'b.ogg', 'menu': 'menu.ogg'}},
               rw_audio_allowed=lambda: True, rw_audio_background=lambda: 'bg campus_sala_dia',
-              rw_audio_music_stop=Mock(), rw_audio_tick=Mock(), __=lambda s: s)
+              rw_audio_music_stop=Mock(), rw_audio_tick=Mock(), rw_audio_ui=Mock(), __=lambda s: s,
+              persistent=SimpleNamespace(rw_player_dica_vista=False), **data())
     return ns, store, renpy
+
+
+def data():
+    # Os define do arquivo de dados viram atribuições Python; _() é identidade.
+    source = (ROOT / 'game/data/music_player.rpy').read_text(encoding='utf-8').replace('define ', '')
+    ns = {'_': lambda s: s}
+    exec(compile(source, 'music_player_data', 'exec'), ns)
+    return {k: ns[k] for k in ('RW_PLAYER_TITLES', 'RW_PLAYER_FAMILIAS', 'RW_PLAYER_FAMILIA_DE')}
 
 
 class MusicPlayerTests(unittest.TestCase):
@@ -36,6 +45,7 @@ class MusicPlayerTests(unittest.TestCase):
         self.assertTrue(ns['rw_player_receive']())
         self.assertTrue(s.rw_player_owned)
         self.assertFalse(ns['rw_player_receive']())
+        ns['rw_audio_ui'].assert_called_once_with('reward_object', 2)
 
     def test_collection_requires_real_start_and_excludes_menu_skip_and_pause(self):
         ns, s, r = player()
@@ -86,6 +96,84 @@ class MusicPlayerTests(unittest.TestCase):
         self.assertEqual(f('b.ogg', 'bg another', 'scene_y'), 'a.ogg')
         ns['rw_player_pause'](end_day=True)
         self.assertIsNone(s.rw_player_selected)
+
+    def test_filtered_list_neighbours_and_orphan_selection(self):
+        ns, s, r = player()
+        s.rw_player_found = ['menu', 'gone', 'a', 'b']
+        s.rw_player_selected = 'gone'
+        self.assertEqual(ns['rw_player_faixas'](), ['a', 'b'])
+        self.assertIsNone(ns['rw_player_escolhida']())
+        self.assertIsNone(ns['rw_player_vizinha']('a', -1))
+        self.assertEqual(ns['rw_player_vizinha']('a', 1), 'b')
+        self.assertIsNone(ns['rw_player_vizinha']('b', 1))
+        self.assertIsNone(ns['rw_player_vizinha']('gone', 1))
+        r.music.get_playing.return_value = 'b.ogg'
+        self.assertEqual(ns['rw_player_inicio_visor'](), 'b')
+        s.rw_player_found = ['gone']
+        self.assertIsNone(ns['rw_player_inicio_visor']())
+
+    def test_play_and_release_cues_only_on_effective_change(self):
+        ns, s, r = player()
+        s.rw_player_owned = True; s.rw_player_found = ['a']
+        ns['rw_player_tocar']('a'); ns['rw_player_tocar']('a')
+        ns['rw_audio_ui'].assert_called_once_with('ui_toggle_on')
+        self.assertTrue(ns['persistent'].rw_player_dica_vista)
+        ns['rw_audio_ui'].reset_mock()
+        ns['rw_player_soltar'](); ns['rw_player_soltar']()
+        ns['rw_audio_ui'].assert_called_once_with('ui_toggle_off')
+        self.assertIsNone(s.rw_player_selected)
+
+    def test_playing_state_needs_confirmed_start(self):
+        ns, s, r = player()
+        s.rw_player_owned = True; s.rw_player_found = ['a', 'b']; s.rw_player_selected = 'a'
+        ns['rw_player_mudo'] = lambda: False
+        r.music.get_playing.return_value = 'a.ogg'
+        for pos in (None, 0):
+            r.music.get_pos.return_value = pos
+            self.assertIn('Aguardando', ns['rw_player_estado']('a'))
+        r.music.get_pos.return_value = .3
+        self.assertTrue(ns['rw_player_estado']('a').startswith('Tocando agora.'))
+        r.music.get_pause.return_value = True
+        self.assertIn('Aguardando', ns['rw_player_estado']('a'))
+        r.music.get_pause.return_value = False
+        r.music.get_playing.return_value = None; r.music.get_pos.return_value = None
+        self.assertIn('silêncio', ns['rw_player_estado']('a'))
+        r.music.get_playing.return_value = 'b.ogg'
+        self.assertTrue(ns['rw_player_estado']('b').startswith('Na coleção.'))
+        r.music.get_pos.return_value = .1
+        self.assertEqual(ns['rw_player_estado']('b'), 'Tocando agora na trilha da história.')
+        ns['_rw_player_ultimo'] = None; r.restart_interaction.reset_mock()
+        ns['rw_player_atualizar'](); ns['rw_player_atualizar']()
+        r.restart_interaction.assert_called_once()
+
+    def test_epilogue_hand_back_keeps_collection(self):
+        ns, s, r = player()
+        s.rw_player_owned = True; s.rw_player_found = ['a']; s.rw_player_selected = 'a'
+        s.rw_player_silence = ('bg x', 'y')
+        ns['rw_player_devolver_roteiro']()
+        self.assertIsNone(s.rw_player_selected); self.assertIsNone(s.rw_player_silence)
+        self.assertEqual(s.rw_player_found, ['a']); self.assertTrue(s.rw_player_owned)
+        ns['rw_audio_tick'].assert_called()
+
+    def test_every_track_has_a_place_family_with_existing_art(self):
+        import json, re
+        music = json.loads((ROOT / 'game/data/audio_local.json').read_text(encoding='utf-8'))['assets']['music']
+        d = data()
+        keys = [k for k in music if k != 'menu']
+        self.assertEqual(len(keys), 55)
+        sem_lugar = [k for k in keys if k not in d['RW_PLAYER_FAMILIA_DE']]
+        self.assertEqual(sorted(sem_lugar), ['epilogo_reflexivo', 'patio_animal'])
+        self.assertEqual(set(d['RW_PLAYER_FAMILIA_DE'].values()) - set(d['RW_PLAYER_FAMILIAS']), set())
+        self.assertIn('caminho', d['RW_PLAYER_FAMILIAS'])
+        images = set()
+        for f in (ROOT / 'game').rglob('*.rpy'):
+            images.update(re.findall(r'^\s*image (bg [a-z0-9_]+)', f.read_text(encoding='utf-8'), re.M))
+        capas = [f['capa'] for f in d['RW_PLAYER_FAMILIAS'].values()]
+        self.assertEqual(len(capas), len(set(capas)), 'uma arte por família')
+        for capa in capas:
+            self.assertIn(capa, images)
+        for k in keys:
+            self.assertIn(k, d['RW_PLAYER_TITLES'])
 
 
 if __name__ == '__main__':

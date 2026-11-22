@@ -28,3 +28,51 @@ define RW_PLAYER_TITLES = {
     "startup_tensao": _("Conferir antes de seguir"), "terraco": _("No terraço"),
     "varal": _("Depois da chuva"),
 }
+
+# Visor do tocador: uma arte que já existe por família de lugar. A família vem
+# do lugar onde o tema toca (bindings do manifesto) ou da história do favor
+# (rw_audio_direction). A linha descreve o tema, não afirma que a pessoa
+# esteve lá: a coleção não guarda o local da descoberta.
+define RW_PLAYER_FAMILIAS = {
+    "quarto": {"capa": "bg quarto_noite", "linha": _("Tema do quarto, quando o dia acaba e a luz continua acesa.")},
+    "trajeto": {"capa": "bg transito_tarde", "linha": _("Tema dos trajetos pela cidade, entre um compromisso e outro.")},
+    "campus": {"capa": "bg campus_sala_dia", "linha": _("Tema das salas do campus, de aula, estudo e prova.")},
+    "refeitorio": {"capa": "bg refeitorio_tarde", "linha": _("Tema da hora do almoço, com bandejas e mesas cheias.")},
+    "cafe": {"capa": "bg cafe_esquina_tarde", "linha": _("Tema dos cafés da cidade, com xícara e conversa baixa.")},
+    "orla": {"capa": "bg aterro_parque_tarde", "linha": _("Tema do Aterro e da orla, com vento e campo aberto.")},
+    "cineclube": {"capa": "bg favor_cine_foyer", "linha": _("Tema do foyer do cineclube, antes de as luzes baixarem.")},
+    "galeria": {"capa": "bg favor_galeria_corredor", "linha": _("Tema da Galeria Estação, entre corredor, balcão e bancada.")},
+    "feira": {"capa": "bg favor_praca_feira", "linha": _("Tema da feira da praça, com mesas e trocas.")},
+    "academia": {"capa": "bg favor_academia_estudio", "linha": _("Tema da academia de bairro, cada um no seu ritmo.")},
+    "pontes": {"capa": "bg favor_pontes_entrada", "linha": _("Tema do Centro Pontes, onde a semana encontra o bairro.")},
+    "joice": {"capa": "bg joice_casa_tarde", "linha": _("Tema das histórias com a Joice, recortes e caminhos.")},
+    "republica": {"capa": "bg favor_republica_cozinha", "linha": _("Tema da república, com cozinha dividida e mesa posta.")},
+    "saude": {"capa": "bg escritorio_interior_manha", "linha": _("Tema da equipe de saúde, entre consultório e escritório.")},
+    "startup": {"capa": "bg startup_coworking_tarde", "linha": _("Tema do Trocado, entre o coworking e o terraço.")},
+    "corporativo": {"capa": "bg compasso_escritorio_tarde", "linha": _("Tema do Grupo Vértice, entre central, arquivo e servidores.")},
+    # Fallback temático: tema sem lugar único ou chave desconhecida.
+    "caminho": {"capa": "bg quarto_manha", "linha": _("Um tema que não pertence a um lugar só.")},
+}
+
+define RW_PLAYER_FAMILIA_DE = {
+    "casa": "quarto", "casa_noite": "quarto",
+    "cidade": "trajeto", "metro": "trajeto", "onibus": "trajeto",
+    "campus": "campus", "campus_noite": "campus", "estudo": "campus", "favor_helena": "campus",
+    "refeitorio": "refeitorio",
+    "cafe": "cafe",
+    "orla_parque": "orla", "varal": "orla", "favor_varal": "orla", "favor_campeonato": "orla",
+    "cineclube": "cineclube", "favor_cineclube": "cineclube",
+    "galeria": "galeria", "favor_nara": "galeria", "favor_sergio": "galeria",
+    "feira": "feira", "favor_feira": "feira",
+    "academia": "academia", "favor_academia": "academia",
+    "pontes": "pontes", "favor_voluntariado": "pontes", "favor_animais": "pontes",
+    "joice": "joice", "joice_chuva": "joice", "joice_noite": "joice", "jardim": "joice", "favor_joice": "joice",
+    "republica": "republica", "favor_jantar": "republica",
+    "ambulatorio": "saude", "saude_celebracao": "saude", "saude_escritorio": "saude",
+    "saude_escuta": "saude", "saude_foco": "saude",
+    "startup": "startup", "startup_apresentacao": "startup", "startup_celebracao": "startup",
+    "startup_foco": "startup", "startup_tensao": "startup", "terraco": "startup",
+    "corporativo": "corporativo", "corporativo_celebracao": "corporativo", "corporativo_foco": "corporativo",
+    "corporativo_plantao": "corporativo", "corporativo_tensao": "corporativo",
+    "cab": "corporativo", "arquivo": "corporativo", "servidores": "corporativo",
+}
