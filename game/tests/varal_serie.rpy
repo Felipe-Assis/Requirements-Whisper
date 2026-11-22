@@ -84,6 +84,10 @@ testsuite varal_serie:
         $ favor_concluir("varal_chuva", "montagem_confirmada")
         $ rw_pv_label, rw_pv_poi, rw_pv_etapa = "favor_historia_varal_chuva", "favor_aterro", "retorno"
         run Jump("rw_pv_chamar")
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
         advance until "Troquei no horário combinado."
         assert eval varal_periodos() == () and renpy.showing("varal_exposicao")
         advance until "Na linha do abrigo"
@@ -119,6 +123,10 @@ testsuite varal_serie:
         $ favor_concluir("varal_chuva", "montagem_confirmada")
         $ rw_pv_label, rw_pv_poi, rw_pv_etapa = "favor_historia_varal_chuva", "favor_aterro", "retorno"
         run Jump("rw_pv_chamar")
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
         if eval composicao == "historia":
             advance until "Só a fotografia da tarde"
             assert eval varal_periodos() == ("tarde",)
