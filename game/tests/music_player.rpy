@@ -16,7 +16,8 @@ testsuite music_player:
 
     before testcase:
         python hide:
-            renpy._rw_mp_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, _preferences.get_mute("music"))
+            renpy._rw_mp_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, _preferences.get_mute("music"), persistent.rw_player_dica_vista)
+            persistent.rw_player_dica_vista = True
             _preferences.text_cps = 0
             _preferences.transitions = 0
         if not screen "main_menu":
@@ -36,10 +37,11 @@ testsuite music_player:
         $ favores_dados = {}
 
     after testcase:
+        run Function(renpy.music.set_pause, False, channel="music")
         run Hide("music_player")
         run Hide("inventory_screen")
         python hide:
-            persistent.texto_maior, _preferences.text_cps, _preferences.transitions, muted = renpy._rw_mp_prefs
+            persistent.texto_maior, _preferences.text_cps, _preferences.transitions, muted, persistent.rw_player_dica_vista = renpy._rw_mp_prefs
             _preferences.set_mute("music", muted)
             del renpy._rw_mp_prefs
 
@@ -100,14 +102,14 @@ testsuite music_player:
         run Function(renpy.set_focus, "music_player", "player_faixa_favor_campeonato")
         keysym "K_RETURN"
         assert eval rw_player_selected == "favor_campeonato"
-        screenshot "X:/dev-tmp/Requirements-Whisper/favores-piloto-20261114/player_%s.png" % maior
+        screenshot rw_insp.cap("tocador_lista_longa", maior)
         run Function(renpy.set_focus, "music_player", "player_automatico")
         keysym "K_RETURN"
         assert eval rw_player_selected is None
         keysym "K_ESCAPE"
         pause until not screen "music_player"
         assert screen "inventory_screen"
-        screenshot "X:/dev-tmp/Requirements-Whisper/favores-piloto-20261114/mochila_%s.png" % maior
+        screenshot rw_insp.cap("tocador_volta_mochila", maior)
 
     testcase selecao_salva_na_mesma_visita_showmenu:
         $ rw_player_owned = True
@@ -210,3 +212,125 @@ testsuite music_player:
         run Function(rw_audio_tick)
         pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"]["varal"] timeout 5
         assert eval rw_player_selected == "varal"
+
+    testcase visor_folheia_sem_tocar_e_tocar_escolhe:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_player_owned = True
+        $ rw_player_found = ["cafe", "joice", "varal"]
+        run Show("music_player")
+        pause until screen "music_player"
+        assert eval renpy.get_screen_variable("visor", screen="music_player") == "cafe"
+        screenshot rw_insp.cap("tocador_fluxo_1_visor", maior)
+        # Anterior na primeira faixa está desligado.
+        assert eval rw_player_vizinha(renpy.get_screen_variable("visor", screen="music_player"), -1) is None
+        click id "player_proxima"
+        assert eval renpy.get_screen_variable("visor", screen="music_player") == "joice"
+        assert eval rw_player_selected is None
+        screenshot rw_insp.cap("tocador_fluxo_2_proxima", maior)
+        $ rw_mp_ui = len([e for e in RW_AUDIO_LOG if e[1] == "ui_toggle_on"])
+        click id "player_tocar"
+        assert eval rw_player_selected == "joice"
+        assert eval len([e for e in RW_AUDIO_LOG if e[1] == "ui_toggle_on"]) == rw_mp_ui + 1
+        pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"]["joice"] timeout 5
+        pause until eval rw_player_estado("joice").startswith("Tocando agora.") timeout 5
+        screenshot rw_insp.cap("tocador_fluxo_3_tocando", maior)
+        # O timer redesenha quando o início se confirma; clicar depois dele.
+        pause 0.7
+        # Tocar de novo a mesma faixa não repete o som.
+        click id "player_tocar"
+        assert eval len([e for e in RW_AUDIO_LOG if e[1] == "ui_toggle_on"]) == rw_mp_ui + 1
+        click id "player_proxima"
+        pause until eval renpy.get_screen_variable("visor", screen="music_player") == "varal" timeout 2
+        # Próxima só existe se houver faixa depois (o observador pode ter achado outra).
+        assert eval (rw_player_vizinha("varal", 1) is None) == (rw_player_faixas()[-1] == "varal")
+        assert eval rw_player_selected == "joice"
+        click id "player_ajuda"
+        pause until eval renpy.get_displayable("music_player", "player_dica") is not None timeout 2
+        screenshot rw_insp.cap("tocador_fluxo_4_ajuda", maior)
+        click id "player_ajuda"
+        click id "player_automatico"
+        assert eval rw_player_selected is None
+        assert eval any(e[1] == "ui_toggle_off" for e in RW_AUDIO_LOG)
+        click id "player_voltar"
+        pause until not screen "music_player"
+
+    testcase estado_real_silencio_mudo_e_trilha:
+        $ rw_player_owned = True
+        $ rw_player_found = ["varal", "estudo"]
+        run Function(rw_player_select, "varal")
+        pause until eval rw_player_estado("varal").startswith("Tocando agora.") timeout 5
+        assert eval rw_player_estado("estudo").startswith("Na coleção.")
+        run Preference("music mute", "enable")
+        assert eval "mudo" in rw_player_estado("varal")
+        run Preference("music mute", "disable")
+        run Function(rw_player_pause)
+        run Function(rw_audio_tick)
+        pause until eval renpy.music.get_playing() is None timeout 3
+        assert eval "silêncio" in rw_player_estado("varal")
+        assert eval rw_player_selected == "varal"
+        run Function(rw_player_select, None)
+        run Function(renpy.show, "bg campus_sala_dia")
+        run Function(rw_audio_tick)
+        pause until eval rw_player_estado("estudo") == "Tocando agora na trilha da história." timeout 5
+
+    testcase vazio_filtrado_invalida_chaves_antigas:
+        # Canal pausado: o observador não descobre a música da base no meio.
+        run Function(renpy.music.set_pause, True, channel="music")
+        $ rw_player_owned = True
+        $ rw_player_found = ["menu", "faixa_que_saiu"]
+        $ rw_player_selected = "faixa_que_saiu"
+        run Show("music_player")
+        pause until screen "music_player"
+        assert eval rw_player_faixas() == []
+        assert eval rw_player_escolhida() is None
+        assert eval renpy.get_displayable("music_player", "player_vazio") is not None
+        assert eval rw_player_estado(None) == "Nenhuma música encontrada ainda."
+        assert eval rw_player_inicio_visor() is None
+        assert eval rw_player_selected == "faixa_que_saiu"
+        screenshot rw_insp.cap("tocador_vazio_filtrado")
+
+    testcase dica_primeiro_uso_some_com_o_gesto:
+        $ persistent.rw_player_dica_vista = False
+        $ rw_player_owned = True
+        $ rw_player_found = ["varal"]
+        run Show("music_player")
+        pause until screen "music_player"
+        assert eval renpy.get_displayable("music_player", "player_dica") is not None
+        screenshot rw_insp.cap("tocador_dica_primeiro_uso")
+        click id "player_faixa_varal"
+        assert eval rw_player_selected == "varal"
+        assert eval persistent.rw_player_dica_vista
+        pause until eval renpy.get_displayable("music_player", "player_dica") is None timeout 2
+        click id "player_ajuda"
+        pause until eval renpy.get_displayable("music_player", "player_dica") is not None timeout 2
+
+    testcase origem_epilogo_volta_ao_quarto_e_devolve_roteiro:
+        $ rw_player_owned = True
+        $ rw_player_found = ["varal", "joice"]
+        run Show("music_player", origem="epilogo")
+        pause until screen "music_player"
+        screenshot rw_insp.cap("tocador_epilogo")
+        click id "player_faixa_joice"
+        assert eval rw_player_selected == "joice"
+        keysym "K_i"
+        pause until not screen "music_player"
+        assert not screen "inventory_screen"
+        run Show("music_player", origem="epilogo")
+        pause until screen "music_player"
+        click id "player_voltar"
+        pause until not screen "music_player"
+        assert not screen "inventory_screen"
+        assert eval rw_player_selected == "joice"
+        run Function(rw_player_devolver_roteiro)
+        assert eval rw_player_selected is None and rw_player_silence is None
+        pause until eval renpy.music.get_playing() != RW_AUDIO_ASSETS["music"]["joice"] timeout 5
+        assert eval rw_player_found[:2] == ["varal", "joice"] and rw_player_owned
+
+    testcase recompensa_soa_uma_vez_no_resgate_efetivo:
+        $ favores_dados = {"mostra": {"concluido": True}}
+        $ rw_mp_ui = len([e for e in RW_AUDIO_LOG if e[1] == "reward_object"])
+        run Function(rw_player_receive_action)
+        run Function(rw_player_receive_action)
+        assert eval rw_player_owned
+        assert eval len([e for e in RW_AUDIO_LOG if e[1] == "reward_object"]) == rw_mp_ui + 1
