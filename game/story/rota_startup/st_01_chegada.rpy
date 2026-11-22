@@ -156,10 +156,28 @@ label st_01_chegada:
     st_mentora "Lança tudo que gastar essa semana. E se algo estranho acontecer, anota: hora, lugar e o que você fez. Isso vale ouro."
     st_mentora "Quarta tem reunião com o time inteiro. Até lá, explora o app e lê as avaliações com a Lorena."
     $ advance_minutes(25)
+    st_mentora "E dá uma volta antes de sentar. A parede de vidro é o nosso mural de pedidos, e os celulares do Davi não mordem."
 
     hide st_mentora
     hide st_mobile
     with dissolve
+
+    # Olhar é opcional e não muda progresso. O botão "Consultar" do painel volta depois.
+    $ renpy.hide_screen("conteudos_localidades")
+    call cena_olhar("startup_coworking") from _cena_olhar_startup_coworking
+    $ localidades_conteudo_mostrar("coworking", "metricas")
+    if cena_olhar_feito("startup_coworking", "tocar"):
+        show st_mobile thinking at right_zoom
+        with dissolve
+        st_mobile "Sentiu o atraso no mais velho? Se fica bom nele, fica bom em qualquer um."
+        hide st_mobile
+        with dissolve
+    if cena_olhar_visto("startup_coworking", "parede"):
+        show st_mentora thinking at left_zoom
+        with dissolve
+        st_mentora "Viu a parede, né? Ninguém tem coragem de tirar um post-it dali. Logo, logo a gente vai ter que escolher."
+        hide st_mentora
+        with dissolve
     "{i}Onze e meia. A mesa comprida volta ao barulho de teclado e conversa baixa. Você ocupa um lugar perto da janela, com o beta aberto no celular e uma lista de perguntas crescendo no caderno.{/i}"
 
     $ localidades_conteudo_limpar()

@@ -753,6 +753,9 @@ init 999 python in autopiloto:
         elif renpy.get_screen("interior_observar"):
             _tela("interior_observar")
             valor = "seguir"
+        elif renpy.get_screen("cena_olhar"):
+            _tela("cena_olhar")
+            valor = "seguir"
         elif renpy.get_screen("projeto_painel"):
             _tela("projeto_painel")
         elif renpy.get_screen("sa_oficina_cadastro_tela"):

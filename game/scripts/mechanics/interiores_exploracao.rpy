@@ -296,3 +296,213 @@ screen interior_explorar(sala, em_cena=False):
                     style "nb_botao"
                     id "interior_explorar_fechar_folha"
                     action SetScreenVariable("folha", False)
+
+
+# Objetos de uma cena da campanha: a fala dá a pista, o jogador toca no objeto
+# (ou usa a lista) e volta à cena quando quiser. Mesmo visual de interior_explorar.
+init python:
+    def _cena_olhar_peca(item, origem, escala, com_texto, maior=False):
+        tipo = item["tipo"]
+        ox, oy = origem
+        if tipo == "rotulo":
+            if not com_texto:
+                return None
+            x, y = item["pos"]
+            return Transform(Text(__(item["texto"]), size=int(item.get("tam", 21) * (1.12 if maior else 1)),
+                                  color=item.get("cor", "#f4eee3"), bold=True),
+                             pos=(int((x - ox) * escala), int((y - oy) * escala)))
+        # Na escala da sala só os cartões aparecem, sem texto.
+        if not com_texto and tipo != "nota":
+            return None
+        x, y, w, h = item["rect"]
+        pw, ph = max(1, int(w * escala)), max(1, int(h * escala))
+        tam = int(item.get("tam", 18) * (1.12 if maior else 1))
+        if tipo == "marca":
+            # Marca de fita de um papel que não está mais aqui.
+            cor = "#e8eef080"
+            partes = [Transform(Solid(cor), xysize=(pw, 2)), Transform(Solid(cor), xysize=(pw, 2), ypos=ph - 2),
+                      Transform(Solid(cor), xysize=(2, ph)), Transform(Solid(cor), xysize=(2, ph), xpos=pw - 2),
+                      Transform(Solid("#d9c79aa0"), xysize=(int(pw * 0.3), max(4, int(ph * 0.16))), xalign=0.5, ypos=-3)]
+        elif tipo == "tarja":
+            partes = [Solid("#1d1d1f")]
+        else:
+            fundo = {"folha": "#f7f4ec", "fita": "#e6d3a3", "selo": "#151827e8"}.get(tipo, item.get("cor", "#f2d65c"))
+            sombra = max(2, int(escala * 1.6))
+            partes = [Transform(Solid("#00000055"), xysize=(pw, ph), pos=(sombra, sombra)),
+                      Transform(Solid(fundo), xysize=(pw, ph))]
+            if com_texto and item.get("texto"):
+                folha = tipo == "folha"
+                cor_texto = "#ffffff" if tipo == "selo" else "#5a4a2a" if tipo == "fita" else "#28241d"
+                partes.append(Transform(Text(__(item["texto"]), size=tam, color=cor_texto,
+                                             text_align=(0.0 if folha else 0.5), xmaximum=max(10, pw - 16)),
+                                        xalign=(0.0 if folha else 0.5), yalign=(0.0 if folha else 0.5),
+                                        xoffset=(10 if folha else 0), yoffset=(10 if folha else 0)))
+        peca = Fixed(*partes, xysize=(pw, ph))
+        cx, cy = int((x - ox) * escala + pw / 2.0), int((y - oy) * escala + ph / 2.0)
+        return Transform(peca, rotate=(item.get("giro") or None), pos=(cx, cy), anchor=(0.5, 0.5))
+
+    def _cena_olhar_desenhar(lista, origem, escala, com_texto, tamanho, maior=False):
+        pecas = [p for p in (_cena_olhar_peca(i, origem, escala, com_texto, maior) for i in lista) if p is not None]
+        return Fixed(*pecas, xysize=tamanho)
+
+    def cena_olhar_zoom(cena, obj, caixa=(720, 480)):
+        dados = CENA_OLHAR[cena]
+        zx, zy, zw, zh = _cena_olhar_campo(cena, obj, "zoom")
+        escala = min(caixa[0] / float(zw), caixa[1] / float(zh))
+        tamanho = (int(zw * escala), int(zh * escala))
+        escurecer = dados["objetos"][obj].get("escurecer", 0.0)
+        fundo = Transform(dados["arquivo"], crop=(zx, zy, zw, zh), xysize=tamanho,
+                          matrixcolor=(BrightnessMatrix(-escurecer) if escurecer else None))
+        desenho = _cena_olhar_campo(cena, obj, "desenho") or []
+        return Fixed(fundo, _cena_olhar_desenhar(desenho, (zx, zy), escala, True, tamanho, texto_maior_ativo()),
+                     xysize=tamanho)
+
+    def cena_olhar_adereco_dd(st, at, cena):
+        dados = CENA_OLHAR[cena]
+        feito = cena_olhar_feito(cena, dados.get("adereco_gesto", ""))
+        lista = dados.get("adereco_feito" if feito else "adereco") or []
+        return _cena_olhar_desenhar(lista, (0, 80), 1.25, False, (config.screen_width, config.screen_height)), None
+
+    def cena_olhar_adereco_mostrar(cena):
+        # Fica na camada master: sai com o próximo `scene` e os personagens passam na frente.
+        if CENA_OLHAR.get(cena, {}).get("adereco"):
+            renpy.show("cena_olhar_adereco", what=DynamicDisplayable(cena_olhar_adereco_dd, cena))
+
+    def cena_olhar_cantos(w, h, forte=False):
+        cor = "#ffe9a8" if forte else "#f4eee3d0"
+        esp, lado = (4 if forte else 3), min(30, int(min(w, h) * 0.35))
+        partes = []
+        for x, y in ((0, 0), (w - lado, 0), (0, h - esp), (w - lado, h - esp)):
+            partes.append(Transform(Solid(cor), xysize=(lado, esp), pos=(x, y)))
+        for x, y in ((0, 0), (w - esp, 0), (0, h - lado), (w - esp, h - lado)):
+            partes.append(Transform(Solid(cor), xysize=(esp, lado), pos=(x, y)))
+        return Fixed(*partes, xysize=(w, h))
+
+transform cena_olhar_pulso:
+    alpha 1.0
+    ease 1.2 alpha 0.35
+    ease 1.2 alpha 1.0
+    repeat
+
+
+label cena_olhar(cena):
+    if cena not in CENA_OLHAR:
+        return
+    window hide
+    call screen cena_olhar(cena)
+    window auto
+    return
+
+
+screen cena_olhar(cena):
+    modal True
+    zorder 125
+    on "show" action Function(renpy.retain_after_load)
+    default aberto = None
+    default foco = None
+    $ dados = CENA_OLHAR[cena]
+    $ grande = texto_maior_ativo()
+    $ animar = im_animacoes_ligadas()
+    $ tam = 32 if grande else 27
+    $ voltar = [SetScreenVariable("aberto", None), SetScreenVariable("foco", None)]
+    key "game_menu" action (voltar if aberto else Return("seguir"))
+    key "K_BACKSPACE" action (voltar if aberto else Return("seguir"))
+
+    if aberto is None:
+        add Solid("#07131b2a")
+        for obj in [o for o in dados["ordem"] if cena_olhar_area(cena, o)]:
+            $ x, y, w, h = cena_olhar_area(cena, obj)
+            $ visto = cena_olhar_visto(cena, obj)
+            $ bw, bh = w + 28, h + 28
+            button:
+                id ("cena_olhar_" + obj)
+                xpos x - 14 ypos y - 14
+                xysize (bw, bh)
+                padding (0, 0)
+                background None
+                hover_background Solid("#fff2c822")
+                idle_foreground (At(cena_olhar_cantos(bw, bh), cena_olhar_pulso) if animar and not visto else cena_olhar_cantos(bw, bh))
+                hover_foreground cena_olhar_cantos(bw, bh, True)
+                hovered SetScreenVariable("foco", obj)
+                unhovered SetScreenVariable("foco", None)
+                alt (_("Olhar: {nome}").format(nome=cena_olhar_nome(cena, obj)))
+                action [Function(ui_manter_tela, cena_olhar_examinar, cena, obj), SetScreenVariable("aberto", obj), SetScreenVariable("foco", None)]
+                null width bw height bh
+            if foco == obj:
+                frame:
+                    xpos x - 14
+                    ypos ((y + h + 22) if y < 200 else (y - 64))
+                    background Solid("#152e38ed")
+                    padding (14, 8)
+                    text cena_olhar_nome(cena, obj) size (28 if grande else 24) color "#f4eee3"
+
+    frame:
+        background Solid("#101820eb")
+        xpos 180 ypos 24 xmaximum 1380
+        padding (24, 14)
+        vbox:
+            spacing 4
+            text dados["nome"] style "nb_titulo" size (40 if grande else 36)
+            text _("Toque num objeto marcado ou use a lista. Pode seguir quando quiser.") style "nb_dica" size (27 if grande else 24)
+
+    if aberto:
+        add Solid("#000000b4")
+        frame:
+            style "nb_painel"
+            xalign 0.5 ypos 150
+            xsize 1580 ysize 540
+            padding (30, 28)
+            hbox:
+                spacing 36
+                frame:
+                    background Solid("#0c141b")
+                    padding (0, 0)
+                    xysize (720, 480)
+                    add cena_olhar_zoom(cena, aberto) align (0.5, 0.5)
+                viewport:
+                    xsize 730
+                    mousewheel True
+                    draggable True
+                    scrollbars "vertical"
+                    style_prefix "nb"
+                    vbox:
+                        xsize 700
+                        spacing 20
+                        text cena_olhar_nome(cena, aberto) style "nb_secao" size (36 if grande else 32)
+                        text cena_olhar_texto(cena, aberto) style "nb_texto" size tam
+                        $ gesto = cena_olhar_gesto(cena, aberto)
+                        if gesto:
+                            textbutton gesto["botao"]:
+                                style "nb_botao"
+                                id ("cena_olhar_gesto_" + gesto["id"])
+                                text_size tam
+                                action Function(ui_manter_tela, cena_olhar_fazer, cena, gesto["id"])
+                        textbutton _("Voltar à sala · Esc"):
+                            style "nb_botao"
+                            id "cena_olhar_voltar"
+                            text_size tam
+                            action voltar
+
+    frame:
+        background Solid("#101820f0")
+        xpos 40 yalign 0.975
+        padding (20, 12)
+        hbox:
+            spacing 12
+            text _("Olhar:") style "nb_dica" size (27 if grande else 24) yalign 0.5
+            for obj in dados["ordem"]:
+                textbutton ((_("✓ ") if cena_olhar_visto(cena, obj) else "") + cena_olhar_nome(cena, obj)):
+                    style "nb_botao"
+                    id ("cena_olhar_lista_" + obj)
+                    text_size (27 if grande else 23)
+                    selected aberto == obj
+                    action [Function(ui_manter_tela, cena_olhar_examinar, cena, obj), SetScreenVariable("aberto", obj), SetScreenVariable("foco", None)]
+    frame:
+        background Solid("#101820f0")
+        xalign 0.98 yalign 0.975
+        padding (16, 12)
+        textbutton (_("Seguir") if aberto else _("Seguir · Esc")):
+            style "nb_botao"
+            id "cena_olhar_seguir"
+            text_size (29 if grande else 25)
+            action Return("seguir")
