@@ -32,7 +32,7 @@ default co_retro_notas = {}
 define CO_JANELA_LINHAS_ROTINA = 9
 define CO_JANELA_CHAMADOS_PAUSA = 12
 
-# Os mesmos quatro itens da co_15, agora também lidos por universidade_conversar_plano.
+# Itens do planejamento da co_15. atividade_planejamento já chama universidade_conversar_plano ao fim.
 define CO_PLANO_ITENS = [
     _("Consulta do solicitante com estado, atendente e solução"),
     _("Bloquear resolução sem descrição, com a exceção registrada da rotina das 72 h"),
@@ -137,9 +137,6 @@ init python:
 
     def co_retro_aula_nota(tema):
         return store.universidade_caderno.get("corporativo", {}).get(tema)
-
-    def co_retro_aula_vista(tema):
-        return co_retro_aula_nota(tema) is not None
 
     def co_retro_aula_aplicada(tema):
         nota = co_retro_aula_nota(tema)
@@ -294,12 +291,6 @@ label .abrir:
     hide co_legado
     hide co_qualidade
     with dissolve
-    return
-
-
-# Semana 5 · depois do planejamento com capacidade. Só aparece se a aula de capacidade preparou o assunto.
-label co_plano_retomada:
-    call universidade_conversar_plano("co_plano", CO_PLANO_ITENS) from _co15_plano_retomada
     return
 
 

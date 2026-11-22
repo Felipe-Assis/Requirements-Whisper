@@ -51,13 +51,12 @@ testsuite evolucao_corporativo:
         assert eval t["a"]["urgentes_achados"] == 1 and t["a"]["alarmes_falsos"] == 0
         assert eval t["b"]["urgentes_achados"] == 3 and t["b"]["alarmes_falsos"] == 2
 
-    testcase aula_vista_funciona_sem_curso:
+    testcase aula_aplicada_funciona_sem_curso:
         $ universidade_caderno = {}
-        assert eval co_retro_aula_vista("fila") is False
         assert eval co_retro_aula_aplicada("fila") is False
         $ universidade_caderno = {"corporativo": {"fila": {"aplicacao": None}, "ia": {"aplicacao": {"operacao": "x"}}}}
-        assert eval co_retro_aula_vista("fila") is True and co_retro_aula_aplicada("fila") is False
-        assert eval co_retro_aula_aplicada("ia") is True and co_retro_aula_vista("outro") is False
+        assert eval co_retro_aula_aplicada("fila") is False and co_retro_aula_aplicada("outro") is False
+        assert eval co_retro_aula_aplicada("ia") is True
         $ universidade_caderno = {}
 
     testcase acompanhamento_le_evidencia_e_reversao:
@@ -106,25 +105,57 @@ testsuite evolucao_corporativo:
         advance until "Fim do teste do ensaio."
         assert eval co_ensaio_reversao == "restauracao" and co_ensaio_decidido_por == "voce"
 
-    # ---- Semana 5: o item que ficou de fora volta como conversa quando a aula o preparou ----
+    # ---- Semana 5: o item que ficou de fora volta como conversa, uma vez, na cena real da co_15 ----
+    # atividade_planejamento já chama universidade_conversar_plano; a cena não pode perguntar de novo.
 
-    testcase planejamento_retoma_o_item_que_ficou_de_fora:
+    testcase plano_da_cena_pergunta_uma_vez_e_seguir_nao_repete:
         $ universidade_caderno = {"corporativo": {"capacidade": {"ideia": "renegociar", "modo": "experimentar", "aplicacao": None}}}
         $ universidade_apoios = {"corporativo": {"capacidade"}}
-        $ planejamentos = {"co_plano": {"selecionados": [0, 1], "cobertura": 2, "total": 2}}
-        run Jump("rw_teste_co_plano")
+        run Jump("co_15_gestao")
+        advance until screen "planejamento_quadro"
+        click id "planejamento_item_0"
+        pause until eval planejamento_sel == [0]
+        click id "planejamento_item_1"
+        pause until eval planejamento_sel == [0, 1]
+        click id "planejamento_conferir"
+        pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
+        click id "planejamento_concluir"
+        advance until screen "choice"
+        click id "choice_opcao_1"
+        advance until "Próximo ponto: o CAB"
+        assert eval universidade_caderno["corporativo"]["capacidade"]["aplicacao"] is None
+        $ universidade_caderno, universidade_apoios, planejamentos = {}, {}, {}
+
+    testcase plano_da_cena_combinar_registra_a_conversa:
+        $ universidade_caderno = {"corporativo": {"capacidade": {"ideia": "renegociar", "modo": "experimentar", "aplicacao": None}}}
+        $ universidade_apoios = {"corporativo": {"capacidade"}}
+        run Jump("co_15_gestao")
+        advance until screen "planejamento_quadro"
+        click id "planejamento_item_0"
+        pause until eval planejamento_sel == [0]
+        click id "planejamento_item_1"
+        pause until eval planejamento_sel == [0, 1]
+        click id "planejamento_conferir"
+        pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
+        click id "planejamento_concluir"
         advance until screen "choice"
         click id "choice_opcao_0"
-        advance until "Fim do teste do plano."
+        advance until "Próximo ponto: o CAB"
         assert eval universidade_caderno["corporativo"]["capacidade"]["aplicacao"]["operacao"] == "renegociar"
         $ universidade_caderno, universidade_apoios, planejamentos = {}, {}, {}
 
-    testcase planejamento_sem_aula_segue_sem_menu:
+    testcase plano_da_cena_sem_aula_segue_sem_menu:
         $ universidade_caderno = {}
-        $ planejamentos = {"co_plano": {"selecionados": [0, 1], "cobertura": 2, "total": 2}}
-        run Jump("rw_teste_co_plano")
-        advance until "Fim do teste do plano."
-        $ planejamentos = {}
+        run Jump("co_15_gestao")
+        advance until screen "planejamento_quadro"
+        click id "planejamento_item_0"
+        pause until eval planejamento_sel == [0]
+        click id "planejamento_item_1"
+        pause until eval planejamento_sel == [0, 1]
+        click id "planejamento_conferir"
+        pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
+        click id "planejamento_concluir"
+        advance until "Próximo ponto: o CAB"
 
     # ---- Semana 8: o que a equipe observa depende da reversão escolhida ----
 
@@ -326,10 +357,4 @@ label rw_teste_co_retro:
     "Início do teste da retrospectiva."
     call co_retrospectiva_fila
     "Fim do teste da retrospectiva."
-    return
-
-label rw_teste_co_plano:
-    "Início do teste do plano."
-    call co_plano_retomada
-    "Fim do teste do plano."
     return

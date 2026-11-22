@@ -55,8 +55,6 @@ label co_15_gestao:
         else:
             co_mentora "Nenhum dos dois necessários entrou. O tema de cores ninguém pediu. E o SGC já emite um relatório mensal parecido. O [NOME_CO_SOLICITANTE] e a [NOME_CO_SUPERVISORA] continuariam com o mesmo problema de antes."
         co_mentora "O comitê de produto fechou o recorte com a consulta e o bloqueio, que vieram da entrevista. A gente segue com os dois, e o seu plano fica anotado para a conversa de revisão."
-    # Se a aula de capacidade preparou o assunto, o item que ficou de fora vira conversa com a mentora.
-    call co_plano_retomada from _co15_plano_retomada_cena
     $ advance_minutes(25)
 
     show co_qualidade thinking at compasso_posicao(right_zoom)
