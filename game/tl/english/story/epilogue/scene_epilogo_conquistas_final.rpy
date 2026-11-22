@@ -1,28 +1,28 @@
 ﻿# TODO: Translation updated at 2026-06-06 18:51
 
-# game/story/epilogue/scene_epilogo_conquistas_final.rpy:5
-translate english scene_epilogo_conquistas_final_4953bb6a:
+# game/story/epilogue/scene_epilogo_conquistas_final.rpy:7
+translate english scene_epilogo_conquistas_final_6e795b7a:
 
-    # "Parabéns, [player_name]! Você concluiu o ciclo do projeto e deixou sua marca na equipe de software."
-    "Congratulations, [player_name]! You completed the project cycle and left your mark on the software team."
+    # "Parabéns por chegar ao fim das oito semanas, [player_name]."
+    "You made it through all eight weeks, [player_name]. Congratulations."
 
-# game/story/epilogue/scene_epilogo_conquistas_final.rpy:73
-translate english scene_epilogo_conquistas_final_9fb5837e:
+# game/scripts/mechanics/epilogo_vivo.rpy:239
+translate english epilogo_quarto_954b343c:
 
-    # "Você sente orgulho de sua jornada, das amizades e de tudo que construiu — mas sabe que sempre há espaço para crescer."
-    "Você sente orgulho de sua jornada, das amizades e de tudo que construiu — mas sabe que sempre há espaço para crescer."
+    # "Oito semanas. A mochila ainda está no ombro quando você fecha a porta do quarto."
+    "Eight weeks. Your backpack is still on your shoulder when you shut your bedroom door."
 
-# game/story/epilogue/scene_epilogo_conquistas_final.rpy:75
-translate english scene_epilogo_conquistas_final_9515a1eb:
+# game/story/epilogue/scene_epilogo_conquistas_final.rpy:87
+translate english scene_epilogo_conquistas_final_52653087:
 
-    # "Cada escolha levou a um final diferente. Que tal experimentar outros caminhos, focar em outras competências ou explorar alternativas técnicas na próxima vez?"
-    "Cada escolha levou a um final diferente. Que tal experimentar outros caminhos, focar em outras competências ou explorar alternativas técnicas na próxima vez?"
+    # "No escuro, o celular acende uma vez. É o portal de vagas."
+    "Your phone lights up in the dark. It's the job portal."
 
-# game/story/epilogue/scene_epilogo_conquistas_final.rpy:77
-translate english scene_epilogo_conquistas_final_82a15ca4:
+# game/story/epilogue/scene_epilogo_conquistas_final.rpy:96
+translate english epilogo_menu_final_733607ed:
 
-    # "Obrigado por jogar! Continue aprendendo, colaborando e desenvolvendo — dentro e fora dos projetos."
-    "Obrigado por jogar! Continue aprendendo, colaborando e desenvolvendo — dentro e fora dos projetos."
+    # "Uma nova partida começa no quarto, na manhã do primeiro dia. O portal mostra as três vagas outra vez, e a candidatura é feita como da primeira vez."
+    "A new game starts in your room on the morning of the first day. The portal shows all three openings again, and you can apply as before."
 
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:91
 translate english creditos_finais_1acc6199:
@@ -50,19 +50,21 @@ translate english creditos_finais_28d38f67:
 
 translate english strings:
 
-    # game/story/epilogue/scene_epilogo_conquistas_final.rpy:79
-    old "O que deseja fazer agora?"
-    new "O que deseja fazer agora?"
+    old "Responder a esta vaga (nova partida)"
+    new "Respond to this opening (new game)"
 
-    # game/story/epilogue/scene_epilogo_conquistas_final.rpy:79
-    old "Jogar novamente (novo ciclo, novos desafios)"
-    new "Jogar novamente (novo ciclo, novos desafios)"
+    old "Ver os créditos"
+    new "View credits"
 
-    # game/story/epilogue/scene_epilogo_conquistas_final.rpy:79
-    old "Ver créditos finais"
-    new "Ver créditos finais"
+    old "Encerrar por hoje"
+    new "Call it a night"
 
-    # game/story/epilogue/scene_epilogo_conquistas_final.rpy:79
-    old "Encerrar"
-    new "Encerrar"
+    old "Oito semanas depois"
+    new "Eight weeks later"
+
+    old "Apagar a luz"
+    new "Turn off the light"
+
+    old "Ver na moldura"
+    new "View in frame"
 
