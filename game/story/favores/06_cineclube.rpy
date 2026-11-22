@@ -102,14 +102,37 @@ label favor_historia_cineclube_cena(etapa="preparar"):
             "Só ouvir e guardar a conversa na memória":
                 $ favor_escolher("cineclube", "relato_guardado", False)
         $ rw_audio_direct("presente")
-        call favor_historia_presente("cineclube", "cine_cartao_programa", _("Celina oferece o cartão de participante e o programa do formato realizado. Não são vaga garantida nem acesso livre à cabine."))
+        # O programa que Celina entrega descreve o formato que de fato aconteceu.
+        $ renpy.dynamic("fh_cartao")
+        $ fh_cartao = {
+            "comentada": _("Celina oferece o cartão de participante e o programa da sessão comentada, com o filme e o trecho autorizado em partes identificadas. Não são vaga garantida nem acesso livre à cabine."),
+            "roda": _("Celina oferece o cartão de participante e o programa da roda realizada, com a exibição longa anunciada, sem data. Não são vaga garantida nem acesso livre à cabine."),
+        }.get(favor_historia_valor("cineclube", "formato"), _("Celina oferece o cartão de participante e o programa da sessão curta, com os doze minutos e o aviso. Não são vaga garantida nem acesso livre à cabine."))
+        call favor_historia_presente("cineclube", "cine_cartao_programa", fh_cartao)
     elif etapa == "retorno":
         $ celina_mostrar("sessao", "explicar")
         if favor_historia_valor("cineclube", "formato") == "roda":
             favor_celina "O cartaz da roda ficou aqui. A longa continua esperando confirmação."
             call convivencia_trocar_contato("favor_celina")
+            "{i}No programa preso ao lado, duas linhas separadas: ‘Roda de relatos · realizada’ e ‘Exibição longa · anunciada, sem data’.{/i}"
         else:
             favor_celina "Guardei o programa que você ajudou a corrigir. Da próxima confiro a duração antes de ligar o projetor."
+            if favor_historia_valor("cineclube", "formato") == "comentada" and favor_historia_valor("cineclube", "trecho_autorizado"):
+                favor_celina "Ele ficou com as duas partes identificadas: os doze minutos de Rita e, depois dos créditos, o trecho que ela e o Ademar autorizaram."
+            else:
+                "{i}No programa colado ao cartaz: doze minutos, e o ônibus encerra o filme. A conversa da parada não consta.{/i}"
+        # Privacidade: o eco segue exatamente o que a pessoa autorizou ou recusou na sessão.
+        $ renpy.dynamic("fh_foto", "fh_relato")
+        $ fh_foto = favor_historia_valor("cineclube", "foto")
+        $ fh_relato = favor_historia_valor("cineclube", "relato_guardado")
+        if fh_foto == "grupo_autorizado":
+            favor_celina "A lembrança do grupo ficou no arquivo do cineclube porque todo mundo que aparece autorizou. Fora dali, eu não mostro."
+        elif fh_foto == "cadeiras":
+            favor_celina "Você preferiu a foto das cadeiras vazias. Ninguém precisa explicar por que está ali."
+        if fh_relato is True:
+            "{i}A transcrição autorizada do relato de Ademar está no seu caderno, do jeito que ele deixou.{/i}"
+        elif fh_relato is False:
+            "{i}O relato de Ademar ficou só na memória: nada dele foi anotado.{/i}"
         call favor_historia_acesso("cineclube", _("Celina oferece uma visita de vinte minutos à cabine, acompanhada e só com materiais autorizados por Rita."))
         $ favor_retornar("cineclube", "retorno")
     elif etapa == "continuidade":
@@ -122,6 +145,11 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         "{i}Ela abre a cópia liberada e aponta a duração antes da primeira imagem. Você compara com o programa que foi usado na sessão.{/i}"
         $ celina_mostrar("preparo", "explicar")
         favor_celina "Uma linha tão pequena, e mudou aquela tarde inteira."
+        # Anunciada e assistida são registros diferentes: só a exibição vista até o fim conta.
+        if favor_historia_valor("cineclube", "mare_estrelas_assistido"):
+            favor_celina "Marquei Maré de Estrelas como assistida. A cópia longa de Quando a rua acorda segue sem chegar; nela eu não marco nada."
+        else:
+            favor_celina "Maré de Estrelas fica só anunciada no programa. Eu só conto como assistida depois que alguém vê até o fim."
         $ favor_retornar("cineclube", "continuidade")
     $ localidades_conteudo_limpar()
     $ renpy.hide("celina")

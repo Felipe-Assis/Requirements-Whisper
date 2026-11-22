@@ -57,7 +57,13 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
             favor_iara "Prefiro mostrar juntas, mesmo que não seja hoje."
             favor_dora "Vou pedir o abrigo. O aviso fica ‘data em confirmação’, sem número inventado."
             $ favor_escolher("varal_chuva", "etapa_posterior", "pendente")
-        "{i}Vocês terminam a composição aprovada, com passagem livre. Dora assume as próximas etapas.{/i}"
+        # O fechamento mostra só o que foi confirmado; a segunda etapa continua prevista, sem data.
+        if favor_historia_valor("varal_chuva", "composicao") == "rodizio":
+            "{i}O primeiro grupo sobe no varal, com a passagem livre. O segundo, com as três janelas, entra quando a mãe de Iara chegar: sem hora marcada. Dora assume a troca.{/i}"
+        elif favor_historia_valor("varal_chuva", "composicao") == "historia":
+            "{i}Só a fotografia da tarde sobe no varal, com a etiqueta de Iara. As outras duas voltam ao envelope. Dora assume as próximas etapas.{/i}"
+        else:
+            "{i}Obras menores no varal, com a passagem livre. As três janelas ficam protegidas; a etiqueta diz ‘data em confirmação’. Dora assume as próximas etapas.{/i}"
         $ favor_retornar("varal_chuva", "preparar")
         $ favor_concluir("varal_chuva", "montagem_confirmada")
     elif etapa == "retorno":
@@ -84,8 +90,10 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
             menu (tipo="conversa"):
                 "Manter a lembrança da segunda etapa pendente":
                     $ favor_escolher("varal_chuva", "etapa_posterior", "pendente")
+                    favor_dora "Fica como está: ‘data em confirmação’. Quando o abrigo liberar, eu aviso Iara primeiro."
                 "Encerrar meu lembrete, sem marcar a etapa como realizada":
                     $ favor_escolher("varal_chuva", "etapa_posterior", "lembrete_encerrado")
+                    favor_dora "Então eu tiro o seu lembrete. O conjunto segue protegido, e ninguém marcou a segunda etapa como feita."
         show favor_iara alternativo_reacao at favor_corpo_varal_direita
         favor_iara "Mandei fazer algumas cópias. Esta é da janela da tarde; os originais continuam comigo."
         show favor_dora alternativo_reacao at favor_corpo_varal_esquerda
@@ -100,8 +108,10 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
             menu (tipo="conversa"):
                 "Guardar a impressão para minha parede":
                     $ favor_escolher("varal_chuva", "destino_impressao", "quarto")
+                    favor_iara "Na parede, então. Se a luz da tarde bater nela, a janela repete a janela."
                 "Continuar protegendo na mochila":
                     $ favor_escolher("varal_chuva", "destino_impressao", "mochila")
+                    favor_iara "Na mochila, longe de chuva e de cotovelo. Também serve."
         else:
             favor_iara "A cópia que te mostrei ficou comigo. Trouxe junto das outras para a próxima conversa."
         $ favor_retornar("varal_chuva", "continuidade")

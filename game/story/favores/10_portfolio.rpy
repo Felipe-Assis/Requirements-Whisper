@@ -42,9 +42,32 @@ label favor_historia_portfolio(etapa="preparar"):
             "Legenda: Janela às seis — do zine As casas acordadas":
                 $ favor_escolher("portfolio", "legenda", "zine")
                 favor_nara "Essa também apresenta de onde veio."
+        # A placa montada com as escolhas aparece antes do pedido de aprovação: é a versão que Nara vai ler.
+        $ renpy.dynamic("fh_abertura", "fh_mudou", "fh_amostra", "fh_amostra_nota", "fh_legenda", "fh_legenda_nota", "fh_resumo")
+        if favor_historia_valor("portfolio", "abertura") == "tema":
+            $ fh_abertura = _("pela janela, organizada por tema")
+            $ fh_mudou = _("A primeira imagem passa a ser a janela às seis; a arara entra depois, em Encomendas. A página seguinte continua a mesma conversa.")
+        else:
+            $ fh_abertura = _("pelas impressões, organizada por processo")
+            $ fh_mudou = _("A primeira imagem passa a ser o par de impressões, sem antes e depois. A história pequena vem em seguida e a arara aparece como outro uso da técnica.")
+        if favor_historia_valor("portfolio", "amostra") == 1:
+            $ fh_amostra = _("capa e uma página")
+            $ fh_amostra_nota = _("Capa e uma página. A história continua no caderno inteiro.")
+        else:
+            $ fh_amostra = _("capa e duas páginas")
+            $ fh_amostra_nota = _("Capa e duas páginas. O final continua com Nara.")
+        if favor_historia_valor("portfolio", "legenda") == "sombra":
+            $ fh_legenda = _("‘Às seis, a sombra recolhe a roupa’")
+            $ fh_legenda_nota = _("‘Às seis, a sombra recolhe a roupa’. A frase é de Nara; quem lê entra pela cena, sem saber de onde ela veio.")
+        else:
+            $ fh_legenda = _("‘Janela às seis — do zine As casas acordadas’")
+            $ fh_legenda_nota = _("‘Janela às seis — do zine As casas acordadas’. Quem lê já sabe que existe um zine inteiro.")
+        call screen favor_folha(_("Placa para Nara aprovar"), [(_("O que a revisão mudou"), fh_mudou), (_("Amostra"), fh_amostra_nota), (_("Legenda"), fh_legenda_nota), (_("Crédito"), _("Ilustrações e texto: Nara; revisão feita com você."))], origem=_("Prévia local · só vale depois da aprovação de Nara · nada publicado"), imagem=favor_historia_asset("nara_obras", "artefatos"))
         menu (tipo="conversa"):
             "Rever com Nara e entregar esta versão":
                 favor_nara "Aprovo. Ilustrações e texto: Nara; revisão feita com você. Vou pôr a mesma abertura na plaquinha."
+                $ fh_resumo = _("Nara aprova: abertura {abertura}, amostra com {amostra} e a legenda {legenda}. A plaquinha passa a dizer isso.").format(abertura=fh_abertura, amostra=fh_amostra, legenda=fh_legenda)
+                "{i}[fh_resumo!q]{/i}"
                 $ favor_escolher("portfolio", "aprovado", True)
                 $ favor_retornar("portfolio", "preparar")
                 $ favor_concluir("portfolio", "revisao_recebida_por_nara")
@@ -62,14 +85,20 @@ label favor_historia_portfolio(etapa="preparar"):
             favor_nara "A amostra deixou curiosidade pelo ritmo. Acrescentei que o caderno tem uma história contínua."
         else:
             favor_nara "Entenderam a passagem entre páginas. Perguntaram se a última repetia a janela. Essa eu não contei."
+        if favor_historia_valor("portfolio", "legenda") == "sombra":
+            favor_nara "Quem leu ‘Às seis, a sombra recolhe a roupa’ parou na frase e perguntou quem era a vizinha."
+        elif favor_historia_valor("portfolio", "legenda") == "zine":
+            favor_nara "Quem leu ‘Janela às seis — do zine As casas acordadas’ foi procurar o zine na mesa."
         $ favor_historia_pessoa("nara", "retorno_positive")
         favor_nara "A arara recebeu elogios. Está suportando dividir o corredor."
         $ favor_historia_pessoa("nara", "retorno_neutral")
         menu (tipo="conversa"):
             "Acrescentar História em sequência à apresentação":
                 $ favor_escolher("portfolio", "historia_sequencia", True)
+                favor_nara "Acrescentei. Agora a página diz que tem continuação, e a última continua no caderno."
             "Manter a legenda aprovada":
                 $ favor_escolher("portfolio", "historia_sequencia", False)
+                favor_nara "Fica do jeito que você e eu revisamos, sem acréscimo."
         favor_nara "Este exemplar impresso pode ir inteiro. Estou dando, não esqueci o limite da amostra."
         call favor_historia_presente("portfolio", "nara_zine", _("Nara assina um exemplar físico de As casas acordadas. A oferta não muda o limite da amostra pública."))
         call favor_historia_acesso("portfolio", _("Ela oferece uma oficina de dobra na mesa de artistas: trinta minutos, com reserva e presença dela."))

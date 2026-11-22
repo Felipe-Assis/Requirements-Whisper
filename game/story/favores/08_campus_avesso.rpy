@@ -59,7 +59,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ favor_escolher("campus_avesso", "segundo_passeio", True)
         $ favor_retornar("campus_avesso", "evento")
     elif etapa == "selecionar":
-        $ renpy.dynamic("fh_quadros", "fh_opcoes_ordem")
+        $ renpy.dynamic("fh_quadros", "fh_opcoes_ordem", "fh_legenda")
         $ fh_quadros = favor_historia_valor("campus_avesso", "quadros", ())
         if len(fh_quadros) != 3:
             joice "Ainda falta nosso segundo passeio. Não vou preencher os espaços com fotos que a gente não tirou."
@@ -76,21 +76,26 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             hide joice
             return False
         $ favor_escolher("campus_avesso", "ordem", _return)
+        $ fh_legenda = " → ".join(FAVOR_CAMPUS_QUADROS[q][0] for q in _return)
         menu (tipo="conversa"):
             "Concurso e exposição dentro do campus":
                 $ favor_escolher("campus_avesso", "destino", "concurso")
-                joice "Essas podem ir para o mural. Assinamos as partes que fizemos."
+                joice "Essas podem entrar na mostra do campus. Assinamos as partes que fizemos."
+                "{i}Mostra do campus: [fh_legenda!q], com os créditos dos dois e sem promessa de prêmio.{/i}"
             "Mural do campus, sem concurso":
                 $ favor_escolher("campus_avesso", "destino", "mural")
                 joice "Topo mostrar a série assim. Sem lista de classificação."
+                "{i}Mural do campus: [fh_legenda!q]. Sem concurso e sem lista de classificação.{/i}"
             "Álbum privado, sem exposição":
                 $ favor_escolher("campus_avesso", "destino", "privado")
                 joice "Pode guardar para a gente rever. Não vai para o mural."
+                "{i}Álbum privado no seu celular: [fh_legenda!q], nessa ordem, e nada no mural.{/i}"
             "Descartar as imagens e guardar só a lembrança":
                 $ favor_escolher("campus_avesso", "destino", "descartado")
                 $ favor_escolher("campus_avesso", "quadros", ())
                 $ favor_escolher("campus_avesso", "ordem", ())
                 joice "Combinado. O passeio continua tendo acontecido."
+                "{i}Nenhuma cópia fica no celular nem no mural. Sobra a lembrança dos dois passeios.{/i}"
         $ favor_retornar("campus_avesso", "selecionar")
         $ favor_concluir("campus_avesso", "dois_passeios_e_destino")
     elif etapa == "retorno":
@@ -106,10 +111,24 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             menu (tipo="conversa"):
                 "Manter a série exposta até o fim da mostra":
                     $ favor_escolher("campus_avesso", "exposta", True)
+                    joice "Fica até o fim, então. Eu passo por lá para ver se a ordem aguenta."
                 "Retirar e conservar só o álbum privado autorizado":
                     $ favor_escolher("campus_avesso", "exposta", False)
                     $ favor_escolher("campus_avesso", "destino", "privado")
-        call favor_historia_presente("campus_avesso", "campus_suporte_fotos", _("A organização oferece um suporte de papel para três imagens. Se as fotos foram descartadas, ele fica vazio, para desenhos seus."))
+                    joice "Combinado: sai do mural. A série ficou no álbum privado, só nossa, e eu não deixo cópia solta."
+        # O suporte de papel só leva o que o destino autorizado permite mostrar.
+        $ renpy.dynamic("fh_dest", "fh_titulos", "fh_suporte")
+        $ fh_dest = favor_historia_valor("campus_avesso", "destino")
+        $ fh_titulos = " → ".join(FAVOR_CAMPUS_QUADROS[q][0] for q in favor_historia_valor("campus_avesso", "ordem", ()))
+        if fh_dest == "privado":
+            $ fh_suporte = _("A organização oferece um suporte de papel para três imagens. Como a série ficou no álbum privado, ele não leva as fotos: fica vazio, para desenhos seus.")
+        elif fh_dest in ("concurso", "mural") and fh_titulos:
+            $ fh_suporte = _("A organização oferece um suporte de papel para três imagens. Ele traz só os títulos da série exposta ({titulos}); as fotos ficam onde foram autorizadas.").format(titulos=fh_titulos)
+        elif fh_dest in ("concurso", "mural"):
+            $ fh_suporte = _("A organização oferece um suporte de papel para três imagens. Ele traz só os títulos da série exposta; as fotos ficam onde foram autorizadas.")
+        else:
+            $ fh_suporte = _("A organização oferece um suporte de papel para três imagens. Como as fotos foram descartadas, ele fica vazio, para desenhos seus.")
+        call favor_historia_presente("campus_avesso", "campus_suporte_fotos", fh_suporte)
         call favor_historia_acesso("campus_avesso", _("Há uma oficina de enquadramento na semana 8: trinta minutos, uma câmera emprestada durante o encontro e devolvida antes de sair."))
         $ favor_retornar("campus_avesso", "retorno")
     elif etapa == "continuidade":
@@ -119,10 +138,22 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             joice "A câmera não foi liberada para esta janela. Vamos manter a visita pendente."
             hide joice
             return False
+        $ renpy.dynamic("fh_dest")
+        $ fh_dest = favor_historia_valor("campus_avesso", "destino")
+        if fh_dest == "privado":
+            joice "A série fica no álbum e hoje ela fica de fora. A cadeira serve."
+        elif fh_dest in ("concurso", "mural"):
+            joice "A série segue exposta e hoje ela fica de fora. A cadeira serve."
+        else:
+            joice "Sem série para consultar, a gente começa do zero. A cadeira serve."
         joice "Vamos comparar a mesma cadeira com espaço dos dois lados e depois encostada na borda?"
         call screen favor_folha(_("Uma cadeira, dois enquadramentos"), [(_("Com respiro"), _("A cadeira cabe inteira, cercada por espaço.")), (_("Na borda"), _("O encosto chega perto do limite. O lugar parece continuar fora da imagem."))], [("respiro", _("Comparar pelo espaço vazio"), _("Você aponta quanto lugar sobra ao redor da cadeira.")), ("borda", _("Comparar pelo corte"), _("Você aponta o que passa a ficar fora da imagem."))], origem=_("Câmera do campus · uso durante a oficina"))
         if _return is not False:
             $ favor_escolher("campus_avesso", "oficina", _return)
+            if _return == "respiro":
+                joice "O espaço vazio também faz parte da imagem."
+            else:
+                joice "O corte também fala."
         "{i}Antes de sair, você entrega a câmera à pessoa responsável pela oficina.{/i}"
         $ favor_devolver("campus_avesso", "campus_camera")
         $ favor_retornar("campus_avesso", "continuidade")
