@@ -20,6 +20,10 @@ O SDK desktop 8.5.3 grava também em `game/saves` quando recebe `--savedir`. Rod
 
 O mapa podia migrar um save ou substituir o resumo semanal só para descobrir as ações disponíveis. Ler apenas o resumo em cache também ocultava mudanças recentes no bloco. Use `criar=False` e recomponha a semana sem gravá-la. O teste `NightBlocksTests.test_map_reads_do_not_migrate_or_rewrite_the_week` cobre o formato antigo e a leitura do bloco atual.
 
+## Música descoberta na saída de um favor
+
+O carregamento da Copa podia falhar por falta de `fx_alvo`. O observador de música chamava `retain_after_load()` na volta de um favor e retinha dados de uma chamada já encerrada. Preserve apenas a coleção no save. O teste `campeonato.aguardar_recebimento_salvar_e_retomar` desliga o observador periódico para impedir que uma redescoberta esconda uma faixa perdida na retomada.
+
 ## Capturas com avisos temporários
 
 Se o aviso da mochila expirar durante uma captura, a nova interação pode descartar o movimento de saída do ponteiro. A suíte `mochila_dica` mantém o aviso ativo durante a captura, verifica a saída e deixa o motor avançar antes de restaurar o limite de tempo. Confira o resultado com os dois tamanhos de texto. O jogo mantém a duração normal dos avisos.

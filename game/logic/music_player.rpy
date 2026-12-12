@@ -2,12 +2,28 @@
 default rw_player_owned = False
 default rw_player_reward_offered = False
 default rw_player_found = []
+default rw_player_save = _RWPlayerSave()
 default rw_player_selected = None
 default rw_player_silence = None
 # Dica de primeiro uso: vale para o aparelho, não para uma partida.
 default persistent.rw_player_dica_vista = False
 
 init 21 python:
+    # Um load reexecuta a última interação, inclusive a saída de um favor.
+    # Preserve só a coleção decodificada até o save, sem reter o estado da cena.
+    class _RWPlayerSave(NoRollback):
+        tracks = None
+
+        def __getstate__(self):
+            return {"tracks": tuple(store.rw_player_found)}
+
+    def rw_player_restore():
+        if store.rw_player_save.tracks is not None:
+            store.rw_player_found = list(store.rw_player_save.tracks)
+            store.rw_player_save.tracks = None
+
+    config.after_load_callbacks.append(rw_player_restore)
+
     def rw_player_reward_available():
         # Também permite reclamar a recompensa em saves anteriores à atualização.
         return (not store.rw_player_owned and
@@ -70,8 +86,9 @@ init 21 python:
             return
         for key, path in RW_AUDIO_ASSETS["music"].items():
             if key != "menu" and path == playing and key not in store.rw_player_found:
+                # O callback pode rodar durante um return. Reter o estado inteiro
+                # faria o load reentrar na chamada sem as variáveis locais dela.
                 store.rw_player_found = store.rw_player_found + [key]
-                renpy.retain_after_load()
                 return
 
     def rw_player_context_music(music, bg, label):

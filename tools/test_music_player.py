@@ -55,6 +55,7 @@ class MusicPlayerTests(unittest.TestCase):
         r.music.get_pos.return_value = .2
         ns['rw_player_observe'](); ns['rw_player_observe']()
         self.assertEqual(s.rw_player_found, ['a'])
+        r.retain_after_load.assert_not_called()
         r.music.get_playing.return_value = 'b.ogg'
         ns['rw_audio_allowed'] = lambda: False
         ns['rw_player_observe']()

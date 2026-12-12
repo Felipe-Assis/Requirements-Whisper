@@ -38,6 +38,9 @@ testsuite campeonato:
         $ favores_aceitos = {}
         $ favores_itens = {}
         $ im_blocos, im_feitas = {}, {}
+        # O trio já trocou contato. As escolhas desta suíte começam na conversa da copa.
+        $ contato_copa_tomas = contato_copa_danilo = contato_copa_renato = True
+        $ contacts.update(("copa_tomas", "copa_danilo", "copa_renato"))
         $ im_iniciar(3)
         $ im_local = "copa_mesa"
         $ im_minutos = 210
@@ -55,6 +58,9 @@ testsuite campeonato:
         python hide:
             persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._rw_copa_prefs
             del renpy._rw_copa_prefs
+            if hasattr(renpy, "_rw_copa_observador"):
+                config.periodic_callbacks.insert(renpy._rw_copa_observador, rw_player_observe)
+                del renpy._rw_copa_observador
 
     testcase arte_existe_e_consumidores_reais:
         assert eval all(renpy.loadable("images/characters/%s/%s.png" % (tag, pose)) for tag, poses in COPA_POSES.items() for pose in poses)
@@ -245,6 +251,8 @@ testsuite campeonato:
             click "Deixar no quarto, se houver espaço."
         else:
             click "Vou consultar pelo notebook."
+        advance until screen "choice"
+        click "Deixar para pegar depois"
         advance until "Fim do encontro da copa."
         assert eval im_minutos == rw_copa_custo[0] - rw_copa_custo[2] - 15 and energia_semana == rw_copa_custo[1]
         assert eval favor_estado("copa_aterro")["concluido"]
@@ -336,6 +344,9 @@ testsuite campeonato:
         screenshot rw_insp.cap("mapa_abrigo_exposicao", maior)
 
     testcase aguardar_recebimento_salvar_e_retomar:
+        # Só o teste observa a faixa. Uma redescoberta no load esconderia a perda da coleção.
+        $ renpy._rw_copa_observador = config.periodic_callbacks.index(rw_player_observe)
+        $ config.periodic_callbacks.remove(rw_player_observe)
         $ favor_iniciar("copa_aterro")
         $ favor_retornar("copa_aterro", "combinar")
         $ im_semana_atual = 4
@@ -357,11 +368,18 @@ testsuite campeonato:
         assert eval copa_estado()["recebimentos"]["D"] == "pendente"
         python hide:
             renpy._rw_copa_wait_cost = (im_minutos, energia_semana)
+        # Simula o primeiro reconhecimento da faixa ao voltar do favor.
+        run Function(rw_audio_music_play, RW_AUDIO_ASSETS["music"]["favor_campeonato"], 0.)
+        pause until eval rw_player_inicio_confirmado() == RW_AUDIO_ASSETS["music"]["favor_campeonato"]
+        assert not eval "favor_campeonato" in rw_player_found
+        run Function(rw_player_observe)
+        assert eval "favor_campeonato" in rw_player_found
         run FileSave("rw_copa_espera", confirm=False)
         pause 0.2
         $ copa_alterar("esperando", False)
         run FileLoad("rw_copa_espera", confirm=False)
         pause until eval copa_estado()["esperando"]
+        assert eval "favor_campeonato" in rw_player_found
         run Jump("rw_copa_encontro")
         advance until screen "copa_site"
         assert eval copa_estado()["recebimentos"]["D"] == "Renato"
