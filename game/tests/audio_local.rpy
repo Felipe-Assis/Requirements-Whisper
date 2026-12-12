@@ -16,6 +16,7 @@ label rw_audio_teste_literal:
 
 testsuite audio_local:
     before testcase:
+        $ RW_AUDIO_LOG[:] = []
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -77,9 +78,8 @@ testsuite audio_local:
         advance until "Uhum. Vou conferir com você."
         pause until eval renpy.music.get_playing(channel="voice") is not None timeout 3
         advance until "Ah, agora entendi."
-        pause .1
+        pause until eval renpy.music.get_playing(channel="voice") == RW_AUDIO["voices"]["co_mentora"]["percepcao"] timeout 3
         assert eval ("voice", ("co_mentora", "percepcao")) in RW_AUDIO_LOG
-        assert eval renpy.music.get_playing(channel="voice") == RW_AUDIO["voices"]["co_mentora"]["percepcao"]
 
     testcase deixa_dirigida_tem_dono_e_fonte:
         $ rw_audio_cue_teste = RW_AUDIO_CUES[0]
@@ -164,8 +164,10 @@ label rw_n3_interacoes:
 
 label rw_n3_mesmo_passo:
     $ rw_audio_feedback("registro")
+    $ renpy.music.set_pause(True, channel="rw_notice")
     "M um."
     python:
+        renpy.music.set_pause(False, channel="rw_notice")
         rw_audio_ui("favor_complete", 3)
         renpy._rw_n3["logo_apos_play"] = renpy.music.get_playing(channel="rw_notice")
         rw_audio_ui("achievement_unlocked", 3)
@@ -211,7 +213,10 @@ label rw_n3_desfeito:
             $ rw_n3_sondar("no_contato")
             $ rw_audio_ui("contact_unlocked", 2)
             $ rw_n3_sondar_fila("apos_contato")
+            # O teste precisa interromper o contato ainda no canal, mesmo num quadro lento.
+            $ renpy.music.set_pause(True, channel="rw_notice")
             "D três."
+            $ renpy.music.set_pause(False, channel="rw_notice")
             $ rw_audio_feedback("adequado")
             $ rw_n3_sondar_fila("apos_resultado")
             "D quatro."
@@ -219,6 +224,7 @@ label rw_n3_desfeito:
 
 testsuite audio_reacoes:
     before testcase:
+        $ RW_AUDIO_LOG[:] = []
         python hide:
             renpy._rw_ar_cps = _preferences.text_cps
             _preferences.text_cps = 0
@@ -230,6 +236,7 @@ testsuite audio_reacoes:
 
     after testcase:
         python hide:
+            renpy.music.set_pause(False, channel="rw_notice")
             _preferences.text_cps = renpy._rw_ar_cps
             del renpy._rw_ar_cps
             if hasattr(renpy, "_rw_fade_antes"):
@@ -305,11 +312,15 @@ testsuite audio_reacoes:
         assert eval RW_AUDIO_LOG[rw_audio_n:].count(("feedback", "adequado")) == 1
         assert eval ("feedback_suppressed", ("confirmacao", "masked")) in RW_AUDIO_LOG[rw_audio_n:]
         assert eval renpy.music.get_playing(channel="rw_notice") == RW_AUDIO_ASSETS["ui"]["fb_adequado"]
-        $ config.skipping = "fast"
-        $ rw_audio_m = len(RW_AUDIO_LOG)
-        run Function(rw_audio_feedback, "conclusao")
-        $ config.skipping = None
-        assert eval len(RW_AUDIO_LOG) == rw_audio_m
+        # Uma interação nova cancela o skip antes de executar uma ação Function.
+        python:
+            rw_audio_m = len(RW_AUDIO_LOG)
+            config.skipping = "fast"
+            try:
+                rw_audio_pulado = rw_audio_feedback("conclusao")
+            finally:
+                config.skipping = None
+        assert eval rw_audio_pulado is False and len(RW_AUDIO_LOG) == rw_audio_m
         assert eval all(renpy.loadable(RW_AUDIO_ASSETS["ui"][spec["asset"]]) for spec in RW_AUDIO["feedback"].values())
 
     testcase conquista_logo_apos_resultado_entra_na_fila:
@@ -602,12 +613,13 @@ testsuite audio_reacoes:
 
 testsuite audio_favores:
     before testcase:
+        $ RW_AUDIO_LOG[:] = []
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ joice_conhecida = True

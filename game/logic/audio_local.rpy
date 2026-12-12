@@ -153,7 +153,7 @@ init 20 python:
         Dono do retorno chama uma vez no ponto da mutação/resultado. Não
         registra acerto, posse, tempo ou amizade. Ordem de prioridade:
         resultado > conclusão/apoio > item/registro/mensagem > confirmação.
-        Mesmo evento na mesma fala em até 1 s é ignorado (idempotência).
+        Repetir o último evento aceito na mesma fala em até 1 s não toca outro som.
         Evento fora da tabela devolve None, para o chamador poder usar outro som.
         """
         spec = RW_AUDIO.get("feedback", {}).get(evento)
@@ -171,8 +171,11 @@ init 20 python:
         if key == state["key"] and now - state["time"] < 1.0:
             rw_audio_log("feedback_suppressed", (evento, "duplicate"))
             return False
-        state["key"], state["time"] = key, now
-        return _rw_audio_notice(path, spec.get("priority", 1), "feedback", evento, .75)
+        aceito = _rw_audio_notice(path, spec.get("priority", 1), "feedback", evento, .75)
+        # Uma confirmação descartada não libera a repetição do resultado da mesma fala.
+        if aceito:
+            state["key"], state["time"] = key, now
+        return aceito
 
     def rw_audio_reaction(text):
         text = _rw_audio_re.sub(r"\{[^}]*\}", "", text or "").strip()

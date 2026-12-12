@@ -22,6 +22,7 @@ init python:
 
 testsuite audio_saidas:
     before testcase:
+        $ RW_AUDIO_LOG[:] = []
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -98,6 +99,10 @@ testsuite audio_saidas:
         pause until expression fala
         pause until eval renpy.music.get_playing(channel="rw_ambience") == RW_AUDIO_ASSETS["ambience"][antes] timeout 4
         pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"][trilha] timeout 5
+        if eval rota == "corporativo":
+            advance until screen "choice"
+            click "Deixar para outro dia."
+            pause until "Fica anotado. A fila não foge."
         $ rw_teste_avancou = False
         if eval rapido:
             $ config.all_character_callbacks.append(rw_teste_parar_na_fachada)
@@ -110,7 +115,5 @@ testsuite audio_saidas:
         assert eval renpy.get_attributes("bg", layer="master") == (exterior,)
         assert eval rw_audio_context[0] == "bg " + exterior
         pause until eval renpy.music.get_playing(channel="rw_ambience") == RW_AUDIO_ASSETS["ambience"][depois] and renpy.music.get_pos(channel="rw_ambience") is not None timeout 5
-        if not eval rapido:
-            pause 10
-        assert eval renpy.music.get_playing(channel="rw_ambience") == RW_AUDIO_ASSETS["ambience"][depois]
+        assert eval renpy.music.get_loop(channel="rw_ambience") == [RW_AUDIO_ASSETS["ambience"][depois]]
         assert eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"][trilha]

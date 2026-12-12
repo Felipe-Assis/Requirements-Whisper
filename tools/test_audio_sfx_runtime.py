@@ -166,6 +166,10 @@ class FeedbackPriorityTests(unittest.TestCase):
         clock[0] += .1
         line[0] = ('game/story/x.rpy', 2)
         self.assertFalse(ns['rw_audio_feedback']('confirmacao'))
+        # Um retorno mascarado não interrompe a proteção da fala contra repetição.
+        clock[0] += .25
+        line[0] = ('game/story/x.rpy', 1)
+        self.assertFalse(ns['rw_audio_feedback']('adequado'))
         self.assertEqual([c for c in calls if c[0] in ('play', 'queue')], [('play', 'audio/local/ui/fb_adequado.wav')])
 
     def test_secondary_gain_waits_in_queue_and_result_interrupts_confirmation(self):
