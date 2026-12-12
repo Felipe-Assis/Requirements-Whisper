@@ -72,6 +72,8 @@ testsuite correspondencia:
         assert eval notebook_documento("co_doc_rascunho") is None
 
     testcase anexo_volta_para_mensagem:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ contato_st_mentora = True
         $ registros.add("st_reg_mvp")
         run Show("notebook_registros")
@@ -79,7 +81,9 @@ testsuite correspondencia:
         click id "notebook_aba_mensagens"
         click id "notebook_mensagem_st_msg_beta"
         assert eval "st_msg_beta" in notebook_mensagens_lidas
+        scroll amount 3 pos (1400, 500)
         click id "notebook_anexo"
+        assert eval renpy.get_screen("notebook_registros").scope["documento_id"] == "st_doc_beta"
         assert eval renpy.get_widget("notebook_registros", "notebook_documento_corpo") is not None
         click id "notebook_documento_voltar"
         assert eval renpy.get_widget("notebook_registros", "notebook_mensagem_corpo") is not None
@@ -88,13 +92,18 @@ testsuite correspondencia:
         assert screen "say"
 
     testcase documento_volta_para_lista:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ contato_co_mentora = True
         $ registros.add("co_reg_manutencao")
         $ chosen_job = "corporativo"
         run Show("notebook_registros")
         pause until screen "notebook_registros"
         click id "notebook_aba_documentos"
+        scroll amount 3 pos (1400, 500)
         click id "notebook_documento_co_doc_acesso"
+        assert eval renpy.get_screen("notebook_registros").scope["documento_id"] == "co_doc_acesso"
+        assert eval renpy.get_widget("notebook_registros", "notebook_documento_corpo") is not None
         click id "notebook_documento_voltar"
         assert eval renpy.get_widget("notebook_registros", "notebook_documento_co_doc_acesso") is not None
         keysym "K_n"
