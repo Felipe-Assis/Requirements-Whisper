@@ -18,34 +18,34 @@ Ficaram fora da contagem as versões históricas em `docs/arte/sidequests/joice/
 
 | Arquivo | Leitura visual do cabelo | Observação |
 | --- | --- | --- |
-| [campus_caring.png](../../game/images/characters/joice/campus_caring.png) | Escuro com reflexos castanhos quentes | Mechas do topo e dos cachos laterais puxam para marrom/taupe. |
-| [campus_laugh.png](../../game/images/characters/joice/campus_laugh.png) | Escuro com reflexos castanhos quentes | A expressão muda; a coloração quente permanece. |
-| [campus_neutral.png](../../game/images/characters/joice/campus_neutral.png) | Preto quente com mechas castanhas | Não corresponde ao preto frio dos conceitos revisados. |
-| [campus_positive.png](../../game/images/characters/joice/campus_positive.png) | Castanho muito escuro na leitura das mechas | Calor visível no topo e nas laterais. |
-| [campus_thinking.png](../../game/images/characters/joice/campus_thinking.png) | Escuro com reflexos castanhos quentes | A sombra é próxima de preto; as mechas continuam marrons. |
-| [casa_neutral.png](../../game/images/characters/joice/casa_neutral.png) | Castanho escuro quente | Uma das variações em que o castanho fica mais evidente. |
-| [casa_positive.png](../../game/images/characters/joice/casa_positive.png) | Castanho escuro quente | Mesmo desvio de cor da versão neutra de casa. |
-| [casa_thinking.png](../../game/images/characters/joice/casa_thinking.png) | Castanho escuro quente | Tom quente permanece nos dois fundos. |
-| [celebracao_neutral.png](../../game/images/characters/joice/celebracao_neutral.png) | Escuro com reflexos castanhos/taupe | Cabelo preso; desvio mais sutil, visível no coque e nas mechas soltas. |
-| [celebracao_positive.png](../../game/images/characters/joice/celebracao_positive.png) | Escuro com reflexos castanhos/taupe | O coque mantém reflexos quentes. |
-| [celebracao_thinking.png](../../game/images/characters/joice/celebracao_thinking.png) | Escuro com reflexos castanhos quentes | Topo e mechas soltas ainda não acompanham o preto revisado. |
-| [chuva_neutral.png](../../game/images/characters/joice/chuva_neutral.png) | Escuro com reflexos castanhos quentes | Os cachos conservam marrom/taupe, mesmo com a roupa azul. |
-| [chuva_positive.png](../../game/images/characters/joice/chuva_positive.png) | Escuro com reflexos castanhos quentes | A coloração quente permanece na expressão positiva. |
-| [chuva_thinking.png](../../game/images/characters/joice/chuva_thinking.png) | Escuro com reflexos castanhos quentes | Mesmo desvio, confirmado nos dois fundos. |
-| [passeio_neutral.png](../../game/images/characters/joice/passeio_neutral.png) | Castanho escuro quente | O conjunto dos cachos lê como castanho. |
-| [passeio_positive.png](../../game/images/characters/joice/passeio_positive.png) | Castanho escuro quente | Mechas iluminadas marrons bem perceptíveis. |
-| [passeio_thinking.png](../../game/images/characters/joice/passeio_thinking.png) | Castanho escuro quente | Não acompanha o preto frio das novas propostas. |
-| [portrait.png](../../game/images/characters/joice/portrait.png) | Base quase preta com reflexos taupe quentes | Desvio mais discreto; o retrato também conserva a paleta antiga. |
+| [campus_caring.png](campus_caring.png) | Escuro com reflexos castanhos quentes | Mechas do topo e dos cachos laterais puxam para marrom/taupe. |
+| [campus_laugh.png](campus_laugh.png) | Escuro com reflexos castanhos quentes | A expressão muda; a coloração quente permanece. |
+| [campus_neutral.png](campus_neutral.png) | Preto quente com mechas castanhas | Não corresponde ao preto frio dos conceitos revisados. |
+| [campus_positive.png](campus_positive.png) | Castanho muito escuro na leitura das mechas | Calor visível no topo e nas laterais. |
+| [campus_thinking.png](campus_thinking.png) | Escuro com reflexos castanhos quentes | A sombra é próxima de preto; as mechas continuam marrons. |
+| [casa_neutral.png](casa_neutral.png) | Castanho escuro quente | Uma das variações em que o castanho fica mais evidente. |
+| [casa_positive.png](casa_positive.png) | Castanho escuro quente | Mesmo desvio de cor da versão neutra de casa. |
+| [casa_thinking.png](casa_thinking.png) | Castanho escuro quente | Tom quente permanece nos dois fundos. |
+| [celebracao_neutral.png](celebracao_neutral.png) | Escuro com reflexos castanhos/taupe | Cabelo preso; desvio mais sutil, visível no coque e nas mechas soltas. |
+| [celebracao_positive.png](celebracao_positive.png) | Escuro com reflexos castanhos/taupe | O coque mantém reflexos quentes. |
+| [celebracao_thinking.png](celebracao_thinking.png) | Escuro com reflexos castanhos quentes | Topo e mechas soltas ainda não acompanham o preto revisado. |
+| [chuva_neutral.png](chuva_neutral.png) | Escuro com reflexos castanhos quentes | Os cachos conservam marrom/taupe, mesmo com a roupa azul. |
+| [chuva_positive.png](chuva_positive.png) | Escuro com reflexos castanhos quentes | A coloração quente permanece na expressão positiva. |
+| [chuva_thinking.png](chuva_thinking.png) | Escuro com reflexos castanhos quentes | Mesmo desvio, confirmado nos dois fundos. |
+| [passeio_neutral.png](passeio_neutral.png) | Castanho escuro quente | O conjunto dos cachos lê como castanho. |
+| [passeio_positive.png](passeio_positive.png) | Castanho escuro quente | Mechas iluminadas marrons bem perceptíveis. |
+| [passeio_thinking.png](passeio_thinking.png) | Castanho escuro quente | Não acompanha o preto frio das novas propostas. |
+| [portrait.png](portrait.png) | Base quase preta com reflexos taupe quentes | Desvio mais discreto; o retrato também conserva a paleta antiga. |
 
 ## Conceitos atuais: três conferidos
 
 | Arquivo | Leitura visual do cabelo | Resultado |
 | --- | --- | --- |
-| [praia.png](sidequests/joice/praia.png) | Preto, com reflexos cinza frios | Conforme a revisão; sem predominância castanha. |
-| [casual-preto.png](sidequests/joice/casual-preto.png) | Preto, com reflexos cinza frios | Conforme a revisão. |
-| [casual-preto-chiclete.png](sidequests/joice/casual-preto-chiclete.png) | Preto, com reflexos cinza frios | Conforme a revisão; bolha preservada. |
+| [praia.png](../../sidequests/joice/praia.png) | Preto, com reflexos cinza frios | Conforme a revisão; sem predominância castanha. |
+| [casual-preto.png](../../sidequests/joice/casual-preto.png) | Preto, com reflexos cinza frios | Conforme a revisão. |
+| [casual-preto-chiclete.png](../../sidequests/joice/casual-preto-chiclete.png) | Preto, com reflexos cinza frios | Conforme a revisão; bolha preservada. |
 
-A [proveniência dos conceitos](sidequests/joice/proveniencia.json) documenta a correção anterior e seu histórico. Ela se refere a esses três arquivos, sem afirmar que os 18 sprites do jogo tenham sido corrigidos.
+A [proveniência dos conceitos](../../sidequests/joice/proveniencia.json) documenta a correção anterior e seu histórico. Ela se refere a esses três arquivos, sem afirmar que os 18 sprites do jogo tenham sido corrigidos.
 
 ## Alcance do problema e encaminhamento
 
