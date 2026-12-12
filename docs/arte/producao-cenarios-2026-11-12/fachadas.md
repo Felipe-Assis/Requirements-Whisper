@@ -13,7 +13,7 @@ Todos os arquivos estão em `game/images/bg/`, PNG nativo 1536×1024, sem recort
 | Torre | `torre_vertice_exterior_{manha,tarde,noite}.png` | Três novas |
 | Casarão | `casarao_exterior_{manha,tarde,noite}.png` | Três novas |
 
-São **9 caminhos adicionais + 3 substituições = 12 ativos**. Os três arquivos anteriores estão em [fachadas-originais](fachadas-originais/), com hash registrado. [fachadas.json](fachadas.json) contém prompts completos, referências, caminhos nativos, SHA-256, dimensão e observação de QA de cada imagem. Os hashes dos 12 ativos foram comparados aos nativos e são idênticos. As referências preexistentes têm origem anterior a esta sessão; não se atribui sua criação ao worker.
+São **9 caminhos adicionais + 3 substituições = 12 ativos**. Os três arquivos anteriores estão em [fachadas-originais](_deprecated/fachadas-originais/), com hash registrado. [fachadas.json](fachadas.json) contém prompts completos, referências, caminhos nativos, SHA-256, dimensão e observação de QA de cada imagem. Os hashes dos 12 ativos foram comparados aos nativos e são idênticos. As referências preexistentes têm origem anterior a esta sessão; não se atribui sua criação ao worker.
 
 ## Avaliação das bases anteriores
 

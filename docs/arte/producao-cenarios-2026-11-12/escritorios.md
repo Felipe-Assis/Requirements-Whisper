@@ -14,7 +14,7 @@
 
 Não foi produzido `compasso_escritorio_vazio.png`: nenhum consumidor próprio foi encontrado. As quatro variantes foram confirmadas com o integrador `ctx_025ed6959295`. Os caminhos Saúde permanecem familiares; os corporativos precisam do remapeamento por localidade.
 
-[escritorios.json](escritorios.json) registra prompts integrais, referências, nativos do gerador, dimensões, hashes e avaliação de cada saída. Os cinco originais anteriores estão em [escritorios-originais](escritorios-originais/), com hashes próprios; sua origem é anterior a esta sessão. Todos os nove ativos têm **1536×1024**, bytes idênticos aos nativos, sem filtros, recortes ou upscale local. Não se declara Full HD nativo.
+[escritorios.json](escritorios.json) registra prompts integrais, referências, nativos do gerador, dimensões, hashes e avaliação de cada saída. Os cinco originais anteriores estão em [escritorios-originais](_deprecated/escritorios-originais/), com hashes próprios; sua origem é anterior a esta sessão. Todos os nove ativos têm **1536×1024**, bytes idênticos aos nativos, sem filtros, recortes ou upscale local. Não se declara Full HD nativo.
 
 ## Decisões de arte e QA
 

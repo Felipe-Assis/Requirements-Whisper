@@ -4,7 +4,7 @@
 
 **Entrega de arte: seis PNGs gerados com image_gen built-in e inspecionados visualmente.** Quatro caminhos existentes refinados; dois novos estados. Integração e composição não foram executadas nesta frente. Não houve edição de runtime, HTML, áudio ou CG, nem SDK, helpers ou commit.
 
-O [manifesto](manifesto-cozinha-cinema.json) registra prompts integrais, referências, saídas nativas, hashes e dimensões. Os quatro originais estão preservados em [originais-cozinha-cinema](originais-cozinha-cinema/). As cópias finais mantêm os bytes do gerador, sem filtro ou redimensionamento local. As âncoras de cozinha ampla e cinema aceso foram aceitas visualmente antes de derivar os demais estados.
+O [manifesto](manifesto-cozinha-cinema.json) registra prompts integrais, referências, saídas nativas, hashes e dimensões. Os quatro originais estão preservados em [originais-cozinha-cinema](_deprecated/originais-cozinha-cinema/). As cópias finais mantêm os bytes do gerador, sem filtro ou redimensionamento local. As âncoras de cozinha ampla e cinema aceso foram aceitas visualmente antes de derivar os demais estados.
 
 ## Rastreio antes da produção
 
