@@ -1,9 +1,13 @@
 ﻿"""Âncoras editoriais de voz/SFX; roda em CPU, sem iniciar Ren'Py ou modelos."""
-import ast
 import json
 from pathlib import Path
 import re
+import sys
 import unittest
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.renpy_text import AUDIO_SAY, cue_text, parse_text_literal
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,15 +17,15 @@ def load(relative):
 
 
 def parse_say(line):
-    match = re.fullmatch(r'\s*(?:(\w+)\s+|("(?:[^"\\]|\\.)*")\s+)?("(?:[^"\\]|\\.)*")\s*', line)
+    match = AUDIO_SAY.fullmatch(line)
     if match is None:
         return None
     speaker = match[1]
     if match[2] is not None:
         # Fala com nome literal ("Neusa" "..."): o dono vem do manifesto.
         literal = load("game/data/audio_local.json")["literal_speakers"]
-        speaker = literal.get(ast.literal_eval(match[2]), "?")
-    return speaker, re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[3])).strip()
+        speaker = literal.get(parse_text_literal(match[2]), "?")
+    return speaker, cue_text(match[3])
 
 
 def dialogue_at(source, text=None, owner=None):
@@ -41,6 +45,13 @@ def dialogue_at(source, text=None, owner=None):
 
 
 class NpcDirectionTests(unittest.TestCase):
+    def test_cues_use_the_displayed_line_with_or_without_translation_id(self):
+        from tools.audio.apply_voice_curation import say_line
+        for line in (r'npc "{i}Ajuste de 2,7\%.{/i}"', 'npc "Ajuste de 2,7%%." id ajuste_01 with (fade if anima() else None)'):
+            with self.subTest(line=line):
+                self.assertEqual(say_line(line, {}), ("npc", "Ajuste de 2,7%."))
+                self.assertEqual(parse_say(line), ("npc", "Ajuste de 2,7%."))
+
     def test_every_anchor_keeps_the_complete_literal_and_owner(self):
         for relative in ("game/data/audio_voice_cues.json", "game/data/audio_sfx_cues.json"):
             seen = set()

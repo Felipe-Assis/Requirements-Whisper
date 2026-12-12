@@ -54,7 +54,7 @@ class GameGuideTests(unittest.TestCase):
 
     def test_percent_escapes_in_dialogue_and_activity_text(self):
         source = r'''label atividade:
-    npc "Ver a janela em 95%%."
+    npc "Ver a janela em 95%%." id janela_01 with (fade if anima() else None)
     menu (tipo="trabalho"):
         "Sobre o ajuste de 2,7\%?"
         "Janela 95%%, com um \"limite\"":

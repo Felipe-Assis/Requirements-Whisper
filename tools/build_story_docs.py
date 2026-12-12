@@ -6,21 +6,15 @@ referência na fonte não prova execução de cada ramo ou recurso no motor.
 """
 
 import argparse
-import ast
 from pathlib import Path
 import re
 
+if __package__:
+    from .renpy_text import DOUBLE_QUOTED, normalize_percent_escapes, parse_text_literal
+else:
+    from renpy_text import DOUBLE_QUOTED, normalize_percent_escapes, parse_text_literal
+
 ROOT = Path(__file__).resolve().parents[1]
-DOUBLE_QUOTED = r'"(?:[^"\\]|\\.)*"'
-
-
-def normalize_percent_escapes(literal):
-    # Read backslash escapes as pairs so a quoted backslash stays literal.
-    return re.sub(r'\\.|%%', lambda m: '%' if m[0] in (r'\%', '%%') else m[0], literal)
-
-
-def parse_text_literal(literal):
-    return ast.literal_eval(normalize_percent_escapes(literal))
 
 
 def read(path):return (ROOT/path).read_text(encoding='utf-8-sig')

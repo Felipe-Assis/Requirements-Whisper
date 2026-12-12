@@ -12,9 +12,13 @@ import io
 import json
 from pathlib import Path
 import re
+import sys
 
+if __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_full_catalog import build_data, declarations, tracked_files, checkout_sources, untracked_files
-from build_story_docs import menus, parse_text_literal
+from build_story_docs import menus
+from renpy_text import SAY_SUFFIX, parse_text_literal
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,8 +51,8 @@ def replace_table(text, key, value):
 
 
 LITERAL = r'(?:"(?:[^"\\]|\\.)*"|\x27(?:[^\x27\\]|\\.)*\x27)'
-SAY = re.compile(r'^(?:(?P<speaker>[A-Za-z_]\w*)\s+)?(?P<text>' + LITERAL + r')(?:\s+id\s+[\w.]+)?(?:\s+with\s+\w+)?$')
-ANONYMOUS_SAY = re.compile(r'^(?P<speaker>' + LITERAL + r')\s+(?P<text>' + LITERAL + r')$')
+SAY = re.compile(r'^(?:(?P<speaker>[A-Za-z_]\w*)\s+)?(?P<text>' + LITERAL + r')' + SAY_SUFFIX)
+ANONYMOUS_SAY = re.compile(r'^(?P<speaker>' + LITERAL + r')\s+(?P<text>' + LITERAL + r')' + SAY_SUFFIX)
 
 
 def spoken_lines(sources, characters):

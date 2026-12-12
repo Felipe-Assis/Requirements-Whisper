@@ -7,19 +7,14 @@ atual. Reexecutar substitui o registro inteiro pela curadoria.
 
 Uso: py -3 tools/apply_emote_curation.py [curadoria.json]
 """
-import ast
 import json
 from pathlib import Path
-import re
 import sys
-import warnings
 
-warnings.filterwarnings("ignore", category=SyntaxWarning)
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from emotes_visibilidade import visible_at  # noqa: E402
-
-SAY = re.compile(r'^\s*(?:(\w+)\s+)?("(?:[^"\\]|\\.)*")\s*$')
+from renpy_text import EMOTE_SAY, cue_text  # noqa: E402
 
 
 def refresh(source):
@@ -39,8 +34,8 @@ def refresh(source):
         if original is None:
             continue
         def texto(raw):
-            match = SAY.match(raw)
-            return re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[2])).strip() if match else None
+            match = EMOTE_SAY.match(raw)
+            return cue_text(match[2]) if match else None
         if texto(current) == original:
             continue
         hits = [n for n, raw in enumerate(lines, 1) if texto(raw) == original]
@@ -65,8 +60,8 @@ def main():
             relative, character, emote, reason = (item[k] for k in ("source", "character", "emote", "reason"))
             matches = []
             for number, line in enumerate((ROOT / relative).read_text(encoding="utf-8").splitlines(), 1):
-                match = SAY.match(line)
-                if match and re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[2])).strip() == item["text"]:
+                match = EMOTE_SAY.match(line)
+                if match and cue_text(match[2]) == item["text"]:
                     matches.append(number)
             if len(matches) != 1:
                 raise SystemExit(f"Texto ausente ou ambíguo: {relative}: {item['text']}")
@@ -76,7 +71,7 @@ def main():
             relative, number, character, emote, reason = item[:5]
             mostrado_por = item[5] if len(item) > 5 else None
         raw = (ROOT / relative).read_text(encoding="utf-8").splitlines()[number - 1]
-        match = SAY.match(raw)
+        match = EMOTE_SAY.match(raw)
         if match is None:
             raise SystemExit(f"Não é fala/narração literal: {relative}:{number}")
         if emote not in catalog:
@@ -87,7 +82,7 @@ def main():
                 raise SystemExit(f"convivência inválida em {relative}:{number}")
         elif character not in visible_at(relative, number):
             raise SystemExit(f"{character} não está em cena em {relative}:{number}")
-        text = re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[2])).strip()
+        text = cue_text(match[2])
         moment = {"source": f"{relative}:{number}", "speaker": match[1], "character": character,
                   "emote": emote, "text": text, "reason": reason}
         if mostrado_por:

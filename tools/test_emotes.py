@@ -1,20 +1,15 @@
 """Registro editorial, catálogo e âncoras dos emotes (E7); CPU, sem Ren'Py."""
-import ast
 import collections
 import json
 from pathlib import Path
-import re
 import sys
 import unittest
-import warnings
 
-warnings.filterwarnings("ignore", category=SyntaxWarning)
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from emotes_visibilidade import visible_at  # noqa: E402
-
-SAY = re.compile(r'^\s*(?:(\w+)\s+)?("(?:[^"\\]|\\.)*")\s*$')
+from renpy_text import EMOTE_SAY, cue_text  # noqa: E402
 
 
 def load(relative):
@@ -27,8 +22,8 @@ def locate(moment):
     lines = (ROOT / relative).read_text(encoding="utf-8").splitlines()
     hits = []
     for index, raw in enumerate(lines, 1):
-        match = SAY.match(raw)
-        if match and re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[2])).strip() == moment["text"]:
+        match = EMOTE_SAY.match(raw)
+        if match and cue_text(match[2]) == moment["text"]:
             hits.append(index)
     if int(number) in hits:
         return relative, int(number)

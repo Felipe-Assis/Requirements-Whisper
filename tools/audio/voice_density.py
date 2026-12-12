@@ -8,20 +8,18 @@ oportunidades silenciosas; não mede volume, ritmo real nem qualidade de voz.
 Uso: py -3 tools/audio/voice_density.py [--json saida.json] [--md saida.md]
 """
 import argparse
-import ast
 import json
 from pathlib import Path
 import re
-import warnings
+import sys
 
-# literal_eval de falas com "\%" avisa no Python 3.12; o texto continua correto.
-warnings.filterwarnings("ignore", category=SyntaxWarning)
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.renpy_text import AUDIO_SAY, cue_text, parse_text_literal
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "game"
 
-SAY = re.compile(r'^(\s*)(?:(\w+)\s+|("(?:[^"\\]|\\.)*")\s+)?("(?:[^"\\]|\\.)*")(?:\s+with\s+\w+)?\s*(?:#.*)?$')
-TAG = re.compile(r"\{[^}]*\}")
 # Mesmas regras de rw_audio_reaction (game/logic/audio_local.rpy).
 PREFIXES = (
     (r"^Uhum\b", "concordancia"), (r"^Aham\b", "concordancia_aham"),
@@ -70,10 +68,10 @@ def parse(path, literal):
         if screen:
             lines.append({"line": number, "screen": screen[2], "shown": screen[1] == "show"})
             continue
-        match = SAY.match(raw)
+        match = AUDIO_SAY.match(raw)
         if not match or raw.rstrip().endswith(":"):
             continue
-        tag, name, body = match[2], match[3], match[4]
+        tag, name, body = match.groups()
         if tag in ("define", "default", "return", "jump", "call", "show", "hide", "scene",
                    "play", "stop", "queue", "voice", "image", "style", "text", "label", "action",
                    "textbutton", "tooltip", "add", "use", "screen", "transform", "at", "if",
@@ -81,12 +79,12 @@ def parse(path, literal):
                    "assert", "advance", "pause", "run", "click", "type", "testcase", "id"):
             continue
         try:
-            text = TAG.sub("", ast.literal_eval(body)).strip()
+            text = cue_text(body)
         except (ValueError, SyntaxError):
             continue
         cid = tag
         if name is not None:
-            cid = literal.get(ast.literal_eval(name))
+            cid = literal.get(parse_text_literal(name))
             if cid is None:
                 cid = "_literal"
         lines.append({"line": number, "cid": cid, "text": text})

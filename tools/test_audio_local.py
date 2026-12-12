@@ -5,6 +5,10 @@ import ast
 import json
 import re
 import textwrap
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.renpy_text import cue_text
 sys.path.insert(0,str(Path(__file__).parent/'audio'))
 from install_game import select_assets
 
@@ -86,7 +90,7 @@ class AudioLocalSelectionTests(unittest.TestCase):
             source=root/cue['source'].rsplit(':',1)[0]
             texts=[]
             for match in re.finditer(r'"(?:[^"\\]|\\.)*"',source.read_text(encoding='utf-8')):
-                texts.append(re.sub(r'\{[^}]*\}', '', ast.literal_eval(match[0])))
+                texts.append(cue_text(match[0]))
             self.assertIn(cue['text'],texts,cue['source'])
             self.assertIn(cue['reaction'],data['voices'][cue['character']])
             key=(str(source),cue['text']);self.assertNotIn(key,keys);keys.add(key)

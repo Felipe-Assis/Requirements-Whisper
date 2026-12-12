@@ -7,26 +7,26 @@ duplica deixas existentes. `--refresh` reancora as linhas de deixas cujo texto
 continua único no mesmo arquivo depois de edições de outras frentes.
 """
 import argparse
-import ast
 import json
 from pathlib import Path
-import re
-import warnings
+import sys
 
-warnings.filterwarnings("ignore", category=SyntaxWarning)
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.renpy_text import AUDIO_SAY, cue_text, parse_text_literal
+
 ROOT = Path(__file__).resolve().parents[2]
 CUES = ROOT / "game/data/audio_voice_cues.json"
-SAY = re.compile(r'^\s*(?:(\w+)\s+|("(?:[^"\\]|\\.)*")\s+)?("(?:[^"\\]|\\.)*")(?:\s+with\s+\w+)?\s*(?:#.*)?$')
 
 
 def say_line(raw, literal):
-    match = SAY.fullmatch(raw)
+    match = AUDIO_SAY.fullmatch(raw)
     if match is None:
         return None
     tag, name = match[1], match[2]
-    text = re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[3])).strip()
+    text = cue_text(match[3])
     if name is not None:
-        tag = literal.get(ast.literal_eval(name))
+        tag = literal.get(parse_text_literal(name))
     return tag, text
 
 
