@@ -2,7 +2,7 @@
 
 Abra [integral.html](integral.html) em um navegador, mantendo `docs/catalogo` dentro da cópia completa do projeto. Não precisa instalar pacotes nem iniciar servidor. As imagens e os sons usam caminhos relativos para o repositório; o HTML não é um arquivo autônomo com todas as mídias embutidas.
 
-O guia apresenta a versão **1.8.0-trilhas** (revisão do jogo `f176523c`): abertura, três rotas profissionais de oito semanas, finais, conquistas e opcionais, cidade, elenco com onde encontrar cada pessoa, Joice, quinze favores, mecânicas, as novidades da revisão de 19/11, acervo visual e sonoro com amostras locais, blueprint e uma auditoria de cobertura. Serve para conhecer a história e consultar a estrutura usada ao expandi-la. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
+O guia acompanha a versão **1.8.1-epilogo**. A abertura e as três rotas de oito semanas levam aos finais e às conquistas. O atlas também mostra onde encontrar cada personagem, como avançam os encontros com Joice e quando ficam disponíveis os quinze favores. A seção de cobertura permite conferir as fontes do guia. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
 
 ## Por onde entrar
 
@@ -12,6 +12,7 @@ O guia apresenta a versão **1.8.0-trilhas** (revisão do jogo `f176523c`): aber
 | [Cobertura](integral.html#cobertura) | Fonte de cada eixo, o que o guia enumera e os limites |
 | [Linha do tempo](integral.html#linha-do-tempo) | Oito semanas por rota, cenas, ramos, Joice, atividades, artefatos, itens e janelas dos favores |
 | [Galeria por lugar](integral.html#lugares) | Imagens por endereço, busca, filtros, ampliação e arquivo original |
+| [Interações](interacoes.html) | Interfaces, atividades e escolhas, com capturas do motor e links para as fontes |
 | [Navegação](navegacao.html) | Mapa, viagem, salas, objetos, horários, convites e exemplos documentais |
 | [Histórias da cidade](sidequests.html) | Os quinze favores, janelas de etapas, custos, consequências e fichas individuais |
 | [Audioteca](audio.html) | Trilhas completas, ambientes, vozes, objetos, avisos e alternativas preservadas |
