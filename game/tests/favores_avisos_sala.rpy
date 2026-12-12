@@ -42,7 +42,7 @@ testsuite favores_avisos_sala:
         run Start()
         pause until screen "say"
         # A CG da abertura (camada "cg") não pode cobrir as cenas destes testes.
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ chosen_job = "saude"

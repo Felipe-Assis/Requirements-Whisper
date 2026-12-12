@@ -74,7 +74,7 @@ testsuite catalogo_extras_capturas:
         run Start()
         pause until screen "say"
         run Hide("quarto_ambiente")
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         $ player_name = "Ana"
         $ chosen_job = "saude"
         $ favores_dados = {}

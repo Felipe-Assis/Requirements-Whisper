@@ -2,7 +2,7 @@
 # ou S-OF-PRE e RENPY_PATH_TO_SAVES apontando para uma pasta descartável.
 # O autopiloto percorre a campanha real, e este callback só prepara a folha
 # na quinta da semana 3 e salva antes da escolha de reler a folha na semana 6.
-init 1000 python in playtest_campus:
+init 999 python in playtest_campus:
     import os
     import store
 

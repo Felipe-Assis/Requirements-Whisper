@@ -65,7 +65,7 @@ testsuite interiores_piloto_capturas:
         $ persistent.texto_maior = maior
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         $ rw_interior_evidencia = "saude_ficha"
         $ rw_interior_preparar("saude_ficha", noite)
         $ rw_ipc_npc_do_consultorio()
@@ -85,7 +85,7 @@ testsuite interiores_piloto_capturas:
         $ persistent.texto_maior = maior
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         $ rw_exploracao_preparar("ambulatorio")
         $ set_time(19 if noite else 14, 0)
         run Show("interior_explorar", sala="ambulatorio")
@@ -125,7 +125,7 @@ testsuite interiores_piloto_capturas:
         $ persistent.texto_maior = maior
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         $ rw_exploracao_preparar("quarto")
         $ set_time(19 if noite else 8, 0)
         run Show("interior_explorar", sala="quarto")
@@ -141,7 +141,7 @@ testsuite interiores_piloto_capturas:
         parameter depois = [False, True]
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
         $ rw_ipc_depois = depois
         $ rw_ipc_tempo = "noite" if noite else "manha"

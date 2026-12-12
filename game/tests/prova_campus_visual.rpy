@@ -39,7 +39,7 @@ testsuite prova_campus_visual:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ chosen_job = "saude"
@@ -49,7 +49,7 @@ testsuite prova_campus_visual:
     after testcase:
         $ persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._rw_pcv_prefs
         $ del renpy._rw_pcv_prefs
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("campus_mesa_quadros")
         run Hide("campus_mesa_montagem")
         run Function(renpy.hide, "favor_pessoa")

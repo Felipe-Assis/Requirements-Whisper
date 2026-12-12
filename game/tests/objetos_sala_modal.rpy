@@ -154,7 +154,7 @@ testsuite objetos_sala_modal_salas:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ chosen_job = "saude"

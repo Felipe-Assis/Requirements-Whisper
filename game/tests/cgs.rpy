@@ -161,7 +161,7 @@ testsuite cgs:
         run Start()
         pause until screen "say"
         # O T1 real já pode ter aberto a CG do quarto: limpa antes de montar a cena de teste.
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
 
     after testcase:
@@ -174,9 +174,11 @@ testsuite cgs:
             renpy.unlink_save("cgs-rw_cgs")
 
     testcase entrada_e_saida_limpa:
+        run Jump("rw_cgs_cena")
+        pause until "Antes da CG."
+        # Compare dentro da mesma cena. O salto para o quarto pode mudar a trilha.
         python hide:
             renpy._rw_cgs_audio = [renpy.music.get_playing(c) for c in ("music", "sound", "voice")]
-        run Jump("rw_cgs_cena")
         advance until "Fala 1 da CG"
         assert eval cg_ativa == "rw_teste"
         assert eval renpy.showing("cg_rw_teste", layer="cg")
@@ -410,7 +412,7 @@ testsuite cgs_ganchos:
         parameter local = ["orla", "cafe"]
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
         $ chosen_job = "saude"
         $ joice_conhecida = True
@@ -505,7 +507,7 @@ testsuite cgs_capturas:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
 
     after testcase:

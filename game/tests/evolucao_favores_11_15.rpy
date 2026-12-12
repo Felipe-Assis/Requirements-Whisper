@@ -89,7 +89,7 @@ testsuite evolucao_favores_11_15:
         run Start()
         pause until screen "say"
         # O primeiro say do jogo abre a CG do quarto: fecha antes de montar a cena.
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ chosen_job = "saude"
