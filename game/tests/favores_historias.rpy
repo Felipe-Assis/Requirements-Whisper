@@ -208,6 +208,15 @@ testsuite favores_historias:
 testsuite favores_historias_fluxo:
     enabled False
 
+    # O limite de 120 s do percurso não cobre a retomada das verificações nem a limpeza.
+    setup:
+        $ renpy._rw_fhf_timeout = _test.timeout
+        $ _test.timeout = 30
+
+    teardown:
+        $ _test.timeout = renpy._rw_fhf_timeout
+        $ del renpy._rw_fhf_timeout
+
     before testcase:
         python hide:
             renpy._rw_fhf_prefs = (_preferences.text_cps, _preferences.transitions)
