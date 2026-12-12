@@ -24,9 +24,9 @@ label scene_20_deploy_final:
     pause 1.1
     window show
 
-    "{i}Checklist final:\n• Código revisado\n• Testes automatizados rodando\n{/i}"
-    "{i}• Documentação atualizada\n• Backup realizado\n{/i}"
-    "{i}• Ambiente de produção pronto\n• Script de rollback disponível{/i}"
+    "{i}Checklist final:\n• Revisão de código\n• Testes automatizados\n{/i}" id scene_20_deploy_final_e1d5b953
+    "{i}• Documentação\n• Backup\n{/i}" id scene_20_deploy_final_e239246c
+    "{i}• Ambiente de produção\n• Script de rollback{/i}" id scene_20_deploy_final_d1dc6727
 
     $ checklist_deploy = []
     $ acertos_deploy = 0
@@ -42,7 +42,7 @@ label scene_20_deploy_final:
             developer_quality "Cuidado! Documentação espalhada é receita para confusão no futuro — padronize e use um único repositório sempre."
             hide developer_quality
 
-    "{i}Checklist parcial aprovado. Agora, sobre os testes...{/i}"
+    "{i}A equipe passa agora à checagem dos testes.{/i}" id scene_20_deploy_final_73cae3d2
 
     menu (tipo="trabalho"):
         "Todos os testes passaram nos últimos commits?"
@@ -52,7 +52,7 @@ label scene_20_deploy_final:
             hide developer_test
         "Ficaram alguns testes quebrando, mas nada grave.":
             show developer_test thinking at right_zoom
-            developer_test "Fique atento! Pequenos erros podem crescer lá na frente. Invista sempre em cobertura e em testes end-to-end!"
+            developer_test "Um teste que falha é um alerta. Anote o que aconteceu, corrija a causa e rode a suíte de novo." id scene_20_deploy_final_fcdbba09
             hide developer_test
 
     "{i}Por fim, segurança dos dados:{/i}"
@@ -79,7 +79,7 @@ label scene_20_deploy_final:
             hide developer_project
 
     $ registrar("saude_reg_implantacao")
-    "{i}Checklist concluído! Última pausa para café e integração do time.{/i}"
+    "{i}Checagem registrada. A equipe faz uma pausa para o café.{/i}" id scene_20_deploy_final_b144b1db
 
     play sound "audio/effects/xicara_cafe.ogg"
     scene bg empresa_cafe_tarde

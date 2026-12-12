@@ -324,7 +324,7 @@ label st_18_lancamento:
     if get_friendship_point("st_mentora") >= 6:
         show st_mentora neutral at left_zoom
         with dissolve
-        st_mentora "Lembra do primeiro dia, quando você começou pelas avaliações? Eu soube ali que ia dar certo."
+        st_mentora "Lembra das avaliações que a [NOME_ST_QUALIDADE] mostrou no seu primeiro dia? Olha quanta coisa a gente resolveu desde então." id st_18_lancamento_651f40a1
         hide st_mentora
         with dissolve
 
@@ -355,7 +355,7 @@ label st_18_lancamento:
         show st_techlead neutral at right_zoom
         with dissolve
         st_mentora "A gente conversou e decidiu uma coisa. Nas férias, tem vaga aqui. Se você quiser voltar."
-        st_mobile "E a partida de sábado continua de pé, com ou sem férias."
+        st_mobile "E se quiser jogar no sábado, tem vaga no time. Com ou sem férias." id st_18_lancamento_190ff1c3
         st_techlead "Só não publique nada na sexta."
         hide st_mentora
         hide st_mobile

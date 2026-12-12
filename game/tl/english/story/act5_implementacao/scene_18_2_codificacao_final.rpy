@@ -171,8 +171,8 @@ translate english scene_18_2_codificacao_final_c06b73d7:
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:132
 translate english scene_18_2_codificacao_final_1b511769:
 
-    # "Módulo entregue, bugs corrigidos e feedbacks recebidos: sensação de evolução profissional e de equipe."
-    "Módulo entregue, bugs corrigidos e feedbacks recebidos: sensação de evolução profissional e de equipe."
+    # "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer."
+    "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:133
 translate english scene_18_2_codificacao_final_c15d887d:

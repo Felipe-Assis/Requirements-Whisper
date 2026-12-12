@@ -21,20 +21,20 @@ translate english scene_20_deploy_final_8869f259:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:24
 translate english scene_20_deploy_final_e1d5b953:
 
-    # "{i}Checklist final:\n• Código revisado\n• Testes automatizados rodando\n{/i}"
-    "{i}Checklist final:\n• Código revisado\n• Testes automatizados rodando\n{/i}"
+    # "{i}Checklist final:\n• Revisão de código\n• Testes automatizados\n{/i}"
+    "{i}Checklist final:\n• Revisão de código\n• Testes automatizados\n{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:25
 translate english scene_20_deploy_final_e239246c:
 
-    # "{i}• Documentação atualizada\n• Backup realizado\n{/i}"
-    "{i}• Documentação atualizada\n• Backup realizado\n{/i}"
+    # "{i}• Documentação\n• Backup\n{/i}"
+    "{i}• Documentação\n• Backup\n{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:26
 translate english scene_20_deploy_final_d1dc6727:
 
-    # "{i}• Ambiente de produção pronto\n• Script de rollback disponível{/i}"
-    "{i}• Ambiente de produção pronto\n• Script de rollback disponível{/i}"
+    # "{i}• Ambiente de produção\n• Script de rollback{/i}"
+    "{i}• Ambiente de produção\n• Script de rollback{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:35
 translate english scene_20_deploy_final_a4a3222b:
@@ -51,8 +51,8 @@ translate english scene_20_deploy_final_bddc4166:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:42
 translate english scene_20_deploy_final_73cae3d2:
 
-    # "{i}Checklist parcial aprovado. Agora, sobre os testes...{/i}"
-    "{i}Checklist parcial aprovado. Agora, sobre os testes...{/i}"
+    # "{i}A equipe passa agora à checagem dos testes.{/i}"
+    "{i}A equipe passa agora à checagem dos testes.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:48
 translate english scene_20_deploy_final_e42716a6:
@@ -63,8 +63,8 @@ translate english scene_20_deploy_final_e42716a6:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:52
 translate english scene_20_deploy_final_fcdbba09:
 
-    # developer_test "Fique atento! Pequenos erros podem crescer lá na frente. Invista sempre em cobertura e em testes end-to-end!"
-    developer_test "Fique atento! Pequenos erros podem crescer lá na frente. Invista sempre em cobertura e em testes end-to-end!"
+    # developer_test "Um teste que falha é um alerta. Anote o que aconteceu, corrija a causa e rode a suíte de novo."
+    developer_test "Um teste que falha é um alerta. Anote o que aconteceu, corrija a causa e rode a suíte de novo."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:55
 translate english scene_20_deploy_final_1365706c:
@@ -87,8 +87,8 @@ translate english scene_20_deploy_final_4c7acfa0:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:68
 translate english scene_20_deploy_final_b144b1db:
 
-    # "{i}Checklist concluído! Última pausa para café e integração do time.{/i}"
-    "{i}Checklist concluído! Última pausa para café e integração do time.{/i}"
+    # "{i}Checagem registrada. A equipe faz uma pausa para o café.{/i}"
+    "{i}Checagem registrada. A equipe faz uma pausa para o café.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:75
 translate english scene_20_deploy_final_f6af636c:

@@ -124,7 +124,7 @@ label scene_18_2_codificacao_final:
                 "Os bugs encontrados ontem foram corrigidos na revisão. Você ganhou o selo 'Código sem Bugs' no inventário."
                 $ inventario.append("selo_codigo_sem_bugs")
     else:
-        "Uma revisão já faz diferença, mas ainda ficou ponto aberto no diff. Na próxima, tente revisar mais."
+        "Você fez uma revisão essencial. Ainda ficaram pontos abertos no diff." id scene_18_2_codificacao_final_08ecdfff
 
     if entrega_pr == "demo":
         "Sua demonstração foi elogiada por todos!"
@@ -152,7 +152,7 @@ label scene_18_2_codificacao_final:
     scene bg escritorio_interior_tarde_ocupado
     with fade
 
-    "Módulo entregue, bugs corrigidos e feedbacks recebidos: sensação de evolução profissional e de equipe."
+    "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer." id scene_18_2_codificacao_final_1b511769
     "{i}Você percebe como pequenas melhorias cotidianas levam a grandes resultados no longo prazo.{/i}"
 
     # Fechamento da semana

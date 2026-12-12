@@ -243,7 +243,7 @@ label co_ensaio_registro:
     if co_ensaio_reversao:
         return
 
-    "{i}Na primeira rodada, a validação acusa 2,7\% de descrições com acentos de outro padrão. Texto antigo, de antes de alguém trocar a codificação do banco.{/i}"
+    "{i}Na primeira rodada, a validação rejeita 2,7\% das descrições antigas. O registro do ensaio detalha os motivos.{/i}" id co_ensaio_registro_5ff36c98
     "{i}O script é corrigido ali mesmo e roda de novo. Zero registro corrompido. A equipe transforma o resultado no critério de parada da janela: um único registro corrompido, e a carga volta.{/i}"
 
     if co_ensaio_papel == "descanso" or not co_ensaio_papel:
@@ -335,7 +335,7 @@ label co_janela_reversao:
     elif co_ensaio_reversao == "restauracao":
         "{i}Em seis minutos, a tabela volta ao estado das 23h30. A rotina das 72 h tinha gravado nove linhas depois disso, à 1h e às 2h, e as nove saem junto.{/i}"
         co_qualidade "Conferi a trilha: nove fechamentos automáticos sem a linha de quem fechou. Os chamados continuam fechados, mas a trilha não diz por quê."
-        co_legado "Anoto. Amanhã cedo eu reaplico a rotina nesses nove, com a data certa, e confiro na trilha."
+        co_legado "Anoto. Vou reaplicar a rotina nesses nove chamados e conferir a trilha." id co_janela_reversao_f4b814a3
     elif co_ensaio_reversao == "pausa":
         "{i}A rotina das 72 h está pausada desde a meia-noite, então não há linha dela para perder. A restauração leva seis minutos e só desfaz o que era da carga.{/i}"
         co_qualidade "A pausa fez o serviço dela. O preço é a fila da central: até as quatro, senha vencida vai juntando sem ninguém fechar."
