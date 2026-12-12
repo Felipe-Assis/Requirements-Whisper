@@ -135,6 +135,9 @@ testsuite presenca_elenco:
         $ st_escrita_requisito = "Rascunho guardado"
         $ st_escrita_criterio = "Critério guardado"
         run Jump(pe_teste_label)
+        if eval chosen_job == "saude":
+            advance until screen "av_documento_tela"
+            keysym "K_ESCAPE"
         advance until screen "choice"
         if eval chosen_job == "corporativo":
             click "Curtir a foto."
