@@ -18,10 +18,10 @@ TodoWrite não está disponível nesta sessão; acompanhamento equivalente:
 - [Resumo do mapa](audio-insercoes-resumo.json) e [fontes por SHA-256](audio-revisao-fontes.json).
 - [Plano completo dos 72 complementos](audio-revisao-entrega.json), dividido em [12 gerações](audio-complementos-jobs.json) e [60 derivações](audio-ajustes-mix.json).
 - [Conferência de mix e espectro](audio-revisao-mix-resumo.json).
-- [Índice de audição](X:/audio-local/producao/requirements-whisper-20261111/revisao-fluxo-20261111/AUDICAO.md).
-- [Prévia de transições, 38 segundos](X:/audio-local/producao/requirements-whisper-20261111/revisao-fluxo-20261111/audicao/previa_transicoes.wav).
+- [Catálogo de áudio do repositório](../catalogo/audio.html).
+- [Prévia de transições, 38 segundos](../catalogo/amostras-audio/previa_transicoes.ogg).
 
-Pasta dos complementos: `X:\audio-local\producao\requirements-whisper-20261111\revisao-fluxo-20261111`.
+Os originais de produção ficam fora do Git. A pasta dos complementos é `X:\audio-local\producao\requirements-whisper-20261111\revisao-fluxo-20261111`.
 
 As linhas de entrada de cenário e de substituição de `play` antigo são alternativas: não executar ambas. O mapa é uma análise estática, não uma prova de alcance de todos os caminhos. Condições narrativas prevalecem sobre o nome da imagem.
 
