@@ -79,7 +79,7 @@ class CatalogPreservationTests(unittest.TestCase):
     call screen curriculo_inicial
     $ renpy.dynamic("curriculo_dados")
     $ curriculo_dados = _return
-    if isinstance(curriculo_dados, dict) and curriculo_dados.get("genero") in CURRICULO_GENEROS:
+    if isinstance(curriculo_dados, dict) and curriculo_dados.get("genero") in CURRICULO_GENEROS + ("",):
         $ player_name = curriculo_dados["nome"]
         $ player_gender = curriculo_dados["genero"]
     else:
@@ -129,8 +129,19 @@ screen portal_confirmacao(rota):
     $ _contato = getattr(store, "contato_" + cid)
     if _contato:
         $ _disponivel = chat_contato_disponivel(cid)
-        if _disponivel:
-            action Call("chat_amigo")
+        $ _reler = not _disponivel and bool(chat_historicos.get(cid))
+        button:
+            if _disponivel or _reler:
+                action [SetVariable("amigo_selecionado", cid), Hide("contacts_screen"), Call("chat_amigo")]
+            else:
+                action None
+''',
+            "game/logic/chat_contexto.rpy": '''init python:
+    def chat_fechar():
+        store.user_input = ""
+        store.is_waiting = False
+        store.pending_response = None
+        store.chat_request_token = ""
 ''',
             "game/python/chat_backend.rpy": '''init python:
     def __reset_chat_transient():
@@ -164,7 +175,8 @@ screen portal_confirmacao(rota):
         for relative, data in manifests.items():
             self.write_fixture(relative, json.dumps(data))
         self.original_background_sha = sha(original_source)
-        rules = {"entry.intro", "intro.inventory", "inventory.hover", "contacts.flags", "chat.after_load"}
+        rules = {"entry.intro", "intro.inventory", "inventory.hover", "contacts.flags",
+                 "chat.after_load", "chat.transient_cleanup"}
         self.contract = {
             "schema_version": 1, "baseline_commit": "fixture-canonica-sem-aceite-do-produto",
             "source_files": list(sources),
@@ -296,28 +308,32 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             ('if _contato:', 'if True:'),
             ('if _contato:', 'if True:  # if _contato:'),
             ('if _contato:', 'if _contato:\n        pass\n    if True:'),
-            ('if _disponivel:', 'if True:'),
-            ('if _disponivel:', 'if True:  # if _disponivel:'),
-            ('if _disponivel:', 'if _disponivel:\n            pass\n        if True:'),
+            ('if _disponivel or _reler:', 'if True:'),
+            ('if _disponivel or _reler:', 'if True:  # if _disponivel or _reler:'),
+            ('if _disponivel or _reler:', 'if _disponivel or _reler:\n                pass\n            if True:'),
+            ('if _disponivel or _reler:', 'if _disponivel:'),
+            ('action [SetVariable', 'sensitive _disponivel\n                action [SetVariable'),
+            ('not _disponivel and bool(chat_historicos.get(cid))', 'not _disponivel'),
+            ('not _disponivel and bool(chat_historicos.get(cid))',
+             'not _disponivel and bool(chat_historicos.get(cid))\n        $ _reler = True'),
             ('Call("chat_amigo")', 'Jump("chat_amigo")'),
             ('Call("chat_amigo")', 'Jump("chat_amigo")  # Call("chat_amigo")'),
             ('Call("chat_amigo")', """Text('Call("chat_amigo")')"""),
             ('Call("chat_amigo")', 'If(False, Call("chat_amigo"), None)'),
-            ('action Call("chat_amigo")',
-             'action Call("chat_amigo")\n            action\tJump("chat_amigo")'),
-            ('action Call("chat_amigo")', 'if\tFalse:\n                action Call("chat_amigo")'),
+            ('Call("chat_amigo")]', 'Call("chat_amigo")]\n                action\tJump("chat_amigo")'),
+            ('action [SetVariable', 'if\tFalse:\n                    action [SetVariable'),
+            ('SetVariable("amigo_selecionado", cid), ', ''),
         ):
             with self.subTest(bypass=new):
                 self.write_fixture(relative, original.replace(old, new, 1))
                 self.assertIn("contacts.flags", {row["code"] for row in self.findings()})
 
-    def test_contacts_accept_real_action_list_and_hash_inside_string(self):
+    def test_contacts_accept_inline_comment_and_hash_inside_string(self):
         relative = "game/scripts/mechanics/contacts_screen.rpy"
         original = (self.repo / relative).read_text(encoding="utf-8")
         self.write_fixture(relative, original.replace(
-            'action Call("chat_amigo")',
-            'action [SetVariable("amigo_selecionado", cid), Hide("contacts_screen"), Call("chat_amigo")]  # retorno real'
-        ).replace('if _disponivel:', '$ _legenda = "# exemplo"\n        if _disponivel:'))
+            'Call("chat_amigo")]', 'Call("chat_amigo")]  # retorno real'
+        ).replace('        button:', '        $ _legenda = "# exemplo"\n        button:'))
         self.assertEqual([], self.findings())
 
     def test_reviewed_asset_future_change_requires_review(self):
@@ -328,6 +344,24 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
         target.write_bytes(original + b"unreviewed")
         report = CHECKER.check_repository(self.repo)
         self.assertIn("source.review_drift", {row["code"] for row in report["findings"]})
+
+    def test_reviewed_source_accepts_lf_checkout_of_crlf_review(self):
+        relative = "game/data/backgrounds.rpy"
+        target = self.repo / relative
+        original = target.read_bytes()
+        reviewed = original.replace(b"\n", b"\r\n")
+        review = self.contract["reviewed_source_changes"][relative]
+        review["reviewed_sha256"] = hashlib.sha256(reviewed).hexdigest()
+        evidence = review["evidence"][0]
+        evidence_bytes = json.dumps({"reviewed_sha256": review["reviewed_sha256"]}).encode()
+        evidence["sha256"] = hashlib.sha256(evidence_bytes).hexdigest()
+        self.write_fixture(evidence["path"], evidence_bytes)
+        self.write_fixture("docs/catalogo/preservation-contract.json", json.dumps(self.contract))
+
+        self.assertNotEqual(original, reviewed)
+        self.assertEqual([], self.findings())
+        target.write_bytes(original + b"# Conteudo novo.\n")
+        self.assertIn("source.review_drift", {row["code"] for row in self.findings()})
 
     def test_asset_review_preserves_original_contract_hash(self):
         contract = json.loads((self.repo / "docs/catalogo/preservation-contract.json").read_text(encoding="utf-8"))
@@ -370,6 +404,19 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
     def test_redirected_intro_fails(self):
         self.change("game/script.rpy", "call scene_1_quarto from _scene_1_quarto", "jump scene_3_reuniao_inicial")
         self.assertIn("entry.intro", {f["code"] for f in self.findings()})
+
+    def test_chat_cleanup_clears_legacy_fields_and_preserves_scripted_state(self):
+        relative = "game/logic/chat_contexto.rpy"
+        original = (self.repo / relative).read_text(encoding="utf-8")
+        for old, new in (
+            ("store.is_waiting = False", "store.is_waiting = True # store.is_waiting = False"),
+            ("store.pending_response = None", "# store.pending_response = None"),
+            ('store.chat_request_token = ""', 'store.chat_request_token = ""\n        store.chat_historicos.clear()'),
+            ('store.chat_request_token = ""', 'store.chat_request_token = ""\n        store.chat_roteiro_progresso.clear()'),
+        ):
+            with self.subTest(mutation=new):
+                self.write_fixture(relative, original.replace(old, new))
+                self.assertIn("chat.transient_cleanup", {f["code"] for f in self.findings()})
 
     def test_removed_backpack_hover_fails(self):
         self.change("game/scripts/mechanics/inventory_screen.rpy", 'hover mochila_hover_imagem()', 'hover "item mochila_idle"')
@@ -445,6 +492,7 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             ('if portal_vaga_escolhida in ("saude", "startup", "corporativo"):', 'if True:'),
             ('call screen portal_vagas', '# call screen portal_vagas'),
             ('call screen curriculo_inicial', '# call screen curriculo_inicial'),
+            ('in CURRICULO_GENEROS + ("",):', 'in CURRICULO_GENEROS:'),
             ('action Show("portal_confirmacao", rota=vaga["id"])', 'action Return("saude") # Show("portal_confirmacao", rota=vaga["id"])'),
             ('action [Hide("portal_confirmacao"), Return(rota)]', 'action NullAction() # [Hide("portal_confirmacao"), Return(rota)]'),
             ('action [Hide("portal_confirmacao"), Return(rota)]', 'action If(False, Return(rota), NullAction())'),

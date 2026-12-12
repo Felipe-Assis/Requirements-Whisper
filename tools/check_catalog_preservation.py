@@ -171,10 +171,12 @@ def _contact_tile_valid(text):
     expected = {
         "_contato": ast.dump(ast.parse('_contato = getattr(store, "contato_" + cid)')),
         "_disponivel": ast.dump(ast.parse("_disponivel = chat_contato_disponivel(cid)")),
+        "_reler": ast.dump(ast.parse("_reler = not _disponivel and bool(chat_historicos.get(cid))")),
     }
-    call = ast.dump(ast.parse('Call("chat_amigo")', mode="eval").body)
-    allowed = {call, ast.dump(ast.parse('SetVariable("amigo_selecionado", cid)', mode="eval").body),
-               ast.dump(ast.parse('Hide("contacts_screen")', mode="eval").body)}
+    expected_action = ast.dump(ast.parse(
+        '[SetVariable("amigo_selecionado", cid), Hide("contacts_screen"), Call("chat_amigo")]',
+        mode="eval",
+    ).body)
     writes = {name: [] for name in expected}
     parents, active_actions = [], []
     for number, raw in enumerate(text.splitlines()):
@@ -187,6 +189,9 @@ def _contact_tile_valid(text):
             parents.pop()
         conditions = [(header, n) for _, header, n in parents
                       if re.match(r"(?:if|elif|else)\b", header)]
+        # Uma segunda trava no botão pode impedir a releitura de quem está indisponível.
+        if re.match(r"sensitive\b", stripped) and not re.fullmatch(r"sensitive\s+True", stripped):
+            return False
         # Esses blocos exigiriam interpretar outro fluxo, fora deste contrato.
         if re.match(r"(?:python|for)\b", stripped):
             return False
@@ -205,24 +210,21 @@ def _contact_tile_valid(text):
             except SyntaxError:
                 return False
             if not (isinstance(action, ast.Constant) and action.value is None):
-                actions = action.elts if isinstance(action, ast.List) else [action]
-                atoms = [ast.dump(item) for item in actions]
-                if (not atoms or atoms[-1] != call or atoms.count(call) != 1
-                        or any(atom not in allowed for atom in atoms)
-                        or [header for header, _ in conditions] != ["if _contato:", "if _disponivel:"]):
+                if (ast.dump(action) != expected_action
+                        or [header for header, _ in conditions] != ["if _contato:", "if _disponivel or _reler:"]):
                     return False
                 active_actions.append((number, conditions))
         if stripped.endswith(":"):
             parents.append((indent, stripped, number))
-    if not active_actions or any(len(bindings) != 1 for bindings in writes.values()):
+    if len(active_actions) != 1 or any(len(bindings) != 1 for bindings in writes.values()):
         return False
-    contact, available = writes["_contato"][0], writes["_disponivel"][0]
-    if contact[1] != expected["_contato"] or contact[2] or available[1] != expected["_disponivel"]:
+    if any(writes[name][0][1] != assignment for name, assignment in expected.items()):
         return False
-    return all(
-        contact[0] < guards[0][1] < available[0] < guards[1][1] < number
-        and available[2] == [guards[0]]
-        for number, guards in active_actions
+    contact, available, reread = (bindings[0] for bindings in writes.values())
+    number, guards = active_actions[0]
+    return (
+        contact[0] < guards[0][1] < available[0] < reread[0] < guards[1][1] < number
+        and not contact[2] and available[2] == reread[2] == [guards[0]]
     )
 
 
@@ -284,7 +286,7 @@ def _intro_portal_valid(intro, portal):
     if not _known_label(portal, "curriculo_preencher", '''    call screen curriculo_inicial
     $ renpy.dynamic("curriculo_dados")
     $ curriculo_dados = _return
-    if isinstance(curriculo_dados, dict) and curriculo_dados.get("genero") in CURRICULO_GENEROS:
+    if isinstance(curriculo_dados, dict) and curriculo_dados.get("genero") in CURRICULO_GENEROS + ("",):
         $ player_name = curriculo_dados["nome"]
         $ player_gender = curriculo_dados["genero"]
     else:
@@ -391,8 +393,16 @@ def check_repository(repo):
                 original = review["preserved_original"]
                 if original["sha256"] != review["original_sha256"] or _sha(_path(repo, original["path"])) != original["sha256"]:
                     raise ValueError("Original preservado não corresponde ao contrato.")
-            actual = _sha(_path(repo, relative))
-            if actual not in (review["original_sha256"], review["reviewed_sha256"]):
+            target = _path(repo, relative)
+            expected = {review["original_sha256"], review["reviewed_sha256"]}
+            matches = _sha(target) in expected
+            if not matches and relative not in asset_reviews and target.suffix == ".rpy":
+                # O checkout do Git pode trocar LF por CRLF sem mudar o script.
+                lf = target.read_bytes().replace(b"\r\n", b"\n")
+                if b"\r" not in lf:
+                    matches = any(hashlib.sha256(data).hexdigest() in expected
+                                  for data in (lf, lf.replace(b"\n", b"\r\n")))
+            if not matches:
                 finding("source.review_drift", relative, "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.", "review")
         except (OSError, ValueError, TypeError, KeyError):
             finding("contract.review_invalid", relative, "Revisão inválida: confira a fonte, os dois hashes, a justificativa e o documento.")
@@ -412,7 +422,7 @@ def check_repository(repo):
         text = texts.get(rule["path"], "")
         if rule.get("scope"):
             text = _scope(text, rule["scope"])
-        if rule["id"] in {"contacts.flags", "intro.inventory", "inventory.hover"}:
+        if rule["id"] in {"contacts.flags", "intro.inventory", "inventory.hover", "chat.transient_cleanup"}:
             text = "\n".join(_line_code(line)[0] for line in text.splitlines())
         valid = all(re.search(pattern, text, re.M) for pattern in rule.get("patterns", []))
         if rule["id"] == "contacts.flags":
@@ -421,6 +431,13 @@ def check_repository(repo):
             valid = valid and _intro_portal_valid(text, texts.get("game/scripts/mechanics/portal_vagas.rpy", ""))
         elif rule["id"] == "inventory.hover":
             valid = valid and _inventory_hover_valid(text, texts.get("game/logic/inventory.rpy", ""))
+        elif rule["id"] == "chat.transient_cleanup":
+            valid = valid and _code_lines(text)[1:] == [
+                '        store.user_input = ""',
+                "        store.is_waiting = False",
+                "        store.pending_response = None",
+                '        store.chat_request_token = ""',
+            ]
         if rule.get("first_transfer"):
             first = re.search(r"^\s*(call|jump)\s+(\w+)", text, re.M)
             valid = valid and first is not None and list(first.groups()) == rule["first_transfer"]

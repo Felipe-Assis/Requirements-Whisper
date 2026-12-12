@@ -589,12 +589,12 @@
     {
       "id": "contacts.flags",
       "path": "game/scripts/mechanics/contacts_screen.rpy",
-      "description": "Contatos precisam continuar separados de disponibilidade e o chat deve voltar a cena com Call.",
+      "description": "Contatos desbloqueados podem abrir a conversa se estiverem disponíveis ou se tiverem histórico. O chat deve voltar à cena com Call.",
       "patterns": [
         "^\\s*\\$ _contato = getattr\\(store, \"contato_\" \\+ cid\\)\\s*$",
         "^\\s*if _contato:\\s*$",
         "^\\s*\\$ _disponivel = chat_contato_disponivel\\(cid\\)\\s*$",
-        "^\\s*if _disponivel:\\s*$",
+        "^\\s*if _disponivel or _reler:\\s*$",
         "Call\\(\"chat_amigo\"\\)"
       ],
       "scope": "screen contact_tile("
@@ -692,14 +692,9 @@
     {
       "id": "chat.transient_cleanup",
       "path": "game/logic/chat_contexto.rpy",
-      "description": "Fechar/carregar o chat cancela a requisição e limpa a espera, preservando históricos.",
-      "patterns": [
-        "def chat_fechar\\(\\):",
-        "_chat_cancelar_requisicao\\(\\)",
-        "store\\.is_waiting = False",
-        "store\\.pending_response = None",
-        "store\\.chat_request_token = \"\""
-      ]
+      "description": "O chat roteirizado limpa a entrada e os campos transitórios dos saves antigos, preservando históricos e respostas roteirizadas pendentes.",
+      "scope": "    def chat_fechar():",
+      "patterns": ["^    def chat_fechar\\(\\):$"]
     }
   ],
   "literal_rules": [
@@ -997,10 +992,15 @@
     },
     "game/logic/intermissao.rpy": {
       "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
-      "reviewed_sha256": "ec2a59300bd753f6fc9ed160c9a534bf956b146d4902db2c2fbc7a27773ec49b",
-      "justification": "Retornos e variantes revisados; R29 prepara arte uma vez. O blob da revisão anterior não foi localizado.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/transicoes-contextuais-review.md",
+      "reviewed_sha256": "90df4296d7186b8a865ae22af3ee8f6841e96782ed6b161d625057b5682541ab",
+      "justification": "Leitura do mapa sem gravar no save. A migração de registros antigos ocorre no carregamento ou na escrita. O bloco noturno usa o compromisso vigente quando a conversa é adiada. Custos, recompensas e identificadores permanecem iguais.",
+      "review_document": "docs/validacao/revisao-2026-12-12.md",
       "previous_reviews": [
+        {
+          "reviewed_sha256": "ec2a59300bd753f6fc9ed160c9a534bf956b146d4902db2c2fbc7a27773ec49b",
+          "justification": "Retornos e variantes revisados; R29 prepara arte uma vez. O blob da revisão anterior não foi localizado.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/transicoes-contextuais-review.md"
+        },
         {
           "reviewed_sha256": "ef09b326cd3412d8b3c8a32e955032319d3038bbd85ffc897c02a58701a77418",
           "justification": "Blocos de noite, migração e custo idempotente; presença de Joice e campus sem remover funções e conteúdos anteriores.",
@@ -1031,6 +1031,11 @@
               "sha256": "a873c4a0f712f64e0d17fb879713ab8cfeef7ccb2e81c7c58609914f8ac139bf"
             }
           ]
+        },
+        {
+          "reviewed_sha256": "597d572a39194c13c67935f42b21caa5ba87bd0b1b1a7cf792b6a6fd366c3937",
+          "justification": "A revisão anterior confere no checkout CRLF de 4c875327. O diff de 4c875327 a 3108f112 só muda os rótulos das ações de grupo e de revisão das folhas do curso. Agendas, custos e ações são preservados.",
+          "review_document": "docs/guia/mecanicas.md"
         }
       ]
     },
@@ -1200,10 +1205,15 @@
     },
     "game/data/friends_data.rpy": {
       "original_sha256": "4d68643bc4fc029c277bdbb8d1df279dbb2fa89b94cab898affddd35cc46804a",
-      "reviewed_sha256": "1c36924634f2f6a7bf021bae82d2d837a47251132758c3f867a662eea891c17c",
-      "justification": "Comentários atualizados; valores e responsabilidade pela rede preservados.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/fontes-protegidas-review.md",
+      "reviewed_sha256": "06ae2644c6a77159e68e4ef98e1c8afcbc0da3992c637657972a0a66b2ed9c04",
+      "justification": "A revisão anterior confere no checkout CRLF de 32933daa. O diff até 0cae6d9e atualiza comentários e retira assistant_id e a inicialização correspondente após a remoção do chat remoto. IDs de contato, ordem, nomes, retratos e textos foram preservados.",
+      "review_document": "docs/itch-release.md",
       "previous_reviews": [
+        {
+          "reviewed_sha256": "1c36924634f2f6a7bf021bae82d2d837a47251132758c3f867a662eea891c17c",
+          "justification": "Comentários atualizados; valores e responsabilidade pela rede preservados.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/fontes-protegidas-review.md"
+        },
         {
           "reviewed_sha256": "5d3ae53d95361667b9d8fea2770b91b580c83767f8f1254b23c6b568a78c78cd",
           "justification": "Retratos atuais de Bia e Lorena nos mesmos contatos.",
@@ -1280,6 +1290,12 @@
     }
   ],
   "reviewed_asset_changes": {
+    "game/images/bg/tela_conquistas.png": {
+      "original_sha256": "d06451cb2aa6520dff2f9c6c4d31a4deebb7104bf365147c3b702f9d0a450302",
+      "reviewed_sha256": "e041f6a1cd06ddeb8815e596843ad1c2de3afc386ef7607b846774de1b6c69fd",
+      "justification": "O PNG histórico confere no Git em 5a7c7e17 e mantém seu hash no manifesto. O PNG de f176523c corrige a marca para The Requirements Whisperer no mesmo fundo de 1536 × 1024 usado pelas conquistas e pelos créditos.",
+      "review_document": "docs/validacao/revisao-jogo-2026-11-19/README.md"
+    },
     "game/images/characters/co_supervisora/neutral.png": {
       "original_sha256": "b96f3e565398ea507f2f9d74a3a01c8d364e85701e1743ae15d183943bfcc81f",
       "reviewed_sha256": "5d54ea809b40869e337ec07ffc0204fefb853ede499e0b84bfae1d9741985423",
