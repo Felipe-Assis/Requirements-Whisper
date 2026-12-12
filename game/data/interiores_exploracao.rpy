@@ -226,13 +226,13 @@ init 2 python:
             "adereco_gesto": "marcar",
             "objetos": {
                 "quadro_branco": {
-                    "nome": _("Quadro branco"), "area": (950, 38, 505, 262), "zoom": (930, 25, 545, 300),
+                    "nome": _("Quadro branco"), "area": (950, 144, 505, 156), "zoom": (930, 25, 545, 300),
                     "desenho": [{"tipo": "rotulo", "pos": (972, 252), "cor": "#b4b8ba", "tam": 21,
                                  "texto": _("grupo · 19h · traga um caso real (sem nomes)")}],
                     "texto": _("Alguém apagou o quadro com pressa. No canto de baixo sobrou, bem fraco: grupo às 19h, traga um caso real, sem nomes."),
                 },
                 "mural": {
-                    "nome": _("Mural de cortiça"), "area": (1558, 118, 114, 166), "zoom": (1520, 105, 152, 190),
+                    "nome": _("Mural de cortiça"), "area": (1558, 144, 100, 140), "zoom": (1520, 105, 152, 190),
                     "desenho": [
                         {"tipo": "nota", "rect": (1564, 150, 46, 40), "cor": "#9fd3e6", "texto": _("Monitoria\nter · qui 19h"), "giro": -2, "tam": 16},
                         {"tipo": "nota", "rect": (1608, 182, 48, 44), "cor": "#f6a6c1", "texto": _("Vende-se\ncalculadora"), "giro": 2, "tam": 16},
@@ -242,7 +242,7 @@ init 2 python:
                 },
                 "postits": {
                     "nome": _("Bloquinho de post-its"), "nome_feito": _("Página marcada"),
-                    "area": (1428, 744, 122, 76), "zoom": (1150, 540, 522, 330),
+                    "area": (1428, 748, 142, 48), "zoom": (1150, 540, 522, 355),
                     "desenho": [], "desenho_feito": [_CENA_MARCADOR_LIVRO], "apos": "marcar",
                     "gesto": {"id": "marcar", "botao": _("Marcar a página do livro")},
                     "texto": _("Um bloquinho amarelo e duas tiras coloridas ao lado do livro aberto. A página é a do capítulo que a turma ainda não terminou."),

@@ -1,12 +1,21 @@
 """Objetos de cena sem mapa (CENA_OLHAR): olhar não muda progresso; só o gesto muda a sala."""
+import struct
 from types import SimpleNamespace
 import unittest
 
-from tools.test_world_routine import load_init
+from tools.test_world_routine import ROOT, load_init
 
-ARTE = (1536, 1024)
-# Faixa de tela livre entre o título (até ~150 px) e as barras de baixo (a partir de ~930 px).
+ORDEM = {
+    'saude_escritorio': ['quadro', 'postit', 'pastas'],
+    'startup_coworking': ['parede', 'celulares', 'caneca'],
+    'corporativo_andar': ['calendario', 'mesa', 'manual'],
+    'campus_noite': ['quadro_branco', 'mural', 'postits'],
+    'saude_refeitorio': ['relogio', 'oferta', 'gravuras'],
+}
+TELA = (1920, 1080)
+# Folga para o título e as barras de baixo, inclusive com fonte maior.
 TELA_LIVRE = (150, 930)
+MARGEM_REALCE = 14
 
 
 class SceneLookTests(unittest.TestCase):
@@ -20,30 +29,57 @@ class SceneLookTests(unittest.TestCase):
     def f(self, nome, *args):
         return self.ns[nome](*args)
 
-    def test_duas_cenas_cedo_com_tres_objetos_cada(self):
-        self.assertEqual({'saude_escritorio', 'startup_coworking'}, set(self.dados))
-        for cena, dados in self.dados.items():
+    def test_cenas_com_tres_objetos_na_ordem_da_lista(self):
+        self.assertEqual(set(ORDEM), set(self.dados))
+        for cena, ordem in ORDEM.items():
             with self.subTest(cena=cena):
-                self.assertEqual(3, len(dados['ordem']))
-                self.assertEqual(set(dados['ordem']), set(dados['objetos']))
+                self.assertEqual(ordem, self.f('cena_olhar_objetos', cena))
+                self.assertEqual(set(ordem), set(self.dados[cena]['objetos']))
 
     def test_areas_e_zooms_ficam_na_arte_e_na_faixa_livre(self):
         for cena, dados in self.dados.items():
-            for obj, dado in dados['objetos'].items():
-                for campo in ('area', 'zoom', 'zoom_feito'):
-                    ret = dado.get(campo)
-                    if ret:
-                        x, y, w, h = ret
-                        self.assertTrue(0 <= x and x + w <= ARTE[0] and 80 <= y and y + h <= ARTE[1] - 80, (cena, obj, campo))
-                with self.subTest(cena=cena, obj=obj):
-                    x, y, w, h = self.f('cena_olhar_area', cena, obj)
-                    # O realce tem 14 px de margem; precisa ser tocável (>= 48 px) e livre das barras.
-                    self.assertGreaterEqual(min(w, h) + 28, 48)
-                    self.assertGreaterEqual(y - 14, TELA_LIVRE[0])
-                    self.assertLessEqual(y + h + 14, TELA_LIVRE[1])
+            with (ROOT / 'game' / dados['arquivo']).open('rb') as arquivo:
+                cabecalho = arquivo.read(24)
+            self.assertEqual(b'\x89PNG\r\n\x1a\n', cabecalho[:8], cena)
+            largura, altura = struct.unpack('>II', cabecalho[16:])
+            escala, (cx, cy) = self.f('cena_olhar_escala', cena)
+            direita = min(largura, cx + TELA[0] / escala)
+            base = min(altura, cy + TELA[1] / escala)
+
+            for depois in (False, True):
+                if depois:
+                    for dado in dados['objetos'].values():
+                        if 'gesto' in dado:
+                            self.assertTrue(self.f('cena_olhar_fazer', cena, dado['gesto']['id']))
+                for obj in dados['objetos']:
+                    with self.subTest(cena=cena, obj=obj, depois=depois):
+                        area = self.f('cena_olhar_area', cena, obj)
+                        if depois and (cena, obj) == ('saude_escritorio', 'postit'):
+                            self.assertIsNone(area)
+                        else:
+                            self.assertIsNotNone(area)
+                            x, y, w, h = area
+                            self.assertGreaterEqual(min(w, h) + 2 * MARGEM_REALCE, 48)
+                            self.assertGreaterEqual(x - MARGEM_REALCE, 0)
+                            self.assertLessEqual(x + w + MARGEM_REALCE, TELA[0])
+                            self.assertGreaterEqual(y - MARGEM_REALCE, TELA_LIVRE[0])
+                            self.assertLessEqual(y + h + MARGEM_REALCE, TELA_LIVRE[1])
+
+                        for campo in ('area', 'zoom'):
+                            with self.subTest(campo=campo):
+                                ret = self.f('_cena_olhar_campo', cena, obj, campo)
+                                if campo == 'area' and area is None:
+                                    self.assertIsNone(ret)
+                                    continue
+                                self.assertIsNotNone(ret)
+                                x, y, w, h = ret
+                                self.assertGreater(min(w, h), 0)
+                                self.assertTrue(cx <= x and x + w <= direita, ret)
+                                self.assertTrue(cy <= y and y + h <= base, ret)
 
     def test_conversao_da_arte_para_a_tela(self):
         self.assertEqual((612, 190, 360, 220), self.f('cena_olhar_area', 'saude_escritorio', 'quadro'))
+        self.assertEqual((960, 540), self.f('cena_olhar_tela', 836, 470, 'campus_noite'))
 
     def test_olhar_so_marca_visto(self):
         self.assertTrue(self.f('cena_olhar_examinar', 'saude_escritorio', 'pastas'))
