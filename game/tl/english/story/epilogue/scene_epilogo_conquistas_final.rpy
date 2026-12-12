@@ -6,12 +6,6 @@ translate english scene_epilogo_conquistas_final_6e795b7a:
     # "Parabéns por chegar ao fim das oito semanas, [player_name]."
     "You made it through all eight weeks, [player_name]. Congratulations."
 
-# game/scripts/mechanics/epilogo_vivo.rpy:239
-translate english epilogo_quarto_954b343c:
-
-    # "Oito semanas. A mochila ainda está no ombro quando você fecha a porta do quarto."
-    "Eight weeks. Your backpack is still on your shoulder when you shut your bedroom door."
-
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:87
 translate english scene_epilogo_conquistas_final_52653087:
 

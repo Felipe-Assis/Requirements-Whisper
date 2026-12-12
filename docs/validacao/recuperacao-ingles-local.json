@@ -260,8 +260,23 @@
     {
       "path": "script.rpy",
       "legacy_id": "start_46591c93",
-      "current_id": "start_46591c93",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "start_46591c93",
+      "reason": "A volta ao menu principal substituiu a fala final de start.",
+      "historico": [
+        {
+          "data": "2026-12-12",
+          "de": {
+            "status": "mantido",
+            "current_id": "start_46591c93"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A volta ao menu principal substituiu a fala final de start.",
+          "prova": "A revisão bba6983f removeu o bloco da tradução após a troca do epílogo em f4b41865."
+        }
+      ]
     },
     {
       "path": "scripts/mechanics/chat_screen.rpy",
@@ -4866,20 +4881,65 @@
     {
       "path": "story/epilogue/scene_epilogo_conquistas_final.rpy",
       "legacy_id": "scene_epilogo_conquistas_final_9fb5837e",
-      "current_id": "scene_epilogo_conquistas_final_9fb5837e",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_epilogo_conquistas_final_9fb5837e",
+      "reason": "O encerramento no quarto substituiu a despedida anterior.",
+      "historico": [
+        {
+          "data": "2026-12-12",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_epilogo_conquistas_final_9fb5837e"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "O encerramento no quarto substituiu a despedida anterior.",
+          "prova": "A revisão bba6983f removeu o bloco da tradução após a troca do epílogo em f4b41865."
+        }
+      ]
     },
     {
       "path": "story/epilogue/scene_epilogo_conquistas_final.rpy",
       "legacy_id": "scene_epilogo_conquistas_final_9515a1eb",
-      "current_id": "scene_epilogo_conquistas_final_9515a1eb",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_epilogo_conquistas_final_9515a1eb",
+      "reason": "O encerramento no quarto substituiu a despedida anterior.",
+      "historico": [
+        {
+          "data": "2026-12-12",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_epilogo_conquistas_final_9515a1eb"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "O encerramento no quarto substituiu a despedida anterior.",
+          "prova": "A revisão bba6983f removeu o bloco da tradução após a troca do epílogo em f4b41865."
+        }
+      ]
     },
     {
       "path": "story/epilogue/scene_epilogo_conquistas_final.rpy",
       "legacy_id": "scene_epilogo_conquistas_final_82a15ca4",
-      "current_id": "scene_epilogo_conquistas_final_82a15ca4",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_epilogo_conquistas_final_82a15ca4",
+      "reason": "O encerramento no quarto substituiu a despedida anterior.",
+      "historico": [
+        {
+          "data": "2026-12-12",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_epilogo_conquistas_final_82a15ca4"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "O encerramento no quarto substituiu a despedida anterior.",
+          "prova": "A revisão bba6983f removeu o bloco da tradução após a troca do epílogo em f4b41865."
+        }
+      ]
     },
     {
       "path": "story/epilogue/scene_epilogo_conquistas_final.rpy",
@@ -4906,5 +4966,5 @@
       "status": "mantido"
     }
   ],
-  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado. Em 2026-11-19, três falas substituídas na abertura e no epílogo foram arquivadas. O histórico de cada entrada identifica a frase sucessora."
+  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado. Em 2026-11-19, três falas substituídas na abertura e no epílogo foram arquivadas. O histórico de cada entrada identifica a frase sucessora. Em 2026-12-12, quatro blocos retirados em bba6983f foram classificados como arquivados. Os textos originais continuam em files."
 }
