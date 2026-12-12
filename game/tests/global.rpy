@@ -1,6 +1,7 @@
 # Testes no motor Ren'Py (telas, ações e estado reais). Pasta fora do build
-# (build.classify em options.rpy). Para rodar, a partir da raiz do projeto:
-#   & "<sdk>\lib\py3-windows-x86_64\python.exe" "<sdk>\renpy.py" "<projeto>" test --savedir "<projeto>/.test-saves" --report-detailed
+# (build.classify em options.rpy). Use uma cópia sem game/saves nem cache.
+# Aponte RENPY_PATH_TO_SAVES para o temporário antes de iniciar o SDK.
+#   & "<sdk>\lib\py3-windows-x86_64\python.exe" "<sdk>\renpy.py" "<cópia>" test --savedir "<temporário>/saves" --report-detailed
 testsuite global:
     teardown:
         exit
