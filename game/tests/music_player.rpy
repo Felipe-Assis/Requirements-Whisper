@@ -14,6 +14,15 @@ label rw_player_test_rollback:
 testsuite music_player:
     enabled False
 
+    # A captura do tocador pode terminar depois do limite padrão dos hooks.
+    setup:
+        $ renpy._rw_mp_timeout = _test.timeout
+        $ _test.timeout = 30
+
+    teardown:
+        $ _test.timeout = renpy._rw_mp_timeout
+        $ del renpy._rw_mp_timeout
+
     before testcase:
         python hide:
             renpy._rw_mp_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, _preferences.get_mute("music"), persistent.rw_player_dica_vista)
