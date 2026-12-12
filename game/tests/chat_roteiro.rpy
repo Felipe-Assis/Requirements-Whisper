@@ -76,6 +76,37 @@ testsuite chat_roteiro:
         keysym "K_ESCAPE"
         assert not screen "chat_with_backend"
 
+    testcase teclado_rola_historico_com_respostas_abertas:
+        $ persistent.texto_maior = True
+        $ chosen_job = "saude"
+        $ amigo_selecionado = "developer_requirements"
+        $ contato_developer_requirements = True
+        $ disponivel_developer_requirements = True
+        $ chat_historicos[amigo_selecionado] = [("assistant", "Mensagem anterior %d." % n) for n in range(12)]
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        click id "chat_assunto_apresentacao"
+        pause until eval renpy.get_widget("chat_with_backend", "chat_escolha_continuar") is not None
+        $ rw_chat_total = len(chat_history)
+        assert eval renpy.get_screen_variable("chat_adj", screen="chat_with_backend").value == renpy.get_screen_variable("chat_adj", screen="chat_with_backend").range > 0
+        run Function(renpy.set_focus, "chat_with_backend", "chat_escolha_continuar")
+        pause 0.1
+        keysym "K_PAGEUP"
+        pause 0.1
+        assert eval renpy.get_screen_variable("chat_adj", screen="chat_with_backend").value < renpy.get_screen_variable("chat_adj", screen="chat_with_backend").range
+        keysym "K_PAGEUP"
+        keysym "K_PAGEUP"
+        pause 0.1
+        assert eval renpy.get_screen_variable("chat_adj", screen="chat_with_backend").value == 0
+        keysym "K_PAGEDOWN"
+        pause 0.1
+        assert eval renpy.get_screen_variable("chat_adj", screen="chat_with_backend").value > 0
+        assert eval len(chat_history) == rw_chat_total
+        keysym "K_RETURN"
+        pause until eval len(chat_history) == rw_chat_total + 2
+        keysym "K_ESCAPE"
+        assert not screen "chat_with_backend"
+
     testcase semana_avancada_nao_inventa_favor:
         $ chosen_job = "startup"
         $ amigo_selecionado = "favor_nina"

@@ -211,7 +211,6 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                                 yinitial 0.0
                                 mousewheel True
                                 draggable True
-                                pagekeys True
                                 scrollbars "vertical"
                                 vscrollbar_keyboard_focus True
                                 vbox:
@@ -234,7 +233,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                         else:
                             text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "nb_texto" size tam
 
-                    text _("Histórico salvo por contato · Setas escolhem · Enter confirma · Esc volta."):
+                    text (_("Arraste o histórico para reler.") if renpy.variant("touch") else _("PgUp/PgDn rolam o histórico · Setas escolhem · Enter confirma · Esc volta.")):
                         style "nb_dica"
 
     key "game_menu" action Return()
