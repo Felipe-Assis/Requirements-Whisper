@@ -83,8 +83,8 @@ Conferência final: `docker ps -a` e `docker image ls` responderam; nenhum recur
 ## Repetir a publicação
 
 ```powershell
-C:\Python312\python.exe tools/build-itch-web.py --output X:/Releases/Requirements-Whisper/1.8.0-trilhas
-C:\Python312\python.exe tools/upload-itch.py Felipe-Assis/requirement-whisper --packages X:/Releases/Requirements-Whisper/1.8.0-trilhas --channel web
+C:\Python312\python.exe tools/build-itch-web.py --output X:/Releases/Requirements-Whisper/1.8.1-epilogo
+C:\Python312\python.exe tools/upload-itch.py Felipe-Assis/requirement-whisper --packages X:/Releases/Requirements-Whisper/1.8.1-epilogo --channel web
 ```
 
 O build web requer Pillow. Instala apenas o complemento web oficial compatível com o SDK 8.5.3 e confere seu SHA256. Os originais das imagens ficam intactos: a compactação ocorre numa cópia temporária. As regras de carregamento progressivo mantêm o pacote dentro dos limites padrão de HTML5 do itch.io. Use `--reuse-media` somente quando as imagens estiverem comprovadamente inalteradas; a opção reaproveita o conteúdo de uma versão anterior.
@@ -99,11 +99,11 @@ Capa: [capa-1.8.0.png](itch/capa-1.8.0.png). Criada com a ferramenta integrada `
 
 Direção do prompt: capa de visual novel educativa no estilo ilustrado atual; duas personagens colaborando à mesa com o Rio ao fundo, luz dourada e sombras verde-petróleo; título legível “The Requirements Whisperer” e subtítulo “Escolhas, amizades e software”; composição horizontal próxima de 630:500, legível em miniatura, sem realismo fotográfico ou botões de interface.
 
-O texto HTML salvo em [descricao.html](itch/descricao.html) reproduz a descrição publicada. A galeria usa capturas reais já existentes, todas abaixo de 3 MB; a captura `cidade_oficina_daiana.png` foi rejeitada pelo tamanho e substituída por `hud_dialogo.jpg`.
+O [HTML local](itch/descricao.html) já indica a versão 1.8.1-epilogo. A publicação do jogo e a atualização do texto da página são etapas separadas. A galeria usa capturas reais já existentes, todas abaixo de 3 MB; a captura `cidade_oficina_daiana.png` foi rejeitada pelo tamanho e substituída por `hud_dialogo.jpg`.
 
 Credenciais ficam apenas no `.env` local, fora do Git e dos pacotes. O usuário autorizou a publicação pública, incluindo a versão web como principal forma de jogar.
 
-## Texto da página
+## Texto de divulgação da edição 1.8.0-trilhas
 
 **Título:** The Requirements Whisperer
 

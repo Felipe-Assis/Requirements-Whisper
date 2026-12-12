@@ -1,0 +1,25 @@
+# Aprendizados de manutenção
+
+## Tradução órfã depois de excluir o fonte
+
+O lint continuou indicando `start_46591c93` depois da remoção de `game/tl/english/script.rpy` em `bba6983f`. O motor ainda carregava o `.rpyc` sem fonte. Ao mover ou excluir um roteiro, confira o caminho antigo e remova apenas o compilado órfão confirmado. Preserve os compilados com fonte para manter a identidade das falas. Confira o relatório inteiro do lint, que pode sair com código zero mesmo com avisos.
+
+## Histórico do celular com respostas abertas
+
+PgUp e PgDn eram consumidos pela lista de respostas antes de chegarem às mensagens. Deixe as teclas de página no painel que precisa rolar o histórico. O teste `chat_roteiro.teclado_rola_historico_com_respostas_abertas` usa texto maior, relê mensagens e confirma uma resposta com Enter.
+
+## Áreas de interação nas artes do campus
+
+O teste assumia o tamanho da primeira arte para todas as salas. Confira a dimensão de cada PNG, o recorte aplicado pelo jogo e a margem do realce, inclusive depois de um gesto. Rode `python -B -m unittest tools.test_cena_olhar` ao trocar fundos ou coordenadas.
+
+## Saves e relatórios de partidas automáticas
+
+O SDK desktop 8.5.3 grava também em `game/saves` quando recebe `--savedir`. Rode testes em cópia exclusiva sem o perfil original. O script `game/tests/autopiloto.ps1` cria uma pasta por execução, descarta os dois destinos de saves por partida e preserva os relatórios anteriores. Verifique uma partida normal e um timeout comparando os hashes do perfil e do relatório anteriores.
+
+## Consultas do mapa
+
+O mapa podia migrar um save ou substituir o resumo semanal só para descobrir as ações disponíveis. Ler apenas o resumo em cache também ocultava mudanças recentes no bloco. Use `criar=False` e recomponha a semana sem gravá-la. O teste `NightBlocksTests.test_map_reads_do_not_migrate_or_rewrite_the_week` cobre o formato antigo e a leitura do bloco atual.
+
+## Capturas com avisos temporários
+
+Se o aviso da mochila expirar durante uma captura, a nova interação pode descartar o movimento de saída do ponteiro. A suíte `mochila_dica` mantém o aviso ativo durante a captura, verifica a saída e deixa o motor avançar antes de restaurar o limite de tempo. Confira o resultado com os dois tamanhos de texto. O jogo mantém a duração normal dos avisos.

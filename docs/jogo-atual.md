@@ -1,6 +1,6 @@
 # O jogo atual
 
-The Requirements Whisperer é uma visual novel educacional em português brasileiro. O protagonista é universitário e começa no quarto, prepara a mochila e escolhe um estágio. A campanha acompanha oito semanas de trabalho, aprendizagem e convivência no Rio de Janeiro. A versão declarada no código é **1.8.0-trilhas**.
+The Requirements Whisperer é uma visual novel educacional em português brasileiro. O protagonista é universitário e começa no quarto, prepara a mochila e escolhe um estágio. A campanha acompanha oito semanas de trabalho, aprendizagem e convivência no Rio de Janeiro. A versão declarada no código é **1.8.1-epilogo**.
 
 ## As três histórias
 
@@ -20,9 +20,13 @@ Rafa é o colega da república. Joice acompanha as três rotas com conversas, vi
 
 ## Aprendizagem e mecânicas
 
-A mochila reúne itens, celular e notebook. O notebook guarda registros, documentos, favores, conquistas e evidências do projeto. As oficinas permitem experimentar o cadastro clínico, a interface financeira e o fluxo de chamados. Alterar uma solução invalida a evidência anterior; consultar um documento não executa um teste nem publica uma entrega.
+A mochila reúne itens, celular e notebook. O notebook guarda registros, documentos, favores, conquistas e evidências do projeto. As oficinas permitem experimentar o cadastro clínico, a interface financeira e o fluxo de chamados. Quando a solução muda, a evidência da bancada fica desatualizada. A entrega mantém a última versão incorporada à demonstração. Consultar um documento não executa um teste nem publica uma entrega.
 
-A avaliação técnica deriva dos ensaios e da entrega registrada. Amizade é uma dimensão separada. Não fazer atividades opcionais não impede o fim da campanha principal. O celular oferece conversas roteirizadas com escolhas, assuntos pessoais e retomadas de fatos vividos, sem depender de rede. O cliente remoto permanece para integração futura, com ativação explícita; a campanha padrão não o utiliza. Nos desafios com solução definida, **Resolver comigo** aplica uma solução e deixa continuar; atividades abertas oferecem uma sugestão para adoção pelo jogador.
+A avaliação técnica deriva dos ensaios e da entrega registrada. Amizade é uma dimensão separada. Não fazer atividades opcionais não impede o fim da campanha principal. O celular oferece conversas roteirizadas com escolhas, assuntos pessoais e retomadas de fatos vividos, sem depender de rede. Ao carregar uma partida antiga, o jogo preserva o histórico e limpa o estado de espera do chat. Em alguns desafios, **Resolver comigo** aplica uma solução e permite continuar. Nos menus com a opção **Ver uma orientação**, o jogo explica as alternativas e você faz a escolha. Nas atividades abertas, você decide se quer adotar a sugestão.
+
+## Fim do estágio
+
+As três rotas terminam no [quarto](../game/story/epilogue/scene_epilogo_conquistas_final.rpy). Antes de apagar a luz, o jogador pode consultar o notebook, o celular e o mural. Essas consultas são opcionais. O encerramento permite ver os créditos, voltar ao menu principal ou começar outra partida.
 
 ## Arte e som
 
@@ -35,7 +39,7 @@ A trilha depende de rota, lugar e situação. Ambiências, efeitos de objetos e 
 - [Guia e blueprint](guia/README.md): regras, estados, recursos e pontos de extensão.
 - [Roteiros](roteiros/README.md): fichas por história, etapas, decisões e recursos.
 - [Atlas HTML](catalogo/integral.html): apresentação e inventário visual por localidade.
-- [Validação](validacao/revisao-integral-2026-11-14.md): evidências, cobertura e questões de consistência.
+- [Validação](validacao/revisao-2026-12-12.md): evidências, cobertura e questões de consistência.
 - [Restrições técnicas](restricoes-e-decisoes.md): persistência, nomes de estado, init e compilação.
 
 Os planos e relatórios de produção preservam decisões e evidências históricas. Para saber o que uma partida faz, as fontes são o código atual e as fichas acima. Um pacote já exportado pode conter uma versão anterior ao checkout; a versão do código não comprova a existência de um novo ZIP.

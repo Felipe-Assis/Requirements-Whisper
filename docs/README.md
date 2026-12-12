@@ -16,17 +16,21 @@ O guia descreve a versão **1.8.1-epilogo**, declarada em `game/options.rpy`. As
 | Como aparece o 10/10, onde procurar favores e como ouvir as faixas da partida | [Amizade](catalogo/integral.html#amizade), [pistas no mapa e na lista](catalogo/integral.html#pistas-de-favor) e [aparelho de som](catalogo/integral.html#aparelho-de-som) |
 | Personagens, figurinos, cenários e recursos visuais | [Atlas HTML](catalogo/integral.html) e [guia de recursos](guia/README.md) |
 | Música, ambiência e reações | [Guia de áudio](guia/README.md) e [audioteca](catalogo/audio.html) |
-| O que foi validado e o que precisa de playtest | [Validação integral](validacao/revisao-integral-2026-11-14.md) |
+| Percursos, correções e limites verificados em dezembro | [Revisão do jogo de 12 de dezembro](validacao/revisao-2026-12-12.md) |
+| Referência de testes e escopo de novembro | [Validação integral de 14 de novembro](validacao/revisao-integral-2026-11-14.md) |
 | Teclado no itch.io, acessibilidade, continuidade de cena, mixagem e ideias para as três rotas | [Revisão de jogabilidade de 19 de novembro, com capturas e critérios de aceite](validacao/revisao-jogo-2026-11-19/README.md) |
 | Feedback do playtest até S4 da Saúde, 21 capturas e evolução da jogabilidade | [Revisão e anexos](reviews/2026-11-14-playtest-jogabilidade.md), [direção proposta](design/2026-11-14-evolucao-jogabilidade.md) e [plano para o jogo inteiro](superpowers/plans/2026-11-14-evolucao-jogabilidade.md) |
 | Evolução do celular, ajuda e identidades do elenco | [Convivência e celular](roteiros/convivencia.md) e [validação desta entrega](validacao/convivencia-chat-ajuda-2026-11-14.md) |
+| Como simular uma revisão com objetivos de jogadores diferentes | [Personas e regras de simulação](PERSONAS.md) |
+| Telas e ações do jogo | [Galeria de interações](catalogo/interacoes.html) |
+| Cuidados ao trocar cenas, telas e imagens | [Aprendizados de manutenção](APRENDIZADOS.md) |
 | Qual cópia abrir | [Base do projeto](../BASE-DO-PROJETO.md) |
 
 ## Usar como blueprint
 
 As fichas dos roteiros identificam entrada, condições, escolhas, consequências e recursos. O guia descreve os sistemas que conectam esses elementos. O atlas permite conferir o material visual e suas referências. Use os três juntos: o desenho de uma porta não comprova acesso; a existência de um arquivo não comprova uso; um relatório de teste não substitui leitura e avaliação de ritmo.
 
-Para expansões, preserve os identificadores de labels e variáveis salvas. Acrescente conteúdo aos registros existentes de lugares, agenda, contatos, favores e arte; mantenha as consequências no estado da partida. Confira [restrições e decisões](restricoes-e-decisoes.md) antes de alterar o modelo.
+Para expansões, preserve os identificadores de labels e variáveis salvas. Acrescente conteúdo aos registros existentes de lugares, agenda, contatos, favores e arte; mantenha as consequências no estado da partida. Antes de alterar o modelo, consulte os testes de compatibilidade em [compatibilidade_continuidade.rpy](../game/tests/compatibilidade_continuidade.rpy).
 
 ## Fontes e manutenção
 
@@ -53,6 +57,7 @@ As pastas abaixo preservam material útil e não são capítulos do guia do joga
 | [plans/](plans/) e [superpowers/](superpowers/) | Planos de execução e registros de trabalho |
 | [recuperacao/](recuperacao/) | Integração de cópias e preservação de conteúdo |
 | [processo/](processo/README.md) e [pesquisa/](pesquisa/) | Workflows e investigações |
-| [catalogo/_deprecated/](catalogo/_deprecated/) | Versões anteriores da apresentação HTML |
 
-Os planos de refatoração e migração de junho de 2026 são **concluídos**. As análises `pontos-criticos.md`, `reestruturacao-projeto.md` e `migracao-renpy-8.5.3.md` foram substituídas por [restricoes-e-decisoes.md](restricoes-e-decisoes.md); o histórico Git preserva os textos anteriores. Não use cronogramas, propostas ou números de uma entrega antiga como descrição do runtime atual.
+A versão anterior do atlas e seus dados estão no histórico Git em `2e59e29d:docs/catalogo/_deprecated/`. A [matriz de localidades](catalogo/integral.html#lugares) substitui aquela consulta.
+
+Os planos de refatoração e migração de junho de 2026 estão concluídos. Os registros desse período e as notas de migração descrevem uma versão anterior à adoção de três rotas e conversas locais. Para saber como o jogo funciona hoje, use o [guia atual](jogo-atual.md), os roteiros gerados e os testes da mesma revisão do código.
