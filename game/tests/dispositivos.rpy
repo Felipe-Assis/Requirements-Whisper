@@ -359,8 +359,8 @@ testsuite mochila_dica:
     before testcase:
         python hide:
             import renpy.test.testsettings as ts
+            renpy._rw_dica_prefs = persistent.texto_maior, HUD_TEMPO, ts._test.timeout
             ts._test.timeout = 30
-            renpy._rw_dica_prefs = persistent.texto_maior
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -377,29 +377,37 @@ testsuite mochila_dica:
         $ renpy.show_screen("inventory_button")
 
     after testcase:
+        # O SDK inclui o tempo da captura no próximo comando. Avance um quadro antes de restaurar o limite.
+        pause 0.05
         python hide:
-            persistent.texto_maior = renpy._rw_dica_prefs
+            import renpy.test.testsettings as ts
+            persistent.texto_maior, store.HUD_TEMPO, ts._test.timeout = renpy._rw_dica_prefs
             del renpy._rw_dica_prefs
             hud_avisos_limpar()
 
     testcase hover_reserva_a_area_e_empurra_os_avisos:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
+        move pos (900, 600)
+        # Se o aviso expirar durante a captura, o reinício da interação pode descartar o movimento de saída.
+        $ HUD_TEMPO = 10.0
         $ hud_avisar({"tipo": "texto", "titulo": "Aviso de teste", "nome": "Primeira linha"})
         pause 0.3
         $ rw_topo_base = hud_avisos_topo()
         assert eval not hud_fila.dica_mochila
         move pos (56, 50)
-        pause 0.4
+        pause until eval renpy.get_widget("inventory_button", "mochila_dica") is not None
         assert eval hud_fila.dica_mochila
         assert eval renpy.get_widget("inventory_button", "mochila_dica") is not None
         # A coluna de avisos começa abaixo do resumo (chip termina em 90, resumo em 96 + altura).
         assert eval hud_avisos_topo() >= HUD_TOPO + HUD_ALTURA + 6 + rw_dica_altura()
         assert eval hud_avisos_topo() > rw_topo_base
+        assert eval hud_fila.itens
         screenshot rw_insp.cap("mochila_dica_com_aviso", maior)
         move pos (900, 600)
-        pause 0.4
+        pause until eval renpy.get_widget("inventory_button", "mochila_dica") is None
         assert eval not hud_fila.dica_mochila
+        assert eval renpy.get_widget("inventory_button", "mochila_dica") is None
         assert eval hud_avisos_topo() == rw_topo_base
 
 # notebook_na_mesa escolhe a superfície pelo fundo em cena (o quarto é o padrão).
@@ -437,14 +445,13 @@ testsuite dispositivos_mute_emotes:
     before testcase:
         python hide:
             import renpy.test.testsettings as ts
+            renpy._rw_me_prefs = (persistent.vn_emotes, _preferences.mute.get("sfx", False), ts._test.timeout)
             ts._test.timeout = 30
-            renpy._rw_me_prefs = (persistent.vn_emotes, _preferences.mute.get("sfx", False))
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        $ rw_emote_stub_ligar()
         $ RW_AUDIO_LOG[:] = []
         $ rw_throttle_zerar()
         $ chosen_job = "startup"
@@ -453,21 +460,21 @@ testsuite dispositivos_mute_emotes:
 
     after testcase:
         python hide:
-            persistent.vn_emotes, _preferences.mute["sfx"] = renpy._rw_me_prefs
+            import renpy.test.testsettings as ts
+            persistent.vn_emotes, _preferences.mute["sfx"], ts._test.timeout = renpy._rw_me_prefs
             del renpy._rw_me_prefs
-            rw_emote_stub_desligar()
 
     testcase emotes_desligados_nao_mostram_emote_no_celular:
         $ persistent.vn_emotes = False
         run Call("rw_chat_emote_teste", "st_mentora")
         advance until screen "chat_with_backend"
         click id "chat_assunto_apresentacao"
-        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
-        pause 0.3
+        pause until eval renpy.get_widget("chat_with_backend", "chat_emote") is not None
         # O provedor entrega o ícone da API, que respeita a preferência e devolve Null.
-        assert eval isinstance(renpy.get_widget("chat_with_backend", "chat_emote"), renpy.display.layout.Null) or renpy.get_widget("chat_with_backend", "chat_emote") is None
-        $ persistent.vn_emotes = True
+        assert eval isinstance(renpy.get_widget("chat_with_backend", "chat_emote"), renpy.display.layout.Null)
+        run SetField(persistent, "vn_emotes", True)
         pause 0.3
+        assert eval renpy.get_widget("chat_with_backend", "chat_emote") is not None
         assert eval not isinstance(renpy.get_widget("chat_with_backend", "chat_emote"), renpy.display.layout.Null)
 
     testcase mixer_mudo_nao_muda_o_estado_nem_repete_ao_voltar:
