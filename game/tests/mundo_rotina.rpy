@@ -161,11 +161,14 @@ testsuite mundo_rotina:
         advance until screen "im_interior"
         click id "im_interior_mapa"
         advance until "Retorno das salas."
-        $ im_iniciar(2)
-        $ im_local = "campus_sala"
-        $ agenda_semanas.setdefault("saude", {})[2] = {"reservas": {"terca": "grupo"}, "acordo": None, "realizadas": {},
-            "quinta_autorizada": False, "pedido_quinta": False, "fechadas": ["terca"]}
-        assert eval campus_falta_grupo() == 2 and campus_novidade() is None
+        $ agenda_preparar_semana(3)
+        $ agenda_reservar(3, "terca", "grupo")
+        $ agenda_fechar_noite(3, "terca")
+        $ agenda_solicitar_quinta(3)
+        $ agenda_renegociar_quinta(3, True)
+        $ agenda_reservar(3, "quinta", "grupo")
+        $ im_iniciar(3, bloco="quinta")
+        assert eval campus_falta_grupo() == 3 and campus_novidade() is None
         assert eval "só companhia" in campus_titulo_grupo()
         assert eval not interior_retornos_disponiveis(campus_colega(), campus=True)
         $ rw_mundo_antes = (im_minutos, energia_semana)
@@ -182,8 +185,8 @@ testsuite mundo_rotina:
         advance until screen "im_interior"
         assert eval (im_minutos, energia_semana) == (rw_mundo_antes[0] - 45, rw_mundo_antes[1] - 1)
         assert eval campus_falta_grupo() == 0
-        assert eval ("falta", 2) in campus_assuntos_conversados["saude"]
-        assert eval "grupo" not in [n["id"] for n in mundo_novidades(2)]
+        assert eval ("falta", 3) in campus_assuntos_conversados["saude"]
+        assert eval "grupo" not in [n["id"] for n in mundo_novidades(3)]
 
     testcase trajeto_usa_saldo_exato_e_mantem_interior_e_saidas:
         parameter maior = [False, True]

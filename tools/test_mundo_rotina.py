@@ -152,16 +152,25 @@ class NovidadesDoTempoLivreTests(unittest.TestCase):
         self.assertIn("grupo", acoes)
         self.assertIn("grupo", self.ids())
 
+    def reservar_grupo_na_terca(self):
+        load_init("game/logic/agenda_semanal.rpy", self.ns)
+        self.store.im_noites_inicio = {}
+        self.ns["agenda_preparar_semana"](3)
+        self.store.im_semana_atual = 3
+        self.assertTrue(self.ns["agenda_reservar"](3, "terca", "grupo"))
+
     def test_falta_na_terca_vira_fala_uma_vez(self):
-        self.ns["agenda_estado"] = lambda semana, rota=None, criar=True: self.store.agenda_semanas.get(semana)
+        self.reservar_grupo_na_terca()
         self.assertEqual(0, self.ns["campus_falta_grupo"]())
-        self.store.im_semana_atual = 2
-        self.store.agenda_semanas = {2: {"reservas": {"terca": "grupo"}, "realizadas": {}, "fechadas": ["terca"]}}
-        self.assertEqual(2, self.ns["campus_falta_grupo"]())
-        self.ns["campus_registrar_assunto"](("falta", 2))
+        self.ns["agenda_fechar_noite"](3, "terca")
+        self.assertEqual(3, self.ns["campus_falta_grupo"]())
+        self.ns["campus_registrar_assunto"](("falta", 3))
         self.assertEqual(0, self.ns["campus_falta_grupo"]())
-        self.store.agenda_semanas = {2: {"reservas": {"terca": "grupo"}, "realizadas": {"terca": "grupo"}, "fechadas": ["terca"]}}
-        self.store.campus_assuntos_conversados = {}
+
+    def test_presenca_na_terca_nao_gera_fala_de_falta(self):
+        self.reservar_grupo_na_terca()
+        self.assertTrue(self.ns["agenda_realizar"](3, "terca", "grupo"))
+        self.ns["agenda_fechar_noite"](3, "terca")
         self.assertEqual(0, self.ns["campus_falta_grupo"]())
 
     def test_convite_so_quando_ha_proxima_janela(self):
