@@ -12,8 +12,7 @@ label scene_5_preparacao_entrevista:
     scene bg quarto_manha
     with dissolve
 
-    $ game_hour = 11
-    $ game_minute = 30
+    $ set_time(11, 30)
 
     $ advance_minutes(7)
     "{i}O alarme toca mais uma vez... Você percebe que perdeu a hora!{/i}" id scene_5_preparacao_entrevista_65501ec9

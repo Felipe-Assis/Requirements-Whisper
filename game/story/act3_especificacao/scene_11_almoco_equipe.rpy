@@ -2,8 +2,7 @@ label scene_11_almoco_equipe:
     $ set_available()
     play music music_coffee_break_friendly fadein 1.0
 
-    $ game_hour = 13
-    $ game_minute = 12
+    $ set_time(13, 12)
 
     scene bg refeitorio_tarde_ocupado
     $ cenario_servico_mostrar()

@@ -6,25 +6,20 @@ label scene_9_retorno_casa_sem2:
     if im_retorno_apresentado(2):
         "{i}Na volta, você relembrou as conversas com as profissionais e os pontos levantados na entrevista.{/i}"
     else:
-
-        if not im_retorno_apresentado(2):
-            $ game_hour = 21
-            $ game_minute = 00
+        $ time_at_least(21, 0)
         play music music_streets_focused fadein 1.0
         scene bg transito_noite
         with (dissolve if im_animacoes_ligadas() else None)
 
-        if not im_retorno_apresentado(2):
-            $ advance_minutes(35)
+        $ advance_minutes(35)
         "{i}O dia da entrevista chega ao fim. Você embarca em um ônibus lotado, o cansaço pesando nas costas, mas a mente cheia de ideias.{/i}"
         play sound "audio/effects/bus.ogg"
         pause 1.0
 
         "{i}Enquanto olha pela janela e observa as luzes da cidade, você relembra os principais pontos levantados nas conversas com os stakeholders.{/i}"
         "{i}Aos poucos, o trajeto para casa se torna um momento de reflexão silenciosa.{/i}"
-        if not im_retorno_apresentado(2):
-            $ advance_minutes(25)
-            call cenario_chegada("republica", forcar=True) from _sa_s2_casa_legada
+        $ advance_minutes(25)
+        call cenario_chegada("republica", forcar=True) from _sa_s2_casa_legada
 
 
     play music music_home_reflecting fadein 1.5

@@ -2,8 +2,7 @@ label scene_10_criacao_casos_uso:
     # Emily, Lucas e César passam pela mesa; Heitor e Daiana falam pelo chat.
     $ set_available("developer_coding", "developer_management", "developer_project", "developer_quality", "developer_security")
 
-    $ game_hour = 9
-    $ game_minute = 10
+    $ set_time(9, 10)
     play music music_office_concentrated_1 fadein 1.0
     scene bg escritorio_interior_manha_ocupado
     with fade
