@@ -91,3 +91,45 @@ screen co_cartao_chamado(tipo):
                                     padding (14, 6)
                                     text _("Reabrir chamado") style "compasso_texto" size (tam - 2)
                             text _("na tela mostrada") style "compasso_meta" size (tam - 4) yalign 0.5
+
+
+# Exemplo de homologação. Consulte a regra publicada sem alterar a bancada do jogador.
+screen co_cartao_auditoria():
+    zorder 20
+    $ tam = 32 if texto_maior_ativo() else 26
+    $ antes = co_farol_dados_iniciais()
+    $ depois, _resultado = co_farol_executar(antes, "48215", "", "atomico", rotina=True)
+    $ chamado = depois["48215"]
+    $ evento = chamado["historico"][-1]
+    frame:
+        style "compasso_documento"
+        xsize 1480
+        xalign 0.5
+        ypos 44
+        vbox:
+            spacing 22
+            use produto_assinatura("corporativo", _("Trilha de auditoria · Homologação"), tam)
+            hbox:
+                spacing 40
+                vbox:
+                    xsize 760
+                    spacing 14
+                    text _("#48215 · Reset de senha") style "compasso_titulo" size (tam + 4)
+                    text (antes["48215"]["estado"] + " → " + chamado["estado"]) style "compasso_texto" size tam
+                    frame:
+                        style "co_monitor_selo"
+                        text (_("Autor · ") + evento["autor"]) style "co_monitor_selo_text" size tam
+                    text evento["evento"] style "compasso_titulo" size tam
+                    text evento["solucao"] style "compasso_texto" size tam
+                vbox:
+                    spacing 14
+                    text _("Quem pode ler a trilha") style "compasso_titulo" size (tam + 4)
+                    for perfil, nome in (("solicitante", _("Solicitante")), ("atendente", _("Atendente")), ("supervisor", _("Supervisor")), ("admin", _("Admin"))):
+                        $ no_setor = co_farol_acesso(depois, "trilha", "48215", perfil, chamado["setor"], "", "atomico")
+                        $ fora = co_farol_acesso(depois, "trilha", "48215", perfil, "Financeiro", "", "atomico")
+                        hbox:
+                            spacing 18
+                            vbox:
+                                xsize 224
+                                text nome style "compasso_texto" size tam
+                            text (_("Todos os setores") if fora else _("Próprio setor") if no_setor else _("Sem acesso")) style "compasso_titulo" size tam

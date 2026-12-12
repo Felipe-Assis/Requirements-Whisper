@@ -25,10 +25,11 @@ label co_17_testes_seguranca:
     co_dev "Unidade e integração são comigo. A carga eu rodo à noite, para não assustar a central."
     co_qualidade "[player_name], perfis e regressão ficam com você e comigo. Começa pelos perfis."
 
-    show expression "images/artifacts/co_farol_auditoria.png" as tela_auditoria at artefato_tela
+    show screen co_cartao_auditoria
     with dissolve
-    "{i}[NOME_CO_QUALIDADE] abre a tela da trilha de auditoria. Na aba lateral, a matriz de permissões: solicitante, atendente, supervisor e admin, cada um com o que pode e o que não pode.{/i}"
-    hide tela_auditoria
+    "{i}[NOME_CO_QUALIDADE] abre a tela da trilha de auditoria. Ao lado do registro, a matriz indica quais perfis podem consultar a trilha e de quais setores.{/i}" id co_17_testes_seguranca_9242c867
+    hide screen co_cartao_auditoria
+    $ renpy.hide("tela_auditoria")  # A imagem ainda pode estar visível em saves anteriores ao cartão.
     with dissolve
 
     show co_qualidade thinking at compasso_posicao(left_zoom)
@@ -219,10 +220,11 @@ label co_17_testes_seguranca:
     with dissolve
     co_supervisora "Vinte segundos. Isso cabe no meu TMA. Paulo, de novo, agora com o modelo de VPN."
 
-    show expression "images/artifacts/co_farol_auditoria.png" as tela_auditoria at artefato_tela
+    show screen co_cartao_auditoria
     with dissolve
-    "{i}Na trilha, uma linha chama a atenção: usuário \"sistema\", ação \"Encerrado automaticamente após 72 h sem retorno do solicitante\". Ao lado, um cadeado.{/i}"
-    hide tela_auditoria
+    "{i}Na trilha, uma linha chama a atenção. Quem resolveu o chamado 48215 foi o usuário \"sistema\". A solução registra as 72 horas sem resposta do solicitante.{/i}" id co_17_testes_seguranca_942a983b
+    hide screen co_cartao_auditoria
+    $ renpy.hide("tela_auditoria")  # A imagem ainda pode estar visível em saves anteriores ao cartão.
     with dissolve
 
     co_supervisora "Isso aqui. Na auditoria interna de 2021, passei uma semana montando planilha para explicar quem fechou o quê."

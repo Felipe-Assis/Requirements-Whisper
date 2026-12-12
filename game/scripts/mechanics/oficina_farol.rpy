@@ -245,7 +245,7 @@ label co_oficina_resolucao:
     $ renpy.dynamic("rw_audio_activity_before")
     $ rw_audio_activity_before = rw_audio_activity
     $ co_farol_iniciar()
-    co_legado "Deixei três chamados na bancada. Compare o fechamento antigo com a mudança. A rotina das 72 h também entra; o fuso do Norte continua fora desta RFC."
+    co_legado "Deixei três chamados na bancada. Compare o fechamento antigo com a mudança. Depois rode a RN-07 e confira o Histórico do chamado 48215. São 72 horas sem resposta. O fuso do Norte fica fora desta RFC." id co_oficina_resolucao_51e398db
     $ rw_audio_activity = True
     window hide
     call screen co_oficina_farol("resolucao")

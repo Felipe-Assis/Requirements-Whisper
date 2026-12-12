@@ -1,4 +1,4 @@
-# Cartões do 48213 na co_09 e na co_16, no lugar do PNG com outra solicitante.
+# Cartões de chamado e auditoria do Compasso nas semanas 3, 6 e 7.
 # Roda sem rede e sem backend; as capturas (suíte desligada) usam RW_INSPECAO_DIR.
 
 init python in rw_co_cartao:
@@ -22,6 +22,23 @@ testsuite co_cartao_chamado:
         pause until screen "say"
         $ _preferences.transitions = 0
         $ chosen_job = "corporativo"
+
+    testcase auditoria_mostra_o_evento_da_rotina_sem_alterar_a_bancada:
+        $ rw_antes = (repr(co_farol_amostra), repr(co_farol_testes))
+        run Jump(rw_teste_fala_interna("co_17_testes_seguranca", "Começa pelos perfis"))
+        advance until screen "co_cartao_auditoria"
+        $ rw_evento = renpy.get_screen("co_cartao_auditoria").scope["evento"]
+        assert eval rw_evento["autor"] == "sistema" and rw_evento["solucao"] == CO_FAROL_RN07
+        $ rw_acessos = rw_ft_textos_tela("co_cartao_auditoria")
+        assert eval rw_acessos.count("Sem acesso") == 2 and "Próprio setor" in rw_acessos and "Todos os setores" in rw_acessos
+        assert eval renpy.get_screen("co_cartao_auditoria").scope["chamado"]["estado"] == "Resolvido"
+        advance until screen "choice"
+        assert eval not renpy.get_screen("co_cartao_auditoria")
+        run Jump(rw_teste_fala_interna("co_17_testes_seguranca", "Vinte segundos. Isso cabe"))
+        advance until screen "co_cartao_auditoria"
+        advance until "Na auditoria interna de 2021"
+        assert eval not renpy.get_screen("co_cartao_auditoria")
+        assert eval rw_antes == (repr(co_farol_amostra), repr(co_farol_testes))
 
     testcase prototipo_da_co09_mostra_edson_como_exemplo:
         run Jump(rw_teste_fala_interna("co_09_historias", "Lembra do protótipo"))
@@ -81,7 +98,7 @@ testsuite co_cartao_chamado_capturas:
         $ _preferences.transitions = 0
         $ chosen_job = "corporativo"
 
-    testcase capturas_dos_tres_cartoes:
+    testcase capturas_dos_cartoes:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ sufixo = "_maior" if maior else ""
@@ -99,4 +116,9 @@ testsuite co_cartao_chamado_capturas:
         advance until "aparece como deveria"
         pause 0.5
         screenshot rw_co_cartao.captura("corrigido" + sufixo)
+        run Hide("co_cartao_chamado")
+        run Jump(rw_teste_fala_interna("co_17_testes_seguranca", "Começa pelos perfis"))
+        advance until screen "co_cartao_auditoria"
+        pause 0.5
+        screenshot rw_co_cartao.captura("auditoria" + sufixo)
         $ persistent.texto_maior = False

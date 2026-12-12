@@ -140,7 +140,7 @@ label co_09_historias:
     show screen co_cartao_chamado("prototipo")
     with dissolve
     "{i}Na tela, um cartão limpo com o chamado 48213: linha do tempo, nome do atendente, uma caixa \"Solução registrada\" e um botão \"Reabrir chamado\".{/i}"
-    co_dev "Linha do tempo, quem pegou, o que foi feito. Bem diferente do cinza de 2008, né?"
+    co_dev "Peguei o número daquele chamado do SGC e troquei os dados pro teste. Aqui o [NOME_CO_SOLICITANTE] já vê quem atendeu e o que fez pra resolver." id co_09_historias_fdfe6ea0
 
     show co_mentora neutral at compasso_posicao(left_zoom)
     with dissolve
