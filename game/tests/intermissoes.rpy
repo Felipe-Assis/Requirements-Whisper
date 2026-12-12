@@ -1,6 +1,6 @@
 # Tempo livre: dados, tempo e energia, opções e deslocamento, teto de
 # amizade, pistas, mentoria, telas do mapa e as 8 intermissões de cada rota
-# chamadas direto (as cenas ainda não chamam im_intermissao).
+# chamadas diretamente, sem percorrer as cenas entre os blocos.
 
 # Temporários dos testes abaixo.
 default rw_avisos = 0
@@ -81,7 +81,8 @@ label rw_teste_pista(pid):
 testsuite intermissoes:
     before testcase:
         python hide:
-            renpy._rw_im_prefs = (persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, MAPA_TEMPO_MARCADOR, MAPA_TEMPO_TRANSICAO, MAPA_TEMPO_CARTAO)
+            renpy._rw_im_prefs = (persistent.im_pular, persistent.im_mapa_lista, persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, MAPA_TEMPO_MARCADOR, MAPA_TEMPO_TRANSICAO, MAPA_TEMPO_CARTAO)
+            persistent.im_pular = persistent.im_mapa_lista = False
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -90,10 +91,8 @@ testsuite intermissoes:
 
     after testcase:
         $ autopiloto.desligar()
-        $ persistent.im_pular = False
-        $ persistent.im_mapa_lista = False
         python hide:
-            persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, store.MAPA_TEMPO_MARCADOR, store.MAPA_TEMPO_TRANSICAO, store.MAPA_TEMPO_CARTAO = renpy._rw_im_prefs
+            persistent.im_pular, persistent.im_mapa_lista, persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, store.MAPA_TEMPO_MARCADOR, store.MAPA_TEMPO_TRANSICAO, store.MAPA_TEMPO_CARTAO = renpy._rw_im_prefs
             del renpy._rw_im_prefs
 
     testcase dados_validos:
@@ -401,12 +400,15 @@ testsuite intermissoes:
         assert eval not renpy.get_screen("im_mapa").scope["lista"] and not persistent.im_mapa_lista
 
     testcase mapa_lista_entre_semanas:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ chosen_job = "startup"
         $ persistent.im_mapa_lista = True
         $ im_iniciar(3)
         run Function(renpy.stop_skipping)
         run Jump("rw_localidades_finais_mapa")
-        pause until screen "im_mapa"
+        # A primeira renderização da lista completa levou 13,7 s sob carga.
+        pause until screen "im_mapa" timeout 20
         assert eval renpy.get_screen("im_mapa").scope["lista"]
         assert eval renpy.get_widget("im_mapa", "im_lista_vp") is not None
 

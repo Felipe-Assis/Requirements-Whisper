@@ -325,6 +325,41 @@ class InteriorBackgroundTests(unittest.TestCase):
             self.assertEqual('joice_casa_chuva', self.ns['im_poi_bg']('joice_casa', 5))
             self.assertEqual('campus_sala_' + ('noite' if hour == 19 else 'dia'), self.ns['im_poi_bg']('campus_sala', 5))
 
+    def test_map_list_preserves_content_without_loading_sprite_geometry(self):
+        self.store.im_minutos = 120
+        opcao = {'poi': 'mesa', 'acao': 'conversar', 'alvo': 'developer_quality',
+                 'valor': ('acao', 'mesa', 'conversar', 'developer_quality'), 'ok': True}
+        self.ns.update(config=SimpleNamespace(screen_width=1920, overlay_screens=[]),
+                       im_opcoes=lambda *args, **kwargs: [opcao], favor_presentes=lambda *args: [],
+                       mentoria_disponivel=lambda *args: None, im_pista_lugar=lambda ops: None,
+                       im_pista_rotulo=lambda pista: '')
+        renpy = self.ns['renpy']
+        renpy.display = SimpleNamespace(predict=SimpleNamespace(predicting=False))
+        renpy.loadable = lambda path: True
+        lidos = []
+
+        def image_size(path):
+            lidos.append(path)
+            return (320, 180)
+
+        renpy.image_size = image_size
+        load_init('game/scripts/mechanics/mapa_screen.rpy', self.ns)
+        mapa_estado = self.ns['im_mapa_estado']
+
+        lista = mapa_estado(3, geometria=False)
+        self.assertEqual([], lidos)
+        mesa = next(sala for sala in lista['lugares']['predio_projeto']['salas'] if sala['id'] == 'mesa')
+        self.assertIn(opcao, mesa['ops'])
+        mapa = mapa_estado(3)
+        self.assertTrue(lidos)
+
+        def conteudo(estado):
+            destinos = [{k: v for k, v in lugar.items() if k != 'cx'}
+                        for lugar in estado['focaveis']]
+            return estado['barra'], destinos
+
+        self.assertEqual(conteudo(mapa), conteudo(lista))
+
 
 if __name__ == '__main__':
     unittest.main()

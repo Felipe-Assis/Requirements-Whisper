@@ -202,11 +202,12 @@ init python:
         meio = __(MAPA_MEIOS.get(t["meio"], {}).get("nome", "")).lower()
         return __("Daqui: {n} min ({meio})").format(n=t["minutos"], meio=meio)
 
-    def im_mapa_estado(semana, rota=None):
+    def im_mapa_estado(semana, rota=None, *, geometria=True):
         """
         Tudo o que a tela do mapa mostra, calculado uma vez por interação:
         lugares (com geometria, estado, pessoas, salas e opções), a ordem de
         foco, os textos da barra e o alt de cada lugar.
+        A lista de destinos dispensa a geometria dos sprites.
         """
         rota = im_rota(rota)
         d = im_dados(semana, rota) or {}
@@ -234,7 +235,7 @@ init python:
 
         lugares = {}
         for lid, L in MAPA_LUGARES.items():
-            cx = _im_caixa(lid)
+            cx = _im_caixa(lid) if geometria else None
             salas = []
             pessoas = []
             for p in pois:
@@ -336,7 +337,9 @@ init python:
             }
 
         # Desenho: apagados primeiro (por y), depois os focáveis na ordem de foco.
-        apagados = sorted([l for l in lugares.values() if not l["focavel"]], key=lambda l: l["cx"]["y"])
+        apagados = []
+        if geometria:
+            apagados = sorted([l for l in lugares.values() if not l["focavel"]], key=lambda l: l["cx"]["y"])
         focaveis = [lugares[lid] for lid in ordem if lid in lugares]
         periodo = time_period()
         barra = __("Mapa da cidade · Semana {s} · {dia} · {hora} · {periodo} · Faltam {m} min").format(
@@ -531,7 +534,7 @@ screen im_mapa(semana):
     default aberto = None
     # A lista só abre por escolha explícita da pessoa; texto maior não a força.
     default lista = bool(persistent.im_mapa_lista)
-    $ est = im_mapa_estado(semana)
+    $ est = im_mapa_estado(semana, geometria=not lista)
 
     if lista:
         add Solid("#0d1418")
