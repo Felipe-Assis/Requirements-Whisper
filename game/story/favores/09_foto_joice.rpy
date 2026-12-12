@@ -131,7 +131,9 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 joice "O bilhete achou um canto ou ficou disputando espaço com os cabos?"
             menu (tipo="conversa"):
                 "Quero deixar na mesa do quarto":
-                    $ favor_escolher("foto_joice", "destino_presente", "quarto")
+                    if not favor_escolher("foto_joice", "destino_presente", "quarto"):
+                        $ favor_escolher("foto_joice", "destino_presente", "mochila")
+                        "{i}A mesa está cheia. Você conserva o presente na mochila por enquanto.{/i}"
                 "Vou conservar na mochila por enquanto":
                     $ favor_escolher("foto_joice", "destino_presente", "mochila")
         elif favor_historia_valor("foto_joice", "versao") != "descartada":

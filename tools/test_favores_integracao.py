@@ -174,6 +174,22 @@ class FavoresNucleoTests(unittest.TestCase):
         self.assertEqual(0, len(self.f["favor_quarto_desenho"]()))
         self.assertEqual(1, len(self.f["favores_mochila_dados"]()))
 
+    def test_mesa_cheia_nao_registra_destino_do_presente_de_joice(self):
+        for favor, item in (("mostra", "passe_colaborador"), ("portfolio", "nara_zine"),
+                            ("concurso_joice", "amostra_tecido")):
+            self.f["favor_iniciar"](favor)
+            self.assertTrue(self.f["favor_entregar"](favor, item))
+            self.assertTrue(self.f["favor_item_destino"](item, "quarto"))
+        self.f["favor_iniciar"]("foto_joice")
+        self.assertTrue(self.f["favor_entregar"]("foto_joice", "foto_joice_moldura"))
+
+        self.assertFalse(self.f["favor_escolher"]("foto_joice", "destino_presente", "quarto"))
+        self.assertNotIn("destino_presente", self.f["favor_estado"]("foto_joice")["escolhas"])
+        self.assertTrue(self.f["favor_escolher"]("foto_joice", "destino_presente", "mochila"))
+        self.assertEqual("mochila", self.store.favores_itens["foto_joice_moldura"]["destino"])
+        self.assertEqual("mochila", self.f["favor_estado"]("foto_joice")["escolhas"]["destino_presente"])
+        self.assertEqual(3, len(self.f["favor_quarto_desenho"]()))
+
     def test_objeto_que_sai_do_quarto_nao_reaparece_nem_ocupa_lugar(self):
         for favor, item in (("mostra", "passe_colaborador"), ("portfolio", "nara_zine"), ("jantar", "jantar_receita")):
             self.f["favor_iniciar"](favor)

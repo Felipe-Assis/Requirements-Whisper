@@ -96,7 +96,7 @@ testsuite evolucao_favores_06_10:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        run Function(cg_retirar)
+        run Function(cg_retirar, False)
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ chosen_job = "saude"
@@ -255,11 +255,13 @@ testsuite evolucao_favores_06_10:
         parameter destino = ["quarto", "mochila"]
         $ favor_iniciar("varal_chuva")
         $ favor_escolher("varal_chuva", "presente_varal_impressao", True)
+        $ favor_entregar("varal_chuva", "varal_impressao")
         $ rw_ev_label, rw_ev_etapa = "favor_historia_varal_chuva", "continuidade"
         $ rw_ev.preparar(menus=["Guardar a impressão para minha parede" if destino == "quarto" else "Continuar protegendo"])
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
         assert eval favor_historia_valor("varal_chuva", "destino_impressao") == destino
+        assert eval favores_itens["varal_impressao"]["destino"] == destino
         assert eval rw_ev.disse("Na parede, então" if destino == "quarto" else "Na mochila, longe de chuva")
 
     # ---------------- campus pelo avesso ----------------
@@ -403,11 +405,22 @@ testsuite evolucao_favores_06_10:
         $ favor_escolher("foto_joice", "versao", "tranquila")
         $ favor_escolher("foto_joice", "copia", True)
         $ favor_escolher("foto_joice", "presente", presente)
+        $ favor_entregar("foto_joice", "foto_joice_" + presente)
+        if eval presente == "bilhete":
+            python hide:
+                for favor, item in (("mostra", "passe_colaborador"), ("portfolio", "nara_zine"), ("concurso_joice", "amostra_tecido")):
+                    favor_iniciar(favor)
+                    favor_entregar(favor, item)
+                    favor_item_destino(item, "quarto")
         $ rw_ev_label, rw_ev_etapa = "favor_historia_foto_joice", "continuidade"
-        $ rw_ev.preparar()
+        $ rw_ev.preparar(menus=["Quero deixar na mesa do quarto"])
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
         assert eval rw_ev.disse("A moldura achou um canto" if presente == "moldura" else "O bilhete achou um canto")
+        assert eval rw_ev.disse("A mesa está cheia") == (presente == "bilhete")
+        $ rw_ev_destino = "mochila" if presente == "bilhete" else "quarto"
+        assert eval favor_historia_valor("foto_joice", "destino_presente") == rw_ev_destino
+        assert eval favores_itens["foto_joice_" + presente]["destino"] == rw_ev_destino
 
     testcase jardim_depois_do_descarte_nao_leva_camera_nem_retrato:
         parameter versao = ["descartada", "tranquila"]

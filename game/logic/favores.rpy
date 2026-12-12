@@ -107,16 +107,24 @@ init python:
     def favor_escolher(favor_id, chave, valor):
         if favor_id not in FAVORES or not isinstance(chave, str):
             return False
+        itens_destino = globals().get("FAVORES_DESTINO_CHAVES", {}).get((favor_id, chave), ())
+        if itens_destino:
+            if valor not in ("quarto", "mochila"):
+                return False
+            for item_id in itens_destino:
+                item = _favor_itens().get(item_id, {})
+                if item.get("estado") == "posse":
+                    if item.get("destino") != valor and not favor_item_destino(item_id, valor):
+                        return False
+                    break
+            else:
+                return False
         registro = _favor_ler(favor_id)
         registro["escolhas"][chave] = valor
         if chave == "acesso" and valor is True and registro["acesso_semana"] is None:
             # A janela da visita extra é sempre posterior ao combinado.
             registro["acesso_semana"] = _favor_agora()["semana"]
         _favor_gravar(favor_id, registro)
-        # Uma escolha de destino das histórias leva o objeto que já é seu ao lugar combinado.
-        for item_id in globals().get("FAVORES_DESTINO_CHAVES", {}).get((favor_id, chave), ()):
-            if _favor_itens().get(item_id, {}).get("estado") == "posse" and valor in ("quarto", "mochila"):
-                favor_item_destino(item_id, valor)
         return True
 
     def favor_retornar(favor_id, etapa):
