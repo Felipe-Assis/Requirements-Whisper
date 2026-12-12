@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 
 from build_full_catalog import build_data, declarations, tracked_files, checkout_sources, untracked_files
-from build_story_docs import menus
+from build_story_docs import menus, parse_text_literal
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,7 +99,7 @@ def spoken_lines(sources, characters):
             elif speaker == "extend":
                 kind = "continuacao_sem_atribuicao"
             rows.append({"falante": speaker, "tipo": kind, "fonte": path, "label": label,
-                         "linha": number, "texto": ast.literal_eval(match["text"])})
+                         "linha": number, "texto": parse_text_literal(match["text"])})
     return rows
 
 
@@ -224,11 +224,11 @@ def activity_outputs(names, sources):
                 continue
             menu_end = next((j for j in range(start + 1, len(source_lines)) if source_lines[j].strip()
                              and len(source_lines[j]) - len(source_lines[j].lstrip()) <= indent - 4), len(source_lines))
-            prompt = next((ast.literal_eval(m[0]) for ln in source_lines[start + 1:number - 1]
+            prompt = next((parse_text_literal(m[0]) for ln in source_lines[start + 1:number - 1]
                            if len(ln) - len(ln.lstrip()) == indent
                            and (m := re.fullmatch(LITERAL, ln.strip()))), None)
             label_start = next((j for j in range(start, -1, -1) if source_lines[j].startswith("label ")), 0)
-            introduction = next((ast.literal_eval(m["text"]) for ln in reversed(source_lines[label_start:start])
+            introduction = next((parse_text_literal(m["text"]) for ln in reversed(source_lines[label_start:start])
                                  if len(ln) - len(ln.lstrip()) <= indent - 4
                                  and (m := SAY.fullmatch(ln.strip())) and m["speaker"] != "return"), "")
             if prompt is None:
@@ -244,7 +244,7 @@ def activity_outputs(names, sources):
             for ln in block:
                 m = SAY.fullmatch(ln.strip())
                 if m:
-                    feedback.append(ast.literal_eval(m["text"]))
+                    feedback.append(parse_text_literal(m["text"]))
             direct = [ln for ln in block if len(ln) - len(ln.lstrip()) == indent + 4]
             marks = re.findall(r"decisao\([^\n]*, (True|False)\)", "\n".join(direct))
             grade = " / ".join(dict.fromkeys(marks)) if marks else "Sem gabarito booleano extraído; ler efeito/feedback"

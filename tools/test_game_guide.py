@@ -52,5 +52,26 @@ class GameGuideTests(unittest.TestCase):
         self.assertEqual(['Correta no quiz: soma 1', 'Incorreta no quiz: soma 0'],
                          [r['gabarito_declarado'] for r in rows])
 
+    def test_percent_escapes_in_dialogue_and_activity_text(self):
+        source = r'''label atividade:
+    npc "Ver a janela em 95%%."
+    menu (tipo="trabalho"):
+        "Sobre o ajuste de 2,7\%?"
+        "Janela 95%%, com um \"limite\"":
+            npc "O ajuste foi de 2,7\%."
+'''
+        sources = {"game/story/atividade.rpy": source}
+        self.assertEqual(
+            ["Ver a janela em 95%.", "Sobre o ajuste de 2,7%?", "O ajuste foi de 2,7%."],
+            [row["texto"] for row in spoken_lines(sources, {"npc": {}})],
+        )
+        with patch.object(build_story_docs, "read", return_value=source):
+            output = activity_outputs({"ROUTES": {}}, sources)
+        rows = list(csv.DictReader(io.StringIO(output["perguntas-e-respostas.csv"].lstrip("\ufeff")), delimiter=";"))
+        self.assertEqual(
+            ("Ver a janela em 95%.", "Sobre o ajuste de 2,7%?", 'Janela 95%, com um "limite"', "O ajuste foi de 2,7%."),
+            tuple(rows[0][field] for field in ("enunciado_anterior", "pergunta", "opcao", "feedback_literal")),
+        )
+
 if __name__ == "__main__":
     unittest.main()

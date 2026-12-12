@@ -11,7 +11,16 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+DOUBLE_QUOTED = r'"(?:[^"\\]|\\.)*"'
 
+
+def normalize_percent_escapes(literal):
+    # Read backslash escapes as pairs so a quoted backslash stays literal.
+    return re.sub(r'\\.|%%', lambda m: '%' if m[0] in (r'\%', '%%') else m[0], literal)
+
+
+def parse_text_literal(literal):
+    return ast.literal_eval(normalize_percent_escapes(literal))
 
 
 def read(path):return (ROOT/path).read_text(encoding='utf-8-sig')
@@ -38,11 +47,11 @@ def menus(path):
         conditions = [(depth, text) for depth, text in conditions if depth < indent]
         if re.match(r"\s*(?:if |elif |else:|while |for )", line):
             conditions.append((indent, line.strip().rstrip(":")))
-        option = re.match(r'^(\s*)("(?:[^"\\]|\\.)*")(?:\s*\(.*?\))?(?: if (.+))?:\s*$', line)
+        option = re.match(rf'^(\s*)({DOUBLE_QUOTED})(?:\s*\(.*?\))?(?: if (.+))?:\s*$', line)
         if not option:
             continue
         try:
-            title = ast.literal_eval(option[2])
+            title = parse_text_literal(option[2])
         except (ValueError, SyntaxError):
             title = option[2]
         context = "; ".join(text for _, text in conditions)
@@ -64,6 +73,8 @@ def menus(path):
                 effects.append(following.strip())
         if not effects:
             dialogue = next((x.strip() for x in block if re.match(r'\s*(?:\w+ )?"', x) and not x.rstrip().endswith(":")), None)
+            if dialogue:
+                dialogue = re.sub(DOUBLE_QUOTED, lambda m: normalize_percent_escapes(m[0]), dialogue, count=1)
             effects = [("Resposta: " + dialogue) if dialogue else "Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco."]
         result.append((i + 1, label, context, title, list(dict.fromkeys(effects))))
     return result

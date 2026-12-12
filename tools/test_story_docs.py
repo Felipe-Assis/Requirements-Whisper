@@ -60,6 +60,21 @@ class StoryDocsTests(unittest.TestCase):
         self.assertTrue(updated.endswith("Conclusão autoral.\n"))
         self.assertNotIn("Antigo", updated)
 
+    def test_percent_escapes_in_story_index_preserve_literal_effect(self):
+        source = r'''label atividade:
+    menu:
+        "Janela 95%%, com um \"limite\"":
+            npc "O ajuste foi de 2,7\%." id atividade_resposta
+        "Registrar 2,7\%":
+            $ registrar("relatorio-95%%")
+'''
+        with patch.object(stories, "read", return_value=source):
+            rendered = stories.menu_section("game/story/atividade.rpy", 0)
+        self.assertIn('Janela 95%, com um "limite"', rendered)
+        self.assertIn('Resposta: npc "O ajuste foi de 2,7%." id atividade_resposta', rendered)
+        self.assertIn('Registrar 2,7%', rendered)
+        self.assertIn('`registrar("relatorio-95%%")`', rendered)
+
 
 if __name__ == "__main__":
     unittest.main()
