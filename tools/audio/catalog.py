@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
+from textwrap import dedent
 
 import numpy as np
 import soundfile as sf
@@ -47,8 +48,64 @@ def make_sample(source, dest, limit):
     return len(y) / sr
 
 
+def scenario_coverage(repo, aliases, bindings):
+    paths = set()
+    for binding in bindings.values():
+        paths.update(path for path in (binding['music'], binding['ambience']) if path)
+        paths.update(binding['route_music'].values())
+        paths.update(layer['path'] for layer in binding['layers'])
+    return {
+        'scenariosDeclared': len(aliases),
+        'scenariosMapped': len(aliases & bindings.keys()),
+        'missingScenarios': sorted(aliases - bindings.keys()),
+        'missingPaths': sorted(str(repo/'game'/path) for path in paths if not (repo/'game'/path).is_file()),
+    }
+
+
+def favor_counts(source):
+    table = re.search(r'FAVORES_ETAPA_POI\s*=\s*(\{.*?\n    \})', source, re.S)
+    entries = ast.parse(table[1], mode='eval').body
+    stage_keys = {}
+    for favor, stages in zip(entries.keys, entries.values):
+        if isinstance(stages, ast.DictComp):
+            generator, = stages.generators
+            if (generator.ifs or generator.is_async or not isinstance(generator.target, ast.Name)
+                    or not isinstance(stages.key, ast.Name) or stages.key.id != generator.target.id):
+                raise ValueError('Compreensão de etapas incompatível com o inventário de áudio.')
+            keys = ast.literal_eval(generator.iter)
+        else:
+            keys = [ast.literal_eval(key) for key in stages.keys]
+        stage_keys[ast.literal_eval(favor)] = set(keys)
+
+    # As sessões alternativas acrescentam chaves à tabela no mesmo bloco init.
+    remainder = re.split(r'(?m)^[^\s#]', source[table.end():], maxsplit=1)[0]
+    for loop in ast.parse(dedent(remainder)).body:
+        if not isinstance(loop, ast.For):
+            continue
+        for statement in loop.body:
+            match statement:
+                case ast.Assign(targets=[ast.Subscript(value=ast.Subscript(
+                        value=ast.Name(id='FAVORES_ETAPA_POI'), slice=ast.Constant(value=favor)),
+                        slice=ast.Name(id=stage))]):
+                    stage_keys[favor].update(favor_loop_keys(loop, stage))
+    return len(stage_keys), sum(map(len, stage_keys.values()))
+
+
+def favor_loop_keys(loop, stage):
+    match loop:
+        case ast.For(target=ast.Tuple(elts=[ast.Name(id=item), *_]), iter=ast.Tuple(elts=rows)):
+            for statement in loop.body:
+                match statement:
+                    case ast.Assign(targets=[ast.Name(id=target)], value=ast.BinOp(
+                            left=ast.Constant(value=str(prefix)), op=ast.Add(), right=ast.Name(id=variable))
+                            ) if target == stage and variable == item:
+                        return {prefix + ast.literal_eval(row.elts[0]) for row in rows}
+    raise ValueError('Laço de etapas incompatível com o inventário de áudio.')
+
+
 def run():
     design = REPO / 'docs/design'
+    runtime = json.loads((REPO/'game/data/audio_local.json').read_text(encoding='utf-8'))
     plan = json.loads((design/'audio-producao-jobs.json').read_text(encoding='utf-8'))
     choices = json.loads((design/'audio-casting-escolhas.json').read_text(encoding='utf-8'))
     revision = json.loads((design/'audio-revisao-entrega.json').read_text(encoding='utf-8'))
@@ -62,8 +119,7 @@ def run():
     scene_plan_path = design/'audio-transicoes-jobs.json'
     scene_records = load_delivery_records(scene_plan_path, kind='ui') if scene_plan_path.exists() else []
     records += scene_records
-    runtime_path = REPO/'game/data/audio_local.json'
-    installed = json.loads(runtime_path.read_text(encoding='utf-8'))['files'] if runtime_path.exists() else []
+    installed = runtime['files']
     installed_ids = {f['source_id'] for f in installed}
     voices = {v['id']: v for v in plan['voices']}
     bank_path = design/'audio-vozes-banco.json'
@@ -101,6 +157,7 @@ def run():
         raise ValueError('Prévia alterada')
     make_sample(preview['file'], SITE/'amostras-audio/previa_transicoes.ogg', 60)
 
+    # O catálogo conserva as notas da proposta original para consulta.
     bindings = json.loads((design/'audio-ligacoes-cenarios.json').read_text(encoding='utf-8'))
     declarations = '\n'.join(p.read_text(encoding='utf-8') for p in (REPO/'game/data').glob('*.rpy'))
     aliases = set(re.findall(r'^image (bg [\w ]+?)\s*=', declarations, re.M))
@@ -123,13 +180,11 @@ def run():
             elif len(matches) == 1: shifted += 1
             else: missing_anchors.append({'file': row['arquivo'], 'anchor': row['ancora_textual'], 'matches': len(matches)})
     missing_paths = [r['fonte_audio'] for r in rows if r['fonte_audio'] and not Path(r['fonte_audio']).exists()]
-    missing_bindings = sorted(aliases - {b['alias'] for b in bindings})
     missing_characters = sorted(characters - voices.keys())
-    binding_paths = [Path(plan['output'])/b[k] for b in bindings for k in ('music', 'ambience') if b[k]]
-    binding_paths += [Path(plan['output'])/layer['path'] for b in bindings for layer in b['conditional_layers']]
-    missing_paths += [str(p) for p in binding_paths if not p.exists()]
+    scenarios = scenario_coverage(REPO, aliases, runtime['bindings'])
+    scenarios['missingPaths'].extend(missing_paths)
     favors_source = (REPO/'game/data/favores_mundo.rpy').read_text(encoding='utf-8')
-    favor_stages = ast.literal_eval(re.search(r'FAVORES_ETAPA_POI\s*=\s*(\{.*?\n    \})', favors_source, re.S)[1])
+    favors, favor_stages = favor_counts(favors_source)
     coverage = {'checkedUtc': datetime.now(timezone.utc).isoformat(),
                 'files': len(samples), 'originalFiles': original_count, 'revisionFiles': len(revision['jobs']) + len(music_records) + len(scene_records),
                 'newMusicVariants': len(music_records),
@@ -140,11 +195,10 @@ def run():
                 'directAuthorSelections': sum(d.get('authority')=='author' for d in choices.get('selection_details', {}).values()),
                 'delegatedSelections': sum(d.get('authority')=='delegated_direction' for d in choices.get('selection_details', {}).values()),
                 'retakesSelected': sum(d.get('candidate') not in {'a','b'} for d in choices.get('selection_details', {}).values()),
-                'scenariosDeclared': len(aliases), 'scenariosMapped': len(bindings),
-                'missingCharacters': missing_characters, 'missingScenarios': missing_bindings,
-                'missingPaths': missing_paths, 'insertionRows': len(rows), 'shiftedAnchors': shifted,
-                'unresolvedAnchors': missing_anchors, 'favors': len(favor_stages),
-                'favorStages': sum(len(stages) for stages in favor_stages.values()),
+                **scenarios, 'missingCharacters': missing_characters,
+                'insertionRows': len(rows), 'shiftedAnchors': shifted,
+                'unresolvedAnchors': missing_anchors, 'favors': favors,
+                'favorStages': favor_stages,
                 'runtimeIntegrated': bool(installed), 'runtimeFiles': len(installed),
                 'artisticReview': 'pending'}
     data = {'samples': samples, 'voices': list(voices.values()), 'selections': choices['selections'],
@@ -154,7 +208,7 @@ def run():
     (SITE/'audio-data.js').write_text('window.RW_AUDIO = '+json.dumps(data, ensure_ascii=False)+';\n', encoding='utf-8')
     write_json(design/'audio-html-verificacao.json', coverage)
     print(json.dumps(coverage, ensure_ascii=False))
-    if missing_paths or missing_bindings or missing_characters or missing_anchors:
+    if coverage['missingPaths'] or coverage['missingScenarios'] or missing_characters or missing_anchors:
         raise SystemExit(1)
 
 

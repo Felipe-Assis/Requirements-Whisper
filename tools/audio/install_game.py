@@ -54,7 +54,27 @@ def load_music_records(plan_path):
     return load_delivery_records(plan_path, kind='music')
 
 
+def remap_bindings(bindings, paths):
+    def installed(kind, source):
+        return paths[kind][Path(source).stem]
+
+    return {
+        alias: {
+            **binding,
+            'music': installed('music', binding['music']) if binding['music'] else None,
+            'ambience': installed('ambience', binding['ambience']),
+            'route_music': {route: installed('music', path) for route, path in binding['route_music'].items()},
+            'layers': [{**layer, 'path': installed('ambience', layer['path'])} for layer in binding['layers']],
+        }
+        for alias, binding in bindings.items()
+    }
+
+
 def install():
+    manifest_path = REPO/'game/data/audio_local.json'
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f'Recupere {manifest_path} do Git antes de instalar o áudio.')
+    scenario_bindings = json.loads(manifest_path.read_text(encoding='utf-8'))['bindings']
     records=[json.loads(p.read_text(encoding='utf-8')) for root in (ROOT,ROOT/'revisao-fluxo-20261111') for p in (root/'metadata').glob('*.json')]
     music_plan = REPO/'docs/design/audio-trilhas-situacoes-jobs.json'
     if music_plan.exists():
@@ -63,6 +83,11 @@ def install():
     if scene_plan.exists():
         records += load_delivery_records(scene_plan, kind='ui')
     assets=select_assets(records);files=[]
+    paths = {
+        kind: {name: f'audio/local/{kind}/{name}{Path(record["file"]).suffix}' for name, record in items.items()}
+        for kind, items in assets.items()
+    }
+    bindings = remap_bindings(scenario_bindings, paths)
     def copy(source,relative,jid,reference=None):
         source=Path(source);dest=REPO/'game'/relative
         digest=hashlib.sha256(source.read_bytes()).hexdigest()
@@ -70,7 +95,6 @@ def install():
         if not dest.exists() or hashlib.sha256(dest.read_bytes()).hexdigest()!=digest:shutil.copy2(source,dest)
         files.append({'path':relative,'sha256':digest,'source_id':jid,'reference_sha256':reference})
         return relative
-    paths={kind:{} for kind in assets}
     for kind,items in assets.items():
         for name,m in items.items():
             if kind == 'sfx' and name == 'alarm_clock':
@@ -79,7 +103,7 @@ def install():
                     'audio/local/sfx/alarm_clock.ogg','curated__alarm_clock_original')
                 continue
             assert hashlib.sha256(Path(m['file']).read_bytes()).hexdigest()==m['sha256']
-            paths[kind][name]=copy(m['file'],f'audio/local/{kind}/{name}{Path(m["file"]).suffix}',m['job']['id'])
+            copy(m['file'], paths[kind][name], m['job']['id'])
     # A versão curta do epílogo viaja com o jogo. As tomadas brutas ficam fora dele.
     interruptor = 'audio/local/ui/epilogo_interruptor.wav'
     paths['ui']['epilogo_interruptor'] = copy(REPO/'game'/interruptor, interruptor, 'stable_audio3__epilogo_interruptor__a')
@@ -89,13 +113,6 @@ def install():
     for cell in bank['cells']:
         cid=cell['character'];reaction=cell['reaction'];take=cell['preferred']
         voices.setdefault(cid,{})[reaction]=copy(take['file'],f'audio/local/voice/{cid}/{reaction}.wav',take['id'],take['reference_sha256'])
-    raw_bindings=json.loads((REPO/'docs/design/audio-ligacoes-cenarios.json').read_text(encoding='utf-8'))
-    bindings={}
-    for b in raw_bindings:
-        bindings[b['alias']]={'music':paths['music'].get(Path(b['music']).stem) if b['music'] else None,
-            'ambience':paths['ambience'][Path(b['ambience']).stem],
-            'route_music':{k:paths['music'][Path(v).stem] for k,v in b['music_by_confirmed_route'].items()},
-            'layers':[{**layer,'path':paths['ambience'][Path(layer['path']).stem]} for layer in b['conditional_layers']]}
     old_map={'alarm_clock':'alarm_clock','computer_typing':'typing_short','teclado':'typing_short','notebook_open':'laptop_open',
              'cell_vibration':'cell_vibration','abrindo_porta':'door_enter','xicara_cafe':'cup_place','phone_rining':'phone_ring_soft',
              'aplausos':'applause_small','passos':'walk_sidewalk','steps':'walk_tile','bus':'bus_door'}
@@ -107,7 +124,7 @@ def install():
     plan=json.loads((REPO/'docs/design/audio-producao-jobs.json').read_text(encoding='utf-8'))
     literal_speakers={v['name']:v['id'] for v in plan['voices']}
     manifest={'assets':paths,'voices':voices,'bindings':bindings,'legacy_sfx':legacy,'legacy_music':legacy_music,'literal_speakers':literal_speakers,'files':files}
-    (REPO/'game/data/audio_local.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'installed':len(files),'bytes':sum((REPO/'game'/f['path']).stat().st_size for f in files),
                       'families':{k:len(v) for k,v in paths.items()},'voices':len(voices),'scenarios':len(bindings)}))
     if (REPO / 'docs/design/audio-favores-selecao.json').exists():

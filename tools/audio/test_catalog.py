@@ -4,10 +4,36 @@ import unittest
 import numpy as np
 import soundfile as sf
 from produce import digest, write_json
-from catalog import load_records, make_sample
+from catalog import favor_counts, load_records, make_sample, scenario_coverage
 
 
 class AudioCatalogTests(unittest.TestCase):
+    def test_favor_counts_include_shared_rooms_and_independent_cinema_sessions(self):
+        source = '''    FAVORES_ETAPA_POI = {
+        "copa": {stage: "mesa" for stage in ("combinar", "jogar", "jogar")},
+        "cineclube": {"chegar": "entrada", "evento": "sala"},
+    }
+    for film, title in (("parque", _("Parque")), ("ponte", _("Ponte")), ("parque", _("Parque"))):
+        stage = "filme_" + film
+        FAVORES_ETAPA_POI["cineclube"][stage] = "sala"
+'''
+        self.assertEqual(favor_counts(source), (2, 6))
+
+    def test_scenario_coverage_counts_declared_backgrounds_and_validates_all_runtime_cues(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'game').mkdir()
+            (root / 'game/room.ogg').touch()
+            binding = {'music': None, 'ambience': 'room.ogg',
+                       'route_music': {'startup': 'route.ogg'},
+                       'layers': [{'path': 'projector.ogg', 'condition': 'projecao_ativa'}]}
+            report = scenario_coverage(root, {'bg sala', 'bg sem_audio'},
+                                       {'bg sala': binding, 'bg dinamico': binding})
+            self.assertEqual(report, {
+                'scenariosDeclared': 2, 'scenariosMapped': 1, 'missingScenarios': ['bg sem_audio'],
+                'missingPaths': [str(root / 'game/projector.ogg'), str(root / 'game/route.ogg')],
+            })
+
     def test_old_laugh_recipe_is_not_listed_as_the_current_delivery(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)

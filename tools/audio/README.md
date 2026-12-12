@@ -83,7 +83,7 @@ As escolhas, incluindo as seis iniciais preservadas, estão em `docs/design/audi
 
 O Base não recebe `instruct` emocional. Cada reação é uma proposta de interpretação; pontuação não garante diferença entre “ah” de compreensão e surpresa. Chatterbox recebe somente tags não verbais, sem frases em inglês. A continuidade da voz, a emissão correta e o sotaque exigem escuta.
 
-`audio-ligacoes-cenarios.json` propõe arquivos para os 87 aliases de cenário. Projetor e chuva têm condições explícitas; sala de reunião depende da rota. Esse arquivo não aciona sons no Ren'Py. O inventário descreve os gatilhos dos objetos, HUD, mapa, travessias e favores. Produção técnica, aprovação artística e integração no motor têm estados separados.
+`docs/design/audio-ligacoes-cenarios.json` guarda a proposta original e suas anotações. Os vínculos usados no jogo ficam em `game/data/audio_local.json`. A reinstalação com `tools/audio/install_game.py` preserva esses vínculos ao atualizar os arquivos de áudio. Se o manifesto estiver ausente, recupere-o do Git antes de reinstalar. O inventário descreve os gatilhos dos objetos, HUD, mapa, travessias e favores.
 
 ## Retomar e conferir
 

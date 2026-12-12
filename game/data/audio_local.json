@@ -1385,6 +1385,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg startup_terraco_dia": {
+      "music": "audio/local/music/terraco.ogg",
+      "ambience": "audio/local/ambience/terraco.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg startup_terraco_noite": {
       "music": "audio/local/music/terraco.ogg",
       "ambience": "audio/local/ambience/terraco.ogg",
