@@ -53,7 +53,10 @@ label im_startup_s3_conversar_st_techlead:
     show st_techlead thinking at right_zoom
     with dissolve
     "{i}Na sala de vidro, [NOME_ST_TECHLEAD] tem duas janelas lado a lado: a sua mensagem da semana passada e uma lista longa de registros do servidor.{/i}"
-    "{i}Sexta, 19h40, entrando no túnel, lanche de R$ 7. Ele desce a lista até aquele minuto e para.{/i}"
+    if st_incidente_sabado:
+        "{i}Sábado, 19h40, entrando no túnel, lanche de R$ 7. Ele desce a lista até aquele minuto e para.{/i}"
+    else:
+        "{i}Sexta, 19h40, entrando no túnel, lanche de R$ 7. Ele desce a lista até aquele minuto e para.{/i}"
     st_techlead "Achei uma coisa no registro daquele minuto."
     "{i}Você espera o resto. Ele bebe um gole de café, sem pressa.{/i}"
     st_techlead "Não vou contar. Veja bem: não é mistério de propósito."

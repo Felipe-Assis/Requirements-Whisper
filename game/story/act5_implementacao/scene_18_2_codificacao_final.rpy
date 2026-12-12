@@ -80,7 +80,7 @@ label scene_18_2_codificacao_final:
 
     # Padding: escolha de entrega
     menu (tipo="trabalho"):
-        "Tudo pronto! Como deseja entregar o módulo?"
+        "Como você encaminha o módulo para a equipe?"
         "Faz uma demo para a equipe antes de dar merge.":
             show developer_coding positive at left_zoom
             developer_coding "Ótima prática! Demonstração facilita feedback imediato e fortalece o trabalho em equipe."

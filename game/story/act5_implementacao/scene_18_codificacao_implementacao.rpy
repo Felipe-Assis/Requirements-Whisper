@@ -70,7 +70,7 @@ label scene_18_codificacao_implementacao:
             developer_coding "O código ficou bom, mas revise mais uma vez para garantir clareza e padrão."
             hide developer_test
             show developer_test confident at right_zoom
-            developer_test "Alguns bugs menores surgiram, mas nada grave. Fique atento!"
+            developer_test "Apareceram uns bugs pequenos. Nada grave, mas dá uma olhada nos testes que falharam." id scene_18_codificacao_implementacao_0aa1fd74
         "Tentar uma solução super inovadora, mas mais arriscada e difícil de manter.":
             $ tempo_gasto += 4
             $ bugs_detectados += 2

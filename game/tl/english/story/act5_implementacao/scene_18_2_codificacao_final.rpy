@@ -221,8 +221,8 @@ translate english strings:
     new "Pede dica para [NOME_DEVELOPER_AI] sobre automação de testes."
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:74
-    old "Tudo pronto! Como deseja entregar o módulo?"
-    new "Tudo pronto! Como deseja entregar o módulo?"
+    old "Como você encaminha o módulo para a equipe?"
+    new "Como você encaminha o módulo para a equipe?"
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:74
     old "Faz uma demo para a equipe antes de dar merge."

@@ -40,8 +40,8 @@ label st_18_lancamento:
         "Liberar para 100%% hoje à noite, de uma vez, para os números subirem antes do demo day.":
             $ st_decidir("st_d18_rollout", False)
             show st_techlead serious at right_zoom
-            st_techlead "De uma vez e à noite, não. Lembra do meu causo de 2009? Foi assim: tudo junto, fora de hora."
-            st_techlead "Se der problema, atinge todo mundo de madrugada, sem ninguém de plantão, na véspera do semestre. E não dá para desfazer uma versão instalada: quem atualizou fica com o bug até a próxima passar na loja."
+            st_techlead "Em 2009, publiquei tudo de uma vez numa sexta, às seis da tarde. Às sete, o sistema caiu."
+            st_techlead "Se der problema de madrugada, quem vai atender? Hoje não tem plantão. E quem atualizar vai ficar com o bug até a loja aprovar a correção. As aulas começam na quarta."
 
         "Esperar o demo day passar para lançar com calma.":
             $ st_decidir("st_d18_rollout", False)

@@ -72,7 +72,7 @@ label presenca_elenco_conversa(semana):
         co_legado "Pronto, conselho de sexta entregue. Vou procurar alguma coisa para jantar."
     elif pe_cid == "co_mentora":
         co_mentora "Se alguma regra ficou parecendo sem sentido, guarda a pergunta. Tem regra com uma história por trás e tem regra que já perdeu a razão."
-        co_mentora "Você não precisa descobrir sozinho qual é qual. Segunda a gente procura quem sabe."
+        co_mentora "Pode deixar essa dúvida comigo também. Segunda a gente procura quem sabe e descobre qual é qual."
 
     hide presenca_remota
     with dissolve

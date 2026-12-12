@@ -85,6 +85,15 @@ testsuite cronologia_semanal:
         advance until "O ônibus, o sinal caindo"
         assert eval ("lanche de sábado" if sabado else "lanche de sexta") in renpy.get_screen("say").scope["what"]
 
+    testcase registros_do_tunel_repetem_o_dia_da_mensagem:
+        parameter sabado = [True, False]
+        $ chosen_job = "startup"
+        if eval sabado:
+            $ st_incidente_sabado = True
+        run Jump("im_startup_s3_conversar_st_techlead")
+        advance until "lanche de R$ 7"
+        assert eval ("Sábado, 19h40" if sabado else "Sexta, 19h40") in renpy.get_screen("say").scope["what"]
+
     testcase montagem_da_loja_e_onibus:
         parameter conta = [True, False]
         $ chosen_job = "startup"

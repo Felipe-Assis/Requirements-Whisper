@@ -20,7 +20,7 @@ label im_startup_s7_conversar_st_techlead:
     show st_techlead neutral at center_zoom
     with dissolve
     st_techlead "Senta. Arroz, feijão e um gráfico. O almoço dos campeões."
-    st_techlead "Você já me ouviu falar de 2009 como quem fala de um terremoto. Hoje eu conto inteiro."
+    st_techlead "Esse gráfico me lembra uma sexta de 2009. Hoje eu conto a história inteira."
     show st_techlead thinking
     st_techlead "Sexta-feira, seis da tarde. A gente publicou tudo junto: banco de dados novo, tela nova e cobrança nova. Era para comemorar."
     st_techlead "Às sete, caiu. A cobrança passou duas vezes para metade dos clientes. E ninguém sabia qual das três mudanças era a culpada."

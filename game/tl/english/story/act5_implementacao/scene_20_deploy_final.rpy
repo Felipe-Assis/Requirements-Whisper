@@ -302,6 +302,6 @@ translate english strings:
     new "Divido a tarefa com [NOME_DEVELOPER_AI] e [NOME_DEVELOPER_PROJECT] para achar o gargalo."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:136
-    old "Rodo um script de rollback para evitar downtime e aviso a todos."
-    new "Rodo um script de rollback para evitar downtime e aviso a todos."
+    old "Suspendo a publicação e aviso a equipe e a clínica."
+    new "Suspendo a publicação e aviso a equipe e a clínica."
 

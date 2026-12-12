@@ -81,8 +81,8 @@ translate english scene_18_codificacao_implementacao_528ed94b:
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:72
 translate english scene_18_codificacao_implementacao_0aa1fd74:
 
-    # developer_test "Alguns bugs menores surgiram, mas nada grave. Fique atento!"
-    developer_test "Alguns bugs menores surgiram, mas nada grave. Fique atento!"
+    # developer_test "Apareceram uns bugs pequenos. Nada grave, mas dá uma olhada nos testes que falharam."
+    developer_test "Apareceram uns bugs pequenos. Nada grave, mas dá uma olhada nos testes que falharam."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:79
 translate english scene_18_codificacao_implementacao_9fd3dd50:

@@ -17,7 +17,7 @@ label co_12_casa_sem3:
         "{i}No celular, você abre o rascunho que guardou na quinta, sobre reabrir chamado. Lido de novo, com a cabeça mais fria:{/i}"
         $ narrator(__("Requisito: ") + co_escrita_requisito)
         $ narrator(__("Critério: ") + co_escrita_criterio)
-        "{i}Algumas palavras você trocaria. Mas a ideia está lá: quem reabre, por quê, e o que a pessoa vê depois. Segunda, o [NOME_CO_SOLICITANTE] vai dizer se entende o mesmo.{/i}"
+        "{i}Algumas palavras você trocaria. Mas a ideia está lá: quem reabre, por quê, e o que a pessoa vê depois. Falta conferir se o [NOME_CO_SOLICITANTE] entende o texto do mesmo jeito.{/i}"
     else:
         "{i}Você lembra do exercício sobre reabrir chamado, que ficou pendente na quinta. O rascunho continua guardado no notebook, esperando uma segunda tentativa.{/i}"
         "{i}Sem pressa. Pendência registrada não se perde.{/i}"

@@ -173,11 +173,11 @@ label scene_20_deploy_final:
             hide developer_project
             "{i}Você ganhou o selo 'Trabalho em Equipe' no inventário.{/i}"
             $ inventario.append("badge_team_work")
-        "Rodo um script de rollback para evitar downtime e aviso a todos.":
+        "Suspendo a publicação e aviso a equipe e a clínica.":
             show developer_quality positive at right_zoom
             developer_quality "Ótima decisão! Mais vale um sistema seguro do que um deploy apressado. Avise os stakeholders da nova previsão de entrega."
             hide developer_quality
-            "{i}Com a versão anterior de volta no ar, a equipe acha a query lenta com calma em homologação e prepara um novo deploy para o fim da tarde. [NOME_DEVELOPER_REQUIREMENTS] avisa a [NOME_DOUTORA_1] da nova previsão.{/i}"
+            "{i}Em homologação, a equipe identifica a consulta lenta, corrige o problema e repete o teste com mais de mil pacientes. [NOME_DEVELOPER_REQUIREMENTS] avisa a [NOME_DOUTORA_1] que a equipe vai publicar assim que confirmar o resultado.{/i}"
             "{i}Você ganhou o selo 'Resiliência' no inventário.{/i}"
             $ inventario.append("badge_resiliencia")
             $ advance_minutes(90)
