@@ -402,7 +402,7 @@ init python:
     def im_abertura_info(semana, rota=None):
         rota = im_rota(rota)
         d = im_dados(semana, rota)
-        reg = im_registro_semana(semana, rota)
+        reg = im_registro_semana(semana, rota, criar=False) or _im_registro_novo()
         return {
             "titulo": __("Tempo livre · Semana {n}").format(n=semana),
             "quando": __("{dia}, {ini} às {fim} · {m} min").format(

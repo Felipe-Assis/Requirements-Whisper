@@ -402,6 +402,24 @@ class NightBlocksTests(unittest.TestCase):
         self.assertEqual(3, self.ns['campus_falta_grupo']())
         self.assertFalse(self.ns['agenda_pendente'](3))
 
+    def test_map_reads_do_not_migrate_or_rewrite_the_week(self):
+        reg = self.ns['_im_registro_novo']()
+        reg['acoes'].append(['campus_sala', 'estudar', 'campus_sala'])
+        self.store.im_feitas = {'saude': {3: reg}}
+        self.store.im_semana_atual = 3
+        self.assertFalse(self.ns['im_bloco_concluido'](3, 'principal'))
+        self.assertEqual(reg, self.ns['im_registro_bloco'](criar=False))
+        self.assertEqual(reg, self.ns['im_registro_semana'](criar=False))
+        self.assertEqual({}, self.store.im_blocos)
+        self.assertEqual('principal', self.store.im_bloco_atual)
+        self.ns['im_migrar_blocos']()
+        self.assertEqual('legado', self.store.im_bloco_atual)
+        self.assertEqual(reg, self.ns['im_registro_semana'](criar=False))
+        self.ns['im_registro_bloco']()['minutos_usados'] = 45
+        self.assertEqual(45, self.ns['im_registro_semana'](criar=False)['minutos_usados'])
+        self.assertIs(reg, self.store.im_feitas['saude'][3])
+        self.assertEqual(0, reg['minutos_usados'])
+
     def test_legacy_finished_block_is_never_replayed(self):
         record = self.ns['_im_registro_novo']()
         record.update(concluida=True, minutos_usados=90)

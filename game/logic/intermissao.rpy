@@ -238,30 +238,39 @@ init python:
                     if semana == store.im_semana_atual and rota == current_route() and not reg.get("concluida"):
                         store.im_bloco_atual = "legado"
 
+    # Uma tela pode ser avaliada várias vezes, inclusive durante a previsão.
+    # Converta o save no carregamento ou na primeira escrita, nunca ao montar o mapa.
+    if "config" in globals():
+        config.after_load_callbacks.append(im_migrar_blocos)
+
+    def _im_ler_bloco(semana, rota, bloco):
+        blocos = getattr(store, "im_blocos", {}).get(rota, {}).get(semana)
+        if blocos is None:
+            if bloco in ("principal", "legado"):
+                return store.im_feitas.get(rota, {}).get(semana)
+            return None
+        return blocos.get(bloco) or (blocos.get("legado") if bloco == "principal" else None)
+
     def im_registro_bloco(semana=None, rota=None, criar=True):
         rota = im_rota(rota)
         semana = semana or store.im_semana_atual
+        if not criar:
+            return _im_ler_bloco(semana, rota, getattr(store, "im_bloco_atual", "principal"))
         im_migrar_blocos()
-        blocos = store.im_blocos.get(rota, {}).get(semana)
-        if blocos is None:
-            if not criar:
-                return None
-            blocos = store.im_blocos.setdefault(rota, {}).setdefault(semana, {})
+        blocos = store.im_blocos.setdefault(rota, {}).setdefault(semana, {})
         bloco = store.im_bloco_atual
-        if bloco not in blocos and criar:
+        if bloco not in blocos:
             blocos[bloco] = _im_registro_novo()
-        return blocos.get(bloco)
+        return blocos[bloco]
 
     def im_bloco_concluido(semana, bloco, rota=None):
-        im_migrar_blocos()
-        blocos = store.im_blocos.get(im_rota(rota), {}).get(semana, {})
-        reg = blocos.get(bloco) or (blocos.get("legado") if bloco == "principal" else None) or {}
-        return bool(reg.get("concluida"))
+        reg = _im_ler_bloco(semana, im_rota(rota), bloco)
+        return bool(reg and reg.get("concluida"))
 
-    def _im_agregar(semana, rota):
-        blocos = store.im_blocos.get(rota, {}).get(semana, {})
+    def _im_agregar(semana, rota, gravar=True):
+        blocos = getattr(store, "im_blocos", {}).get(rota, {}).get(semana, {})
         if not blocos:
-            return None
+            return store.im_feitas.get(rota, {}).get(semana)
         regs = list(blocos.values())
         reg = _im_registro_novo()
         reg["energia_inicio"] = regs[0]["energia_inicio"]
@@ -282,22 +291,23 @@ init python:
         if "retorno_apresentado" in principal:
             reg["retorno_apresentado"] = principal["retorno_apresentado"]
         reg["encerrou_cedo"] = principal.get("encerrou_cedo", False)
-        store.im_feitas.setdefault(rota, {})[semana] = reg
+        if gravar:
+            store.im_feitas.setdefault(rota, {})[semana] = reg
         return reg
 
     def im_registro_semana(semana=None, rota=None, criar=True):
         rota = im_rota(rota)
         semana = semana or store.im_semana_atual
+        if not criar:
+            return _im_agregar(semana, rota, gravar=False)
         im_migrar_blocos()
-        if criar and semana not in store.im_blocos.get(rota, {}):
+        if semana not in store.im_blocos.get(rota, {}):
             im_registro_bloco(semana, rota)
         return _im_agregar(semana, rota)
 
     def im_retorno_apresentado(semana, rota=None):
         rota = im_rota(rota)
-        blocos = getattr(store, "im_blocos", {}).get(rota, {}).get(semana, {})
-        reg = (blocos.get("principal") or blocos.get("legado")
-               or store.im_feitas.get(rota, {}).get(semana, {}))
+        reg = _im_ler_bloco(semana, rota, "principal") or {}
         if not reg.get("concluida"):
             return False
         # No formato antigo, pular a intermissão não apresentava a volta.
@@ -1113,7 +1123,7 @@ init python:
     def im_resumo_dados(semana, rota=None):
         """Dados da tela de fechamento da intermissão."""
         rota = im_rota(rota)
-        reg = im_registro_bloco(semana, rota)
+        reg = im_registro_bloco(semana, rota, criar=False) or _im_registro_novo()
         acoes = [im_rotulo(a, t, p, rota, com_local=True) for p, a, t in reg["acoes"]]
         amizade = [(im_nome(c), v) for c, v in reg["amizade"].items() if v]
         pistas_novas = [__(pista_dados(p)["titulo"]) for p in reg["pistas"] if pista_dados(p)]

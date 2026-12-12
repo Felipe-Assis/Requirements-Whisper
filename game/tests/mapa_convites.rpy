@@ -146,6 +146,7 @@ testsuite mapa_convites:
     testcase mapa_e_lista_mesma_fonte_sem_custo:
         $ im_local = "mesa"
         $ _rw_antes = rw_mc_estado_partida()
+        $ _rw_semana = im_feitas["saude"][3]
         run Jump("rw_mc_mapa")
         pause until screen "im_mapa"
         pause 0.3
@@ -162,6 +163,7 @@ testsuite mapa_convites:
         click id "im_lista"
         pause 0.3
         assert eval rw_mc_estado_partida() == _rw_antes
+        assert eval im_feitas["saude"][3] is _rw_semana
 
     testcase etiqueta_abre_o_lugar_e_fica_fora_do_teclado:
         $ im_local = "mesa"
