@@ -40,7 +40,7 @@ Para expansões, preserve os identificadores de labels e variáveis salvas. Acre
 - [game/logic/](../game/logic/): regras, estados e persistência.
 - [game/tests/](../game/tests/) e [tools/](../tools/): testes no motor e verificadores estáticos.
 - [Como manter o atlas](catalogo/INTEGRAL-LEIA-ME.md): geração e limites do inventário.
-- [Restrições e decisões](restricoes-e-decisoes.md): contrato de saves e estrutura Ren'Py.
+- O [guia de manutenção](guia/expansao.md#persistência-e-continuidade) descreve a persistência no Ren’Py e a ordem de inicialização. A [verificação de compatibilidade](validacao/compatibilidade-saves.md) registra os testes com saves antigos.
 
 `CLAUDE.md`, `AGENTS.md` e as convenções dos agentes orientam manutenção. Algumas contagens e descrições históricas nesses arquivos antecedem a cidade e as três rotas; para o conteúdo atual, prevalecem o código e o guia acima.
 

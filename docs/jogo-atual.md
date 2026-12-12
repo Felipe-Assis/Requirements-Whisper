@@ -40,6 +40,6 @@ A trilha depende de rota, lugar e situação. Ambiências, efeitos de objetos e 
 - [Roteiros](roteiros/README.md): fichas por história, etapas, decisões e recursos.
 - [Atlas HTML](catalogo/integral.html): apresentação e inventário visual por localidade.
 - [Validação](validacao/revisao-2026-12-12.md): evidências, cobertura e questões de consistência.
-- [Restrições técnicas](restricoes-e-decisoes.md): persistência, nomes de estado, init e compilação.
+- Consulte as [regras de persistência](guia/expansao.md#persistência-e-continuidade) antes de mudar nomes de variáveis, cenas ou a ordem de inicialização.
 
 Os planos e relatórios de produção preservam decisões e evidências históricas. Para saber o que uma partida faz, as fontes são o código atual e as fichas acima. Um pacote já exportado pode conter uma versão anterior ao checkout; a versão do código não comprova a existência de um novo ZIP.

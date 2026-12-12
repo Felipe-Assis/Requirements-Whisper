@@ -42,7 +42,9 @@ Testado com Ren'Py 8.5.3. Nesta máquina, abra **Jogar.cmd** na
 2. Abra o **Ren'Py Launcher** e adicione a pasta do projeto (a raiz que contém `game/`).
 3. Clique em **Launch Project**.
 
-O celular oferece conversas roteirizadas com assuntos e escolhas nas três rotas, sem depender
+No navegador de um celular, gire a tela para a horizontal. Assim o teclado e os formulários ocupam melhor a tela.
+
+O celular do personagem oferece conversas roteirizadas com assuntos e escolhas nas três rotas, sem depender
 de rede. Todas as respostas e escolhas fazem parte do roteiro do jogo.
 O [guia de convivência](docs/roteiros/convivencia.md) apresenta os reencontros e as trocas de contato.
 

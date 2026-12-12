@@ -27,7 +27,7 @@ Uma expansão não exige uma abstração nova para cada caso. Reaproveite o muta
 
 O Ren'Py usa um `store` global. `default` é salvo; labels podem estar na pilha de uma partida. Preserve seus nomes em atualizações compatíveis. Renomear arquivos é diferente de renomear identificadores. Campos novos precisam de valores iniciais e leitura segura de saves que não os possuíam. Não transforme atributos transitórios de transporte ou callbacks em fatos da história.
 
-As tabelas de conteúdo dependem da ordem de `init`. A rota precisa existir antes de receber suas intermissões, o mapa antes de receber lugares adicionais e nomes antes de entrarem nos dados. Reaproveite as prioridades dos arquivos vizinhos. Veja as [restrições do projeto](../restricoes-e-decisoes.md) para decisões já avaliadas.
+As tabelas de conteúdo dependem da ordem de `init`. A rota precisa existir antes de receber suas intermissões, o mapa antes de receber lugares adicionais e nomes antes de entrarem nos dados. Reaproveite as prioridades dos arquivos vizinhos. Ao mexer em dados já salvos, confira o [procedimento de teste com uma versão anterior](../validacao/compatibilidade-saves.md) e os [cuidados com compilados e perfis](../APRENDIZADOS.md).
 
 No replay, conserve o reinício completo para limpar `default`. Em rollback, escolhas, posse e conclusão precisam voltar juntas. Os favores substituem registros por cópias para preservar snapshots; não introduza mutações silenciosas que sobrevivam indevidamente ao desfazer.
 
