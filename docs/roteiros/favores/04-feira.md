@@ -59,15 +59,15 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
 | `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita` · linha 34 | Testar a luminária e combinar devolução | `fh_feira_feita = favor_emprestar("feira", "feira_luminaria", NOME_FAVOR_NAIR, 8)`; `favor_escolher("feira", "escolha", "luminaria")` |
-| `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita` · linha 42 | Propor uma troca por caixa ou porta-retrato | `fh_trocas = favor_trocas_disponiveis()`; `call screen favor_folha(_("Sua parte da troca"), [(_("Só objetos próprios"), _("Material de estágio, empréstimos e objetos com destino reservado ficam de fora."))], [(i, n, _("Oferecer este objeto a Nair. Nada sai da mochila antes da confirmação final.")) for i, n in fh_trocas], origem=_("Troca local · pode cancelar"))`; `fh_oferecido = _return`; `fh_recebido = "feira_caixa_costura"`; `fh_recebido = "feira_porta_retrato"`; `fh_feira_feita = favor_trocar("feira", fh_oferecido, fh_recebido)`; `favor_escolher("feira", "escolha", fh_recebido)` |
+| `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita` · linha 42 | Propor uma troca por caixa ou porta-retrato | `fh_trocas = favor_trocas_disponiveis()`; `call screen favor_folha(_("Sua parte da troca"), [(_("Só objetos próprios"), _("Material de estágio, empréstimos e objetos com destino reservado ficam de fora."))], [(i, n, _("Oferecer este objeto a Nair. Nada sai da mochila antes da confirmação final.")) for i, n in fh_trocas], origem=_("Troca local · pode cancelar"))`; `fh_oferecido = _return`; `fh_recebido = "feira_caixa_costura"`; `fh_recebido = "feira_porta_retrato"`; `fh_feira_feita = favor_trocar("feira", fh_oferecido, fh_recebido)`; `favor_escolher("feira", "escolha", fh_recebido)`; `favor_escolher("feira", "oferecido", fh_oferecido)`; `fh_nome_oferecido = __(FAVORES_HISTORIAS_ITENS[fh_oferecido]["nome"])`; `fh_nome_recebido = __(FAVORES_HISTORIAS_ITENS[fh_recebido]["nome"])` |
 | `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita; else; if fh_oferecido is not False` · linha 51 | Comparar com a caixa de costura | `fh_recebido = "feira_caixa_costura"` |
 | `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita; else; if fh_oferecido is not False` · linha 54 | Comparar com o porta-retrato restaurado | `fh_recebido = "feira_porta_retrato"` |
-| `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita; else; if fh_oferecido is not False` · linha 58 | Confirmar a troca combinada | `fh_feira_feita = favor_trocar("feira", fh_oferecido, fh_recebido)`; `favor_escolher("feira", "escolha", fh_recebido)` |
-| `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita; else; if fh_oferecido is not False` · linha 62 | Ficar com meu objeto e escolher outra lembrança | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita` · linha 64 | Desenhar a curva da luminária | `favor_escolher("feira", "escolha", "desenho")`; `favor_entregar("feira", "feira_desenho")`; `fh_feira_feita = True` |
-| `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita` · linha 69 | Copiar a receita, anotando a lacuna | `favor_escolher("feira", "escolha", "receita")`; `favor_entregar("feira", "feira_receita")`; `fh_feira_feita = True` |
-| `favor_historia_feira_cena` · `elif etapa == "retorno"; if favor_historia_valor("feira", "escolha") == "luminaria"` · linha 87 | Entregar a luminária a Nair | `favor_devolver("feira", "feira_luminaria")`; `favor_escolher("feira", "luminaria_devolvida", True)` |
-| `favor_historia_feira_cena` · `elif etapa == "retorno"; if favor_historia_valor("feira", "escolha") == "luminaria"` · linha 91 | Explicar que ainda preciso combinar a entrega | `favor_escolher("feira", "luminaria_devolvida", False)` |
+| `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita; else; if fh_oferecido is not False` · linha 58 | Confirmar a troca combinada | `fh_feira_feita = favor_trocar("feira", fh_oferecido, fh_recebido)`; `favor_escolher("feira", "escolha", fh_recebido)`; `favor_escolher("feira", "oferecido", fh_oferecido)`; `fh_nome_oferecido = __(FAVORES_HISTORIAS_ITENS[fh_oferecido]["nome"])`; `fh_nome_recebido = __(FAVORES_HISTORIAS_ITENS[fh_recebido]["nome"])` |
+| `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita; else; if fh_oferecido is not False` · linha 67 | Ficar com meu objeto e escolher outra lembrança | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita` · linha 69 | Desenhar a curva da luminária | `favor_escolher("feira", "escolha", "desenho")`; `favor_entregar("feira", "feira_desenho")`; `fh_feira_feita = True` |
+| `favor_historia_feira_cena` · `if etapa == "preparar"; while not fh_feira_feita` · linha 74 | Copiar a receita, anotando a lacuna | `favor_escolher("feira", "escolha", "receita")`; `favor_entregar("feira", "feira_receita")`; `fh_feira_feita = True` |
+| `favor_historia_feira_cena` · `elif etapa == "retorno"; if favor_historia_valor("feira", "escolha") == "luminaria"` · linha 93 | Entregar a luminária a Nair | `favor_devolver("feira", "feira_luminaria")`; `favor_escolher("feira", "luminaria_devolvida", True)` |
+| `favor_historia_feira_cena` · `elif etapa == "retorno"; if favor_historia_valor("feira", "escolha") == "luminaria"` · linha 98 | Explicar que ainda preciso combinar a entrega | `favor_escolher("feira", "luminaria_devolvida", False)` |
 
 </details>
 
@@ -88,12 +88,16 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 46 | `favor_historia_feira_cena` | `else` |
 | 49 | `favor_historia_feira_cena` | `if fh_oferecido is not False` |
 | 60 | `favor_historia_feira_cena` | `if fh_feira_feita` |
-| 77 | `favor_historia_feira_cena` | `elif etapa == "retorno"` |
-| 82 | `favor_historia_feira_cena` | `if favor_historia_valor("feira", "escolha") == "luminaria"` |
-| 94 | `favor_historia_feira_cena` | `elif favor_historia_valor("feira", "escolha") == "feira_porta_retrato"` |
-| 96 | `favor_historia_feira_cena` | `elif favor_historia_valor("feira", "escolha") == "feira_caixa_costura"` |
-| 98 | `favor_historia_feira_cena` | `elif favor_historia_valor("feira", "escolha") == "desenho"` |
-| 100 | `favor_historia_feira_cena` | `else` |
+| 82 | `favor_historia_feira_cena` | `elif etapa == "retorno"` |
+| 88 | `favor_historia_feira_cena` | `if favor_historia_valor("feira", "escolha") == "luminaria"` |
+| 102 | `favor_historia_feira_cena` | `elif favor_historia_valor("feira", "escolha") == "feira_porta_retrato"` |
+| 104 | `favor_historia_feira_cena` | `elif favor_historia_valor("feira", "escolha") == "feira_caixa_costura"` |
+| 105 | `favor_historia_feira_cena` | `if favor_historia_valor("feira", "oferecido") in FAVORES_HISTORIAS_ITENS` |
+| 107 | `favor_historia_feira_cena` | `else` |
+| 110 | `favor_historia_feira_cena` | `elif favor_historia_valor("feira", "escolha") == "desenho"` |
+| 112 | `favor_historia_feira_cena` | `elif favor_historia_valor("feira", "escolha") == "receita"` |
+| 114 | `favor_historia_feira_cena` | `else` |
+| 116 | `favor_historia_feira_cena` | `if (favor_historia_valor("feira", "escolha") in ("feira_porta_retrato", "feira_caixa_costura")` |
 
 </details>
 
@@ -110,9 +114,9 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 21 | `show favor_nair reacao at favor_corpo_feira` |
 | 26 | `$ cg_mostrar("favor_feira_noite" if time_period() == "noite" else "favor_feira")` |
 | 29 | `show favor_nair reacao at favor_corpo_feira` |
-| 78 | `show favor_nair alternativo_neutral at favor_corpo_feira` |
-| 81 | `show favor_nair alternativo_explicando at favor_corpo_feira` |
-| 102 | `show favor_nair alternativo_reacao at favor_corpo_feira` |
+| 84 | `show favor_nair alternativo_neutral at favor_corpo_feira` |
+| 87 | `show favor_nair alternativo_explicando at favor_corpo_feira` |
+| 120 | `show favor_nair alternativo_reacao at favor_corpo_feira` |
 
 </details>
 
@@ -129,7 +133,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 19 | `favor_historia_feira_cena` | `call favor_historia_convite("feira")` |
 | 24 | `favor_historia_feira_cena` | `call screen favor_folha(_("Mesa de trocas"), [(_("Caixa de costura"), _("Tampa riscada, divisória solta. Troca somente por item próprio aceito por Nair.")), (_("Luminária"), _("Empréstimo até a mesa de retirada da semana 8. Volta mesmo se couber no quarto.")), (_("Caderno de receitas"), _("Não sai da mesa. Pode copiar a receita, com a lacuna no tempo do forno marcada.")), (_("Rádio, bolsa e câmera"), _("Rádio remendado, sem garantia; bolsa para troca combinada; câmera com obturador emperrado, somente exposição."))], origem=_("Olhar não troca nem empresta objetos"), imagem=favor_historia_asset("feira_caixa_costura"))` |
 | 47 | `favor_historia_feira_cena` | `call screen favor_folha(_("Sua parte da troca"), [(_("Só objetos próprios"), _("Material de estágio, empréstimos e objetos com destino reservado ficam de fora."))], [(i, n, _("Oferecer este objeto a Nair. Nada sai da mochila antes da confirmação final.")) for i, n in fh_trocas], origem=_("Troca local · pode cancelar"))` |
-| 80 | `favor_historia_feira_cena` | `call convivencia_trocar_contato("favor_nair")` |
+| 86 | `favor_historia_feira_cena` | `call convivencia_trocar_contato("favor_nair")` |
 
 </details>
 

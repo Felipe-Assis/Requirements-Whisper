@@ -16,8 +16,6 @@ Este conjunto descreve a história e seus recursos na implementação atual. As 
 
 ## Como usar as fichas
 
-Para atualizar os índices de fontes sem substituir a prosa editorial, execute `python tools/build_story_docs.py`. O comando com `--check` acusa índices desatualizados e arquivos narrativos novos que ainda não têm ficha com marcador de fonte. Depois confira `python tools/check_game_guide.py` para os links locais. A atualização automática não interpreta a intenção dramática de uma nova escolha.
-
 Cada campanha apresenta a sequência obrigatória e as intermissões opcionais. Cada favor apresenta seu calendário, custos de atividade, pessoas, salas, conclusão e objetos possíveis. Os blocos expansíveis mostram menus, folhas interativas, condições e recursos literais, com label e linha da fonte. Eles incluem recusas, interrupções, escolhas inadequadas e revisões, não só o percurso favorável.
 
 Uma lista de comandos demonstra a referência na fonte. Recursos resolvidos por helpers dependem de hora, roupa, estado e contexto: os links apontam para o seletor correspondente. A direção sonora também cruza lugar, rota, cena e atividade. Não é correto contar cada `play music` como uma faixa efetiva distinta, nem tratar todas as imagens alternativas como presentes ao mesmo tempo.
@@ -43,6 +41,6 @@ A Saúde tem uma equipe maior e um ramo de finalização no dia seguinte; Startu
 
 ## Manutenção dos índices
 
-Após mudar um roteiro, execute `python tools/build_story_docs.py` na raiz. O comando atualiza apenas os blocos entre `<!-- story-docs:begin caminho/da/fonte.rpy -->` e `<!-- story-docs:end -->`; resumos, calendários e quadros editoriais continuam sob revisão humana. `python tools/build_story_docs.py --check` confere se os blocos estão atualizados sem escrever arquivos.
+Após mudar um roteiro, execute `python tools/build_story_docs.py` na raiz. O comando atualiza apenas os blocos entre `<!-- story-docs:begin caminho/da/fonte.rpy -->` e `<!-- story-docs:end -->`; resumos, calendários e quadros editoriais continuam sob revisão humana. `python tools/build_story_docs.py --check` confere os blocos e aponta arquivos narrativos sem ficha. Confira também os links locais com `python tools/check_game_guide.py`.
 
 Para acrescentar uma cena, inclua seu resumo e um par de marcadores com o caminho real da fonte. Confira o resultado e revise também seus gates, interfaces e recursos dinâmicos: a extração estática não executa o jogo nem resolve todas as tabelas construídas em runtime. Os blocos de cada arquivo incluem opções de menu, opções literais das folhas, condições, composição visual e chamadas de outras cenas ou telas.

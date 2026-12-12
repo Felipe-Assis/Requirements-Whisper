@@ -67,14 +67,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `cenario_biblioteca_consultar` · `visível se not biblioteca_nota` · linha 66 | Guardar a nota no notebook | `biblioteca_nota = _("Fonte: três pessoas pediram ajuda para encontrar a sala.\nInterpretação: talvez a sinalização esteja confusa.\nPergunta: em qual ponto elas pararam?\nA hipótese ainda precisa ser conferida.")` |
-| `cenario_biblioteca_consultar` · `visível se biblioteca_nota` · linha 68 | Comparar e conservar minha primeira nota | Resposta: "{i}Você relê a primeira versão. Ela continua separando o que foi observado do que precisa ser perguntado.{/i}" |
-| `cenario_biblioteca_consultar` · linha 70 | Só ler, sem guardar | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `cenario_biblioteca_revisitar` · linha 79 | Acrescentar uma pergunta para a próxima leitura | `biblioteca_nota = _("Fonte: três pessoas pediram ajuda para encontrar a sala.\nInterpretação: talvez a sinalização esteja confusa.\nPergunta: em qual ponto elas pararam?\nReleitura: perguntar também o que elas esperavam encontrar naquele ponto.\nA hipótese ainda precisa ser conferida.")` |
-| `cenario_biblioteca_revisitar` · linha 81 | Conservar a primeira versão | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `cenario_laboratorio_amostra` · linha 116 | Comparar a lista antes e depois | Resposta: "{i}Você aponta o terceiro item: o cancelamento não preservou o estado inicial. A mensagem sozinha não basta.{/i}" |
-| `cenario_laboratorio_amostra` · linha 118 | Ouvir outra explicação | Resposta: "{i}Cancelar deveria deixar a lista como estava. Aqui o texto promete isso, mas a operação perdeu um item.{/i}" |
-| `cenario_laboratorio_amostra` · linha 120 | Encerrar a observação | `return` |
+| `cenario_biblioteca_consultar` · `visível se not biblioteca_nota` · linha 71 | Guardar a nota no notebook | `biblioteca_nota = _("Fonte: três pessoas pediram ajuda para encontrar a sala.\nInterpretação: talvez a sinalização esteja confusa.\nPergunta: em qual ponto elas pararam?\nA hipótese ainda precisa ser conferida.")` |
+| `cenario_biblioteca_consultar` · `visível se biblioteca_nota` · linha 73 | Comparar e conservar minha primeira nota | Resposta: "{i}Você relê a primeira versão. Ela continua separando o que foi observado do que precisa ser perguntado.{/i}" |
+| `cenario_biblioteca_consultar` · linha 75 | Só ler, sem guardar | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `cenario_biblioteca_revisitar` · linha 84 | Acrescentar uma pergunta para a próxima leitura | `biblioteca_nota = _("Fonte: três pessoas pediram ajuda para encontrar a sala.\nInterpretação: talvez a sinalização esteja confusa.\nPergunta: em qual ponto elas pararam?\nReleitura: perguntar também o que elas esperavam encontrar naquele ponto.\nA hipótese ainda precisa ser conferida.")` |
+| `cenario_biblioteca_revisitar` · linha 86 | Conservar a primeira versão | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `cenario_laboratorio_amostra` · linha 122 | Comparar a lista antes e depois | Resposta: "{i}Você aponta o terceiro item: o cancelamento não preservou o estado inicial. A mensagem sozinha não basta.{/i}" |
+| `cenario_laboratorio_amostra` · linha 124 | Ouvir outra explicação | Resposta: "{i}Cancelar deveria deixar a lista como estava. Aqui o texto promete isso, mas a operação perdeu um item.{/i}" |
+| `cenario_laboratorio_amostra` · linha 126 | Encerrar a observação | `return` |
 
 </details>
 
@@ -86,21 +86,24 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 5 | `cenario_chegada` | `if cn_fachada and (forcar or cn_chave not in cenarios_fachadas_vistas)` |
-| 6 | `cenario_chegada` | `if not renpy.loadable(cn_fachada)` |
-| 14 | `cenario_chegada` | `if cn_chave not in cenarios_fachadas_vistas` |
-| 28 | `cenario_chegada` | `if lugar == "predio_projeto"` |
-| 30 | `cenario_chegada` | `elif lugar == "instituto"` |
-| 32 | `cenario_chegada` | `elif lugar == "torre_vertice"` |
-| 34 | `cenario_chegada` | `elif lugar == "casarao"` |
-| 36 | `cenario_chegada` | `elif lugar == "republica"` |
-| 38 | `cenario_chegada` | `elif lugar == "aceleradora"` |
-| 40 | `cenario_chegada` | `elif lugar == "bandejao"` |
-| 42 | `cenario_chegada` | `elif lugar == "cafe_esquina"` |
-| 44 | `cenario_chegada` | `elif lugar == "mercado"` |
-| 46 | `cenario_chegada` | `elif lugar == "cineclube"` |
-| 48 | `cenario_chegada` | `elif lugar == "galeria"` |
-| 50 | `cenario_chegada` | `elif lugar == "academia"` |
+| 5 | `cenario_chegada` | `if (cn_fachada or lugar == "pontes") and (forcar or cn_chave not in cenarios_fachadas_vistas)` |
+| 6 | `cenario_chegada` | `if cn_fachada and not renpy.loadable(cn_fachada)` |
+| 9 | `cenario_chegada` | `if lugar == "pontes"` |
+| 11 | `cenario_chegada` | `else` |
+| 17 | `cenario_chegada` | `if cn_chave not in cenarios_fachadas_vistas` |
+| 31 | `cenario_chegada` | `if lugar == "predio_projeto"` |
+| 33 | `cenario_chegada` | `elif lugar == "instituto"` |
+| 35 | `cenario_chegada` | `elif lugar == "torre_vertice"` |
+| 37 | `cenario_chegada` | `elif lugar == "casarao"` |
+| 39 | `cenario_chegada` | `elif lugar == "republica"` |
+| 41 | `cenario_chegada` | `elif lugar == "aceleradora"` |
+| 43 | `cenario_chegada` | `elif lugar == "bandejao"` |
+| 45 | `cenario_chegada` | `elif lugar == "cafe_esquina"` |
+| 47 | `cenario_chegada` | `elif lugar == "mercado"` |
+| 49 | `cenario_chegada` | `elif lugar == "cineclube"` |
+| 51 | `cenario_chegada` | `elif lugar == "galeria"` |
+| 53 | `cenario_chegada` | `elif lugar == "academia"` |
+| 55 | `cenario_chegada` | `elif lugar == "pontes"` |
 
 </details>
 
@@ -113,8 +116,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 12 | `cenario_chegada` | `call screen cenario_endereco(lugar, cn_nome)` |
-| 109 | `cenario_laboratorio_rever` | `call cenario_laboratorio_amostra from _cenario_lab_rever` |
+| 15 | `cenario_chegada` | `call screen cenario_endereco(lugar, cn_nome)` |
+| 114 | `cenario_laboratorio_rever` | `call cenario_laboratorio_amostra from _cenario_lab_rever` |
 
 </details>
 
@@ -227,7 +230,6 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 8 | `start` | `if chosen_job == "startup"` |
 | 10 | `start` | `elif chosen_job == "corporativo"` |
 | 12 | `start` | `else` |
-| 26 | `start` | `if agenda_noite_disponivel(3, "terca")` |
 
 </details>
 
@@ -253,27 +255,27 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 22 | `start` | `call scene_9_retorno_casa_sem2 from _scene_9_retorno_casa_sem2` |
 | 23 | `start` | `call im_ponto_parada(2) from _pp_saude_s2` |
 | 25 | `start` | `call agenda_noite(3, "terca") from _agenda_saude_s3_terca` |
-| 28 | `start` | `call scene_10_criacao_casos_uso from _scene_10_criacao_casos_uso` |
-| 29 | `start` | `call scene_11_almoco_equipe from _scene_11_almoco_equipe` |
-| 30 | `start` | `call scene_12_especificacao_requisitos from _scene_12_especificacao_requisitos` |
-| 31 | `start` | `call agenda_noite(3, "quinta", mesmo_dia=True) from _agenda_saude_s3_quinta` |
-| 32 | `start` | `call scene_13_retorno_casa_sem3 from _scene_13_retorno_casa_sem3` |
-| 33 | `start` | `call im_ponto_parada(3) from _pp_saude_s3` |
-| 35 | `start` | `call scene_14_discussao_arquitetura from _scene_14_discussao_arquitetura` |
-| 36 | `start` | `call agenda_noite(4, "terca", mesmo_dia=False) from _agenda_saude_s4_terca` |
-| 37 | `start` | `call agenda_noite(4, "quinta", mesmo_dia=False) from _agenda_saude_s4_quinta` |
-| 38 | `start` | `call scene_15_aniversario_surpresa from _scene_15_aniversario_surpresa` |
-| 39 | `start` | `call im_ponto_parada(4) from _pp_saude_s4` |
-| 41 | `start` | `call scene_16_reuniao_gerenciamento from _scene_16_reuniao_gerenciamento` |
-| 42 | `start` | `call scene_17_tarde_estudos_tecnicos from _scene_17_tarde_estudos_tecnicos` |
-| 43 | `start` | `call im_ponto_parada(5) from _pp_saude_s5` |
-| 45 | `start` | `call scene_18_codificacao_implementacao from _scene_18_codificacao_implementacao` |
-| 46 | `start` | `call im_ponto_parada(6) from _pp_saude_s6` |
-| 48 | `start` | `call scene_19_testes_seguranca from _scene_19_testes_seguranca` |
-| 49 | `start` | `call im_ponto_parada(7) from _pp_saude_s7` |
-| 51 | `start` | `call scene_20_deploy_final from _scene_20_deploy_final` |
-| 52 | `start` | `call scene_21_avaliacao_final from _scene_21_avaliacao_final` |
-| 53 | `start` | `call scene_epilogo_conquistas_final from _scene_epilogo_conquistas_final` |
+| 26 | `start` | `call scene_10_criacao_casos_uso from _scene_10_criacao_casos_uso` |
+| 27 | `start` | `call scene_11_almoco_equipe from _scene_11_almoco_equipe` |
+| 28 | `start` | `call scene_12_especificacao_requisitos from _scene_12_especificacao_requisitos` |
+| 29 | `start` | `call agenda_noite(3, "quinta", mesmo_dia=True) from _agenda_saude_s3_quinta` |
+| 30 | `start` | `call scene_13_retorno_casa_sem3 from _scene_13_retorno_casa_sem3` |
+| 31 | `start` | `call im_ponto_parada(3) from _pp_saude_s3` |
+| 33 | `start` | `call scene_14_discussao_arquitetura from _scene_14_discussao_arquitetura` |
+| 34 | `start` | `call agenda_noite(4, "terca", mesmo_dia=False) from _agenda_saude_s4_terca` |
+| 35 | `start` | `call agenda_noite(4, "quinta", mesmo_dia=False) from _agenda_saude_s4_quinta` |
+| 36 | `start` | `call scene_15_aniversario_surpresa from _scene_15_aniversario_surpresa` |
+| 37 | `start` | `call im_ponto_parada(4) from _pp_saude_s4` |
+| 39 | `start` | `call scene_16_reuniao_gerenciamento from _scene_16_reuniao_gerenciamento` |
+| 40 | `start` | `call scene_17_tarde_estudos_tecnicos from _scene_17_tarde_estudos_tecnicos` |
+| 41 | `start` | `call im_ponto_parada(5) from _pp_saude_s5` |
+| 43 | `start` | `call scene_18_codificacao_implementacao from _scene_18_codificacao_implementacao` |
+| 44 | `start` | `call im_ponto_parada(6) from _pp_saude_s6` |
+| 46 | `start` | `call scene_19_testes_seguranca from _scene_19_testes_seguranca` |
+| 47 | `start` | `call im_ponto_parada(7) from _pp_saude_s7` |
+| 49 | `start` | `call scene_20_deploy_final from _scene_20_deploy_final` |
+| 50 | `start` | `call scene_21_avaliacao_final from _scene_21_avaliacao_final` |
+| 51 | `start` | `call scene_epilogo_conquistas_final from _scene_epilogo_conquistas_final` |
 
 </details>
 

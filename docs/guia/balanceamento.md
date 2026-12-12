@@ -13,11 +13,11 @@ As contagens não incluem todo texto de telas, tabelas de dados ou funções aux
 <!-- guide:campaign:start -->
 | Conjunto | Arquivos | Falas estáticas | Alternativas estáticas |
 | --- | --- | --- | --- |
-| Saúde · campanha própria | 22 | 827 | 145 |
-| Startup · campanha própria | 18 | 1020 | 109 |
-| Corporativo · campanha própria | 19 | 977 | 130 |
+| Saúde · campanha própria | 22 | 818 | 145 |
+| Startup · campanha própria | 18 | 1018 | 109 |
+| Corporativo · campanha própria | 19 | 972 | 130 |
 | Saúde · intermissões próprias | 11 | 817 | 84 |
-| Startup · intermissões próprias | 10 | 928 | 17 |
+| Startup · intermissões próprias | 10 | 929 | 17 |
 | Corporativo · intermissões próprias | 9 | 939 | 5 |
 <!-- guide:campaign:end -->
 
@@ -49,7 +49,7 @@ As três rotas possuem oito registros centrais. As conquistas centrais diferem: 
 | O filme que termina antes da hora | 4 | 140 | 37 | 6 | evento |
 | O varal depois da chuva | 3 | 75 | 40 | 4 | preparar |
 | Campus pelo avesso | 5 | 120 | 52 | 26 | selecionar |
-| Uma foto só minha | 3 | 75 | 54 | 26 | preparar |
+| Uma foto só minha | 3 | 75 | 55 | 26 | preparar |
 | Uma vitrine, duas histórias | 3 | 90 | 30 | 10 | preparar |
 | O catálogo que ficou grande demais | 3 | 90 | 25 | 8 | retorno |
 | Tem lugar para mim nessa aula? | 3 | 90 | 21 | 4 | preparar |

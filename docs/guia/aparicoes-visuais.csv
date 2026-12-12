@@ -42,8 +42,8 @@ developer_quality;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3
 developer_security;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;124;;show por tag literal;show developer_security serious at right_zoom
 developer_requirements;game/story/act1_descoberta/scene_4_retorno_casa.rpy;scene_4_retorno_casa;52;;show por tag literal;show developer_requirements portrait at retrato_remoto
 npc_roommate;game/story/act1_descoberta/scene_4_retorno_casa.rpy;scene_4_retorno_casa;70;;show por tag literal;show npc_roommate neutral at right_zoom
-developer_requirements;game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy;scene_5_preparacao_entrevista;40;;show por tag literal;show developer_requirements thinking at left_zoom
-developer_requirements;game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy;scene_5_preparacao_entrevista;69;;show por tag literal;show developer_requirements enthusiastic at left_zoom
+developer_requirements;game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy;scene_5_preparacao_entrevista;39;;show por tag literal;show developer_requirements thinking at left_zoom
+developer_requirements;game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy;scene_5_preparacao_entrevista;68;;show por tag literal;show developer_requirements enthusiastic at left_zoom
 developer_requirements;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;16;;show por tag literal;show developer_requirements neutral at left_zoom
 doutora_1;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;17;;show por tag literal;show doutora_1 neutral at center_zoom
 doutora_2;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;18;;show por tag literal;show doutora_2 neutral at right_zoom
@@ -95,63 +95,63 @@ developer_coding;game/story/act2_levantamento/scene_8_cafe_informal.rpy;scene_8_
 developer_test;game/story/act2_levantamento/scene_8_cafe_informal.rpy;scene_8_cafe_informal;71;;show por tag literal;show developer_test confident at right_zoom
 developer_coding;game/story/act2_levantamento/scene_8_cafe_informal.rpy;scene_8_cafe_informal;76;;show por tag literal;show developer_coding neutral at left_zoom
 developer_ai;game/story/act2_levantamento/scene_8_cafe_informal.rpy;scene_8_cafe_informal;83;;show por tag literal;show developer_ai positive at center_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;19;;show por tag literal;show developer_requirements thinking at left_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;26;;show por tag literal;show developer_requirements positive at left_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;40;;show por tag literal;show developer_requirements neutral at left_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;46;;show por tag literal;show developer_requirements enthusiastic at left_zoom
-developer_project;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;55;;show por tag literal;show developer_project portrait at retrato_remoto
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;57;;show por tag literal;show developer_requirements neutral at left_zoom
-developer_ai;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;63;;show por tag literal;show developer_ai positive at right_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;65;;show por tag literal;show developer_requirements enthusiastic at left_zoom
-developer_test;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;71;;show por tag literal;show developer_test enthusiastic at right_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;73;;show por tag literal;show developer_requirements thinking at left_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;79;;show por tag literal;show developer_requirements neutral at left_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;83;;show por tag literal;show developer_requirements serious at left_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;86;;show por tag literal;show developer_requirements thinking at left_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;89;;show por tag literal;show developer_requirements positive at left_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;93;;show por tag literal;show developer_requirements serious at left_zoom
-developer_quality;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;102;;show por tag literal;show developer_quality positive at right_zoom
-developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;104;;show por tag literal;show developer_requirements enthusiastic at left_zoom
-developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;18;;show por tag literal;show developer_quality positive at right_zoom
-developer_management;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;27;"if cena_olhar_feito(""saude_refeitorio"", ""conferir"")";show por tag literal;show developer_management thinking at left_zoom
-developer_coding;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;42;;show por tag literal;show developer_coding serious at left_zoom
-developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;43;;show por tag literal;show developer_project thinking at right_zoom
-developer_coding;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;58;;show por tag literal;show developer_coding thinking at left_zoom
-developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;62;"if get_friendship_point(""developer_project"") >= 4";show por tag literal;show developer_project positive at right_zoom
-developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;65;else;show por tag literal;show developer_project serious at right_zoom
-developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;68;;show por tag literal;show developer_quality positive at right_zoom2
-developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;74;"if get_friendship_point(""developer_project"") >= 4";show por tag literal;show developer_project positive at right_zoom
-developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;77;else;show por tag literal;show developer_project positive at right_zoom
-developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;79;;show por tag literal;show developer_ai positive at left_zoom
-developer_coding;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;84;"if get_friendship_point(""developer_coding"") >= 4";show por tag literal;show developer_coding neutral at left_zoom
-developer_coding;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;87;else;show por tag literal;show developer_coding neutral at left_zoom
-developer_requirements;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;89;;show por tag literal;show developer_requirements positive at right_zoom2
-developer_test;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;102;;show por tag literal;show developer_test enthusiastic at left_zoom
-developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;103;;show por tag literal;show developer_ai positive at right_zoom
-developer_test;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;119;"if get_friendship_point(""developer_test"") >= 5";show por tag literal;show developer_test confident at left_zoom
-developer_test;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;122;else;show por tag literal;show developer_test confident at left_zoom
-developer_coding;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;125;;show por tag literal;show developer_coding neutral at right_zoom2
-developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;131;"if get_friendship_point(""developer_ai"") >= 4";show por tag literal;show developer_ai positive at right_zoom
-developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;134;else;show por tag literal;show developer_ai positive at right_zoom
-developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;137;;show por tag literal;show developer_project serious at left_zoom_2
-developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;141;;show por tag literal;show developer_ai thinking at right_zoom
-developer_test;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;143;;show por tag literal;show developer_test positive at left_zoom
-developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;155;;show por tag literal;show developer_quality positive at left_zoom
-developer_security;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;156;;show por tag literal;show developer_security serious at right_zoom
-developer_security;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;165;;show por tag literal;show developer_security thinking at right_zoom
-developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;172;"if get_friendship_point(""developer_quality"") >= 5";show por tag literal;show developer_quality enthusiastic at left_zoom
-developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;175;else;show por tag literal;show developer_quality enthusiastic at left_zoom
-developer_test;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;178;;show por tag literal;show developer_test enthusiastic at right_zoom2
-developer_security;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;184;"if get_friendship_point(""developer_security"") >= 4";show por tag literal;show developer_security serious at right_zoom
-developer_security;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;187;else;show por tag literal;show developer_security serious at right_zoom
-developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;190;;show por tag literal;show developer_ai positive at left_zoom
-developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;195;"if get_friendship_point(""developer_quality"") >= 4";show por tag literal;show developer_quality positive at left_zoom
-developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;198;else;show por tag literal;show developer_quality thinking at left_zoom
-developer_requirements;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;201;;show por tag literal;show developer_requirements positive at right_zoom2
-developer_requirements;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;211;;show por tag literal;show developer_requirements positive at left_zoom
-developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;216;;show por tag literal;show developer_ai thinking at right_zoom
-developer_security;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;221;;show por tag literal;show developer_security serious at left_zoom
-developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;228;;show por tag literal;show developer_quality positive at right_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;18;;show por tag literal;show developer_requirements thinking at left_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;25;;show por tag literal;show developer_requirements positive at left_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;39;;show por tag literal;show developer_requirements neutral at left_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;45;;show por tag literal;show developer_requirements enthusiastic at left_zoom
+developer_project;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;54;;show por tag literal;show developer_project portrait at retrato_remoto
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;56;;show por tag literal;show developer_requirements neutral at left_zoom
+developer_ai;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;62;;show por tag literal;show developer_ai positive at right_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;64;;show por tag literal;show developer_requirements enthusiastic at left_zoom
+developer_test;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;70;;show por tag literal;show developer_test enthusiastic at right_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;72;;show por tag literal;show developer_requirements thinking at left_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;78;;show por tag literal;show developer_requirements neutral at left_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;82;;show por tag literal;show developer_requirements serious at left_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;85;;show por tag literal;show developer_requirements thinking at left_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;88;;show por tag literal;show developer_requirements positive at left_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;92;;show por tag literal;show developer_requirements serious at left_zoom
+developer_quality;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;101;;show por tag literal;show developer_quality positive at right_zoom
+developer_requirements;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;103;;show por tag literal;show developer_requirements enthusiastic at left_zoom
+developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;17;;show por tag literal;show developer_quality positive at right_zoom
+developer_management;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;26;"if cena_olhar_feito(""saude_refeitorio"", ""conferir"")";show por tag literal;show developer_management thinking at left_zoom
+developer_coding;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;41;;show por tag literal;show developer_coding serious at left_zoom
+developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;42;;show por tag literal;show developer_project thinking at right_zoom
+developer_coding;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;57;;show por tag literal;show developer_coding thinking at left_zoom
+developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;61;"if get_friendship_point(""developer_project"") >= 4";show por tag literal;show developer_project positive at right_zoom
+developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;64;else;show por tag literal;show developer_project serious at right_zoom
+developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;67;;show por tag literal;show developer_quality positive at right_zoom2
+developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;73;"if get_friendship_point(""developer_project"") >= 4";show por tag literal;show developer_project positive at right_zoom
+developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;76;else;show por tag literal;show developer_project positive at right_zoom
+developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;78;;show por tag literal;show developer_ai positive at left_zoom
+developer_coding;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;83;"if get_friendship_point(""developer_coding"") >= 4";show por tag literal;show developer_coding neutral at left_zoom
+developer_coding;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;86;else;show por tag literal;show developer_coding neutral at left_zoom
+developer_requirements;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;88;;show por tag literal;show developer_requirements positive at right_zoom2
+developer_test;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;101;;show por tag literal;show developer_test enthusiastic at left_zoom
+developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;102;;show por tag literal;show developer_ai positive at right_zoom
+developer_test;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;118;"if get_friendship_point(""developer_test"") >= 5";show por tag literal;show developer_test confident at left_zoom
+developer_test;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;121;else;show por tag literal;show developer_test confident at left_zoom
+developer_coding;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;124;;show por tag literal;show developer_coding neutral at right_zoom2
+developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;130;"if get_friendship_point(""developer_ai"") >= 4";show por tag literal;show developer_ai positive at right_zoom
+developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;133;else;show por tag literal;show developer_ai positive at right_zoom
+developer_project;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;136;;show por tag literal;show developer_project serious at left_zoom_2
+developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;140;;show por tag literal;show developer_ai thinking at right_zoom
+developer_test;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;142;;show por tag literal;show developer_test positive at left_zoom
+developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;154;;show por tag literal;show developer_quality positive at left_zoom
+developer_security;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;155;;show por tag literal;show developer_security serious at right_zoom
+developer_security;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;164;;show por tag literal;show developer_security thinking at right_zoom
+developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;171;"if get_friendship_point(""developer_quality"") >= 5";show por tag literal;show developer_quality enthusiastic at left_zoom
+developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;174;else;show por tag literal;show developer_quality enthusiastic at left_zoom
+developer_test;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;177;;show por tag literal;show developer_test enthusiastic at right_zoom2
+developer_security;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;183;"if get_friendship_point(""developer_security"") >= 4";show por tag literal;show developer_security serious at right_zoom
+developer_security;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;186;else;show por tag literal;show developer_security serious at right_zoom
+developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;189;;show por tag literal;show developer_ai positive at left_zoom
+developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;194;"if get_friendship_point(""developer_quality"") >= 4";show por tag literal;show developer_quality positive at left_zoom
+developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;197;else;show por tag literal;show developer_quality thinking at left_zoom
+developer_requirements;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;200;;show por tag literal;show developer_requirements positive at right_zoom2
+developer_requirements;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;210;;show por tag literal;show developer_requirements positive at left_zoom
+developer_ai;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;215;;show por tag literal;show developer_ai thinking at right_zoom
+developer_security;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;220;;show por tag literal;show developer_security serious at left_zoom
+developer_quality;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;227;;show por tag literal;show developer_quality positive at right_zoom
 developer_requirements;game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy;scene_12_especificacao_requisitos;12;;show por tag literal;show developer_requirements thinking at left_zoom
 developer_requirements;game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy;scene_12_especificacao_requisitos;40;;show por tag literal;show developer_requirements neutral at left_zoom
 developer_requirements;game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy;scene_12_especificacao_requisitos;56;;show por tag literal;show developer_requirements thinking at left_zoom
@@ -463,7 +463,7 @@ joice;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_cena;21;els
 joice;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_cena;35;"if etapa == ""preparar""; else";expression / tag declarada;"show expression ""joice passeio_thinking"" as joice"
 joice;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_cena;44;"if etapa == ""preparar""";expression / tag declarada;"show expression ""joice passeio_positive"" as joice"
 joice;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_cena;54;"if etapa == ""preparar""";expression / tag declarada;"show expression ""joice passeio_thinking"" as joice"
-joice;game/story/favores/09_foto_joice.rpy;favor_jardim_joice_cena;163;;expression / tag declarada;"show expression favor_joice_imagem(""neutral"") as joice at right_zoom"
+joice;game/story/favores/09_foto_joice.rpy;favor_jardim_joice_cena;165;;expression / tag declarada;"show expression favor_joice_imagem(""neutral"") as joice at right_zoom"
 favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;3;;helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""retorno_neutral"" if etapa in (""retorno"", ""continuidade"") else ""neutral"")"
 favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;6;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""positive"")"
 favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;9;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""neutral"")"
@@ -1104,20 +1104,20 @@ st_mentora;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_me
 st_mentora;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_mentora;39;;show por tag literal;show st_mentora thinking at left_zoom
 st_mentora;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_mentora;45;;show por tag literal;show st_mentora neutral at left_zoom
 st_techlead;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_techlead;53;;show por tag literal;show st_techlead thinking at right_zoom
-st_techlead;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_techlead;61;;show por tag literal;show st_techlead neutral at right_zoom
-st_ceo;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_ceo;82;;show por tag literal;show st_ceo neutral at center_zoom
-st_ceo;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_ceo;86;;show por tag literal;show st_ceo thinking at center_zoom
-st_ceo;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_ceo;92;;show por tag literal;show st_ceo neutral at center_zoom
-st_estudante;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_estudante;100;;show por tag literal;show st_estudante neutral at right_zoom
-st_estudante;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_estudante;106;;show por tag literal;show st_estudante thinking at right_zoom
-st_estudante;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_estudante;110;;show por tag literal;show st_estudante neutral at right_zoom
-st_qualidade;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;118;;show por tag literal;show st_qualidade neutral at left_zoom
-st_estudante;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;124;;show por tag literal;show st_estudante neutral at right_zoom
-st_estudante;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;133;;show por tag literal;show st_estudante thinking at right_zoom
-st_qualidade;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;138;;show por tag literal;show st_qualidade thinking at left_zoom
-st_qualidade;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_qualidade;150;;show por tag literal;show st_qualidade neutral at left_zoom
-st_qualidade;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_qualidade;154;;show por tag literal;show st_qualidade thinking at left_zoom
-st_qualidade;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_qualidade;158;;show por tag literal;show st_qualidade neutral at left_zoom
+st_techlead;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_techlead;64;;show por tag literal;show st_techlead neutral at right_zoom
+st_ceo;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_ceo;85;;show por tag literal;show st_ceo neutral at center_zoom
+st_ceo;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_ceo;89;;show por tag literal;show st_ceo thinking at center_zoom
+st_ceo;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_ceo;95;;show por tag literal;show st_ceo neutral at center_zoom
+st_estudante;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_estudante;103;;show por tag literal;show st_estudante neutral at right_zoom
+st_estudante;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_estudante;109;;show por tag literal;show st_estudante thinking at right_zoom
+st_estudante;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_estudante;113;;show por tag literal;show st_estudante neutral at right_zoom
+st_qualidade;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;121;;show por tag literal;show st_qualidade neutral at left_zoom
+st_estudante;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;127;;show por tag literal;show st_estudante neutral at right_zoom
+st_estudante;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;136;;show por tag literal;show st_estudante thinking at right_zoom
+st_qualidade;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;141;;show por tag literal;show st_qualidade thinking at left_zoom
+st_qualidade;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_qualidade;153;;show por tag literal;show st_qualidade neutral at left_zoom
+st_qualidade;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_qualidade;157;;show por tag literal;show st_qualidade thinking at left_zoom
+st_qualidade;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_qualidade;161;;show por tag literal;show st_qualidade neutral at left_zoom
 st_mobile;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_mobile;21;;show por tag literal;show st_mobile retorno at left_zoom
 st_mobile;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_mobile;28;;show por tag literal;show st_mobile retorno_thinking at left_zoom
 st_mobile;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_mobile;32;;show por tag literal;show st_mobile retorno_positive at left_zoom
@@ -1537,53 +1537,53 @@ co_legado;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;22
 co_dev;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;225;;show por tag literal;show co_dev neutral at compasso_posicao(right_zoom)
 co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;17;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
 co_dev;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;18;;show por tag literal;show co_dev neutral at compasso_posicao(right_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;34;;show por tag literal;show co_qualidade thinking at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;48;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;55;;show por tag literal;show co_qualidade serious at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;62;;show por tag literal;show co_qualidade serious at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;68;if not co_ok_rbac;show por tag literal;show co_qualidade thinking at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;75;if not co_ok_rbac;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
-co_dev;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;105;;show por tag literal;show co_dev serious at compasso_posicao(right_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;111;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;118;;show por tag literal;show co_qualidade serious at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;123;if not co_ok_regressao;show por tag literal;show co_qualidade thinking at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;130;if not co_ok_regressao;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
-co_dev;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;135;;show por tag literal;show co_dev serious at compasso_posicao(right_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;143;;show por tag literal;show co_qualidade serious at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;153;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
-co_legado;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;161;;show por tag literal;show co_legado portrait at retrato_remoto
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;178;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
-co_supervisora;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;208;;show por tag literal;show co_supervisora neutral at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;209;;show por tag literal;show co_qualidade neutral at compasso_posicao(right_zoom)
-co_supervisora;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;218;;show por tag literal;show co_supervisora thinking at compasso_posicao(left_zoom)
-co_supervisora;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;230;;show por tag literal;show co_supervisora neutral at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;246;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
-co_dev;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;247;;show por tag literal;show co_dev neutral at compasso_posicao(right_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;35;;show por tag literal;show co_qualidade thinking at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;49;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;56;;show por tag literal;show co_qualidade serious at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;63;;show por tag literal;show co_qualidade serious at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;69;if not co_ok_rbac;show por tag literal;show co_qualidade thinking at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;76;if not co_ok_rbac;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
+co_dev;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;106;;show por tag literal;show co_dev serious at compasso_posicao(right_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;112;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;119;;show por tag literal;show co_qualidade serious at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;124;if not co_ok_regressao;show por tag literal;show co_qualidade thinking at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;131;if not co_ok_regressao;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
+co_dev;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;136;;show por tag literal;show co_dev serious at compasso_posicao(right_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;144;;show por tag literal;show co_qualidade serious at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;154;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
+co_legado;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;162;;show por tag literal;show co_legado portrait at retrato_remoto
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;179;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
+co_supervisora;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;209;;show por tag literal;show co_supervisora neutral at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;210;;show por tag literal;show co_qualidade neutral at compasso_posicao(right_zoom)
+co_supervisora;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;219;;show por tag literal;show co_supervisora thinking at compasso_posicao(left_zoom)
+co_supervisora;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;232;;show por tag literal;show co_supervisora neutral at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;248;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
+co_dev;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;249;;show por tag literal;show co_dev neutral at compasso_posicao(right_zoom)
 co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;21;;show por tag literal;show co_mentora neutral at compasso_posicao(left_zoom)
 co_qualidade;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;22;;show por tag literal;show co_qualidade neutral at compasso_posicao(right_zoom)
-co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;38;;show por tag literal;show co_legado thinking at compasso_posicao(center_zoom)
-co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;41;;show por tag literal;show co_legado neutral at compasso_posicao(center_zoom)
-co_dev;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;55;;show por tag literal;show co_dev serious at compasso_posicao(right_zoom)
-co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;62;if co_ok_risco;show por tag literal;show co_legado thinking at compasso_posicao(left_zoom)
-co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;67;else;show por tag literal;show co_legado serious at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;71;;show por tag literal;show co_qualidade serious at compasso_posicao(center_zoom)
-co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;92;;show por tag literal;show co_mentora neutral at compasso_posicao(right_zoom)
-co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;104;if not co_ok_janela;show por tag literal;show co_mentora thinking at compasso_posicao(right_zoom)
-co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;111;if not co_ok_janela;show por tag literal;show co_mentora neutral at compasso_posicao(right_zoom)
-co_dev;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;130;;show por tag literal;show co_dev serious at compasso_posicao(center_zoom)
-co_dev;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;140;;show por tag literal;show co_dev neutral at compasso_posicao(center_zoom)
-co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;147;;show por tag literal;show co_mentora neutral at compasso_posicao(left_zoom)
-co_qualidade;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;170;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
-co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;171;;show por tag literal;show co_legado neutral at compasso_posicao(right_zoom)
-co_supervisora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;185;;show por tag literal;show co_supervisora neutral at compasso_posicao(left_zoom)
-co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;186;;show por tag literal;show co_mentora neutral at compasso_posicao(center_zoom)
-co_solicitante;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;187;;show por tag literal;show co_solicitante neutral at compasso_posicao(right_zoom)
-co_dev;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;231;;show por tag literal;show co_dev neutral at compasso_posicao(center_zoom)
-co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;257;if co_conq_memoria;show por tag literal;show co_legado neutral at compasso_posicao(center_zoom)
-co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;269;if mentoria_conq_corporativo and not co_conq_memoria;show por tag literal;show co_legado neutral at compasso_posicao(center_zoom)
-co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;276;if co_amizade_total >= 28;show por tag literal;show co_mentora neutral at compasso_posicao(left_zoom)
-co_dev;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;277;if co_amizade_total >= 28;show por tag literal;show co_dev neutral at compasso_posicao(center_zoom)
-co_qualidade;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;278;if co_amizade_total >= 28;show por tag literal;show co_qualidade neutral at compasso_posicao(right_zoom)
+co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;39;;show por tag literal;show co_legado thinking at compasso_posicao(center_zoom)
+co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;42;;show por tag literal;show co_legado neutral at compasso_posicao(center_zoom)
+co_dev;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;56;;show por tag literal;show co_dev serious at compasso_posicao(right_zoom)
+co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;63;if co_ok_risco;show por tag literal;show co_legado thinking at compasso_posicao(left_zoom)
+co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;68;else;show por tag literal;show co_legado serious at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;72;;show por tag literal;show co_qualidade serious at compasso_posicao(center_zoom)
+co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;93;;show por tag literal;show co_mentora neutral at compasso_posicao(right_zoom)
+co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;105;if not co_ok_janela;show por tag literal;show co_mentora thinking at compasso_posicao(right_zoom)
+co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;112;if not co_ok_janela;show por tag literal;show co_mentora neutral at compasso_posicao(right_zoom)
+co_dev;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;131;;show por tag literal;show co_dev serious at compasso_posicao(center_zoom)
+co_dev;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;141;;show por tag literal;show co_dev neutral at compasso_posicao(center_zoom)
+co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;148;;show por tag literal;show co_mentora neutral at compasso_posicao(left_zoom)
+co_qualidade;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;171;;show por tag literal;show co_qualidade neutral at compasso_posicao(left_zoom)
+co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;172;;show por tag literal;show co_legado neutral at compasso_posicao(right_zoom)
+co_supervisora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;186;;show por tag literal;show co_supervisora neutral at compasso_posicao(left_zoom)
+co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;187;;show por tag literal;show co_mentora neutral at compasso_posicao(center_zoom)
+co_solicitante;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;188;;show por tag literal;show co_solicitante neutral at compasso_posicao(right_zoom)
+co_dev;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;232;;show por tag literal;show co_dev neutral at compasso_posicao(center_zoom)
+co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;258;if co_conq_memoria;show por tag literal;show co_legado neutral at compasso_posicao(center_zoom)
+co_legado;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;270;if mentoria_conq_corporativo and not co_conq_memoria;show por tag literal;show co_legado neutral at compasso_posicao(center_zoom)
+co_mentora;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;277;if co_amizade_total >= 28;show por tag literal;show co_mentora neutral at compasso_posicao(left_zoom)
+co_dev;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;278;if co_amizade_total >= 28;show por tag literal;show co_dev neutral at compasso_posicao(center_zoom)
+co_qualidade;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;279;if co_amizade_total >= 28;show por tag literal;show co_qualidade neutral at compasso_posicao(right_zoom)
 co_legado;game/story/rota_corporativo/co_ensaio.rpy;co_ensaio_registro;256;"if co_ensaio_papel == ""rollback""";show por tag literal;show co_legado neutral at compasso_posicao(center_zoom)
 co_qualidade;game/story/rota_corporativo/co_ensaio.rpy;co_ensaio_registro;261;else;show por tag literal;show co_qualidade neutral at compasso_posicao(center_zoom)
 st_mentora;game/story/rota_startup/st_01_chegada.rpy;st_01_chegada;22;;show por tag literal;show st_mentora neutral at center_zoom

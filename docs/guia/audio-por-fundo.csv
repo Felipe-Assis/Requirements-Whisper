@@ -35,6 +35,7 @@ bg startup_coworking_noite;audio/local/music/startup.ogg;audio/local/ambience/st
 bg startup_coworking_tarde;audio/local/music/startup.ogg;audio/local/ambience/startup.ogg;{};[]
 bg startup_sala_vidro_dia;audio/local/music/startup.ogg;audio/local/ambience/startup_vidro.ogg;{};[]
 bg startup_sala_vidro_noite;audio/local/music/startup.ogg;audio/local/ambience/startup_vidro.ogg;{};[]
+bg startup_terraco_dia;audio/local/music/terraco.ogg;audio/local/ambience/terraco.ogg;{};[]
 bg startup_terraco_noite;audio/local/music/terraco.ogg;audio/local/ambience/terraco.ogg;{};[]
 bg tela_conquistas;audio/local/music/menu.ogg;audio/local/ambience/menu.ogg;{};[]
 bg transito_manha;audio/local/music/cidade.ogg;audio/local/ambience/cidade.ogg;{};[]

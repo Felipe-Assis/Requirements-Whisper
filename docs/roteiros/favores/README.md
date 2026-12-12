@@ -59,13 +59,13 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_convite` · linha 131 | Aceitar este favor | `favor_iniciar(favor_id)`; `favor_escolher(favor_id, "convite", "aceito")`; `return True` |
-| `favor_historia_convite` · linha 135 | Conferir a agenda e decidir depois | `favor_escolher(favor_id, "convite", "adiado")`; `return False` |
-| `favor_historia_convite` · linha 139 | Recusar este favor | `favor_escolher(favor_id, "convite", "recusado")`; `return False` |
-| `favor_historia_presente` · linha 147 | Aceitar a lembrança | `favor_entregar(favor_id, item_id)`; `favor_escolher(favor_id, "presente_" + item_id, True)` |
-| `favor_historia_presente` · linha 150 | Agradecer e deixar com quem ofereceu | `favor_escolher(favor_id, "presente_" + item_id, False)` |
-| `favor_historia_acesso` · linha 158 | Quero conferir uma janela para essa visita | `favor_escolher(favor_id, "acesso", True)` |
-| `favor_historia_acesso` · linha 161 | Prefiro ficar com o encontro de hoje | `favor_escolher(favor_id, "acesso", False)` |
+| `favor_historia_convite` · linha 204 | Aceitar este favor | `favor_iniciar(favor_id)`; `favor_escolher(favor_id, "convite", "aceito")`; `return True` |
+| `favor_historia_convite` · linha 208 | Conferir a agenda e decidir depois | `favor_escolher(favor_id, "convite", "adiado")`; `return False` |
+| `favor_historia_convite` · linha 212 | Recusar este favor | `favor_escolher(favor_id, "convite", "recusado")`; `return False` |
+| `favor_historia_presente` · linha 220 | Aceitar a lembrança | `favor_entregar(favor_id, item_id)`; `favor_escolher(favor_id, "presente_" + item_id, True)` |
+| `favor_historia_presente` · linha 223 | Agradecer e deixar com quem ofereceu | `favor_escolher(favor_id, "presente_" + item_id, False)` |
+| `favor_historia_acesso` · linha 231 | Quero conferir uma janela para essa visita | `favor_escolher(favor_id, "acesso", True)` |
+| `favor_historia_acesso` · linha 234 | Prefiro ficar com o encontro de hoje | `favor_escolher(favor_id, "acesso", False)` |
 
 </details>
 
@@ -77,23 +77,34 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 47 | `` | `if selecionada is not None` |
-| 55 | `` | `for valor, titulo_opcao, previa in opcoes` |
-| 56 | `` | `if valor == selecionada` |
-| 58 | `` | `if isinstance(imagem, (tuple, list))` |
-| 61 | `` | `for caminho in imagem` |
-| 62 | `` | `if renpy.loadable(caminho)` |
-| 64 | `` | `elif imagem and renpy.loadable(imagem)` |
-| 66 | `` | `if interface and _joice_previa_valida(interface)` |
-| 67 | `` | `if interface["rota"] == "saude"` |
-| 69 | `` | `elif interface["rota"] == "corporativo"` |
-| 71 | `` | `else` |
-| 73 | `` | `for cabecalho, corpo in cartoes` |
-| 94 | `` | `for indice, (valor, titulo_opcao, previa) in enumerate(opcoes)` |
-| 102 | `` | `if opcoes` |
-| 104 | `` | `else` |
-| 108 | `` | `if opcoes` |
-| 128 | `favor_historia_convite` | `if favor_id in favores_aceitos` |
+| 36 | `` | `if not prova` |
+| 59 | `` | `if orientada` |
+| 62 | `` | `if not prova` |
+| 66 | `` | `if prova` |
+| 68 | `` | `else` |
+| 72 | `` | `if selecionada is not None` |
+| 76 | `` | `if not prova` |
+| 81 | `` | `for valor, titulo_opcao, previa in opcoes` |
+| 82 | `` | `if valor == selecionada` |
+| 84 | `` | `if isinstance(imagem, (tuple, list))` |
+| 87 | `` | `for caminho in imagem` |
+| 88 | `` | `if renpy.loadable(caminho)` |
+| 90 | `` | `elif imagem and renpy.loadable(imagem)` |
+| 92 | `` | `if interface and _joice_previa_valida(interface)` |
+| 93 | `` | `if interface["rota"] == "saude"` |
+| 95 | `` | `elif interface["rota"] == "corporativo"` |
+| 97 | `` | `else` |
+| 99 | `` | `for cabecalho, corpo in cartoes` |
+| 103 | `` | `if not prova` |
+| 124 | `` | `if solucao` |
+| 133 | `` | `for indice, (valor, titulo_opcao, previa) in enumerate(opcoes)` |
+| 149 | `` | `if opcoes` |
+| 151 | `` | `else` |
+| 153 | `` | `if prova` |
+| 162 | `` | `if opcoes` |
+| 178 | `` | `else` |
+| 181 | `` | `if opcoes` |
+| 201 | `favor_historia_convite` | `if favor_id in favores_aceitos` |
 
 </details>
 

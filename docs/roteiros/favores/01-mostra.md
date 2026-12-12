@@ -61,10 +61,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_historia_mostra` · `if etapa == "preparar"` · linha 24 | Ajudar a montar a mesa do grupo | `favor_escolher("mostra", "papel", "montagem")` |
 | `favor_historia_mostra` · `if etapa == "preparar"` · linha 45 | Usar crédito coletivo e identificar minha montagem | `favor_escolher("mostra", "credito", "grupo_optativa_montagem")` |
 | `favor_historia_mostra` · `if etapa == "preparar"` · linha 47 | Pedir confirmação dos nomes; manter coletivo enquanto isso | `favor_escolher("mostra", "credito", "coletivo_nomes_pendentes")` |
-| `favor_historia_mostra` · `elif etapa == "retorno"` · linha 93 | Perguntar onde seria registrada a devolução em outra sala | `favor_escolher("mostra", "retorno_pergunta", "conversada")` |
-| `favor_historia_mostra` · `elif etapa == "retorno"` · linha 96 | Guardar como pergunta em aberto | `favor_escolher("mostra", "retorno_pergunta", "guardada")` |
-| `favor_historia_mostra` · `elif etapa == "continuidade"` · linha 115 | Ajudar a posicionar os cartões | Resposta: "{i}Você desloca a base até o primeiro cartão deixar de esconder o segundo.{/i}" |
-| `favor_historia_mostra` · `elif etapa == "continuidade"` · linha 117 | Observar a leitura da entrada | Resposta: "{i}Você fica na porta e conta o que consegue ler. Helena ajusta a base.{/i}" |
+| `favor_historia_mostra` · `elif etapa == "retorno"` · linha 103 | Perguntar onde seria registrada a devolução em outra sala | `favor_escolher("mostra", "retorno_pergunta", "conversada")` |
+| `favor_historia_mostra` · `elif etapa == "retorno"` · linha 106 | Guardar como pergunta em aberto | `favor_escolher("mostra", "retorno_pergunta", "guardada")` |
+| `favor_historia_mostra` · `elif etapa == "continuidade"` · linha 132 | Ajudar a posicionar os cartões | Resposta: "{i}Você desloca a base até o primeiro cartão deixar de esconder o segundo.{/i}" |
+| `favor_historia_mostra` · `elif etapa == "continuidade"` · linha 134 | Observar a leitura da entrada | Resposta: "{i}Você fica na porta e conta o que consegue ler. Helena ajusta a base.{/i}" |
 
 </details>
 
@@ -75,9 +75,6 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 
 | Linha | Valor | Escolha | Prévia / consequência descrita |
 |---|---|---|---|
-| 27 | `problema` | Começar pelo problema | Problema → etiquetas → duas retiradas; devolução em aberto. |
-| 27 | `tentativa` | Começar pelas etiquetas | Etiquetas → explicar o empréstimo → duas retiradas; devolução em aberto. |
-| 27 | `resultado` | Começar pelo resultado | Duas retiradas → explicar o problema → mostrar a tentativa. Duas de quantas? Pergunta ainda aberta. |
 | 59 | `mesa` | Chamar para a mesa | As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois. |
 | 59 | `seta` | Desenhar um percurso grande | Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala. |
 | 59 | `dupla` | Dividir a demonstração com Helena | Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo. |
@@ -104,11 +101,22 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 67 | `favor_historia_mostra` | `if _return == "mesa"` |
 | 71 | `favor_historia_mostra` | `elif _return == "seta"` |
 | 74 | `favor_historia_mostra` | `else` |
-| 87 | `favor_historia_mostra` | `elif etapa == "retorno"` |
-| 100 | `favor_historia_mostra` | `if favor_historia_valor("mostra", "formato") == "seta"` |
-| 102 | `favor_historia_mostra` | `elif favor_historia_valor("mostra", "formato") == "mesa"` |
-| 104 | `favor_historia_mostra` | `else` |
-| 109 | `favor_historia_mostra` | `elif etapa == "continuidade"` |
+| 82 | `favor_historia_mostra` | `if favor_historia_valor("mostra", "formato") == "mesa"` |
+| 84 | `favor_historia_mostra` | `elif favor_historia_valor("mostra", "formato") == "seta"` |
+| 86 | `favor_historia_mostra` | `else` |
+| 88 | `favor_historia_mostra` | `if favor_historia_valor("mostra", "papel") == "apresentar"` |
+| 90 | `favor_historia_mostra` | `else` |
+| 97 | `favor_historia_mostra` | `elif etapa == "retorno"` |
+| 110 | `favor_historia_mostra` | `if favor_historia_valor("mostra", "formato") == "seta"` |
+| 112 | `favor_historia_mostra` | `elif favor_historia_valor("mostra", "formato") == "mesa"` |
+| 114 | `favor_historia_mostra` | `elif favor_historia_valor("mostra", "formato") == "dupla"` |
+| 116 | `favor_historia_mostra` | `else` |
+| 119 | `favor_historia_mostra` | `if favor_historia_valor("mostra", "credito") == "coletivo_nomes_pendentes"` |
+| 121 | `favor_historia_mostra` | `elif favor_historia_valor("mostra", "credito") == "grupo_optativa_montagem"` |
+| 126 | `favor_historia_mostra` | `elif etapa == "continuidade"` |
+| 137 | `favor_historia_mostra` | `if favor_historia_valor("mostra", "ordem") == "tentativa"` |
+| 139 | `favor_historia_mostra` | `elif favor_historia_valor("mostra", "ordem") == "resultado"` |
+| 141 | `favor_historia_mostra` | `else` |
 
 </details>
 
@@ -135,14 +143,14 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 |---|---|---|
 | 11 | `favor_historia_mostra` | `call convivencia_trocar_contato("favor_helena")` |
 | 14 | `favor_historia_mostra` | `call favor_historia_convite("mostra")` |
-| 27 | `favor_historia_mostra` | `call screen favor_folha(_("Os três cartões"), [(_("Problema"), _("As pessoas não sabem quais guarda-chuvas estão livres na sala de estudo.")), (_("Tentativa"), _("Etiquetas no suporte indicam o que pode ser retirado.")), (_("Resultado observado"), _("Duas pessoas encontraram um guarda-chuva. A devolução ainda não foi observada."))], [("problema", _("Começar pelo problema"), _("Problema → etiquetas → duas retiradas; devolução em aberto.")), ("tentativa", _("Começar pelas etiquetas"), _("Etiquetas → explicar o empréstimo → duas retiradas; devolução em aberto.")), ("resultado", _("Começar pelo resultado"), _("Duas retiradas → explicar o problema → mostrar a tentativa. Duas de quantas? Pergunta ainda aberta."))], origem=_("Exemplo ficcional da optativa · montagem local"), imagem=favor_historia_asset("cartoes_mostra"))` |
+| 27 | `favor_historia_mostra` | `call screen mostra_mesa_cartoes(_("Os três cartões"), [(_("Problema"), _("As pessoas não sabem quais guarda-chuvas estão livres na sala de estudo.")), (_("Tentativa"), _("Etiquetas no suporte indicam o que pode ser retirado.")), (_("Resultado observado"), _("Duas pessoas encontraram um guarda-chuva. A devolução ainda não foi observada."))], [("problema", _("Começar pelo problema"), _("Problema → etiquetas → duas retiradas; devolução em aberto.")), ("tentativa", _("Começar pelas etiquetas"), _("Etiquetas → explicar o empréstimo → duas retiradas; devolução em aberto.")), ("resultado", _("Começar pelo resultado"), _("Duas retiradas → explicar o problema → mostrar a tentativa. Duas de quantas? Pergunta ainda aberta."))], origem=_("Exemplo ficcional da optativa · montagem local"), imagem=favor_historia_asset("cartoes_mostra"))` |
 | 56 | `favor_historia_mostra` | `call convivencia_trocar_contato("favor_helena")` |
-| 59 | `favor_historia_mostra` | `call screen favor_folha(_("O que podemos afirmar"), [(_("Promessa corrigida"), _("Observamos duas retiradas. A devolução ainda é uma pergunta.")), (_("Crédito"), _("Exemplo do grupo da optativa; apresentação e montagem identificadas separadamente."))], [("mesa", _("Chamar para a mesa"), _("As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois.")), ("seta", _("Desenhar um percurso grande"), _("Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala.")), ("dupla", _("Dividir a demonstração com Helena"), _("Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo."))], origem=_("Mostra dos três minutos · formato da participação"))` |
-| 85 | `favor_historia_mostra` | `call favor_historia_presente("mostra", "cartoes_mostra", _("Helena devolve os três cartões que vocês realmente usaram. Você quer guardar?"))` |
-| 86 | `favor_historia_mostra` | `call favor_historia_presente("mostra", "passe_colaborador", _("Ela oferece um passe de colaborador desta edição. Uma visita aos bastidores ainda precisa de horário e vaga."))` |
-| 90 | `favor_historia_mostra` | `call convivencia_trocar_contato("favor_helena")` |
-| 107 | `favor_historia_mostra` | `call favor_historia_acesso("mostra", _("Helena oferece uma visita acompanhada de vinte minutos à próxima montagem. A reserva depende da agenda; o passe sozinho não abre a área."))` |
-| 112 | `favor_historia_mostra` | `call convivencia_trocar_contato("favor_helena")` |
+| 59 | `favor_historia_mostra` | `call screen favor_folha(_("O que podemos afirmar"), [(_("Promessa corrigida"), _("Observamos duas retiradas. A devolução ainda é uma pergunta.")), (_("Crédito"), _("Exemplo do grupo da optativa. Os nomes ainda estão por confirmar; vale o crédito coletivo.") if favor_historia_valor("mostra", "credito") == "coletivo_nomes_pendentes" else _("Exemplo do grupo da optativa; apresentação e montagem identificadas separadamente."))], [("mesa", _("Chamar para a mesa"), _("As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois.")), ("seta", _("Desenhar um percurso grande"), _("Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala.")), ("dupla", _("Dividir a demonstração com Helena"), _("Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo."))], origem=_("Mostra dos três minutos · formato da participação"))` |
+| 95 | `favor_historia_mostra` | `call favor_historia_presente("mostra", "cartoes_mostra", _("Helena devolve os três cartões que vocês realmente usaram. Você quer guardar?"))` |
+| 96 | `favor_historia_mostra` | `call favor_historia_presente("mostra", "passe_colaborador", _("Ela oferece um passe de colaborador desta edição. Uma visita aos bastidores ainda precisa de horário e vaga."))` |
+| 100 | `favor_historia_mostra` | `call convivencia_trocar_contato("favor_helena")` |
+| 124 | `favor_historia_mostra` | `call favor_historia_acesso("mostra", _("Helena oferece uma visita acompanhada de vinte minutos à próxima montagem. A reserva depende da agenda; o passe sozinho não abre a área."))` |
+| 129 | `favor_historia_mostra` | `call convivencia_trocar_contato("favor_helena")` |
 
 </details>
 

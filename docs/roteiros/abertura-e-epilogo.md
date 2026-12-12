@@ -105,9 +105,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_epilogo_conquistas_final` · linha 89 | Jogar novamente (novo ciclo, novos desafios) | `renpy.full_restart()` |
-| `scene_epilogo_conquistas_final` · linha 91 | Ver créditos finais | `jump creditos_finais` |
-| `scene_epilogo_conquistas_final` · linha 93 | Encerrar | `return` |
+| `epilogo_menu_final` · linha 95 | Responder a esta vaga (nova partida) | `renpy.full_restart()` |
+| `epilogo_menu_final` · linha 98 | Ver os créditos | `call creditos_finais from _epilogo_creditos`; `jump epilogo_menu_final` |
+| `epilogo_menu_final` · linha 104 | Encerrar por hoje | `return` |
 
 </details>
 
@@ -119,11 +119,13 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 154 | `creditos_finais` | `if obtidas` |
-| 155 | `creditos_finais` | `for a in obtidas` |
-| 157 | `creditos_finais` | `else` |
-| 165 | `creditos_finais` | `if adequadas or com_apoio` |
-| 168 | `creditos_finais` | `else` |
+| 126 | `creditos_finais` | `if consulta` |
+| 168 | `creditos_finais` | `if obtidas` |
+| 169 | `creditos_finais` | `for a in obtidas` |
+| 171 | `creditos_finais` | `else` |
+| 179 | `creditos_finais` | `if adequadas or com_apoio` |
+| 184 | `creditos_finais` | `if com_apoio` |
+| 186 | `creditos_finais` | `else` |
 
 </details>
 
@@ -136,8 +138,9 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 2 | `scene bg tela_conquistas` |
-| 79 | `scene bg quarto_noite` |
-| 97 | `scene bg creditos` |
+| 100 | `scene bg quarto_noite` |
+| 101 | `show epi_escuro` |
+| 108 | `scene bg creditos` |
 
 </details>
 
@@ -149,9 +152,9 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 8 | `scene_epilogo_conquistas_final` | `call screen projeto_painel(em_cena=True)` |
-| 11 | `scene_epilogo_conquistas_final` | `call screen resumo_rota` |
-| 13 | `scene_epilogo_conquistas_final` | `call favores_epilogo_oferecer from _epilogo_favores_oferecer` |
+| 15 | `scene_epilogo_conquistas_final` | `call favores_epilogo_oferecer from _epilogo_favores_oferecer` |
+| 81 | `scene_epilogo_conquistas_final` | `call epilogo_quarto from _epilogo_quarto` |
+| 99 | `epilogo_menu_final` | `call creditos_finais from _epilogo_creditos` |
 
 </details>
 

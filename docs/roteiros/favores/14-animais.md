@@ -62,11 +62,11 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 64 | Pedir uma foto, sem chamar ou mover Pingo | `favor_escolher("animais", "pingo", "foto_autorizada")`; `favor_escolher("animais", "pingo", "descanso")` |
 | `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 67 | Guardar a foto consentida enquanto ele continua deitado | `favor_escolher("animais", "pingo", "foto_autorizada")` |
 | `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 69 | Desistir da foto e só observar | `favor_escolher("animais", "pingo", "descanso")` |
-| `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 98 | Caminhar junto, deixando Bento segurar a guia | `favor_escolher("animais", "passeio", "caminhar")` |
-| `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 101 | Observar um pequeno trecho e voltar mais cedo | `favor_escolher("animais", "passeio", "curto")` |
-| `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 104 | Preferir conversar no banco | `favor_escolher("animais", "passeio", "banco")` |
-| `favor_historia_animais_cena` · `elif etapa == "continuidade"; if favor_historia_valor("animais", "passeio") != "banco"; if favor_historia_valor("animais", "presente_bento_caderno_campo")` · linha 117 | Anotar o pequeno percurso no caderno recebido | `favor_escolher("animais", "anotacao_passeio", True)` |
-| `favor_historia_animais_cena` · `elif etapa == "continuidade"; if favor_historia_valor("animais", "passeio") != "banco"; if favor_historia_valor("animais", "presente_bento_caderno_campo")` · linha 119 | Guardar só a conversa | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 99 | Caminhar junto, deixando Bento segurar a guia | `favor_escolher("animais", "passeio", "caminhar")` |
+| `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 102 | Observar um pequeno trecho e voltar mais cedo | `favor_escolher("animais", "passeio", "curto")` |
+| `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 105 | Preferir conversar no banco | `favor_escolher("animais", "passeio", "banco")` |
+| `favor_historia_animais_cena` · `elif etapa == "continuidade"; if favor_historia_valor("animais", "passeio") != "banco"; if favor_historia_valor("animais", "presente_bento_caderno_campo")` · linha 119 | Anotar o pequeno percurso no caderno recebido | `favor_escolher("animais", "anotacao_passeio", True)` |
+| `favor_historia_animais_cena` · `elif etapa == "continuidade"; if favor_historia_valor("animais", "passeio") != "banco"; if favor_historia_valor("animais", "presente_bento_caderno_campo")` · linha 121 | Guardar só a conversa | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 
 </details>
 
@@ -79,7 +79,7 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 |---|---|---|---|
 | 39 | `rotina` | Começar por um pouco do dia de Jujuba | Foto junto da bola → observações → pergunta aberta → combinar conversa com a equipe. O retrato de focinho fica depois. |
 | 39 | `encontro` | Começar pelo convite a um encontro acompanhado | Venha conversar sobre conhecer Jujuba → rotina → aproximação gradual → pergunta sobre outros animais. |
-| 52 | `aprovado` | Conferir os três blocos com Bento | Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele. |
+| 52 | `aprovado` | Conferir os cartões com Bento | Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele. |
 
 </details>
 
@@ -102,13 +102,13 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 72 | `favor_historia_animais_cena` | `elif etapa == "retorno"` |
 | 73 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "formato") == "rotina"` |
 | 76 | `favor_historia_animais_cena` | `else` |
-| 81 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "pingo") == "foto_autorizada"` |
-| 83 | `favor_historia_animais_cena` | `else` |
-| 93 | `favor_historia_animais_cena` | `elif etapa == "continuidade"` |
-| 109 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "passeio") != "banco"` |
-| 111 | `favor_historia_animais_cena` | `else` |
-| 113 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "passeio") != "banco"` |
-| 115 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "presente_bento_caderno_campo")` |
+| 82 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "pingo") == "foto_autorizada"` |
+| 84 | `favor_historia_animais_cena` | `else` |
+| 94 | `favor_historia_animais_cena` | `elif etapa == "continuidade"` |
+| 110 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "passeio") != "banco"` |
+| 112 | `favor_historia_animais_cena` | `else` |
+| 114 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "passeio") != "banco"` |
+| 117 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "presente_bento_caderno_campo")` |
 
 </details>
 
@@ -123,8 +123,8 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 17 | `show favor_animal pingo_deitado at favor_chao(480, 700, 0.20)` |
 | 19 | `show favor_animal pingo_sentado at favor_chao(790, 688, 0.12)` |
 | 35 | `$ cg_mostrar("favor_animais")` |
-| 110 | `show favor_animal pingo_guia at favor_chao(790, 688, 0.15)` |
-| 112 | `show favor_animal pingo_deitado at favor_chao(790, 688, 0.13)` |
+| 111 | `show favor_animal pingo_guia at favor_chao(790, 688, 0.15)` |
+| 113 | `show favor_animal pingo_deitado at favor_chao(790, 688, 0.13)` |
 
 </details>
 
@@ -141,11 +141,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 30 | `favor_historia_animais_cena` | `call favor_historia_convite("animais")` |
 | 34 | `favor_historia_animais_cena` | `call screen favor_folha(_("Jujuba fora da pose"), [(_("Uma observação"), _("Gosta de buscar a bola em alguns momentos com pessoas conhecidas.")), (_("Aproximação"), _("Demora a se aproximar de pessoas novas. A foto foi feita por alguém que ela já conhece.")), (_("Pergunta aberta"), _("Convivência com outros animais ainda precisa ser conversada e avaliada pela equipe.")), (_("Como conhecer"), _("Conversar com Bento no plantão e combinar um encontro acompanhado. Endereço de acolhimento e dados de interessados não aparecem."))], origem=_("Notas revisadas pela equipe · não são garantia para qualquer casa"), imagem=favor_historia_asset("jujuba_fotos", "artefatos"))` |
 | 39 | `favor_historia_animais_cena` | `call screen favor_folha(_("Apresentar sem apertar o passo"), [(_("Informações que permanecem visíveis"), _("Aproximação gradual; convivência ainda a conversar; primeiro encontro acompanhado."))], [("rotina", _("Começar por um pouco do dia de Jujuba"), _("Foto junto da bola → observações → pergunta aberta → combinar conversa com a equipe. O retrato de focinho fica depois.")), ("encontro", _("Começar pelo convite a um encontro acompanhado"), _("Venha conversar sobre conhecer Jujuba → rotina → aproximação gradual → pergunta sobre outros animais."))], origem=_("Página local · sem envio, cobrança ou adoção"), imagem=favor_historia_asset("bento_folhetos", "artefatos"))` |
-| 52 | `favor_historia_animais_cena` | `call screen favor_folha(_("Revisão com Bento"), [(_("Aproximação"), _("Demora com pessoas novas. Esta informação fica junto da foto, não escondida no fim.")), (_("Ainda precisamos conversar"), _("Convivência com outros animais permanece em aberto.")), (_("Próxima ação"), _("Combinar uma conversa com a equipe. Isso não confirma visita, adoção nem retirada."))], [("aprovado", _("Conferir os três blocos com Bento"), _("Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele."))], origem=_("Aprovação da apresentação, não decisão sobre o animal"))` |
+| 52 | `favor_historia_animais_cena` | `call screen favor_folha(_("Revisão com Bento"), [(_("Aproximação"), _("Demora com pessoas novas. Esta informação fica junto da foto, não escondida no fim.")), (_("Ainda precisamos conversar"), _("Convivência com outros animais permanece em aberto.")), (_("Onde Jujuba está"), _("Em lar temporário, com alguém da equipe, até aparecer um lar que combine. Esta apresentação não muda isso.")), (_("Próxima ação"), _("Combinar uma conversa com a equipe. Isso não confirma visita, adoção nem retirada."))], [("aprovado", _("Conferir os cartões com Bento"), _("Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele."))], origem=_("Aprovação da apresentação, não decisão sobre o animal"))` |
 | 75 | `favor_historia_animais_cena` | `call convivencia_trocar_contato("favor_bento")` |
-| 91 | `favor_historia_animais_cena` | `call favor_historia_presente("animais", "bento_caderno_campo", _("Bento oferece um caderno de campo com orientações de primeiro contato e folhas em branco. Não contém dados privados nem fotos recusadas."))` |
-| 92 | `favor_historia_animais_cena` | `call favor_historia_acesso("animais", _("Ele pode combinar um passeio de vinte minutos com Pingo. Bento segura a guia; o cão precisa querer sair. É independente de conhecer Jujuba."))` |
-| 95 | `favor_historia_animais_cena` | `call convivencia_trocar_contato("favor_bento")` |
+| 92 | `favor_historia_animais_cena` | `call favor_historia_presente("animais", "bento_caderno_campo", _("Bento oferece um caderno de campo com orientações de primeiro contato e folhas em branco. Não contém dados privados nem fotos recusadas."))` |
+| 93 | `favor_historia_animais_cena` | `call favor_historia_acesso("animais", _("Ele pode combinar um passeio de vinte minutos com Pingo. Bento segura a guia; o cão precisa querer sair. É independente de conhecer Jujuba."))` |
+| 96 | `favor_historia_animais_cena` | `call convivencia_trocar_contato("favor_bento")` |
 
 </details>
 

@@ -94,10 +94,18 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 59 | `favor_historia_cineclube_cena` | `if favor_historia_valor("cineclube", "formato") == "comentada"` |
 | 72 | `favor_historia_cineclube_cena` | `elif favor_historia_valor("cineclube", "formato") == "roda"` |
 | 78 | `favor_historia_cineclube_cena` | `else` |
-| 106 | `favor_historia_cineclube_cena` | `elif etapa == "retorno"` |
-| 108 | `favor_historia_cineclube_cena` | `if favor_historia_valor("cineclube", "formato") == "roda"` |
-| 111 | `favor_historia_cineclube_cena` | `else` |
-| 115 | `favor_historia_cineclube_cena` | `elif etapa == "continuidade"` |
+| 112 | `favor_historia_cineclube_cena` | `elif etapa == "retorno"` |
+| 114 | `favor_historia_cineclube_cena` | `if favor_historia_valor("cineclube", "formato") == "roda"` |
+| 118 | `favor_historia_cineclube_cena` | `else` |
+| 120 | `favor_historia_cineclube_cena` | `if favor_historia_valor("cineclube", "formato") == "comentada" and favor_historia_valor("cineclube", "trecho_autorizado")` |
+| 122 | `favor_historia_cineclube_cena` | `else` |
+| 128 | `favor_historia_cineclube_cena` | `if fh_foto == "grupo_autorizado"` |
+| 130 | `favor_historia_cineclube_cena` | `elif fh_foto == "cadeiras"` |
+| 132 | `favor_historia_cineclube_cena` | `if fh_relato is True` |
+| 134 | `favor_historia_cineclube_cena` | `elif fh_relato is False` |
+| 138 | `favor_historia_cineclube_cena` | `elif etapa == "continuidade"` |
+| 149 | `favor_historia_cineclube_cena` | `if favor_historia_valor("cineclube", "mare_estrelas_assistido")` |
+| 151 | `favor_historia_cineclube_cena` | `else` |
 
 </details>
 
@@ -128,7 +136,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 86 | `show favor_ademar alternativo_explicando at favor_corpo_cinema` |
 | 97 | `show favor_ademar alternativo_reacao at favor_corpo_cinema` |
 | 104 | `$ rw_audio_direct("presente")` |
-| 126 | `$ localidades_conteudo_limpar()` |
+| 154 | `$ localidades_conteudo_limpar()` |
 
 </details>
 
@@ -153,11 +161,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 68 | `favor_historia_cineclube_cena` | `call screen favor_folha(_("Sessão comentada"), [(_("Filme · 12 minutos"), _("Portão, toalha, banca, ônibus. Créditos de Rita.")), (_("Depois dos créditos"), _("Trecho separado, autorizado: Ademar e outra pessoa esperam na antiga parada."))], origem=_("Exibição ficcional · duas partes identificadas"), imagem=favor_historia_asset("cine_foto_ademar", "artefatos"))` |
 | 83 | `favor_historia_cineclube_cena` | `call cinema_curta(publico=True)` |
 | 84 | `favor_historia_cineclube_cena` | `call screen favor_folha(_("Sessão de 12 minutos"), [(_("Último quadro"), _("O ônibus vazio vira a esquina. A imagem escurece, entram os créditos."))], origem=_("Quando a rua acorda · montagem de Rita"), imagem=favor_historia_asset("cine_quadros_filme", "artefatos"))` |
-| 105 | `favor_historia_cineclube_cena` | `call favor_historia_presente("cineclube", "cine_cartao_programa", _("Celina oferece o cartão de participante e o programa do formato realizado. Não são vaga garantida nem acesso livre à cabine."))` |
-| 110 | `favor_historia_cineclube_cena` | `call convivencia_trocar_contato("favor_celina")` |
-| 113 | `favor_historia_cineclube_cena` | `call favor_historia_acesso("cineclube", _("Celina oferece uma visita de vinte minutos à cabine, acompanhada e só com materiais autorizados por Rita."))` |
-| 118 | `favor_historia_cineclube_cena` | `call convivencia_trocar_contato("favor_celina")` |
-| 120 | `favor_historia_cineclube_cena` | `call cinema_abertura` |
+| 111 | `favor_historia_cineclube_cena` | `call favor_historia_presente("cineclube", "cine_cartao_programa", fh_cartao)` |
+| 116 | `favor_historia_cineclube_cena` | `call convivencia_trocar_contato("favor_celina")` |
+| 136 | `favor_historia_cineclube_cena` | `call favor_historia_acesso("cineclube", _("Celina oferece uma visita de vinte minutos à cabine, acompanhada e só com materiais autorizados por Rita."))` |
+| 141 | `favor_historia_cineclube_cena` | `call convivencia_trocar_contato("favor_celina")` |
+| 143 | `favor_historia_cineclube_cena` | `call cinema_abertura` |
 
 </details>
 
