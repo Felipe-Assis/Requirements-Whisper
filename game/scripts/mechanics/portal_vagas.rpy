@@ -368,6 +368,7 @@ screen portal_confirmacao(rota):
             text _("Confirmar candidatura") style "nb_titulo"
             text __(vaga["titulo"]) style "nb_texto" size (tam + 2) bold True
             text portal_empresa(rota) style "nb_secao" size tam
+            text __(vaga["produto"]) style "nb_texto" size tam id "portal_confirm_produto"
             text _("Esta escolha define a sua experiência no estágio. Não existe vaga certa, e você não volta a escolher depois de enviar.") style "nb_texto" size tam
             text portal_convite_texto(rota) style "nb_dica" size tam
             hbox:

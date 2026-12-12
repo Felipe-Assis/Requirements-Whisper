@@ -115,6 +115,7 @@ testsuite portal_vagas:
         pause until screen "portal_vagas"
         click id ("portal_detalhes_" + rota)
         click id "portal_candidatar"
+        assert eval renpy.get_widget("portal_confirmacao", "portal_confirm_produto").text[0] == __(portal_vaga(rota)["produto"])
         click id "portal_confirmar"
         advance until "Teste concluído."
         assert eval chosen_job == rota
