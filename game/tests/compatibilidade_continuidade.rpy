@@ -66,13 +66,14 @@ label rw_compat_preparar(rota):
 testsuite compatibilidade_base:
     enabled False
     before testcase:
+        $ renpy._rw_compat_prefs = persistent.im_pular, persistent.im_mapa_lista
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
 
     after testcase:
-        $ persistent.im_pular = False
-        $ persistent.im_mapa_lista = False
+        $ persistent.im_pular, persistent.im_mapa_lista = renpy._rw_compat_prefs
+        $ del renpy._rw_compat_prefs
 
     testcase base_mapa:
         parameter rota = ["saude", "startup", "corporativo"]
@@ -81,7 +82,7 @@ testsuite compatibilidade_base:
         run Call("rw_compat_preparar", rota)
         advance until screen "im_abertura_cartao"
         click id "im_abrir_mapa"
-        advance until screen "im_mapa"
+        advance until screen "im_mapa" timeout 30
         assert eval im_semana_atual == 3 and current_route() == rota
         assert eval not hasattr(store, "joice_conhecida") and not hasattr(store, "im_blocos")
         run FileSave("mapa_" + rota, page="compat76", confirm=False)
@@ -94,7 +95,7 @@ testsuite compatibilidade_base:
         run Call("rw_compat_preparar", "saude")
         advance until screen "im_abertura_cartao"
         click id "im_abrir_mapa"
-        advance until screen "im_mapa"
+        advance until screen "im_mapa" timeout 30
         # O estado preparado escolhe a lista; o mapa já abre nela.
         if eval not renpy.get_screen("im_mapa").scope["lista"]:
             click id "im_lista"
@@ -116,18 +117,21 @@ testsuite compatibilidade_base:
 testsuite compatibilidade_continuidade:
     enabled False
     before testcase:
+        $ renpy._rw_compat_prefs = persistent.im_pular, persistent.im_mapa_lista
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
 
     after testcase:
-        $ persistent.im_pular = False
-        $ persistent.im_mapa_lista = False
+        $ persistent.im_pular, persistent.im_mapa_lista = renpy._rw_compat_prefs
+        $ del renpy._rw_compat_prefs
 
     testcase atual_mapa:
         parameter rota = ["saude", "startup", "corporativo"]
+        # A preferência do perfil pode pular o cartão da semana seguinte.
+        $ persistent.im_pular = False
         run FileLoad("mapa_" + rota, page="compat76", confirm=False)
-        pause until screen "im_mapa"
+        pause until screen "im_mapa" timeout 30
         assert eval rw_compat_diferencas("mapa_" + rota) == {}
         assert eval not joice_conhecida and not contato_joice and not joice_encontros and not joice_fatos
         assert eval joice_entrada_semana is None and not joice_intro_vista
@@ -146,7 +150,7 @@ testsuite compatibilidade_continuidade:
         assert eval not joice_conhecida and not im_noites_inicio
         advance until screen "im_abertura_cartao"
         click id "im_abrir_mapa"
-        advance until screen "im_mapa"
+        advance until screen "im_mapa" timeout 30
         assert eval joice_entrada_semana == 5 and not joice_conhecida
         assert eval joice_local(4) is None and joice_local(5) == "joice_campus"
         assert eval not agenda_noite_disponivel(3, "terca")

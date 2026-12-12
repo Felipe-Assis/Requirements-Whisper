@@ -30,6 +30,11 @@ testsuite calendario_base:
 
 testsuite calendario_carregado:
     enabled False
+    setup:
+        $ renpy._rw_calendario_pular = persistent.im_pular
+    teardown:
+        $ persistent.im_pular = renpy._rw_calendario_pular
+        $ del renpy._rw_calendario_pular
     before testcase:
         if not screen "main_menu":
             run MainMenu(confirm=False)
