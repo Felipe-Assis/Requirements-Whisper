@@ -78,12 +78,14 @@ class Links(HTMLParser):
         attrs = dict(attrs)
         if tag == "base":
             self.base = attrs.get("href")
-        elif tag in ("a", "link", "script", "img", "source"):
+        elif tag in ("a", "link", "script", "img", "source", "audio", "video"):
+            if attrs.get("poster"):
+                self.links.append(attrs["poster"])
             self.links.append(attrs.get("href", attrs.get("src", "")))
 
 checked_links = 0
-for relative in ("integral.html", "sidequests.html", "navegacao.html", "cenarios-direcao-arte.html", "fundos-conteudo-auditoria.html", "_deprecated/integral-antes-localidades-2026-11-12.html"):
-    file = ROOT / "docs/catalogo" / relative
+for file in sorted((ROOT / "docs/catalogo").glob("*.html")):
+    relative = file.name
     parser = Links()
     parser.feed(file.read_text(encoding="utf-8"))
     base = file.parent / (parser.base or "")
