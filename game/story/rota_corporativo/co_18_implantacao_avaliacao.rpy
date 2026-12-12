@@ -23,6 +23,7 @@ label co_18_implantacao_avaliacao:
 
     co_mentora "Boa noite, gente. Vamos por partes: seis passos, um de cada vez, e ninguém pula nenhum."
     $ cg_retirar()
+    call objeto_devolver_caneta("co_mentora") from _objeto_caneta_corporativo_implantacao
     co_qualidade "Lendo. Um: backup verificado. Dois: publicar o Compasso desligado. Três: ativar a camada e a regra."
     co_qualidade "Quatro: carga do histórico. Cinco: testes de fumaça. Seis: ligar o Compasso para os usuários."
     co_qualidade "Critério de parada da carga: zero registro corrompido. Está na RFC, assinado."

@@ -100,6 +100,16 @@ testsuite objetos_uso:
         advance until "Fim do teste do empréstimo."
         assert eval item_caneta and not caneta_emprestada_para and "st_mentora" in caneta_gestos
 
+    testcase caneta_da_copa_volta_na_implantacao:
+        $ chosen_job = "corporativo"
+        $ im_iniciar(8)
+        $ im_local = "cafe"
+        $ rw_acao_resultado = interior_acao("cafe", "emprestar")
+        assert eval rw_acao_resultado and not item_caneta and caneta_emprestada_para == "co_mentora"
+        run Jump("co_18_implantacao_avaliacao")
+        advance until "Você guarda a caneta na mochila."
+        assert eval item_caneta and not caneta_emprestada_para and caneta_gestos == {"co_mentora"}
+
     testcase garrafa_modal_volta_para_mochila:
         run Show("inventory_screen")
         click id "inv_garrafinha"
