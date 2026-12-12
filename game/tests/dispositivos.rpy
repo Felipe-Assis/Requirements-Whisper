@@ -99,6 +99,7 @@ testsuite dispositivos:
         assert eval mochila_hover_imagem() == "item mochila_aberta_vazia_idle"
         $ item_bloco_de_notas = True
         $ item_caneta = True
+        assert eval mochila_resumo() == "4 de 5 itens do kit · Falta Garrafinha"
         $ item_garrafinha = True
         assert eval mochila_estado() == "completa"
         assert eval mochila_hover_imagem() == "item mochila_aberta_completa_idle"
@@ -106,7 +107,7 @@ testsuite dispositivos:
         $ item_caneta = False
         $ caneta_emprestada_para = "developer_requirements"
         assert eval mochila_estado() == "parcial"
-        assert eval "caneta emprestada" in mochila_resumo()
+        assert eval mochila_resumo() == "4 de 5 itens do kit · caneta emprestada"
         $ caneta_emprestada_para = ""
 
     testcase caneta_emprestada_e_devolvida_com_aviso_proprio:

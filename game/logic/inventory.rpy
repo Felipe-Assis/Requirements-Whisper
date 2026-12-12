@@ -1,6 +1,6 @@
 # inventory.rpy
 # Mutador de inventário no store global (sem UI).
-# A UI da Mochila fica em ui/inventory_screen.rpy (mechanics/).
+# A tela da mochila fica em scripts/mechanics/inventory_screen.rpy.
 #
 # Situações diferentes, com avisos próprios:
 # - acesso liberado: a mochila (item_mochila) passa a existir; não é um objeto
@@ -80,12 +80,16 @@ init python:
         return "vazia" if n == 0 else "parcial"
 
     def mochila_resumo():
-        n = len(mochila_itens_do_kit())
-        if mochila_estado() == "completa":
-            return __("Kit preparado: {n} de {total} itens").format(n=n, total=len(KIT_ESSENCIAL))
-        texto = __("{n} de {total} itens do kit").format(n=n, total=len(KIT_ESSENCIAL))
+        itens = mochila_itens_do_kit()
+        n, total = len(itens), len(KIT_ESSENCIAL)
+        if n == total:
+            return __("Kit preparado: {n} de {total} itens").format(n=n, total=total)
+        texto = __("{n} de {total} itens do kit").format(n=n, total=total)
         if store.caneta_emprestada_para:
             texto += __(" · caneta emprestada")
+        elif n == total - 1:
+            falta = next(i for i in KIT_ESSENCIAL if i not in itens)
+            texto += __(" · Falta {item}").format(item=__(ITENS_NOME[falta]))
         return texto
 
     def mochila_hover_imagem():

@@ -17,7 +17,7 @@ init 2 python:
         {"id": "mochila", "tela": None, "alvo": (16, 10, 80, 80),
          "titulo": _("A Mochila"),
          "texto": _("A Mochila fica no canto superior esquerdo e guarda o que você leva com você.")},
-        {"id": "kit", "tela": "inventory_screen", "alvo": (410, 195, 1110, 205),
+        {"id": "kit", "tela": "inventory_screen", "alvo": (410, 165, 1110, 235),
          "titulo": _("O seu kit"),
          "texto": _("Aqui aparecem os objetos que você já tem, como notebook, celular e caneta.")},
         {"id": "celular", "tela": "contacts_screen", "alvo": None,

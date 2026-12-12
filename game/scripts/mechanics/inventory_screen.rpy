@@ -1,7 +1,7 @@
 default selected_item_description = ""
 
 # Tabela de dados dos itens da Mochila (Fase 4.3), na ordem de exibição.
-define ITENS_ORDER = ["notebook", "celular", "bloco_de_notas", "caneta", "garrafinha"]
+define ITENS_ORDER = KIT_ESSENCIAL
 
 # Nome curto que aparece embaixo de cada item.
 define ITENS_NOME = {
