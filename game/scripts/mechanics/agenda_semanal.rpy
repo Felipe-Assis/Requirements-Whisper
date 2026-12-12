@@ -76,7 +76,7 @@ screen agenda_semanal(semana=None, fechar_com_return=False):
                                     if noite in estado["realizadas"]:
                                         text (_("Presença registrada: ") + agenda_resumo_escolha(estado["realizadas"][noite])) style "nb_documento_texto" size tamanho bold True
                                     elif noite in estado["fechadas"]:
-                                        text (_("Ausência · compromisso reservado não realizado") if noite in estado["reservas"] else _("Noite encerrada · sem presença registrada")) style "nb_documento_texto" size tamanho xmaximum 700
+                                        text (_("Ausência · compromisso reservado não realizado") if agenda_falta_noite(pagina, noite) else _("Noite encerrada · sem presença registrada")) style "nb_documento_texto" size tamanho xmaximum 700
                     if agenda_pendente(pagina):
                         text (__("Mudança a combinar. O acordo anterior continua valendo até você falar com {nome}.").format(nome=agenda_mentora_nome())) style "nb_texto" size tamanho xmaximum 1540
                     textbutton (_("Ocultar notas históricas") if historico else _("Ver notas históricas")) style "nb_botao" action ToggleScreenVariable("historico")
@@ -234,7 +234,7 @@ label agenda_noite(semana, noite, mesmo_dia=False):
                 "{i}A tira amarela fica para fora do livro. Seja qual for a escolha da noite, você sabe por onde recomeçar.{/i}"
         elif not agenda_sair:
             call im_executar(semana, _return) from _agenda_executar_noite
-    if not agenda_estado(semana)["realizadas"].get(noite) and agenda_estado(semana)["reservas"].get(noite):
+    if agenda_compromisso(semana, noite) and noite not in agenda_estado(semana)["realizadas"]:
         "{i}Você não participou do compromisso reservado. A falta fica no calendário. Na próxima conversa, dá para organizar outra ocasião.{/i}"
     $ agenda_fechar_noite(semana, noite)
     $ im_encerrar(semana)
@@ -277,10 +277,10 @@ screen im_noite_escolha(semana, noite):
     zorder 180
     default confirmar_saida = False
     default confirmar_aula = None
-    $ estado = agenda_estado(semana, criar=False) or {"reservas": {}, "realizadas": {}}
-    $ reserva = estado["reservas"].get(noite)
+    $ estado = agenda_estado(semana, criar=False) or {"realizadas": {}}
+    $ compromisso = agenda_compromisso(semana, noite)
     $ realizada = estado["realizadas"].get(noite)
-    $ falta = bool(reserva and not realizada)
+    $ falta = bool(compromisso and not realizada)
     $ folhas = len(universidade_caderno.get(current_route(), {}))
     $ custo_min, custo_energia = universidade_custo_aula()
     $ tam = 34 if texto_maior_ativo() else 28
@@ -304,10 +304,10 @@ screen im_noite_escolha(semana, noite):
             text (__ ("{n} min disponíveis · fim às {hora}").format(n=im_minutos, hora=im_hora_texto(im_fim))) style "nb_texto"
             if realizada:
                 text (__("Presença registrada: {atividade}. O restante da noite é livre.").format(atividade=agenda_resumo_escolha(realizada))) style "nb_dica" size (tam - 4) xmaximum 1220
-            elif reserva:
-                text (__("Reserva desta noite: {atividade}. A presença só conta ao participar.").format(atividade=agenda_resumo_escolha(reserva))) style "nb_dica" size (tam - 4) xmaximum 1220
+            elif compromisso:
+                text (__("Compromisso desta noite: {atividade}. A presença só conta ao participar.").format(atividade=agenda_resumo_escolha(compromisso))) style "nb_dica" size (tam - 4) xmaximum 1220
             else:
-                text _("Sem compromisso reservado para esta noite. Aula e grupo dependem de uma reserva na agenda; a sala continua aberta para descanso e consulta.") style "nb_dica" size (tam - 4) xmaximum 1220
+                text _("Sem compromisso para esta noite. A sala continua aberta para descanso e consulta.") style "nb_dica" size (tam - 4) xmaximum 1220
             if confirmar_saida:
                 frame:
                     style "nb_cartao"
@@ -316,7 +316,7 @@ screen im_noite_escolha(semana, noite):
                     vbox:
                         spacing 16
                         text _("Encerrar a noite sem participar?") style "nb_secao" size tam
-                        text (__("Voltar pra casa agora conta como falta de {atividade}. A atividade não gasta tempo nem energia. O estágio segue normalmente, e dá para combinar outra ocasião com {nome}.").format(atividade=agenda_resumo_escolha(reserva), nome=agenda_mentora_nome())) style "nb_texto" size tam xmaximum 1180
+                        text (__("Voltar pra casa agora conta como falta de {atividade}. A atividade não gasta tempo nem energia. O estágio segue normalmente, e dá para combinar outra ocasião com {nome}.").format(atividade=agenda_resumo_escolha(compromisso), nome=agenda_mentora_nome())) style "nb_texto" size tam xmaximum 1180
                         textbutton _("Encerrar e voltar para casa") style "nb_botao" text_size tam id "noite_encerrar_confirmar" action Return("encerrar")
                         textbutton _("Continuar no campus") style "nb_botao" text_size tam id "noite_continuar" action SetScreenVariable("confirmar_saida", False)
             elif confirmar_aula is not None:
@@ -354,7 +354,7 @@ screen im_noite_escolha(semana, noite):
                 if folhas:
                     textbutton _("Consultar as folhas da aula · sem custo") style "nb_botao" text_size (tam - 4) id "noite_consultar" action Show("universidade_apoio", rota=current_route(), origem="campus")
                 textbutton _("Encerrar a noite") style "nb_botao" text_size (tam - 4) id "noite_encerrar" action (SetScreenVariable("confirmar_saida", True) if falta else Return("encerrar"))
-                text (_("Sair agora deixa a reserva como falta. Não custa minutos nem energia.") if falta else __("Você volta para casa; os {n} min que sobram não são usados.").format(n=im_minutos)) style "nb_dica" size (tam - 6) xmaximum 1220
+                text (_("Sair agora registra uma falta. Não custa minutos nem energia.") if falta else __("Você volta para casa; os {n} min que sobram não são usados.").format(n=im_minutos)) style "nb_dica" size (tam - 6) xmaximum 1220
 
 label campus_descansar:
     "{i}Você fecha o caderno, bebe água e descansa por uma hora. Não é preciso preencher todos os espaços do calendário.{/i}"

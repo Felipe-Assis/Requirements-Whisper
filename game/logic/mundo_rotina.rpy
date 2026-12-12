@@ -43,13 +43,11 @@ init python:
     def campus_falta_grupo(rota=None):
         """Semana (atual ou anterior) em que a terça ficou reservada para o grupo e
         passou sem presença, ainda não comentada. 0 quando não há."""
-        if "agenda_estado" not in globals():
+        if "agenda_falta_noite" not in globals():
             return 0
         vistos = store.campus_assuntos_conversados.get(im_rota(rota), set())
         for semana in (store.im_semana_atual, store.im_semana_atual - 1):
-            estado = agenda_estado(semana, rota, criar=False) if semana > 0 else None
-            if (estado and estado["reservas"].get("terca") == "grupo" and "terca" in estado.get("fechadas", [])
-                    and "terca" not in estado.get("realizadas", {}) and ("falta", semana) not in vistos):
+            if (agenda_falta_noite(semana, "terca", rota) == "grupo" and ("falta", semana) not in vistos):
                 return semana
         return 0
 

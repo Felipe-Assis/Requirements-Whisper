@@ -764,8 +764,7 @@ init python:
                 if compromisso in poi.get("acoes", []):
                     noite = getattr(store, "im_bloco_atual", "principal")
                     if noite in ("terca", "quinta"):
-                        estado = agenda_estado(semana, rota)
-                        if estado["reservas"].get(noite) != compromisso:
+                        if agenda_compromisso(semana, noite, rota) != compromisso:
                             continue
                     elif "agenda_noite_disponivel" in globals() and agenda_noite_disponivel(semana, "terca", rota):
                         continue

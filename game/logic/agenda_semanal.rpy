@@ -164,22 +164,46 @@ init python:
             estado["quinta_autorizada"] = True
         return bool(aceita)
 
+    def _agenda_proposta(estado):
+        proposta = dict(estado["reservas"])
+        acordo = estado["acordo"]
+        if acordo is not None:
+            # Confirmar outra noite não muda o compromisso de uma noite já jogada.
+            for noite in AGENDA_NOITES:
+                if noite in estado["fechadas"] or noite in estado["realizadas"]:
+                    if noite in acordo:
+                        proposta[noite] = acordo[noite]
+                    else:
+                        proposta.pop(noite, None)
+        return proposta
+
     def agenda_pendente(semana, rota=None):
         estado = agenda_estado(semana, rota, criar=False)
-        return bool(estado and (estado["pedido_quinta"] or
-            (estado["acordo"] is None and estado["reservas"]) or
-            (estado["acordo"] is not None and estado["acordo"] != estado["reservas"])))
+        return bool(estado and (estado["pedido_quinta"] or _agenda_proposta(estado) != (estado["acordo"] or {})))
 
     def agenda_confirmar(semana, rota=None):
         estado = agenda_estado(semana, rota)
-        estado["acordo"] = dict(estado["reservas"])
+        estado["acordo"] = _agenda_proposta(estado)
         return True
 
+    def agenda_compromisso(semana, noite, rota=None):
+        if not agenda_noite_disponivel(semana, noite, rota):
+            return None
+        estado = agenda_estado(semana, rota, criar=False)
+        if estado:
+            plano = estado["reservas"] if estado["acordo"] is None else estado["acordo"]
+            return plano.get(noite)
+
+    def agenda_falta_noite(semana, noite, rota=None):
+        estado = agenda_estado(semana, rota, criar=False)
+        if estado and noite in estado["fechadas"] and noite not in estado["realizadas"]:
+            return agenda_compromisso(semana, noite, rota)
+
     def agenda_realizar(semana, noite, atividade, rota=None):
-        if not agenda_noite_disponivel(semana, noite, rota) or atividade not in AGENDA_ATIVIDADES:
+        if atividade not in AGENDA_ATIVIDADES or agenda_compromisso(semana, noite, rota) != atividade:
             return False
         estado = agenda_estado(semana, rota)
-        if noite in estado["realizadas"]:
+        if noite in estado["realizadas"] or noite in estado["fechadas"]:
             return False
         estado["realizadas"][noite] = atividade
         return True
@@ -211,11 +235,12 @@ init python:
 
     def agenda_descrever_mudanca(semana, rota=None):
         estado = agenda_estado(semana, rota)
+        proposta = _agenda_proposta(estado)
         linhas = [__("Semana {n} · Estava combinado → Você propõe").format(n=semana)]
         for noite in AGENDA_NOITES:
             anterior = estado["acordo"]
             de = agenda_resumo_escolha(anterior.get(noite)) if anterior is not None else __("Ainda não combinado")
-            para = agenda_resumo_escolha(estado["reservas"].get(noite))
+            para = agenda_resumo_escolha(proposta.get(noite))
             linhas.append(__("{dia}: {anterior} → {atual}.").format(dia=agenda_noite_nome(noite), anterior=de, atual=para))
         return "\n".join(linhas)
 
@@ -251,11 +276,9 @@ init python:
     def agenda_aviso_falta(semana, rota=None):
         # Só lembra a falta da semana anterior e só quando há janela para remarcar.
         rota = rota or current_route()
-        anterior = agenda_estado(semana - 1, rota, criar=False)
-        if not anterior or not any(agenda_editavel(semana, noite, rota) for noite in AGENDA_NOITES):
+        if not any(agenda_editavel(semana, noite, rota) for noite in AGENDA_NOITES):
             return ""
-        faltou = any(anterior["reservas"].get(n) and n in anterior["fechadas"] and n not in anterior["realizadas"]
-                     for n in AGENDA_NOITES)
+        faltou = any(agenda_falta_noite(semana - 1, noite, rota) for noite in AGENDA_NOITES)
         return __(AGENDA_FALAS_MENTORA[rota]["falta"]) if faltou else ""
 
     def agenda_abertura(semana, rota=None):
@@ -269,10 +292,9 @@ init python:
                 "decisao": decisao, "pendente": agenda_pendente(semana, rota)}
 
     def agenda_fala_confirmacao(semana, rota=None):
-        # Chamada antes de agenda_confirmar: compara o acordo anterior com a reserva.
         rota = rota or current_route()
         estado = agenda_estado(semana, rota)
-        antes, agora = estado["acordo"] or {}, estado["reservas"]
+        antes, agora = estado["acordo"] or {}, _agenda_proposta(estado)
         if agora.get("quinta") == "grupo" and antes.get("quinta") != "grupo":
             caso = "grupo_quinta"
         elif any(antes.get(n) and not agora.get(n) for n in AGENDA_NOITES):
@@ -371,7 +393,10 @@ init python:
                 linhas.append(__("Reserva: {atividade}").format(atividade=agenda_resumo_escolha(estado["reservas"].get(noite))))
                 acordo = estado["acordo"]
                 linhas.append(__("Acordo: {atividade}").format(atividade=(agenda_resumo_escolha(acordo.get(noite)) if acordo is not None else __("Ainda não confirmado"))))
-                linhas.append(__("Realizado: {atividade}").format(atividade=(agenda_resumo_escolha(estado["realizadas"][noite]) if noite in estado["realizadas"] else __("Sem presença registrada"))))
+                if agenda_falta_noite(semana, noite, rota):
+                    linhas.append(__("Ausência · compromisso reservado não realizado"))
+                else:
+                    linhas.append(__("Realizado: {atividade}").format(atividade=(agenda_resumo_escolha(estado["realizadas"][noite]) if noite in estado["realizadas"] else __("Sem presença registrada"))))
             documentos.append({"id": "agenda_%s_%s" % (rota, semana), "titulo": __("Agenda · semana {n}").format(n=semana),
                 "origem": im_nome(AGENDA_MENTORES[rota]), "estado": (_("Mudança a combinar") if agenda_pendente(semana, rota) else _("Planejamento registrado")),
                 "corpo": "\n".join(linhas)})

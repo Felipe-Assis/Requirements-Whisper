@@ -199,6 +199,43 @@ testsuite agenda_semanal:
         click id "agenda_virada_comecar"
         advance until "Fim da virada."
 
+    testcase adiar_liberacao_mantem_aula_e_registra_falta:
+        $ rw_agenda_semana = 3
+        $ energia_semana = 8
+        run Jump("rw_agenda_virada")
+        pause until screen "agenda_virada"
+        click id "agenda_virada_rever"
+        pause until screen "agenda_semanal"
+        click id "agenda_aula_quinta"
+        click id "agenda_fechar"
+        pause until screen "choice"
+        click "Confirmar a semana"
+        advance until screen "agenda_virada"
+        click id "agenda_virada_rever"
+        pause until screen "agenda_semanal"
+        click id "agenda_liberar_quinta"
+        click id "agenda_fechar"
+        pause until screen "choice"
+        click "Combinar depois"
+        advance until screen "agenda_virada"
+        assert eval agenda_estado(3)["reservas"] == {} and agenda_estado(3)["acordo"] == {"quinta": "aula"}
+        click id "agenda_virada_comecar"
+        advance until "Fim da virada."
+        $ set_time(18, 30)
+        run Jump("rw_agenda_quinta_inspecao")
+        advance until screen "im_noite_escolha"
+        assert eval renpy.get_widget("im_noite_escolha", "noite_aula") is not None
+        click id "noite_encerrar"
+        pause until eval renpy.get_widget("im_noite_escolha", "noite_encerrar_confirmar") is not None
+        click id "noite_encerrar_confirmar"
+        advance until "Fim da quinta de inspeção."
+        assert eval agenda_falta_noite(3, "quinta") == "aula" and not agenda_estado(3)["realizadas"]
+        assert eval not im_registro_semana(3)["acoes"] and energia_semana == 8
+        $ rw_agenda_semana = 4
+        run Jump("rw_agenda_virada")
+        pause until screen "agenda_virada"
+        assert eval renpy.get_screen("agenda_virada").scope["abertura"]["aviso"] == AGENDA_FALAS_MENTORA["startup"]["falta"]
+
     testcase falta_lembrada_com_nova_janela:
         $ agenda_preparar_semana(3)
         $ agenda_reservar(3, "quinta", "aula")

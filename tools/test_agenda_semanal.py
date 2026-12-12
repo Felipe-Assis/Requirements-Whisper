@@ -322,6 +322,7 @@ class NightBlocksTests(unittest.TestCase):
         self.store.agenda_semanas = {}
         self.store.agenda_semana_atual = 2
         self.store.im_noites_inicio = {'saude': 2}
+        self.store.campus_assuntos_conversados = {}
         self.ns['energia_desconto_bloco'] = lambda: 0
         self.ns['energia_ganhar'] = lambda n, why: setattr(self.store, 'energia_semana', self.store.energia_semana + n)
         self.ns['add_friendship_point'] = lambda cid, value: None
@@ -358,6 +359,48 @@ class NightBlocksTests(unittest.TestCase):
         self.assertEqual({'aula', 'descansar'}, {o['acao'] for o in self.ns['im_opcoes'](3)})
         self.store.energia_semana = 0
         self.assertEqual(['descansar'], [o['acao'] for o in self.ns['im_opcoes'](3)])
+
+    def test_thursday_change_only_takes_effect_after_confirmation(self):
+        for proposta, confirma, vigente in ((None, False, 'aula'), ('grupo', False, 'aula'),
+                                           (None, True, None), ('grupo', True, 'grupo')):
+            with self.subTest(proposta=proposta, confirma=confirma):
+                self.store.agenda_semanas = {}
+                self.store.im_feitas = {}
+                self.store.im_blocos = {}
+                self.ns['agenda_reservar'](3, 'quinta', 'aula')
+                self.ns['agenda_confirmar'](3)
+                self.ns['agenda_liberar'](3, 'quinta')
+                if proposta:
+                    self.ns['agenda_solicitar_quinta'](3)
+                    self.ns['agenda_renegociar_quinta'](3, True)
+                    self.ns['agenda_reservar'](3, 'quinta', proposta)
+                if confirma:
+                    self.ns['agenda_confirmar'](3)
+                self.ns['im_iniciar'](3, bloco='quinta')
+                opcoes = {o['acao'] for o in self.ns['im_opcoes'](3)}
+                self.assertEqual({vigente} if vigente else set(), opcoes & {'aula', 'grupo'})
+                if proposta and not confirma:
+                    self.assertFalse(self.ns['agenda_realizar'](3, 'quinta', proposta))
+                self.ns['agenda_fechar_noite'](3, 'quinta')
+                self.assertEqual(proposta, self.ns['agenda_estado'](3)['reservas'].get('quinta'))
+                self.assertEqual({}, self.ns['agenda_estado'](3)['realizadas'])
+                self.assertEqual(bool(vigente), bool(self.ns['agenda_aviso_falta'](4)))
+                documento = self.ns['agenda_documentos']()[0]['corpo']
+                self.assertEqual(bool(vigente), 'Ausência · compromisso reservado não realizado' in documento)
+
+    def test_confirming_thursday_preserves_tuesdays_missed_agreement(self):
+        self.ns['agenda_reservar'](3, 'terca', 'grupo')
+        self.ns['agenda_confirmar'](3)
+        self.ns['agenda_liberar'](3, 'terca')
+        self.ns['im_iniciar'](3, bloco='terca')
+        self.ns['agenda_fechar_noite'](3, 'terca')
+        self.ns['agenda_reservar'](3, 'quinta', 'aula')
+        self.ns['agenda_confirmar'](3)
+        estado = self.ns['agenda_estado'](3)
+        self.assertEqual({'quinta': 'aula'}, estado['reservas'])
+        self.assertEqual({'terca': 'grupo', 'quinta': 'aula'}, estado['acordo'])
+        self.assertEqual(3, self.ns['campus_falta_grupo']())
+        self.assertFalse(self.ns['agenda_pendente'](3))
 
     def test_legacy_finished_block_is_never_replayed(self):
         record = self.ns['_im_registro_novo']()
