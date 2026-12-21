@@ -1,0 +1,936 @@
+{
+  "cenas": [
+    {
+      "id": "favor-copa_aterro",
+      "cg": "copa_aterro_revisao",
+      "texto": [
+        "Tomás reservou o campo, Danilo confere os pedidos de inscrição e Renato cuida dos avisos da Copa do Aterro. A página nova tem um botão “Garantir vaga” e cinco pedidos para quatro times. Você ajuda a decidir o que ela promete antes de abrir.",
+        "Primeiro vem a regra: quem entra, em que ordem e o que acontece com o quinto time. Depois, a redação. O botão acaba virando “Enviar pedido”, e a página diz que pedido recebido ainda não é confirmado.",
+        "Na semana 6, a manutenção do campo muda o horário da segunda rodada. Os quatro times precisam saber, e o Palmeiras ainda não respondeu. Você ajuda a publicar o aviso novo sem apagar o antigo."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-f/00001",
+          "legenda": "Tomás, Danilo e Renato se reúnem na mesa lateral do abrigo, no parque do Aterro."
+        },
+        {
+          "quadro": "favores-f/00018",
+          "legenda": "O acordo da copa cabe numa folha: quatro times, elenco de cinco a oito e desempate."
+        },
+        {
+          "quadro": "favores-f/00022",
+          "legenda": "Antes de abrir as inscrições, vocês escolhem a regra que vale para todos os pedidos."
+        },
+        {
+          "quadro": "favores-f/00057",
+          "legenda": "Semana 6: a primeira rodada passou, e os três voltam de camisa de time."
+        },
+        {
+          "quadro": "favores-f/00066",
+          "legenda": "No site de teste, a aba Avisos compara o horário antigo e o novo da rodada."
+        },
+        {
+          "quadro": "favores-f/00073",
+          "legenda": "Com a reserva conferida, Tomás explica a troca sem mandar ninguém procurar a última mensagem."
+        }
+      ],
+      "objetos": [],
+      "escolha": {
+        "pergunta": "Cinco pedidos disputam quatro vagas. Qual regra vale antes de abrir as inscrições?",
+        "opcoes": [
+          {
+            "texto": "Ordem dos pedidos completos, com comprovante de recebimento.",
+            "efeito": "Quem tem pendência recebe a lista do que falta, e vale o horário em que o pedido fica completo, por qualquer canal. Até o pedido no papel ganha comprovante. Depois, Danilo mostra a um time na espera quando o pedido dele ficou completo, com a mesma regra para os quatro."
+          },
+          {
+            "texto": "Janela de recebimento; mais de quatro, sorteio registrado.",
+            "efeito": "A velocidade da conexão deixa de dar vantagem. Se chegarem mais de quatro pedidos, há sorteio, e o registro dele é público. O quinto time vê o registro e não precisa adivinhar quem Danilo favoreceu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-mostra",
+      "cg": "favor_mostra",
+      "texto": [
+        "Helena Duarte tenta enfiar uma caixa de bases de papelão embaixo da mesa e anuncia uma atividade pequena: três minutos, na Maré, para mostrar uma tentativa. Você pode falar ou ajudar na montagem.",
+        "Vocês montam três cartões com o exemplo da optativa: o problema, a tentativa e o resultado. Duas pessoas retiraram guarda-chuvas, e ninguém viu a devolução. Helena pede que isso apareça como pergunta, não como promessa.",
+        "No dia, a persiana emperra e a seta fina some na projeção. Você troca a frase “Resolve o empréstimo” por uma que só afirma o que foi observado."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-a/00001",
+          "legenda": "Helena convida você para a mostra de três minutos: falar ou montar."
+        },
+        {
+          "quadro": "favores-a/00007",
+          "legenda": "Os três cartões cabem em seis ordens, e cada uma conta outra história."
+        },
+        {
+          "quadro": "favores-a/00050",
+          "legenda": "No auditório, a projeção traz a frase grande que você precisa corrigir antes de apresentar."
+        },
+        {
+          "quadro": "favores-a/00055",
+          "legenda": "Depois da correção, o telão diz só o observado: duas retiradas e uma pergunta."
+        },
+        {
+          "quadro": "favores-a/00084",
+          "legenda": "Dias depois, Helena volta à sala de estudo com a pergunta que sobrou da mostra."
+        },
+        {
+          "quadro": "favores-a/00109",
+          "legenda": "Na visita de montagem, você ajeita a base para um cartão não esconder o outro."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/cartoes_mostra_petroleo",
+          "nome": "Cartão do problema"
+        },
+        {
+          "arte": "favores/objetos/cartoes_mostra_amarelo",
+          "nome": "Cartão da tentativa"
+        },
+        {
+          "arte": "favores/objetos/cartoes_mostra_branco",
+          "nome": "Cartão do resultado"
+        },
+        {
+          "arte": "favores/objetos/passe_colaborador",
+          "nome": "Passe de colaborador"
+        }
+      ],
+      "escolha": {
+        "pergunta": "A persiana emperra e a seta some na projeção. Como você conduz os três minutos?",
+        "opcoes": [
+          {
+            "texto": "Chamar para a mesa",
+            "efeito": "O público chega perto dos cartões. Duas pessoas ficam no fundo e recebem os cartões ampliados: conseguem ver as duas retiradas, mas da devolução ninguém tem notícia. Um visitante pergunta o que acontece se devolver em outra sala, e Helena guarda a pergunta."
+          },
+          {
+            "texto": "Desenhar um percurso grande",
+            "efeito": "Você desenha uma seta enorme, e a seta que se perdeu volta inteira. Da última fileira dá para segui-la, mas o segundo exemplo fica na mesa e quase ninguém o vê."
+          },
+          {
+            "texto": "Dividir a demonstração com Helena",
+            "efeito": "Helena encena a retirada e você explica o que falta, mantendo o crédito do grupo. As falas saem separadas, e quem chega no meio olha os cartões para entender o começo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-prova",
+      "cg": "favor_prova",
+      "texto": [
+        "Helena Duarte aplica uma prova de consulta com dois casos curtos. A nota vale só para a optativa, e não participar não vira nota zero. Ela quer entender o que você faria e o que ainda precisaria perguntar.",
+        "Na semana de estudo, um colega pede para voltar ao começo. Seu resumo repete “confirmar com a pessoa” seis vezes sem dizer o quê. Você pode treinar perguntas, desenhar o empréstimo de guarda-chuvas ou descansar.",
+        "Na prova, você responde no suporte o que escreveria, e Helena lê o que ficou na ficha. Ela devolve a folha com comentários ao lado das respostas e admite que faltou contexto no enunciado. Se sobrar ponto, você pode completar uma resposta, e as duas versões ficam lado a lado."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-a/00013",
+          "legenda": "Na sala de estudo, Helena apresenta a prova de consulta e o limite de mesa."
+        },
+        {
+          "quadro": "favores-a/00020",
+          "legenda": "Trinta minutos antes, você escolhe entre treinar perguntas, desenhar o fluxo ou descansar."
+        },
+        {
+          "quadro": "favores-a/00069",
+          "legenda": "Na primeira questão, você mexe no suporte de guarda-chuvas em vez de só descrever."
+        },
+        {
+          "quadro": "favores-a/00070",
+          "legenda": "A segunda questão deixa prazo e responsável sem definição, e você precisa lidar com isso."
+        },
+        {
+          "quadro": "favores-a/00092",
+          "legenda": "Na devolutiva, Helena senta à mesa com as folhas e começa pelo próprio enunciado."
+        },
+        {
+          "quadro": "favores-a/00111",
+          "legenda": "Já à noite, Helena retoma com você o caso do fechamento da sala."
+        }
+      ],
+      "objetos": [],
+      "escolha": {
+        "pergunta": "Questão 2: avisar a pessoa responsável quando a devolução atrasar. O enunciado não diz o prazo nem quem é essa pessoa. O que você responde?",
+        "opcoes": [
+          {
+            "texto": "Perguntar prazo e responsável antes de definir o aviso",
+            "efeito": "Helena anota que a sua pergunta deixou visível o que faltava no enunciado."
+          },
+          {
+            "texto": "Propor fechamento da sala, explicitamente como hipótese",
+            "efeito": "Helena diz que você mostrou um caminho e onde precisava confirmar."
+          },
+          {
+            "texto": "Definir aviso a quem pegou emprestado, às 18h",
+            "efeito": "Helena pergunta de onde vieram as 18h. Pode fazer sentido como hipótese, mas faltou dizer que era uma."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-concurso_joice",
+      "cg": "j3",
+      "texto": [
+        "Joice passou duas vezes pelo cartaz do concurso do Mercado das Oficinas fingindo olhar a loja do lado. Na terceira, pegou o regulamento. Quer levar a peça que estuda e pede 45 minutos no ateliê para você anotar enquanto ela observa.",
+        "Nina, que prova a peça, avisa que a costura puxa quando levanta o braço. Você anota os movimentos que Joice quer observar, e Nina pode parar a qualquer momento. Joice marca a linha, desmancha e só depois de dormir aceita a mudança.",
+        "Na semana 6, você ajuda a escolher como inscrever a versão simplificada. Quem assina a decisão é Joice, e o resultado no evento depende do caminho."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-d/00062",
+          "legenda": "Joice conta, no ateliê do Mercado das Oficinas, que acabou pegando o regulamento."
+        },
+        {
+          "quadro": "favores-d/00068",
+          "legenda": "Nina mostra onde a costura puxa quando levanta o braço."
+        },
+        {
+          "quadro": "favores-d/00069",
+          "legenda": "Você escolhe como anotar o movimento: repetir devagar, comparar com a peça ou esconder a área."
+        },
+        {
+          "quadro": "favores-d/00110",
+          "legenda": "A ficha do concurso abre três jeitos de inscrever a peça simplificada."
+        },
+        {
+          "quadro": "favores-d/00139",
+          "legenda": "No dia do evento, Joice sobe ao palco com a peça simplificada no manequim."
+        },
+        {
+          "quadro": "favores-d/00159",
+          "legenda": "Depois do evento, Joice conversa com você sobre o resultado na sala de estudo."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/carretel_coral",
+          "nome": "Carretel coral"
+        },
+        {
+          "arte": "favores/objetos/manequim_peca",
+          "nome": "Manequim com a peça"
+        },
+        {
+          "arte": "favores/objetos/amostra_tecido",
+          "nome": "Amostra de tecido"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Como Joice inscreve a versão simplificada da peça?",
+        "opcoes": [
+          {
+            "texto": "Sugerir uma versão menor e acabada",
+            "efeito": "Menos acessórios, mais acabamento. No evento, o júri elogia a clareza e pede mais variedade. A peça não fica entre as premiadas, Joice fica um pouco frustrada e continua gostando dela."
+          },
+          {
+            "texto": "Sugerir o protótipo com limites declarados",
+            "efeito": "O processo fica visível, e o acabamento ainda pesa. O júri reconhece o processo, aponta acabamento pendente e não dá prêmio."
+          },
+          {
+            "texto": "Sugerir a mostra sem julgamento",
+            "efeito": "Joice retira a modalidade competitiva dentro do prazo. Sem júri, sobra mais tempo para conversar com quem para e olha."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-feira",
+      "cg": "favor_feira",
+      "texto": [
+        "Na Praça das Palmeiras, Dona Nair endireita uma etiqueta e resolve deixá-la torta. A feira das coisas que ainda servem tem um rádio teimoso, uma luminária, uma caixa de costura e um caderno de receitas com uma mancha em cima do tempo do forno.",
+        "Ela pergunta se você tem uma hora para passear e avisa que não precisa levar nada para a visita valer. Olhar não troca nem empresta objeto nenhum.",
+        "Você escolhe com o que sai: a luminária emprestada até a mesa de retirada da semana 8, o desenho da curva dela ou a cópia da receita. Na semana 8, Nair confere as devoluções e risca a linha onde vocês anotaram dona e prazo."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-b/00115",
+          "legenda": "A feira da praça começa com Dona Nair e uma mesa de objetos usados."
+        },
+        {
+          "quadro": "favores-b/00117",
+          "legenda": "Dona Nair convida você a passear pelas mesas, sem obrigação de levar nada."
+        },
+        {
+          "quadro": "favores-b/00119",
+          "legenda": "A folha mostra a condição de cada objeto: troca, empréstimo, só olhar ou só exposição."
+        },
+        {
+          "quadro": "favores-b/00120",
+          "legenda": "Nair apresenta a luminária verde, sentada à mesa sob a sombra das árvores."
+        },
+        {
+          "quadro": "favores-b/00121",
+          "legenda": "São quatro caminhos: testar a luminária, trocar, desenhar a curva ou copiar a receita."
+        },
+        {
+          "quadro": "favores-b/00128",
+          "legenda": "Na semana 8, Nair deixa espaço na mesa para conferir as devoluções."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/feira_luminaria",
+          "nome": "Luminária"
+        },
+        {
+          "arte": "favores/objetos/feira_caixa_costura",
+          "nome": "Caixa de costura"
+        },
+        {
+          "arte": "favores/objetos/feira_caderno_receitas",
+          "nome": "Caderno de receitas"
+        },
+        {
+          "arte": "favores/objetos/feira_radio",
+          "nome": "Rádio remendado"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Você tem uma hora entre as mesas da feira. O que leva dela?",
+        "opcoes": [
+          {
+            "texto": "Testar a luminária e combinar devolução",
+            "efeito": "A luminária vai emprestada, com dona e prazo anotados, até a mesa de retirada da semana 8. Se a devolução não for possível, ela só é testada ali na mesa."
+          },
+          {
+            "texto": "Desenhar a curva da luminária",
+            "efeito": "Você fica com o desenho, e a luminária continua na mesa de Nair."
+          },
+          {
+            "texto": "Copiar a receita, anotando a lacuna",
+            "efeito": "Você copia a receita e escreve “conferir” no tempo do forno, que sumiu embaixo da mancha, em vez de inventar um número."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-jantar",
+      "cg": "favor_jantar",
+      "texto": [
+        "Rafa boceja no meio da cozinha e avisa que é uma coisa pequena. Guto corrige: são sete pessoas. Lia combinou macarrão para três.",
+        "Lia quer comer com os outros, não ficar ouvindo todo mundo comer. Você tem uma hora e uma cozinha com regras: o pote marcado tem dono, a mesa extensível bloqueia a passagem até a pia e a panela de Rafa só sai com consentimento, e volta limpa.",
+        "Você escolhe uma tarefa, pôr a mesa ou lavar os utensílios, e decide a panela: deixar lavada na cozinha ou levar e devolver, se houver prazo. Mais tarde, a cozinha propõe uma prateleira comunitária, sem mexer nos potes particulares."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-a/00022",
+          "legenda": "Rafa boceja na cozinha e chama você para uma refeição que ainda vai crescer."
+        },
+        {
+          "quadro": "favores-a/00024",
+          "legenda": "Lia chega de avental, e ninguém tinha avisado que eram sete."
+        },
+        {
+          "quadro": "favores-a/00029",
+          "legenda": "Para Lia a conta não fecha, e Guto achava que cada um traria algo."
+        },
+        {
+          "quadro": "favores-a/00033",
+          "legenda": "A folha lista o que chegou: arroz, legumes, a salada de Mari, um pote fechado."
+        },
+        {
+          "quadro": "favores-a/00034",
+          "legenda": "Lia, com o pano de prato nas mãos, deixa claro o que quer da refeição."
+        },
+        {
+          "quadro": "favores-a/00039",
+          "legenda": "Você põe a mesa, e alguém testa a passagem até a pia antes de todos sentarem."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/jantar_panela_funda",
+          "nome": "Panela funda de Rafa"
+        },
+        {
+          "arte": "favores/objetos/jantar_mesa_recolhida",
+          "nome": "Mesa recolhida"
+        },
+        {
+          "arte": "favores/objetos/jantar_bilhete_tigela",
+          "nome": "Salada de Mari sob o bilhete"
+        },
+        {
+          "arte": "favores/objetos/jantar_prateleira_comunitaria",
+          "nome": "Prateleira comunitária"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Sete pessoas, uma hora e comida para três. O que a refeição vai ser?",
+        "opcoes": [
+          {
+            "texto": "Arroz com legumes e a salada",
+            "efeito": "Vira um prato só, com molho guardado com autorização, mesa recolhida e cadeiras fora da passagem. Depois Lia diz que o macarrão ficou para outro dia e que dessa vez não perdeu a conversa."
+          },
+          {
+            "texto": "Dois momentos, depois de consultar os convidados",
+            "efeito": "Lia e você comem no primeiro. Guto serve o segundo grupo e lava a tábua, e Rafa fica para limpar e guardar as cadeiras."
+          },
+          {
+            "texto": "Reunir somente contribuições confirmadas",
+            "efeito": "Entram pão, fruta e a salada que já estava lá. “Vejo o que consigo” não entra na conta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-cineclube",
+      "cg": "favor_cineclube",
+      "texto": [
+        "Celina chama você para conferir a sessão do cineclube antes de ela começar. A cópia de “Quando a rua acorda” chegou e termina em 12 minutos, com um ônibus vazio virando a esquina. Celina lembrava de outra última cena.",
+        "Seu Ademar, que aparece conversando numa antiga parada, perguntou se teria tempo de fala. Na cópia que chegou, a conversa dele não está. Ele topa conversar se combinarem antes: não quer surpresa diante do público.",
+        "Você ajuda a decidir o que o cartaz anuncia e depois participa da sessão. No fim, escolhe se autoriza uma lembrança do grupo e se guarda por escrito o relato de Ademar."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-c/00032",
+          "legenda": "No foyer do cinema, Celina chama você para conferir a sessão e o cartaz."
+        },
+        {
+          "quadro": "favores-c/00034",
+          "legenda": "Quatro quadros da cópia: portão, toalha, banca de frutas e ônibus vazio."
+        },
+        {
+          "quadro": "favores-c/00035",
+          "legenda": "Celina abre o envelope da montadora e percebe que o filme termina antes do esperado."
+        },
+        {
+          "quadro": "favores-c/00043",
+          "legenda": "Três jeitos de anunciar a sessão, cada um com o que a cópia e Ademar permitem."
+        },
+        {
+          "quadro": "favores-c/00067",
+          "legenda": "No dia da sessão, Celina e Ademar esperam o público na sala de projeção."
+        },
+        {
+          "quadro": "favores-c/00090",
+          "legenda": "Dias depois, o programa corrigido está preso ao lado do cartaz, no foyer."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/cine_cartao_participante",
+          "nome": "Cartão de participante"
+        },
+        {
+          "arte": "favores/objetos/cine_programa",
+          "nome": "Programa da sessão"
+        },
+        {
+          "arte": "favores/objetos/cine_envelope",
+          "nome": "Envelope da montadora"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Qual sessão o cartaz pode anunciar?",
+        "opcoes": [
+          {
+            "texto": "Exibir a curta com aviso antes da sessão",
+            "efeito": "O cartaz diz 12 minutos e que o ônibus encerra o filme. Ademar vem como espectador."
+          },
+          {
+            "texto": "Pedir autorização para um trecho separado",
+            "efeito": "Celina pede autorização a Rita e a Ademar. Até a resposta, o trecho não pode ser exibido nem colado ao filme. Na sessão, ele aparece à parte, depois dos créditos."
+          },
+          {
+            "texto": "Fazer uma roda de relatos",
+            "efeito": "A roda acontece entre as fileiras, com o projetor desligado. A exibição longa continua sem cópia e sem data, e Celina não a anuncia como assistida."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-varal_chuva",
+      "cg": "favor_varal_chuva",
+      "texto": [
+        "Depois de uma chuva forte, o abrigo do parque ficou pequeno para a exposição. Dora retira uma etiqueta molhada e avisa que as peças úmidas vão para secagem. Iara guarda no envelope três fotos da própria janela.",
+        "Iara quer mostrar as três juntas, porque só em conjunto o dia aparece mudando: manhã, tarde e noite. Na corda sobram três pregadores livres, e a passagem central precisa continuar aberta.",
+        "Você decide com as duas o que sobe no varal hoje. O que fica de fora não some: cada caminho diz o que acontece com as fotos depois."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-b/00078",
+          "legenda": "No abrigo depois da chuva, a mostra ficou menor do que o planejado."
+        },
+        {
+          "quadro": "favores-b/00083",
+          "legenda": "Dora prende uma etiqueta enquanto Iara segura o envelope com as três fotos."
+        },
+        {
+          "quadro": "favores-b/00087",
+          "legenda": "Na corda, três pregadores livres deixam Iara comparar as fotos antes de decidir."
+        },
+        {
+          "quadro": "favores-b/00091",
+          "legenda": "Três propostas para o varal, e nenhuma mostra tudo."
+        },
+        {
+          "quadro": "favores-b/00109",
+          "legenda": "Se vocês escolheram o rodízio, as três janelas acabam juntas na corda."
+        },
+        {
+          "quadro": "favores-b/00125",
+          "legenda": "Iara quer saber onde você pôs a impressão da janela da tarde."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/varal_linha",
+          "nome": "Linha com pregadores"
+        },
+        {
+          "arte": "favores/artefatos/varal_impressao_tarde",
+          "nome": "Impressão da janela da tarde"
+        }
+      ],
+      "escolha": {
+        "pergunta": "O abrigo não comporta tudo. O que aparece hoje?",
+        "opcoes": [
+          {
+            "texto": "Rodízio anunciado, com as três janelas juntas depois",
+            "efeito": "O primeiro grupo sobe agora. Dora faz a troca depois que você sai e avisa os horários na entrada. O segundo grupo traz as três janelas quando a mãe de Iara chegar, sem hora marcada."
+          },
+          {
+            "texto": "Foto da tarde e história contada por Iara",
+            "efeito": "Só a foto da tarde sobe no varal, com a etiqueta de Iara. Ela conta a história a quem parar para perguntar, e as outras duas voltam ao envelope."
+          },
+          {
+            "texto": "Guardar o conjunto para uma etapa a confirmar",
+            "efeito": "Sobem obras menores, e as três janelas ficam protegidas. O aviso diz “data em confirmação”, sem número inventado."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-campus_avesso",
+      "cg": "favor_campus_avesso",
+      "texto": [
+        "Joice alinha o cartaz no mural e desiste: agora o cartaz está reto e o prédio parece torto. O convite é contar o campus em três fotos, em dois passeios, e decidir no fim o que fazer com elas.",
+        "No primeiro passeio, você escolhe o que fez você parar: o banco remendado, a placa de silêncio ou as janelas do corredor. Uma pessoa pede para não aparecer na foto, e você espera ela passar ou muda o ângulo.",
+        "Na mesa, vocês dão título à série e testam a ordem das fotos. Joice lê cada ordem como uma pequena história. Só depois decidem o destino da série."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-d/00073",
+          "legenda": "Joice procura o melhor lugar para o cartaz antes de contar o convite."
+        },
+        {
+          "quadro": "favores-d/00077",
+          "legenda": "Antes de fotografar, você escolhe o que fez você parar: banco, placa ou janelas."
+        },
+        {
+          "quadro": "favores-d/00113",
+          "legenda": "Outra semana, outra luz: vocês voltam ao banco do primeiro passeio."
+        },
+        {
+          "quadro": "favores-d/00119",
+          "legenda": "Com as três fotos na mesa, Joice testa o título da série."
+        },
+        {
+          "quadro": "favores-d/00123",
+          "legenda": "A mesa de montagem deixa você trocar a ordem das fotos antes de fechar a série."
+        },
+        {
+          "quadro": "favores-d/00127",
+          "legenda": "Joice avisa que as fotos podem entrar na mostra do campus, com o nome de vocês."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/campus_camera",
+          "nome": "Câmera emprestada"
+        },
+        {
+          "arte": "favores/objetos/campus_suporte_fotos",
+          "nome": "Suporte para três imagens"
+        },
+        {
+          "arte": "favores/artefatos/campus_foto_banco",
+          "nome": "Foto do banco"
+        }
+      ],
+      "escolha": {
+        "pergunta": "A série de três fotos está montada. Para onde ela vai?",
+        "opcoes": [
+          {
+            "texto": "Concurso e exposição dentro do campus",
+            "efeito": "A série entra na mostra do campus, com o crédito de vocês e sem promessa de prêmio. Depois, Joice confere a lista e os nomes de vocês continuam sem aparecer."
+          },
+          {
+            "texto": "Mural do campus, sem concurso",
+            "efeito": "Vai para o mural, sem concurso e sem lista de classificação. Joice vê alguém voltar para olhar a última foto e reconhece de longe a ordem de vocês."
+          },
+          {
+            "texto": "Álbum privado, sem exposição",
+            "efeito": "A série fica no seu celular, só entre vocês, e nada vai ao mural."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-foto_joice",
+      "cg": "j2_orla",
+      "texto": [
+        "Joice tem muitas fotos dos trabalhos e quase nenhuma dela de que goste. Pede um passeio com algumas fotos, sem produção, e uma imagem em que não esteja segurando nada para provar que fez alguma coisa.",
+        "Vocês escolhem um banco, na orla de Botafogo ou no café, se a chuva apertar. Joice testa uma pose, recolhe o braço e descobre o que fazer com as mãos. Quando alguém entra ao fundo, você espera passar para fotografar.",
+        "Das duas fotos, quem escolhe qual guardar é Joice: a do riso ou a tranquila. Ela também pode preferir ficar só com o passeio e apagar as duas. Se autorizar, você guarda uma cópia só sua, fora de perfil e de grupo."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-e/00052",
+          "legenda": "Joice propõe um passeio na orla de Botafogo para tirar fotos dela."
+        },
+        {
+          "quadro": "favores-e/00056",
+          "legenda": "No banco, Joice testa uma pose e descobre o que fazer com as mãos."
+        },
+        {
+          "quadro": "favores-e/00059",
+          "legenda": "Entre uma foto e outra, você escolhe como conduzir a conversa."
+        },
+        {
+          "quadro": "favores-e/00062",
+          "legenda": "A folha mostra as duas fotos, riso e tranquila, ainda sem destino."
+        },
+        {
+          "quadro": "favores-e/00063",
+          "legenda": "Joice decide qual foto fica, e a escolha é dela."
+        },
+        {
+          "quadro": "favores-e/00073",
+          "legenda": "Na sala de estudo, Joice mostra onde pôs a foto: perto do copo de lápis."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/foto_joice_moldura",
+          "nome": "Moldura pequena"
+        },
+        {
+          "arte": "favores/objetos/foto_joice_bilhete",
+          "nome": "Bilhete"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Joice autoriza uma cópia privada da foto que escolheu. O que você faz?",
+        "opcoes": [
+          {
+            "texto": "Entregar e guardar a cópia privada autorizada",
+            "efeito": "Você fica com uma cópia só sua, fora de perfil e de grupo. Depois Joice oferece uma moldura com a foto impressa, ou um bilhete se você preferir."
+          },
+          {
+            "texto": "Entregar sem guardar cópia",
+            "efeito": "A foto fica só com Joice, e a lembrança do passeio é de vocês. Mais tarde ela oferece um bilhete, sem retrato anexado."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-portfolio",
+      "cg": "favor_portfolio",
+      "texto": [
+        "Nara expõe uma arara numa banca do corredor da Galeria Estação, e agora acham que ela só faz bicho para estampa. Ela também faz histórias pequenas, como a sombra de um varal atravessando uma janela, e fala baixinho quando as mostra.",
+        "Você tem 45 minutos para revisar com ela a apresentação de três trabalhos autorizados: a arara, “Janela às seis” e duas tentativas de impressão. A amostra pública mostra só a capa e uma ou duas páginas. O final fica no caderno completo.",
+        "Vocês escolhem qual imagem abre a vitrine, quantas páginas aparecem e que legenda acompanha a janela. Nada é publicado antes de Nara aprovar a placa."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-b/00001",
+          "legenda": "Nara espera no corredor da galeria com o caderno de histórias pequenas."
+        },
+        {
+          "quadro": "favores-b/00006",
+          "legenda": "Três trabalhos autorizados: a arara, “Janela às seis” e as duas impressões."
+        },
+        {
+          "quadro": "favores-b/00007",
+          "legenda": "Nara mostra a arara com carinho, mas não quer morar dentro do bico."
+        },
+        {
+          "quadro": "favores-b/00008",
+          "legenda": "Duas ordens de abertura: pela janela, por tema, ou pelas impressões, por processo."
+        },
+        {
+          "quadro": "favores-b/00014",
+          "legenda": "A placa final reúne mudança, amostra, legenda e crédito para Nara aprovar."
+        },
+        {
+          "quadro": "favores-b/00051",
+          "legenda": "No retorno, Nara conta como o público reagiu à placa revista."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/nara_zine",
+          "nome": "Zine As casas acordadas"
+        },
+        {
+          "arte": "favores/objetos/nara_expositor",
+          "nome": "Expositor da banca"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Qual imagem abre a vitrine de Nara?",
+        "opcoes": [
+          {
+            "texto": "Abrir pela janela e organizar por tema",
+            "efeito": "A primeira imagem passa a ser a janela às seis, e a arara entra depois, em Encomendas. Nara diz que agora parece a voz dela quando esquece de ter vergonha."
+          },
+          {
+            "texto": "Abrir pelas impressões e organizar por processo",
+            "efeito": "A primeira imagem é o par de impressões, sem “antes e depois”, porque as duas têm valor para Nara. A história pequena vem em seguida, e a arara aparece como outro uso da técnica."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-catalogo",
+      "cg": "favor_catalogo",
+      "texto": [
+        "Sérgio atende o telefone segurando uma luminária cuja haste cede. A página da loja diz que ele tem uma igualzinha, mas a verde está reservada. A página, segundo ele, diz muita coisa.",
+        "Você revisa com ele três objetos e o que cada um realmente tem: a luminária verde, reservada até sexta, a caixa de costura, disponível para consulta, e o vaso azul, um exemplo já entregue. O botão “Comprar” promete o que ninguém faz por essa página.",
+        "Sérgio fez duas páginas que dizem a verdade em ordens diferentes. Você escolhe como abrir a loja e como manter o cartão atualizado. Mais tarde, a luminária sai do balcão, e ele atualiza a página sozinho."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-b/00017",
+          "legenda": "Sérgio, no balcão da galeria, tenta atender o telefone e sustentar a luminária."
+        },
+        {
+          "quadro": "favores-b/00023",
+          "legenda": "Três objetos, três condições: reservada, disponível para consulta e já entregue."
+        },
+        {
+          "quadro": "favores-b/00026",
+          "legenda": "As duas páginas da loja: uma pelo que se consulta agora, outra com peças e histórias."
+        },
+        {
+          "quadro": "favores-b/00060",
+          "legenda": "O expositor do balcão repete o arranjo da página que vocês aprovaram."
+        },
+        {
+          "quadro": "favores-b/00062",
+          "legenda": "Na caixa, a descrição “risco pequeno” faz você perguntar: pequeno quanto?"
+        },
+        {
+          "quadro": "favores-b/00098",
+          "legenda": "Sérgio reserva a bancada de reparos e deixa você segurar uma dobradiça de teste."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/sergio_luminaria",
+          "nome": "Luminária verde"
+        },
+        {
+          "arte": "favores/objetos/sergio_caixa",
+          "nome": "Caixa de costura"
+        },
+        {
+          "arte": "favores/objetos/sergio_vaso",
+          "nome": "Vaso azul"
+        },
+        {
+          "arte": "favores/objetos/sergio_expositor_catalogo",
+          "nome": "Expositor do catálogo"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Sérgio fez duas páginas verdadeiras. Qual abre a loja?",
+        "opcoes": [
+          {
+            "texto": "Abrir pelo que pode ser consultado agora",
+            "efeito": "A caixa vem primeiro, a luminária fica em Reservados e o vaso vai para o arquivo de reparos, sem convite de compra. Sérgio sente falta de ver as três fotos ao mesmo tempo."
+          },
+          {
+            "texto": "Manter peças e histórias com estados ao lado",
+            "efeito": "Cada peça única conta de onde veio e traz o estado ao lado: disponível para consulta, reservada até sexta, exemplo já entregue. Quem lê vê quais ainda estão ali."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-academia",
+      "cg": "favor_academia",
+      "texto": [
+        "Antônio muda uma tachinha de lugar, e a folha do mural fica ainda mais torta. No quadro está “Quarta, 16h — turma aberta”. Na mesa, “Conversar com Antônio para confirmar”.",
+        "“Aberta” queria dizer que a turma recebe gente nova, mas alguém entendeu que a vaga estava garantida. Você tem 45 minutos para ajudá-lo a organizar a página do Passo Livre sem prometer o que ele não prometeu.",
+        "Você escolhe como pedir a primeira visita e o que destacar: o caminho até a recepção ou o que perguntar antes de vir. No fim, Antônio entrega um cartão do grupo ainda sem carimbo, e avisa que o papel não confirma vaga nem presença."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-b/00032",
+          "legenda": "Na recepção da academia, Antônio ajeita o mural da turma aberta."
+        },
+        {
+          "quadro": "favores-b/00037",
+          "legenda": "A folha separa o horário regular, o caminho observado e o cartão de resposta."
+        },
+        {
+          "quadro": "favores-b/00038",
+          "legenda": "Antônio aponta o mural onde “turma aberta” deu a entender que havia vaga."
+        },
+        {
+          "quadro": "favores-b/00039",
+          "legenda": "Duas formas de pedir a primeira visita: mostrar horários e contato ou deixar um pedido."
+        },
+        {
+          "quadro": "favores-b/00070",
+          "legenda": "Depois, Antônio já usa o banco de apoio, com um pote e uma colher pequena."
+        },
+        {
+          "quadro": "favores-b/00102",
+          "legenda": "No estúdio, Antônio recebe você no horário confirmado para conhecer o grupo."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/academia_banco",
+          "nome": "Banco de apoio"
+        },
+        {
+          "arte": "favores/objetos/academia_cartao_sem_carimbos",
+          "nome": "Cartão do grupo, sem carimbo"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Como a página deve pedir a primeira visita?",
+        "opcoes": [
+          {
+            "texto": "Mostrar horários e contato",
+            "efeito": "A pessoa conversa com Antônio antes de sair de casa, e não há contador de vagas. Ele prefere receber perguntas que consegue responder a uma promessa que não fez."
+          },
+          {
+            "texto": "Permitir pedido com confirmação posterior",
+            "efeito": "O pedido aparece como registrado, aguardando resposta de Antônio. Ajuda a organizar quem perguntou, mas a resposta não pode ficar escondida numa tela bonita. Depois, ele conta que “recebi” não virou “pode vir”."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-voluntariado",
+      "cg": "favor_voluntariado",
+      "texto": [
+        "Aline prende uma faixa com o cotovelo. No cartaz, as duas oficinas cabem. Na sala do Centro Pontes, os horários se sobrepõem. Ela pede 45 minutos e jura que não está recrutando você escondido para sábado.",
+        "A folha mostra quem cabe no papel: Aline e Rosa confirmadas, Davi esperando resposta e um cartão vazio que não representa ninguém. Aline admite que leu “ajudar” e completou o resto sozinha.",
+        "Você ajuda a decidir um sábado possível. Depois do sábado, Aline cola um aviso novo no mural e conta o que coube. Ouvir o relato não vale presença na oficina, e o mural diz isso."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-c/00001",
+          "legenda": "Na sala comunitária, Aline prende a faixa com as duas oficinas sobrepostas."
+        },
+        {
+          "quadro": "favores-c/00006",
+          "legenda": "A lista de disponibilidades separa quem confirmou de quem ainda não respondeu."
+        },
+        {
+          "quadro": "favores-c/00008",
+          "legenda": "Aline vira o cartão vazio para usar de rascunho."
+        },
+        {
+          "quadro": "favores-c/00009",
+          "legenda": "Duas opções de sábado, cada uma com o que promete e o que deixa para depois."
+        },
+        {
+          "quadro": "favores-c/00048",
+          "legenda": "Depois do sábado, o mural conta o que aconteceu e o que não aconteceu."
+        },
+        {
+          "quadro": "favores-c/00077",
+          "legenda": "Na sala de fazer, Aline reserva um horário para você montar seu próprio caderno."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/pontes_caderno_amarelo",
+          "nome": "Caderno amarelo de Aline"
+        },
+        {
+          "arte": "favores/objetos/pontes_gancho_com_chave",
+          "nome": "Chave da sala de fazer"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Como fica o sábado das oficinas?",
+        "opcoes": [
+          {
+            "texto": "Manhã confirmada e tarde explicitamente pendente",
+            "efeito": "Cadernos de 10h às 12h, com Aline e o apoio de Rosa. Os carimbos, das 14h às 16h, só acontecem se Davi confirmar, e Aline avisa antes do sábado."
+          },
+          {
+            "texto": "Uma oficina menor pela manhã",
+            "efeito": "Só os cadernos, de 10h às 12h. Os carimbos ficam para uma próxima data a combinar, e ninguém cobre um turno imaginário."
+          }
+        ]
+      }
+    },
+    {
+      "id": "favor-animais",
+      "cg": "favor_animais",
+      "texto": [
+        "No plantão do Pátio Animal, Bento endireita os folhetos enquanto Pingo, seu cão caramelo, dorme fora da passagem. Jujuba, a cadela da foto, mora num lar temporário com alguém da equipe enquanto procuram um lar que combine com ela.",
+        "A foto parece lamber a tela, e o texto parece dar bronca. Bento quer um meio do caminho: dar vontade de conhecer e de perguntar, sem apertar o passo de ninguém.",
+        "Você revisa os cartões com ele. Jujuba demora a se aproximar de pessoas novas, a convivência com outros animais continua em aberto e o próximo passo é só uma conversa com a equipe. Nada ali confirma visita, adoção ou retirada."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-c/00017",
+          "legenda": "Pingo dorme no chão do plantão enquanto Bento arruma os folhetos."
+        },
+        {
+          "quadro": "favores-c/00022",
+          "legenda": "As notas sobre Jujuba mostram o que ela faz e o que ainda é pergunta."
+        },
+        {
+          "quadro": "favores-c/00023",
+          "legenda": "Pingo estica a pata, e Bento recua a cadeira para dar espaço."
+        },
+        {
+          "quadro": "favores-c/00025",
+          "legenda": "Dois formatos de página: começar pelo dia de Jujuba ou pelo convite a um encontro."
+        },
+        {
+          "quadro": "favores-c/00028",
+          "legenda": "Antes de aprovar, os cartões dizem onde Jujuba está e o que vem depois."
+        },
+        {
+          "quadro": "favores-c/00086",
+          "legenda": "Num passeio combinado, Pingo para duas vezes no mesmo canto, e Bento espera."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/bento_caderno_campo",
+          "nome": "Caderno de campo"
+        },
+        {
+          "arte": "favores/objetos/bento_tigela",
+          "nome": "Tigela de água"
+        },
+        {
+          "arte": "favores/artefatos/jujuba_foto_bola",
+          "nome": "Foto de Jujuba com a bola"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Como a página de Jujuba deve começar?",
+        "opcoes": [
+          {
+            "texto": "Começar por um pouco do dia de Jujuba",
+            "efeito": "A página abre com a foto da bola, depois as observações, a pergunta aberta e o convite para conversar com a equipe. O retrato de focinho vem depois."
+          },
+          {
+            "texto": "Começar pelo convite a um encontro acompanhado",
+            "efeito": "A página abre convidando para conversar sobre conhecer Jujuba e só depois mostra a rotina, a aproximação gradual e a pergunta sobre outros animais."
+          }
+        ]
+      }
+    }
+  ]
+}

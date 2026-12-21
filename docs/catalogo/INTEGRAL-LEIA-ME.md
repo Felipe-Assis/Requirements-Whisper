@@ -2,12 +2,13 @@
 
 Abra [integral.html](integral.html) em um navegador, mantendo `docs/catalogo` dentro da cópia completa do projeto. Não precisa instalar pacotes nem iniciar servidor. As imagens e os sons usam caminhos relativos para o repositório; o HTML não é um arquivo autônomo com todas as mídias embutidas.
 
-O guia acompanha a versão **1.8.1-epilogo**. A abertura e as três rotas de oito semanas levam aos finais e às conquistas. O atlas também mostra onde encontrar cada personagem, como avançam os encontros com Joice e quando ficam disponíveis os quinze favores. A seção de cobertura permite conferir as fontes do guia. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
+O guia acompanha a versão **1.8.2**. A abertura e as três rotas de oito semanas levam aos finais e às conquistas. O atlas também mostra onde encontrar cada personagem, como avançam os encontros com Joice e quando ficam disponíveis os quinze favores. A seção de cobertura permite conferir as fontes do guia. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
 
 ## Por onde entrar
 
 | Página | Consulta |
 | --- | --- |
+| [Guia visual](guia.html) | A história em imagens: cenas das três rotas, cidade, elenco, Joice, favores, objetos, atividades e final |
 | [Guia completo](integral.html) | Premissa, percursos cena a cena, finais e conquistas, elenco, mecânicas, novidades, favores, acervo de arte e som, cobertura e blueprint |
 | [Cobertura](integral.html#cobertura) | Fonte de cada eixo, o que o guia enumera e os limites |
 | [Linha do tempo](integral.html#linha-do-tempo) | Oito semanas por rota, cenas, ramos, Joice, atividades, artefatos, itens e janelas dos favores |
@@ -34,6 +35,8 @@ A linha do tempo permite escolher a rota e mostrar ou ocultar as camadas de Joic
 O quadro de decisões distingue caminhos excludentes de configurações revisáveis numa oficina. Os marcadores levam às fichas e fontes. Disponibilidade nominal, aceite e conclusão são estados diferentes. O quadro de viabilidade demonstra que concluir os quinze favores numa campanha excede o calendário das três rotas, mesmo com variantes curtas. Ele separa limites de orçamento de uma agenda realizável e não afirma um máximo de aceites. A prova detalhada está em [alcance e ramificações](../roteiros/alcance-e-ramificacoes.md).
 
 ## Fontes e manutenção
+
+As ilustrações do atlas, da linha do tempo e da página de interações usam a pasta `guia/`, criada pelo [gerador do guia visual](../../tools/guia/LEIA-ME.md). O gerador apaga as imagens que o guia deixou de usar. Depois de trocar os quadros de uma cena, rode `python tools/guia/montar.py --check`, que também confere as imagens citadas nessas páginas.
 
 Os capítulos **Finais e conquistas**, **Novidades**, **Acervo visual**, **Acervo sonoro** e **Cobertura** são texto editorial escrito a partir do código e dos relatórios; não têm gerador. Parte dos números vem de fontes que se podem recontar: conquistas em `game/data/routes.rpy`, `estado_startup.rpy` e `estado_corporativo.rpy`; arquivos com `git ls-files game/images` e `game/audio/local`; deixas em `game/data/audio_*_cues.json`; agendas em `intermissoes_*.rpy` e reencontros em `game/data/convivencia.rpy` (base do quadro **Onde encontrar cada pessoa**). Ao mudar uma dessas fontes, revise o capítulo correspondente à mão. As fichas do elenco ganharam o âncora `pessoa-<id>`, usada pelo quadro; os marcadores `npc-counts` continuam como estão. O áudio dos players aponta para `game/audio/local` e `game/audio/effects`; a prévia de transições vem de `amostras-audio/`.
 

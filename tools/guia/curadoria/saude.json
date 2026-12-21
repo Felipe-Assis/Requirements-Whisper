@@ -1,0 +1,501 @@
+{
+  "semanas": [
+    {"fundo": "empresa_exterior_manha", "frase": "O primeiro dia no prédio da equipe: conhecer o time, entender as etapas do projeto e não se perder no mapa."},
+    {"fundo": "fachada_instituto_tarde", "frase": "Hora de ouvir as doutoras: o que elas pedem e o que realmente atrapalha o atendimento."},
+    {"fundo": "refeitorio_tarde", "frase": "Os pedidos viram casos de uso e requisitos, e o time inteiro passa um pente fino neles."},
+    {"fundo": "escritorio_interior_festa", "frase": "Monolito ou microsserviços, e um pedido novo de Dra. Michelle que não cabe no prazo."},
+    {"fundo": "sala_reunioes_manha", "frase": "A equipe cabe em duas entregas por vez, e alguém precisa dizer o que fica de fora."},
+    {"fundo": "escritorio_interior_noite", "frase": "Sair do papel: escrever o módulo de cadastro de pacientes e decidir quanto tempo cada cuidado custa."},
+    {"fundo": "sala_servidores", "frase": "Testar, atacar e proteger o sistema antes que um paciente de verdade dependa dele."},
+    {"fundo": "transito_tarde", "frase": "O sistema vai ao ar, e a primeira consulta de verdade acontece sem a equipe por perto."}
+  ],
+  "cenas": [
+    {
+      "id": "saude-scene_2_escritorio", "semana": 1, "titulo": "Chegada ao Polo de Tecnologia",
+      "lugar": "predio_projeto", "sala": "Entrada e escritório",
+      "texto": [
+        "O ônibus deixa você na frente do prédio da equipe, e o primeiro dia começa de verdade. Emily espera com uma prancheta digital na mão e já avisa que vai apresentar todo mundo.",
+        "Cada mesa tem uma pessoa e uma função: César testa, Joseph cuida do servidor, Heitor desenha o banco de dados, Daiana vigia a qualidade, Lucas mexe com inteligência artificial, Mateus pensa em segurança e Robert coordena tudo."
+      ],
+      "quadros": [
+        {"quadro": "00029", "legenda": "Você chega ao prédio da equipe para o primeiro dia."},
+        {"quadro": "00031", "legenda": "Emily vem receber você na entrada, com a prancheta na mão."},
+        {"quadro": "00036", "legenda": "No corredor, ela apresenta o time mesa por mesa."},
+        {"quadro": "00043", "legenda": "Cada pessoa explica em uma frase o que faz por ali."},
+        {"quadro": "00047", "legenda": "Robert, que coordena o grupo, passa para dar as boas-vindas."},
+        {"quadro": "00049", "legenda": "A mesa que vai ser sua já está arrumada e esperando."}
+      ],
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_3_reuniao_inicial", "semana": 1, "titulo": "Reunião de abertura",
+      "lugar": "predio_projeto", "sala": "Sala de reuniões",
+      "texto": [
+        "Na primeira reunião, Emily desenha o ciclo do projeto em seis etapas: levantar o que o cliente precisa, escrever, desenhar a solução, programar, testar e entregar. Cada um aproveita para falar da sua ferramenta, e Joseph já pergunta qual repositório você vai usar.",
+        "Daiana sugere um café para quebrar o gelo. Mateus pergunta por que a segurança precisa estar na conversa desde o começo, e a turma olha para você esperando uma resposta."
+      ],
+      "quadros": [
+        {"quadro": "00060", "legenda": "Todo mundo se acomoda na sala de reuniões do projeto."},
+        {"quadro": "00062", "legenda": "Emily apresenta as seis etapas que o projeto vai percorrer."},
+        {"quadro": "00073", "legenda": "É a sua vez de fazer perguntas ao time."},
+        {"quadro": "00076", "legenda": "Heitor mostra o desenho do banco de dados que está montando."},
+        {"quadro": "00090", "legenda": "Mateus quer saber por que a segurança importa desde o início."},
+        {"quadro": "00104", "legenda": "Depois da reunião, Robert abre o glossário da equipe com três termos."}
+      ],
+      "escolha": {
+        "pergunta": "Você deseja perguntar algo?",
+        "opcoes": [
+          {"texto": "Qual a importância de cada fase para o sucesso do projeto?", "efeito": "Emily explica cada etapa, e Daiana completa: envolver o time em todas e consultar o roteiro de entrevista e o formulário dos stakeholders."},
+          {"texto": "E se uma etapa não for bem feita, o que pode acontecer?", "efeito": "Daiana conta que projetos que pularam testes e documentação só tiveram problemas depois."},
+          {"texto": "Vocês usam métodos ágeis ou tradicionais?", "efeito": "Robert responde que o time adapta: princípios ágeis com boa documentação e sprints de duas semanas."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_4_retorno_casa", "semana": 1, "titulo": "Primeira noite na república",
+      "lugar": "republica", "sala": "Quarto e cozinha",
+      "texto": [
+        "De volta à república, você abre o notebook e escreve o que ouviu no dia: nomes, funções, ferramentas. Chega uma mensagem de Emily, e o celular mostra os primeiros contatos da equipe.",
+        "Na cozinha, Rafa mexe em uma panela e pergunta como foi o estágio."
+      ],
+      "quadros": [
+        {"quadro": "00143", "legenda": "O quarto da república, já de noite, depois do primeiro dia."},
+        {"quadro": "00145", "legenda": "O caderno de anotações aparece na tela."},
+        {"quadro": "00148", "legenda": "As anotações da primeira semana ficam registradas no notebook."},
+        {"quadro": "00152", "legenda": "Emily manda uma mensagem para saber se tudo ficou claro."},
+        {"quadro": "00155", "legenda": "A lista de contatos mostra quem do time você já conhece."},
+        {"quadro": "00158", "legenda": "Na cozinha, Rafa quer saber do seu dia."}
+      ],
+      "objetos": [
+        {"arte": "evolucao/objetos/notebook", "nome": "Notebook"},
+        {"arte": "evolucao/objetos/celular", "nome": "Celular"}
+      ],
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_5_preparacao_entrevista", "semana": 2, "titulo": "O ônibus atrasou",
+      "lugar": "predio_projeto", "sala": "Escritório",
+      "texto": [
+        "Você acorda tarde, pega o ônibus que demora e chega depois do horário. Emily espera na mesa com o roteiro da entrevista com as doutoras e quer repassar tudo antes de sair.",
+        "Um café ajuda a segurar a pressa, e você pode levar um para ela também."
+      ],
+      "quadros": [
+        {"quadro": "00172", "legenda": "O dia começa corrido, com o ponto de ônibus cheio."},
+        {"quadro": "00174", "legenda": "Você chega ao escritório e Emily já está de pé."},
+        {"quadro": "00177", "legenda": "Ela olha o relógio, mas dá a chance de você explicar."},
+        {"quadro": "00178", "legenda": "É hora de decidir o que dizer sobre o atraso."},
+        {"quadro": "00182", "legenda": "Com o roteiro aberto, vocês ensaiam a conversa."},
+        {"quadro": "00184", "legenda": "A saída para o Instituto se aproxima."}
+      ],
+      "escolha": {
+        "pergunta": "Como você responde?",
+        "opcoes": [
+          {"texto": "Desculpe o atraso, o ônibus demorou demais.", "efeito": "Emily diz que sem problema e a conversa segue."},
+          {"texto": "Fiquei revisando as perguntas no caminho para não fazer feio na entrevista!", "efeito": "Emily elogia a iniciativa e a amizade com ela sobe um ponto."},
+          {"texto": "Quase perdi a hora, mas prometo que foi só hoje!", "efeito": "Emily pede que isso não vire rotina."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_6_entrevista_stakeholders", "semana": 2, "titulo": "A entrevista com as doutoras",
+      "lugar": "instituto", "sala": "Sala de reunião do ambulatório",
+      "texto": [
+        "Dra. Michelle e Dra. Nathalia esperam no ambulatório com pouco tempo e muita coisa para dizer. Emily fica ao seu lado e sussurra quando uma pergunta pode render menos do que parece.",
+        "As melhores respostas vêm de histórias: Nathalia perdeu o histórico de um paciente quando o sistema travou, e Michelle encontrou dados alterados sem registro de quem mexeu. A palavra \"prático\" pede cuidado, e você precisa descobrir o que ela quer dizer na prática."
+      ],
+      "quadros": [
+        {"quadro": "00190", "legenda": "As doutoras recebem você e Emily na sala do ambulatório."},
+        {"quadro": "00192", "legenda": "Você abre a conversa com a primeira pergunta."},
+        {"quadro": "00196", "legenda": "Como começar a entrevista é a primeira decisão."},
+        {"quadro": "00199", "legenda": "Nathalia conta o que aconteceu quando o sistema travou."},
+        {"quadro": "00213", "legenda": "As duas doutoras divergem sobre o que deve vir primeiro."},
+        {"quadro": "00217", "legenda": "\"Prático\" aparece de novo, e é preciso destrinchar."},
+        {"quadro": "00235", "legenda": "No fim, Emily comenta como a conversa foi."}
+      ],
+      "escolha": {
+        "pergunta": "Como você começa a entrevista?",
+        "opcoes": [
+          {"texto": "Pergunto quais funções elas gostariam de ter no sistema novo.", "efeito": "Chega uma lista de funções sem o motivo, e Emily sussurra para você voltar atrás e pedir um caso real."},
+          {"texto": "Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento.", "efeito": "Nathalia conta do histórico perdido e Michelle dos dados alterados sem registro; é o melhor caminho."},
+          {"texto": "Pergunto se preferem um sistema com uma tela só ou com várias abas.", "efeito": "A pergunta já traz uma solução pronta, e a conversa precisa ser refeita."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_7_avaliacao_requisitos", "semana": 2, "titulo": "O que é requisito, afinal?",
+      "lugar": "predio_projeto", "sala": "Escritório",
+      "texto": [
+        "De volta ao escritório, Emily e Daiana pedem o resumo da entrevista e leem item por item. Daiana avisa que, sempre que ouvir \"rápido\" ou \"fácil\", é bom perguntar o que a pessoa quer conseguir fazer.",
+        "Depois vem o jogo da classificação: cada frase da lista é função do sistema, qualidade esperada ou só um desejo que ainda precisa ser confirmado."
+      ],
+      "quadros": [
+        {"quadro": "00238", "legenda": "Emily pede o resumo da entrevista para olhar com calma."},
+        {"quadro": "00242", "legenda": "Daiana chega com café e uma sugestão de feedback."},
+        {"quadro": "00248", "legenda": "Cada frase do resumo vira um item para classificar."},
+        {"quadro": "00250", "legenda": "A primeira frase pede para calcular a carga tabágica."},
+        {"quadro": "00262", "legenda": "Abrir o prontuário em menos de dois segundos vale que tipo de pedido?"},
+        {"quadro": "00268", "legenda": "No fim, as duas fecham a lista com você."}
+      ],
+      "escolha": {
+        "pergunta": "Como você reage à sugestão de feedback?",
+        "opcoes": [
+          {"texto": "Claro, quero sempre melhorar!", "efeito": "Daiana dá a dica: ao ouvir \"rápido\" ou \"fácil\", pergunte o que a pessoa quer conseguir."},
+          {"texto": "Acho que fiz o possível, mas aceito críticas.", "efeito": "A conversa segue com um tom mais neutro."},
+          {"texto": "Só se for algo rápido, o dia foi longo...", "efeito": "Daiana respeita o cansaço e deixa a dica mais curta."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_8_cafe_informal", "semana": 2, "titulo": "Café com Joseph e César",
+      "lugar": "predio_projeto", "sala": "Copa",
+      "texto": [
+        "Na pausa, Joseph e César se juntam a você perto da cafeteira. A conversa é solta, e você escolhe por onde ir: projetos antigos, tecnologia nova, hobbies ou um perrengue de estágio.",
+        "Depois, a conversa vira para revisão de código: quem prefere revisar o dos outros, quem prefere o próprio."
+      ],
+      "quadros": [
+        {"quadro": "00273", "legenda": "A pausa para o café reúne parte do time."},
+        {"quadro": "00275", "legenda": "Joseph e César se aproximam com a caneca na mão."},
+        {"quadro": "00278", "legenda": "Cinco assuntos possíveis para puxar a conversa."},
+        {"quadro": "00282", "legenda": "César conta o que mais gosta no trabalho."},
+        {"quadro": "00285", "legenda": "A discussão passa para revisão de código."},
+        {"quadro": "00287", "legenda": "Todos voltam para as mesas depois do café."}
+      ],
+      "escolha": {
+        "pergunta": "Sobre o que você quer conversar?",
+        "opcoes": [
+          {"texto": "Pergunto sobre experiências em projetos anteriores.", "efeito": "Joseph diz que cada time é único, e César conta que gosta de resolver problemas desde pequeno."},
+          {"texto": "Falo sobre tecnologia nova ou tendências.", "efeito": "César gosta de um framework de testes novo, e Joseph fica cético."},
+          {"texto": "Prefiro perguntar sobre hobbies e vida fora do trabalho.", "efeito": "Joseph cozinha e César corre."},
+          {"texto": "Peço dicas de como não se perder com tantas tarefas.", "efeito": "Joseph recomenda um checklist, e César prefere mini-metas diárias."},
+          {"texto": "Conto um perrengue engraçado que vivi em outro estágio.", "efeito": "César responde com a história de uma limpeza feita no banco de dados errado."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_9_retorno_casa_sem2", "semana": 2, "titulo": "Anotações da entrevista",
+      "lugar": "republica", "sala": "Quarto",
+      "texto": [
+        "Antes de voltar para casa, você passa pelo Instituto e vê a recepção de perto. Sônia anota nomes em papéis que ficam presos em volta do monitor, e um paciente sem CPF escreve \"cadastrar depois\".",
+        "À noite, no quarto, você passa o que viu para o caderno e percebe quantas coisas a entrevista não mostrou. As doutoras agora aparecem na lista de contatos."
+      ],
+      "quadros": [
+        {"quadro": "00349", "legenda": "A fachada do Instituto no fim da tarde."},
+        {"quadro": "00317", "legenda": "A sala de espera do ambulatório com a recepção ao fundo."},
+        {"quadro": "00330", "legenda": "Sônia anota em um papel o nome de quem chega sem documento."},
+        {"quadro": "00336", "legenda": "Papéis amarelados ficam presos ao redor do monitor."},
+        {"quadro": "00353", "legenda": "As anotações da entrevista ganham espaço no caderno."},
+        {"quadro": "00362", "legenda": "Michelle e Nathalia entram na lista de contatos."}
+      ],
+      "objetos": [
+        {"arte": "evolucao/objetos/notebook", "nome": "Notebook"}
+      ],
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_10_criacao_casos_uso", "semana": 3, "titulo": "Casos de uso com Emily",
+      "lugar": "predio_projeto", "sala": "Escritório",
+      "texto": [
+        "Emily senta ao seu lado e vocês abrem o notebook para escrever os primeiros casos de uso, a começar pelo cadastro de pacientes. Ela pergunta como o profissional chega ao atendimento, e você vai descrevendo o passo a passo.",
+        "Heitor manda mensagem avisando para evitar dependência circular, e a pausa vira conversa sobre projetos antigos."
+      ],
+      "quadros": [
+        {"quadro": "00375", "legenda": "Quinta-feira cedo, o escritório quase em silêncio."},
+        {"quadro": "00377", "legenda": "Emily propõe começar pelos fluxos mais comuns."},
+        {"quadro": "00389", "legenda": "O cadastro de pacientes vira o primeiro caso de uso."},
+        {"quadro": "00396", "legenda": "Heitor avisa pelo chat sobre dependência circular."},
+        {"quadro": "00403", "legenda": "Na pausa, você escolhe um assunto para puxar."},
+        {"quadro": "00405", "legenda": "Emily conta como um sistema antigo travou um cadastro."}
+      ],
+      "objetos": [
+        {"arte": "evolucao/objetos/notebook", "nome": "Notebook"}
+      ],
+      "escolha": {
+        "pergunta": "Durante a pausa, sobre o que você quer conversar com Emily?",
+        "opcoes": [
+          {"texto": "Pergunto sobre desafios enfrentados em projetos antigos.", "efeito": "Emily conta de sistemas que ignoravam fluxos alternativos, como o paciente que esqueceu o CPF e travou o cadastro."},
+          {"texto": "Pergunto como manter o time motivado em tarefas repetitivas.", "efeito": "A conversa fica mais leve e Emily dá dicas de rotina."},
+          {"texto": "Falo sobre como a universidade está ajudando no trabalho.", "efeito": "Vocês comparam o que se aprende na aula com o que aparece no projeto."},
+          {"texto": "Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel", "efeito": "Só aparece se você viu os papéis da Sônia. O caso de uso ganha um fluxo alternativo para paciente sem documento, com cadastro provisório."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_11_almoco_equipe", "semana": 3, "titulo": "Almoço da equipe",
+      "lugar": "bandejao", "sala": "Refeitório",
+      "texto": [
+        "No bandejão, o time se divide em mesas e você escolhe com quem sentar. Joseph e Heitor falam de arquitetura, César e Lucas de testes e inteligência artificial, Daiana e Mateus de qualidade e segurança.",
+        "Ninguém está de plantão: é conversa solta, daquelas em que aparece o jeito de cada pessoa."
+      ],
+      "quadros": [
+        {"quadro": "00409", "legenda": "O refeitório cheio na hora do almoço."},
+        {"quadro": "00412", "legenda": "O time se espalha pelas mesas com as bandejas."},
+        {"quadro": "00414", "legenda": "Você escolhe com quem sentar."},
+        {"quadro": "00415", "legenda": "Joseph e Heitor discutem padrões de código."},
+        {"quadro": "00419", "legenda": "A mesa de Daiana e Mateus fala de segurança no dia a dia."},
+        {"quadro": "00426", "legenda": "O almoço termina e todo mundo volta ao trabalho."}
+      ],
+      "escolha": {
+        "pergunta": "Você pode escolher com quem iniciar a conversa:",
+        "opcoes": [
+          {"texto": "Sentar com Joseph e Heitor.", "efeito": "A conversa vai para padrões como MVC e microsserviços."},
+          {"texto": "Sentar com César e Lucas.", "efeito": "O papo é sobre testes e inteligência artificial."},
+          {"texto": "Sentar com Daiana e Mateus.", "efeito": "Eles falam de qualidade e segurança, e Daiana pede para checar se a placa fala de pudim."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_12_especificacao_requisitos", "semana": 3, "titulo": "Inspeção dos requisitos",
+      "lugar": "predio_projeto", "sala": "Sala de reuniões",
+      "texto": [
+        "Com um checklist em mãos, o time inspeciona quatro requisitos procurando o que falta, o que está ambíguo, o que se contradiz, o que se repete e o que não faz sentido. Cada um merece uma pergunta: o que acontece se o paciente deixa respostas em branco, e o que o sistema faz com uma pontuação fora da escala?",
+        "Daiana entra na revisão e Nathalia manda uma mensagem sobre retornos esquecidos. Emily pede que você escreva um requisito e um critério de aceitação, e o jogo não avalia o texto: só ajuda a conferir."
+      ],
+      "quadros": [
+        {"quadro": "00428", "legenda": "Todo mundo na sala para a inspeção dos requisitos."},
+        {"quadro": "00431", "legenda": "O checklist lista falta, ambiguidade, contradição e repetição."},
+        {"quadro": "00443", "legenda": "O primeiro requisito é sobre a escala HAD."},
+        {"quadro": "00453", "legenda": "Outro documento traz a escala de Fagerström."},
+        {"quadro": "00459", "legenda": "A ficha de revisão junta o que cada um achou."},
+        {"quadro": "00468", "legenda": "Daiana entra na reunião para reforçar a revisão."},
+        {"quadro": "00481", "legenda": "Emily pede que você escreva um requisito com critério de aceitação."}
+      ],
+      "escolha": {
+        "pergunta": "1 de 4 · Qual problema pesa mais neste requisito?",
+        "opcoes": [
+          {"texto": "Está bom assim: o cálculo da HAD é conhecido, cada dev sabe fazer.", "efeito": "A revisão guiada mostra que isso deixa lacunas, pois cada dev faria de um jeito."},
+          {"texto": "Acrescentaria que o resultado deve aparecer de forma bonita e intuitiva.", "efeito": "A revisão guiada aponta que \"bonito\" e \"intuitivo\" não dá para testar."},
+          {"texto": "Faltou dizer o que fazer se o paciente não responder todas as perguntas.", "efeito": "É o caminho certo: você registra a dúvida do que o sistema faz com perguntas em branco."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_13_retorno_casa_sem3", "semana": 3, "titulo": "Sexta à noite",
+      "lugar": "republica", "sala": "Quarto",
+      "texto": [
+        "Na sexta, você passa a semana a limpo. No quadro de avisos, uma nota lembra que o formulário de Fagerström foi revisado. À tarde, você viu Nathalia atender: depois de quinze minutos de consulta a conexão caiu, mais de vinte campos sumiram, e o paciente teve que responder tudo de novo.",
+        "A noite fecha com mensagens no grupo da equipe e a lista de contatos."
+      ],
+      "quadros": [
+        {"quadro": "00557", "legenda": "O quadro de avisos do quarto, com a nota da revisão."},
+        {"quadro": "00528", "legenda": "Sexta à tarde, você observa uma consulta de Nathalia."},
+        {"quadro": "00540", "legenda": "O formulário perdeu os campos preenchidos e o paciente recomeça."},
+        {"quadro": "00566", "legenda": "À noite, o caderno recebe o que você viu."},
+        {"quadro": "00578", "legenda": "A lista de contatos fecha a semana."}
+      ],
+      "objetos": [
+        {"arte": "evolucao/objetos/notebook", "nome": "Notebook"}
+      ],
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_14_discussao_arquitetura", "semana": 4, "titulo": "Monolito ou microsserviços",
+      "lugar": "predio_projeto", "sala": "Sala de reuniões",
+      "texto": [
+        "Heitor e Joseph abrem a manhã com um debate: monolito, microsserviços ou um meio-termo. O quadro vai se enchendo de tabelas do banco de dados e de índices pelo CPF.",
+        "Na videochamada, Dra. Michelle pede uma integração com o Adeus Cigarro que não estava na especificação. Joseph avisa que encaixá-la significa cortar testes do salvamento automático, e é você quem conduz o acordo."
+      ],
+      "quadros": [
+        {"quadro": "00584", "legenda": "A discussão de arquitetura começa de manhã."},
+        {"quadro": "00588", "legenda": "O quadro mostra as tabelas do banco de dados."},
+        {"quadro": "00599", "legenda": "Você precisa escolher uma abordagem para a equipe."},
+        {"quadro": "00605", "legenda": "Heitor explica o índice por CPF."},
+        {"quadro": "00610", "legenda": "Dra. Michelle aparece na videochamada com um pedido novo."},
+        {"quadro": "00616", "legenda": "É preciso decidir como conduzir a negociação."},
+        {"quadro": "00629", "legenda": "O acordo fecha com uma entrega primeiro e investigação depois."}
+      ],
+      "escolha": {
+        "pergunta": "Qual abordagem você sugere?",
+        "opcoes": [
+          {"texto": "Defendo o monolito, priorizando simplicidade e entrega rápida.", "efeito": "O time concorda que é mais simples agora, com a ressalva de que cresce mais devagar."},
+          {"texto": "Sugiro microsserviços, pensando na escalabilidade futura.", "efeito": "A turma lembra que o time é pequeno e que isso traz trabalho extra."},
+          {"texto": "Proponho uma abordagem híbrida, com base em modularização progressiva.", "efeito": "É a opção que o time acolhe: começar junto e separar aos poucos."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_15_aniversario_surpresa", "semana": 4, "titulo": "Surpresa para Mateus",
+      "lugar": "predio_projeto", "sala": "Escritório",
+      "texto": [
+        "É aniversário de Mateus e o time combina uma surpresa. Você ajuda a organizar: bolo, docinhos, cartões, playlist, balões. Cada escolha rende uma amizade diferente.",
+        "Na hora H, todo mundo se esconde e a sala fica enfeitada. Resta decidir o que dizer ao aniversariante."
+      ],
+      "quadros": [
+        {"quadro": "00702", "legenda": "Sexta, o time combina a surpresa pelo chat."},
+        {"quadro": "00641", "legenda": "Antes, na sala de espera, você tinha visto Michelle preencher o formulário duas vezes."},
+        {"quadro": "00706", "legenda": "Cada pessoa assume uma parte da festa."},
+        {"quadro": "00708", "legenda": "Você escolhe o que levar para a festa."},
+        {"quadro": "00718", "legenda": "A sala enfeitada espera o aniversariante."},
+        {"quadro": "00723", "legenda": "Chega a hora de parabenizar Mateus."}
+      ],
+      "escolha": {
+        "pergunta": "Como você contribui para o aniversário surpresa?",
+        "opcoes": [
+          {"texto": "Fico responsável por comprar o bolo na padaria.", "efeito": "Você ganha o bolo para a festa e a amizade com parte do time sobe."},
+          {"texto": "Faço uma vaquinha rápida pelo chat e compro docinhos e salgadinhos.", "efeito": "Você ganha docinhos e salgadinhos para a festa."},
+          {"texto": "Sugiro fazer cartões de parabéns assinados por toda a equipe.", "efeito": "Você ganha um cartão assinado pelo grupo."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_16_reuniao_gerenciamento", "semana": 5, "titulo": "Cabem duas entregas",
+      "lugar": "predio_projeto", "sala": "Sala de reuniões",
+      "texto": [
+        "Robert abre a reunião de gerenciamento com cronograma e riscos. O time só dá conta de duas entregas por vez, e as dores mais fortes que vieram da entrevista são o salvamento automático e a escala HAD.",
+        "O resto vai para o backlog com o motivo anotado, e a integração com o Adeus Cigarro entra como investigação na próxima rodada. Você opina sobre ritmo, prazo, organização e riscos."
+      ],
+      "quadros": [
+        {"quadro": "00737", "legenda": "Robert abre a reunião com o cronograma na tela."},
+        {"quadro": "00738", "legenda": "Cada pessoa apresenta como anda a sua parte."},
+        {"quadro": "00741", "legenda": "Robert pede uma avaliação do ritmo do time."},
+        {"quadro": "00743", "legenda": "Você precisa dizer como enxerga o progresso."},
+        {"quadro": "00755", "legenda": "O time só consegue assumir duas entregas por vez."},
+        {"quadro": "00761", "legenda": "O quadro do plano mostra o que fica fora."},
+        {"quadro": "00769", "legenda": "A reunião fecha com um plano que todos entendem."}
+      ],
+      "escolha": {
+        "pergunta": "Como você avalia o progresso do time?",
+        "opcoes": [
+          {"texto": "Acho que estamos no ritmo certo, entregando com qualidade.", "efeito": "Robert aceita e pede atenção ao que ainda falta."},
+          {"texto": "Acredito que estamos ficando um pouco para trás no cronograma.", "efeito": "Robert abre a conversa sobre o que pode ser revisto."},
+          {"texto": "Sinto que tem muito retrabalho ou dúvida sobre o que priorizar.", "efeito": "A discussão volta ao que realmente importa agora."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_17_tarde_estudos_tecnicos", "semana": 5, "titulo": "Tarde de estudo e rastreabilidade",
+      "lugar": "predio_projeto", "sala": "Escritório",
+      "texto": [
+        "À tarde, o notebook vira sala de aula: um quiz sobre critério de aceitação e revisão de código, e depois uma segunda rodada sobre TDD e manutenção. Quem acerta tudo ganha a Medalha de Estudioso.",
+        "Antes de fechar, César chama você para montar o quadro de rastreabilidade: cada critério ligado ao requisito de onde veio e ao teste que o cobre. Um deles fica sem teste."
+      ],
+      "quadros": [
+        {"quadro": "00772", "legenda": "Tarde no escritório, com o notebook aberto no quiz."},
+        {"quadro": "00777", "legenda": "A pergunta sobre o critério de aceitação aparece na tela."},
+        {"quadro": "00793", "legenda": "O resumo dos estudos fecha a rodada de perguntas."},
+        {"quadro": "00799", "legenda": "César abre o quadro de rastreabilidade."},
+        {"quadro": "00830", "legenda": "No ambulatório, Sônia mostra um cartão de prioridades."}
+      ],
+      "objetos": [
+        {"arte": "evolucao/objetos/notebook", "nome": "Notebook"}
+      ],
+      "escolha": {
+        "pergunta": "O que é um critério de aceitação eficaz para um requisito?",
+        "opcoes": [
+          {"texto": "Deve ser objetivo, mensurável e validável.", "efeito": "É a resposta certa, e abre o quiz extra."},
+          {"texto": "Deve ser bonito e agradar a equipe.", "efeito": "Você recebe uma explicação do que falha nessa resposta."},
+          {"texto": "Serve só para a documentação ficar mais completa.", "efeito": "A explicação mostra que ele serve para testar."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_18_codificacao_implementacao", "semana": 6, "titulo": "Dia de programar",
+      "lugar": "predio_projeto", "sala": "Escritório",
+      "texto": [
+        "É dia de pôr a mão no código do cadastro de pacientes. Você escolhe a abordagem e vê o tempo e os bugs mudarem conforme a escolha. Para testar, o time usa uma ficha de exemplo com dados inventados.",
+        "Perto do fim, Nathalia relata um erro de salvamento com uma mensagem que só tem um botão OK. A mensagem de erro também é requisito. Na manhã seguinte, o código passa por revisão."
+      ],
+      "quadros": [
+        {"quadro": "00876", "legenda": "O dia de codificação começa com café e notebook."},
+        {"quadro": "00878", "legenda": "Joseph e César passam pela sua mesa."},
+        {"quadro": "00880", "legenda": "A ficha de exemplo mostra um paciente fictício."},
+        {"quadro": "00883", "legenda": "Você escolhe como vai programar o módulo."},
+        {"quadro": "00936", "legenda": "Nathalia relata um erro de salvamento."},
+        {"quadro": "00963", "legenda": "O módulo de cadastro está pronto para revisão."}
+      ],
+      "escolha": {
+        "pergunta": "Escolha sua abordagem:",
+        "opcoes": [
+          {"texto": "Implementar rápido, mas sem muitos comentários e testes.", "efeito": "Tempo +2 e bugs +2."},
+          {"texto": "Seguir à risca as boas práticas: testes, documentação, padrão, mas demora mais.", "efeito": "Tempo +3 e nenhum bug."},
+          {"texto": "Buscar ajuda do time, fazer pair programming por notebook/telefone.", "efeito": "Tempo +2 e bugs +1."},
+          {"texto": "Tentar uma solução super inovadora, mas mais arriscada e difícil de manter.", "efeito": "Tempo +4 e bugs +2."}
+        ]
+      },
+      "cobre": ["scene_18_2_codificacao_final"]
+    },
+    {
+      "id": "saude-scene_19_testes_seguranca", "semana": 7, "titulo": "Testes e segurança",
+      "lugar": "predio_projeto", "sala": "Sala de servidores",
+      "texto": [
+        "Daiana, Mateus e César se dividem em frentes: testes de unidade, integração, permissões e injeção de SQL. Cada teste encontra algo: um perfil de administrador vê relatório clínico, e uma consulta aceita SQL que não deveria.",
+        "Depois vem a autoavaliação de maturidade, com perguntas sobre exportar dados, alterações de prontuário e vazamento de informações."
+      ],
+      "quadros": [
+        {"quadro": "00976", "legenda": "A sala de servidores serve de base para os testes."},
+        {"quadro": "00979", "legenda": "A ficha lista os pontos a testar."},
+        {"quadro": "00985", "legenda": "Você escolhe por onde começar."},
+        {"quadro": "00996", "legenda": "Uma pergunta sobre exportar dados de pacientes."},
+        {"quadro": "01014", "legenda": "A planilha \"anonimizada\" de Michelle ainda tem telefone."},
+        {"quadro": "01048", "legenda": "César explica por que o teste de resistência parou de madrugada."}
+      ],
+      "escolha": {
+        "pergunta": "Os relatórios de pesquisa da Dra. Michelle exportam dados de pacientes. O que o time faz?",
+        "opcoes": [
+          {"texto": "Anonimiza os dados antes da exportação: sem nome, CPF ou contato.", "efeito": "Vale 2 pontos na autoavaliação."},
+          {"texto": "Coloca senha no arquivo exportado.", "efeito": "Vale 1 ponto, e o jogo avisa que é uma meia solução."},
+          {"texto": "Exporta tudo; quem recebe é médica e sabe o que faz.", "efeito": "Não pontua e abre uma revisão guiada."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_20_deploy_final", "semana": 8, "titulo": "Dia do deploy",
+      "lugar": "predio_projeto", "sala": "Escritório e copa",
+      "texto": [
+        "Robert, Daiana e César repassam o checklist final: documentação, testes, backup. Na copa, Joseph, Heitor e Lucas discutem onde o sistema vai rodar, e Dra. Michelle liga ansiosa para saber se vai dar certo.",
+        "No meio do deploy, o sistema trava ao cadastrar mais de mil pacientes. Você escolhe como lidar com o bug crítico antes de a clínica depender dele."
+      ],
+      "quadros": [
+        {"quadro": "01084", "legenda": "O último dia começa com o checklist de entrega."},
+        {"quadro": "01091", "legenda": "Cada item do checklist exige uma resposta sua."},
+        {"quadro": "01100", "legenda": "Na copa, a equipe discute onde o sistema vai rodar."},
+        {"quadro": "01108", "legenda": "A estratégia de deploy precisa ser escolhida."},
+        {"quadro": "01111", "legenda": "Emily liga para saber como está a entrega."},
+        {"quadro": "01115", "legenda": "O sistema trava com mais de mil cadastros."},
+        {"quadro": "01119", "legenda": "O time se reúne para comemorar o que deu certo."}
+      ],
+      "objetos": [
+        {"arte": "evolucao/objetos/celular", "nome": "Celular"}
+      ],
+      "escolha": {
+        "pergunta": "Como você resolve o bug crítico?",
+        "opcoes": [
+          {"texto": "Identifico vazamento de memória e otimizo a função.", "efeito": "Você ganha o selo Bug Crítico Resolvido."},
+          {"texto": "Divido a tarefa com Lucas e Heitor para achar o gargalo.", "efeito": "Você ganha o selo Trabalho em Equipe."},
+          {"texto": "Suspendo a publicação e aviso a equipe e a clínica.", "efeito": "Você ganha o selo Resiliência, mas perde 90 minutos."},
+          {"texto": "Contar o que você viu: o servidor de testes reinicia toda madrugada, e nenhum teste rodou mais de um dia", "efeito": "Só aparece se você viu o servidor reiniciar. Leva direto ao vazamento no cache da lista de pacientes."}
+        ]
+      },
+      "cobre": []
+    },
+    {
+      "id": "saude-scene_21_avaliacao_final", "semana": 8, "titulo": "Primeira consulta no sistema novo",
+      "lugar": "instituto", "sala": "Consultório e escritório",
+      "texto": [
+        "No último dia, Robert faz a reunião de fechamento e você ensaia a apresentação. A tarde começa no Instituto, onde Nathalia atende seu primeiro paciente pelo sistema novo. O último retorno aparece no topo da lista, o salvamento marca \"Salvo às 10:42\", e a tela avisa quando faltam respostas.",
+        "Emily entrega um caderno de capa verde e faz uma única pergunta sobre as oito semanas."
+      ],
+      "quadros": [
+        {"quadro": "01128", "legenda": "O último dia no prédio, com a equipe reunida."},
+        {"quadro": "01129", "legenda": "Robert abre a reunião de fechamento."},
+        {"quadro": "01133", "legenda": "Robert comenta o que o time aprendeu com você."},
+        {"quadro": "01136", "legenda": "Nathalia faz a primeira consulta no sistema novo."},
+        {"quadro": "01159", "legenda": "Emily chega com um caderno de capa verde."},
+        {"quadro": "01170", "legenda": "Ela pergunta o que você leva destas oito semanas."}
+      ],
+      "cobre": []
+    }
+  ]
+}

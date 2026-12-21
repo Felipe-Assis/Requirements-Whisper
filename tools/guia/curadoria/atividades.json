@@ -1,0 +1,194 @@
+{
+  "cenas": [
+    {
+      "id": "atividade-mapa",
+      "titulo": "Decidir onde passar o tempo livre",
+      "texto": [
+        "O expediente acaba e a cidade abre no mapa. Cada visita gasta minutos e energia, e não cabe tudo na mesma tarde.",
+        "Os balões mostram quem está em cada lugar. Ao entrar, você conversa, observa a sala ou aceita um favor."
+      ],
+      "quadros": [
+        {
+          "quadro": "saude/00100",
+          "legenda": "O mapa no fim da tarde, com as pessoas que você pode encontrar agora."
+        },
+        {
+          "quadro": "saude/00093",
+          "legenda": "Antes do mapa, o que há de novo na semana."
+        },
+        {
+          "quadro": "saude/00112",
+          "legenda": "Na sala de reuniões, Robert tem meia hora para conversar."
+        },
+        {
+          "quadro": "saude/00142",
+          "legenda": "No fim, o que você fez e o que ficou para outra vez."
+        }
+      ]
+    },
+    {
+      "id": "atividade-ambiguidade",
+      "titulo": "Caçar palavras vagas",
+      "texto": [
+        "“De forma rápida” para quem? Você marca no pedido os trechos que cada pessoa leria de um jeito.",
+        "Depois escolhe como tornar cada trecho verificável e lê a frase inteira de novo."
+      ],
+      "quadros": [
+        {
+          "quadro": "saude/00380",
+          "legenda": "Três palavras que pareciam claras e não eram."
+        },
+        {
+          "quadro": "saude/00384",
+          "legenda": "O mesmo pedido, agora com números e condições."
+        }
+      ]
+    },
+    {
+      "id": "atividade-escrita",
+      "titulo": "Escrever com as suas palavras",
+      "texto": [
+        "Alguém pede uma mudança e você escreve o requisito e o jeito de conferir se deu certo.",
+        "O jogo não dá nota ao texto. Você revisa com quatro perguntas e decide se está pronto."
+      ],
+      "quadros": [
+        {
+          "quadro": "startup/00546",
+          "legenda": "O pedido chega e a folha está em branco."
+        },
+        {
+          "quadro": "startup/00548",
+          "legenda": "Na revisão, quatro pontos para conferir antes de guardar."
+        }
+      ]
+    },
+    {
+      "id": "atividade-planejamento",
+      "titulo": "Fazer caber",
+      "texto": [
+        "Quatro pedidos na mesa e só duas vagas no ciclo. Você move os cartões e confere se o que ficou resolve a necessidade."
+      ],
+      "quadros": [
+        {
+          "quadro": "startup/00823",
+          "legenda": "Tudo parece importante. Só dois cartões entram."
+        },
+        {
+          "quadro": "saude/00760",
+          "legenda": "Em outra equipe, o plano fechado e o que ficou de fora."
+        }
+      ]
+    },
+    {
+      "id": "atividade-oficinas",
+      "titulo": "Quebrar e consertar na bancada",
+      "texto": [
+        "Cada produto tem uma bancada com dados de mentira, onde errar não custa nada. Você muda uma regra, roda os casos e compara com a versão anterior.",
+        "O que você decide aqui volta a aparecer na demonstração da última semana."
+      ],
+      "quadros": [
+        {
+          "quadro": "startup/00941",
+          "legenda": "GranaGo: o almoço aparece duas vezes e o total não fecha."
+        },
+        {
+          "quadro": "startup/00463",
+          "legenda": "GranaGo: você reorganiza a tela e vê a prévia mudar."
+        },
+        {
+          "quadro": "startup/00654",
+          "legenda": "GranaGo: o celular ficou sem sinal no meio do envio."
+        },
+        {
+          "quadro": "saude/00888",
+          "legenda": "ByeByeFumo: a ordem das conferências muda o que fica gravado."
+        },
+        {
+          "quadro": "corporativo/00942",
+          "legenda": "Compasso: o sistema antigo e o novo diante do mesmo chamado."
+        },
+        {
+          "quadro": "corporativo/01290",
+          "legenda": "Compasso: quatro chamados na fila e um deles vai atrasar."
+        }
+      ]
+    },
+    {
+      "id": "atividade-rastreio",
+      "titulo": "Ligar o pedido ao teste",
+      "texto": [
+        "Cada critério veio de algum pedido e precisa de um teste que o confira. Você liga as pontas e encontra o que ninguém cobriu."
+      ],
+      "quadros": [
+        {
+          "quadro": "saude/00797",
+          "legenda": "O quadro começa com as ligações em aberto."
+        },
+        {
+          "quadro": "corporativo/00948",
+          "legenda": "No Compasso, a rotina de 72 horas também entra na conta."
+        }
+      ]
+    },
+    {
+      "id": "atividade-celular",
+      "titulo": "Mandar mensagem",
+      "texto": [
+        "Os contatos aparecem conforme você conhece as pessoas. Quem está na mesma sala fica indisponível: é só falar com a pessoa.",
+        "Conversar aproxima, e cada um responde do seu jeito."
+      ],
+      "quadros": [
+        {
+          "quadro": "saude/00155",
+          "legenda": "No fim da primeira semana, os contatos já têm rosto e amizade."
+        },
+        {
+          "quadro": "capturas-interacoes/celular_conversa.png",
+          "legenda": "Emily prefere uma pergunta de cada vez."
+        }
+      ]
+    },
+    {
+      "id": "atividade-notebook",
+      "titulo": "Guardar o que aprendeu",
+      "texto": [
+        "O notebook junta registros, documentos, mensagens, conquistas, favores e a agenda da semana."
+      ],
+      "quadros": [
+        {
+          "quadro": "capturas-interacoes/notebook_registros.png",
+          "legenda": "Oito registros por história. Os que faltam aparecem como pendentes."
+        },
+        {
+          "quadro": "capturas-interacoes/agenda_disponivel.jpg",
+          "legenda": "Na agenda, duas noites no campus para usar como quiser."
+        }
+      ]
+    },
+    {
+      "id": "atividade-noite",
+      "titulo": "Viver fora do trabalho",
+      "texto": [
+        "Há sessão no cineclube, aula aberta com a professora Helena, prova de consulta e até um site para testar antes da copa do Aterro."
+      ],
+      "quadros": [
+        {
+          "quadro": "capturas-interacoes-extras/cinema_quadro_primeiro.jpg",
+          "legenda": "No cineclube, uma nave atravessa o silêncio."
+        },
+        {
+          "quadro": "capturas-interacoes-extras/universidade_interacao_saude.jpg",
+          "legenda": "Na aula aberta, uma tela para mexer e uma ideia para levar."
+        },
+        {
+          "quadro": "capturas-interacoes-extras/prova_questao_1_entrada.jpg",
+          "legenda": "A prova de consulta propõe um caso com guarda-chuvas."
+        },
+        {
+          "quadro": "capturas-interacoes-extras/campeonato_formulario_entrada.jpg",
+          "legenda": "O formulário da Copa do Aterro, com times de demonstração."
+        }
+      ]
+    }
+  ]
+}

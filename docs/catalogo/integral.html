@@ -26,6 +26,7 @@
 </span>
 </a>
 <nav aria-label="Outros guias">
+<a href="guia.html">Guia visual</a>
 <a href="sidequests.html">Histórias da cidade</a>
 <a href="navegacao.html">Navegação</a>
 <a href="interacoes.html">Interações</a>
@@ -51,7 +52,9 @@
 <a href="#lugares">Galeria por lugar</a>
 </nav>
 <section id="historia" class="guide-section">
-<p class="eyebrow">Guia do jogo · 1.8.1-epilogo · revisão de 12 de dezembro de 2026</p>
+<figure class="atlas-capa"><a href="guia.html"><img src="guia/capa.webp" alt="Joice e Emily conversam numa varanda florida, com a cidade e a baía ao fundo"></a>
+<figcaption><a href="guia.html">Abrir o guia visual</a> para acompanhar a história pelas cenas do jogo. Esta página reúne as regras, as tabelas e as fontes.</figcaption></figure>
+<p class="eyebrow">Guia do jogo · 1.8.2 · revisão de 12 de dezembro de 2026</p>
 <h1>O estágio, as pessoas<br>e a cidade.</h1>
 <p class="lead">Oito semanas para descobrir o que um software precisa fazer — e aprender a trabalhar com quem vai usá-lo.</p>
 <p>The Requirements Whisperer é uma visual novel educacional em português. Você é estudante universitário e escolhe um estágio: um sistema clínico, um app financeiro ou um módulo corporativo. O trabalho passa por entrevistas, requisitos, especificação, arquitetura, planejamento, código, testes e entrega. As escolhas mudam o que fica registrado, o que foi demonstrado e os vínculos com as pessoas.</p>
@@ -59,7 +62,7 @@
 <p>
 <strong>Como consultar:</strong> comece pelas rotas e mecânicas; abra uma ficha para o percurso cena a cena. Use a galeria por lugar para ampliar fundos, objetos e personagens. As referências de fonte permitem conferir regras e recursos. Este HTML é um guia offline: suas demonstrações não executam o jogo nem alteram saves.</p>
 <div class="notice" id="como-ler">
-<p><strong>Como abrir e como ler.</strong> Abra este arquivo direto no navegador, com a pasta <code>docs/catalogo</code> dentro da cópia completa do projeto: imagens, sons e fontes usam caminhos relativos para <code>game/</code> e <code>docs/</code>, e nada precisa de servidor, instalação ou rede. O guia descreve a versão <strong>1.8.1-epilogo</strong>.</p>
+<p><strong>Como abrir e como ler.</strong> Abra este arquivo direto no navegador, com a pasta <code>docs/catalogo</code> dentro da cópia completa do projeto: imagens, sons e fontes usam caminhos relativos para <code>game/</code> e <code>docs/</code>, e nada precisa de servidor, instalação ou rede. O guia descreve a versão <strong>1.8.2</strong>.</p>
 <p><strong>Spoilers por escolha.</strong> O percurso cena a cena de cada rota, a lista de conquistas e os desfechos ficam em blocos recolhidos. Cada bloco só se abre quando você pede. As conquistas que você ainda não obteve também ficam ocultas dentro do jogo, no notebook.</p>
 <ul>
 <li><a href="#rotas">Três rotas</a> e <a href="#finais-conquistas">finais, conquistas e opcionais</a>: o que acontece e o que muda o resultado.</li>
@@ -98,159 +101,183 @@
 <p>As rotas compartilham a abertura, a cidade, Joice e o epílogo. Cada uma tem equipe, problemas de uso, decisões e oficinas próprias. Para conhecer os três projetos, inicie três partidas.</p>
 <article id="rota-saude" class="route-guide">
 <h3>Saúde · ByeByeFumo</h3>
+<figure class="rota-capa"><a href="guia.html#rota-saude"><img src="guia/fundos/empresa_exterior_manha.webp" alt="O lugar de trabalho da rota" loading="lazy"></a><figcaption><a href="guia.html#rota-saude">Ver as oito semanas em imagens</a></figcaption></figure>
+<ul class="rota-gente" aria-label="Pessoas da rota"><li><a href="#pessoa-developer_ai"><img src="guia/rostos/developer_ai.webp" alt="" loading="lazy"><span>Lucas</span></a></li><li><a href="#pessoa-developer_coding"><img src="guia/rostos/developer_coding.webp" alt="" loading="lazy"><span>Joseph</span></a></li><li><a href="#pessoa-developer_management"><img src="guia/rostos/developer_management.webp" alt="" loading="lazy"><span>Robert</span></a></li><li><a href="#pessoa-developer_requirements"><img src="guia/rostos/developer_requirements.webp" alt="" loading="lazy"><span>Emily</span></a></li><li><a href="#pessoa-developer_quality"><img src="guia/rostos/developer_quality.webp" alt="" loading="lazy"><span>Daiana</span></a></li><li><a href="#pessoa-developer_project"><img src="guia/rostos/developer_project.webp" alt="" loading="lazy"><span>Heitor</span></a></li><li><a href="#pessoa-developer_security"><img src="guia/rostos/developer_security.webp" alt="" loading="lazy"><span>Mateus</span></a></li><li><a href="#pessoa-developer_test"><img src="guia/rostos/developer_test.webp" alt="" loading="lazy"><span>César</span></a></li><li><a href="#pessoa-doutora_1"><img src="guia/rostos/doutora_1.webp" alt="" loading="lazy"><span>Dra. Michelle</span></a></li><li><a href="#pessoa-doutora_2"><img src="guia/rostos/doutora_2.webp" alt="" loading="lazy"><span>Dra. Nathalia</span></a></li></ul>
 <p>Parceiro clínico: <strong>Instituto de Saúde Respiratória da Universidade da Guanabara (ISR-UG)</strong>.</p>
 <p>Um sistema web de apoio ao tratamento do tabagismo precisa acompanhar a rotina clínica sem transformar atendimento em preenchimento de tela. Emily apresenta uma equipe de oito especialistas; as doutoras Michelle e Nathalia trazem histórias, escalas, relatórios e notificações. A rota acompanha o projeto da primeira reunião à apresentação no Instituto, com recuperação de formulário, cadastro sem CPF, privacidade e segurança como questões concretas.</p>
 <details>
 <summary>Ler o percurso cena a cena — Saúde</summary>
 <article class="scene-row">
-<h4>Semana 1 · Ato 1 · scene_1_quarto — a candidatura</h4>
+<a class="scene-foto" href="guia.html#abertura-scene_1_quarto"><img src="guia/cenas/abertura-scene_1_quarto-1.webp" alt="Ver a cena no guia visual: a candidatura" loading="lazy"></a>
+<h4><small>Semana 1 · Ato 1</small> A candidatura</h4>
 <p>A abertura compartilhada apresenta o quarto, os objetos e o currículo. A vaga de sistema web em parceria com a universidade escolhe a Saúde. A promessa de impacto social inicia a jornada, mas detalhes do cadastro e das integrações ainda terão de ser levantados.</p>
 <p class="source-links">
 <a href="../../game/story/act1_descoberta/scene_1_quarto.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 1 · Ato 1 · scene_2_escritorio — conhecer a equipe</h4>
+<a class="scene-foto" href="guia.html#saude-scene_2_escritorio"><img src="guia/cenas/saude-scene_2_escritorio-2.webp" alt="Ver a cena no guia visual: conhecer a equipe" loading="lazy"></a>
+<h4><small>Semana 1 · Ato 1</small> Conhecer a equipe</h4>
 <p>Depois do ônibus, Emily recebe o protagonista no prédio do projeto. O escritório, os colegas e o ByeByeFumo dão rosto ao estágio. Os contatos entram no celular conforme a apresentação; estar no mesmo ambiente explica por que uma pessoa pode aparecer indisponível para mensagens.</p>
 <p class="source-links">
 <a href="../../game/story/act1_descoberta/scene_2_escritorio.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 1 · Ato 1 · scene_3_reuniao_inicial — o ciclo completo</h4>
+<a class="scene-foto" href="guia.html#saude-scene_3_reuniao_inicial"><img src="guia/cenas/saude-scene_3_reuniao_inicial-2.webp" alt="Ver a cena no guia visual: o ciclo completo" loading="lazy"></a>
+<h4><small>Semana 1 · Ato 1</small> O ciclo completo</h4>
 <p>A reunião apresenta elicitação, especificação, arquitetura, codificação, testes e implantação. O jogador pode perguntar por que cada etapa importa, como uma falha se propaga e como a equipe organiza o processo. Segurança aparece desde o começo, junto do primeiro registro no notebook.</p>
 <p class="source-links">
 <a href="../../game/story/act1_descoberta/scene_3_reuniao_inicial.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 1 · Ato 1 · scene_4_retorno_casa — levar perguntas para casa</h4>
+<a class="scene-foto" href="guia.html#saude-scene_4_retorno_casa"><img src="guia/cenas/saude-scene_4_retorno_casa-4.webp" alt="Ver a cena no guia visual: levar perguntas para casa" loading="lazy"></a>
+<h4><small>Semana 1 · Ato 1</small> Levar perguntas para casa</h4>
 <p>O retorno à república permite organizar a primeira semana, abrir os contatos e preparar a próxima conversa. O bloco de tempo livre e o ponto de parada encerram a descoberta sem exigir explorar todos os lugares. A partir daqui a agenda distribui pessoas e atividades pela cidade.</p>
 <p class="source-links">
 <a href="../../game/story/act1_descoberta/scene_4_retorno_casa.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · scene_5_preparacao_entrevista — preparar a escuta</h4>
+<a class="scene-foto" href="guia.html#saude-scene_5_preparacao_entrevista"><img src="guia/cenas/saude-scene_5_preparacao_entrevista-3.webp" alt="Ver a cena no guia visual: preparar a escuta" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Preparar a escuta</h4>
 <p>O trajeto e o café situam a preparação com Emily. O roteiro serve para descobrir situações de uso, não só pedir aprovação de uma solução desenhada. A forma de lidar com o atraso e de oferecer café constrói relação; o estudo de elicitação prepara a entrevista clínica.</p>
 <p class="source-links">
 <a href="../../game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · scene_6_entrevista_stakeholders — ouvir as médicas</h4>
+<a class="scene-foto" href="guia.html#saude-scene_6_entrevista_stakeholders"><img src="guia/cenas/saude-scene_6_entrevista_stakeholders-2.webp" alt="Ver a cena no guia visual: ouvir as médicas" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Ouvir as médicas</h4>
 <p>Michelle e Nathalia descrevem o trabalho e disputam prioridade entre relatórios e notificações. Pedir um episódio recente ajuda a sair da lista abstrata de funcionalidades. A palavra “prático” precisa virar tarefa observável. Histórico de saúde, comorbidades, psiquiatria, álcool e tabagismo ampliam o levantamento.</p>
 <p class="source-links">
 <a href="../../game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · scene_7_avaliacao_requisitos — classificar e revisar</h4>
+<a class="scene-foto" href="guia.html#saude-scene_7_avaliacao_requisitos"><img src="guia/cenas/saude-scene_7_avaliacao_requisitos-2.webp" alt="Ver a cena no guia visual: classificar e revisar" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Classificar e revisar</h4>
 <p>A equipe devolve feedback da entrevista. Três itens exigem distinguir requisito funcional, não funcional e desejo ainda não confirmado. O jogador recebe explicação e revisão orientada depois de uma resposta inadequada; a primeira tentativa continua registrada para o resumo de aprendizagem.</p>
 <p class="source-links">
 <a href="../../game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · scene_8_cafe_informal — aprender com colegas</h4>
+<a class="scene-foto" href="guia.html#saude-scene_8_cafe_informal"><img src="guia/cenas/saude-scene_8_cafe_informal-2.webp" alt="Ver a cena no guia visual: aprender com colegas" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Aprender com colegas</h4>
 <p>No café, projetos antigos, hobbies, tarefas e perrengues abrem conversas diferentes. A revisão de código é discutida como prática de colaboração, com espaço para revisão própria e por pares. O conteúdo social aproxima a equipe antes da especificação, sem funcionar como entrevista com os stakeholders.</p>
 <p class="source-links">
 <a href="../../game/story/act2_levantamento/scene_8_cafe_informal.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · scene_9_retorno_casa_sem2 — consolidar o levantamento</h4>
+<a class="scene-foto" href="guia.html#saude-scene_9_retorno_casa_sem2"><img src="guia/cenas/saude-scene_9_retorno_casa_sem2-3.webp" alt="Ver a cena no guia visual: consolidar o levantamento" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Consolidar o levantamento</h4>
 <p>A volta para casa fecha a semana de entrevistas e classificação. Notebook e contatos permitem reler o que foi registrado e conversar com quem está disponível. A próxima semana transforma situações clínicas em fluxos e critérios, em vez de tratar a primeira anotação como especificação pronta.</p>
 <p class="source-links">
 <a href="../../game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · scene_10_criacao_casos_uso — cadastro e exceções</h4>
+<a class="scene-foto" href="guia.html#saude-scene_10_criacao_casos_uso"><img src="guia/cenas/saude-scene_10_criacao_casos_uso-2.webp" alt="Ver a cena no guia visual: cadastro e exceções" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Cadastro e exceções</h4>
 <p>Emily trabalha o UC1: Cadastro de Paciente, incluindo fluxos alternativos e palavras vagas. Quem observou o paciente sem CPF pode trazer essa pista: a alternativa provisória exige nome, data de nascimento e nome da mãe. É preciso confirmar essa regra; a oficina posterior mantém a pendência se ela não foi discutida.</p>
 <p class="source-links">
 <a href="../../game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · scene_11_almoco_equipe — escolher com quem sentar</h4>
+<a class="scene-foto" href="guia.html#saude-scene_11_almoco_equipe"><img src="guia/cenas/saude-scene_11_almoco_equipe-2.webp" alt="Ver a cena no guia visual: escolher com quem sentar" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Escolher com quem sentar</h4>
 <p>Três mesas aproximam o jogador de Joseph e Heitor, César e Lucas, ou Daiana e Mateus. As conversas misturam trabalho e vida pessoal. A escolha distribui oportunidades de amizade e prepara o tom das cenas de código, qualidade e do aniversário; não muda qual projeto está sendo construído.</p>
 <p class="source-links">
 <a href="../../game/story/act3_especificacao/scene_11_almoco_equipe.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · scene_12_especificacao_requisitos — inspecionar antes de codar</h4>
+<a class="scene-foto" href="guia.html#saude-scene_12_especificacao_requisitos"><img src="guia/cenas/saude-scene_12_especificacao_requisitos-1.webp" alt="Ver a cena no guia visual: inspecionar antes de codar" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Inspecionar antes de codar</h4>
 <p>Quatro inspeções encontram lacunas na escala HAD, na lista de substâncias, nas fronteiras da pontuação e na medição de desempenho. A escrita pede requisito e critério para avisar no mesmo dia a profissional quando um paciente faltar ao retorno. O feedback mostra por que informação ausente pode produzir implementações diferentes.</p>
 <p class="source-links">
 <a href="../../game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · scene_13_retorno_casa_sem3 — reler o documento</h4>
+<a class="scene-foto" href="guia.html#saude-scene_13_retorno_casa_sem3"><img src="guia/cenas/saude-scene_13_retorno_casa_sem3-2.webp" alt="Ver a cena no guia visual: reler o documento" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Reler o documento</h4>
 <p>Em casa, a semana de casos de uso e inspeção vira material de estudo. O registro conserva o aprendizado e a escrita livre conserva o que foi redigido, mesmo quando ficou pendente. O fechamento dá lugar à arquitetura e à conversa sobre o que cabe na primeira entrega.</p>
 <p class="source-links">
 <a href="../../game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 4 · Ato 4 · scene_14_discussao_arquitetura — decisão e acordo</h4>
+<a class="scene-foto" href="guia.html#saude-scene_14_discussao_arquitetura"><img src="guia/cenas/saude-scene_14_discussao_arquitetura-2.webp" alt="Ver a cena no guia visual: decisão e acordo" loading="lazy"></a>
+<h4><small>Semana 4 · Ato 4</small> Decisão e acordo</h4>
 <p>Monolito, microsserviços e modularização progressiva recebem argumentos concretos. Michelle pede integração com o Adeus Cigarro; a equipe mostra o impacto sobre autosave e escalas. O jogador negocia entregar a base primeiro ou investigar agora com nova data. Prometer tudo ou recusar sem conversa leva à revisão, não a uma integração entregue.</p>
 <p class="source-links">
 <a href="../../game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 4 · Ato 4 · scene_15_aniversario_surpresa — celebrar Mateus</h4>
+<a class="scene-foto" href="guia.html#saude-scene_15_aniversario_surpresa"><img src="guia/cenas/saude-scene_15_aniversario_surpresa-3.webp" alt="Ver a cena no guia visual: celebrar Mateus" loading="lazy"></a>
+<h4><small>Semana 4 · Ato 4</small> Celebrar Mateus</h4>
 <p>Bolo, vaquinha, cartões, playlist, enfeites e slides oferecem formas de participar do aniversário de Mateus. Quem acompanhou o almoço reconhece melhor um detalhe da vida dele. A festa dá continuidade às relações do escritório antes de a cobrança do cronograma voltar ao centro.</p>
 <p class="source-links">
 <a href="../../game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 5 · Ato 4 · scene_16_reuniao_gerenciamento — priorizar o trabalho</h4>
+<a class="scene-foto" href="guia.html#saude-scene_16_reuniao_gerenciamento"><img src="guia/cenas/saude-scene_16_reuniao_gerenciamento-2.webp" alt="Ver a cena no guia visual: priorizar o trabalho" loading="lazy"></a>
+<h4><small>Semana 5 · Ato 4</small> Priorizar o trabalho</h4>
 <p>A equipe avalia ritmo, prazo e retrabalho. Cabem dois itens: autosave do histórico e cálculo HAD com aviso de resposta incompleta cobrem a necessidade; gráficos 3D e integração do Adeus Cigarro disputam a mesma capacidade. A conversa de riscos e organização do time procura sustentar a entrega combinada.</p>
 <p class="source-links">
 <a href="../../game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 5 · Ato 4 · scene_17_tarde_estudos_tecnicos — estudar com retorno</h4>
+<a class="scene-foto" href="guia.html#saude-scene_17_tarde_estudos_tecnicos"><img src="guia/cenas/saude-scene_17_tarde_estudos_tecnicos-3.webp" alt="Ver a cena no guia visual: estudar com retorno" loading="lazy"></a>
+<h4><small>Semana 5 · Ato 4</small> Estudar com retorno</h4>
 <p>Perguntas sobre critério de aceitação e code review conectam teoria e trabalho. É possível aprofundar o estudo ou seguir; qualidade e inteligência artificial abrem outros assuntos. Acertar todas as perguntas da tarde libera a Medalha de Estudo, enquanto os demais resultados recebem incentivo para continuar aprendendo.</p>
 <p class="source-links">
 <a href="../../game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 6 · Ato 5 · scene_18_codificacao_implementacao — construir e ensaiar</h4>
+<a class="scene-foto" href="guia.html#saude-scene_18_codificacao_implementacao"><img src="guia/cenas/saude-scene_18_codificacao_implementacao-2.webp" alt="Ver a cena no guia visual: construir e ensaiar" loading="lazy"></a>
+<h4><small>Semana 6 · Ato 5</small> Construir e ensaiar</h4>
 <p>Rapidez, boas práticas, pair programming e inovação arriscada alteram o desenvolvimento. A bancada de cadastro permite ordenar validação, duplicidade e gravação e observar fichas recusadas que foram gravadas cedo demais. Terminar à noite abre a escolha entre virar a madrugada ou descansar e revisar pela manhã. A imagem final de interface não apaga pendências do ensaio.</p>
 <p class="source-links">
 <a href="../../game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 6 · Ato 5 · scene_18_2_codificacao_final — revisão da manhã</h4>
+<a class="scene-foto" href="guia.html#saude-scene_18_codificacao_implementacao"><img src="guia/cenas/saude-scene_18_codificacao_implementacao-2.webp" alt="Ver a cena no guia visual: revisão da manhã" loading="lazy"></a>
+<h4><small>Semana 6 · Ato 5</small> Revisão da manhã</h4>
 <p>Cena auxiliar chamada quando o jogador deixa o trabalho da noite para a manhã seguinte. Reabre o ensaio e apresenta o diff de função, validação e documentação. Revisar função e validação pode conceder Código Limpo e Código sem Bugs; a entrega pode ser uma demo, um PR explicado ou um aviso direto ao grupo.</p>
 <p class="source-links">
 <a href="../../game/story/act5_implementacao/scene_18_2_codificacao_final.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 7 · Ato 5 · scene_19_testes_seguranca — testar e proteger</h4>
+<a class="scene-foto" href="guia.html#saude-scene_19_testes_seguranca"><img src="guia/cenas/saude-scene_19_testes_seguranca-3.webp" alt="Ver a cena no guia visual: testar e proteger" loading="lazy"></a>
+<h4><small>Semana 7 · Ato 5</small> Testar e proteger</h4>
 <p>Testes e segurança colocam dados clínicos em foco: anonimizar exportações, registrar quem alterou um campo e responder a incidentes. A pista da senha emprestada pode trazer a recepção para a discussão de papéis. Bugs e vulnerabilidades encontrados geram conquista; a autoavaliação de maturidade pode chegar a Excelente e liberar Privacidade Levada a Sério.</p>
 <p class="source-links">
 <a href="../../game/story/act5_implementacao/scene_19_testes_seguranca.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 8 · Ato 5 · scene_20_deploy_final — conferir antes de publicar</h4>
+<a class="scene-foto" href="guia.html#saude-scene_20_deploy_final"><img src="guia/cenas/saude-scene_20_deploy_final-2.webp" alt="Ver a cena no guia visual: conferir antes de publicar" loading="lazy"></a>
+<h4><small>Semana 8 · Ato 5</small> Conferir antes de publicar</h4>
 <p>A documentação, os testes e o backup entram no checklist. O jogador escolhe servidor próprio, nuvem ou Docker com CI/CD. Um bug crítico exige corrigir vazamento de memória, dividir a investigação ou fazer rollback. As pistas do backup nunca restaurado e do servidor que reinicia permitem questionar evidências que pareciam suficientes.</p>
 <p class="source-links">
 <a href="../../game/story/act5_implementacao/scene_20_deploy_final.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 8 · Ato 5 · scene_21_avaliacao_final — mostrar o que foi construído</h4>
+<a class="scene-foto" href="guia.html#saude-scene_21_avaliacao_final"><img src="guia/cenas/saude-scene_21_avaliacao_final-2.webp" alt="Ver a cena no guia visual: mostrar o que foi construído" loading="lazy"></a>
+<h4><small>Semana 8 · Ato 5</small> Mostrar o que foi construído</h4>
 <p>A equipe demonstra o sistema às médicas e recupera o acordo sobre a integração, os casos do cadastro e a mentoria. A avaliação separa evidências da entrega, percurso de aprendizagem e relações; o protagonista volta ao quarto antes do epílogo compartilhado.</p>
 <p class="source-links">
 <a href="../../game/story/act5_implementacao/scene_21_avaliacao_final.rpy">Abrir roteiro-fonte</a>
@@ -289,130 +316,150 @@
 </article>
 <article id="rota-startup" class="route-guide">
 <h3>Startup · GranaGo</h3>
+<figure class="rota-capa"><a href="guia.html#rota-startup"><img src="guia/fundos/startup_coworking_manha.webp" alt="O lugar de trabalho da rota" loading="lazy"></a><figcaption><a href="guia.html#rota-startup">Ver as oito semanas em imagens</a></figcaption></figure>
+<ul class="rota-gente" aria-label="Pessoas da rota"><li><a href="#pessoa-st_mentora"><img src="guia/rostos/st_mentora.webp" alt="" loading="lazy"><span>Tainá</span></a></li><li><a href="#pessoa-st_techlead"><img src="guia/rostos/st_techlead.webp" alt="" loading="lazy"><span>Otávio</span></a></li><li><a href="#pessoa-st_mobile"><img src="guia/rostos/st_mobile.webp" alt="" loading="lazy"><span>Davi</span></a></li><li><a href="#pessoa-st_qualidade"><img src="guia/rostos/st_qualidade.webp" alt="" loading="lazy"><span>Lorena</span></a></li><li><a href="#pessoa-st_ceo"><img src="guia/rostos/st_ceo.webp" alt="" loading="lazy"><span>Vinícius</span></a></li><li><a href="#pessoa-st_estudante"><img src="guia/rostos/st_estudante.webp" alt="" loading="lazy"><span>Bia</span></a></li></ul>
 <p>No segundo andar de um casarão em Botafogo, a GranaGo prepara a versão 1.0 antes da chegada dos calouros e do demo day da Aceleradora Maré. O beta tem cerca de 800 estudantes, nota 3,4 e retenção de 30 dias caindo de 40% para 22%. Bia precisa confiar no total do mês; Vinícius quer tração e importação bancária. Um almoço duplicado liga a rotina de quem usa a decisões de produto, sincronização, privacidade e escopo.</p>
 <details>
 <summary>Ler o percurso cena a cena — Startup</summary>
 <article class="scene-row">
-<h4>Semana 1 · Ato 1 · st_01_chegada — o beta tem um problema</h4>
+<a class="scene-foto" href="guia.html#startup-st_01_chegada"><img src="guia/cenas/startup-st_01_chegada-2.webp" alt="Ver a cena no guia visual: o beta tem um problema" loading="lazy"></a>
+<h4><small>Semana 1 · Ato 1</small> O beta tem um problema</h4>
 <p>Tainá apresenta Otávio, Davi e Lorena, o aplicativo de gastos e o painel de métricas. As avaliações repetem total errado e impossibilidade de apagar um lançamento. O prazo de oito semanas une versão 1.0 e demo day; o jogador escolhe por onde começar a conhecer o trabalho e recebe os contatos da equipe.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_01_chegada.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 1 · Ato 1 · st_02_reuniao_ciclo — mínimo no escopo</h4>
+<a class="scene-foto" href="guia.html#startup-st_02_reuniao_ciclo"><img src="guia/cenas/startup-st_02_reuniao_ciclo-2.webp" alt="Ver a cena no guia visual: mínimo no escopo" loading="lazy"></a>
+<h4><small>Semana 1 · Ato 1</small> Mínimo no escopo</h4>
 <p>Vinícius abre a reunião e sai para falar com investidores. Tainá mostra Kanban e um ciclo curto que conserva descoberta, construção, testes e medição. A pergunta sobre MVP distingue resolver um problema real de entregar um app inteiro sem acabamento ou um protótipo só para o pitch.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_02_reuniao_ciclo.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 1 · Ato 1 · st_03_casa_sem1 — sentir o duplicado</h4>
+<a class="scene-foto" href="guia.html#startup-st_03_casa_sem1"><img src="guia/cenas/startup-st_03_casa_sem1-5.webp" alt="Ver a cena no guia visual: sentir o duplicado" loading="lazy"></a>
+<h4><small>Semana 1 · Ato 1</small> Sentir o duplicado</h4>
 <p>No ônibus, o jogador lança um lanche de R$ 7. O túnel derruba a conexão, um novo toque em Salvar e o reenvio fazem o total subir R$ 14. Em casa, o defeito deixa de ser só avaliação da loja: horário, lugar e passos viram perguntas para a entrevista.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_03_casa_sem1.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · st_04_preparacao — dados para perguntar melhor</h4>
+<a class="scene-foto" href="guia.html#startup-st_04_preparacao"><img src="guia/cenas/startup-st_04_preparacao-2.webp" alt="Ver a cena no guia visual: dados para perguntar melhor" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Dados para perguntar melhor</h4>
 <p>Lorena agrupa avaliações e suporte; Tainá prepara a entrevista com Bia e Vinícius. O roteiro adequado combina episódios recentes e dados já existentes, sem levar a tela pronta para aprovação. O estudo na sala de vidro também permite examinar a pasta da entrevista e guardar a diferença entre episódio e opinião.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_04_preparacao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · st_05_entrevista — Bia e Vinícius</h4>
+<a class="scene-foto" href="guia.html#startup-st_05_entrevista"><img src="guia/cenas/startup-st_05_entrevista-2.webp" alt="Ver a cena no guia visual: Bia e Vinícius" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Bia e Vinícius</h4>
 <p>Pedir a última situação em que o app atrapalhou revela o gasto duplicado. “Fácil” precisa virar algo que Bia consiga fazer; a divergência com o CEO deve voltar ao objetivo comum de confiar no total e continuar usando. As duas pessoas viram contatos; o Open Finance permanece uma ideia a investigar.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_05_entrevista.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · st_06_classificacao — separar regra e hipótese</h4>
+<a class="scene-foto" href="guia.html#startup-st_06_classificacao"><img src="guia/cenas/startup-st_06_classificacao-2.webp" alt="Ver a cena no guia visual: separar regra e hipótese" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Separar regra e hipótese</h4>
 <p>Excluir um gasto é comportamento funcional; abrir a lista com desempenho mensurável é não funcional. Importação bancária exige evidência e restrições como consentimento e parceiro autorizado. O feedback impede transformar pedido do CEO automaticamente em obrigação da versão 1.0 e incentiva anotar contexto suficiente para confirmar depois.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_06_classificacao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · st_07_social — conhecer Davi e Lorena</h4>
+<a class="scene-foto" href="guia.html#startup-st_07_social"><img src="guia/cenas/startup-st_07_social-2.webp" alt="Ver a cena no guia visual: conhecer Davi e Lorena" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Conhecer Davi e Lorena</h4>
 <p>O primeiro app, a mudança da sala de aula para tecnologia e aplicativos bancários irritantes abrem histórias pessoais. Assistir a testes com calouros, jogar no sábado ou descansar dão respostas sociais diferentes. Lorena também poderá conduzir o Clube das Testers nas intermissões.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_07_social.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · st_08_casa_sem2 — voltar ao contexto do defeito</h4>
+<a class="scene-foto" href="guia.html#startup-st_08_casa_sem2"><img src="guia/cenas/startup-st_08_casa_sem2-2.webp" alt="Ver a cena no guia visual: voltar ao contexto do defeito" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Voltar ao contexto do defeito</h4>
 <p>Em casa, as anotações da entrevista e a conversa por mensagem aproximam o relato do ônibus da investigação técnica. A semana fecha a fase de levantamento. O jogador conserva o que aprendeu e prepara a passagem de queixa para história de usuário, critério e exceção.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_08_casa_sem2.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · st_09_historias — R$ 100, R$ 80 ou cancelar</h4>
+<a class="scene-foto" href="guia.html#startup-st_09_historias"><img src="guia/cenas/startup-st_09_historias-2.webp" alt="Ver a cena no guia visual: R$ 100, R$ 80 ou cancelar" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> R$ 100, R$ 80 ou cancelar</h4>
 <p>A história pede exclusão com confirmação para recuperar a confiança no total. O critério usa R$ 100 com um gasto de R$ 20: confirmar deixa R$ 80; cancelar mantém R$ 100. Há caça à ambiguidade e opção de organizar total, lançamentos e ações na prévia por seleção e troca de posições.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_09_historias.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · st_10_almoco — vínculos no casarão</h4>
+<a class="scene-foto" href="guia.html#startup-st_10_almoco"><img src="guia/cenas/startup-st_10_almoco-2.webp" alt="Ver a cena no guia visual: vínculos no casarão" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Vínculos no casarão</h4>
 <p>Sentar com Otávio e Davi ou com Tainá e Lorena abre conversas e laços diferentes. A equipe pequena ganha história fora das reuniões. O almoço funciona como pausa antes da inspeção: uma oportunidade de conhecer colegas, não um atalho para acertar todos os requisitos.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_10_almoco.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · st_11_inspecao — três defeitos e uma escrita</h4>
+<a class="scene-foto" href="guia.html#startup-st_11_inspecao"><img src="guia/cenas/startup-st_11_inspecao-2.webp" alt="Ver a cena no guia visual: três defeitos e uma escrita" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Três defeitos e uma escrita</h4>
 <p>O RF03 deixa “muito” sem medida; o RF05 omite confirmação, cancelamento e recálculo; RF08 e RNF02 entram em conflito sobre dados. Depois de inspecionar, o jogador redige requisito e critério para corrigir o valor de um gasto maior que zero e refletir a alteração na lista e no total.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_11_inspecao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · st_12_casa_sem3 — revisar o próprio rascunho</h4>
+<a class="scene-foto" href="guia.html#startup-st_12_casa_sem3"><img src="guia/cenas/startup-st_12_casa_sem3-3.webp" alt="Ver a cena no guia visual: revisar o próprio rascunho" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Revisar o próprio rascunho</h4>
 <p>O texto escrito reaparece como foi guardado, ou como pendência se o exercício não foi confirmado. Surge outra pergunta: o que acontece ao corrigir um gasto de um mês já fechado? A escrita é retomável; a dúvida vai para Bia em vez de ser resolvida por suposição.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_12_casa_sem3.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 4 · Ato 4 · st_13_arquitetura — um identificador e um acordo</h4>
+<a class="scene-foto" href="guia.html#startup-st_13_arquitetura"><img src="guia/cenas/startup-st_13_arquitetura-3.webp" alt="Ver a cena no guia visual: um identificador e um acordo" loading="lazy"></a>
+<h4><small>Semana 4 · Ato 4</small> Um identificador e um acordo</h4>
 <p>O celular gera um identificador por lançamento e o servidor ignora repetições desse mesmo ID; valores ficam em centavos inteiros. Vinícius pede Open Finance. O jogador confirma entregar exclusão e duplicado primeiro ou investigar a parceria agora e renegociar a data. O acordo preserva qualidade e explicita que investigação não entrega integração.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_13_arquitetura.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 4 · Ato 4 · st_14_comemoracao — mil estudantes</h4>
+<a class="scene-foto" href="guia.html#startup-st_14_comemoracao"><img src="guia/cenas/startup-st_14_comemoracao-2.webp" alt="Ver a cena no guia visual: mil estudantes" loading="lazy"></a>
+<h4><small>Semana 4 · Ato 4</small> Mil estudantes</h4>
 <p>A equipe celebra o marco de cadastros com playlist, nomes de beta testers e guaraná. Os brindes podem valorizar retenção, acolhimento ou o próximo bug encontrado antes do usuário. A festa não resolve a métrica de produto: cadastro é um marco; voltar a usar continua sendo o desafio.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_14_comemoracao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 5 · Ato 4 · st_15_gestao — fazer caber</h4>
+<a class="scene-foto" href="guia.html#startup-st_15_gestao"><img src="guia/cenas/startup-st_15_gestao-5.webp" alt="Ver a cena no guia visual: fazer caber" loading="lazy"></a>
+<h4><small>Semana 5 · Ato 4</small> Fazer caber</h4>
 <p>O plano escolhe dois de quatro itens: confirmação com cancelamento e lista/total após excluir ou sincronizar são necessários; medalhas e redes sociais ficam de fora. Riscos precisam de dono, gatilho e plano. Retenção e total conferido são mais úteis que downloads ou número de funcionalidades no demo day.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_15_gestao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 6 · Ato 5 · st_16_codificacao — reproduzir, corrigir e revisar</h4>
+<a class="scene-foto" href="guia.html#startup-st_16_codificacao"><img src="guia/cenas/startup-st_16_codificacao-3.webp" alt="Ver a cena no guia visual: reproduzir, corrigir e revisar" loading="lazy"></a>
+<h4><small>Semana 6 · Ato 5</small> Reproduzir, corrigir e revisar</h4>
 <p>Testes do critério e do cancelamento precedem um PR pequeno. Na oficina, abrir a confirmação já apaga AL-18 na versão defeituosa: comparar antes/depois, trocar para excluir ao confirmar e testar cancelar, confirmar e desfazer produz evidência local. O review também questiona dados pessoais nos logs e a repetição do mesmo ID.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_16_codificacao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 7 · Ato 5 · st_17_testes_seguranca — pico e dados financeiros</h4>
+<a class="scene-foto" href="guia.html#startup-st_17_testes_seguranca"><img src="guia/cenas/startup-st_17_testes_seguranca-2.webp" alt="Ver a cena no guia visual: pico e dados financeiros" loading="lazy"></a>
+<h4><small>Semana 7 · Ato 5</small> Pico e dados financeiros</h4>
 <p>O teste de carga simula o almoço dos calouros, em vez de confiar que a infraestrutura escalará sozinha. Tokens exigem armazenamento seguro; excluir conta precisa tratar dados e consentimentos. Pistas sobre conexões e e-mail nos logs ampliam a investigação. Resolver um bug sozinho até tarde reduz energia e tempo livre seguinte.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_17_testes_seguranca.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 8 · Ato 5 · st_18_lancamento — lojas, calouros e demo day</h4>
+<a class="scene-foto" href="guia.html#startup-st_18_lancamento"><img src="guia/cenas/startup-st_18_lancamento-2.webp" alt="Ver a cena no guia visual: lojas, calouros e demo day" loading="lazy"></a>
+<h4><small>Semana 8 · Ato 5</small> Lojas, calouros e demo day</h4>
 <p>A versão passa pelas lojas e deve chegar a 10%, 50% e 100% com acompanhamento e feature flag. O teste prévio de carga muda a passagem pelo pico: tranquila ou com correção após lentidão. Na Maré, o jogador ajuda a preparar o pitch, vê a prévia com o layout salvo e recebe a avaliação de Bia e Vinícius.</p>
 <p class="source-links">
 <a href="../../game/story/rota_startup/st_18_lancamento.rpy">Abrir roteiro-fonte</a>
@@ -450,130 +497,150 @@
 </article>
 <article id="rota-corporativo" class="route-guide">
 <h3>Corporativo · Compasso</h3>
+<figure class="rota-capa"><a href="guia.html#rota-corporativo"><img src="guia/fundos/compasso_escritorio_manha.webp" alt="O lugar de trabalho da rota" loading="lazy"></a><figcaption><a href="guia.html#rota-corporativo">Ver as oito semanas em imagens</a></figcaption></figure>
+<ul class="rota-gente" aria-label="Pessoas da rota"><li><a href="#pessoa-co_mentora"><img src="guia/rostos/co_mentora.webp" alt="" loading="lazy"><span>Valéria</span></a></li><li><a href="#pessoa-co_legado"><img src="guia/rostos/co_legado.webp" alt="" loading="lazy"><span>Jorge</span></a></li><li><a href="#pessoa-co_dev"><img src="guia/rostos/co_dev.webp" alt="" loading="lazy"><span>Kauã</span></a></li><li><a href="#pessoa-co_qualidade"><img src="guia/rostos/co_qualidade.webp" alt="" loading="lazy"><span>Ingrid</span></a></li><li><a href="#pessoa-co_supervisora"><img src="guia/rostos/co_supervisora.webp" alt="" loading="lazy"><span>Rosângela</span></a></li><li><a href="#pessoa-co_solicitante"><img src="guia/rostos/co_solicitante.webp" alt="" loading="lazy"><span>Edson</span></a></li></ul>
 <p>Uma distribuidora de energia mantém o SGC desde 2008. O chamado 48213 aparece Resolvido, mas sem solução descrita, e Edson ainda precisa telefonar para saber do equipamento. O Compasso nasce ao lado do legado para mostrar o acompanhamento e registrar mudanças sem interromper o atendimento. A rota une entrevistas, regras antigas, memória de Jorge, transição gradual e uma janela de implantação que precisa saber parar e voltar.</p>
 <details>
 <summary>Ler o percurso cena a cena — Corporativo</summary>
 <article class="scene-row">
-<h4>Semana 1 · Ato 1 · co_01_chegada — o chamado 48213</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_01_chegada"><img src="guia/cenas/corporativo-co_01_chegada-2.webp" alt="Ver a cena no guia visual: o chamado 48213" loading="lazy"></a>
+<h4><small>Semana 1 · Ato 1</small> O chamado 48213</h4>
 <p>Valéria apresenta Jorge, Kauã e Ingrid na torre do Grupo Vértice. O SGC antigo continua em operação; o Compasso não recebe uma folha em branco. A tela com chamado resolvido e solução vazia estabelece o problema. Conversar com o legado, desenvolvimento ou qualidade oferece primeiros vínculos e perguntas.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_01_chegada.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 1 · Ato 1 · co_02_ciclo_legado — entender antes de trocar</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_02_ciclo_legado"><img src="guia/cenas/corporativo-co_02_ciclo_legado-1.webp" alt="Ver a cena no guia visual: entender antes de trocar" loading="lazy"></a>
+<h4><small>Semana 1 · Ato 1</small> Entender antes de trocar</h4>
 <p>A mudança evolutiva deve preservar o que já funciona. A opção adequada combina compreender o comportamento atual e testes de regressão; reescrever tudo ou alterar diretamente a tela ignora dependências. RFC, CAB, janela e rollback entram no ciclo. Na central, o tempo livre pode revelar três ligações de acompanhamento em vinte minutos.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_02_ciclo_legado.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 1 · Ato 1 · co_03_casa_sem1 — acesso é responsabilidade</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_03_casa_sem1"><img src="guia/cenas/corporativo-co_03_casa_sem1-1.webp" alt="Ver a cena no guia visual: acesso é responsabilidade" loading="lazy"></a>
+<h4><small>Semana 1 · Ato 1</small> Acesso é responsabilidade</h4>
 <p>Valéria envia referências para começar a leitura e o jogador decide como responder. O notebook conserva as orientações e o primeiro registro. Dados e chamados pertencem ao ambiente da empresa: receber acesso não autoriza retirar informações nem aprovar sozinho uma mudança em produção.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_03_casa_sem1.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · co_04_preparacao — arqueologia do SGC</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_04_preparacao"><img src="guia/cenas/corporativo-co_04_preparacao-1.webp" alt="Ver a cena no guia visual: arqueologia do SGC" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Arqueologia do SGC</h4>
 <p>Chamados reais, código, rotinas do banco e pessoas devem ser cruzados; o manual de 2011 não prova o que roda agora. Jorge explica a regra das 72 horas e sua história. Registrar motivo e data no wiki transforma memória individual em referência que outra pessoa pode revisar.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_04_preparacao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · co_05_entrevista — central e campo</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_05_entrevista"><img src="guia/cenas/corporativo-co_05_entrevista-1.webp" alt="Ver a cena no guia visual: central e campo" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Central e campo</h4>
 <p>Rosângela e Edson contam a última dificuldade com um chamado. O jogador precisa esclarecer “fácil” e buscar o que cada um quer evitar, com um dado aceitável para ambos. As ligações da central e o retorno de campo ajudam a encontrar um problema comum sem escolher um vencedor pela hierarquia.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_05_entrevista.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · co_06_avaliacao — desempenho e restrição</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_06_avaliacao"><img src="guia/cenas/corporativo-co_06_avaliacao-1.webp" alt="Ver a cena no guia visual: desempenho e restrição" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Desempenho e restrição</h4>
 <p>O requisito de tempo recebe número, carga e ponto de medição. A regra de não interromper o SGC limita a solução e exige gestão de mudanças. A classificação separa comportamento, qualidade e restrições do ambiente. Valéria devolve feedback e deixa espaço para conversar sobre o primeiro requisito mal escrito.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_06_avaliacao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · co_07_cafe — o legado tem história</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_07_cafe"><img src="guia/cenas/corporativo-co_07_cafe-2.webp" alt="Ver a cena no guia visual: o legado tem história" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> O legado tem história</h4>
 <p>Jorge e Kauã conversam sobre programar em 2008, trabalhar com legado e códigos estranhos. Perguntar o que vale trocar ou o que nunca pode mudar sem teste expõe perspectivas complementares. A conversa aproxima gerações sem transformar o sistema antigo ou quem o criou em vilão.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_07_cafe.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 2 · Ato 2 · co_08_casa_sem2 — histórias além do expediente</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_08_casa_sem2"><img src="guia/cenas/corporativo-co_08_casa_sem2-3.webp" alt="Ver a cena no guia visual: histórias além do expediente" loading="lazy"></a>
+<h4><small>Semana 2 · Ato 2</small> Histórias além do expediente</h4>
 <p>A troca de mensagens continua o humor sobre o SGC e pode levar uma história a Jorge. O fechamento guarda a semana de fontes cruzadas, entrevistas e avaliação. Na etapa seguinte, o foco deixa de ser só saber que a consulta falha: será preciso definir exatamente o que deve aparecer para o solicitante.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_08_casa_sem2.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · co_09_historias — estado e solução juntos</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_09_historias"><img src="guia/cenas/corporativo-co_09_historias-1.webp" alt="Ver a cena no guia visual: estado e solução juntos" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Estado e solução juntos</h4>
 <p>O critério liga a ação do suporte à consulta pública: Resolvido e o texto da solução aparecem juntos. Sem descrição, o chamado deve continuar Em atendimento e orientar o preenchimento. A ambiguidade é trabalhada antes do código. A prévia do Compasso mostra o fluxo proposto, ainda sem equivaler a implantação.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_09_historias.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · co_10_almoco — memória e equipe</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_10_almoco"><img src="guia/cenas/corporativo-co_10_almoco-3.webp" alt="Ver a cena no guia visual: memória e equipe" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Memória e equipe</h4>
 <p>Sentar com Jorge e Ingrid ou com Valéria e Kauã aproxima pessoas e assuntos diferentes. A caneca e os causos do SGC reforçam a história do trabalho. Esses encontros preparam tanto a colaboração técnica quanto a homenagem de Jorge, sem substituir o registro das regras de negócio.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_10_almoco.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · co_11_inspecao — reabrir não é só um botão</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_11_inspecao"><img src="guia/cenas/corporativo-co_11_inspecao-1.webp" alt="Ver a cena no guia visual: reabrir não é só um botão" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Reabrir não é só um botão</h4>
 <p>O RF-05 omite quem reabre, até quando, motivo e preservação da solução anterior. O RNF-01 exige medição; o fechamento com solução entra em conflito com a RN-07. A dona da regra participa da resolução. O jogador escreve requisito e critério de reabertura e o guarda com autoavaliação.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_11_inspecao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 3 · Ato 3 · co_12_casa_sem3 — reler e perguntar</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_12_casa_sem3"><img src="guia/cenas/corporativo-co_12_casa_sem3-3.webp" alt="Ver a cena no guia visual: reler e perguntar" loading="lazy"></a>
+<h4><small>Semana 3 · Ato 3</small> Reler e perguntar</h4>
 <p>O rascunho reaparece no celular ou continua registrado como pendência. O jogador pensa em quem reabre, por quê e o que fica visível. Uma foto enviada por Jorge convida a perguntar pelas pessoas e a guardar a memória no wiki, em vez de deixar tudo preso à conversa daquele dia.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_12_casa_sem3.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 4 · Ato 4 · co_13_arquitetura — conviver e negociar</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_13_arquitetura"><img src="guia/cenas/corporativo-co_13_arquitetura-1.webp" alt="Ver a cena no guia visual: conviver e negociar" loading="lazy"></a>
+<h4><small>Semana 4 · Ato 4</small> Conviver e negociar</h4>
 <p>O Compasso cresce ao lado do SGC por uma camada de tradução e assume funções aos poucos. A trilha guarda inclusões com quem, perfil, quando e valores antes/depois. O pedido de WhatsApp pode ficar para investigação posterior ou ser investigado agora com data renegociada; o acordo precisa ser lido e confirmado com ambos.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_13_arquitetura.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 4 · Ato 4 · co_14_comemoracao — o conhecimento de Jorge</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_14_comemoracao"><img src="guia/cenas/corporativo-co_14_comemoracao-1.webp" alt="Ver a cena no guia visual: o conhecimento de Jorge" loading="lazy"></a>
+<h4><small>Semana 4 · Ato 4</small> O conhecimento de Jorge</h4>
 <p>Bolo, caneca e cartão coletivo preparam a homenagem. Propor o wiki Causos do SGC pode gerar a conquista Memória Viva quando Jorge aceita gravar; um brinde ou piada seguem outros retornos. A celebração reconhece o legado humano antes da preparação da mudança técnica.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_14_comemoracao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 5 · Ato 4 · co_15_gestao — uma janela com plano de volta</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_15_gestao"><img src="guia/cenas/corporativo-co_15_gestao-1.webp" alt="Ver a cena no guia visual: uma janela com plano de volta" loading="lazy"></a>
+<h4><small>Semana 5 · Ato 4</small> Uma janela com plano de volta</h4>
 <p>Cabem dois itens: consulta com estado/atendente/solução e bloqueio de resolução sem descrição cobrem a necessidade; tema de cores e PDF ficam de fora. A RFC normal precisa de impacto, regressão e rollback. Ensaiar a carga em cópia define a parada; ficar até 22h30 custa energia e trinta minutos da intermissão.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_15_gestao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 6 · Ato 5 · co_16_codificacao — regra no servidor</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_16_codificacao"><img src="guia/cenas/corporativo-co_16_codificacao-1.webp" alt="Ver a cena no guia visual: regra no servidor" loading="lazy"></a>
+<h4><small>Semana 6 · Ato 5</small> Regra no servidor</h4>
 <p>Testes de caracterização incluem a rotina das 72 horas antes de uma mudança pequena. Na oficina, o jogador compara bloqueio só na tela, atualização atômica do chamado e alteração de todos os chamados; só a segunda protege a operação correta. O PR precisa recusar descrição vazia na API, inclusive quando contém apenas espaços.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_16_codificacao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 7 · Ato 5 · co_17_testes_seguranca — tentar o acesso proibido</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_17_testes_seguranca"><img src="guia/cenas/corporativo-co_17_testes_seguranca-1.webp" alt="Ver a cena no guia visual: tentar o acesso proibido" loading="lazy"></a>
+<h4><small>Semana 7 · Ato 5</small> Tentar o acesso proibido</h4>
 <p>O quadro de rastreabilidade e a oficina de perfis verificam solicitante em chamado alheio, atendente em outro setor e atendente na trilha. A recusa deve acontecer na operação e deixar registro. Regressão cobre o SGC atingido pelo Compasso, incluindo RN-07 e relatório mensal. A senha no repositório deve ser relatada sem expor ou culpar colegas.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_17_testes_seguranca.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
 <article class="scene-row">
-<h4>Semana 8 · Ato 5 · co_18_implantacao_avaliacao — voltar uma parte e continuar</h4>
+<a class="scene-foto" href="guia.html#corporativo-co_18_implantacao_avaliacao"><img src="guia/cenas/corporativo-co_18_implantacao_avaliacao-3.webp" alt="Ver a cena no guia visual: voltar uma parte e continuar" loading="lazy"></a>
+<h4><small>Semana 8 · Ato 5</small> Voltar uma parte e continuar</h4>
 <p>Na janela de sábado, a carga de histórico falha. A decisão adequada reverte só esse passo, mantém a base conferida, registra o problema e agenda nova carga. O acordo muda piloto ou liberação ampla. Edson reabre a amostra com motivo e solução anterior preservada. A avaliação retorna às necessidades da central e do campo; Jorge e a equipe fecham os arcos sociais.</p>
 <p class="source-links">
 <a href="../../game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy">Abrir roteiro-fonte</a>
@@ -639,6 +706,7 @@
 <p><strong>Despedida.</strong> A equipe da rota soma a amizade de cada pessoa (0 a 10). Com <strong>30 pontos ou mais na Saúde</strong> (oito pessoas) ou <strong>15 ou mais na Startup e no Corporativo</strong> a relação é considerada próxima e a equipe combina uma próxima conversa. Joice e os contatos da cidade não entram na soma. Os textos de despedida são seis: consistente com ou sem relação próxima; sem avaliação; pendência ou revisão com relação próxima; revisão sem relação próxima; pendência sem relação próxima. Acolhimento não aprova um caso que falhou.</p>
 <p><strong>Saúde.</strong> Na apresentação às doutoras, a tecnologia que você destacou escolhe a conversa final (DevOps, trabalho em equipe ou escuta dos usuários) e o acordo de escopo da semana 4 volta em uma fala. Com <strong>50 pontos ou mais</strong> de amizade somados, Robert acrescenta uma fala extra. Depois vêm o ônibus de volta e o quarto, com a viagem mostrada em cena.</p>
 <p><strong>Startup e Corporativo.</strong> A Startup termina no Demo Day (apresentação, painel de métricas, despedida e a mentoria que lê o limite da oficina). O Corporativo fecha a janela de implantação e a avaliação na central. Nas duas, o estado da entrega escolhe as falas de fechamento. Na Startup, a conquista de equipe também é avaliada nesse momento.</p>
+<details><summary>Ver as ilustrações do encerramento (spoiler)</summary><ul class="prints"><li><img src="guia/cgs/s6.webp" alt="Saúde: as médicas e Emily veem o sistema na tela, no último dia." loading="lazy"><span>Saúde: as médicas e Emily veem o sistema na tela, no último dia.</span></li><li><img src="guia/cgs/u5.webp" alt="Startup: Bia sobe ao palco no demo day." loading="lazy"><span>Startup: Bia sobe ao palco no demo day.</span></li><li><img src="guia/cgs/c3.webp" alt="Corporativo: Valéria e Kauã atravessam a madrugada da implantação." loading="lazy"><span>Corporativo: Valéria e Kauã atravessam a madrugada da implantação.</span></li></ul></details>
 <details id="quarto-final">
 <summary>Oito semanas depois · objetos do quarto</summary>
 <p>A capa <strong>Oito semanas depois</strong> mostra a empresa e a revisão técnica. No quarto à noite, toque nos objetos ou use as setas e Enter. Todas as consultas são opcionais.</p>
@@ -754,6 +822,8 @@
 <section id="cidade" class="guide-section">
 <p class="eyebrow">Lugares, horários e pessoas</p>
 <h2>Uma cidade entre as semanas.</h2>
+<figure class="atlas-capa"><a href="guia.html#cidade"><img src="guia/mapa/cidade_base.webp" alt="Mapa ilustrado da cidade, com os bairros em volta da baía" loading="lazy"></a><figcaption>O mapa que abre no tempo livre. <a href="guia.html#cidade">Explorar os lugares no mapa</a></figcaption></figure>
+<ul class="lugares-tira" aria-label="Lugares da cidade"><li><a href="guia.html#lugar-republica"><img src="guia/mapa/republica.webp" alt="" loading="lazy"><span>República das Amendoeiras</span></a></li><li><a href="guia.html#lugar-predio_projeto"><img src="guia/mapa/predio_projeto.webp" alt="" loading="lazy"><span>Prédio da equipe (Polo de Tecnologia)</span></a></li><li><a href="guia.html#lugar-praca_campus"><img src="guia/mapa/praca_campus.webp" alt="" loading="lazy"><span>Praça das Palmeiras</span></a></li><li><a href="guia.html#lugar-instituto"><img src="guia/mapa/instituto.webp" alt="" loading="lazy"><span>Instituto (ambulatório)</span></a></li><li><a href="guia.html#lugar-bandejao"><img src="guia/mapa/bandejao.webp" alt="" loading="lazy"><span>Bandejão da universidade</span></a></li><li><a href="guia.html#lugar-casarao"><img src="guia/mapa/casarao.webp" alt="" loading="lazy"><span>Casarão amarelo (GranaGo)</span></a></li><li><a href="guia.html#lugar-cafe_esquina"><img src="guia/mapa/cafe_esquina.webp" alt="" loading="lazy"><span>Café da esquina</span></a></li><li><a href="guia.html#lugar-orla"><img src="guia/mapa/orla.webp" alt="" loading="lazy"><span>Orla de Botafogo</span></a></li><li><a href="guia.html#lugar-aterro"><img src="guia/mapa/aterro.webp" alt="" loading="lazy"><span>Parque do Aterro</span></a></li><li><a href="guia.html#lugar-torre_vertice"><img src="guia/mapa/torre_vertice.webp" alt="" loading="lazy"><span>Torre do Grupo Vértice</span></a></li><li><a href="guia.html#lugar-aceleradora"><img src="guia/mapa/aceleradora.webp" alt="" loading="lazy"><span>Aceleradora Maré</span></a></li><li><a href="guia.html#lugar-subestacao"><img src="guia/mapa/subestacao.webp" alt="" loading="lazy"><span>Subestação Caju</span></a></li><li><a href="guia.html#lugar-casa_joice"><img src="guia/mapa/casa_joice.webp" alt="" loading="lazy"><span>Casa de Joice</span></a></li><li><a href="guia.html#lugar-mercado"><img src="guia/mapa/mercado.webp" alt="" loading="lazy"><span>Mercado das Oficinas</span></a></li><li><a href="guia.html#lugar-cineclube"><img src="guia/mapa/cineclube.webp" alt="" loading="lazy"><span>Cineclube do Centro</span></a></li><li><a href="guia.html#lugar-galeria"><img src="guia/mapa/galeria.webp" alt="" loading="lazy"><span>Galeria Estação</span></a></li><li><a href="guia.html#lugar-academia"><img src="guia/mapa/academia.webp" alt="" loading="lazy"><span>Academia Passo Livre</span></a></li><li><a href="guia.html#lugar-pontes"><img src="guia/mapa/pontes.webp" alt="" loading="lazy"><span>Centro Comunitário Pontes</span></a></li></ul>
 <p id="mundo">A cidade é ficcional e inspirada no Rio de Janeiro. Os marcadores representam endereços; os pontos de interesse são salas e atividades dentro deles. O painel do mapa mostra quem está presente, o que está aberto e as ações disponíveis naquele bloco. Existe uma alternativa em lista.</p>
 <p id="pistas-de-favor">Procure <strong>Convite</strong>, <strong>Combinado</strong> ou <strong>Voltar para conversar</strong> junto ao nome do endereço, tanto no mapa quanto na lista. A etiqueta aparece quando há uma ação pública de favor que cabe no bloco, considerando horário, trajeto, energia e acesso. Abra o painel do endereço para encontrar a sala e a ação, mesmo quando o convite aparece sem retrato.</p>
 <ol>
@@ -785,53 +855,53 @@
 <caption class="small">Elenco: rota, onde aparece no mapa e o que a pessoa oferece.</caption>
 <thead><tr><th scope="col">Pessoa</th><th scope="col">Rota e papel</th><th scope="col">Onde</th><th scope="col">O que fazer</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="#pessoa-copa_tomas">Tomás Azevedo</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Orla de Botafogo · mureta, sem. 5–8 (caminhando sem a prancheta na mão)</td><td>Favor «A tabela também joga» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-copa_danilo">Danilo Moura</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 5–8 (fazendo uma pausa para o café)</td><td>Favor «A tabela também joga» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-copa_renato">Renato Nakamura</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Galeria Estação · corredor, sem. 5–8 (olhando uma exposição sem produzir relato)</td><td>Favor «A tabela também joga» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-developer_test">César</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Praça das Palmeiras</strong>: Praça em frente (sem. 6, 8)<br><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Café (sem. 1, 3); Mesa da equipe (sem. 5, 7); Refeitório (sem. 2, 4)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-developer_coding">Joseph</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Café (sem. 3, 7–8); Mesa da equipe (sem. 1–2, 5–6); Refeitório (sem. 4)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-developer_management">Robert</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Mesa da equipe (sem. 8); Refeitório (sem. 6); Sala de reuniões (sem. 1–5, 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-developer_requirements">Emily</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Café (sem. 2, 4, 6); Mesa da equipe (sem. 1, 8); Refeitório (sem. 7); Sala de reuniões (sem. 3, 5)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-developer_ai">Lucas</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Praça das Palmeiras</strong>: Praça em frente (sem. 2)<br><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Café (sem. 1, 5, 8); Mesa da equipe (sem. 3, 6); Refeitório (sem. 4, 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-developer_quality">Daiana</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Café (sem. 4, 6); Mesa da equipe (sem. 3, 7); Refeitório (sem. 1–2, 5); Sala de reuniões (sem. 8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-developer_project">Heitor</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Refeitório (sem. 1, 3, 5); Sala de reuniões (sem. 2, 4, 6–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-developer_security">Mateus</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Praça das Palmeiras</strong>: Praça em frente (sem. 1, 5)<br><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Mesa da equipe (sem. 2, 4); Refeitório (sem. 3); Sala de servidores (sem. 6–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-npc_roommate">Rafa</a></th><td>Todas as rotas<br><small>colega da república</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 4–8 (lendo no banco antes de voltar para casa)</td><td>Colega da república nas três rotas: aparece nas cenas de casa e abre conversa no celular.</td></tr>
-<tr><th scope="row"><a href="#pessoa-doutora_1">Dra. Michelle</a></th><td>Saúde<br><small>stakeholder</small></td><td><strong>Instituto (ambulatório)</strong>: Ambulatório do Instituto (sem. 2, 4, 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-doutora_2">Dra. Nathalia</a></th><td>Saúde<br><small>stakeholder</small></td><td><strong>Instituto (ambulatório)</strong>: Ambulatório do Instituto (sem. 2–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala. Abre a mentoria «Um dia de ambulatório» (cinco encontros).</td></tr>
-<tr><th scope="row"><a href="#pessoa-st_mentora">Tainá</a></th><td>Startup<br><small>equipe</small></td><td><strong>Café da esquina</strong>: Café da esquina (sem. 2, 7)<br><strong>Casarão amarelo (GranaGo)</strong>: Mesa da equipe (sem. 3); Sala de vidro (sem. 1, 4–5, 8); Terraço (sem. 6)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-st_techlead">Otávio</a></th><td>Startup<br><small>equipe</small></td><td><strong>Café da esquina</strong>: Café da esquina (sem. 4)<br><strong>Casarão amarelo (GranaGo)</strong>: Mesa da equipe (sem. 1–2, 5–8); Sala de vidro (sem. 3)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-st_mobile">Davi</a></th><td>Startup<br><small>equipe</small></td><td><strong>Casarão amarelo (GranaGo)</strong>: Mesa da equipe (sem. 1–6, 8); Sala de vidro (sem. 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-st_qualidade">Lorena</a></th><td>Startup<br><small>equipe</small></td><td><strong>Bandejão da universidade</strong>: Bandejão da universidade (sem. 2–5, 7–8)<br><strong>Café da esquina</strong>: Café da esquina (sem. 1)<br><strong>Casarão amarelo (GranaGo)</strong>: Terraço (sem. 6)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala. Abre a mentoria «Clube das Testers» (cinco encontros, com Joana, Rayane e Ítalo).</td></tr>
-<tr><th scope="row"><a href="#pessoa-st_ceo">Vinícius</a></th><td>Startup<br><small>stakeholder</small></td><td><strong>Aceleradora Maré</strong>: Aceleradora Maré (sem. 6–8)<br><strong>Café da esquina</strong>: Café da esquina (sem. 3, 5)<br><strong>Casarão amarelo (GranaGo)</strong>: Sala de vidro (sem. 2, 4); Terraço (sem. 1)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-st_estudante">Bia</a></th><td>Startup<br><small>stakeholder</small></td><td><strong>Bandejão da universidade</strong>: Bandejão da universidade (sem. 2–5, 7–8)<br><strong>Café da esquina</strong>: Café da esquina (sem. 6)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-co_mentora">Valéria</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 3, 6); Café do térreo (sem. 1, 4–5, 7–8); Refeitório (sem. 2)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-co_legado">Jorge</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 4); Sala do arquivo (sem. 1–3, 5–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala. Abre a mentoria «Causos do SGC» (cinco encontros).</td></tr>
-<tr><th scope="row"><a href="#pessoa-co_dev">Kauã</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 1–2, 5–8); Café do térreo (sem. 3); Refeitório (sem. 4)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-co_qualidade">Ingrid</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 2, 8); Café do térreo (sem. 4); Refeitório (sem. 3); Sala de servidores (sem. 7); Sala do CAB (sem. 5–6)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-co_supervisora">Rosângela</a></th><td>Corporativo<br><small>stakeholder</small></td><td><strong>Torre do Grupo Vértice</strong>: Central de atendimento (sem. 1–7). Feira da praça, na folga (sem. 8).</td><td>Converse, observe ou ajude conforme a agenda. Depois de conhecê-la na Central, procure-a na feira.</td></tr>
-<tr><th scope="row"><a href="#pessoa-co_solicitante">Edson</a></th><td>Corporativo<br><small>stakeholder</small></td><td><strong>Torre do Grupo Vértice</strong>: Café do térreo (sem. 2, 6); Central de atendimento (sem. 3, 5); Refeitório (sem. 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
-<tr><th scope="row"><a href="#pessoa-saude_npc_recepcao">Sônia</a></th><td>Saúde<br><small>recepção do ambulatório</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 4–8 (tomando um café fora do intervalo do balcão)</td><td>Participa da mentoria de Nathalia (encontro 3) e volta ao ambulatório nas semanas 4–5.</td></tr>
-<tr><th scope="row"><a href="#pessoa-saude_npc_ivo">Seu Ivo</a></th><td>Saúde<br><small>participante do atendimento</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 4–8 (passeando e olhando as árvores)</td><td>Participa da mentoria de Nathalia (encontro 2) e volta ao ambulatório nas semanas 4–5.</td></tr>
-<tr><th scope="row"><a href="#pessoa-saude_npc_celia">Dona Célia</a></th><td>Saúde<br><small>participante da revisão clínica</small></td><td>Reencontro público opcional: Galeria Estação · corredor, sem. 4–8 (escolhendo um cartão para presentear)</td><td>Participa da mentoria de Nathalia (encontro 5) e volta ao ambulatório nas semanas 4–5.</td></tr>
-<tr><th scope="row"><a href="#pessoa-st_npc_joana">Joana</a></th><td>Startup<br><small>participante do Clube das Testers</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 4–8 (fazendo uma pausa na leitura)</td><td>Participa do Clube das Testers (mentoria de Lorena).</td></tr>
-<tr><th scope="row"><a href="#pessoa-st_npc_rayane">Rayane</a></th><td>Startup<br><small>participante do Clube das Testers</small></td><td>Reencontro público opcional: Orla de Botafogo · mureta, sem. 4–8 (descansando com a bicicleta ao lado)</td><td>Participa do Clube das Testers (mentoria de Lorena).</td></tr>
-<tr><th scope="row"><a href="#pessoa-st_npc_italo">Ítalo</a></th><td>Startup<br><small>participante do Clube das Testers</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 4–8 (escolhendo um lanche depois da aula)</td><td>Participa do Clube das Testers; Ítalo volta ao café e ao bandejão nas semanas 6–8.</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_helena">Helena Duarte</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 5–8 (lendo um livro entre dois compromissos)</td><td>Favor «Mostra dos três minutos», «Prova de consulta» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_nara">Nara</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Parque do Aterro · abrigo coberto, sem. 5–7 (desenhando a sombra das árvores)</td><td>Favor «Uma vitrine, duas histórias» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_sergio">Sérgio</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 7–8 (visitando as mesas da feira)</td><td>Favor «O catálogo que ficou grande demais» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_malu">Antônio</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Orla de Botafogo · mureta, sem. 5–6 (fazendo uma pausa com seu lanche)<br>Reencontro público opcional: Café da esquina · mesa da janela, sem. 7–8 (escolhendo uma música para ouvir depois)</td><td>Favor «Tem lugar para mim nessa aula?» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_aline">Aline</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Galeria Estação · corredor, sem. 6–7 (procurando uma gravura para presentear)<br>Reencontro público opcional: Orla de Botafogo · mureta, sem. 8 (fazendo uma pausa junto à mureta)</td><td>Favor «Sábado não tem gente infinita» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_bento">Bento</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Parque do Aterro · abrigo coberto, sem. 7–8 (passeando no parque sem pressa)</td><td>Favor «Conhecer antes de levar» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_nina">Nina</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 5–6 (escolhendo um lanche antes de sair)<br>Reencontro público opcional: Cineclube do Centro · foyer, sem. 7–8 (lendo a programação por vontade própria)</td><td>Favor «Bonita quando se move» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_nair">Dona Nair</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Galeria Estação · corredor, sem. 8 (procurando uma moldura para um desenho)</td><td>Favor «Feira das coisas que ainda servem» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_lia">Lia</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 5–8 (parando para tomar uma água)</td><td>Favor «Jantar para sete, panelas para três» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_guto">Guto</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 5–6 (lendo no banco da praça)<br>Reencontro público opcional: Cineclube do Centro · foyer, sem. 7–8 (escolhendo um filme para ver)</td><td>Favor «Jantar para sete, panelas para três» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_celina">Celina</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 7–8 (descansando longe da cabine de projeção)</td><td>Favor «O filme que termina antes da hora» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_ademar">Seu Ademar</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Galeria Estação · corredor, sem. 7–8 (olhando uma gravura para sua casa)</td><td>Favor «O filme que termina antes da hora» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_dora">Dora</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 7–8 (olhando os objetos das mesas)</td><td>Favor «O varal depois da chuva» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-favor_iara">Iara</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Cineclube do Centro · foyer, sem. 7–8 (conferindo o horário da sessão)</td><td>Favor «O varal depois da chuva» (aceite em cena; custos na ficha da história).</td></tr>
-<tr><th scope="row"><a href="#pessoa-joice">Joice</a></th><td>Três rotas<br><small>amiga do campus</small></td><td><strong>Café da esquina</strong>: Mesa de Joice no café (sem. 2); Mesa de Joice no café (sem. 2); Mesa de Joice no café (sem. 2)<br><strong>Casa de Joice</strong>: Casa de Joice (sem. 3, 5–6, 8); Casa de Joice (sem. 3, 5–6, 8); Casa de Joice (sem. 3, 5–6, 8)<br><strong>Praça das Palmeiras</strong>: Passeio com Joice (sem. 7); Passeio com Joice (sem. 7); Passeio com Joice (sem. 7)<br><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Mesa de Joice no campus (sem. 1–8); Mesa de Joice no campus (sem. 1–8); Mesa de Joice no campus (sem. 1–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala. Encontro semanal no campus, no café ou, por convite, em casa; conversa, caderno, prévia da interface e favores com ela.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-copa_tomas"><img src="guia/rostos/copa_tomas.webp" alt="" loading="lazy">Tomás Azevedo</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Orla de Botafogo · mureta, sem. 5–8 (caminhando sem a prancheta na mão)</td><td>Favor «A tabela também joga» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-copa_danilo"><img src="guia/rostos/copa_danilo.webp" alt="" loading="lazy">Danilo Moura</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 5–8 (fazendo uma pausa para o café)</td><td>Favor «A tabela também joga» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-copa_renato"><img src="guia/rostos/copa_renato.webp" alt="" loading="lazy">Renato Nakamura</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Galeria Estação · corredor, sem. 5–8 (olhando uma exposição sem produzir relato)</td><td>Favor «A tabela também joga» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-developer_test"><img src="guia/rostos/developer_test.webp" alt="" loading="lazy">César</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Praça das Palmeiras</strong>: Praça em frente (sem. 6, 8)<br><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Café (sem. 1, 3); Mesa da equipe (sem. 5, 7); Refeitório (sem. 2, 4)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-developer_coding"><img src="guia/rostos/developer_coding.webp" alt="" loading="lazy">Joseph</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Café (sem. 3, 7–8); Mesa da equipe (sem. 1–2, 5–6); Refeitório (sem. 4)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-developer_management"><img src="guia/rostos/developer_management.webp" alt="" loading="lazy">Robert</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Mesa da equipe (sem. 8); Refeitório (sem. 6); Sala de reuniões (sem. 1–5, 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-developer_requirements"><img src="guia/rostos/developer_requirements.webp" alt="" loading="lazy">Emily</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Café (sem. 2, 4, 6); Mesa da equipe (sem. 1, 8); Refeitório (sem. 7); Sala de reuniões (sem. 3, 5)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-developer_ai"><img src="guia/rostos/developer_ai.webp" alt="" loading="lazy">Lucas</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Praça das Palmeiras</strong>: Praça em frente (sem. 2)<br><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Café (sem. 1, 5, 8); Mesa da equipe (sem. 3, 6); Refeitório (sem. 4, 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-developer_quality"><img src="guia/rostos/developer_quality.webp" alt="" loading="lazy">Daiana</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Café (sem. 4, 6); Mesa da equipe (sem. 3, 7); Refeitório (sem. 1–2, 5); Sala de reuniões (sem. 8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-developer_project"><img src="guia/rostos/developer_project.webp" alt="" loading="lazy">Heitor</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Refeitório (sem. 1, 3, 5); Sala de reuniões (sem. 2, 4, 6–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-developer_security"><img src="guia/rostos/developer_security.webp" alt="" loading="lazy">Mateus</a></th><td>Saúde<br><small>equipe</small></td><td><strong>Praça das Palmeiras</strong>: Praça em frente (sem. 1, 5)<br><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Mesa da equipe (sem. 2, 4); Refeitório (sem. 3); Sala de servidores (sem. 6–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-npc_roommate"><img src="guia/rostos/npc_roommate.webp" alt="" loading="lazy">Rafa</a></th><td>Todas as rotas<br><small>colega da república</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 4–8 (lendo no banco antes de voltar para casa)</td><td>Colega da república nas três rotas: aparece nas cenas de casa e abre conversa no celular.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-doutora_1"><img src="guia/rostos/doutora_1.webp" alt="" loading="lazy">Dra. Michelle</a></th><td>Saúde<br><small>stakeholder</small></td><td><strong>Instituto (ambulatório)</strong>: Ambulatório do Instituto (sem. 2, 4, 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-doutora_2"><img src="guia/rostos/doutora_2.webp" alt="" loading="lazy">Dra. Nathalia</a></th><td>Saúde<br><small>stakeholder</small></td><td><strong>Instituto (ambulatório)</strong>: Ambulatório do Instituto (sem. 2–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala. Abre a mentoria «Um dia de ambulatório» (cinco encontros).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-st_mentora"><img src="guia/rostos/st_mentora.webp" alt="" loading="lazy">Tainá</a></th><td>Startup<br><small>equipe</small></td><td><strong>Café da esquina</strong>: Café da esquina (sem. 2, 7)<br><strong>Casarão amarelo (GranaGo)</strong>: Mesa da equipe (sem. 3); Sala de vidro (sem. 1, 4–5, 8); Terraço (sem. 6)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-st_techlead"><img src="guia/rostos/st_techlead.webp" alt="" loading="lazy">Otávio</a></th><td>Startup<br><small>equipe</small></td><td><strong>Café da esquina</strong>: Café da esquina (sem. 4)<br><strong>Casarão amarelo (GranaGo)</strong>: Mesa da equipe (sem. 1–2, 5–8); Sala de vidro (sem. 3)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-st_mobile"><img src="guia/rostos/st_mobile.webp" alt="" loading="lazy">Davi</a></th><td>Startup<br><small>equipe</small></td><td><strong>Casarão amarelo (GranaGo)</strong>: Mesa da equipe (sem. 1–6, 8); Sala de vidro (sem. 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-st_qualidade"><img src="guia/rostos/st_qualidade.webp" alt="" loading="lazy">Lorena</a></th><td>Startup<br><small>equipe</small></td><td><strong>Bandejão da universidade</strong>: Bandejão da universidade (sem. 2–5, 7–8)<br><strong>Café da esquina</strong>: Café da esquina (sem. 1)<br><strong>Casarão amarelo (GranaGo)</strong>: Terraço (sem. 6)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala. Abre a mentoria «Clube das Testers» (cinco encontros, com Joana, Rayane e Ítalo).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-st_ceo"><img src="guia/rostos/st_ceo.webp" alt="" loading="lazy">Vinícius</a></th><td>Startup<br><small>stakeholder</small></td><td><strong>Aceleradora Maré</strong>: Aceleradora Maré (sem. 6–8)<br><strong>Café da esquina</strong>: Café da esquina (sem. 3, 5)<br><strong>Casarão amarelo (GranaGo)</strong>: Sala de vidro (sem. 2, 4); Terraço (sem. 1)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-st_estudante"><img src="guia/rostos/st_estudante.webp" alt="" loading="lazy">Bia</a></th><td>Startup<br><small>stakeholder</small></td><td><strong>Bandejão da universidade</strong>: Bandejão da universidade (sem. 2–5, 7–8)<br><strong>Café da esquina</strong>: Café da esquina (sem. 6)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-co_mentora"><img src="guia/rostos/co_mentora.webp" alt="" loading="lazy">Valéria</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 3, 6); Café do térreo (sem. 1, 4–5, 7–8); Refeitório (sem. 2)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-co_legado"><img src="guia/rostos/co_legado.webp" alt="" loading="lazy">Jorge</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 4); Sala do arquivo (sem. 1–3, 5–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala. Abre a mentoria «Causos do SGC» (cinco encontros).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-co_dev"><img src="guia/rostos/co_dev.webp" alt="" loading="lazy">Kauã</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 1–2, 5–8); Café do térreo (sem. 3); Refeitório (sem. 4)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-co_qualidade"><img src="guia/rostos/co_qualidade.webp" alt="" loading="lazy">Ingrid</a></th><td>Corporativo<br><small>equipe</small></td><td><strong>Torre do Grupo Vértice</strong>: Baia do Compasso (sem. 2, 8); Café do térreo (sem. 4); Refeitório (sem. 3); Sala de servidores (sem. 7); Sala do CAB (sem. 5–6)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-co_supervisora"><img src="guia/rostos/co_supervisora.webp" alt="" loading="lazy">Rosângela</a></th><td>Corporativo<br><small>stakeholder</small></td><td><strong>Torre do Grupo Vértice</strong>: Central de atendimento (sem. 1–7). Feira da praça, na folga (sem. 8).</td><td>Converse, observe ou ajude conforme a agenda. Depois de conhecê-la na Central, procure-a na feira.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-co_solicitante"><img src="guia/rostos/co_solicitante.webp" alt="" loading="lazy">Edson</a></th><td>Corporativo<br><small>stakeholder</small></td><td><strong>Torre do Grupo Vértice</strong>: Café do térreo (sem. 2, 6); Central de atendimento (sem. 3, 5); Refeitório (sem. 7)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-saude_npc_recepcao"><img src="guia/rostos/saude_npc_recepcao.webp" alt="" loading="lazy">Sônia</a></th><td>Saúde<br><small>recepção do ambulatório</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 4–8 (tomando um café fora do intervalo do balcão)</td><td>Participa da mentoria de Nathalia (encontro 3) e volta ao ambulatório nas semanas 4–5.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-saude_npc_ivo"><img src="guia/rostos/saude_npc_ivo.webp" alt="" loading="lazy">Seu Ivo</a></th><td>Saúde<br><small>participante do atendimento</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 4–8 (passeando e olhando as árvores)</td><td>Participa da mentoria de Nathalia (encontro 2) e volta ao ambulatório nas semanas 4–5.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-saude_npc_celia"><img src="guia/rostos/saude_npc_celia.webp" alt="" loading="lazy">Dona Célia</a></th><td>Saúde<br><small>participante da revisão clínica</small></td><td>Reencontro público opcional: Galeria Estação · corredor, sem. 4–8 (escolhendo um cartão para presentear)</td><td>Participa da mentoria de Nathalia (encontro 5) e volta ao ambulatório nas semanas 4–5.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-st_npc_joana"><img src="guia/rostos/st_npc_joana.webp" alt="" loading="lazy">Joana</a></th><td>Startup<br><small>participante do Clube das Testers</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 4–8 (fazendo uma pausa na leitura)</td><td>Participa do Clube das Testers (mentoria de Lorena).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-st_npc_rayane"><img src="guia/rostos/st_npc_rayane.webp" alt="" loading="lazy">Rayane</a></th><td>Startup<br><small>participante do Clube das Testers</small></td><td>Reencontro público opcional: Orla de Botafogo · mureta, sem. 4–8 (descansando com a bicicleta ao lado)</td><td>Participa do Clube das Testers (mentoria de Lorena).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-st_npc_italo"><img src="guia/rostos/st_npc_italo.webp" alt="" loading="lazy">Ítalo</a></th><td>Startup<br><small>participante do Clube das Testers</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 4–8 (escolhendo um lanche depois da aula)</td><td>Participa do Clube das Testers; Ítalo volta ao café e ao bandejão nas semanas 6–8.</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_helena"><img src="guia/rostos/favor_helena.webp" alt="" loading="lazy">Helena Duarte</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 5–8 (lendo um livro entre dois compromissos)</td><td>Favor «Mostra dos três minutos», «Prova de consulta» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_nara"><img src="guia/rostos/favor_nara.webp" alt="" loading="lazy">Nara</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Parque do Aterro · abrigo coberto, sem. 5–7 (desenhando a sombra das árvores)</td><td>Favor «Uma vitrine, duas histórias» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_sergio"><img src="guia/rostos/favor_sergio.webp" alt="" loading="lazy">Sérgio</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 7–8 (visitando as mesas da feira)</td><td>Favor «O catálogo que ficou grande demais» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_malu"><img src="guia/rostos/favor_malu.webp" alt="" loading="lazy">Antônio</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Orla de Botafogo · mureta, sem. 5–6 (fazendo uma pausa com seu lanche)<br>Reencontro público opcional: Café da esquina · mesa da janela, sem. 7–8 (escolhendo uma música para ouvir depois)</td><td>Favor «Tem lugar para mim nessa aula?» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_aline"><img src="guia/rostos/favor_aline.webp" alt="" loading="lazy">Aline</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Galeria Estação · corredor, sem. 6–7 (procurando uma gravura para presentear)<br>Reencontro público opcional: Orla de Botafogo · mureta, sem. 8 (fazendo uma pausa junto à mureta)</td><td>Favor «Sábado não tem gente infinita» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_bento"><img src="guia/rostos/favor_bento.webp" alt="" loading="lazy">Bento</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Parque do Aterro · abrigo coberto, sem. 7–8 (passeando no parque sem pressa)</td><td>Favor «Conhecer antes de levar» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_nina"><img src="guia/rostos/favor_nina.webp" alt="" loading="lazy">Nina</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Café da esquina · mesa da janela, sem. 5–6 (escolhendo um lanche antes de sair)<br>Reencontro público opcional: Cineclube do Centro · foyer, sem. 7–8 (lendo a programação por vontade própria)</td><td>Favor «Bonita quando se move» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_nair"><img src="guia/rostos/favor_nair.webp" alt="" loading="lazy">Dona Nair</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Galeria Estação · corredor, sem. 8 (procurando uma moldura para um desenho)</td><td>Favor «Feira das coisas que ainda servem» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_lia"><img src="guia/rostos/favor_lia.webp" alt="" loading="lazy">Lia</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 5–8 (parando para tomar uma água)</td><td>Favor «Jantar para sete, panelas para três» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_guto"><img src="guia/rostos/favor_guto.webp" alt="" loading="lazy">Guto</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 5–6 (lendo no banco da praça)<br>Reencontro público opcional: Cineclube do Centro · foyer, sem. 7–8 (escolhendo um filme para ver)</td><td>Favor «Jantar para sete, panelas para três» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_celina"><img src="guia/rostos/favor_celina.webp" alt="" loading="lazy">Celina</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 7–8 (descansando longe da cabine de projeção)</td><td>Favor «O filme que termina antes da hora» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_ademar"><img src="guia/rostos/favor_ademar.webp" alt="" loading="lazy">Seu Ademar</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Galeria Estação · corredor, sem. 7–8 (olhando uma gravura para sua casa)</td><td>Favor «O filme que termina antes da hora» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_dora"><img src="guia/rostos/favor_dora.webp" alt="" loading="lazy">Dora</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Praça das Palmeiras, sem. 7–8 (olhando os objetos das mesas)</td><td>Favor «O varal depois da chuva» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-favor_iara"><img src="guia/rostos/favor_iara.webp" alt="" loading="lazy">Iara</a></th><td>Todas as rotas<br><small>pessoa das histórias de favor</small></td><td>Reencontro público opcional: Cineclube do Centro · foyer, sem. 7–8 (conferindo o horário da sessão)</td><td>Favor «O varal depois da chuva» (aceite em cena; custos na ficha da história).</td></tr>
+<tr><th scope="row"><a class="com-rosto" href="#pessoa-joice"><img src="guia/rostos/joice.webp" alt="" loading="lazy">Joice</a></th><td>Três rotas<br><small>amiga do campus</small></td><td><strong>Café da esquina</strong>: Mesa de Joice no café (sem. 2); Mesa de Joice no café (sem. 2); Mesa de Joice no café (sem. 2)<br><strong>Casa de Joice</strong>: Casa de Joice (sem. 3, 5–6, 8); Casa de Joice (sem. 3, 5–6, 8); Casa de Joice (sem. 3, 5–6, 8)<br><strong>Praça das Palmeiras</strong>: Passeio com Joice (sem. 7); Passeio com Joice (sem. 7); Passeio com Joice (sem. 7)<br><strong>Prédio da equipe (Polo de Tecnologia)</strong>: Mesa de Joice no campus (sem. 1–8); Mesa de Joice no campus (sem. 1–8); Mesa de Joice no campus (sem. 1–8)</td><td>No mapa, converse, observe ou ajude conforme a agenda da semana; no celular quando estiver fora da sala. Encontro semanal no campus, no café ou, por convite, em casa; conversa, caderno, prévia da interface e favores com ela.</td></tr>
 </tbody></table></div>
 <p class="small">Quem não tem posto fixo na agenda aparece em cenas e favores, ou em reencontros públicos depois de conhecida. Os intervalos de semanas dos reencontros dizem quando a conversa pode ser oferecida, sem garantir que todas apareçam numa mesma partida. Para os favores de cada pessoa, abra as <a href="sidequests.html">fichas das histórias da cidade</a>; para a galeria de cada lugar, use <a href="#lugares">Galeria por lugar</a>.</p>
 </article>
@@ -2560,6 +2630,7 @@
 <p><strong>Resolver comigo</strong> aplica uma solução válida nos desafios com resposta definida, sem exigir erros anteriores nem penalizar o pedido de ajuda. O resultado conserva a primeira tentativa. Nas oficinas, os ensaios são executados pelas regras reais e a publicação continua explícita. Atividades abertas oferecem <strong>Ver uma sugestão</strong>, para o jogador decidir se adota o exemplo. O <a href="../guia/minigames.md">guia de minigames</a> detalha cada família.</p>
 <article id="familias-minigames" class="mechanic">
 <h3>As dez famílias de atividades</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-ambiguidade-1.webp"><img src="guia/cenas/atividade-ambiguidade-1.webp" alt="Caça à ambiguidade" loading="lazy"></a><span>Caça à ambiguidade</span></li><li><a href="guia/cenas/atividade-planejamento-1.webp"><img src="guia/cenas/atividade-planejamento-1.webp" alt="Planejamento" loading="lazy"></a><span>Planejamento</span></li><li><a href="guia/cenas/atividade-rastreio-1.webp"><img src="guia/cenas/atividade-rastreio-1.webp" alt="Rastreabilidade" loading="lazy"></a><span>Rastreabilidade</span></li><li><a href="guia/cenas/atividade-oficinas-1.webp"><img src="guia/cenas/atividade-oficinas-1.webp" alt="Oficina" loading="lazy"></a><span>Oficina</span></li></ul>
 <p>As atividades têm três formas de resposta: escolha com feedback escrito, manipulação de uma amostra e redação com autoavaliação. Não têm o mesmo tipo de gabarito: uma escolha pode ser inadequada segundo o roteiro, uma decisão de arquitetura pode ser um trade-off e um texto livre não recebe correção semântica. Em todas, a <strong>primeira tentativa fica guardada</strong> e a revisão orientada deixa continuar, sem penalidade.</p>
 <div class="table-wrap"><table class="source-table">
 <thead><tr><th scope="col">Família</th><th scope="col">O que o jogador faz</th><th scope="col">Onde aparece</th></tr></thead>
@@ -2579,6 +2650,7 @@
 </article>
 <article id="abertura" class="mechanic">
 <h3>Quarto e coleta inicial</h3>
+<ul class="prints"><li><a href="capturas-integracao/quarto_notebook.png"><img src="capturas-integracao/quarto_notebook.png" alt="O notebook na escrivaninha" loading="lazy"></a><span>O notebook na escrivaninha</span></li><li><a href="capturas-integracao/quarto_celular.png"><img src="capturas-integracao/quarto_celular.png" alt="O celular no criado-mudo" loading="lazy"></a><span>O celular no criado-mudo</span></li></ul>
 <p>O novo quarto usa fundo e objetos separados. Notebook e celular ficam sobre os móveis e respondem a clique, botão ou Enter no momento em que a cena pede a coleta. O objeto some do ambiente quando a posse é registrada; os demais itens entram no kit pelo roteiro.</p>
 <ul>
 <li>Pegue o notebook na escrivaninha e o celular no criado-mudo.</li>
@@ -2613,6 +2685,7 @@
 </article>
 <article id="mapa" class="mechanic">
 <h3>Cidade, agenda e deslocamento</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-mapa-1.webp"><img src="guia/cenas/atividade-mapa-1.webp" alt="O mapa no fim da tarde" loading="lazy"></a><span>O mapa no fim da tarde</span></li></ul>
 <p>Uma cidade fictícia inspirada no Rio reúne 18 lugares em sete bairros; a Subestação Caju é área restrita, sem sala de visita. As agendas abrem sublocais e mostram pessoas em atividades. A nova ação Entrar leva ao interior; dali o jogador visita outras salas abertas do mesmo prédio sem gastar minutos. Executar a ação continua cobrando seu tempo e energia, e deslocamentos externos continuam no orçamento. A luz do mapa segue a hora corrente: manhã, tarde ou noite. A Casa de Joice é um ponto residencial ficcional em Laranjeiras; a agenda do atlas é potencial, sem presumir convite ou presença numa partida.</p>
 <ul>
 <li>Consulte pessoas e ações da semana; use Entrar para ver o interior e as salas abertas.</li>
@@ -2693,6 +2766,7 @@
 </article>
 <article id="amizade" class="mechanic">
 <h3>Pessoas, amizade e mentoria</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-celular-1.webp"><img src="guia/cenas/atividade-celular-1.webp" alt="Contatos e amizade no celular" loading="lazy"></a><span>Contatos e amizade no celular</span></li></ul>
 <p>Escolhas sociais, ajuda e conversas constroem relação com personagens. Cada contato tem amizade entre 0 e 10. Tempo livre oferece ganhos limitados por pessoa e por bloco; os finais usam a equipe própria da rota. As três mentorias têm cinco encontros sequenciais, com semana mínima, pequenas histórias e conquistas extras.</p>
 <p>No <a href="../../game/scripts/mechanics/contacts_screen.rpy">celular, em Contatos</a>, a fração mostra o valor da amizade: 9,5 aparece como <strong>9,5/10</strong>. Ao chegar a <strong>10/10</strong> pela primeira vez, o aviso de ganho inclui <strong>Laço firme</strong>. O contato também mostra esse texto enquanto a amizade estiver no máximo.</p>
 <ul>
@@ -2728,6 +2802,7 @@
 </article>
 <article id="celular" class="mechanic">
 <h3>Celular, conversas e reencontros</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-celular-2.webp"><img src="guia/cenas/atividade-celular-2.webp" alt="Uma conversa pelo celular" loading="lazy"></a><span>Uma conversa pelo celular</span></li></ul>
 <p>Os 47 personagens nomeados têm cadastro conforme a rota e os encontros vividos. O celular oferece 452 conversas roteirizadas. Escolha um assunto e uma continuação. Há bate-papo, interesses pessoais, assuntos da semana e retomadas de fatos vividos. Rota, apresentação e participação filtram o fato; semana estimada não libera conhecimento futuro. As conversas funcionam sem servidor no computador e na web. Para reler as mensagens, use PgUp e PgDn ou arraste o histórico.</p>
 <ul>
 <li>Voltar ao contato conserva a conversa. Um colega ausente não recebe automaticamente o conteúdo do seu caderno.</li>
@@ -2768,6 +2843,7 @@
 </article>
 <article id="notebook" class="mechanic">
 <h3>Notebook: memória da partida</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-notebook-1.webp"><img src="guia/cenas/atividade-notebook-1.webp" alt="Os registros da história" loading="lazy"></a><span>Os registros da história</span></li></ul>
 <p>Antes de escolher a vaga, o notebook apresenta o contexto pessoal e mantém a Agenda de estágio indisponível. Depois da escolha, consulta o projeto correto, preservando os saves Saúde antigos com evidência legítima. O notebook tem três abas: Registros lista os oito conteúdos centrais; Documentos e Mensagens leem acontecimentos que já ocorreram, como orientação inicial, UC1, acordos, rascunhos, ensaios e notas dos interiores. Pistas, estudo extra e mentoria também têm estado e resumos nas telas do tempo livre; não há uma aba de pistas neste notebook. Abrir mensagem não cria aprendizagem nem melhora amizade. A apresentação desta fase trata escrita, planejamento e rastreabilidade como instrumentos de trabalho com áreas próprias e rolagem, preservando o conteúdo e o estado.</p>
 <ul>
 <li>Na mochila, abra o notebook e escolha a aba.</li>
@@ -2802,6 +2878,7 @@
 </article>
 <article id="ambiguidade" class="mechanic">
 <h3>Caça à ambiguidade</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-ambiguidade-1.webp"><img src="guia/cenas/atividade-ambiguidade-1.webp" alt="Marcar os termos vagos" loading="lazy"></a><span>Marcar os termos vagos</span></li><li><a href="guia/cenas/atividade-ambiguidade-2.webp"><img src="guia/cenas/atividade-ambiguidade-2.webp" alt="Conferir a reescrita" loading="lazy"></a><span>Conferir a reescrita</span></li></ul>
 <p>O jogador marca termos vagos em um requisito e distingue palavras que parecem suspeitas mas não são vagas. Depois escolhe reescritas verificáveis. A atividade mostra a consequência de cada distrator e conserva o resultado da primeira tentativa.</p>
 <ul>
 <li>Marque termos por clique ou foco e Enter.</li>
@@ -2827,6 +2904,7 @@
 </article>
 <article id="escrita-plano" class="mechanic">
 <h3>Escrita livre e planejamento com capacidade</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-escrita-1.webp"><img src="guia/cenas/atividade-escrita-1.webp" alt="Escrever o requisito e o critério" loading="lazy"></a><span>Escrever o requisito e o critério</span></li><li><a href="guia/cenas/atividade-planejamento-1.webp"><img src="guia/cenas/atividade-planejamento-1.webp" alt="Escolher o que cabe" loading="lazy"></a><span>Escolher o que cabe</span></li></ul>
 <p>A escrita pede requisito e critério de aceitação e quatro marcas de autoavaliação. O jogador pode confirmar a revisão ou guardar pendente; não há avaliador automático do significado do texto. O planejamento limita quantos itens cabem e compara a cobertura com necessidades do projeto.</p>
 <ul>
 <li>Escreva o requisito e o critério; confira as quatro perguntas de revisão.</li>
@@ -2861,6 +2939,7 @@
 </article>
 <article id="rastreabilidade" class="mechanic">
 <h3>Quadro de requisito → critério → teste</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-rastreio-1.webp"><img src="guia/cenas/atividade-rastreio-1.webp" alt="O quadro antes das ligações" loading="lazy"></a><span>O quadro antes das ligações</span></li><li><a href="guia/cenas/atividade-rastreio-2.webp"><img src="guia/cenas/atividade-rastreio-2.webp" alt="O quadro com as ligações" loading="lazy"></a><span>O quadro com as ligações</span></li></ul>
 <p>Cada critério precisa apontar para o requisito de origem e um teste que o cobre. Existe uma lacuna real: nem todo critério tem teste. A primeira conferência apenas pergunta pela cobertura; a atividade evita anunciar automaticamente a resposta que o jogador precisa descobrir.</p>
 <ul>
 <li>Escolha o requisito e o teste por seletores de cada linha.</li>
@@ -2889,6 +2968,7 @@
 </article>
 <article id="oficina-saude" class="mechanic">
 <h3>Oficina Saúde: quando gravar a ficha</h3>
+<ul class="prints"><li><a href="capturas-interacoes/oficina_saude_ordem.png"><img src="capturas-interacoes/oficina_saude_ordem.png" alt="A ordem de gravar e validar" loading="lazy"></a><span>A ordem de gravar e validar</span></li><li><a href="capturas-interacoes/oficina_saude_resultado.png"><img src="capturas-interacoes/oficina_saude_resultado.png" alt="O resultado dos casos" loading="lazy"></a><span>O resultado dos casos</span></li></ul>
 <p>Três passos começam na ordem defeituosa Gravar ficha → Conferir obrigatórios → Conferir documento duplicado. O jogador troca posições e executa cópias para enxergar que recusar depois não desfaz uma gravação prematura. A alternativa sem CPF depende da regra confirmada no levantamento.</p>
 <ul>
 <li>Selecione um passo e a posição desejada; os dois passos trocam de lugar.</li>
@@ -2923,6 +3003,7 @@
 </article>
 <article id="oficina-trocado" class="mechanic">
 <h3>Oficina GranaGo: excluir só ao confirmar</h3>
+<ul class="prints"><li><a href="capturas-interacoes/oficina_startup_entrada.png"><img src="capturas-interacoes/oficina_startup_entrada.png" alt="A lista e o total" loading="lazy"></a><span>A lista e o total</span></li><li><a href="capturas-interacoes/oficina_startup_confirmacao.png"><img src="capturas-interacoes/oficina_startup_confirmacao.png" alt="A confirmação antes de excluir" loading="lazy"></a><span>A confirmação antes de excluir</span></li></ul>
 <p>Uma amostra de quatro lançamentos soma R$ 100. AL-17 e AL-18 apontam ao mesmo recibo; TR-09 custa o mesmo mas é outra compra. O patch inicial remove AL-18 ao abrir a pergunta. O jogador observa a falha no cancelamento, muda o momento da exclusão e testa a nova revisão.</p>
 <ul>
 <li>Rode os casos da versão anterior e leia o rastro do cancelamento.</li>
@@ -2961,6 +3042,7 @@
 </article>
 <article id="oficina-farol" class="mechanic">
 <h3>Oficina Compasso: resolução, perfil e reabertura</h3>
+<ul class="prints"><li><a href="capturas-interacoes/oficina_farol_entrada.png"><img src="capturas-interacoes/oficina_farol_entrada.png" alt="O SGC e o Compasso lado a lado" loading="lazy"></a><span>O SGC e o Compasso lado a lado</span></li></ul>
 <p>A bancada acompanha o chamado 48213 e dois controles. Resolver precisa publicar estado e solução juntos, preservar outros chamados e cobrir a RN-07 das 72 horas. A etapa de perfis tenta acessos indevidos; a reabertura exige motivo e mantém solução anterior, histórico e nota interna.</p>
 <ul>
 <li>Compare o legado com bloqueio na tela, atualização atômica ou alteração em todos os chamados.</li>
@@ -3002,6 +3084,7 @@
 </article>
 <article id="interiores" class="mechanic">
 <h3>Interiores e três evidências examináveis</h3>
+<ul class="prints"><li><a href="guia/fundos-mini/biblioteca_dia.webp"><img src="guia/fundos-mini/biblioteca_dia.webp" alt="Biblioteca" loading="lazy"></a><span>Biblioteca</span></li><li><a href="guia/fundos-mini/laboratorio_dia.webp"><img src="guia/fundos-mini/laboratorio_dia.webp" alt="Laboratório" loading="lazy"></a><span>Laboratório</span></li><li><a href="guia/fundos-mini/sala_arquivo_tarde.webp"><img src="guia/fundos-mini/sala_arquivo_tarde.webp" alt="Sala do arquivo" loading="lazy"></a><span>Sala do arquivo</span></li></ul>
 <p>Consultório, sala de entrevista e central receberam pares dia/noite e objetos separados. No ambulatório da semana 4, a prancheta conta a perda de um formulário; na sala de vidro da Startup, semana 2, a pasta compara perguntas; na central corporativa, semana 1, o terminal registra as três ligações. Examinar abre a folha antes de guardar a nota.</p>
 <ul>
 <li>Execute a observação ou estudo do sublocal na semana correspondente.</li>
@@ -3097,6 +3180,7 @@
 </article>
 <article id="campus" class="mechanic">
 <h3>Aula aberta: experimentar e levar uma ideia ao projeto</h3>
+<ul class="prints"><li><a href="capturas-interacoes-extras/universidade_entrada_saude.jpg"><img src="capturas-interacoes-extras/universidade_entrada_saude.jpg" alt="Aula aberta: a proposta" loading="lazy"></a><span>Aula aberta: a proposta</span></li><li><a href="capturas-interacoes-extras/universidade_interacao_saude.jpg"><img src="capturas-interacoes-extras/universidade_interacao_saude.jpg" alt="Aula aberta: o experimento" loading="lazy"></a><span>Aula aberta: o experimento</span></li></ul>
 <p>Três folhas didáticas permitem debater, experimentar ou ver um exemplo. Hierarquia organiza uma tela de lembretes; critério compara lista antes e depois; capacidade seleciona cartões de 45, 30 e 30 minutos numa amostra de 90. Os exemplos são fictícios.</p>
 <ul>
 <li>A aula usa os 60 minutos já cobrados pela intermissão; não nasce outro relógio.</li>
@@ -3165,6 +3249,7 @@
 </article>
 <article id="agenda-semanal" class="mechanic">
 <h3>Agenda: reservar, combinar e realizar</h3>
+<ul class="prints"><li><a href="capturas-interacoes/agenda_reserva_grupo.jpg"><img src="capturas-interacoes/agenda_reserva_grupo.jpg" alt="A reserva da noite" loading="lazy"></a><span>A reserva da noite</span></li><li><a href="capturas-interacoes/agenda_presenca.jpg"><img src="capturas-interacoes/agenda_presenca.jpg" alt="A presença registrada" loading="lazy"></a><span>A presença registrada</span></li></ul>
 <p>O calendário distingue reserva, último acordo e presença. Mudar a reserva conserva o acordo anterior e pede nova conversa. Terça e quinta são blocos distintos nas semanas elegíveis.</p>
 <ul>
 <li>Escolha uma atividade por noite e confirme com a mentoria.</li>
@@ -3190,6 +3275,7 @@
 </article>
 <article id="joice" class="mechanic">
 <h3>Joice: uma amizade com rotina e memória</h3>
+<ul class="prints"><li><a href="guia/cgs/j6_campus.webp"><img src="guia/cgs/j6_campus.webp" alt="No campus" loading="lazy"></a><span>No campus</span></li><li><a href="guia/cgs/j8_chuva.webp"><img src="guia/cgs/j8_chuva.webp" alt="Em casa, com chuva" loading="lazy"></a><span>Em casa, com chuva</span></li><li><a href="guia/cgs/j10_praia.webp"><img src="guia/cgs/j10_praia.webp" alt="Na praça das palmeiras" loading="lazy"></a><span>Na praça das palmeiras</span></li></ul>
 <p>Joice estuda moda e design. As oito semanas alternam rascunhos no campus, café, casa por convite, chuva, passeio e celebração. Conhecê-la não implica presença em toda aula ou local. Quando existe uma prévia disponível, o jogador pode mostrá-la explicitamente e ouvir uma observação visual. Essa conversa conserva a versão vista, sem transformar Joice em avaliadora técnica.</p>
 <ul>
 <li>Acompanhe a rotina no mapa e respeite o convite para casa. Uma ocasião só oferece um encontro por semana.</li>
@@ -3224,6 +3310,7 @@
 </article>
 <article id="joice-previa" class="mechanic">
 <h3>Mostrar a interface a Joice e guardar a versão vista</h3>
+<ul class="prints"><li><a href="../validacao/capturas/continuidade/joice_previa_saude_maior.png"><img src="../validacao/capturas/continuidade/joice_previa_saude_maior.png" alt="Joice comenta a interface" loading="lazy"></a><span>Joice comenta a interface</span></li></ul>
 <p>Uma escolha opcional nos encontros abre um recorte da bancada disponível ou da cópia demonstrada. Origem e revisão ficam visíveis. Só o clique Mostrar a Joice compartilha; abrir, rolar, salvar ou cancelar não compartilha nada.</p>
 <ul>
 <li>A prévia só existe quando há bancada iniciada e disponível ou entrega incorporada. A conversa não inicializa uma oficina.</li>
@@ -3253,6 +3340,7 @@
 </article>
 <article id="cidade-publica" class="mechanic">
 <h3>Visitas públicas e oficina do bairro</h3>
+<ul class="prints"><li><a href="guia/fundos-mini/cafe_torre_terreo_dia.webp"><img src="guia/fundos-mini/cafe_torre_terreo_dia.webp" alt="Café no térreo da Torre" loading="lazy"></a><span>Café no térreo da Torre</span></li><li><a href="guia/fundos-mini/cafe_casarao_dia.webp"><img src="guia/fundos-mini/cafe_casarao_dia.webp" alt="Café do Casarão" loading="lazy"></a><span>Café do Casarão</span></li><li><a href="guia/fundos-mini/aceleradora_exterior_dia.webp"><img src="guia/fundos-mini/aceleradora_exterior_dia.webp" alt="Aceleradora Maré" loading="lazy"></a><span>Aceleradora Maré</span></li></ul>
 <p>A escolha do emprego define o projeto, mas não impede conhecer espaços públicos da cidade. O mapa conserva o relógio, trajetos, energia e ações semanais.</p>
 <ul>
 <li>Visite a entrada pública do Instituto, a mesa do Casarão ou o café da Torre: 15 minutos mais o trajeto.</li>
@@ -3281,6 +3369,7 @@
 </article>
 <article id="artefatos-vivos" class="mechanic">
 <h3>Consultar os artefatos que acompanham as escolhas</h3>
+<ul class="prints"><li><a href="capturas-interacoes-entregas/documento_saude.jpg"><img src="capturas-interacoes-entregas/documento_saude.jpg" alt="Documento do ByeByeFumo" loading="lazy"></a><span>Documento do ByeByeFumo</span></li><li><a href="capturas-interacoes-entregas/documento_startup.jpg"><img src="capturas-interacoes-entregas/documento_startup.jpg" alt="Documento da GranaGo" loading="lazy"></a><span>Documento da GranaGo</span></li><li><a href="capturas-interacoes-entregas/documento_corporativo.jpg"><img src="capturas-interacoes-entregas/documento_corporativo.jpg" alt="Documento do Compasso" loading="lazy"></a><span>Documento do Compasso</span></li></ul>
 <p>Documentos do notebook abrem uma consulta visual do estado atual, separada da cópia incorporada à entrega. O Kanban reaparece também na cena do quadro atualizado.</p>
 <ul>
 <li>Na GranaGo, compare os cartões escolhidos e adiados, a capacidade e os casos da revisão/amostra atuais.</li>
@@ -3306,10 +3395,12 @@
 </article>
 <article id="hud" class="mechanic">
 <h3>HUD, mochila e avisos</h3>
+<ul class="prints"><li><a href="capturas-interacoes/mochila_hover_completa.jpg"><img src="capturas-interacoes/mochila_hover_completa.jpg" alt="Mochila, avisos e relógio durante a cena" loading="lazy"></a><span>Mochila, avisos e relógio durante a cena</span></li></ul>
 <p>A HUD apresenta mochila, local declarado, notebook/celular, energia e relógio. A mochila reúne itens; o notebook abre registros, documentos, mensagens, favores e conquistas. A fila de avisos mostra aquisição, amizade e marcos sem conceder recompensas pela consulta. Água, empréstimo e devolução respeitam posse: examinar um objeto não o duplica. Salvar e carregar conservam o estado da partida; recomeçar pelo epílogo reinicia os estados.</p>
 </article>
 <article id="entrada-guiada" class="mechanic">
 <h3>Abertura guiada, currículo e portal de vagas</h3>
+<ul class="prints"><li><a href="capturas-interacoes/guia_2_kit.jpg"><img src="capturas-interacoes/guia_2_kit.jpg" alt="O guia mostra o kit" loading="lazy"></a><span>O guia mostra o kit</span></li><li><a href="capturas-interacoes/portal_lista.png"><img src="capturas-interacoes/portal_lista.png" alt="As três vagas" loading="lazy"></a><span>As três vagas</span></li></ul>
 <p>Depois de pegar o notebook e o celular no quarto, o jogo abre um <strong>guia de uso sobre as telas reais</strong>: a Mochila, o kit, o celular, quem está disponível, o notebook e como voltar à história. O guia é só apresentação: os cliques não chegam às telas por baixo, então ele não entrega item, amizade, contato nem minutos. <em>Pular guia</em> fica sempre visível e Esc também pula; nas Preferências, <strong>Rever guia</strong> repete o roteiro em um contexto novo, e qualquer mudança é descartada ao sair.</p>
 <p>O <strong>currículo</strong> vem em seguida, com nome e tratamento opcionais. O <strong>portal de vagas</strong> apresenta as três vagas, com projeto e empresa de cada uma, e permite comparar e abrir os detalhes. Só <em>Candidatar-me</em>, seguido de uma confirmação, grava a rota escolhida. Comparar, abrir e voltar não mexem na vaga, no relógio, nos contatos nem nos itens.</p>
 <div class="source-links">
@@ -3321,6 +3412,7 @@
 </article>
 <article id="preferencias" class="mechanic">
 <h3>Preferências, acessibilidade e tocador</h3>
+<ul class="prints"><li><a href="capturas-interacoes/preferencias.jpg"><img src="capturas-interacoes/preferencias.jpg" alt="Preferências" loading="lazy"></a><span>Preferências</span></li></ul>
 <p>As Preferências têm tela ou janela, pular texto lido ou não lido, idioma (português; inglês parcial) e quatro ajustes de acessibilidade: <strong>Texto maior</strong> (falas, nomes, escolhas, histórico e telas de atividade), <strong>Texto instantâneo</strong>, <strong>Transições desligadas</strong>, destaque de quem fala e movimento dos personagens. Há também velocidade do texto, tempo do avanço automático, volume de música, efeitos e voz (os dois últimos com botão <em>Testar</em>) e <em>Silenciar tudo</em>. A Mochila e o notebook funcionam por teclado; Esc fecha uma camada por vez.</p>
 <p id="aparelho-de-som">Depois do primeiro favor concluído, escolha <strong>Recompensa disponível · receber o tocador</strong> na Mochila. Abra o aparelho ali mesmo. A coleção tem até <strong>55 faixas</strong>. Cada música entra na lista após começar a tocar na partida, mesmo com o volume mudo. O aparelho fica na Mochila.</p>
 <p>Use <strong>Anterior</strong> e <strong>Próxima</strong> para folhear as fichas ilustradas do visor. <strong>Tocar</strong> põe a faixa do visor para ouvir. Escolher uma faixa na lista inicia a reprodução direto. O visor distingue a faixa em exibição da que está tocando. Sua escolha vale até o fim do dia. A história pode fazer silêncio, e o volume segue as Preferências.</p>
@@ -3549,7 +3641,8 @@
 </thead>
 <tbody>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-mostra"><img src="guia/cgs/favor_mostra.webp" alt="Ver em imagens: Mostra dos três minutos" loading="lazy"></a>
 <a href="../roteiros/favores/01-mostra.md">Mostra dos três minutos</a>
 </th>
 <td>Preparar uma pequena apresentação com espaço para uma dúvida.</td>
@@ -3563,7 +3656,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-prova"><img src="guia/cgs/favor_prova.webp" alt="Ver em imagens: Prova de consulta" loading="lazy"></a>
 <a href="../roteiros/favores/02-prova.md">Prova de consulta</a>
 </th>
 <td>Estudar junto e participar da avaliação com consulta.</td>
@@ -3577,7 +3671,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-concurso_joice"><img src="guia/cgs/j3.webp" alt="Ver em imagens: Bonita quando se move" loading="lazy"></a>
 <a href="../roteiros/favores/03-concurso-joice.md">Bonita quando se move</a>
 </th>
 <td>Ajudar Joice a anotar os movimentos que ela quer observar na peça.</td>
@@ -3592,7 +3687,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-feira"><img src="guia/cgs/favor_feira.webp" alt="Ver em imagens: Feira das coisas que ainda servem" loading="lazy"></a>
 <a href="../roteiros/favores/04-feira.md">Feira das coisas que ainda servem</a>
 </th>
 <td>Passear entre objetos e histórias na Praça das Palmeiras.</td>
@@ -3604,7 +3700,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-jantar"><img src="guia/cgs/favor_jantar.webp" alt="Ver em imagens: Jantar para sete, panelas para três" loading="lazy"></a>
 <a href="../roteiros/favores/05-jantar.md">Jantar para sete, panelas para três</a>
 </th>
 <td>Combinar uma refeição que também deixe quem cozinha sentar.</td>
@@ -3617,7 +3714,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-cineclube"><img src="guia/cgs/favor_cineclube.webp" alt="Ver em imagens: O filme que termina antes da hora" loading="lazy"></a>
 <a href="../roteiros/favores/06-cineclube.md">O filme que termina antes da hora</a>
 </th>
 <td>Acompanhar a preparação de uma sessão de bairro.</td>
@@ -3631,7 +3729,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-varal_chuva"><img src="guia/cgs/favor_varal_chuva.webp" alt="Ver em imagens: O varal depois da chuva" loading="lazy"></a>
 <a href="../roteiros/favores/07-varal-chuva.md">O varal depois da chuva</a>
 </th>
 <td>Ajudar a reorganizar a exposição no abrigo do parque.</td>
@@ -3644,7 +3743,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-campus_avesso"><img src="guia/cgs/favor_campus_avesso.webp" alt="Ver em imagens: Campus pelo avesso" loading="lazy"></a>
 <a href="../roteiros/favores/08-campus-avesso.md">Campus pelo avesso</a>
 </th>
 <td>Contar um passeio pelo campus em três imagens.</td>
@@ -3659,7 +3759,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-foto_joice"><img src="guia/cgs/j2_orla.webp" alt="Ver em imagens: Uma foto só minha" loading="lazy"></a>
 <a href="../roteiros/favores/09-foto-joice.md">Uma foto só minha</a>
 </th>
 <td>Passear com Joice e ajudá-la a escolher uma lembrança sua.</td>
@@ -3672,7 +3773,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-portfolio"><img src="guia/cgs/favor_portfolio.webp" alt="Ver em imagens: Uma vitrine, duas histórias" loading="lazy"></a>
 <a href="../roteiros/favores/10-portfolio.md">Uma vitrine, duas histórias</a>
 </th>
 <td>Revisar com Nara a apresentação dos seus trabalhos.</td>
@@ -3685,7 +3787,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-catalogo"><img src="guia/cgs/favor_catalogo.webp" alt="Ver em imagens: O catálogo que ficou grande demais" loading="lazy"></a>
 <a href="../roteiros/favores/11-catalogo.md">O catálogo que ficou grande demais</a>
 </th>
 <td>Experimentar com Sérgio uma apresentação menor da loja.</td>
@@ -3698,7 +3801,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-academia"><img src="guia/cgs/favor_academia.webp" alt="Ver em imagens: Tem lugar para mim nessa aula?" loading="lazy"></a>
 <a href="../roteiros/favores/12-academia.md">Tem lugar para mim nessa aula?</a>
 </th>
 <td>Revisar com Antônio as informações para escolher uma aula.</td>
@@ -3711,7 +3815,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-voluntariado"><img src="guia/cgs/favor_voluntariado.webp" alt="Ver em imagens: Sábado não tem gente infinita" loading="lazy"></a>
 <a href="../roteiros/favores/13-voluntariado.md">Sábado não tem gente infinita</a>
 </th>
 <td>Ajudar Aline a combinar uma atividade com quem pode participar.</td>
@@ -3724,7 +3829,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-animais"><img src="guia/cgs/favor_animais.webp" alt="Ver em imagens: Conhecer antes de levar" loading="lazy"></a>
 <a href="../roteiros/favores/14-animais.md">Conhecer antes de levar</a>
 </th>
 <td>Revisar com Bento uma apresentação para conhecer Jujuba.</td>
@@ -3737,7 +3843,8 @@
 </td>
 </tr>
 <tr>
-<th scope="row">
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-copa_aterro"><img src="guia/cgs/copa_aterro_revisao.webp" alt="Ver em imagens: A tabela também joga" loading="lazy"></a>
 <a href="../roteiros/favores/15-campeonato-proposta.md">A tabela também joga</a>
 </th>
 <td>Revisar inscrições, horários e avisos da copa com Tomás, Danilo e Renato.</td>

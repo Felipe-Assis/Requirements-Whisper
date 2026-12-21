@@ -1,0 +1,65 @@
+{
+  "lide": "Estudante de moda e design, Joice atravessa as oito semanas desenhando uma coleção e puxando conversa. Vocês se veem no campus, no café e na casa dela, se combinarem antes. A amizade anda no ritmo dos dois lados e não mexe em nota nenhuma do estágio.",
+  "marcos": [
+    {
+      "cg": "j6_campus",
+      "quando": "Semana 1.",
+      "texto": "Três desenhos da mesma peça cobrem a mesa do campus. Ela queria mostrar tudo de uma vez e pergunta onde o seu olho parou.",
+      "alt": "Joice sorri enquanto desenha um vestido na mesa do campus, com amostras de tecido ao lado"
+    },
+    {
+      "cg": "j7_casual_preto",
+      "quando": "Semana 2.",
+      "texto": "No café, a cadeira range. Joice ri antes de você responder: o móvel já deu a opinião dele.",
+      "alt": "Joice ri com uma xícara de café na mão, de blusa preta de um ombro só"
+    },
+    {
+      "cg": "j2_orla",
+      "quando": "Da semana 4 à 7.",
+      "texto": "Ela tem muitas fotos dos trabalhos e quase nenhuma sua. Vocês saem para mudar isso na orla de Botafogo.",
+      "alt": "Joice posa num banco da orla, de vestido mostarda, com a baía ao fundo"
+    },
+    {
+      "cg": "j2_cafe",
+      "quando": "Se chover.",
+      "texto": "O passeio das fotos muda para dentro do café, com o reflexo dela no vidro molhado.",
+      "alt": "Joice à mesa do café em dia de chuva, refletida na janela"
+    },
+    {
+      "cg": "j8_chuva",
+      "quando": "Semana 5.",
+      "texto": "Na sala dela, uma nuvem parece uma bolsa que Joice teria vergonha de vender. Ela desenha a alça no ar.",
+      "alt": "Joice no sofá aponta para a chuva na janela"
+    },
+    {
+      "cg": "j9_casa",
+      "quando": "Semana 6.",
+      "texto": "O desenho novo tem menos recortes que o antigo. Tirar deu mais trabalho do que pôr.",
+      "alt": "Joice compara dois desenhos de vestido em casa, ao entardecer"
+    },
+    {
+      "cg": "j3",
+      "quando": "Semana 7.",
+      "texto": "Se você ajudou com a peça, ela chega ao Mercado das Oficinas no manequim, já simplificada.",
+      "alt": "Joice no palco do mercado ao lado de um manequim com vestido amarelo"
+    },
+    {
+      "cg": "j10_praia",
+      "quando": "Semana 7.",
+      "texto": "Na praça, a sombra das palmeiras vira uma estampa que muda quando alguém tenta olhar de novo.",
+      "alt": "Joice caminha sob as palmeiras do campus com camisa listrada aberta"
+    },
+    {
+      "cg": "j5_casa",
+      "quando": "Semana 8.",
+      "texto": "Na casa dela, vocês brindam com o que há na mesa: coisas para comemorar e coisas difíceis de contar.",
+      "alt": "Joice, de vestido vinho com uma flor no ombro, ergue um copo em casa"
+    },
+    {
+      "cg": "j5_campus",
+      "quando": "Semana 8.",
+      "texto": "Quem preferiu os encontros no campus brinda ali mesmo, com um prato de salgados na mesa.",
+      "alt": "Joice, de vestido vinho, brinda numa sala do campus"
+    }
+  ]
+}

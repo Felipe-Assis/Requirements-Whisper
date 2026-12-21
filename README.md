@@ -1,5 +1,9 @@
 # The Requirements Whisperer
 
+[![Joice e Emily conversam numa varanda com vista para a cidade](docs/catalogo/guia/capa.webp)](docs/catalogo/guia.html)
+
+**[Abrir o guia visual](docs/catalogo/guia.html)**: a história em imagens, com cenas, cidade, elenco, objetos e favores. Abra o arquivo no navegador a partir da cópia do projeto.
+
 **[Abrir o atlas integral do jogo](docs/catalogo/integral.html)** — apresentação offline das três rotas, mapa, NPCs, roupas, artes e mecânicas, com fontes e capturas verificadas. [Como revisar e manter](docs/catalogo/INTEGRAL-LEIA-ME.md).
 
 Visual novel educacional (Ren'Py, PT-BR) desenvolvida na disciplina de Projeto de Jogos (UFRJ).
@@ -7,7 +11,7 @@ Você é estagiário e passa 8 semanas vivendo o ciclo de vida de um software: r
 arquitetura, codificação, testes e implantação. As escolhas mexem nas amizades, nos registros do
 notebook, nas conquistas e no final.
 
-A versão declarada no código é **1.8.1-epilogo**. Joice acompanha as três histórias,
+A versão declarada no código é **1.8.2**. Joice acompanha as três histórias,
 com residência, agenda, figurinos e encontros opcionais. O campus oferece aulas
 interativas. Suas anotações podem acompanhar decisões reais no projeto. Cidade,
 favores, oficinas dos produtos e notebook fazem parte da jornada. No epílogo,

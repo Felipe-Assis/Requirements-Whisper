@@ -1,0 +1,148 @@
+{
+  "grupos": [
+    {
+      "titulo": "Trazidos dos favores",
+      "texto": "Alguns vão parar na mesa ou na parede do seu quarto.",
+      "itens": [
+        {
+          "arte": "favores/objetos/passe_colaborador",
+          "nome": "Passe da mostra",
+          "texto": "Lembrança de quem ajudou a montar a edição."
+        },
+        {
+          "arte": "favores/objetos/amostra_tecido",
+          "nome": "Amostra de tecido",
+          "texto": "Um retalho da peça que Joice levou ao concurso."
+        },
+        {
+          "arte": "favores/objetos/feira_porta_retrato",
+          "nome": "Porta-retrato restaurado",
+          "texto": "Saiu de uma mesa da feira de trocas."
+        },
+        {
+          "arte": "favores/objetos/feira_caixa_costura",
+          "nome": "Caixa de costura",
+          "texto": "Trocada na feira da praça."
+        },
+        {
+          "arte": "favores/objetos/cine_programa",
+          "nome": "Programa da sessão",
+          "texto": "O que passou no cineclube naquela noite."
+        },
+        {
+          "arte": "favores/objetos/campus_suporte_fotos",
+          "nome": "Suporte de fotos",
+          "texto": "Papel dobrado para três imagens do campus."
+        },
+        {
+          "arte": "favores/objetos/foto_joice_moldura",
+          "nome": "Retrato na moldura",
+          "texto": "A foto que Joice escolheu e deixou você guardar."
+        },
+        {
+          "arte": "favores/objetos/foto_joice_bilhete",
+          "nome": "Bilhete de Joice",
+          "texto": "Sobre o passeio, com a letra dela."
+        },
+        {
+          "arte": "favores/objetos/nara_zine",
+          "nome": "As casas acordadas",
+          "texto": "O zine de Nara, em exemplar seu."
+        },
+        {
+          "arte": "favores/objetos/academia_cartao_com_carimbos",
+          "nome": "Cartão Passo Livre",
+          "texto": "Do grupo que se encontra no estúdio de Antônio."
+        },
+        {
+          "arte": "favores/objetos/pontes_caderno_amarelo",
+          "nome": "Caderno costurado",
+          "texto": "Feito com Aline na sala de fazer."
+        },
+        {
+          "arte": "favores/objetos/bento_caderno_campo",
+          "nome": "Caderno de campo",
+          "texto": "Do Pátio Animal, para os passeios com Pingo."
+        }
+      ]
+    },
+    {
+      "titulo": "Emprestados",
+      "texto": "Estes têm dono e data para voltar.",
+      "itens": [
+        {
+          "arte": "favores/objetos/feira_luminaria",
+          "nome": "Luminária de Nair",
+          "texto": "Uma curva que vale a pena desenhar."
+        },
+        {
+          "arte": "favores/objetos/jantar_panela_funda",
+          "nome": "Panela funda",
+          "texto": "Do colega de república. Lavar antes de devolver."
+        },
+        {
+          "arte": "favores/objetos/campus_camera",
+          "nome": "Câmera da oficina",
+          "texto": "Para contar o campus em três imagens."
+        },
+        {
+          "arte": "favores/objetos/jardim_tigela",
+          "nome": "Tigela do jardim",
+          "texto": "Vai vazia para o ponto de água, a pedido de quem cuida do gato do jardim."
+        }
+      ]
+    },
+    {
+      "titulo": "Papéis que contam histórias",
+      "texto": "Fotos, cartazes e obras que aparecem durante os favores.",
+      "itens": [
+        {
+          "arte": "favores/artefatos/nara_obra_ave",
+          "nome": "A ave de Nara",
+          "texto": "Uma das obras que disputam a abertura da exposição."
+        },
+        {
+          "arte": "favores/artefatos/varal_impressao_tarde",
+          "nome": "Janela da tarde",
+          "texto": "Uma das três fotos de Iara no varal."
+        },
+        {
+          "arte": "favores/artefatos/campus_foto_banco",
+          "nome": "O banco",
+          "texto": "Foto possível para a série do campus."
+        },
+        {
+          "arte": "favores/artefatos/cine_cartaz_roda",
+          "nome": "Cartaz do cineclube",
+          "texto": "Chama para a sessão e para a conversa depois."
+        },
+        {
+          "arte": "favores/artefatos/jujuba_foto_retrato",
+          "nome": "Jujuba",
+          "texto": "O retrato que apresenta a cadela a quem quer conhecê-la."
+        }
+      ]
+    },
+    {
+      "titulo": "Nas telas do trabalho",
+      "texto": "O que cada equipe está construindo ou tentando entender.",
+      "itens": [
+        {
+          "arte": "artifacts/st_app_gastos",
+          "nome": "O app da GranaGo",
+          "texto": "Lista de gastos e a pergunta antes de excluir."
+        },
+        {
+          "arte": "artifacts/st_quadro_kanban",
+          "nome": "O quadro da equipe",
+          "texto": "Cada cartão com o rosto de quem pegou."
+        },
+        {
+          "arte": "artifacts/co_sgc_legado",
+          "nome": "O SGC de 2008",
+          "texto": "O chamado 48213 está resolvido. Falta dizer como."
+        }
+      ]
+    }
+  ]
+}

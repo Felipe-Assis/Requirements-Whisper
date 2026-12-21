@@ -27,3 +27,7 @@ O carregamento da Copa podia falhar por falta de `fx_alvo`. O observador de mús
 ## Capturas com avisos temporários
 
 Se o aviso da mochila expirar durante uma captura, a nova interação pode descartar o movimento de saída do ponteiro. A suíte `mochila_dica` mantém o aviso ativo durante a captura, verifica a saída e deixa o motor avançar antes de restaurar o limite de tempo. Confira o resultado com os dois tamanhos de texto. O jogo mantém a duração normal dos avisos.
+
+## Texto e dados no gerador do guia visual
+
+A função que troca aspas retas por curvas em `tools/guia/montar.py` foi usada também no JSON do atributo `data-poses`, e a ficha dos personagens parou de abrir. As imagens e os links continuavam certos, então `--check` não acusou. Use `t()` só em texto para leitura e `escape()` em dados. Depois de mudar o gerador, abra a ficha de um personagem no navegador.

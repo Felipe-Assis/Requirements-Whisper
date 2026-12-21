@@ -1,11 +1,16 @@
 # Documentação — The Requirements Whisperer
 
+[![Joice e Emily conversam numa varanda com vista para a cidade](catalogo/guia/capa.webp)](catalogo/guia.html)
+
+**[Abrir o guia visual](catalogo/guia.html)**: as três histórias contadas com cenas do próprio jogo, mais a cidade, o elenco, os objetos, os favores e as atividades. Baixe o repositório e abra o arquivo no navegador; não precisa de internet.
+
 ## Ler o jogo
 
-O guia descreve a versão **1.8.1-epilogo**, declarada em `game/options.rpy`. As histórias e os recursos têm fontes para consulta. As interações novas estão no [guia HTML](catalogo/integral.html#novidades) e a execução está no [registro das levas](design/demonstracoes-visuais/execucao-demais-levas.md).
+O guia descreve a versão **1.8.2**, declarada em `game/options.rpy`. As histórias e os recursos têm fontes para consulta. As interações novas estão no [guia HTML](catalogo/integral.html#novidades) e a execução está no [registro das levas](design/demonstracoes-visuais/execucao-demais-levas.md).
 
 | Quero entender… | Onde começar |
 | --- | --- |
+| O jogo em imagens, cena a cena | [Guia visual](catalogo/guia.html) |
 | Premissa, três rotas e experiência do jogador | [O jogo atual](jogo-atual.md) |
 | História completa, ramificações e favores | [Roteiros por história](roteiros/README.md) |
 | Linha do tempo, exclusões e eventos de cada semana | [Mapa narrativo visual](catalogo/integral.html#linha-do-tempo) e [alcance das histórias](roteiros/alcance-e-ramificacoes.md) |
@@ -40,6 +45,7 @@ Para expansões, preserve os identificadores de labels e variáveis salvas. Acre
 - [game/logic/](../game/logic/): regras, estados e persistência.
 - [game/tests/](../game/tests/) e [tools/](../tools/): testes no motor e verificadores estáticos.
 - [Como manter o atlas](catalogo/INTEGRAL-LEIA-ME.md): geração e limites do inventário.
+- [Como gerar o guia visual](../tools/guia/LEIA-ME.md): captura das cenas, textos e montagem da página.
 - O [guia de manutenção](guia/expansao.md#persistência-e-continuidade) descreve a persistência no Ren’Py e a ordem de inicialização. A [verificação de compatibilidade](validacao/compatibilidade-saves.md) registra os testes com saves antigos.
 
 `CLAUDE.md`, `AGENTS.md` e as convenções dos agentes orientam manutenção. Algumas contagens e descrições históricas nesses arquivos antecedem a cidade e as três rotas; para o conteúdo atual, prevalecem o código e o guia acima.

@@ -19,6 +19,15 @@
   document.body.append(viewer);
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
 
+  function figura(s, cls) {
+    const fig = el('figure', cls), b = document.createElement('button'), img = document.createElement('img');
+    b.type = 'button'; b.setAttribute('aria-label', `Ampliar: ${s.caption}`);
+    img.src = s.src; img.alt = s.alt; img.loading = 'lazy'; img.decoding = 'async'; b.append(img);
+    b.addEventListener('click', () => { const big = viewer.querySelector('img'); big.src = s.src; big.alt = s.alt; viewer.querySelector('p').textContent = s.caption; viewer.showModal(); viewer.querySelector('button').focus(); });
+    fig.append(b, el('figcaption', '', s.caption));
+    return fig;
+  }
+
   function render() {
     const q = busca.value.trim().toLocaleLowerCase('pt-BR');
     const filtrados = dados.filter(d => {
@@ -27,8 +36,12 @@
     });
     grid.replaceChildren(); index.replaceChildren();
     filtrados.forEach(d => {
-      const a = el('a', '', d.title); a.href = `#${d.id}`; index.append(a);
+      const capa = d.shots?.[d.cover || 0];
+      const a = el('a'); a.href = `#${d.id}`;
+      if (capa) { const mini = document.createElement('img'); mini.src = capa.src; mini.alt = ''; mini.loading = 'lazy'; a.append(mini); }
+      a.append(el('span', '', d.title)); index.append(a);
       const card = el('article', 'interaction-card'); card.id = d.id; card.dataset.status = d.status;
+      if (capa) card.append(figura(capa, 'card-lead'));
       const top = el('div', 'card-top'); top.append(el('h2', '', d.title));
       const badge = el('span', 'state-badge', ({capturado:'Captura do motor',documentado:'Guia vinculado',pendente:'Pendente'})[d.status] || d.status); top.append(badge); card.append(top);
       card.append(el('p', 'card-meta', `${d.family} · ${d.routes.join(' / ')} · ${d.access}`));
@@ -37,13 +50,8 @@
       card.append(facts);
       if (d.shots?.length) {
         const gallery = el('div','gallery');
-        d.shots.forEach(s => {
-          const fig = el('figure'); const b = document.createElement('button'); b.type='button'; b.setAttribute('aria-label', `Ampliar: ${s.caption}`);
-          const img = document.createElement('img'); img.src=s.src; img.alt=s.alt; img.loading='lazy'; img.decoding='async'; b.append(img);
-          b.addEventListener('click', () => { const big=viewer.querySelector('img'); big.src=s.src; big.alt=s.alt; viewer.querySelector('p').textContent=s.caption; viewer.showModal(); viewer.querySelector('button').focus(); });
-          const cap=el('figcaption','',s.caption); fig.append(b,cap); gallery.append(fig);
-        });
-        card.append(gallery);
+        d.shots.filter(s => s !== capa).forEach(s => gallery.append(figura(s)));
+        if (gallery.childElementCount) card.append(gallery);
       } else card.append(el('p','no-capture', d.status==='pendente' ? 'Captura aguardando a integração; a tela final ainda não foi observada.' : (d.capture_pending || 'Sem captura permanente nesta rodada; consulte a documentação e a fonte do motor.')));
       const links=el('div','card-links'); d.links.forEach(([label,href]) => { const l=el('a','',`${label} ↗`); l.href=href; links.append(l); }); card.append(links);
       grid.append(card);

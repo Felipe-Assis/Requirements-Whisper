@@ -1,0 +1,1051 @@
+{
+  "semanas": [
+    {
+      "fundo": "startup_coworking_manha",
+      "frase": "O app perdeu estudantes por causa de um total errado, e você chega para descobrir por quê."
+    },
+    {
+      "fundo": "cafe_casarao_tarde",
+      "frase": "Bia e Vinícius pedem coisas diferentes, e a equipe tenta entender o que cada um precisa de verdade."
+    },
+    {
+      "fundo": "copa_casarao_almoco",
+      "frase": "Um pedido vago precisa virar algo que dá para conferir, enquanto Vinícius já fala de importar dados do banco."
+    },
+    {
+      "fundo": "startup_terraco_noite",
+      "frase": "O duplicado ganha explicação, e um pedido novo do Vinícius ameaça o prazo da 1.0."
+    },
+    {
+      "fundo": "casarao_reuniao_dia",
+      "frase": "Faltam três semanas para o lançamento, e só dois dos quatro pedidos cabem no plano."
+    },
+    {
+      "fundo": "startup_coworking_noite",
+      "frase": "Os primeiros cartões seus viram código, e cada revisão decide o que segue para a loja."
+    },
+    {
+      "fundo": "bandejao_universitario_tarde",
+      "frase": "O semestre começa em uma semana, e o app precisa aguentar a fila do bandejão e cuidar de dado de dinheiro."
+    },
+    {
+      "fundo": "demo_day_auditorio",
+      "frase": "A 1.0 sai para as lojas, os calouros chegam e a equipe sobe ao palco do demo day."
+    }
+  ],
+  "cenas": [
+    {
+      "id": "startup-st_01_chegada",
+      "semana": 1,
+      "titulo": "Três celulares e um total errado",
+      "lugar": "casarao",
+      "sala": "Coworking",
+      "texto": [
+        "Você desce do ônibus perto do metrô e encontra o casarão amarelo da GranaGo, um coworking de janelas em arco. Tainá, que cuida do produto, apresenta Otávio, Davi e Lorena. Davi mostra três celulares de teste enfileirados na mesa.",
+        "Na tela, duas avaliações de estudantes: o total saiu errado, e um almoço lançado duas vezes não dá para apagar. O beta tem 800 estudantes, a nota na loja é 3,4 e a retenção em 30 dias caiu de 40% para 22%. O semestre começa em 8 semanas, e você instala o beta para lançar R$ 5 de café da padaria."
+      ],
+      "quadros": [
+        {
+          "quadro": "00028",
+          "legenda": "O casarão amarelo da GranaGo, onde a equipe trabalha, fica perto do metrô."
+        },
+        {
+          "quadro": "00037",
+          "legenda": "Otávio se apresenta junto de Tainá, na primeira manhã no coworking."
+        },
+        {
+          "quadro": "00047",
+          "legenda": "Lorena, da qualidade e da pesquisa, lê avaliações de uma estrela enquanto cumprimenta você."
+        },
+        {
+          "quadro": "00051",
+          "legenda": "Davi mostra a lista de outubro do app, com ícones por categoria."
+        },
+        {
+          "quadro": "00061",
+          "legenda": "O painel de métricas mostra o tamanho do problema que a equipe enfrenta."
+        },
+        {
+          "quadro": "00071",
+          "legenda": "Você escolhe por onde começar a conversa com a equipe."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "artifacts/st_app_gastos",
+          "nome": "App GranaGo"
+        },
+        {
+          "arte": "artifacts/st_painel_metricas",
+          "nome": "Painel de métricas"
+        }
+      ],
+      "escolha": {
+        "pergunta": "O que mais chamou sua atenção até agora?",
+        "opcoes": [
+          {
+            "texto": "As avaliações dos estudantes. Quero entender o que está dando errado.",
+            "efeito": "Tainá diz que você começou pelo lugar certo: cada avaliação é alguém que tentou e não conseguiu."
+          },
+          {
+            "texto": "O app em si. Quero ver como ele é construído.",
+            "efeito": "Davi abre o projeto e mostra que a pasta de testes está quase vazia."
+          },
+          {
+            "texto": "Como vocês aguentam o ritmo com tão pouca gente?",
+            "efeito": "Otávio responde que a ideia é fazer menos coisas, bem feitas, e conta que em 2009 derrubou um banco de dados numa sexta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_02_reuniao_ciclo",
+      "semana": 1,
+      "titulo": "O ciclo de uma semana no quadro branco",
+      "lugar": "casarao",
+      "sala": "Aquário",
+      "texto": [
+        "Quarta, dez da manhã, no aquário, a salinha de vidro do coworking. Vinícius, o CEO, fala de tração e do demo day e sai logo depois. Tainá então escreve seis palavras num círculo no quadro branco: um ciclo que encolhe para voltas de uma semana.",
+        "O quadro Kanban tem cinco colunas e um limite de duas tarefas por pessoa em Fazendo. Otávio avisa que MVP não é desculpa para pular etapas, Davi lembra que não dá para apertar F5 em 800 celulares, e Lorena diz que o ciclo só termina quando a equipe mede."
+      ],
+      "quadros": [
+        {
+          "quadro": "00082",
+          "legenda": "O aquário reúne a equipe em volta de um quadro branco."
+        },
+        {
+          "quadro": "00084",
+          "legenda": "Vinícius, o CEO, passa rápido para dar as boas-vindas."
+        },
+        {
+          "quadro": "00095",
+          "legenda": "O quadro Kanban ganha suas cinco colunas e um limite por pessoa."
+        },
+        {
+          "quadro": "00100",
+          "legenda": "Otávio e Tainá discutem como uma startup pode ser rápida sem pular etapas."
+        },
+        {
+          "quadro": "00106",
+          "legenda": "Lorena completa a conversa falando de medir o resultado do ciclo."
+        },
+        {
+          "quadro": "00109",
+          "legenda": "A equipe espera sua resposta sobre o que é um MVP."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "artifacts/st_quadro_kanban",
+          "nome": "Quadro Kanban"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Para a equipe, o que é um MVP?",
+        "opcoes": [
+          {
+            "texto": "A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade.",
+            "efeito": "Tainá confirma: mínimo é sobre escopo, não sobre qualidade."
+          },
+          {
+            "texto": "O app completo, só que sem acabamento, para lançar logo.",
+            "efeito": "Otávio lembra que tudo meio quebrado foi como o total saiu errado. Segue uma revisão guiada."
+          },
+          {
+            "texto": "Um protótipo bonito para impressionar os investidores.",
+            "efeito": "Lorena diz que um protótipo sem usuários não mede nada. Segue uma revisão guiada."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_03_casa_sem1",
+      "semana": 1,
+      "titulo": "O lanche que aparece duas vezes",
+      "lugar": "republica",
+      "sala": "Quarto e cozinha",
+      "texto": [
+        "Sábado, você resolve assuntos pessoais em Botafogo. Ao anoitecer, compra um pacote de biscoito de R$ 7 e pega o ônibus de volta, lançando o gasto no GranaGo. No túnel o sinal some, a tela congela e você toca duas vezes em Salvar.",
+        "Quando o sinal volta, o lanche aparece duas vezes e o total sobe R$ 14, sem nenhuma opção de excluir. Em casa você anota: sábado, 19h40, túnel, sem sinal. Tainá manda mensagem avisando que na segunda a equipe prepara a entrevista com Bia e Vinícius. Rafa, colega de república, diz que prefere uma planilha, porque nenhum app acerta."
+      ],
+      "quadros": [
+        {
+          "quadro": "00164",
+          "legenda": "Sábado de manhã na república, antes de sair para Botafogo."
+        },
+        {
+          "quadro": "00165",
+          "legenda": "Com o biscoito comprado, você segue para o ponto de ônibus."
+        },
+        {
+          "quadro": "00168",
+          "legenda": "No túnel, a tela de salvar o gasto fica parada."
+        },
+        {
+          "quadro": "00169",
+          "legenda": "Você procura um jeito de apagar o lanche repetido, sem achar."
+        },
+        {
+          "quadro": "00177",
+          "legenda": "Tainá escreve para fechar a primeira semana e marcar a entrevista."
+        },
+        {
+          "quadro": "00188",
+          "legenda": "Na cozinha da república, Rafa mostra por que prefere a planilha."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "items/celular",
+          "nome": "Celular com o GranaGo"
+        },
+        {
+          "arte": "items/notebook_aberto",
+          "nome": "Notebook"
+        }
+      ]
+    },
+    {
+      "id": "startup-st_04_preparacao",
+      "semana": 2,
+      "titulo": "Trinta e sete queixas em post-its",
+      "lugar": "casarao",
+      "sala": "Coworking",
+      "texto": [
+        "Segunda da semana 2, Lorena junta tudo o que o beta mandou, entre avaliações da loja e mensagens do suporte. São 37 queixas: 14 dizem que o total está errado, 9 que não dá para apagar, 6 pedem ligação com o banco e 3 pedem modo escuro. Seu caso do biscoito vira a número 15 do total errado.",
+        "À tarde, a equipe entrevista Bia e Vinícius juntos, e os dois devem discordar. Cabe a você montar o roteiro. No fim da manhã, uma pergunta fica sublinhada duas vezes na folha: “Me conta a última vez em que isso aconteceu?”"
+      ],
+      "quadros": [
+        {
+          "quadro": "00196",
+          "legenda": "O coworking ainda está vazio na segunda de manhã."
+        },
+        {
+          "quadro": "00198",
+          "legenda": "Lorena traz o resumo das queixas que chegaram pelo beta."
+        },
+        {
+          "quadro": "00205",
+          "legenda": "Tainá e Lorena conversam sobre o que as queixas já mostram."
+        },
+        {
+          "quadro": "00207",
+          "legenda": "Seu caso do biscoito entra na lista como mais uma evidência."
+        },
+        {
+          "quadro": "00211",
+          "legenda": "Você escolhe como montar o roteiro da entrevista."
+        },
+        {
+          "quadro": "00219",
+          "legenda": "A folha do roteiro vai para o notebook com uma pergunta sublinhada."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "items/notebook_aberto",
+          "nome": "Notebook com o roteiro"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Como você prepara o roteiro?",
+        "opcoes": [
+          {
+            "texto": "Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos.",
+            "efeito": "Os dados mostram onde cavar, e a conversa mostra o porquê."
+          },
+          {
+            "texto": "Levar o desenho da tela nova para eles aprovarem.",
+            "efeito": "Lorena avisa que os dois vão opinar sobre o seu desenho, e você refaz o roteiro."
+          },
+          {
+            "texto": "Um questionário de sim ou não com a lista de funcionalidades.",
+            "efeito": "Tainá diz que todo mundo responde sim a tudo e vira uma lista de 20 prioridades. Você refaz o roteiro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_05_entrevista",
+      "semana": 2,
+      "titulo": "Bia e Vinícius na mesma mesa",
+      "lugar": "casarao",
+      "sala": "Aquário",
+      "texto": [
+        "À tarde, no aquário, Bia chega de uma aula de Cálculo, e Vinícius entra logo depois, terminando uma ligação. Vinícius quer importar gastos do banco, com Open Finance, e medalhas. Bia diz que não entrega o banco dela a um app que erra o total.",
+        "Ela conta que lançou um almoço de R$ 20 no ônibus, o almoço apareceu duas vezes e ela desinstalou o app por três dias. “Fácil” vira uma regra que dá para testar: excluir com confirmação. O roteiro termina com um pedido como prioridade e o outro como hipótese a investigar."
+      ],
+      "quadros": [
+        {
+          "quadro": "00220",
+          "legenda": "A entrevista com Bia e Vinícius acontece no aquário, à tarde."
+        },
+        {
+          "quadro": "00227",
+          "legenda": "Vinícius chega depois de Bia e Tainá, ainda no telefone."
+        },
+        {
+          "quadro": "00233",
+          "legenda": "Bia conta a noite do almoço duplicado em uma cena de lembrança."
+        },
+        {
+          "quadro": "00246",
+          "legenda": "Vinícius explica o que, para ele, seria um app fácil de verdade."
+        },
+        {
+          "quadro": "00252",
+          "legenda": "Você precisa decidir como conduzir a discordância entre os dois."
+        }
+      ],
+      "escolha": {
+        "pergunta": "Como você conduz a discordância?",
+        "opcoes": [
+          {
+            "texto": "Pergunto a cada um que resultado espera e proponho decidir pelo objetivo comum: estudantes que confiam no total e voltam a usar.",
+            "efeito": "Os dois descobrem que querem a mesma coisa."
+          },
+          {
+            "texto": "Fico com o Vinícius: ele decide o que vai para o demo day.",
+            "efeito": "Tainá avisa que, se a Bia sair sem ser ouvida, os 800 continuam desinstalando. Você recomeça."
+          },
+          {
+            "texto": "Fico com a Bia e descarto o Open Finance.",
+            "efeito": "Vinícius estranha descartar assim, sem conversar, e Tainá diz que o pedido é real e volta mais forte. Você recomeça."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_06_classificacao",
+      "semana": 2,
+      "titulo": "Quatro colunas no vidro",
+      "lugar": "casarao",
+      "sala": "Coworking",
+      "texto": [
+        "Terça de manhã, as anotações da entrevista viram uma pilha de post-its amarelos. Lorena prepara quatro colunas na parede de vidro: funcional, não funcional, restrição e ideia a validar. Para ela, cada tipo é um teste diferente: apagar um gasto, a lista abrir rápido no 4G, importar do banco.",
+        "Você decide onde cai o post-it “Importar gastos do banco automaticamente.” À tarde, Lorena lê suas anotações e para numa frase: “Bia achou confuso”. Ela volta ao que a Bia contou e reescreve: “Bia procurou o botão de apagar na lista e não achou.”"
+      ],
+      "quadros": [
+        {
+          "quadro": "00267",
+          "legenda": "Os post-its da entrevista tomam a mesa antes de ganharem coluna."
+        },
+        {
+          "quadro": "00272",
+          "legenda": "Lorena explica por que separar os tipos ajuda a testar."
+        },
+        {
+          "quadro": "00285",
+          "legenda": "Você decide onde entra o pedido de importar gastos do banco."
+        },
+        {
+          "quadro": "00289",
+          "legenda": "À tarde, Lorena revisa suas anotações da entrevista."
+        },
+        {
+          "quadro": "00293",
+          "legenda": "Lorena reescreve a frase com o que Bia realmente fez."
+        },
+        {
+          "quadro": "00298",
+          "legenda": "Tainá olha o quadro pronto, com os post-its já separados."
+        }
+      ],
+      "escolha": {
+        "pergunta": "Onde ele entra?",
+        "opcoes": [
+          {
+            "texto": "Ideia a validar, que depende de restrições: consentimento do Open Finance, parceiro autorizado e LGPD.",
+            "efeito": "Três post-its de restrição são ligados à ideia por uma seta."
+          },
+          {
+            "texto": "Funcional obrigatório da 1.0, porque o CEO pediu.",
+            "efeito": "Isso tomaria o lugar da exclusão segura, e o post-it é reclassificado."
+          },
+          {
+            "texto": "Descartar, porque a Bia não quer.",
+            "efeito": "Seis avaliações pedem menos digitação, então o pedido fica como hipótese."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_07_social",
+      "semana": 2,
+      "titulo": "Pão de queijo às cinco e meia",
+      "lugar": "casarao",
+      "sala": "Café do térreo",
+      "texto": [
+        "Quinta, fim de expediente, Davi fecha o notebook e aponta para a escada, e o grupo desce para o café do térreo. Na mesa vêm três cafés, uma cesta de pão de queijo e um celular de teste. Davi conta que o primeiro app dele, aos 17 anos, era uma calculadora de nota com três usuários, e uma prova de peso zero fazia o app travar.",
+        "Lorena foi professora de português em Campina Grande e corrigia cerca de 80 redações por semana. Davi testa tudo também no celular mais barato da loja, e Bia usa um de 2019."
+      ],
+      "quadros": [
+        {
+          "quadro": "00306",
+          "legenda": "Fim de expediente: Davi chama o grupo para o café do térreo."
+        },
+        {
+          "quadro": "00309",
+          "legenda": "A mesa perto da janela junta cafés, pão de queijo e um celular de teste."
+        },
+        {
+          "quadro": "00310",
+          "legenda": "Você escolhe o assunto que vai puxar com Davi e Lorena."
+        },
+        {
+          "quadro": "00311",
+          "legenda": "Davi conta do primeiro app que fez, ainda aos 17 anos."
+        },
+        {
+          "quadro": "00319",
+          "legenda": "Davi explica por que também testa no celular mais barato da loja."
+        }
+      ],
+      "escolha": {
+        "pergunta": "Sobre o que você puxa conversa?",
+        "opcoes": [
+          {
+            "texto": "Como foi seu primeiro app, Davi?",
+            "efeito": "Davi conta da calculadora de nota com três usuários, que travava com uma prova de peso zero."
+          },
+          {
+            "texto": "Como foi sair da sala de aula para a tecnologia, Lorena?",
+            "efeito": "Lorena conta que era professora de português em Campina Grande e corrigia cerca de 80 redações por semana."
+          },
+          {
+            "texto": "Qual app de banco mais irrita vocês?",
+            "efeito": "Davi detesta o que pede atualização toda hora, e o da Lorena esconde o extrato atrás de três menus. Reclamação é requisito disfarçado."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_08_casa_sem2",
+      "semana": 2,
+      "titulo": "O caderno que confere o app",
+      "lugar": "republica",
+      "sala": "Quarto",
+      "texto": [
+        "Na sexta, você observa Bia no bandejão: ela lança um suco de R$ 6, cancela, confere a lista e depois o caderno. Lorena comenta que ninguém conta isso numa entrevista.",
+        "À noite, Bia manda a foto de um caderno de papel com capa de flores, cada página dividida em data, gasto e valor. Otávio pede o horário exato do duplicado, e você responde: sábado, perto das 19h40, no túnel, um lanche de R$ 7 e dois toques."
+      ],
+      "quadros": [
+        {
+          "quadro": "00394",
+          "legenda": "Você revisa as anotações da semana pensando na volta de sexta."
+        },
+        {
+          "quadro": "00375",
+          "legenda": "Bia lança o suco da lanchonete na mesa do bandejão."
+        },
+        {
+          "quadro": "00384",
+          "legenda": "Bia e Lorena conversam sobre o jeito de Bia conferir os gastos."
+        },
+        {
+          "quadro": "00399",
+          "legenda": "A foto do caderno de flores chega com os gastos da semana."
+        },
+        {
+          "quadro": "00406",
+          "legenda": "Otávio responde que o horário vai ajudar a rastrear o bug."
+        },
+        {
+          "quadro": "00412",
+          "legenda": "Você fecha o notebook com a última pergunta anotada à mão."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "items/celular",
+          "nome": "Celular com as mensagens"
+        }
+      ]
+    },
+    {
+      "id": "startup-st_09_historias",
+      "semana": 3,
+      "titulo": "Do post-it ao cartão pronto",
+      "lugar": "casarao",
+      "sala": "Coworking",
+      "texto": [
+        "Segunda da semana 3, o post-it coral vira um cartão no Kanban, com história de usuário e critérios de aceite. A frase do Vinícius é vaga, cheia de “rapidamente” e “facilmente”, e a equipe a troca por um critério com número: com R$ 100 de total e um almoço de R$ 20, excluir deixa R$ 80.",
+        "Davi mostra o protótipo da caixa de confirmação, que ele fez no domingo. Bia manda uma mensagem com um caso limite: tocar em Excluir e depois em Cancelar. Vira um segundo critério, e a pergunta “e sem internet?” fica como dúvida para a arquitetura. O cartão só passa para Pronto para desenvolver com história, critérios com valores e a confirmação de quem pediu."
+      ],
+      "quadros": [
+        {
+          "quadro": "00418",
+          "legenda": "A semana 3 começa com o coworking ainda quase vazio."
+        },
+        {
+          "quadro": "00423",
+          "legenda": "Davi e Tainá abrem a manhã com o quadro à frente."
+        },
+        {
+          "quadro": "00442",
+          "legenda": "Você escolhe qual história vai para o cartão."
+        },
+        {
+          "quadro": "00450",
+          "legenda": "O protótipo mostra a lista de outubro e a confirmação de exclusão."
+        },
+        {
+          "quadro": "00454",
+          "legenda": "Bia responde ao protótipo com um caso que ninguém tinha previsto."
+        },
+        {
+          "quadro": "00477",
+          "legenda": "Tainá fecha a manhã com o cartão pronto no quadro."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "artifacts/st_app_gastos",
+          "nome": "Protótipo da confirmação"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Qual história vai para o cartão?",
+        "opcoes": [
+          {
+            "texto": "\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\"",
+            "efeito": "Tem pessoa, ação e motivo, e dá para comparar pelo “para quê”."
+          },
+          {
+            "texto": "\"Como sistema, quero um botão Excluir na lista de gastos.\"",
+            "efeito": "Descreve uma tela, não uma pessoa. Segue uma reescrita guiada."
+          },
+          {
+            "texto": "\"Como usuário, quero um app fácil de usar.\"",
+            "efeito": "É um épico do tamanho do app inteiro e não dá para testar. Segue uma reescrita guiada."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_10_almoco",
+      "semana": 3,
+      "titulo": "Marmita coletiva na copa",
+      "lugar": "casarao",
+      "sala": "Copa",
+      "texto": [
+        "Terça é dia de marmita coletiva na copa: cada pessoa traz um prato, e a mesa vira um bufê. Tem arroz de forno, farofa de banana e um bolo de cenoura que ninguém assume. Você escolhe com quem sentar.",
+        "Na mesa de um lado, Otávio conta que em 2004 ajudou a construir um internet banking por SMS em que o saldo chegava duas vezes. Na do outro, Tainá lembra de cinco anos em atendimento de banco, e Lorena cita uma avaliação de um total com “personalidade própria”. Vinícius passa só para pegar farofa, diz que saiu de uma reunião com um fundo e quer “tração”, e Otávio e Lorena concordam com a ordem: total certo, gente voltando e só depois o fundo."
+      ],
+      "quadros": [
+        {
+          "quadro": "00479",
+          "legenda": "A copa do coworking vira um bufê de pratos trazidos de casa."
+        },
+        {
+          "quadro": "00481",
+          "legenda": "Tainá chama você para servir o prato logo na chegada."
+        },
+        {
+          "quadro": "00484",
+          "legenda": "Você escolhe com quem sentar para almoçar."
+        },
+        {
+          "quadro": "00487",
+          "legenda": "Otávio conta uma história de banco, com Davi ouvindo."
+        },
+        {
+          "quadro": "00497",
+          "legenda": "Vinícius aparece só para pegar farofa e falar do fundo."
+        },
+        {
+          "quadro": "00503",
+          "legenda": "Lorena e Otávio concordam sobre a ordem de prioridades."
+        }
+      ],
+      "escolha": {
+        "pergunta": "Onde você senta?",
+        "opcoes": [
+          {
+            "texto": "Com Otávio e Davi.",
+            "efeito": "Otávio conta a história do banco por SMS, em que o saldo chegava duas vezes."
+          },
+          {
+            "texto": "Com Tainá e Lorena.",
+            "efeito": "Tainá lembra de cinco anos em atendimento de banco e diz que o que sumia era a confiança."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_11_inspecao",
+      "semana": 3,
+      "titulo": "Dois requisitos que se contradizem",
+      "lugar": "casarao",
+      "sala": "Coworking",
+      "texto": [
+        "Quarta à tarde, a equipe lê em voz alta a Especificação GranaGo 1.0 usando um checklist de quatro perguntas da Lorena. “Gastar muito” vira um alerta aos 80% do orçamento, e excluir ganha confirmação, cancelamento e recálculo do total.",
+        "Um requisito guarda gastos apagados para sempre, enquanto outro manda apagar os dados da conta em até 15 dias. Otávio trava o primeiro até alguém definir finalidade e prazo. Bia também traz um pedido novo: o bandejão foi lançado como R$ 45 em vez de R$ 4,50, e ela não conseguiu corrigir. Escrever o requisito e o critério de aceite fica com você."
+      ],
+      "quadros": [
+        {
+          "quadro": "00512",
+          "legenda": "A luz laranja da tarde cai sobre os post-its do coworking."
+        },
+        {
+          "quadro": "00515",
+          "legenda": "Lorena apresenta o checklist que a equipe vai usar na leitura."
+        },
+        {
+          "quadro": "00517",
+          "legenda": "O documento da especificação abre na tela para a leitura em grupo."
+        },
+        {
+          "quadro": "00532",
+          "legenda": "Dois requisitos parecem brigar, e você tem de dizer qual é o problema."
+        },
+        {
+          "quadro": "00536",
+          "legenda": "Otávio manda uma mensagem sobre o requisito que ficou bloqueado."
+        },
+        {
+          "quadro": "00554",
+          "legenda": "Lorena encerra o dia com a especificação mais clara."
+        }
+      ],
+      "escolha": {
+        "pergunta": "O que há de errado com o RF08 e o RNF02?",
+        "opcoes": [
+          {
+            "texto": "Inconsistentes: o RF08 contradiz o RNF02. Precisamos decidir finalidade e prazo com o Otávio.",
+            "efeito": "Tainá diz que não dá para corrigir sozinha, e quem decide é o Otávio."
+          },
+          {
+            "texto": "O RF08 é só ambíguo; falta dizer onde guarda.",
+            "efeito": "Lorena mostra que um diz “para sempre” e o outro diz “apaga em 15 dias”."
+          },
+          {
+            "texto": "Não é problema, métrica é importante para o demo day.",
+            "efeito": "Tainá avisa que guardar dado financeiro sem finalidade e prazo vai contra a LGPD e quebra a promessa feita a quem apaga a conta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_12_casa_sem3",
+      "semana": 3,
+      "titulo": "O total errado que passa no teste",
+      "lugar": "republica",
+      "sala": "Quarto",
+      "texto": [
+        "Sexta à noite, o ônibus anda devagar pela praia de Botafogo, e no túnel você nem tenta lançar a passagem. Em casa, abre a especificação: dois requisitos corrigidos, um bloqueado à espera do Otávio e dois critérios com valores.",
+        "Você escreve um rascunho: corrigir o valor de um gasto exige um número maior que zero, e o critério muda R$ 20 para R$ 15. Surge uma dúvida: e corrigir um gasto de um mês já fechado? Você anota para perguntar à Bia na segunda, e Lorena cola o checklist no grupo."
+      ],
+      "quadros": [
+        {
+          "quadro": "00610",
+          "legenda": "O ônibus segue devagar na noite de chuva em Botafogo."
+        },
+        {
+          "quadro": "00614",
+          "legenda": "Em casa, você reabre a especificação no notebook."
+        },
+        {
+          "quadro": "00625",
+          "legenda": "Lorena cola o checklist da equipe no grupo de mensagens."
+        },
+        {
+          "quadro": "00634",
+          "legenda": "Antes de dormir, a lista de contatos mostra quem ainda está online."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "items/notebook_aberto",
+          "nome": "Notebook com a especificação"
+        }
+      ]
+    },
+    {
+      "id": "startup-st_13_arquitetura",
+      "semana": 4,
+      "titulo": "Um número para cada lançamento",
+      "lugar": "casarao",
+      "sala": "Coworking",
+      "texto": [
+        "Segunda da semana 4, Otávio desenha na parede de vidro o caminho do gasto: celular, banco local, fila de sincronização, funções na nuvem e banco relacional. Davi reproduz o bug cortando a rede. Para explicar, Otávio usa uma pizzaria: cada pedido tem um número, e o mesmo número nunca vira duas pizzas.",
+        "À tarde, Vinícius volta da reunião com o fundo pedindo importação do banco na 1.0. Davi mostra que isso empurraria a exclusão segura e a correção do duplicado para depois do semestre. Você precisa conduzir o pedido. No fim do dia, Otávio diz que a história do banco por SMS teve a mesma saída: um número por mensagem."
+      ],
+      "quadros": [
+        {
+          "quadro": "00640",
+          "legenda": "Um desenho novo de caneta azul aparece na parede de vidro."
+        },
+        {
+          "quadro": "00645",
+          "legenda": "Otávio explica o caminho do lançamento, do celular até a nuvem."
+        },
+        {
+          "quadro": "00660",
+          "legenda": "Davi e Otávio esperam sua ideia para impedir o lançamento duplicado."
+        },
+        {
+          "quadro": "00685",
+          "legenda": "Vinícius volta animado da reunião com o fundo de investimento."
+        },
+        {
+          "quadro": "00692",
+          "legenda": "Você precisa decidir como conduzir o novo pedido de Vinícius."
+        },
+        {
+          "quadro": "00721",
+          "legenda": "Tainá registra no documento o que foi decidido e por quê."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "artifacts/st_diagrama_arquitetura",
+          "nome": "Diagrama de arquitetura"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Como você conduz o pedido do Vinícius?",
+        "opcoes": [
+          {
+            "texto": "Incluir a importação e manter o prazo, sem falar de capacidade.",
+            "efeito": "Davi cortaria o teste de cancelamento e a correção do duplicado, e Vinícius não quer novidade sobre um total errado. Você tenta de novo."
+          },
+          {
+            "texto": "Recusar o pedido, porque a especificação já está fechada.",
+            "efeito": "Vinícius lembra que o documento não é contrato com o universo, e Tainá cita as 6 avaliações que pedem menos digitação. Você tenta de novo."
+          },
+          {
+            "texto": "Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação.",
+            "efeito": "No demo day, um protótipo de consentimento aparece sem dados reais e sem data prometida."
+          },
+          {
+            "texto": "Propor “investigar agora”: Otávio estuda a parceria por uma semana e a data da 1.0 é renegociada.",
+            "efeito": "Se não couber antes do semestre, a importação fica para depois. Tainá registra o acordo no documento."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_14_comemoracao",
+      "semana": 4,
+      "titulo": "Mil estudantes e pizza no terraço",
+      "lugar": "casarao",
+      "sala": "Terraço",
+      "texto": [
+        "Sexta no fim da tarde, o beta passa de mil estudantes só no boca a boca. Vinícius pede pizza no terraço, com um fio de luzinhas e o Pão de Açúcar ao fundo. Lorena lembra que mil cadastros não são mil pessoas usando, e a retenção continua em 22%.",
+        "Vinícius pede que você, a pessoa mais nova da equipe, faça o brinde. Mais tarde, Otávio chega ao parapeito e sugere ir para casa cedo, sem heroísmo."
+      ],
+      "quadros": [
+        {
+          "quadro": "00779",
+          "legenda": "A notícia dos mil estudantes chega ao grupo no fim da tarde."
+        },
+        {
+          "quadro": "00782",
+          "legenda": "Vinícius comemora os mil estudantes com a equipe no terraço."
+        },
+        {
+          "quadro": "00791",
+          "legenda": "Lorena lembra à equipe o que os mil cadastros ainda não mostram."
+        },
+        {
+          "quadro": "00796",
+          "legenda": "Você ergue o copo e escolhe o que dizer no brinde."
+        },
+        {
+          "quadro": "00801",
+          "legenda": "Otávio fala da rotina de startup e chama você para a conversa."
+        }
+      ],
+      "escolha": {
+        "pergunta": "O que você diz no brinde?",
+        "opcoes": [
+          {
+            "texto": "“Aos mil, e aos que vão continuar usando.”",
+            "efeito": "Otávio diz que essa é a métrica certa e ergue a caneca de guaraná."
+          },
+          {
+            "texto": "“Ao time que me recebeu tão bem.”",
+            "efeito": "Tainá brinda forte demais e derruba guaraná no seu sapato."
+          },
+          {
+            "texto": "“Ao próximo bug que a gente vai achar antes do usuário.”",
+            "efeito": "Lorena diz que esse brinde é dela e promete imprimir."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_15_gestao",
+      "semana": 5,
+      "titulo": "Dois pedidos cabem, quatro não",
+      "lugar": "casarao",
+      "sala": "Aquário",
+      "texto": [
+        "Segunda da semana 5, o último ciclo antes do lançamento tem três semanas pela frente e capacidade para dois pedidos entre quatro. O plano mantém a confirmação de exclusão, com cancelar e recálculo do total, e deixa medalhas e compartilhamento social para depois da 1.0. Três riscos ganham dono, gatilho e plano: pico de cadastros e textos de privacidade com Otávio, revisão da loja com Davi.",
+        "Vinícius quer um número para o slide do demo day, e você escolhe qual. Lorena muda a definição de pronto: o teste do caso limite passa e o botão Excluir tem nome para leitor de tela, ideia que ela credita a Joana, do clube. À tarde, Tainá pergunta como você lida com a pressão e diz que prefere tirar um item do plano a perder alguém."
+      ],
+      "quadros": [
+        {
+          "quadro": "00816",
+          "legenda": "Faltam três semanas, e o aquário recebe o planejamento do ciclo."
+        },
+        {
+          "quadro": "00819",
+          "legenda": "O quadro mostra a importação como investigação, sem ocupar vaga."
+        },
+        {
+          "quadro": "00836",
+          "legenda": "A definição de pronto ganha novas linhas na tela do documento."
+        },
+        {
+          "quadro": "00840",
+          "legenda": "O painel mostra cadastros subindo e a retenção parada em 22%."
+        },
+        {
+          "quadro": "00844",
+          "legenda": "Lorena e Vinícius esperam sua opinião sobre a métrica do slide."
+        },
+        {
+          "quadro": "00863",
+          "legenda": "À tarde, Tainá conversa com você sobre a pressão do trabalho."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "artifacts/st_quadro_kanban",
+          "nome": "Quadro Kanban"
+        },
+        {
+          "arte": "artifacts/st_painel_metricas",
+          "nome": "Painel de métricas"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Que métrica Vinícius deve mostrar no demo day?",
+        "opcoes": [
+          {
+            "texto": "Total de downloads.",
+            "efeito": "Lorena diz que o número sobe com anúncio e não mostra se o app ajudou. Você escolhe de novo."
+          },
+          {
+            "texto": "Retenção semanal (estudantes que voltam a lançar gastos) e quantos fecharam o mês com o total conferido.",
+            "efeito": "Vinícius vê que responde ao que todo fundo pergunta, e os downloads vão para um slide pequeno."
+          },
+          {
+            "texto": "Número de funcionalidades entregues.",
+            "efeito": "Otávio diz que isso mede esforço, e a Bia poderia continuar no caderno dela. Você escolhe de novo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_16_codificacao",
+      "semana": 6,
+      "titulo": "O primeiro cartão vira código",
+      "lugar": "casarao",
+      "sala": "Coworking",
+      "texto": [
+        "Terça da semana 6, o cartão “Excluir gasto com confirmação” sai de Pronto para desenvolver e entra em Fazendo: é o primeiro seu a virar código. Você escreve os testes antes da tela. Os dois ficam vermelhos, como esperado, e depois verdes, com valores em centavos: 10000 menos 2000 dá 8000. O PR fecha com quatro arquivos e menos de cem linhas.",
+        "À tarde, você revisa o PR de sincronização do Davi, o do id único que acaba com o almoço duplicado da Bia. Uma linha do log grava e-mail, descrição e valor do gasto, e falta um teste que envie o mesmo id duas vezes. No fim do dia, Lorena testa os dois PRs num Android de entrada com a tela trincada, com rede lenta, modo avião e cancelamento. Tudo passa, e o leitor de tela lê “Excluir Almoço, R$ 20”."
+      ],
+      "quadros": [
+        {
+          "quadro": "00923",
+          "legenda": "O cartão com o seu nome acaba de entrar na coluna Fazendo."
+        },
+        {
+          "quadro": "00928",
+          "legenda": "As duas telas do protótipo mostram a lista e a caixa de confirmação."
+        },
+        {
+          "quadro": "00931",
+          "legenda": "Você escolhe por onde começar a implementar o cartão."
+        },
+        {
+          "quadro": "00938",
+          "legenda": "Os dois primeiros testes falham, e Davi comemora o vermelho."
+        },
+        {
+          "quadro": "00947",
+          "legenda": "Davi pede que você revise o PR dele sobre o id único."
+        },
+        {
+          "quadro": "00953",
+          "legenda": "Você escolhe o comentário a deixar no PR do Davi."
+        },
+        {
+          "quadro": "00968",
+          "legenda": "Lorena chega do teste de usabilidade com um Android de entrada."
+        },
+        {
+          "quadro": "00974",
+          "legenda": "Lorena confere a exclusão e o cancelamento no celular de teste."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "artifacts/st_app_gastos",
+          "nome": "Protótipo da exclusão"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Que comentário você deixa no PR do Davi?",
+        "opcoes": [
+          {
+            "texto": "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes.",
+            "efeito": "Davi nem tinha visto e corrige. Otávio elogia: problema, motivo e sugestão."
+          },
+          {
+            "texto": "Aprovo: o CI passou e o Davi tem mais experiência.",
+            "efeito": "Otávio lembra que o CI passou porque ninguém escreveu o teste que falharia, e o log iria para um monitoramento fora do banco. Segue uma reescrita guiada."
+          },
+          {
+            "texto": "Comento \"isso está estranho, refaz\".",
+            "efeito": "Davi pergunta “Estranho onde?” e pode refazer tudo mantendo o log. Segue uma reescrita guiada."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_17_testes_seguranca",
+      "semana": 7,
+      "titulo": "Teste de pico e conta apagada",
+      "lugar": "casarao",
+      "sala": "Coworking",
+      "texto": [
+        "Quarta da semana 7, falta uma semana para o semestre. Lorena desenha um triângulo com muitos testes de unidade na base, alguns de integração no meio e poucos de ponta a ponta no topo, e pede o teste do pico. A simulação roda no horário do almoço, e às 10h40 o gráfico do banco encosta no teto: o limite de conexões. Otávio põe um limite nas funções para que elas esperem a vez.",
+        "Otávio explica que Bia nunca digita a senha do banco no app: ela autoriza no banco, e o app guarda só um token de validade curta. Às 11h05 a própria Bia pergunta se os gastos somem de verdade quando ela apaga a conta. No bandejão, ao meio-dia, você vê a fila do almoço de perto. À tarde, Lorena acha um bug em modo avião: o gasto entra na lista, mas o total continua o de antes."
+      ],
+      "quadros": [
+        {
+          "quadro": "01048",
+          "legenda": "A coluna Revisão está cheia no quadro, e a Fazendo quase vazia."
+        },
+        {
+          "quadro": "01054",
+          "legenda": "Lorena mostra no tablet as camadas do plano de testes."
+        },
+        {
+          "quadro": "01059",
+          "legenda": "Você escolhe como testar o pico do começo do semestre."
+        },
+        {
+          "quadro": "01063",
+          "legenda": "Otávio explica o que o gráfico do banco mostrou."
+        },
+        {
+          "quadro": "01070",
+          "legenda": "A equipe decide onde guardar o token da importação bancária."
+        },
+        {
+          "quadro": "01074",
+          "legenda": "Bia manda uma dúvida sobre os gastos de quem apaga a conta."
+        },
+        {
+          "quadro": "01089",
+          "legenda": "No bandejão, Bia mostra o melhor lugar para ver a fila."
+        },
+        {
+          "quadro": "01144",
+          "legenda": "Lorena mostra o bug que achou com o celular em modo avião."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "items/celular",
+          "nome": "Celular de teste"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Como testar o pico do início do semestre?",
+        "opcoes": [
+          {
+            "texto": "Simular dez vezes os cadastros e lançamentos de um dia normal, concentrados no horário do almoço, medindo se a lista abre em até 2 segundos.",
+            "efeito": "Lorena aprova: volume real, horário real e uma meta para comparar."
+          },
+          {
+            "texto": "Pedir para cinco colegas abrirem o app ao mesmo tempo.",
+            "efeito": "Lorena diz que cinco pessoas não são o pico de mil calouros. O teste passa e não diz nada."
+          },
+          {
+            "texto": "Não precisa: serverless escala sozinho.",
+            "efeito": "Otávio responde que as funções escalam, mas o banco não: mil conexões ao mesmo tempo o derrubam."
+          }
+        ]
+      }
+    },
+    {
+      "id": "startup-st_18_lancamento",
+      "semana": 8,
+      "titulo": "A 1.0 sai de casa",
+      "lugar": "casarao",
+      "sala": "Coworking",
+      "texto": [
+        "Segunda da semana 8, a 1.0 já está em revisão nas lojas, e a equipe decide como liberá-la. Às 11h a Apple aprova, e às 11h20 o Google pede que o caminho para excluir a conta esteja dentro do app, o que já existe. A 1.0 chega a 10% dos estudantes, e na quarta, ao meio-dia, o painel mostra oito vezes mais cadastros numa hora, sem falha nova.",
+        "Na quinta, a equipe vai de ônibus até a Aceleradora Maré para o demo day. Antes do pitch, você escolhe quem ajuda. No palco, Vinícius mostra que a retenção semanal subiu de 41% para 57%, e 312 estudantes fecharam o último mês com o total conferido. Bia sobe ao palco e conta o que aconteceu com o almoço de R$ 20."
+      ],
+      "quadros": [
+        {
+          "quadro": "01160",
+          "legenda": "A semana 8 começa com a folha da 1.0 no quadro Kanban."
+        },
+        {
+          "quadro": "01166",
+          "legenda": "Você escolhe como liberar a nova versão para os estudantes."
+        },
+        {
+          "quadro": "01173",
+          "legenda": "Lorena responde ao pedido do Google com o caminho de excluir a conta."
+        },
+        {
+          "quadro": "01178",
+          "legenda": "O painel mostra o pico do primeiro dia de aula."
+        },
+        {
+          "quadro": "01233",
+          "legenda": "A equipe vai de ônibus para o demo day na Maré."
+        },
+        {
+          "quadro": "01236",
+          "legenda": "Vinícius e Bia esperam, nervosos, a hora de subir ao palco."
+        },
+        {
+          "quadro": "01244",
+          "legenda": "No palco, Vinícius mostra a retenção e quem fechou o mês."
+        },
+        {
+          "quadro": "01249",
+          "legenda": "Bia assume o palco para contar a própria história com o app."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "artifacts/st_painel_metricas",
+          "nome": "Painel de métricas"
+        },
+        {
+          "arte": "items/celular",
+          "nome": "Celular da demo"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Como liberar a 1.0?",
+        "opcoes": [
+          {
+            "texto": "Enviar às lojas com antecedência, liberar aos poucos (10%, depois 50%, depois 100%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista.",
+            "efeito": "Otávio diz que, se der problema com 10%, atinge poucos e dá para desligar a novidade. Davi lembra que a flag desliga a exclusão nova sem mandar outra versão."
+          },
+          {
+            "texto": "Liberar para 100% hoje à noite, de uma vez, para os números subirem antes do demo day.",
+            "efeito": "Otávio conta que em 2009 publicou tudo de uma vez numa sexta e o sistema caiu, e que hoje ninguém atende de madrugada. Você escolhe de novo."
+          },
+          {
+            "texto": "Esperar o demo day passar para lançar com calma.",
+            "efeito": "Tainá lembra que o semestre começa na quarta e perder a janela deixa Vinícius sem novidade no palco. Você escolhe de novo."
+          }
+        ]
+      }
+    }
+  ]
+}

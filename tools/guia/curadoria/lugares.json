@@ -1,0 +1,207 @@
+{
+  "lide": "Entre uma cena e outra, o Rio do jogo é seu por algumas horas: dezoito lugares para visitar, encontrar gente e se atrasar um pouco.",
+  "lugares": {
+    "republica": {
+      "texto": "Sua casa nas três histórias. O quarto muda com o que você traz da rua, e a cozinha é de todo mundo.",
+      "vistas": {
+        "republica_exterior_manha": "A rua, de manhã",
+        "quarto_noite": "Seu quarto à noite"
+      },
+      "gente": [
+        "npc_roommate",
+        "favor_lia",
+        "favor_guto"
+      ]
+    },
+    "predio_projeto": {
+      "texto": "No campus, o prédio que abriga a equipe do ByeByeFumo. Também é onde ficam a sala de estudo, a biblioteca e o laboratório.",
+      "vistas": {
+        "empresa_exterior_tarde": "A entrada"
+      },
+      "gente": [
+        "developer_requirements",
+        "developer_coding",
+        "developer_test",
+        "favor_helena"
+      ]
+    },
+    "praca_campus": {
+      "texto": "Sombra de palmeira, banco e gente passando. Na semana 7, as mesas da feira de trocas ocupam a praça.",
+      "vistas": {
+        "favor_praca_feira_ocupada": "Dia de feira",
+        "favor_praca_noite": "À noite"
+      },
+      "gente": [
+        "favor_nair",
+        "joice"
+      ]
+    },
+    "instituto": {
+      "texto": "É aqui que o sistema da equipe de saúde vai ser usado. No balcão e na sala de espera, a rotina ensina mais que o documento.",
+      "vistas": {
+        "fachada_instituto_manha": "A fachada"
+      },
+      "gente": [
+        "doutora_1",
+        "doutora_2",
+        "saude_npc_recepcao",
+        "saude_npc_ivo",
+        "saude_npc_celia"
+      ]
+    },
+    "bandejao": {
+      "texto": "Bandeja na mão e o Clube das Testers na mesa ao lado.",
+      "vistas": {
+        "bandejao_exterior_dia": "A entrada",
+        "bandejao_universitario_tarde_ocupado": "Na hora do almoço"
+      },
+      "gente": [
+        "st_estudante",
+        "st_npc_joana",
+        "st_npc_rayane",
+        "st_npc_italo"
+      ]
+    },
+    "casarao": {
+      "texto": "Um casarão amarelo em Botafogo, com coworking, sala de vidro e terraço. A GranaGo inteira cabe em uma mesa.",
+      "vistas": {
+        "casarao_exterior_tarde": "A fachada",
+        "copa_casarao_tarde": "A copa",
+        "startup_terraco_noite": "O terraço à noite"
+      },
+      "gente": [
+        "st_mentora",
+        "st_techlead",
+        "st_mobile",
+        "st_qualidade",
+        "st_ceo"
+      ]
+    },
+    "cafe_esquina": {
+      "texto": "Mesa na janela, cinco pedidos na frente do seu e tempo para conversar.",
+      "vistas": {
+        "cafe_esquina_exterior_dia": "Na esquina",
+        "cafe_esquina_chuva": "Dia de chuva"
+      },
+      "gente": [
+        "joice",
+        "st_npc_italo"
+      ]
+    },
+    "orla": {
+      "texto": "A mureta, a baía e o Pão de Açúcar ao fundo. A partir da semana 2, dá para descer até a areia e recuperar energia.",
+      "vistas": {
+        "favor_orla_manha": "De manhã",
+        "favor_orla_noite": "À noite"
+      },
+      "gente": [
+        "joice"
+      ]
+    },
+    "aterro": {
+      "texto": "O parque entre a cidade e a baía. Tem campo para a copa, abrigo para o varal de arte e sombra para quem só quer andar.",
+      "vistas": {
+        "aterro_parque_tarde": "Fim de tarde",
+        "copa_aterro_dia": "O campo da copa",
+        "favor_aterro_abrigo_exposicao": "O varal montado"
+      },
+      "gente": [
+        "copa_tomas",
+        "copa_danilo",
+        "copa_renato",
+        "favor_dora",
+        "favor_iara"
+      ]
+    },
+    "torre_vertice": {
+      "texto": "Catraca, elevador e andares de história. Na central, o telefone toca; no arquivo, moram as decisões antigas.",
+      "vistas": {
+        "torre_vertice_exterior_manha": "A torre",
+        "central_atendimento_manha": "A central de manhã",
+        "compasso_escritorio_noite": "A baia do Compasso à noite"
+      },
+      "gente": [
+        "co_mentora",
+        "co_legado",
+        "co_dev",
+        "co_qualidade",
+        "co_supervisora",
+        "co_solicitante"
+      ]
+    },
+    "aceleradora": {
+      "texto": "O palco do Cais da Maré. Recebe a mostra da faculdade e, na história da GranaGo, o demo day.",
+      "vistas": {
+        "aceleradora_exterior_dia": "Na beira do cais",
+        "mostra_auditorio": "Dia de mostra"
+      },
+      "gente": [
+        "favor_helena",
+        "st_ceo"
+      ]
+    },
+    "subestacao": {
+      "texto": "Aparece no mapa, mas não abre para visitas. Edson passa os dias em lugares assim, e é de lá que alguns chamados chegam.",
+      "vistas": {},
+      "gente": []
+    },
+    "casa_joice": {
+      "texto": "Joice às vezes estuda em casa. Você só visita se combinar antes.",
+      "vistas": {
+        "joice_casa_chuva": "Com chuva na janela",
+        "joice_casa_noite": "À noite"
+      },
+      "gente": [
+        "joice"
+      ]
+    },
+    "mercado": {
+      "texto": "Bancas, costura e conserto. No ateliê, Joice prova a peça do concurso, e o salão recebe a apresentação.",
+      "vistas": {
+        "mercado_exterior_dia": "O mercado"
+      },
+      "gente": [
+        "favor_nina",
+        "joice"
+      ]
+    },
+    "cineclube": {
+      "texto": "Sala pequena no Centro, com foyer e cabine de projeção. Celina confere a cópia antes de abrir a porta.",
+      "vistas": {
+        "cineclube_exterior_noite": "Noite de sessão",
+        "favor_cine_sala_acesa": "Antes de apagar a luz"
+      },
+      "gente": [
+        "favor_celina",
+        "favor_ademar"
+      ]
+    },
+    "galeria": {
+      "texto": "Os desenhos de Nara dividem o corredor com os móveis que Sérgio recupera.",
+      "vistas": {
+        "galeria_exterior_dia": "A entrada"
+      },
+      "gente": [
+        "favor_nara",
+        "favor_sergio"
+      ]
+    },
+    "academia": {
+      "texto": "Antônio recebe quem chega e apresenta o grupo Passo Livre. O estúdio fica logo depois da recepção.",
+      "vistas": {
+        "academia_exterior_dia": "A entrada"
+      },
+      "gente": [
+        "favor_malu"
+      ]
+    },
+    "pontes": {
+      "texto": "Oficinas, plantões e uma sala de fazer com chave no gancho. Aline cuida da escala, e Bento aparece com Pingo.",
+      "vistas": {},
+      "gente": [
+        "favor_aline",
+        "favor_bento"
+      ]
+    }
+  }
+}

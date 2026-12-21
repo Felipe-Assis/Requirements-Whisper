@@ -28,3 +28,29 @@ dialog{border:1px solid var(--line);border-radius:6px;width:min(1100px,94vw);max
 
 /* Caminhos longos da lista de documentos não podem alargar a página no celular. */
 #repo-docs a{overflow-wrap:anywhere}
+
+/* Ilustrações do atlas; as imagens vêm do guia visual */
+.guide-section figure{margin:0}
+.atlas-capa,.rota-capa{margin:0 0 28px!important}
+.atlas-capa img,.rota-capa img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:4px}
+#cidade .atlas-capa img{aspect-ratio:16/9}
+.atlas-capa figcaption,.rota-capa figcaption{padding-top:10px}
+.rota-gente,.lugares-tira,.prints{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:16px}
+.rota-gente{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.lugares-tira{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.rota-gente a,.lugares-tira a{display:block;font-size:14px;line-height:1.35;text-align:center;text-decoration:none}
+.rota-gente a:hover span,.lugares-tira a:hover span{text-decoration:underline}
+.rota-gente img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 10%;background:#dfeae4;border-radius:4px;margin-bottom:6px}
+.lugares-tira img{width:100%;height:100px;object-fit:contain;object-position:50% 100%;margin-bottom:6px}
+.prints{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.prints img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--ink)}
+.prints span{display:block;font-size:14px;line-height:1.4;padding-top:6px}
+.com-rosto{display:flex;align-items:center;gap:10px;min-width:150px}
+.com-rosto img{width:48px;height:48px;flex:none;object-fit:cover;object-position:50% 10%;background:#dfeae4;border-radius:4px}
+.com-arte img{width:200px;max-width:none;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:8px}
+.guide-section .scene-row:has(.scene-foto){display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:24px;align-content:start;border-left-width:1px;border-left-color:var(--line);padding:18px}
+.guide-section .scene-row:has(.scene-foto)>*{grid-column:1}
+.guide-section .scene-row>.scene-foto{grid-column:2;grid-row:1/9}
+.scene-foto img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.scene-row h4 small{display:block;font-weight:400;margin-bottom:4px}
+@media(max-width:760px){.guide-section .scene-row:has(.scene-foto){grid-template-columns:minmax(0,1fr)}.guide-section .scene-row>.scene-foto{grid-column:1;grid-row:auto;margin-bottom:14px}.atlas-capa img,.rota-capa img{aspect-ratio:4/3}.com-arte img{width:150px}}

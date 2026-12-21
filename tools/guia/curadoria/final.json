@@ -1,0 +1,45 @@
+{
+  "lide": "Depois da última entrega, você volta para o quarto onde tudo começou. O que mudou nele depende do que você viveu.",
+  "cenas": [
+    {
+      "id": "final-epilogo",
+      "semana": 8,
+      "titulo": "Oito semanas depois",
+      "lugar": "republica",
+      "sala": "Seu quarto",
+      "luz": "noite",
+      "texto": [
+        "O mural, o celular e o notebook guardam o que ficou das oito semanas. Você mexe em cada um se quiser, sem pressa.",
+        "Quando a luz apaga, o celular acende mais uma vez. É o portal de vagas, com um dos estágios que você ainda não fez."
+      ],
+      "quadros": [
+        {
+          "quadro": "saude/01229",
+          "legenda": "O quarto à noite, com o mural, o celular e o notebook ao alcance."
+        },
+        {
+          "quadro": "saude/01230",
+          "legenda": "O resumo reúne conquistas, registros e as decisões que você tomou."
+        },
+        {
+          "quadro": "saude/01232",
+          "legenda": "No escuro, outra vaga aparece na tela do celular."
+        }
+      ]
+    }
+  ],
+  "artes": [
+    {
+      "cg": "s6",
+      "texto": "Saúde: as médicas e Emily veem o sistema na tela, no último dia."
+    },
+    {
+      "cg": "u5",
+      "texto": "Startup: Bia sobe ao palco no demo day."
+    },
+    {
+      "cg": "c3",
+      "texto": "Corporativo: Valéria e Kauã atravessam a madrugada da implantação."
+    }
+  ]
+}

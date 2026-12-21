@@ -1,0 +1,6063 @@
+{
+ "ROUTES": {
+  "saude": {
+   "empresa": "Instituto de Saúde Respiratória da Universidade da Guanabara (ISR-UG)",
+   "produto": "ByeByeFumo",
+   "team": [
+    "developer_ai",
+    "developer_coding",
+    "developer_management",
+    "developer_requirements",
+    "developer_quality",
+    "developer_project",
+    "developer_security",
+    "developer_test"
+   ],
+   "stakeholders": [
+    "doutora_1",
+    "doutora_2"
+   ],
+   "contacts_order": [
+    "developer_ai",
+    "developer_requirements",
+    "developer_coding",
+    "developer_management",
+    "developer_quality",
+    "developer_project",
+    "developer_security",
+    "developer_test",
+    "doutora_1",
+    "doutora_2",
+    "joice"
+   ],
+   "stakeholders_manuais": true,
+   "records": [
+    {
+     "id": "saude_reg_ciclo",
+     "title": "Ciclo de vida do software",
+     "text": "O projeto segue seis etapas: elicitação, especificação, design e arquitetura, codificação, testes e validação, implantação. Quanto mais clareza no início, menos retrabalho depois."
+    },
+    {
+     "id": "saude_reg_entrevista",
+     "title": "Elicitação por entrevista",
+     "text": "Prepare perguntas abertas, peça exemplos do dia a dia e ouça com atenção. Muitos requisitos importantes aparecem fora do roteiro, quando a pessoa conta a própria rotina."
+    },
+    {
+     "id": "saude_reg_classificacao",
+     "title": "Classificação de requisitos",
+     "text": "Separe o que é requisito funcional (o que o sistema faz), o que é requisito de usabilidade ou outro não funcional, e o que é só opinião ou desejo. Na dúvida, volte aos stakeholders."
+    },
+    {
+     "id": "saude_reg_casos_uso",
+     "title": "Casos de uso",
+     "text": "Cada caso de uso descreve um fluxo de quem usa o sistema, como o UC1: Cadastro de Paciente. Documente também os fluxos alternativos e as exceções, como o paciente que esqueceu o CPF."
+    },
+    {
+     "id": "saude_reg_inspecao",
+     "title": "Inspeção de requisitos",
+     "text": "Antes de documentar, procure informação ausente, ambígua ou estranha. Sem detalhe, cada pessoa implementa de um jeito. Critérios de aceitação devem prever os valores de fronteira."
+    },
+    {
+     "id": "saude_reg_arquitetura",
+     "title": "Arquitetura e trade-offs",
+     "text": "Um monolito é mais simples de implantar e depurar; microsserviços isolam testes e escalam partes críticas, mas exigem mais integração e monitoramento. Registre a decisão e o motivo."
+    },
+    {
+     "id": "saude_reg_testes",
+     "title": "Testes e segurança",
+     "text": "Testes de unidade acham falhas cedo; testes de integração acham erros entre módulos. Revise papéis de acesso e entradas vulneráveis a SQL Injection, e teste a restauração do backup."
+    },
+    {
+     "id": "saude_reg_implantacao",
+     "title": "Implantação",
+     "text": "O deploy depende de um checklist: documentação num só lugar, testes passando na pipeline, backup com restauração testada e plano de rollback. Servidor próprio, nuvem e contêineres têm custos diferentes."
+    }
+   ],
+   "achievements": [
+    {
+     "id": "selo_codigo_sem_bugs",
+     "inv": "selo_codigo_sem_bugs",
+     "title": "Código sem Bugs",
+     "desc": "Terminou a codificação sem bugs pendentes."
+    },
+    {
+     "id": "conquista_guardiao_privacidade",
+     "inv": "conquista_guardiao_privacidade",
+     "title": "Privacidade Levada a Sério",
+     "desc": "Levou a autoavaliação de maturidade em privacidade e segurança ao nível Excelente."
+    },
+    {
+     "id": "badge_devops",
+     "inv": "badge_devops",
+     "title": "Visão DevOps",
+     "desc": "Sugeriu o deploy com Docker e pipeline de CI/CD automatizada."
+    },
+    {
+     "id": "badge_bug_buster",
+     "inv": "badge_bug_buster",
+     "title": "Bug Crítico Resolvido",
+     "desc": "Achou o vazamento de memória e corrigiu o bug crítico antes do deploy."
+    },
+    {
+     "id": "badge_team_work",
+     "inv": "badge_team_work",
+     "title": "Trabalho em Equipe",
+     "desc": "Dividiu o bug crítico com a equipe para achar o gargalo mais rápido."
+    },
+    {
+     "id": "badge_resiliencia",
+     "inv": "badge_resiliencia",
+     "title": "Resiliência",
+     "desc": "Preferiu o rollback seguro a um deploy apressado."
+    },
+    {
+     "id": "conquista_bug_vuln",
+     "inv": "conquista_bug_vuln",
+     "title": "Caça a Bugs e Vulnerabilidades",
+     "desc": "Encontrou pelo menos três bugs ou vulnerabilidades nos testes."
+    },
+    {
+     "id": "medalha_estudioso",
+     "inv": "medalha_estudioso",
+     "title": "Medalha de Estudo",
+     "desc": "Acertou todas as perguntas da tarde de estudos técnicos."
+    },
+    {
+     "id": "checklist_qualidade",
+     "inv": "checklist_qualidade",
+     "title": "Checklist de Qualidade",
+     "desc": "Buscou o checklist de qualidade para revisar requisitos e código."
+    },
+    {
+     "id": "badge_codigo_limpo",
+     "inv": "badge_codigo_limpo",
+     "title": "Código Limpo",
+     "desc": "Revisou a função e a validação antes da entrega."
+    },
+    {
+     "id": "badge_demo_colaborativa",
+     "inv": "badge_demo_colaborativa",
+     "title": "Demo Colaborativa",
+     "desc": "Apresentou a entrega à equipe em uma demonstração."
+    },
+    {
+     "id": "badge_pr_transparente",
+     "inv": "badge_pr_transparente",
+     "title": "PR Transparente",
+     "desc": "Documentou as decisões técnicas no pull request."
+    },
+    {
+     "id": "mindfulness_dev",
+     "inv": "mindfulness_dev",
+     "title": "Mindfulness Dev",
+     "desc": "Descansou e terminou o código pela manhã, sem virar a noite."
+    }
+   ],
+   "final": "final_saude",
+   "ambiguidades": {
+    "saude_amb_historico": {
+     "contexto": "Rascunho de requisito montado a partir das anotações da entrevista com as médicas.",
+     "segmentos": [
+      "O sistema deve permitir que a médica registre o ",
+      [
+       "isca",
+       "historico",
+       "histórico"
+      ],
+      " do paciente ",
+      [
+       "vaga",
+       "rapida",
+       "de forma rápida"
+      ],
+      " e ",
+      [
+       "vaga",
+       "simples",
+       "simples"
+      ],
+      ", e emitir ",
+      [
+       "isca",
+       "alertas",
+       "alertas"
+      ],
+      " ",
+      [
+       "vaga",
+       "necessario",
+       "sempre que necessário"
+      ],
+      "."
+     ],
+     "iscas": {
+      "historico": "'Histórico de saúde' está definido no UC2: tratamentos em andamento, medicamentos, gravidez, comorbidades. A equipe sabe o que entra.",
+      "alertas": "'Alerta' já tem forma combinada com as médicas: um aviso na tela inicial de quem acompanha o caso. O vago aqui é quando ele aparece, não o que ele é."
+     },
+     "vagas": {
+      "rapida": {
+       "porque": "Rápida para quem? Num plantão cheio, 'rápido' muda de sentido. Sem número, o teste não passa nem falha.",
+       "opcoes": [
+        {
+         "texto": "com a tela abrindo em até 2 s e um retorno sem mudanças registrado em até 3 minutos",
+         "adequada": true
+        },
+        {
+         "texto": "o mais rápido possível",
+         "adequada": false,
+         "feedback": "Continua sem número. Cada pessoa da equipe para num ponto diferente, e o teste não tem como passar ou falhar."
+        },
+        {
+         "texto": "mais rápido que no sistema atual",
+         "adequada": false,
+         "feedback": "Ninguém mediu o sistema atual. Sem a medida de antes, a comparação vira opinião na hora da entrega."
+        }
+       ]
+      },
+      "simples": {
+       "porque": "'Simples' é opinião. A Dra. Nathalia já disse o que atrapalha; é isso que precisa estar escrito.",
+       "opcoes": [
+        {
+         "texto": "com os campos obrigatórios marcados antes de salvar e os dados da visita anterior já preenchidos",
+         "adequada": true
+        },
+        {
+         "texto": "com uma interface intuitiva e amigável",
+         "adequada": false,
+         "feedback": "Troca uma palavra vaga por duas. Ainda não dá para conferir nada."
+        },
+        {
+         "texto": "com no máximo uma tela e poucos campos",
+         "adequada": false,
+         "feedback": "Isso já é solução, e pode cortar campos que o atendimento exige, como as escalas. O problema dela não era o número de telas."
+        }
+       ]
+      },
+      "necessario": {
+       "porque": "Necessário segundo quem? Sem dizer o evento e quem recebe, o sistema avisa de tudo ou de nada.",
+       "opcoes": [
+        {
+         "texto": "para a profissional que acompanha o caso, no mesmo dia em que o paciente faltar à consulta de retorno",
+         "adequada": true
+        },
+        {
+         "texto": "a cada alteração no prontuário",
+         "adequada": false,
+         "feedback": "Seriam dezenas de avisos por plantão. Aviso demais vira ruído, e a médica passa a ignorar até o importante."
+        },
+        {
+         "texto": "quando a médica achar importante",
+         "adequada": false,
+         "feedback": "Devolve a decisão para a médica em cada caso. O sistema continua sem saber quando avisar."
+        }
+       ]
+      }
+     }
+    }
+   },
+   "mapa": {
+    "musica": "music_office_relaxed",
+    "inicio": "mesa",
+    "pois": [
+     {
+      "id": "mesa",
+      "nome": "Mesa da equipe",
+      "lugar": "predio_projeto",
+      "sub": "3º piso · mesa da equipe (térreo = piso 1)",
+      "bg": "escritorio_interior_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "programando"
+     },
+     {
+      "id": "sala_reunioes",
+      "nome": "Sala de reuniões",
+      "lugar": "predio_projeto",
+      "sub": "3º piso · sala de reuniões (térreo = piso 1)",
+      "bg": "sala_reunioes_tarde",
+      "abre": 1,
+      "acoes": [
+       "estudar"
+      ],
+      "icone": "reuniao"
+     },
+     {
+      "id": "cafe",
+      "nome": "Café",
+      "lugar": "predio_projeto",
+      "sub": "2º andar · copa",
+      "bg": "empresa_cafe_tarde",
+      "abre": 1,
+      "acoes": [
+       "descansar"
+      ],
+      "icone": "cafe"
+     },
+     {
+      "id": "refeitorio",
+      "nome": "Refeitório",
+      "lugar": "predio_projeto",
+      "sub": "térreo · refeitório",
+      "bg": "refeitorio_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "praca",
+      "nome": "Praça em frente",
+      "lugar": "praca_campus",
+      "sub": "praça em frente ao prédio",
+      "bg": "empresa_exterior_manha",
+      "abre": 1,
+      "acoes": [
+       "descansar"
+      ],
+      "icone": "descansando"
+     },
+     {
+      "id": "ambulatorio",
+      "nome": "Ambulatório do Instituto",
+      "lugar": "instituto",
+      "sub": "ambulatório",
+      "bg": "escritorio_medica",
+      "bg_noite": "saude_consultorio_noite",
+      "abre": 2,
+      "acoes": [
+       "observar"
+      ],
+      "icone": "atendendo"
+     },
+     {
+      "id": "servidores",
+      "nome": "Sala de servidores",
+      "lugar": "predio_projeto",
+      "sub": "subsolo · sala de servidores",
+      "bg": "sala_servidores",
+      "abre": 6,
+      "acoes": [],
+      "icone": "computador"
+     },
+     {
+      "id": "campus_sala",
+      "nome": "Sala de estudo da faculdade",
+      "lugar": "predio_projeto",
+      "sub": "térreo · sala aberta do campus",
+      "bg": "campus_sala_dia",
+      "bg_noite": "campus_sala_noite",
+      "abre": 1,
+      "acoes": [
+       "aula",
+       "grupo"
+      ],
+      "icone": "estudando"
+     },
+     {
+      "id": "cidade_instituto",
+      "nome": "Instituto · entrada pública",
+      "lugar": "instituto",
+      "sub": "entrada · informações de atendimento, sem acesso aos consultórios",
+      "bg": "fachada_instituto_tarde",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "observando"
+     },
+     {
+      "id": "cidade_casarao",
+      "nome": "Casarão · mesa aberta do café",
+      "lugar": "casarao",
+      "sub": "térreo · troca de ideias aberta ao bairro",
+      "bg": "cafe_casarao_dia",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "cafe"
+     },
+     {
+      "id": "cidade_torre",
+      "nome": "Torre Vértice · café público",
+      "lugar": "torre_vertice",
+      "sub": "térreo · café e informações para visitantes",
+      "bg": "cafe_torre_terreo_dia",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "cafe"
+     },
+     {
+      "id": "cidade_oficina",
+      "nome": "Aceleradora · oficina aberta",
+      "lugar": "aceleradora",
+      "sub": "auditório · oficina opcional para qualquer estudante",
+      "bg": "demo_day_auditorio",
+      "abre": 2,
+      "acoes": [
+       "oficina"
+      ],
+      "icone": "estudando"
+     },
+     {
+      "id": "joice_campus",
+      "nome": "Mesa de Joice no campus",
+      "lugar": "predio_projeto",
+      "sub": "térreo · mesa de criação e estudo",
+      "bg": "campus_sala_dia",
+      "bg_noite": "campus_sala_noite",
+      "abre": 1,
+      "acoes": [],
+      "icone": "estudando"
+     },
+     {
+      "id": "joice_cafe",
+      "nome": "Mesa de Joice no café",
+      "lugar": "cafe_esquina",
+      "sub": "mesa da janela · encontro combinado",
+      "bg": "cafe_esquina_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "cafe"
+     },
+     {
+      "id": "joice_casa",
+      "nome": "Casa de Joice",
+      "lugar": "casa_joice",
+      "sub": "sala de estudo e criação · visita com convite",
+      "bg": "joice_casa_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "joice_passeio",
+      "nome": "Passeio com Joice",
+      "lugar": "praca_campus",
+      "sub": "praça das palmeiras · caminhada curta",
+      "bg": "favor_praca_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     },
+     {
+      "id": "biblioteca",
+      "nome": "Biblioteca · consulta",
+      "lugar": "predio_projeto",
+      "sub": "térreo · leitura e consulta opcionais",
+      "abre": 2,
+      "bg": "biblioteca_dia",
+      "bg_noite": "biblioteca_noite",
+      "icone": "estudando",
+      "acoes": [
+       "biblioteca_ler",
+       "biblioteca_consultar",
+       "biblioteca_revisitar",
+       "biblioteca_companhia"
+      ]
+     },
+     {
+      "id": "praia_areia",
+      "nome": "Orla · acesso à areia",
+      "lugar": "orla",
+      "sub": "mesmo acesso de volta ao calçadão · até 20 h",
+      "abre": 2,
+      "bg": "praia_areia_tarde",
+      "icone": "observando",
+      "acoes": [
+       "praia_curta",
+       "praia_descanso"
+      ]
+     },
+     {
+      "id": "laboratorio",
+      "nome": "Laboratório didático",
+      "lugar": "predio_projeto",
+      "sub": "revisita diurna · a aula mantém sua reserva",
+      "abre": 3,
+      "bg": "laboratorio_dia",
+      "bg_noite": "laboratorio_noite",
+      "icone": "estudando",
+      "acoes": [
+       "laboratorio_rever"
+      ]
+     },
+     {
+      "id": "copa_mesa",
+      "nome": "Mesa da Copa do Aterro",
+      "lugar": "aterro",
+      "sub": "mesa lateral da organização · sem ocupar a exposição",
+      "bg": "favor_aterro_abrigo",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_praca",
+      "nome": "Praça das Palmeiras",
+      "lugar": "praca_campus",
+      "sub": "alameda e bancos · mesas ao ar livre quando há feira",
+      "bg": "favor_praca_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_republica_cozinha",
+      "nome": "República · cozinha coletiva",
+      "lugar": "republica",
+      "sub": "cozinha e prateleira compartilhada",
+      "bg": "favor_republica_cozinha",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_aterro",
+      "nome": "Aterro · abrigo coberto",
+      "lugar": "aterro",
+      "sub": "abrigo do parque depois da chuva",
+      "bg": "favor_aterro_abrigo",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_orla",
+      "nome": "Orla de Botafogo · mureta",
+      "lugar": "orla",
+      "sub": "calçadão, bancos e a vitrine ao lado",
+      "bg": "favor_orla_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     },
+     {
+      "id": "favor_cafe_esquina",
+      "nome": "Café da esquina · mesa da janela",
+      "lugar": "cafe_esquina",
+      "sub": "mesa combinada para dias de chuva",
+      "bg": "cafe_esquina_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "cafe"
+     },
+     {
+      "id": "favor_mercado_atelie",
+      "nome": "Mercado das Oficinas · ateliê",
+      "lugar": "mercado",
+      "sub": "banca compartilhada, manequim e araras",
+      "bg": "favor_mercado_atelie",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_mercado_salao",
+      "nome": "Mercado das Oficinas · salão da mostra",
+      "lugar": "mercado",
+      "sub": "praticável baixo e painéis de exposição",
+      "bg": "favor_mercado_salao",
+      "abre": 1,
+      "acoes": [],
+      "icone": "reuniao"
+     },
+     {
+      "id": "favor_cine_foyer",
+      "nome": "Cineclube · foyer",
+      "lugar": "cineclube",
+      "sub": "bilheteria fechada e porta da sala",
+      "bg": "favor_cine_foyer",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_cine_sala",
+      "nome": "Cineclube · sala de projeção",
+      "lugar": "cineclube",
+      "sub": "plateia e tela da sessão",
+      "bg": "favor_cine_sala_escura",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_cine_cabine",
+      "nome": "Cineclube · cabine de projeção",
+      "lugar": "cineclube",
+      "sub": "só na visita combinada com Celina",
+      "bg": "favor_cine_sala_escura",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_galeria_corredor",
+      "nome": "Galeria Estação · corredor",
+      "lugar": "galeria",
+      "sub": "exposição de gravuras e mural",
+      "bg": "favor_galeria_corredor",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_galeria_balcao",
+      "nome": "Galeria Estação · balcão da loja",
+      "lugar": "galeria",
+      "sub": "prateleiras, telefone e tampo do balcão",
+      "bg": "favor_galeria_balcao",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_galeria_mesa",
+      "nome": "Galeria Estação · mesa de artistas",
+      "lugar": "galeria",
+      "sub": "mesa dobrável no corredor · só na oficina combinada",
+      "bg": "favor_galeria_corredor",
+      "abre": 1,
+      "acoes": [],
+      "icone": "estudando"
+     },
+     {
+      "id": "favor_galeria_bancada",
+      "nome": "Galeria Estação · bancada de reparos",
+      "lugar": "galeria",
+      "sub": "sala dos fundos · só com visita combinada",
+      "bg": "favor_galeria_bancada",
+      "abre": 1,
+      "acoes": [],
+      "icone": "programando"
+     },
+     {
+      "id": "favor_academia_recepcao",
+      "nome": "Academia Passo Livre · recepção",
+      "lugar": "academia",
+      "sub": "balcão, mural e banco de apoio",
+      "bg": "favor_academia_recepcao_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_academia_estudio",
+      "nome": "Academia Passo Livre · estúdio do grupo",
+      "lugar": "academia",
+      "sub": "só com visita confirmada",
+      "bg": "favor_academia_estudio",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     },
+     {
+      "id": "favor_pontes_entrada",
+      "nome": "Centro Pontes · entrada",
+      "lugar": "pontes",
+      "sub": "rampa, mural de avisos e rua da ladeira",
+      "bg": "favor_pontes_entrada",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_pontes_sala",
+      "nome": "Centro Pontes · sala comunitária",
+      "lugar": "pontes",
+      "sub": "mesa grande e mural",
+      "bg": "favor_pontes_sala_plantao",
+      "abre": 1,
+      "acoes": [],
+      "icone": "reuniao"
+     },
+     {
+      "id": "favor_pontes_fazer",
+      "nome": "Centro Pontes · sala de fazer",
+      "lugar": "pontes",
+      "sub": "só na sessão reservada",
+      "bg": "favor_pontes_sala_fazer",
+      "abre": 1,
+      "acoes": [],
+      "icone": "estudando"
+     },
+     {
+      "id": "favor_quarto",
+      "nome": "Seu quarto · mesa, parede e criado-mudo",
+      "lugar": "republica",
+      "sub": "o que você escolheu deixar à vista",
+      "bg": "quarto_manha",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     }
+    ]
+   },
+   "intermissoes": {
+    "1": {
+     "dia": "Primeiro dia",
+     "inicio": [
+      16,
+      0
+     ],
+     "bloco": 120,
+     "mesmo_dia": false,
+     "agenda": {
+      "mesa": [
+       "developer_requirements",
+       "developer_coding"
+      ],
+      "sala_reunioes": [
+       "developer_management"
+      ],
+      "cafe": [
+       "developer_ai",
+       "developer_test"
+      ],
+      "refeitorio": [
+       "developer_quality",
+       "developer_project"
+      ],
+      "praca": [
+       "developer_security"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {},
+     "observar": {},
+     "estudar": "saude_extra_glossario",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "rascunhos de uma coleção"
+      ]
+     }
+    },
+    "2": {
+     "dia": "Sexta",
+     "inicio": [
+      16,
+      0
+     ],
+     "bloco": 210,
+     "mesmo_dia": true,
+     "agenda": {
+      "mesa": [
+       "developer_coding",
+       "developer_security"
+      ],
+      "sala_reunioes": [
+       "developer_management",
+       "developer_project"
+      ],
+      "cafe": [
+       "developer_requirements"
+      ],
+      "refeitorio": [
+       "developer_quality",
+       "developer_test"
+      ],
+      "praca": [
+       "developer_ai"
+      ],
+      "ambulatorio": [
+       "doutora_2",
+       "doutora_1"
+      ],
+      "joice_cafe": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "developer_coding": null
+     },
+     "observar": {
+      "ambulatorio": "saude_p_cpf"
+     },
+     "estudar": "saude_extra_fluxos",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "uma preocupação de cada vez"
+      ]
+     }
+    },
+    "3": {
+     "dia": "Sexta",
+     "inicio": [
+      15,
+      0
+     ],
+     "bloco": 210,
+     "mesmo_dia": false,
+     "agenda": {
+      "mesa": [
+       "developer_quality",
+       "developer_ai"
+      ],
+      "sala_reunioes": [
+       "developer_requirements",
+       "developer_management"
+      ],
+      "cafe": [
+       "developer_coding",
+       "developer_test"
+      ],
+      "refeitorio": [
+       "developer_project",
+       "developer_security"
+      ],
+      "ambulatorio": [
+       "doutora_2"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "developer_management": null
+     },
+     "observar": {
+      "ambulatorio": "saude_p_autosave"
+     },
+     "estudar": "saude_extra_acoplamento",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "um canto para criar"
+      ]
+     }
+    },
+    "4": {
+     "dia": "Sexta",
+     "inicio": [
+      11,
+      30
+     ],
+     "bloco": 210,
+     "mesmo_dia": false,
+     "agenda": {
+      "mesa": [
+       "developer_security"
+      ],
+      "sala_reunioes": [
+       "developer_management",
+       "developer_project"
+      ],
+      "cafe": [
+       "developer_requirements",
+       "developer_quality"
+      ],
+      "refeitorio": [
+       "developer_coding",
+       "developer_test",
+       "developer_ai"
+      ],
+      "ambulatorio": [
+       "doutora_2",
+       "doutora_1"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "developer_test": null
+     },
+     "observar": {
+      "ambulatorio": "saude_p_autosave"
+     },
+     "estudar": "saude_extra_estimativa",
+     "observar_amizade": {
+      "ambulatorio": "doutora_1"
+     },
+     "atividade": {
+      "joice": [
+       "conversando",
+       "o que cabe nesta semana"
+      ]
+     }
+    },
+    "5": {
+     "dia": "Sexta",
+     "inicio": [
+      16,
+      0
+     ],
+     "bloco": 210,
+     "mesmo_dia": true,
+     "agenda": {
+      "mesa": [
+       "developer_coding",
+       "developer_test"
+      ],
+      "sala_reunioes": [
+       "developer_management",
+       "developer_requirements"
+      ],
+      "cafe": [
+       "developer_ai"
+      ],
+      "refeitorio": [
+       "developer_quality",
+       "developer_project"
+      ],
+      "praca": [
+       "developer_security"
+      ],
+      "ambulatorio": [
+       "doutora_2"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "developer_coding": "saude_p_memoria",
+      "developer_security": "saude_p_papeis"
+     },
+     "observar": {
+      "ambulatorio": null
+     },
+     "estudar": "saude_extra_revisao",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "chuva e uma pausa combinada"
+      ]
+     }
+    },
+    "6": {
+     "dia": "Dia da codificação",
+     "inicio": [
+      16,
+      0
+     ],
+     "bloco": 210,
+     "mesmo_dia": true,
+     "agenda": {
+      "mesa": [
+       "developer_coding",
+       "developer_ai"
+      ],
+      "sala_reunioes": [
+       "developer_project"
+      ],
+      "cafe": [
+       "developer_requirements",
+       "developer_quality"
+      ],
+      "refeitorio": [
+       "developer_management"
+      ],
+      "praca": [
+       "developer_test"
+      ],
+      "ambulatorio": [
+       "doutora_2"
+      ],
+      "servidores": [
+       "developer_security"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "developer_coding": "saude_p_memoria",
+      "developer_security": "saude_p_backup"
+     },
+     "observar": {
+      "ambulatorio": null
+     },
+     "estudar": "saude_extra_piramide",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "rever sem apagar o começo"
+      ]
+     }
+    },
+    "7": {
+     "dia": "Dia dos testes",
+     "inicio": [
+      15,
+      30
+     ],
+     "bloco": 210,
+     "mesmo_dia": true,
+     "agenda": {
+      "mesa": [
+       "developer_test",
+       "developer_quality"
+      ],
+      "sala_reunioes": [
+       "developer_management",
+       "developer_project"
+      ],
+      "cafe": [
+       "developer_coding"
+      ],
+      "refeitorio": [
+       "developer_ai",
+       "developer_requirements"
+      ],
+      "ambulatorio": [
+       "doutora_2",
+       "doutora_1"
+      ],
+      "servidores": [
+       "developer_security"
+      ],
+      "joice_passeio": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "developer_test": "saude_p_memoria",
+      "developer_security": "saude_p_backup"
+     },
+     "observar": {
+      "ambulatorio": null
+     },
+     "estudar": "saude_extra_rollback",
+     "observar_amizade": {
+      "ambulatorio": "doutora_1"
+     },
+     "atividade": {
+      "joice": [
+       "conversando",
+       "conversar sem trabalhar"
+      ]
+     }
+    },
+    "8": {
+     "dia": "Último dia",
+     "inicio": [
+      9,
+      30
+     ],
+     "bloco": 210,
+     "mesmo_dia": true,
+     "agenda": {
+      "mesa": [
+       "developer_requirements",
+       "developer_management"
+      ],
+      "sala_reunioes": [
+       "developer_project",
+       "developer_quality"
+      ],
+      "cafe": [
+       "developer_ai",
+       "developer_coding"
+      ],
+      "praca": [
+       "developer_test"
+      ],
+      "ambulatorio": [
+       "doutora_2"
+      ],
+      "servidores": [
+       "developer_security"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {},
+     "observar": {
+      "ambulatorio": null
+     },
+     "estudar": null,
+     "atividade": {
+      "joice": [
+       "conversando",
+       "uma pequena comemoração"
+      ]
+     }
+    }
+   },
+   "pistas": {
+    "saude_p_cpf": {
+     "titulo": "O paciente sem CPF",
+     "texto": "Na recepção do ambulatório, um paciente chegou sem documento. A recepcionista anotou o nome num papel para cadastrar depois, e a ficha ficou sem CPF.",
+     "ate_semana": 2,
+     "uso": "Semana 3: um fluxo alternativo do cadastro."
+    },
+    "saude_p_had": {
+     "titulo": "A escala pela metade",
+     "texto": "Na triagem, um paciente pulou duas perguntas da escala HAD no papel. A Dra. Nathalia não conseguiu fechar o escore e escreveu 'incompleta' na margem.",
+     "ate_semana": 2,
+     "uso": "Semana 3: a inspeção do requisito da HAD."
+    },
+    "saude_p_autosave": {
+     "titulo": "O formulário que sumiu",
+     "texto": "No ambulatório, a internet caiu no meio de uma consulta e o formulário quase pronto se perdeu. A médica refez as perguntas com o paciente esperando.",
+     "ate_semana": 4,
+     "uso": "Semana 5: o plano da primeira entrega."
+    },
+    "saude_p_papeis": {
+     "titulo": "A senha emprestada",
+     "texto": "A recepção entra no sistema com a senha da Dra. Nathalia, porque o perfil da recepção não abre a agenda. Tudo o que a recepção faz fica registrado como se fosse a médica.",
+     "ate_semana": 6,
+     "uso": "Semana 7: a revisão de papéis de acesso."
+    },
+    "saude_p_memoria": {
+     "titulo": "O servidor que reinicia",
+     "texto": "O servidor de testes é reiniciado toda madrugada por uma rotina automática. Nenhum teste roda mais de um dia seguido.",
+     "ate_semana": 7,
+     "uso": "Semana 8: o bug crítico antes do deploy."
+    },
+    "saude_p_backup": {
+     "titulo": "O backup nunca restaurado",
+     "texto": "A rotina de backup aparece verde todo dia há dois anos, mas ninguém nunca tentou restaurar uma cópia.",
+     "ate_semana": 7,
+     "uso": "Semana 8: o checklist de deploy."
+    }
+   },
+   "extras": [
+    {
+     "id": "saude_extra_glossario",
+     "title": "Glossário do projeto",
+     "text": "Um glossário dá um sentido só a cada termo do domínio: histórico de saúde, carga tabágica (maços por dia vezes anos de fumo), retorno, escala HAD. Quando equipe e médicas usam a mesma palavra para a mesma coisa, o requisito não muda de sentido no caminho."
+    },
+    {
+     "id": "saude_extra_fluxos",
+     "title": "Fluxo alternativo e exceção",
+     "text": "Fluxo alternativo é outro caminho que ainda chega ao objetivo, como o cadastro provisório do paciente sem CPF. Exceção é quando o objetivo não é alcançado e o sistema precisa reagir, como guardar o rascunho quando a conexão cai. Os dois entram no caso de uso, com o passo onde começam."
+    },
+    {
+     "id": "saude_extra_acoplamento",
+     "title": "Coesão e acoplamento",
+     "text": "Um módulo coeso faz uma coisa só, como calcular as escalas. Acoplamento baixo quer dizer que mudar um módulo não obriga a mexer nos outros. Separar a gravação dos dados da regra de negócio reduz o acoplamento e facilita os testes."
+    },
+    {
+     "id": "saude_extra_estimativa",
+     "title": "Estimativa em equipe",
+     "text": "No planning poker, todos mostram a estimativa ao mesmo tempo, e as diferenças grandes viram conversa: quem estimou alto costuma ver um risco que os outros não viram. Estime em tamanho relativo e compare com a capacidade real da equipe."
+    },
+    {
+     "id": "saude_extra_revisao",
+     "title": "O que olhar numa revisão de código",
+     "text": "Comece pelo comportamento: o código faz o que o requisito pede, inclusive nas exceções? Depois, nomes claros, entradas validadas, dado sensível fora do log e testes junto da mudança. Comente o código, não a pessoa, e prefira revisões pequenas."
+    },
+    {
+     "id": "saude_extra_piramide",
+     "title": "Pirâmide de testes",
+     "text": "Muitos testes de unidade (rápidos e baratos), menos testes de integração e poucos testes de ponta a ponta (lentos e frágeis). Com a pirâmide invertida, a pipeline demora e as falhas aparecem tarde."
+    },
+    {
+     "id": "saude_extra_rollback",
+     "title": "Plano de rollback",
+     "text": "Antes do deploy, escreva como voltar: para qual versão, quem decide, em quanto tempo e o que acontece com os dados gravados na versão nova. Ensaie a volta em homologação. Rollback nunca testado é só uma esperança."
+    },
+    {
+     "id": "universidade_saude_hierarquia",
+     "title": "O que seus olhos procuram primeiro?",
+     "text": "Hierarquia ajuda a encontrar a tarefa. Feedback mostra o que aconteceu depois da ação. Tamanho, posição e palavras precisam trabalhar juntos; destaque não corrige sozinho um comportamento incorreto."
+    },
+    {
+     "id": "universidade_saude_criterio",
+     "title": "Como outra pessoa confere isso?",
+     "text": "Um critério observável liga situação, ação e resultado que outra pessoa consegue conferir. Na folha, cancelar preserva a lista. A mensagem sozinha não prova que os dados ficaram iguais."
+    },
+    {
+     "id": "universidade_saude_capacidade",
+     "title": "Cabe tudo nessa tarde?",
+     "text": "Capacidade e prazo limitam o que cabe. Selecionar menos itens ou renegociar uma entrega é uma decisão explícita. Deixar algo de fora precisa ficar visível, com motivo e próxima conversa."
+    },
+    {
+     "id": "universidade_saude_fila",
+     "title": "Quem é o próximo da fila?",
+     "text": "A regra de ordenação decide quem espera, e o desempate faz parte da regra. Quando ninguém combina o desempate, a ordem da pilha decide por acaso. Dois pedidos com a mesma descrição podem ser de pessoas diferentes: é o número que identifica cada um."
+    },
+    {
+     "id": "universidade_saude_ia",
+     "title": "O que a IA deixou passar?",
+     "text": "A mesma taxa de acerto pode esconder erros com custos bem diferentes. Deixar passar uma urgência custa mais do que conferir um alarme falso. A sugestão ajuda a ordenar a fila de conferência; quem fecha o chamado continua sendo uma pessoa."
+    }
+   ],
+   "mentoria": {
+    "id": "saude_mentoria_ambulatorio",
+    "titulo": "Um dia de ambulatório",
+    "mentor": "doutora_2",
+    "conquista": "mentoria_conq_saude",
+    "passos": [
+     {
+      "n": 1,
+      "semana_min": 2,
+      "pista": "saude_p_had",
+      "resumo": "Triagem e escala no papel"
+     },
+     {
+      "n": 2,
+      "semana_min": 3,
+      "pista": null,
+      "resumo": "O retorno de um paciente"
+     },
+     {
+      "n": 3,
+      "semana_min": 4,
+      "pista": "saude_p_papeis",
+      "resumo": "Quem vê o quê"
+     },
+     {
+      "n": 4,
+      "semana_min": 5,
+      "pista": null,
+      "resumo": "A consulta de 15 minutos"
+     },
+     {
+      "n": 5,
+      "semana_min": 6,
+      "pista": null,
+      "resumo": "A paciente testa o protótipo"
+     }
+    ]
+   },
+   "conquistas_extra": [
+    {
+     "id": "mentoria_conq_saude",
+     "var": "mentoria_conq_saude",
+     "title": "Olhar de Ambulatório",
+     "desc": "Concluiu os cinco encontros com a Dra. Nathalia."
+    }
+   ],
+   "rastreabilidade": {
+    "saude_rast_acesso": {
+     "requisitos": [
+      {
+       "id": "R1",
+       "texto": "RF02: O sistema salva o histórico de saúde durante o preenchimento e recupera o rascunho se a conexão cair."
+      },
+      {
+       "id": "R2",
+       "texto": "RF05A: O sistema calcula os escores da escala HAD e, quando falta resposta, avisa e salva o preenchimento parcial."
+      },
+      {
+       "id": "R3",
+       "texto": "SEG01: Cada perfil vê só o que precisa: a recepção cuida de agenda e cadastro; o histórico de saúde é da equipe clínica. Toda alteração no histórico registra quem, quando e o valor anterior."
+      }
+     ],
+     "criterios": [
+      {
+       "id": "C1",
+       "de": "R1",
+       "teste": "T1",
+       "texto": "Dado um histórico com três campos preenchidos, quando a conexão cai e volta, então os três campos continuam lá."
+      },
+      {
+       "id": "C2",
+       "de": "R2",
+       "teste": "T2",
+       "texto": "Dadas as 14 respostas da HAD, quando a médica conclui, então o sistema mostra os escores de ansiedade e de depressão, de 0 a 21 cada."
+      },
+      {
+       "id": "C3",
+       "de": "R3",
+       "teste": null,
+       "texto": "Dado o perfil recepção, quando abre o histórico de saúde de um paciente, então o acesso é negado."
+      },
+      {
+       "id": "C4",
+       "de": "R2",
+       "teste": "T3",
+       "texto": "Dadas 12 das 14 respostas, quando a médica tenta concluir, então o sistema mostra quais faltam e salva como parcial."
+      },
+      {
+       "id": "C5",
+       "de": "R3",
+       "teste": "T4",
+       "texto": "Dada uma médica que altera a carga tabágica, então a trilha registra quem alterou, a hora e o valor anterior."
+      }
+     ],
+     "testes": [
+      {
+       "id": "T1",
+       "texto": "teste_autosave_queda_conexao"
+      },
+      {
+       "id": "T2",
+       "texto": "teste_had_escore_completo"
+      },
+      {
+       "id": "T3",
+       "texto": "teste_had_resposta_faltando"
+      },
+      {
+       "id": "T4",
+       "texto": "teste_trilha_alteracao_historico"
+      }
+     ],
+     "lacuna": "C3",
+     "explica_lacuna": "Nenhum teste confere que a recepção não abre o histórico de saúde. O teste da trilha registra quem alterou; não impede quem não devia ver."
+    }
+   },
+   "retornos_pessoas": {
+    "4": {
+     "ambulatorio": [
+      "saude_npc_ivo",
+      "saude_npc_celia"
+     ]
+    },
+    "5": {
+     "ambulatorio": [
+      "saude_npc_ivo",
+      "saude_npc_celia"
+     ]
+    },
+    "6": {
+     "ambulatorio": [
+      "saude_npc_ivo",
+      "saude_npc_celia"
+     ]
+    },
+    "7": {
+     "ambulatorio": [
+      "saude_npc_ivo",
+      "saude_npc_celia"
+     ]
+    },
+    "8": {
+     "ambulatorio": [
+      "saude_npc_ivo",
+      "saude_npc_celia"
+     ]
+    }
+   },
+   "contatos_comuns": [
+    "joice"
+   ]
+  },
+  "startup": {
+   "empresa": "GranaGo",
+   "produto": "app GranaGo",
+   "team": [
+    "st_mentora",
+    "st_techlead",
+    "st_mobile",
+    "st_qualidade"
+   ],
+   "stakeholders": [
+    "st_ceo",
+    "st_estudante"
+   ],
+   "contacts_order": [
+    "st_mentora",
+    "st_techlead",
+    "st_mobile",
+    "st_qualidade",
+    "st_ceo",
+    "st_estudante",
+    "joice"
+   ],
+   "stakeholders_manuais": false,
+   "records": [
+    {
+     "id": "st_reg_mvp",
+     "title": "MVP e ciclo curto",
+     "text": "O ciclo de vida continua inteiro: descobrir, especificar, construir, testar, lançar, medir. Numa startup cada volta dura pouco. MVP é a menor versão que resolve um problema real e gera aprendizado com usuários; é pequeno no escopo, não na qualidade. Em app, cada versão passa pela revisão das lojas."
+    },
+    {
+     "id": "st_reg_elicitacao",
+     "title": "Da queixa ao requisito",
+     "text": "Peça um episódio recente: quem, o que aconteceu, qual a consequência. Pergunta que oferece solução esconde o problema. Troque adjetivos (\"fácil\", \"moderno\") por tarefa e resultado observável. Em conflito, pergunte o resultado esperado por cada pessoa e procure o objetivo comum."
+    },
+    {
+     "id": "st_reg_tipos",
+     "title": "Tipos de requisito",
+     "text": "Funcional: o que o sistema faz (testa executando). Não funcional: qualidade com medida, como \"até 2 s em 95% das vezes no 4G\". Restrição: regra externa, como LGPD, lojas e Open Finance. Ideia a validar: hipótese que ainda precisa de evidência."
+    },
+    {
+     "id": "st_reg_criterio",
+     "title": "História, critério e caso limite",
+     "text": "História: \"Como (quem), quero (ação), para (benefício)\". Critério: dado (situação com valores), quando (ação), então (resultado verificável). Caso limite: o que muda fora do caminho principal, como cancelar a exclusão e manter o total em R$ 100."
+    },
+    {
+     "id": "st_reg_inspecao",
+     "title": "Inspeção de requisitos",
+     "text": "Antes de codar, leia com um checklist: falta algo (ausente)? dá para entender de dois jeitos (ambíguo)? contradiz outra regra (inconsistente)? dá para testar? Corrigir no documento custa uma tarde; em produção, custa um lançamento."
+    },
+    {
+     "id": "st_reg_mudanca",
+     "title": "Mudança de escopo se negocia",
+     "text": "Pedido novo no meio do caminho não se aceita nem se recusa no impulso. Explique o impacto no que já foi combinado, ofereça caminhos (base primeiro, ou investigar e renegociar a data) e registre o acordo com quem pediu."
+    },
+    {
+     "id": "st_reg_metricas",
+     "title": "Capacidade, riscos e métricas",
+     "text": "Capacidade é finita: escolha o que atende a necessidade confirmada. Risco precisa de dono, gatilho e plano. Métrica de produto mostra se a vida de quem usa melhorou (retenção, total conferido); downloads e número de funcionalidades são métricas de vaidade."
+    },
+    {
+     "id": "st_reg_lgpd",
+     "title": "Dados financeiros: LGPD e Open Finance",
+     "text": "Dado financeiro é dado pessoal de alto risco. Guarde só o necessário, com finalidade e prazo; apague quando a pessoa excluir a conta. Open Finance funciona por consentimento na instituição, com prazo e revogação; o app nunca pede senha do banco. Tokens ficam no cofre do sistema do celular."
+    }
+   ],
+   "achievements": [
+    {
+     "id": "st_conq_escuta",
+     "var": "st_conq_escuta",
+     "pedagogica": true,
+     "title": "Ouvido de produto",
+     "desc": "Pediu um episódio concreto e esclareceu \"fácil\" antes do feedback."
+    },
+    {
+     "id": "st_conq_criterio",
+     "var": "st_conq_criterio",
+     "pedagogica": true,
+     "title": "Dado, quando, então",
+     "desc": "Escolheu o critério e o caso limite antes do feedback."
+    },
+    {
+     "id": "st_conq_inspetor",
+     "var": "st_conq_inspetor",
+     "pedagogica": true,
+     "title": "Lupa de requisitos",
+     "desc": "Achou pelo menos 2 dos 3 defeitos antes do feedback."
+    },
+    {
+     "id": "st_conq_rascunho",
+     "var": "st_conq_rascunho",
+     "pedagogica": true,
+     "title": "Primeiro rascunho",
+     "desc": "Guardou a escrita livre como rascunho depois da autoavaliação."
+    },
+    {
+     "id": "st_conq_acordo",
+     "var": "st_conq_acordo",
+     "pedagogica": true,
+     "title": "Acordo possível",
+     "desc": "Confirmou um acordo válido sem passar por opção ruim."
+    },
+    {
+     "id": "st_conq_foco",
+     "var": "st_conq_foco",
+     "pedagogica": true,
+     "title": "Foco no MVP",
+     "desc": "O primeiro plano cobriu os 2 itens necessários e a métrica foi adequada antes do feedback."
+    },
+    {
+     "id": "st_conq_revisor",
+     "var": "st_conq_revisor",
+     "pedagogica": true,
+     "title": "Revisão que protege",
+     "desc": "Começou pelos testes com PR pequeno e deixou um review adequado, antes do feedback."
+    },
+    {
+     "id": "st_conq_guardiao",
+     "var": "st_conq_guardiao",
+     "pedagogica": true,
+     "title": "Guardião dos dados",
+     "desc": "Acertou de primeira, sem orientação, onde guardar o token e como excluir os dados da conta."
+    },
+    {
+     "id": "st_conq_lancamento",
+     "var": "st_conq_lancamento",
+     "pedagogica": false,
+     "title": "Lançamento gradual",
+     "desc": "Liberou a 1.0 em etapas antes do feedback."
+    },
+    {
+     "id": "st_conq_equipe",
+     "var": "st_conq_equipe",
+     "pedagogica": false,
+     "title": "Time GranaGo",
+     "desc": "Amizade 5 ou mais com Tainá, Otávio, Davi e Lorena."
+    }
+   ],
+   "final": "st_final_grade",
+   "ambiguidades": {
+    "st_amb_total": {
+     "contexto": "Pedido do Vinícius, copiado do quadro de ideias.",
+     "segmentos": [
+      "O app deve mostrar o ",
+      [
+       "isca",
+       "total",
+       "total do mês"
+      ],
+      " atualizado ",
+      [
+       "vaga",
+       "rapido",
+       "rapidamente"
+      ],
+      " e deixar a pessoa excluir ",
+      [
+       "isca",
+       "gastos",
+       "gastos"
+      ],
+      " ",
+      [
+       "vaga",
+       "facil",
+       "facilmente"
+      ],
+      ", ",
+      [
+       "vaga",
+       "sem_perder",
+       "sem perder dados"
+      ],
+      "."
+     ],
+     "iscas": {
+      "total": "\"Total do mês\" está definido no glossário da GranaGo: a soma dos gastos do mês corrente. Dá para conferir com uma conta.",
+      "gastos": "\"Gasto\" é termo do domínio, com campos definidos: valor, data e categoria. Todo mundo na equipe entende a mesma coisa."
+     },
+     "vagas": {
+      "rapido": {
+       "porque": "Cada pessoa imagina um tempo diferente, e o celular do Davi não é o da Bia. Sem número, o teste não passa nem falha.",
+       "opcoes": [
+        {
+         "texto": "em até 2 segundos depois de salvar, em 95% das vezes, num celular de entrada com 4G",
+         "adequada": true
+        },
+        {
+         "texto": "o mais rápido possível",
+         "adequada": false,
+         "feedback": "Continua sem número. O Davi diz que já está o mais rápido possível, e o teste não tem como discordar."
+        },
+        {
+         "texto": "instantaneamente",
+         "adequada": false,
+         "feedback": "Promessa impossível de medir e de cumprir no 4G do ônibus. Na primeira demora de meio segundo, o requisito já falhou."
+        }
+       ]
+      },
+      "facil": {
+       "porque": "\"Fácil\" para quem e para fazer o quê? A Bia mostrou que \"fácil\" escondia uma tarefa e um medo: apagar o gasto certo sem querer.",
+       "opcoes": [
+        {
+         "texto": "a partir do próprio gasto na lista, com uma confirmação que mostra o nome e o valor antes de apagar",
+         "adequada": true
+        },
+        {
+         "texto": "de forma intuitiva",
+         "adequada": false,
+         "feedback": "Trocou um adjetivo por outro. \"Intuitivo\" também não diz o que a pessoa consegue fazer nem como alguém confere."
+        },
+        {
+         "texto": "com um botão grande e colorido",
+         "adequada": false,
+         "feedback": "Diz como o botão é, não o que a pessoa consegue fazer. E cor sozinha não ajuda quem usa leitor de tela: a Lorena devolveria o cartão."
+        }
+       ]
+      },
+      "sem_perder": {
+       "porque": "Perder quais dados, em que situação? No túnel, o problema nem foi perder: foi gravar duas vezes. Sem a situação, ninguém sabe o que testar.",
+       "opcoes": [
+        {
+         "texto": "um gasto salvo sem internet fica guardado no celular, é enviado quando o sinal volta e aparece uma única vez na lista e no total",
+         "adequada": true
+        },
+        {
+         "texto": "com segurança total",
+         "adequada": false,
+         "feedback": "Segurança contra o quê? Senha, roubo, sinal caindo? Cada pessoa testaria uma coisa diferente, e nenhuma delas é o túnel."
+        },
+        {
+         "texto": "com backup diário no servidor",
+         "adequada": false,
+         "feedback": "O backup da madrugada não salva o bandejão lançado no túnel há cinco minutos. Resolve outro problema e deixa este igual."
+        }
+       ]
+      }
+     },
+     "resultado": "O app deve mostrar o total do mês atualizado {b}[[em até 2 segundos depois de salvar, em 95% das vezes, num celular de entrada com 4G]{/b} e deixar a pessoa excluir gastos {b}[[a partir do próprio gasto na lista, com uma confirmação que mostra o nome e o valor antes de apagar]{/b}; {b}[[um gasto salvo sem internet fica guardado no celular, é enviado quando o sinal volta e aparece uma única vez na lista e no total]{/b}."
+    }
+   },
+   "mapa": {
+    "musica": "music_office_relaxed",
+    "inicio": "mesa",
+    "pois": [
+     {
+      "id": "mesa",
+      "nome": "Mesa da equipe",
+      "lugar": "casarao",
+      "sub": "2º andar · mesa da equipe",
+      "bg": "startup_coworking_tarde",
+      "bg_semana": {
+       "6": "startup_coworking_noite"
+      },
+      "abre": 1,
+      "acoes": [],
+      "icone": "programando"
+     },
+     {
+      "id": "sala_vidro",
+      "nome": "Sala de vidro",
+      "lugar": "casarao",
+      "sub": "2º andar · sala de vidro",
+      "bg": "startup_sala_vidro_dia",
+      "bg_noite": "startup_sala_vidro_noite",
+      "abre": 1,
+      "acoes": [
+       "estudar"
+      ],
+      "icone": "reuniao"
+     },
+     {
+      "id": "cafe",
+      "nome": "Café da esquina",
+      "lugar": "cafe_esquina",
+      "sub": "térreo, na esquina",
+      "bg": "cafe_esquina_tarde",
+      "abre": 1,
+      "acoes": [
+       "descansar"
+      ],
+      "icone": "cafe"
+     },
+     {
+      "id": "terraco",
+      "nome": "Terraço",
+      "lugar": "casarao",
+      "sub": "terraço",
+      "bg": "startup_terraco_dia",
+      "bg_noite": "startup_terraco_noite",
+      "abre": 1,
+      "acoes": [
+       "descansar"
+      ],
+      "icone": "descansando"
+     },
+     {
+      "id": "ponto",
+      "nome": "Ponto de ônibus",
+      "lugar": "orla",
+      "sub": "calçadão junto ao ponto",
+      "bg": "favor_orla_tarde",
+      "abre": 1,
+      "acoes": [
+       "descansar"
+      ],
+      "icone": "descansando"
+     },
+     {
+      "id": "bandejao",
+      "nome": "Bandejão da universidade",
+      "lugar": "bandejao",
+      "sub": "salão do bandejão",
+      "bg": "bandejao_universitario_tarde",
+      "abre": 2,
+      "acoes": [
+       "observar"
+      ],
+      "icone": "conversando"
+     },
+     {
+      "id": "aceleradora",
+      "nome": "Aceleradora Maré",
+      "lugar": "aceleradora",
+      "sub": "auditório do galpão",
+      "bg": "demo_day_auditorio",
+      "abre": 6,
+      "acoes": [],
+      "icone": "reuniao"
+     },
+     {
+      "id": "campus_sala",
+      "nome": "Sala de estudo da faculdade",
+      "lugar": "predio_projeto",
+      "sub": "térreo · sala aberta do campus",
+      "bg": "campus_sala_dia",
+      "bg_noite": "campus_sala_noite",
+      "abre": 1,
+      "acoes": [
+       "aula",
+       "grupo"
+      ],
+      "icone": "estudando"
+     },
+     {
+      "id": "cidade_instituto",
+      "nome": "Instituto · entrada pública",
+      "lugar": "instituto",
+      "sub": "entrada · informações de atendimento, sem acesso aos consultórios",
+      "bg": "fachada_instituto_tarde",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "observando"
+     },
+     {
+      "id": "cidade_casarao",
+      "nome": "Casarão · mesa aberta do café",
+      "lugar": "casarao",
+      "sub": "térreo · troca de ideias aberta ao bairro",
+      "bg": "cafe_casarao_dia",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "cafe"
+     },
+     {
+      "id": "cidade_torre",
+      "nome": "Torre Vértice · café público",
+      "lugar": "torre_vertice",
+      "sub": "térreo · café e informações para visitantes",
+      "bg": "cafe_torre_terreo_dia",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "cafe"
+     },
+     {
+      "id": "cidade_oficina",
+      "nome": "Aceleradora · oficina aberta",
+      "lugar": "aceleradora",
+      "sub": "auditório · oficina opcional para qualquer estudante",
+      "bg": "demo_day_auditorio",
+      "abre": 2,
+      "acoes": [
+       "oficina"
+      ],
+      "icone": "estudando"
+     },
+     {
+      "id": "joice_campus",
+      "nome": "Mesa de Joice no campus",
+      "lugar": "predio_projeto",
+      "sub": "térreo · mesa de criação e estudo",
+      "bg": "campus_sala_dia",
+      "bg_noite": "campus_sala_noite",
+      "abre": 1,
+      "acoes": [],
+      "icone": "estudando"
+     },
+     {
+      "id": "joice_cafe",
+      "nome": "Mesa de Joice no café",
+      "lugar": "cafe_esquina",
+      "sub": "mesa da janela · encontro combinado",
+      "bg": "cafe_esquina_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "cafe"
+     },
+     {
+      "id": "joice_casa",
+      "nome": "Casa de Joice",
+      "lugar": "casa_joice",
+      "sub": "sala de estudo e criação · visita com convite",
+      "bg": "joice_casa_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "joice_passeio",
+      "nome": "Passeio com Joice",
+      "lugar": "praca_campus",
+      "sub": "praça das palmeiras · caminhada curta",
+      "bg": "favor_praca_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     },
+     {
+      "id": "biblioteca",
+      "nome": "Biblioteca · consulta",
+      "lugar": "predio_projeto",
+      "sub": "térreo · leitura e consulta opcionais",
+      "abre": 2,
+      "bg": "biblioteca_dia",
+      "bg_noite": "biblioteca_noite",
+      "icone": "estudando",
+      "acoes": [
+       "biblioteca_ler",
+       "biblioteca_consultar",
+       "biblioteca_revisitar",
+       "biblioteca_companhia"
+      ]
+     },
+     {
+      "id": "praia_areia",
+      "nome": "Orla · acesso à areia",
+      "lugar": "orla",
+      "sub": "mesmo acesso de volta ao calçadão · até 20 h",
+      "abre": 2,
+      "bg": "praia_areia_tarde",
+      "icone": "observando",
+      "acoes": [
+       "praia_curta",
+       "praia_descanso"
+      ]
+     },
+     {
+      "id": "laboratorio",
+      "nome": "Laboratório didático",
+      "lugar": "predio_projeto",
+      "sub": "revisita diurna · a aula mantém sua reserva",
+      "abre": 3,
+      "bg": "laboratorio_dia",
+      "bg_noite": "laboratorio_noite",
+      "icone": "estudando",
+      "acoes": [
+       "laboratorio_rever"
+      ]
+     },
+     {
+      "id": "copa_mesa",
+      "nome": "Mesa da Copa do Aterro",
+      "lugar": "aterro",
+      "sub": "mesa lateral da organização · sem ocupar a exposição",
+      "bg": "favor_aterro_abrigo",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_praca",
+      "nome": "Praça das Palmeiras",
+      "lugar": "praca_campus",
+      "sub": "alameda e bancos · mesas ao ar livre quando há feira",
+      "bg": "favor_praca_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_republica_cozinha",
+      "nome": "República · cozinha coletiva",
+      "lugar": "republica",
+      "sub": "cozinha e prateleira compartilhada",
+      "bg": "favor_republica_cozinha",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_aterro",
+      "nome": "Aterro · abrigo coberto",
+      "lugar": "aterro",
+      "sub": "abrigo do parque depois da chuva",
+      "bg": "favor_aterro_abrigo",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_orla",
+      "nome": "Orla de Botafogo · mureta",
+      "lugar": "orla",
+      "sub": "calçadão, bancos e a vitrine ao lado",
+      "bg": "favor_orla_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     },
+     {
+      "id": "favor_cafe_esquina",
+      "nome": "Café da esquina · mesa da janela",
+      "lugar": "cafe_esquina",
+      "sub": "mesa combinada para dias de chuva",
+      "bg": "cafe_esquina_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "cafe"
+     },
+     {
+      "id": "favor_mercado_atelie",
+      "nome": "Mercado das Oficinas · ateliê",
+      "lugar": "mercado",
+      "sub": "banca compartilhada, manequim e araras",
+      "bg": "favor_mercado_atelie",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_mercado_salao",
+      "nome": "Mercado das Oficinas · salão da mostra",
+      "lugar": "mercado",
+      "sub": "praticável baixo e painéis de exposição",
+      "bg": "favor_mercado_salao",
+      "abre": 1,
+      "acoes": [],
+      "icone": "reuniao"
+     },
+     {
+      "id": "favor_cine_foyer",
+      "nome": "Cineclube · foyer",
+      "lugar": "cineclube",
+      "sub": "bilheteria fechada e porta da sala",
+      "bg": "favor_cine_foyer",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_cine_sala",
+      "nome": "Cineclube · sala de projeção",
+      "lugar": "cineclube",
+      "sub": "plateia e tela da sessão",
+      "bg": "favor_cine_sala_escura",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_cine_cabine",
+      "nome": "Cineclube · cabine de projeção",
+      "lugar": "cineclube",
+      "sub": "só na visita combinada com Celina",
+      "bg": "favor_cine_sala_escura",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_galeria_corredor",
+      "nome": "Galeria Estação · corredor",
+      "lugar": "galeria",
+      "sub": "exposição de gravuras e mural",
+      "bg": "favor_galeria_corredor",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_galeria_balcao",
+      "nome": "Galeria Estação · balcão da loja",
+      "lugar": "galeria",
+      "sub": "prateleiras, telefone e tampo do balcão",
+      "bg": "favor_galeria_balcao",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_galeria_mesa",
+      "nome": "Galeria Estação · mesa de artistas",
+      "lugar": "galeria",
+      "sub": "mesa dobrável no corredor · só na oficina combinada",
+      "bg": "favor_galeria_corredor",
+      "abre": 1,
+      "acoes": [],
+      "icone": "estudando"
+     },
+     {
+      "id": "favor_galeria_bancada",
+      "nome": "Galeria Estação · bancada de reparos",
+      "lugar": "galeria",
+      "sub": "sala dos fundos · só com visita combinada",
+      "bg": "favor_galeria_bancada",
+      "abre": 1,
+      "acoes": [],
+      "icone": "programando"
+     },
+     {
+      "id": "favor_academia_recepcao",
+      "nome": "Academia Passo Livre · recepção",
+      "lugar": "academia",
+      "sub": "balcão, mural e banco de apoio",
+      "bg": "favor_academia_recepcao_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_academia_estudio",
+      "nome": "Academia Passo Livre · estúdio do grupo",
+      "lugar": "academia",
+      "sub": "só com visita confirmada",
+      "bg": "favor_academia_estudio",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     },
+     {
+      "id": "favor_pontes_entrada",
+      "nome": "Centro Pontes · entrada",
+      "lugar": "pontes",
+      "sub": "rampa, mural de avisos e rua da ladeira",
+      "bg": "favor_pontes_entrada",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_pontes_sala",
+      "nome": "Centro Pontes · sala comunitária",
+      "lugar": "pontes",
+      "sub": "mesa grande e mural",
+      "bg": "favor_pontes_sala_plantao",
+      "abre": 1,
+      "acoes": [],
+      "icone": "reuniao"
+     },
+     {
+      "id": "favor_pontes_fazer",
+      "nome": "Centro Pontes · sala de fazer",
+      "lugar": "pontes",
+      "sub": "só na sessão reservada",
+      "bg": "favor_pontes_sala_fazer",
+      "abre": 1,
+      "acoes": [],
+      "icone": "estudando"
+     },
+     {
+      "id": "favor_quarto",
+      "nome": "Seu quarto · mesa, parede e criado-mudo",
+      "lugar": "republica",
+      "sub": "o que você escolheu deixar à vista",
+      "bg": "quarto_manha",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     }
+    ]
+   },
+   "intermissoes": {
+    "1": {
+     "dia": "Sexta",
+     "inicio": [
+      15,
+      0
+     ],
+     "bloco": 120,
+     "mesmo_dia": false,
+     "agenda": {
+      "mesa": [
+       "st_mobile",
+       "st_techlead"
+      ],
+      "sala_vidro": [
+       "st_mentora"
+      ],
+      "cafe": [
+       "st_qualidade"
+      ],
+      "terraco": [
+       "st_ceo"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "st_mobile": null
+     },
+     "observar": {},
+     "estudar": "st_extra_kanban",
+     "atividade": {
+      "st_mobile": [
+       "programando",
+       "Davi esperando o build no celular que trava"
+      ],
+      "st_techlead": [
+       "programando",
+       "Otávio revisando um PR, caneca na mão"
+      ],
+      "st_mentora": [
+       "estudando",
+       "Tainá reorganizando a coluna de descoberta"
+      ],
+      "st_qualidade": [
+       "cafe",
+       "Lorena lendo avaliações com um café"
+      ],
+      "st_ceo": [
+       "celular",
+       "Vinícius ensaiando o pitch para os vasos de planta"
+      ],
+      "joice": [
+       "conversando",
+       "rascunhos de uma coleção"
+      ]
+     }
+    },
+    "2": {
+     "dia": "Sexta",
+     "inicio": [
+      15,
+      0
+     ],
+     "bloco": 210,
+     "mesmo_dia": false,
+     "agenda": {
+      "mesa": [
+       "st_techlead",
+       "st_mobile"
+      ],
+      "sala_vidro": [
+       "st_ceo"
+      ],
+      "cafe": [
+       "st_mentora"
+      ],
+      "bandejao": [
+       "st_estudante",
+       "st_qualidade"
+      ],
+      "joice_cafe": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "st_techlead": null
+     },
+     "observar": {
+      "bandejao": "st_p_cancelar"
+     },
+     "estudar": "st_extra_episodio",
+     "atividade": {
+      "st_techlead": [
+       "programando",
+       "Otávio passando decisões antigas a limpo"
+      ],
+      "st_mobile": [
+       "celular",
+       "Davi testando o app no Tijolo"
+      ],
+      "st_ceo": [
+       "reuniao",
+       "Vinícius saindo de uma call com o fundo"
+      ],
+      "st_mentora": [
+       "cafe",
+       "Tainá relendo as anotações da entrevista"
+      ],
+      "st_estudante": [
+       "estudando",
+       "Bia estudando Cálculo com um suco"
+      ],
+      "st_qualidade": [
+       "observando",
+       "Lorena com a Bia e duas amigas dela"
+      ],
+      "joice": [
+       "conversando",
+       "uma preocupação de cada vez"
+      ]
+     }
+    },
+    "3": {
+     "dia": "Sexta",
+     "inicio": [
+      15,
+      0
+     ],
+     "bloco": 210,
+     "mesmo_dia": false,
+     "agenda": {
+      "mesa": [
+       "st_mobile",
+       "st_mentora"
+      ],
+      "sala_vidro": [
+       "st_techlead"
+      ],
+      "cafe": [
+       "st_ceo"
+      ],
+      "bandejao": [
+       "st_estudante",
+       "st_qualidade"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {},
+     "observar": {
+      "bandejao": "st_p_tunel"
+     },
+     "estudar": "st_extra_invest",
+     "atividade": {
+      "st_mobile": [
+       "programando",
+       "Davi ligando o protótipo da confirmação"
+      ],
+      "st_mentora": [
+       "estudando",
+       "Tainá escrevendo critérios"
+      ],
+      "st_techlead": [
+       "programando",
+       "Otávio cruzando registros do servidor"
+      ],
+      "st_ceo": [
+       "estudando",
+       "Vinícius lendo um livro de métricas"
+      ],
+      "st_estudante": [
+       "estudando",
+       "Bia no subsolo, estudando para a prova"
+      ],
+      "joice": [
+       "conversando",
+       "um canto para criar"
+      ]
+     }
+    },
+    "4": {
+     "dia": "Sexta",
+     "inicio": [
+      14,
+      30
+     ],
+     "bloco": 210,
+     "mesmo_dia": false,
+     "agenda": {
+      "mesa": [
+       "st_mobile"
+      ],
+      "sala_vidro": [
+       "st_ceo",
+       "st_mentora"
+      ],
+      "cafe": [
+       "st_techlead"
+      ],
+      "bandejao": [
+       "st_estudante",
+       "st_qualidade"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {
+      "terraco": "Fechado: arrumando a festa"
+     },
+     "ajudar": {},
+     "observar": {
+      "bandejao": "st_p_bolsa"
+     },
+     "estudar": "st_extra_idempotencia",
+     "atividade": {
+      "st_mobile": [
+       "programando",
+       "Davi montando a fila com id único"
+      ],
+      "st_ceo": [
+       "reuniao",
+       "Vinícius e Tainá escrevendo o post dos mil"
+      ],
+      "st_techlead": [
+       "cafe",
+       "Otávio fugindo do barulho com um café"
+      ],
+      "st_estudante": [
+       "celular",
+       "Bia mostrando o app para a república"
+      ],
+      "joice": [
+       "conversando",
+       "o que cabe nesta semana"
+      ]
+     }
+    },
+    "5": {
+     "dia": "Segunda",
+     "inicio": [
+      16,
+      0
+     ],
+     "bloco": 210,
+     "mesmo_dia": true,
+     "agenda": {
+      "mesa": [
+       "st_techlead",
+       "st_mobile"
+      ],
+      "sala_vidro": [
+       "st_mentora"
+      ],
+      "cafe": [
+       "st_ceo"
+      ],
+      "bandejao": [
+       "st_estudante",
+       "st_qualidade"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "st_techlead": "st_p_conexoes",
+      "st_mobile": "st_p_logs"
+     },
+     "observar": {
+      "bandejao": null
+     },
+     "estudar": "st_extra_coorte",
+     "atividade": {
+      "st_techlead": [
+       "programando",
+       "Otávio olhando o painel do banco da noite da festa"
+      ],
+      "st_mobile": [
+       "programando",
+       "Davi caçando um erro na fila de sincronização"
+      ],
+      "st_mentora": [
+       "estudando",
+       "Tainá atualizando a lista de riscos"
+      ],
+      "st_ceo": [
+       "celular",
+       "Vinícius refazendo o slide principal"
+      ],
+      "st_estudante": [
+       "atendendo",
+       "Bia ajudando a Rayane com o app"
+      ],
+      "joice": [
+       "conversando",
+       "chuva e uma pausa combinada"
+      ]
+     }
+    },
+    "6": {
+     "dia": "Terça",
+     "inicio": [
+      18,
+      0
+     ],
+     "bloco": 180,
+     "mesmo_dia": true,
+     "agenda": {
+      "mesa": [
+       "st_mobile",
+       "st_techlead"
+      ],
+      "cafe": [
+       "st_estudante"
+      ],
+      "terraco": [
+       "st_mentora",
+       "st_qualidade"
+      ],
+      "aceleradora": [
+       "st_ceo"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {
+      "bandejao": "Fechado à noite"
+     },
+     "ajudar": {
+      "st_mobile": "st_p_loja",
+      "st_techlead": "st_p_conexoes",
+      "st_ceo": "st_p_retencao"
+     },
+     "observar": {
+      "cafe": null
+     },
+     "estudar": "st_extra_carga",
+     "atividade": {
+      "st_mobile": [
+       "programando",
+       "Davi tirando prints para as lojas"
+      ],
+      "st_techlead": [
+       "programando",
+       "Otávio preparando o teste de carga"
+      ],
+      "st_estudante": [
+       "observando",
+       "Bia, Joana e Rayane testando a versão nova"
+      ],
+      "st_mentora": [
+       "descansando",
+       "Tainá respirando depois de uma reunião"
+      ],
+      "st_qualidade": [
+       "estudando",
+       "Lorena anotando o teste com calouros"
+      ],
+      "st_ceo": [
+       "reuniao",
+       "Vinícius ensaiando o pitch no palco"
+      ],
+      "joice": [
+       "conversando",
+       "rever sem apagar o começo"
+      ]
+     }
+    },
+    "7": {
+     "dia": "Quarta",
+     "inicio": [
+      11,
+      30
+     ],
+     "bloco": 180,
+     "mesmo_dia": true,
+     "agenda": {
+      "mesa": [
+       "st_techlead"
+      ],
+      "sala_vidro": [
+       "st_mobile"
+      ],
+      "cafe": [
+       "st_mentora"
+      ],
+      "bandejao": [
+       "st_estudante",
+       "st_qualidade"
+      ],
+      "aceleradora": [
+       "st_ceo"
+      ],
+      "joice_passeio": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "st_mobile": "st_p_loja",
+      "st_ceo": "st_p_retencao"
+     },
+     "observar": {
+      "bandejao": null
+     },
+     "estudar": "st_extra_rollout",
+     "atividade": {
+      "st_techlead": [
+       "programando",
+       "Otávio comendo marmita de olho no teste de carga"
+      ],
+      "st_mobile": [
+       "programando",
+       "Davi preenchendo os formulários das lojas"
+      ],
+      "st_mentora": [
+       "estudando",
+       "Tainá reescrevendo o texto de exclusão de conta"
+      ],
+      "st_estudante": [
+       "celular",
+       "Bia na fila do bandejão"
+      ],
+      "st_ceo": [
+       "reuniao",
+       "Vinícius no segundo ensaio"
+      ],
+      "joice": [
+       "conversando",
+       "conversar sem trabalhar"
+      ]
+     }
+    },
+    "8": {
+     "dia": "Quarta",
+     "inicio": [
+      13,
+      30
+     ],
+     "bloco": 210,
+     "mesmo_dia": true,
+     "agenda": {
+      "mesa": [
+       "st_mobile",
+       "st_techlead"
+      ],
+      "sala_vidro": [
+       "st_mentora"
+      ],
+      "bandejao": [
+       "st_estudante",
+       "st_qualidade"
+      ],
+      "aceleradora": [
+       "st_ceo"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "st_ceo": "st_p_retencao"
+     },
+     "observar": {
+      "bandejao": null
+     },
+     "estudar": null,
+     "atividade": {
+      "st_mobile": [
+       "celular",
+       "Davi de olho no painel"
+      ],
+      "st_techlead": [
+       "programando",
+       "Otávio com o painel e a caneca"
+      ],
+      "st_mentora": [
+       "estudando",
+       "Tainá rascunhando a retrospectiva"
+      ],
+      "st_estudante": [
+       "atendendo",
+       "Bia com os calouros da monitoria"
+      ],
+      "st_qualidade": [
+       "observando",
+       "Lorena observando calouros"
+      ],
+      "st_ceo": [
+       "reuniao",
+       "Vinícius no ensaio geral"
+      ],
+      "joice": [
+       "conversando",
+       "uma pequena comemoração"
+      ]
+     }
+    }
+   },
+   "pistas": {
+    "st_p_cancelar": {
+     "titulo": "Desistir no meio",
+     "ate_semana": 2,
+     "texto": "No bandejão, a Bia começou a lançar um suco de R$ 6, desistiu porque a amiga pagou e tocou em Cancelar. Na mesma hora conferiu a lista e o caderno: \"Depois do almoço duplicado, toda vez que eu desisto eu confiro se nada mudou.\"",
+     "uso": "Semana 3: o caso do cancelamento."
+    },
+    "st_p_tunel": {
+     "titulo": "Salvar duas vezes no subsolo",
+     "ate_semana": 3,
+     "texto": "No subsolo do bandejão o 4G cai. A Bia lançou o bandejão de R$ 4,50, a tela travou e ela tocou em Salvar de novo: apareceram dois. Antes, ela tinha lançado de propósito dois sucos de R$ 6, um dela e um da colega. Na lista, as duas duplas pareciam iguais.",
+     "uso": "Semana 4: a causa do gasto duplicado."
+    },
+    "st_p_bolsa": {
+     "titulo": "Só no dia da bolsa",
+     "ate_semana": 4,
+     "texto": "Na mesa da Bia, de cinco estudantes, três só abrem o app no dia em que a bolsa cai. Duas instalaram nesta semana e nunca lançaram um gasto. Só a Bia lança todo dia.",
+     "uso": "Semana 5: a métrica do demo day."
+    },
+    "st_p_leitor": {
+     "titulo": "A lixeira sem nome",
+     "ate_semana": 5,
+     "texto": "No clube das testers, o leitor de tela da Joana leu a lixeira do protótipo só como \"botão\". Ela não sabia qual gasto ia apagar.",
+     "uso": "Semana 6: a revisão do seu PR."
+    },
+    "st_p_conexoes": {
+     "titulo": "Conexões no limite",
+     "ate_semana": 6,
+     "texto": "No painel do banco, com umas duzentas pessoas usando ao mesmo tempo, as conexões abertas chegaram a 80% do limite. Cada função que acorda abre a própria conexão.",
+     "uso": "Semana 7: o teste do pico."
+    },
+    "st_p_logs": {
+     "titulo": "O e-mail no relatório de falhas",
+     "ate_semana": 6,
+     "texto": "O relatório de falhas do app manda o e-mail da pessoa junto com cada erro para o serviço de monitoramento. O Davi disse: \"depois eu tiro isso\".",
+     "uso": "Semana 7: os logs da sincronização."
+    },
+    "st_p_loja": {
+     "titulo": "Dois dias na fila da loja",
+     "ate_semana": 7,
+     "texto": "No histórico de envios, a última versão do beta ficou dois dias em revisão no Google. Uma anterior voltou rejeitada por falta do link da política de privacidade.",
+     "uso": "Semana 8: como liberar a 1.0."
+    },
+    "st_p_retencao": {
+     "titulo": "A única pergunta do ensaio",
+     "ate_semana": 8,
+     "texto": "No ensaio na Aceleradora Maré, a mentora ouviu o pitch inteiro e fez uma pergunta só: quantos dos que entraram há um mês ainda usam.",
+     "uso": "Semana 8: o demo day."
+    }
+   },
+   "extras": [
+    {
+     "id": "st_extra_kanban",
+     "title": "Kanban e limite de trabalho em andamento",
+     "text": "O quadro mostra o fluxo do trabalho: descoberta, pronto para desenvolver, fazendo, revisão, pronto. O limite de trabalho em andamento diz quantos cartões cabem em \"Fazendo\" ao mesmo tempo. Bateu o limite? Ninguém puxa cartão novo: termina um ou ajuda a destravar outro. Menos coisa aberta quer dizer menos espera e problemas aparecendo cedo."
+    },
+    {
+     "id": "st_extra_episodio",
+     "title": "Perguntas abertas e episódio",
+     "text": "Pergunta aberta começa com \"como\", \"o que\" ou \"me conta\". Pergunta de sim ou não serve para confirmar, não para descobrir. Peça o episódio mais recente: quando foi, onde a pessoa estava, o que tentou fazer, o que aconteceu e o que fez depois. Anote as palavras dela, sem traduzir."
+    },
+    {
+     "id": "st_extra_invest",
+     "title": "INVEST para histórias",
+     "text": "Uma boa história é Independente (dá para entregar sozinha), Negociável (é conversa, não contrato), Valiosa (alguém ganha com ela), Estimável (a equipe sabe o tamanho), Pequena (cabe num ciclo) e Testável (tem critério). \"Quero um app fácil\" falha em quase todas. \"Excluir um gasto com confirmação para o total voltar a ser confiável\" passa."
+    },
+    {
+     "id": "st_extra_idempotencia",
+     "title": "Idempotência numa página",
+     "text": "Uma operação é idempotente quando repetir dá o mesmo resultado de fazer uma vez. Em rede instável, o app reenvia quando não sabe se deu certo. Receita: o app gera uma chave única por operação (o id do gasto); o servidor guarda as chaves que já recebeu e, se a mesma chegar de novo, devolve a resposta anterior sem gravar outra vez. \"Excluir o gasto X\" é idempotente; \"somar R$ 20 ao total\" não é."
+    },
+    {
+     "id": "st_extra_coorte",
+     "title": "Retenção por coorte",
+     "text": "Coorte é o grupo que começou no mesmo período, como quem se cadastrou na semana da festa dos mil. Retenção da coorte é quantas dessas pessoas ainda fazem a ação que importa (lançar um gasto) depois de 1, 4 e 8 semanas. Olhar por coorte impede que um pico de cadastros esconda quem foi embora. Defina a ação e a janela antes de medir."
+    },
+    {
+     "id": "st_extra_carga",
+     "title": "O que medir num teste de carga",
+     "text": "Defina o cenário (quantas pessoas, fazendo o quê, em que horário) e a meta (por exemplo, lista em até 2 s em 95% das vezes). Além do tempo, observe erros, conexões abertas no banco, filas e custo. Suba a carga aos poucos até ver onde quebra. Use dados fictícios, nunca dados reais de pessoas. Teste sem meta vira opinião."
+    },
+    {
+     "id": "st_extra_rollout",
+     "title": "Lançamento gradual nas lojas",
+     "text": "Nas lojas, cada versão passa por revisão (horas ou dias) e uma instalação não se desfaz. Por isso: envie com folga, libere em etapas (no Google você escolhe a porcentagem; na Apple a liberação em fases leva sete dias), deixe o que é novo atrás de uma feature flag que desliga sem versão nova e acompanhe falhas e tempos no painel."
+    },
+    {
+     "id": "universidade_startup_hierarquia",
+     "title": "O que seus olhos procuram primeiro?",
+     "text": "Hierarquia ajuda a encontrar a tarefa. Feedback mostra o que aconteceu depois da ação. Tamanho, posição e palavras precisam trabalhar juntos; destaque não corrige sozinho um comportamento incorreto."
+    },
+    {
+     "id": "universidade_startup_criterio",
+     "title": "Como outra pessoa confere isso?",
+     "text": "Um critério observável liga situação, ação e resultado que outra pessoa consegue conferir. Na folha, cancelar preserva a lista. A mensagem sozinha não prova que os dados ficaram iguais."
+    },
+    {
+     "id": "universidade_startup_capacidade",
+     "title": "Cabe tudo nessa tarde?",
+     "text": "Capacidade e prazo limitam o que cabe. Selecionar menos itens ou renegociar uma entrega é uma decisão explícita. Deixar algo de fora precisa ficar visível, com motivo e próxima conversa."
+    },
+    {
+     "id": "universidade_startup_fila",
+     "title": "Quem é o próximo da fila?",
+     "text": "A regra de ordenação decide quem espera, e o desempate faz parte da regra. Quando ninguém combina o desempate, a ordem da pilha decide por acaso. Dois pedidos com a mesma descrição podem ser de pessoas diferentes: é o número que identifica cada um."
+    },
+    {
+     "id": "universidade_startup_ia",
+     "title": "O que a IA deixou passar?",
+     "text": "A mesma taxa de acerto pode esconder erros com custos bem diferentes. Deixar passar uma urgência custa mais do que conferir um alarme falso. A sugestão ajuda a ordenar a fila de conferência; quem fecha o chamado continua sendo uma pessoa."
+    }
+   ],
+   "mentoria": {
+    "id": "st_mentoria_testers",
+    "titulo": "Clube das Testers",
+    "mentor": "st_qualidade",
+    "conquista": "mentoria_conq_startup",
+    "passos": [
+     {
+      "n": 1,
+      "semana_min": 2,
+      "pista": null,
+      "resumo": "Apresentar o beta ao clube"
+     },
+     {
+      "n": 2,
+      "semana_min": 3,
+      "pista": null,
+      "resumo": "Cinco tarefas cronometradas"
+     },
+     {
+      "n": 3,
+      "semana_min": 4,
+      "pista": "st_p_leitor",
+      "resumo": "O leitor de tela da Joana"
+     },
+     {
+      "n": 4,
+      "semana_min": 5,
+      "pista": null,
+      "resumo": "Calouros e o pico"
+     },
+     {
+      "n": 5,
+      "semana_min": 6,
+      "pista": null,
+      "resumo": "O primeiro relato de bug do clube"
+     }
+    ]
+   },
+   "conquistas_extra": [
+    {
+     "id": "mentoria_conq_startup",
+     "var": "mentoria_conq_startup",
+     "title": "Clube das Testers",
+     "desc": "Concluiu os cinco encontros do clube de testers com a Lorena e a Bia."
+    }
+   ],
+   "rastreabilidade": {
+    "st_rast_exclusao": {
+     "requisitos": [
+      {
+       "id": "R1",
+       "texto": "A pessoa exclui um gasto lançado por engano, com confirmação."
+      },
+      {
+       "id": "R2",
+       "texto": "O total do mês reflete todos os gastos sincronizados."
+      },
+      {
+       "id": "R3",
+       "texto": "Um gasto reenviado não é gravado duas vezes."
+      }
+     ],
+     "criterios": [
+      {
+       "id": "C1",
+       "de": "R1",
+       "teste": "T1",
+       "texto": "Dado um total de R$ 100 com um almoço de R$ 20, quando a pessoa confirma a exclusão, então o almoço sai da lista e o total passa a R$ 80.",
+       "dica": "Confirmar a exclusão: veio do pedido de excluir com confirmação, e um teste confere a exclusão confirmada."
+      },
+      {
+       "id": "C2",
+       "de": "R1",
+       "teste": "T2",
+       "texto": "Dado o mesmo total, quando a pessoa toca em Excluir e depois em Cancelar, então o almoço continua na lista e o total continua R$ 100.",
+       "dica": "Cancelar também é parte da exclusão com confirmação. Procure o teste do caminho de cancelar."
+      },
+      {
+       "id": "C3",
+       "de": "R3",
+       "teste": "T3",
+       "texto": "Dado um café de R$ 5 com o id A1, quando o mesmo pedido chega duas vezes ao servidor, então só um café é gravado.",
+       "dica": "É o caso do túnel: reenvio. O teste é o que o Davi acrescentou depois do review."
+      },
+      {
+       "id": "C4",
+       "de": "R2",
+       "teste": null,
+       "texto": "Dado um bandejão de R$ 4,50 lançado sem internet, quando a sincronização termina, então o total mostra o novo valor sem reabrir a tela."
+      },
+      {
+       "id": "C5",
+       "de": "R2",
+       "teste": "T4",
+       "texto": "Dado R$ 100 no mês, quando a pessoa lança R$ 5 com internet, então o total vai para R$ 105.",
+       "dica": "Fala do total, com internet. Qual teste confere o total online?"
+      }
+     ],
+     "testes": [
+      {
+       "id": "T1",
+       "texto": "teste_excluir_confirmado"
+      },
+      {
+       "id": "T2",
+       "texto": "teste_excluir_cancelado"
+      },
+      {
+       "id": "T3",
+       "texto": "teste_sync_idempotente"
+      },
+      {
+       "id": "T4",
+       "texto": "teste_total_online"
+      }
+     ],
+     "lacuna": "C4",
+     "explica_lacuna": "Nenhum teste cobre o total depois da sincronização offline."
+    }
+   },
+   "retornos_pessoas": {
+    "6": {
+     "cafe": [
+      "st_npc_italo"
+     ]
+    },
+    "7": {
+     "bandejao": [
+      "st_npc_italo"
+     ]
+    },
+    "8": {
+     "bandejao": [
+      "st_npc_italo"
+     ]
+    }
+   },
+   "contatos_comuns": [
+    "joice"
+   ]
+  },
+  "corporativo": {
+   "empresa": "Grupo Vértice",
+   "produto": "SGC",
+   "team": [
+    "co_mentora",
+    "co_legado",
+    "co_dev",
+    "co_qualidade"
+   ],
+   "stakeholders": [
+    "co_supervisora",
+    "co_solicitante"
+   ],
+   "contacts_order": [
+    "co_mentora",
+    "co_legado",
+    "co_dev",
+    "co_qualidade",
+    "co_supervisora",
+    "co_solicitante",
+    "joice"
+   ],
+   "stakeholders_manuais": false,
+   "records": [
+    {
+     "id": "co_reg_manutencao",
+     "title": "Manutenção e mudança controlada",
+     "text": "Manutenção corretiva conserta defeito; adaptativa acompanha mudança de ambiente; evolutiva acrescenta ou melhora uma função; preventiva reduz risco futuro. O Compasso é evolutiva. Em produção, toda mudança segue um caminho: RFC, avaliação do CAB, janela combinada, plano de volta e revisão depois da implantação. Incidente restaura o serviço; problema investiga a causa."
+    },
+    {
+     "id": "co_reg_legado",
+     "title": "Ler o legado antes de mudar",
+     "text": "Documentação antiga mostra o que alguém planejou, não o que roda hoje. Cruze três fontes: dados reais, código (inclusive rotinas do banco) e quem usa. Quando duas fontes discordam, há uma pergunta para a entrevista. Achado: a rotina das 72 h resolve chamados de senha sem descrição."
+    },
+    {
+     "id": "co_reg_elicitacao",
+     "title": "Episódio, palavra vaga e conflito",
+     "text": "Comece pedindo a última vez que o problema aconteceu. Troque \"fácil\" pelo que a pessoa precisa conseguir fazer. Em conflito entre stakeholders, pergunte o que cada um quer evitar e procure um dado que os dois aceitem: 18% das ligações da central eram cobrança de andamento."
+    },
+    {
+     "id": "co_reg_classificacao",
+     "title": "O que é o quê",
+     "text": "Funcional: o que o sistema faz (consultar estado e solução). Não funcional: como ele deve se comportar, com número (3 s para 95% das consultas com 1.500 usuários no pico). Restrição: limite imposto à solução (não alterar tabelas do SGC sem CAB). Desejo: ideia sem necessidade confirmada (tema escuro com mascote). Cada tipo é verificado de um jeito."
+    },
+    {
+     "id": "co_reg_criterio",
+     "title": "História, critério e caso limite",
+     "text": "Como solicitante, quero consultar o estado e a solução do meu chamado, para não precisar ligar para a central. Critério: dado um chamado Em atendimento, quando o suporte registra a solução e muda para Resolvido, a consulta mostra Resolvido e o texto registrado. Caso limite: descrição vazia mantém Em atendimento e orienta o preenchimento."
+    },
+    {
+     "id": "co_reg_inspecao",
+     "title": "Inspeção de requisitos",
+     "text": "Procure o que falta (quem, quando, condição), o que tem duas leituras (\"rápida\") e o que briga com outra regra (bloqueio sem descrição x rotina das 72 h). Conflito se resolve com quem é dono da regra. Autoavaliação: quem age e sob qual condição; dados iniciais e resultado observável; o que não pode mudar ou deve ser recusado."
+    },
+    {
+     "id": "co_reg_transicao",
+     "title": "Trocar o motor com o avião voando",
+     "text": "O Compasso cresce ao lado do SGC, atrás de uma camada que traduz os dados, e assume uma função por vez. A trilha de auditoria é uma tabela só de inclusão: quem, perfil, quando, ação, valor anterior e novo. Pedido novo no meio do caminho: mostrar o impacto, combinar a prioridade e registrar o acordo."
+    },
+    {
+     "id": "co_reg_verificacao",
+     "title": "Regressão, perfis e trilha",
+     "text": "Regressão confirma que o que já funcionava continua funcionando, inclusive o que o Compasso só toca de leve. Perfil se testa pelo \"não\": cada um tenta o que não pode e recebe acesso negado, registrado na trilha. Botão escondido não é controle de acesso. Senha não fica em arquivo do repositório: vai para o cofre, é trocada e o caso é registrado sem procurar culpados."
+    }
+   ],
+   "achievements": [
+    {
+     "id": "co_conq_arqueologia",
+     "var": "co_conq_arqueologia",
+     "title": "Arqueologia do Legado",
+     "desc": "Entendeu o SGC antes de mudar e cruzou dados, código e pessoas de primeira."
+    },
+    {
+     "id": "co_conq_escuta",
+     "var": "co_conq_escuta",
+     "title": "Escuta que Pergunta",
+     "desc": "Acertou de primeira pelo menos 2 das 3 decisões da entrevista: episódio, palavra vaga e conflito."
+    },
+    {
+     "id": "co_conq_inspetor",
+     "var": "co_conq_inspetor",
+     "title": "Inspeção em Dia",
+     "desc": "Achou de primeira pelo menos 2 dos 3 defeitos da inspeção e guardou o rascunho do requisito de reabertura."
+    },
+    {
+     "id": "co_conq_acordo",
+     "var": "co_conq_acordo",
+     "title": "Acordo Registrado",
+     "desc": "Negociou o pedido do WhatsApp até um acordo sem escolher atalho."
+    },
+    {
+     "id": "co_conq_transicao",
+     "var": "co_conq_transicao",
+     "title": "Troca com o Avião Voando",
+     "desc": "Escolheu de primeira o estrangulamento e a trilha de auditoria só de inclusão."
+    },
+    {
+     "id": "co_conq_rede",
+     "var": "co_conq_rede",
+     "title": "Rede de Regressão",
+     "desc": "Começou pelos testes de caracterização e montou a regressão certa de primeira."
+    },
+    {
+     "id": "co_conq_trilha",
+     "var": "co_conq_trilha",
+     "title": "Guardião da Trilha",
+     "desc": "Achou o defeito real no pull request e testou os perfis pelo lado do não."
+    },
+    {
+     "id": "co_conq_janela",
+     "var": "co_conq_janela",
+     "title": "Janela Cumprida",
+     "desc": "Seguiu o critério de parada na janela de sábado, com a RFC ou o ensaio da carga bem preparados."
+    },
+    {
+     "id": "co_conq_memoria",
+     "var": "co_conq_memoria",
+     "title": "Memória Viva",
+     "desc": "Propôs o wiki \"Causos do SGC\" e o Jorge aceitou gravar a memória do sistema."
+    }
+   ],
+   "final": "co_final_grade",
+   "ambiguidades": {
+    "co_amb_termo": {
+     "contexto": "Termo de abertura do Projeto Compasso, escrito pela diretoria em janeiro.",
+     "segmentos": [
+      "A consulta deve ser ",
+      [
+       "vaga",
+       "rapida",
+       "rápida"
+      ],
+      " e mostrar informações ",
+      [
+       "vaga",
+       "completas",
+       "completas"
+      ],
+      " do ",
+      [
+       "isca",
+       "chamado",
+       "chamado"
+      ],
+      "; o atendente deve descrever a ",
+      [
+       "isca",
+       "solucao",
+       "solução"
+      ],
+      " ",
+      [
+       "vaga",
+       "adequadamente",
+       "adequadamente"
+      ],
+      "."
+     ],
+     "iscas": {
+      "chamado": "'Chamado' é termo do domínio: um pedido registrado no SGC, com número, como o 48213.",
+      "solucao": "'Solução' é o nome de um campo do SGC. Todo atendente sabe onde ele fica."
+     },
+     "vagas": {
+      "rapida": {
+       "porque": "Cada pessoa imagina um tempo diferente. No pico das 9h, 'rápida' para a diretoria pode ser lenta para a central.",
+       "opcoes": [
+        {
+         "texto": "responder em até 3 s para 95% das consultas, com 1.500 usuários simultâneos no pico das 9h",
+         "adequada": true
+        },
+        {
+         "texto": "ser o mais rápida possível",
+         "adequada": false,
+         "feedback": "Continua sem número. Nenhum teste consegue reprovar 'o mais rápida possível'."
+        },
+        {
+         "texto": "ser mais rápida que o SGC",
+         "adequada": false,
+         "feedback": "O SGC leva de 2 a 40 s, conforme a hora. Mais rápida que qual medida? Com 39 s ela já cumpriria."
+        }
+       ]
+      },
+      "completas": {
+       "porque": "'Completas' não diz quais campos. Cada pessoa completa a lista do seu jeito.",
+       "opcoes": [
+        {
+         "texto": "mostrar o estado, o atendente responsável, a data da última mudança e a solução registrada",
+         "adequada": true
+        },
+        {
+         "texto": "mostrar todas as informações",
+         "adequada": false,
+         "feedback": "'Todas' inclui telefone, endereço de subestação e notas internas. O UC01 acabou de dizer que isso precisa de proteção."
+        },
+        {
+         "texto": "mostrar as informações que o solicitante precisar",
+         "adequada": false,
+         "feedback": "Cada solicitante precisa de uma coisa. A lista continua aberta e ninguém sabe quando a tela está pronta."
+        }
+       ]
+      },
+      "adequadamente": {
+       "porque": "Ninguém consegue conferir se uma descrição foi 'adequada'. Dois atendentes caprichosos escrevem coisas opostas.",
+       "opcoes": [
+        {
+         "texto": "em texto curto que diga o que foi feito, usando um modelo pronto quando houver, antes de mudar o chamado para Resolvido",
+         "adequada": true
+        },
+        {
+         "texto": "com capricho e atenção",
+         "adequada": false,
+         "feedback": "Capricho não se testa. O chamado 48213 também foi fechado por alguém caprichoso."
+        },
+        {
+         "texto": "com pelo menos 200 caracteres",
+         "adequada": false,
+         "feedback": "Agora tem número, mas ele mede tamanho, não conteúdo. A Rosângela aceitou descrição curta; 200 caracteres estoura o TMA e vira texto de enchimento."
+        }
+       ]
+      }
+     },
+     "resultado": "A consulta deve {b}[[responder em até 3 s para 95% das consultas, com 1.500 usuários simultâneos no pico das 9h]{/b} e mostrar {b}[[o estado, o atendente responsável, a data da última mudança e a solução registrada]{/b} do chamado; o atendente deve descrever a solução {b}[[em texto curto que diga o que foi feito, usando um modelo pronto quando houver, antes de mudar o chamado para Resolvido]{/b}."
+    }
+   },
+   "mapa": {
+    "musica": "music_office_relaxed",
+    "inicio": "baia",
+    "lugares_fechados": {
+     "subestacao": "Área restrita: só equipe de campo"
+    },
+    "longe": {
+     "co_solicitante": [
+      "subestacao",
+      "celular",
+      "em campo, sem sinal"
+     ]
+    },
+    "pois": [
+     {
+      "id": "baia",
+      "nome": "Baia do Compasso",
+      "lugar": "torre_vertice",
+      "sub": "12º andar · baia do Compasso",
+      "bg": "compasso_escritorio_tarde",
+      "bg_semana": {
+       "8": "compasso_escritorio_noite"
+      },
+      "abre": 1,
+      "acoes": [],
+      "icone": "programando"
+     },
+     {
+      "id": "central",
+      "nome": "Central de atendimento",
+      "lugar": "torre_vertice",
+      "sub": "3º andar · central de atendimento",
+      "bg": "central_atendimento_tarde",
+      "bg_noite": "central_atendimento_noite",
+      "abre": 1,
+      "acoes": [
+       "observar"
+      ],
+      "icone": "atendendo"
+     },
+     {
+      "id": "cafe",
+      "nome": "Café do térreo",
+      "lugar": "torre_vertice",
+      "sub": "térreo · café",
+      "bg": "cafe_torre_terreo_dia",
+      "abre": 1,
+      "acoes": [
+       "descansar"
+      ],
+      "icone": "cafe"
+     },
+     {
+      "id": "refeitorio",
+      "nome": "Refeitório",
+      "lugar": "torre_vertice",
+      "sub": "2º andar · refeitório",
+      "bg": "refeitorio_torre_tarde",
+      "abre": 1,
+      "acoes": [
+       "descansar"
+      ],
+      "icone": "conversando"
+     },
+     {
+      "id": "arquivo",
+      "nome": "Sala do arquivo",
+      "lugar": "torre_vertice",
+      "sub": "subsolo · arquivo",
+      "bg": "sala_arquivo_tarde",
+      "abre": 1,
+      "acoes": [
+       "estudar"
+      ],
+      "icone": "estudando"
+     },
+     {
+      "id": "sala_cab",
+      "nome": "Sala do CAB",
+      "lugar": "torre_vertice",
+      "sub": "15º andar · sala do CAB",
+      "bg": "torre_cab_dia",
+      "bg_noite": "torre_cab_noite",
+      "abre": 5,
+      "acoes": [],
+      "icone": "reuniao"
+     },
+     {
+      "id": "servidores",
+      "nome": "Sala de servidores",
+      "lugar": "torre_vertice",
+      "sub": "subsolo · servidores",
+      "bg": "sala_servidores",
+      "abre": 7,
+      "acoes": [],
+      "icone": "computador"
+     },
+     {
+      "id": "aterro",
+      "nome": "Parque do Aterro",
+      "lugar": "aterro",
+      "sub": "beira da baía",
+      "bg": "aterro_parque_dia",
+      "abre": 2,
+      "acoes": [
+       "descansar"
+      ],
+      "icone": "descansando"
+     },
+     {
+      "id": "campus_sala",
+      "nome": "Sala de estudo da faculdade",
+      "lugar": "predio_projeto",
+      "sub": "térreo · sala aberta do campus",
+      "bg": "campus_sala_dia",
+      "bg_noite": "campus_sala_noite",
+      "abre": 1,
+      "acoes": [
+       "aula",
+       "grupo"
+      ],
+      "icone": "estudando"
+     },
+     {
+      "id": "cidade_instituto",
+      "nome": "Instituto · entrada pública",
+      "lugar": "instituto",
+      "sub": "entrada · informações de atendimento, sem acesso aos consultórios",
+      "bg": "fachada_instituto_tarde",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "observando"
+     },
+     {
+      "id": "cidade_casarao",
+      "nome": "Casarão · mesa aberta do café",
+      "lugar": "casarao",
+      "sub": "térreo · troca de ideias aberta ao bairro",
+      "bg": "cafe_casarao_dia",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "cafe"
+     },
+     {
+      "id": "cidade_torre",
+      "nome": "Torre Vértice · café público",
+      "lugar": "torre_vertice",
+      "sub": "térreo · café e informações para visitantes",
+      "bg": "cafe_torre_terreo_dia",
+      "abre": 1,
+      "acoes": [
+       "visita_publica"
+      ],
+      "icone": "cafe"
+     },
+     {
+      "id": "cidade_oficina",
+      "nome": "Aceleradora · oficina aberta",
+      "lugar": "aceleradora",
+      "sub": "auditório · oficina opcional para qualquer estudante",
+      "bg": "demo_day_auditorio",
+      "abre": 2,
+      "acoes": [
+       "oficina"
+      ],
+      "icone": "estudando"
+     },
+     {
+      "id": "joice_campus",
+      "nome": "Mesa de Joice no campus",
+      "lugar": "predio_projeto",
+      "sub": "térreo · mesa de criação e estudo",
+      "bg": "campus_sala_dia",
+      "bg_noite": "campus_sala_noite",
+      "abre": 1,
+      "acoes": [],
+      "icone": "estudando"
+     },
+     {
+      "id": "joice_cafe",
+      "nome": "Mesa de Joice no café",
+      "lugar": "cafe_esquina",
+      "sub": "mesa da janela · encontro combinado",
+      "bg": "cafe_esquina_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "cafe"
+     },
+     {
+      "id": "joice_casa",
+      "nome": "Casa de Joice",
+      "lugar": "casa_joice",
+      "sub": "sala de estudo e criação · visita com convite",
+      "bg": "joice_casa_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "joice_passeio",
+      "nome": "Passeio com Joice",
+      "lugar": "praca_campus",
+      "sub": "praça das palmeiras · caminhada curta",
+      "bg": "favor_praca_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     },
+     {
+      "id": "biblioteca",
+      "nome": "Biblioteca · consulta",
+      "lugar": "predio_projeto",
+      "sub": "térreo · leitura e consulta opcionais",
+      "abre": 2,
+      "bg": "biblioteca_dia",
+      "bg_noite": "biblioteca_noite",
+      "icone": "estudando",
+      "acoes": [
+       "biblioteca_ler",
+       "biblioteca_consultar",
+       "biblioteca_revisitar",
+       "biblioteca_companhia"
+      ]
+     },
+     {
+      "id": "praia_areia",
+      "nome": "Orla · acesso à areia",
+      "lugar": "orla",
+      "sub": "mesmo acesso de volta ao calçadão · até 20 h",
+      "abre": 2,
+      "bg": "praia_areia_tarde",
+      "icone": "observando",
+      "acoes": [
+       "praia_curta",
+       "praia_descanso"
+      ]
+     },
+     {
+      "id": "laboratorio",
+      "nome": "Laboratório didático",
+      "lugar": "predio_projeto",
+      "sub": "revisita diurna · a aula mantém sua reserva",
+      "abre": 3,
+      "bg": "laboratorio_dia",
+      "bg_noite": "laboratorio_noite",
+      "icone": "estudando",
+      "acoes": [
+       "laboratorio_rever"
+      ]
+     },
+     {
+      "id": "copa_mesa",
+      "nome": "Mesa da Copa do Aterro",
+      "lugar": "aterro",
+      "sub": "mesa lateral da organização · sem ocupar a exposição",
+      "bg": "favor_aterro_abrigo",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_praca",
+      "nome": "Praça das Palmeiras",
+      "lugar": "praca_campus",
+      "sub": "alameda e bancos · mesas ao ar livre quando há feira",
+      "bg": "favor_praca_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_republica_cozinha",
+      "nome": "República · cozinha coletiva",
+      "lugar": "republica",
+      "sub": "cozinha e prateleira compartilhada",
+      "bg": "favor_republica_cozinha",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_aterro",
+      "nome": "Aterro · abrigo coberto",
+      "lugar": "aterro",
+      "sub": "abrigo do parque depois da chuva",
+      "bg": "favor_aterro_abrigo",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_orla",
+      "nome": "Orla de Botafogo · mureta",
+      "lugar": "orla",
+      "sub": "calçadão, bancos e a vitrine ao lado",
+      "bg": "favor_orla_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     },
+     {
+      "id": "favor_cafe_esquina",
+      "nome": "Café da esquina · mesa da janela",
+      "lugar": "cafe_esquina",
+      "sub": "mesa combinada para dias de chuva",
+      "bg": "cafe_esquina_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "cafe"
+     },
+     {
+      "id": "favor_mercado_atelie",
+      "nome": "Mercado das Oficinas · ateliê",
+      "lugar": "mercado",
+      "sub": "banca compartilhada, manequim e araras",
+      "bg": "favor_mercado_atelie",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_mercado_salao",
+      "nome": "Mercado das Oficinas · salão da mostra",
+      "lugar": "mercado",
+      "sub": "praticável baixo e painéis de exposição",
+      "bg": "favor_mercado_salao",
+      "abre": 1,
+      "acoes": [],
+      "icone": "reuniao"
+     },
+     {
+      "id": "favor_cine_foyer",
+      "nome": "Cineclube · foyer",
+      "lugar": "cineclube",
+      "sub": "bilheteria fechada e porta da sala",
+      "bg": "favor_cine_foyer",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_cine_sala",
+      "nome": "Cineclube · sala de projeção",
+      "lugar": "cineclube",
+      "sub": "plateia e tela da sessão",
+      "bg": "favor_cine_sala_escura",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_cine_cabine",
+      "nome": "Cineclube · cabine de projeção",
+      "lugar": "cineclube",
+      "sub": "só na visita combinada com Celina",
+      "bg": "favor_cine_sala_escura",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_galeria_corredor",
+      "nome": "Galeria Estação · corredor",
+      "lugar": "galeria",
+      "sub": "exposição de gravuras e mural",
+      "bg": "favor_galeria_corredor",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_galeria_balcao",
+      "nome": "Galeria Estação · balcão da loja",
+      "lugar": "galeria",
+      "sub": "prateleiras, telefone e tampo do balcão",
+      "bg": "favor_galeria_balcao",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_galeria_mesa",
+      "nome": "Galeria Estação · mesa de artistas",
+      "lugar": "galeria",
+      "sub": "mesa dobrável no corredor · só na oficina combinada",
+      "bg": "favor_galeria_corredor",
+      "abre": 1,
+      "acoes": [],
+      "icone": "estudando"
+     },
+     {
+      "id": "favor_galeria_bancada",
+      "nome": "Galeria Estação · bancada de reparos",
+      "lugar": "galeria",
+      "sub": "sala dos fundos · só com visita combinada",
+      "bg": "favor_galeria_bancada",
+      "abre": 1,
+      "acoes": [],
+      "icone": "programando"
+     },
+     {
+      "id": "favor_academia_recepcao",
+      "nome": "Academia Passo Livre · recepção",
+      "lugar": "academia",
+      "sub": "balcão, mural e banco de apoio",
+      "bg": "favor_academia_recepcao_tarde",
+      "abre": 1,
+      "acoes": [],
+      "icone": "conversando"
+     },
+     {
+      "id": "favor_academia_estudio",
+      "nome": "Academia Passo Livre · estúdio do grupo",
+      "lugar": "academia",
+      "sub": "só com visita confirmada",
+      "bg": "favor_academia_estudio",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     },
+     {
+      "id": "favor_pontes_entrada",
+      "nome": "Centro Pontes · entrada",
+      "lugar": "pontes",
+      "sub": "rampa, mural de avisos e rua da ladeira",
+      "bg": "favor_pontes_entrada",
+      "abre": 1,
+      "acoes": [],
+      "icone": "observando"
+     },
+     {
+      "id": "favor_pontes_sala",
+      "nome": "Centro Pontes · sala comunitária",
+      "lugar": "pontes",
+      "sub": "mesa grande e mural",
+      "bg": "favor_pontes_sala_plantao",
+      "abre": 1,
+      "acoes": [],
+      "icone": "reuniao"
+     },
+     {
+      "id": "favor_pontes_fazer",
+      "nome": "Centro Pontes · sala de fazer",
+      "lugar": "pontes",
+      "sub": "só na sessão reservada",
+      "bg": "favor_pontes_sala_fazer",
+      "abre": 1,
+      "acoes": [],
+      "icone": "estudando"
+     },
+     {
+      "id": "favor_quarto",
+      "nome": "Seu quarto · mesa, parede e criado-mudo",
+      "lugar": "republica",
+      "sub": "o que você escolheu deixar à vista",
+      "bg": "quarto_manha",
+      "abre": 1,
+      "acoes": [],
+      "icone": "descansando"
+     }
+    ]
+   },
+   "intermissoes": {
+    "1": {
+     "dia": "Sexta",
+     "inicio": [
+      15,
+      0
+     ],
+     "bloco": 120,
+     "mesmo_dia": false,
+     "agenda": {
+      "baia": [
+       "co_dev"
+      ],
+      "central": [
+       "co_supervisora"
+      ],
+      "cafe": [
+       "co_mentora"
+      ],
+      "arquivo": [
+       "co_legado"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "co_dev": null
+     },
+     "observar": {
+      "central": "co_p_ligacoes"
+     },
+     "estudar": "co_extra_itil",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "rascunhos de uma coleção"
+      ]
+     }
+    },
+    "2": {
+     "dia": "Sexta",
+     "inicio": [
+      16,
+      30
+     ],
+     "bloco": 180,
+     "mesmo_dia": true,
+     "agenda": {
+      "baia": [
+       "co_dev",
+       "co_qualidade"
+      ],
+      "central": [
+       "co_supervisora"
+      ],
+      "cafe": [
+       "co_solicitante"
+      ],
+      "refeitorio": [
+       "co_mentora"
+      ],
+      "arquivo": [
+       "co_legado"
+      ],
+      "joice_cafe": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {},
+     "observar": {
+      "central": "co_p_vazio"
+     },
+     "estudar": "co_extra_reversa",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "uma preocupação de cada vez"
+      ]
+     }
+    },
+    "3": {
+     "dia": "Sexta",
+     "inicio": [
+      15,
+      0
+     ],
+     "bloco": 180,
+     "mesmo_dia": false,
+     "agenda": {
+      "baia": [
+       "co_mentora"
+      ],
+      "central": [
+       "co_supervisora",
+       "co_solicitante"
+      ],
+      "cafe": [
+       "co_dev"
+      ],
+      "refeitorio": [
+       "co_qualidade"
+      ],
+      "arquivo": [
+       "co_legado"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {},
+     "observar": {
+      "central": null
+     },
+     "estudar": "co_extra_casos_uso",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "um canto para criar"
+      ]
+     }
+    },
+    "4": {
+     "dia": "Sexta",
+     "inicio": [
+      13,
+      0
+     ],
+     "bloco": 180,
+     "mesmo_dia": false,
+     "agenda": {
+      "baia": [
+       "co_legado"
+      ],
+      "central": [
+       "co_supervisora"
+      ],
+      "cafe": [
+       "co_mentora",
+       "co_qualidade"
+      ],
+      "refeitorio": [
+       "co_dev"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {},
+     "observar": {
+      "central": null
+     },
+     "estudar": "co_extra_anticorrupcao",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "o que cabe nesta semana"
+      ]
+     }
+    },
+    "5": {
+     "dia": "Sexta",
+     "inicio": [
+      15,
+      0
+     ],
+     "bloco": 180,
+     "mesmo_dia": false,
+     "agenda": {
+      "baia": [
+       "co_dev"
+      ],
+      "central": [
+       "co_supervisora",
+       "co_solicitante"
+      ],
+      "cafe": [
+       "co_mentora"
+      ],
+      "arquivo": [
+       "co_legado"
+      ],
+      "sala_cab": [
+       "co_qualidade"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "co_qualidade": "co_p_botao"
+     },
+     "observar": {
+      "central": null
+     },
+     "estudar": "co_extra_rfc",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "chuva e uma pausa combinada"
+      ]
+     }
+    },
+    "6": {
+     "dia": "Sexta",
+     "inicio": [
+      15,
+      0
+     ],
+     "bloco": 180,
+     "mesmo_dia": false,
+     "agenda": {
+      "baia": [
+       "co_dev",
+       "co_mentora"
+      ],
+      "central": [
+       "co_supervisora"
+      ],
+      "cafe": [
+       "co_solicitante"
+      ],
+      "arquivo": [
+       "co_legado"
+      ],
+      "sala_cab": [
+       "co_qualidade"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "co_dev": "co_p_senha",
+      "co_qualidade": "co_p_botao"
+     },
+     "observar": {
+      "central": null
+     },
+     "estudar": "co_extra_caracterizacao",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "rever sem apagar o começo"
+      ]
+     }
+    },
+    "7": {
+     "dia": "Quinta",
+     "inicio": [
+      14,
+      0
+     ],
+     "bloco": 180,
+     "mesmo_dia": false,
+     "agenda": {
+      "baia": [
+       "co_dev"
+      ],
+      "central": [
+       "co_supervisora"
+      ],
+      "cafe": [
+       "co_mentora"
+      ],
+      "refeitorio": [
+       "co_solicitante"
+      ],
+      "arquivo": [
+       "co_legado"
+      ],
+      "servidores": [
+       "co_qualidade"
+      ],
+      "joice_passeio": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {},
+     "ajudar": {
+      "co_qualidade": "co_p_parada"
+     },
+     "observar": {
+      "central": null
+     },
+     "estudar": "co_extra_parada",
+     "atividade": {
+      "joice": [
+       "conversando",
+       "conversar sem trabalhar"
+      ]
+     }
+    },
+    "8": {
+     "dia": "Sexta",
+     "inicio": [
+      18,
+      0
+     ],
+     "bloco": 180,
+     "mesmo_dia": false,
+     "agenda": {
+      "baia": [
+       "co_dev",
+       "co_qualidade"
+      ],
+      "cafe": [
+       "co_mentora"
+      ],
+      "arquivo": [
+       "co_legado"
+      ],
+      "joice_casa": [
+       "joice"
+      ],
+      "joice_campus": [
+       "joice"
+      ]
+     },
+     "fechados": {
+      "refeitorio": "Fechado depois das 18h",
+      "servidores": "Reservada para a janela (abre às 23h30)"
+     },
+     "ajudar": {},
+     "observar": {
+      "central": null
+     },
+     "estudar": null,
+     "atividade": {
+      "joice": [
+       "conversando",
+       "uma pequena comemoração"
+      ]
+     }
+    }
+   },
+   "pistas": {
+    "co_p_ligacoes": {
+     "titulo": "Três ligações em vinte minutos",
+     "texto": "Na central, o Paulo atendeu três ligações de 'e o meu chamado?' em vinte minutos. Para cada uma, abriu quatro abas. Depois de cada ligação, fez um risquinho num post-it: 'só para eu saber quantas são'.",
+     "ate_semana": 1,
+     "uso": "Semana 2: a entrevista com Rosângela e Edson."
+    },
+    "co_p_vazio": {
+     "titulo": "Três espaços no campo Solução",
+     "texto": "No fim do turno, uma atendente fechou um chamado digitando três espaços no campo Solução. O SGC aceitou e marcou Resolvido.",
+     "ate_semana": 2,
+     "uso": "Semana 3: o caso limite da história do Edson."
+    },
+    "co_p_acentos": {
+     "titulo": "A troca de codificação de 2014",
+     "texto": "Em 2014 o banco do SGC saiu da Tia Neide para o Oracle novo e trocou de codificação. Textos antigos ainda guardam acentos de outro padrão: 'manutenção' aparece como 'manutenÃ§Ã£o' em relatórios velhos.",
+     "ate_semana": 4,
+     "uso": "Semana 5: o risco da carga do histórico."
+    },
+    "co_p_norte": {
+     "titulo": "A hora do Norte",
+     "texto": "Desde a migração de 2014, a rotina das 72 h grava o fechamento no horário de Brasília. No relatório das filiais do Norte, os chamados de senha parecem levar 73 h. A supervisora de Manaus reclamou em 2015; ninguém registrou.",
+     "ate_semana": 5,
+     "uso": "Semana 6: o teste de caracterização que falha."
+    },
+    "co_p_botao": {
+     "titulo": "O botão que só sumiu",
+     "texto": "Na homologação do SGC, com o perfil atendente, o botão Reabrir não aparecia num chamado de outro setor. Colando o endereço da ação no navegador, a reabertura funcionou.",
+     "ate_semana": 6,
+     "uso": "Semana 7: os testes de perfil."
+    },
+    "co_p_senha": {
+     "titulo": "A linha provisória do build",
+     "texto": "No script de build da integração, uma linha carrega o arquivo de configuração do usuário de serviço do SGC, com o comentário 'senha provisória - 2012'. Você e o Kauã não abriram o arquivo e registraram para verificar com a Ingrid.",
+     "ate_semana": 6,
+     "uso": "Semana 7: o caso da senha no repositório."
+    },
+    "co_p_parada": {
+     "titulo": "Quanto tempo leva para voltar",
+     "texto": "No ensaio de quinta, desfazer a janela inteira pelo backup levou 40 min. Reverter só a carga do histórico levou 6 min e não mexeu no resto.",
+     "ate_semana": 7,
+     "uso": "Semana 8: a decisão na janela."
+    }
+   },
+   "extras": [
+    {
+     "id": "co_extra_itil",
+     "title": "Incidente, problema e mudança",
+     "text": "Incidente: algo parou e precisa voltar agora (a VPN do técnico caiu). Problema: a causa por trás de um ou mais incidentes, investigada com calma (por que a VPN cai toda segunda?). Mudança: alteração planejada em produção, com RFC, janela e plano de volta. Primeiro se restaura o serviço; depois se procura a causa, para evitar o próximo incidente. Mudança padrão é pré-aprovada; normal passa pelo CAB; emergencial é só para restaurar serviço."
+    },
+    {
+     "id": "co_extra_reversa",
+     "title": "Engenharia reversa de um banco",
+     "text": "Para entender um banco sem documentação: conte registros por estado e por ano; procure gatilhos e rotinas agendadas, que mudam dados sem ninguém clicar; leia as restrições (chaves, campos obrigatórios), que mostram regras que o código não conta; compare datas, porque picos e valores estranhos costumam marcar uma mudança antiga. Anote cada achado com a fonte e confirme com quem usa."
+    },
+    {
+     "id": "co_extra_casos_uso",
+     "title": "Caso de uso ou história?",
+     "text": "História de usuário cabe num cartão: quem, o quê e para quê. Ela abre a conversa e se fecha com critérios de aceitação. Caso de uso descreve o diálogo entre ator e sistema passo a passo, com fluxo principal, alternativos e exceções (SGC fora do ar, chamado de outra pessoa). Use história para priorizar e conversar; use caso de uso quando o fluxo tem muitos desvios ou depende de outro sistema. Os dois convivem: o UC01 detalha a história do Edson."
+    },
+    {
+     "id": "co_extra_anticorrupcao",
+     "title": "Camada anticorrupção",
+     "text": "Quando um sistema novo conversa com um antigo, um tradutor no meio impede que o modelo velho contamine o novo. No Compasso, a camada recebe o código de estado do SGC e entrega 'Resolvido'; recebe texto com acentos de 2008 e entrega texto legível. Regras: o Compasso não lê tabela do SGC direto; toda tradução tem teste; se o SGC mudar, só a camada muda. É também o lugar certo para validar o que entra, como a descrição vazia vinda da integração."
+    },
+    {
+     "id": "co_extra_rfc",
+     "title": "Anatomia de uma RFC",
+     "text": "Uma RFC responde: o que muda e o que não muda; por quê; impacto (quem usa, quais tabelas, o que para se falhar); quando (janela); como foi testado (regressão, ensaio); como voltar (plano de rollback com tempo estimado e critério de parada); quem responde por cada passo e quem fica de plantão. Diz também se a mudança é padrão, normal ou emergencial. O CAB não aprova intenção, aprova evidência."
+    },
+    {
+     "id": "co_extra_caracterizacao",
+     "title": "Teste de caracterização",
+     "text": "Teste de caracterização registra o que o código faz hoje, certo ou errado. Escolha uma entrada real, rode o código, copie a saída para a verificação e dê ao teste o nome do comportamento ('rotina das 72 h fecha sem descrição'). Se o comportamento atual é um defeito, o teste o documenta e um registro de problema guarda a correção para depois, com RFC. A suíte vira uma rede: qualquer mudança que altere o comportamento acende um teste antes de chegar à central."
+    },
+    {
+     "id": "co_extra_parada",
+     "title": "Critério de parada",
+     "text": "Critério de parada é a condição, combinada antes da janela, que manda voltar. Bom critério é medível ('zero registro corrompido'), tem dono (quem decide), tem hora limite (até quando dá para tentar) e diz qual passo volta (só a carga ou a janela toda). Saber quanto tempo cada volta leva faz parte do plano. Depois, registre: incidente se algo parou; problema se há causa a investigar."
+    },
+    {
+     "id": "universidade_corporativo_hierarquia",
+     "title": "O que seus olhos procuram primeiro?",
+     "text": "Hierarquia ajuda a encontrar a tarefa. Feedback mostra o que aconteceu depois da ação. Tamanho, posição e palavras precisam trabalhar juntos; destaque não corrige sozinho um comportamento incorreto."
+    },
+    {
+     "id": "universidade_corporativo_criterio",
+     "title": "Como outra pessoa confere isso?",
+     "text": "Um critério observável liga situação, ação e resultado que outra pessoa consegue conferir. Na folha, cancelar preserva a lista. A mensagem sozinha não prova que os dados ficaram iguais."
+    },
+    {
+     "id": "universidade_corporativo_capacidade",
+     "title": "Cabe tudo nessa tarde?",
+     "text": "Capacidade e prazo limitam o que cabe. Selecionar menos itens ou renegociar uma entrega é uma decisão explícita. Deixar algo de fora precisa ficar visível, com motivo e próxima conversa."
+    },
+    {
+     "id": "universidade_corporativo_fila",
+     "title": "Quem é o próximo da fila?",
+     "text": "A regra de ordenação decide quem espera, e o desempate faz parte da regra. Quando ninguém combina o desempate, a ordem da pilha decide por acaso. Dois pedidos com a mesma descrição podem ser de pessoas diferentes: é o número que identifica cada um."
+    },
+    {
+     "id": "universidade_corporativo_ia",
+     "title": "O que a IA deixou passar?",
+     "text": "A mesma taxa de acerto pode esconder erros com custos bem diferentes. Deixar passar uma urgência custa mais do que conferir um alarme falso. A sugestão ajuda a ordenar a fila de conferência; quem fecha o chamado continua sendo uma pessoa."
+    }
+   ],
+   "mentoria": {
+    "id": "co_mentoria_causos",
+    "titulo": "Causos do SGC",
+    "mentor": "co_legado",
+    "conquista": "mentoria_conq_corporativo",
+    "passos": [
+     {
+      "n": 1,
+      "semana_min": 2,
+      "pista": null,
+      "resumo": "A caneca de 2008 e o servidor Tia Neide"
+     },
+     {
+      "n": 2,
+      "semana_min": 3,
+      "pista": "co_p_acentos",
+      "resumo": "A troca de codificação de 2014"
+     },
+     {
+      "n": 3,
+      "semana_min": 4,
+      "pista": "co_p_norte",
+      "resumo": "O fuso do Norte"
+     },
+     {
+      "n": 4,
+      "semana_min": 5,
+      "pista": null,
+      "resumo": "O primeiro causo gravado no wiki"
+     },
+     {
+      "n": 5,
+      "semana_min": 6,
+      "pista": null,
+      "resumo": "O mapa dos causos"
+     }
+    ]
+   },
+   "conquistas_extra": [
+    {
+     "id": "mentoria_conq_corporativo",
+     "var": "mentoria_conq_corporativo",
+     "title": "Causos Registrados",
+     "desc": "Concluiu os cinco encontros com o Jorge."
+    }
+   ],
+   "rastreabilidade": {
+    "co_rast_farol": {
+     "requisitos": [
+      {
+       "id": "RF-01",
+       "texto": "O solicitante consulta o próprio chamado pelo número e vê estado, atendente e solução."
+      },
+      {
+       "id": "RF-03",
+       "texto": "O chamado só vai para Resolvido com a solução descrita."
+      },
+      {
+       "id": "RN-07",
+       "texto": "Chamados de Reset de senha sem retorno em 72 h são resolvidos pela rotina com a descrição padrão, e a trilha registra 'sistema'."
+      },
+      {
+       "id": "RF-05",
+       "texto": "O solicitante reabre um chamado resolvido informando o motivo; a solução anterior fica no histórico."
+      },
+      {
+       "id": "RF-06",
+       "texto": "Cada perfil só faz o que a matriz de permissões permite; toda tentativa negada vai para a trilha."
+      }
+     ],
+     "criterios": [
+      {
+       "id": "C1",
+       "de": "RF-01",
+       "teste": "T1",
+       "texto": "Dado o chamado 48213 Resolvido com solução registrada, quando o solicitante o consulta pelo número, então vê Resolvido, o nome do atendente e o texto da solução.",
+       "explica": "C1 descreve o que a consulta mostra: vem do RF-01. O T1 abre o 48213 e confere os três campos."
+      },
+      {
+       "id": "C2",
+       "de": "RF-03",
+       "teste": "T2",
+       "texto": "Dado um chamado Em atendimento, quando o atendente tenta resolver com a descrição só com espaços, então o chamado continua Em atendimento e a tela orienta o preenchimento.",
+       "explica": "C2 é o bloqueio da descrição vazia (RF-03), no caso que o Jorge apontou. O T2 tem o nome desse comportamento."
+      },
+      {
+       "id": "C3",
+       "de": "RN-07",
+       "teste": "T3",
+       "texto": "Dado um chamado de Reset de senha sem retorno há 72 h, quando a rotina roda, então ele vai para Resolvido com a descrição padrão e a trilha registra o autor 'sistema'.",
+       "explica": "C3 é a regra herdada da rotina (RN-07), não o bloqueio. O T3 é o teste de caracterização da rotina."
+      },
+      {
+       "id": "C4",
+       "de": "RF-05",
+       "teste": "T4",
+       "texto": "Dado um chamado Resolvido, quando o solicitante reabre informando o motivo, então o chamado volta a Em atendimento e a solução anterior fica no histórico.",
+       "explica": "C4 é a reabertura (RF-05). O T4 confere o estado e o histórico."
+      },
+      {
+       "id": "C5",
+       "de": "RF-06",
+       "teste": "T5",
+       "texto": "Dado um solicitante, quando tenta consultar o chamado de outra pessoa, então recebe acesso negado e a tentativa vai para a trilha.",
+       "explica": "C5 fala de quem é impedido, não do que a consulta mostra: vem dos perfis (RF-06). O T5 tenta e espera a negativa."
+      },
+      {
+       "id": "C6",
+       "de": "RF-06",
+       "teste": null,
+       "texto": "Dado um atendente, quando abre pela URL a reabertura de chamado de outro setor, então recebe acesso negado e a tentativa vai para a trilha.",
+       "explica": "C6 vem dos perfis (RF-06)."
+      }
+     ],
+     "testes": [
+      {
+       "id": "T1",
+       "texto": "teste_consulta_mostra_estado_atendente_e_solucao"
+      },
+      {
+       "id": "T2",
+       "texto": "teste_resolver_so_com_espacos_mantem_em_atendimento"
+      },
+      {
+       "id": "T3",
+       "texto": "teste_rotina_72h_grava_descricao_padrao_e_autor_sistema"
+      },
+      {
+       "id": "T4",
+       "texto": "teste_reabrir_com_motivo_preserva_solucao_anterior"
+      },
+      {
+       "id": "T5",
+       "texto": "teste_solicitante_chamado_de_outro_acesso_negado"
+      },
+      {
+       "id": "T6",
+       "texto": "teste_atendente_nao_ve_botao_reabrir_de_outro_setor"
+      }
+     ],
+     "lacuna": "C6",
+     "explica_lacuna": "Nenhum teste tenta a reabertura pela URL com o perfil atendente. O T6 só confere que o botão some da tela.",
+     "lembrar": "No quadro da semana passada, o critério do atendente que abre pela URL a reabertura de outro setor estava sem teste. Você marcou, e o Kauã escreveu o teste."
+    }
+   },
+   "contatos_comuns": [
+    "joice"
+   ]
+  }
+ },
+ "MAPA_LUGARES": {
+  "republica": {
+   "nome": "República das Amendoeiras",
+   "bairro": "laranjeiras",
+   "ancora": [
+    620,
+    800
+   ],
+   "largura": 220,
+   "balao": "acima",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": true
+  },
+  "predio_projeto": {
+   "nome": "Prédio da equipe (Polo de Tecnologia)",
+   "bairro": "cidade_universitaria",
+   "rotulo": "Prédio da equipe",
+   "rotulo_deslocamento": [
+    -64,
+    0
+   ],
+   "ancora": [
+    1960,
+    585
+   ],
+   "largura": 300,
+   "balao": "acima",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": true
+  },
+  "praca_campus": {
+   "nome": "Praça das Palmeiras",
+   "bairro": "cidade_universitaria",
+   "ancora": [
+    2130,
+    690
+   ],
+   "largura": 220,
+   "balao": "abaixo",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": false
+  },
+  "instituto": {
+   "nome": "Instituto (ambulatório)",
+   "bairro": "cidade_universitaria",
+   "ancora": [
+    2390,
+    520
+   ],
+   "largura": 270,
+   "balao": "acima",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": true
+  },
+  "bandejao": {
+   "nome": "Bandejão da universidade",
+   "bairro": "cidade_universitaria",
+   "rotulo": "Bandejão",
+   "ancora": [
+    2370,
+    700
+   ],
+   "largura": 230,
+   "balao": "abaixo",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": true
+  },
+  "casarao": {
+   "nome": "Casarão amarelo (GranaGo)",
+   "bairro": "botafogo",
+   "ancora": [
+    1000,
+    1090
+   ],
+   "largura": 330,
+   "balao": "esquerda",
+   "voce": "esquerda",
+   "interno": "escada",
+   "predio": true
+  },
+  "cafe_esquina": {
+   "nome": "Café da esquina",
+   "bairro": "botafogo",
+   "ancora": [
+    1225,
+    1120
+   ],
+   "largura": 170,
+   "balao": "direita",
+   "voce": "abaixo",
+   "interno": null,
+   "predio": true
+  },
+  "orla": {
+   "nome": "Orla de Botafogo",
+   "bairro": "botafogo",
+   "rotulo_deslocamento": [
+    0,
+    -64
+   ],
+   "ancora": [
+    1440,
+    1260
+   ],
+   "largura": 280,
+   "balao": "direita",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": false
+  },
+  "aterro": {
+   "nome": "Parque do Aterro",
+   "bairro": "aterro",
+   "ancora": [
+    1420,
+    860
+   ],
+   "largura": 300,
+   "balao": "direita",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": false
+  },
+  "torre_vertice": {
+   "nome": "Torre do Grupo Vértice",
+   "bairro": "centro",
+   "ancora": [
+    1180,
+    600
+   ],
+   "largura": 270,
+   "balao": "esquerda",
+   "voce": "direita",
+   "interno": "elevador",
+   "predio": true
+  },
+  "aceleradora": {
+   "nome": "Aceleradora Maré",
+   "bairro": "cais_mare",
+   "ancora": [
+    1590,
+    470
+   ],
+   "largura": 320,
+   "balao": "direita",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": true
+  },
+  "subestacao": {
+   "nome": "Subestação Caju",
+   "bairro": "caju",
+   "ancora": [
+    1380,
+    270
+   ],
+   "largura": 260,
+   "balao": "direita",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": false
+  },
+  "casa_joice": {
+   "nome": "Casa de Joice",
+   "bairro": "laranjeiras",
+   "ancora": [
+    420,
+    1030
+   ],
+   "largura": 190,
+   "balao": "esquerda",
+   "voce": "direita",
+   "interno": null,
+   "predio": true
+  },
+  "mercado": {
+   "nome": "Mercado das Oficinas",
+   "bairro": "botafogo",
+   "ancora": [
+    1055,
+    1195
+   ],
+   "largura": 200,
+   "balao": "abaixo",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": true
+  },
+  "cineclube": {
+   "nome": "Cineclube do Centro",
+   "bairro": "centro",
+   "ancora": [
+    950,
+    660
+   ],
+   "largura": 230,
+   "balao": "esquerda",
+   "voce": "direita",
+   "interno": null,
+   "predio": true
+  },
+  "galeria": {
+   "nome": "Galeria Estação",
+   "bairro": "centro",
+   "ancora": [
+    1125,
+    760
+   ],
+   "largura": 240,
+   "balao": "abaixo",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": true
+  },
+  "academia": {
+   "nome": "Academia Passo Livre",
+   "bairro": "laranjeiras",
+   "ancora": [
+    700,
+    1000
+   ],
+   "largura": 230,
+   "balao": "direita",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": true
+  },
+  "pontes": {
+   "nome": "Centro Comunitário Pontes",
+   "bairro": "laranjeiras",
+   "ancora": [
+    350,
+    570
+   ],
+   "largura": 240,
+   "balao": "direita",
+   "voce": "esquerda",
+   "interno": null,
+   "predio": true
+  }
+ },
+ "FAVORES": {
+  "copa_aterro": {
+   "titulo": "A tabela também joga",
+   "icone": "gui/favores/copa_aterro.svg",
+   "alt": "Calendário com dois horários deslocados",
+   "resumo": "Revisar inscrições, horários e avisos da copa com Tomás, Danilo e Renato."
+  },
+  "mostra": {
+   "titulo": "Mostra dos três minutos",
+   "icone": "gui/favores/mostra.svg",
+   "alt": "Três cartões sobrepostos",
+   "resumo": "Preparar uma pequena apresentação com espaço para uma dúvida."
+  },
+  "prova": {
+   "titulo": "Prova de consulta",
+   "icone": "gui/favores/prova.svg",
+   "alt": "Folha dobrada com anotações a lápis",
+   "resumo": "Estudar junto e participar da avaliação com consulta."
+  },
+  "concurso_joice": {
+   "titulo": "Bonita quando se move",
+   "icone": "gui/favores/concurso_joice.svg",
+   "alt": "Carretel coral com uma ponta de linha solta",
+   "resumo": "Ajudar Joice a anotar os movimentos que ela quer observar na peça."
+  },
+  "feira": {
+   "titulo": "Feira das coisas que ainda servem",
+   "icone": "gui/favores/feira.svg",
+   "alt": "Caixa aberta com duas abas",
+   "resumo": "Passear entre objetos e histórias na Praça das Palmeiras."
+  },
+  "jantar": {
+   "titulo": "Jantar para sete, panelas para três",
+   "icone": "gui/favores/jantar.svg",
+   "alt": "Panela com duas alças e tampa levantada",
+   "resumo": "Combinar uma refeição que também deixe quem cozinha sentar."
+  },
+  "cineclube": {
+   "titulo": "O filme que termina antes da hora",
+   "icone": "gui/favores/cineclube.svg",
+   "alt": "Quadro de filme com bordas perfuradas",
+   "resumo": "Acompanhar a preparação de uma sessão de bairro."
+  },
+  "varal_chuva": {
+   "titulo": "O varal depois da chuva",
+   "icone": "gui/favores/varal_chuva.svg",
+   "alt": "Prendedor de madeira com mola aparente",
+   "resumo": "Ajudar a reorganizar a exposição no abrigo do parque."
+  },
+  "campus_avesso": {
+   "titulo": "Campus pelo avesso",
+   "icone": "gui/favores/campus_avesso.svg",
+   "alt": "Três fotografias em leque presas por um clipe",
+   "resumo": "Contar um passeio pelo campus em três imagens."
+  },
+  "foto_joice": {
+   "titulo": "Uma foto só minha",
+   "icone": "gui/favores/foto_joice.svg",
+   "alt": "Moldura azul com fita no canto",
+   "resumo": "Passear com Joice e ajudá-la a escolher uma lembrança sua."
+  },
+  "portfolio": {
+   "titulo": "Uma vitrine, duas histórias",
+   "icone": "gui/favores/portfolio.svg",
+   "alt": "Duas páginas abertas de um zine",
+   "resumo": "Revisar com Nara a apresentação dos seus trabalhos."
+  },
+  "catalogo": {
+   "titulo": "O catálogo que ficou grande demais",
+   "icone": "gui/favores/catalogo.svg",
+   "alt": "Etiqueta de papel com furo e cordão",
+   "resumo": "Experimentar com Sérgio uma apresentação menor da loja."
+  },
+  "academia": {
+   "titulo": "Tem lugar para mim nessa aula?",
+   "icone": "gui/favores/academia.svg",
+   "alt": "Banco de apoio com assento largo",
+   "resumo": "Revisar com Antônio as informações para escolher uma aula."
+  },
+  "voluntariado": {
+   "titulo": "Sábado não tem gente infinita",
+   "icone": "gui/favores/voluntariado.svg",
+   "alt": "Mesa comunitária com três assentos",
+   "resumo": "Ajudar Aline a combinar uma atividade com quem pode participar."
+  },
+  "animais": {
+   "titulo": "Conhecer antes de levar",
+   "icone": "gui/favores/animais.svg",
+   "alt": "Tigela com uma pequena onda de água",
+   "resumo": "Revisar com Bento uma apresentação para conhecer Jujuba."
+  }
+ },
+ "FAVORES_HISTORIAS": {
+  "copa_aterro": {
+   "label": "favor_historia_copa_aterro",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "combinar",
+     "titulo": "O quarto time · combinar a copa",
+     "semana_min": 3,
+     "semana_max": 4,
+     "lugar": "aterro",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "conferir",
+     "titulo": "Duas partidas, um campo · conferir",
+     "semana_min": 4,
+     "semana_max": 5,
+     "lugar": "aterro",
+     "minutos": 30,
+     "energia": -1
+    },
+    {
+     "id": "remarcar",
+     "titulo": "O aviso que chegou pela metade",
+     "semana_min": 6,
+     "semana_max": 6,
+     "lugar": "aterro",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "retorno",
+     "titulo": "Quem olhou antes de sair",
+     "semana_min": 7,
+     "semana_max": 8,
+     "lugar": "aterro",
+     "minutos": 15,
+     "energia": 0
+    }
+   ]
+  },
+  "mostra": {
+   "label": "favor_historia_mostra",
+   "conclusao": "evento",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Preparar os três cartões",
+     "semana_min": 3,
+     "semana_max": 3,
+     "lugar": "predio_projeto",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "evento",
+     "titulo": "Participar da mostra",
+     "semana_min": 4,
+     "semana_max": 4,
+     "lugar": "aceleradora",
+     "minutos": 60,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "A pergunta que sobrou",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "predio_projeto",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Visita de montagem com Helena",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "aceleradora",
+     "minutos": 20,
+     "energia": 0
+    }
+   ]
+  },
+  "prova": {
+   "label": "favor_historia_prova",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Estudo ou descanso antes da prova",
+     "semana_min": 3,
+     "semana_max": 3,
+     "lugar": "predio_projeto",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "evento",
+     "titulo": "Fazer a prova de consulta",
+     "semana_min": 4,
+     "semana_max": 7,
+     "lugar": "predio_projeto",
+     "minutos": 60,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Receber a devolutiva",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "predio_projeto",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Rever um caso com Helena",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "predio_projeto",
+     "minutos": 30,
+     "energia": 0
+    }
+   ]
+  },
+  "concurso_joice": {
+   "label": "favor_historia_concurso_joice",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Observar a peça em movimento",
+     "semana_min": 4,
+     "semana_max": 5,
+     "lugar": "mercado",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "confirmar",
+     "titulo": "Combinar a apresentação após a revisão",
+     "semana_min": 6,
+     "semana_max": 6,
+     "lugar": "predio_projeto",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "evento",
+     "titulo": "Acompanhar a apresentação de Joice",
+     "semana_min": 7,
+     "semana_max": 7,
+     "lugar": "mercado",
+     "minutos": 60,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "O que fica na pasta",
+     "semana_min": 8,
+     "semana_max": 8,
+     "lugar": "predio_projeto",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Experimentar um retalho com Joice",
+     "semana_min": 8,
+     "semana_max": 8,
+     "lugar": "mercado",
+     "minutos": 30,
+     "energia": -1
+    }
+   ]
+  },
+  "feira": {
+   "label": "favor_historia_feira",
+   "conclusao": "preparar",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Passear entre as mesas da feira",
+     "semana_min": 7,
+     "semana_max": 7,
+     "lugar": "praca_campus",
+     "minutos": 60,
+     "energia": 0
+    },
+    {
+     "id": "retorno",
+     "titulo": "Voltar à mesa de retirada",
+     "semana_min": 8,
+     "semana_max": 8,
+     "lugar": "praca_campus",
+     "minutos": 15,
+     "energia": 0
+    }
+   ]
+  },
+  "jantar": {
+   "label": "favor_historia_jantar",
+   "conclusao": "preparar",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Preparar e dividir a refeição",
+     "semana_min": 3,
+     "semana_max": 4,
+     "lugar": "republica",
+     "minutos": 60,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Voltar à cozinha",
+     "semana_min": 4,
+     "semana_max": 8,
+     "lugar": "republica",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Planejar a prateleira compartilhada",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "republica",
+     "minutos": 15,
+     "energia": 0
+    }
+   ]
+  },
+  "cineclube": {
+   "label": "favor_historia_cineclube",
+   "conclusao": "evento",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Conferir a cópia que chegou",
+     "semana_min": 5,
+     "semana_max": 6,
+     "lugar": "cineclube",
+     "minutos": 45,
+     "energia": 0
+    },
+    {
+     "id": "evento",
+     "titulo": "Participar da sessão combinada",
+     "semana_min": 6,
+     "semana_max": 7,
+     "lugar": "cineclube",
+     "minutos": 60,
+     "energia": 0
+    },
+    {
+     "id": "retorno",
+     "titulo": "Rever o programa no foyer",
+     "semana_min": 7,
+     "semana_max": 8,
+     "lugar": "cineclube",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Conhecer a cabine com Celina",
+     "semana_min": 7,
+     "semana_max": 8,
+     "lugar": "cineclube",
+     "minutos": 20,
+     "energia": 0
+    }
+   ]
+  },
+  "varal_chuva": {
+   "label": "favor_historia_varal_chuva",
+   "conclusao": "preparar",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Montar a exposição coberta",
+     "semana_min": 5,
+     "semana_max": 6,
+     "lugar": "aterro",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Ver o abrigo depois da montagem",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "aterro",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Conversar sobre a impressão",
+     "semana_min": 7,
+     "semana_max": 8,
+     "lugar": "aterro",
+     "minutos": 15,
+     "energia": 0
+    }
+   ]
+  },
+  "campus_avesso": {
+   "label": "favor_historia_campus_avesso",
+   "conclusao": "selecionar",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Primeiro passeio de fotografias",
+     "semana_min": 4,
+     "semana_max": 5,
+     "lugar": "predio_projeto",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "evento",
+     "titulo": "Segundo passeio de fotografias",
+     "semana_min": 6,
+     "semana_max": 6,
+     "lugar": "predio_projeto",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "selecionar",
+     "titulo": "Montar e destinar a série",
+     "semana_min": 6,
+     "semana_max": 6,
+     "lugar": "predio_projeto",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "retorno",
+     "titulo": "Três lugares ocupados",
+     "semana_min": 7,
+     "semana_max": 8,
+     "lugar": "predio_projeto",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Oficina de enquadramento",
+     "semana_min": 8,
+     "semana_max": 8,
+     "lugar": "predio_projeto",
+     "minutos": 30,
+     "energia": -1
+    }
+   ]
+  },
+  "foto_joice": {
+   "label": "favor_historia_foto_joice",
+   "conclusao": "preparar",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Passeio e escolha do retrato",
+     "semana_min": 4,
+     "semana_max": 7,
+     "lugar": "orla",
+     "minutos": 45,
+     "energia": 0
+    },
+    {
+     "id": "retorno",
+     "titulo": "Perto do copo de lápis",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "predio_projeto",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Um canto para a lembrança",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "predio_projeto",
+     "minutos": 15,
+     "energia": 0
+    }
+   ]
+  },
+  "portfolio": {
+   "label": "favor_historia_portfolio",
+   "conclusao": "preparar",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Montar a abertura com Nara",
+     "semana_min": 3,
+     "semana_max": 7,
+     "lugar": "galeria",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Rever a placa da exposição",
+     "semana_min": 4,
+     "semana_max": 8,
+     "lugar": "galeria",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Uma dobra na mesa de artistas",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "galeria",
+     "minutos": 30,
+     "energia": -1
+    }
+   ]
+  },
+  "catalogo": {
+   "label": "favor_historia_catalogo",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Revisar o catálogo com Sérgio",
+     "semana_min": 3,
+     "semana_max": 7,
+     "lugar": "galeria",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Conferir a atualização de Sérgio",
+     "semana_min": 4,
+     "semana_max": 8,
+     "lugar": "galeria",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Usar a bancada acompanhada",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "galeria",
+     "minutos": 30,
+     "energia": -1
+    }
+   ]
+  },
+  "academia": {
+   "label": "favor_historia_academia",
+   "conclusao": "preparar",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Revisar a chegada com Antônio",
+     "semana_min": 3,
+     "semana_max": 7,
+     "lugar": "academia",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Conferir o quadro na recepção",
+     "semana_min": 4,
+     "semana_max": 8,
+     "lugar": "academia",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Conhecer o grupo no estúdio",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "academia",
+     "minutos": 30,
+     "energia": -1
+    }
+   ]
+  },
+  "voluntariado": {
+   "label": "favor_historia_voluntariado",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Combinar a manhã de oficinas",
+     "semana_min": 4,
+     "semana_max": 7,
+     "lugar": "pontes",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Ouvir o que aconteceu no sábado",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "pontes",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Fazer um caderno com Aline",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "pontes",
+     "minutos": 45,
+     "energia": -1
+    }
+   ]
+  },
+  "animais": {
+   "label": "favor_historia_animais",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Revisar a apresentação de Jujuba",
+     "semana_min": 4,
+     "semana_max": 7,
+     "lugar": "pontes",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Ouvir a pergunta que chegou",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "pontes",
+     "minutos": 15,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Passeio acompanhado com Pingo",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "pontes",
+     "minutos": 20,
+     "energia": -1
+    }
+   ]
+  }
+ },
+ "FAVORES_HISTORIAS_ITENS": {
+  "copa_casos": {
+   "nome": "Casos que a tabela aprendeu",
+   "tipo": "documento",
+   "asset": null
+  },
+  "copa_cartao": {
+   "nome": "Cartão da Copa do Aterro",
+   "tipo": "proprio",
+   "asset": "copa_cartao"
+  },
+  "cartoes_mostra": {
+   "nome": "Três cartões da mostra",
+   "tipo": "proprio",
+   "asset": "cartoes_mostra"
+  },
+  "passe_colaborador": {
+   "nome": "Passe da edição da mostra",
+   "tipo": "proprio",
+   "asset": "passe_colaborador"
+  },
+  "folha_prova": {
+   "nome": "Folha corrigida da optativa",
+   "tipo": "documento",
+   "asset": "folha_prova",
+   "pasta": "artefatos"
+  },
+  "amostra_tecido": {
+   "nome": "Amostra da peça de Joice",
+   "tipo": "proprio",
+   "asset": "amostra_tecido"
+  },
+  "feira_luminaria": {
+   "nome": "Luminária de Nair",
+   "tipo": "emprestimo",
+   "asset": "feira_luminaria"
+  },
+  "feira_caixa_costura": {
+   "nome": "Caixa de costura trocada na feira",
+   "tipo": "proprio",
+   "asset": "feira_caixa_costura"
+  },
+  "feira_porta_retrato": {
+   "nome": "Porta-retrato restaurado",
+   "tipo": "proprio",
+   "asset": "feira_porta_retrato"
+  },
+  "feira_desenho": {
+   "nome": "Desenho da curva da luminária",
+   "tipo": "documento",
+   "asset": null
+  },
+  "feira_receita": {
+   "nome": "Receita de Nair, com lacuna anotada",
+   "tipo": "documento",
+   "asset": null
+  },
+  "jantar_receita": {
+   "nome": "Receita da refeição compartilhada",
+   "tipo": "documento",
+   "asset": "jantar_receita",
+   "pasta": "artefatos"
+  },
+  "jantar_panela_funda": {
+   "nome": "Panela do colega",
+   "tipo": "emprestimo",
+   "asset": "jantar_panela_funda"
+  },
+  "cine_cartao_programa": {
+   "nome": "Cartão e programa da sessão",
+   "tipo": "proprio",
+   "asset": "cine_cartao_programa"
+  },
+  "varal_impressao": {
+   "nome": "Impressão da janela da tarde · Iara",
+   "tipo": "proprio",
+   "asset": "varal_impressoes",
+   "pasta": "artefatos"
+  },
+  "campus_suporte_fotos": {
+   "nome": "Suporte de papel para três imagens",
+   "tipo": "proprio",
+   "asset": "campus_suporte_fotos"
+  },
+  "campus_camera": {
+   "nome": "Câmera da oficina do campus",
+   "tipo": "emprestimo",
+   "asset": "campus_camera"
+  },
+  "foto_joice_moldura": {
+   "nome": "Moldura com retrato privado autorizado",
+   "tipo": "proprio",
+   "asset": "foto_joice_moldura"
+  },
+  "foto_joice_bilhete": {
+   "nome": "Bilhete de Joice sobre o passeio",
+   "tipo": "proprio",
+   "asset": "foto_joice_bilhete"
+  },
+  "jardim_tigela": {
+   "nome": "Tigela para entregar no jardim",
+   "tipo": "transferencia",
+   "asset": "jardim_tigela"
+  },
+  "nara_zine": {
+   "nome": "As casas acordadas · exemplar de Nara",
+   "tipo": "proprio",
+   "asset": "nara_zine"
+  },
+  "sergio_folha_catalogo": {
+   "nome": "Catálogo anotado de Sérgio",
+   "tipo": "documento",
+   "asset": "sergio_folha_catalogo",
+   "pasta": "artefatos"
+  },
+  "academia_cartao": {
+   "nome": "Cartão do grupo Passo Livre",
+   "tipo": "proprio",
+   "asset": "academia_cartao"
+  },
+  "pontes_chave": {
+   "nome": "Chave da sessão na sala de fazer",
+   "tipo": "emprestimo",
+   "asset": "pontes_chave_gancho"
+  },
+  "pontes_caderno": {
+   "nome": "Caderno feito no Centro Pontes",
+   "tipo": "proprio",
+   "asset": "pontes_caderno_amarelo"
+  },
+  "bento_caderno_campo": {
+   "nome": "Caderno de campo do Pátio Animal",
+   "tipo": "proprio",
+   "asset": "bento_caderno_campo"
+  }
+ },
+ "ITENS_DESC": {
+  "notebook": "{b}Notebook{/b}{vspace=10}{i}Ferramenta essencial de qualquer dev. Carregado de códigos, sonhos e deadlines.{/i}{vspace=10}Abra para consultar os registros do projeto.",
+  "celular": "{b}Celular{/b}{vspace=10}{i}Usado para comunicação com colegas de equipe, anotações rápidas e, claro, memes no grupo.{/i}{vspace=10}Abra para ver os contatos e conversar.",
+  "bloco_de_notas": "{b}Bloco de Notas{/b}{vspace=10}{i}Útil para anotar requisitos durante entrevistas ou reuniões importantes.{/i}",
+  "caneta": "{b}Caneta Azul{/b}{vspace=10}{i}Companheira fiel para anotar qualquer coisa, inclusive ideias geniais ou rabiscos.{/i}{vspace=10}Abra para consultar seu estado e os empréstimos.",
+  "garrafinha": "{b}Garrafinha de Água{/b}{vspace=10}{i}Hidratação é vida. Não esqueça de beber água!{/i}{vspace=10}Abra para beber ou reabastecer no café ou na copa."
+ },
+ "ITENS_NOME": {
+  "notebook": "Notebook",
+  "celular": "Celular",
+  "bloco_de_notas": "Bloco de notas",
+  "caneta": "Caneta",
+  "garrafinha": "Garrafinha"
+ },
+ "AMIGOS_DATA": {
+  "developer_ai": {
+   "name": "Lucas",
+   "portrait": "images/characters/developer_ai/portrait.png",
+   "desc": "Especialista em IA e ML. Animado, detalhista, sempre com ideias inovadoras."
+  },
+  "developer_requirements": {
+   "name": "Emily",
+   "portrait": "images/characters/developer_requirements/portrait.png",
+   "desc": "Especialista em requisitos, comunicativa, detalhista e proativa."
+  },
+  "developer_coding": {
+   "name": "Joseph",
+   "portrait": "images/characters/developer_coding/portrait.png",
+   "desc": "Desenvolvedor sênior, crítico e experiente, já liderou vários projetos."
+  },
+  "developer_management": {
+   "name": "Robert",
+   "portrait": "images/characters/developer_management/portrait.png",
+   "desc": "Gerente jovem, organizado, querido pela equipe."
+  },
+  "developer_quality": {
+   "name": "Daiana",
+   "portrait": "images/characters/developer_quality/portrait.png",
+   "desc": "Apaixonada por ensinar e qualidade de software."
+  },
+  "developer_project": {
+   "name": "Heitor",
+   "portrait": "images/characters/developer_project/portrait.png",
+   "desc": "Arquiteto de software e bancos, fala pouco, mas certeiro."
+  },
+  "developer_security": {
+   "name": "Mateus",
+   "portrait": "images/characters/developer_security/portrait.png",
+   "desc": "Senior, fala devagar e preza segurança dos sistemas."
+  },
+  "developer_test": {
+   "name": "César",
+   "portrait": "images/characters/developer_test/portrait.png",
+   "desc": "Jovem prodígio dos testes, faz tudo com eficiência."
+  },
+  "doutora_1": {
+   "name": "Dra. Michelle",
+   "portrait": "images/characters/doutora_1/portrait.png",
+   "desc": "Experiente médica."
+  },
+  "doutora_2": {
+   "name": "Dra. Nathalia",
+   "portrait": "images/characters/doutora_2/portrait.png",
+   "desc": "Jovem médica."
+  },
+  "st_mentora": {
+   "name": "Tainá",
+   "portrait": "images/characters/st_mentora/portrait.png",
+   "desc": "Head de produto. Te ajuda a transformar queixa em requisito.",
+   "offline": [
+    "Oi! Tô no meio de uma call, mas me conta: qual foi a última dúvida que apareceu?",
+    "Quando alguém disser 'fácil', pergunta: fácil pra fazer o quê?",
+    "Lembra: um exemplo com número vale mais que três adjetivos.",
+    "Hoje vi a Bia lançando gasto no bandejão. Observar ensina coisa que entrevista não pega.",
+    "Se o Vinícius pedir algo novo, não diga sim nem não ainda. Pergunta o que muda no prazo.",
+    "Tá cansado? Descansar também está no planejamento, viu.",
+    "Critério bom tem dado inicial, ação e resultado. O resto é desejo.",
+    "Valeu por hoje! Amanhã a gente continua, com café."
+   ]
+  },
+  "st_techlead": {
+   "name": "Otávio",
+   "portrait": "images/characters/st_techlead/portrait.png",
+   "desc": "CTO e cofundador. Arquitetura, dados e segurança.",
+   "offline": [
+    "Veja bem: antes de escolher a ferramenta, desenha o caminho do dado.",
+    "Se der para repetir a mesma requisição sem estragar nada, você dormiu tranquilo.",
+    "Dinheiro em float é como medir farinha com régua. Centavo é inteiro.",
+    "Log não é diário. Não escreva nele o que você não mostraria para a Bia.",
+    "Estou revisando um PR. Respondo com calma daqui a pouco.",
+    "Em 2009 derrubei um banco de dados numa sexta. Desde então, não publico na sexta.",
+    "Dado que você não guarda não vaza.",
+    "Bom trabalho hoje. Vai pra casa, o servidor se vira até amanhã."
+   ]
+  },
+  "st_mobile": {
+   "name": "Davi",
+   "portrait": "images/characters/st_mobile/portrait.png",
+   "desc": "Dev mobile. Topa um pair programming a qualquer hora.",
+   "offline": [
+    "Fala! Tô esperando o build terminar, pode mandar kkk",
+    "PR pequeno é PR revisado. PR gigante é PR aprovado sem ler.",
+    "Testei no celular mais barato da loja. Se roda nele, roda em qualquer um.",
+    "Mano, deploy de app não é site. Não dá pra dar F5 no celular de 800 pessoas.",
+    "Escreve o teste do cancelamento antes, confia.",
+    "Sábado tem partida online, se quiser entrar no time.",
+    "Trocadilho do dia: o app tá tão leve que nem pesa no bolso. Desculpa.",
+    "Fechou! Amanhã a gente pareia nisso."
+   ]
+  },
+  "st_qualidade": {
+   "name": "Lorena",
+   "portrait": "images/evolucao/harmonizacao/lorena_portrait.png",
+   "desc": "Qualidade e pesquisa com usuários. Lê todas as avaliações da loja.",
+   "offline": [
+    "Oi! Tô lendo avaliação da loja. Hoje tem 3 novas, uma falando de total errado.",
+    "Primeiro: o que a pessoa tentou fazer. Segundo: o que aconteceu. Terceiro: o que esperava.",
+    "Oxe, 'confuso' não é defeito. Confuso onde, em qual passo?",
+    "Teste o caminho de cancelar também. Usuário desiste o tempo todo.",
+    "O botão de excluir precisa ter nome para o leitor de tela, não só um ícone.",
+    "Cadê a evidência? Uma avaliação é um sinal; nove é um padrão.",
+    "Mês que vem tem teste de usabilidade com calouros. Quer assistir?",
+    "Bom descanso! Amanhã eu te mostro o que achei."
+   ]
+  },
+  "st_ceo": {
+   "name": "Vinícius",
+   "portrait": "images/characters/st_ceo/portrait.png",
+   "desc": "CEO da GranaGo. Sempre com um investidor na outra linha.",
+   "offline": [
+    "Fala! Saindo de uma reunião com fundo agora. O que manda?",
+    "Investidor não quer só número grande. Quer ver gente voltando a usar.",
+    "Open Finance vai ser nosso diferencial. Mas só quando estiver redondo, prometo.",
+    "Se eu estiver pedindo coisa demais, me fala com o impacto. Eu escuto.",
+    "Demo day chegando! Tô ensaiando o pitch no espelho.",
+    "Mil estudantes cadastrados! Mas a Lorena me lembrou da retenção...",
+    "Eu era bolsista. Esse app é o que eu queria ter tido.",
+    "Valeu, time! Agora vou ligar pro próximo investidor."
+   ]
+  },
+  "st_estudante": {
+   "name": "Bia",
+   "portrait": "images/evolucao/harmonizacao/bia_portrait.png",
+   "desc": "Estudante e beta tester. Anota tudo, até o cafezinho.",
+   "offline": [
+    "Oi! Tô entre uma aula e outra, pode falar.",
+    "Hoje lancei o bandejão, R$ 4,50. Apareceu uma vez só. Progresso, né?",
+    "Égua, recebi um alerta estranho do app. Brincadeira, foi do banco mesmo.",
+    "Antes de pedir meu banco, me mostra que o total está certo.",
+    "Se eu desistir de excluir, o gasto tem que ficar lá. Simples assim.",
+    "Minhas amigas da república perguntaram do app. Disse que tá melhorando.",
+    "Tipo assim: eu só quero saber quanto sobra até a bolsa cair.",
+    "Obrigada por ouvir! Até a próxima."
+   ]
+  },
+  "co_mentora": {
+   "name": "Valéria",
+   "portrait": "images/characters/co_mentora/portrait.png",
+   "desc": "Analista sênior de requisitos. Sua mentora no Projeto Compasso. Começou atendendo telefone na central.",
+   "offline": [
+    "Oi! Tô fechando uma ata aqui. Vamos por partes: o que te deixou com dúvida hoje?",
+    "Dica de quem começou atendendo telefone: antes de propor solução, pergunta \"quando foi a última vez que isso aconteceu?\".",
+    "Se a palavra é \"fácil\", \"rápido\" ou \"intuitivo\", ainda não é requisito. Pergunta o que a pessoa precisa conseguir fazer.",
+    "Critério de aceitação bom tem situação inicial, ação e um resultado que alguém consegue conferir.",
+    "A Rosângela parece dura, mas ela protege a equipe dela. Entender isso ajuda na conversa.",
+    "Descansa também. Estágio é maratona de oito semanas, não tiro de cem metros.",
+    "Mudança em produção sem RFC, nem pensar. A Ingrid tem razão em insistir nisso.",
+    "Anotou no notebook? O que não foi registrado a gente esquece até segunda."
+   ]
+  },
+  "co_legado": {
+   "name": "Jorge",
+   "portrait": "images/characters/co_legado/portrait.png",
+   "desc": "Desenvolvedor do SGC desde 2008. Sabe onde cada regra nasceu. Caneca de 2008 inclusa.",
+   "offline": [
+    "Isso aí tem história. Em 2008 o SGC rodava num servidor que a gente chamava de Tia Neide. Não pergunte.",
+    "Manual de 2011? Lê como curiosidade. Quem manda é o que está rodando no banco.",
+    "Antes de apagar uma regra estranha, descobre por que ela nasceu. Quase sempre foi um incêndio.",
+    "Trigger é aquele código que ninguém lembra que existe até aparecer num relatório.",
+    "Tô tomando café na caneca de 2008. Ela já sobreviveu a três reestruturações.",
+    "Teste de regressão é o jeito educado de dizer \"não confio na minha memória\". E faz bem.",
+    "Se eu me aposentar e ninguém souber das rotinas noturnas do SGC, a culpa é minha. Me cobra.",
+    "Pergunta boba não existe. Existe pergunta que eu respondi em 2012 e esqueci de documentar."
+   ]
+  },
+  "co_dev": {
+   "name": "Kauã",
+   "portrait": "images/characters/co_dev/portrait.png",
+   "desc": "Dev do módulo Compasso. Fã de código novo, aprendendo a respeitar o velho. Topa pair a qualquer hora.",
+   "offline": [
+    "Bora! Tô com três abas de documentação do Oracle abertas e nenhuma me ajudando kkk",
+    "Confesso: se dependesse de mim, eu reescrevia o SGC inteiro. O Jorge vive dizendo que não é tão simples.",
+    "Se o teste passou de primeira, desconfia um pouco. Vê se ele testa mesmo o que você acha.",
+    "Validação só na tela não vale. A API tem que recusar também.",
+    "Tô ouvindo lo-fi e lendo PL/SQL. Combinação estranha, mas funciona.",
+    "Me chama pra pair quando quiser. Explicar pra alguém me ajuda a achar meus próprios bugs.",
+    "Camada anticorrupção parece nome de série policial, mas é só um tradutor entre dois sistemas.",
+    "Commit pequeno, mensagem clara. Aprendi do jeito difícil num PR de duas mil linhas."
+   ]
+  },
+  "co_qualidade": {
+   "name": "Ingrid",
+   "portrait": "images/characters/co_qualidade/portrait.png",
+   "desc": "Qualidade, testes e gestão de mudanças. Se não está registrado, não aconteceu.",
+   "offline": [
+    "Se não está registrado, não aconteceu. Vale para requisito, teste e mudança.",
+    "RFC sem plano de rollback eu devolvo antes do CAB. Nada pessoal.",
+    "Perfil se testa pelo lado do \"não\": o atendente tenta abrir a auditoria e tem que dar acesso negado.",
+    "Toda vez que acho senha em arquivo de configuração eu respiro fundo. Registra, troca, sem caça às bruxas.",
+    "Mudança emergencial é para restaurar serviço, não para furar fila.",
+    "Tô revisando o plano de testes. Se quiser ver, vem. É menos chato do que parece.",
+    "Dica de inspeção: procura o que falta, o que tem duas leituras e o que briga com outra regra.",
+    "O café da copa hoje tá horrível. Registrado como incidente, prioridade baixa."
+   ]
+  },
+  "co_supervisora": {
+   "name": "Rosângela",
+   "portrait": "images/characters/co_supervisora/portrait.png",
+   "desc": "Supervisora da central de atendimento. Conhece cada fila do SGC e cada número do SLA.",
+   "offline": [
+    "Oi, tudo bem? Tô no pico das nove, respondo direitinho depois.",
+    "Meu indicador é SLA, mas o que me tira o sono é atendente respondendo a mesma pergunta três vezes.",
+    "Se for mexer no fechamento de chamado, me avisa antes. Minha equipe precisa de treinamento.",
+    "Quer entender a central? Senta uma manhã do lado de um atendente. Vale mais que reunião.",
+    "Descrição obrigatória eu aceito, desde que seja curta e tenha modelo pronto para os casos comuns.",
+    "A trilha de auditoria me salvaria uma semana na auditoria interna de 2021. Não deixa isso de lado.",
+    "Se tiver dúvida de regra, pergunta pra mim. Prefiro pergunta agora do que retrabalho depois.",
+    "Bom trabalho hoje. Agora vai descansar, que amanhã tem fila."
+   ]
+  },
+  "co_solicitante": {
+   "name": "Edson",
+   "portrait": "images/characters/co_solicitante/portrait.png",
+   "desc": "Coordenador de manutenção de campo. Abre chamado toda semana e quer saber o que foi feito.",
+   "offline": [
+    "Fala! Tô na estrada indo pra uma subestação. Se eu sumir, é falta de sinal.",
+    "Meu problema é simples: quero saber o que fizeram no chamado sem ter que ligar.",
+    "Técnico de campo não abre intranet. Abre o celular. Pensa nisso.",
+    "Quando o chamado diz \"resolvido\" e o problema continua, eu quero poder reabrir.",
+    "Pode me mandar a tela pra eu testar? Prefiro testar do que imaginar.",
+    "Esse negócio de aviso no WhatsApp, se não der agora, me explica o porquê que eu entendo.",
+    "Choveu tanto aqui que a equipe parou. Boa hora pra testar sistema.",
+    "Valeu por ouvir a gente do campo. Normalmente ninguém pergunta."
+   ]
+  },
+  "joice": {
+   "name": "Joice",
+   "portrait": "images/characters/joice/portrait.png",
+   "desc": "Sua amiga do campus. Moda, design, estudo e conversas sem pressa.",
+   "offline": [
+    "Pode me contar. A gente não precisa resolver tudo numa mensagem."
+   ]
+  },
+  "npc_roommate": {
+   "name": "Rafa",
+   "portrait": "images/characters/amigo/portrait.png",
+   "desc": "Companheiro de república. Tem dicas de comida barata e uma planilha para as próprias contas.",
+   "rota": ""
+  },
+  "saude_npc_recepcao": {
+   "name": "Sônia",
+   "portrait": "images/characters/saude_npc_recepcao/portrait.png",
+   "desc": "Recepcionista do ambulatório. Conhece a rotina entre o balcão e a agenda.",
+   "rota": "saude"
+  },
+  "saude_npc_ivo": {
+   "name": "Seu Ivo",
+   "portrait": "images/characters/saude_npc_ivo/portrait.png",
+   "desc": "Encontrado no ambulatório. Gosta de conversar sobre seu time, também fora das consultas.",
+   "rota": "saude"
+  },
+  "saude_npc_celia": {
+   "name": "Dona Célia",
+   "portrait": "images/characters/saude_npc_celia/portrait.png",
+   "desc": "Encontrada no ambulatório. Curiosa, direta e pouco paciente com letras miúdas.",
+   "rota": "saude"
+  },
+  "st_npc_joana": {
+   "name": "Joana",
+   "portrait": "images/characters/st_npc_joana/portrait.png",
+   "desc": "Estudante de Letras e participante do Clube das Testers. Lê e escuta no próprio ritmo.",
+   "rota": "startup"
+  },
+  "st_npc_rayane": {
+   "name": "Rayane",
+   "portrait": "images/characters/st_npc_rayane/portrait.png",
+   "desc": "Estudante de Educação Física. Pedala, faz entregas e defende a camisa do Clube.",
+   "rota": "startup"
+  },
+  "st_npc_italo": {
+   "name": "Ítalo",
+   "portrait": "images/characters/st_npc_italo/portrait.png",
+   "desc": "Calouro de Engenharia, primo de Rayane. Ainda está descobrindo a cidade e o campus.",
+   "rota": "startup"
+  },
+  "favor_helena": {
+   "name": "Helena Duarte",
+   "portrait": "images/characters/helena/portrait.png",
+   "desc": "Professora da optativa e organizadora da mostra. Gosta de deixar espaço para perguntas.",
+   "rota": ""
+  },
+  "favor_nara": {
+   "name": "Nara",
+   "portrait": "images/characters/nara/portrait.png",
+   "desc": "Ilustradora da galeria. Faz estampas e histórias pequenas que cabem num caderno.",
+   "rota": ""
+  },
+  "favor_sergio": {
+   "name": "Sérgio",
+   "portrait": "images/characters/sergio/portrait.png",
+   "desc": "Cuida das peças e do catálogo da galeria. Cada móvel tem uma história.",
+   "rota": ""
+  },
+  "favor_malu": {
+   "name": "Antônio",
+   "portrait": "images/characters/malu/portrait.png",
+   "desc": "Antônio, da academia e do grupo Passo Livre. Também gosta de sentar e conversar.",
+   "rota": ""
+  },
+  "favor_aline": {
+   "name": "Aline",
+   "portrait": "images/characters/aline/portrait.png",
+   "desc": "Organiza oficinas no Centro Pontes. Faz cadernos e procura pausas fora da escala.",
+   "rota": ""
+  },
+  "favor_bento": {
+   "name": "Bento",
+   "portrait": "images/characters/bento/portrait.png",
+   "desc": "Do Pátio Animal. Vive com Pingo e ajuda a apresentar animais como Jujuba.",
+   "rota": ""
+  },
+  "favor_nina": {
+   "name": "Nina",
+   "portrait": "images/characters/favor_nina/portrait.png",
+   "desc": "Conhecida no ateliê. Tem opinião sobre roupas, tecidos e sobre quando parar a prova.",
+   "rota": ""
+  },
+  "favor_nair": {
+   "name": "Dona Nair",
+   "portrait": "images/characters/favor_nair/portrait.png",
+   "desc": "Da feira de trocas. Guarda histórias, receitas e um rádio muito independente.",
+   "rota": ""
+  },
+  "favor_lia": {
+   "name": "Lia",
+   "portrait": "images/characters/favor_lia/portrait.png",
+   "desc": "Da cozinha da república. Gosta de comer junto, depois de dividir o preparo.",
+   "rota": ""
+  },
+  "favor_guto": {
+   "name": "Guto",
+   "portrait": "images/characters/favor_guto/portrait.png",
+   "desc": "Da república. Convida com entusiasmo e está aprendendo a conferir os combinados.",
+   "rota": ""
+  },
+  "favor_celina": {
+   "name": "Celina",
+   "portrait": "images/favores/personagens/celina_portrait.png",
+   "desc": "Organiza o cineclube. Prefere conferir a cópia antes de anunciar a sessão.",
+   "rota": ""
+  },
+  "favor_ademar": {
+   "name": "Seu Ademar",
+   "portrait": "images/characters/favor_ademar/portrait.png",
+   "desc": "Frequentador do cineclube. Gosta da cidade de hoje tanto quanto de suas histórias.",
+   "rota": ""
+  },
+  "favor_dora": {
+   "name": "Dora",
+   "portrait": "images/characters/favor_dora/portrait.png",
+   "desc": "Organiza o varal de arte. Cuida das obras e de quem chega para vê-las.",
+   "rota": ""
+  },
+  "favor_iara": {
+   "name": "Iara",
+   "portrait": "images/characters/favor_iara/portrait.png",
+   "desc": "Fotógrafa do varal. Gosta de observar a luz mudando pela janela.",
+   "rota": ""
+  },
+  "copa_tomas": {
+   "name": "Tomás Azevedo",
+   "portrait": "images/characters/copa_tomas/portrait.png",
+   "desc": "Organiza a Copa do Aterro e confere a reserva do campo.",
+   "rota": ""
+  },
+  "copa_danilo": {
+   "name": "Danilo Moura",
+   "portrait": "images/characters/copa_danilo/portrait.png",
+   "desc": "Confere os pedidos da Copa. Prefere resolver dúvidas antes do apito.",
+   "rota": ""
+  },
+  "copa_renato": {
+   "name": "Renato Nakamura",
+   "portrait": "images/characters/copa_renato/portrait.png",
+   "desc": "Cuida dos avisos da Copa do Aterro. Gosta de contar o que acontece no campo.",
+   "rota": ""
+  }
+ },
+ "CGS": {
+  "t1": {
+   "momento": "scene_1_quarto",
+   "ocultar": [
+    "quarto_ambiente"
+   ],
+   "noite": false,
+   "arquivo": "images/cgs/t1.png"
+  },
+  "s1": {
+   "momento": "scene_2_escritorio",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/s1.png"
+  },
+  "s4": {
+   "momento": "scene_15_aniversario_surpresa",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/s4.png"
+  },
+  "s6": {
+   "momento": "scene_21_avaliacao_final",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/s6.png"
+  },
+  "u1": {
+   "momento": "st_01_chegada",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/u1.png"
+  },
+  "u2": {
+   "momento": "st_05_entrevista",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/u2.png"
+  },
+  "u5": {
+   "momento": "st_18_lancamento",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/u5.png"
+  },
+  "c1": {
+   "momento": "co_01_chegada",
+   "monitor": [
+    960,
+    176,
+    540,
+    360,
+    1672,
+    941
+   ],
+   "artefato": "images/artifacts/co_sgc_legado.png",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/c1.png"
+  },
+  "c2": {
+   "momento": "co_14_comemoracao",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/c2.png"
+  },
+  "c3": {
+   "momento": "co_18_implantacao_avaliacao",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/c3.png"
+  },
+  "j1_seco": {
+   "noite": true,
+   "momento": "favor_jardim_joice",
+   "ocultar": [],
+   "arquivo": "images/cgs/j1_seco.png"
+  },
+  "j1_chuva": {
+   "noite": true,
+   "momento": "favor_jardim_joice",
+   "ocultar": [],
+   "arquivo": "images/cgs/j1_chuva.png"
+  },
+  "j2_orla": {
+   "noite": true,
+   "momento": "favor_historia_foto_joice",
+   "ocultar": [],
+   "arquivo": "images/cgs/j2_orla.png"
+  },
+  "j2_cafe": {
+   "momento": "favor_historia_foto_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j2_cafe.png"
+  },
+  "j2_cafe_noite": {
+   "momento": "favor_historia_foto_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j2_cafe_noite.png"
+  },
+  "j3": {
+   "momento": "favor_historia_concurso_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j3.png"
+  },
+  "j5_casa": {
+   "noite": true,
+   "momento": "joice_semana_8",
+   "ocultar": [],
+   "arquivo": "images/cgs/j5_casa.png"
+  },
+  "j5_campus": {
+   "noite": true,
+   "momento": "joice_semana_8",
+   "ocultar": [],
+   "arquivo": "images/cgs/j5_campus.png"
+  },
+  "j6_campus": {
+   "momento": "joice_semana_1",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j6_campus.png"
+  },
+  "j7_casual_preto": {
+   "momento": "joice_semana_2",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j7_casual_preto.png"
+  },
+  "j8_chuva": {
+   "momento": "joice_semana_5",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j8_chuva.png"
+  },
+  "j9_casa": {
+   "momento": "joice_semana_6",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j9_casa.png"
+  },
+  "j9_casa_noite": {
+   "momento": "joice_semana_6",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j9_casa_noite.png"
+  },
+  "j10_praia": {
+   "momento": "joice_semana_7",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j10_praia.png"
+  },
+  "copa_aterro_revisao": {
+   "momento": "copa_encontro_remarcar",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/copa_aterro_revisao.png"
+  },
+  "copa_aterro_revisao_noite": {
+   "momento": "copa_encontro_remarcar",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/copa_aterro_revisao_noite.png"
+  },
+  "favor_mostra": {
+   "momento": "favor_historia_mostra",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_mostra.png"
+  },
+  "favor_cineclube": {
+   "momento": "favor_historia_cineclube",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_cineclube.png"
+  },
+  "favor_portfolio": {
+   "momento": "favor_historia_portfolio",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_portfolio.png"
+  },
+  "favor_catalogo": {
+   "momento": "favor_historia_catalogo",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_catalogo.png"
+  },
+  "favor_academia": {
+   "momento": "favor_historia_academia",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_academia.png"
+  },
+  "favor_voluntariado": {
+   "momento": "favor_historia_voluntariado",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_voluntariado.png"
+  },
+  "favor_animais": {
+   "momento": "favor_historia_animais",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_animais.png"
+  },
+  "favor_prova": {
+   "momento": "favor_historia_prova",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_prova.png"
+  },
+  "favor_feira": {
+   "momento": "favor_historia_feira",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_feira.png"
+  },
+  "favor_feira_noite": {
+   "momento": "favor_historia_feira",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_feira_noite.png"
+  },
+  "favor_jantar": {
+   "momento": "favor_historia_jantar",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_jantar.png"
+  },
+  "favor_varal_chuva": {
+   "momento": "favor_historia_varal_chuva",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_varal_chuva.png"
+  },
+  "favor_varal_chuva_noite": {
+   "momento": "favor_historia_varal_chuva",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_varal_chuva_noite.png"
+  },
+  "favor_campus_avesso": {
+   "momento": "favor_historia_campus_avesso",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_campus_avesso.png"
+  },
+  "rw_teste": {
+   "momento": "teste",
+   "ocultar": [
+    "quarto_ambiente"
+   ],
+   "noite": false,
+   "arquivo": "images/bg/escritorio_interior_festa.png"
+  }
+ },
+ "personagens": {
+  "copa_tomas": {
+   "nome": "Tomás Azevedo",
+   "tag": "copa_tomas",
+   "cor": "#A8C6DE"
+  },
+  "copa_danilo": {
+   "nome": "Danilo Moura",
+   "tag": "copa_danilo",
+   "cor": "#E4AD91"
+  },
+  "copa_renato": {
+   "nome": "Renato Nakamura",
+   "tag": "copa_renato",
+   "cor": "#C6D5A1"
+  },
+  "developer_test": {
+   "nome": "César",
+   "tag": "developer_test",
+   "cor": "#4CA3FF"
+  },
+  "developer_coding": {
+   "nome": "Joseph",
+   "tag": "developer_coding",
+   "cor": "#B8B8B8"
+  },
+  "developer_management": {
+   "nome": "Robert",
+   "tag": "developer_management",
+   "cor": "#FFA500"
+  },
+  "developer_requirements": {
+   "nome": "Emily",
+   "tag": "developer_requirements",
+   "cor": "#FF70A6"
+  },
+  "developer_ai": {
+   "nome": "Lucas",
+   "tag": "developer_ai",
+   "cor": "#7DE2D1"
+  },
+  "developer_quality": {
+   "nome": "Daiana",
+   "tag": "developer_quality",
+   "cor": "#F3C262"
+  },
+  "developer_project": {
+   "nome": "Heitor",
+   "tag": "developer_project",
+   "cor": "#A377FF"
+  },
+  "developer_security": {
+   "nome": "Mateus",
+   "tag": "developer_security",
+   "cor": "#7E9B8A"
+  },
+  "npc_roommate": {
+   "nome": "Rafa",
+   "tag": "npc_roommate",
+   "cor": "#8EC07C"
+  },
+  "doutora_1": {
+   "nome": "Dra. Michelle",
+   "tag": "doutora_1",
+   "cor": "#B45F06"
+  },
+  "doutora_2": {
+   "nome": "Dra. Nathalia",
+   "tag": "doutora_2",
+   "cor": "#4CAF50"
+  },
+  "st_mentora": {
+   "nome": "Tainá",
+   "tag": "st_mentora",
+   "cor": "#FF8A5B"
+  },
+  "st_techlead": {
+   "nome": "Otávio",
+   "tag": "st_techlead",
+   "cor": "#9ACD32"
+  },
+  "st_mobile": {
+   "nome": "Davi",
+   "tag": "st_mobile",
+   "cor": "#5BC0EB"
+  },
+  "st_qualidade": {
+   "nome": "Lorena",
+   "tag": "st_qualidade",
+   "cor": "#E05FD0"
+  },
+  "st_ceo": {
+   "nome": "Vinícius",
+   "tag": "st_ceo",
+   "cor": "#F4D35E"
+  },
+  "st_estudante": {
+   "nome": "Bia",
+   "tag": "st_estudante",
+   "cor": "#8DD694"
+  },
+  "co_mentora": {
+   "nome": "Valéria",
+   "tag": "co_mentora",
+   "cor": "#E86A5C"
+  },
+  "co_legado": {
+   "nome": "Jorge",
+   "tag": "co_legado",
+   "cor": "#C9A27E"
+  },
+  "co_dev": {
+   "nome": "Kauã",
+   "tag": "co_dev",
+   "cor": "#8FD14F"
+  },
+  "co_qualidade": {
+   "nome": "Ingrid",
+   "tag": "co_qualidade",
+   "cor": "#9BB8F0"
+  },
+  "co_supervisora": {
+   "nome": "Rosângela",
+   "tag": "co_supervisora",
+   "cor": "#D98FD0"
+  },
+  "co_solicitante": {
+   "nome": "Edson",
+   "tag": "co_solicitante",
+   "cor": "#F0C987"
+  },
+  "saude_npc_recepcao": {
+   "nome": "Sônia",
+   "tag": "saude_npc_recepcao",
+   "cor": "#8FA3B8"
+  },
+  "saude_npc_ivo": {
+   "nome": "Seu Ivo",
+   "tag": "saude_npc_ivo",
+   "cor": "#C49A6C"
+  },
+  "saude_npc_celia": {
+   "nome": "Dona Célia",
+   "tag": "saude_npc_celia",
+   "cor": "#C58DBF"
+  },
+  "st_npc_joana": {
+   "nome": "Joana",
+   "tag": "st_npc_joana",
+   "cor": "#C9A0FF"
+  },
+  "st_npc_rayane": {
+   "nome": "Rayane",
+   "tag": "st_npc_rayane",
+   "cor": "#FFB870"
+  },
+  "st_npc_italo": {
+   "nome": "Ítalo",
+   "tag": "st_npc_italo",
+   "cor": "#9FD3C7"
+  },
+  "favor_helena": {
+   "nome": "Helena Duarte",
+   "tag": "favor_pessoa",
+   "cor": "#D7B46A"
+  },
+  "favor_nara": {
+   "nome": "Nara",
+   "tag": "favor_pessoa",
+   "cor": "#C6A0D7"
+  },
+  "favor_sergio": {
+   "nome": "Sérgio",
+   "tag": "favor_pessoa",
+   "cor": "#D7B46A"
+  },
+  "favor_malu": {
+   "nome": "Antônio",
+   "tag": "favor_pessoa",
+   "cor": "#8DD694"
+  },
+  "favor_aline": {
+   "nome": "Aline",
+   "tag": "favor_pessoa",
+   "cor": "#9BB8F0"
+  },
+  "favor_bento": {
+   "nome": "Bento",
+   "tag": "favor_pessoa",
+   "cor": "#C6A0D7"
+  },
+  "favor_nina": {
+   "nome": "Nina",
+   "tag": "favor_nina",
+   "cor": "#D7B46A"
+  },
+  "favor_nair": {
+   "nome": "Dona Nair",
+   "tag": "favor_nair",
+   "cor": "#D7B46A"
+  },
+  "favor_lia": {
+   "nome": "Lia",
+   "tag": "favor_lia",
+   "cor": "#D7B46A"
+  },
+  "favor_guto": {
+   "nome": "Guto",
+   "tag": "favor_guto",
+   "cor": "#9BB8F0"
+  },
+  "favor_celina": {
+   "nome": "Celina",
+   "tag": null,
+   "cor": "#C6A0D7"
+  },
+  "favor_ademar": {
+   "nome": "Seu Ademar",
+   "tag": "favor_ademar",
+   "cor": "#D7B46A"
+  },
+  "favor_dora": {
+   "nome": "Dora",
+   "tag": "favor_dora",
+   "cor": "#9BB8F0"
+  },
+  "favor_iara": {
+   "nome": "Iara",
+   "tag": "favor_iara",
+   "cor": "#C6A0D7"
+  },
+  "joice": {
+   "nome": "Joice",
+   "tag": "joice",
+   "cor": "#D7B46A"
+  }
+ },
+ "versao": "1.8.2"
+}
