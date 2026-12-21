@@ -1,5 +1,15 @@
 # Publicações no itch.io
 
+## Edição web 1.8.2 · 21/12/2026
+
+O Butler confirmou o build `2799316` no canal `web`, upload `20555053`. O botão **Run game** passou a apontar para esse build e o HTML do jogo respondeu com HTTP 200. A edição usa a revisão local `26582194` com a versão do jogo ajustada para `1.8.2` e reúne as correções de dezembro no mapa, na agenda, no tocador e nas três campanhas. [Relatório da revisão](validacao/revisao-2026-12-12.md)
+
+O lint do Ren’Py 8.5.3 e os 54 testes de agenda e rotina passaram. O ZIP passou na verificação de integridade, com 672 arquivos e 397.023.861 bytes. A validação local no Chromium cobriu currículo, rotação, candidatura, escrita, evidência, chamado e campus nas três campanhas, com os perfis Pixel 7 e iPhone 13.
+
+O [pacote web e seu SHA-256](<X:/Releases/Requirements-Whisper/1.8.2/>) foram arquivados localmente. Os downloads de Windows, Linux e macOS exibem a edição `1.8.1-epilogo`. O texto público ainda menciona `1.8.0-trilhas`.
+
+As pastas temporárias da compilação concluída, do teste e do envio foram removidas. A política de execução bloqueou a exclusão da pasta da tentativa interrompida, `X:/dev-tmp/Requirements-Whisper/itch-web-build/release-tyzkm2_4`. Esta publicação dispensou Docker e worktrees.
+
 ## Edição 1.8.1-epilogo · 22/11/2026
 
 A edição publicada inclui o quarto interativo do fim do estágio, as pistas de favor, o tocador e as correções de áudio e de toque. A versão `1.8.1-epilogo` vem de `game/options.rpy` na revisão `e6b4c779`. O Butler e a consulta pública do itch.io confirmaram a edição nos quatro canais.
