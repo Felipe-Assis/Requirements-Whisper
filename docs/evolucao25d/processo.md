@@ -90,3 +90,16 @@ não gastaram geração. Os prompts estão em `prompts/` e as montagens das cama
 
 Quatro imagens, nenhuma refeita, 149.322 tokens no log do Codex: duas folhas de rosto (12 poses), um fundo e
 uma folha de peças. As peças pesam 240 KB (rostos), 391 KB (fundo) e cerca de 60 KB (frente).
+
+## Situação em 22/12/2026
+
+Todos os desenhos usados na história têm rosto vivo: 308 poses (incluídas as do piloto). Em 16 delas
+os olhos já estão fechados no desenho e só a boca mexe (`SEM_PISCAR` em `tools/rostos/recortar.py`).
+Três ficam paradas por serem bocejo ou gargalhada (`PARADOS`): `amigo/base.png`, `joice/campus_laugh.png`
+e `npc_roommate_retorno.png`. Retratos do telefone e os originais sem uso de `st_qualidade` e
+`st_estudante` (substituídos pelos de `evolucao/harmonizacao`) ficam fora.
+
+Custo desta leva: 50 folhas geradas (6 cabeças cada), 1,65 milhão de tokens, nenhuma refação de imagem.
+
+Cabeça inclinada ou olhos quase fechados fazem o detector falhar ou errar a região: confira a folha e
+passe as caixas com `--ajustes`.

@@ -7,6 +7,7 @@
 # que use um desses arquivos vira um RostoVivo sozinha: cenas, apelidos de pose
 # e figurinos não precisam mudar. Sprite sem entrada no JSON continua parado.
 # Quem mostra o arquivo direto, sem imagem declarada, chama rosto_vivo(arquivo).
+# Os colegas dos favores dividem o tag favor_pessoa: "quem" é o id de quem fala.
 #
 # Piscar: intervalos sorteados por personagem, às vezes duplo. A agenda é da
 # personagem e não da pose, então trocar de expressão não recomeça o piscar.
@@ -49,14 +50,26 @@ init -1 python:
         fala_agenda = _rv_agenda(7, FALAR - 0.4, (0.05, 0.1), lambda r: (r.uniform(0.09, 0.17), r.uniform(0.08, 0.2)))
         # (início, duração) da fala atual. Na classe: não entra em save nem rollback.
         fala = (0.0, 0.0)
+        falante = None
+        quem = None
 
-        def __init__(self, arquivo, pecas, tag=None, **kwargs):
+        def __init__(self, arquivo, pecas, tag=None, quem=None, **kwargs):
             super(RostoVivo, self).__init__(**kwargs)
             self.filename = arquivo
             self.tag = tag
+            self.quem = quem
             self.base = Image(arquivo)
             self.pecas = {nome: (Image(p["arquivo"]), tuple(p["pos"])) for nome, p in pecas.items()}
-            self.agenda = _rv_agenda(tag or arquivo, self.PISCAR - 7, (0.8, 4.0), _rv_piscadas)
+            self.agenda = _rv_agenda(quem or tag or arquivo, self.PISCAR - 7, (0.8, 4.0), _rv_piscadas)
+
+        def fala_dela(self):
+            if self.quem:
+                falante = RostoVivo.falante
+                if falante == self.quem:
+                    return True
+                if falante and falante.startswith("favor_"):
+                    return False
+            return bool(self.tag) and renpy.get_say_image_tag() == self.tag
 
         def trocas(self, agora):
             """(peças à mostra, segundos até mudar ou None se nada vai mudar)."""
@@ -69,7 +82,7 @@ init -1 python:
                     mostra.append("olhos")
             inicio, duracao = RostoVivo.fala
             t = agora - inicio
-            if "boca" in self.pecas and 0 <= t < duracao and self.tag and renpy.get_say_image_tag() == self.tag:
+            if "boca" in self.pecas and 0 <= t < duracao and self.fala_dela():
                 trocada, falta = _rv_estado(self.fala_agenda, self.FALAR, t)
                 if trocada:
                     mostra.append("boca")
@@ -102,16 +115,17 @@ init -1 python:
             segundos = letras * 0.06
             if _preferences.text_cps:
                 segundos = max(segundos, letras / float(_preferences.text_cps))
+            RostoVivo.falante = renpy.store._last_say_who
             RostoVivo.fala = (renpy.display.core.get_time(), min(RostoVivo.FALAR, max(0.6, segundos)))
 
     config.all_character_callbacks.append(rosto_fala)
 
     ROSTOS = _rv_json.loads(renpy.file("data/rostos.json").read().decode("utf-8"))
 
-    def rosto_vivo(arquivo, tag=None):
+    def rosto_vivo(arquivo, tag=None, quem=None):
         """O sprite com rosto vivo, ou a imagem comum se não houver recortes."""
         pecas = ROSTOS.get(arquivo)
-        return RostoVivo(arquivo, pecas, tag) if pecas else Image(arquivo)
+        return RostoVivo(arquivo, pecas, tag, quem) if pecas else Image(arquivo)
 
 # Depois de todas as declarações "image" (init 500).
 init 900 python hide:
