@@ -51,7 +51,7 @@ transform cam25_volta(t):
 
 # O fundo e o que é desenhado sobre ele numa imagem do tamanho da tela: os dois
 # recuam juntos. Fora daqui, um objeto se move com os personagens.
-define CAM25_NO_FUNDO = ("bg", "cena_olhar_adereco")
+define CAM25_NO_FUNDO = ("bg", "cena_olhar_adereco", "quadro_cena")
 
 init python:
 

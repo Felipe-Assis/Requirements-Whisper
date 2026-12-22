@@ -21,11 +21,13 @@ label st_01_chegada:
 
     show st_mentora neutral at center_zoom
     with dissolve
+    $ cam25_foco(0.5)
     st_mentora "Oi! [player_name], né? Eu sou a Tainá, head de produto. Boas-vindas à GranaGo!"
     $ add_contact("st_mentora")
     $ add_friendship_point("st_mentora", 1)
     st_mentora "A gente é sete pessoas. Aqui todo mundo faz um pouco de tudo."
     st_mentora "Eu cuido do produto e dos requisitos, mas já respondi suporte, já escrevi texto de botão e já carreguei caixa na mudança."
+    $ cam25_sai()
     st_mentora "Bora conhecer o time? Começando por quem tem menos tempo."
     $ advance_minutes(10)
 
@@ -38,7 +40,9 @@ label st_01_chegada:
     st_techlead "Prazer, [player_name]. Cuido da API, da infraestrutura e de tudo que guarda dado de alguém."
     $ add_contact("st_techlead")
     $ add_friendship_point("st_techlead", 1)
+    $ cam25_foco(0.52)
     st_techlead "Veja bem: aqui você vai ouvir muita ideia boa. Antes de construir qualquer uma, pergunta que caminho o dado faz. Isso já evita metade dos problemas."
+    $ cam25_sai()
     st_techlead "Agora me dão licença. Investidor não espera, e o café esfria."
     hide st_techlead
     with dissolve
