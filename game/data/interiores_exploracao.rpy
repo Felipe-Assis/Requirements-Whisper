@@ -190,7 +190,7 @@ init 2 python:
         # co_01: o calendário que Ingrid aponta e a mesa que Valéria oferece.
         "corporativo_andar": {
             "nome": _("12º andar · Sistemas Corporativos"),
-            "arquivo": "images/bg/compasso_escritorio_manha_ocupado.png",
+            "arquivo": "images/bg/profundidade/compasso_escritorio_manha_ocupado.webp",
             "ordem": ["calendario", "mesa", "manual"],
             "adereco": _CENA_CALENDARIO_CO + [_CENA_PLACA_CO],
             "adereco_feito": _CENA_CALENDARIO_CO + [dict(_CENA_PLACA_CO, giro=0)],

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "co_manha_ocupado",
+  "refs": [
+   "game/images/bg/compasso_escritorio_manha_ocupado.png"
+  ],
+  "prompt": "A imagem 1 é um cenário de visual novel, 1536x1024. Edite a imagem 1 arrumando só o primeiro plano. TUDO o que não é citado abaixo fica no mesmo lugar e tamanho de pixels (ângulo, teto, janelas, vista, armários da esquerda com a jiboia, sala de vidro do fundo, plantas, pessoas, mesas, monitores, carpete, luz da manhã). MUDE SÓ ISTO: (a) tire a cadeira de escritório grande do canto inferior direito, mostrando inteiros o painel da mesa, o gaveteiro, os pés da mesa e o carpete que estariam atrás dela; (b) tire a mesa e a cadeira cortadas no canto inferior esquerdo, com a divisória, os fichários e a bandeja que estão sobre essa mesa, mostrando no lugar o carpete e a base dos armários cinza, de modo que o corredor fique largo e livre em primeiro plano à esquerda; a segunda mesa da esquerda, mais ao fundo, continua inteira; (c) a mesa da frente à direita continua exatamente onde está, com o monitor, o porta-canetas, a bandeja com papéis e o vaso nas mesmas posições; (d) faixas suaves de luz da janela no carpete livre. Sem pessoas novas, sem texto legível, sem logotipo. Mesmo traço a lápis, textura de papel e paleta. Saída em 1536x1024."
+ },
+ {
+  "id": "co_manha",
+  "refs": [
+   "game/images/bg/profundidade/compasso_escritorio_manha_ocupado.webp"
+  ],
+  "prompt": "A imagem 1 é um cenário de visual novel, 1536x1024. Edite a imagem 1 tirando SÓ as três pessoas e deixando o andar vazio, antes do expediente. TUDO o que não é citado fica no mesmo lugar e tamanho de pixels (ângulo, teto, janelas, vista, armários com a jiboia, sala de vidro, plantas, mesas, monitores, cadeiras, carpete, luz da manhã). MUDE SÓ ISTO: (a) tire a mulher de coque e o homem das mesas da esquerda e o homem de camisa verde da mesa do meio; as cadeiras deles continuam onde estão, vazias, inteiras, de costas para nós; (b) desligue todos os monitores, com a tela cinza-escura lisa, inclusive o da mesa da frente; (c) tire o copo e o caderno aberto da mesa da esquerda. Não acrescente nada. Sem texto, sem logotipo. Mesmo traço a lápis, textura de papel e paleta. Saída em 1536x1024."
+ },
+ {
+  "id": "co_frente",
+  "refs": [
+   "game/images/bg/compasso_escritorio_manha_ocupado.png"
+  ],
+  "prompt": "A imagem anexada é a referência de estilo, materiais, luz e paleta (cenário de visual novel: andar corporativo num prédio alto, concreto, cinza, janelas grandes, plantas). Gere em 1536x1024 uma FOLHA DE PEÇAS com TRÊS objetos separados, para serem recortados e usados como primeiro plano, bem perto da câmera, na frente dos personagens. Fundo magenta puro e liso #FF00FF em toda a área vazia, inclusive entre folhas e hastes, com pelo menos 90 px de magenta entre os objetos. PEÇA 1, à esquerda, ocupando toda a altura da imagem (cortada em cima e embaixo pela borda), com cerca de 260 px de largura: a quina de uma coluna de concreto claro com juntas finas, vista de perto, com um extintor de incêndio vermelho pequeno preso num suporte na face da frente, a 55% da altura contando de cima, e uma plaquinha branca lisa acima dele. PEÇA 2, no centro, ocupando toda a altura da imagem, com cerca de 420 px de largura: uma ficus-lira alta num vaso cinza de fibra, com tronco fino e folhas grandes concentradas na metade de cima; o vaso fica embaixo, cortado pela borda inferior. PEÇA 3, à direita, ocupando toda a altura da imagem, com cerca de 330 px de largura: um cabideiro de pé de metal preto com um paletó cinza pendurado e um guarda-chuva azul-marinho fechado. Mesmo traço com contorno escuro a lápis, textura leve de papel e cores suaves da referência. Sem sombra no chão, sem piso, sem parede, sem pessoas, sem texto, sem brilho magenta nos objetos."
+ }
+]

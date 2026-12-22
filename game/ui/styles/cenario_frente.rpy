@@ -29,6 +29,12 @@ init python:
     frente_registra("startup_coworking", "startup_coworking_tarde", tom="#f0c49a")
     frente_registra("startup_coworking", "startup_coworking_noite", tom="#7d7278")
 
+    # Compasso: só a coluna da entrada; à direita estão a mesa e a vista.
+    frente_registra("compasso_escritorio", "compasso_escritorio_manha", "compasso_escritorio_manha_ocupado")
+    frente_registra("compasso_escritorio", "compasso_escritorio_tarde", "compasso_escritorio_tarde_ocupado", tom="#dfe3ee")
+    frente_registra("compasso_escritorio", "compasso_escritorio_festa", tom="#d6c4cc")
+    frente_registra("compasso_escritorio", "compasso_escritorio_noite", "compasso_escritorio_noite_ocupado", tom="#9c9898")
+
 # Camada própria, e não master: várias telas contam quem está em cena pelas
 # tags de master. Fica abaixo da camada "cg" (scripts/mechanics/cgs.rpy).
 init -1 python:
@@ -50,6 +56,15 @@ init python:
     def frente_cenario():
         """Nome do cenário cuja camada deve estar à mostra, ou None."""
         nome = " ".join(renpy.get_attributes("bg", layer="master") or ())
+        if not nome:
+            # scene expression "bg x" as bg: o nome só existe na referência à
+            # imagem, dentro dos transforms (e da caixa da câmera 2.5D).
+            fundo = renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")
+            while isinstance(fundo, (renpy.display.motion.Transform, renpy.display.layout.MultiBox)):
+                fundo = fundo.child if isinstance(fundo, renpy.display.motion.Transform) else (fundo.children or [None])[0]
+            referencia = getattr(fundo, "name", None)
+            if isinstance(referencia, tuple) and referencia[:1] == ("bg",):
+                nome = " ".join(referencia[1:])
         if nome not in CENARIO_FRENTE or getattr(store, "cg_ativa", None):
             return None
         for tag in renpy.get_showing_tags("master"):
