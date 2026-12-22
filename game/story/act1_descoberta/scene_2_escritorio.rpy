@@ -15,12 +15,14 @@ label scene_2_escritorio:
         "{i}Na recepção, uma jovem de sorriso simpático te espera, já segurando uma prancheta digital com anotações do projeto.{/i}"
 
         show developer_requirements enthusiastic at left_zoom
+        $ cam25_foco(0.2)
         developer_requirements "Olá! Você deve ser [player_name], certo? Que bom ter você no nosso time!"
         $ add_contact("developer_requirements")
         $ advance_minutes(2)
 
         developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software responsável pela parte de requisitos desse projeto."
         $ add_friendship_point("developer_requirements")
+        $ cam25_sai()
         $ cg_mostrar("s1")
         developer_requirements "Hoje vou te apresentar à equipe. Vamos conhecer quem vai te acompanhar nessa jornada?"
         $ advance_minutes(1)
@@ -80,8 +82,10 @@ label scene_2_escritorio:
         show developer_ai positive at center_zoom
         developer_requirements "Já [NOME_DEVELOPER_AI] é nosso entusiasta de IA e inovação."
         $ add_contact("developer_ai")
+        $ cam25_foco(0.5)
         developer_ai "E aí! Sou fissurado em IA, machine learning e inovação. Se tiver uma ideia maluca, me chama. Bora revolucionar esse sistema juntos, do requisito ao deploy!"
         $ add_friendship_point("developer_ai")
+        $ cam25_sai()
         pause 0.3
         hide developer_ai with dissolve
 
@@ -97,8 +101,10 @@ label scene_2_escritorio:
         # developer_requirements retoma a apresentação
         show developer_requirements neutral at left_zoom
         developer_requirements "O time todo está animado com o projeto! Vamos desenvolver um sistema inovador para acompanhamento de pacientes, baseado nos formulários do NETT e focado em saúde pulmonar."
+        $ cam25_foco(0.2)
         developer_requirements "Logo você vai participar de reuniões e poderá dar sugestões. O segredo aqui é colaboração, curiosidade e organização!"
         $ advance_minutes(4)
+        $ cam25_sai()
         developer_requirements "Fica à vontade para olhar a sala. O quadro da sprint é aquele ali, e as cópias do NETT estão na estante."
         hide developer_requirements
 

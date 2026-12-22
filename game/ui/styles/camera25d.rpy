@@ -49,6 +49,10 @@ transform cam25_volta(t):
     pause 0.1
     perspective None
 
+# O fundo e o que é desenhado sobre ele numa imagem do tamanho da tela: os dois
+# recuam juntos. Fora daqui, um objeto se move com os personagens.
+define CAM25_NO_FUNDO = ("bg", "cena_olhar_adereco")
+
 init python:
 
     def cam25_posicao(x, y, z):
@@ -68,23 +72,24 @@ init python:
         for t in renpy.get_at_list("bg", layer="master") or []:
             if "camera25d" not in str(getattr(getattr(t, "atl", None), "loc", "")):
                 return
-        # O nome não basta: várias cenas usam what= ou scene expression ... as bg.
-        # Tira os transforms e reaproveita o próprio fundo que está na tela.
-        fundo = renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")
-        while isinstance(fundo, renpy.display.motion.Transform):
-            fundo = fundo.child
-        if fundo is not None:
-            if not isinstance(fundo, renpy.display.layout.MultiBox):
-                # Há fundo mais alto que a tela e preso ao topo; a caixa do
-                # tamanho da tela o mantém onde a cena o desenhou.
-                fundo = Fixed(fundo)
-            renpy.show(("bg",) + (renpy.get_attributes("bg", layer="master") or ()), what=fundo, at_list=[transform])
+        for tag in CAM25_NO_FUNDO:
+            # O nome não basta: várias cenas usam what= ou scene expression ... as bg.
+            # Tira os transforms e reaproveita o próprio fundo que está na tela.
+            fundo = renpy.game.context().scene_lists.get_displayable_by_tag("master", tag)
+            while isinstance(fundo, renpy.display.motion.Transform):
+                fundo = fundo.child
+            if fundo is not None:
+                if not isinstance(fundo, renpy.display.layout.MultiBox):
+                    # Há fundo mais alto que a tela e preso ao topo; a caixa do
+                    # tamanho da tela o mantém onde a cena o desenhou.
+                    fundo = Fixed(fundo)
+                renpy.show((tag,) + (renpy.get_attributes(tag, layer="master") or ()), what=fundo, at_list=[transform])
 
     def cam25_corta():
         """Desliga na hora, mesmo no meio da volta. Sem efeito se a última
         câmera usada foi a 2D."""
         if store.cam25_camera:
-            renpy.show_layer_at([], layer="master", camera=True, reset=True)
+            cam_mostra([])
             fundo = renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")
             # Com a volta já terminada o fundo está no lugar: não mexe nele.
             if store.cam_ativo or (isinstance(fundo, renpy.display.motion.Transform) and fundo.state.zpos):
@@ -100,8 +105,10 @@ init python:
         t = cam_tempo(t)
         if not store.cam25_camera:
             # Sem isto a perspectiva herdaria o zoom e o deslocamento da 2D.
-            renpy.show_layer_at([], layer="master", camera=True, reset=True)
-        renpy.show_layer_at([cam25_move(*cam25_posicao(x, y, z), t=t)], layer="master", camera=True)
+            cam_mostra([])
+        px, py, pz = cam25_posicao(x, y, z)
+        renpy.show_layer_at([cam25_move(px, py, pz, t=t)], layer="master", camera=True)
+        frente_camera25(px, py, pz, t)
         cam25_mostra_fundo(cam25_fundo(prof, desfoque, t))
         store.cam_ativo = store.cam25_camera = True
 
@@ -114,5 +121,6 @@ init python:
             cam25_corta()
         elif store.cam_ativo:
             renpy.show_layer_at([cam25_volta(t)], layer="master", camera=True)
+            renpy.show_layer_at([frente_volta(t)], layer="frente", camera=True)
             cam25_mostra_fundo(cam25_fundo_volta(t))
         store.cam_ativo = False

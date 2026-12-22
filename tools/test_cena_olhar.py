@@ -1,7 +1,8 @@
 """Objetos de cena sem mapa (CENA_OLHAR): olhar não muda progresso; só o gesto muda a sala."""
-import struct
 from types import SimpleNamespace
 import unittest
+
+from PIL import Image
 
 from tools.test_world_routine import ROOT, load_init
 
@@ -38,10 +39,8 @@ class SceneLookTests(unittest.TestCase):
 
     def test_areas_e_zooms_ficam_na_arte_e_na_faixa_livre(self):
         for cena, dados in self.dados.items():
-            with (ROOT / 'game' / dados['arquivo']).open('rb') as arquivo:
-                cabecalho = arquivo.read(24)
-            self.assertEqual(b'\x89PNG\r\n\x1a\n', cabecalho[:8], cena)
-            largura, altura = struct.unpack('>II', cabecalho[16:])
+            with Image.open(ROOT / 'game' / dados['arquivo']) as arte:
+                largura, altura = arte.size
             escala, (cx, cy) = self.f('cena_olhar_escala', cena)
             direita = min(largura, cx + TELA[0] / escala)
             base = min(altura, cy + TELA[1] / escala)

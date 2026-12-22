@@ -9,9 +9,10 @@ label cam25_palco:
     $ inventory_enabled = False
     $ renpy.scene()
     show bg escritorio_interior_tarde
-    # renpy.show direto: sem respiração, para as fotos serem comparáveis.
-    $ renpy.show("developer_requirements neutral", at_list=[left_zoom])
-    $ renpy.show("developer_ai thinking", at_list=[right_zoom])
+    # renpy.show direto e com o arquivo do sprite: sem respiração e sem piscar,
+    # para as fotos serem comparáveis.
+    $ renpy.show("developer_requirements neutral", what=Image("images/characters/developer_requirements/neutral.png"), at_list=[left_zoom])
+    $ renpy.show("developer_ai thinking", what=Image("images/characters/developer_ai/thinking.png"), at_list=[right_zoom])
     return
 
 label cam25_prova:
@@ -53,7 +54,7 @@ label cam25_fundos:
         scene bg copa_casarao_almoco at Transform(zoom=2.0, xalign=1.0, yalign=0.5)
     else:
         scene expression "bg cafe_esquina_chuva" as bg
-    $ renpy.show("developer_requirements neutral", at_list=[left_zoom])
+    $ renpy.show("developer_requirements neutral", what=Image("images/characters/developer_requirements/neutral.png"), at_list=[left_zoom])
     $ cam25_passo = "antes"
     "Mesmo fundo."
     $ cam25_foco(0.18, t=0.2)
