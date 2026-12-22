@@ -103,7 +103,14 @@ pessoa com os pés em `y` tem `(y - horizonte) / altura_da_câmera` pixels por m
 em 540 e a câmera a 1,03 m: 405, 486 e 594 px para os três passageiros.
 
 O quarto da manhã tem coordenadas próprias (objetos, mural e lembranças em `QUARTO_MANHA_SLOTS`); a noite usa
-as antigas. Ao recompor a noite, junte as duas. Custo: seis imagens, nenhuma refeita, 217.890 tokens.
+as antigas. Ao recompor a noite, junte as duas.
+
+**A caixa de fala corta os móveis.** Na primeira versão, a caixa escondia o meio da cama e o encosto do pé parecia
+uma segunda cama; o tampo do criado-mudo também sumia e o celular parecia solto. O que liga as partes de um móvel
+e o apoio dos objetos precisam aparecer acima de `y = 648`. Confira sempre com a caixa na tela.
+
+Custo: oito imagens, 294.528 tokens. Seis da primeira versão (217.890) e duas para refazer a cama e subir o
+criado-mudo (76.638).
 
 ## Custo do piloto
 

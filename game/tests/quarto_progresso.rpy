@@ -37,7 +37,7 @@ testsuite quarto_progresso:
         screenshot rw_insp.cap("quarto_notebook_hover", maior)
         click id "quarto_obj_notebook"
         advance until screen "quarto_objetos"
-        move pos (255, 610)
+        move pos (235, 530)
         pause 0.3
         assert eval renpy.get_screen("quarto_objetos").scope["foco"] == "celular"
         screenshot rw_insp.cap("quarto_celular_hover", maior)

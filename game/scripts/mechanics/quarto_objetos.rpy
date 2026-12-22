@@ -12,8 +12,8 @@ init python:
         "celular": {
             "nome": _("Celular"),
             "arquivo": "images/evolucao/quarto/celular_em_pe_manha.webp",
-            "recorte": (0, 0, 230, 300),
-            "tamanho": (230, 300), "pos": (150, 470),
+            "recorte": (0, 0, 180, 230),
+            "tamanho": (180, 230), "pos": (153, 420),
             "dica": _("No criado-mudo. Chegaram oportunidades de estágio."),
         },
     }

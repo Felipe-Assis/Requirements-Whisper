@@ -310,7 +310,7 @@ init 5 python:
     # perto da câmera, escrivaninha ao fundo e o mural na parede da esquerda.
     # (x do centro, y do pé, escala pela distância).
     QUARTO_MANHA_SLOTS = {
-        "mesa": [(455, 770, 1.5), (1185, 482, 0.6), (1445, 482, 0.6)],
+        "mesa": [(292, 640, 0.85), (1185, 482, 0.6), (1445, 482, 0.6)],
         "parede": [(590, 350, 1.0), (760, 350, 0.95), (890, 560, 0.8), (1600, 380, 0.55)],
     }
 
