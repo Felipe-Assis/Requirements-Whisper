@@ -506,7 +506,7 @@
   "boca": {
    "arquivo": "images/rostos/copa_danilo__b_copia__boca.webp",
    "pos": [
-    455,
+    466,
     211
    ]
   }
@@ -522,8 +522,8 @@
   "boca": {
    "arquivo": "images/rostos/copa_danilo__b_diferencas__boca.webp",
    "pos": [
-    447,
-    211
+    463,
+    213
    ]
   }
  },
@@ -538,7 +538,7 @@
   "boca": {
    "arquivo": "images/rostos/copa_danilo__b_escuta__boca.webp",
    "pos": [
-    446,
+    460,
     211
    ]
   }
@@ -1347,7 +1347,7 @@
   "boca": {
    "arquivo": "images/rostos/favor_dora__alternativo_explicando__boca.webp",
    "pos": [
-    580,
+    587,
     214
    ]
   }
@@ -1731,7 +1731,7 @@
   "boca": {
    "arquivo": "images/rostos/favor_nair__alternativo_explicando__boca.webp",
    "pos": [
-    359,
+    375,
     218
    ]
   }
@@ -1779,7 +1779,7 @@
   "boca": {
    "arquivo": "images/rostos/favor_nair__explicando__boca.webp",
    "pos": [
-    353,
+    367,
     228
    ]
   }
@@ -1939,8 +1939,8 @@
   "boca": {
    "arquivo": "images/rostos/helena__positive__boca.webp",
    "pos": [
-    539,
-    208
+    542,
+    212
    ]
   }
  },
@@ -3163,7 +3163,7 @@
   "boca": {
    "arquivo": "images/rostos/st_npc_rayane__retorno_positive__boca.webp",
    "pos": [
-    485,
+    487,
     213
    ]
   }

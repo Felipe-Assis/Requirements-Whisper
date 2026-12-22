@@ -43,6 +43,23 @@ SEM_PISCAR = {
     "images/evolucao/figurinos/st_mentora_retorno_positive.png",
     "images/evolucao/figurinos/st_mobile_retorno_positive.png",
 }
+# A boca nova erra o queixo ou a armação por poucos pixels: aqui esses traços ficam os do original.
+MANTER_CONTORNO = {
+    "images/characters/copa_danilo/b_copia.png",
+    "images/characters/copa_danilo/b_diferencas.png",
+    "images/characters/copa_danilo/b_escuta.png",
+    "images/characters/favor_dora/alternativo_explicando.png",
+    "images/characters/favor_lia/alternativo_explicando.png",
+    "images/characters/favor_nair/alternativo_explicando.png",
+    "images/characters/favor_nair/explicando.png",
+    "images/characters/helena/positive.png",
+    "images/characters/joice/celebracao_neutral.png",
+    "images/characters/joice/celebracao_positive.png",
+    "images/characters/st_npc_rayane/retorno_positive.png",
+    "images/evolucao/figurinos/developer_ai_retorno_positive.png",
+    "images/evolucao/figurinos/emily_campo_positive.png",
+    "images/evolucao/figurinos/joice_praia_positive.png",
+}
 # Bocejo e gargalhada: nem piscar nem falar.
 PARADOS = {
     "images/characters/amigo/base.png",
@@ -118,7 +135,17 @@ def escolher(lista, lado, inclina=0.35):
     return {"olhos": olhos, "boca": boca}
 
 
-def peca(base, nova, alfa, regiao):
+def contorno(base, area):
+    """Traços longos do original que passam por fora da área (queixo, maxilar, armação)."""
+    escuro = (cv2.cvtColor(base, cv2.COLOR_RGB2GRAY) < 90).astype(np.uint8)
+    cheio = cv2.morphologyEx(escuro, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
+    n, rotulos, stats, _ = cv2.connectedComponentsWithStats(escuro & (1 - cheio))
+    fora = set(np.unique(rotulos[area == 0]))
+    linhas = [i for i in range(1, n) if i in fora and max(stats[i, 2], stats[i, 3]) > 45]
+    return np.isin(rotulos, linhas).astype(np.uint8)
+
+
+def peca(base, nova, alfa, regiao, manter_contorno=False):
     """Recorte com borda suave; a cor é acertada pelo anel em volta da mudança."""
     nucleo = cv2.dilate(regiao, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
     # Fecha buracos: o interior do olho inteiro vem do desenho novo.
@@ -134,6 +161,10 @@ def peca(base, nova, alfa, regiao):
     cor = np.clip(nova.astype(np.int16) + desvio, 0, 255).astype(np.uint8)
     suave = cv2.GaussianBlur(cv2.dilate(nucleo, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.6)
     a = np.clip(suave, 0, 1) * (alfa / 255.0) * 255
+    if manter_contorno:
+        # O desenho novo erra o queixo por poucos pixels e deixaria um traço falhado ao lado.
+        junto = cv2.dilate(contorno(base, nucleo), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))
+        a *= 1 - cv2.GaussianBlur(junto.astype(np.float32), (0, 0), 1.0)
     ys, xs = np.where(a > 2)
     x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
     rgba = np.dstack([cor, a.astype(np.uint8)])[y0:y1, x0:x1]
@@ -182,7 +213,8 @@ def processar(item, folha, ajuste):
         if not regiao.any():
             aviso.append("sem " + qual)
             continue
-        imagem, (px, py), desvio = peca(base, nova, alfa, regiao)
+        imagem, (px, py), desvio = peca(base, nova, alfa, regiao,
+                                  qual == "boca" and item["pose"] in MANTER_CONTORNO)
         arquivo = nome_da_peca(item["pose"], qual)
         (JOGO / arquivo).parent.mkdir(parents=True, exist_ok=True)
         imagem.save(JOGO / arquivo, lossless=True, method=6)
