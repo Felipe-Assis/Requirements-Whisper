@@ -57,11 +57,14 @@ init python:
         """Aproxima a câmera (camada master) em direção a x. Par de cam_reset()."""
         if not persistent.vida_movimento:
             return
+        cam25_corta()  # camera25d.rpy: não herda a perspectiva
         renpy.show_layer_at([cam_aproxima(x=x, z=z, t=cam_tempo(t))], layer="master", camera=True)
         store.cam_ativo = True
 
     def cam_reset(t=0.6):
         """Volta a câmera ao neutro. Pode ser chamada mesmo sem cam_foco antes."""
-        if store.cam_ativo:
+        if store.cam_ativo and store.cam25_camera:
+            cam25_sai(t)
+        elif store.cam_ativo:
             renpy.show_layer_at([cam_neutra(t=cam_tempo(t))], layer="master", camera=True)
         store.cam_ativo = False

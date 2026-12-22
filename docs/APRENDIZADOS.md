@@ -31,3 +31,7 @@ Se o aviso da mochila expirar durante uma captura, a nova interação pode desca
 ## Texto e dados no gerador do guia visual
 
 A função que troca aspas retas por curvas em `tools/guia/montar.py` foi usada também no JSON do atributo `data-poses`, e a ficha dos personagens parou de abrir. As imagens e os links continuavam certos, então `--check` não acusou. Use `t()` só em texto para leitura e `escape()` em dados. Depois de mudar o gerador, abra a ficha de um personagem no navegador.
+
+## Câmera com perspectiva e fundos
+
+Declarar `zpos` no fundo dentro da cena encolhe a imagem e deixa borda. Reconstruir o fundo só pelo nome troca por um aviso de imagem ausente os fundos criados com `what=` ou `expression`. Reaproveite o que está na tela e feche a câmera antes de usar outra. Os testes `camera25d` cobrem esses casos.

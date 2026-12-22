@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câmera 2.5D: comparação</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f2;color:#1b1b1b;font:16px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1200px;margin:auto;padding:16px}
+h1{font-size:1.7rem}h2{margin-top:2rem;border-bottom:2px solid #1b1b1b}
+section.variante,.caixa{background:#fff;border:1px solid #8a8a8a;border-radius:8px;padding:16px;margin:16px 0}
+img{max-width:100%;height:auto;display:block}
+.anima{width:100%;aspect-ratio:16/9;margin:8px 0 12px}
+.duas,.fotos{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fotos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.duas>div,figure{margin:0;min-width:0}
+figcaption{font-size:.9rem}
+button,select,input,textarea{font:inherit;color:#1b1b1b;background:#fff;border:1px solid #555;border-radius:6px;padding:6px 10px}
+button{cursor:pointer}
+.foto{padding:0;width:100%;overflow:hidden}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+.tabela{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #8a8a8a;padding:6px 8px;text-align:left}
+.selo{background:#ffe08a;border-radius:4px;padding:2px 8px;font-size:.85rem;white-space:nowrap}
+.aviso{background:#ffe2dc;border-left:4px solid #a1260d;padding:8px 12px}
+fieldset{border:1px solid #8a8a8a;border-radius:6px;margin:8px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+fieldset input[type=text]{flex:1;min-width:180px}
+textarea{width:100%;min-height:160px}
+dialog{width:min(96vw,1920px);max-width:96vw;max-height:96vh;padding:8px}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+@media (max-width:720px){.duas,.fotos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Câmera 2.5D: compare e avalie</h1>
+<p>A ideia é dar profundidade às cenas sem arte nova: o fundo fica "mais longe" que os personagens e,
+quando a câmera se aproxima e desliza de um para o outro, ele se mexe menos que eles. Todas as variantes
+mostram a mesma conversa no escritório: quadro geral, foco na Emily, foco no Lucas e volta.</p>
+<p>A pergunta para você: alguma delas melhora a cena a ponto de valer usar no jogo?</p>
+<p><button type="button" id="pausar">Parar animações</button></p>
+<noscript><p class="aviso">Com o JavaScript desligado aparecem só as fotos.</p></noscript>
+
+<h2>Lado a lado</h2>
+<div class="caixa"><div class="duas"><div><label for="sel1">Lado esquerdo</label> <select id="sel1"><option value="a" selected>A: Estático</option><option value="b">B: Zoom 2D atual</option><option value="c">C: 3D Stage sutil</option><option value="d">D: 3D Stage forte</option><option value="e">E: Ajuste escolhido</option></select><img class="anima" id="lado1" data-v="a" src="a-geral.webp" alt="" width="960" height="540"></div><div><label for="sel2">Lado direito</label> <select id="sel2"><option value="a">A: Estático</option><option value="b">B: Zoom 2D atual</option><option value="c">C: 3D Stage sutil</option><option value="d">D: 3D Stage forte</option><option value="e" selected>E: Ajuste escolhido</option></select><img class="anima" id="lado2" data-v="e" src="e-geral.webp" alt="" width="960" height="540"></div></div>
+<p><button type="button" id="reiniciar">Recomeçar as duas juntas</button></p></div>
+
+<h2>Cada variante</h2>
+<p>Clique numa foto (ou use Enter) para ampliar; clique de novo ou aperte Esc para fechar.</p>
+<section class="variante" aria-labelledby="t-a">
+<h3 id="t-a">A: Estático</h3>
+<img class="anima" data-v="a" src="a-geral.webp" alt="Animação da variante A: Estático" width="960" height="540">
+<div class="fotos"><figure><button type="button" class="foto" aria-label="Ampliar: A: Estático, Geral"><img loading="lazy" src="a-geral.webp" alt="A: Estático, Geral" width="1920" height="1080"></button><figcaption>Geral</figcaption></figure><figure><button type="button" class="foto" aria-label="Ampliar: A: Estático, Foco à esquerda (Emily)"><img loading="lazy" src="a-esquerda.webp" alt="A: Estático, Foco à esquerda (Emily)" width="1920" height="1080"></button><figcaption>Foco à esquerda (Emily)</figcaption></figure><figure><button type="button" class="foto" aria-label="Ampliar: A: Estático, Foco à direita (Lucas)"><img loading="lazy" src="a-direita.webp" alt="A: Estático, Foco à direita (Lucas)" width="1920" height="1080"></button><figcaption>Foco à direita (Lucas)</figcaption></figure></div>
+<p><strong>Ajustes.</strong> Câmera: nenhuma.</p>
+<p><strong>O que foi observado.</strong> Referência. Só a respiração dos personagens e o escurecimento de quem ouve se mexem.</p>
+<div class="duas"><div><strong>A favor</strong><ul><li>Nada é cortado.</li><li>Não exige cuidado nenhum na cena.</li></ul></div>
+<div><strong>Contra</strong><ul><li>Sem profundidade e sem destaque de enquadramento em quem fala.</li></ul></div></div>
+</section><section class="variante" aria-labelledby="t-b">
+<h3 id="t-b">B: Zoom 2D atual</h3>
+<img class="anima" data-v="b" src="b-geral.webp" alt="Animação da variante B: Zoom 2D atual" width="960" height="540">
+<div class="fotos"><figure><button type="button" class="foto" aria-label="Ampliar: B: Zoom 2D atual, Geral"><img loading="lazy" src="b-geral.webp" alt="B: Zoom 2D atual, Geral" width="1920" height="1080"></button><figcaption>Geral</figcaption></figure><figure><button type="button" class="foto" aria-label="Ampliar: B: Zoom 2D atual, Foco à esquerda (Emily)"><img loading="lazy" src="b-esquerda.webp" alt="B: Zoom 2D atual, Foco à esquerda (Emily)" width="1920" height="1080"></button><figcaption>Foco à esquerda (Emily)</figcaption></figure><figure><button type="button" class="foto" aria-label="Ampliar: B: Zoom 2D atual, Foco à direita (Lucas)"><img loading="lazy" src="b-direita.webp" alt="B: Zoom 2D atual, Foco à direita (Lucas)" width="1920" height="1080"></button><figcaption>Foco à direita (Lucas)</figcaption></figure></div>
+<p><strong>Ajustes.</strong> Câmera: zoom 2D; Ampliação: 1,04; Tempo (s): 0,8.</p>
+<p><strong>O que foi observado.</strong> Fundo e personagens crescem juntos, como uma foto ampliada. O movimento é leve e não passa profundidade. Nada é cortado.</p>
+<div class="duas"><div><strong>A favor</strong><ul><li>Movimento leve, já existe no jogo (cam_foco).</li><li>Nada é cortado.</li></ul></div>
+<div><strong>Contra</strong><ul><li>Parece uma foto ampliada: não há profundidade.</li></ul></div></div>
+</section><section class="variante" aria-labelledby="t-c">
+<h3 id="t-c">C: 3D Stage sutil</h3>
+<img class="anima" data-v="c" src="c-geral.webp" alt="Animação da variante C: 3D Stage sutil" width="960" height="540">
+<div class="fotos"><figure><button type="button" class="foto" aria-label="Ampliar: C: 3D Stage sutil, Geral"><img loading="lazy" src="c-geral.webp" alt="C: 3D Stage sutil, Geral" width="1920" height="1080"></button><figcaption>Geral</figcaption></figure><figure><button type="button" class="foto" aria-label="Ampliar: C: 3D Stage sutil, Foco à esquerda (Emily)"><img loading="lazy" src="c-esquerda.webp" alt="C: 3D Stage sutil, Foco à esquerda (Emily)" width="1920" height="1080"></button><figcaption>Foco à esquerda (Emily)</figcaption></figure><figure><button type="button" class="foto" aria-label="Ampliar: C: 3D Stage sutil, Foco à direita (Lucas)"><img loading="lazy" src="c-direita.webp" alt="C: 3D Stage sutil, Foco à direita (Lucas)" width="1920" height="1080"></button><figcaption>Foco à direita (Lucas)</figcaption></figure></div>
+<p><strong>Ajustes.</strong> Câmera: 3D Stage; Ampliação: 1,06; Distância do fundo: 600; Tempo (s): 1,2; Desfoque do fundo: 0.</p>
+<p><strong>O que foi observado.</strong> Há paralaxe, mas é discreta: no deslize os personagens andam 39 px a mais que o fundo. Só a mochila encosta na borda. Opção segura para cena com muita gente.</p>
+<div class="duas"><div><strong>A favor</strong><ul><li>Há paralaxe e quase nada é cortado.</li><li>Fundo nítido.</li></ul></div>
+<div><strong>Contra</strong><ul><li>A profundidade é discreta e pode passar despercebida.</li></ul></div></div>
+</section><section class="variante" aria-labelledby="t-d">
+<h3 id="t-d">D: 3D Stage forte</h3>
+<img class="anima" data-v="d" src="d-geral.webp" alt="Animação da variante D: 3D Stage forte" width="960" height="540">
+<div class="fotos"><figure><button type="button" class="foto" aria-label="Ampliar: D: 3D Stage forte, Geral"><img loading="lazy" src="d-geral.webp" alt="D: 3D Stage forte, Geral" width="1920" height="1080"></button><figcaption>Geral</figcaption></figure><figure><button type="button" class="foto" aria-label="Ampliar: D: 3D Stage forte, Foco à esquerda (Emily)"><img loading="lazy" src="d-esquerda.webp" alt="D: 3D Stage forte, Foco à esquerda (Emily)" width="1920" height="1080"></button><figcaption>Foco à esquerda (Emily)</figcaption></figure><figure><button type="button" class="foto" aria-label="Ampliar: D: 3D Stage forte, Foco à direita (Lucas)"><img loading="lazy" src="d-direita.webp" alt="D: 3D Stage forte, Foco à direita (Lucas)" width="1920" height="1080"></button><figcaption>Foco à direita (Lucas)</figcaption></figure></div>
+<p><strong>Ajustes.</strong> Câmera: 3D Stage; Ampliação: 1,3; Distância do fundo: 2500; Tempo (s): 1; Desfoque do fundo: 0.</p>
+<p><strong>O que foi observado.</strong> Exagerada de propósito. No deslize os personagens andam 416 px a mais que o fundo e parecem escorregar pela sala. Quem ouve sai do quadro e Lucas começa a falar quase fora da tela. Serve no máximo para um momento de impacto com uma pessoa só.</p>
+<div class="duas"><div><strong>A favor</strong><ul><li>Profundidade evidente.</li><li>Pode servir a um momento de impacto com uma pessoa só.</li></ul></div>
+<div><strong>Contra</strong><ul><li>Quem ouve sai do quadro.</li><li>Os personagens parecem escorregar pela sala.</li></ul></div></div>
+</section><section class="variante" aria-labelledby="t-e">
+<h3 id="t-e">E: Ajuste escolhido <span class="selo">recomendação do agente</span></h3>
+<img class="anima" data-v="e" src="e-geral.webp" alt="Animação da variante E: Ajuste escolhido" width="960" height="540">
+<div class="fotos"><figure><button type="button" class="foto" aria-label="Ampliar: E: Ajuste escolhido, Geral"><img loading="lazy" src="e-geral.webp" alt="E: Ajuste escolhido, Geral" width="1920" height="1080"></button><figcaption>Geral</figcaption></figure><figure><button type="button" class="foto" aria-label="Ampliar: E: Ajuste escolhido, Foco à esquerda (Emily)"><img loading="lazy" src="e-esquerda.webp" alt="E: Ajuste escolhido, Foco à esquerda (Emily)" width="1920" height="1080"></button><figcaption>Foco à esquerda (Emily)</figcaption></figure><figure><button type="button" class="foto" aria-label="Ampliar: E: Ajuste escolhido, Foco à direita (Lucas)"><img loading="lazy" src="e-direita.webp" alt="E: Ajuste escolhido, Foco à direita (Lucas)" width="1920" height="1080"></button><figcaption>Foco à direita (Lucas)</figcaption></figure></div>
+<p><strong>Ajustes.</strong> Câmera: 3D Stage; Ampliação: 1,1; Distância do fundo: 1200; Tempo (s): 1,4; Desfoque do fundo: 2.</p>
+<p><strong>O que foi observado.</strong> Recomendada. A diferença de 99 px no deslize dá profundidade sem os personagens escorregarem. O desfoque leve separa quem fala do fundo e quem ouve continua reconhecível, com parte da mochila ou do braço cortada na borda.</p>
+<div class="duas"><div><strong>A favor</strong><ul><li>Profundidade visível sem os personagens escorregarem.</li><li>O desfoque leve separa quem fala do fundo.</li></ul></div>
+<div><strong>Contra</strong><ul><li>Parte da mochila ou do braço de quem ouve é cortada na borda.</li><li>O fundo perde um pouco de nitidez, por causa do desfoque.</li></ul></div></div>
+</section>
+
+<h2>Resumo</h2>
+<div class="tabela" tabindex="0" role="region" aria-label="Tabela de resumo"><table>
+<thead><tr><th scope="col">Variante</th><th scope="col">Câmera</th><th scope="col">Ampliação</th><th scope="col">Distância do fundo</th><th scope="col">Tempo (s)</th><th scope="col">Desfoque do fundo</th><th scope="col">Deslize: quanto o personagem anda a mais que o fundo</th><th scope="col">Quadros com borda vazia</th></tr></thead>
+<tbody><tr><th scope="row">A: Estático</th><td>nenhuma</td><td>–</td><td>–</td><td>–</td><td>–</td><td>0</td><td>0 de 141</td></tr><tr><th scope="row">B: Zoom 2D atual</th><td>zoom 2D</td><td>1,04</td><td>–</td><td>0,8</td><td>–</td><td>0</td><td>0 de 141</td></tr><tr><th scope="row">C: 3D Stage sutil</th><td>3D Stage</td><td>1,06</td><td>600</td><td>1,2</td><td>0</td><td>39 px</td><td>0 de 141</td></tr><tr><th scope="row">D: 3D Stage forte</th><td>3D Stage</td><td>1,3</td><td>2500</td><td>1</td><td>0</td><td>416 px</td><td>0 de 141</td></tr><tr><th scope="row">E: Ajuste escolhido <span class="selo">recomendação do agente</span></th><td>3D Stage</td><td>1,1</td><td>1200</td><td>1,4</td><td>2</td><td>99 px</td><td>0 de 141</td></tr></tbody></table></div>
+<p>O deslize é quantos pixels, numa tela de 1920, os personagens andam a mais que o fundo entre um foco e outro.
+Os valores vêm da geometria da câmera; nas fotos das variantes C e E a medida ficou a poucos pixels desses valores.</p>
+
+<h2>Recomendação (opinião do agente)</h2>
+<div class="caixa"><p>Na opinião do agente que fez o teste, a melhor é a <strong>E: Ajuste escolhido</strong>. Recomendada. A diferença de 99 px no deslize dá profundidade sem os personagens escorregarem. O desfoque leve separa quem fala do fundo e quem ouve continua reconhecível, com parte da mochila ou do braço cortada na borda.</p><p>É uma opinião, não uma aprovação: quem decide é você.</p></div>
+
+<h2>O que não foi verificado</h2>
+<ul><li>A caixa de fala cobre os pés. Com a interface escondida ou numa fala sem caixa, o personagem pode parecer escorregar no piso.</li><li>Só um cenário (escritório) e dois personagens. Três personagens e outros fundos não foram testados.</li><li>Personagens em profundidades diferentes e inclinação da câmera ficaram de fora.</li><li>Versão web, celular e custo de desempenho do desfoque não foram testados.</li><li>As animações desta página têm 960x540, 15 quadros por segundo e compressão com perdas. No jogo, o movimento e a nitidez podem parecer diferentes.</li><li>Nenhuma cena da história usa a câmera 2.5D ainda.</li></ul>
+
+<h2>Sua avaliação</h2>
+<p>Marque o que quiser, copie e cole na conversa. Nada é salvo: ao recarregar a página, as marcas somem.</p>
+<fieldset><legend>A: Estático</legend><label><input type="radio" name="op-a" value="gostei"> gostei</label><label><input type="radio" name="op-a" value="não gostei"> não gostei</label><input type="text" id="nota-a" aria-label="Nota sobre A: Estático" placeholder="Nota (opcional)"></fieldset><fieldset><legend>B: Zoom 2D atual</legend><label><input type="radio" name="op-b" value="gostei"> gostei</label><label><input type="radio" name="op-b" value="não gostei"> não gostei</label><input type="text" id="nota-b" aria-label="Nota sobre B: Zoom 2D atual" placeholder="Nota (opcional)"></fieldset><fieldset><legend>C: 3D Stage sutil</legend><label><input type="radio" name="op-c" value="gostei"> gostei</label><label><input type="radio" name="op-c" value="não gostei"> não gostei</label><input type="text" id="nota-c" aria-label="Nota sobre C: 3D Stage sutil" placeholder="Nota (opcional)"></fieldset><fieldset><legend>D: 3D Stage forte</legend><label><input type="radio" name="op-d" value="gostei"> gostei</label><label><input type="radio" name="op-d" value="não gostei"> não gostei</label><input type="text" id="nota-d" aria-label="Nota sobre D: 3D Stage forte" placeholder="Nota (opcional)"></fieldset><fieldset><legend>E: Ajuste escolhido</legend><label><input type="radio" name="op-e" value="gostei"> gostei</label><label><input type="radio" name="op-e" value="não gostei"> não gostei</label><input type="text" id="nota-e" aria-label="Nota sobre E: Ajuste escolhido" placeholder="Nota (opcional)"></fieldset>
+<p><button type="button" id="copiar">Copiar minha avaliação</button> <span id="estado" role="status"></span></p>
+<textarea id="texto" aria-label="Texto da sua avaliação" hidden></textarea>
+</main>
+<dialog id="zoom" aria-label="Foto ampliada">
+<form method="dialog"><button>Fechar</button></form>
+<img id="grande" src="data:," alt="">
+</dialog>
+<script>
+const DADOS = {"a": {"rotulo": "A: Estático", "animacao": "a.webp", "parada": "a-geral.webp"}, "b": {"rotulo": "B: Zoom 2D atual", "animacao": "b.webp", "parada": "b-geral.webp"}, "c": {"rotulo": "C: 3D Stage sutil", "animacao": "c.webp", "parada": "c-geral.webp"}, "d": {"rotulo": "D: 3D Stage forte", "animacao": "d.webp", "parada": "d-geral.webp"}, "e": {"rotulo": "E: Ajuste escolhido", "animacao": "e.webp", "parada": "e-geral.webp"}};
+
+const $ = s => document.querySelector(s), todos = s => [...document.querySelectorAll(s)];
+let pausado = matchMedia('(prefers-reduced-motion: reduce)').matches, volta = 0;
+
+// Endereço novo faz a animação recomeçar; as duas entram juntas, já carregadas.
+function mostrar(imagens) {
+  const vez = ++volta;
+  const novos = imagens.map(img => {
+    const d = DADOS[img.dataset.v];
+    const src = pausado ? d.parada : d.animacao + '?r=' + vez;
+    const carga = new Image();
+    const pronta = new Promise(ok => { carga.onload = carga.onerror = ok; });
+    carga.src = src;
+    return {img, src, pronta};
+  });
+  Promise.all(novos.map(n => n.pronta)).then(() => novos.forEach(n => {
+    if (Number(n.img.dataset.vez || 0) > vez) return;
+    n.img.dataset.vez = vez;
+    n.img.src = n.src;
+  }));
+}
+
+function escolher() {
+  ['1', '2'].forEach(n => {
+    const id = $('#sel' + n).value, img = $('#lado' + n);
+    img.dataset.v = id;
+    img.alt = 'Animação da variante ' + DADOS[id].rotulo;
+  });
+  mostrar([$('#lado1'), $('#lado2')]);
+}
+
+todos('#sel1, #sel2').forEach(s => s.addEventListener('change', escolher));
+$('#reiniciar').addEventListener('click', () => mostrar([$('#lado1'), $('#lado2')]));
+
+function rotuloPausa() {
+  $('#pausar').textContent = pausado ? 'Tocar animações' : 'Parar animações';
+}
+$('#pausar').addEventListener('click', () => {
+  pausado = !pausado;
+  rotuloPausa();
+  mostrar(todos('img.anima'));
+});
+
+todos('.foto').forEach(b => b.addEventListener('click', () => {
+  const img = b.querySelector('img');
+  $('#grande').src = img.src;
+  $('#grande').alt = img.alt;
+  $('#zoom').showModal();
+}));
+$('#zoom').addEventListener('click', () => $('#zoom').close());
+
+function avaliacao() {
+  const linhas = Object.keys(DADOS).map(id => {
+    const marcado = $('input[name="op-' + id + '"]:checked');
+    const nota = $('#nota-' + id).value.trim();
+    return DADOS[id].rotulo + ': ' + (marcado ? marcado.value : 'sem opinião') + (nota ? ' | ' + nota : '');
+  });
+  return 'Avaliação da câmera 2.5D\n' + linhas.join('\n');
+}
+
+$('#copiar').addEventListener('click', () => {
+  const caixa = $('#texto');
+  caixa.value = avaliacao();
+  caixa.hidden = false;
+  caixa.focus();
+  caixa.select();
+  const falhou = () => {
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    $('#estado').textContent = ok ? 'Copiado.' : 'Não deu para copiar sozinho: o texto está selecionado, use Ctrl+C.';
+  };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(caixa.value).then(() => $('#estado').textContent = 'Copiado.', falhou);
+  } else falhou();
+});
+
+rotuloPausa();
+escolher();
+mostrar(todos('section img.anima'));
+</script>
+</body>
+</html>
