@@ -54,6 +54,12 @@ init python:
     frente_registra("refeitorio", "refeitorio_tarde", "refeitorio_tarde_ocupado")
     frente_registra("refeitorio", "refeitorio_noite", "refeitorio_noite_ocupado", tom="#8f8d94")
 
+    # Rua e auditórios.
+    frente_registra("rua", "transito_manha", "transito_botafogo_manha", tom="#d4dccf")
+    frente_registra("rua", "transito_tarde", tom="#dcd0b8")
+    frente_registra("rua", "transito_noite", tom="#59607c")
+    frente_registra("auditorio", "demo_day_auditorio", "mostra_auditorio")
+
 # Camada própria, e não master: várias telas contam quem está em cena pelas
 # tags de master. Fica abaixo da camada "cg" (scripts/mechanics/cgs.rpy).
 init -1 python:
