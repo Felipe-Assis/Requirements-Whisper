@@ -1,0 +1,41 @@
+{
+ "cenario": "images/bg/cafe_casarao_tarde.png",
+ "previa": [
+  [
+   "images/characters/st_mentora/neutral.png",
+   0.0
+  ],
+  [
+   "images/characters/st_ceo/neutral.png",
+   1.0
+  ]
+ ],
+ "pecas": [
+  {
+   "caixa": [
+    465,
+    0,
+    670,
+    1024
+   ],
+   "escala": 1.06,
+   "em": [
+    -98,
+    -4
+   ]
+  },
+  {
+   "caixa": [
+    20,
+    0,
+    410,
+    660
+   ],
+   "escala": 0.8,
+   "em": [
+    1778,
+    -60
+   ]
+  }
+ ]
+}

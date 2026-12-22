@@ -40,6 +40,20 @@ init python:
     frente_registra("quarto", "quarto_noite", tom="#8d86a0")
     frente_registra("cozinha", "cozinha_noite", tom="#e6d2b4")
 
+    # Reuniões, copas, cafés e refeitórios.
+    frente_registra("reuniao", "casarao_reuniao_dia", "sala_reunioes_manha", "sala_reunioes_tarde")
+    frente_registra("reuniao", "sala_reunioes_noite", tom="#c0a88f")
+    frente_registra("empresa_cafe", "empresa_cafe_manha", "empresa_cafe_tarde")
+    frente_registra("empresa_cafe", "empresa_cafe_noite", tom="#a08a78")
+    frente_registra("torre", "torre_reuniao_dia", "copa_torre_tarde", "cafe_torre_terreo_dia", "refeitorio_torre_tarde", "refeitorio_torre_tarde_ocupado")
+    frente_registra("torre", "cafe_torre_terreo_noite", "refeitorio_torre_noite", "refeitorio_torre_noite_ocupado", tom="#8f8d94")
+    frente_registra("casarao", "cafe_casarao_dia", "copa_casarao_almoco", "copa_casarao_tarde", "cafe_esquina_manha", "cafe_esquina_tarde")
+    frente_registra("casarao", "cafe_casarao_tarde", tom="#f3d3a4")
+    frente_registra("casarao", "cafe_esquina_chuva", tom="#b4aea6")
+    frente_registra("casarao", "cafe_casarao_noite", "cafe_esquina_noite", "cafe_esquina_chuva_noite", tom="#8f7a66")
+    frente_registra("refeitorio", "refeitorio_tarde", "refeitorio_tarde_ocupado")
+    frente_registra("refeitorio", "refeitorio_noite", "refeitorio_noite_ocupado", tom="#8f8d94")
+
 # Camada própria, e não master: várias telas contam quem está em cena pelas
 # tags de master. Fica abaixo da camada "cg" (scripts/mechanics/cgs.rpy).
 init -1 python:

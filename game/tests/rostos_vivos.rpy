@@ -19,7 +19,7 @@ label rw_rostos_cena:
     "Com câmera."
     $ cam25_sai()
     "Câmera voltou."
-    scene bg refeitorio_tarde
+    scene bg sala_servidores
     "Outro cenário."
     return
 
