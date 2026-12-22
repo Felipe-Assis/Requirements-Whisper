@@ -46,6 +46,46 @@ quando a câmera anda.
 `python tools/evolucao25d/capturar.py <pasta>` fotografa a cena antes e depois; com `--anima`, grava a fala de
 Emily. Testes: `rostos_vivos`, `camera25d`, `cena_olhar`, `cgs` e `python -m unittest tools.test_cena_olhar`.
 
+## Todos os cenários da história
+
+Lote de 22/12/2026. O registro de `CENARIO_FRENTE` lista cada fundo com camada; a mesma camada serve a
+vários fundos e o `tom` a escurece ou esquenta conforme a hora.
+
+- **Recompostos** (`images/bg/profundidade/`): sala da Saúde (8), coworking (3) e Compasso (7). Os PNG
+  originais continuam em `images/bg/`; para voltar atrás, reverta o commit da família, que também devolve
+  as coordenadas.
+- **Só com primeiro plano**: quarto, cozinha, salas de reunião, copas, cafés, refeitórios, trânsito e
+  auditórios. O fundo não mudou, então nenhuma coordenada mudou.
+- **Sem camada**: arquivo, servidores, terraço, central de atendimento, consultório, sala de estudo do campus
+  e cinema já têm mesa, poltrona ou estante perto da câmera. Conquistas e créditos não têm profundidade.
+  `escritorio_interior_vazio` só aparece no mapa. Os locais dos favores (praça, Pontes, academia, mercado,
+  orla, república, galeria) ficaram como estão: servem a atividades e pontos clicáveis próprios, e uma peça
+  na lateral pode cobri-los. Cada um precisa ser conferido com a atividade aberta antes de receber camada.
+- **Tentado e descartado**: a sala de reuniões da Saúde foi recomposta, mas a mesa encolheu; ficou a original,
+  com a camada.
+
+`scene expression "bg x" as bg` não deixa atributo no `bg`; a camada acha o nome pela referência da imagem
+(teste `cenario_frente.fundo_por_expressao`).
+
+### Variações de hora sem gerar de novo
+
+O gerador mantém o alinhamento de pixels do original. Então basta gerar uma variação: a diferença entre a
+arte nova e a original da mesma hora dá a máscara do que mudou; fora dela vale a original de cada hora, e
+dentro entra a arte nova com a cor ajustada por mínimos quadrados entre os dois originais, região por região
+(piso, parede, móveis). Faixas de sol precisam sair à parte na versão da noite. Compare sempre lado a lado:
+cor extrapolada para fora das amostras deu piso preto.
+
+### Conferir a sobreposição
+
+Antes de fechar a montagem, componha a camada sobre todas as poses que a história usa naquele fundo e conte os
+pixels cobertos acima de y=650. As mãos abertas de Vinícius (`right_zoom`) e Emily (`left_zoom`) são as que
+chegam mais perto da borda.
+
+### Custo do lote
+
+Treze imagens, uma tentativa cada, 494.478 tokens no log do Codex; uma foi descartada. As variações derivadas
+não gastaram geração. Os prompts estão em `prompts/` e as montagens das camadas nos arquivos `*-frente.json`.
+
 ## Custo do piloto
 
 Quatro imagens, nenhuma refeita, 149.322 tokens no log do Codex: duas folhas de rosto (12 poses), um fundo e

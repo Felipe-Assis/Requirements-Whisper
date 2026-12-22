@@ -47,3 +47,9 @@ quadros (`tools/camadas/capturar.py`).
 
 A caixa de fala cobre cerca de 40% de baixo: objetos baixos em camada quase não aparecem. Use objetos
 altos nas laterais ou momentos sem caixa (`docs/camadas/comparacao.html`).
+
+## Camada de primeiro plano e fundo por expressão
+
+Em 22/12/2026, a camada não aparecia em três cenas do quarto: `scene expression "bg x" as bg` deixa
+`renpy.get_attributes("bg")` vazio. Não dá erro, a peça só some. Leia o nome na referência da imagem, por
+dentro dos transforms. O teste `cenario_frente.fundo_por_expressao` cobre o caso.
