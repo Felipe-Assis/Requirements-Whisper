@@ -35,6 +35,11 @@ init python:
     frente_registra("compasso_escritorio", "compasso_escritorio_festa", tom="#d6c4cc")
     frente_registra("compasso_escritorio", "compasso_escritorio_noite", "compasso_escritorio_noite_ocupado", tom="#9c9898")
 
+    # Casa.
+    frente_registra("quarto", "quarto_manha")
+    frente_registra("quarto", "quarto_noite", tom="#8d86a0")
+    frente_registra("cozinha", "cozinha_noite", tom="#e6d2b4")
+
 # Camada própria, e não master: várias telas contam quem está em cena pelas
 # tags de master. Fica abaixo da camada "cg" (scripts/mechanics/cgs.rpy).
 init -1 python:
