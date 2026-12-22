@@ -43,6 +43,9 @@ init python:
 testsuite rostos_vivos:
     before testcase:
         python hide:
+            # Conferir o registro inteiro abre centenas de imagens.
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 90
             renpy._rw_rostos_prefs = (persistent.vida_movimento, _preferences.text_cps, _preferences.transitions)
             persistent.vida_movimento = True
             _preferences.text_cps = 0
@@ -62,7 +65,8 @@ testsuite rostos_vivos:
             for arquivo, pecas in ROSTOS.items():
                 assert renpy.loadable(arquivo), arquivo
                 largura, altura = renpy.image_size(arquivo)
-                assert set(pecas) == {"olhos", "boca"}, arquivo
+                # Olhos fechados no desenho: só a boca mexe.
+                assert set(pecas) in ({"olhos", "boca"}, {"boca"}), arquivo
                 for p in pecas.values():
                     assert renpy.loadable(p["arquivo"]), p["arquivo"]
                     l, a = renpy.image_size(p["arquivo"])
