@@ -9,7 +9,7 @@ init python:
             foyer = renpy.showing("bg favor_cine_foyer") or renpy.showing("bg favor_cine_foyer_noite")
         # Pés medidos nas seis fontes; corpo inteiro no piso, sem falso corte de balcão.
         altura = 1514 if roupa == "preparo" else 1511
-        return Transform(arquivo, crop=(0, 0, 1024, altura), zoom=0.48,
+        return Transform(rosto_vivo(arquivo, "celina", "favor_celina"), crop=(0, 0, 1024, altura), zoom=0.48,
             xanchor=0.5, yanchor=1.0, xpos=680 if foyer else 1650, ypos=980 if foyer else 1040)
 
     def celina_mostrar(roupa, gesto):

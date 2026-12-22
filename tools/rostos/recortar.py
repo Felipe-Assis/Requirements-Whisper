@@ -24,6 +24,31 @@ REGISTRO = JOGO / "data" / "rostos.json"
 CELULA = 512
 # Diferença de cor (0 a 255) que conta como mudança de desenho, e não repintura.
 LIMIAR = 34
+# Olhos já fechados no desenho: piscar em cima daria um salto, só a boca mexe.
+SEM_PISCAR = {
+    "images/characters/malu/positive.png",
+    "images/characters/malu/retorno_positive.png",
+    "images/characters/nara/positive.png",
+    "images/characters/nara/retorno_positive.png",
+    "images/characters/doutora_2/positive.png",
+    "images/characters/joice/casa_positive.png",
+    "images/characters/joice/celebracao_positive.png",
+    "images/characters/joice/chuva_positive.png",
+    "images/characters/joice/passeio_positive.png",
+    "images/evolucao/figurinos/co_dev_retorno_positive.png",
+    "images/evolucao/figurinos/co_solicitante_base_positive.png",
+    "images/evolucao/figurinos/developer_quality_retorno_positive.png",
+    "images/evolucao/figurinos/developer_test_retorno_positive.png",
+    "images/evolucao/figurinos/joice_casual_preto_positive.png",
+    "images/evolucao/figurinos/st_mentora_retorno_positive.png",
+    "images/evolucao/figurinos/st_mobile_retorno_positive.png",
+}
+# Bocejo e gargalhada: nem piscar nem falar.
+PARADOS = {
+    "images/characters/amigo/base.png",
+    "images/characters/joice/campus_laugh.png",
+    "images/evolucao/figurinos/npc_roommate_retorno.png",
+}
 
 
 def alinhar(base, nova):
@@ -46,6 +71,8 @@ def manchas(dif, alfa):
     forte = ((dif > LIMIAR) & (alfa > 250)).astype(np.uint8)
     # A borda da figura sempre difere um pouco: fica de fora.
     dentro = cv2.erode((alfa > 250).astype(np.uint8), np.ones((9, 9), np.uint8))
+    # A borda da célula (grade e sobra do alinhamento) também não é rosto.
+    dentro[:10, :] = dentro[-10:, :] = dentro[:, :10] = dentro[:, -10:] = 0
     forte = cv2.morphologyEx(forte & dentro, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
     junto = cv2.dilate(forte, np.ones((7, 7), np.uint8))
     n, rotulos, stats, centros = cv2.connectedComponentsWithStats(junto)
@@ -57,14 +84,14 @@ def manchas(dif, alfa):
     return sorted(lista, key=lambda c: -c["peso"]), rotulos, forte
 
 
-def escolher(lista, lado):
+def escolher(lista, lado, inclina=0.35):
     """Dois olhos (par na mesma altura) e a boca (abaixo deles, entre os dois)."""
     fortes = [c for c in lista if c["peso"] > 0.04 * lista[0]["peso"]][:12]
     melhor = None
     for i, a in enumerate(fortes):
         for b in fortes[i + 1:]:
             dx, dy = abs(a["cx"] - b["cx"]), abs(a["cy"] - b["cy"])
-            if not (0.10 * lado < dx < 0.45 * lado and dy < 0.35 * dx):
+            if not (0.10 * lado < dx < 0.45 * lado and dy < inclina * dx):
                 continue
             meio, alto = (a["cx"] + b["cx"]) / 2, (a["cy"] + b["cy"]) / 2
             bocas = [c for c in fortes if c is not a and c is not b
@@ -138,7 +165,8 @@ def processar(item, folha, ajuste):
     dif = cv2.GaussianBlur(np.abs(base.astype(int) - nova.astype(int)).max(axis=2).astype(np.float32), (0, 0), 1.0)
     lista, rotulos, forte = manchas(dif, alfa)
     pecas, aviso = {}, []
-    escolha = escolher(lista, lado) if lista else None
+    # Cabeça muito inclinada: só então aceita olhos em alturas diferentes.
+    escolha = (escolher(lista, lado) or escolher(lista, lado, 0.9)) if lista else None
     for qual in ("olhos", "boca"):
         caixa = (ajuste or {}).get(qual)
         if caixa:
@@ -203,8 +231,18 @@ def main():
             print(fid, "saiu em", folha.size, "- redimensionada")
             folha = folha.resize((1024, 1536), Image.LANCZOS)
         for item in itens:
+            if item["pose"] in PARADOS:
+                registro.pop(item["pose"], None)
+                for qual in ("olhos", "boca"):
+                    (JOGO / nome_da_peca(item["pose"], qual)).unlink(missing_ok=True)
+                continue
             im, pecas, aviso = processar(item, folha, ajustes.get(item["pose"]))
-            if len(pecas) == 2:
+            completo = {"olhos", "boca"}
+            if item["pose"] in SEM_PISCAR:
+                completo = {"boca"}
+                if pecas.pop("olhos", None):
+                    (JOGO / nome_da_peca(item["pose"], "olhos")).unlink(missing_ok=True)
+            if completo <= set(pecas):
                 registro[item["pose"]] = pecas
             linhas.append((item, im, pecas, aviso))
     REGISTRO.write_text(json.dumps(dict(sorted(registro.items())), indent=1) + "\n", encoding="utf-8")
