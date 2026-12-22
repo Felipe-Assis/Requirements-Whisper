@@ -53,3 +53,6 @@ altos nas laterais ou momentos sem caixa (`docs/camadas/comparacao.html`).
 Em 22/12/2026, a camada não aparecia em três cenas do quarto: `scene expression "bg x" as bg` deixa
 `renpy.get_attributes("bg")` vazio. Não dá erro, a peça só some. Leia o nome na referência da imagem, por
 dentro dos transforms. O teste `cenario_frente.fundo_por_expressao` cobre o caso.
+## Recorte de rosto sem aviso ainda pode estar errado
+
+Em 22/12/2026, `recortar.py` marcou "ok" em recortes que não mudavam a boca, ou que pegavam um olho ou a borda da célula no lugar dela. Olhe cada linha de `conferencia-NN.png` e corrija com `--ajustes`. A borda da célula já é descartada pela ferramenta.
