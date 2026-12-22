@@ -72,20 +72,25 @@ init 2 python:
         "joice_casa": {"joice_caderno": (800, 635), "referencias_cores": (1060, 610), "garrafa": (710, 580)},
     }
 
+    # Sala do campus de dia: outro enquadramento. (x, y, ampliação) na escala da mesa.
+    INTERIOR_EXPLORACAO_DIA = {
+        "campus_sala": {"mural": (930, 850, 1.6), "bloco": (395, 790, 1.7), "garrafa": (480, 600, 1.6)},
+    }
+
     # Objetos para olhar dentro de uma cena da campanha, sem abrir o mapa. Coordenadas na
     # arte 1536x1024 do fundo (bg_cobrir corta 80 px em cima e embaixo). Olhar não dá item,
     # amizade nem avanço; só o gesto (colar, tocar) fica guardado para a cena reagir.
     # Os cartões são desenhados pelo motor para o texto continuar traduzível.
     _CENA_QUADRO_SAUDE = [
-        {"tipo": "rotulo", "pos": (503, 241), "texto": _("A fazer"), "cor": "#e8eef0"},
-        {"tipo": "rotulo", "pos": (599, 241), "texto": _("Fazendo"), "cor": "#e8eef0"},
-        {"tipo": "rotulo", "pos": (695, 241), "texto": _("Feito"), "cor": "#e8eef0"},
-        {"tipo": "nota", "rect": (500, 258, 82, 36), "cor": "#f2d65c", "texto": _("Ler o formulário do NETT"), "giro": -2},
-        {"tipo": "nota", "rect": (502, 302, 82, 36), "cor": "#f6a6c1", "texto": _("Entrevistar as doutoras"), "giro": 1.5},
-        {"tipo": "nota", "rect": (596, 262, 82, 36), "cor": "#9fd3e6", "texto": _("Roteiro da entrevista"), "giro": -1},
+        {"tipo": "rotulo", "pos": (241, 338), "texto": _("A fazer"), "cor": "#e8eef0"},
+        {"tipo": "rotulo", "pos": (309, 338), "texto": _("Fazendo"), "cor": "#e8eef0"},
+        {"tipo": "rotulo", "pos": (377, 339), "texto": _("Feito"), "cor": "#e8eef0"},
+        {"tipo": "nota", "rect": (238, 352, 58, 27), "cor": "#f2d65c", "texto": _("Ler o formulário do NETT"), "giro": -2},
+        {"tipo": "nota", "rect": (239, 384, 58, 27), "cor": "#f6a6c1", "texto": _("Entrevistar as doutoras"), "giro": 1.5},
+        {"tipo": "nota", "rect": (306, 354, 58, 27), "cor": "#9fd3e6", "texto": _("Roteiro da entrevista"), "giro": -1},
     ]
     _CENA_POSTIT_TEXTO = _("Reunião de abertura\nhoje, depois do tour\ncada um traz uma dúvida")
-    _CENA_POSTIT_QUADRO = {"tipo": "nota", "rect": (501, 348, 82, 40), "cor": "#f2d65c", "texto": _CENA_POSTIT_TEXTO, "giro": 3, "tam": 15}
+    _CENA_POSTIT_QUADRO = {"tipo": "nota", "rect": (239, 417, 58, 30), "cor": "#f2d65c", "texto": _CENA_POSTIT_TEXTO, "giro": 3, "tam": 15}
 
     # Peças das cenas novas. "sala" desenha a peça também na escala da sala;
     # "sala_texto" mantém o texto nela (só onde ele cabe legível, como o relógio).
@@ -113,16 +118,18 @@ init 2 python:
     CENA_OLHAR = {
         "saude_escritorio": {
             "nome": _("Sala da equipe ByeByeFumo"),
-            "arquivo": "images/bg/profundidade/escritorio_interior_tarde.webp",
+            "arquivo": "images/bg/planos/escritorio_chegada_fundo.webp",
+            # Arte já na escala da tela.
+            "escala": 1.0, "corte": (0, 0),
             "ordem": ["quadro", "postit", "pastas"],
             # Desenhado no fundo durante toda a cena, já sem texto (escala da sala).
-            "adereco": _CENA_QUADRO_SAUDE + [{"tipo": "nota", "rect": (614, 664, 34, 30), "cor": "#f2d65c", "giro": -16}],
+            "adereco": _CENA_QUADRO_SAUDE + [{"tipo": "nota", "rect": (752, 598, 28, 21), "cor": "#f2d65c", "giro": -16}],
             "adereco_feito": _CENA_QUADRO_SAUDE + [_CENA_POSTIT_QUADRO],
             "adereco_gesto": "colar",
             "objetos": {
                 "quadro": {
-                    "nome": _("Quadro da sprint"), "area": (490, 232, 288, 176), "zoom": (474, 222, 320, 196),
-                    "desenho": _CENA_QUADRO_SAUDE + [{"tipo": "marca", "rect": (501, 348, 82, 40)}],
+                    "nome": _("Quadro da sprint"), "area": (226, 326, 218, 154), "zoom": (222, 324, 225, 150),
+                    "desenho": _CENA_QUADRO_SAUDE + [{"tipo": "marca", "rect": (239, 417, 58, 30)}],
                     "desenho_feito": _CENA_QUADRO_SAUDE + [_CENA_POSTIT_QUADRO], "apos": "colar",
                     "texto": _("Quase tudo ainda está em A fazer, e a coluna Feito continua vazia: é o primeiro dia de todo mundo neste projeto. No canto, sobrou uma marca de fita sem post-it."),
                     "texto_feito": _("Quase tudo ainda está em A fazer, e a coluna Feito continua vazia: é o primeiro dia de todo mundo neste projeto. O lembrete da reunião voltou para o canto de onde caiu."),
@@ -130,20 +137,20 @@ init 2 python:
                 "postit": {
                     "nome": _("Post-it no chão"), "nome_feito": _("Post-it da reunião"),
                     # Colado, faz parte do quadro: sai da sala como ponto próprio e fica na lista.
-                    "area": (606, 652, 52, 52), "area_feito": None,
-                    "zoom": (560, 612, 150, 100), "zoom_feito": (474, 222, 320, 196),
-                    "desenho": [{"tipo": "nota", "rect": (583, 622, 104, 78), "cor": "#f2d65c", "texto": _CENA_POSTIT_TEXTO, "giro": -6, "tam": 30}],
+                    "area": (738, 582, 56, 52), "area_feito": None,
+                    "zoom": (691, 558, 150, 100), "zoom_feito": (222, 324, 225, 150),
+                    "desenho": [{"tipo": "nota", "rect": (714, 568, 104, 78), "cor": "#f2d65c", "texto": _CENA_POSTIT_TEXTO, "giro": -6, "tam": 30}],
                     "desenho_feito": _CENA_QUADRO_SAUDE + [_CENA_POSTIT_QUADRO], "apos": "colar",
                     "gesto": {"id": "colar", "botao": _("Colar de volta no quadro")},
                     "texto": _("Caiu do quadro, com a letra apressada de alguém. É o aviso de uma reunião que ainda vai acontecer hoje."),
                     "texto_feito": _("De volta ao quadro, no canto de onde caiu. Cada um traz uma dúvida: dá tempo de pensar na sua."),
                 },
                 "pastas": {
-                    "nome": _("Pastas do NETT"), "area": (283, 236, 160, 214), "zoom": (272, 228, 200, 230),
+                    "nome": _("Pastas do NETT"), "area": (456, 336, 112, 214), "zoom": (412, 328, 200, 230),
                     "desenho": [
-                        {"tipo": "folha", "rect": (318, 262, 132, 150), "giro": -3, "tam": 19,
+                        {"tipo": "folha", "rect": (458, 362, 132, 150), "giro": -3, "tam": 19,
                          "texto": _("Ficha de entrada · cópia\n\nNome:\n\nCigarros por dia:\n   uns 15\n\nFuma desde:\n   a faculdade")},
-                        {"tipo": "tarja", "rect": (352, 296, 70, 8)},
+                        {"tipo": "tarja", "rect": (492, 396, 70, 8)},
                     ],
                     "texto": _("Cópias dos formulários em papel, com os nomes tarjados. O campo pede cigarros por dia e a resposta veio escrita à mão: “uns 15”. O sistema vai receber respostas assim, e alguém vai ter que decidir o que fazer com elas."),
                 },

@@ -121,6 +121,7 @@ init python:
             cam25_corta()
         elif store.cam_ativo:
             renpy.show_layer_at([cam25_volta(t)], layer="master", camera=True)
-            renpy.show_layer_at([frente_volta(t)], layer="frente", camera=True)
+            for camada in ("mesa", "frente"):
+                renpy.show_layer_at([frente_volta(t)], layer=camada, camera=True)
             cam25_mostra_fundo(cam25_fundo_volta(t))
         store.cam_ativo = False

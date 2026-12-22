@@ -103,3 +103,38 @@ Custo desta leva: 50 folhas geradas (6 cabeças cada), 1,65 milhão de tokens, n
 
 Cabeça inclinada ou olhos quase fechados fazem o detector falhar ou errar a região: confira a folha e
 passe as caixas com `--ajustes`.
+
+## Cenas recompostas em planos (piloto: sala de estudo e chegada na Saúde)
+
+A primeira rodada mexia só na câmera e na frente de um fundo desenhado de frente, e o dono achou o ganho
+pequeno. Aqui o fundo é outro enquadramento, em três quartos, e a pessoa tem a escala da distância dela.
+
+**Nem toda cena leva um móvel na frente.** Foi o segundo retorno do dono. O padrão é o plano aberto: sem
+nada na frente, profundidade pela perspectiva, pessoas em distâncias diferentes e a câmera andando. O móvel
+só entra quando a conversa se junta em volta dele.
+
+- Sala de estudo: Joice sentada à mesa; mesa (camada `mesa`) e estante desfocada (camada `frente`).
+- Chegada na Saúde: plano aberto do começo ao fim das apresentações; corte para o plano próximo, no balcão,
+  quando Emily fala do sistema e dos formulários; volta ao aberto quando ela aponta o quadro e a estante. O
+  próximo é um recorte do mesmo fundo com o balcão na frente, sem arte nova.
+
+Como fazer:
+
+1. Gere uma arte completa da cena, com a pessoa dentro. É ela que decide ângulo, horizonte e escala.
+2. Com essa arte como referência, gere no mesmo enquadramento o fundo sem ninguém e, se a cena pedir, a
+   pessoa, o móvel e o primeiro plano sobre magenta.
+3. Recorte com `python tools/cenarios/planos.py <montagem.json>`. `sobe` levanta o móvel até ele aparecer
+   acima da caixa de diálogo, que cobre a tela a partir de y=728.
+4. Uma folha de rostos traz o piscar, a fala e as outras expressões da pose. `tools/rostos/expressoes.py`
+   troca só o rosto, então o corpo não muda entre as falas.
+5. Registre em `CENARIO_FRENTE` só se houver móvel ou primeiro plano.
+
+Escala: ache o horizonte do fundo e ponha nele os olhos de quem está de pé; o tamanho sai da distância
+(`chegada_a(x, zoom)`). Confira com a cadeira ao lado: o assento bate no joelho e o encosto, na cintura. Os
+desenhos de corpo inteiro servem a qualquer distância; os pés ficam atrás da caixa de diálogo.
+
+A sala do campus à noite continua com a arte e o enquadramento antigos. Capturas:
+`python tools/evolucao25d/capturar_profundidade.py <pasta> [--anima]`.
+
+Custo: 11 imagens, 402.242 tokens no log do Codex. Uma, o primeiro plano do escritório, saiu depois do
+retorno do dono. Prompts e montagens em `prompts/planos-*.json`.

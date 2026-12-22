@@ -7,9 +7,11 @@
 # As câmeras (cam_foco e cam25_foco) a movem junto; a 2.5D a trata como mais
 # próxima que os personagens, então ela corre mais que eles.
 #
-# "arquivo": imagem com transparência, 1920x1080, nas laterais da tela. A caixa
+# "arquivo" (opcional se houver "mesa"): imagem com transparência, 1920x1080, nas laterais da tela. A caixa
 # de fala cobre os 40% de baixo; rosto e mãos dos personagens ficam livres.
 # "perto": distância à frente dos personagens. "desfoque": só com a câmera ativa.
+# "mesa" (opcional): móvel entre o personagem e o primeiro plano, que passa na
+# frente do corpo dele; fica na camada "mesa".
 # "tom" (opcional): multiplica as cores, para a mesma camada servir à noite.
 init python:
     CENARIO_FRENTE = {}
@@ -18,8 +20,7 @@ init python:
         for nome in cenarios:
             CENARIO_FRENTE[nome] = dict({"arquivo": "images/frente/%s.webp" % arquivo, "perto": 250.0, "desfoque": 3.0}, **ajustes)
 
-    # Sala da Saúde: a porta só aparece na chegada.
-    frente_registra("escritorio_interior_tarde", "escritorio_interior_tarde")
+    # Sala da Saúde. A chegada, à tarde, é um plano aberto, sem nada na frente.
     frente_registra("escritorio_interior_equipe", "escritorio_interior_tarde_ocupado", "escritorio_interior_festa")
     frente_registra("escritorio_interior_equipe", "escritorio_interior_manha", "escritorio_interior_manha_ocupado", tom="#eeeef4")
     frente_registra("escritorio_interior_equipe", "escritorio_interior_noite", "escritorio_interior_noite_ocupado", tom="#8f7a66")
@@ -34,6 +35,14 @@ init python:
     frente_registra("compasso_escritorio", "compasso_escritorio_tarde", "compasso_escritorio_tarde_ocupado", tom="#dfe3ee")
     frente_registra("compasso_escritorio", "compasso_escritorio_festa", tom="#d6c4cc")
     frente_registra("compasso_escritorio", "compasso_escritorio_noite", "compasso_escritorio_noite_ocupado", tom="#9c9898")
+
+    # Cenas em volta de um móvel: o fundo é outro enquadramento e só combina com
+    # os transforms feitos para ele. O desfoque do primeiro plano já vem na arte
+    # (tools/cenarios/planos.py). Não é padrão: só quando a conversa pede.
+    CENARIO_FRENTE["campus_sala_dia"] = {"arquivo": "images/evolucao/campus/planos/sala_dia_frente.webp",
+        "mesa": "images/evolucao/campus/planos/sala_dia_mesa.webp", "perto": 250.0, "desfoque": 0.0}
+    CENARIO_FRENTE["escritorio_chegada_perto"] = {"mesa": "images/bg/planos/escritorio_chegada_mesa.webp",
+        "perto": 250.0, "desfoque": 0.0}
 
     # Casa.
     frente_registra("quarto", "quarto_manha")
@@ -63,7 +72,8 @@ init python:
 # Camada própria, e não master: várias telas contam quem está em cena pelas
 # tags de master. Fica abaixo da camada "cg" (scripts/mechanics/cgs.rpy).
 init -1 python:
-    renpy.add_layer("frente", above="master", menu_clear=True, sticky=False)
+    renpy.add_layer("mesa", above="master", menu_clear=True, sticky=False)
+    renpy.add_layer("frente", above="mesa", menu_clear=True, sticky=False)
 
 transform frente_move(x, y, z, b, t):
     subpixel True
@@ -97,20 +107,29 @@ init python:
                 return None
         return nome
 
+    def cenario_plano(nome, qual):
+        dados = CENARIO_FRENTE[nome]
+        imagem = Image(dados[qual])
+        return Transform(imagem, matrixcolor=TintMatrix(dados["tom"])) if "tom" in dados else imagem
+
+    def cenario_inteiro(nome):
+        """O cenário para telas que cobrem a cena: com a mesa, se ele tiver uma."""
+        if "mesa" not in CENARIO_FRENTE.get(nome, {}):
+            return "bg " + nome
+        planos = [cenario_plano(nome, qual) for qual in ("mesa", "arquivo") if qual in CENARIO_FRENTE[nome]]
+        return Fixed("bg " + nome, *planos, xysize=(config.screen_width, config.screen_height))
+
     def frente_sincroniza():
         # No começo de cada interação, inclusive das transições: a camada entra
         # e sai no mesmo efeito que troca o fundo ou abre a CG.
         nome = frente_cenario()
-        atual = " ".join(renpy.get_attributes("frente", layer="frente") or ()) or None
+        atual = " ".join(renpy.get_attributes("frente", layer="frente") or renpy.get_attributes("mesa", layer="mesa") or ()) or None
         if nome == atual:
             return
-        renpy.scene(layer="frente")
-        if nome:
-            dados = CENARIO_FRENTE[nome]
-            imagem = Image(dados["arquivo"])
-            if "tom" in dados:
-                imagem = Transform(imagem, matrixcolor=TintMatrix(dados["tom"]))
-            renpy.show(("frente", nome), what=imagem, layer="frente")
+        for camada, arquivo in (("mesa", "mesa"), ("frente", "arquivo")):
+            renpy.scene(layer=camada)
+            if nome and arquivo in CENARIO_FRENTE[nome]:
+                renpy.show((camada, nome), what=cenario_plano(nome, arquivo), layer=camada)
 
     config.start_interact_callbacks.append(frente_sincroniza)
 
@@ -119,6 +138,8 @@ init python:
         com a mesma projeção do motor, para um plano mais próximo."""
         dados = CENARIO_FRENTE.get(frente_cenario(), {"perto": 250.0, "desfoque": 0.0})
         d = config.perspective[1]
-        ate = d - dados["perto"] + pz
-        renpy.show_layer_at([frente_move(-px * d / ate, -py * d / ate, (ate - pz) / ate, dados["desfoque"], t)],
-                            layer="frente", camera=True)
+        for camada, perto, desfoque in (("mesa", 110.0, 0.0),
+                                        ("frente", dados["perto"], dados["desfoque"])):
+            ate = d - perto + pz
+            renpy.show_layer_at([frente_move(-px * d / ate, -py * d / ate, (ate - pz) / ate, desfoque, t)],
+                                layer=camada, camera=True)

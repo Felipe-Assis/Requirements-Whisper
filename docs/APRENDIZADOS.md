@@ -56,3 +56,7 @@ dentro dos transforms. O teste `cenario_frente.fundo_por_expressao` cobre o caso
 ## Recorte de rosto sem aviso ainda pode estar errado
 
 Em 22/12/2026, `recortar.py` marcou "ok" em recortes que não mudavam a boca, ou que pegavam um olho ou a borda da célula no lugar dela. Olhe cada linha de `conferencia-NN.png` e corrija com `--ajustes`. A borda da célula já é descartada pela ferramenta.
+
+## Função sem nome no fundo impede salvar
+
+Com `DynamicDisplayable(lambda ...)` na imagem de um `bg`, salvar o jogo falhou com `PicklingError`: a câmera 2.5D põe o fundo já resolvido na cena, e ele vai para o save. Use uma função com nome em `init python`. O teste `cenario_frente.fundo_por_expressao` salva com esse fundo à mostra.

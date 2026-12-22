@@ -1246,6 +1246,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg escritorio_chegada_perto": {
+      "music": "audio/local/music/saude_escritorio.ogg",
+      "ambience": "audio/local/ambience/saude_escritorio.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg escritorio_interior_tarde": {
       "music": "audio/local/music/saude_escritorio.ogg",
       "ambience": "audio/local/ambience/saude_escritorio.ogg",

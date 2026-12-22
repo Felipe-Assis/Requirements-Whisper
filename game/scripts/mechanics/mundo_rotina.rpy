@@ -31,7 +31,7 @@ label campus_grupo:
     else:
         "{i}[campus_nome] passa pela mesa do grupo, larga a mochila na cadeira ao lado e senta com você.{/i}"
     $ campus_attr = "retorno_thinking" if im_semana_atual >= 3 else "thinking"
-    $ config.show(campus_cid + " " + campus_attr, at_list=[campus_pessoa], tag=campus_cid)
+    $ config.show(campus_cid + " " + campus_attr, at_list=[campus_sentado if campus_na_mesa() else campus_pessoa], tag=campus_cid)
     $ renpy.dynamic("campus_falta")
     $ campus_falta = campus_falta_grupo() if campus_retorno else 0
     if campus_falta:

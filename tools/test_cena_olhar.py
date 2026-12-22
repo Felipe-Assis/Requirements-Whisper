@@ -77,7 +77,7 @@ class SceneLookTests(unittest.TestCase):
                                 self.assertTrue(cy <= y and y + h <= base, ret)
 
     def test_conversao_da_arte_para_a_tela(self):
-        self.assertEqual((612, 190, 360, 220), self.f('cena_olhar_area', 'saude_escritorio', 'quadro'))
+        self.assertEqual((226, 326, 218, 154), self.f('cena_olhar_area', 'saude_escritorio', 'quadro'))
         self.assertEqual((960, 540), self.f('cena_olhar_tela', 836, 470, 'campus_noite'))
 
     def test_olhar_so_marca_visto(self):

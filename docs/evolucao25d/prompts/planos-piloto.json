@@ -1,0 +1,87 @@
+[
+ {
+  "id": "campus-chave",
+  "refs": [
+   "game/images/evolucao/campus/campus_mesa.png",
+   "game/images/characters/joice/campus_neutral.png",
+   "game/images/characters/joice/campus_positive.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "ARTE-CHAVE de uma cena de visual novel. Imagem 1: a sala de estudo de uma faculdade carioca, com a câmera antiga, que ficou chapada e fora de escala. Imagens 2 e 3: a personagem Joice (identidade e roupa EXATAS). Imagem 4: só referência de traço. Reenquadre o MESMO lugar (janelas de caixilho verde com primavera rosa, árvore e o prédio de arcos com telhado de barro; estante de aço verde-petróleo com livros; quadro branco; faixa verde-petróleo na parede; mural de cortiça; cadeiras azuis de plástico; mesas redondas de madeira; samambaias e jiboias) como um plano de cinema com muita profundidade. CÂMERA: em três quartos, na altura dos olhos de quem está sentado à mesa (1,20 m), lente grande-angular moderada, perspectiva de dois pontos de fuga bem marcada, horizonte a 33% da altura. O canto da sala fica a 40% da largura: à esquerda, a parede inteira de janelas verdes foge com força do primeiro plano até o canto, com o teto e o piso acompanhando; à direita, a parede do quadro branco vem em diagonal na direção da câmera. Teto alto com vigas, eletrodutos e luminárias pendentes em fila, que diminuem até o fundo. QUATRO PLANOS: (1) FUNDO claro, com menos contraste e levemente azulado e enevoado de luz: janelas, quadro, estante, e duas ou três mesas redondas com cadeiras azuis, cada vez menores, ao longo da diagonal. Faixas de sol no piso. (2) JOICE SENTADA do outro lado da mesa, de frente para nós em três quartos, centro do corpo a 62% da largura, topo do cabelo a 11% da altura e queixo a 33%, tronco visível até a borda da mesa. Pose nova e natural: inclinada para a frente, cotovelo esquerdo dela apoiado na borda da mesa com o queixo pousado de leve nos dedos dobrados, a outra mão segurando um lápis no ar na altura do peito, sorriso aberto de quem convida a sentar, olhando para nós. Atrás dela aparece o encosto da cadeira azul. Mesma jaqueta jeans escura, blusa marrom de gola, colar e argolas. (3) A MESA de madeira entre ela e nós, vista bem rasante: a borda do lado dela cruza a imagem a 56% da altura, em leve diagonal, e o tampo ocupa a largura toda até embaixo. Sobre ela, em ESCALA REAL em relação à Joice (nada maior que a mão dela aberta, a não ser cadernos): um caderno de desenho aberto com croquis de roupa, amostras de tecido, uma caneca pequena, um copinho com lápis e dois livros empilhados, que ficam JUNTO DA BORDA DO LADO DELA, bem na frente do cotovelo apoiado, cobrindo o ponto de contato. Sombra de contato suave embaixo de tudo. (4) PRIMEIRÍSSIMO PLANO, desfocado como lente aberta e mais escuro: na lateral esquerda, de cima a baixo, dos 0 aos 16% da largura, a ponta de uma estante de aço verde-petróleo com livros e ramos grandes de jiboia caindo para dentro do quadro; no canto inferior direito, dos 80% aos 100% da largura e de 44% da altura até embaixo, o encosto de uma cadeira azul vista por trás, muito perto da câmera. Os 33% de baixo serão cobertos por uma caixa de texto: não ponha ali nada importante, só tampo e cadeira. O rosto dela precisa ficar nítido e livre. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, cores suaves da referência, sem realismo de foto. Sem texto, sem logotipo, sem moldura. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "escritorio-chave",
+  "refs": [
+   "game/images/bg/profundidade/escritorio_interior_tarde.webp",
+   "game/images/characters/developer_requirements/enthusiastic.png",
+   "game/images/characters/developer_requirements/neutral.png",
+   "game/images/cgs/s1.png"
+  ],
+  "prompt": "ARTE-CHAVE de uma cena de visual novel. Imagem 1: a sala da equipe de um projeto de saúde, com a câmera antiga, que parece uma caixa vista de frente. Imagens 2 e 3: a personagem Emily (identidade e roupa EXATAS). Imagem 4: os objetos da mesma sala. Reenquadre o MESMO lugar (janelões com caixilho cinza e vista de morro, árvores e prédios de telhado de barro; forro de placas com luminárias embutidas; estante cinza-escura com pastas azuis e algumas laranja; quadro azul de feltro com duas folhas; mesas de tampo claro com monitores, cadeiras azul-marinho de rodízio; cafeteira; piso de madeira com faixas de sol da tarde) como um plano de cinema com muita profundidade. CÂMERA: em três quartos, na altura dos olhos de quem acaba de entrar pela porta (1,50 m), lente grande-angular moderada, dois pontos de fuga bem marcados, horizonte a 31% da altura. O canto da sala fica a 34% da largura e bem ao longe. À direita, a parede de janelões foge com força do primeiro plano até esse canto, com uma fileira longa de mesas, monitores e cadeiras acompanhando e diminuindo, e o forro quadriculado e as faixas de sol no piso convergindo para o mesmo ponto. À esquerda do canto, a parede do fundo, vista de leve em diagonal, com a estante de pastas azuis encostada no canto e, à esquerda dela, o quadro azul de duas folhas, limpo e vazio, inteiro e sem nada na frente. QUATRO PLANOS: (1) FUNDO mais claro e com menos contraste, como ar iluminado. (2) EMILY de pé logo atrás do balcão, centro do corpo a 56% da largura, topo do cabelo a 9% da altura e queixo a 31%, visível até o quadril. Pose nova: corpo meio virado em três quartos para a esquerda da imagem, cabeça voltada para nós com um sorriso aberto, um braço abraçando contra o peito uma prancheta digital (tablet escuro), a outra mão aberta num gesto natural de boas-vindas na altura do ombro, rabo de cavalo alto caindo atrás. Camiseta creme, calça jeans clara. (3) O BALCÃO de recepção baixo, com tampo de madeira clara e frente cinza, entre ela e nós: o tampo entra pela borda esquerda da imagem e cruza em diagonal até 78% da largura, onde termina numa quina bem visível; o tampo passa na frente do quadril dela, a uns 58% da altura. Sobre ele, em ESCALA REAL em relação à Emily: um notebook aberto visto por trás, um crachá com cordão azul, uma caneca e um vaso pequeno de jiboia. Sombra de contato suave. À direita da quina vê-se o piso de madeira livre. (4) PRIMEIRÍSSIMO PLANO, desfocado como lente aberta e mais escuro: na lateral esquerda, de cima a baixo, dos 0 aos 9% da largura, a folha de uma porta de madeira aberta com maçaneta de metal; na lateral direita, dos 84% aos 100%, uma planta alta de escritório com folhas grandes que entram no quadro por baixo e pela direita e sobem até o topo. Os 33% de baixo serão cobertos por uma caixa de texto: não ponha ali nada importante. O rosto dela precisa ficar nítido e livre. Monitores apagados. Só a Emily, sem outras pessoas. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, cores suaves da referência, sem realismo de foto. Sem texto, sem logotipo, sem moldura. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "campus-fundo",
+  "refs": [
+   "<staging>/st/campus-chave/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (cena de visual novel, 1672x941). O resultado vai ser sobreposto à imagem 1, então enquadramento, posição e tamanho em pixels, linhas de fuga, cores, luz e traço do que ficar têm de ser IDÊNTICOS. TIRE: a moça, a cadeira azul atrás dela, a mesa grande com tudo o que está sobre ela, a cadeira azul desfocada do canto inferior direito e a estante com jiboia desfocada da esquerda. FIQUE só com a sala vazia e completa atrás: a parede de janelas verdes continua até a borda esquerda da imagem com o jardim e a primavera; o quadro branco inteiro, com a moldura esquerda e a parede bege até o canto da sala; a estante verde e a monstera ao fundo; as mesas redondas com cadeiras do fundo, que são as mesmas, no mesmo lugar e do mesmo tamanho; o piso de lajota com faixas de sol continua em perspectiva até a borda de baixo, vazio; o rodapé e a faixa verde da parede direita continuam até a borda direita. Nenhum objeto perto da câmera. Sem texto. Saída 16:9 em 1672x941."
+ },
+ {
+  "id": "campus-mesa",
+  "refs": [
+   "<staging>/st/campus-chave/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (cena de visual novel, 1672x941). O resultado vai ser sobreposto à imagem 1, então enquadramento, posição e tamanho em pixels, linhas de fuga, cores, luz e traço do que ficar têm de ser IDÊNTICOS. FIQUE SÓ com a mesa grande de madeira e o que está sobre ela (caneca, caderno com croquis, retalhos, copinho de lápis, dois livros), completos. O tampo continua por baixo de onde hoje estão a estante desfocada e a cadeira desfocada: ele ocupa a largura toda da imagem, da borda esquerda à direita, e vai até embaixo. A borda de trás do tampo fica limpa, sem a moça. No tampo, junto da borda de trás e entre o caderno e os livros, uma sombra de contato suave e larga, como de alguém sentado ali. Todo o resto da imagem vira magenta puro e liso #FF00FF, sem sombra, sem brilho nem reflexo magenta no desenho. Sem texto. Saída 16:9 em 1672x941."
+ },
+ {
+  "id": "campus-joice",
+  "refs": [
+   "<staging>/st/campus-chave/out.png",
+   "game/images/characters/joice/campus_neutral.png"
+  ],
+  "prompt": "Edite a imagem 1 (cena de visual novel, 1672x941). O resultado vai ser sobreposto à imagem 1, então enquadramento, posição e tamanho em pixels, linhas de fuga, cores, luz e traço do que ficar têm de ser IDÊNTICOS. FIQUE SÓ com a moça: mesmo rosto, mesma pose, mesma mão no queixo e mesmo lápis na outra mão, no mesmo lugar. TIRE a cadeira, a mesa, os objetos e a sala. Complete o que a mesa e os livros escondiam: a jaqueta, a blusa marrom, os cotovelos e o cabelo continuam para baixo até a cintura e o começo da calça jeans azul, chegando a 80% da altura da imagem. Contorno limpo, cachos bem definidos. Todo o resto da imagem vira magenta puro e liso #FF00FF, sem sombra, sem brilho nem reflexo magenta no desenho. Sem texto. Saída 16:9 em 1672x941."
+ },
+ {
+  "id": "campus-frente",
+  "refs": [
+   "<staging>/st/campus-chave/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (cena de visual novel, 1672x941). O resultado vai ser sobreposto à imagem 1, então enquadramento, posição e tamanho em pixels, linhas de fuga, cores, luz e traço do que ficar têm de ser IDÊNTICOS. FIQUE SÓ com o primeiríssimo plano desfocado: a ponta da estante verde-petróleo com livros e os ramos de jiboia na esquerda, e o encosto da cadeira azul no canto inferior direito, no mesmo lugar e com o MESMO desfoque de lente. Os espaços vazios entre as folhas e em volta mostram o magenta. Todo o resto da imagem vira magenta puro e liso #FF00FF, sem sombra, sem brilho nem reflexo magenta no desenho. Sem texto. Saída 16:9 em 1672x941."
+ },
+ {
+  "id": "escritorio-fundo",
+  "refs": [
+   "<staging>/st/escritorio-chave/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (cena de visual novel, 1672x941). O resultado vai ser sobreposto à imagem 1, então enquadramento, posição e tamanho em pixels, linhas de fuga, cores, luz e traço do que ficar têm de ser IDÊNTICOS. TIRE: a moça, o balcão com tudo o que está sobre ele, a porta de madeira desfocada da esquerda e a planta desfocada da direita. FIQUE só com a sala vazia e completa atrás: a parede de janelões continua em perspectiva até a borda direita, com a fileira de mesas, monitores e cadeiras completa atrás de onde ela estava e até a borda direita; a parede do fundo continua até a borda esquerda, com a cafeteira no móvel baixo; o quadro azul e a estante de pastas idênticos, no mesmo lugar; o piso de madeira com faixas de sol continua em perspectiva até a borda de baixo, vazio. Nenhum objeto perto da câmera. Sem texto. Saída 16:9 em 1672x941."
+ },
+ {
+  "id": "escritorio-balcao",
+  "refs": [
+   "<staging>/st/escritorio-chave/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (cena de visual novel, 1672x941). O resultado vai ser sobreposto à imagem 1, então enquadramento, posição e tamanho em pixels, linhas de fuga, cores, luz e traço do que ficar têm de ser IDÊNTICOS. FIQUE SÓ com o balcão de recepção (tampo de madeira clara, frente e lateral cinza) e o que está sobre ele: notebook, crachá com cordão azul, caneca e vaso de jiboia, completos. O balcão continua por baixo de onde hoje está a porta desfocada, até a borda esquerda da imagem. A borda de trás do tampo fica limpa, sem a moça, com uma sombra de contato suave no tampo onde ela estava. Todo o resto da imagem vira magenta puro e liso #FF00FF, sem sombra, sem brilho nem reflexo magenta no desenho. Sem texto. Saída 16:9 em 1672x941."
+ },
+ {
+  "id": "escritorio-emily",
+  "refs": [
+   "<staging>/st/escritorio-chave/out.png",
+   "game/images/characters/developer_requirements/enthusiastic.png"
+  ],
+  "prompt": "Edite a imagem 1 (cena de visual novel, 1672x941). O resultado vai ser sobreposto à imagem 1, então enquadramento, posição e tamanho em pixels, linhas de fuga, cores, luz e traço do que ficar têm de ser IDÊNTICOS. FIQUE SÓ com a moça: mesmo rosto, mesma pose, mesma mão aberta, mesmo tablet, no mesmo lugar. TIRE o balcão, os objetos e a sala. Complete o que o balcão escondia: a calça jeans clara continua para baixo até a borda inferior da imagem (coxas). A cor da pele e do jeans iguais às da imagem 2, que é a mesma personagem: pele morena um pouco menos alaranjada. Contorno limpo. Todo o resto da imagem vira magenta puro e liso #FF00FF, sem sombra, sem brilho nem reflexo magenta no desenho. Sem texto. Saída 16:9 em 1672x941."
+ },
+ {
+  "id": "escritorio-frente",
+  "refs": [
+   "<staging>/st/escritorio-chave/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (cena de visual novel, 1672x941). O resultado vai ser sobreposto à imagem 1, então enquadramento, posição e tamanho em pixels, linhas de fuga, cores, luz e traço do que ficar têm de ser IDÊNTICOS. FIQUE SÓ com o primeiríssimo plano desfocado: a folha da porta de madeira com a maçaneta de metal na esquerda e a planta alta de folhas grandes na direita, no mesmo lugar e com o MESMO desfoque de lente. Os espaços vazios entre as folhas mostram o magenta. Todo o resto da imagem vira magenta puro e liso #FF00FF, sem sombra, sem brilho nem reflexo magenta no desenho. Sem texto. Saída 16:9 em 1672x941."
+ },
+ {
+  "id": "folha01",
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel numa grade de 2 colunas por 3 linhas, uma por célula de 512x512. As cinco primeiras células são a MESMA moça de cabelo cacheado, com a mesma cabeça; a última é outra moça. Em cada célula mude SOMENTE sobrancelhas, olhos e boca, como segue; tudo o mais (contorno do rosto, nariz, cabelo, orelhas, brincos, mãos, lápis, roupa, fundo cinza e linhas da grade) fica idêntico, na mesma posição, tamanho, cor e traço. Célula 1 (linha 1, esquerda): sobrancelhas iguais; os dois olhos fechados naturalmente, como no meio de um piscar, pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo; boca fechada num sorriso leve, só com um traço, na mesma posição. Célula 2 (linha 1, direita): pensativa: olhos abertos olhando de lado e para baixo, uma sobrancelha um pouco erguida, boca fechada com os lábios de leve para o lado, sem dentes. Célula 3 (linha 2, esquerda): acolhedora: olhos abertos, macios, para nós; sobrancelhas levemente levantadas no meio; sorriso pequeno de boca fechada. Célula 4 (linha 2, direita): rindo: olhos fechados em arco para cima e boca aberta numa risada natural. Célula 5 (linha 3, esquerda): animada: olhos bem abertos para nós, sobrancelhas erguidas, sorriso largo com dentes. Célula 6 (linha 3, direita, a outra moça): igual à célula 1: sobrancelhas iguais, olhos fechados de piscar e boca fechada num sorriso leve, só com um traço. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra nem texto. Saída em 1024x1536.",
+  "refs": [
+   "<staging>/rostos/folha01.png"
+  ]
+ }
+]

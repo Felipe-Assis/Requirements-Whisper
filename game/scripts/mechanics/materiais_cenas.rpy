@@ -15,14 +15,24 @@ init python:
 
     def campus_aula_material():
         quadro = Text(_("Aula aberta\n\nComparar · experimentar · escolher\n\nMensagem ≠ estado\nExemplos fictícios"), size=42, color="#465454", xmaximum=720)
+        if campus_na_mesa():
+            return localidade_material_projetado(quadro, ((1300, 150), (1440, 113), (1440, 335), (1300, 335)), (1672, 941))
         partes = [(0, 0), localidade_material_projetado(quadro, ((1003, 64), (1428, 56), (1428, 263), (1003, 271)), (1672, 941))]
+        partes += campus_aula_folhas(745)
+        return Composite((1920, 1080), *partes)
+
+    def campus_aula_material_dd(st, at):
+        return campus_aula_material(), None
+
+    def campus_aula_folhas(topo):
+        partes = []
         for i, tema in enumerate((_("Hierarquia"), _("Critérios"), _("Capacidade"))):
             folha = Composite((300, 450), (0, 0), Solid("#ede6d8", xysize=(300, 450)),
                 (20, 25), Text(tema, size=38, color="#37434a", xmaximum=260))
             x = 780 + i * 115
             partes += [(0, 0), localidade_material_projetado(folha,
-                ((x, 745), (x+90, 738), (x+125, 840), (x+25, 850)), (1672, 941))]
-        return Composite((1920, 1080), *partes)
+                ((x, topo), (x+90, topo-7), (x+125, topo+95), (x+25, topo+105)), (1672, 941))]
+        return partes
 
     # ---- Varal de Iara: fotos e pregadores na corda do abrigo ----
     # Medido nos 5 PNG 1536×1024 do abrigo (aterro_abrigo, _exposicao, _noite, copa_aterro_dia, _noite;
@@ -97,5 +107,6 @@ init python:
 
 image polo_pauta = polo_pauta_material()
 image saude_entrevista = saude_entrevista_material()
-image campus_aula_material = campus_aula_material()
+image campus_aula_material = DynamicDisplayable(campus_aula_material_dd)
+image campus_aula_folhas = Composite((1920, 1080), *campus_aula_folhas(770))
 image varal_exposicao = DynamicDisplayable(varal_exposicao_material)

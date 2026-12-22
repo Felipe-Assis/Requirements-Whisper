@@ -1,0 +1,23 @@
+{
+ "planos": [
+  {
+   "origem": "st/escritorio-fundo/out.png",
+   "saida": "images/bg/planos/escritorio_chegada_fundo.webp",
+   "opaco": true
+  },
+  {
+   "origem": "st/escritorio-emily/out.png",
+   "saida": "images/characters/developer_requirements/recepcao.png",
+   "tela": [
+    492,
+    40,
+    1.0
+   ]
+  },
+  {
+   "origem": "st/escritorio-balcao/out.png",
+   "saida": "images/bg/planos/escritorio_chegada_mesa.webp",
+   "sobe": 175
+  }
+ ]
+}

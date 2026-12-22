@@ -55,7 +55,7 @@ init python:
 
     def cam_mostra(at_list):
         # O primeiro plano (cenario_frente.rpy) tem camada própria.
-        for camada in ("master", "frente"):
+        for camada in ("master", "mesa", "frente"):
             renpy.show_layer_at(at_list, layer=camada, camera=True)
 
     def cam_foco(x=0.5, z=1.04, t=0.8):

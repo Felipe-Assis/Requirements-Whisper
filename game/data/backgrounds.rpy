@@ -53,10 +53,17 @@ image bg empresa_exterior_noite = bg_cobrir("images/bg/empresa_exterior_noite.pn
 # Escritório - Interior
 image bg escritorio_interior_festa = bg_cobrir("images/bg/profundidade/escritorio_interior_festa.webp")
 image bg escritorio_interior_manha = bg_cobrir("images/bg/profundidade/escritorio_interior_manha.webp")
-# Recomposto com mais profundidade em 12/2026 (docs/evolucao25d/processo.md). Para
-# voltar: "images/bg/escritorio_interior_tarde.png" aqui e em CENA_OLHAR
-# (interiores_exploracao.rpy), e tirar a entrada de CENARIO_FRENTE.
-image bg escritorio_interior_tarde = bg_cobrir("images/bg/profundidade/escritorio_interior_tarde.webp")
+# A chegada em dois planos do mesmo lugar (docs/evolucao25d/processo.md): o aberto e
+# um recorte dele, com o quadro e a estante, para a conversa em volta do balcão.
+image bg escritorio_interior_tarde = "images/bg/planos/escritorio_chegada_fundo.webp"
+# Função com nome: uma lambda no fundo em cena impede salvar o jogo.
+init python:
+    def escritorio_chegada_adereco(st, at):
+        return cena_olhar_adereco_dd(st, at, "saude_escritorio")
+
+image bg escritorio_chegada_perto = Transform(
+    Fixed("images/bg/planos/escritorio_chegada_fundo.webp", DynamicDisplayable(escritorio_chegada_adereco), xysize=(1920, 1080)),
+    crop=(130, 90, 1371, 771), xysize=(1920, 1080))
 image bg escritorio_interior_noite = bg_cobrir("images/bg/profundidade/escritorio_interior_noite.webp")
 image bg escritorio_interior_vazio = bg_cobrir("images/bg/profundidade/escritorio_interior_vazio.webp")
 # Rotas Startup e Corporativo (arte gerada com o Codex em 2026-11-02; ver docs/rotas/*-assets.json)
