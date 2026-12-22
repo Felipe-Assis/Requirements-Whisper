@@ -3,7 +3,6 @@
  "piso": [460, 1105],
  "previa": [["images/characters/st_mentora/chegada.png", 900, 0.8]],
  "pecas": [
-  {"caixa": [545, 0, 965, 400], "escala": 1.2, "em": [-140, -190], "desfoque": 7, "luz": 0.8},
-  {"caixa": [0, 40, 430, 1024], "escala": 0.9, "em": [-190, 470], "desfoque": 7, "luz": 0.72},
-  {"caixa": [990, 380, 1536, 1024], "escala": 1.0, "em": [1690, 520], "desfoque": 7, "luz": 0.75}
+  {"caixa": [545, 0, 965, 400], "escala": 0.95, "em": [-130, -170], "desfoque": 3.5, "luz": 0.9},
+  {"caixa": [990, 380, 1536, 1024], "escala": 0.85, "em": [1700, 560], "desfoque": 3.5, "luz": 0.9}
  ]}

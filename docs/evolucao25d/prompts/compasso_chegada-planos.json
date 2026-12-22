@@ -1,9 +1,7 @@
-{"nome": "compasso_chegada", "fundo": "co-fundo", "meio": "co-mesa", "folha": "co-perto", "sobe": 70, "estica": 1018,
+{"nome": "compasso_chegada", "fundo": "co-fundo", "meio": "co-mesa", "folha": "co-perto", "sobe": 70, "estica": 1018, "composto": true,
  "retoques": [[394, 329, 407, 343, 408, 329]],
  "piso": [380, 1196],
  "previa": [["images/characters/co_mentora/chegada.png", 760, 0.82], ["images/characters/co_legado/chegada.png", 1270, 0.78]],
  "pecas": [
-  {"caixa": [400, 0, 930, 800], "escala": 0.6, "em": [90, -150], "desfoque": 7, "luz": 0.75},
-  {"caixa": [14, 0, 272, 1024], "escala": 1.12, "em": [-170, -30], "desfoque": 8, "luz": 0.6},
-  {"caixa": [760, 280, 1536, 1024], "escala": 0.95, "em": [1390, 500], "desfoque": 7, "luz": 0.8}
+  {"caixa": [400, 0, 930, 800], "escala": 0.7, "em": [-110, -120], "desfoque": 3.5, "luz": 0.9}
  ]}

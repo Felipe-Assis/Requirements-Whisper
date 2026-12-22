@@ -105,6 +105,9 @@ init 2 python:
     ]
     _CENA_PLACA_CO = {"tipo": "nota", "rect": (930, 728, 116, 34), "cor": "#f4f1ea",
                       "texto": _("[player_name]\nestágio · 12º andar"), "giro": -12, "tam": 20}
+    # A mesma plaquinha na arte do plano aberto.
+    _CENA_PLACA_CO_ABERTO = {"tipo": "nota", "rect": (1192, 668, 82, 22), "cor": "#f4f1ea",
+                      "texto": _("[player_name]\nestágio · 12º andar"), "giro": -12, "tam": 20}
     _CENA_MARCADOR_LIVRO = {"tipo": "nota", "rect": (1372, 562, 22, 36), "cor": "#f2d65c", "giro": 4}
     _CENA_RELOGIO_REFEITORIO = {"tipo": "selo", "rect": (1196, 212, 70, 28), "texto": "12:58", "tam": 40,
                                 "tam_sala": 24, "sala": True, "sala_texto": True}
@@ -152,37 +155,36 @@ init 2 python:
         },
         "startup_coworking": {
             "nome": _("Coworking da GranaGo"),
-            "arquivo": "images/planos/startup_chegada.webp",
-            "escala": 1.0, "corte": (0, 0),
+            "arquivo": "images/bg/startup_coworking_manha.png",
             "ordem": ["parede", "celulares", "caneca"],
             "objetos": {
                 "parede": {
-                    "nome": _("Parede de pedidos"), "area": (80, 240, 208, 296), "zoom": (56, 230, 336, 306),
+                    "nome": _("Parede de pedidos"), "area": (48, 268, 166, 186), "zoom": (34, 252, 196, 214),
                     "escurecer": 0.45,
                     "desenho": [
-                        {"tipo": "nota", "rect": (74, 244, 116, 52), "cor": "#f2d65c", "texto": _("Botão de apagar"), "giro": -3},
-                        {"tipo": "nota", "rect": (204, 248, 116, 52), "cor": "#f6a6c1", "texto": _("Modo escuro"), "giro": 2},
-                        {"tipo": "nota", "rect": (78, 308, 116, 52), "cor": "#9fd3e6", "texto": _("Exportar planilha"), "giro": 1},
-                        {"tipo": "nota", "rect": (210, 312, 116, 52), "cor": "#b9e08c", "texto": _("Dividir a conta"), "giro": -2},
-                        {"tipo": "nota", "rect": (74, 372, 116, 52), "cor": "#f7b46a", "texto": _("Gráfico de pizza"), "giro": 2.5},
-                        {"tipo": "nota", "rect": (92, 440, 250, 84), "cor": "#fbf8ef", "giro": -1, "tam": 17,
+                        {"tipo": "nota", "rect": (44, 262, 74, 34), "cor": "#f2d65c", "texto": _("Botão de apagar"), "giro": -3},
+                        {"tipo": "nota", "rect": (124, 266, 74, 34), "cor": "#f6a6c1", "texto": _("Modo escuro"), "giro": 2},
+                        {"tipo": "nota", "rect": (46, 306, 74, 34), "cor": "#9fd3e6", "texto": _("Exportar planilha"), "giro": 1},
+                        {"tipo": "nota", "rect": (128, 310, 74, 34), "cor": "#b9e08c", "texto": _("Dividir a conta"), "giro": -2},
+                        {"tipo": "nota", "rect": (50, 350, 74, 34), "cor": "#f7b46a", "texto": _("Gráfico de pizza"), "giro": 2.5},
+                        {"tipo": "nota", "rect": (64, 396, 140, 54), "cor": "#fbf8ef", "giro": -1, "tam": 17,
                          "texto": _("“Lancei o almoço duas vezes e não consigo apagar.”\nLorena, avaliação do beta")},
                     ],
                     "texto": _("Cinco post-its já chegam com a solução pronta: um botão, um modo, um gráfico. Só o cartão branco, da Lorena, conta o que aconteceu com alguém."),
                 },
                 "celulares": {
-                    "nome": _("Celulares de teste"), "area": (1362, 542, 208, 134), "zoom": (1336, 520, 260, 176),
+                    "nome": _("Celulares de teste"), "area": (980, 578, 116, 82), "zoom": (968, 566, 140, 100),
                     "desenho": [],
-                    "desenho_feito": [{"tipo": "selo", "rect": (1498, 582, 48, 18), "texto": _("carregando…"), "tam": 19, "giro": -5}], "apos": "tocar",
+                    "desenho_feito": [{"tipo": "selo", "rect": (1062, 622, 34, 12), "texto": _("carregando…"), "tam": 15}], "apos": "tocar",
                     "gesto": {"id": "tocar", "botao": _("Tocar no mais barato")},
                     "texto": _("Três aparelhos em pé no suporte, do mais novo ao mais velho, com o GranaGo aberto na lista do mês."),
                     "texto_feito": _("Você toca no mais velho. A lista demora um instante para aparecer, enquanto os outros dois já responderam."),
                 },
                 "caneca": {
-                    "nome": _("Caneca do Otávio"), "area": (1612, 546, 104, 100), "zoom": (1586, 530, 204, 136),
+                    "nome": _("Caneca do Otávio"), "area": (1194, 692, 78, 66), "zoom": (1166, 668, 140, 100),
                     "desenho": [
-                        {"tipo": "fita", "rect": (1621, 598, 60, 17), "texto": _("OTÁVIO"), "tam": 24},
-                        {"tipo": "nota", "rect": (1700, 550, 78, 54), "cor": "#f2d65c", "giro": 6, "tam": 21,
+                        {"tipo": "fita", "rect": (1203, 718, 44, 11), "texto": _("OTÁVIO"), "tam": 22},
+                        {"tipo": "nota", "rect": (1244, 680, 54, 40), "cor": "#f2d65c", "giro": 6, "tam": 21,
                          "texto": _("De onde vem o total?\napp → API → banco")},
                     ],
                     "texto": _("Café frio e um nome na fita crepe. Colado nela, um post-it com a pergunta preferida do Otávio: que caminho o dado faz até virar o total da tela."),
@@ -197,6 +199,8 @@ init 2 python:
             "ordem": ["calendario", "mesa", "manual"],
             "adereco": [_CENA_PLACA_CO],
             "adereco_feito": [dict(_CENA_PLACA_CO, giro=0)],
+            "plano_aberto": {"adereco": [_CENA_PLACA_CO_ABERTO],
+                             "adereco_feito": [dict(_CENA_PLACA_CO_ABERTO, giro=0)]},
             "adereco_gesto": "endireitar",
             "objetos": {
                 "calendario": {

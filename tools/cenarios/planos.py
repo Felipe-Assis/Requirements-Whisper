@@ -4,7 +4,8 @@
 
 O fundo e o móvel (sobre magenta) saem da mesma arte-chave, então ficam alinhados pixel
 a pixel. Grava em game/images/planos/: <nome>_fundo.webp, <nome>_meio.webp,
-<nome>_frente.webp e <nome>.webp (fundo + móvel, usada pelas ampliações do cena_olhar).
+<nome>_frente.webp e, com "composto", <nome>.webp (fundo + móvel, para as ampliações do
+cena_olhar quando ele acontece neste plano).
 planos.json: {"nome", "fundo", "meio", "folha": ids no staging, "sobe": pixels que o móvel
 sobe, "estica": altura abaixo da qual ele se alonga, "retoques": [[de x0,y0,x1,y1, para x,y]], "pecas": [{"caixa", "escala", "em",
 "desfoque", "luz"}], "telas": [quatro cantos de cada celular aceso, no staging],
@@ -115,7 +116,8 @@ def main(planos, staging, previa=None):
     fundo.save(saida / f"{nome}_fundo.webp", quality=90, method=6)
     meio.save(saida / f"{nome}_meio.webp", quality=90, method=6)
     perto.save(saida / f"{nome}_frente.webp", quality=88, method=6)
-    inteiro.convert("RGB").save(saida / f"{nome}.webp", quality=90, method=6)
+    if dados.get("composto"):
+        inteiro.convert("RGB").save(saida / f"{nome}.webp", quality=90, method=6)
     if previa:
         tela = fundo.convert("RGBA")
         horizonte, por_zoom = dados["piso"]

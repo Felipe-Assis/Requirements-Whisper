@@ -1355,6 +1355,12 @@
       "route_music": {},
       "layers": []
     },
+    "bg startup_coworking_aberto": {
+      "music": "audio/local/music/startup.ogg",
+      "ambience": "audio/local/ambience/startup.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg startup_coworking_chegada": {
       "music": "audio/local/music/startup.ogg",
       "ambience": "audio/local/ambience/startup.ogg",
@@ -1721,6 +1727,12 @@
     "bg escritorio_interior_manha_ocupado": {
       "music": "audio/local/music/saude_escritorio.ogg",
       "ambience": "audio/local/ambience/saude_escritorio.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg compasso_escritorio_aberto": {
+      "music": "audio/local/music/corporativo.ogg",
+      "ambience": "audio/local/ambience/corporativo.ogg",
       "route_music": {},
       "layers": []
     },

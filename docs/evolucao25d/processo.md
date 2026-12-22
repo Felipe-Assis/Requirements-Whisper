@@ -104,10 +104,25 @@ Custo desta leva: 50 folhas geradas (6 cabeças cada), 1,65 milhão de tokens, n
 Cabeça inclinada ou olhos quase fechados fazem o detector falhar ou errar a região: confira a folha e
 passe as caixas com `--ajustes`.
 
-## Chegada nos escritórios em planos (startup e corporativo)
+## Chegada nos escritórios em dois planos (startup e corporativo)
 
 Segunda rodada, 22/12/2026, só nas cenas `st_01` e `co_01`, de dia. Os outros horários e cenas continuam com o
 fundo da primeira rodada. Registro, posições e fundos em `game/data/escritorios_profundidade.rpy`.
+
+O dono gostou da arte original e da versão à mesa, e lembrou que nem todo cenário precisa de barreira na frente.
+As duas viraram planos do mesmo lugar, com dois cortes por cena:
+
+| Cena | Aberto (`_aberto`) | Próximo (`_chegada`) | Aberto de novo |
+|---|---|---|---|
+| `st_01` | chegada, Tainá e Otávio | dos três celulares do Davi até o convite para dar uma volta | a volta pela sala e o fim |
+| `co_01` | o andar e as apresentações | da cadeira puxada por Valéria até a mesa e o manual | o resto da manhã e o almoço |
+
+O plano aberto é a arte original, com gente de corpo inteiro, sombra nos pés e nada na frente; a profundidade vem
+da câmera. O plano em uso é o nome do `bg`: posições, móvel, sombra, tela do notebook e adereços saem dele, então save
+e rollback não precisam de variável. Antes do corte, tire de cena quem reaparece no outro plano: na fusão a pessoa
+fica duplicada. Peça desfocada grande e escura na borda vira mancha; fique com a que ainda se reconhece (luminária, folha).
+
+O plano próximo é montado assim:
 
 1. Arte-chave com a personagem no lugar, para acertar escala, pose e luz. O móvel da frente precisa cruzar a
    tela em diagonal; reto, parece balcão de loja e achata a cena.
@@ -119,5 +134,6 @@ fundo da primeira rodada. Registro, posições e fundos em `game/data/escritorio
 4. `planos_posicao(left_zoom)` põe a pessoa na perspectiva do fundo: quem está mais longe fica menor e pisa mais alto.
 5. O que é desenhado sobre o móvel (tela do notebook, plaquinha) usa `NO_MEIO_ZORDER`.
 
-Fotos: `python tools/evolucao25d/capturar_escritorios.py <pasta> [--antes] [--anima]`. Teste: `escritorios_profundidade`.
-Custo: 15 imagens (2 artes-chave refeitas por causa do móvel reto), 498.223 tokens no log do Codex.
+Fotos da sequência: `python tools/evolucao25d/capturar_escritorios.py <pasta> [--anima]`. Teste: `escritorios_profundidade`.
+Custo: 15 imagens (2 artes-chave refeitas por causa do móvel reto), 498.223 tokens no log do Codex. Juntar os
+dois planos não gerou imagem nova.

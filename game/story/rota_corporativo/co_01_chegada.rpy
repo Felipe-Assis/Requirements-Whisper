@@ -29,19 +29,23 @@ label co_01_chegada:
     with dissolve
 
     $ advance_minutes(10)
-    scene bg compasso_escritorio_chegada
+    # Plano aberto nas apresentações: a equipe circula pelo andar.
+    scene bg compasso_escritorio_aberto
     $ cena_olhar_adereco_mostrar("corporativo_andar")
-    $ cam25_foco(0.40, 0.55, 1.12, t=0)
+    $ cam25_foco(0.30, 0.55, 1.12, t=0, desfoque=0.0)
     with fade
 
     # A câmera percorre o andar enquanto ele é descrito.
-    $ cam25_foco(0.60, 0.55, 1.12, t=7.0)
+    $ cam25_foco(0.70, 0.55, 1.12, t=7.0, desfoque=0.0)
     "{i}O andar é amplo, com baias cinzentas, ar-condicionado forte e um quadro cheio de post-its perto da janela.{/i}"
     $ cam25_sai()
 
+    window hide
     show co_mentora chegada at planos_posicao(left_zoom)
     show co_legado chegada at planos_posicao(right_zoom)
     with dissolve
+    pause 1.2
+    window auto
     co_mentora "Este é o [NOME_CO_LEGADO] Takeda. Ele está no SGC, o Sistema de Gestão de Chamados, desde o começo."
     $ cam25_foco(0.52)
     co_legado "Desde 2008, [player_name]. Eu e esta caneca. Ela já sobreviveu a três reestruturações. Eu, a duas e meia."
@@ -64,11 +68,15 @@ label co_01_chegada:
     co_qualidade "E vai me ouvir muito também. Se não está registrado, não aconteceu."
     $ add_contact("co_qualidade")
     $ add_friendship_point("co_qualidade", 1)
-    hide co_qualidade
-    hide co_mentora
-    with dissolve
 
+    # A conversa vai para a mesa dela: plano próximo, também quando a CG sai.
     $ advance_minutes(20)
+    $ cam25_corta()
+    scene bg compasso_escritorio_chegada
+    $ cena_olhar_adereco_mostrar("corporativo_andar")
+    $ cam25_foco(0.60, 0.60, 1.08, t=0)
+    with corte_de_plano
+    $ cam25_sai(2.5)
     "{i}[NOME_CO_MENTORA] puxa uma cadeira para você ao lado da mesa dela e abre o SGC no monitor.{/i}"
     # Com a CG, o artefato original do SGC é desenhado dentro do monitor dela.
     if not cg_mostrar("c1"):
@@ -127,7 +135,12 @@ label co_01_chegada:
         hide co_legado
         with dissolve
 
+    # A manhã passa e o andar volta a circular: plano aberto até o almoço.
     $ advance_minutes(95)
+    $ cam25_corta()
+    scene bg compasso_escritorio_aberto
+    $ cena_olhar_adereco_mostrar("corporativo_andar")
+    with corte_de_plano
     "{i}O resto da manhã passa entre senhas de acesso, e-mails de boas-vindas e um manual de 2011 que ninguém parece abrir.{/i}"
     "{i}Perto das onze e meia, o andar começa a falar de almoço. Você ainda tem alguns minutos.{/i}"
 

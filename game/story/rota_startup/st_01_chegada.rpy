@@ -11,7 +11,7 @@ label st_01_chegada:
     $ advance_minutes(5)
 
     $ localidades_conteudo_limpar()
-    scene bg startup_coworking_chegada
+    scene bg startup_coworking_aberto
     with (fade if im_animacoes_ligadas() else None)
     $ cg_mostrar("u1")
 
@@ -19,11 +19,14 @@ label st_01_chegada:
     "{i}Na porta, uma mulher de cabelo cacheado preso no alto e caderno laranja na mão já sorri antes de você dizer o nome.{/i}"
     $ cg_retirar()
 
-    # A câmera entra já perto e desliza: mesa, Tainá e janelas correm em ritmos diferentes.
-    $ cam25_foco(0.40, 0.55, 1.12, t=0)
-    show st_mentora chegada at planos_posicao(center_zoom, x=850)
+    # Plano aberto: a sala inteira, e a câmera desliza da parede de post-its para a mesa.
+    window hide
+    $ cam25_foco(0.30, 0.55, 1.12, t=0, desfoque=0.8)
+    show st_mentora chegada at planos_posicao(center_zoom)
     with dissolve
-    $ cam25_foco(0.60, 0.55, 1.12, t=7.0)
+    $ cam25_foco(0.70, 0.55, 1.12, t=7.0, desfoque=0.8)
+    pause 1.5
+    window auto
     st_mentora "Oi! [player_name], né? Eu sou a Tainá, head de produto. Boas-vindas à GranaGo!"
     $ add_contact("st_mentora")
     $ add_friendship_point("st_mentora", 1)
@@ -46,10 +49,18 @@ label st_01_chegada:
     st_techlead "Veja bem: aqui você vai ouvir muita ideia boa. Antes de construir qualquer uma, pergunta que caminho o dado faz. Isso já evita metade dos problemas."
     $ cam25_sai()
     st_techlead "Agora me dão licença. Investidor não espera, e o café esfria."
+    # Tainá sai junto e já aparece à mesa: no corte ela não fica duplicada.
     hide st_techlead
+    hide st_mentora
     with dissolve
 
-    # Davi e os celulares de teste
+    # Davi e os celulares de teste. A conversa se junta em volta da mesa: plano próximo.
+    $ cam25_corta()
+    scene bg startup_coworking_chegada
+    show st_mentora neutral at planos_posicao(left_zoom)
+    $ cam25_foco(0.70, 0.60, 1.08, t=0)
+    with corte_de_plano
+    $ cam25_sai(2.5)
     "{i}Na ponta da mesa, três celulares de teste estão em pé num suporte, cada um de um tamanho. Atrás deles, um rapaz de moletom acena com um quarto celular na mão.{/i}"
     show st_mobile chegada at planos_posicao(right_zoom)
     with dissolve
@@ -164,12 +175,13 @@ label st_01_chegada:
     $ advance_minutes(25)
     st_mentora "E dá uma volta antes de sentar. A parede de vidro é o nosso mural de pedidos, e os celulares do Davi não mordem."
 
-    hide st_mentora
-    hide st_mobile
-    with dissolve
-
+    # A volta pela sala é no plano aberto, e a cena termina nele.
     # Olhar é opcional e não muda progresso. O botão "Consultar" do painel volta depois.
+    $ cam25_corta()
+    scene bg startup_coworking_aberto
+    $ localidades_conteudo_mostrar("coworking", "metricas")
     $ renpy.hide_screen("conteudos_localidades")
+    with corte_de_plano
     call cena_olhar("startup_coworking") from _cena_olhar_startup_coworking
     $ localidades_conteudo_mostrar("coworking", "metricas")
     if cena_olhar_feito("startup_coworking", "tocar"):
