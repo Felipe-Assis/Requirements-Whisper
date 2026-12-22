@@ -24,6 +24,10 @@ init python:
     frente_registra("escritorio_interior_equipe", "escritorio_interior_manha", "escritorio_interior_manha_ocupado", tom="#eeeef4")
     frente_registra("escritorio_interior_equipe", "escritorio_interior_noite", "escritorio_interior_noite_ocupado", tom="#8f7a66")
 
+    # Coworking do Trocado: montante da porta de vidro, monstera e ráfia.
+    frente_registra("startup_coworking", "startup_coworking_manha")
+    frente_registra("startup_coworking", "startup_coworking_tarde", tom="#f0c49a")
+    frente_registra("startup_coworking", "startup_coworking_noite", tom="#7d7278")
 
 # Camada própria, e não master: várias telas contam quem está em cena pelas
 # tags de master. Fica abaixo da camada "cg" (scripts/mechanics/cgs.rpy).

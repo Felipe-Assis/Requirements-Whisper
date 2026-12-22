@@ -151,7 +151,7 @@ init 2 python:
         },
         "startup_coworking": {
             "nome": _("Coworking da GranaGo"),
-            "arquivo": "images/bg/startup_coworking_manha.png",
+            "arquivo": "images/bg/profundidade/startup_coworking_manha.webp",
             "ordem": ["parede", "celulares", "caneca"],
             "objetos": {
                 "parede": {
@@ -169,18 +169,18 @@ init 2 python:
                     "texto": _("Cinco post-its já chegam com a solução pronta: um botão, um modo, um gráfico. Só o cartão branco, da Lorena, conta o que aconteceu com alguém."),
                 },
                 "celulares": {
-                    "nome": _("Celulares de teste"), "area": (980, 578, 116, 82), "zoom": (968, 566, 140, 100),
+                    "nome": _("Celulares de teste"), "area": (840, 552, 71, 47), "zoom": (829, 543, 93, 66),
                     "desenho": [],
-                    "desenho_feito": [{"tipo": "selo", "rect": (1062, 622, 34, 12), "texto": _("carregando…"), "tam": 15}], "apos": "tocar",
+                    "desenho_feito": [{"tipo": "selo", "rect": (886, 577, 23, 8), "texto": _("carregando…"), "tam": 15}], "apos": "tocar",
                     "gesto": {"id": "tocar", "botao": _("Tocar no mais barato")},
                     "texto": _("Três aparelhos em pé no suporte, do mais novo ao mais velho, com o GranaGo aberto na lista do mês."),
                     "texto_feito": _("Você toca no mais velho. A lista demora um instante para aparecer, enquanto os outros dois já responderam."),
                 },
                 "caneca": {
-                    "nome": _("Caneca do Otávio"), "area": (1194, 692, 78, 66), "zoom": (1166, 668, 140, 100),
+                    "nome": _("Caneca do Otávio"), "area": (1030, 561, 42, 40), "zoom": (1012, 549, 87, 62),
                     "desenho": [
-                        {"tipo": "fita", "rect": (1203, 718, 44, 11), "texto": _("OTÁVIO"), "tam": 22},
-                        {"tipo": "nota", "rect": (1244, 680, 54, 40), "cor": "#f2d65c", "giro": 6, "tam": 21,
+                        {"tipo": "fita", "rect": (1032, 580, 28, 7), "texto": _("OTÁVIO"), "tam": 22},
+                        {"tipo": "nota", "rect": (1062, 556, 33, 24), "cor": "#f2d65c", "giro": 6, "tam": 21,
                          "texto": _("De onde vem o total?\napp → API → banco")},
                     ],
                     "texto": _("Café frio e um nome na fita crepe. Colado nela, um post-it com a pergunta preferida do Otávio: que caminho o dado faz até virar o total da tela."),

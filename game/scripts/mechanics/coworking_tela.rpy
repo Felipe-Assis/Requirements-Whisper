@@ -1,7 +1,7 @@
 # Projeta o material existente na tela inclinada, sem editar a arte original.
 # Coordenadas da câmera 1536x1024; bg_cobrir remove 80 px em cima e embaixo.
 init python:
-    COWORKING_TELA_QUAD = ((1161, 582), (1253, 594), (1227, 690), (1142, 669))
+    COWORKING_TELA_QUAD = ((930, 533), (1010, 533), (1010, 584), (930, 584))
 
     def coworking_projecao(quad, tamanho=(1536, 1024)):
         """Homografia inversa: ponto da cena -> UV do conteúdo da tela."""
@@ -67,20 +67,20 @@ init python:
         resumo = coworking_tela_resumo(etapa)
         if resumo is not None:
             titulo = _("1.0 · quarta\n") if etapa == "lancamento" else ""
-            return Composite((960, 900), (0, 0), Solid("#151827", xysize=(960, 900)),
-                (40, 35), Text(titulo + resumo, size=42, color="#ffffff", xmaximum=880))
+            return Composite((1410, 900), (0, 0), Solid("#151827", xysize=(1410, 900)),
+                (40, 35), Text(titulo + resumo, size=42, color="#ffffff", xmaximum=1330))
         arquivos = {"metricas": "st_painel_metricas", "kanban": "st_quadro_kanban",
                     "lancamento": "st_quadro_kanban", "demonstracao": "st_app_gastos"}
         arquivo = "images/artifacts/" + arquivos[etapa] + ".png"
         if not renpy.loadable(arquivo):
             raise Exception("Artefato do coworking ausente: " + arquivo)
-        partes = [(0, 0), Solid("#151827", xysize=(960, 900)),
-                  (0, 120), Transform(arquivo, xysize=(960, 660), fit="contain")]
+        partes = [(0, 0), Solid("#151827", xysize=(1410, 900)),
+                  (0, 120), Fixed(Transform(arquivo, xysize=(1410, 660), fit="contain", align=(0.5, 0.5)), xysize=(1410, 660))]
         if etapa == "lancamento":
             partes += [(40, 25), Text(_("1.0 · quarta"), size=70, color="#ffffff")]
         elif etapa == "demonstracao":
             partes += [(40, 25), Text(_("Protótipo GranaGo"), size=60, color="#ffffff")]
-        return Composite((960, 900), *partes)
+        return Composite((1410, 900), *partes)
 
     def localidade_material_projetado(material, quad, tamanho=(1536, 1024)):
         h0, h1, h2 = coworking_projecao(quad, tamanho)
