@@ -79,6 +79,8 @@ init python:
             while isinstance(fundo, renpy.display.motion.Transform):
                 fundo = fundo.child
             if fundo is not None:
+                if tag == "bg":
+                    fundo = frente_fundo_limpo() or fundo
                 if not isinstance(fundo, renpy.display.layout.MultiBox):
                     # Há fundo mais alto que a tela e preso ao topo; a caixa do
                     # tamanho da tela o mantém onde a cena o desenhou.
@@ -121,6 +123,7 @@ init python:
             cam25_corta()
         elif store.cam_ativo:
             renpy.show_layer_at([cam25_volta(t)], layer="master", camera=True)
-            renpy.show_layer_at([frente_volta(t)], layer="frente", camera=True)
+            for camada in ("meio", "frente"):
+                renpy.show_layer_at([frente_volta(t)], layer=camada, camera=True)
             cam25_mostra_fundo(cam25_fundo_volta(t))
         store.cam_ativo = False

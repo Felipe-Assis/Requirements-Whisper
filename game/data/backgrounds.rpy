@@ -33,13 +33,13 @@ image bg cozinha_noite = bg_cobrir("images/bg/cozinha_noite.png")
 
 image bg transito_manha = bg_cobrir("images/bg/transito_manha.png")
 image bg transito_tarde = bg_cobrir("images/bg/transito_tarde.png")
-image bg transito_noite = bg_cobrir("images/bg/transito_noite.png")
+image bg transito_noite = bg_cobrir("images/bg/planos/transito_noite.webp", largura=1672, altura=941)
 
 image bg sala_reunioes_manha = bg_cobrir("images/bg/sala_reunioes_manha.png")
 image bg sala_reunioes_tarde = bg_cobrir("images/bg/sala_reunioes_tarde.png")
 
 # Quartos
-image bg quarto_manha = bg_cobrir("images/evolucao/quarto/quarto_manha_base.png", largura=1672, altura=941)
+image bg quarto_manha = bg_cobrir("images/bg/planos/quarto_manha.webp", largura=1672, altura=941)
 image bg quarto_noite = bg_cobrir("images/evolucao/quarto/quarto_noite_base.png", largura=1672, altura=941)
 
 # Os fundos em images/bg/profundidade/ foram recompostos em 12/2026 (docs/evolucao25d/processo.md),

@@ -48,6 +48,8 @@ label cam25_fundos:
     elif cam25_modo == "nome_e_what":
         $ renpy.show("bg torre_vertice_exterior_noite", what=cenario_cobrir(cenario_fachada("torre_vertice")))
     elif cam25_modo == "expressao":
+        # À noite: o quarto da manhã troca o fundo de propósito (cenario_frente.limpo_com_camera).
+        $ set_time(20, 0)
         scene expression interior_exploracao_fundo("quarto") as bg
     elif cam25_modo == "com_at":
         # Enquadramento próprio, como em st_10_almoco: a câmera não mexe nele.

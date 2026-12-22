@@ -1,0 +1,10 @@
+{"fundo": "images/bg/planos/transito_noite.webp",
+ "saidas": {
+  "images/frente/transito_noite_meio.webp": {"pecas": [
+    {"folha": "rua_meio", "caixa": [1040, 110, 1500, 1010], "escala": 0.473, "em": [838, 380], "reflexo": 0.4, "sombra": [888, 794, 130, 20, 210]},
+    {"folha": "rua_meio", "caixa": [535, 100, 905, 1010], "apaga": [[480, 0, 580, 250]], "escala": 0.569, "em": [580, 322], "reflexo": 0.4, "sombra": [685, 830, 190, 24, 210]},
+    {"folha": "rua_meio", "caixa": [85, 0, 575, 1010], "apaga": [[535, 240, 900, 1024]], "escala": 0.695, "em": [330, 210], "reflexo": 0.4, "sombra": [450, 902, 240, 30, 210]}]},
+  "images/frente/transito_noite.webp": {"desfoque": 5, "pecas": [
+    {"folha": "rua_frente", "caixa": [0, 0, 650, 1024], "escala": 1.1, "em": [-150, -10]},
+    {"folha": "rua_frente", "caixa": [700, 60, 1536, 1024], "escala": 0.88, "em": [1430, -10], "estica": 260}]}
+ }}

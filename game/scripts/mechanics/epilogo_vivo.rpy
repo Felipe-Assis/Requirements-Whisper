@@ -17,7 +17,7 @@ init python:
     # CGs próprias de cada rota. "t1" é o quarto da abertura, comum às rotas.
     EPI_CGS_ROTA = {"saude": ("s1", "s4", "s6"), "startup": ("u1", "u2", "u5"),
                     "corporativo": ("c1", "c2", "c3")}
-    EPI_QUARTO = "images/evolucao/quarto/quarto_manha_base.png"
+    EPI_QUARTO = "images/bg/planos/quarto_manha.webp"
     EPI_LEGENDAS = {
         "t1": _("A manhã em que tudo começou"),
         "quarto": _("O quarto, na manhã do primeiro dia"),

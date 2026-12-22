@@ -64,6 +64,9 @@ class IntegracaoInteriores(unittest.TestCase):
         for i in self.itens:
             with self.subTest(i["id"]):
                 relativo = i["destino"]["caminho"].split("game/", 1)[1]
+                # Recomposto em planos separados em 22/12 (docs/evolucao25d/casa-rua/).
+                if i["id"] == "quarto_manha_base":
+                    relativo = "images/bg/planos/quarto_manha.webp"
                 linhas = [l for l in fundos.splitlines() if relativo in l and l.startswith("image bg ")]
                 self.assertEqual(1, len(linhas), relativo)
                 self.assertIn("largura=1672, altura=941", linhas[0])

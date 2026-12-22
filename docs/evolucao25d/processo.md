@@ -86,6 +86,25 @@ chegam mais perto da borda.
 Treze imagens, uma tentativa cada, 494.478 tokens no log do Codex; uma foi descartada. As variações derivadas
 não gastaram geração. Os prompts estão em `prompts/` e as montagens das camadas nos arquivos `*-frente.json`.
 
+## Casa e rua em planos separados (segunda rodada)
+
+A primeira rodada só pôs peças nas laterais do mesmo desenho e o dono não viu diferença. Aqui o ângulo é novo e
+cada plano é uma imagem: fundo, meio e primeiro plano desfocado. Piloto em `quarto_manha` e `transito_noite`;
+os outros horários continuam com a arte anterior. Registro em `game/data/cenario_casa_rua.rpy`.
+
+1. Gere o fundo com a câmera descrita (altura, horizonte em % da tela, ponto de fuga), sem pessoas.
+2. Gere as folhas em magenta do meio e da frente, com o fundo como referência. Para um móvel do próprio fundo
+   virar plano do meio, gere o fundo sem ele: o gerador mantém os pixels e a diferença dá o recorte.
+3. Monte: `python tools/cenarios/planos.py docs/evolucao25d/casa-rua/<cena>.json <staging> previa.png`.
+4. Fotografe: `python tools/evolucao25d/capturar.py <pasta> --casa-rua`.
+
+**Escala de quem está no cenário.** Meça a altura da câmera por um objeto conhecido (o ônibus tem 3,1 m). Uma
+pessoa com os pés em `y` tem `(y - horizonte) / altura_da_câmera` pixels por metro. Na avenida, com o horizonte
+em 540 e a câmera a 1,03 m: 405, 486 e 594 px para os três passageiros.
+
+O quarto da manhã tem coordenadas próprias (objetos, mural e lembranças em `QUARTO_MANHA_SLOTS`); a noite usa
+as antigas. Ao recompor a noite, junte as duas. Custo: seis imagens, nenhuma refeita, 217.890 tokens.
+
 ## Custo do piloto
 
 Quatro imagens, nenhuma refeita, 149.322 tokens no log do Codex: duas folhas de rosto (12 poses), um fundo e

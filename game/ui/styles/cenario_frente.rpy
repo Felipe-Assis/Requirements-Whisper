@@ -11,6 +11,13 @@
 # de fala cobre os 40% de baixo; rosto e mãos dos personagens ficam livres.
 # "perto": distância à frente dos personagens. "desfoque": só com a câmera ativa.
 # "tom" (opcional): multiplica as cores, para a mesma camada servir à noite.
+# "meio" (opcional): plano entre o fundo e o primeiro plano, na camada própria
+# "meio". "meio_perto" negativo fica atrás do plano dos personagens.
+# "limpo" (opcional): fundo sem o que o "meio" traz; entra só com a câmera 2.5D,
+# para o objeto não aparecer duas vezes quando os planos se separam. Fica até o
+# próximo "scene": não mostre artefato_tela depois da câmera nesse cenário.
+# O "meio" e a "frente" cobrem o que a cena mostra embaixo e nas laterais.
+# "chega" (opcional): (x, y, zoom) de onde o primeiro plano parte ao aparecer.
 init python:
     CENARIO_FRENTE = {}
 
@@ -36,7 +43,6 @@ init python:
     frente_registra("compasso_escritorio", "compasso_escritorio_noite", "compasso_escritorio_noite_ocupado", tom="#9c9898")
 
     # Casa.
-    frente_registra("quarto", "quarto_manha")
     frente_registra("quarto", "quarto_noite", tom="#8d86a0")
     frente_registra("cozinha", "cozinha_noite", tom="#e6d2b4")
 
@@ -57,13 +63,13 @@ init python:
     # Rua e auditórios.
     frente_registra("rua", "transito_manha", "transito_botafogo_manha")
     frente_registra("rua", "transito_tarde", tom="#f3e4d0")
-    frente_registra("rua", "transito_noite", tom="#59607c")
     frente_registra("auditorio", "demo_day_auditorio", "mostra_auditorio")
 
 # Camada própria, e não master: várias telas contam quem está em cena pelas
 # tags de master. Fica abaixo da camada "cg" (scripts/mechanics/cgs.rpy).
 init -1 python:
     renpy.add_layer("frente", above="master", menu_clear=True, sticky=False)
+    renpy.add_layer("meio", above="master", menu_clear=True, sticky=False)
 
 transform frente_move(x, y, z, b, t):
     subpixel True
@@ -75,6 +81,14 @@ transform frente_volta(t):
     xalign 0.5 yalign 0.5
     ease t zoom 1.0 xoffset 0.0 yoffset 0.0 blur 0.0
     blur None
+
+# O primeiro plano se acomoda devagar quando a cena abre: é a paralaxe das cenas
+# em que a câmera fica parada (há objeto clicável preso ao fundo).
+transform frente_chega(x, y, z, t=3.2):
+    subpixel True
+    xalign 0.5 yalign 0.5
+    xoffset x yoffset y zoom z
+    easein_quad t xoffset 0.0 yoffset 0.0 zoom 1.0
 
 init python:
 
@@ -105,12 +119,21 @@ init python:
         if nome == atual:
             return
         renpy.scene(layer="frente")
+        renpy.scene(layer="meio")
         if nome:
             dados = CENARIO_FRENTE[nome]
             imagem = Image(dados["arquivo"])
             if "tom" in dados:
                 imagem = Transform(imagem, matrixcolor=TintMatrix(dados["tom"]))
-            renpy.show(("frente", nome), what=imagem, layer="frente")
+            chega = dados.get("chega")
+            mexe = chega and persistent.vida_movimento and _preferences.transitions != 0
+            renpy.show(("frente", nome), what=imagem, layer="frente", at_list=[frente_chega(*chega)] if mexe else [])
+            if "meio" in dados:
+                renpy.show(("meio", nome), what=Image(dados["meio"]), layer="meio")
+
+    def frente_fundo_limpo():
+        """O fundo a usar com a câmera 2.5D, ou None para o próprio fundo."""
+        return CENARIO_FRENTE.get(frente_cenario(), {}).get("limpo")
 
     config.start_interact_callbacks.append(frente_sincroniza)
 
@@ -119,6 +142,7 @@ init python:
         com a mesma projeção do motor, para um plano mais próximo."""
         dados = CENARIO_FRENTE.get(frente_cenario(), {"perto": 250.0, "desfoque": 0.0})
         d = config.perspective[1]
-        ate = d - dados["perto"] + pz
-        renpy.show_layer_at([frente_move(-px * d / ate, -py * d / ate, (ate - pz) / ate, dados["desfoque"], t)],
-                            layer="frente", camera=True)
+        for camada, perto, b in (("frente", dados["perto"], dados["desfoque"]), ("meio", dados.get("meio_perto", 0.0), None)):
+            ate = d - perto + pz
+            renpy.show_layer_at([frente_move(-px * d / ate, -py * d / ate, (ate - pz) / ate, b, t)],
+                                layer=camada, camera=True)

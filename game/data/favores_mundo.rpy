@@ -306,6 +306,13 @@ init 5 python:
         "mesa": [(1320, 600), (1720, 598), (1810, 598)],
         "parede": [(225, 355), (405, 355), (1650, 260), (1630, 430)],
     }
+    # O quarto da manhã tem outro ângulo (data/cenario_casa_rua.rpy): criado-mudo
+    # perto da câmera, escrivaninha ao fundo e o mural na parede da esquerda.
+    # (x do centro, y do pé, escala pela distância).
+    QUARTO_MANHA_SLOTS = {
+        "mesa": [(455, 770, 1.5), (1185, 482, 0.6), (1445, 482, 0.6)],
+        "parede": [(590, 350, 1.0), (760, 350, 0.95), (890, 560, 0.8), (1600, 380, 0.55)],
+    }
 
     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.
     # Somente pessoas com retrato produzido; as demais falam sem aparecer.

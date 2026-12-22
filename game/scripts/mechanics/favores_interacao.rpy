@@ -101,12 +101,12 @@ screen favor_portas_overlay():
 
 # Objetos que você deixou à vista no quarto, em qualquer cena que mostre o quarto.
 screen favores_quarto_ambiente():
-    zorder 4
+    zorder -1
     if favor_quarto_visivel() and not cg_ativa:
         $ mural = quarto_mural_progresso()
         if mural:
             frame:
-                pos (146, 177)
+                pos (QUARTO_MURAL_LISTA if quarto_de_manha() else (146, 177))
                 xsize 324
                 padding (10, 8)
                 background Solid("#eee4c9" if time_period() != "noite" else "#c7b695")
