@@ -10,6 +10,8 @@ Pedido do dono (22/12/2026), depois de avaliar `docs/camadas/comparacao.html`: g
 - Regerar os cenários pensando em profundidade, reposicionando personagens se preciso.
 - Não criar lugares nem interiores novos: recompor o mesmo quadro, mudando a posição de algumas
   coisas, dando profundidade e sobreposições inteligentes e coerentes.
+- (Complemento) Pode incluir elementos novos, desde que coerentes e harmônicos com o cenário, e fazer
+  ajustes para dar profundidade. Liberdade criativa dentro das diretrizes; não é um overhaul.
 - Varrer o projeto inteiro. Avisar quando a primeira cena estiver completa; depois seguir sem avisar.
 
 ## Desenho
@@ -22,7 +24,7 @@ Pedido do dono (22/12/2026), depois de avaliar `docs/camadas/comparacao.html`: g
    O que tem coordenada no código (quadros e telas com material projetado, hotspots, laptop, adereços)
    fica onde está ou tem a coordenada atualizada e conferida. Variações do mesmo local (manhã, tarde,
    noite, ocupado) partem de uma base para continuarem iguais entre si.
-3. **Primeiro plano:** objetos do próprio cenário, em escala plausível, nas laterais, visíveis acima da
+3. **Primeiro plano:** objetos do próprio cenário ou elementos novos coerentes com o lugar, em escala plausível, nas laterais, visíveis acima da
    caixa de fala, sem cobrir rosto nem mãos. Camada registrada por cenário, mostrada automaticamente com
    ele e acompanhando a câmera. Some em CG e artefato. Cenário onde isso ficaria forçado fica sem camada.
 4. **Câmera:** `cam25_foco`/`cam25_sai` em momentos marcantes de cada cena, com moderação.
