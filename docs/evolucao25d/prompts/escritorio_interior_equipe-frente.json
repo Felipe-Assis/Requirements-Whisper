@@ -1,0 +1,9 @@
+{"cenario": "images/bg/profundidade/escritorio_interior_tarde_ocupado.webp",
+ "previa": [["images/characters/developer_requirements/enthusiastic.png", 0.0],
+            ["images/characters/developer_test/enthusiastic.png", 1.0]],
+ "pecas": [
+  {"caixa": [490, 886, 990, 1024], "escala": 0.95, "em": [-150, 1058]},
+  {"caixa": [490, 886, 990, 1024], "escala": 0.95, "em": [-150, 929]},
+  {"caixa": [490, 570, 990, 1022], "escala": 0.95, "em": [-150, 500]},
+  {"caixa": [1175, 0, 1536, 1024], "escala": 1.2, "em": [1822, -60]}
+ ]}

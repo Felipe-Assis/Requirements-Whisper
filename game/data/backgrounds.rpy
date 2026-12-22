@@ -42,19 +42,23 @@ image bg sala_reunioes_tarde = bg_cobrir("images/bg/sala_reunioes_tarde.png")
 image bg quarto_manha = bg_cobrir("images/evolucao/quarto/quarto_manha_base.png", largura=1672, altura=941)
 image bg quarto_noite = bg_cobrir("images/evolucao/quarto/quarto_noite_base.png", largura=1672, altura=941)
 
+# Os fundos em images/bg/profundidade/ foram recompostos em 12/2026 (docs/evolucao25d/processo.md),
+# aqui e em cenarios_novos.rpy. Os originais continuam em images/bg/<nome>.png. Para voltar um deles,
+# desfaça as coordenadas que o processo.md lista e tire o nome de cenario_frente.rpy.
+
 # Empresa/Escritório - Exterior
 image bg empresa_exterior_manha = bg_cobrir("images/bg/empresa_exterior_manha.png")
 image bg empresa_exterior_noite = bg_cobrir("images/bg/empresa_exterior_noite.png")
 
 # Escritório - Interior
-image bg escritorio_interior_festa = bg_cobrir("images/bg/escritorio_interior_festa.png")
-image bg escritorio_interior_manha = bg_cobrir("images/bg/escritorio_interior_manha.png")
+image bg escritorio_interior_festa = bg_cobrir("images/bg/profundidade/escritorio_interior_festa.webp")
+image bg escritorio_interior_manha = bg_cobrir("images/bg/profundidade/escritorio_interior_manha.webp")
 # Recomposto com mais profundidade em 12/2026 (docs/evolucao25d/processo.md). Para
 # voltar: "images/bg/escritorio_interior_tarde.png" aqui e em CENA_OLHAR
 # (interiores_exploracao.rpy), e tirar a entrada de CENARIO_FRENTE.
 image bg escritorio_interior_tarde = bg_cobrir("images/bg/profundidade/escritorio_interior_tarde.webp")
-image bg escritorio_interior_noite = bg_cobrir("images/bg/escritorio_interior_noite.png")
-image bg escritorio_interior_vazio = bg_cobrir("images/bg/escritorio_interior_vazio.png")
+image bg escritorio_interior_noite = bg_cobrir("images/bg/profundidade/escritorio_interior_noite.webp")
+image bg escritorio_interior_vazio = bg_cobrir("images/bg/profundidade/escritorio_interior_vazio.webp")
 # Rotas Startup e Corporativo (arte gerada com o Codex em 2026-11-02; ver docs/rotas/*-assets.json)
 image bg startup_coworking_manha = bg_cobrir("images/bg/startup_coworking_manha.png")
 image bg startup_coworking_tarde = bg_cobrir("images/bg/startup_coworking_tarde.png")

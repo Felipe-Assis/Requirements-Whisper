@@ -10,9 +10,20 @@
 # "arquivo": imagem com transparência, 1920x1080, nas laterais da tela. A caixa
 # de fala cobre os 40% de baixo; rosto e mãos dos personagens ficam livres.
 # "perto": distância à frente dos personagens. "desfoque": só com a câmera ativa.
-define CENARIO_FRENTE = {
-    "escritorio_interior_tarde": {"arquivo": "images/frente/escritorio_interior_tarde.webp", "perto": 250.0, "desfoque": 3.0},
-}
+# "tom" (opcional): multiplica as cores, para a mesma camada servir à noite.
+init python:
+    CENARIO_FRENTE = {}
+
+    def frente_registra(arquivo, *cenarios, **ajustes):
+        for nome in cenarios:
+            CENARIO_FRENTE[nome] = dict({"arquivo": "images/frente/%s.webp" % arquivo, "perto": 250.0, "desfoque": 3.0}, **ajustes)
+
+    # Sala da Saúde: a porta só aparece na chegada.
+    frente_registra("escritorio_interior_tarde", "escritorio_interior_tarde")
+    frente_registra("escritorio_interior_equipe", "escritorio_interior_tarde_ocupado", "escritorio_interior_festa")
+    frente_registra("escritorio_interior_equipe", "escritorio_interior_manha", "escritorio_interior_manha_ocupado", tom="#eeeef4")
+    frente_registra("escritorio_interior_equipe", "escritorio_interior_noite", "escritorio_interior_noite_ocupado", tom="#8f7a66")
+
 
 # Camada própria, e não master: várias telas contam quem está em cena pelas
 # tags de master. Fica abaixo da camada "cg" (scripts/mechanics/cgs.rpy).
@@ -51,7 +62,11 @@ init python:
             return
         renpy.scene(layer="frente")
         if nome:
-            renpy.show(("frente", nome), what=Image(CENARIO_FRENTE[nome]["arquivo"]), layer="frente")
+            dados = CENARIO_FRENTE[nome]
+            imagem = Image(dados["arquivo"])
+            if "tom" in dados:
+                imagem = Transform(imagem, matrixcolor=TintMatrix(dados["tom"]))
+            renpy.show(("frente", nome), what=imagem, layer="frente")
 
     config.start_interact_callbacks.append(frente_sincroniza)
 
