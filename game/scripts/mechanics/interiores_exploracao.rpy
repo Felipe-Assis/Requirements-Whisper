@@ -370,7 +370,8 @@ init python:
         # Fica na camada master: sai com o próximo `scene` e os personagens passam na frente.
         dados = CENA_OLHAR.get(cena, {})
         if dados.get("adereco") or dados.get("adereco_feito"):
-            renpy.show("cena_olhar_adereco", what=DynamicDisplayable(cena_olhar_adereco_dd, cena))
+            renpy.show("cena_olhar_adereco", what=DynamicDisplayable(cena_olhar_adereco_dd, cena),
+                       zorder=(NO_MEIO_ZORDER if cenario_meio() else 0))
 
     def cena_olhar_cantos(w, h, forte=False):
         cor = "#ffe9a8" if forte else "#f4eee3d0"

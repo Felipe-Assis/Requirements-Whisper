@@ -89,20 +89,21 @@ init 2 python:
 
     # Peças das cenas novas. "sala" desenha a peça também na escala da sala;
     # "sala_texto" mantém o texto nela (só onde ele cabe legível, como o relógio).
+    # Na sala, o calendário já está pintado no pilar; estes papéis só entram na ampliação.
     _CENA_CALENDARIO_CO = [
-        {"tipo": "nota", "rect": (642, 270, 100, 92), "cor": "#f4f1ea"},
-        {"tipo": "selo", "rect": (642, 270, 100, 16), "texto": _("JANELAS · NOVEMBRO"), "tam": 17, "sala": True},
-        {"tipo": "nota", "rect": (650, 292, 12, 11), "cor": "#c8443c"},
-        {"tipo": "nota", "rect": (650, 306, 12, 11), "cor": "#c8443c"},
-        {"tipo": "nota", "rect": (650, 320, 12, 11), "cor": "#9a9a96", "texto": "X", "tam": 22},
-        {"tipo": "nota", "rect": (650, 334, 12, 11), "cor": "#c8443c"},
-        {"tipo": "rotulo", "pos": (667, 292), "texto": _("sáb 1 · SGC 4.12"), "cor": "#28241d", "tam": 20},
-        {"tipo": "rotulo", "pos": (667, 306), "texto": _("sáb 8 · folha"), "cor": "#28241d", "tam": 20},
-        {"tipo": "rotulo", "pos": (667, 320), "texto": _("sáb 15 · voltou"), "cor": "#28241d", "tam": 20},
-        {"tipo": "rotulo", "pos": (667, 334), "texto": _("sáb 22 · rede"), "cor": "#28241d", "tam": 20},
-        {"tipo": "rotulo", "pos": (648, 349), "texto": _("plano de volta funcionou · I."), "cor": "#2f5aa8", "tam": 17},
+        {"tipo": "nota", "rect": (380, 334, 144, 142), "cor": "#f4f1ea"},
+        {"tipo": "selo", "rect": (380, 334, 144, 22), "texto": _("JANELAS · NOVEMBRO"), "tam": 17},
+        {"tipo": "nota", "rect": (390, 364, 17, 16), "cor": "#c8443c"},
+        {"tipo": "nota", "rect": (390, 385, 17, 16), "cor": "#c8443c"},
+        {"tipo": "nota", "rect": (390, 406, 17, 16), "cor": "#9a9a96", "texto": "X", "tam": 22},
+        {"tipo": "nota", "rect": (390, 427, 17, 16), "cor": "#c8443c"},
+        {"tipo": "rotulo", "pos": (416, 364), "texto": _("sáb 1 · SGC 4.12"), "cor": "#28241d", "tam": 20},
+        {"tipo": "rotulo", "pos": (416, 385), "texto": _("sáb 8 · folha"), "cor": "#28241d", "tam": 20},
+        {"tipo": "rotulo", "pos": (416, 406), "texto": _("sáb 15 · voltou"), "cor": "#28241d", "tam": 20},
+        {"tipo": "rotulo", "pos": (416, 427), "texto": _("sáb 22 · rede"), "cor": "#28241d", "tam": 20},
+        {"tipo": "rotulo", "pos": (388, 452), "texto": _("plano de volta funcionou · I."), "cor": "#2f5aa8", "tam": 17},
     ]
-    _CENA_PLACA_CO = {"tipo": "nota", "rect": (1192, 668, 82, 22), "cor": "#f4f1ea",
+    _CENA_PLACA_CO = {"tipo": "nota", "rect": (930, 728, 116, 34), "cor": "#f4f1ea",
                       "texto": _("[player_name]\nestágio · 12º andar"), "giro": -12, "tam": 20}
     _CENA_MARCADOR_LIVRO = {"tipo": "nota", "rect": (1372, 562, 22, 36), "cor": "#f2d65c", "giro": 4}
     _CENA_RELOGIO_REFEITORIO = {"tipo": "selo", "rect": (1196, 212, 70, 28), "texto": "12:58", "tam": 40,
@@ -151,36 +152,37 @@ init 2 python:
         },
         "startup_coworking": {
             "nome": _("Coworking da GranaGo"),
-            "arquivo": "images/bg/profundidade/startup_coworking_manha.webp",
+            "arquivo": "images/planos/startup_chegada.webp",
+            "escala": 1.0, "corte": (0, 0),
             "ordem": ["parede", "celulares", "caneca"],
             "objetos": {
                 "parede": {
-                    "nome": _("Parede de pedidos"), "area": (48, 268, 166, 186), "zoom": (34, 252, 196, 214),
+                    "nome": _("Parede de pedidos"), "area": (80, 240, 208, 296), "zoom": (56, 230, 336, 306),
                     "escurecer": 0.45,
                     "desenho": [
-                        {"tipo": "nota", "rect": (44, 262, 74, 34), "cor": "#f2d65c", "texto": _("Botão de apagar"), "giro": -3},
-                        {"tipo": "nota", "rect": (124, 266, 74, 34), "cor": "#f6a6c1", "texto": _("Modo escuro"), "giro": 2},
-                        {"tipo": "nota", "rect": (46, 306, 74, 34), "cor": "#9fd3e6", "texto": _("Exportar planilha"), "giro": 1},
-                        {"tipo": "nota", "rect": (128, 310, 74, 34), "cor": "#b9e08c", "texto": _("Dividir a conta"), "giro": -2},
-                        {"tipo": "nota", "rect": (50, 350, 74, 34), "cor": "#f7b46a", "texto": _("Gráfico de pizza"), "giro": 2.5},
-                        {"tipo": "nota", "rect": (64, 396, 140, 54), "cor": "#fbf8ef", "giro": -1, "tam": 17,
+                        {"tipo": "nota", "rect": (74, 244, 116, 52), "cor": "#f2d65c", "texto": _("Botão de apagar"), "giro": -3},
+                        {"tipo": "nota", "rect": (204, 248, 116, 52), "cor": "#f6a6c1", "texto": _("Modo escuro"), "giro": 2},
+                        {"tipo": "nota", "rect": (78, 308, 116, 52), "cor": "#9fd3e6", "texto": _("Exportar planilha"), "giro": 1},
+                        {"tipo": "nota", "rect": (210, 312, 116, 52), "cor": "#b9e08c", "texto": _("Dividir a conta"), "giro": -2},
+                        {"tipo": "nota", "rect": (74, 372, 116, 52), "cor": "#f7b46a", "texto": _("Gráfico de pizza"), "giro": 2.5},
+                        {"tipo": "nota", "rect": (92, 440, 250, 84), "cor": "#fbf8ef", "giro": -1, "tam": 17,
                          "texto": _("“Lancei o almoço duas vezes e não consigo apagar.”\nLorena, avaliação do beta")},
                     ],
                     "texto": _("Cinco post-its já chegam com a solução pronta: um botão, um modo, um gráfico. Só o cartão branco, da Lorena, conta o que aconteceu com alguém."),
                 },
                 "celulares": {
-                    "nome": _("Celulares de teste"), "area": (840, 552, 71, 47), "zoom": (829, 543, 93, 66),
+                    "nome": _("Celulares de teste"), "area": (1362, 542, 208, 134), "zoom": (1336, 520, 260, 176),
                     "desenho": [],
-                    "desenho_feito": [{"tipo": "selo", "rect": (886, 577, 23, 8), "texto": _("carregando…"), "tam": 15}], "apos": "tocar",
+                    "desenho_feito": [{"tipo": "selo", "rect": (1498, 582, 48, 18), "texto": _("carregando…"), "tam": 19, "giro": -5}], "apos": "tocar",
                     "gesto": {"id": "tocar", "botao": _("Tocar no mais barato")},
                     "texto": _("Três aparelhos em pé no suporte, do mais novo ao mais velho, com o GranaGo aberto na lista do mês."),
                     "texto_feito": _("Você toca no mais velho. A lista demora um instante para aparecer, enquanto os outros dois já responderam."),
                 },
                 "caneca": {
-                    "nome": _("Caneca do Otávio"), "area": (1030, 561, 42, 40), "zoom": (1012, 549, 87, 62),
+                    "nome": _("Caneca do Otávio"), "area": (1612, 546, 104, 100), "zoom": (1586, 530, 204, 136),
                     "desenho": [
-                        {"tipo": "fita", "rect": (1032, 580, 28, 7), "texto": _("OTÁVIO"), "tam": 22},
-                        {"tipo": "nota", "rect": (1062, 556, 33, 24), "cor": "#f2d65c", "giro": 6, "tam": 21,
+                        {"tipo": "fita", "rect": (1621, 598, 60, 17), "texto": _("OTÁVIO"), "tam": 24},
+                        {"tipo": "nota", "rect": (1700, 550, 78, 54), "cor": "#f2d65c", "giro": 6, "tam": 21,
                          "texto": _("De onde vem o total?\napp → API → banco")},
                     ],
                     "texto": _("Café frio e um nome na fita crepe. Colado nela, um post-it com a pergunta preferida do Otávio: que caminho o dado faz até virar o total da tela."),
@@ -190,27 +192,28 @@ init 2 python:
         # co_01: o calendário que Ingrid aponta e a mesa que Valéria oferece.
         "corporativo_andar": {
             "nome": _("12º andar · Sistemas Corporativos"),
-            "arquivo": "images/bg/profundidade/compasso_escritorio_manha_ocupado.webp",
+            "arquivo": "images/planos/compasso_chegada.webp",
+            "escala": 1.0, "corte": (0, 0),
             "ordem": ["calendario", "mesa", "manual"],
-            "adereco": _CENA_CALENDARIO_CO + [_CENA_PLACA_CO],
-            "adereco_feito": _CENA_CALENDARIO_CO + [dict(_CENA_PLACA_CO, giro=0)],
+            "adereco": [_CENA_PLACA_CO],
+            "adereco_feito": [dict(_CENA_PLACA_CO, giro=0)],
             "adereco_gesto": "endireitar",
             "objetos": {
                 "calendario": {
-                    "nome": _("Calendário de mudanças"), "area": (636, 262, 114, 104), "zoom": (614, 250, 158, 128),
+                    "nome": _("Calendário de mudanças"), "area": (380, 330, 114, 150), "zoom": (338, 322, 228, 166),
                     "desenho": _CENA_CALENDARIO_CO,
                     "texto": _("Quatro sábados por mês, três em vermelho: são as janelas em que alguma mudança sobe para produção. Um deles está cinza, com um X. Embaixo, na letra da Ingrid: “voltou · plano de volta funcionou”."),
                 },
                 "mesa": {
-                    "nome": _("Sua mesa"), "area": (1164, 650, 154, 52), "zoom": (1130, 590, 230, 140),
+                    "nome": _("Sua mesa"), "area": (900, 696, 176, 96), "zoom": (838, 640, 300, 190),
                     "desenho": [_CENA_PLACA_CO], "desenho_feito": [dict(_CENA_PLACA_CO, giro=0)], "apos": "endireitar",
                     "gesto": {"id": "endireitar", "botao": _("Endireitar a plaquinha")},
                     "texto": _("A mesa perto da janela tem uma plaquinha dobrada com seu nome, impressa às pressas junto com o crachá. Ficou torta, meio caída para o lado do monitor."),
                     "texto_feito": _("A plaquinha fica de pé, de frente para o corredor. Por enquanto é só papel dobrado, mas quem passa já sabe quem senta aqui."),
                 },
                 "manual": {
-                    "nome": _("Manual do SGC"), "area": (1040, 622, 96, 38), "zoom": (1016, 590, 150, 100),
-                    "desenho": [{"tipo": "folha", "rect": (1022, 596, 138, 88), "giro": -2, "tam": 27,
+                    "nome": _("Manual do SGC"), "area": (420, 750, 388, 150), "zoom": (404, 724, 420, 280),
+                    "desenho": [{"tipo": "folha", "rect": (434, 746, 360, 236), "giro": -2, "tam": 27,
                                  "texto": _("SGC · Manual do usuário\nRevisão 3 · 2011\n\nCap. 4 · Encerrar chamado\nO preenchimento do campo Solução é recomendado.")}],
                     "texto": _("Um manual de 2011 na bandeja, com a lombada intacta. No capítulo de encerramento, o campo Solução aparece como “recomendado”. Ninguém era obrigado a escrever o que fez, e o chamado 48213 mostra o resultado."),
                 },

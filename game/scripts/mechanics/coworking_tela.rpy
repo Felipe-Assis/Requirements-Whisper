@@ -88,12 +88,21 @@ init python:
             shader="rw.coworking_tela", xysize=(1920, 1080),
             u_rw_project0=h0, u_rw_project1=h1, u_rw_project2=h2)
 
+    # O mesmo notebook na chegada (escritorios_profundidade.rpy), em pixels da tela.
+    COWORKING_TELA_QUAD_CHEGADA = ((1077, 534), (1280, 534), (1265, 656), (1061, 656))
+
     def coworking_tela_dinamica(st, at, etapa):
+        if cenario_meio():
+            return localidade_material_projetado(coworking_tela_material(etapa), COWORKING_TELA_QUAD_CHEGADA, (1920, 1080)), None
         return localidade_material_projetado(coworking_tela_material(etapa), COWORKING_TELA_QUAD), None
 
     def coworking_tela_mostrar(etapa):
         material = DynamicDisplayable(coworking_tela_dinamica, etapa)
         # O conteúdo pertence ao notebook: personagens continuam na frente dele.
+        if cenario_meio():
+            # O notebook está sobre a mesa, que fica na frente dos personagens.
+            renpy.show("coworking_conteudo", what=material, zorder=NO_MEIO_ZORDER)
+            return
         atores = [tag for tag in renpy.get_showing_tags("master") if tag not in ("bg", "coworking_conteudo")]
         renpy.show("coworking_conteudo", what=material, behind=atores)
 

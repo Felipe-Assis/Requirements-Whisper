@@ -103,3 +103,21 @@ Custo desta leva: 50 folhas geradas (6 cabeças cada), 1,65 milhão de tokens, n
 
 Cabeça inclinada ou olhos quase fechados fazem o detector falhar ou errar a região: confira a folha e
 passe as caixas com `--ajustes`.
+
+## Chegada nos escritórios em planos (startup e corporativo)
+
+Segunda rodada, 22/12/2026, só nas cenas `st_01` e `co_01`, de dia. Os outros horários e cenas continuam com o
+fundo da primeira rodada. Registro, posições e fundos em `game/data/escritorios_profundidade.rpy`.
+
+1. Arte-chave com a personagem no lugar, para acertar escala, pose e luz. O móvel da frente precisa cruzar a
+   tela em diagonal; reto, parece balcão de loja e achata a cena.
+2. Da mesma arte-chave saem, por edição, o fundo sem móvel nem pessoa e o móvel sobre magenta. Eles ficam
+   alinhados pixel a pixel.
+3. `python tools/cenarios/planos.py docs/evolucao25d/prompts/<nome>_chegada-planos.json <staging> previa.png`
+   monta tudo em `game/images/planos/`. `sobe` levanta o móvel: a caixa de fala começa em y=730, e a borda dele
+   precisa aparecer acima dela.
+4. `planos_posicao(left_zoom)` põe a pessoa na perspectiva do fundo: quem está mais longe fica menor e pisa mais alto.
+5. O que é desenhado sobre o móvel (tela do notebook, plaquinha) usa `NO_MEIO_ZORDER`.
+
+Fotos: `python tools/evolucao25d/capturar_escritorios.py <pasta> [--antes] [--anima]`. Teste: `escritorios_profundidade`.
+Custo: 15 imagens (2 artes-chave refeitas por causa do móvel reto), 498.223 tokens no log do Codex.
