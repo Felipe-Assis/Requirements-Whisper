@@ -34,7 +34,7 @@
    "reason": "Compreende entrada e resultado ao reler o requisito."
   },
   {
-   "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:51",
+   "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:57",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "constrangimento",
@@ -42,7 +42,7 @@
    "reason": "Conta que rodou limpeza na base errada."
   },
   {
-   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:175",
+   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:187",
    "speaker": "developer_ai",
    "character": "developer_ai",
    "emote": "constrangimento",
@@ -406,7 +406,7 @@
    "reason": "Conta os dois dias gastos conferindo fichas."
   },
   {
-   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:64",
+   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:68",
    "speaker": "developer_ai",
    "character": "developer_ai",
    "emote": "ideia",

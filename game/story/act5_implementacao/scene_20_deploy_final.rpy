@@ -84,14 +84,14 @@ label scene_20_deploy_final:
     "{i}Checagem registrada. A equipe faz uma pausa para o café.{/i}" id scene_20_deploy_final_b144b1db
 
     play sound "audio/effects/xicara_cafe.ogg"
-    scene bg empresa_cafe_tarde
+    scene bg empresa_cafe_tarde_balcao
     with dissolve
 
-    show developer_ai positive at left_zoom
+    show developer_ai cafe positive at cafe_lugar
     developer_ai "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
-    show developer_quality positive at right_zoom2
+    show developer_quality cafe positive at cafe_lugar
     developer_quality "Café de deploy é tradição! E sempre junto de checklist!"
-    show developer_test enthusiastic at center_zoom
+    show developer_test cafe enthusiastic at cafe_lugar
     developer_test "Só não derruba no notebook, hein! (risos)"
     hide developer_ai
     hide developer_quality
