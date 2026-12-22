@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Rostos vivos e cenário em camadas</title><style>
+body{margin:0;background:#14201f;color:#eee;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}
+img{width:100%;border-radius:6px;display:block}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+section{margin:36px 0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #456;padding:6px 10px;text-align:left;vertical-align:top}
+.aviso{border-left:4px solid #d9b44a;padding:8px 14px;background:#1d2d2c}
+button,select,textarea{font:inherit}textarea{width:100%;min-height:80px}
+a{color:#9bd8ce}figure{margin:0}figcaption{font-weight:600;margin-bottom:4px}
+</style></head><body><main>
+<h1>Rostos vivos e cenário em camadas</h1>
+<p>Continuação do <a href="../camera25d/comparacao.html">teste da câmera</a>. Todas as variantes usam a câmera E.</p>
+<p class="aviso"><b>Minha opinião:</b> os rostos vivos (B) são o que mais muda a impressão pelo que custam.
+Para o cenário, a planta (D) rende mais que as cadeiras (C). Guarde cadeiras e outros objetos baixos para
+momentos sem caixa de fala. A escolha é sua.</p>
+<p><button onclick="document.querySelectorAll('img.anima,img.rosto').forEach(i=>i.src=i.getAttribute('src'))">Reiniciar animações</button></p>
+
+<section><h2>Rosto de perto</h2><div class="par">
+<figure><figcaption>Antes</figcaption><img class="rosto" src="a-rosto.webp" alt="Emily parada"></figure>
+<figure><figcaption>Depois: pisca e depois fala</figcaption><img class="rosto" src="b-rosto.webp" alt="Emily piscando e falando"></figure>
+</div></section>
+
+<section id="a"><h2>A. Referência: só a câmera E</h2><p>O ajuste que você aprovou, sem nada novo.</p><img class="anima" src="a.webp" alt="Animação da variante A"><ul></ul><label>Sua nota e comentário sobre A<textarea data-v="A"></textarea></label></section><section id="b"><h2>B. Rostos vivos</h2><p>Emily pisca e mexe a boca.</p><img class="anima" src="b.webp" alt="Animação da variante B"><ul><li>A favor: O rosto continua igual ao desenho original.</li><li>A favor: Uma imagem gerada por pose. Os recortes pesam 18 KB.</li><li>Contra: Só uma pose de Emily. Cada pose precisa dos seus recortes e coordenadas.</li><li>Contra: A boca é só aberta ou fechada, sem acompanhar o texto.</li></ul><label>Sua nota e comentário sobre B<textarea data-v="B"></textarea></label></section><section id="c"><h2>C. Camadas: cadeiras</h2><p>As duas cadeiras da frente viram um plano separado.</p><img class="anima" src="c.webp" alt="Animação da variante C"><ul><li>A favor: Profundidade clara quando a caixa de fala some.</li><li>A favor: As cadeiras são as do próprio cenário.</li><li>Contra: Com a caixa de fala, quase não aparece.</li><li>Contra: Passam na frente das pernas dos personagens.</li><li>Contra: Exige repintar o fundo e contornar cada objeto à mão, cenário por cenário.</li></ul><label>Sua nota e comentário sobre C<textarea data-v="C"></textarea></label></section><section id="d"><h2>D. Camadas: planta</h2><p>Uma planta nova na lateral, levemente desfocada.</p><img class="anima" src="d.webp" alt="Animação da variante D"><ul><li>A favor: Aparece mesmo com a caixa de fala.</li><li>A favor: Não mexe no fundo e pode ser reaproveitada em outros cenários.</li><li>Contra: Cobre parte da mão de Emily.</li><li>Contra: A mesma planta repetida em muitas salas fica evidente.</li></ul><label>Sua nota e comentário sobre D<textarea data-v="D"></textarea></label></section><section id="e"><h2>E. Planta + rostos</h2><p>B e D juntos.</p><img class="anima" src="e.webp" alt="Animação da variante E"><ul><li>A favor: É o conjunto mais vivo dos testados.</li><li>Contra: Soma os pontos contra de B e D.</li></ul><label>Sua nota e comentário sobre E<textarea data-v="E"></textarea></label></section>
+
+<section><h2>Fotos lado a lado</h2>
+<p><label>Momento <select onchange="troca(this.value)"><option value="geral">Geral, com caixa de fala</option><option value="esquerda">Foco à esquerda</option><option value="direita">Foco à direita</option><option value="sem-caixa">Sem caixa, à esquerda</option><option value="sem-caixa-dir">Sem caixa, à direita</option></select></label> Clique numa foto para abrir em tamanho cheio.</p>
+<div class="par"><figure><figcaption>A. Referência: só a câmera E</figcaption><a href="a-sem-caixa.webp"><img class="foto" data-v="a" src="a-sem-caixa.webp" alt="Foto da variante A"></a></figure><figure><figcaption>C. Camadas: cadeiras</figcaption><a href="c-sem-caixa.webp"><img class="foto" data-v="c" src="c-sem-caixa.webp" alt="Foto da variante C"></a></figure><figure><figcaption>D. Camadas: planta</figcaption><a href="d-sem-caixa.webp"><img class="foto" data-v="d" src="d-sem-caixa.webp" alt="Foto da variante D"></a></figure><figure><figcaption>E. Planta + rostos</figcaption><a href="e-sem-caixa.webp"><img class="foto" data-v="e" src="e-sem-caixa.webp" alt="Foto da variante E"></a></figure></div></section>
+
+<section><h2>Parallax no seu jogo</h2>
+<p>Cabe, e a câmera E já faz: fundo e personagens se movem em velocidades diferentes. Os planos da frente
+acrescentam um terceiro. O limite é a caixa de fala, que cobre cerca de 40% da parte de baixo.</p>
+<ul><li>Em diálogo: parallax discreto, com objetos altos nas laterais.</li>
+<li>Sem caixa de fala (abertura de cena, passagem de semana, menu principal, ilustrações): é onde rende mais.</li>
+<li>Parallax que segue o mouse também é possível no Ren'Py; não foi testado.</li></ul></section>
+
+<section><h2>Custo</h2>
+<p><b>Dinheiro a mais: nenhum.</b> As imagens saíram da assinatura do Codex. O medidor semanal mostrava 98%
+antes e depois das três imagens; como ele só mostra números inteiros, não dá para saber quantas ainda cabem.</p>
+<table><tr><th>O que foi gerado</th><th>Imagens</th><th>Tokens do Codex</th><th>Tempo de geração</th><th>Trabalho depois</th></tr><tr><td>Rosto (olhos e boca fechados)</td><td>1 por pose</td><td>37 mil</td><td>2 min 8 s</td><td>Acertar dois retângulos</td></tr><tr><td>Fundo sem as cadeiras</td><td>1 por cenário</td><td>34 mil</td><td>1 min 22 s</td><td>Contornar cada objeto à mão: o passo mais trabalhoso</td></tr><tr><td>Planta</td><td>1, reaproveitável</td><td>38 mil</td><td>não medido</td><td>Nenhum contorno: o fundo magenta sai por código</td></tr></table>
+<h3>Se estender (estimativa a partir dessas três imagens)</h3>
+<table><tr><th>Escopo</th><th>Ordem de grandeza</th></tr><tr><td>Rostos dos 8 desenvolvedores da rota de saúde</td><td>24 poses: 24 imagens, cerca de 0,9 milhão de tokens</td></tr><tr><td>Rostos de todos os desenhos de personagem</td><td>214 arquivos: cerca de 8 milhões de tokens</td></tr><tr><td>Planta ou objeto de lateral</td><td>Poucas imagens servem a muitos cenários</td></tr><tr><td>Camadas como as cadeiras</td><td>1 imagem e um contorno manual para cada cenário; há 108 arquivos em images/bg</td></tr></table>
+<p>A estimativa não inclui refazer imagens que saiam erradas. Aqui nenhuma precisou, mas três é pouco para prever.</p>
+</section>
+
+<section><h2>O que não foi verificado</h2><ul><li>Só a pose neutral de Emily pisca e fala. As outras poses e personagens não foram testados.</li><li>Só o escritório à tarde. Outros cenários e horários não foram testados.</li><li>Nada disso está em cena da história: tudo fica na demonstração em game/tests.</li><li>Versão web, celular e desempenho não foram testados.</li><li>A opção de desligar movimento não desliga o piscar, a boca nem a planta nesta demonstração. Precisa ser feito antes de usar no jogo.</li><li>As animações têm 800x450, 7,5 quadros por segundo e compressão com perdas. O piscar no jogo é mais suave. Julgue nitidez pelas fotos.</li></ul></section>
+
+<section><h2>Sua avaliação</h2><p>Preencha os campos acima e copie o resumo para me enviar.</p>
+<button onclick="copiar()">Montar e copiar o resumo</button><textarea id="resumo" aria-label="Resumo"></textarea></section>
+</main><script>
+function troca(m){document.querySelectorAll('img.foto').forEach(i=>{i.src=i.dataset.v+'-'+m+'.webp';i.parentElement.href=i.src})}
+function copiar(){const r=document.getElementById('resumo');
+r.value=[...document.querySelectorAll('textarea[data-v]')].map(t=>t.dataset.v+': '+(t.value||'sem comentário')).join('\n');
+r.select();document.execCommand('copy')}
+</script></body></html>

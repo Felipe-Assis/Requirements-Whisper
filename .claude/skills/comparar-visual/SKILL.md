@@ -32,6 +32,9 @@ Modelo pronto: `game/tests/camera25d_demo.rpy`, `tools/camera25d/capturar.py`,
   Mudou a sequência, mude os números.
 - O gravador usa relógio próprio (um passo de 1/fps por foto) e `RENPY_HIGHDPI=1`, para sair em
   1920x1080 independentemente da máquina.
+- A captura abre o jogo na frente do usuário e leva minutos, parecendo travado. Avise antes.
+- Clique ou tecla durante a gravação avança a fala. Use uma tela com `key ... NullAction()` (como
+  `camadas_trava`). `modal True` não serve: a `pause` nunca termina. Confira o número de quadros.
 - A placa magenta atrás do fundo e `tem_borda_vazia` acusam cenário faltando. Confirme com um caso
   que falha de propósito.
 - A animação da página é reduzida (960x540, WebP com perdas). Julgue nitidez pelas fotos ou no jogo.

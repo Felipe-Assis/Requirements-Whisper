@@ -35,3 +35,15 @@ A função que troca aspas retas por curvas em `tools/guia/montar.py` foi usada 
 ## Câmera com perspectiva e fundos
 
 Declarar `zpos` no fundo dentro da cena encolhe a imagem e deixa borda. Reconstruir o fundo só pelo nome troca por um aviso de imagem ausente os fundos criados com `what=` ou `expression`. Reaproveite o que está na tela e feche a câmera antes de usar outra. Os testes `camera25d` cobrem esses casos.
+
+## Gravação automática da janela do jogo
+
+Em 22/12/2026, cliques e teclas do usuário chegaram à janela aberta pela captura e avançaram falas: as
+variantes saíram com quadros a menos. Uma tela `modal True` para bloquear fez a `pause` nunca terminar.
+Avise antes de abrir a janela, engula as entradas com `key ... NullAction()` e confira o número de
+quadros (`tools/camadas/capturar.py`).
+
+## Primeiro plano em cena de diálogo
+
+A caixa de fala cobre cerca de 40% de baixo: objetos baixos em camada quase não aparecem. Use objetos
+altos nas laterais ou momentos sem caixa (`docs/camadas/comparacao.html`).
