@@ -71,8 +71,8 @@ testsuite rostos_vivos:
                     assert renpy.loadable(p["arquivo"]), p["arquivo"]
                     l, a = renpy.image_size(p["arquivo"])
                     x, y = p["pos"]
-                    # O recorte cabe no terço de cima do sprite: é um rosto.
-                    assert 0 <= x and x + l <= largura and 0 <= y and y + a <= altura / 3, p["arquivo"]
+                    # O recorte cabe no terço de cima do sprite (metade, em quem está sentado): é um rosto.
+                    assert 0 <= x and x + l <= largura and 0 <= y and y + a <= altura / (2 if "/mesa_" in arquivo else 3), p["arquivo"]
             # Toda imagem declarada que usa um sprite registrado ficou viva.
             for nome in renpy.list_images():
                 imagem = renpy.get_registered_image(nome)
