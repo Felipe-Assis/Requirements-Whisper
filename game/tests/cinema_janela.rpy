@@ -29,6 +29,8 @@ testsuite cinema_janela:
         parameter saida = ["botao", "esc"]
         assert eval cinema_janela_fit() == "contain"
         run Jump("rw_cinema_abertura")
+        pause until screen "choice"
+        pause 0.3
         click "Ver com Celina como a cópia cabe na tela"
         pause until screen "cinema_janela"
         click "Preencher a tela"
@@ -51,6 +53,8 @@ testsuite cinema_janela:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         run Jump("rw_cinema_abertura")
+        pause until screen "choice"
+        pause 0.3
         click "Ver com Celina como a cópia cabe na tela"
         pause until screen "cinema_janela"
         pause 0.4
@@ -65,6 +69,8 @@ testsuite cinema_janela:
     # Confirmar vale já para Maré, sobrevive a save/load e volta com rollback.
     testcase confirmar_cheia_persiste:
         run Jump("rw_cinema_abertura")
+        pause until screen "choice"
+        pause 0.3
         click "Ver com Celina como a cópia cabe na tela"
         pause until screen "cinema_janela"
         click "Preencher a tela"
