@@ -115,6 +115,8 @@ label interior_explorar_sala(sala):
         call screen interior_explorar(sala, em_cena=True)
         if _return == "joice_caderno" and sala == "joice_casa":
             call screen joice_caderno
+            if _return == "pagina":
+                call pagina_joice_abrir from _pagina_joice_abrir_sala
             $ interior_joice_caderno_registrar()
         elif _return == "pedir_agua" and sala == "joice_casa":
             $ interior_joice_ja_visivel = renpy.showing("joice")

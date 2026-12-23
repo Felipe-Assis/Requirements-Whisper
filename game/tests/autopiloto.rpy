@@ -805,6 +805,11 @@ init 999 python in autopiloto:
             _tela("joice_caderno")
         elif renpy.get_screen("versoes_comparar"):
             _tela("versoes_comparar")
+        elif any(renpy.get_screen(t) for t in ("pagina_sombra", "pagina_olhos", "pagina_bilhetes", "pagina_painel", "pagina_robo", "atelie_tela")):
+            # Os jogos têm suíte própria; aqui conta só a passagem pela tela.
+            _tela(next(t for t in ("pagina_sombra", "pagina_olhos", "pagina_bilhetes", "pagina_painel", "pagina_robo", "atelie_tela") if renpy.get_screen(t)))
+        elif renpy.get_screen("pagina_joice"):
+            _tela("pagina_joice")
         elif renpy.get_screen("joice_previa_projeto"):
             _tela("joice_previa_projeto")
             previa = renpy.get_screen("joice_previa_projeto").scope.get("recorte")

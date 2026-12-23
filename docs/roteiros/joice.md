@@ -29,6 +29,7 @@ Após oportunidades de encontro nas semanas 1, 2, 4 ou 7, Joice pode convidar pa
 - [Campus pelo avesso](favores/08-campus-avesso.md): dois passeios e seleção com destino explícito para as fotografias.
 - [Uma foto só minha e jardim](favores/09-foto-joice.md): retrato exige dois encontros; jardim é independente do retrato e precisa de convite e presença.
 - [Final, agora vai](favores/17-versoes-joice.md): o arquivo salvo por cima do original, a cópia testada e o recado de cada versão.
+- [Uma página para os desenhos](favores/21-pagina-joice.md): os desenhos dela numa página, o ateliê e a lojinha que vai de bilhete a painel e a robô.
 
 ## Visita aos projetos
 

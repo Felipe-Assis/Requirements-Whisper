@@ -1,6 +1,6 @@
 # Histórias opcionais da cidade
 
-Os 16 favores são histórias implementadas, disponíveis nas três rotas. São opcionais: participar muda encontros, objetos, registros e aparência do mundo; não aprova automaticamente a entrega do estágio. O jardim de Joice é um arco paralelo, documentado junto ao retrato.
+Os 17 favores são histórias implementadas, disponíveis nas três rotas. São opcionais: participar muda encontros, objetos, registros e aparência do mundo; não aprova automaticamente a entrega do estágio. O jardim de Joice é um arco paralelo, documentado junto ao retrato.
 
 | História | ID | Arco |
 |---|---|---|
@@ -20,6 +20,7 @@ Os 16 favores são histórias implementadas, disponíveis nas três rotas. São 
 | [Conhecer antes de levar](14-animais.md) | `animais` | 3 etapas principais |
 | [A tabela também joga](15-campeonato-proposta.md) | `copa_aterro` | 4 etapas principais |
 | [Final, agora vai](17-versoes-joice.md) | `versoes_joice` | 3 etapas principais |
+| [Uma página para os desenhos](21-pagina-joice.md) | `pagina_joice` | 7 etapas principais |
 
 ## Como entrar e acompanhar
 
@@ -31,7 +32,7 @@ O convite pode ser aceito, adiado ou recusado. O aceite entra em Mochila → Not
 
 A tabela de cada ficha mostra a janela nominal, não uma promessa de disponibilidade. `favor_etapa_bloqueio()` confere bloco (`principal` ou `legado`), janela, repetição, recusa, ordem, espera e pré-requisitos. O mapa de favores é apresentado a partir da semana 3; as visitas do jardim dependem das oportunidades próprias de Joice. A campanha termina na semana 8.
 
-Em geral a etapa seguinte exige que a anterior tenha ocorrido em uma semana passada. Exceções declaradas: seleção de Campus pelo avesso pode seguir o segundo passeio na mesma semana; retorno do concurso pode seguir o relato na semana 8. A continuidade exige conclusão e visita solicitada (`acesso=True`) em semana anterior, admitindo a última semana da janela. Varal e retrato são continuidade de conversa: exigem retorno, sem reserva fictícia. As sessões alternativas do cineclube exigem a visita à cabine concluída.
+Em geral a etapa seguinte exige que a anterior tenha ocorrido em uma semana passada. Exceções declaradas: seleção de Campus pelo avesso pode seguir o segundo passeio na mesma semana; os bilhetes de Uma página para os desenhos podem seguir o ateliê na mesma semana; retorno do concurso pode seguir o relato na semana 8. A continuidade exige conclusão e visita solicitada (`acesso=True`) em semana anterior, admitindo a última semana da janela. Varal e retrato são continuidade de conversa: exigem retorno, sem reserva fictícia. As sessões alternativas do cineclube exigem a visita à cabine concluída.
 
 Concurso, Campus pelo avesso e retrato exigem conhecer Joice. O retrato exige dois encontros; confirmar o concurso exige ter realizado o encontro dela na semana 6. No concurso, relato da semana 8 substitui a presença no evento da 7, preservando a ausência como ausência. No jardim, convite de casa e presença são obrigatórios; tigela e retorno acontecem depois da visita inicial, em outra semana.
 

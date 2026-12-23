@@ -445,6 +445,10 @@ init 6 python:
         """Arquivo real do item (ou tupla de peças); None se a arte ainda não existe."""
         if item_id == "copa_cartao":
             return "images/favores/objetos/copa_cartao.svg"
+        if item_id == "pagina_peca":
+            # A imagem é a peça que o jogador fez; ela só existe depois do ateliê.
+            peca = next((p for p in atelie_pecas if p["versao"]["chave"] == _fe("pagina_joice", "peca")), None)
+            return atelie_peca_imagem(peca) if peca else None
         pecas = FAVORES_ITEM_ARTE.get(item_id)
         if item_id == "folha_prova" and _fe("prova", "nota_revisada") is not None:
             pecas = [("artefatos", "folha_prova_revisada")]

@@ -558,6 +558,8 @@ label joice_olhar_caderno:
             $ joice_caderno_visto.add(im_semana_atual)
             window hide
             call screen joice_caderno
+            if _return == "pagina":
+                call pagina_joice_abrir from _pagina_joice_abrir_caderno
             window auto
         "Continuar a conversa":
             pass

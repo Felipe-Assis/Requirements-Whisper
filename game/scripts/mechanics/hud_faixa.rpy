@@ -33,7 +33,7 @@ define HUD_FAVOR_CORES = {
     "mostra": "#2e6b73", "prova": "#3a5a8c", "concurso_joice": "#c8624d", "feira": "#244d53",
     "jantar": "#713c45", "cineclube": "#34345e", "varal_chuva": "#a8743c", "campus_avesso": "#8a5a2b",
     "foto_joice": "#4f7fa0", "portfolio": "#64418a", "catalogo": "#954a32", "academia": "#356747",
-    "voluntariado": "#2857a2", "animais": "#713f67", "versoes_joice": "#3f6f62",
+    "voluntariado": "#2857a2", "animais": "#713f67", "versoes_joice": "#3f6f62", "pagina_joice": "#b5486a",
 }
 
 # Marca e cor do projeto de cada rota.

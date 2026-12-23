@@ -3880,6 +3880,15 @@
    ]
   }
  },
+ "images/characters/joice/cafe_olhos.png": {
+  "boca": {
+   "arquivo": "images/rostos/joice__cafe_olhos__boca.webp",
+   "pos": [
+    409,
+    230
+   ]
+  }
+ },
  "images/characters/joice/cafe_positive.png": {
   "olhos": {
    "arquivo": "images/rostos/joice__cafe_positive__olhos.webp",
@@ -4474,6 +4483,38 @@
    "pos": [
     527,
     544
+   ]
+  }
+ },
+ "images/characters/joice/quadro_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__quadro_neutral__olhos.webp",
+   "pos": [
+    418,
+    142
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__quadro_neutral__boca.webp",
+   "pos": [
+    458,
+    229
+   ]
+  }
+ },
+ "images/characters/joice/quadro_positive.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__quadro_positive__olhos.webp",
+   "pos": [
+    419,
+    139
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__quadro_positive__boca.webp",
+   "pos": [
+    457,
+    215
    ]
   }
  },

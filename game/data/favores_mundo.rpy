@@ -82,7 +82,7 @@ init 5 python:
     FAVORES_SEMANA_INICIAL = 3
     FAVORES_BLOCOS = ("principal", "legado")
     FAVORES_ORDEM = list(FAVORES)
-    FAVORES_COM_JOICE = ("concurso_joice", "campus_avesso", "foto_joice", "versoes_joice")
+    FAVORES_COM_JOICE = ("concurso_joice", "campus_avesso", "foto_joice", "versoes_joice", "pagina_joice")
     # A continuidade destes dois é uma conversa ("achou um canto para o presente?"), não uma visita
     # reservada: as histórias não oferecem reserva e é ali que o presente vai para o quarto ou a mochila.
     FAVORES_CONTINUIDADE_CONVERSA = ("varal_chuva", "foto_joice")
@@ -205,6 +205,8 @@ init 5 python:
         "voluntariado": {"preparar": "favor_pontes_sala", "retorno": "favor_pontes_sala", "continuidade": "favor_pontes_fazer"},
         "animais": {"preparar": "favor_pontes_sala", "retorno": "favor_pontes_sala", "continuidade": "favor_pontes_entrada"},
         "versoes_joice": {"preparar": "campus_sala", "retorno": "favor_cafe_esquina", "continuidade": "favor_joice_mesa"},
+        "pagina_joice": {"preparar": "campus_sala", "catalogo": "favor_cafe_esquina", "cor": "favor_joice_mesa", "bilhetes": "campus_sala",
+                         "painel": "campus_sala", "robo": "favor_joice_mesa", "continuidade": "favor_pontes_entrada"},
     }
     # Etapas que Astra escreveu mas que não estão na lista de FAVORES_HISTORIAS.
     FAVORES_ETAPAS_EXTRA = {
@@ -221,7 +223,7 @@ init 5 python:
             "semana_min": 7, "semana_max": 8, "lugar": "cineclube", "minutos": 20, "energia": 0}
         FAVORES_ETAPA_POI["cineclube"][etapa] = "favor_cine_sala"
     # Sem esperar uma semana depois da anterior (15 min separados na mesma ocasião).
-    FAVORES_SEM_ESPERA = (("campus_avesso", "selecionar"), ("concurso_joice", "retorno"))
+    FAVORES_SEM_ESPERA = (("campus_avesso", "selecionar"), ("concurso_joice", "retorno"), ("pagina_joice", "bilhetes"))
     FAVORES_JARDIM = {
         "conhecer": {"titulo": _("Jardim do prédio de Joice · conhecer o gato"), "minutos": 15, "energia": 0},
         "tigela": {"titulo": _("Jardim do prédio de Joice · entregar a tigela"), "minutos": 15, "energia": 0},
@@ -244,7 +246,7 @@ init 5 python:
         "foto_joice_moldura": "foto_joice", "foto_joice_bilhete": "foto_joice", "jardim_tigela": "foto_joice",
         "nara_zine": "portfolio", "sergio_folha_catalogo": "catalogo", "academia_cartao": "academia",
         "pontes_chave": "voluntariado", "pontes_caderno": "voluntariado", "bento_caderno_campo": "animais",
-        "versoes_etiqueta": "versoes_joice",
+        "versoes_etiqueta": "versoes_joice", "pagina_peca": "pagina_joice",
     }
     # Só o que é seu e não tem destino reservado pode sair numa troca.
     FAVORES_ITENS_TROCAVEIS = ("passe_colaborador", "amostra_tecido", "cine_cartao_programa",
@@ -302,7 +304,7 @@ init 5 python:
         "nara_zine": "mesa", "passe_colaborador": "mesa", "amostra_tecido": "mesa",
         "cine_cartao_programa": "mesa", "academia_cartao": "mesa", "campus_suporte_fotos": "parede",
         "bento_caderno_campo": "mesa", "pontes_caderno": "mesa",
-        "versoes_etiqueta": "mesa",
+        "versoes_etiqueta": "mesa", "pagina_peca": "mesa",
     }
     FAVORES_QUARTO_TAM = {"foto_joice_moldura": (170, 150), "foto_joice_bilhete": (150, 105),
                           "varal_impressao": (140, 95), "campus_suporte_fotos": (140, 95),
