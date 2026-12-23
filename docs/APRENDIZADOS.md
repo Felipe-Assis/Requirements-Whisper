@@ -81,3 +81,7 @@ Em 22/12/2026, o dono apontou que o atendente do café destoava: os fundos trazi
 ## Mudança de estado no teste não redesenha a tela
 
 Em 23/12/2026, o teste dos avisos falhou porque `$ cg_mostrar(...)` não reinicia a interação: a tela seguia com o estado anterior. No jogo, a fala seguinte faz isso. No teste, use `run Function(cg_mostrar, "c1")`. Além disso, a partida começa dentro de uma CG; retire-a no preparo quando ela interferir.
+
+## Dissolve com a mesma pessoa nos dois quadros mostra quatro mãos
+
+Em 23/12/2026, o dono viu Valéria com mãos duplicadas por um instante. A arte estava certa: o dissolve mistura o quadro de antes com o de depois, e ela mudava de lugar entre os dois porque a câmera voltava junto. O mesmo acontece ao trocar pose, posição ou plano, e quando a pessoa também está pintada na ilustração. Tire a pessoa antes (`hide ... with dissolve`) ou troque a pose de uma vez, e mova a câmera depois. `tools/cenarios/fusoes.py` aponta os casos; quadro parado não mostra o defeito.
