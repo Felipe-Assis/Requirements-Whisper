@@ -129,10 +129,10 @@ init 7 python:
             "pos": {"esquerda": (560, 0.72), "centro": (1010, 0.74), "direita": (1420, 0.68)}}
 
     # O que está escrito ou preso na parede recua com ela.
-    CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("campus_quadro_texto", "campus_mural", "campus_folha", "joice_movel", "mostra_cartoes")
+    CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("campus_quadro_texto", "campus_mural", "joice_movel", "mostra_cartoes")
 
     FAVORES_TAGS_CENA = FAVORES_TAGS_CENA + ("colega_optativa", "campus_quadro_texto", "campus_mural", "prova_folha", "mostra_cartoes", "concurso_objeto", "concurso_visitante",
-        "g1_folhas", "g1_celular", "campus_folha", "joice_movel")
+        "g1_folhas", "g1_celular", "joice_movel")
 
     # Piso (horizonte, altura por zoom) dos fundos que outros grupos também usam. Fica aqui,
     # e não em CENARIO_PLANOS, para não mudar a posição de quem aparece neles em outras cenas.
@@ -271,9 +271,13 @@ init 7 python:
         return "joice %s_neutral" % pose if favor_joice_roupa() == "campus" else favor_joice_imagem("neutral")
 
     def campus_folha_no_banco():
-        renpy.show("campus_folha", what=Fixed(
-            Transform("images/favores/objetos/folha_caida.webp", pos=(318, 668), zoom=0.62, rotate=-38, subpixel=True),
-            xysize=(config.screen_width, config.screen_height)))
+        """A folha entra no próprio fundo: em camada separada, a câmera a tiraria de cima do banco."""
+        fundo = renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")
+        while isinstance(fundo, renpy.display.motion.Transform):
+            fundo = fundo.child
+        folha = Transform("images/favores/objetos/folha_caida.webp", pos=(318, 668), zoom=0.62, rotate=-38, subpixel=True)
+        renpy.show(("bg",) + (renpy.get_attributes("bg", layer="master") or ()),
+                   what=Fixed(fundo, folha, xysize=(config.screen_width, config.screen_height)))
 
     def campus_mural_serie(ordem):
         """As três fotos na ordem escolhida, com o título embaixo."""
