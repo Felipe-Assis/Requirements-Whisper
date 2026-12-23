@@ -44,8 +44,8 @@ A lista de lugares com camada é a do teste `cenario_frente.sem_barreira_no_rest
 
 ## Depois da base das branches (`26e1753e`)
 
-- Só teste, sem mudar o jogo: `tools/test_hud_resumo.py` passa a conhecer a ilustração ativa.
-- Muda o jogo: a mesma pessoa não aparece mais dobrada (dois rostos, quatro mãos) no meio de um dissolve. Corrigido em `co_01`, `co_05`, `st_01`, `scene_2`, `scene_8` e na sala de estudo de `joice.rpy`: ela sai antes de o plano, a pose ou a ilustração mudar, e a câmera só volta depois da troca de colega. As linhas citadas em `emotes_cenas.json` e `audio_voice_cues.json` acompanham.
+- `e8a18bf5`, só teste, sem mudar o jogo: `tools/test_hud_resumo.py` passa a conhecer a ilustração ativa.
+- `6864db7e`, muda o jogo: a mesma pessoa não aparece mais dobrada (dois rostos, quatro mãos) no meio de um dissolve. Corrigido em `co_01`, `co_05`, `st_01`, `scene_2`, `scene_8` e na sala de estudo de `joice.rpy`: ela sai antes de o plano, a pose ou a ilustração mudar, e a câmera só volta depois da troca de colega. As linhas citadas em `emotes_cenas.json` e `audio_voice_cues.json` acompanham.
 - `tools/cenarios/fusoes.py` acha esses casos e `tools/test_fusoes.py` guarda as cenas já conferidas. Ao juntar, rode-o nas cenas da sua branch.
 
 ## Pendências
