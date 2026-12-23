@@ -70,8 +70,9 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 
 ## Violação de acesso do motor
 
-- Quedas com 0xc0000005 em 23/12: 17h11, Startup `aleatorio:7` às 18h34 (aos 10 s de partida) e `campeonato` às 18h47, esta com o `faulthandler` ligado.
-- As duas primeiras caem no mesmo endereço de `librenpython.dll` (`0x59b834`). É dentro do SDK; a causa não foi encontrada.
+- Três quedas com 0xc0000005 em 23/12, às 14h04, 17h11 e 18h34 (Startup `aleatorio:7`, aos 10 s de partida).
+- As três caem no mesmo endereço de `librenpython.dll` (`0x59b834`), dentro do SDK. A causa não foi encontrada.
+- `campeonato` também saiu com esse código às 18h47, mas com o `faulthandler` ligado e sem registro no Windows; não conta como repetição.
 
 ## Aprendizados
 

@@ -129,7 +129,7 @@ testsuite catalogo_paginas:
         else:
             keysym "K_ESCAPE"
             keysym "K_ESCAPE"
-        pause until eval rw_pv_retorno is False timeout 10
+        advance until eval rw_pv_retorno is False timeout 10
         assert eval favor_historia_valor("catalogo", "formato") is None
 
     # Só teclado: foco na miniatura, Enter abre, o foco cai em "Escolher", Enter marca.

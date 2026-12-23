@@ -156,6 +156,9 @@ testsuite revisao_aprendizagem:
                 assert eval renpy._rw_review_preferencias == (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
         else:
             assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True) is None
+        # Volta ao topo: a rolagem até o guia deixa estes botões fora da área visível.
+        scroll amount -20 pos (1400, 500)
+        pause 0.3
         click id "pref_texto_maior"
         pause until eval persistent.texto_maior != maior
         click id "pref_texto_maior"
