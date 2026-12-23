@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 02:05 -03 | este commit | 2 (só os dois cortes) | cena 2, já aprovada: dois `Dissolve(0.3)` viraram `corte_com_gente`; `game/tests/saude_capturas.rpy` e `tools/evolucao25d/filme_saude.py` são do grupo | suítes e autopiloto no fim do lote
+2026-12-23 02:05 -03 | este commit | 4 | nenhum | suítes e autopiloto no fim do lote
+
+2026-12-23 02:05 -03 | `0df57f95` | 2 (só os dois cortes) | cena 2, já aprovada: dois `Dissolve(0.3)` viraram `corte_com_gente`; `game/tests/saude_capturas.rpy` e `tools/evolucao25d/filme_saude.py` são do grupo | suítes e autopiloto no fim do lote
 
 2026-12-23 01:18 -03 | `fdd7af0d` | 3 (reunião inicial), mais a arte e os planos usados pelas próximas | `game/logic/audio_local.rpy`: o som do ambiente reconhece os planos próximos (`RW_AUDIO_PLANOS`); `game/data/rostos.json` e `game/data/emotes_cabecas.json`: gerados, com as poses novas; `game/scripts/mechanics/quadros_cena.rpy`: quadro branco com área própria nos planos próximos; `game/tests/cenario_frente.rpy`: aceita as frentes da Saúde (`FRENTES_SAUDE`) | cenas 4 em diante
 
