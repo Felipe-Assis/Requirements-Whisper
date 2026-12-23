@@ -28,16 +28,17 @@ screen vn_folha(titulo, texto, origem):
             text texto style "doc_texto" size (34 if maior else 28) xmaximum 608 substitute False id "vn_folha_corpo"
             text origem style "doc_meta" size 22 xmaximum 608 substitute False
 
+# A pose troca de uma vez (with None): num dissolve, as duas poses da mesma pessoa se misturam.
 label vn_reacao_saude:
     show developer_requirements neutral
     show developer_quality thinking
-    with vn_reacao_suave
+    with None
     show screen vn_folha(_("Carga tabágica"), _("Entrada: cigarros por dia e anos de fumo.\n\nResultado: carga tabágica."), _("Resumo da entrevista · item 1"))
     show screen vn_sinal_releitura
     with vn_reacao_suave
     "{i}[NOME_DEVELOPER_REQUIREMENTS] gira o notebook para você. [NOME_DEVELOPER_QUALITY] acompanha a frase e confirma com a cabeça.{/i}"
     show developer_quality positive
-    with vn_reacao_suave
+    with None
     "{i}Agora eu consigo enxergar a entrada e o resultado na mesma frase. É por aí que alguém vai conferir o cálculo.{/i}"
     hide screen vn_folha
     hide screen vn_sinal_releitura
@@ -45,15 +46,11 @@ label vn_reacao_saude:
     return
 
 label vn_reacao_startup:
-    show st_qualidade thinking
-    show st_mentora neutral
-    with vn_reacao_suave
+    # Lorena continua sentada: as outras poses dela são de pé.
     show screen vn_folha(_("RF05 · exclusão de gasto"), _("Se confirmar: tirar o gasto e recalcular o total.\n\nSe cancelar: manter a lista e o total."), _("Especificação GranaGo 1.0 · revisão"))
     show screen vn_sinal_releitura
     with vn_reacao_suave
     "{i}[NOME_ST_QUALIDADE] acompanha as linhas do documento com o dedo. [NOME_ST_MENTORA] relê a última e confirma com a cabeça.{/i}"
-    show st_qualidade neutral
-    with vn_reacao_suave
     "{i}Cancelar também é um resultado. O texto precisa dizer o que fica, não só o que some.{/i}"
     hide screen vn_folha
     hide screen vn_sinal_releitura
@@ -62,13 +59,13 @@ label vn_reacao_startup:
 
 label vn_reacao_corporativo:
     show co_qualidade serious
-    with vn_reacao_suave
+    with None
     show screen vn_folha(_("RF-03 · exceção da rotina RN-07"), _("Solução: “Encerrado automaticamente após 72 h sem retorno do solicitante”.\n\nNa trilha, autor: sistema."), _("Resposta de {nome} · anotação para revisão").format(nome=NOME_CO_SUPERVISORA))
     show screen vn_sinal_releitura
     with vn_reacao_suave
     "{i}[NOME_CO_QUALIDADE] volta à mensagem de [NOME_CO_SUPERVISORA], compara com o documento e relaxa os ombros.{/i}"
     show co_qualidade neutral
-    with vn_reacao_suave
+    with None
     "{i}Agora eu sei de quem é a decisão. Não preciso inventar a regra quando ela chegar ao código.{/i}"
     hide screen vn_folha
     hide screen vn_sinal_releitura
