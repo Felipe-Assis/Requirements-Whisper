@@ -73,7 +73,7 @@ testsuite rostos_vivos:
                     x, y = p["pos"]
                     # O recorte cabe no terço de cima do sprite: é um rosto. Vale mais em quem está
                     # sentado (até a metade) e nas poses do balcão, que são quadros da tela inteira.
-                    limite = altura / 2 if any(s in arquivo for s in ("/mesa_", "/folhas_", "/sofa_", "/tapete_")) else altura * 0.4 if largura > altura else altura / 3
+                    limite = altura / 2 if arquivo.rsplit("/", 1)[1].startswith(("mesa_", "folhas_", "sofa_", "tapete_")) else altura * 0.4 if largura > altura else altura / 3
                     assert 0 <= x and x + l <= largura and 0 <= y and y + a <= limite, p["arquivo"]
             # Toda imagem declarada que usa um sprite registrado ficou viva.
             for nome in renpy.list_images():
