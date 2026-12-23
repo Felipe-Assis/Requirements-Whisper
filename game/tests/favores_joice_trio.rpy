@@ -15,6 +15,8 @@ label rw_trio:
     "Antes da cena."
     call expression FAVORES_HISTORIAS[rw_tr["favor"]]["label"] pass (rw_tr["etapa"]) from _rw_trio
     $ rw_tr["ok"] = _return
+    # Sem isto o piloto dispensa a fala final e entra na história antes da conferência.
+    $ rw_fh_piloto.desligar()
     "Depois da cena."
     return
 
@@ -146,6 +148,7 @@ testsuite favores_joice_trio:
         pause until "Depois da cena." timeout 60
         assert eval rw_tr["ok"] is True and rw_tr_limpo() and not favor_estado(favor)["concluido"]
         $ rw_tr_montar(favor, "retorno", 5, hora)
+        $ rw_fh_piloto.ligar(0)
         run Jump("rw_trio")
         pause until "Depois da cena." timeout 60
         assert eval rw_tr["ok"] is True and rw_tr_limpo() and favor_estado(favor)["concluido"]
@@ -154,6 +157,7 @@ testsuite favores_joice_trio:
         $ im_semana_atual = 6
         assert eval favor_etapa_bloqueio(favor_alvo(favor + ":continuidade")) is None
         $ rw_tr_montar(favor, "continuidade", 6, hora)
+        $ rw_fh_piloto.ligar(0)
         run Jump("rw_trio")
         pause until "Depois da cena." timeout 60
         assert eval rw_tr["ok"] is True and rw_tr_limpo()

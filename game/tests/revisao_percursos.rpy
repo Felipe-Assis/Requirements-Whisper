@@ -240,7 +240,7 @@ testsuite revisao_percursos:
         assert eval "favor_cine_cabine" not in rw_percursos.visitas
 
     testcase casos_complementares:
-        parameter caso = [("saude", "A"), ("startup", "G")]
+        parameter caso = [("saude", "A"), ("startup", "G"), ("saude", "H"), ("corporativo", "I")]
         $ rw_percursos.iniciar(*caso)
         run Start()
         pause until eval autopiloto.terminou() timeout 900
