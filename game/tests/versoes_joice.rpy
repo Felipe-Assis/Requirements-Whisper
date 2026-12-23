@@ -177,7 +177,7 @@ testsuite versoes_joice:
         # Recebe de pé, na sala inteira, e só depois se senta.
         assert eval plano_nome().startswith("joice_casa_") and not joice_lugar and renpy.showing("joice")
         advance until eval joice_lugar
-        assert eval plano_nome() == ("joice_tapete_noite" if game_hour >= 18 else "joice_tapete_tarde") and joice_lugar == "tapete"
+        assert eval plano_nome() == ("joice_chao_noite" if game_hour >= 18 else "joice_chao_tarde") and joice_lugar == "tapete"
         advance until screen "choice"
         click "Continuar a conversa"
         advance until screen "choice"

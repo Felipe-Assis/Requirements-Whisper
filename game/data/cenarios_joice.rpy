@@ -12,6 +12,10 @@ image bg laboratorio_visita_noite = bg_cobrir("images/evolucao/campus/laboratori
 image bg joice_escrivaninha = "images/evolucao/joice/planos/escrivaninha.webp"
 image bg joice_escrivaninha_tarde = "images/evolucao/joice/planos/escrivaninha_tarde.webp"
 image bg joice_escrivaninha_noite = "images/evolucao/joice/planos/escrivaninha_noite.webp"
+image bg joice_chao_dia = "images/evolucao/joice/planos/chao_dia.webp"
+image bg joice_chao_tarde = "images/evolucao/joice/planos/chao_tarde.webp"
+image bg joice_chao_noite = "images/evolucao/joice/planos/chao_noite.webp"
+# O tapete visto de perto saiu de cena; fica para os saves que pararam nele.
 image bg joice_tapete_dia = "images/evolucao/joice/planos/tapete_dia.webp"
 image bg joice_tapete_tarde = "images/evolucao/joice/planos/tapete_tarde.webp"
 image bg joice_tapete_noite = "images/evolucao/joice/planos/tapete_noite.webp"
