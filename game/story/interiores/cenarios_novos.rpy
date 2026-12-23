@@ -100,13 +100,19 @@ label cenario_biblioteca_companhia:
     return
 
 label cenario_praia_curta:
+    $ cam25_foco(0.58, 0.44, 1.08, t=5.0)
     "{i}Você desce pelo acesso do calçadão e fica perto da areia seca. Por quinze minutos, não precisa registrar nada.{/i}"
+    $ cam25_sai(2.0)
     "{i}Antes de voltar, confere o relógio. A mesma passagem leva de volta à orla; o restante do bloco continua à sua escolha.{/i}"
+    $ cam25_corta()
     return
 
 label cenario_praia_descanso:
+    $ cam25_foco(0.36, 0.50, 1.12, t=7.0)
     "{i}Você deixa passar meia hora junto à água. A sombra avança pela areia e o ruído da rua fica mais distante.{/i}"
+    $ cam25_sai(2.0)
     "{i}Você volta pelo mesmo acesso. Essa pausa já conta como o descanso deste bloco.{/i}"
+    $ cam25_corta()
     return
 
 label cenario_laboratorio_rever:

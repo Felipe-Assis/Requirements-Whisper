@@ -290,7 +290,7 @@
    "reason": "Trocou a página sozinho pela primeira vez."
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:38",
+   "source": "game/story/intermissoes/convivencia.rpy:46",
    "speaker": "favor_nina",
    "character": "favor_nina",
    "emote": "riso",
@@ -299,7 +299,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:112",
+   "source": "game/story/intermissoes/convivencia.rpy:149",
    "speaker": "favor_guto",
    "character": "favor_guto",
    "emote": "ideia",
@@ -308,7 +308,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:150",
+   "source": "game/story/intermissoes/convivencia.rpy:207",
    "speaker": "favor_malu",
    "character": "favor_malu",
    "emote": "constrangimento",
@@ -317,7 +317,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:342",
+   "source": "game/story/intermissoes/convivencia.rpy:499",
    "speaker": "st_npc_joana",
    "character": "st_npc_joana",
    "emote": "reflexao",

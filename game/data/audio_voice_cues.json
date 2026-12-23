@@ -186,14 +186,14 @@
     "text": "Trabalha meio período. Uma orelha por vez. Não é ele na página: esse já mora comigo e acha que o sofá também.",
     "reaction": "risadinha",
     "reason": "Direção: cão trabalha uma orelha de cada vez.",
-    "source": "game/story/favores/14_animais.rpy:23"
+    "source": "game/story/favores/14_animais.rpy:38"
   },
   {
     "character": "favor_bento",
     "text": "Ela está fazendo alguma coisa, não esperando alguém decidir a vida inteira pela foto. Não vamos demitir o focinho, só mudar de lugar.",
     "reaction": "risada_curta",
     "reason": "Direção: brincadeira de não demitir o focinho.",
-    "source": "game/story/favores/14_animais.rpy:44"
+    "source": "game/story/favores/14_animais.rpy:63"
   },
   {
     "character": "joice",
@@ -697,7 +697,7 @@
     "text": "Ela ri primeiro e alisa o envelope.",
     "reaction": "risadinha",
     "reason": "Iara é a interlocutora anterior e dona explícita deste riso presente; não é riso do jogador.",
-    "source": "game/story/favores/07_varal.rpy:32"
+    "source": "game/story/favores/07_varal.rpy:37"
   },
   {
     "character": "joice",
@@ -1484,7 +1484,7 @@
     "text": "Hoje não tem peça para experimentar. Trouxe um retalho meu na bolsa e prometi não transformar o intervalo em trabalho.",
     "reaction": "risadinha",
     "reason": "Promete não transformar o intervalo em prova de roupa.",
-    "source": "game/story/intermissoes/convivencia.rpy:39",
+    "source": "game/story/intermissoes/convivencia.rpy:47",
     "curation": "e7-20261114"
   },
   {
@@ -1492,7 +1492,7 @@
     "text": "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar.",
     "reaction": "risadinha",
     "reason": "Teoria sobre comédia e vergonha.",
-    "source": "game/story/intermissoes/convivencia.rpy:112",
+    "source": "game/story/intermissoes/convivencia.rpy:149",
     "curation": "e7-20261114"
   },
   {
@@ -1500,7 +1500,7 @@
     "text": "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro.",
     "reaction": "risadinha",
     "reason": "Não é para a aula, juro.",
-    "source": "game/story/intermissoes/convivencia.rpy:150",
+    "source": "game/story/intermissoes/convivencia.rpy:207",
     "curation": "e7-20261114"
   },
   {
@@ -1508,7 +1508,7 @@
     "text": "Senta um pouco? Prometo uma conversa que não vale nota.",
     "reaction": "risadinha",
     "reason": "Prometo uma conversa que não vale nota.",
-    "source": "game/story/intermissoes/convivencia.rpy:370",
+    "source": "game/story/intermissoes/convivencia.rpy:533",
     "curation": "e7-20261114"
   }
 ]

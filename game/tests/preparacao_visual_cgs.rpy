@@ -189,7 +189,7 @@ testsuite preparacao_visual_cgs:
 
     # Cada ação real mostra a pose real de Pingo, pelo envelope (a entrada do Centro Pontes); a captura é
     # tirada na fala que vem depois da escolha, e ao fim o cão tem de ter sumido.
-    testcase pingo_caminha_com_a_guia_no_patamar_e_some_ao_sair:
+    testcase pingo_caminha_com_a_guia_na_calcada_e_some_ao_sair:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ im_semana_atual = 6
@@ -208,14 +208,9 @@ testsuite preparacao_visual_cgs:
         click "Caminhar junto, deixando Bento segurar a guia"
         advance until "Acho que o passeio dele tem capítulos. Sempre relê esse canto."
         pause 0.3
-        assert eval renpy.showing("favor_animal pingo_guia") and not renpy.showing("favor_animal pingo_deitado")
+        # Na calçada, Bento, a guia e Pingo são um recorte só; não sobra outro Pingo na porta.
+        assert eval renpy.showing("bg pontes_rua") and renpy.showing("favor_pessoa") and not renpy.showing("favor_animal")
         assert eval "Pontes" in hud_local_dados()["nome"]
-        python hide:
-            x, y, w, h = renpy.get_image_bounds("favor_animal")
-            renpy._rw_pv_pingo = (int(x), int(y + h), int(w), int(h))
-        # Patamar diante da porta: pés no mesmo chão, fora do gradil/portão (x < 1000) e menor que Bento.
-        assert eval renpy._rw_pv_pingo[1] == 688 and renpy._rw_pv_pingo[1] <= 720
-        assert eval renpy._rw_pv_pingo[3] <= 200
         screenshot rw_insp.cap("pingo_passeio_caminhar", maior)
         advance until "Fim da cena de teste."
         assert eval favor_historia_valor("animais", "passeio") == "caminhar"
@@ -233,7 +228,7 @@ testsuite preparacao_visual_cgs:
         advance until screen "choice"
         click "Observar um pequeno trecho e voltar mais cedo"
         advance until "Acho que o passeio dele tem capítulos. Sempre relê esse canto."
-        assert eval favor_historia_valor("animais", "passeio") == "curto" and renpy.showing("favor_animal pingo_guia")
+        assert eval favor_historia_valor("animais", "passeio") == "curto" and renpy.showing("bg pontes_rua") and not renpy.showing("favor_animal")
         advance until "Fim da cena de teste."
         assert eval not renpy.showing("favor_animal")
 
@@ -252,7 +247,7 @@ testsuite preparacao_visual_cgs:
         click "Preferir conversar no banco"
         advance until "Fim da cena de teste."
         assert eval favor_historia_valor("animais", "passeio") == "banco"
-        assert eval renpy.showing("favor_animal pingo_deitado") and not renpy.showing("favor_animal pingo_guia")
+        assert eval renpy.showing("favor_animal pingo_deitado") and not renpy.showing("bg pontes_rua")
         pause 0.3
         screenshot rw_insp.cap("pingo_banco", maior)
 

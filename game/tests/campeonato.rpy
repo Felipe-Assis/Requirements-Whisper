@@ -235,7 +235,7 @@ testsuite campeonato:
         $ rw_copa_etapa = "retorno"
         $ rw_copa_custo = (im_minutos, energia_semana, im_trajeto(im_local, "copa_mesa")["minutos"])
         run Jump("rw_copa_encontro")
-        advance until eval renpy.get_attributes("copa_tomas") == ("b_banco",)
+        advance until eval renpy.get_attributes("copa_tomas") == ("b_sentado",)
         run Function(hud_avisos_limpar)
         screenshot rw_insp.cap("trio_b_retorno_" + rota, maior)
         advance until screen "favor_folha"

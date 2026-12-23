@@ -127,25 +127,41 @@ init python:
     def convivencia_nome(encontro_id):
         return im_nome(CONVIVENCIA_ENCONTROS[encontro_id]["cid"])
 
-    def convivencia_mostrar(cid):
+    def convivencia_mostrar(cid, encontro_id=None):
         # O passeio usa o segundo figurino já produzido, sem mudar a regra da
-        # roupa usada no encontro reservado do favor.
+        # roupa usada no encontro reservado do favor. O lugar de cada um vem de
+        # G2_PASSEIOS (data/planos_g2.rpy); sem encontro, fica no centro.
         favor_cena_limpar()
-        if cid.startswith("copa_"):
+        lugar = g2_passeio_lugar(encontro_id)
+        banco = G2_PASSEIOS_BANCO.get(encontro_id)
+        if banco and " " not in banco:
+            g2_bento_pose(banco, lugar, quem=cid)
+        elif banco:
+            renpy.show(banco, at_list=[lugar])
+        elif cid.startswith("copa_"):
             poses = {"copa_tomas": "b_banco", "copa_danilo": "b_escuta", "copa_renato": "b_conversa"}
-            renpy.show(cid + " " + poses[cid], at_list=[center_zoom])
+            renpy.show(cid + " " + poses[cid], at_list=[lugar])
         elif cid in ("favor_nina", "favor_nair", "favor_lia", "favor_guto", "favor_ademar", "favor_dora", "favor_iara"):
-            renpy.show(cid + " alternativo_neutral", at_list=[center_zoom])
+            renpy.show(cid + " alternativo_neutral", at_list=[lugar])
         elif cid == "npc_roommate":
-            renpy.show("npc_roommate retorno", at_list=[center_zoom])
+            renpy.show("npc_roommate retorno", at_list=[lugar])
         elif cid == "co_supervisora":
-            renpy.show("co_supervisora retorno", tag="favor_pessoa", at_list=[center_zoom])
+            renpy.show("co_supervisora retorno", tag="favor_pessoa", at_list=[lugar])
         elif cid.startswith(("saude_npc_", "st_npc_")):
-            renpy.show(npc_sprite(cid, "neutral"), at_list=[center_zoom])
+            renpy.show(npc_sprite(cid, "neutral"), at_list=[lugar])
         elif cid == "favor_celina":
-            celina_mostrar("sessao", "acolher")
+            if encontro_id:
+                # celina_imagem já traz o zoom do cineclube; aqui o tamanho é o do lugar.
+                renpy.show("celina", what=rosto_vivo("images/favores/personagens/celina_sessao_acolher.png", "celina", "favor_celina"), at_list=[lugar])
+            else:
+                celina_mostrar("sessao", "acolher")
         else:
-            favor_historia_pessoa(cid[len("favor_"):], "retorno_neutral")
+            # Na orla António almoça sentado, no banco dele, que já tem lugar. No café fica em pé.
+            sentado = cid == "favor_malu" and encontro_id != "antonio_cafe"
+            favor_historia_pessoa(cid[len("favor_"):], "neutral" if encontro_id == "antonio_cafe" else "retorno_neutral")
+            if encontro_id and not sentado:
+                g2_poe("favor_pessoa", [lugar])
+        g2_passeio_camera(encontro_id)
 
     # ---------------- lembranças do que a pessoa viveu num favor ----------------
     # Resolvedores só leem o registro do favor e a posse. Devolvem uma variante

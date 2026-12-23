@@ -2,7 +2,9 @@
 # A entrada/saída comum conserva os contatos; nenhum estágio recebe pontos daqui.
 label favor_historia_copa_aterro(etapa="combinar"):
     $ set_available("all")
-    if favor_estado("varal_chuva")["concluido"]:
+    $ renpy.dynamic("_copa_cena_antes")
+    $ _copa_cena_antes = favor_cena_guardar()
+    if favor_estado("varal_chuva")["concluido"] and etapa != "conferir":
         show varal_exposicao behind copa_tomas, copa_danilo, copa_renato
     if etapa == "combinar":
         call copa_encontro_combinar
@@ -15,28 +17,46 @@ label favor_historia_copa_aterro(etapa="combinar"):
     else:
         return False
     $ _copa_resultado = _return
+    $ cam25_corta()
     hide copa_tomas
     hide copa_danilo
     hide copa_renato
+    hide copa_banco
+    # Um save feito dentro desta conversa antes dos planos novos não traz a cena de antes.
+    if getattr(store, "_copa_cena_antes", None):
+        $ favor_cena_restaurar(_copa_cena_antes)
     hide screen copa_site
     hide varal_exposicao
     $ cg_retirar()
     return _copa_resultado
 
 label copa_encontro_combinar:
-    show copa_tomas a_prancheta at copa_posicao(0.08)
-    show copa_danilo a_papel at copa_posicao(0.5)
-    show copa_renato a_notebook at copa_posicao(0.92)
+    # Primeiro o abrigo, com os três chegando e o meio livre para a corda do varal.
+    show copa_danilo a_papel at planos_pessoa(1310, 899, 0.44)
+    show copa_renato a_notebook at planos_pessoa(400, 974, 0.52)
+    show copa_tomas a_prancheta at planos_pessoa(1640, 1162, 0.72)
+    $ cam25_foco(0.62, 0.36, 1.05, t=3.0)
     "{i}Em roupas leves de treino, os três se juntam à mesa lateral do abrigo. Tomás vira a prancheta contra o vento. A outra ponta da folha levanta. Danilo segura o papel com a própria garrafa.{/i}"
     copa_tomas "Pronto. Campo reservado, folha reservada. Só falta reservar minha tarde para jogar."
     call convivencia_trocar_contato("copa_tomas")
+    # À mesa: Renato sentado ao notebook, Danilo na outra ponta e Tomás em pé deste lado. O meio
+    # fica livre porque é ali que as respostas aparecem.
+    $ g2_corte("copa_mesa")
+    show copa_renato a_sentado at planos_pessoa(320, 850, 0.36)
+    show copa_danilo a_papel at planos_pessoa(1525, 1085, 0.61)
+    show copa_tomas a_prancheta at planos_pessoa(1765, 1285, 0.80) zorder 42
+    with g2_entra
+    $ cam25_foco(0.40, 0.42, 1.03, t=1.8)
     copa_renato "Antes disso, escolhe qual dos dois sábados você reservou. O cartaz e a página não se falam."
     call convivencia_trocar_contato("copa_renato")
     copa_tomas "Era o cartaz de ensaio."
+    $ cam25_foco(0.72, 0.36, 1.08, t=1.8)
     copa_danilo "Tem gente que ensaiou se inscrever nele."
     call convivencia_trocar_contato("copa_danilo")
+    $ cam25_foco(0.14, 0.52, 1.20, t=2.4)
     "{i}Renato vira o notebook. ‘Copa do Aterro — quatro times’. Um botão diz ‘Garantir vaga’. A lista tem cinco pedidos.{/i}"
     "O botão promete bastante para um campo só."
+    $ cam25_foco(0.56, 0.40, 1.02, t=2.0)
     copa_danilo "Eu queria que dissesse ‘recebi seu pedido’. Ainda tenho elenco para conferir. Um time mandou só o nome."
     copa_tomas "Três rodadas, quatro times. Sem temporada, sem aplicativo que apita impedimento. Uma página para ninguém precisar adivinhar quando vir."
     copa_renato "E para eu não copiar a mesma resposta dezoito vezes. Na décima nona eu começo a narrar."
@@ -62,7 +82,7 @@ label copa_encontro_combinar:
     copa_danilo "Eu jogo nas Amendoeiras. Justamente por isso, não quero escolher quem entra só porque conheço."
     "Vamos decidir a regra antes de olhar o quinto pedido."
     copa_renato "Também recebi pedido no papel. Não podemos fingir que chegou depois porque fui eu que digitei."
-    show copa_danilo a_escuta at copa_posicao(0.5)
+    show copa_danilo a_escuta at planos_pessoa(1525, 1085, 0.61)
     menu (tipo="conversa"):
         "Ordem dos pedidos completos, com comprovante de recebimento.":
             $ copa_alterar("politica", "ordem_completos")
@@ -95,9 +115,13 @@ label copa_encontro_combinar:
     return True
 
 label copa_encontro_conferir:
-    show copa_tomas a_comparando at copa_posicao(0.08)
-    show copa_danilo a_pendencia at copa_posicao(0.5)
-    show copa_renato a_anotando at copa_posicao(0.92)
+    # A mesma mesa, com outra gente perto: Danilo deste lado, Renato em pé junto do notebook.
+    $ g2_corte("copa_mesa")
+    show copa_renato a_anotando at planos_pessoa(290, 1080, 0.60)
+    show copa_tomas a_comparando at planos_pessoa(1060, 1050, 0.58)
+    show copa_danilo a_pendencia at planos_pessoa(1765, 1290, 0.80) zorder 42
+    with g2_entra
+    $ cam25_foco(0.56, 0.42, 1.04, t=3.0)
     "{i}Tomás trouxe a confirmação do espaço. Ao lado do notebook, Renato põe a folha ‘Tentativas de estragar a página’.{/i}"
     copa_danilo "Eu chamaria de teste."
     call convivencia_trocar_contato("copa_danilo")
@@ -107,16 +131,24 @@ label copa_encontro_conferir:
         copa_danilo "Testei receber um pedido no papel. Ficou com comprovante e horário como os outros. Quero ver o que acontece quando falta uma pessoa no elenco."
     else:
         copa_danilo "A prévia não promete vaga. Quem recebeu o comprovante sabe quando vamos fechar a janela. Quero ver se o quinto time pula essa parte sem querer."
+    $ cam25_foco(0.58, 0.36, 1.07, t=1.8)
     copa_tomas "Preenchi a primeira linha e usei como modelo da segunda."
     call convivencia_trocar_contato("copa_tomas")
     copa_renato "Clonou o horário junto."
-    show copa_tomas a_aberto at copa_posicao(0.08)
+    show copa_tomas a_aberto at planos_pessoa(1020, 1050, 0.58)
     copa_tomas "O campo, infelizmente, não veio junto."
-    show copa_renato a_narrando at copa_posicao(0.92)
+    show copa_renato a_narrando at planos_pessoa(290, 1080, 0.60)
+    $ cam25_foco(0.40, 0.40, 1.05, t=1.8)
     "{i}Renato coloca duas tampinhas no mesmo quadrado da folha.{/i}"
     copa_renato "Duas partidas entram em campo! O gramado pede demissão!"
     copa_tomas "Pode narrar meu time. Só não narra quando eu chutar para fora."
     copa_renato "Aí você está cortando quase todo meu material."
+    # Tomás dá a volta na mesa e deixa o meio para a resposta.
+    hide copa_tomas
+    with g2_entra
+    show copa_tomas a_comparando at planos_pessoa(1525, 1050, 0.58)
+    $ cam25_foco(0.50, 0.40, 1.01, t=1.8)
+    with g2_entra
     copa_danilo "Querem resolver a tabela ou vender ingresso para essa discussão?"
     menu (tipo="conversa"):
         "A narração fica.":
@@ -196,12 +228,15 @@ label copa_encontro_conferir:
     return True
 
 label copa_encontro_remarcar:
-    show copa_tomas b_reserva at copa_posicao(0.08)
-    show copa_danilo b_diferencas at copa_posicao(0.5)
-    show copa_renato b_celular at copa_posicao(0.92)
+    # No abrigo aberto, sem mesa: Tomás perto com a reserva, Renato ao telefone mais atrás.
+    show copa_renato b_celular at planos_pessoa(1090, 1012, 0.56)
+    show copa_danilo b_diferencas at planos_pessoa(1530, 1105, 0.66)
+    show copa_tomas b_reserva at planos_pessoa(610, 1190, 0.75)
+    $ cam25_foco(0.36, 0.38, 1.05, t=3.0)
     "{i}A primeira rodada já passou. Os três vestem as camisas que escolheram para os treinos amadores da copa. Nesta semana, antes do sábado da segunda rodada, Tomás traz a reserva revista do campo.{/i}"
     copa_tomas "Na primeira rodada deu certo. Para a segunda, a manutenção pediu a faixa das duas horas. Tenho o campo às quatro e às quatro e meia."
     call convivencia_trocar_contato("copa_tomas")
+    $ cam25_foco(0.68, 0.38, 1.06, t=2.0)
     copa_danilo "Os quatro times aceitaram procurar outra janela. Ainda não disseram todos que viram esta aqui."
     call convivencia_trocar_contato("copa_danilo")
     if copa_estado()["recebimentos"].get("D", "pendente") == "pendente":
@@ -214,11 +249,13 @@ label copa_encontro_remarcar:
     else:
         copa_tomas "Usei o caso do campo duplicado para conferir a reserva. Dessa vez tinha duas linhas diferentes de verdade."
     $ copa_preparar_revisao()
-    show copa_renato b_conversa at copa_posicao(0.92)
+    show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
+    $ cam25_foco(0.54, 0.38, 1.10, t=2.0)
     "Quem vai falar com o time que não respondeu?"
     copa_renato "Eu. Mas não quero receber quatro horários diferentes e tentar descobrir qual venceu."
     copa_tomas "Confirmo a reserva numa folha só. Se mudar, falo com você antes de mexer no cartaz."
-    show copa_danilo b_escuta at copa_posicao(0.5)
+    show copa_danilo b_escuta at planos_pessoa(1530, 1105, 0.66)
+    $ cam25_foco(0.52, 0.40, 1.03, t=2.0)
     copa_danilo "E eu não levo proposta para o meu time como se fosse decisão. Mesmo que seja o horário que prefiro."
     if copa_estado()["esperando"]:
         copa_renato "Conversei com Palmeiras depois que você saiu. A pessoa responsável leu os dois horários de volta. Agora posso registrar que recebeu."
@@ -246,7 +283,17 @@ label copa_encontro_remarcar:
             if _copa_acao == "delegar":
                 $ copa_ajuda("Renato · confirmação")
             if copa_estado()["recebimentos"].get("D") == "pendente":
+                hide copa_renato
+                with g2_entra
+                show copa_renato b_celular at planos_pessoa(1150, 758, 0.29)
+                $ cam25_foco(0.58, 0.46, 1.16, t=2.0)
+                with g2_entra
                 "{i}Renato se afasta por um instante com o telefone.{/i}"
+                hide copa_renato
+                with g2_entra
+                show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
+                $ cam25_foco(0.54, 0.38, 1.10, t=2.0)
+                with g2_entra
                 copa_renato "Falei com a pessoa responsável. Leu os dois horários de volta para mim. Agora sim posso marcar que recebeu."
                 $ copa_confirmar_recebimento("D", "Renato")
             else:
@@ -257,7 +304,7 @@ label copa_encontro_remarcar:
             else:
                 copa_renato "Quatro confirmações e a reserva de Tomás. Publico a revisão pela organização, mantendo a v1 como substituída."
                 $ copa_publicar(2, "revisão com apoio" if copa_estado()["ajudas"] else "revisão conjunta")
-    $ cg_mostrar("copa_aterro_revisao_noite" if time_period() == "noite" else "copa_aterro_revisao")
+    $ g2_cg("copa_aterro_revisao_noite" if time_period() == "noite" else "copa_aterro_revisao")
     copa_tomas "Agora consigo explicar a troca sem dizer ‘olha a última mensagem’."
     copa_renato "Última para quem? Essa era a parte perigosa."
     copa_danilo "Depois da segunda rodada a gente conta se funcionou fora desta mesa."
@@ -266,16 +313,20 @@ label copa_encontro_remarcar:
     return True
 
 label copa_encontro_retorno:
-    show copa_tomas b_banco at copa_posicao(0.08)
-    show copa_danilo b_copia at copa_posicao(0.5)
-    show copa_renato b_seta at copa_posicao(0.92)
+    # Depois da rodada: Tomás no banco com a bola, Danilo em pé, Renato perto com a cópia.
+    show copa_danilo b_copia at planos_pessoa(830, 1068, 0.62)
+    show copa_tomas b_sentado at g2_tomas_banco
+    show copa_renato b_seta at planos_pessoa(420, 1162, 0.72)
+    $ cam25_foco(0.34, 0.30, 1.05, t=3.0)
     "{i}O abrigo segue em uso normal. Sem taça ou festa na mesa. Renato desenha uma seta no canto de sua cópia.{/i}"
     copa_renato "Essa seta ganhou a rodada."
     call convivencia_trocar_contato("copa_renato")
     "Pensei que fosse um dos times."
     copa_renato "Eles também jogaram. Mas duas pessoas chegaram com a primeira foto. Viram ‘substituída’, abriram a outra e vieram no horário novo."
+    $ cam25_foco(0.76, 0.48, 1.10, t=2.2)
     copa_tomas "Não fiquei repetindo o endereço do campo na beira da linha. Consegui jogar um pedaço."
     call convivencia_trocar_contato("copa_tomas")
+    $ cam25_foco(0.48, 0.40, 1.04, t=2.2)
     copa_danilo "E ninguém virou jogador fantasma porque faltou um dado no formulário. A pendência ficou na inscrição, não na pessoa."
     call convivencia_trocar_contato("copa_danilo")
     if copa_estado()["politica"] == "ordem_completos":
@@ -304,7 +355,13 @@ label copa_encontro_retorno:
             $ copa_alterar("credito", player_name)
         "Prefiro revisão em conjunto.":
             $ copa_alterar("credito", "revisão em conjunto")
-    show copa_tomas b_cartao at copa_posicao(0.08)
+    # Ele se levanta e o banco fica.
+    show copa_banco at g2_tomas_banco behind copa_danilo
+    hide copa_tomas
+    with g2_entra
+    show copa_tomas b_cartao at planos_pessoa(1570, 1087, 0.64)
+    $ cam25_foco(0.78, 0.34, 1.10, t=2.2)
+    with g2_entra
     copa_tomas "Fiz cópias pequenas do calendário. Uma pode ir com você. Não vale como passe de jogador. Já tentei mostrar para a trave e ela não respondeu."
     menu (tipo="conversa"):
         "Aceitar o cartão.":

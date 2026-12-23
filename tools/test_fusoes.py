@@ -7,6 +7,12 @@ HISTORIA = Path(__file__).resolve().parents[1] / "game/story"
 # Cenas já conferidas quadro a quadro. Acrescente a cena quando corrigir as fusões dela.
 CENAS = (
     "joice.rpy",
+    "favores/04_feira.rpy",
+    "favores/07_varal.rpy",
+    "favores/14_animais.rpy",
+    "favores/16_campeonato.rpy",
+    "interiores/cidade_aberta.rpy",
+    "intermissoes/convivencia.rpy",
     "act1_descoberta/scene_1_quarto.rpy",
     "act1_descoberta/scene_2_escritorio.rpy",
     "act1_descoberta/scene_4_retorno_casa.rpy",

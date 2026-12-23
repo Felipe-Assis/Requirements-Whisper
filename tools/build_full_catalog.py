@@ -163,7 +163,7 @@ def category(path):
         return "audio"
     if ext in {".mp4", ".webm", ".ogv", ".avi"}:
         return "video"
-    if "/characters/" in path or "/figurinos/" in path or "/harmonizacao/" in path or "/favores/personagens/" in path:
+    if "/characters/" in path or "/figurinos/" in path or "/harmonizacao/" in path or "/favores/personagens/" in path or "/planos_g2/pessoas/" in path:
         return "sprite"
     if "/mapa/" in path:
         return "map"
