@@ -9,7 +9,7 @@ init python:
         "sa_s2": ("saude", 2, (15, 20), "escritorio_tarde_bancada", ("Sugerir que ela", "Responder que é"), None),
         "sa_s3": ("saude", 3, (16, 30), "escritorio_interior_tarde_ocupado", (), None),
         "sa_s5": ("saude", 5, (14, 30), "escritorio_interior_tarde_ocupado", (), "developer_coding"),
-        "sa_s6": ("saude", 6, (15, 17), "escritorio_interior_tarde_ocupado", ("Votar no lençol", "Votar em cortar"), None),
+        "sa_s6": ("saude", 6, (15, 17), "escritorio_manha_bancada", ("Votar no lençol", "Votar em cortar"), None),
         "st_s2": ("startup", 2, (11, 30), "startup_coworking_manha", ("Perguntar o que elas", "Responder que amigas"), None),
         "st_s3": ("startup", 3, (12, 0), "startup_coworking_parede", (), "st_mobile"),
         "st_s4": ("startup", 4, (11, 5), "startup_coworking_parede", (), "st_techlead"),
@@ -33,10 +33,13 @@ init python:
         set_time(*hora)
         renpy.scene()
         renpy.show("bg " + fundo)
-        # Nestas duas o colega já está em cena quando a mensagem chega.
+        # Nestas três já há gente em cena quando a mensagem chega.
         if mid == "co_s2":
             renpy.show("co_legado serious", at_list=[corp_pos(800, 0.62)])
             renpy.show("co_mentora thinking", at_list=[corp_pos(1190, 0.56)])
+        elif mid == "sa_s6":
+            renpy.show("developer_coding mesa positive", at_list=[sa_lugar(left_zoom)])
+            renpy.show("developer_test enthusiastic", at_list=[sa_lugar(right_zoom)])
         elif mid == "co_s3":
             renpy.show("co_dev mesa_neutral", at_list=[corp_mesa(1000, 375, 0.44)])
             renpy.show("co_mentora neutral", at_list=[corp_pos(660, 0.56)])

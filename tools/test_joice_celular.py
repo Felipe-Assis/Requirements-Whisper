@@ -7,7 +7,7 @@ HISTORIA = Path(__file__).resolve().parents[1] / "game" / "story"
 # id -> (cena, quem reage na sala)
 CONTATOS = {
     "sa_s2": ("scene_7_avaliacao_requisitos", None), "sa_s3": ("scene_10_criacao_casos_uso", None),
-    "sa_s5": ("scene_16_reuniao_gerenciamento", "developer_coding"), "sa_s6": ("scene_18_2_codificacao_final", None),
+    "sa_s5": ("scene_16_reuniao_gerenciamento", "developer_coding"), "sa_s6": ("scene_18_codificacao_implementacao", None),
     "st_s2": ("st_04_preparacao", None), "st_s3": ("st_09_historias", "st_mobile"),
     "st_s4": ("st_13_arquitetura", "st_techlead"), "st_s5": ("st_15_gestao", None),
     "co_s2": ("co_04_preparacao", "co_legado"), "co_s3": ("co_09_historias", "co_dev"),

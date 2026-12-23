@@ -121,6 +121,7 @@ label scene_18_codificacao_implementacao:
     "{i}Após os ajustes e revisões, você confere a listagem do módulo. O ensaio de cadastro continua no notebook, com os resultados e as pendências que você deixou.{/i}"
     hide screen sa_cadastro_demonstracao
     pause 0.7
+    call joice_cel_sa_s6 from _jc_gancho_sa_s6
 
     # Tempo livre da semana 6, para todos os caminhos. Depois dele, a cena
     # volta ao escritório à noite (o caminho "terminou" não tem scene própria).

@@ -41,7 +41,7 @@ O campo `momento` de cada uma em `data/cgs.rpy` usa os labels do plano (`favor_c
 | `sa_s2` | `scene_7`, fim | ninguém |
 | `sa_s3` | `scene_10`, fim | ninguém |
 | `sa_s5` (ligação) | `scene_16`, café da tarde | Joseph |
-| `sa_s6` | `scene_18_2`, depois de "Módulo entregue" | ninguém |
+| `sa_s6` | `scene_18`, depois de conferir a listagem e antes do tempo livre | ninguém |
 | `st_s2` | `st_04`, antes de guardar a folha | ninguém |
 | `st_s3` (ligação) | `st_09`, meio-dia | Davi |
 | `st_s4` | `st_13`, almoço; leva o relógio a 12h20 | Otávio |
@@ -67,8 +67,8 @@ As falas são as do plano. Entraram a mais duas linhas de narração, para o tel
 - `game/tests/joice_celular.rpy`: cada contato e cada opção, uma vez só, sem mexer em amizade, registros ou aprendizagem; quem
   está na sala fora das mensagens; salvar, carregar e desfazer; sem transições, sem movimento e com texto maior.
 - Autopiloto nas três rotas (primeira opção e um sorteio): chega ao epílogo com 8 de 8 registros, sem erro nem arte ausente.
-- `sa_s6` é raro: `scene_18_2` já era só de quem escolhe a abordagem "super inovadora" e depois deixa o módulo para a manhã
-  seguinte. Uma partida inteira da Saúde com essas escolhas recebeu a enquete e chegou ao epílogo.
+- `sa_s6` saiu de `scene_18_2`, que só uma combinação rara de escolhas alcança, para um ponto de `scene_18` comum a todos os
+  caminhos. As falas não mudaram.
 - Os 12 contatos foram olhados em captura. Joseph saiu do lugar previsto porque o aviso da ligação cobria o queixo dele.
 - As 9 ilustrações e 13 poses respeitam a regra da tela voltada para quem a usa. O celular de Davi (`st_s3`) aparece de costas.
 - Falham também na `evolucao25d-final` em `10ebfbe6`, sem esta branch: 3 casos de `celular_feedback` (aviso de entrada e
