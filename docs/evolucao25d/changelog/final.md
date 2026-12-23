@@ -13,6 +13,8 @@ Branch `evolucao25d-final`, criada da `main` em `dd2e5aac`. Mais novo no topo. U
 | 5 | `evolucao25d-g3` | `4160997f` | `f46dc9e2` |
 | 6 | `evolucao25d-corp` | `62ffd1e3` | `f5414190` |
 | 7 | `evolucao25d-joice` | `aeac8f4a` | `3a9a399c` |
+| 8 | `evolucao25d-joice`, com as poses refeitas | `a755dbc7` | `f9f4dd3b` |
+| 9 | `evolucao25d-joice`, só o changelog | `33f6aa59` | `e1527c7d` |
 
 ## O que foi corrigido na junção
 
@@ -37,6 +39,9 @@ Branch `evolucao25d-final`, criada da `main` em `dd2e5aac`. Mais novo no topo. U
 | Guia visual e catálogo sem o favor "Final, agora vai" | capítulo com prints e escolha no guia, verbete no inventário e nos favores |
 | Testes dos favores que esperavam, ou não esperavam, o menu "Trocar contato" | contatos marcados no preparo; cliques antigos retirados de `varal_serie` e `varal_ensaio` |
 | Contagem de favores parada em quinze | `docs/jogo-atual.md`, `docs/roteiros/README.md` e o título do guia visual, que agora conta sozinho |
+| Joice só aparecia sentada nos encontros da semana | recebe de pé no café, no sofá e no tapete, senta em seguida, e se despede de pé no campus; corte com escuro curto, sem fundir as poses, e sem mudar falas (`86569965`) |
+| Rafa bocejando em todas as falas do jantar e no mapa | pose acordada nova, `amigo/neutral.png`; o bocejo fica na `st_03` (`ff92d3fa`) |
+| Risadas de Joice e 47 retratos parados | piscam e mexem a boca na caixa de fala; no chat só piscam; a grade de contatos e o mapa seguem parados (`ff92d3fa`) |
 
 ## Poses novas comparadas com as originais
 
@@ -48,8 +53,8 @@ Reprovadas na comparação e o que foi feito:
 
 | Pose | Motivo | Situação |
 |---|---|---|
-| `joice abraco_neutral` | mais magra que a do campus | em refação na branch de Joice |
-| `joice notebook_neutral` (favor "Final, agora vai") | quadril e pernas mais finos que os da pose do campus | em refação na branch de Joice |
+| `joice abraco_neutral` | mais magra que a do campus | redesenhada em `a755dbc7` |
+| `joice notebook_neutral` (favor "Final, agora vai") | quadril e pernas mais finos que os da pose do campus | redesenhada em `a755dbc7` |
 | `aline faixa` | cintura, quadril e saia mais estreitos | redesenhada |
 | `aline_banco` | cabelo puxado para o rosa e pele mais clara; o corpo está certo | só a cor corrigida |
 | `developer_requirements recepcao` | pele mais clara e alaranjada que a original | só a cor corrigida |
@@ -58,4 +63,5 @@ Reprovadas na comparação e o que foi feito:
 | `doutora_1 mesa_*` | calça e sapato pretos em vez de cáqui e marrom; a mesa cobre na cena 6 | redesenhada |
 | `nara mesa` | topo do cabelo cortado na borda da tela | remontada sem o corte |
 | `co_legado chegada` | um pouco mais magro; caso de fronteira | redesenhada |
+| Demais poses de lugar de Joice (café, HD, celular, escrivaninha, laboratório, mural, tapete) | refeitas a pedido do dono junto com as duas acima | redesenhadas e conferidas ao lado das originais |
 | `doutora_2 mesa_*` | contorno mais grosso e pele mais viva que as da original | redesenhada |
