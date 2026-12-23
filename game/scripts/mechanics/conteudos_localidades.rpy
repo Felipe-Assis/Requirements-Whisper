@@ -141,7 +141,7 @@ init python:
         fundos = {
             "coworking": ("startup_coworking_aberto", "startup_coworking_chegada", "startup_coworking_manha", "startup_coworking_tarde", "startup_coworking_noite"),
             "foyer": ("favor_cine_foyer", "favor_cine_foyer_noite"),
-            "atelie": ("favor_mercado_atelie", "favor_mercado_atelie_noite"),
+            "atelie": ("favor_mercado_atelie", "favor_mercado_atelie_noite", "atelie_livre", "atelie_livre_noite", "atelie_mesa", "atelie_mesa_noite"),
             "pontes": ("favor_pontes_sala_janela", "favor_pontes_sala_plantao", "favor_pontes_sala_fazer",
                        "favor_pontes_sala_janela_noite", "favor_pontes_sala_plantao_noite", "favor_pontes_sala_fazer_noite"),
         }

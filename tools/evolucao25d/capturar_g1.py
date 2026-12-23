@@ -1,8 +1,9 @@
 """Fotografa as cenas do campus e de Joice, uma foto por fala, menu ou tela.
 
-  python tools/evolucao25d/capturar_g1.py <pasta> [--texto-maior] [--sem-transicoes] [cena ...]
+  python tools/evolucao25d/capturar_g1.py <pasta> [--texto-maior] [--sem-transicoes] [--anima] [cena ...]
 
-Grava PNG 1920x1080 em <pasta>. Sem nomes, fotografa todas. Abre a janela do jogo.
+Grava PNG 1920x1080 em <pasta>; com --anima, um webp por cena com a câmera andando.
+Sem nomes, fotografa todas. Abre a janela do jogo.
 """
 
 import json
@@ -10,6 +11,8 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from capturar import RAIZ, SDK  # noqa: E402
@@ -73,8 +76,24 @@ def main():
         ambiente["RW_G1_TEXTO_MAIOR"] = "1"
     if "--sem-transicoes" in sys.argv:
         ambiente["RW_G1_TRANSICOES"] = "0"
+    if "--anima" in sys.argv:
+        ambiente["RW_G1_ANIMA"] = "1"
     subprocess.run([f"{SDK}/lib/py3-windows-x86_64/python.exe", f"{SDK}/renpy.py", str(RAIZ),
                     "--savedir", str(pasta / "saves")], env=ambiente, check=True, timeout=900)
+    if "--anima" in sys.argv:
+        for c in cenas:
+            nomes = sorted(pasta.glob(c["id"] + "__*.png"))
+            if not nomes:
+                print("sem quadros:", c["id"])
+                continue
+            # O intervalo real entre fotos varia com a máquina: usa a hora de cada arquivo.
+            horas = [n.stat().st_mtime for n in nomes]
+            duracoes = [max(40, min(400, round((b - a) * 1000))) for a, b in zip(horas, horas[1:])] + [400]
+            quadros = [Image.open(n).convert("RGB") for n in nomes]
+            quadros[0].save(pasta / (c["id"] + ".webp"), save_all=True, append_images=quadros[1:],
+                            duration=duracoes, loop=0, quality=72)
+            for n in nomes:
+                n.unlink()
 
 
 if __name__ == "__main__":

@@ -9,7 +9,8 @@ init 998 python in g1cap:
     import types
     import store
     renpy = store.renpy
-    g = types.SimpleNamespace(cenas=[], n=-1, foto=0, t0=0.0, dito=None, livre=False)
+    ANIMA = bool(os.environ.get("RW_G1_ANIMA"))
+    g = types.SimpleNamespace(tq=0.0, nq=0, cenas=[], n=-1, foto=0, t0=0.0, dito=None, livre=False)
 
     def prepara():
         """Próxima cena; False quando acabaram."""
@@ -17,7 +18,7 @@ init 998 python in g1cap:
         if g.n >= len(g.cenas):
             return False
         c = g.cenas[g.n]
-        g.foto, g.dito = 0, None
+        g.foto, g.dito, g.nq = 0, None, 0
         g.escolhas = list(c.get("escolhas", ()))
         s = store
         s.player_name, s.chosen_job = "Alex", c.get("rota", "saude")
@@ -42,9 +43,20 @@ init 998 python in g1cap:
         with open(os.path.join(os.environ["RW_G1_DIR"], nome), "wb") as f:
             f.write(renpy.screenshot_to_bytes(None))
 
+    def _quadro():
+        """Um quadro pequeno a cada 0,1 s, para o webp animado (RW_G1_ANIMA)."""
+        if time.time() - g.tq < 0.1:
+            return
+        g.tq = time.time()
+        g.nq += 1
+        with open(os.path.join(os.environ["RW_G1_DIR"], "%s__%04d.png" % (cena()["id"], g.nq)), "wb") as f:
+            f.write(renpy.screenshot_to_bytes((960, 540)))
+
     def _tique():
         if renpy.context()._menu and not renpy.get_screen("main_menu"):
             return
+        if ANIMA and 0 <= g.n < len(g.cenas):
+            _quadro()
         if renpy.get_screen("main_menu"):
             if not g.livre:
                 g.livre = True
@@ -66,10 +78,11 @@ init 998 python in g1cap:
         if agora != g.dito:
             g.dito, g.t0 = agora, time.time()
             return
-        espera = 6.0 if telas == ("outra",) else cena().get("espera", 0.9)
+        espera = 6.0 if telas == ("outra",) else 2.4 if ANIMA else cena().get("espera", 0.9)
         if time.time() - g.t0 < (espera + 1.8 if g.foto == 0 else espera):
             return
-        _foto()
+        if not ANIMA:
+            _foto()
         g.dito = None
         valor = True
         if "choice" in telas:

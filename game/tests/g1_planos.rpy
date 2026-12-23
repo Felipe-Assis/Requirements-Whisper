@@ -1,15 +1,19 @@
 # Planos do campus e das histórias de Joice (cenarios_g1.rpy): save, volta e limpeza.
+default rw_g1_favor_id = None
+
 label rw_g1_favor:
     $ player_name, chosen_job, im_semana_atual, im_local = "Ana", "saude", rw_g1_semana, rw_g1_poi
     $ im_bloco_atual, joice_conhecida, joice_convite_casa = "principal", True, True
     python:
         for cid in AMIGOS_DATA:
             setattr(store, "contato_" + cid, True)
+    $ joice_encontros = {}
     $ set_time(rw_g1_hora, 0)
     $ im_mostrar_local({"poi": rw_g1_poi})
     $ rw_g1_antes = tuple(renpy.get_attributes("bg") or ())
     "Antes da cena."
-    call expression rw_g1_label pass (rw_g1_etapa) from _rw_g1_favor
+    $ favor_iniciar(rw_g1_favor_id) if rw_g1_favor_id else None
+    call expression rw_g1_label pass (*([rw_g1_etapa] if rw_g1_etapa else [])) from _rw_g1_favor
     "Depois da cena."
     return
 
@@ -46,3 +50,53 @@ testsuite g1_planos:
         # A recusa sai do plano do quadro e devolve a sala como estava.
         assert eval tuple(renpy.get_attributes("bg") or ()) == rw_g1_antes and not cam_ativo
         assert eval not any(renpy.showing(t) for t in ("favor_pessoa", "campus_quadro_texto", "colega_optativa"))
+
+    # Cada caso: rótulo, etapa, semana, lugar, hora, fala, fundo e o que a cena põe na tela.
+    testcase plano_volta_do_save:
+        parameter caso = [
+            ("favor_historia_mostra", "preparar", 3, "campus_sala", 15, "Semana que vem, na Mar", "campus_sala_quadro", ("favor_pessoa",)),
+            ("favor_historia_mostra", "evento", 4, "startup_aceleradora", 15, "Ainda temos os cart", "mostra_palco", ("favor_pessoa", "mostra_cartoes")),
+            ("favor_historia_concurso_joice", "preparar", 4, "favor_mercado_atelie", 15, "Quero levar aquela", "atelie_livre", ("joice", "concurso_objeto")),
+            ("favor_historia_concurso_joice", "relato", 8, "campus_sala", 19, "Levei os dois desenhos", "campus_sala_quadro_noite", ("joice",)),
+            ("favor_historia_concurso_joice", "continuidade", 8, "favor_mercado_atelie", 19, "Olha como a dobra", "atelie_mesa_noite", ("joice", "favor_nina")),
+            ("favor_historia_campus_avesso", "preparar", 4, "campus_sala", 15, "Agora o cartaz", "campus_sala_quadro", ("joice",)),
+            ("favor_historia_campus_avesso", "evento", 6, "campus_sala", 15, "Ele recebeu decora", "favor_praca_tarde", ("joice", "campus_folha", "g1_folhas")),
+            ("favor_historia_foto_joice", "preparar", 5, "favor_orla", 15, "Queria uma foto em que", "favor_orla_tarde", ("joice",)),
+            ("favor_historia_foto_joice", "continuidade", 7, "campus_sala", 15, "Foi bom sair sem", "campus_sala_quadro", ("joice",)),
+            ("favor_jardim_joice", "conhecer", 3, "joice_casa", 15, "Pode vir comigo", "favor_jardim_joice", ("joice", "favor_animal", "g1_folhas")),
+        ]
+        $ rw_g1_label, rw_g1_etapa, rw_g1_semana, rw_g1_poi, rw_g1_hora, rw_g1_fala, rw_g1_bg, rw_g1_tags = caso
+        $ rw_g1_favor_id = "foto_joice" if "jardim" in rw_g1_label else rw_g1_label.replace("favor_historia_", "")
+        run Jump("rw_g1_favor")
+        advance until eval rw_g1_fala in (_last_say_what or "")
+        assert eval plano_nome() == rw_g1_bg and all(renpy.showing(t) for t in rw_g1_tags)
+        run FileSave("rw_g1", confirm=False)
+        advance
+        run FileLoad("rw_g1", confirm=False)
+        pause until eval rw_g1_fala in (_last_say_what or "")
+        assert eval plano_nome() == rw_g1_bg and all(renpy.showing(t) for t in rw_g1_tags)
+
+    testcase cena_termina_limpa:
+        parameter caso = [("favor_historia_concurso_joice", "relato", 8, "campus_sala"),
+                          ("favor_historia_concurso_joice", "continuidade", 8, "favor_mercado_atelie"),
+                          ("favor_historia_foto_joice", "continuidade", 7, "campus_sala")]
+        $ rw_g1_label, rw_g1_etapa, rw_g1_semana, rw_g1_poi = caso
+        $ rw_g1_hora, rw_g1_favor_id = 15, rw_g1_label.replace("favor_historia_", "")
+        run Jump("rw_g1_favor")
+        advance until "Depois da cena."
+        assert eval tuple(renpy.get_attributes("bg") or ()) == rw_g1_antes and not cam_ativo
+        assert eval not any(renpy.showing(t) for t in FAVORES_TAGS_CENA)
+
+    testcase joice_sentada:
+        parameter caso = [(2, "joice_cafe", "cafe", "Eu pedi um caf"), (3, "joice_casa", "tapete", "Estou tentando fazer uma pe"),
+                          (5, "joice_casa", "sofa", "Chegou antes da pior"), (6, "joice_casa", "tapete", "Separei o desenho antigo")]
+        $ rw_g1_semana, rw_g1_poi, rw_g1_lugar, rw_g1_fala = caso
+        $ rw_g1_label, rw_g1_etapa, rw_g1_hora, rw_g1_favor_id = "joice_encontro", None, 15, None
+        run Jump("rw_g1_favor")
+        advance until eval rw_g1_fala in (_last_say_what or "")
+        assert eval joice_lugar == rw_g1_lugar and renpy.showing("joice_movel") and renpy.showing("joice")
+        run FileSave("rw_g1", confirm=False)
+        $ joice_sentar()
+        run FileLoad("rw_g1", confirm=False)
+        pause until eval rw_g1_fala in (_last_say_what or "")
+        assert eval joice_lugar == rw_g1_lugar and renpy.showing("joice_movel")
