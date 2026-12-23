@@ -5,9 +5,10 @@
 #   & "<sdk>\lib\py3-windows-x86_64\python.exe" "<sdk>\renpy.py" "<projeto>" test colega_jantar --savedir "<pasta>" --overwrite-screenshots
 init python:
     def rw_colega_fala_ok():
-        """Fala do colega: sprite na tela, no apoio próprio, sem retrato herdado e sem CG."""
+        """Fala do colega: sprite na tela, no lugar próprio ou à mesa, sem retrato herdado e sem CG."""
+        a_mesa = (renpy.get_attributes("bg") or ("",))[0].startswith("favor_cozinha_mesa_g3")
         return (renpy.get_say_image_tag() == "npc_roommate" and renpy.showing("npc_roommate")
-                and favor_colega_cozinha in (renpy.get_at_list("npc_roommate") or [])
+                and (a_mesa or favor_colega_cozinha in (renpy.get_at_list("npc_roommate") or []))
                 and retrato_remoto_na_fala() is None and cg_ativa is None)
 
     def rw_colega_com(*tags):
@@ -100,7 +101,9 @@ testsuite colega_jantar:
         advance until screen "choice"
         click "Pôr a mesa mantendo a passagem livre"
         advance until "Uma hora, você falou."
-        assert eval rw_colega_fala_ok() and not renpy.showing("favor_lia") and not renpy.showing("favor_guto")
+        assert eval rw_colega_fala_ok() and renpy.showing("favor_lia mesa")
+        # Em dois momentos, Guto e o colega servem de pé; nos outros cardápios os três estão sentados.
+        assert eval renpy.showing("favor_guto mesa") == renpy.showing("npc_roommate mesa") == (caso[0] != "turnos")
         screenshot rw_insp.cap("colega_final_" + caso[0], maior)
         advance until screen "choice"
         click "Agradecer e deixar com quem ofereceu"
