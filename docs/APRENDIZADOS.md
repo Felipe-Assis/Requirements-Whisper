@@ -85,3 +85,7 @@ Em 23/12/2026, o teste dos avisos falhou porque `$ cg_mostrar(...)` não reinici
 ## Dissolve com a mesma pessoa nos dois quadros mostra quatro mãos
 
 Em 23/12/2026, o dono viu Valéria com mãos duplicadas por um instante. A arte estava certa: o dissolve mistura o quadro de antes com o de depois, e ela mudava de lugar entre os dois porque a câmera voltava junto. O mesmo acontece ao trocar pose, posição ou plano, e quando a pessoa também está pintada na ilustração. Tire a pessoa antes (`hide ... with dissolve`) ou troque a pose de uma vez, e mova a câmera depois. `tools/cenarios/fusoes.py` aponta os casos; quadro parado não mostra o defeito.
+
+## Save antigo guarda o fundo e o lugar da pessoa, não o plano novo
+
+Em 23/12/2026, a revisão achou poses com cadeira sobre a sala antiga, Joice com o torso flutuando e áreas do "olhar" fora dos objetos. O save guarda o fundo e o transform de antes; `show` sem `at` herda esse transform. Ao trocar fundo, pose ou área de uma cena que já existia, repita o `at` e confira um save feito antes da mudança com `game/tests/compatibilidade_planos.rpy`. Em Python, recoloque a pessoa com `config.show`, não `renpy.show`: sem os transforms de vida, a pose seguinte aplica o zoom duas vezes.
