@@ -1,0 +1,30 @@
+{
+ "images/characters/doutora_1/mesa_neutral.png": {
+  "olhos": [
+   875,
+   395,
+   1000,
+   464
+  ],
+  "boca": [
+   899,
+   464,
+   985,
+   530
+  ]
+ },
+ "images/characters/npc_roommate/mesa_neutral.png": {
+  "olhos": [
+   512,
+   102,
+   626,
+   165
+  ],
+  "boca": [
+   547,
+   159,
+   610,
+   212
+  ]
+ }
+}

@@ -1,0 +1,231 @@
+[
+ {
+  "id": "sentados_a",
+  "prompt": "Folha de poses de visual novel, paisagem 1536x1024, dividida em QUATRO colunas iguais de 384 px, uma pessoa por coluna, sem encostar uma na outra nem na borda. Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. A imagem 1 mostra as pessoas, com o nome em cima: mantenha EXATAMENTE os mesmos rostos, cabelos, corpos, roupas e cores. Cada uma aparece SENTADA, da cabeça até o quadril, tronco de frente em três quartos, com a parte de baixo cortada RETA na horizontal, todas na mesma altura, a 40 px da borda de baixo. Topo de todas as cabeças a uns 60 px da borda de cima: figuras GRANDES, cabeça com uns 230 px de altura. Só a pessoa e o que ela segura: sem mesa, sem cadeira, sem pernas. Braços recolhidos dentro da coluna, mãos acima do umbigo e nunca na frente da boca. Da esquerda para a direita: EMILY, caneta numa das mãos e caderno aberto na outra, sorriso animado de boca fechada, corpo virado para a direita; LUCAS (sem a mochila), inclinado para a frente, gesticulando com a mão aberta, sorriso; DAIANA, segurando a pasta laranja contra o peito e um lápis, olhar atento, sorriso leve, corpo virado para a esquerda; ROBERT, prancheta com cronograma nas duas mãos, sobrancelhas sérias, boca fechada, corpo virado para a esquerda. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto.",
+  "refs": [
+   "ref_a.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ]
+ },
+ {
+  "id": "sentados_b",
+  "prompt": "Folha de poses de visual novel, paisagem 1536x1024, dividida em QUATRO colunas iguais de 384 px, uma pessoa por coluna, sem encostar uma na outra nem na borda. Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. A imagem 1 mostra as pessoas, com o nome em cima: mantenha EXATAMENTE os mesmos rostos, cabelos, corpos, roupas e cores. Cada uma aparece SENTADA, da cabeça até o quadril, tronco de frente em três quartos, com a parte de baixo cortada RETA na horizontal, todas na mesma altura, a 40 px da borda de baixo. Topo de todas as cabeças a uns 60 px da borda de cima: figuras GRANDES, cabeça com uns 230 px de altura. Só a pessoa e o que ela segura: sem mesa, sem cadeira, sem pernas. Braços recolhidos dentro da coluna, mãos acima do umbigo e nunca na frente da boca. Da esquerda para a direita: HEITOR, notebook fechado cinza abraçado no peito e um dedo levantado explicando, boca fechada; CÉSAR, de boné, uma mão aberta gesticulando e o celular na outra, sorriso, corpo virado para a esquerda; JOSEPH, caneca preta nas duas mãos à frente do peito, expressão séria e tranquila, corpo virado para a direita; MATEUS, braços cruzados, sério, corpo virado para a esquerda. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto.",
+  "refs": [
+   "ref_b.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ]
+ },
+ {
+  "id": "reuniao_equipe",
+  "prompt": "A imagem 1 é a sala de reuniões do jogo. Redesenhe ESTA MESMA SALA (mesa comprida de vidro, cadeiras azuis, tapete claro, quadros do mar e de flores, planta alta no canto, janela com cortinas creme e vista de árvores e prédios baixos, piso de madeira) em PLANO ABERTO, vista da porta, olho a 1,60 m do chão, lente grande-angular, em três quartos, com a mesa correndo da direita, perto, para o fundo à esquerda. A equipe das imagens 2 e 3 está EM VOLTA DA MESA, começando a reunião, em distâncias bem diferentes: Emily DE PÉ na cabeceira do fundo, perto da janela, abrindo os braços ao falar; Joseph e Daiana sentados do lado de lá, Robert e Mateus sentados mais perto; Lucas ainda chegando, puxando uma cadeira; Heitor sentado perto do fundo; César de costas em três quartos, sentado na cadeira mais próxima da câmera, à direita, grande, cortado pela borda. Mesmos rostos, cabelos e roupas das referências; todos olham para Emily, não para a câmera. As pessoas encostam no chão e nas cadeiras corretamente, na escala da mesa. Folhas, canecas e um notebook sobre o vidro. Luz de tarde entrando pela janela. Os 35% de baixo da imagem têm só tapete, mesa e costas de cadeira: cabeças todas acima. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto.",
+  "refs": [
+   "game/images/bg/sala_reunioes_tarde.png",
+   "ref_a.png",
+   "ref_b.png"
+  ]
+ },
+ {
+  "id": "reuniao_perto",
+  "prompt": "A imagem 1 é a sala de reuniões do jogo. Redesenhe ESTA MESMA SALA vista por quem está SENTADO à mesa, no canto direito, olhando em diagonal para o fundo à esquerda, olho a 1,20 m do chão, grande-angular moderada, linhas de fuga fortes; horizonte a 38% da altura. À esquerda, longe, a janela com cortinas creme e a vista; no canto do fundo, a planta alta; na parede da direita, em fuga, os quadros do mar e de flores. SEM A MESA e SEM cadeiras: só o tapete e o piso de madeira em fuga onde elas estariam. Sala vazia, sem pessoas. Luz de tarde. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/sala_reunioes_tarde.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ]
+ },
+ {
+  "id": "quadro",
+  "prompt": "A imagem 1 é o escritório do jogo. Redesenhe ESTA MESMA SALA num plano mais próximo do QUADRO BRANCO: câmera a 1,45 m do chão, em três quartos. O quadro branco, grande, limpo e VAZIO, com moldura cinza e canaleta com canetas, fica na parede da esquerda, em perspectiva suave, ocupando de 10% a 47% da largura e de 10% a 56% da altura. A parede segue em fuga até o fundo, onde ficam a estante com pastas azuis, a cafeteira sobre o armário e o mural azul, pequenos; à direita, em fuga, a fileira de janelas com árvores e prédios baixos, e a bancada com monitores e cadeiras azuis já distante. Piso de madeira livre no centro, com faixas de sol. Muito ar entre o quadro e o fundo: profundidade forte. Sem pessoas. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/escritorio_interior_manha_ocupado.png",
+   "game/images/bg/planos/escritorio_chegada_fundo.webp"
+  ]
+ },
+ {
+  "id": "bancada",
+  "prompt": "A imagem 1 é o escritório do jogo. Redesenhe ESTA MESMA SALA vista de quem está sentado do OUTRO LADO da bancada de trabalho, olhando por cima dela para dentro da sala: olho a 1,25 m do chão, três quartos, horizonte a 40% da altura. Ao fundo, longe e pequeno, a parede com estante de pastas azuis, cafeteira, mural azul e a porta; à direita, em fuga, as janelas com árvores e prédios baixos; à esquerda, em fuga, outra bancada com monitores e cadeiras azuis e duas pessoas trabalhando, pequenas, de costas, no traço do elenco. No terço da frente NÃO há móvel nenhum: só o piso de madeira com faixas de sol, porque a mesa entra depois em outra camada. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/escritorio_interior_manha_ocupado.png",
+   "game/images/bg/planos/escritorio_chegada_fundo.webp"
+  ]
+ },
+ {
+  "id": "bancada_mesa",
+  "prompt": "Peça de primeiro plano de visual novel. Formato paisagem 16:9 (1672x941). Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. UM ÚNICO móvel: o tampo de uma bancada de escritório de madeira clara vista por quem está sentado a ela, atravessando toda a largura; a borda de LÁ do tampo é uma linha limpa que sobe da esquerda (62% da altura) para a direita (55% da altura), e abaixo dela só há tampo até a base da imagem. Em cima do tampo: à ESQUERDA, um monitor preto grande visto por TRÁS em três quartos, subindo até 33% da altura, cortado pela borda esquerda da imagem; no centro, baixos, um teclado, um bloco de notas e uma caneca azul; à DIREITA, um notebook aberto visto por trás, subindo até 45% da altura, e um porta-canetas. O espaço acima da borda entre os 28% e os 72% da largura fica livre, em magenta. Móvel e objetos do escritório da imagem 1. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/escritorio_interior_manha_ocupado.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ]
+ },
+ {
+  "id": "reuniao_mesa",
+  "prompt": "Peça de primeiro plano de visual novel. Formato paisagem 16:9 (1672x941). Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. UM ÚNICO móvel: a mesa de reunião de vidro da imagem 1, vista por quem está sentado a ela, atravessando toda a largura. O vidro é VERDE-ÁGUA CLARO, OPACO na pintura, com reflexos brancos diagonais, e borda de madeira fina: nada de magenta aparece através dele. A borda de LÁ do tampo é uma linha limpa que sobe da direita (64% da altura) para a esquerda (54% da altura), e abaixo dela só há tampo até a base da imagem. Em cima, bem espaçados e encostados na faixa logo abaixo da borda de lá: à esquerda um notebook aberto visto por trás, em escorço, subindo até 45% da altura; no centro duas canecas e uma jarra de água, baixas; à direita folhas com um diagrama de caixas sem texto legível, canetas e um bloco adesivo amarelo. Nada mais passa acima da borda de lá. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/sala_reunioes_tarde.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ]
+ },
+ {
+  "id": "cadeiras",
+  "prompt": "Folha de peças de visual novel, paisagem 1536x1024. Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. TRÊS cadeiras AZUIS iguais às da imagem 1, bem separadas, lado a lado, cada uma com uns 420 px de largura, vistas DE FRENTE por quem está do outro lado da mesa, VAZIAS, só do assento para cima (parte de baixo cortada reta): (1) virada de leve para a direita; (2) de frente; (3) virada de leve para a esquerda. Encosto alto e largo, de tecido azul com costura, estrutura escura. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/sala_reunioes_tarde.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ]
+ },
+ {
+  "id": "consulta_quadro",
+  "prompt": "A imagem 1 é a sala das médicas do jogo. Redesenhe ESTA MESMA SALA (paredes verde-água, vigas e mezanino de madeira, estante cheia de livros e caixas, quadros de folhas, janela com cortina branca e jardim, mesas de tampo cinza com pés de madeira) vista de quem está SENTADO a uma das mesas durante uma entrevista: olho a 1,20 m, três quartos, perspectiva forte, horizonte a 38% da altura. As três pessoas da imagem 2, com EXATAMENTE os mesmos rostos, cabelos e roupas, conversam em volta da mesa em TRÊS DISTÂNCIAS: Dra. Nathalia à DIREITA, perto e grande, sentada, de três quartos virada para a esquerda, cotovelo na mesa ao lado de uma PILHA ALTA DE FICHAS de papel; Dra. Michelle no CENTRO, do outro lado da mesa, sentada, menor, segurando uma ficha; Emily à ESQUERDA, mais longe e ainda menor, sentada na ponta da mesa, com o caderno aberto, virada para as médicas. Cabeças inteiras, todas no terço de cima; rosto de Emily com pelo menos 11% da altura da imagem. A mesa cruza a frente em diagonal, com folhas e uma caneca; a borda de lá do tampo fica a uns 60% da altura. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto.",
+  "refs": [
+   "game/images/evolucao/interiores/saude_consultorio_dia.png",
+   "ref_doutoras.png"
+  ]
+ },
+ {
+  "id": "consulta_fundo",
+  "prompt": "Edite a imagem 1. RETIRE as três pessoas, as cadeiras em que estão, a mesa inteira e tudo que está em cima dela. No lugar aparece o que estava atrás: paredes, estante, quadros, janela, móveis do fundo e o piso até a base, na mesma perspectiva. Tudo que já aparece do cenário fica IDÊNTICO, no mesmo lugar e tamanho. Não mude o ângulo nem corte. Sem pessoas. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "staging/consulta_quadro/out.png"
+  ]
+ },
+ {
+  "id": "consulta_pessoas",
+  "prompt": "Edite a imagem 1. Mantenha SOMENTE as três pessoas, com o que seguram nas mãos e as cadeiras em que estão sentadas, IDÊNTICAS e nas MESMAS posições e tamanhos; complete com naturalidade a parte do corpo que a mesa escondia. Retire o cenário, a mesa e o que está sobre ela. Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. Formato paisagem 16:9 (1672x941). Mesmo traço.",
+  "refs": [
+   "staging/consulta_quadro/out.png"
+  ]
+ },
+ {
+  "id": "consulta_mesa",
+  "prompt": "Edite a imagem 1. Mantenha SOMENTE a mesa da frente, com a pilha alta de fichas, as folhas e a caneca que estão em cima dela, IDÊNTICAS e na MESMA posição e tamanho; complete o tampo onde braços o escondiam. Retire as pessoas, as cadeiras e todo o cenário. Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. Formato paisagem 16:9 (1672x941). Mesmo traço.",
+  "refs": [
+   "staging/consulta_quadro/out.png"
+  ]
+ },
+ {
+  "id": "noite_mesa",
+  "prompt": "A imagem 1 é o quarto do jogo de manhã e a imagem 2 é o mesmo quarto à noite. Desenhe ESTE MESMO QUARTO à noite visto de quem está SENTADO à escrivaninha, virado para dentro do quarto: olho a 1,15 m, três quartos, perspectiva forte, horizonte a 42% da altura. Ao fundo e à esquerda, a cama de madeira com colcha azul e o mural de cortiça na parede; ao fundo no centro, a porta entreaberta com um fio de luz quente do corredor; à direita, em fuga, a janela com cortina azul e as luzes da cidade no morro, noite azul-escura. No terço da frente NÃO há móvel nenhum: só o piso de madeira na penumbra, porque a escrivaninha entra depois em outra camada. A luz do quarto vem de uma luminária fora do quadro, embaixo à esquerda: clarão quente no piso, na lateral da cama e na parede próxima; o resto em azul e violeta. Nada preto chapado; formas legíveis. Sem pessoas. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/planos/quarto_manha.webp",
+   "game/images/evolucao/quarto/quarto_noite_base.png"
+  ]
+ },
+ {
+  "id": "noite_mesa_frente",
+  "prompt": "Peça de primeiro plano de visual novel. Formato paisagem 16:9 (1672x941). Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. UM ÚNICO móvel: o tampo de uma escrivaninha de madeira do quarto da imagem 1, vista por quem está sentado a ela, atravessando toda a largura; a borda de LÁ do tampo é uma linha limpa que desce da esquerda (54% da altura) para a direita (62% da altura), e abaixo dela só há tampo até a base da imagem. Em cima: à ESQUERDA, uma luminária de mesa articulada azul-escura ACESA, alta, subindo até 14% da altura, cúpula virada para baixo; ao lado dela uma pilha de três livros da faculdade; no CENTRO, um notebook prateado aberto visto de lado e um pouco por trás, em três quartos, subindo até 37% da altura, com brilho azulado na tela; à DIREITA, baixos, uma caneca com fumaça, um caderno aberto com caneta e um celular deitado. Luz quente da luminária sobre o tampo, bordas em penumbra azulada. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/evolucao/quarto/quarto_noite_base.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ]
+ },
+ {
+  "id": "cozinha",
+  "prompt": "A imagem 1 é a cozinha da república, à noite. Redesenhe ESTA MESMA COZINHA (armários verde-oliva, coifa e fogão de inox, geladeira creme antiga, bancada de madeira, paredes bege) vista da porta do corredor: olho a 1,45 m, três quartos, bem mais funda, horizonte a 40% da altura. Fogão, coifa e pia ao fundo à esquerda; geladeira creme ao fundo à direita, com ímãs, uma escala de limpeza e fotos sem texto legível; ao lado dela uma janelinha com a noite e um varal com panos. Um lustre simples de cúpula aceso pende no centro do teto e faz uma poça de luz quente no MEIO do piso, que está VAZIO: a mesa entra depois em outra camada. Louça no escorredor, garrafa térmica, frutas: casa de estudantes. Sem pessoas. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/cozinha_noite.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ]
+ },
+ {
+  "id": "cozinha_rafa",
+  "prompt": "Folha de visual novel Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. Paisagem 1536x1024. No centro, grande, UMA peça só: uma mesinha quadrada de cozinha, de madeira, com um prato de macarrão, garfo, dois copos e um pano xadrez, e RAFA (o rapaz da imagem 1, EXATAMENTE o mesmo rosto, cabelo, camiseta de futebol azul, pijama listrado e fones no pescoço) SENTADO DE LADO numa cadeira de madeira do lado de lá da mesa, um cotovelo apoiado na mesa, a outra mão erguida num aceno, rosto virado para quem vê, olhos abertos, sorriso simpático de boca fechada. Vista de quem está em pé, olho a 1,45 m, três quartos. Mostre até os pés da mesa e da cadeira. Cabeça com uns 210 px de altura. Luz quente vinda de cima. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto.",
+  "refs": [
+   "game/images/characters/amigo/base.png",
+   "docs/arte/referencias/estilo-c-emily.png",
+   "game/images/evolucao/figurinos/npc_roommate_base_positive.png"
+  ]
+ },
+ {
+  "id": "ponto",
+  "prompt": "As imagens 1 e 2 são a avenida do jogo, de manhã e à noite. Desenhe ESTA MESMA AVENIDA de MANHÃ (palmeiras altas, calçadão de pedra portuguesa em ondas, morro verde ao longe, céu azul com nuvens, prédios à direita) vista de quem espera EMBAIXO DE UM PONTO DE ÔNIBUS: olho a 1,55 m, avenida em fuga longa até o centro-esquerda, horizonte a 45% da altura; a calçada à direita e a pista à esquerda. Trânsito parado e denso ao longe: táxis amarelos, carros e uma van em fila até sumir. A pista perto da câmera está VAZIA e NÃO há nenhum ônibus. Sem pessoas perto; só vultos bem pequenos na calçada distante. Sombras compridas da manhã. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/transito_manha.png",
+   "game/images/bg/planos/transito_noite.webp"
+  ]
+ },
+ {
+  "id": "ponto_pecas",
+  "prompt": "Folha de peças de visual novel, paisagem 1536x1024. Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. TRÊS peças bem separadas, sem se tocar: (1) à ESQUERDA, o ônibus urbano branco e azul da imagem 1, visto de frente em três quartos vindo em direção a quem vê e virado de leve para a direita, inteiro, letreiro URBANO, com 700 px de largura; (2) no CENTRO, duas pessoas comuns esperando o ônibus, EM PÉ, de costas em três quartos, corpo inteiro, 760 px de altura: uma senhora negra de vestido estampado com sacola de feira e um estudante de mochila e fones, no traço do elenco da imagem 2; (3) à DIREITA, encostada na borda, a coluna metálica cinza de um abrigo de ponto com um painel de horários de linhas ilegíveis e um pedaço do teto, alta, indo do topo à base da imagem, 260 px de largura. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/transito_manha.png",
+   "ref_a.png"
+  ]
+ },
+ {
+  "id": "onibus",
+  "prompt": "Interior de um ônibus urbano do Rio, de dia, visto por um passageiro SENTADO no banco de trás à direita, olhando para a frente e para a esquerda: três quartos, corredor em fuga forte, horizonte a 42% da altura. À ESQUERDA, em perspectiva, uma fileira de JANELAS GRANDES; o vidro de TODAS as janelas e o para-brisa ao longe são MAGENTA PURO chapado (#FF00FF), sem reflexo, para recorte. Bancos azuis, barras amarelas verticais e alças pendentes em várias distâncias, teto claro com luminárias, piso cinza. Passageiros comuns no traço do elenco, sentados de costas ou de perfil, em três distâncias, e dois em pé segurando a barra lá na frente; nenhum olha para a câmera; nenhum é personagem conhecido. À direita, bem perto e cortado pela borda, o encosto azul do banco da frente. Ônibus branco e azul como o da imagem 1. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/transito_tarde.png",
+   "game/images/bg/planos/transito_noite.webp"
+  ]
+ },
+ {
+  "id": "onibus_noite",
+  "prompt": "Edite a imagem 1: o MESMO interior de ônibus, IDÊNTICO em enquadramento, objetos e pessoas, agora à NOITE: luz interna amarelada fraca vinda das luminárias do teto, cantos em azul-escuro, contorno de luz da rua nos passageiros. Os vidros continuam MAGENTA PURO chapado (#FF00FF), sem reflexo nem brilho. Nada preto chapado. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "staging/onibus/out.png"
+  ]
+ },
+ {
+  "id": "cidade_dia",
+  "prompt": "Faixa PANORÂMICA para rolar atrás de uma janela de ônibus, 1536x1024, vista LATERAL e frontal, sem ponto de fuga: orla e avenida do Rio no fim da tarde, como na imagem 1. De cima para baixo: céu dourado com nuvens, morros ao longe, fileira de prédios baixos e sobrados coloridos, copas de árvores e palmeiras, muro e calçada com vultos. O horizonte fica no meio. O lado direito da imagem continua no lado esquerdo sem emenda (repetível na horizontal). Sem ônibus, sem texto. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/transito_tarde.png"
+  ]
+ },
+ {
+  "id": "cidade_noite",
+  "prompt": "Edite a imagem 1: a MESMA faixa panorâmica, IDÊNTICA em desenho e ainda repetível na horizontal, agora à NOITE com chuva fina: céu azul-escuro, janelas acesas nos prédios, postes e letreiros sem texto com brilho quente, reflexos no chão molhado. Cores da imagem 2. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "staging/cidade_dia/out.png",
+   "game/images/bg/planos/transito_noite.webp"
+  ]
+ },
+ {
+  "id": "festa",
+  "prompt": "A imagem 1 é o escritório do jogo enfeitado para uma festa surpresa. Redesenhe ESTA MESMA FESTA vista de perto da mesa do bolo, em três quartos: olho a 1,45 m, horizonte a 38% da altura, sala funda. Bandeirinhas coloridas cruzam o teto EM PROFUNDIDADE, vindo de perto da câmera até a parede do fundo; balões presos na estante e nas janelas em três distâncias. Ao fundo à esquerda, longe, a PORTA da sala aberta para o corredor; estante de pastas azuis e mural azul ao lado; à direita, em fuga, as janelas com árvores e a bancada de monitores encostada nelas. O centro e a frente têm só piso de madeira com faixas de sol e confetes: a mesa do bolo entra depois em outra camada. Sem pessoas. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/escritorio_interior_festa.png",
+   "game/images/bg/planos/escritorio_chegada_fundo.webp"
+  ]
+ },
+ {
+  "id": "festa_mesa",
+  "prompt": "Peça de visual novel. Formato paisagem 16:9 (1672x941). Fundo MAGENTA PURO chapado (#FF00FF) em toda a área vazia, sem sombra no fundo, sem reflexo magenta nos objetos. UMA mesa de festa improvisada no escritório, vista de quem está em pé perto dela, em três quartos: toalha azul-clara com dobras, borda de lá do tampo a 58% da altura à esquerda e 52% à direita, atravessando a imagem da borda esquerda até 80% da largura, onde se vê a quina da mesa. Em cima: no centro-esquerda um BOLO DE CHOCOLATE alto com velas acesas, subindo até 40% da altura; brigadeiros em forminhas, salgadinhos num prato, copos coloridos, garrafa de refrigerante sem marca à esquerda, um cartão dobrado com rabiscos. Presos à quina direita da mesa, dois balões (rosa e verde) subindo até 12% da altura. Bolo e toalha como na imagem 1. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/bg/escritorio_interior_festa.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ]
+ },
+ {
+  "id": "bancada_noite",
+  "prompt": "Edite a imagem 1: o MESMO escritório, IDÊNTICO em enquadramento, objetos e tamanhos, agora à NOITE: pelas janelas, céu azul-escuro, copas escuras e luzes acesas nos prédios ao longe; só algumas luminárias do teto acesas, com poças de luz quente no piso; a bancada do fundo iluminada pelos monitores; RETIRE as duas pessoas (as cadeiras delas ficam vazias). Sem faixas de sol. Sombras azuladas legíveis, nada preto chapado. Paleta da imagem 2. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "staging/bancada/out.png",
+   "game/images/bg/escritorio_interior_noite.png"
+  ]
+ },
+ {
+  "id": "campus_noite",
+  "prompt": "Edite a imagem 1: a MESMA sala, IDÊNTICA em enquadramento, objetos, tamanhos e posições, agora à NOITE: pelas janelas, céu azul-escuro, flores e jardim em penumbra e luzes acesas nos prédios ao longe; dentro, as luminárias verdes acesas com luz quente e poças de luz nas mesas; sombras azuladas suaves. Paleta da imagem 2. Nada muda de lugar, nenhum objeto novo. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "game/images/evolucao/campus/planos/sala_dia_fundo.webp",
+   "game/images/evolucao/campus/campus_noite_mesa.png"
+  ]
+ },
+ {
+  "id": "reuniao_noite",
+  "prompt": "Edite a imagem 1: a MESMA sala, IDÊNTICA em enquadramento, objetos, tamanhos e posições, agora à NOITE: pela janela, céu azul-escuro, copas escuras e luzes acesas nos prédios; a luminária do teto acesa, luz quente suave nas paredes, sem faixas de sol, sombras azuladas legíveis. Paleta da imagem 2. Nada muda de lugar, nenhum objeto novo, sem pessoas. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "staging/reuniao_perto/out.png",
+   "game/images/bg/sala_reunioes_noite.png"
+  ]
+ },
+ {
+  "id": "consulta_noite",
+  "prompt": "Edite a imagem 1: a MESMA sala, IDÊNTICA em enquadramento, objetos, tamanhos e posições, agora à NOITE: pela janela, céu azul-escuro, copas escuras e luzes ao longe; luz interna quente e suave nas paredes, sem faixas de sol, sombras azuladas legíveis. Paleta da imagem 2. Nada muda de lugar, nenhum objeto novo, sem pessoas. Formato paisagem 16:9 (1672x941). Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves, sombras de um tom, textura de papel discreta; igual às referências. Sem texto legível, sem marca-d'água.",
+  "refs": [
+   "staging/consulta_fundo/out.png",
+   "game/images/evolucao/interiores/saude_consultorio_noite.png"
+  ]
+ }
+]

@@ -14,6 +14,8 @@ label scene_13_retorno_casa_sem3:
 
         $ advance_minutes(32)
         "{i}Sexta, fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}" id scene_13_retorno_casa_sem3_b8360a73
+        scene bg onibus_noite
+        with corte_de_plano
     "{i}Você ainda pensa na revisão de quinta. Como será que alguém de fora da equipe vai entender a especificação?{/i}" id scene_13_retorno_casa_sem3_406ccac4
 
     play music music_home_reflecting fadein 1.5
@@ -23,7 +25,10 @@ label scene_13_retorno_casa_sem3:
         with (fade if im_animacoes_ligadas() else None)
 
     "{i}No seu quarto, você abre o documento de ontem no notebook.{/i}" id scene_13_retorno_casa_sem3_d7f7994d
-    show item notebook_aberto as notebook at notebook_na_mesa
+    scene bg quarto_noite_mesa
+    $ cam25_foco(0.2, 0.45, 1.12, t=0, desfoque=0.0)
+    with corte_de_plano
+    $ cam25_foco(0.8, 0.45, 1.12, t=9.0, desfoque=0.0)
     pause 0.6
 
     "{i}Ao reler cada item, você lembra de uma conversa recente com [NOME_DEVELOPER_QUALITY]:{/i}" id scene_13_retorno_casa_sem3_d4782c6f
@@ -33,6 +38,7 @@ label scene_13_retorno_casa_sem3:
 
     "\"Requisito bom não é só texto bonito, é clareza para todo mundo. Se o tester e o programador entendem igual, já ganhou metade da batalha!\""
 
+    $ cam25_sai()
     "{i}Você aproveita para anotar algumas dicas práticas daquela conversa.{/i}" id scene_13_retorno_casa_sem3_627b7074
     window hide
     pause 0.7
@@ -48,10 +54,12 @@ label scene_13_retorno_casa_sem3:
     pause 0.7
     window show
 
+    $ cam25_foco(0.35, 0.5, 1.16, t=6.0)
     "{i}Documentação não serve só para auditar ou apresentar: ela é memória coletiva, base para testes e para evoluir o sistema sem medo no futuro.{/i}"
 
     "{i}Você reflete sobre como a prática do projeto faz tudo aquilo fazer sentido — e que, por mais que documentar pareça trabalhoso, é o que torna o desenvolvimento possível em equipe.{/i}"
 
+    $ cam25_sai()
     "{i}Antes de dormir, recebe uma mensagem rápida do grupo da equipe:{/i}"
     call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_13_retorno_casa_sem3_52
     show developer_requirements portrait at retrato_remoto
@@ -60,7 +68,8 @@ label scene_13_retorno_casa_sem3:
 
     "{i}O projeto está chegando na parte crítica. Talvez seja bom falar com mais alguém da equipe antes de dormir.{/i}"
 
-    hide notebook
+    scene bg quarto_noite
+    with corte_de_plano
     call presenca_elenco_conversa(3) from _presenca_saude_s3
     call screen contacts_screen
 

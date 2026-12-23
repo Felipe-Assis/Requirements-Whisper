@@ -31,7 +31,9 @@ label scene_4_retorno_casa:
     with (fade if im_animacoes_ligadas() else None)
 
     "{i}De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia.{/i}" id scene_4_retorno_casa_4c537678
-    show item notebook_aberto as notebook at notebook_na_mesa
+    # Da cama para a escrivaninha: o notebook, a luminária e o quarto ao fundo.
+    scene bg quarto_noite_mesa
+    with corte_de_plano
     show screen memoria_do_dia
     pause 0.5
 
@@ -70,9 +72,13 @@ label scene_4_retorno_casa:
     with dissolve
     $ advance_minutes(20)
     "{i}No caminho para a cozinha, você cruza com seu colega de república.{/i}" id scene_4_retorno_casa_5e3a40e0
-    show npc_roommate neutral at right_zoom
+    scene bg cozinha_noite_mesa
+    show npc_roommate mesa at cozinha_mesa_rafa
+    with corte_de_plano
+    $ cam25_foco(0.55, 0.34, 1.16)
     npc_roommate "E aí, [player_name]! Sobreviveu ao primeiro dia? Se precisar de dicas sobre transporte ou comida barata perto da empresa, só perguntar!"
     call convivencia_trocar_contato("npc_roommate")
+    $ cam25_sai()
     hide npc_roommate
     "{i}Vocês conversam rapidamente e logo você volta para o quarto.{/i}" id scene_4_retorno_casa_054ba4dc
 

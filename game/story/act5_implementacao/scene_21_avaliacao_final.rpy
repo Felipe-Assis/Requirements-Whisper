@@ -12,7 +12,7 @@ label scene_21_avaliacao_final:
     $ advance_minutes(12)
     "{i}O último dia começa. O escritório está mais silencioso que o normal; todos preparam documentos e apresentações para o grande encontro de entrega.{/i}"
 
-    show developer_management serious at left_zoom
+    show developer_management serious at sa_lugar(left_zoom)
     developer_management "Pessoal, caprichem na apresentação. É nossa chance de mostrar o valor do nosso trabalho ao Instituto!"
     if energia_cansaco():
         developer_management "E, [player_name]: ontem foi puxado. Hoje você só precisa contar o que fizemos, do jeito que viveu."
@@ -20,7 +20,7 @@ label scene_21_avaliacao_final:
     "{i}Você confere os slides, o protótipo rodando e revisa as anotações no notebook.{/i}" id scene_21_avaliacao_final_038e0077
 
     if sa_cadastro_aberta:
-        show developer_requirements thinking at right_zoom2
+        show developer_requirements thinking at sa_lugar(right_zoom2)
         if sa_cadastro_pronto():
             developer_requirements "Lembra da ficha que era gravada antes do aviso? Sua sequência e os cinco casos ficaram no caderno. Quero mostrar como você chegou à correção, não só a tela pronta."
         elif sa_cadastro_provisorio_confirmado():
@@ -38,6 +38,8 @@ label scene_21_avaliacao_final:
     with (dissolve if im_animacoes_ligadas() else None)
     $ set_time(14, 0)
     play sound "audio/effects/bus.ogg"
+    scene bg onibus_tarde
+    with corte_de_plano
     "{i}Depois de um almoço de comemoração fora do campus, a equipe pega o ônibus de volta, rumo ao Instituto. O trânsito do Rio de Janeiro, como sempre, é imprevisível. Todos revisam mentalmente os pontos principais da apresentação.{/i}"
 
     # Chegada ao Instituto
@@ -50,12 +52,12 @@ label scene_21_avaliacao_final:
     scene bg escritorio_medica
     with dissolve
 
-    show developer_requirements enthusiastic at left_zoom
+    show developer_requirements enthusiastic at sa_lugar(left_zoom)
     $ cg_mostrar("s6")
     developer_requirements "Chegamos! A [NOME_DOUTORA_1] e a [NOME_DOUTORA_2] já estão aguardando. Respirem fundo — o trabalho está pronto para ser mostrado!"
 
-    show doutora_1 positive at right_zoom
-    show doutora_2 neutral at right_zoom2
+    show doutora_1 positive at sa_lugar(right_zoom)
+    show doutora_2 neutral at sa_lugar(right_zoom2)
 
     "{i}A equipe se organiza. Você apresenta o sistema, mostrando as principais funcionalidades, relatórios, telas e os diferenciais do projeto. Os stakeholders acompanham atentos.{/i}"
     $ cg_retirar()
@@ -79,6 +81,14 @@ label scene_21_avaliacao_final:
         "{i}Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema.{/i}" id scene_21_avaliacao_final_f4669367
         $ resultado_tech = "Padrao"
 
+    # A avaliação é em volta da mesa, com a equipe de pé atrás.
+    scene bg escritorio_medica_mesa
+    show developer_requirements entrevista positive at cafe_lugar
+    show doutora_1 mesa neutral at cafe_lugar
+    show doutora_2 mesa neutral at cafe_lugar
+    $ cam25_foco(0.25, 0.38, 1.10, t=0)
+    with corte_com_gente
+    $ cam25_foco(0.6, 0.38, 1.14, t=4.0)
     if _sa_avaliacao["status"] == "consistente":
         doutora_1 "Na cópia demonstrada, o cadastro completo entrou e as recusas preservaram as fichas. A alternativa sem CPF seguiu o acordo."
         doutora_2 "Os cinco casos estão registrados. Isso ajuda a revisar esse fluxo; os outros módulos têm seus próprios testes."
@@ -92,6 +102,7 @@ label scene_21_avaliacao_final:
         doutora_1 "Não temos uma revisão da bancada incorporada à demonstração. Não posso avaliar esses casos só pelos slides."
         doutora_2 "Vamos manter esse limite visível no relatório."
 
+    $ cam25_sai()
     # Volta ao acordo de escopo da scene_14 (integração com o Adeus Cigarro).
     if s14_acordo_escopo == "base_primeiro":
         doutora_1 "E sobre o Adeus Cigarro: confesso que fiquei chateada na hora. Mas o autosave e as escalas eram mesmo o mais urgente. Agora quero marcar aquela investigação da integração."
@@ -115,28 +126,38 @@ label scene_21_avaliacao_final:
         doutora_1 "Organização e escuta são as melhores partes desse projeto."
 
     $ _sa_despedida = projeto_epilogo_texto("saude")
+    $ cam25_foco(0.5, 0.4, 1.10, t=6.0)
     "[_sa_despedida]"
     if projeto_relacoes("saude")["proxima"]:
         doutora_1 "Obrigada por terem mantido a conversa aberta. Vamos combinar a próxima revisão juntos."
     else:
         doutora_1 "Obrigada pelo trabalho. O relatório ajuda a próxima conversa a começar pelos fatos."
+    $ cam25_sai()
     # Fechamento: o que foi observado, o que segue aberto e a próxima checagem.
     $ _sa_fecho = sa_evo_fechamento()
     $ _sa_evid = _sa_fecho["evidencia"]
     $ _sa_pend = _sa_fecho["pendencia"]
     $ _sa_prox = _sa_fecho["proxima"]
-    show developer_requirements positive at left_zoom
+    show developer_requirements entrevista enthusiastic
     if _sa_fecho["nivel"] == "propria":
         developer_requirements "O que está no relatório você rodou e conferiu na sua sequência. Isso é evidência sua, e uma correção não apaga o que você tentou primeiro."
     elif _sa_fecho["nivel"] == "com_ajuda":
         developer_requirements "Você conferiu uma parte com a equipe. Na próxima, tenta repetir sem apoio. Assim a gente vê o que já ficou claro."
     else:
         developer_requirements "Você leu, anotou e conversou, mas a cópia não chegou a ser demonstrada. Isso é revisão, e o relatório mantém essa diferença."
+    $ cam25_foco(0.25, 0.4, 1.10)
     developer_requirements "[_sa_evid]"
 
-    show developer_coding positive at left_zoom_2
+    # A câmera só anda depois do dissolve: juntos, eles mostrariam as pessoas dobradas.
+    show developer_requirements entrevista positive
+    with None
+    show developer_coding positive at consulta_atras(700) behind developer_requirements, doutora_1, doutora_2
+    with dissolve
+    $ cam25_foco(0.38, 0.34, 1.12)
     developer_coding "Ainda temos trabalho pela frente. [_sa_pend]"
-    show developer_test positive at center_zoom
+    show developer_test positive at consulta_atras(1250) behind doutora_1, doutora_2
+    with dissolve
+    $ cam25_sai()
     developer_test "Já deixei o próximo passo anotado. [_sa_prox]"
     if projeto_relacoes("saude")["proxima"]:
         developer_test "Gostei de trabalhar com você. Podemos continuar essa conversa depois da apresentação."
@@ -144,7 +165,7 @@ label scene_21_avaliacao_final:
     # Final especial se amizade total máxima
     if amizade_total >= 50:
         hide developer_test
-        show developer_management enthusiastic at center_zoom
+        show developer_management enthusiastic at consulta_atras(1250) behind doutora_1, doutora_2
         developer_management "Orgulho de ver como você evoluiu como profissional e colega. O time é a prova de que colaboração faz a diferença!"
         hide developer_management
 
@@ -153,7 +174,7 @@ label scene_21_avaliacao_final:
     "{i}A reunião termina com os resultados e os próximos passos registrados. O semestre foi cheio de encontros, tentativas e revisões.{/i}"
 
     # Reflexão e aprendizado final
-    scene bg transito_tarde
+    scene bg onibus_tarde
     with (dissolve if im_animacoes_ligadas() else None)
     "{i}No ônibus, a cidade passa pela janela. Você pensa em tudo que viveu: erros, acertos, amizades, superações, aprendizado e, principalmente, a confiança que foi ganhando pelo caminho.{/i}"
 

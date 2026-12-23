@@ -30,8 +30,12 @@ label co_12_casa_sem3:
     $ set_time(20, 15)
 
     "{i}Em casa, você larga a mochila e abre o notebook. Antes de esquecer, escreve na primeira página da semana:{/i}"
+    scene bg quarto_noite_mesa
+    with corte_de_plano
+    $ cam25_foco(0.35, 0.5, 1.16, t=7.0)
     "Falta alguma coisa? Quem, quando, sob qual condição.\nTem duas leituras? \"Rápida\" não é número."
     "Briga com outra regra? Leva para quem é dona dela."
+    $ cam25_sai()
     "{i}Três linhas. Parecem simples, mas pegaram defeitos que iam virar semanas de retrabalho.{/i}"
 
     $ advance_minutes(40)

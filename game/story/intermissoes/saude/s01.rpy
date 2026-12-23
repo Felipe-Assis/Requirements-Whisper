@@ -7,15 +7,17 @@
 # Recompensas (registro extra, energia, amizade) são aplicadas pelo motor.
 
 label im_saude_abertura_1:
-    show developer_requirements positive at center_zoom
+    show developer_requirements positive at sa_lugar(center_zoom)
     developer_requirements "Hoje ninguém vai te passar tarefa até as seis. Primeiro dia é para conhecer a casa."
     developer_requirements "Esse é o mapa da cidade. Por enquanto, o que interessa é o nosso canto do campus. Em cada lugar aparece quem está lá e o que dá para fazer."
     show developer_requirements thinking
     developer_requirements "Cada coisa custa tempo: conversar, meia hora; estudar, uma hora. Andar até a praça também conta. Não cabe tudo, e tudo bem. Escolher é deixar algo para outro dia."
     developer_requirements "Fica de olho na sua energia, embaixo do relógio. Ajudar alguém cansa; descansar recupera."
     show developer_requirements neutral
+    $ cam25_foco(0.5, 0.32, 1.18)
     developer_requirements "Às vezes você vai ver um detalhe que vira pista e ajuda numa decisão lá na frente."
     show developer_requirements positive
+    $ cam25_sai()
     developer_requirements "E o mais importante: nada aqui é obrigatório para aprender. O que o projeto precisa, a gente faz junto no expediente. Esse tempo é seu."
     hide developer_requirements
     return
@@ -23,8 +25,10 @@ label im_saude_abertura_1:
 
 label im_saude_s1_estudar_sala_reunioes:
     # Glossário do projeto (saude_extra_glossario)
-    show developer_management thinking at center_zoom
+    show developer_management thinking at sa_lugar(center_zoom)
+    $ cam25_foco(0.5, 0.32, 1.18, t=0)
     "{i}Na sala de reuniões, [NOME_DEVELOPER_MANAGEMENT] abre o wiki da equipe no projetor.{/i}"
+    $ cam25_sai(3.5)
     developer_management "Quer começar por algum lugar? Começa por aqui. A página 'Glossário'."
     "{i}A página tem três termos: 'sprint', 'deploy' e 'homologação'. A última edição foi há dois anos.{/i}"
     show developer_management serious

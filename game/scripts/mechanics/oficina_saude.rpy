@@ -26,7 +26,7 @@ label sa_oficina_cadastro:
     $ renpy.dynamic("rw_audio_activity_before")
     $ rw_audio_activity_before = rw_audio_activity
     $ sa_cadastro_aberta = True
-    show developer_requirements thinking at right_zoom2
+    show developer_requirements thinking at sa_lugar(right_zoom2)
     if sa_cadastro_provisorio_confirmado():
         developer_requirements "No fluxo alternativo que discutimos, o CPF pode ficar pendente. Nome, data de nascimento e nome da mãe continuam obrigatórios. Vamos conferir isso na cópia."
     else:

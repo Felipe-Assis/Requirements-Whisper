@@ -105,14 +105,14 @@ label scene_17_tarde_estudos_tecnicos:
     menu (tipo="conversa"):
         "Gostaria de aprofundar algum tema?"
         "Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software.":
-            show developer_quality positive at right_zoom
+            show developer_quality positive at sa_lugar(right_zoom)
             developer_quality "Ótimo! Sempre recomendo ler sobre as métricas ISO/IEC 25010: manutenibilidade, funcionalidade, usabilidade, eficiência, confiabilidade, portabilidade e segurança."
             developer_quality "Se quiser, tenho um template de checklist para revisar requisitos e código. Vou te enviar por e-mail!"
             $ add_friendship_point("developer_quality", 1)
             $ inventario.append("checklist_qualidade")
             hide developer_quality
         "Prefiro consultar [NOME_DEVELOPER_AI] para discutir machine learning.":
-            show developer_ai positive at right_zoom
+            show developer_ai positive at sa_lugar(right_zoom)
             developer_ai "Topa uma call? Posso te mostrar notebooks práticos de classificação, clusterização e até uns exemplos reais de predição de exames médicos."
             developer_ai "Ah, e tem vários datasets públicos para você experimentar algoritmos sem medo!"
             $ add_friendship_point("developer_ai", 1)
@@ -121,9 +121,18 @@ label scene_17_tarde_estudos_tecnicos:
         "Vou pesquisar por conta própria por enquanto.":
             "{i}Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe.{/i}" id scene_17_tarde_estudos_tecnicos_4baa9303
 
-    show developer_test enthusiastic at left_zoom
+    # Na bancada, com a luz da hora em que os estudos terminaram.
+    if acertos_extra is None:
+        scene bg escritorio_tarde_bancada
+    else:
+        scene bg escritorio_noite_bancada
+    show developer_test mesa enthusiastic at sa_lugar(left_zoom)
+    with corte_de_plano
+    $ cam25_foco(0.33, 0.34, 1.18)
     developer_test "Se quiser revisar algum teste, me chama! Nada como aprender praticando."
+    $ cam25_foco(0.75, 0.42, 1.12, t=4.0)
     developer_test "Aliás, já que você está aqui: monta comigo o quadro de rastreabilidade da primeira entrega? Cada critério ligado ao requisito de onde veio e ao teste que cobre."
+    $ cam25_sai()
     call rast_atividade("saude_rast_acesso") from _rast_s17
     call screen av_documento_tela(notebook_documento("sa_doc_trilha"))
     if rast_lacuna_achada("saude_rast_acesso"):
@@ -142,7 +151,11 @@ label scene_17_tarde_estudos_tecnicos:
     with fade
     $ advance_minutes(18)
 
+    scene bg quarto_noite_mesa
+    with corte_de_plano
+    $ cam25_foco(0.62, 0.45, 1.12, t=8.0, desfoque=0.0)
     "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. Agora entende, na prática, como o gerenciamento de riscos e o acompanhamento do cronograma são vitais para o sucesso de um projeto — bem além da teoria.{/i}"
+    $ cam25_sai()
 
     window hide
     pause 1.1
