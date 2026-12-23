@@ -4,6 +4,9 @@
 label rw_compat_g1:
     $ player_name, chosen_job, im_semana_atual, im_local = "Ana", "saude", rw_cg1_semana, rw_cg1_poi
     $ im_bloco_atual, joice_conhecida, joice_convite_casa = "principal", True, True
+    python:
+        for cid in AMIGOS_DATA:
+            setattr(store, "contato_" + cid, True)
     $ joice_encontros, joice_entrada_semana = {}, 1
     $ set_time(rw_cg1_hora, 0)
     $ im_mostrar_local({"poi": rw_cg1_poi})
