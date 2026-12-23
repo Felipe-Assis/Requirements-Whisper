@@ -12,6 +12,7 @@ label rw_compat_g1:
     $ im_mostrar_local({"poi": rw_cg1_poi})
     "Antes da cena."
     $ favor_iniciar(rw_cg1_favor) if rw_cg1_favor else None
+    $ favor_escolher("prova", "estudo", "simulado") if rw_cg1_id == "prova_evento" else None
     call expression rw_cg1_label pass (*([rw_cg1_etapa] if rw_cg1_etapa else [])) from _rw_compat_g1
     "Depois da cena."
     return
