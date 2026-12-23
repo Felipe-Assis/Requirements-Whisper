@@ -42,6 +42,10 @@ camada na frente, todos refeitos na segunda rodada; o resto usa a arte original,
 | Quarto da manhã | um plano só: `quarto_manha` | |
 | Avenida à noite | um plano só: `transito_noite` | |
 
+Câmera 2.5D (`cam25_foco`) em: cena 1 (quarto), 2 (Saúde), 4 (avenida), 8 (café), 11 (refeitório), encontro com
+Joice na sala de estudo de dia, `st_01`, `co_01` e `co_05`; e, sobre a arte original e sem camada na frente, nas
+cenas 14, 20 (abertura) e `co_18`. O café da cena 20 abre direto no balcão, com câmera parada.
+
 A camada `frente` e a `meio` somem com CG e com qualquer imagem em `artefato_tela`. O que é desenhado sobre o
 fundo numa imagem do tamanho da tela entra em `CAM25_NO_FUNDO` (`camera25d.rpy`); senão, desliza com os
 personagens quando a câmera anda. `scene expression "bg x" as bg` não deixa atributo no `bg`; a camada acha o
