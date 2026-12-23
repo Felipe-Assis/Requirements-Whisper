@@ -18,67 +18,79 @@ label co_18_implantacao_avaliacao:
     "{i}Semana 8. Sexta-feira, 23h30. O prédio está quase vazio. A janela de mudança começa à meia-noite e fecha às quatro da manhã de sábado.{/i}"
     "{i}A sala do andar virou sala de guerra: pizza fria, dois monitores grandes e o roteiro aprovado pelo CAB impresso sobre a mesa.{/i}"
 
-    show co_mentora neutral at compasso_posicao(left_zoom)
-    show co_qualidade neutral at compasso_posicao(right_zoom)
+    show co_mentora neutral at corp_pos(640, 0.70)
+    show co_qualidade neutral at corp_pos(1160, 0.56)
 
     co_mentora "Boa noite, gente. Vamos por partes: seis passos, um de cada vez, e ninguém pula nenhum."
-    $ cg_retirar()
+    $ cg_retirar(animar=False)
+    with corp_corte
     call objeto_devolver_caneta("co_mentora") from _objeto_caneta_corporativo_implantacao
+    $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Lendo. Um: backup verificado. Dois: publicar o Compasso desligado. Três: ativar a camada e a regra."
     co_qualidade "Quatro: carga do histórico. Cinco: testes de fumaça. Seis: ligar o Compasso para os usuários."
     co_qualidade "Critério de parada da carga: zero registro corrompido. Está na RFC, assinado."
+    $ corp_foco("co_mentora", 1.12)
     co_mentora "A [NOME_CO_SUPERVISORA] está de plantão no telefone. Ela disse que vai dormir de headset."
     if energia_cansaco():
         co_qualidade "[player_name], hoje você lê o roteiro em voz alta e confere cada passo. O terminal fica com quem dormiu. Não é castigo, é gestão de risco."
 
+    $ cam25_sai()
     $ set_time(0, 5)
-    scene bg sala_servidores
+    scene bg sala_servidores_neide
     with fade
 
+    $ corp_foco(0.30, 1.12, t=0, y=0.4, desfoque=0)
     "{i}Meia-noite e cinco. Na sala de servidores, você confere o backup com [NOME_CO_LEGADO]. No canto, o rack bege da Tia Neide pisca, como quem também está de plantão.{/i}"
-    show co_legado thinking at compasso_posicao(center_zoom)
+    show co_legado thinking at corp_chega(985, 0.62)
     with dissolve
+    $ corp_foco("co_legado", 1.10, t=2.4)
     co_legado "Backup sem restauração testada é só esperança. Restaurei uma cópia ontem à tarde. Bateu."
-    show co_legado neutral at compasso_posicao(center_zoom)
-    with dissolve
+    show co_legado apoiado at corp_pos(985, 0.62)
+    $ corp_foco("co_legado", 1.18, desfoque=4.0)
     co_legado "Passo um, feito. A Tia Neide aprova. Ela não fala, mas eu sei."
 
+    $ cam25_sai()
     $ set_time(0, 50)
     scene bg compasso_escritorio_noite_ocupado
     with fade
 
+    $ corp_foco(0.66, 1.12, t=7.0, y=0.4, desfoque=0)
     "{i}Passo dois: o Compasso sobe desligado. Passo três: a camada e a regra entram. [NOME_CO_DEV] roda as verificações de leitura em produção: consulta pelo número e conexão com o SGC. Tudo verde.{/i}"
 
     $ set_time(1, 20)
     "{i}Passo quatro: começa a carga das 200 mil descrições históricas. A barra de progresso anda devagar.{/i}"
 
-    $ set_time(2, 10)
-    show co_dev serious at compasso_posicao(right_zoom)
-    with dissolve
-    $ rw_audio_direct("problema")
-    $ cam25_foco(0.52)
-    co_dev "Opa. A validação acusou registro com caractere quebrado."
     $ cam25_sai()
+    $ set_time(2, 10)
+    scene bg compasso_escritorio_telas_noite
+    show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
+    with corte_de_plano
+    $ rw_audio_direct("problema")
+    $ corp_foco("co_dev", 1.18, t=1.0)
+    co_dev "Opa. A validação acusou registro com caractere quebrado."
 
     if co_ok_risco:
         co_dev "São 0,4\%. Tudo de uma filial que usava outro padrão de acento em 2009. O ensaio não tinha esse caso."
-        show co_legado thinking at compasso_posicao(left_zoom)
+        show co_legado thinking at corp_pos(500, 0.62)
         with dissolve
+        $ corp_foco("co_legado", 1.14)
         co_legado "Filial de Belém, aposto. Em 2009 eles tinham um servidor só deles. Isso aí tem história."
     else:
         co_dev "São 3,1\% dos registros. Acento quebrado, aspas coladas do Word, texto cortado no meio."
-        show co_legado serious at compasso_posicao(left_zoom)
-        with dissolve
+        show co_legado serious at corp_pos(500, 0.62)
+        $ corp_foco("co_legado", 1.14)
         co_legado "O ensaio foi feito tarde e pegou menos casos do que devia. Esses escaparam."
 
-    show co_qualidade serious at compasso_posicao(center_zoom)
+    show co_qualidade serious at corp_pos(1290, 0.54)
     with dissolve
+    $ corp_foco("co_qualidade", 1.20, t=1.6, desfoque=4.0)
     co_qualidade "Critério de parada: zero registro corrompido. Não deu zero."
     if co_ensaio_reversao:
         co_qualidade "O registro do ensaio dizia: filiais só por amostra, sem Belém. A janela achou o que a amostra não leu."
     co_qualidade "[player_name], faltam menos de duas horas de janela. Fala o que você faria."
 
     # Pista de ajudar a Ingrid no ensaio (semana 7). Fora da contagem.
+    $ cam25_sai()
     call pista_lembrar("co_p_parada") from _pl_co18_janela
 
     menu (tipo="trabalho", questao="co_ok_janela"):
@@ -91,9 +103,9 @@ label co_18_implantacao_avaliacao:
 
         "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
             $ co_acerto("co_ok_janela")
-            hide co_dev
-            show co_mentora neutral at compasso_posicao(right_zoom)
+            show co_mentora neutral at corp_pos(745, 0.50)
             with dissolve
+            $ corp_foco("co_mentora", 1.16)
             co_mentora "Para isso serve o critério de parada. Ninguém precisa ser herói às 2h da manhã."
 
         "Seguir assim; quase ninguém consulta chamado antigo.":
@@ -103,24 +115,26 @@ label co_18_implantacao_avaliacao:
             co_supervisora "(telefone) A auditoria interna consulta. E o critério que aprovamos no CAB diz zero registro corrompido."
 
     if not co_ok_janela:
-        hide co_dev
-        show co_mentora thinking at compasso_posicao(right_zoom)
-        with dissolve
+        show co_mentora thinking at corp_pos(745, 0.50)
+        $ corp_foco("co_mentora", 1.16, desfoque=4.0)
         co_mentora "Calma. O que o plano aprovado diz para esse caso?"
+        $ cam25_sai()
         menu (tipo="trabalho", questao="co_ok_janela"):
             "Como você reformula?"
 
             "Passou do critério de parada: volta o passo 4, segue o resto e registra o problema." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
-                show co_mentora neutral at compasso_posicao(right_zoom)
-                with dissolve
+                show co_mentora neutral at corp_pos(745, 0.50)
                 co_mentora "Isso. A carga é um passo independente. Ela volta sozinha, e o resto segue."
                 co_mentora "Ninguém precisa ser herói às 2h da manhã. O plano já decidiu por nós quando estávamos descansados."
 
     $ co_conceder("co_conq_janela")
 
+    $ corp_foco("co_qualidade", 1.14)
     co_qualidade "Registrando. Não é incidente: nada parou, ninguém ficou sem serviço. É problema: tem uma causa para investigar com calma."
+    $ corp_foco("co_legado", 1.14)
     co_legado "Rodando o script de reversão do passo quatro. O mesmo que a gente testou no ensaio."
     # Leitura do registro do ensaio, sem escolha: o que cada reversão mostrou na quarta.
+    $ cam25_sai()
     call co_janela_registro_monitor from _co18_janela_registro_monitor
     # O texto depende da reversão escolhida no ensaio da semana 5 (co_ensaio.rpy).
     call co_janela_reversao from _co18_janela_reversao
@@ -130,26 +144,36 @@ label co_18_implantacao_avaliacao:
     hide co_legado
     hide co_qualidade
     hide co_mentora
-    show co_dev serious at compasso_posicao(center_zoom)
-    with dissolve
+    $ cam25_corta()
+    scene bg compasso_escritorio_noite_ocupado
+    show co_dev serious at corp_pos(1130, 0.56)
+    $ corp_foco("co_dev", 1.12, t=0)
+    with corp_corte
+    $ corp_foco("co_dev", 1.18, t=3.0, desfoque=4.0)
     co_dev "Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso."
+    show co_dev serious at corp_vai(760, 0.64)
+    $ corp_foco(0.40, 1.14, t=1.6, desfoque=4.0)
     "{i}[NOME_CO_DEV] anda de um lado para o outro, com o fone no pescoço e um copo de café vazio na mão.{/i}"
 
+    $ cam25_sai()
     menu (tipo="conversa"):
         "[NOME_CO_DEV] está nervoso. O que você faz?"
 
         "\"Seguimos o roteiro. Foi para isso que ensaiamos.\"":
             $ add_friendship_point("co_dev", 1)
-            show co_dev neutral at compasso_posicao(center_zoom)
-            with dissolve
+            show co_dev neutral at corp_pos(760, 0.64)
+            $ corp_foco("co_dev", 1.16)
             co_dev "É. O roteiro funcionou. Eu é que ainda não tinha acreditado nele."
             co_dev "Bora para o passo cinco."
+            $ cam25_sai()
 
         "Ajudar a [NOME_CO_MENTORA] a escrever as atualizações para [NOME_CO_SUPERVISORA] e [NOME_CO_SOLICITANTE].":
             $ add_friendship_point("co_mentora", 1)
-            show co_mentora neutral at compasso_posicao(left_zoom)
+            show co_mentora neutral at corp_pos(1120, 0.54)
             with dissolve
+            $ corp_foco("co_mentora", 1.14)
             co_mentora "Texto curto e sem sigla: o que entrou, o que ficou para depois e quando."
+            $ cam25_sai()
             "{i}Vocês escrevem juntos: \"O Compasso entra hoje com consulta e bloqueio. As descrições antigas entram numa próxima janela. Nenhum dado foi perdido.\"{/i}"
             "{i}Enquanto isso, [NOME_CO_DEV] respira fundo e volta para o terminal.{/i}"
             hide co_mentora
@@ -170,43 +194,60 @@ label co_18_implantacao_avaliacao:
         "{i}Passo seis: às 3h52, o Compasso é ligado para todos os funcionários do Grupo Vértice.{/i}"
 
     $ set_time(4, 15)
-    show co_qualidade neutral at compasso_posicao(left_zoom)
-    show co_legado neutral at compasso_posicao(right_zoom)
+    show co_qualidade neutral at corp_pos(640, 0.68)
+    show co_legado neutral at corp_pos(1080, 0.56)
     with dissolve
     if co_ensaio_reversao == "pausa":
         co_legado "Rotina das 72 h religada às 4h10. Já está fechando as senhas que venceram."
+    $ corp_foco("co_qualidade", 1.10)
     co_qualidade "Mudança dentro da janela. Registro fechado às 4h15. Se não está registrado, não aconteceu. Está registrado."
+    $ corp_foco("co_legado", 1.12)
     co_legado "Vão para casa. A Tia Neide e eu cuidamos do resto. Brincadeira, eu também vou."
     $ energia_gastar(3, _("janela de madrugada"))
 
     play music music_office_motivated fadein 1.5
+    $ cam25_sai()
     $ set_time(15, 0)
     scene bg central_atendimento_tarde
     $ cenario_servico_mostrar()
     "{i}Segunda-feira, três da tarde.{fast} Na central, o painel de filas parece mais calmo do que na semana passada.{/i}" id co_18_implantacao_avaliacao_52255fb9 with (fade if im_animacoes_ligadas() else None)
 
-    show co_supervisora neutral at compasso_posicao(left_zoom)
-    show co_mentora neutral at compasso_posicao(center_zoom)
-    show co_solicitante neutral at compasso_posicao(right_zoom)
+    show co_supervisora neutral at corp_pos(705, 0.66)
+    show co_mentora neutral at corp_pos(915, 0.44)
+    show co_solicitante neutral at corp_pos(1130, 0.54)
     with dissolve
 
+    $ corp_foco("co_mentora", 1.16)
     co_mentora "[NOME_CO_SUPERVISORA], [NOME_CO_SOLICITANTE], obrigada por virem. Hoje quem conduz a conversa é [player_name]."
     if energia_cansaco():
         "{i}[NOME_CO_MENTORA] chega perto e fala baixo: \"Dormiu pouco, eu sei. Começa pelo número da [NOME_CO_SUPERVISORA] e vai devagar.\"{/i}"
+    $ cam25_sai()
     "{i}[NOME_CO_MENTORA] se senta e deixa a ponta da mesa para você. Você abre o relatório e começa pelo que aconteceu, não pelo que foi feito.{/i}"
+    $ corp_foco("co_supervisora", 1.12, t=2.0)
     co_supervisora "Número é comigo. Ligação de cobrança de andamento era 18\% da central. Em dois dias de Compasso, caiu para 11\%."
     co_supervisora "Em dois dias. Minha equipe percebeu antes do relatório."
+    $ corp_foco("co_solicitante", 1.14)
     co_solicitante "Fala! Minha vez. Sábado à tarde, o notebook do Wellington voltou a perder a VPN."
     co_solicitante "O chamado dizia Resolvido, com a solução escrita. Só que não resolveu. Reabri pelo celular, na porta da subestação, com o motivo."
 
     # Cartão nativo: o PNG antigo mostrava o 48213 Resolvido e com outra solicitante.
+    $ cam25_corta()
+    scene bg central_atendimento_baia
+    with corte_de_plano
     show screen co_consulta_solicitante
     with dissolve
     "{i}Na tela, o chamado do Wellington aparece de volta Em atendimento. A solução anterior continua guardada no histórico.{/i}"
     hide screen co_consulta_solicitante
-    with dissolve
+    scene bg central_atendimento_tarde
+    $ cenario_servico_mostrar()
+    show co_supervisora neutral at corp_pos(705, 0.66)
+    show co_mentora neutral at corp_pos(915, 0.44)
+    show co_solicitante neutral at corp_pos(1130, 0.54)
+    with corte_de_plano
+    $ corp_foco("co_solicitante", 1.18, t=2.0, desfoque=4.0)
     co_solicitante "Ninguém ligou para ninguém. Pela primeira vez."
 
+    $ cam25_sai()
     call co_oficina_reabertura from _co18_oficina_reabertura
     call screen artefatos_vivos_tela(rota="corporativo", em_cena=True)
 
@@ -231,16 +272,22 @@ label co_18_implantacao_avaliacao:
 
     hide co_mentora
     hide co_qualidade
-    show co_dev neutral at compasso_posicao(center_zoom)
+    show co_dev neutral at corp_chega(925, 0.48) behind co_supervisora, co_solicitante
     with dissolve
     if co_negociacao_opcao == "investigar_agora":
+        $ corp_foco("co_dev", 1.14)
         co_dev "Sobre o WhatsApp: o parecer do jurídico chega esta semana. Se vier sem ressalva, a liberação para todos e o aviso entram juntos na próxima janela."
+        $ corp_foco("co_solicitante", 1.12)
         co_solicitante "Minha equipe do piloto já está mostrando para os outros. Pode mandar."
     else:
+        $ corp_foco("co_dev", 1.14)
         co_dev "Sobre o WhatsApp: como combinamos, a investigação começa na próxima rodada. [NOME_CO_SOLICITANTE], sua equipe ajuda a testar antes de a gente estimar data."
+        $ corp_foco("co_solicitante", 1.12)
         co_solicitante "Fechado. Prefiro data certa a promessa bonita."
+    $ corp_foco("co_dev", 1.12)
     co_dev "E a carga do histórico já tem nova janela marcada, com o script corrigido e outro ensaio."
 
+    $ cam25_sai()
     call co_acompanhamento_cena from _co18_acompanhamento
     call co_retrospectiva_fila from _co18_retrospectiva_fila
 
@@ -257,11 +304,14 @@ label co_18_implantacao_avaliacao:
     "{i}Seis da tarde. A equipe sai junta pela porta giratória da torre de vidro. O Rio começa a acender as luzes.{/i}"
 
     if co_conq_memoria:
-        show co_legado neutral at compasso_posicao(center_zoom)
+        show co_legado neutral at corp_pos(900, 0.62)
         with dissolve
+        $ corp_foco("co_legado", 1.10, t=2.0)
         co_legado "[player_name], já gravei três Causos do SGC no wiki. O da Tia Neide teve doze visualizações. Dez são minhas."
+        $ corp_foco("co_legado", 1.20, t=2.4, desfoque=4.0)
         co_legado "Toma. A caneca de 2008. Guarda até março. Depois você decide se fica com ela ou passa para quem chegar."
         "{i}A caneca branca de faixa azul, lascada na borda, pesa mais do que parece.{/i}"
+        $ cam25_sai()
         if mentoria_conq_corporativo:
             co_legado "E o mapa dos causos está na primeira página do wiki. Cada causo tem uma segunda pessoa."
         hide co_legado
@@ -269,24 +319,28 @@ label co_18_implantacao_avaliacao:
 
     # Arco de mentoria concluído sem a homenagem do wiki: fala própria do Jorge.
     if mentoria_conq_corporativo and not co_conq_memoria:
-        show co_legado neutral at compasso_posicao(center_zoom)
+        show co_legado neutral at corp_pos(900, 0.62)
         with dissolve
         co_legado "[player_name], o mapa dos causos está na primeira página do wiki. Cada causo tem uma segunda pessoa. Março ficou menos assustador."
         hide co_legado
         with dissolve
 
     if co_amizade_total >= 28:
-        show co_mentora neutral at compasso_posicao(left_zoom)
-        show co_dev neutral at compasso_posicao(center_zoom)
-        show co_qualidade neutral at compasso_posicao(right_zoom)
+        show co_mentora neutral at corp_pos(560, 0.66)
+        show co_dev neutral at corp_pos(960, 0.50)
+        show co_qualidade neutral at corp_pos(1310, 0.58)
         with dissolve
+        $ corp_foco("co_mentora", 1.08)
         co_mentora "A gente conversou entre nós. Vai ter uma próxima rodada do Compasso, e queremos você nela."
+        $ corp_foco("co_dev", 1.14)
         co_dev "Bora!"
+        $ corp_foco("co_qualidade", 1.10)
         co_qualidade "Convite registrado. Agora aconteceu."
         hide co_mentora
         hide co_dev
         hide co_qualidade
         with dissolve
+        $ cam25_sai()
 
     "{i}No caminho para o ônibus, você pensa no chamado 48213. Oito semanas atrás, era só uma linha com a solução vazia.{/i}"
     "{i}Agora ele tem história, trilha e alguém do outro lado que sabe o que foi feito. E o ciclo não termina aqui: ele volta a ouvir quem usa.{/i}"
