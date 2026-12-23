@@ -8,7 +8,8 @@
 
 | Data e hora (-03) | SHA | Cenas | Arquivos compartilhados tocados e o quê | Pendências |
 |---|---|---|---|---|
-| 2026-12-23 09:31 | este commit | co_17 | nenhum | nenhuma; filme olhado |
+| 2026-12-23 09:31 | este commit | co_ensaio (usado na co_15 e na co_18) | nenhum | a TV da fila cobre os rostos durante a atividade, como já era |
+| 2026-12-23 09:31 | `34636172` | co_17 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 09:31 | `f3125029` | co_16 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 09:25 | `3c33a6de` | tempo livre (s1 a s8 e mentoria) | nenhum | nenhuma; 61 conversas gravadas e olhadas em foto |
 | 2026-12-23 09:12 | `8ed67039` | co_18 | nenhum | nenhuma; fotos olhadas |
