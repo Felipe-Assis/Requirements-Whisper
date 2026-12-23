@@ -20,7 +20,7 @@ label scene_3_reuniao_inicial:
     scene bg sala_reunioes_mesa_tarde
     show developer_requirements enthusiastic at reuniao_de_pe
     show developer_ai mesa positive at reuniao_perto
-    with corte_de_plano
+    with corte_com_gente
     developer_requirements "Agora que estamos completos, gostaria de explicar o ciclo de desenvolvimento que vamos seguir neste projeto."
     developer_requirements "Já ouviram falar do ciclo de vida do desenvolvimento de software? É fundamental para mantermos tudo organizado e eficiente."
     developer_ai "Eu sempre digo: entender o ciclo faz toda diferença para inovar sem perder o controle!"
@@ -35,6 +35,7 @@ label scene_3_reuniao_inicial:
     developer_requirements "{b}2. Especificação e documentação{/b}: transformar tudo isso em algo claro para todos."
     developer_requirements "{b}3. Design e arquitetura{/b}: planejar como o sistema será construído."
     developer_requirements "{b}4. Codificação{/b}: escrever o código em si, colocando tudo em prática."
+    $ cam25_foco(0.78, 0.32, 1.16, t=2.5)
     developer_requirements "{b}5. Testes e validação{/b}: garantir que tudo funciona e é seguro."
     developer_requirements "{b}6. Implantação{/b}: colocar o sistema para rodar e monitorar o uso."
     $ registrar("saude_reg_ciclo")
