@@ -45,8 +45,24 @@ A lista de lugares com camada é a do teste `cenario_frente.sem_barreira_no_rest
 ## Depois da base das branches (`26e1753e`)
 
 - Só teste, sem mudar o jogo: `tools/test_hud_resumo.py` passa a conhecer a ilustração ativa.
+- Muda o jogo: a mesma pessoa não aparece mais dobrada (dois rostos, quatro mãos) no meio de um dissolve. Corrigido em `co_01`, `co_05`, `st_01`, `scene_2`, `scene_8` e na sala de estudo de `joice.rpy`: ela sai antes de o plano, a pose ou a ilustração mudar, e a câmera só volta depois da troca de colega. As linhas citadas em `emotes_cenas.json` e `audio_voice_cues.json` acompanham.
+- `tools/cenarios/fusoes.py` acha esses casos e `tools/test_fusoes.py` guarda as cenas já conferidas. Ao juntar, rode-o nas cenas da sua branch.
 
 ## Pendências
 
 - `campus_sala_noite` continua em imagem única, sem mesa na frente das pessoas. Fica com o grupo das cenas paralelas.
 - Com "Transições: desligadas", a troca de plano é um corte seco, sem quebrar nada. Manter o plano aberto nesse modo exigiria outra versão das poses e dos objetos do plano próximo.
+- `fusoes.py` ainda aponta 37 trocas de pose ou posição com dissolve fora das nove cenas aprovadas: `scene_16`, `co_15` a `co_18`, `st_02`, `st_13` e `st_15`. Já existiam na `main` e ficam com as branches dessas cenas.
+- As outras ilustrações (`cg_mostrar`) podem dobrar quem já está em cena; a ferramenta não enxerga quem está pintado nelas.
+
+## Onde a arte original deixou de aparecer
+
+Os arquivos continuam no repositório. Nos demais lugares ela segue como plano aberto.
+
+| Lugar | Original fora do jogo | Motivo |
+|---|---|---|
+| Quarto de manhã, todas as cenas | `evolucao/quarto/quarto_manha_base.png` e `celular_manha.png` | O quarto novo tem outro ângulo; o celular foi redesenhado para a escrivaninha nova |
+| Avenida à noite, todas as cenas | `bg/transito_noite.png` | A cena nova tem calçada e ponto, por onde a câmera anda até a porta |
+| Escritório da Saúde à tarde, vazio | `bg/escritorio_interior_tarde.png` | Aberto e próximo são o mesmo desenho novo, para um ser recorte do outro. A versão com a equipe segue no jogo |
+| Sala de estudo de dia | `evolucao/campus/campus_mesa.png` | A mesa era pintada no fundo e não podia ficar na frente de quem senta |
+| Cafés da esquina, do casarão e da torre | 10 fundos `cafe_*.png` | Mesmo desenho; só o atendente foi refeito, por cima do arquivo. O original está no Git |

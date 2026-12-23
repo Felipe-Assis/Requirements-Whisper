@@ -34,7 +34,7 @@
    "reason": "Compreende entrada e resultado ao reler o requisito."
   },
   {
-   "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:57",
+   "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:60",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "constrangimento",
@@ -154,7 +154,7 @@
    "reason": "Hoje deixa eu sorrir."
   },
   {
-   "source": "game/story/rota_corporativo/co_05_entrevista.rpy:67",
+   "source": "game/story/rota_corporativo/co_05_entrevista.rpy:80",
    "speaker": "co_solicitante",
    "character": "co_solicitante",
    "emote": "frustracao",
@@ -210,7 +210,7 @@
    "reason": "Assume que o script de carga era dele."
   },
   {
-   "source": "game/story/joice.rpy:49",
+   "source": "game/story/joice.rpy:54",
    "speaker": "joice",
    "character": "joice",
    "emote": "lembranca_caneta",
@@ -218,7 +218,7 @@
    "reason": "Lembra da caneta que o protagonista emprestou antes de devolvê-la."
   },
   {
-   "source": "game/story/joice.rpy:205",
+   "source": "game/story/joice.rpy:216",
    "speaker": "joice",
    "character": "joice",
    "emote": "afeto",
@@ -226,7 +226,7 @@
    "reason": "Agradece por levarem o trabalho dela a sério."
   },
   {
-   "source": "game/story/joice.rpy:339",
+   "source": "game/story/joice.rpy:350",
    "speaker": "joice",
    "character": "joice",
    "emote": "constrangimento",
@@ -326,7 +326,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/joice.rpy:311",
+   "source": "game/story/joice.rpy:322",
    "speaker": "joice",
    "character": "joice",
    "emote": "ideia",
@@ -446,7 +446,7 @@
    "reason": "Compara sentidos diferentes da palavra retorno."
   },
   {
-   "source": "game/story/rota_startup/st_01_chegada.rpy:67",
+   "source": "game/story/rota_startup/st_01_chegada.rpy:85",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "duvida",
@@ -470,7 +470,7 @@
    "reason": "Percebe que o teste pode passar com o total errado."
   },
   {
-   "source": "game/story/rota_corporativo/co_01_chegada.rpy:118",
+   "source": "game/story/rota_corporativo/co_01_chegada.rpy:156",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "riso",
