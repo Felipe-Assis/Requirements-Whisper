@@ -174,6 +174,9 @@ testsuite versoes_joice:
         $ rw_vj = {"rota": "saude", "semana": 6, "poi": "joice_casa", "hora": hora, "etapa": None}
         run Jump("rw_versoes_joice")
         advance until "Separei o desenho antigo"
+        # Recebe de pé, na sala inteira, e só depois se senta.
+        assert eval plano_nome().startswith("joice_casa_") and not joice_lugar and renpy.showing("joice")
+        advance until eval joice_lugar
         assert eval plano_nome() == ("joice_tapete_noite" if game_hour >= 18 else "joice_tapete_tarde") and joice_lugar == "tapete"
         advance until screen "choice"
         click "Continuar a conversa"
@@ -210,6 +213,7 @@ testsuite versoes_joice:
             advance until "abraçam por um instante"
             assert eval plano_nome() == "campus_sala_quadro"
         advance until "Semana que vem posso"
-        assert eval campus_na_mesa()
+        # Depois do abraço ela volta à mesa; sem ele, levanta para se despedir.
+        assert eval campus_na_mesa() == (resposta[1] == "abraco") and renpy.showing("joice")
         advance until "Depois da cena."
         assert eval joice_encontros[4]["escolha"] == resposta[1] and tuple(renpy.get_attributes("bg") or ()) == rw_vj["antes"]
