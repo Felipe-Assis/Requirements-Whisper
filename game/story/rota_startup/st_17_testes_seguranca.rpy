@@ -12,12 +12,15 @@ label st_17_testes_seguranca:
     with fade
 
     "{i}Semana 7, quarta-feira. Falta uma semana para o começo do semestre. No quadro Kanban, a coluna \"Revisão\" está cheia e a \"Fazendo\" quase vazia.{/i}"
+    scene bg startup_coworking_chegada
+    show st_techlead sentado at st_lugar("ponta_sentada")
+    show st_qualidade sentada at st_lugar("lado")
+    with corte_de_plano
+    $ cam25_foco(0.66, 0.35, 1.10, t=0)
+    $ cam25_foco(0.34, 0.35, 1.10, t=5.0)
     "{i}Lorena já está na mesa longa, com o tablet apoiado numa pilha de livros e três celulares de teste em fila. Otávio, na ponta, lê alguma coisa com a caneca na mão.{/i}"
 
-    show st_qualidade neutral at left_zoom
-    show st_techlead neutral at right_zoom
-    with dissolve
-
+    $ cam25_sai()
     st_qualidade "Bom dia, [player_name]! Senta aqui. Hoje é dia de plano de testes, e eu trouxe desenho."
     if st_oficina_gastos:
         if st_oficina_gastos.get("concluido") and st_gastos_pronto():
@@ -26,7 +29,7 @@ label st_17_testes_seguranca:
             st_qualidade "Anotei a pendência da sua bancada de exclusão. Antes de dizer que ela passou, precisamos repetir os três casos na revisão atual. Isso fica separado dos testes do PR."
     if energia_cansaco():
         st_qualidade "Oxe, cansaço dá pra ver de longe. Primeiro: água. Segundo: começamos pelo que é rápido. Terceiro: ninguém fica depois das seis."
-    show st_qualidade thinking at left_zoom
+    show st_qualidade sentada at st_lugar("lado")
     "{i}Ela vira o tablet. Na tela, um triângulo dividido em três faixas.{/i}"
     st_qualidade "Primeiro, a base: muitos testes de unidade. São rápidos e rodam a cada PR. É ali que mora o \"R$ 100 vira R$ 80\" que você escreveu."
     st_qualidade "Segundo, o meio: alguns testes de integração, com o app falando com a API de verdade. É onde aparece o id repetido chegando duas vezes."
@@ -42,24 +45,24 @@ label st_17_testes_seguranca:
 
         "Simular dez vezes os cadastros e lançamentos de um dia normal, concentrados no horário do almoço, medindo se a lista abre em até 2 segundos." (ajuda=True, orientacao=_("O teste precisa reproduzir volume e concentração do almoço, quando o problema acontece. Medir a abertura da lista contra a meta de dois segundos verifica desempenho sob esse cenário, não apenas em uso vazio.")):
             $ st_decidir("st_d17_carga", True)
-            show st_qualidade neutral at left_zoom
+            show st_qualidade sentada at st_lugar("lado")
             st_qualidade "Isso. Volume real, horário real e uma meta para comparar. Sem meta, teste vira opinião."
             st_qualidade "O bandejão abre às 11h30. É ali que todo mundo lança o almoço ao mesmo tempo."
 
         "Pedir para cinco colegas abrirem o app ao mesmo tempo.":
             $ st_decidir("st_d17_carga", False)
-            show st_qualidade serious at left_zoom
+            show st_qualidade sentada at st_lugar("lado")
             st_qualidade "Cinco pessoas não são o pico de mil calouros. O teste passa e não diz nada."
             st_qualidade "Pior: a gente sai daqui achando que está tudo bem."
 
         "Não precisa: serverless escala sozinho.":
             $ st_decidir("st_d17_carga", False)
-            show st_techlead serious at right_zoom
+            show st_techlead sentado at st_lugar("ponta_sentada")
             st_techlead "Escala, sim. As funções. O banco, não."
             st_techlead "Mil funções abrindo conexão ao mesmo tempo derrubam o banco. É como abrir mil torneiras numa casa com um cano só."
 
     if not st_d17_carga:
-        show st_qualidade thinking at left_zoom
+        show st_qualidade sentada at st_lugar("lado")
         st_qualidade "Vamos montar juntos. Primeiro, quanto: um dia normal tem uns três mil lançamentos, então o pico é dez vezes isso."
         st_qualidade "Segundo, quando: na hora do almoço. Terceiro, contra o quê: os 2 segundos da lista que a gente escreveu lá na classificação."
 
@@ -67,19 +70,22 @@ label st_17_testes_seguranca:
             "O que você ajusta no teste de carga?"
 
             "Reproduzo o volume e o horário do pico e meço contra a meta de 2 segundos." (ajuda=True, orientacao=_("O teste precisa reproduzir volume e concentração do almoço, quando o problema acontece. Medir a abertura da lista contra a meta de dois segundos verifica desempenho sob esse cenário, não apenas em uso vazio.")):
-                show st_qualidade neutral at left_zoom
+                show st_qualidade sentada at st_lugar("lado")
                 st_qualidade "Agora o resultado diz alguma coisa, passe ou falhe. Roda à tarde, depois dos outros testes."
 
     if st_d17_carga:
         $ advance_minutes(100)
         "{i}O teste roda enquanto vocês seguem com a lista. Às 10h40, no meio do almoço simulado, o gráfico do banco encosta no teto.{/i}"
-        show st_techlead thinking at right_zoom
+        show st_techlead sentado at st_lugar("ponta_sentada")
         st_techlead "Limite de conexões. Exatamente o que eu temia. Melhor descobrir hoje do que na quarta que vem."
         st_techlead "Vou pôr um limite nas funções. Elas esperam a vez em vez de afogar o banco."
     else:
         $ advance_minutes(60)
 
-    show st_techlead neutral at right_zoom
+    # Otávio se levanta: a conversa passa a ser dele.
+    show st_techlead neutral at st_lugar("ponta")
+    with dissolve
+    $ cam25_foco(0.76, 0.32, 1.10, t=2.0)
     st_techlead "Agora a parte que mais me tira o sono."
 
     if st_acordo_opcao == "investigar_agora":
@@ -89,6 +95,7 @@ label st_17_testes_seguranca:
 
     st_techlead "A Bia não digita a senha do banco no nosso app. Nunca. O app manda ela para o próprio banco, e lá ela autoriza: o que compartilhar, para quê e por quanto tempo."
     st_techlead "Isso é o consentimento do Open Finance. Tem finalidade, tem prazo e pode ser revogado quando ela quiser."
+    $ cam25_sai()
     st_techlead "Em troca, a gente recebe um token: uma chave temporária que só abre o extrato, e só pelo tempo combinado. A pergunta é onde guardar essa chave."
 
     menu (tipo="trabalho", questao="st_d17_token"):
@@ -100,25 +107,25 @@ label st_17_testes_seguranca:
 
         "No armazenamento comum do app, para facilitar.":
             $ st_decidir("st_d17_token", False)
-            show st_techlead serious at right_zoom
+            show st_techlead serious at st_lugar("ponta")
             st_techlead "Facilita para todo mundo, inclusive para quem não devia."
             st_techlead "Qualquer backup ou celular desbloqueado expõe o token. Com ele, alguém lê o extrato da Bia."
 
         "Pedir a senha do banco e guardá-la criptografada no servidor.":
             $ st_decidir("st_d17_token", False)
-            show st_techlead serious at right_zoom
+            show st_techlead serious at st_lugar("ponta")
             st_techlead "Open Finance existe justamente para ninguém precisar da senha."
             st_techlead "Guardar senha de banco é o pior risco que a gente poderia criar. E quebra a confiança que a Bia pediu desde a entrevista."
 
     if not st_d17_token:
-        show st_techlead thinking at right_zoom
+        show st_techlead thinking at st_lugar("ponta")
         st_techlead "Pensa em quem tem a chave. A senha fica com a Bia e com o banco. O token fica no lugar que o sistema do celular protege. E tudo tem validade."
 
         menu (tipo="trabalho", questao="st_d17_token"):
             "O que você decide?"
 
             "Uso o cofre do sistema e o consentimento da instituição, sem senha." (ajuda=True, orientacao=_("O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. Validade curta e consentimento da instituição limitam o acesso; a senha do banco não deve ser pedida pelo app.")):
-                show st_techlead neutral at right_zoom
+                show st_techlead neutral at st_lugar("ponta")
                 st_techlead "Isso. Dado que você não guarda não vaza. E chave guardada no cofre vaza bem menos."
 
     $ advance_minutes(25)
@@ -131,7 +138,7 @@ label st_17_testes_seguranca:
     hide st_estudante
     with dissolve
 
-    show st_qualidade neutral at left_zoom
+    show st_qualidade sentada at st_lugar("lado")
     st_qualidade "Pergunta ótima. E não é só resposta: é comportamento do app. O que acontece quando ela apaga a conta?"
 
     menu (tipo="trabalho", questao="st_d17_exclusao"):
@@ -144,25 +151,25 @@ label st_17_testes_seguranca:
 
         "Desativar a conta, mas manter os gastos para métricas.":
             $ st_decidir("st_d17_exclusao", False)
-            show st_techlead serious at right_zoom
+            show st_techlead serious at st_lugar("ponta")
             st_techlead "Contradiz o RNF02 e a LGPD. Lembra da inspeção? Foi exatamente esse o conflito."
             st_techlead "E as lojas exigem que app com cadastro ofereça exclusão de conta de verdade. Sem isso, a 1.0 nem passa na revisão."
 
         "Apagar só do celular dela.":
             $ st_decidir("st_d17_exclusao", False)
-            show st_qualidade serious at left_zoom
+            show st_qualidade sentada at st_lugar("lado")
             st_qualidade "No servidor continua tudo. Ela acha que apagou e não apagou."
             st_qualidade "Oxe, isso é pior do que não ter o botão."
 
     if not st_d17_exclusao:
-        show st_techlead thinking at right_zoom
+        show st_techlead thinking at st_lugar("ponta")
         st_techlead "Vamos por partes. Onde estão os gastos da Bia? No celular e no servidor. O que ela autorizou no banco? O consentimento. O que a lei obriga a guardar? Os registros de acesso que o Marco Civil pede por seis meses, e quase nada além disso."
 
         menu (tipo="trabalho", questao="st_d17_exclusao"):
             "Como fica a exclusão de conta?"
 
             "Apago nos dois lugares, revogo o consentimento e confirmo para a Bia." (ajuda=True, orientacao=_("Excluir só na tela deixa cópias e acessos ativos. O procedimento combinado precisa tratar aparelho, servidor e consentimentos, observando o prazo registrado e explicando o que ainda precisa ser mantido.")):
-                show st_techlead neutral at right_zoom
+                show st_techlead neutral at st_lugar("ponta")
                 st_techlead "Isso. E vira uma tela de verdade: Configurações, Minha conta, Excluir conta. Com o prazo escrito."
 
     "{i}Você responde à Bia: a conta e os gastos são apagados em até 15 dias, qualquer autorização de banco é cancelada junto, e o app vai mostrar isso antes de ela confirmar.{/i}"
@@ -186,7 +193,9 @@ label st_17_testes_seguranca:
     # Tempo livre da semana 7, no almoço (quarta, 11h30-14h30).
     call im_intermissao(7) from _im_startup_s7
 
-    scene bg startup_coworking_tarde
+    # O teste exploratório é na bancada da janela.
+    scene bg startup_coworking_janela_tarde
+    show st_qualidade sentada at st_lugar("digitando")
     with dissolve
     $ set_time(14, 30)
 
@@ -194,19 +203,19 @@ label st_17_testes_seguranca:
     $ advance_minutes(50)
     "{i}Às 15h20, ela para.{/i}"
 
-    show st_qualidade serious at left_zoom
-    with dissolve
+    $ cam25_foco(0.40, 0.35, 1.10, t=1.6)
     st_qualidade "Achei uma. Lancei o bandejão, R$ 4,50, em modo avião. Liguei a rede. O gasto aparece na lista, mas o total continua o de antes."
     st_qualidade "Só atualiza se eu fechar e abrir o app. Para a Bia, é o \"meu total está errado\" de novo."
     if not rast_lacuna_achada("st_rast_exclusao"):
         st_qualidade "Oxe, espera. Lembra do quadro da semana passada? O C4: total depois da sincronização offline. Nenhum teste cobria. O bug morava nesse elo."
 
+    $ cam25_sai()
     menu (tipo="conversa"):
         "Como você ataca o bug do modo avião?"
 
         "Peço à Lorena para reproduzirmos juntos.":
             $ add_friendship_point("st_qualidade", 1)
-            show st_qualidade neutral at left_zoom
+            show st_qualidade sentada at st_lugar("digitando")
             st_qualidade "Bora. Primeiro o que eu fiz, segundo o que aconteceu, terceiro o que eu esperava."
             "{i}Na terceira tentativa vocês veem o padrão: a sincronização termina, mas a tela do total não fica sabendo. Ela só calcula quando abre.{/i}"
             "{i}Você faz o total recalcular quando a sincronização termina e escreve um teste para esse caminho. Às 18h, o bandejão aparece e o total sobe na hora.{/i}"
@@ -215,7 +224,7 @@ label st_17_testes_seguranca:
 
         "Peço ao Otávio para olhar os logs da sincronização comigo.":
             $ add_friendship_point("st_techlead", 1)
-            show st_techlead neutral at right_zoom
+            show st_techlead neutral at st_lugar("atras")
             with dissolve
             st_techlead "Vamos ver. E repara: graças ao seu review, o log só tem id e status. Dá para ler sem ver a vida de ninguém."
             "{i}Os logs mostram que o gasto chega ao servidor e volta confirmado. O problema está no celular: a tela do total não escuta o fim da sincronização.{/i}"
@@ -249,7 +258,7 @@ label st_17_testes_seguranca:
         "Peço os logs ao Otávio e conferimos também o relatório de falhas que mandava o e-mail" (tipo="pista") if pista_tem("st_p_logs"):
             $ pista_usar("st_p_logs")
             $ add_friendship_point("st_techlead", 1)
-            show st_techlead neutral at right_zoom
+            show st_techlead neutral at st_lugar("atras")
             with dissolve
             "{i}Os logs mostram que o gasto chega ao servidor e volta confirmado. O problema está no celular: a tela do total não escuta o fim da sincronização.{/i}"
             "{i}Você faz o total recalcular nesse momento e escreve um teste para esse caminho. Enquanto isso, Otávio abre o relatório de falhas do app.{/i}"
