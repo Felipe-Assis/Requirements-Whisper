@@ -50,6 +50,8 @@ testsuite corpos_favores:
                 rw_pv_poi = "favor_cine_sala"
             corpo_tag = "favor_" + cid
             corpo_prefixo = "alternativo_" if alternativa else ""
+            # No abrigo as duas abrem a cena com um objeto na mão, em poses próprias.
+            corpo_abertura = "neutral" if alternativa else {"dora": "agachada", "iara": "envelope"}.get(cid, "neutral")
             favor_escolher("varal_chuva", "composicao", "rodizio")
             favor_escolher("cineclube", "formato", "roda")
             favor_escolher("feira", "escolha", "desenho")
@@ -61,7 +63,7 @@ testsuite corpos_favores:
             if eval cid == "ademar":
                 advance until screen "favor_folha"
                 click id "favor_voltar"
-        advance until eval renpy.get_say_image_tag() == corpo_tag and renpy.get_attributes(corpo_tag) == (corpo_prefixo + "neutral",)
+        advance until eval renpy.get_say_image_tag() == corpo_tag and renpy.get_attributes(corpo_tag) == (corpo_prefixo + corpo_abertura,)
         assert eval renpy.showing(corpo_tag) and retrato_remoto_na_fala() is None
         assert eval renpy.get_screen("say").scope["inicio_texto"] == 180
         if eval not alternativa and cid in ("iara", "lia", "guto"):
@@ -123,8 +125,8 @@ testsuite corpos_favores:
         assert eval renpy.get_attributes("favor_dora") == ("explicando",)
         run FileLoad("corpo", page="corpos", confirm=False)
         pause until screen "say"
-        assert eval renpy.get_attributes("favor_dora") == ("neutral",) and retrato_remoto_na_fala() is None
+        assert eval renpy.get_attributes("favor_dora") == ("agachada",) and retrato_remoto_na_fala() is None
         advance until "Quer ajudar por quarenta e cinco minutos?"
         run Rollback()
         pause until screen "say"
-        assert eval renpy.get_attributes("favor_dora") == ("neutral",)
+        assert eval renpy.get_attributes("favor_dora") == ("agachada",)

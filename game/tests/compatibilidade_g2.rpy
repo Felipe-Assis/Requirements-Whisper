@@ -30,6 +30,7 @@ init python:
             setattr(store, "contato_" + cid, True)
         contacts.update(AMIGOS_DATA)
         set_time(15, 0)
+        renpy.hide_screen("quarto_ambiente")
         im_mostrar_local({"poi": poi})
 
 label cg2_favor(f, etapa, semana):
@@ -41,9 +42,12 @@ label cg2_favor(f, etapa, semana):
     "Fim do teste de save antigo."
     return
 
-label cg2_passeio(eid):
-    $ cg2_preparar(5, "favor_orla")
-    call convivencia_encontro(eid) from _cg2_passeio_chamada
+label cg2_passeio:
+    $ renpy.hide_screen("quarto_ambiente")
+    # O passado de Danilo e a visita real, da suíte convivencia.
+    $ rw_cv_passado_danilo()
+    $ contato_copa_danilo = True
+    call rw_cv_encontro from _cg2_passeio_chamada
     "Fim do teste de save antigo."
     return
 
@@ -62,7 +66,7 @@ testsuite g2_base:
     testcase favor:
         parameter caso = ["feira_preparar", "feira_retorno", "varal_preparar", "varal_retorno", "animais_preparar", "animais_retorno", "animais_passeio", "copa_combinar", "copa_conferir", "copa_remarcar", "copa_retorno"]
         run Call("cg2_favor", *CG2_FAVORES[caso][:3])
-        if eval caso in ("varal_preparar", "animais_passeio"):
+        if eval caso == "animais_passeio":
             advance until screen "choice"
             click id "choice_opcao_0"
         pause until screen "say"
@@ -72,7 +76,7 @@ testsuite g2_base:
         assert eval renpy.can_load("g2-" + caso)
 
     testcase passeio:
-        run Call("cg2_passeio", "rayane_orla")
+        run Call("cg2_passeio")
         advance until screen "choice"
         run FileSave("passeio", page="g2", confirm=False)
         pause 0.3

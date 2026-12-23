@@ -442,4 +442,7 @@ init 4 python:
             if g2_passeio_lugar(passeio) is not center_zoom:
                 convivencia_mostrar(CONVIVENCIA_ENCONTROS[passeio]["cid"], passeio)
 
+    # Ao carregar, antes de a cena repor alguém no lugar novo sobre o fundo antigo; e a cada
+    # interação, para quem carrega e volta com o rollback.
+    config.after_load_callbacks.append(g2_save_antigo)
     config.start_interact_callbacks.insert(0, g2_save_antigo)
