@@ -21,7 +21,7 @@ for fid, etapas in {
                    ("continuidade", 6, COZINHA, ["A fórmula explicada"], ["Em caso de dúvida"])),
     "camisas": (("preparar", 4, ATELIE, ["Usar o número"], ["Escrever nome e sobrenome"]),
                 ("retorno", 5, ABRIGO, ["Apagar o Téo", "Chamar ‘João!’", "Entregar a camisa"], ["Apagar a linha", "Esperar o João"]),
-                ("continuidade", 6, ATELIE, ["Lembrar que"], ["Perguntar o que"])),
+                ("continuidade", 6, ATELIE, ["Não. É outra", "Ninguém. Eu contava"], ["E o seu irmão", "Eu é que ficava"])),
     "plaquinha": (("preparar", 4, SALA, ["Tudo o que está"], ["Só um código QR", "Ficar um pouco"]),
                   ("retorno", 5, RUA, ["Gravar outra"], ["Combinar que"]),
                   ("continuidade", 6, SALA, ["Escolha hoje"], ["Peça a alguém"])),

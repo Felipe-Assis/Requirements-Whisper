@@ -29,6 +29,18 @@ Exige Joice conhecida. Conclui `nove_camisas` no retorno; a visita final é opci
 
 **Gesto de interação.** No Aterro, dá para chamar "João!" e ver dois correrem, trocar a camisa de um deles e chamar de novo, e então chamar pelo código. São opções de menu; esperar o João que se atrasa leva ao mesmo ponto.
 
+## Quem joga está na conversa
+
+Não tem rosto, sprite nem mãos na arte. Os outros falam com a pessoa, pelo nome, e cada etapa diz por que ela está ali.
+
+| Etapa | Por que está ali | Perguntas a quem joga |
+|---|---|---|
+| `preparar` | Danilo procura alguém de fora que saiba ler uma lista, e Joice encaminhou a mensagem | Quantas camisas você conta? · Como a gente separa uma camisa da outra? · Conseguiu ler o nome? · O que você faria no meu lugar? · Tinha um número na escola? (Joice) |
+| `retorno` | Danilo pediu que você viesse entregar as camisas | Quer arriscar quem ficou com a 10? · Como você deixaria isso na lista? · Você entrega? · Como ficou? |
+| `continuidade` | Você combinou de dar uma opinião | Estou furando a minha própria regra? · Quem ficava na grade por você? |
+
+Cada resposta tem reação própria e nenhuma tem punição.
+
 ## Elenco, encenação e recursos
 
 **Pessoas:** Danilo e Joice; os dois Joões do time atravessam o gramado, sem fala.
@@ -63,20 +75,36 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_camisas_procurar` · linha 140 | Dar a cada camisa um código que nunca muda, e tratar nome, número e tamanho como informação dela | `favor_escolher("camisas", "identificar", "codigo")`; `trio_tela("lista_camisas", "codigo")` |
-| `favor_camisas_procurar` · linha 144 | Usar o número da camisa, já que não se repete | `favor_escolher("camisas", "identificar", "numero")`; `trio_tela("lista_camisas", "numero")` |
-| `favor_camisas_procurar` · linha 151 | Escrever nome e sobrenome | `favor_escolher("camisas", "identificar", "sobrenome")`; `trio_tela("lista_camisas", "sobrenome")` |
-| `favor_camisas_procurar` · linha 187 | Sugerir que ele diga ao time que também quer a 10 | `favor_escolher("camisas", "conversa", "contar")` |
-| `favor_camisas_procurar` · linha 190 | Sugerir que outra pessoa conduza a escolha | `favor_escolher("camisas", "conversa", "outra_pessoa")` |
-| `favor_camisas_conferir` · linha 231 | Marcar que o Téo saiu, guardar a data e o sinal, e registrar a A8 com o Caíque daqui em diante | `favor_escolher("camisas", "saida", "historico")`; `trio_tela("lista_camisas", "historico", "direita")` |
-| `favor_camisas_conferir` · linha 235 | Apagar o Téo e escrever Caíque no lugar | `favor_escolher("camisas", "saida", "por_cima")`; `trio_tela("lista_camisas", "por_cima", "direita")`; `trio_tela("lista_camisas", "historico", "direita")` |
-| `favor_camisas_conferir` · linha 242 | Apagar a linha da A8 e criar uma A10 para o Caíque | `favor_escolher("camisas", "saida", "apagar")`; `trio_tela("lista_camisas", "apagar", "direita")`; `trio_tela("lista_camisas", "historico", "direita")` |
-| `favor_camisas_chamar` · linha 285 | Chamar ‘João!’ para entregar a camisa | `favor_escolher("camisas", "chamou", "nome")`; `favor_escolher("camisas", "chamou", "camisa_nova")` |
-| `favor_camisas_chamar` · linha 295 | Entregar a camisa do goleiro e chamar ‘João!’ outra vez | `favor_escolher("camisas", "chamou", "camisa_nova")` |
-| `favor_camisas_chamar` · linha 306 | Chamar pelo código | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `favor_camisas_chamar` · linha 312 | Esperar o João que se atrasa | `favor_escolher("camisas", "chamou", "esperar")` |
-| `favor_camisas_sobra` · linha 331 | Lembrar que o código resolve: é outra camisa, com outro dono, fora do time | `favor_escolher("camisas", "sobra", "codigo")` |
-| `favor_camisas_sobra` · linha 334 | Perguntar o que o irmão gostaria de ver na camisa | `favor_escolher("camisas", "sobra", "perguntar")` |
+| `favor_camisas_procurar` · linha 105 | Oito. | `favor_escolher("camisas", "contagem", "oito")` |
+| `favor_camisas_procurar` · linha 108 | Oito e um cabide vazio. | `favor_escolher("camisas", "contagem", "cabide")` |
+| `favor_camisas_procurar` · linha 148 | Dar a cada camisa um código que nunca muda, e tratar nome, número e tamanho como informação dela | `favor_escolher("camisas", "identificar", "codigo")`; `trio_tela("lista_camisas", "codigo")` |
+| `favor_camisas_procurar` · linha 152 | Usar o número da camisa, já que não se repete | `favor_escolher("camisas", "identificar", "numero")`; `trio_tela("lista_camisas", "numero")` |
+| `favor_camisas_procurar` · linha 159 | Escrever nome e sobrenome | `favor_escolher("camisas", "identificar", "sobrenome")`; `trio_tela("lista_camisas", "sobrenome")` |
+| `favor_camisas_procurar` · linha 178 | Consegui. É você. | `favor_escolher("camisas", "nome_lido", "direto")` |
+| `favor_camisas_procurar` · linha 181 | Está escrito Danilo. Deve ser outro Danilo. | `favor_escolher("camisas", "nome_lido", "outro")` |
+| `favor_camisas_procurar` · linha 184 | Não. Mas a letra é igual à da sua prancheta. | `favor_escolher("camisas", "nome_lido", "letra")` |
+| `favor_camisas_procurar` · linha 204 | Eu diria ao time que também quero a 10. | `favor_escolher("camisas", "conversa", "contar")` |
+| `favor_camisas_procurar` · linha 207 | Eu pediria para outra pessoa conduzir a escolha. | `favor_escolher("camisas", "conversa", "outra_pessoa")` |
+| `favor_camisas_procurar` · linha 214 | Tinha. Defendia aquele número com a vida. | `favor_escolher("camisas", "escola", "numero")` |
+| `favor_camisas_procurar` · linha 217 | Eu era do banco. Com muita dignidade. | `favor_escolher("camisas", "escola", "banco")` |
+| `favor_camisas_procurar` · linha 220 | Fugia. Com atestado e tudo. | `favor_escolher("camisas", "escola", "fugia")` |
+| `favor_camisas_conferir` · linha 246 | O Ícaro. | `favor_escolher("camisas", "palpite", "icaro")` |
+| `favor_camisas_conferir` · linha 249 | Você. Pela sua cara, não. Mas eu torci. | `favor_escolher("camisas", "palpite", "danilo")` |
+| `favor_camisas_conferir` · linha 267 | Marcar que o Téo saiu, guardar a data e o sinal, e registrar a A8 com o Caíque daqui em diante | `favor_escolher("camisas", "saida", "historico")`; `trio_tela("lista_camisas", "historico", "direita")` |
+| `favor_camisas_conferir` · linha 271 | Apagar o Téo e escrever Caíque no lugar | `favor_escolher("camisas", "saida", "por_cima")`; `trio_tela("lista_camisas", "por_cima", "direita")`; `trio_tela("lista_camisas", "historico", "direita")` |
+| `favor_camisas_conferir` · linha 278 | Apagar a linha da A8 e criar uma A10 para o Caíque | `favor_escolher("camisas", "saida", "apagar")`; `trio_tela("lista_camisas", "apagar", "direita")`; `trio_tela("lista_camisas", "historico", "direita")` |
+| `favor_camisas_conferir` · linha 307 | Com cara de titular. | `favor_escolher("camisas", "ficou", "titular")` |
+| `favor_camisas_conferir` · linha 310 | A 23 combina mais com você do que a 10. | `favor_escolher("camisas", "ficou", "combina")` |
+| `favor_camisas_conferir` · linha 313 | Está apertada no ombro. | `favor_escolher("camisas", "ficou", "ombro")` |
+| `favor_camisas_chamar` · linha 333 | Chamar ‘João!’ para entregar a camisa | `favor_escolher("camisas", "chamou", "nome")`; `favor_escolher("camisas", "chamou", "camisa_nova")` |
+| `favor_camisas_chamar` · linha 343 | Entregar a camisa do goleiro e chamar ‘João!’ outra vez | `favor_escolher("camisas", "chamou", "camisa_nova")` |
+| `favor_camisas_chamar` · linha 354 | Chamar pelo código | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `favor_camisas_chamar` · linha 359 | Esperar o João que se atrasa | `favor_escolher("camisas", "chamou", "esperar")` |
+| `favor_camisas_sobra` · linha 379 | Não. É outra camisa, com outro código e outro dono, fora do time. | `favor_escolher("camisas", "sobra", "codigo")` |
+| `favor_camisas_sobra` · linha 382 | E o seu irmão, que número ele gostaria de ver na camisa? | `favor_escolher("camisas", "sobra", "perguntar")` |
+| `favor_camisas_sobra` · linha 393 | Alguém da família, gritando sempre na hora errada. | `favor_escolher("camisas", "grade", "familia")` |
+| `favor_camisas_sobra` · linha 396 | Ninguém. Eu contava tudo depois, com efeitos sonoros. | `favor_escolher("camisas", "grade", "contava")` |
+| `favor_camisas_sobra` · linha 400 | Eu é que ficava na grade, por outra pessoa. | `favor_escolher("camisas", "grade", "eu")` |
 
 </details>
 
@@ -104,11 +132,11 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 84 | `favor_historia_camisas_cena` | `if etapa == "preparar"` |
 | 86 | `favor_historia_camisas_cena` | `elif etapa == "retorno"` |
 | 88 | `favor_historia_camisas_cena` | `else` |
-| 105 | `favor_camisas_procurar` | `if favor_aceito("copa_aterro")` |
-| 107 | `favor_camisas_procurar` | `else` |
-| 114 | `favor_camisas_procurar` | `if not _return` |
-| 211 | `favor_camisas_conferir` | `if favor_historia_valor("camisas", "conversa") == "contar"` |
-| 213 | `favor_camisas_conferir` | `else` |
+| 114 | `favor_camisas_procurar` | `if favor_aceito("copa_aterro")` |
+| 116 | `favor_camisas_procurar` | `else` |
+| 123 | `favor_camisas_procurar` | `if not _return` |
+| 240 | `favor_camisas_conferir` | `if favor_historia_valor("camisas", "conversa") == "contar"` |
+| 242 | `favor_camisas_conferir` | `else` |
 
 </details>
 
@@ -122,38 +150,38 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 96 | `show joice fita_neutral at g1_pe(1560, 0.56)` |
 | 97 | `show copa_danilo a_pendencia at g1_pe(760, 0.70)` |
-| 104 | `show copa_danilo a_papel at g1_pe(760, 0.70)` |
-| 120 | `show copa_danilo a_pendencia at g1_pe(1010, 0.76)` |
-| 121 | `show joice fita_neutral at g1_pe(1560, 0.80)` |
-| 128 | `show copa_danilo a_escuta at g1_pe(1010, 0.76)` |
-| 148 | `show copa_danilo a_pendencia at g1_pe(1010, 0.76)` |
-| 159 | `show copa_danilo a_papel at g1_pe(1010, 0.76)` |
-| 166 | `show copa_danilo a_escuta at g1_pe(1010, 0.76)` |
-| 182 | `show joice fita_neutral at g1_pe(1330, 0.60)` |
-| 183 | `show copa_danilo camisa_maos at g1_pe(640, 0.74)` |
-| 204 | `show joice campus_neutral at g1_pe(1080, 0.60)` |
-| 205 | `show copa_danilo a_escuta at g1_pe(660, 0.71)` |
-| 220 | `show copa_danilo a_papel at g1_pe(660, 0.71)` |
-| 221 | `show joice campus_neutral at g1_pe(1080, 0.60)` |
-| 225 | `show copa_danilo a_pendencia at g1_pe(660, 0.71)` |
-| 227 | `show joice campus_thinking at g1_pe(1080, 0.60)` |
-| 249 | `show joice campus_neutral at g1_pe(1080, 0.60)` |
-| 250 | `show copa_danilo a_papel at g1_pe(660, 0.71)` |
-| 256 | `show joice campus_laugh at g1_pe(1080, 0.60)` |
-| 265 | `show joice campus_neutral at g1_pe(1290, 0.66)` |
-| 266 | `show copa_danilo camisa23_neutral at g1_pe(780, 0.71)` |
-| 272 | `show copa_danilo camisa23_positive at g1_pe(780, 0.71)` |
-| 287 | `show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)` |
-| 288 | `show joao_goleiro verde at trio_corre(860, 0.20, 270, 0.50)` |
-| 290 | `show joice campus_laugh at g1_pe(1080, 0.60)` |
-| 293 | `show joice campus_neutral at g1_pe(1080, 0.60)` |
-| 300 | `show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)` |
-| 301 | `show joao_goleiro vinho at trio_corre(860, 0.20, 270, 0.50)` |
-| 303 | `show joice campus_laugh at g1_pe(1080, 0.60)` |
-| 305 | `show joice campus_neutral at g1_pe(1080, 0.60)` |
-| 314 | `show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)` |
-| 322 | `show joice fita_neutral at g1_pe(1240, 0.66)` |
-| 323 | `show copa_danilo a_escuta at g1_pe(700, 0.72)` |
+| 113 | `show copa_danilo a_papel at g1_pe(760, 0.70)` |
+| 129 | `show copa_danilo a_pendencia at g1_pe(1010, 0.76)` |
+| 130 | `show joice fita_neutral at g1_pe(1560, 0.80)` |
+| 137 | `show copa_danilo a_escuta at g1_pe(1010, 0.76)` |
+| 156 | `show copa_danilo a_pendencia at g1_pe(1010, 0.76)` |
+| 167 | `show copa_danilo a_papel at g1_pe(1010, 0.76)` |
+| 174 | `show copa_danilo a_escuta at g1_pe(1010, 0.76)` |
+| 198 | `show joice fita_neutral at g1_pe(1330, 0.60)` |
+| 199 | `show copa_danilo camisa_maos at g1_pe(640, 0.74)` |
+| 232 | `show joice campus_neutral at g1_pe(1080, 0.60)` |
+| 233 | `show copa_danilo a_escuta at g1_pe(660, 0.71)` |
+| 256 | `show copa_danilo a_papel at g1_pe(660, 0.71)` |
+| 257 | `show joice campus_neutral at g1_pe(1080, 0.60)` |
+| 261 | `show copa_danilo a_pendencia at g1_pe(660, 0.71)` |
+| 263 | `show joice campus_thinking at g1_pe(1080, 0.60)` |
+| 285 | `show joice campus_neutral at g1_pe(1080, 0.60)` |
+| 286 | `show copa_danilo a_papel at g1_pe(660, 0.71)` |
+| 292 | `show joice campus_laugh at g1_pe(1080, 0.60)` |
+| 301 | `show joice campus_neutral at g1_pe(1290, 0.66)` |
+| 302 | `show copa_danilo camisa23_neutral at g1_pe(780, 0.71)` |
+| 319 | `show copa_danilo camisa23_positive at g1_pe(780, 0.71)` |
+| 335 | `show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)` |
+| 336 | `show joao_goleiro verde at trio_corre(860, 0.20, 270, 0.50)` |
+| 338 | `show joice campus_laugh at g1_pe(1080, 0.60)` |
+| 340 | `show joice campus_neutral at g1_pe(1080, 0.60)` |
+| 348 | `show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)` |
+| 349 | `show joao_goleiro vinho at trio_corre(860, 0.20, 270, 0.50)` |
+| 351 | `show joice campus_laugh at g1_pe(1080, 0.60)` |
+| 353 | `show joice campus_neutral at g1_pe(1080, 0.60)` |
+| 361 | `show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)` |
+| 369 | `show joice fita_neutral at g1_pe(1240, 0.66)` |
+| 370 | `show copa_danilo a_escuta at g1_pe(700, 0.72)` |
 
 </details>
 
@@ -169,11 +197,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 85 | `favor_historia_camisas_cena` | `call favor_camisas_procurar from _favor_camisas_procurar` |
 | 87 | `favor_historia_camisas_cena` | `call favor_camisas_conferir from _favor_camisas_conferir` |
 | 89 | `favor_historia_camisas_cena` | `call favor_camisas_sobra from _favor_camisas_sobra` |
-| 103 | `favor_camisas_procurar` | `call convivencia_trocar_contato("copa_danilo") from _favor_camisas_contato` |
-| 113 | `favor_camisas_procurar` | `call favor_historia_convite("camisas") from _favor_camisas_convite` |
-| 254 | `favor_camisas_conferir` | `call favor_camisas_chamar from _favor_camisas_chamar` |
-| 275 | `favor_camisas_conferir` | `call favor_historia_presente("camisas", "danilo_etiqueta_a0", _("Danilo entrega uma etiqueta de pano bordada com A0. Diz que não é vaga no time nem cargo. É só para constar quem ajudou a fechar a lista.")) from _favor_camisas_presente` |
-| 276 | `favor_camisas_conferir` | `call favor_historia_acesso("camisas", _("Sobrou tecido para mais uma camisa, e Danilo quer uma opinião. As entregas do time já terminaram.")) from _favor_camisas_acesso` |
+| 112 | `favor_camisas_procurar` | `call convivencia_trocar_contato("copa_danilo") from _favor_camisas_contato` |
+| 122 | `favor_camisas_procurar` | `call favor_historia_convite("camisas") from _favor_camisas_convite` |
+| 290 | `favor_camisas_conferir` | `call favor_camisas_chamar from _favor_camisas_chamar` |
+| 322 | `favor_camisas_conferir` | `call favor_historia_presente("camisas", "danilo_etiqueta_a0", _("Danilo entrega uma etiqueta de pano bordada com A0. Diz que não é vaga no time nem cargo. É só para constar quem ajudou a fechar a lista.")) from _favor_camisas_presente` |
+| 323 | `favor_camisas_conferir` | `call favor_historia_acesso("camisas", _("Sobrou tecido para mais uma camisa, e Danilo quer uma opinião. As entregas do time já terminaram.")) from _favor_camisas_acesso` |
 
 </details>
 
