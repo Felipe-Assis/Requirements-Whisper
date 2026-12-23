@@ -1,0 +1,84 @@
+[
+ {
+  "id": "lab-monitor",
+  "refs": [
+   "game/images/evolucao/campus/laboratorio_dia.png",
+   "game/images/evolucao/campus/planos/sala_dia_fundo.webp",
+   "game/images/characters/joice/campus_neutral.png"
+  ],
+  "prompt": "CENÁRIO de visual novel. A imagem 1 é o laboratório de informática de uma faculdade. Desenhe o MESMO lugar visto de perto, de quem está sentado na bancada da DIREITA, perto das janelas, olhando ao longo dela para o fundo: olhos a 1,15 m, horizonte a 40% da altura. A imagem 2 dá o acabamento do traço; a imagem 3 só a referência de traço das pessoas: não a desenhe. À DIREITA, em primeiro plano, um MONITOR preto e fino, em três quartos leves, virado para nós, com o centro da tela a 74% da largura e a 27% da altura; a tela ocupa dos 56% aos 93% da largura e dos 5% aos 49% da altura, é um quadrilátero de bordas retas, inteiramente visível, com a superfície LISA cinza-azulada bem clara, sem reflexo, sem ícone, sem janela aberta. O pé do monitor, um teclado preto e um mouse ficam sobre a bancada cinza-clara, que cruza a parte de baixo da direita. À ESQUERDA, espaço livre de piso para uma pessoa sentada. Atrás, menores e mais claros, a fila de monitores pretos e cadeiras azuis da mesma bancada fugindo para o fundo, a mesa do professor, o quadro branco vazio, a prateleira com a jiboia e o teto em grelha com luminárias. Ao fundo, na bancada oposta, DUAS pessoas pequenas, estudantes adultos, de costas ou de perfil, no traço em cel da imagem 3, uma delas com a tela acesa. As janelas NÃO aparecem no quadro. Luz difusa das luminárias, SEM faixa de sol no chão, para servir de dia e de noite. Contorno escuro com leve textura de lápis, cores suaves, sem realismo de foto. Sem texto em lugar nenhum, sem logotipo. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "mesa-casa",
+  "refs": [
+   "game/images/evolucao/joice/casa_tarde.png",
+   "game/images/cgs/j9_casa.png"
+  ],
+  "prompt": "CENÁRIO de visual novel, sem pessoas. A imagem 1 é a sala da casa de Joice, estudante de moda; a imagem 2 mostra o canto de criação de perto. Desenhe o MESMO canto da ESCRIVANINHA por outro ângulo: de lado, de quem está sentado na ponta do sofá, olhos a 1,20 m, horizonte a 40% da altura, em três quartos. A escrivaninha de madeira fica encostada na parede rosada da DIREITA e foge para o fundo, à esquerda; a borda dela vai dos 48% da largura, longe, até sair pela direita da imagem, com o tampo a 62% da altura na parte próxima. Sobre ela, perto de nós à direita: um notebook aberto em três quartos com a tela visível, LISA e clara, sem nada escrito, dos 74% aos 95% da largura e dos 30% aos 54% da altura; uma luminária de mesa articulada cor de cobre, acesa, com o foco sobre o tampo; um copo de cerâmica com lápis; um caderno fechado de capa terracota. Na PAREDE acima, o mural de cortiça com moldura de madeira, dos 52% aos 82% da largura e dos 4% aos 26% da altura, com três croquis de vestido mostarda e retalhos de tecido; a prateleira com livros no alto. Ao FUNDO, à esquerda, menores e menos contrastados: a arara dourada com a blusa creme e a saia vermelha, a cortina rosada fechada, a ponta do sofá verde e o vaso de planta. NENHUMA janela com céu aparece. Tapete claro e piso de madeira livres embaixo, à esquerda, para uma cadeira com alguém. Luz neutra e quente, SEM faixa de sol. Contorno escuro com leve textura de lápis, cores suaves, sem realismo de foto. Sem texto em lugar nenhum, sem logotipo. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "joice-notebook",
+  "refs": [
+   "game/images/characters/joice/campus_neutral.png",
+   "game/images/characters/joice/campus_thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice (rosto, sobrancelhas, cabelo preto cacheado muito volumoso, argolas, colar e roupa EXATOS). A última imagem é só referência de traço. POSE: em pé, acabando de entrar: corpo em três quartos virado para a esquerda da imagem, um passo à frente. O antebraço do lado esquerdo da imagem, dobrado na horizontal na altura da cintura, sustenta por baixo um NOTEBOOK cinza ABERTO, como uma bandeja, com a tela virada para ela, de modo que vemos a tampa lisa em três quartos; a outra mão aponta para a tela, com o indicador, sem tocar. Uma bolsa de lona verde pende do ombro. Rosto voltado para nós em três quartos, sobrancelhas franzidas no meio, boca fechada torta para um lado: aflita, tentando rir de si mesma. SEM os cadernos verdes. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Duas mãos, cinco dedos em cada, sem membro repetido. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "joice-lab",
+  "refs": [
+   "game/images/characters/joice/campus_neutral.png",
+   "game/images/characters/joice/mesa_neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice (rosto, sobrancelhas, cabelo preto cacheado muito volumoso, argolas, colar e roupa EXATOS). A última imagem é só referência de traço. POSE: SENTADA de lado numa cadeira azul de rodinha, desenhada inteira junto com ela. Corpo em três quartos virado para a DIREITA da imagem, uma perna dobrada sobre o assento e o outro pé no chão. O braço do lado direito da imagem esticado para a direita, na altura do peito, com a mão pousada na horizontal, como sobre um mouse em cima de uma bancada que NÃO deve ser desenhada; o outro cotovelo apoiado no encosto da cadeira, a mão solta. A cabeça se volta para nós em três quartos, atenta, boca fechada, sorriso de canto. SEM os cadernos verdes. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Duas mãos, cinco dedos em cada, sem membro repetido. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "joice-hd",
+  "refs": [
+   "game/images/evolucao/figurinos/joice_casual_preto_neutral.png",
+   "game/images/characters/joice/cafe_neutral.png",
+   "game/images/evolucao/figurinos/joice_casual_preto_positive.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice (rosto, sobrancelhas, cabelo preto cacheado muito volumoso, argolas, colar e roupa EXATOS). A última imagem é só referência de traço. POSE: SENTADA como na imagem 2 (NÃO desenhe cadeira nem mesa): mesma altura, mesma escala, mesmo ângulo do corpo e mesmas pernas cruzadas. MUDE os braços: um antebraço apoiado na horizontal, como sobre um tampo; a outra mão erguida ao lado do rosto, sem encobri-lo, segura entre o polegar e o indicador um HD EXTERNO de bolso, retangular, azul-petróleo, com um cabo curto pendurado, mostrado para nós como quem apresenta uma joia. Rosto para nós em três quartos, sobrancelha erguida, sorriso fechado de quem está orgulhosa. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Duas mãos, cinco dedos em cada, sem membro repetido. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "joice-escrivaninha",
+  "refs": [
+   "game/images/characters/joice/casa_neutral.png",
+   "game/images/characters/joice/casa_thinking.png",
+   "game/images/characters/joice/tapete_neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice (rosto, sobrancelhas, cabelo preto cacheado muito volumoso, argolas, colar e roupa EXATOS). A última imagem é só referência de traço. POSE: SENTADA DE LADO numa cadeira de madeira com assento e encosto estofados em rosa-queimado, desenhada inteira junto com ela, vista em três quartos. O corpo está virado para a direita da imagem, mas ela girou o tronco para nós e passou um braço por cima do encosto da cadeira; o queixo quase apoia no antebraço. A outra mão segura um LÁPIS perto de um bloquinho de papel creme apoiado na coxa. Pernas cruzadas nos tornozelos, sandálias creme. Rosto inteiro para nós em três quartos, boca fechada, sorriso calmo de fim de dia. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Duas mãos, cinco dedos em cada, sem membro repetido. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "joice-abraco",
+  "refs": [
+   "game/images/characters/joice/campus_neutral.png",
+   "game/images/characters/joice/campus_caring.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice (rosto, sobrancelhas, cabelo preto cacheado muito volumoso, argolas, colar e roupa EXATOS). A última imagem é só referência de traço. POSE: em pé, de frente em três quartos leves, os DOIS braços abertos à frente do corpo, um pouco abaixo dos ombros, palmas para cima, oferecendo um abraço sem avançar: convite, não invasão. Peso num pé só, cabeça inclinada, sobrancelhas suaves, sorriso pequeno e fechado, carinhoso. SEM os cadernos verdes: as mãos estão vazias. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Duas mãos, cinco dedos em cada, sem membro repetido. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "joice-selfie",
+  "refs": [
+   "game/images/characters/joice/casa_neutral.png",
+   "game/images/characters/joice/portrait.png",
+   "game/images/characters/joice/casa_positive.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice (rosto, sobrancelhas, cabelo preto cacheado muito volumoso, argolas, colar e roupa EXATOS). A última imagem é só referência de traço. POSE: BUSTO em plano próximo, como numa SELFIE feita com o celular de frente (NÃO desenhe o celular): da cabeça até a altura do peito, um ombro mais perto da câmera e o braço desse lado saindo pela borda de baixo. Cardigã verde e blusa creme da imagem 1. Cabelo cacheado preto preso no alto de qualquer jeito com um LÁPIS atravessado, com cachos soltos dos lados. Com a outra mão ela segura, junto do ombro, um caderno aberto de croquis com um vestido mostarda e dois retalhos presos. Rosto grande, para nós, em três quartos leves, boca fechada, sorriso cúmplice de bom-dia. A cabeça mede cerca de metade da altura da imagem e não é cortada. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. Duas mãos no máximo, cinco dedos em cada. A figura pode sair pela borda de baixo. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "etiqueta",
+  "refs": [
+   "game/images/evolucao/joice/amostras_tecido.png",
+   "game/images/favores/objetos/feira_caixa_costura.png"
+  ],
+  "prompt": "Desenhe UM objeto de visual novel, no traço das imagens anexadas (só referência de traço e cor): uma ETIQUETA DE ROUPA de algodão cru, retangular, dobrada na ponta, com um ilhós e um laço de linha coral, bordada à mão em linha verde-petróleo com as palavras \"agora vai\", em letra cursiva simples e legível, e uma linha solta sobrando no fim do bordado. Vista de frente, levemente inclinada, ocupando 70% da imagem. Traço do projeto (estilo C, igual ao da Emily): contorno escuro com leve textura de lápis e uma sombra em cel. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra. Nenhum outro texto. Imagem quadrada 1024x1024."
+ }
+]
