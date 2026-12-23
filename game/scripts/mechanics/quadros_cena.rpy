@@ -167,6 +167,9 @@ init python:
             for i, quad in enumerate(QUADRO_ST06_QUADS):
                 partes += [(0, 0), localidade_material_projetado(_qc_st06_coluna(i, colunas[i], lavagem), quad)]
             return Composite((1920, 1080), *partes), None
+        perto = QUADRO_S14_QUADS.get(plano_nome())
+        if perto:
+            return localidade_material_projetado(_qc_s14_material(etapa), perto, (1920, 1080)), None
         return localidade_material_projetado(_qc_s14_material(etapa), QUADRO_S14_QUAD), None
 
     def quadro_cena_mostrar(qid, etapa):

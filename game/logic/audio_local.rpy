@@ -482,7 +482,8 @@ init 20 python:
     def rw_audio_background():
         attrs = renpy.get_attributes("bg", layer="master")
         if attrs:
-            return "bg " + " ".join(attrs)
+            fundo = "bg " + " ".join(attrs)
+            return RW_AUDIO_PLANOS.get(fundo, fundo)
         # cenario_exibir conserva a identidade do local mesmo com displayable sem atributos.
         local = getattr(store, "cenario_local_ativo", None)
         if local and renpy.showing("bg", layer="master"):
