@@ -252,7 +252,7 @@ label copa_encontro_remarcar:
     $ copa_preparar_revisao()
     show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
     $ cam25_foco(0.54, 0.38, 1.10, t=2.0)
-    if copa_estado()["recebimentos"].get("D", "pendente") == "pendente":
+    if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]:
         copa_tomas "E o time que não respondeu, [player_name]? Quem fala com eles?"
         menu (tipo="conversa"):
             "O Renato, que cuida dos avisos":
@@ -405,6 +405,18 @@ label copa_consultar:
         $ _copa_aba = _copa_valor
         call screen favor_folha(_("Regulamento da copa"), [(_("Acordo dos participantes"), COPA_REGULAMENTO)])
 
+# Quem falaria está em outro lugar da cidade: quem ficou na mesa conta o mesmo, ou o trio deixa um recado.
+label copa_outra_voz(texto):
+    $ renpy.dynamic("_copa_cid")
+    $ _copa_cid = (favor_presentes("copa_mesa", im_semana_atual) or [None])[0]
+    if _copa_cid is None:
+        "{i}Não há ninguém na mesa agora. Preso ao quadro, um recado do trio:{/i}"
+        $ renpy.say(None, __(texto))
+        return
+    $ renpy.say(getattr(store, _copa_cid), __(texto))
+    call convivencia_trocar_contato(_copa_cid) from _copa_outra_voz_contato
+    return
+
 label copa_visita_publica(resultado_anterior=None):
     $ renpy.dynamic("_copa_registro")
     if im_local != "copa_mesa" or im_bloco_atual not in FAVORES_BLOCOS or not 3 <= im_semana_atual <= 8:
@@ -414,18 +426,32 @@ label copa_visita_publica(resultado_anterior=None):
         copa_tomas "A gente ficou com o quadro por enquanto. Tem funcionado com alguém por perto. Pode passar sem assumir nada."
         call convivencia_trocar_contato("copa_tomas")
     elif "conferir" not in _copa_registro["etapas"] and im_semana_atual > 5:
-        copa_danilo "O combinado que você ajudou a escrever ficou. Para abrir, conferimos nós três. Seu rascunho não virou teste feito por você."
-        call convivencia_trocar_contato("copa_danilo")
+        if "copa_danilo" in favor_presentes("copa_mesa", im_semana_atual):
+            copa_danilo "O combinado que você ajudou a escrever ficou. Para abrir, conferimos nós três. Seu rascunho não virou teste feito por você."
+            call convivencia_trocar_contato("copa_danilo")
+        else:
+            call copa_outra_voz(_("O combinado que você ajudou a escrever ficou. Para abrir, conferimos nós três. Seu rascunho não virou teste feito por você.")) from _copa_voz_combinado
     elif "remarcar" not in _copa_registro["etapas"] and im_semana_atual > 6:
-        copa_renato "A remarcação saiu por conversa com cada time e um aviso novo. Deixei o histórico junto. Nós assumimos essa atualização depois da sua revisão."
-        call convivencia_trocar_contato("copa_renato")
+        if "copa_renato" in favor_presentes("copa_mesa", im_semana_atual):
+            copa_renato "A remarcação saiu por conversa com cada time e um aviso novo. Deixei o histórico junto. Nós assumimos essa atualização depois da sua revisão."
+            call convivencia_trocar_contato("copa_renato")
+        else:
+            call copa_outra_voz(_("A remarcação saiu por conversa com cada time e um aviso novo. Deixei o histórico junto. Nós assumimos essa atualização depois da sua revisão.")) from _copa_voz_remarcacao
         $ copa_relato_publico()
     elif "retorno" not in _copa_registro["etapas"]:
-        copa_danilo "O que já foi revisado está guardado. O próximo encontro continua com seu prazo e seu custo; esta consulta não marca presença nele."
+        if "copa_danilo" in favor_presentes("copa_mesa", im_semana_atual):
+            copa_danilo "O que já foi revisado está guardado. O próximo encontro continua com seu prazo e seu custo; esta consulta não marca presença nele."
+        else:
+            call copa_outra_voz(_("O que já foi revisado está guardado. O próximo encontro continua com seu prazo e seu custo; esta consulta não marca presença nele.")) from _copa_voz_revisado
     elif im_semana_atual >= 8:
-        copa_renato "Fechamos as três rodadas. Agora estamos guardando os avisos. O histórico continua aberto."
-    else:
+        if "copa_renato" in favor_presentes("copa_mesa", im_semana_atual):
+            copa_renato "Fechamos as três rodadas. Agora estamos guardando os avisos. O histórico continua aberto."
+        else:
+            call copa_outra_voz(_("Fechamos as três rodadas. Agora estamos guardando os avisos. O histórico continua aberto.")) from _copa_voz_fechamento
+    elif "copa_danilo" in favor_presentes("copa_mesa", im_semana_atual):
         copa_danilo "A terceira rodada ainda vai acontecer neste sábado. Por enquanto, o relato é da segunda."
+    else:
+        call copa_outra_voz(_("A terceira rodada ainda vai acontecer neste sábado. Por enquanto, o relato é da segunda.")) from _copa_voz_terceira
     if _copa_registro["etapas"]:
         call copa_consultar
     return resultado_anterior

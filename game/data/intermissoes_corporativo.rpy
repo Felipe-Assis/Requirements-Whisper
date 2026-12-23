@@ -19,7 +19,7 @@ init 3 python:
         # ler o motivo) e quem pode aparecer "longe" num balão acinzentado
         # quando não está na agenda da semana (docs/design/mapa-cidade.md 2.3).
         "lugares_fechados": {"subestacao": _("Área restrita: só equipe de campo")},
-        "longe": {"co_solicitante": ("subestacao", "celular", _("em campo, sem sinal"))},
+        "longe": {"co_solicitante": ("subestacao", "celular", _("em campo"))},
         "pois": [
             {"id": "baia", "nome": _("Baia do Compasso"), "lugar": "torre_vertice", "sub": _("12º andar · baia do Compasso"),
              "bg": "compasso_escritorio_tarde",

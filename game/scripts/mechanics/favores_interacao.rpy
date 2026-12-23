@@ -7,14 +7,18 @@ default favores_epilogo_visto = False
 # sempre (o jogador foi até lá); o custo da etapa só entra depois do aceite, e
 # uma etapa interrompida depois de iniciada é cobrada uma vez.
 label favor_executar(op):
-    $ renpy.dynamic("fx_alvo", "fx_resultado", "rw_audio_story", "rw_audio_label")
+    $ renpy.dynamic("fx_alvo", "fx_resultado", "fx_vem", "rw_audio_story", "rw_audio_label")
     $ fx_alvo = favor_op_preparar(op)
     if fx_alvo is None:
         return
+    $ fx_vem = favor_quem_vem(fx_alvo, op)
     call im_deslocar(op) from _favor_deslocar
     $ rw_audio_story = fx_alvo["label"]
     $ im_mostrar_local(op)
     $ favor_op_abrir(fx_alvo, op)
+    if fx_vem:
+        # A pessoa estava em outro lugar do mapa: a cena espera por ela.
+        $ renpy.say(None, __("{{i}}{nome} avisa pelo celular que está a caminho e chega pouco depois de você.{{/i}}").format(nome=fx_vem[0]))
     call expression fx_alvo["label"] pass (etapa=fx_alvo["arg"]) from _favor_conteudo
     $ fx_resultado = _return
     $ localidades_conteudo_limpar()

@@ -198,9 +198,14 @@ label agenda_noite(semana, noite, mesmo_dia=False):
         return
     if im_bloco_concluido(semana, noite):
         return
+    $ renpy.dynamic("agenda_desl")
     if persistent.im_pular:
         if not mesmo_dia:
             $ set_time(18, 30)
+        else:
+            $ agenda_desl = agenda_saida()
+            if agenda_desl is not None:
+                $ advance_minutes(agenda_desl["hora_fim"] - agenda_desl["hora_ini"])
         $ im_iniciar(semana, bloco=noite)
         $ im_pular(semana)
         $ agenda_fechar_noite(semana, noite)
@@ -212,6 +217,11 @@ label agenda_noite(semana, noite, mesmo_dia=False):
     $ renpy.say(None, __("{dia} · semana {n}\nNoite no campus").format(dia=agenda_dia, n=semana))
     if not mesmo_dia:
         $ set_time(18, 30)
+    else:
+        $ agenda_desl = agenda_saida()
+        if agenda_desl is not None:
+            call im_trajeto_telas(agenda_desl) from _agenda_trajeto_campus
+            $ advance_minutes(agenda_desl["hora_fim"] - agenda_desl["hora_ini"])
     $ im_iniciar(semana, bloco=noite)
     call cenario_chegada("predio_projeto") from _cenario_chegada_noite
     scene bg campus_sala_noite

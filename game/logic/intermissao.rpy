@@ -412,6 +412,7 @@ init python:
         store.im_minutos = bloco
         store.im_fim = _im_hm(comeco + bloco)
         store.im_local = d.get("inicio_poi") or im_mapa_dados(rota).get("inicio", "")
+        chat_equipe_do_bloco()
         reg["bloco"] = bloco
         reg["descontos"] = descontos
         reg["energia_inicio"] = store.energia_semana
@@ -447,10 +448,20 @@ init python:
         },
     }
 
+    # Quando o trajeto passa da hora que a narração acima cita: (hora limite, narração).
+    IM_VOLTA_ATRASADA = {
+        "saude": {4: ((15, 0), _("Passa das três quando você volta para a sua mesa.")),
+                  8: ((12, 30), _("Você alcança a equipe na portaria, já na hora do almoço."))},
+        "corporativo": {4: ((16, 0), _("Passa das quatro quando você volta para a baia."))},
+    }
+
     def im_volta_ao_trabalho(semana, rota=None):
         """Narração da volta à equipe, ou "" quando encerrar é ir para casa."""
         if store.im_bloco_atual in ("terca", "quinta"):
             return ""
+        limite, atrasada = IM_VOLTA_ATRASADA.get(im_rota(rota), {}).get(semana, (None, ""))
+        if limite and (store.game_hour, store.game_minute) > limite:
+            return atrasada
         return IM_VOLTA_AO_TRABALHO.get(im_rota(rota), {}).get(semana, "")
 
     def im_encerrar_cedo(semana, rota=None):
@@ -473,6 +484,7 @@ init python:
             reg["energia_fim"] = store.energia_semana
             reg["concluida"] = True
         _im_agregar(semana, rota)
+        chat_equipe_devolver()
         store.energia_mostrar = True
         store.im_semana_atual = 0
         store.im_minutos = 0
@@ -586,16 +598,28 @@ init python:
     def im_deslocamento_casa_info(rota=None):
         """
         Volta para casa ao encerrar o tempo livre (mapa-cidade.md §2.3 e
-        §4.3): mesma sequência, mas sem cobrar minutos (o relógio não anda).
+        §4.3): mesma sequência, com o relógio andando, sem cobrar do tempo livre.
         None se o jogador não está num lugar ou já está em casa.
         """
         lo = im_lugar_do_poi(store.im_local, rota)
         if not lo or lo == MAPA_CASA:
             return None
-        minutos, meio = im_trajeto_lugares(lo, MAPA_CASA) or (40, "onibus")
-        t = {"minutos": minutos, "meio": meio, "de": lo, "para": MAPA_CASA}
-        return _im_desl_info(t, __(MAPA_LUGARES[lo]["nome"]), __(MAPA_LUGARES[MAPA_CASA]["nome"]),
+        return im_deslocamento_livre(lo, MAPA_CASA)
+
+    def im_deslocamento_livre(de, para):
+        """Trajeto entre dois lugares fora do orçamento do tempo livre: só o relógio anda."""
+        minutos, meio = im_trajeto_lugares(de, para) or (40, "onibus")
+        t = {"minutos": minutos, "meio": meio, "de": de, "para": para}
+        return _im_desl_info(t, __(MAPA_LUGARES[de]["nome"]), __(MAPA_LUGARES[para]["nome"]),
                              MAPA_SOM_PORTA, cobra=False)
+
+    def im_deslocamento_trabalho_info(rota=None):
+        """Volta à equipe ao encerrar: None se o jogador já está no prédio dela."""
+        lo = im_lugar_do_poi(store.im_local, rota)
+        ld = im_lugar_do_poi(im_mapa_dados(rota).get("inicio"), rota)
+        if not lo or not ld or lo == ld:
+            return None
+        return im_deslocamento_livre(lo, ld)
 
     def _im_desl_info(t, de, para, chegada, cobra):
         meio = MAPA_MEIOS.get(t["meio"], {}) if t["meio"] else {}
@@ -604,9 +628,9 @@ init python:
             partes.append(__("{n} min").format(n=t["minutos"]))
         texto = " · ".join(partes)
         ini = _im_minutos_do_dia()
-        fim = ini + (t["minutos"] if cobra else 0)
+        fim = ini + t["minutos"]
         texto_curto = texto
-        if cobra:
+        if cobra or t["minutos"]:
             texto_curto += " · %s → %s" % (im_hora_texto(_im_hm(ini)), im_hora_texto(_im_hm(fim)))
         som = meio.get("som")
         imagem = None
@@ -623,7 +647,7 @@ init python:
             "som": som if som and renpy.loadable(som) else None,
             "volume": meio.get("volume", 1.0),
             "som_chegada": chegada if chegada and renpy.loadable(chegada) else None,
-            "hora_ini": ini, "hora_fim": fim, "relogio": cobra,
+            "hora_ini": ini, "hora_fim": fim, "relogio": cobra or bool(t["minutos"]),
             "duracao": _im_duracao_transicao(t["minutos"]),
         }
 
@@ -1012,8 +1036,7 @@ init python:
             elif op["poi"] == "favor_cine_foyer":
                 etapa = "retorno" if "evento" in favor_estado("cineclube")["etapas"] else "preparar"
                 localidades_conteudo_mostrar("foyer", etapa)
-                agenda = convivencia_agenda() if "convivencia_agenda" in globals() else {}
-                if not any(e["cid"] == "favor_celina" and e["poi"] != op["poi"] for e in agenda.values()):
+                if celina_no_foyer():
                     celina_mostrar("preparo", "conferir")
 
     def im_tocar_musica(rota=None):

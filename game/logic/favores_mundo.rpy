@@ -635,6 +635,8 @@ init 6 python:
 
     # ---------------- pessoas nos balões do mapa ----------------
 
+    COPA_TRIO = ("copa_tomas", "copa_danilo", "copa_renato")
+
     def favor_pessoa_participa(cid, alvo):
         pessoa = FAVORES_PESSOAS[cid]
         return alvo["favor"] in pessoa["favores"] and ("etapas" not in pessoa or alvo["etapa"] in pessoa["etapas"])
@@ -648,24 +650,55 @@ init 6 python:
             ocupados.update(cid for cid in FAVORES_PESSOAS if favor_pessoa_participa(cid, a))
         return ocupados
 
+    def _favor_montar_alvos_pessoas():
+        saida = []
+        for alvo, poi in FAVORES_ALVOS:
+            a = favor_alvo(alvo)
+            pessoas = [cid for cid in FAVORES_PESSOAS if favor_pessoa_participa(cid, a)]
+            if pessoas and not a["jardim"] and a["favor"] != "copa_aterro":
+                saida.append((a, poi, pessoas))
+        return saida
+
+    FAVORES_ALVOS_PESSOAS = _favor_montar_alvos_pessoas()
+
+    def favor_locais(semana):
+        """{pessoa: POI} dos favores aceitos com etapa aberta. Cada pessoa fica num lugar só: durante uma
+        etapa, onde ela acontece; fora dela, na primeira etapa aberta (a mostra vem antes da prova). O trio
+        da copa fica na mesa quando nada o chama para outro lugar."""
+        if store.im_semana_atual != semana:
+            return {}
+        locais = {}
+        ctx = store.favores_ctx
+        if ctx and store.im_local:
+            for cid, pessoa in FAVORES_PESSOAS.items():
+                if ctx["favor"] in pessoa["favores"] and ("etapas" not in pessoa or ctx["etapa"] in pessoa["etapas"]):
+                    locais[cid] = store.im_local
+        for a, poi, pessoas in FAVORES_ALVOS_PESSOAS:
+            # O mapa consulta isto por sala: só os favores aceitos chegam à verificação da etapa.
+            if favor_aceito(a["favor"]) and favor_etapa_bloqueio(a, semana) is None:
+                for cid in pessoas:
+                    locais.setdefault(cid, poi)
+        if 3 <= semana <= 8 and store.im_bloco_atual in FAVORES_BLOCOS:
+            for cid in COPA_TRIO:
+                locais.setdefault(cid, "copa_mesa")
+        return locais
+
     def favor_presentes_missao(poi_id, semana):
         """Quem está no local agora por causa de um favor já aceito e de uma etapa aberta.
         Ter o nome no registro não conta como encontro: sem aceite e sem etapa aberta, ninguém aparece."""
-        if store.im_semana_atual != semana:
+        locais = favor_locais(semana)
+        if poi_id == "copa_mesa":
+            return [cid for cid in COPA_TRIO if locais.get(cid) == poi_id]
+        return [cid for cid in FAVORES_PESSOAS if locais.get(cid) == poi_id]
+
+    def favor_quem_vem(a, op):
+        """Nomes de quem participa da etapa e está em outro lugar da cidade: chega depois do jogador."""
+        if not favor_aceito(a["favor"]):
             return []
-        presentes = []
-        if poi_id == "copa_mesa" and 3 <= semana <= 8 and store.im_bloco_atual in FAVORES_BLOCOS:
-            return ["copa_tomas", "copa_danilo", "copa_renato"]
-        for alvo, poi in FAVORES_ALVOS:
-            if poi != poi_id:
-                continue
-            a = favor_alvo(alvo)
-            if a["jardim"] or not favor_aceito(a["favor"]) or favor_etapa_bloqueio(a, semana) is not None:
-                continue
-            for cid, pessoa in FAVORES_PESSOAS.items():
-                if favor_pessoa_participa(cid, a) and cid not in presentes:
-                    presentes.append(cid)
-        return presentes
+        locais = favor_locais(store.im_semana_atual)
+        aqui = im_lugar_do_poi(op["poi"])
+        return [im_nome(cid) for cid in FAVORES_PESSOAS if favor_pessoa_participa(cid, a) and cid in locais
+                and im_lugar_do_poi(locais[cid]) != aqui]
 
     def favor_presentes(poi_id, semana):
         presentes = favor_presentes_missao(poi_id, semana)

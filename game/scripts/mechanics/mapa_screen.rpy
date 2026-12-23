@@ -825,7 +825,7 @@ screen im_painel_conteudo(lg, focar=True, entrar=True):
                         action Return(("visitar", sala["id"]))
                         sensitive im_visita_disponivel(sala["id"], im_semana_atual)
                 if not sala["gente"]:
-                    text (_("Celina confere o programa no foyer.") if sala["id"] == "favor_cine_foyer" else _("Visitantes observam a exposição; sem conversa disponível agora.") if sala["id"] == "favor_aterro" and "exposicao" in (sala["bg"] or "") else _("Ninguém agora.")) style "nb_dica" size 18
+                    text (_("Celina confere o programa no foyer.") if sala["id"] == "favor_cine_foyer" and celina_no_foyer() else _("Visitantes observam a exposição; sem conversa disponível agora.") if sala["id"] == "favor_aterro" and "exposicao" in (sala["bg"] or "") else _("Ninguém agora.")) style "nb_dica" size 18
                 for p in sala["gente"]:
                     hbox:
                         spacing 12
@@ -972,7 +972,6 @@ screen im_transicao(desl, cartao=False):
                 vbox:
                     text desl["meio_nome"] style "nb_titulo" size 36
                     text desl["texto"] style "nb_texto"
-                # Na volta para casa o tempo livre já acabou: o relógio não anda.
                 if desl.get("relogio", True):
                     if im_animacoes_ligadas():
                         add DynamicDisplayable(im_relogio_anim, desl["hora_ini"], desl["hora_fim"], desl["duracao"]) yalign 0.5

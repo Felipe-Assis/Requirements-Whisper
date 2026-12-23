@@ -131,7 +131,7 @@ testsuite agenda_semanal:
         $ rw_agenda_semana = 2
         run Jump("rw_agenda_virada")
         pause until screen "agenda_virada"
-        assert eval "19:00–20:30" in renpy.get_screen("agenda_virada").scope["abertura"]["noites"]
+        assert eval "19:30–21:00" in renpy.get_screen("agenda_virada").scope["abertura"]["noites"]
         screenshot rw_insp.cap("virada_startup_s2_decisao")
         click id "agenda_virada_rever"
         pause until screen "agenda_semanal"

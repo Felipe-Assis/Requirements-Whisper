@@ -131,7 +131,7 @@ transparente, sem texto. O texto exato de cada prompt está em `tools/arte/monta
 ### 2.3 Lugares sem POI nos documentos de rota
 
 - **`republica`**: não é POI. É o destino de "Encerrar o tempo livre", que no mapa aparece também como ação do lugar
-  ("Ir para casa"). O trajeto de volta não custa minutos (o tempo livre acabou) e vale a regra do Sistemas §1.4: com
+  ("Ir para casa"). O trajeto de volta não gasta tempo livre, só avança o relógio, e vale a regra do Sistemas §1.4: com
   60 min ou mais sobrando, +1 de energia.
 - **`aterro`** (proposta): POI novo `aterro` só no Corporativo, a partir da S2, ação descansar. Motivo: a torre não tem
   nenhum lugar ao ar livre, e é a única rota em que descansar não envolve escolha de distância. Custa 15 min de
@@ -140,8 +140,8 @@ transparente, sem texto. O texto exato de cada prompt está em `tools/arte/monta
 - **`subestacao`**: lugar sempre fechado no Corporativo ("Área restrita: só equipe de campo"), não clicável para
   ações, mas focável para ler o estado. Nas semanas em que o Edson não está na agenda e o jogador já o conhece
   (`contato_co_solicitante`; na prática S4 e S8, porque ele aparece na `co_05`), surge um balão acinzentado "Edson ·
-  subestação · em campo, sem sinal". Dá vida ao mapa e lembra por que o Edson quer acompanhar o
-  chamado pelo celular. Dados opcionais: `"longe": {"co_solicitante": ("subestacao", "celular", _("em campo, sem sinal"))}`.
+  subestação · em campo". Dá vida ao mapa e lembra por que o Edson quer acompanhar o
+  chamado pelo celular. Dados opcionais: `"longe": {"co_solicitante": ("subestacao", "celular", _("em campo"))}`.
 
 ---
 
@@ -204,7 +204,7 @@ cada sala continua sendo o fundo da ação (`bg`), que já existe.
 - **Bairros vizinhos:** 15–25 min (a pé, ônibus ou metrô).
 - **Atravessar a cidade:** 30–40 min (ônibus pela ponte ou metrô + ônibus).
 - A ida é cobrada junto com a ação: custo total = trajeto + ação. Depois da ação o jogador está no lugar novo.
-- O tempo livre começa no lugar-base da rota (o prédio de trabalho). Voltar para casa no fim não custa.
+- O tempo livre começa no lugar-base da rota (o prédio de trabalho). Voltar para casa no fim não sai do tempo livre, mas o relógio anda.
 
 ### 4.2 Tempo entre bairros (minutos e meio)
 
@@ -232,7 +232,7 @@ Exceção: `casarao` ↔ `cafe_esquina` = 0 (mesmo casarão, escada).
 | Startup | bandejão ↔ aceleradora | 25 | ônibus | `transicao_onibus` | `bus.ogg` | `abrindo_porta` |
 | Corporativo | entre andares da torre | 0 | elevador | `transicao_elevador` (1 s) | `ambiente_reuniao.ogg` (provisório) | `xicara_cafe` no café |
 | Corporativo | torre ↔ Aterro (proposta) | 15 | a pé | `transicao_calcada` | `passos.ogg` | — |
-| Todas | qualquer lugar → casa (encerrar) | não cobra | ônibus ou metrô | a do meio | idem | `abrindo_porta` |
+| Todas | qualquer lugar → casa (encerrar) | só no relógio | ônibus ou metrô | a do meio | idem | `abrindo_porta` |
 
 - Tela por meio: ônibus → `transicao_onibus`; metrô → `transicao_metro`; a pé fora do campus → `transicao_calcada`;
   a pé no campus → `transicao_campus`; elevador → `transicao_elevador`; escada → `transicao_escada`. Uma tela por
@@ -337,7 +337,7 @@ texto `#2B2620`; contraste acima de 12:1). Um balão por lugar, nunca por pessoa
   - linha 1: "Davi · 2º andar, mesa da equipe · programando" (nome · `sub` · rótulo da atividade);
   - linha 2 (opcional, menor): a frase da agenda, "esperando o build no celular que trava".
   - Marcas escritas no fim da linha 1: "★ mentoria" e "aceita ajuda".
-- **Longe** (Edson na subestação): balão compacto acinzentado, sem foco próprio; a linha diz "em campo, sem sinal".
+- **Longe** (Edson na subestação): balão compacto acinzentado, sem foco próprio; a linha diz "em campo".
 - O balão sempre diz a atividade em texto; o ícone é reforço.
 
 **Ícones e rótulos de atividade.** A agenda pode trazer `"atividade": {cid: (icone, frase)}` por semana (Startup §1.4).

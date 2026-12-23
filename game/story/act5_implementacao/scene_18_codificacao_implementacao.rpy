@@ -146,7 +146,7 @@ label scene_18_codificacao_implementacao:
         play sound "audio/effects/abrindo_porta.ogg"
         scene bg transito_noite
         with (fade if im_animacoes_ligadas() else None)
-        $ set_time(19, 40)
+        $ time_at_least(19, 40)
         "{i}Já é noite quando você deixa o escritório, com o corpo cansado e o notebook na mochila. Ainda falta terminar parte do módulo...{/i}"
         menu (tipo="trabalho"):
             "Como prefere lidar com o trabalho restante?"

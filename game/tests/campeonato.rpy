@@ -207,6 +207,8 @@ testsuite campeonato:
         advance until eval renpy.get_attributes("copa_tomas") == ("b_reserva",)
         run Function(hud_avisos_limpar)
         screenshot rw_insp.cap("trio_b_revisao_" + rota, maior)
+        advance until screen "choice"
+        click "O Renato, que cuida dos avisos"
         advance until eval renpy.get_attributes("copa_danilo") == ("b_escuta",)
         run Function(hud_avisos_limpar)
         screenshot rw_insp.cap("danilo_escuta_renato_conversa_" + rota, maior)
@@ -361,6 +363,8 @@ testsuite campeonato:
         $ im_local = "copa_mesa"
         $ rw_copa_etapa = "remarcar"
         run Jump("rw_copa_encontro")
+        advance until screen "choice"
+        click "O Renato, que cuida dos avisos"
         advance until screen "copa_site"
         keysym "K_PAGEDOWN"
         click "Aguardar resposta e guardar proposta"

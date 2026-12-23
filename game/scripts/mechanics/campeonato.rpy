@@ -185,7 +185,7 @@ screen copa_mesa_consulta():
     zorder 64
     if renpy.get_screen("im_interior") and im_local == "copa_mesa" and im_bloco_atual in FAVORES_BLOCOS and 3 <= im_semana_atual <= 8:
         if not any(renpy.get_screen(t) for t in ("say", "choice", "copa_site", "favor_folha", "inventory_screen", "notebook_registros", "game_menu")):
-            textbutton _("Conversar sobre a copa · sem nova tarefa"):
+            textbutton (_("Conversar sobre a copa · sem nova tarefa") if favor_presentes("copa_mesa", im_semana_atual) else _("Ler os recados da copa · sem nova tarefa")):
                 id "copa_conversa_publica"
                 style "nb_botao"
                 xpos 180 ypos 195 xmaximum 820

@@ -4,10 +4,15 @@
 label st_08_casa_sem2:
     $ set_available("all")
     if im_retorno_apresentado(2):
+        $ time_at_least(19, 0)
         play music music_home_dreamy fadein 1.5
         scene bg quarto_noite
         with (fade if im_animacoes_ligadas() else None)
         "{i}Sexta à noite. Em casa, você confere as anotações: o almoço duplicado da [NOME_ST_ESTUDANTE], a exclusão com confirmação, o total confiável e as quatro colunas da parede de vidro.{/i}"
+        $ anotacoes_disponiveis.add("st_doc_anotacoes_sem2")
+        window hide
+        call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem2"))
+        window show
         "{i}O celular vibra antes de você fechar o caderno.{/i}"
     else:
         $ set_time(20, 0)

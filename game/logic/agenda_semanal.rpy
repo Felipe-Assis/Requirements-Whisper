@@ -332,12 +332,27 @@ init python:
         if noite not in estado["fechadas"]:
             estado["fechadas"].append(noite)
 
+    # Cenas que terminam tão tarde que o trajeto passa das 18h30 (minutos do dia).
+    AGENDA_CHEGADA_TARDE = {("startup", 2, "quinta"): 19 * 60 + 30, ("corporativo", 3, "quinta"): 19 * 60}
+
+    def agenda_saida(rota=None):
+        """Trajeto do trabalho até o campus, saindo a tempo das 18h30 quando dá. None no mesmo prédio."""
+        de = im_lugar_do_poi(im_mapa_dados(rota).get("inicio"), rota)
+        if not de or de == "predio_projeto":
+            return None
+        minutos = im_deslocamento_livre(de, "predio_projeto")
+        minutos = minutos["hora_fim"] - minutos["hora_ini"]
+        time_at_least(*_im_hm(18 * 60 + 30 - minutos))
+        desl = im_deslocamento_livre(de, "predio_projeto")
+        desl["marcador"] = False
+        return desl
+
     def agenda_janela(semana, noite, rota=None):
         rota = rota or current_route()
         bloco = getattr(store, "im_blocos", {}).get(rota, {}).get(semana, {}).get(noite, {})
         inicio = bloco.get("inicio_hora")
         if inicio is None:
-            inicio = 19 * 60 if rota == "startup" and semana == 2 and noite == "quinta" else 18 * 60 + 30
+            inicio = AGENDA_CHEGADA_TARDE.get((rota, semana, noite), 18 * 60 + 30)
         return "%02d:%02d–%02d:%02d" % (inicio // 60, inicio % 60, (inicio + 90) // 60, (inicio + 90) % 60)
 
     def agenda_motivo_semana(semana, rota=None):

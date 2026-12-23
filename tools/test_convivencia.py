@@ -189,6 +189,7 @@ class ConvivenciaTests(unittest.TestCase):
             'im_poi_bg': lambda *args: 'favor_cine_foyer',
             'renpy': SimpleNamespace(scene=lambda: None, show=lambda *args: None),
             'cenario_servico_mostrar': lambda: None,
+            'favor_locais': lambda semana: {},
             'localidades_conteudo_mostrar': lambda *args: mostrados.append(('conteudo', args)),
             'celina_mostrar': lambda *args: mostrados.append(('celina', args)),
         })

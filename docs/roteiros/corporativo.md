@@ -258,9 +258,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `co_03_casa_sem1` · linha 81 | "Valeu! Vou dar uma olhada e anotar as dúvidas." | `add_friendship_point("co_mentora", 1)` |
-| `co_03_casa_sem1` · linha 85 | "Preciso ler tudo no fim de semana?" | Resposta: co_mentora "(mensagem) Não. Segunda a gente lê junto. Fim de semana é descanso." |
-| `co_03_casa_sem1` · linha 88 | Só curtir a mensagem. | Resposta: "{i}Você curte a mensagem e deixa o celular de lado por um instante.{/i}" |
+| `co_03_casa_sem1` · linha 82 | "Valeu! Vou dar uma olhada e anotar as dúvidas." | `add_friendship_point("co_mentora", 1)` |
+| `co_03_casa_sem1` · linha 86 | "Preciso ler tudo no fim de semana?" | Resposta: co_mentora "(mensagem) Não. Segunda a gente lê junto. Fim de semana é descanso." |
+| `co_03_casa_sem1` · linha 89 | Só curtir a mensagem. | Resposta: "{i}Você curte a mensagem e deixa o celular de lado por um instante.{/i}" |
 
 </details>
 
@@ -273,8 +273,8 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 7 | `co_03_casa_sem1` | `if im_retorno_apresentado(1)` |
-| 11 | `co_03_casa_sem1` | `else` |
-| 23 | `co_03_casa_sem1` | `if not im_retorno_apresentado(1)` |
+| 12 | `co_03_casa_sem1` | `else` |
+| 24 | `co_03_casa_sem1` | `if not im_retorno_apresentado(1)` |
 
 </details>
 
@@ -286,23 +286,23 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 8 | `scene bg quarto_noite` |
-| 14 | `play music music_streets_focused fadein 1.5` |
-| 15 | `scene bg transito_noite` |
-| 18 | `play sound "audio/effects/bus.ogg"` |
-| 25 | `call cenario_chegada("republica", forcar=True) from _co_s1_casa_legada` |
-| 28 | `play music music_home_reflecting fadein 2.0` |
-| 29 | `scene bg cozinha_noite` |
-| 33 | `scene bg cozinha_noite_mesa` |
-| 34 | `show npc_roommate mesa at cozinha_mesa_rafa` |
-| 40 | `scene bg cozinha_noite` |
-| 41 | `show npc_roommate base_thinking at compasso_posicao(right_zoom)` |
-| 45 | `show npc_roommate base_positive` |
-| 51 | `scene bg quarto_noite` |
-| 55 | `scene bg quarto_noite_mesa` |
-| 66 | `scene bg quarto_noite` |
-| 72 | `show co_mentora portrait at retrato_remoto` |
-| 100 | `scene black` |
+| 9 | `scene bg quarto_noite` |
+| 15 | `play music music_streets_focused fadein 1.5` |
+| 16 | `scene bg transito_noite` |
+| 19 | `play sound "audio/effects/bus.ogg"` |
+| 26 | `call cenario_chegada("republica", forcar=True) from _co_s1_casa_legada` |
+| 29 | `play music music_home_reflecting fadein 2.0` |
+| 30 | `scene bg cozinha_noite` |
+| 34 | `scene bg cozinha_noite_mesa` |
+| 35 | `show npc_roommate mesa at cozinha_mesa_rafa` |
+| 41 | `scene bg cozinha_noite` |
+| 42 | `show npc_roommate base_thinking at compasso_posicao(right_zoom)` |
+| 46 | `show npc_roommate base_positive` |
+| 52 | `scene bg quarto_noite` |
+| 56 | `scene bg quarto_noite_mesa` |
+| 67 | `scene bg quarto_noite` |
+| 73 | `show co_mentora portrait at retrato_remoto` |
+| 101 | `scene black` |
 
 </details>
 
@@ -314,11 +314,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 25 | `co_03_casa_sem1` | `call cenario_chegada("republica", forcar=True) from _co_s1_casa_legada` |
-| 37 | `co_03_casa_sem1` | `call convivencia_trocar_contato("npc_roommate")` |
-| 63 | `co_03_casa_sem1` | `call screen av_documento_tela(anotacoes_documento("co_doc_anotacoes_sem1"))` |
-| 71 | `co_03_casa_sem1` | `call mensagem_recebida_entrada("co_mentora") from _feedback_co_03_casa_sem1_62` |
-| 94 | `co_03_casa_sem1` | `call screen contacts_screen` |
+| 26 | `co_03_casa_sem1` | `call cenario_chegada("republica", forcar=True) from _co_s1_casa_legada` |
+| 38 | `co_03_casa_sem1` | `call convivencia_trocar_contato("npc_roommate")` |
+| 64 | `co_03_casa_sem1` | `call screen av_documento_tela(anotacoes_documento("co_doc_anotacoes_sem1"))` |
+| 72 | `co_03_casa_sem1` | `call mensagem_recebida_entrada("co_mentora") from _feedback_co_03_casa_sem1_62` |
+| 95 | `co_03_casa_sem1` | `call screen contacts_screen` |
 
 </details>
 
@@ -734,9 +734,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `co_08_casa_sem2` · linha 59 | Tombado pelo patrimônio. Ninguém mexe. | `add_friendship_point("co_dev", 1)` |
-| `co_08_casa_sem2` · linha 63 | Encaminho ao [NOME_CO_LEGADO] pedindo a história completa. | `add_friendship_point("co_legado", 1)`; `call mensagem_recebida_entrada("co_legado") from _feedback_co_08_casa_sem2_60` |
-| `co_08_casa_sem2` · linha 75 | Não respondo hoje. | Resposta: "{i}A foto arranca uma risada. Você deixa o celular na mesa e decide responder na segunda.{/i}" |
+| `co_08_casa_sem2` · linha 60 | Tombado pelo patrimônio. Ninguém mexe. | `add_friendship_point("co_dev", 1)` |
+| `co_08_casa_sem2` · linha 64 | Encaminho ao [NOME_CO_LEGADO] pedindo a história completa. | `add_friendship_point("co_legado", 1)`; `call mensagem_recebida_entrada("co_legado") from _feedback_co_08_casa_sem2_60` |
+| `co_08_casa_sem2` · linha 76 | Não respondo hoje. | Resposta: "{i}A foto arranca uma risada. Você deixa o celular na mesa e decide responder na segunda.{/i}" |
 
 </details>
 
@@ -749,8 +749,8 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 8 | `co_08_casa_sem2` | `if im_retorno_apresentado(2)` |
-| 13 | `co_08_casa_sem2` | `else` |
-| 24 | `co_08_casa_sem2` | `if not im_retorno_apresentado(2)` |
+| 14 | `co_08_casa_sem2` | `else` |
+| 25 | `co_08_casa_sem2` | `if not im_retorno_apresentado(2)` |
 
 </details>
 
@@ -762,19 +762,19 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 9 | `play music music_home_dreamy fadein 1.5` |
-| 10 | `scene bg quarto_noite` |
-| 16 | `play music music_streets_focused fadein 1.0` |
-| 17 | `scene bg transito_noite` |
-| 20 | `play sound "audio/effects/bus.ogg"` |
-| 26 | `call cenario_chegada("republica", forcar=True) from _co_s2_casa_legada` |
-| 28 | `play music music_home_dreamy fadein 1.5` |
-| 29 | `scene bg quarto_noite` |
-| 33 | `scene bg quarto_noite_mesa` |
-| 45 | `scene bg quarto_noite` |
-| 50 | `show co_dev portrait at retrato_remoto` |
-| 67 | `show co_legado portrait at retrato_remoto` |
-| 96 | `scene black` |
+| 10 | `play music music_home_dreamy fadein 1.5` |
+| 11 | `scene bg quarto_noite` |
+| 17 | `play music music_streets_focused fadein 1.0` |
+| 18 | `scene bg transito_noite` |
+| 21 | `play sound "audio/effects/bus.ogg"` |
+| 27 | `call cenario_chegada("republica", forcar=True) from _co_s2_casa_legada` |
+| 29 | `play music music_home_dreamy fadein 1.5` |
+| 30 | `scene bg quarto_noite` |
+| 34 | `scene bg quarto_noite_mesa` |
+| 46 | `scene bg quarto_noite` |
+| 51 | `show co_dev portrait at retrato_remoto` |
+| 68 | `show co_legado portrait at retrato_remoto` |
+| 97 | `scene black` |
 
 </details>
 
@@ -786,12 +786,12 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 26 | `co_08_casa_sem2` | `call cenario_chegada("republica", forcar=True) from _co_s2_casa_legada` |
-| 42 | `co_08_casa_sem2` | `call screen av_documento_tela(anotacoes_documento("co_doc_anotacoes_sem2"))` |
-| 49 | `co_08_casa_sem2` | `call mensagem_recebida_entrada("co_dev") from _feedback_co_08_casa_sem2_44` |
-| 66 | `co_08_casa_sem2` | `call mensagem_recebida_entrada("co_legado") from _feedback_co_08_casa_sem2_60` |
-| 83 | `co_08_casa_sem2` | `call momento_mudei_de_numero from _momento_numero_corporativo` |
-| 86 | `co_08_casa_sem2` | `call screen contacts_screen` |
+| 27 | `co_08_casa_sem2` | `call cenario_chegada("republica", forcar=True) from _co_s2_casa_legada` |
+| 43 | `co_08_casa_sem2` | `call screen av_documento_tela(anotacoes_documento("co_doc_anotacoes_sem2"))` |
+| 50 | `co_08_casa_sem2` | `call mensagem_recebida_entrada("co_dev") from _feedback_co_08_casa_sem2_44` |
+| 67 | `co_08_casa_sem2` | `call mensagem_recebida_entrada("co_legado") from _feedback_co_08_casa_sem2_60` |
+| 84 | `co_08_casa_sem2` | `call momento_mudei_de_numero from _momento_numero_corporativo` |
+| 87 | `co_08_casa_sem2` | `call screen contacts_screen` |
 
 </details>
 
@@ -1094,9 +1094,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `co_12_casa_sem3` · linha 65 | Quem são os outros da foto? | `add_friendship_point("co_legado", 1)` |
-| `co_12_casa_sem3` · linha 69 | Dá para colocar essa foto no wiki do SGC? | `add_friendship_point("co_qualidade", 1)`; `call mensagem_recebida_entrada("co_qualidade") from _feedback_co_12_casa_sem3_53` |
-| `co_12_casa_sem3` · linha 76 | Curtir a foto. | Resposta: "{i}Você deixa um coração na foto. [NOME_CO_LEGADO] responde com um polegar e mais nada, como bom veterano.{/i}" |
+| `co_12_casa_sem3` · linha 66 | Quem são os outros da foto? | `add_friendship_point("co_legado", 1)` |
+| `co_12_casa_sem3` · linha 70 | Dá para colocar essa foto no wiki do SGC? | `add_friendship_point("co_qualidade", 1)`; `call mensagem_recebida_entrada("co_qualidade") from _feedback_co_12_casa_sem3_53` |
+| `co_12_casa_sem3` · linha 77 | Curtir a foto. | Resposta: "{i}Você deixa um coração na foto. [NOME_CO_LEGADO] responde com um polegar e mais nada, como bom veterano.{/i}" |
 
 </details>
 
@@ -1109,14 +1109,14 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 8 | `co_12_casa_sem3` | `if im_retorno_apresentado(3)` |
-| 13 | `co_12_casa_sem3` | `if co_escrita_status == "rascunho"` |
-| 15 | `co_12_casa_sem3` | `else` |
-| 17 | `co_12_casa_sem3` | `else` |
-| 25 | `co_12_casa_sem3` | `if co_escrita_status == "rascunho"` |
-| 28 | `co_12_casa_sem3` | `if co_escrita_status == "rascunho"` |
-| 32 | `co_12_casa_sem3` | `else` |
-| 36 | `co_12_casa_sem3` | `if im_retorno_apresentado(3)` |
-| 39 | `co_12_casa_sem3` | `else` |
+| 14 | `co_12_casa_sem3` | `if co_escrita_status == "rascunho"` |
+| 16 | `co_12_casa_sem3` | `else` |
+| 18 | `co_12_casa_sem3` | `else` |
+| 26 | `co_12_casa_sem3` | `if co_escrita_status == "rascunho"` |
+| 29 | `co_12_casa_sem3` | `if co_escrita_status == "rascunho"` |
+| 33 | `co_12_casa_sem3` | `else` |
+| 37 | `co_12_casa_sem3` | `if im_retorno_apresentado(3)` |
+| 40 | `co_12_casa_sem3` | `else` |
 
 </details>
 
@@ -1128,16 +1128,16 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 10 | `play music music_home_reflecting fadein 1.5` |
-| 11 | `scene bg quarto_noite` |
-| 20 | `play music music_streets_focused fadein 1.0` |
-| 21 | `scene bg transito_noite` |
-| 42 | `play music music_home_reflecting fadein 1.5` |
-| 43 | `scene bg quarto_noite` |
-| 48 | `scene bg quarto_noite_mesa` |
-| 58 | `show co_legado portrait at retrato_remoto` |
-| 73 | `show co_qualidade portrait at retrato_remoto` |
-| 89 | `scene black` |
+| 11 | `play music music_home_reflecting fadein 1.5` |
+| 12 | `scene bg quarto_noite` |
+| 21 | `play music music_streets_focused fadein 1.0` |
+| 22 | `scene bg transito_noite` |
+| 43 | `play music music_home_reflecting fadein 1.5` |
+| 44 | `scene bg quarto_noite` |
+| 49 | `scene bg quarto_noite_mesa` |
+| 59 | `show co_legado portrait at retrato_remoto` |
+| 74 | `show co_qualidade portrait at retrato_remoto` |
+| 90 | `scene black` |
 
 </details>
 
@@ -1149,10 +1149,10 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 57 | `co_12_casa_sem3` | `call mensagem_recebida_entrada("co_legado") from _feedback_co_12_casa_sem3_39` |
-| 72 | `co_12_casa_sem3` | `call mensagem_recebida_entrada("co_qualidade") from _feedback_co_12_casa_sem3_53` |
-| 85 | `co_12_casa_sem3` | `call presenca_elenco_conversa(3) from _presenca_corporativo_s3` |
-| 86 | `co_12_casa_sem3` | `call screen contacts_screen` |
+| 58 | `co_12_casa_sem3` | `call mensagem_recebida_entrada("co_legado") from _feedback_co_12_casa_sem3_39` |
+| 73 | `co_12_casa_sem3` | `call mensagem_recebida_entrada("co_qualidade") from _feedback_co_12_casa_sem3_53` |
+| 86 | `co_12_casa_sem3` | `call presenca_elenco_conversa(3) from _presenca_corporativo_s3` |
+| 87 | `co_12_casa_sem3` | `call screen contacts_screen` |
 
 </details>
 

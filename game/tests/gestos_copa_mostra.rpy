@@ -87,6 +87,8 @@ testsuite gestos_copa_mostra:
         $ energia_semana = 8
         $ rw_copa_etapa = "remarcar"
         run Jump("rw_copa_encontro")
+        advance until screen "choice"
+        click "O Renato, que cuida dos avisos"
         advance until screen "copa_site"
         keysym "K_PAGEDOWN"
         screenshot rw_insp.cap("copa_celulares", maior)

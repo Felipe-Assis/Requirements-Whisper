@@ -6,6 +6,7 @@
 label co_12_casa_sem3:
     $ set_available('all')
     if im_retorno_apresentado(3):
+        $ time_at_least(19, 0)
         # A volta de sexta já foi mostrada ao encerrar o tempo livre.
         play music music_home_reflecting fadein 1.5
         scene bg quarto_noite

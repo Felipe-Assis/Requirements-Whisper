@@ -977,14 +977,14 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 225,
+          "line": 232,
           "scope": "def _cv_celina()",
           "text": "\"antonio_orla\": lambda: _cv_escolha(\"academia\", \"preparar\", \"formato\", (\"fluxo_conferido\",)),",
           "declaration": false
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 226,
+          "line": 233,
           "scope": "def _cv_celina()",
           "text": "\"antonio_cafe\": lambda: _cv_escolha(\"academia\", \"continuidade\", \"visita\"),",
           "declaration": false
@@ -1188,7 +1188,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 225,
+          "line": 232,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -1200,7 +1200,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 226,
+          "line": 233,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -1563,7 +1563,7 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 227,
+          "line": 234,
           "scope": "def _cv_celina()",
           "text": "\"bento_aterro\": lambda: _cv_escolha(\"animais\", \"continuidade\", \"passeio\"),",
           "declaration": false
@@ -1783,7 +1783,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 227,
+          "line": 234,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -4062,7 +4062,7 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 171,
+          "line": 178,
           "scope": "def _cv_sergio()",
           "text": "escolhas = favor_estado(\"catalogo\")",
           "declaration": false
@@ -4380,7 +4380,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 171,
+          "line": 178,
           "scene": "def _cv_sergio()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -5087,14 +5087,14 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 208,
+          "line": 215,
           "scope": "def _cv_celina()",
           "text": "formato = _cv_escolha(\"cineclube\", \"evento\", \"formato\")",
           "declaration": false
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 210,
+          "line": 217,
           "scope": "def _cv_celina()",
           "text": "if formato == \"comentada\" and favor_estado(\"cineclube\")[\"escolhas\"].get(\"trecho_autorizado\") is not True:",
           "declaration": false
@@ -5122,7 +5122,7 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1013,
+          "line": 1037,
           "scope": "def im_mostrar_local(op, rota=None)",
           "text": "etapa = \"retorno\" if \"evento\" in favor_estado(\"cineclube\")[\"etapas\"] else \"preparar\"",
           "declaration": false
@@ -5457,7 +5457,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 208,
+          "line": 215,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -5469,7 +5469,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 210,
+          "line": 217,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -5517,7 +5517,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1013,
+          "line": 1037,
           "scene": "def im_mostrar_local(op, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -6115,14 +6115,14 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 217,
+          "line": 224,
           "scope": "def _cv_celina()",
           "text": "\"nina_cafe\": lambda: _cv_escolha(\"concurso_joice\", \"preparar\", \"observacao\", (\"observacao_entregue\",), (\"continuidade\",)),",
           "declaration": false
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 218,
+          "line": 225,
           "scope": "def _cv_celina()",
           "text": "\"nina_cine\": lambda: _cv_escolha(\"concurso_joice\", \"preparar\", \"observacao\", (\"observacao_entregue\",), (\"continuidade\",)),",
           "declaration": false
@@ -6496,7 +6496,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 217,
+          "line": 224,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -6508,7 +6508,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 218,
+          "line": 225,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8077,9 +8077,16 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 189,
+          "line": 196,
           "scope": "def _cv_danilo()",
           "text": "favor = favor_estado(\"copa_aterro\")",
+          "declaration": false
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 669,
+          "scope": "def favor_locais(semana)",
+          "text": "if a[\"favor\"] == \"copa_aterro\":",
           "declaration": false
         },
         {
@@ -8196,7 +8203,7 @@
         },
         {
           "path": "game/story/favores/16_campeonato.rpy",
-          "line": 412,
+          "line": 424,
           "scope": "label copa_visita_publica(resultado_anterior=None)",
           "text": "$ _copa_registro = favor_estado(\"copa_aterro\")",
           "declaration": false
@@ -8284,8 +8291,20 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 189,
+          "line": 196,
           "scene": "def _cv_danilo()",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/favores_mundo.rpy",
+          "line": 669,
+          "scene": "def favor_locais(semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -8488,7 +8507,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/16_campeonato.rpy",
-          "line": 412,
+          "line": 424,
           "scene": "label copa_visita_publica(resultado_anterior=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8660,7 +8679,7 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 177,
+          "line": 184,
           "scope": "def _cv_nair()",
           "text": "favor = favor_estado(\"feira\")",
           "declaration": false
@@ -8929,7 +8948,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 177,
+          "line": 184,
           "scene": "def _cv_nair()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -10824,21 +10843,21 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 220,
+          "line": 227,
           "scope": "def _cv_celina()",
           "text": "\"guto_praca\": lambda: _cv_escolha(\"jantar\", \"preparar\", \"cardapio\", (\"tarefa_encerrada\",)),",
           "declaration": false
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 221,
+          "line": 228,
           "scope": "def _cv_celina()",
           "text": "\"guto_cine\": lambda: _cv_escolha(\"jantar\", \"preparar\", \"cardapio\", (\"tarefa_encerrada\",)),",
           "declaration": false
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 222,
+          "line": 229,
           "scope": "def _cv_celina()",
           "text": "\"lia_praca\": lambda: _cv_escolha(\"jantar\", \"preparar\", \"tarefa\", (\"tarefa_encerrada\",)),",
           "declaration": false
@@ -11133,7 +11152,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 220,
+          "line": 227,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -11145,7 +11164,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 221,
+          "line": 228,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -11157,7 +11176,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 222,
+          "line": 229,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -14356,7 +14375,7 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 224,
+          "line": 231,
           "scope": "def _cv_celina()",
           "text": "\"nara_aterro\": lambda: _cv_escolha(\"portfolio\", \"preparar\", \"abertura\", (\"aprovado\",)),",
           "declaration": false
@@ -14632,7 +14651,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 224,
+          "line": 231,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -18278,7 +18297,7 @@
         },
         {
           "path": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 156,
+          "line": 160,
           "scope": "screen favor_explorar(sala)",
           "text": "key \"game_menu\" action Return()",
           "declaration": false
@@ -18885,7 +18904,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 156,
+          "line": 160,
           "scene": "screen favor_explorar(sala)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -20165,7 +20184,7 @@
         },
         {
           "path": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 156,
+          "line": 160,
           "scope": "screen favor_explorar(sala)",
           "text": "key \"game_menu\" action Return()",
           "declaration": false
@@ -20784,7 +20803,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 156,
+          "line": 160,
           "scene": "screen favor_explorar(sala)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -22139,7 +22158,7 @@
         },
         {
           "path": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 156,
+          "line": 160,
           "scope": "screen favor_explorar(sala)",
           "text": "key \"game_menu\" action Return()",
           "declaration": false
@@ -22758,7 +22777,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 156,
+          "line": 160,
           "scene": "screen favor_explorar(sala)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -24973,7 +24992,7 @@
         },
         {
           "path": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 74,
+          "line": 78,
           "scope": "def favor_quarto_visivel()",
           "text": "and (renpy.showing(\"bg quarto_manha\") or renpy.showing(\"bg quarto_noite\")))",
           "declaration": false
@@ -24994,14 +25013,14 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 265,
+          "line": 271,
           "scope": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "text": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None):",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 275,
+          "line": 281,
           "scope": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "text": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None):",
           "declaration": false
@@ -25092,7 +25111,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 74,
+          "line": 78,
           "scene": "def favor_quarto_visivel()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25128,7 +25147,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 265,
+          "line": 271,
           "scene": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25140,7 +25159,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 275,
+          "line": 281,
           "scene": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25254,7 +25273,7 @@
         },
         {
           "path": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 74,
+          "line": 78,
           "scope": "def favor_quarto_visivel()",
           "text": "and (renpy.showing(\"bg quarto_manha\") or renpy.showing(\"bg quarto_noite\")))",
           "declaration": false
@@ -25408,56 +25427,56 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 8,
+          "line": 9,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 51,
+          "line": 52,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 66,
+          "line": 67,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 10,
+          "line": 11,
           "scope": "label co_08_casa_sem2",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 29,
+          "line": 30,
           "scope": "label co_08_casa_sem2",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 45,
+          "line": 46,
           "scope": "label co_08_casa_sem2",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 11,
+          "line": 12,
           "scope": "label co_12_casa_sem3",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 43,
+          "line": 44,
           "scope": "label co_12_casa_sem3",
           "text": "scene bg quarto_noite",
           "declaration": false
@@ -25506,35 +25525,35 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 8,
+          "line": 9,
           "scope": "label st_08_casa_sem2",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 35,
+          "line": 40,
           "scope": "label st_08_casa_sem2",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 10,
+          "line": 11,
           "scope": "label st_12_casa_sem3",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 32,
+          "line": 33,
           "scope": "label st_12_casa_sem3",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 154,
+          "line": 157,
           "scope": "label st_14_comemoracao",
           "text": "scene bg quarto_noite",
           "declaration": false
@@ -25608,7 +25627,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 74,
+          "line": 78,
           "scene": "def favor_quarto_visivel()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25872,7 +25891,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 8,
+          "line": 9,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25884,7 +25903,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 51,
+          "line": 52,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25896,7 +25915,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 66,
+          "line": 67,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25908,7 +25927,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 10,
+          "line": 11,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25920,7 +25939,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 29,
+          "line": 30,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25932,7 +25951,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 45,
+          "line": 46,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25944,7 +25963,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 11,
+          "line": 12,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25956,7 +25975,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 43,
+          "line": 44,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26040,7 +26059,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 8,
+          "line": 9,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26052,7 +26071,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 35,
+          "line": 40,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26064,7 +26083,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 10,
+          "line": 11,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26076,7 +26095,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 32,
+          "line": 33,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26088,7 +26107,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 154,
+          "line": 157,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29253,7 +29272,7 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 246,
+          "line": 252,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "4: (\"segunda\", (9, 30), \"casarao_reuniao_dia\", _(\"Sala de reuniões\")),",
           "declaration": false
@@ -29289,7 +29308,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 246,
+          "line": 252,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29806,28 +29825,28 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 252,
+          "line": 258,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "1: (\"segunda\", (9, 0), \"compasso_escritorio_manha_ocupado\", _(\"Escritório\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 253,
+          "line": 259,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "2: (\"segunda\", (9, 0), \"compasso_escritorio_manha_ocupado\", _(\"Escritório\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 256,
+          "line": 262,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "5: (\"segunda\", (9, 0), \"compasso_escritorio_manha_ocupado\", _(\"Escritório\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 257,
+          "line": 263,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "6: (\"segunda\", (9, 15), \"compasso_escritorio_manha_ocupado\", _(\"Escritório\")),",
           "declaration": false
@@ -29895,7 +29914,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 252,
+          "line": 258,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29907,7 +29926,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 253,
+          "line": 259,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29919,7 +29938,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 256,
+          "line": 262,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29931,7 +29950,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 257,
+          "line": 263,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -30161,7 +30180,7 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 258,
+          "line": 264,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "7: (\"sexta\", (18, 0), \"compasso_escritorio_noite_ocupado\", _(\"Escritório\")),",
           "declaration": false
@@ -30203,7 +30222,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 258,
+          "line": 264,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -30837,14 +30856,14 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 29,
+          "line": 30,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg cozinha_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 40,
+          "line": 41,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg cozinha_noite",
           "declaration": false
@@ -30897,7 +30916,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 29,
+          "line": 30,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -30909,7 +30928,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 40,
+          "line": 41,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -31854,28 +31873,28 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 236,
+          "line": 242,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "3: (None, (9, 0), \"escritorio_interior_manha_ocupado\", _(\"Escritório\"), _(\"Arquitetura\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 237,
+          "line": 243,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "4: (\"sexta\", (9, 0), \"escritorio_interior_manha_ocupado\", _(\"Escritório\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 239,
+          "line": 245,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "6: (None, (9, 0), \"escritorio_interior_manha_ocupado\", _(\"Escritório\"), _(\"Testes\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 240,
+          "line": 246,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "7: (None, (9, 0), \"escritorio_interior_manha_ocupado\", _(\"Escritório\"), _(\"Implantação\")),",
           "declaration": false
@@ -31992,7 +32011,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 236,
+          "line": 242,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -32004,7 +32023,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 237,
+          "line": 243,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -32016,7 +32035,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 239,
+          "line": 245,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -32028,7 +32047,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 240,
+          "line": 246,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -32571,7 +32590,7 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 238,
+          "line": 244,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "5: (\"segunda\", (14, 10), \"escritorio_interior_tarde_ocupado\", _(\"Escritório\")),",
           "declaration": false
@@ -32756,7 +32775,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 238,
+          "line": 244,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -34167,7 +34186,7 @@
         },
         {
           "path": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 74,
+          "line": 78,
           "scope": "def favor_quarto_visivel()",
           "text": "and (renpy.showing(\"bg quarto_manha\") or renpy.showing(\"bg quarto_noite\")))",
           "declaration": false
@@ -34188,14 +34207,14 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 265,
+          "line": 271,
           "scope": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "text": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None):",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 275,
+          "line": 281,
           "scope": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "text": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None):",
           "declaration": false
@@ -34286,7 +34305,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 74,
+          "line": 78,
           "scene": "def favor_quarto_visivel()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -34322,7 +34341,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 265,
+          "line": 271,
           "scene": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -34334,7 +34353,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 275,
+          "line": 281,
           "scene": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -34493,21 +34512,21 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 15,
+          "line": 16,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg transito_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 17,
+          "line": 18,
           "scope": "label co_08_casa_sem2",
           "text": "scene bg transito_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 21,
+          "line": 22,
           "scope": "label co_12_casa_sem3",
           "text": "scene bg transito_noite",
           "declaration": false
@@ -34528,14 +34547,14 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 16,
+          "line": 21,
           "scope": "label st_08_casa_sem2",
           "text": "scene bg transito_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 20,
+          "line": 21,
           "scope": "label st_12_casa_sem3",
           "text": "scene bg transito_noite",
           "declaration": false
@@ -34605,7 +34624,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 15,
+          "line": 16,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -34617,7 +34636,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 17,
+          "line": 18,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -34629,7 +34648,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 21,
+          "line": 22,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -34665,7 +34684,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 16,
+          "line": 21,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -34677,7 +34696,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 20,
+          "line": 21,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -34729,7 +34748,7 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 33,
+          "line": 34,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg cozinha_noite_mesa",
           "declaration": false
@@ -34784,7 +34803,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 33,
+          "line": 34,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -36500,21 +36519,21 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 55,
+          "line": 56,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg quarto_noite_mesa",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 33,
+          "line": 34,
           "scope": "label co_08_casa_sem2",
           "text": "scene bg quarto_noite_mesa",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 48,
+          "line": 49,
           "scope": "label co_12_casa_sem3",
           "text": "scene bg quarto_noite_mesa",
           "declaration": false
@@ -36528,7 +36547,7 @@
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 37,
+          "line": 38,
           "scope": "label st_12_casa_sem3",
           "text": "scene bg quarto_noite_mesa",
           "declaration": false
@@ -36643,7 +36662,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 55,
+          "line": 56,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -36655,7 +36674,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 33,
+          "line": 34,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -36667,7 +36686,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 48,
+          "line": 49,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -36691,7 +36710,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 37,
+          "line": 38,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -39024,42 +39043,42 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 243,
+          "line": 249,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "1: (\"segunda\", (9, 30), \"startup_coworking_manha\", _(\"Coworking\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 244,
+          "line": 250,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "2: (\"segunda\", (9, 0), \"startup_coworking_manha\", _(\"Coworking\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 245,
+          "line": 251,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "3: (\"segunda\", (10, 0), \"startup_coworking_manha\", _(\"Coworking\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 247,
+          "line": 253,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "5: (\"terca\", (10, 0), \"startup_coworking_manha\", _(\"Coworking\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 248,
+          "line": 254,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "6: (\"quarta\", (9, 0), \"startup_coworking_manha\", _(\"Coworking\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 249,
+          "line": 255,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "7: (\"segunda\", (9, 0), \"startup_coworking_manha\", _(\"Coworking\")),",
           "declaration": false
@@ -39164,67 +39183,67 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 243,
-          "scene": "def im_cena_semana_seguinte(rota, semana)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 244,
-          "scene": "def im_cena_semana_seguinte(rota, semana)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 245,
-          "scene": "def im_cena_semana_seguinte(rota, semana)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 247,
-          "scene": "def im_cena_semana_seguinte(rota, semana)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 248,
-          "scene": "def im_cena_semana_seguinte(rota, semana)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
           "line": 249,
+          "scene": "def im_cena_semana_seguinte(rota, semana)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
+          "line": 250,
+          "scene": "def im_cena_semana_seguinte(rota, semana)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
+          "line": 251,
+          "scene": "def im_cena_semana_seguinte(rota, semana)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
+          "line": 253,
+          "scene": "def im_cena_semana_seguinte(rota, semana)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
+          "line": 254,
+          "scene": "def im_cena_semana_seguinte(rota, semana)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
+          "line": 255,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -39956,21 +39975,21 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 87,
+          "line": 90,
           "scope": "label st_14_comemoracao",
           "text": "scene bg startup_terraco_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 199,
+          "line": 202,
           "scope": "label st_14_lampada",
           "text": "scene bg startup_terraco_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 217,
+          "line": 220,
           "scope": "label st_14_lampada",
           "text": "scene bg startup_terraco_noite",
           "declaration": false
@@ -40063,7 +40082,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 87,
+          "line": 90,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -40075,7 +40094,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 199,
+          "line": 202,
           "scene": "label st_14_lampada",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -40087,7 +40106,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 217,
+          "line": 220,
           "scene": "label st_14_lampada",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -40420,14 +40439,14 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 254,
+          "line": 260,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "3: (\"terca\", (9, 0), \"torre_reuniao_dia\", _(\"Sala de reuniões\")),",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 255,
+          "line": 261,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "4: (\"segunda\", (9, 0), \"torre_reuniao_dia\", _(\"Sala de reuniões\")),",
           "declaration": false
@@ -40508,7 +40527,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 254,
+          "line": 260,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -40520,7 +40539,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 255,
+          "line": 261,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -41630,21 +41649,21 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 15,
+          "line": 16,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg transito_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 17,
+          "line": 18,
           "scope": "label co_08_casa_sem2",
           "text": "scene bg transito_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 21,
+          "line": 22,
           "scope": "label co_12_casa_sem3",
           "text": "scene bg transito_noite",
           "declaration": false
@@ -41665,14 +41684,14 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 16,
+          "line": 21,
           "scope": "label st_08_casa_sem2",
           "text": "scene bg transito_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 20,
+          "line": 21,
           "scope": "label st_12_casa_sem3",
           "text": "scene bg transito_noite",
           "declaration": false
@@ -41742,7 +41761,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 15,
+          "line": 16,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -41754,7 +41773,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 17,
+          "line": 18,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -41766,7 +41785,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 21,
+          "line": 22,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -41802,7 +41821,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 16,
+          "line": 21,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -41814,7 +41833,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 20,
+          "line": 21,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -49063,28 +49082,28 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 151,
+          "line": 158,
           "scope": "def convivencia_mostrar(cid, encontro_id=None)",
           "text": "renpy.show(npc_sprite(cid, \"neutral\"), at_list=[lugar])",
           "declaration": false
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 161,
+          "line": 168,
           "scope": "def convivencia_mostrar(cid, encontro_id=None)",
           "text": "favor_historia_pessoa(cid[len(\"favor_\"):], \"neutral\" if encontro_id == \"antonio_cafe\" else \"retorno_neutral\")",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 739,
+          "line": 765,
           "scope": "def favor_joice_imagem(estado=\"neutral\")",
           "text": "def favor_joice_imagem(estado=\"neutral\"):",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 742,
+          "line": 768,
           "scope": "def favor_joice_imagem(estado=\"neutral\")",
           "text": "for candidato in (estado, \"neutral\"):",
           "declaration": false
@@ -54229,91 +54248,91 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 19,
+          "line": 22,
           "scope": "label st_14_comemoracao",
           "text": "show st_ceo neutral at st_lugar(\"perto\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 26,
+          "line": 29,
           "scope": "label st_14_comemoracao",
           "text": "show st_mentora neutral at st_lugar(\"meio\") behind st_ceo",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 27,
+          "line": 30,
           "scope": "label st_14_comemoracao",
           "text": "show st_mobile neutral at st_lugar(\"caixa\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 43,
+          "line": 46,
           "scope": "label st_14_comemoracao",
           "text": "show st_qualidade neutral at st_lugar(\"caixa\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 67,
+          "line": 70,
           "scope": "label st_14_comemoracao",
           "text": "show st_mobile neutral at st_lugar(\"fundo\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 68,
+          "line": 71,
           "scope": "label st_14_comemoracao",
           "text": "show st_ceo neutral at st_lugar(\"longe\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 89,
+          "line": 92,
           "scope": "label st_14_comemoracao",
           "text": "show st_ceo neutral at st_lugar(\"perto\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 101,
+          "line": 104,
           "scope": "label st_14_comemoracao",
           "text": "show st_techlead neutral at st_lugar(\"caixa\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 108,
+          "line": 111,
           "scope": "label st_14_comemoracao",
           "text": "show st_mentora neutral at st_lugar(\"caixa\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 115,
+          "line": 118,
           "scope": "label st_14_comemoracao",
           "text": "show st_qualidade neutral at st_lugar(\"caixa\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 186,
+          "line": 189,
           "scope": "label st_14_lampada",
           "text": "show st_techlead neutral at st_lugar(\"meio\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 200,
+          "line": 203,
           "scope": "label st_14_lampada",
           "text": "show st_techlead neutral at st_lugar(\"meio\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 201,
+          "line": 204,
           "scope": "label st_14_lampada",
           "text": "show st_ceo neutral at st_lugar(\"caixa\")",
           "declaration": false
@@ -54901,7 +54920,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 151,
+          "line": 158,
           "scene": "def convivencia_mostrar(cid, encontro_id=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -54913,7 +54932,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 161,
+          "line": 168,
           "scene": "def convivencia_mostrar(cid, encontro_id=None)",
           "dialogue": "favor_historia_pessoa(cid[len(\"favor_\"):], \"neutral\" if encontro_id == \"antonio_cafe\" else \"retorno_neutral\")",
           "route": "Não resolvida estaticamente",
@@ -54925,7 +54944,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 739,
+          "line": 765,
           "scene": "def favor_joice_imagem(estado=\"neutral\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -54937,7 +54956,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 742,
+          "line": 768,
           "scene": "def favor_joice_imagem(estado=\"neutral\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63757,7 +63776,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 19,
+          "line": 22,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63769,7 +63788,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 26,
+          "line": 29,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63781,7 +63800,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 27,
+          "line": 30,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63793,7 +63812,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 43,
+          "line": 46,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63805,7 +63824,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 67,
+          "line": 70,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63817,7 +63836,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 68,
+          "line": 71,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63829,7 +63848,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 89,
+          "line": 92,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63841,7 +63860,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 101,
+          "line": 104,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63853,7 +63872,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 108,
+          "line": 111,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63865,7 +63884,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 115,
+          "line": 118,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63877,7 +63896,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 186,
+          "line": 189,
           "scene": "label st_14_lampada",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63889,7 +63908,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 200,
+          "line": 203,
           "scene": "label st_14_lampada",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63901,7 +63920,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 201,
+          "line": 204,
           "scene": "label st_14_lampada",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -68865,7 +68884,7 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 161,
+          "line": 168,
           "scope": "def convivencia_mostrar(cid, encontro_id=None)",
           "text": "favor_historia_pessoa(cid[len(\"favor_\"):], \"neutral\" if encontro_id == \"antonio_cafe\" else \"retorno_neutral\")",
           "declaration": false
@@ -69103,7 +69122,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 161,
+          "line": 168,
           "scene": "def convivencia_mostrar(cid, encontro_id=None)",
           "dialogue": "favor_historia_pessoa(cid[len(\"favor_\"):], \"neutral\" if encontro_id == \"antonio_cafe\" else \"retorno_neutral\")",
           "route": "Não resolvida estaticamente",
@@ -75119,14 +75138,14 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 70,
+          "line": 73,
           "scope": "label st_14_comemoracao",
           "text": "show st_qualidade thinking at st_lugar(\"lado\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 187,
+          "line": 190,
           "scope": "label st_14_lampada",
           "text": "show st_mobile thinking at st_lugar(\"caixa\")",
           "declaration": false
@@ -80902,7 +80921,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 70,
+          "line": 73,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -80914,7 +80933,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 187,
+          "line": 190,
           "scene": "label st_14_lampada",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -81311,105 +81330,105 @@
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 750,
+          "line": 776,
           "scope": "def favor_bg_externo(base)",
           "text": "def favor_bg_externo(base):",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 752,
+          "line": 778,
           "scope": "def favor_bg_externo(base)",
           "text": "for candidato in (\"%s_%s\" % (base, time_period()), base + \"_tarde\"):",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 756,
+          "line": 782,
           "scope": "def favor_bg_externo(base)",
           "text": "FAVORES_DIAG.bg = base + \"_tarde\"",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 757,
+          "line": 783,
           "scope": "def favor_bg_externo(base)",
           "text": "return base + \"_tarde\"",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 710,
+          "line": 734,
           "scope": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "text": "base = favor_base(alvo) if acao == \"favor\" else IM_ACOES[acao]",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 712,
+          "line": 736,
           "scope": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "text": "minutos = base[\"min\"] + desl[\"minutos\"]",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 713,
+          "line": 737,
           "scope": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "text": "e = base[\"energia\"]",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 721,
+          "line": 745,
           "scope": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "text": "n=minutos, a=base[\"min\"], d=desl[\"minutos\"])",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 726,
+          "line": 750,
           "scope": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "text": "partes = [__(\"{n} min\").format(n=base[\"min\"])]",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 730,
+          "line": 754,
           "scope": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "text": "a=base[\"min\"], d=desl[\"minutos\"], meio=meio, n=minutos)",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 734,
+          "line": 758,
           "scope": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "text": "partes.append(__(base[\"recompensa\"]))",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 741,
+          "line": 765,
           "scope": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "text": "\"min_acao\": base[\"min\"], \"min_desloc\": desl[\"minutos\"], \"minutos\": minutos,",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1269,
+          "line": 1292,
           "scope": "def im_validar_dados(rota)",
           "text": "base = pois[dados[\"mapa\"][\"inicio\"]].get(\"lugar\")",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1271,
+          "line": 1294,
           "scope": "def im_validar_dados(rota)",
           "text": "if base in MAPA_LUGARES and lid in MAPA_LUGARES and lid != base and not im_trajeto_lugares(base, lid):",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1272,
+          "line": 1295,
           "scope": "def im_validar_dados(rota)",
           "text": "erros.append(\"%s: sem tempo de %s até %s\" % (rota, base, lid))",
           "declaration": false
@@ -81864,7 +81883,7 @@
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 22,
+          "line": 23,
           "scope": "label co_08_casa_sem2",
           "text": "\"{i}Uma rotina de 2013 fechando chamados sozinha. Um manual que ainda fala de um estado extinto. Um técnico parado um dia inteiro na base, esperando uma resposta que já existia.{/i}\"",
           "declaration": false
@@ -82199,7 +82218,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 750,
+          "line": 776,
           "scene": "def favor_bg_externo(base)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -82211,7 +82230,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 752,
+          "line": 778,
           "scene": "def favor_bg_externo(base)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -82223,7 +82242,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 756,
+          "line": 782,
           "scene": "def favor_bg_externo(base)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -82235,85 +82254,13 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 757,
+          "line": 783,
           "scene": "def favor_bg_externo(base)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
           "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/logic/intermissao.rpy",
-          "line": 710,
-          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/logic/intermissao.rpy",
-          "line": 712,
-          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/logic/intermissao.rpy",
-          "line": 713,
-          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/logic/intermissao.rpy",
-          "line": 721,
-          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "elif minutos > store.im_minutos: / if desl[\"minutos\"]:",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/logic/intermissao.rpy",
-          "line": 726,
-          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/logic/intermissao.rpy",
-          "line": 730,
-          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "if desl[\"minutos\"]:",
           "evidence": []
         },
         {
@@ -82331,7 +82278,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 741,
+          "line": 736,
           "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -82343,7 +82290,79 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1269,
+          "line": 737,
+          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/intermissao.rpy",
+          "line": 745,
+          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "elif minutos > store.im_minutos: / if desl[\"minutos\"]:",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/intermissao.rpy",
+          "line": 750,
+          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/intermissao.rpy",
+          "line": 754,
+          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "if desl[\"minutos\"]:",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/intermissao.rpy",
+          "line": 758,
+          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/intermissao.rpy",
+          "line": 765,
+          "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/intermissao.rpy",
+          "line": 1292,
           "scene": "def im_validar_dados(rota)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -82355,7 +82374,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1271,
+          "line": 1294,
           "scene": "def im_validar_dados(rota)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -82367,7 +82386,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1272,
+          "line": 1295,
           "scene": "def im_validar_dados(rota)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -83147,7 +83166,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 22,
+          "line": 23,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -84682,21 +84701,21 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 72,
+          "line": 73,
           "scope": "label co_03_casa_sem1",
           "text": "show co_mentora portrait at retrato_remoto",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 50,
+          "line": 51,
           "scope": "label co_08_casa_sem2",
           "text": "show co_dev portrait at retrato_remoto",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 67,
+          "line": 68,
           "scope": "label co_08_casa_sem2",
           "text": "show co_legado portrait at retrato_remoto",
           "declaration": false
@@ -84710,14 +84729,14 @@
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 58,
+          "line": 59,
           "scope": "label co_12_casa_sem3",
           "text": "show co_legado portrait at retrato_remoto",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 73,
+          "line": 74,
           "scope": "label co_12_casa_sem3",
           "text": "show co_qualidade portrait at retrato_remoto",
           "declaration": false
@@ -84759,14 +84778,14 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 40,
+          "line": 45,
           "scope": "label st_08_casa_sem2",
           "text": "show st_estudante portrait at retrato_remoto",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 56,
+          "line": 61,
           "scope": "label st_08_casa_sem2",
           "text": "show st_techlead portrait at retrato_remoto",
           "declaration": false
@@ -84794,14 +84813,14 @@
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 72,
+          "line": 73,
           "scope": "label st_12_casa_sem3",
           "text": "show st_qualidade portrait at retrato_remoto",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 161,
+          "line": 164,
           "scope": "label st_14_comemoracao",
           "text": "show st_estudante portrait at retrato_remoto",
           "declaration": false
@@ -85430,7 +85449,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 72,
+          "line": 73,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -85442,7 +85461,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 50,
+          "line": 51,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -85454,7 +85473,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 67,
+          "line": 68,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -85478,7 +85497,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 58,
+          "line": 59,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -85490,7 +85509,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 73,
+          "line": 74,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -85562,7 +85581,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 40,
+          "line": 45,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -85574,7 +85593,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 56,
+          "line": 61,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -85622,7 +85641,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 72,
+          "line": 73,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -85634,7 +85653,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 161,
+          "line": 164,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -88462,7 +88481,7 @@
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 50,
+          "line": 51,
           "scope": "label co_08_casa_sem2",
           "text": "show co_dev portrait at retrato_remoto",
           "declaration": false
@@ -88507,7 +88526,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 50,
+          "line": 51,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -95832,14 +95851,14 @@
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 67,
+          "line": 68,
           "scope": "label co_08_casa_sem2",
           "text": "show co_legado portrait at retrato_remoto",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 58,
+          "line": 59,
           "scope": "label co_12_casa_sem3",
           "text": "show co_legado portrait at retrato_remoto",
           "declaration": false
@@ -95867,7 +95886,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 67,
+          "line": 68,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -95879,7 +95898,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 58,
+          "line": 59,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -98687,7 +98706,7 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 72,
+          "line": 73,
           "scope": "label co_03_casa_sem1",
           "text": "show co_mentora portrait at retrato_remoto",
           "declaration": false
@@ -98715,7 +98734,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 72,
+          "line": 73,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -101294,7 +101313,7 @@
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 73,
+          "line": 74,
           "scope": "label co_12_casa_sem3",
           "text": "show co_qualidade portrait at retrato_remoto",
           "declaration": false
@@ -101322,7 +101341,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 73,
+          "line": 74,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -135568,14 +135587,14 @@
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 747,
+          "line": 773,
           "scope": "def favor_joice_imagem(estado=\"neutral\")",
           "text": "FAVORES_DIAG.joice = \"joice campus_neutral\"",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 748,
+          "line": 774,
           "scope": "def favor_joice_imagem(estado=\"neutral\")",
           "text": "return \"joice campus_neutral\"",
           "declaration": false
@@ -135757,7 +135776,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 747,
+          "line": 773,
           "scene": "def favor_joice_imagem(estado=\"neutral\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -135769,7 +135788,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 748,
+          "line": 774,
           "scene": "def favor_joice_imagem(estado=\"neutral\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -141618,7 +141637,7 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 34,
+          "line": 35,
           "scope": "label co_03_casa_sem1",
           "text": "show npc_roommate mesa at cozinha_mesa_rafa",
           "declaration": false
@@ -141652,7 +141671,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 34,
+          "line": 35,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -144996,28 +145015,28 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 19,
+          "line": 22,
           "scope": "label st_14_comemoracao",
           "text": "show st_ceo neutral at st_lugar(\"perto\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 68,
+          "line": 71,
           "scope": "label st_14_comemoracao",
           "text": "show st_ceo neutral at st_lugar(\"longe\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 89,
+          "line": 92,
           "scope": "label st_14_comemoracao",
           "text": "show st_ceo neutral at st_lugar(\"perto\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 201,
+          "line": 204,
           "scope": "label st_14_lampada",
           "text": "show st_ceo neutral at st_lugar(\"caixa\")",
           "declaration": false
@@ -145467,7 +145486,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 19,
+          "line": 22,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -145479,7 +145498,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 68,
+          "line": 71,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -145491,7 +145510,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 89,
+          "line": 92,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -145503,7 +145522,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 201,
+          "line": 204,
           "scene": "label st_14_lampada",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -147043,14 +147062,14 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 26,
+          "line": 29,
           "scope": "label st_14_comemoracao",
           "text": "show st_mentora neutral at st_lugar(\"meio\") behind st_ceo",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 108,
+          "line": 111,
           "scope": "label st_14_comemoracao",
           "text": "show st_mentora neutral at st_lugar(\"caixa\")",
           "declaration": false
@@ -147744,7 +147763,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 26,
+          "line": 29,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -147756,7 +147775,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 108,
+          "line": 111,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -149913,14 +149932,14 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 27,
+          "line": 30,
           "scope": "label st_14_comemoracao",
           "text": "show st_mobile neutral at st_lugar(\"caixa\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 67,
+          "line": 70,
           "scope": "label st_14_comemoracao",
           "text": "show st_mobile neutral at st_lugar(\"fundo\")",
           "declaration": false
@@ -150536,7 +150555,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 27,
+          "line": 30,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -150548,7 +150567,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 67,
+          "line": 70,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -152058,7 +152077,7 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 187,
+          "line": 190,
           "scope": "label st_14_lampada",
           "text": "show st_mobile thinking at st_lugar(\"caixa\")",
           "declaration": false
@@ -152351,7 +152370,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 187,
+          "line": 190,
           "scene": "label st_14_lampada",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -155419,14 +155438,14 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 69,
+          "line": 72,
           "scope": "label st_14_comemoracao",
           "text": "show st_techlead mureta at st_lugar(\"mureta\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 136,
+          "line": 139,
           "scope": "label st_14_comemoracao",
           "text": "show st_techlead mureta at st_lugar(\"mureta\")",
           "declaration": false
@@ -155441,7 +155460,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 69,
+          "line": 72,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -155453,7 +155472,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 136,
+          "line": 139,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -155729,21 +155748,21 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 101,
+          "line": 104,
           "scope": "label st_14_comemoracao",
           "text": "show st_techlead neutral at st_lugar(\"caixa\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 186,
+          "line": 189,
           "scope": "label st_14_lampada",
           "text": "show st_techlead neutral at st_lugar(\"meio\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 200,
+          "line": 203,
           "scope": "label st_14_lampada",
           "text": "show st_techlead neutral at st_lugar(\"meio\")",
           "declaration": false
@@ -156274,7 +156293,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 101,
+          "line": 104,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -156286,7 +156305,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 186,
+          "line": 189,
           "scene": "label st_14_lampada",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -156298,7 +156317,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 200,
+          "line": 203,
           "scene": "label st_14_lampada",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -156634,7 +156653,7 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 56,
+          "line": 61,
           "scope": "label st_08_casa_sem2",
           "text": "show st_techlead portrait at retrato_remoto",
           "declaration": false
@@ -156662,7 +156681,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 56,
+          "line": 61,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -158141,14 +158160,14 @@
         },
         {
           "path": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 217,
+          "line": 227,
           "scope": "label agenda_noite(semana, noite, mesmo_dia=False)",
           "text": "scene bg campus_sala_noite",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 262,
+          "line": 268,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "return (\"terca\", (18, 30), \"campus_sala_noite\", _(\"Campus\"))",
           "declaration": false
@@ -158194,7 +158213,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 217,
+          "line": 227,
           "scene": "label agenda_noite(semana, noite, mesmo_dia=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -158206,7 +158225,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 262,
+          "line": 268,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "rota == \"saude\"",
@@ -159159,14 +159178,14 @@
         },
         {
           "path": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 217,
+          "line": 227,
           "scope": "label agenda_noite(semana, noite, mesmo_dia=False)",
           "text": "scene bg campus_sala_noite",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 262,
+          "line": 268,
           "scope": "def im_cena_semana_seguinte(rota, semana)",
           "text": "return (\"terca\", (18, 30), \"campus_sala_noite\", _(\"Campus\"))",
           "declaration": false
@@ -159212,7 +159231,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 217,
+          "line": 227,
           "scene": "label agenda_noite(semana, noite, mesmo_dia=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -159224,7 +159243,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 262,
+          "line": 268,
           "scene": "def im_cena_semana_seguinte(rota, semana)",
           "dialogue": null,
           "route": "rota == \"saude\"",
@@ -162143,7 +162162,7 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 149,
+          "line": 156,
           "scope": "def convivencia_mostrar(cid, encontro_id=None)",
           "text": "renpy.show(\"co_supervisora retorno\", tag=\"favor_pessoa\", at_list=[lugar])",
           "declaration": false
@@ -162165,7 +162184,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 149,
+          "line": 156,
           "scene": "def convivencia_mostrar(cid, encontro_id=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -165061,7 +165080,7 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 45,
+          "line": 46,
           "scope": "label co_03_casa_sem1",
           "text": "show npc_roommate base_positive",
           "declaration": false
@@ -165076,7 +165095,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 45,
+          "line": 46,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -165134,7 +165153,7 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 41,
+          "line": 42,
           "scope": "label co_03_casa_sem1",
           "text": "show npc_roommate base_thinking at compasso_posicao(right_zoom)",
           "declaration": false
@@ -165173,7 +165192,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 41,
+          "line": 42,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -165214,7 +165233,7 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 147,
+          "line": 154,
           "scope": "def convivencia_mostrar(cid, encontro_id=None)",
           "text": "renpy.show(\"npc_roommate retorno\", at_list=[lugar])",
           "declaration": false
@@ -165236,7 +165255,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 147,
+          "line": 154,
           "scene": "def convivencia_mostrar(cid, encontro_id=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -167101,7 +167120,7 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 40,
+          "line": 45,
           "scope": "label st_08_casa_sem2",
           "text": "show st_estudante portrait at retrato_remoto",
           "declaration": false
@@ -167122,7 +167141,7 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 161,
+          "line": 164,
           "scope": "label st_14_comemoracao",
           "text": "show st_estudante portrait at retrato_remoto",
           "declaration": false
@@ -167177,7 +167196,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 40,
+          "line": 45,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -167213,7 +167232,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 161,
+          "line": 164,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -167791,14 +167810,14 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 43,
+          "line": 46,
           "scope": "label st_14_comemoracao",
           "text": "show st_qualidade neutral at st_lugar(\"caixa\")",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 115,
+          "line": 118,
           "scope": "label st_14_comemoracao",
           "text": "show st_qualidade neutral at st_lugar(\"caixa\")",
           "declaration": false
@@ -168362,7 +168381,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 43,
+          "line": 46,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -168374,7 +168393,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 115,
+          "line": 118,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -168877,7 +168896,7 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 70,
+          "line": 73,
           "scope": "label st_14_comemoracao",
           "text": "show st_qualidade thinking at st_lugar(\"lado\")",
           "declaration": false
@@ -169170,7 +169189,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 70,
+          "line": 73,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -169399,7 +169418,7 @@
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 72,
+          "line": 73,
           "scope": "label st_12_casa_sem3",
           "text": "show st_qualidade portrait at retrato_remoto",
           "declaration": false
@@ -169421,7 +169440,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 72,
+          "line": 73,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -171601,7 +171620,7 @@
       "references": [
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 543,
+          "line": 555,
           "scope": "def im_preparar_variante(desl, disponivel=None)",
           "text": "(\"metro\", False): \"metro_dia_plataforma\", (\"metro\", True): \"metro_noite_vagao\"}",
           "declaration": false
@@ -171616,7 +171635,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 543,
+          "line": 555,
           "scene": "def im_preparar_variante(desl, disponivel=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -171644,7 +171663,7 @@
       "references": [
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 543,
+          "line": 555,
           "scope": "def im_preparar_variante(desl, disponivel=None)",
           "text": "(\"metro\", False): \"metro_dia_plataforma\", (\"metro\", True): \"metro_noite_vagao\"}",
           "declaration": false
@@ -171659,7 +171678,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 543,
+          "line": 555,
           "scene": "def im_preparar_variante(desl, disponivel=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -171687,7 +171706,7 @@
       "references": [
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 542,
+          "line": 554,
           "scope": "def im_preparar_variante(desl, disponivel=None)",
           "text": "nomes = {(\"onibus\", False): \"onibus_dia_azul\", (\"onibus\", True): \"onibus_noite_vermelho\",",
           "declaration": false
@@ -171702,7 +171721,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 542,
+          "line": 554,
           "scene": "def im_preparar_variante(desl, disponivel=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -171730,7 +171749,7 @@
       "references": [
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 542,
+          "line": 554,
           "scope": "def im_preparar_variante(desl, disponivel=None)",
           "text": "nomes = {(\"onibus\", False): \"onibus_dia_azul\", (\"onibus\", True): \"onibus_noite_vermelho\",",
           "declaration": false
@@ -171745,7 +171764,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 542,
+          "line": 554,
           "scene": "def im_preparar_variante(desl, disponivel=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -176618,7 +176637,7 @@
           "path": "game/data/intermissoes_corporativo.rpy",
           "line": 22,
           "scope": "",
-          "text": "\"longe\": {\"co_solicitante\": (\"subestacao\", \"celular\", _(\"em campo, sem sinal\"))},",
+          "text": "\"longe\": {\"co_solicitante\": (\"subestacao\", \"celular\", _(\"em campo\"))},",
           "declaration": false
         },
         {
@@ -176749,7 +176768,7 @@
         },
         {
           "path": "game/logic/chat_roteiro.rpy",
-          "line": 159,
+          "line": 179,
           "scope": "def chat_roteiro_escolher(cid, assunto_id, escolha_id=None)",
           "text": "store.chat_mode_status = _(\"Conversa pelo celular\")",
           "declaration": false
@@ -176973,7 +176992,7 @@
         },
         {
           "path": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 222,
+          "line": 232,
           "scope": "label agenda_noite(semana, noite, mesmo_dia=False)",
           "text": "$ renpy.say(None, __(\"{{i}}Sua agenda mudou desde a última conversa. O acordo anterior continua no notebook; dá para combinar a mudança com {nome} pelo celular.{{/i}}\").format(nome=agenda_mentora_nome()))",
           "declaration": false
@@ -177011,6 +177030,13 @@
           "line": 435,
           "scope": "screen epilogo_painel(tipo)",
           "text": "textbutton (_(\"Fechar o notebook\") if tipo == \"notebook\" else _(\"Guardar o celular\") if tipo == \"celular\" else _(\"Voltar ao quarto\")):",
+          "declaration": false
+        },
+        {
+          "path": "game/scripts/mechanics/favores_interacao.rpy",
+          "line": 21,
+          "scope": "label favor_executar(op)",
+          "text": "$ renpy.say(None, __(\"{{i}}{nome} avisa pelo celular que está a caminho e chega pouco depois de você.{{/i}}\").format(nome=fx_vem[0]))",
           "declaration": false
         },
         {
@@ -178443,14 +178469,14 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 70,
+          "line": 71,
           "scope": "label co_03_casa_sem1",
           "text": "\"{i}O celular vibra em cima da cama.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 89,
+          "line": 90,
           "scope": "label co_03_casa_sem1",
           "text": "\"{i}Você curte a mensagem e deixa o celular de lado por um instante.{/i}\"",
           "declaration": false
@@ -178485,14 +178511,14 @@
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 76,
+          "line": 77,
           "scope": "label co_08_casa_sem2",
           "text": "\"{i}A foto arranca uma risada. Você deixa o celular na mesa e decide responder na segunda.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 82,
+          "line": 83,
           "scope": "label co_08_casa_sem2",
           "text": "\"{i}Antes de dormir, você pega o celular de novo.{/i}\"",
           "declaration": false
@@ -178506,7 +178532,7 @@
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 26,
+          "line": 27,
           "scope": "label co_12_casa_sem3",
           "text": "\"{i}No celular, você abre o rascunho que guardou na quinta, sobre reabrir chamado. Lido de novo, com a cabeça mais fria:{/i}\"",
           "declaration": false
@@ -178716,21 +178742,21 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 11,
+          "line": 16,
           "scope": "label st_08_casa_sem2",
           "text": "\"{i}O celular vibra antes de você fechar o caderno.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 27,
+          "line": 32,
           "scope": "label st_08_casa_sem2",
           "text": "\"{i}Quando o ônibus entra no túnel, você olha o celular por reflexo. O app está quieto. Desta vez, nada para lançar.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 38,
+          "line": 43,
           "scope": "label st_08_casa_sem2",
           "text": "\"{i}Em casa, mochila na cadeira, tênis largados no canto. O celular vibra antes de você sentar.{/i}\"",
           "declaration": false
@@ -178828,14 +178854,14 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 73,
+          "line": 76,
           "scope": "label st_14_comemoracao",
           "text": "\"{i}Perto do guarda-corpo, Lorena olha o celular, depois a festa, e fala baixinho para você e Otávio:{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 159,
+          "line": 162,
           "scope": "label st_14_comemoracao",
           "text": "\"{i}Em casa, você tira o tênis com cheiro de guaraná e se joga na cama. O celular vibra.{/i}\"",
           "declaration": false
@@ -179077,7 +179103,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/chat_roteiro.rpy",
-          "line": 159,
+          "line": 179,
           "scene": "def chat_roteiro_escolher(cid, assunto_id, escolha_id=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -179461,7 +179487,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 222,
+          "line": 232,
           "scene": "label agenda_noite(semana, noite, mesmo_dia=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -179528,6 +179554,18 @@
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
           "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/favores_interacao.rpy",
+          "line": 21,
+          "scene": "label favor_executar(op)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "if fx_vem:",
           "evidence": []
         },
         {
@@ -181981,7 +182019,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 70,
+          "line": 71,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -181993,7 +182031,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 89,
+          "line": 90,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -182053,7 +182091,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 76,
+          "line": 77,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -182065,7 +182103,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 82,
+          "line": 83,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -182089,7 +182127,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 26,
+          "line": 27,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -182449,7 +182487,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 11,
+          "line": 16,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -182461,7 +182499,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 27,
+          "line": 32,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -182473,7 +182511,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 38,
+          "line": 43,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -182641,7 +182679,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 73,
+          "line": 76,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -182653,7 +182691,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 159,
+          "line": 162,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -183662,14 +183700,14 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1040,
+          "line": 1063,
           "scope": "def im_registrar_extra(rid, rota=None)",
           "text": "notebook (extra): ...\". Não conta em registros_contagem().",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1047,
+          "line": 1070,
           "scope": "def im_registrar_extra(rid, rota=None)",
           "text": "renpy.notify(__(\"Anotado no notebook (extra): {titulo}\").format(titulo=__(e[\"title\"])))",
           "declaration": false
@@ -183704,7 +183742,7 @@
         },
         {
           "path": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 222,
+          "line": 232,
           "scope": "label agenda_noite(semana, noite, mesmo_dia=False)",
           "text": "$ renpy.say(None, __(\"{{i}}Sua agenda mudou desde a última conversa. O acordo anterior continua no notebook; dá para combinar a mudança com {nome} pelo celular.{{/i}}\").format(nome=agenda_mentora_nome()))",
           "declaration": false
@@ -183865,7 +183903,7 @@
         },
         {
           "path": "game/scripts/mechanics/mapa_screen.rpy",
-          "line": 1062,
+          "line": 1061,
           "scope": "screen im_resumo(semana)",
           "text": "text _(\"Registro extra no notebook\") style \"nb_secao\"",
           "declaration": false
@@ -184789,7 +184827,7 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 54,
+          "line": 55,
           "scope": "label co_03_casa_sem1",
           "text": "\"{i}No quarto, você abre o notebook e revisa as anotações da semana.{/i}\"",
           "declaration": false
@@ -184852,14 +184890,14 @@
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 32,
+          "line": 33,
           "scope": "label co_08_casa_sem2",
           "text": "\"{i}No quarto, você larga a mochila e abre o notebook.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 93,
+          "line": 94,
           "scope": "label co_08_casa_sem2",
           "text": "\"{i}Você fecha o notebook e apaga a luz.{/i}\"",
           "declaration": false
@@ -184901,14 +184939,14 @@
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 33,
+          "line": 34,
           "scope": "label co_12_casa_sem3",
           "text": "\"{i}Você lembra do exercício sobre reabrir chamado, que ficou pendente na quinta. O rascunho continua guardado no notebook, esperando uma segunda tentativa.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 47,
+          "line": 48,
           "scope": "label co_12_casa_sem3",
           "text": "\"{i}Em casa, você larga a mochila e abre o notebook. Antes de esquecer, escreve na primeira página da semana:{/i}\"",
           "declaration": false
@@ -185020,14 +185058,14 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 20,
+          "line": 25,
           "scope": "label st_08_casa_sem2",
           "text": "\"{i}Sexta-feira, oito da noite. O ônibus sai de Botafogo devagar, preso no trânsito da praia. Você abre o notebook no colo.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 82,
+          "line": 87,
           "scope": "label st_08_casa_sem2",
           "text": "\"{i}Você fecha o notebook. Na última página, uma frase escrita à mão: \\\"Perguntar pela última vez em que aconteceu.\\\"{/i}\"",
           "declaration": false
@@ -185048,21 +185086,21 @@
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 15,
+          "line": 16,
           "scope": "label st_12_casa_sem3",
           "text": "\"{i}Você abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 36,
+          "line": 37,
           "scope": "label st_12_casa_sem3",
           "text": "\"{i}Em casa, você larga a mochila na cadeira e abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 66,
+          "line": 67,
           "scope": "label st_12_casa_sem3",
           "text": "\"{i}Hoje não. O pedido continua guardado no notebook, e a semana foi longa.{/i}\"",
           "declaration": false
@@ -185076,7 +185114,7 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 158,
+          "line": 161,
           "scope": "label st_14_comemoracao",
           "text": "\"{i}Você põe a lâmpada queimada na mesa, ao lado do notebook. Era a número [jl_feitos['lampada']['numero']] de dezesseis.{/i}\"",
           "declaration": false
@@ -185198,7 +185236,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1040,
+          "line": 1063,
           "scene": "def im_registrar_extra(rid, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -185210,7 +185248,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1047,
+          "line": 1070,
           "scene": "def im_registrar_extra(rid, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -185270,7 +185308,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 222,
+          "line": 232,
           "scene": "label agenda_noite(semana, noite, mesmo_dia=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -185546,7 +185584,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/mapa_screen.rpy",
-          "line": 1062,
+          "line": 1061,
           "scene": "screen im_resumo(semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187130,7 +187168,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 54,
+          "line": 55,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187238,7 +187276,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 32,
+          "line": 33,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187250,7 +187288,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 93,
+          "line": 94,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187322,7 +187360,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 33,
+          "line": 34,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187334,7 +187372,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 47,
+          "line": 48,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187526,7 +187564,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 20,
+          "line": 25,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187538,7 +187576,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 82,
+          "line": 87,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187574,7 +187612,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 15,
+          "line": 16,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187586,7 +187624,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 36,
+          "line": 37,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187598,7 +187636,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 66,
+          "line": 67,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -187622,7 +187660,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 158,
+          "line": 161,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -190617,7 +190655,7 @@
         },
         {
           "path": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 74,
+          "line": 78,
           "scope": "def favor_quarto_visivel()",
           "text": "and (renpy.showing(\"bg quarto_manha\") or renpy.showing(\"bg quarto_noite\")))",
           "declaration": false
@@ -190638,14 +190676,14 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 265,
+          "line": 271,
           "scope": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "text": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None):",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 275,
+          "line": 281,
           "scope": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "text": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None):",
           "declaration": false
@@ -190736,7 +190774,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 74,
+          "line": 78,
           "scene": "def favor_quarto_visivel()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -190772,7 +190810,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 265,
+          "line": 271,
           "scene": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -190784,7 +190822,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 275,
+          "line": 281,
           "scene": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -190923,7 +190961,7 @@
         },
         {
           "path": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 74,
+          "line": 78,
           "scope": "def favor_quarto_visivel()",
           "text": "and (renpy.showing(\"bg quarto_manha\") or renpy.showing(\"bg quarto_noite\")))",
           "declaration": false
@@ -191077,56 +191115,56 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 8,
+          "line": 9,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 51,
+          "line": 52,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 66,
+          "line": 67,
           "scope": "label co_03_casa_sem1",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 10,
+          "line": 11,
           "scope": "label co_08_casa_sem2",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 29,
+          "line": 30,
           "scope": "label co_08_casa_sem2",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 45,
+          "line": 46,
           "scope": "label co_08_casa_sem2",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 11,
+          "line": 12,
           "scope": "label co_12_casa_sem3",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 43,
+          "line": 44,
           "scope": "label co_12_casa_sem3",
           "text": "scene bg quarto_noite",
           "declaration": false
@@ -191175,35 +191213,35 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 8,
+          "line": 9,
           "scope": "label st_08_casa_sem2",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 35,
+          "line": 40,
           "scope": "label st_08_casa_sem2",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 10,
+          "line": 11,
           "scope": "label st_12_casa_sem3",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 32,
+          "line": 33,
           "scope": "label st_12_casa_sem3",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 154,
+          "line": 157,
           "scope": "label st_14_comemoracao",
           "text": "scene bg quarto_noite",
           "declaration": false
@@ -191277,7 +191315,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 74,
+          "line": 78,
           "scene": "def favor_quarto_visivel()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191541,7 +191579,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 8,
+          "line": 9,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191553,7 +191591,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 51,
+          "line": 52,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191565,7 +191603,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 66,
+          "line": 67,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191577,7 +191615,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 10,
+          "line": 11,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191589,7 +191627,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 29,
+          "line": 30,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191601,7 +191639,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 45,
+          "line": 46,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191613,7 +191651,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 11,
+          "line": 12,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191625,7 +191663,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 43,
+          "line": 44,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191709,7 +191747,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 8,
+          "line": 9,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191721,7 +191759,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 35,
+          "line": 40,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191733,7 +191771,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 10,
+          "line": 11,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191745,7 +191783,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 32,
+          "line": 33,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191757,7 +191795,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 154,
+          "line": 157,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -192439,14 +192477,14 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1133,
+          "line": 1156,
           "scope": "def mentoria_avancar(rota=None)",
           "text": "cid = m.get(\"conquista\") or (\"mentoria_conq_\" + rota)",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1336,
+          "line": 1359,
           "scope": "def im_validar_dados(rota)",
           "text": "if (m.get(\"conquista\") or \"mentoria_conq_\" + rota) not in ids_extra:",
           "declaration": false
@@ -192538,7 +192576,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1133,
+          "line": 1156,
           "scene": "def mentoria_avancar(rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -192550,7 +192588,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1336,
+          "line": 1359,
           "scene": "def im_validar_dados(rota)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -193374,7 +193412,7 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 622,
+          "line": 646,
           "scope": "def _im_desl_info(t, de, para, chegada, cobra)",
           "text": "\"imagem\": imagem, \"fundo\": meio.get(\"fundo\"),",
           "declaration": false
@@ -193423,7 +193461,7 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 67,
+          "line": 70,
           "scope": "label st_14_comemoracao",
           "text": "show st_mobile neutral at st_lugar(\"fundo\")",
           "declaration": false
@@ -193510,7 +193548,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 622,
+          "line": 646,
           "scene": "def _im_desl_info(t, de, para, chegada, cobra)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -193594,7 +193632,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 67,
+          "line": 70,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -199217,6 +199255,20 @@
           "declaration": false
         },
         {
+          "path": "game/logic/convivencia.rpy",
+          "line": 115,
+          "scope": "def celina_no_foyer()",
+          "text": "if any(e[\"cid\"] == \"favor_celina\" and e[\"poi\"] != \"favor_cine_foyer\" for e in convivencia_agenda().values()):",
+          "declaration": false
+        },
+        {
+          "path": "game/logic/convivencia.rpy",
+          "line": 117,
+          "scope": "def celina_no_foyer()",
+          "text": "return favor_locais(semana).get(\"favor_celina\", \"favor_cine_foyer\") == \"favor_cine_foyer\"",
+          "declaration": false
+        },
+        {
           "path": "game/logic/favores_mundo.rpy",
           "line": 327,
           "scope": "def _nara_placa(descricao)",
@@ -199225,7 +199277,7 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1012,
+          "line": 1036,
           "scope": "def im_mostrar_local(op, rota=None)",
           "text": "elif op[\"poi\"] == \"favor_cine_foyer\":",
           "declaration": false
@@ -199246,7 +199298,7 @@
         },
         {
           "path": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 154,
+          "line": 158,
           "scope": "screen favor_explorar(sala)",
           "text": "if sala == \"favor_cine_foyer\":",
           "declaration": false
@@ -199255,7 +199307,7 @@
           "path": "game/scripts/mechanics/mapa_screen.rpy",
           "line": 828,
           "scope": "screen im_painel_conteudo(lg, focar=True, entrar=True)",
-          "text": "text (_(\"Celina confere o programa no foyer.\") if sala[\"id\"] == \"favor_cine_foyer\" else _(\"Visitantes observam a exposição; sem conversa disponível agora.\") if sala[\"id\"] == \"favor_aterro\" and \"exposicao\" in (sala[\"bg\"] or \"\") else _(\"Ninguém agora.\")) style \"nb_dica\" size 18",
+          "text": "text (_(\"Celina confere o programa no foyer.\") if sala[\"id\"] == \"favor_cine_foyer\" and celina_no_foyer() else _(\"Visitantes observam a exposição; sem conversa disponível agora.\") if sala[\"id\"] == \"favor_aterro\" and \"exposicao\" in (sala[\"bg\"] or \"\") else _(\"Ninguém agora.\")) style \"nb_dica\" size 18",
           "declaration": false
         },
         {
@@ -199292,6 +199344,30 @@
         },
         {
           "status": "referencia_estatica",
+          "source": "game/logic/convivencia.rpy",
+          "line": 115,
+          "scene": "def celina_no_foyer()",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/convivencia.rpy",
+          "line": 117,
+          "scene": "def celina_no_foyer()",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
           "line": 327,
           "scene": "def _nara_placa(descricao)",
@@ -199305,7 +199381,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1012,
+          "line": 1036,
           "scene": "def im_mostrar_local(op, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -199341,7 +199417,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 154,
+          "line": 158,
           "scene": "screen favor_explorar(sala)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -200717,14 +200793,14 @@
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 762,
+          "line": 788,
           "scope": "def favor_bg_jardim()",
           "text": "FAVORES_DIAG.bg = \"favor_jardim_joice_chuva\"",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 764,
+          "line": 790,
           "scope": "def favor_bg_jardim()",
           "text": "FAVORES_DIAG.bg = \"favor_jardim_joice_noite\" if time_period() == \"noite\" else \"favor_jardim_joice\"",
           "declaration": false
@@ -200802,7 +200878,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 762,
+          "line": 788,
           "scene": "def favor_bg_jardim()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -200814,7 +200890,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 764,
+          "line": 790,
           "scene": "def favor_bg_jardim()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -206806,7 +206882,7 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 180,
+          "line": 187,
           "scope": "def _cv_nair()",
           "text": "item = getattr(store, \"favores_itens\", {}).get(\"feira_luminaria\", {}).get(\"estado\")",
           "declaration": false
@@ -206855,7 +206931,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 180,
+          "line": 187,
           "scene": "def _cv_nair()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -210559,7 +210635,7 @@
       "references": [
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 155,
+          "line": 162,
           "scope": "def convivencia_mostrar(cid, encontro_id=None)",
           "text": "renpy.show(\"celina\", what=rosto_vivo(\"images/favores/personagens/celina_sessao_acolher.png\", \"celina\", \"favor_celina\"), at_list=[lugar])",
           "declaration": false
@@ -210585,7 +210661,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 155,
+          "line": 162,
           "scene": "def convivencia_mostrar(cid, encontro_id=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -211232,14 +211308,14 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 265,
+          "line": 271,
           "scope": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "text": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None):",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 275,
+          "line": 281,
           "scope": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "text": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None):",
           "declaration": false
@@ -211266,7 +211342,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 265,
+          "line": 271,
           "scene": "label im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -211278,7 +211354,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 275,
+          "line": 281,
           "scene": "screen im_indicador_dia(dia, semana, fundo=\"quarto_manha\", contexto=None, fase=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -212620,7 +212696,7 @@
           "path": "game/data/intermissoes_corporativo.rpy",
           "line": 22,
           "scope": "",
-          "text": "\"longe\": {\"co_solicitante\": (\"subestacao\", \"celular\", _(\"em campo, sem sinal\"))},",
+          "text": "\"longe\": {\"co_solicitante\": (\"subestacao\", \"celular\", _(\"em campo\"))},",
           "declaration": false
         },
         {
@@ -213860,7 +213936,7 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 445,
+          "line": 446,
           "scope": "def im_pular(semana, rota=None)",
           "text": "7: _(\"No fim da tarde, você volta à torre para buscar a mochila.\"),",
           "declaration": false
@@ -213923,7 +213999,7 @@
         },
         {
           "path": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 221,
+          "line": 225,
           "scope": "screen favor_explorar(sala)",
           "text": "textbutton (_(\"Deixar à vista no quarto\") if escolhido[\"mover\"] == \"quarto\" else _(\"Guardar na mochila\")):",
           "declaration": false
@@ -214364,21 +214440,21 @@
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 32,
+          "line": 33,
           "scope": "label co_08_casa_sem2",
           "text": "\"{i}No quarto, você larga a mochila e abre o notebook.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 16,
+          "line": 17,
           "scope": "label co_12_casa_sem3",
           "text": "\"{i}Sexta à noite. Em casa, você larga a mochila perto da mesa.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 47,
+          "line": 48,
           "scope": "label co_12_casa_sem3",
           "text": "\"{i}Em casa, você larga a mochila e abre o notebook. Antes de esquecer, escreve na primeira página da semana:{/i}\"",
           "declaration": false
@@ -214413,14 +214489,14 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 38,
+          "line": 43,
           "scope": "label st_08_casa_sem2",
           "text": "\"{i}Em casa, mochila na cadeira, tênis largados no canto. O celular vibra antes de você sentar.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 36,
+          "line": 37,
           "scope": "label st_12_casa_sem3",
           "text": "\"{i}Em casa, você larga a mochila na cadeira e abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}\"",
           "declaration": false
@@ -214636,7 +214712,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 445,
+          "line": 446,
           "scene": "def im_pular(semana, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -214744,7 +214820,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/favores_interacao.rpy",
-          "line": 221,
+          "line": 225,
           "scene": "screen favor_explorar(sala)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -215500,7 +215576,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 32,
+          "line": 33,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -215512,7 +215588,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 16,
+          "line": 17,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -215524,7 +215600,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 47,
+          "line": 48,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -215584,7 +215660,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 38,
+          "line": 43,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -215596,7 +215672,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_12_casa_sem3.rpy",
-          "line": 36,
+          "line": 37,
           "scene": "label st_12_casa_sem3",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -216496,7 +216572,7 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 574,
+          "line": 586,
           "scope": "def im_deslocamento_info(op, rota=None)",
           "text": "if op[\"poi\"] == \"cafe\":",
           "declaration": false
@@ -216859,7 +216935,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 574,
+          "line": 586,
           "scene": "def im_deslocamento_info(op, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -217313,7 +217389,7 @@
           "path": "game/data/intermissoes_corporativo.rpy",
           "line": 22,
           "scope": "",
-          "text": "\"longe\": {\"co_solicitante\": (\"subestacao\", \"celular\", _(\"em campo, sem sinal\"))},",
+          "text": "\"longe\": {\"co_solicitante\": (\"subestacao\", \"celular\", _(\"em campo\"))},",
           "declaration": false
         },
         {
@@ -218232,28 +218308,28 @@
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 685,
+          "line": 711,
           "scope": "def favor_atividade(cid, poi_id, semana)",
           "text": "return (\"conversando\", __(encontro[\"atividade\"]))",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 690,
+          "line": 716,
           "scope": "def favor_atividade(cid, poi_id, semana)",
           "text": "return (FAVORES_SALAS.get(poi_id, {}).get(\"icone\", \"conversando\"), __(favor_etapa_info(a)[\"titulo\"]))",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 691,
+          "line": 717,
           "scope": "def favor_atividade(cid, poi_id, semana)",
           "text": "return (\"conversando\", None)",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 973,
+          "line": 997,
           "scope": "def im_fala_generica(op, rota=None)",
           "text": "return __(\"{{i}}Você passa meia hora conversando com {nome} ({local}).{{/i}}\").format(nome=im_nome(alvo), local=local)",
           "declaration": false
@@ -218330,7 +218406,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 685,
+          "line": 711,
           "scene": "def favor_atividade(cid, poi_id, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -218342,7 +218418,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 690,
+          "line": 716,
           "scene": "def favor_atividade(cid, poi_id, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -218354,7 +218430,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 691,
+          "line": 717,
           "scene": "def favor_atividade(cid, poi_id, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -218366,7 +218442,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 973,
+          "line": 997,
           "scene": "def im_fala_generica(op, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -219100,7 +219176,7 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 975,
+          "line": 999,
           "scope": "def im_fala_generica(op, rota=None)",
           "text": "return __(\"{{i}}Você passa um tempo em {local}, observando como as pessoas trabalham de verdade. Anota o que vê, sem nomes.{{/i}}\").format(local=local)",
           "declaration": false
@@ -219135,7 +219211,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 975,
+          "line": 999,
           "scene": "def im_fala_generica(op, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -219344,7 +219420,7 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1258,
+          "line": 1281,
           "scope": "def im_validar_dados(rota)",
           "text": "if p.get(\"icone\", \"programando\") not in MAPA_ATIVIDADES:",
           "declaration": false
@@ -219372,7 +219448,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1258,
+          "line": 1281,
           "scene": "def im_validar_dados(rota)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -219764,14 +219840,14 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 225,
+          "line": 232,
           "scope": "def _cv_celina()",
           "text": "\"antonio_orla\": lambda: _cv_escolha(\"academia\", \"preparar\", \"formato\", (\"fluxo_conferido\",)),",
           "declaration": false
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 226,
+          "line": 233,
           "scope": "def _cv_celina()",
           "text": "\"antonio_cafe\": lambda: _cv_escolha(\"academia\", \"continuidade\", \"visita\"),",
           "declaration": false
@@ -219989,7 +220065,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 225,
+          "line": 232,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -220001,7 +220077,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 226,
+          "line": 233,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -221761,14 +221837,21 @@
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 208,
+          "line": 113,
+          "scope": "def celina_no_foyer()",
+          "text": "\"\"\"O fundo e o painel do cineclube usam a mesma resposta.\"\"\"",
+          "declaration": false
+        },
+        {
+          "path": "game/logic/convivencia.rpy",
+          "line": 215,
           "scope": "def _cv_celina()",
           "text": "formato = _cv_escolha(\"cineclube\", \"evento\", \"formato\")",
           "declaration": false
         },
         {
           "path": "game/logic/convivencia.rpy",
-          "line": 210,
+          "line": 217,
           "scope": "def _cv_celina()",
           "text": "if formato == \"comentada\" and favor_estado(\"cineclube\")[\"escolhas\"].get(\"trecho_autorizado\") is not True:",
           "declaration": false
@@ -221796,7 +221879,7 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 1013,
+          "line": 1037,
           "scope": "def im_mostrar_local(op, rota=None)",
           "text": "etapa = \"retorno\" if \"evento\" in favor_estado(\"cineclube\")[\"etapas\"] else \"preparar\"",
           "declaration": false
@@ -222187,7 +222270,19 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 208,
+          "line": 113,
+          "scene": "def celina_no_foyer()",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/convivencia.rpy",
+          "line": 215,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -222199,7 +222294,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/convivencia.rpy",
-          "line": 210,
+          "line": 217,
           "scene": "def _cv_celina()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -222247,7 +222342,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 1013,
+          "line": 1037,
           "scene": "def im_mostrar_local(op, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -224801,6 +224896,27 @@
           "declaration": false
         },
         {
+          "path": "game/logic/agenda_semanal.rpy",
+          "line": 341,
+          "scope": "def agenda_saida(rota=None)",
+          "text": "if not de or de == \"predio_projeto\":",
+          "declaration": false
+        },
+        {
+          "path": "game/logic/agenda_semanal.rpy",
+          "line": 343,
+          "scope": "def agenda_saida(rota=None)",
+          "text": "minutos = im_deslocamento_livre(de, \"predio_projeto\")",
+          "declaration": false
+        },
+        {
+          "path": "game/logic/agenda_semanal.rpy",
+          "line": 346,
+          "scope": "def agenda_saida(rota=None)",
+          "text": "desl = im_deslocamento_livre(de, \"predio_projeto\")",
+          "declaration": false
+        },
+        {
           "path": "game/logic/cenarios_novos.rpy",
           "line": 150,
           "scope": "def cenario_fachada(lugar)",
@@ -224809,7 +224925,7 @@
         },
         {
           "path": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 216,
+          "line": 226,
           "scope": "label agenda_noite(semana, noite, mesmo_dia=False)",
           "text": "call cenario_chegada(\"predio_projeto\") from _cenario_chegada_noite",
           "declaration": false
@@ -224850,6 +224966,42 @@
       "occurrences": [
         {
           "status": "referencia_estatica",
+          "source": "game/logic/agenda_semanal.rpy",
+          "line": 341,
+          "scene": "def agenda_saida(rota=None)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/agenda_semanal.rpy",
+          "line": 343,
+          "scene": "def agenda_saida(rota=None)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/agenda_semanal.rpy",
+          "line": 346,
+          "scene": "def agenda_saida(rota=None)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
           "source": "game/logic/cenarios_novos.rpy",
           "line": 150,
           "scene": "def cenario_fachada(lugar)",
@@ -224863,7 +225015,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 216,
+          "line": 226,
           "scene": "label agenda_noite(semana, noite, mesmo_dia=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -225047,7 +225199,7 @@
         },
         {
           "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 170,
+          "line": 172,
           "scope": "label im_ir_para_casa",
           "text": "call cenario_chegada(\"republica\") from _cenario_chegada_casa",
           "declaration": false
@@ -225075,14 +225227,14 @@
         },
         {
           "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 25,
+          "line": 26,
           "scope": "label co_03_casa_sem1",
           "text": "call cenario_chegada(\"republica\", forcar=True) from _co_s1_casa_legada",
           "declaration": false
         },
         {
           "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 26,
+          "line": 27,
           "scope": "label co_08_casa_sem2",
           "text": "call cenario_chegada(\"republica\", forcar=True) from _co_s2_casa_legada",
           "declaration": false
@@ -225117,7 +225269,7 @@
         },
         {
           "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 32,
+          "line": 37,
           "scope": "label st_08_casa_sem2",
           "text": "call cenario_chegada(\"republica\", forcar=True) from _st_s2_casa_legada",
           "declaration": false
@@ -225162,7 +225314,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/intermissao_fluxo.rpy",
-          "line": 170,
+          "line": 172,
           "scene": "label im_ir_para_casa",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -225210,7 +225362,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
-          "line": 25,
+          "line": 26,
           "scene": "label co_03_casa_sem1",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -225222,7 +225374,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
-          "line": 26,
+          "line": 27,
           "scene": "label co_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -225282,7 +225434,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_08_casa_sem2.rpy",
-          "line": 32,
+          "line": 37,
           "scene": "label st_08_casa_sem2",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -225334,7 +225486,7 @@
           "path": "game/data/intermissoes_corporativo.rpy",
           "line": 22,
           "scope": "",
-          "text": "\"longe\": {\"co_solicitante\": (\"subestacao\", \"celular\", _(\"em campo, sem sinal\"))},",
+          "text": "\"longe\": {\"co_solicitante\": (\"subestacao\", \"celular\", _(\"em campo\"))},",
           "declaration": false
         },
         {
@@ -226152,7 +226304,7 @@
         },
         {
           "path": "game/logic/agenda_semanal.rpy",
-          "line": 372,
+          "line": 387,
           "scope": "def agenda_efeito(atividade)",
           "text": "elif campus_ultima_visita(\"grupo\"):",
           "declaration": false
@@ -226180,42 +226332,42 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 680,
+          "line": 704,
           "scope": "def im_rotulo(acao, alvo, poi=None, rota=None, com_local=False)",
           "text": "elif acao == \"grupo\":",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 686,
+          "line": 710,
           "scope": "def im_rotulo(acao, alvo, poi=None, rota=None, com_local=False)",
           "text": "if com_local and poi and acao in (\"observar\", \"estudar\", \"descansar\", \"aula\", \"grupo\"):",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 800,
+          "line": 824,
           "scope": "def im_opcoes(semana, todas=False, rota=None)",
           "text": "for compromisso in (\"aula\", \"grupo\"):",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 880,
+          "line": 904,
           "scope": "def im_aplicar_recompensa(op, rota=None)",
           "text": "elif acao == \"grupo\":",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 885,
+          "line": 909,
           "scope": "def im_aplicar_recompensa(op, rota=None)",
           "text": "if acao in (\"aula\", \"grupo\") and store.im_bloco_atual in (\"terca\", \"quinta\"):",
           "declaration": false
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 943,
+          "line": 967,
           "scope": "def im_label_conteudo(op, rota=None, semana=None)",
           "text": "if acao in (\"aula\", \"grupo\"):",
           "declaration": false
@@ -226399,7 +226551,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/agenda_semanal.rpy",
-          "line": 372,
+          "line": 387,
           "scene": "def agenda_efeito(atividade)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -226447,7 +226599,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 680,
+          "line": 704,
           "scene": "def im_rotulo(acao, alvo, poi=None, rota=None, com_local=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -226459,7 +226611,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 686,
+          "line": 710,
           "scene": "def im_rotulo(acao, alvo, poi=None, rota=None, com_local=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -226471,7 +226623,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 800,
+          "line": 824,
           "scene": "def im_opcoes(semana, todas=False, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -226483,7 +226635,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 880,
+          "line": 904,
           "scene": "def im_aplicar_recompensa(op, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -226495,7 +226647,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 885,
+          "line": 909,
           "scene": "def im_aplicar_recompensa(op, rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -226507,7 +226659,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 943,
+          "line": 967,
           "scene": "def im_label_conteudo(op, rota=None, semana=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -226947,7 +227099,7 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 746,
+          "line": 770,
           "scope": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "text": "\"recomendado\": recomendado, \"aviso\": aviso,",
           "declaration": false
@@ -227212,7 +227364,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 746,
+          "line": 770,
           "scene": "def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -233521,14 +233673,14 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 66,
+          "line": 69,
           "scope": "label st_14_comemoracao",
           "text": "scene bg startup_terraco_mureta",
           "declaration": false
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 132,
+          "line": 135,
           "scope": "label st_14_comemoracao",
           "text": "scene bg startup_terraco_mureta",
           "declaration": false
@@ -233543,7 +233695,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 66,
+          "line": 69,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -233555,7 +233707,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 132,
+          "line": 135,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -259762,7 +259914,7 @@
         },
         {
           "path": "game/logic/intermissao.rpy",
-          "line": 622,
+          "line": 646,
           "scope": "def _im_desl_info(t, de, para, chegada, cobra)",
           "text": "\"imagem\": imagem, \"fundo\": meio.get(\"fundo\"),",
           "declaration": false
@@ -259811,7 +259963,7 @@
         },
         {
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 67,
+          "line": 70,
           "scope": "label st_14_comemoracao",
           "text": "show st_mobile neutral at st_lugar(\"fundo\")",
           "declaration": false
@@ -259898,7 +260050,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/intermissao.rpy",
-          "line": 622,
+          "line": 646,
           "scene": "def _im_desl_info(t, de, para, chegada, cobra)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -259982,7 +260134,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_startup/st_14_comemoracao.rpy",
-          "line": 67,
+          "line": 70,
           "scene": "label st_14_comemoracao",
           "dialogue": null,
           "route": "Não resolvida estaticamente",

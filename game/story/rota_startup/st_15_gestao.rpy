@@ -280,7 +280,7 @@ label .feedback_plano:
 
     # Volta para casa.
     $ set_available("all")
-    $ set_time(19, 30)
+    $ time_at_least(19, 30)
     play music music_home_reflecting fadein 1.5
     $ localidades_conteudo_limpar()
     scene bg quarto_noite

@@ -5,7 +5,7 @@
 
 label co_14_comemoracao:
     $ set_available("co_supervisora", "co_solicitante")
-    $ set_time(16, 0)
+    $ time_at_least(16, 0)
 
     play music music_office_relaxed fadein 1.0
     scene bg compasso_escritorio_tarde_ocupado

@@ -199,12 +199,12 @@ label st_17_testes_seguranca:
     scene bg startup_coworking_janela_tarde
     show st_qualidade sentada at st_lugar("digitando")
     with dissolve
-    $ set_time(14, 30)
+    $ time_at_least(14, 30)
 
     if not st_d17_carga:
         "{i}O teste de carga, agora no volume do almoço, acaba de terminar: o banco chega ao limite de conexões. Otávio anota o ajuste na fila da semana que vem.{/i}"
     "{i}À tarde, Lorena passa para o teste exploratório. Liga e desliga o modo avião, lança, exclui, cancela.{/i}"
-    $ advance_minutes(50)
+    $ time_at_least(15, 20)
     "{i}Às 15h20, ela para.{/i}"
 
     $ cam25_foco(0.40, 0.35, 1.10, t=1.6)

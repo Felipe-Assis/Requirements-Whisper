@@ -55,6 +55,7 @@ class CampusRoutineTests(unittest.TestCase):
                    "current_route": lambda: "saude", "route_data": lambda rota=None: self.route,
                    "renpy": SimpleNamespace(log=lambda *a: None, notify=lambda *a: None, has_image=lambda *a: False),
                    "energia_cansaco": lambda: False, "energia_gastar": self.spend,
+                   "chat_equipe_do_bloco": lambda: None, "chat_equipe_devolver": lambda: None,
                    "universidade_todas_guardadas": lambda rota=None: False,
                    "mentoria_dados": lambda rota=None: None, "mentoria_proximo": lambda rota=None: None,
                    "MAPA_LUGARES": {"predio_projeto": {"bairro": "campus"}},

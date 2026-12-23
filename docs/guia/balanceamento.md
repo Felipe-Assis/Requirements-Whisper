@@ -14,7 +14,7 @@ As contagens não incluem todo texto de telas, tabelas de dados ou funções aux
 | Conjunto | Arquivos | Falas estáticas | Alternativas estáticas |
 | --- | --- | --- | --- |
 | Saúde · campanha própria | 24 | 930 | 160 |
-| Startup · campanha própria | 20 | 1130 | 124 |
+| Startup · campanha própria | 20 | 1131 | 124 |
 | Corporativo · campanha própria | 21 | 1094 | 141 |
 | Saúde · intermissões próprias | 11 | 833 | 88 |
 | Startup · intermissões próprias | 10 | 942 | 21 |
@@ -40,7 +40,7 @@ As três rotas possuem oito registros centrais. As conquistas centrais diferem: 
 <!-- guide:favors:start -->
 | História | Etapas-base | Minutos-base somados | Falas | Alternativas | Etapa de conclusão |
 | --- | --- | --- | --- | --- | --- |
-| A tabela também joga | 4 | 105 | 128 | 20 | retorno |
+| A tabela também joga | 4 | 105 | 129 | 20 | retorno |
 | Mostra dos três minutos | 4 | 125 | 49 | 10 | evento |
 | Prova de consulta | 4 | 135 | 44 | 16 | retorno |
 | Bonita quando se move | 5 | 165 | 72 | 14 | retorno |

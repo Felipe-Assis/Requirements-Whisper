@@ -201,7 +201,8 @@ class AgendaOrientacaoTests(unittest.TestCase):
     def test_nights_summary_shows_real_windows_and_exceptions(self):
         startup2 = self.abrir(2, 'startup')['noites']
         self.assertIn('18:30–20:00', startup2)
-        self.assertIn('19:00–20:30', startup2)
+        self.assertIn('19:30–21:00', startup2)
+        self.assertIn('Quinta 19:00–20:30', self.abrir(3, 'corporativo')['noites'])
         self.assertNotIn('19:00', self.abrir(3, 'startup')['noites'])
         self.assertNotIn('19:00', self.abrir(2, 'corporativo')['noites'])
         self.assertIn('mesmo dia', self.abrir(2, 'saude')['noites'])

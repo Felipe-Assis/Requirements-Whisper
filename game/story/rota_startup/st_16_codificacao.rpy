@@ -319,7 +319,7 @@ label st_16_codificacao:
 
     stop music fadeout 1.0
     play music music_home_reflecting fadein 1.5
-    $ set_time(21, 30)
+    $ time_at_least(21, 30)
     scene bg quarto_noite
     with fade
     $ set_available("all")

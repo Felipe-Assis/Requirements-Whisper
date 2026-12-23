@@ -109,6 +109,13 @@ init python:
             presentes.add(cid)
         return agenda
 
+    def celina_no_foyer():
+        """O fundo e o painel do cineclube usam a mesma resposta."""
+        semana = store.im_semana_atual
+        if any(e["cid"] == "favor_celina" and e["poi"] != "favor_cine_foyer" for e in convivencia_agenda().values()):
+            return False
+        return favor_locais(semana).get("favor_celina", "favor_cine_foyer") == "favor_cine_foyer"
+
     def convivencia_elegiveis(lugar_id):
         return [dict(e) for eid, e in convivencia_agenda().items()
                 if e["poi"] == lugar_id and not convivencia_encerrado(eid)]

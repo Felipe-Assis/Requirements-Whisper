@@ -1702,10 +1702,10 @@ co_legado;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;
 co_dev;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;159;;show por tag literal;show co_dev serious at corp_chega(610, 0.52)
 co_mentora;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;165;;show por tag literal;show co_mentora neutral at corp_pos(560, 0.74)
 co_qualidade;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;171;;show por tag literal;show co_qualidade neutral at corp_chega(300, 0.56)
-npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;34;;show por tag literal;show npc_roommate mesa at cozinha_mesa_rafa
-npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;41;;show por tag literal;show npc_roommate base_thinking at compasso_posicao(right_zoom)
-npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;45;;show por tag literal;show npc_roommate base_positive
-co_mentora;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;72;;show por tag literal;show co_mentora portrait at retrato_remoto
+npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;35;;show por tag literal;show npc_roommate mesa at cozinha_mesa_rafa
+npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;42;;show por tag literal;show npc_roommate base_thinking at compasso_posicao(right_zoom)
+npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;46;;show por tag literal;show npc_roommate base_positive
+co_mentora;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;73;;show por tag literal;show co_mentora portrait at retrato_remoto
 co_mentora;game/story/rota_corporativo/co_04_preparacao.rpy;co_04_preparacao;17;;show por tag literal;show co_mentora chegada at planos_posicao(left_zoom)
 co_mentora;game/story/rota_corporativo/co_04_preparacao.rpy;co_04_preparacao;32;;show por tag literal;show co_mentora thinking at planos_posicao(left_zoom)
 co_legado;game/story/rota_corporativo/co_04_preparacao.rpy;co_04_preparacao;38;;show por tag literal;show co_legado neutral at corp_chega(1290, 0.70) behind co_mentora
@@ -1804,8 +1804,8 @@ co_legado;game/story/rota_corporativo/co_07_cafe.rpy;co_07_tapa;134;;show por ta
 co_dev;game/story/rota_corporativo/co_07_cafe.rpy;co_07_tapa;135;;show por tag literal;show co_dev anota at corp_pos(560, 0.76)
 co_legado;game/story/rota_corporativo/co_07_cafe.rpy;co_07_tapa;151;;show por tag literal;show co_legado neutral at corp_pos(1160, 0.60)
 co_dev;game/story/rota_corporativo/co_07_cafe.rpy;co_07_tapa;152;;show por tag literal;show co_dev anota at corp_pos(560, 0.76)
-co_dev;game/story/rota_corporativo/co_08_casa_sem2.rpy;co_08_casa_sem2;50;;show por tag literal;show co_dev portrait at retrato_remoto
-co_legado;game/story/rota_corporativo/co_08_casa_sem2.rpy;co_08_casa_sem2;67;;show por tag literal;show co_legado portrait at retrato_remoto
+co_dev;game/story/rota_corporativo/co_08_casa_sem2.rpy;co_08_casa_sem2;51;;show por tag literal;show co_dev portrait at retrato_remoto
+co_legado;game/story/rota_corporativo/co_08_casa_sem2.rpy;co_08_casa_sem2;68;;show por tag literal;show co_legado portrait at retrato_remoto
 co_mentora;game/story/rota_corporativo/co_09_historias.rpy;co_09_historias;16;;show por tag literal;show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
 co_dev;game/story/rota_corporativo/co_09_historias.rpy;co_09_historias;39;;show por tag literal;show co_dev neutral at corp_chega(1215, 0.56)
 co_dev;game/story/rota_corporativo/co_09_historias.rpy;co_09_historias;51;;show por tag literal;show co_dev mesa_thinking at corp_mesa(1215, 225, 0.32)
@@ -1860,8 +1860,8 @@ co_qualidade;game/story/rota_corporativo/co_11_inspecao.rpy;co_11_inspecao;174;;
 co_mentora;game/story/rota_corporativo/co_11_inspecao.rpy;co_11_inspecao;189;;show por tag literal;show co_mentora neutral at corp_pos(700, 0.60)
 co_qualidade;game/story/rota_corporativo/co_11_inspecao.rpy;co_11_inspecao;190;;show por tag literal;show co_qualidade mesa_neutral at corp_mesa(1200, 225, 0.33)
 co_mentora;game/story/rota_corporativo/co_11_inspecao.rpy;co_11_inspecao;204;;show por tag literal;show co_mentora serious at corp_pos(700, 0.60)
-co_legado;game/story/rota_corporativo/co_12_casa_sem3.rpy;co_12_casa_sem3;58;;show por tag literal;show co_legado portrait at retrato_remoto
-co_qualidade;game/story/rota_corporativo/co_12_casa_sem3.rpy;co_12_casa_sem3;73;;show por tag literal;show co_qualidade portrait at retrato_remoto
+co_legado;game/story/rota_corporativo/co_12_casa_sem3.rpy;co_12_casa_sem3;59;;show por tag literal;show co_legado portrait at retrato_remoto
+co_qualidade;game/story/rota_corporativo/co_12_casa_sem3.rpy;co_12_casa_sem3;74;;show por tag literal;show co_qualidade portrait at retrato_remoto
 co_dev;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;18;;show por tag literal;show co_dev neutral at corp_pos(730, 0.62)
 co_dev;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;26;;show por tag literal;show co_dev neutral at corp_ponta(730)
 co_qualidade;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;27;;show por tag literal;show co_qualidade ilha_neutral at corp_tela
@@ -2168,8 +2168,8 @@ st_mobile;game/story/rota_startup/st_07_social.rpy;st_07_social;107;;show por ta
 st_mobile;game/story/rota_startup/st_07_social.rpy;st_07_social;111;;show por tag literal;"show st_mobile sentado at st_lugar(""esquerda"")"
 st_mobile;game/story/rota_startup/st_07_social.rpy;st_07_social;118;;show por tag literal;"show st_mobile sentado at st_lugar(""esquerda"")"
 st_qualidade;game/story/rota_startup/st_07_social.rpy;st_07_social;119;;show por tag literal;"show st_qualidade sentada at st_lugar(""direita"")"
-st_estudante;game/story/rota_startup/st_08_casa_sem2.rpy;st_08_casa_sem2;40;;show por tag literal;show st_estudante portrait at retrato_remoto
-st_techlead;game/story/rota_startup/st_08_casa_sem2.rpy;st_08_casa_sem2;56;;show por tag literal;show st_techlead portrait at retrato_remoto
+st_estudante;game/story/rota_startup/st_08_casa_sem2.rpy;st_08_casa_sem2;45;;show por tag literal;show st_estudante portrait at retrato_remoto
+st_techlead;game/story/rota_startup/st_08_casa_sem2.rpy;st_08_casa_sem2;61;;show por tag literal;show st_techlead portrait at retrato_remoto
 st_mentora;game/story/rota_startup/st_09_historias.rpy;st_09_historias;20;;show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
 st_mobile;game/story/rota_startup/st_09_historias.rpy;st_09_historias;27;;show por tag literal;"show st_mobile neutral at st_lugar(""vidro"")"
 st_mentora;game/story/rota_startup/st_09_historias.rpy;st_09_historias;34;;show por tag literal;"show st_mentora thinking at st_lugar(""perto"")"
@@ -2248,7 +2248,7 @@ st_mentora;game/story/rota_startup/st_11_inspecao.rpy;st_11_inspecao;151;;show p
 st_mentora;game/story/rota_startup/st_11_inspecao.rpy;st_11_inspecao;170;;show por tag literal;"show st_mentora neutral at st_lugar(""atras"")"
 st_qualidade;game/story/rota_startup/st_11_inspecao.rpy;st_11_inspecao;187;;show por tag literal;"show st_qualidade neutral at st_lugar(""meio"")"
 st_qualidade;game/story/rota_startup/st_11_inspecao.rpy;st_11_inspecao;199;;show por tag literal;"show st_qualidade serious at st_lugar(""meio"")"
-st_qualidade;game/story/rota_startup/st_12_casa_sem3.rpy;st_12_casa_sem3;72;;show por tag literal;show st_qualidade portrait at retrato_remoto
+st_qualidade;game/story/rota_startup/st_12_casa_sem3.rpy;st_12_casa_sem3;73;;show por tag literal;show st_qualidade portrait at retrato_remoto
 st_techlead;game/story/rota_startup/st_13_arquitetura.rpy;st_13_arquitetura;19;;show por tag literal;"show st_techlead neutral at st_lugar(""vidro"")"
 st_mobile;game/story/rota_startup/st_13_arquitetura.rpy;st_13_arquitetura;24;;show por tag literal;"show st_mobile neutral at st_lugar(""perto"")"
 st_mentora;game/story/rota_startup/st_13_arquitetura.rpy;st_13_arquitetura;28;;show por tag literal;"show st_mentora neutral at st_lugar(""meio"")"
@@ -2283,24 +2283,24 @@ st_techlead;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;283;;
 st_mobile;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;284;;show por tag literal;"show st_mobile sentado at st_lugar(""lado"")"
 st_mobile;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;298;;show por tag literal;"show st_mobile sentado at st_lugar(""lado"")"
 st_mentora;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;303;;show por tag literal;"show st_mentora neutral at st_lugar(""atras"")"
-st_ceo;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;19;;show por tag literal;"show st_ceo neutral at st_lugar(""perto"")"
-st_mentora;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;26;;show por tag literal;"show st_mentora neutral at st_lugar(""meio"") behind st_ceo"
-st_mobile;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;27;;show por tag literal;"show st_mobile neutral at st_lugar(""caixa"")"
-st_qualidade;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;43;;show por tag literal;"show st_qualidade neutral at st_lugar(""caixa"")"
-st_mobile;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;67;;show por tag literal;"show st_mobile neutral at st_lugar(""fundo"")"
-st_ceo;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;68;;show por tag literal;"show st_ceo neutral at st_lugar(""longe"")"
-st_techlead;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;69;;show por tag literal;"show st_techlead mureta at st_lugar(""mureta"")"
-st_qualidade;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;70;;show por tag literal;"show st_qualidade thinking at st_lugar(""lado"")"
-st_ceo;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;89;;show por tag literal;"show st_ceo neutral at st_lugar(""perto"")"
-st_techlead;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;101;;show por tag literal;"show st_techlead neutral at st_lugar(""caixa"")"
-st_mentora;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;108;;show por tag literal;"show st_mentora neutral at st_lugar(""caixa"")"
-st_qualidade;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;115;;show por tag literal;"show st_qualidade neutral at st_lugar(""caixa"")"
-st_techlead;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;136;;show por tag literal;"show st_techlead mureta at st_lugar(""mureta"")"
-st_estudante;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;161;;show por tag literal;show st_estudante portrait at retrato_remoto
-st_techlead;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;186;;show por tag literal;"show st_techlead neutral at st_lugar(""meio"")"
-st_mobile;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;187;;show por tag literal;"show st_mobile thinking at st_lugar(""caixa"")"
-st_techlead;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;200;;show por tag literal;"show st_techlead neutral at st_lugar(""meio"")"
-st_ceo;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;201;;show por tag literal;"show st_ceo neutral at st_lugar(""caixa"")"
+st_ceo;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;22;;show por tag literal;"show st_ceo neutral at st_lugar(""perto"")"
+st_mentora;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;29;;show por tag literal;"show st_mentora neutral at st_lugar(""meio"") behind st_ceo"
+st_mobile;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;30;;show por tag literal;"show st_mobile neutral at st_lugar(""caixa"")"
+st_qualidade;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;46;;show por tag literal;"show st_qualidade neutral at st_lugar(""caixa"")"
+st_mobile;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;70;;show por tag literal;"show st_mobile neutral at st_lugar(""fundo"")"
+st_ceo;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;71;;show por tag literal;"show st_ceo neutral at st_lugar(""longe"")"
+st_techlead;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;72;;show por tag literal;"show st_techlead mureta at st_lugar(""mureta"")"
+st_qualidade;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;73;;show por tag literal;"show st_qualidade thinking at st_lugar(""lado"")"
+st_ceo;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;92;;show por tag literal;"show st_ceo neutral at st_lugar(""perto"")"
+st_techlead;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;104;;show por tag literal;"show st_techlead neutral at st_lugar(""caixa"")"
+st_mentora;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;111;;show por tag literal;"show st_mentora neutral at st_lugar(""caixa"")"
+st_qualidade;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;118;;show por tag literal;"show st_qualidade neutral at st_lugar(""caixa"")"
+st_techlead;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;139;;show por tag literal;"show st_techlead mureta at st_lugar(""mureta"")"
+st_estudante;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;164;;show por tag literal;show st_estudante portrait at retrato_remoto
+st_techlead;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;189;;show por tag literal;"show st_techlead neutral at st_lugar(""meio"")"
+st_mobile;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;190;;show por tag literal;"show st_mobile thinking at st_lugar(""caixa"")"
+st_techlead;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;203;;show por tag literal;"show st_techlead neutral at st_lugar(""meio"")"
+st_ceo;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;204;;show por tag literal;"show st_ceo neutral at st_lugar(""caixa"")"
 st_mentora;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao;17;;show por tag literal;"show st_mentora neutral at st_lugar(""quadro"")"
 st_mobile;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao;18;;show por tag literal;"show st_mobile neutral at st_lugar(""mesa"")"
 st_techlead;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao;19;;show por tag literal;"show st_techlead sentado at st_lugar(""sentado"")"

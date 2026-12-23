@@ -50,6 +50,7 @@ testsuite joice_projetos:
         run Jump("rw_joice_projeto")
         advance until screen "choice"
         click "Combinar com ela"
+        advance until "Então você é a"
         advance until screen "choice"
         assert eval not disponivel_st_mobile and not disponivel_joice and disponivel_st_mentora
         click expression rw_jp_conta

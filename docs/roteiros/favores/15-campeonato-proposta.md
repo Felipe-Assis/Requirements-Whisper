@@ -212,14 +212,24 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 385 | `copa_encontro_retorno` | `else` |
 | 400 | `copa_consultar` | `while True` |
 | 403 | `copa_consultar` | `if _copa_acao == "guardar"` |
-| 410 | `copa_visita_publica` | `if im_local != "copa_mesa" or im_bloco_atual not in FAVORES_BLOCOS or not 3 <= im_semana_atual <= 8` |
-| 413 | `copa_visita_publica` | `if _copa_registro["escolhas"].get("convite") == "recusado" or not _copa_registro["etapas"]` |
-| 416 | `copa_visita_publica` | `elif "conferir" not in _copa_registro["etapas"] and im_semana_atual > 5` |
-| 419 | `copa_visita_publica` | `elif "remarcar" not in _copa_registro["etapas"] and im_semana_atual > 6` |
-| 423 | `copa_visita_publica` | `elif "retorno" not in _copa_registro["etapas"]` |
-| 425 | `copa_visita_publica` | `elif im_semana_atual >= 8` |
-| 427 | `copa_visita_publica` | `else` |
-| 429 | `copa_visita_publica` | `if _copa_registro["etapas"]` |
+| 412 | `copa_outra_voz` | `if _copa_cid is None` |
+| 422 | `copa_visita_publica` | `if im_local != "copa_mesa" or im_bloco_atual not in FAVORES_BLOCOS or not 3 <= im_semana_atual <= 8` |
+| 425 | `copa_visita_publica` | `if _copa_registro["escolhas"].get("convite") == "recusado" or not _copa_registro["etapas"]` |
+| 428 | `copa_visita_publica` | `elif "conferir" not in _copa_registro["etapas"] and im_semana_atual > 5` |
+| 429 | `copa_visita_publica` | `if "copa_danilo" in favor_presentes("copa_mesa", im_semana_atual)` |
+| 432 | `copa_visita_publica` | `else` |
+| 434 | `copa_visita_publica` | `elif "remarcar" not in _copa_registro["etapas"] and im_semana_atual > 6` |
+| 435 | `copa_visita_publica` | `if "copa_renato" in favor_presentes("copa_mesa", im_semana_atual)` |
+| 438 | `copa_visita_publica` | `else` |
+| 441 | `copa_visita_publica` | `elif "retorno" not in _copa_registro["etapas"]` |
+| 442 | `copa_visita_publica` | `if "copa_danilo" in favor_presentes("copa_mesa", im_semana_atual)` |
+| 444 | `copa_visita_publica` | `else` |
+| 446 | `copa_visita_publica` | `elif im_semana_atual >= 8` |
+| 447 | `copa_visita_publica` | `if "copa_renato" in favor_presentes("copa_mesa", im_semana_atual)` |
+| 449 | `copa_visita_publica` | `else` |
+| 451 | `copa_visita_publica` | `elif "copa_danilo" in favor_presentes("copa_mesa", im_semana_atual)` |
+| 453 | `copa_visita_publica` | `else` |
+| 455 | `copa_visita_publica` | `if _copa_registro["etapas"]` |
 
 </details>
 
@@ -292,10 +302,16 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 360 | `copa_encontro_retorno` | `call screen favor_folha(_("Casos que a tabela aprendeu"), [(_("Memória da revisão"), copa_documento())], origem=_("Consulta disponível depois nos Documentos"))` |
 | 401 | `copa_consultar` | `call screen copa_site("consulta", _copa_aba)` |
 | 406 | `copa_consultar` | `call screen favor_folha(_("Regulamento da copa"), [(_("Acordo dos participantes"), COPA_REGULAMENTO)])` |
-| 415 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_tomas")` |
-| 418 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_danilo")` |
-| 421 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_renato")` |
-| 430 | `copa_visita_publica` | `call copa_consultar` |
+| 417 | `copa_outra_voz` | `call convivencia_trocar_contato(_copa_cid) from _copa_outra_voz_contato` |
+| 427 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_tomas")` |
+| 431 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_danilo")` |
+| 433 | `copa_visita_publica` | `call copa_outra_voz(_("O combinado que você ajudou a escrever ficou. Para abrir, conferimos nós três. Seu rascunho não virou teste feito por você.")) from _copa_voz_combinado` |
+| 437 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_renato")` |
+| 439 | `copa_visita_publica` | `call copa_outra_voz(_("A remarcação saiu por conversa com cada time e um aviso novo. Deixei o histórico junto. Nós assumimos essa atualização depois da sua revisão.")) from _copa_voz_remarcacao` |
+| 445 | `copa_visita_publica` | `call copa_outra_voz(_("O que já foi revisado está guardado. O próximo encontro continua com seu prazo e seu custo; esta consulta não marca presença nele.")) from _copa_voz_revisado` |
+| 450 | `copa_visita_publica` | `call copa_outra_voz(_("Fechamos as três rodadas. Agora estamos guardando os avisos. O histórico continua aberto.")) from _copa_voz_fechamento` |
+| 454 | `copa_visita_publica` | `call copa_outra_voz(_("A terceira rodada ainda vai acontecer neste sábado. Por enquanto, o relato é da segunda.")) from _copa_voz_terceira` |
+| 456 | `copa_visita_publica` | `call copa_consultar` |
 
 </details>
 

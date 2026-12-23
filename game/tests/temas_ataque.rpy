@@ -249,6 +249,8 @@ testsuite temas_ataque:
             advance until "a nuvem não dorme"
             pause 0.8
             screenshot rw_insp.cap("fatura")
+            advance until screen "choice"
+            click "Umas três"
         else:
             click "Deixar o Otávio"
         advance until "Fim da conversa."
@@ -263,6 +265,8 @@ testsuite temas_ataque:
             pause 0.8
             screenshot rw_insp.cap("ensaio")
             assert eval cenario_local_ativo == "saude_recepcao"
+            advance until screen "choice"
+            click "Quem atendeu digita"
         else:
             click "Deixar para outro dia"
         advance until "Fim da conversa."

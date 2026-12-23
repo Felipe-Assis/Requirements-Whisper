@@ -4,6 +4,11 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 | Quando (-03) | SHA | O que mudou |
 |---|---|---|
+| 2026-12-23 | `537ceadc` | suíte de retornos considera visto o momento da semana 2 |
+| 2026-12-23 | `d2c4b8ef` | documentos das cenas novas, guia e catálogo refeitos |
+| 2026-12-23 | `dc1cdcd9` | conquistas Fita e fio e Passa o celular na lista de cenas |
+| 2026-12-23 | `216cee56` | ajustes de diálogo e mudanças de personagem aprovadas; `docs/personagens.md` |
+| 2026-12-23 | `e9d5a527` | junção de `joice-jogador` (`1f720e26`); o café da semana 6 fica no térreo da torre |
 | 2026-12-23 | `4b0049d2` | junção de `temas-restantes` (`cd9c4d9d`), com a cronologia da semana 6, o segundo cartaz falso e os fatos de saúde corrigidos |
 | 2026-12-23 | `31e4382d` | opções do menu mais perto da fala, traduções religadas e testes atualizados às cenas novas |
 | 2026-12-23 | `1d2abaf4` | junção de `ext-historia` (`03ce9fdb`) |
@@ -31,7 +36,7 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 - Origem: revisão das cenas das três rotas e das opcionais. Os itens das cenas de Joice ficaram para `joice-jogador`.
 - Nas semanas em que a cena seguinte é com a equipe, encerrar o tempo livre volta ao trabalho em vez de ir para casa (`IM_VOLTA_AO_TRABALHO`, em `logic/intermissao.rpy`).
-- Corporativo, semana 7: continua indo para casa pelo mapa. Rever quando o encontro com Kauã entrar.
+- Corporativo, semana 7: com o encontro de Kauã no conjunto, encerrar também volta à torre.
 - Fim de prova sem entregar a questão 2: a revisão pedia cortar uma fala repetida que não existe no arquivo atual. Entrou uma despedida, porque a saída era muda.
 - As opções do menu ficavam no meio da tela, na altura dos rostos. Agora ficam logo acima da caixa de fala (`screen choice`).
 - Semana 6 da Startup: "Programei em duas noites" passou das 9h30 para as 14h de sexta, depois da visita de Joice às 10h, e diz onde Lorena está.
@@ -40,6 +45,21 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 - Fatos de saúde: a direção aprova a ferramenta, o Instituto avalia se avisa a ANPD e o paciente é avisado antes. Não substitui a leitura de um médico e de alguém de proteção de dados.
 - `hud_faixa` não fixava `persistent.im_pular`, e o tempo livre era pulado quando a preferência vinha ligada. O teste agora guarda, desliga e devolve essa preferência.
 
+## Mapa, presença e horários
+
+Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_presenca.rpy`.
+
+- Cada pessoa dos favores fica num lugar só (`favor_locais`). Helena fica na mostra e vem para a prova quando você começa por ela; a cena avisa que ela está a caminho.
+- Danilo sai da mesa da copa quando a etapa das camisas está aberta. Na consulta à copa fala quem está na mesa; com a mesa vazia, há um recado no quadro.
+- O painel e o fundo do cineclube usam a mesma regra para dizer se Celina está no foyer.
+- O solicitante aparece "em campo", sem dizer que está sem sinal. As mensagens funcionam.
+- No tempo livre, a agenda do mapa decide quem recebe mensagem. A disponibilidade da cena volta quando o bloco encerra.
+- O relógio anda com o trajeto até o campus, até a casa e na volta ao trabalho, sem gastar tempo livre. As duas quintas que começam tarde passam a chegar às 19h30 (Startup, semana 2) e às 19h (Corporativo, semana 3), e a agenda mostra essas horas.
+- As cenas seguintes usam a hora como piso, para o relógio não recuar.
+- Startup, semana 2: as anotações da entrevista não abriam para quem voltava para casa pelo mapa. Agora abrem.
+
 ## Aprendizados
+
+- `click` seguido de `advance until screen "choice"` pode encontrar o menu que ainda está saindo. Esperar antes uma fala da cena seguinte.
 
 - Mudar uma fala quebra as listas que a citam: rodar `tools/linhas_citadas.py`, atualizar o texto em `audio_voice_cues.json`, `audio_sfx_cues.json` e `emotes_cenas.json`, e procurar a fala antiga em `game/tests/`.

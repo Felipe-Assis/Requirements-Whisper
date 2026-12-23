@@ -6,7 +6,7 @@ label scene_15_aniversario_surpresa:
     scene bg escritorio_interior_tarde_ocupado
     with dissolve
 
-    $ set_time(15, 0)
+    $ time_at_least(15, 0)
     "{i}Depois do almoço de sexta, o escritório começa a encher de novo.{/i}"
     "{i}O expediente da tarde segue animado, mas um grupo cochicha ao lado da impressora: hoje é aniversário de [NOME_DEVELOPER_SECURITY].{/i}"
     "{i}Ele está na sala de servidores e só volta no fim da tarde.{/i}"

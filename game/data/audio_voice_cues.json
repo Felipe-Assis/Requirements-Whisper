@@ -277,7 +277,7 @@
     "text": "Concordo. Segunda isso entra na pauta. Hoje é dia de pizza.",
     "reaction": "concordancia",
     "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:77"
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:80"
   },
   {
     "character": "st_qualidade",
@@ -1172,7 +1172,7 @@
     "text": "Eu cuido do som. Alguém me salva dessa playlist de pitch do Vinícius?",
     "reaction": "risadinha",
     "reason": "Pede socorro contra a playlist de pitch.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:29",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:32",
     "curation": "e7-20261114"
   },
   {

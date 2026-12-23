@@ -137,6 +137,7 @@ label im_deslocar(op):
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_acao
     $ im_pagar_deslocamento(op, im_desl)
+    $ chat_equipe_do_bloco()
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, im_semana_atual))
     if im_desl["de"] != im_desl["para"]:
         call cenario_chegada(im_desl["para"]) from _cenario_chegada_mapa
@@ -157,8 +158,8 @@ label im_viagem_inicial(destino, hora, minuto):
 
 
 label im_ir_para_casa:
-    # "Encerrar o tempo livre" = ir para casa: mesma sequência, sem cobrar
-    # minutos (o tempo livre acabou), com a porta no fim.
+    # "Encerrar o tempo livre" = ir para casa: mesma sequência, com a porta no
+    # fim. O relógio anda; os minutos do tempo livre, não.
     $ renpy.dynamic("im_desl")
     $ im_desl = im_deslocamento_casa_info()
     if im_desl is None:
@@ -166,6 +167,7 @@ label im_ir_para_casa:
             $ im_registro_bloco()["retorno_apresentado"] = True
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_casa
+    $ advance_minutes(im_desl["hora_fim"] - im_desl["hora_ini"])
     $ im_local = ""
     call cenario_chegada("republica") from _cenario_chegada_casa
     $ im_tocar_som(im_desl["som_chegada"])
@@ -174,8 +176,12 @@ label im_ir_para_casa:
 
 
 label im_voltar_ao_trabalho(semana):
-    # A cena seguinte continua com a equipe: a volta é narrada, sem a casa.
-    $ renpy.dynamic("im_volta_texto")
+    # A cena seguinte continua com a equipe: o trajeto de volta, sem a casa.
+    $ renpy.dynamic("im_volta_texto", "im_desl")
+    $ im_desl = im_deslocamento_trabalho_info()
+    if im_desl is not None:
+        call im_trajeto_telas(im_desl) from _im_trajeto_telas_trabalho
+        $ advance_minutes(im_desl["hora_fim"] - im_desl["hora_ini"])
     $ im_volta_texto = im_volta_ao_trabalho(semana)
     "{i}[im_volta_texto!t]{/i}"
     scene black

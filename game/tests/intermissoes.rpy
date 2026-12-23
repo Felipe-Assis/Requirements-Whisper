@@ -174,14 +174,14 @@ testsuite intermissoes:
         assert eval rw_desl("cafe") == ("elevador", 0, "images/bg/transicao_elevador_noite.png", RW_AUDIO_ASSETS["sfx"]["elevator_move"], 1.0, MAPA_SOM_CAFE)
         assert eval rw_desl("aterro") == ("calcada", 15, None, RW_AUDIO_ASSETS["sfx"]["walk_sidewalk"], 1.0, None)
 
-    # Ir para casa: mesma tela do meio, sem cobrar minutos; porta no fim.
+    # Ir para casa: mesma tela do meio, sem cobrar do tempo livre; porta no fim.
     testcase volta_para_casa:
         $ chosen_job = "startup"
         $ im_iniciar(2)
         $ rw_antes = im_deslocamento_casa_info()
-        assert eval (rw_antes["de"], rw_antes["para"], rw_antes["meio"], rw_antes["minutos"], rw_antes["relogio"]) == ("casarao", "republica", "onibus", 0, False)
-        assert eval rw_antes["texto"] == "Ônibus · Casarão amarelo (GranaGo) → República das Amendoeiras · 15 min"
-        assert eval rw_antes["som_chegada"] == MAPA_SOM_PORTA and rw_antes["hora_fim"] == rw_antes["hora_ini"]
+        assert eval (rw_antes["de"], rw_antes["para"], rw_antes["meio"], rw_antes["minutos"], rw_antes["relogio"]) == ("casarao", "republica", "onibus", 0, True)
+        assert eval rw_antes["texto"] == "Ônibus · Casarão amarelo (GranaGo) → República das Amendoeiras · 15 min" and "15:00 → 15:15" in rw_antes["texto_curto"]
+        assert eval rw_antes["som_chegada"] == MAPA_SOM_PORTA and rw_antes["hora_fim"] == rw_antes["hora_ini"] + 15
         $ chosen_job = "corporativo"
         $ im_iniciar(2)
         assert eval im_deslocamento_casa_info()["meio"] == "metro"
@@ -370,7 +370,7 @@ testsuite intermissoes:
         pause until screen "cenario_endereco" timeout 5
         keysym "K_RETURN"
         pause until screen "im_resumo" timeout 5
-        assert eval (game_hour, game_minute) == (17, 0)
+        assert eval (game_hour, game_minute) == (17, 15) and im_minutos == 90
         click id "im_resumo_continuar"
         pause until eval im_semana_atual == 0
         assert eval im_feitas["startup"][2]["encerrou_cedo"] and im_feitas["startup"][2]["trajetos"] == 2

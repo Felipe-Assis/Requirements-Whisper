@@ -19,6 +19,8 @@ testsuite cronologia_semanal:
         $ chosen_job = "saude"
         # O momento curto da semana tem suíte própria (temas_restantes).
         $ momentos_vistos = ["pudim"]
+        # O convite da semana 7 também (rede).
+        $ rede_convite = "depois"
         run Jump(caso[1])
         pause until screen "agenda_virada"
         click id "agenda_virada_comecar"
@@ -129,6 +131,9 @@ testsuite cronologia_semanal:
             click id "choice_opcao_0"
         advance until screen "choice"
         click id "choice_opcao_2"
+        # A agenda do salão de Kauã vem antes do ensaio.
+        advance until screen "choice"
+        click id "choice_opcao_0"
         advance until "Quarta, 22h30"
         assert eval co_ok_risco == ensaio_no_plano and renpy.showing("bg compasso_escritorio_noite") and (game_hour, game_minute) == (22, 30)
         advance until "Na sexta, às três da tarde"

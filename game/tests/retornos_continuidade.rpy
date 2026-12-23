@@ -215,6 +215,9 @@ testsuite retornos_continuidade:
             $ im_iniciar(2)
             $ im_encerrar(2)
         run Call(cena)
+        if eval cena == "st_08_casa_sem2":
+            advance until screen "av_documento_tela"
+            keysym "K_ESCAPE"
         if eval cena == "st_04_preparacao" and sabado:
             advance until "Você lembra do sábado no ônibus"
         elif eval cena == "st_04_preparacao":
@@ -317,7 +320,7 @@ testsuite retornos_continuidade:
         elif eval caso[0] == "startup":
             advance until screen "av_documento_tela"
             keysym "K_ESCAPE"
-            advance until "Em casa, mochila na cadeira"
+            advance until "O celular vibra antes de você fechar o caderno"
         elif eval caso[1] == 1:
             advance until "Primeira semana em empresa grande"
         else:
@@ -348,7 +351,7 @@ testsuite retornos_continuidade:
         elif eval rota == "startup":
             advance until screen "av_documento_tela"
             keysym "K_ESCAPE"
-            advance until "Em casa, mochila na cadeira"
+            advance until "O celular vibra antes de você fechar o caderno"
         elif eval semana == 1:
             advance until "Primeira semana em empresa grande"
         else:

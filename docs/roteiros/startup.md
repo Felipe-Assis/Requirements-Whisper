@@ -683,12 +683,12 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 6 | `st_08_casa_sem2` | `if im_retorno_apresentado(2)` |
-| 12 | `st_08_casa_sem2` | `else` |
-| 30 | `st_08_casa_sem2` | `if not im_retorno_apresentado(2)` |
-| 42 | `st_08_casa_sem2` | `if im_ja_feita(2, "conversar", None, "st_estudante", "startup")` |
-| 44 | `st_08_casa_sem2` | `else` |
-| 60 | `st_08_casa_sem2` | `if st_incidente_sabado` |
-| 62 | `st_08_casa_sem2` | `else` |
+| 17 | `st_08_casa_sem2` | `else` |
+| 35 | `st_08_casa_sem2` | `if not im_retorno_apresentado(2)` |
+| 47 | `st_08_casa_sem2` | `if im_ja_feita(2, "conversar", None, "st_estudante", "startup")` |
+| 49 | `st_08_casa_sem2` | `else` |
+| 65 | `st_08_casa_sem2` | `if st_incidente_sabado` |
+| 67 | `st_08_casa_sem2` | `else` |
 
 </details>
 
@@ -700,17 +700,17 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 7 | `play music music_home_dreamy fadein 1.5` |
-| 8 | `scene bg quarto_noite` |
-| 15 | `play music music_streets_focused fadein 1.0` |
-| 16 | `scene bg transito_noite` |
-| 19 | `play sound "audio/effects/bus.ogg"` |
-| 32 | `call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada` |
-| 34 | `play music music_home_dreamy fadein 1.5` |
-| 35 | `scene bg quarto_noite` |
-| 40 | `show st_estudante portrait at retrato_remoto` |
-| 56 | `show st_techlead portrait at retrato_remoto` |
-| 84 | `scene black` |
+| 8 | `play music music_home_dreamy fadein 1.5` |
+| 9 | `scene bg quarto_noite` |
+| 20 | `play music music_streets_focused fadein 1.0` |
+| 21 | `scene bg transito_noite` |
+| 24 | `play sound "audio/effects/bus.ogg"` |
+| 37 | `call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada` |
+| 39 | `play music music_home_dreamy fadein 1.5` |
+| 40 | `scene bg quarto_noite` |
+| 45 | `show st_estudante portrait at retrato_remoto` |
+| 61 | `show st_techlead portrait at retrato_remoto` |
+| 89 | `scene black` |
 
 </details>
 
@@ -722,12 +722,13 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 24 | `st_08_casa_sem2` | `call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem2"))` |
-| 32 | `st_08_casa_sem2` | `call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada` |
-| 39 | `st_08_casa_sem2` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_08_casa_sem2_35` |
-| 55 | `st_08_casa_sem2` | `call mensagem_recebida_entrada("st_techlead") from _feedback_st_08_casa_sem2_46` |
-| 72 | `st_08_casa_sem2` | `call momento_mudei_de_numero from _momento_numero_startup` |
-| 75 | `st_08_casa_sem2` | `call screen contacts_screen` |
+| 14 | `st_08_casa_sem2` | `call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem2"))` |
+| 29 | `st_08_casa_sem2` | `call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem2"))` |
+| 37 | `st_08_casa_sem2` | `call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada` |
+| 44 | `st_08_casa_sem2` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_08_casa_sem2_35` |
+| 60 | `st_08_casa_sem2` | `call mensagem_recebida_entrada("st_techlead") from _feedback_st_08_casa_sem2_46` |
+| 77 | `st_08_casa_sem2` | `call momento_mudei_de_numero from _momento_numero_startup` |
+| 80 | `st_08_casa_sem2` | `call screen contacts_screen` |
 
 </details>
 
@@ -1057,8 +1058,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_12_casa_sem3` · `else` · linha 57 | Retomar o rascunho agora | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita`; `st_sincronizar_escrita()` |
-| `st_12_casa_sem3` · `else` · linha 65 | Deixar para depois | Resposta: "{i}Hoje não. O pedido continua guardado no notebook, e a semana foi longa.{/i}" |
+| `st_12_casa_sem3` · `else` · linha 58 | Retomar o rascunho agora | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita`; `st_sincronizar_escrita()` |
+| `st_12_casa_sem3` · `else` · linha 66 | Deixar para depois | Resposta: "{i}Hoje não. O pedido continua guardado no notebook, e a semana foi longa.{/i}" |
 
 </details>
 
@@ -1071,11 +1072,11 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 7 | `st_12_casa_sem3` | `if im_retorno_apresentado(3)` |
-| 16 | `st_12_casa_sem3` | `else` |
-| 45 | `st_12_casa_sem3` | `if st_escrita_concluida` |
-| 53 | `st_12_casa_sem3` | `else` |
-| 60 | `st_12_casa_sem3` | `if st_escrita_concluida` |
-| 63 | `st_12_casa_sem3` | `else` |
+| 17 | `st_12_casa_sem3` | `else` |
+| 46 | `st_12_casa_sem3` | `if st_escrita_concluida` |
+| 54 | `st_12_casa_sem3` | `else` |
+| 61 | `st_12_casa_sem3` | `if st_escrita_concluida` |
+| 64 | `st_12_casa_sem3` | `else` |
 
 </details>
 
@@ -1087,16 +1088,16 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 9 | `play music music_home_reflecting fadein 1.5` |
-| 10 | `scene bg quarto_noite` |
-| 19 | `play music music_streets_focused fadein 1.0` |
-| 20 | `scene bg transito_noite` |
-| 31 | `play music music_home_reflecting fadein 1.5` |
-| 32 | `scene bg quarto_noite` |
-| 37 | `scene bg quarto_noite_mesa` |
-| 72 | `show st_qualidade portrait at retrato_remoto` |
-| 87 | `play music music_home_dreamy fadein 1.0` |
-| 88 | `scene black` |
+| 10 | `play music music_home_reflecting fadein 1.5` |
+| 11 | `scene bg quarto_noite` |
+| 20 | `play music music_streets_focused fadein 1.0` |
+| 21 | `scene bg transito_noite` |
+| 32 | `play music music_home_reflecting fadein 1.5` |
+| 33 | `scene bg quarto_noite` |
+| 38 | `scene bg quarto_noite_mesa` |
+| 73 | `show st_qualidade portrait at retrato_remoto` |
+| 88 | `play music music_home_dreamy fadein 1.0` |
+| 89 | `scene black` |
 
 </details>
 
@@ -1108,10 +1109,10 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 58 | `st_12_casa_sem3` | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita` |
-| 71 | `st_12_casa_sem3` | `call mensagem_recebida_entrada("st_qualidade") from _feedback_st_12_casa_sem3_55` |
-| 84 | `st_12_casa_sem3` | `call presenca_elenco_conversa(3) from _presenca_startup_s3` |
-| 85 | `st_12_casa_sem3` | `call screen contacts_screen` |
+| 59 | `st_12_casa_sem3` | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita` |
+| 72 | `st_12_casa_sem3` | `call mensagem_recebida_entrada("st_qualidade") from _feedback_st_12_casa_sem3_55` |
+| 85 | `st_12_casa_sem3` | `call presenca_elenco_conversa(3) from _presenca_startup_s3` |
+| 86 | `st_12_casa_sem3` | `call screen contacts_screen` |
 
 </details>
 
@@ -1264,14 +1265,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_14_comemoracao` · linha 35 | Monto a playlist com o Davi. | `add_friendship_point("st_mobile", 1)` |
-| `st_14_comemoracao` · linha 40 | Escrevo no quadro os nomes dos beta testers que mais mandaram feedback, com a Bia no topo. | `add_friendship_point("st_qualidade", 1)` |
-| `st_14_comemoracao` · linha 50 | Preparo o guaraná com gelo e os copos para todo mundo. | `add_friendship_point("st_mentora", 1)` |
-| `st_14_comemoracao` · linha 99 | “Aos mil, e aos que vão continuar usando.” | `add_friendship_point("st_techlead", 1)` |
-| `st_14_comemoracao` · linha 106 | “Ao time que me recebeu tão bem.” | `add_friendship_point("st_mentora", 1)` |
-| `st_14_comemoracao` · linha 113 | “Ao próximo bug que a gente vai achar antes do usuário.” | `add_friendship_point("st_qualidade", 1)` |
-| `st_14_lampada` · linha 194 | Achar a lâmpada queimada com o time. | `call jl_lampada_jogo from _jl_st_14_lampada_jogo`; `cam25_foco(0.80, 0.34, 1.08, t=1.6)`; `cam25_foco(0.50, 0.36, 1.10, t=1.6)`; `cam25_sai()` |
-| `st_14_lampada` · linha 211 | Deixar com [NOME_ST_TECHLEAD]. | Resposta: st_techlead "Deixa comigo. São uns quatro testes." |
+| `st_14_comemoracao` · linha 38 | Monto a playlist com o Davi. | `add_friendship_point("st_mobile", 1)` |
+| `st_14_comemoracao` · linha 43 | Escrevo no quadro os nomes dos beta testers que mais mandaram feedback, com a Bia no topo. | `add_friendship_point("st_qualidade", 1)` |
+| `st_14_comemoracao` · linha 53 | Preparo o guaraná com gelo e os copos para todo mundo. | `add_friendship_point("st_mentora", 1)` |
+| `st_14_comemoracao` · linha 102 | “Aos mil, e aos que vão continuar usando.” | `add_friendship_point("st_techlead", 1)` |
+| `st_14_comemoracao` · linha 109 | “Ao time que me recebeu tão bem.” | `add_friendship_point("st_mentora", 1)` |
+| `st_14_comemoracao` · linha 116 | “Ao próximo bug que a gente vai achar antes do usuário.” | `add_friendship_point("st_qualidade", 1)` |
+| `st_14_lampada` · linha 197 | Achar a lâmpada queimada com o time. | `call jl_lampada_jogo from _jl_st_14_lampada_jogo`; `cam25_foco(0.80, 0.34, 1.08, t=1.6)`; `cam25_foco(0.50, 0.36, 1.10, t=1.6)`; `cam25_sai()` |
+| `st_14_lampada` · linha 214 | Deixar com [NOME_ST_TECHLEAD]. | Resposta: st_techlead "Deixa comigo. São uns quatro testes." |
 
 </details>
 
@@ -1283,8 +1284,10 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 142 | `st_14_comemoracao` | `if energia_cansaco()` |
-| 157 | `st_14_comemoracao` | `if jl_feitos.get("lampada")` |
+| 13 | `st_14_comemoracao` | `if (game_hour, game_minute) == (18, 0)` |
+| 15 | `st_14_comemoracao` | `else` |
+| 145 | `st_14_comemoracao` | `if energia_cansaco()` |
+| 160 | `st_14_comemoracao` | `if jl_feitos.get("lampada")` |
 
 </details>
 
@@ -1298,34 +1301,34 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 9 | `play music music_coffee_break_energized fadein 1.0` |
 | 10 | `scene bg startup_terraco_noite` |
-| 19 | `show st_ceo neutral at st_lugar("perto")` |
-| 26 | `show st_mentora neutral at st_lugar("meio") behind st_ceo` |
-| 27 | `show st_mobile neutral at st_lugar("caixa")` |
-| 43 | `show st_qualidade neutral at st_lugar("caixa")` |
-| 66 | `scene bg startup_terraco_mureta` |
-| 67 | `show st_mobile neutral at st_lugar("fundo")` |
-| 68 | `show st_ceo neutral at st_lugar("longe")` |
-| 69 | `show st_techlead mureta at st_lugar("mureta")` |
-| 70 | `show st_qualidade thinking at st_lugar("lado")` |
-| 87 | `scene bg startup_terraco_noite` |
-| 89 | `show st_ceo neutral at st_lugar("perto")` |
-| 101 | `show st_techlead neutral at st_lugar("caixa")` |
-| 108 | `show st_mentora neutral at st_lugar("caixa")` |
-| 115 | `show st_qualidade neutral at st_lugar("caixa")` |
-| 131 | `$ rw_audio_direct("conversa")` |
-| 132 | `scene bg startup_terraco_mureta` |
-| 136 | `show st_techlead mureta at st_lugar("mureta")` |
-| 153 | `play music music_home_dreamy fadein 1.5` |
-| 154 | `scene bg quarto_noite` |
-| 161 | `show st_estudante portrait at retrato_remoto` |
-| 170 | `scene black` |
-| 183 | `scene bg startup_terraco_apagado` |
-| 186 | `show st_techlead neutral at st_lugar("meio")` |
-| 187 | `show st_mobile thinking at st_lugar("caixa")` |
-| 199 | `scene bg startup_terraco_noite` |
-| 200 | `show st_techlead neutral at st_lugar("meio")` |
-| 201 | `show st_ceo neutral at st_lugar("caixa")` |
-| 217 | `scene bg startup_terraco_noite` |
+| 22 | `show st_ceo neutral at st_lugar("perto")` |
+| 29 | `show st_mentora neutral at st_lugar("meio") behind st_ceo` |
+| 30 | `show st_mobile neutral at st_lugar("caixa")` |
+| 46 | `show st_qualidade neutral at st_lugar("caixa")` |
+| 69 | `scene bg startup_terraco_mureta` |
+| 70 | `show st_mobile neutral at st_lugar("fundo")` |
+| 71 | `show st_ceo neutral at st_lugar("longe")` |
+| 72 | `show st_techlead mureta at st_lugar("mureta")` |
+| 73 | `show st_qualidade thinking at st_lugar("lado")` |
+| 90 | `scene bg startup_terraco_noite` |
+| 92 | `show st_ceo neutral at st_lugar("perto")` |
+| 104 | `show st_techlead neutral at st_lugar("caixa")` |
+| 111 | `show st_mentora neutral at st_lugar("caixa")` |
+| 118 | `show st_qualidade neutral at st_lugar("caixa")` |
+| 134 | `$ rw_audio_direct("conversa")` |
+| 135 | `scene bg startup_terraco_mureta` |
+| 139 | `show st_techlead mureta at st_lugar("mureta")` |
+| 156 | `play music music_home_dreamy fadein 1.5` |
+| 157 | `scene bg quarto_noite` |
+| 164 | `show st_estudante portrait at retrato_remoto` |
+| 173 | `scene black` |
+| 186 | `scene bg startup_terraco_apagado` |
+| 189 | `show st_techlead neutral at st_lugar("meio")` |
+| 190 | `show st_mobile thinking at st_lugar("caixa")` |
+| 202 | `scene bg startup_terraco_noite` |
+| 203 | `show st_techlead neutral at st_lugar("meio")` |
+| 204 | `show st_ceo neutral at st_lugar("caixa")` |
+| 220 | `scene bg startup_terraco_noite` |
 
 </details>
 
@@ -1337,11 +1340,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 61 | `st_14_comemoracao` | `call st_14_lampada from _jl_st_14_lampada` |
-| 128 | `st_14_comemoracao` | `call evolucao_vinicius_lata from _st14_vinicius_lata` |
-| 160 | `st_14_comemoracao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135` |
-| 168 | `st_14_comemoracao` | `call screen contacts_screen` |
-| 198 | `st_14_lampada` | `call jl_lampada_jogo from _jl_st_14_lampada_jogo` |
+| 64 | `st_14_comemoracao` | `call st_14_lampada from _jl_st_14_lampada` |
+| 131 | `st_14_comemoracao` | `call evolucao_vinicius_lata from _st14_vinicius_lata` |
+| 163 | `st_14_comemoracao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135` |
+| 171 | `st_14_comemoracao` | `call screen contacts_screen` |
+| 201 | `st_14_lampada` | `call jl_lampada_jogo from _jl_st_14_lampada_jogo` |
 
 </details>
 

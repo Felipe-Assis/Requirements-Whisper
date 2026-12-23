@@ -3,6 +3,8 @@ default chat_conhecidos = set()
 default chat_conhecidos_semana = {}
 # Campo antigo preservado para saves; não altera o modo roteirizado.
 default chat_remoto_ativado = False
+# Disponibilidade da equipe antes do tempo livre; None fora dele.
+default im_disp_antes = None
 
 init python:
     def chat_conhecer(cid):
@@ -37,6 +39,24 @@ init python:
             presentes.update(convivencia_compromissos_no_local(local, semana))
         for cid in CONTATOS_CIDADE:
             setattr(store, "disponivel_" + cid, cid not in presentes)
+
+    def chat_equipe_do_bloco():
+        """No tempo livre, a agenda do mapa decide: quem está na sala do jogador não recebe mensagem,
+        e quem está em outra sala, sim. As flags da cena ficam guardadas até o bloco encerrar."""
+        if store.im_bloco_atual not in ("principal", "legado") or not store.im_semana_atual:
+            return
+        agenda = (im_dados(store.im_semana_atual) or {}).get("agenda", {})
+        if store.im_disp_antes is None:
+            store.im_disp_antes = {}
+        for poi, pessoas in agenda.items():
+            for cid in pessoas:
+                store.im_disp_antes.setdefault(cid, bool(getattr(store, "disponivel_" + cid, False)))
+                setattr(store, "disponivel_" + cid, cid not in agenda.get(store.im_local, ()))
+
+    def chat_equipe_devolver():
+        for cid, ligado in (store.im_disp_antes or {}).items():
+            setattr(store, "disponivel_" + cid, ligado)
+        store.im_disp_antes = None
 
     def chat_contato_disponivel(cid):
         if not getattr(store, "disponivel_" + cid, False):
