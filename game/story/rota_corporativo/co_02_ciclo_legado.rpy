@@ -48,11 +48,11 @@ label co_02_ciclo_legado:
     co_qualidade "A RFC vai para o CAB, que se reúne às quintas. Aprovada, a mudança entra numa janela, um horário combinado. A nossa é sábado, da meia-noite às quatro."
     $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Deu errado? Rollback: volta ao estado anterior. Em lista parece chato. Na madrugada de sábado, é o que deixa todo mundo dormir no domingo."
-    $ cam25_sai()
     $ advance_minutes(20)
 
     show co_dev neutral at corp_ponta(1030)
     with dissolve
+    $ cam25_sai()
     co_dev "Posso ser sincero? Tanto processo pra mexer num sistema de 2008... Era mais fácil reescrever tudo em microsserviços. Começa limpo, sem herança."
 
     show co_legado ilha_serious at corp_tela
@@ -148,17 +148,17 @@ label co_02_ciclo_legado:
     with corte_de_plano
     $ corp_foco(0.68, 1.14, t=4.5, y=0.42, desfoque=0)
     "{i}No canto, destoando de tudo, um rack bege com uma etiqueta de papel amarelada.{/i}"
-    $ cam25_sai()
 
     show co_legado apoiado at corp_pos(985, 0.62)
     with dissolve
+    $ cam25_sai()
     co_legado "Pessoal, a Tia Neide. Rodou o SGC sozinha por anos. Hoje guarda uma réplica do banco, só para consulta."
     $ cam25_foco(0.56, y=0.38, z=1.14)
     co_legado "Tentaram desligar uma vez, em 2015. Choveu dentro do prédio naquela noite. Coincidência, claro."
 
-    $ cam25_sai()
     show co_dev serious at corp_chega(610, 0.52)
     with dissolve
+    $ cam25_sai()
     co_dev "Ele conta isso pra todo estagiário. Faz parte do onboarding."
 
     hide co_dev
