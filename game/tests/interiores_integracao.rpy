@@ -1,7 +1,7 @@
 # Custos e recompensas pertencem à ação original; inspecionar só guarda a nota.
 init python:
     RW_INTERIOR_CASOS = {
-        "saude_ficha": {"rota": "saude", "semana": 4, "poi": "ambulatorio", "label": "im_saude_s4_observar_ambulatorio", "personagem": "doutora_1", "dia": "escritorio_medica", "noite": "saude_consultorio_noite"},
+        "saude_ficha": {"rota": "saude", "semana": 4, "poi": "ambulatorio", "label": "im_saude_s4_observar_ambulatorio", "personagem": "doutora_1", "dia": "escritorio_medica_mesa", "noite": "saude_consultorio_mesa_noite"},
         "trocado_roteiro": {"rota": "startup", "semana": 2, "poi": "sala_vidro", "label": "im_startup_s2_estudar_sala_vidro", "personagem": "st_mentora", "dia": "startup_sala_vidro_dia", "noite": "startup_sala_vidro_noite"},
         "farol_atendimento": {"rota": "corporativo", "semana": 1, "poi": "central", "label": "im_corporativo_s1_observar_central", "personagem": "co_supervisora", "manha": "central_atendimento_manha", "dia": "central_atendimento_tarde", "noite": "central_atendimento_noite"},
     }

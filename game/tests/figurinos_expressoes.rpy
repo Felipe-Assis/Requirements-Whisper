@@ -30,6 +30,9 @@ testsuite figurinos_expressoes:
         $ rw_atuacao_attr = rw_figurino_caso["attr"].split("_")[0] + "_positive"
         run Jump("rw_teste_figurino_encontro")
         if eval indice == 19:
+            advance until screen "av_documento_tela"
+            click id "av_documento_voltar"
+            pause until screen "say"
             advance until screen "contacts_screen"
             click id "contatos_fechar"
         advance until eval renpy.showing((rw_figurino_caso["id"], rw_figurino_caso["attr"]))
