@@ -178,7 +178,7 @@ label im_saude_s7_conversar_developer_security:
 label im_saude_s7_ensaio:
     show developer_security serious at sa_lugar(center_zoom)
     with dissolve
-    developer_security "Vou ao Instituto agora. Marquei com a Sônia uma hora sem sistema. De mentira. Quer ver o começo?"
+    developer_security "Vou ao Instituto agora. Marquei com a Sônia, da recepção, uma hora sem sistema. De mentira. Quer ver o começo?"
     menu (tipo="conversa"):
         "O que você responde?"
         "Ir com ele até a recepção":
@@ -207,11 +207,18 @@ label im_saude_s7_ensaio:
     saude_npc_recepcao "E depois? Quem passa isso para o sistema?"
     $ cam_foco(0.32, 1.12, t=1.8)
     show developer_security thinking at clinica_enquadramento(right_zoom)
-    developer_security "Boa pergunta. Não estava escrito. Agora está: quem voltar primeiro digita, e outra pessoa confere."
+    developer_security "Boa pergunta. Não estava escrito. [player_name], quem devia ser?"
+    menu (tipo="conversa"):
+        "Quem você sugere?"
+        "Quem atendeu digita, e outra pessoa confere":
+            developer_security "Agora está escrito."
+        "Quem voltar primeiro":
+            developer_security "Pode ser. Mas outra pessoa confere, senão eu não durmo."
     show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao
     saude_npc_recepcao "Então deixa a pasta aqui. Se cair de verdade, eu já sei onde ela mora."
     show developer_security serious at clinica_enquadramento(right_zoom)
     developer_security "Um dia cai. Defeito, ataque, falta de luz. O paciente continua chegando igual."
+    "{i}Depois de meia hora, você deixa os dois com a pasta azul e volta para o escritório.{/i}"
     $ cam_reset(0)
     hide saude_npc_recepcao
     hide developer_security

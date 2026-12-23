@@ -223,25 +223,29 @@ label scene_11_almoco_equipe:
     if get_friendship_point("developer_requirements") >= 4:
         developer_requirements "Lembrem de passar na sala depois! Se alguém tiver ideias que queira testar, a porta está aberta. Equipe colaborativa é tudo."
     else:
-        developer_requirements "Não esqueçam da reunião às 15h, hein! Depois quero ouvir as ideias que surgiram no almoço."
+        developer_requirements "Não esqueçam: depois do almoço a gente fecha a especificação. Quero ouvir as ideias que surgiram aqui."
     show developer_ai thinking at refeitorio_meio
+    with dissolve
     developer_ai "Almoço é onde surgem as melhores soluções para bugs, pode apostar!"
     hide developer_requirements
     hide developer_ai
+    with dissolve
 
     show developer_security serious at refeitorio_perto
+    with dissolve
     if get_friendship_point("developer_security") >= 4:
         developer_security "[player_name], obrigado por sempre pensar em segurança! Se quiser se aprofundar, me chama depois."
     else:
         developer_security "E, [player_name], se quiser conversar sobre proteção de dados, só procurar!"
-    hide developer_security
+    hide developer_security with dissolve
 
     show developer_quality bandeja positive at refeitorio_bandeja
+    with dissolve
     if get_friendship_point("developer_quality") >= 4:
         developer_quality "Pudim só pra quem compartilha bugs engraçados, hein! Quem vai contar o melhor hoje?"
     else:
         developer_quality "Estou de olho nas sobremesas também, alguém quer dividir um pudim?"
-    hide developer_quality
+    hide developer_quality with dissolve
 
     $ advance_minutes(6)
     with dissolve

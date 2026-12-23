@@ -4,8 +4,11 @@
 label st_08_casa_sem2:
     $ set_available("all")
     if im_retorno_apresentado(2):
-        "{i}Você relembra a volta de sexta e confere as anotações: o almoço duplicado da [NOME_ST_ESTUDANTE], a exclusão com confirmação, o total confiável e as quatro colunas da parede de vidro.{/i}"
-        "{i}No túnel, você havia olhado o celular por reflexo. O app estava quieto; desta vez não havia nada para lançar.{/i}"
+        play music music_home_dreamy fadein 1.5
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
+        "{i}Sexta à noite. Em casa, você confere as anotações: o almoço duplicado da [NOME_ST_ESTUDANTE], a exclusão com confirmação, o total confiável e as quatro colunas da parede de vidro.{/i}"
+        "{i}O celular vibra antes de você fechar o caderno.{/i}"
     else:
         $ set_time(20, 0)
 
@@ -28,15 +31,18 @@ label st_08_casa_sem2:
             $ advance_minutes(50)
             call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada
 
-    play music music_home_dreamy fadein 1.5
-    scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+        play music music_home_dreamy fadein 1.5
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
 
-    "{i}Em casa, mochila na cadeira, tênis largados no canto. O celular vibra antes de você sentar.{/i}"
+        "{i}Em casa, mochila na cadeira, tênis largados no canto. O celular vibra antes de você sentar.{/i}"
     call mensagem_recebida_entrada("st_estudante") from _feedback_st_08_casa_sem2_35
     show st_estudante portrait at retrato_remoto
     with dissolve
-    st_estudante "(mensagem) Oi! Lembrei de uma coisa depois da entrevista. Olha isso."
+    if im_ja_feita(2, "conversar", None, "st_estudante", "startup"):
+        st_estudante "(mensagem) Lembra do caderno que você viu hoje? Achei a página do almoço duplicado."
+    else:
+        st_estudante "(mensagem) Oi! Lembrei de uma coisa depois da entrevista. Olha isso."
     "{i}Chega uma foto: um caderno de papel com capa de flores, cada página dividida em data, gasto e valor. Bandejão, R$ 4,50. Ônibus, R$ 4,30. Xerox, R$ 3.{/i}"
     st_estudante "(mensagem) É aqui que eu confiro quando o app erra. Toda noite. Minha colega de república faz igual."
     hide st_estudante

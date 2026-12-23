@@ -19,7 +19,7 @@ label co_06_avaliacao:
     $ corp_foco(0.68, 1.12, t=0)
     with corte_de_plano
     $ corp_foco("co_mentora", 1.12, t=3.0)
-    co_mentora "Vamos por partes. Quero comentar o que você fez na quarta, não só o que a gente ouviu."
+    co_mentora "Vamos por partes. Quero comentar o que você fez ontem, não só o que a gente ouviu."
 
     if co_ok_episodio:
         co_mentora "Você começou pelo episódio. Foi isso que trouxe o Wellington e o dia perdido para a mesa."

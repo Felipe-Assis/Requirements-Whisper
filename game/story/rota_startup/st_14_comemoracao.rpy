@@ -10,6 +10,7 @@ label st_14_comemoracao:
     scene bg startup_terraco_noite
     with fade
 
+    "{i}Às seis, você sobe a escada do casarão até o terraço.{/i}"
     "{i}Sexta-feira, fim de tarde. A notícia correu pelo grupo da equipe às três da tarde: o beta passou de mil estudantes cadastrados.{/i}"
     "{i}Ninguém comprou anúncio. Foi boca a boca, de república em república. Vinícius encomendou pizza e chamou todo mundo para o terraço do casarão.{/i}"
     $ cam25_foco(0.70, 0.30, 1.10, t=6.0, desfoque=0.6)
@@ -198,9 +199,11 @@ label st_14_lampada:
             show st_ceo neutral at st_lugar("caixa")
             with dissolve
             $ cam25_foco(0.80, 0.34, 1.08, t=1.6)
+            "{i}Davi vai guardar a escada, e Vinícius volta para perto da mesa.{/i}"
             st_ceo "Luz de novo! Essa vai para o próximo pitch: a gente acha o problema antes de a pizza chegar."
             $ cam25_foco(0.50, 0.36, 1.10, t=1.6)
             st_techlead "Procurar defeito em programa é igual. A versão de segunda funciona, a de sexta não. Testa a de quarta."
+            st_techlead "Leva a queimada, se quiser. Eu guardo a minha primeira até hoje."
             $ cam25_sai()
             hide st_ceo
         "Deixar com [NOME_ST_TECHLEAD].":
@@ -211,7 +214,7 @@ label st_14_lampada:
             $ rw_audio_sfx("cable_connect")
             scene bg startup_terraco_noite
             with dissolve
-            "{i}Quatro testes depois, o varal acende de novo. [NOME_ST_TECHLEAD] guarda a garra no bolso e a lâmpada queimada no lixo.{/i}"
+            "{i}Quatro testes depois, o varal acende de novo. [NOME_ST_TECHLEAD] guarda a garra no bolso e joga a lâmpada queimada no lixo.{/i}"
     hide st_techlead
     with dissolve
     return

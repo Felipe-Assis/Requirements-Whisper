@@ -111,8 +111,7 @@ label im_corporativo_s4_observar_central:
 
 label im_corporativo_s4_conversar_co_mentora:
     "{i}No café do térreo, [NOME_CO_MENTORA] tem o caderno vinho aberto ao lado de um pão de queijo pela metade. Ela puxa uma banqueta para você.{/i}"
-    show co_mentora retorno at corp_pos(1060, 0.56)
-    "{i}[NOME_CO_MENTORA] veste um cardigã azul-petróleo nesta sexta. As pastas vinho vieram junto.{/i}"
+    show co_mentora neutral at corp_pos(1060, 0.56)
     with dissolve
     $ corp_foco(0.54, 1.12)
     if co_negociacao_opcao == "investigar_agora":
@@ -124,10 +123,10 @@ label im_corporativo_s4_conversar_co_mentora:
     co_mentora "E você? O que achou de conduzir aquela conversa?"
     $ cam25_sai(1.6)
     "{i}Você conta que o mais difícil foi não prometer nada antes de saber o tamanho.{/i}"
-    show co_mentora retorno_thinking at corp_pos(1060, 0.56)
+    show co_mentora thinking at corp_pos(1060, 0.56)
     co_mentora "Eu aprendi isso do outro lado, quando era atendente na central. A TI dizia \"não dá\" para tudo que a gente pedia, e ninguém explicava o motivo."
     co_mentora "Um dia um analista levou uma folha: para caber o nosso pedido, saía isso e isso. Pela primeira vez, a central aceitou esperar."
-    show co_mentora retorno_positive at corp_pos(1060, 0.56)
+    show co_mentora neutral at corp_pos(1060, 0.56)
     $ corp_foco("co_mentora", 1.18, t=1.8)
     co_mentora "Quem diz só \"não cabe\" perde a conversa. Quem mostra o que sai para caber, ganha um acordo."
     hide co_mentora
@@ -137,18 +136,17 @@ label im_corporativo_s4_conversar_co_mentora:
 
 label im_corporativo_s4_conversar_co_qualidade:
     "{i}Na mesinha da janela, [NOME_CO_QUALIDADE] tem o tablet apoiado no açucareiro. Na tela, um modelo de RFC quase em branco.{/i}"
-    show co_qualidade retorno at corp_pos(620, 0.60)
-    "{i}[NOME_CO_QUALIDADE] está com um colete de bolsos sobre a camiseta clara, tablet e caneta já na mão.{/i}"
+    show co_qualidade neutral at corp_pos(620, 0.60)
     with dissolve
     $ corp_foco(0.34, 1.14)
     co_qualidade "Já abri a RFC do Compasso. Preenchi o título. É um começo."
     co_qualidade "Semana que vem é semana de calendário: janela, CAB, quem fica de plantão. Eu chamo de semana de agenda cheia e unha roída."
     "{i}Você pergunta por onde ela começaria, se a RFC fosse dela sozinha.{/i}"
-    show co_qualidade retorno_thinking at corp_pos(620, 0.60)
+    show co_qualidade thinking at corp_pos(620, 0.60)
     $ corp_foco(0.70, 1.14, t=3.2, desfoque=0)
     co_qualidade "Pelo fim. O CAB lê primeiro o plano de volta. Se não tem, nem lê o resto."
     co_qualidade "Depois o impacto: quem usa, que tabela mexe, o que para se der errado. O que muda, todo mundo sabe escrever."
-    show co_qualidade retorno_positive at corp_pos(620, 0.60)
+    show co_qualidade neutral at corp_pos(620, 0.60)
     co_qualidade "RFC é como mala de viagem. Você descobre o que esqueceu quando já está longe."
     $ corp_foco("co_qualidade", 1.18, t=2.0)
     co_qualidade "Por isso eu faço lista. Registrada, claro."
@@ -164,19 +162,18 @@ label im_corporativo_s4_conversar_co_dev:
     "{i}No refeitório quase vazio, [NOME_CO_DEV] almoça atrasado, com os fones no pescoço e o celular apoiado no copo de suco.{/i}"
     scene bg refeitorio_torre_mesa_meio
     with corte_de_plano
-    show co_dev retorno at corp_pos(1180, 0.58)
-    "{i}[NOME_CO_DEV] aparece de jaqueta jeans, sem largar o notebook com os adesivos de natureza.{/i}"
+    show co_dev neutral at corp_pos(1180, 0.58)
     with dissolve
     $ corp_foco(0.60, 1.12)
     co_dev "Bora, senta! Almoço atrasado. O melhor horário: ninguém na fila do bufê."
     if co_negociacao_opcao == "investigar_agora":
         "{i}Na tela do celular, a documentação da API oficial do WhatsApp, cheia de trechos marcados em amarelo.{/i}"
         co_dev "Estou lendo as regras do provedor. Tem mais termo de uso do que código. O jurídico vai se divertir."
-    show co_dev retorno_thinking at corp_pos(1180, 0.58)
+    show co_dev thinking at corp_pos(1180, 0.58)
     co_dev "Vou ser sincero. Ainda sinto falta da reescrita. Eu tinha desenhado até o nome de cada serviço."
     co_dev "Mas pensei nisso a semana toda. Talvez os serviços sejam o destino, e a figueira do [NOME_CO_LEGADO] seja o caminho. Um não precisa matar o outro."
     "{i}Você pergunta o que ele vai fazer primeiro na camada.{/i}"
-    show co_dev retorno_positive at corp_pos(1180, 0.58)
+    show co_dev neutral at corp_pos(1180, 0.58)
     $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)
     co_dev "Traduzir estado. O SGC fala código 3, o Compasso fala Em atendimento. Parece bobo, mas é ali que mora metade dos bugs."
     co_dev "Perdi a reescrita, ganhei um tradutor. Camada anticorrupção parece nome de série policial."

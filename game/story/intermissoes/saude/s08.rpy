@@ -75,7 +75,7 @@ label im_saude_s8_observar_ambulatorio:
     $ cam25_foco(0.5, 0.32, 1.18)
     doutora_2 "O botão eu nem ia lembrar de falar. Ia só reclamar baixinho daqui a um mês."
     $ cam25_sai()
-    doutora_2 "Na primeira semana você ouviu como deveria ser. Hoje viu como é."
+    doutora_2 "Na entrevista você ouviu como deveria ser. Hoje viu como é."
     hide doutora_2
     with dissolve
     return

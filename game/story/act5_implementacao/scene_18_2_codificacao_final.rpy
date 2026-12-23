@@ -78,10 +78,11 @@ label scene_18_2_codificacao_final:
 
     # Feedback de outro NPC para dinâmica
     show developer_requirements positive at sa_lugar(right_zoom2)
+    with dissolve
     $ cam25_foco(0.88, 0.32, 1.18)
     developer_requirements "Lembrem sempre de alinhar as implementações aos requisitos! Qualquer dúvida, me chama."
     $ cam25_sai()
-    hide developer_requirements
+    hide developer_requirements with dissolve
 
     # Padding: escolha de entrega
     menu (tipo="trabalho"):

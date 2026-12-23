@@ -410,7 +410,7 @@ label im_saude_fio_developer_quality_2:
 label im_saude_fio_developer_quality_3:
     # Qualidade não é fase
     show developer_quality serious at sa_lugar(center_zoom)
-    developer_quality "Sabe por que eu vou nas reuniões desde a entrevista com as médicas? Muita gente acha que eu só devia aparecer na semana de testes."
+    developer_quality "Sabe por que eu vou às reuniões desde a primeira do projeto? Muita gente acha que eu só devia aparecer na semana de testes."
     $ cam25_foco(0.5, 0.32, 1.18)
     developer_quality "Num emprego antigo eu só aparecia lá. Recebia o sistema pronto e uma lista de requisitos que ninguém conseguia testar."
     show developer_quality thinking

@@ -133,7 +133,7 @@ label st_03_casa_sem1.sabado:
         $ set_time(19, 0)
         scene expression cenario_cobrir(cenario_fachada("casarao")) as bg
         with fade
-        "{i}Ao anoitecer, depois da saída, você compra um pacote de biscoito e deixa o casarão para pegar o ônibus de volta.{/i}"
+        "{i}Ao anoitecer, você compra um pacote de biscoito perto do metrô e vai para o ponto de ônibus.{/i}"
         $ renpy.dynamic("st_sabado_desl", "st_sabado_minutos", "st_sabado_meio")
         $ st_sabado_minutos, st_sabado_meio = im_trajeto_lugares("casarao", "republica")
         $ set_time(*_im_hm(19 * 60 + 40 - st_sabado_minutos))

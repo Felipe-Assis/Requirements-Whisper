@@ -128,7 +128,7 @@ label st_04_preparacao:
             st_mentora "Concentração também vale. Só não esquece de beber água antes da tarde."
 
     $ advance_minutes(25)
-    st_mentora "Bora almoçar cedo. Às duas a [NOME_ST_ESTUDANTE] chega do campus, e ela tem aula logo depois."
+    st_mentora "Bora almoçar cedo. Às duas a [NOME_ST_ESTUDANTE] chega do campus, e ela tem monitoria logo depois."
     hide st_mentora
     hide st_qualidade
     with dissolve

@@ -113,7 +113,10 @@ label co_07_cafe:
     $ corp_foco(0.42, 1.14, t=0)
     with corp_corte
     $ cam25_sai(3.0)
-    "{i}O expresso finalmente sai, depois do terceiro tapa. Os três voltam para as mesas.{/i}"
+    if jc_feitos.get("tapa"):
+        "{i}O expresso sai de primeira, seguindo o bilhete. Os três voltam para as mesas.{/i}"
+    else:
+        "{i}O expresso finalmente sai, depois do terceiro tapa. Os três voltam para as mesas.{/i}"
     co_dev "Vou pedir para tombarem aquele comentário. Patrimônio histórico do Grupo Vértice."
     co_legado "Se tombarem, eu exijo placa."
 
@@ -155,4 +158,5 @@ label co_07_tapa:
             $ cam25_sai()
         "Deixar os tapas com [NOME_CO_LEGADO]":
             co_legado "Deixa que eu converso com ela."
+            "{i}[NOME_CO_LEGADO] dá dois tapas na lateral da máquina. Falta um.{/i}"
     return

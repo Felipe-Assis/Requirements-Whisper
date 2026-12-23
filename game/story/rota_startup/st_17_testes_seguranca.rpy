@@ -201,6 +201,8 @@ label st_17_testes_seguranca:
     with dissolve
     $ set_time(14, 30)
 
+    if not st_d17_carga:
+        "{i}O teste de carga, agora no volume do almoço, acaba de terminar: o banco chega ao limite de conexões. Otávio anota o ajuste na fila da semana que vem.{/i}"
     "{i}À tarde, Lorena passa para o teste exploratório. Liga e desliga o modo avião, lança, exclui, cancela.{/i}"
     $ advance_minutes(50)
     "{i}Às 15h20, ela para.{/i}"
@@ -248,7 +250,8 @@ label st_17_testes_seguranca:
             st_qualidade "(mensagem) Ainda aí? Pedir ajuda cedo é técnica, não fraqueza. Amanhã às 9h a gente reproduz junto."
             hide st_qualidade
             with dissolve
-            "{i}Você fecha o notebook e vai para casa. O bug fica para amanhã, agora com companhia.{/i}"
+            "{i}Você fecha o notebook e pega a mochila. O bug fica para amanhã, agora com companhia.{/i}"
+            $ st_bug_adiado = True
 
         "Rodar o teste que você pediu na semana passada" (tipo="pista") if rast_lacuna_achada("st_rast_exclusao"):
             $ add_friendship_point("st_qualidade", 0.5)
@@ -269,6 +272,9 @@ label st_17_testes_seguranca:
             "{i}Às 18h, o bug está corrigido e o relatório de falhas passa a mandar só o tipo do erro e a versão do app.{/i}"
             $ set_time(18, 30)
 
+    if not st_bug_adiado:
+        "{i}Com o total certo, Davi envia a 1.0 para as lojas.{/i}"
+
     stop music fadeout 1.0
     play music music_home_reflecting fadein 1.5
     scene bg quarto_noite
@@ -286,6 +292,9 @@ label st_17_testes_seguranca:
     stop music fadeout 1.5
     scene black
     with fade
+
+    if st_bug_adiado:
+        "{i}Na quinta, às nove, você e Lorena reproduzem o erro e acertam o cálculo do total. Davi envia a 1.0 para as lojas no mesmo dia.{/i}"
 
     "{i}Fim da Semana 7\n\nTeste o pico antes que ele chegue. Dado financeiro é emprestado: guarde pouco, proteja bem e devolva quando pedirem.{/i}"
 

@@ -4,26 +4,36 @@
 
 label st_12_casa_sem3:
     $ set_available("all")
-    $ set_time(20, 30)
+    if im_retorno_apresentado(3):
+        # A volta de sexta já foi mostrada ao encerrar o tempo livre.
+        play music music_home_reflecting fadein 1.5
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
+        "{i}Sexta à noite. Em casa, você lembra de uma frase da Lorena: \"dá para testar e passar com o total errado\".{/i}"
+        "{i}Um requisito pode parecer certo, passar no teste e ainda assim deixar a Bia achando que perdeu dinheiro. Tudo depende do que está escrito.{/i}"
+        $ advance_minutes(15)
+        "{i}Você abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}"
+    else:
+        $ set_time(20, 30)
 
-    play music music_streets_focused fadein 1.0
-    scene bg transito_noite
-    with (fade if im_animacoes_ligadas() else None)
+        play music music_streets_focused fadein 1.0
+        scene bg transito_noite
+        with (fade if im_animacoes_ligadas() else None)
 
-    "{i}Sexta à noite. O ônibus anda devagar pela praia de Botafogo, e as luzes dos prédios tremem no vidro.{/i}"
-    $ cam25_foco(0.30, 0.40, 1.08, t=8.0, desfoque=0.8)
-    "{i}Uma frase da Lorena não sai da cabeça: \"dá para testar e passar com o total errado\".{/i}"
-    "{i}Um requisito pode parecer certo, passar no teste e ainda assim deixar a Bia achando que perdeu dinheiro. Tudo depende do que está escrito.{/i}"
-    $ cam25_sai(1.4)
-    "{i}Quando o ônibus entra no túnel, você nem tenta lançar a passagem. Melhor esperar o sinal voltar. A Bia faz isso há meses.{/i}"
-    $ advance_minutes(40)
+        "{i}Sexta à noite. O ônibus anda devagar pela praia de Botafogo, e as luzes dos prédios tremem no vidro.{/i}"
+        $ cam25_foco(0.30, 0.40, 1.08, t=8.0, desfoque=0.8)
+        "{i}Uma frase da Lorena não sai da cabeça: \"dá para testar e passar com o total errado\".{/i}"
+        "{i}Um requisito pode parecer certo, passar no teste e ainda assim deixar a Bia achando que perdeu dinheiro. Tudo depende do que está escrito.{/i}"
+        $ cam25_sai(1.4)
+        "{i}Quando o ônibus entra no túnel, você nem tenta lançar a passagem. Melhor esperar o sinal voltar. A Bia faz isso há meses.{/i}"
+        $ advance_minutes(40)
 
-    play music music_home_reflecting fadein 1.5
-    scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
-    $ advance_minutes(15)
+        play music music_home_reflecting fadein 1.5
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
+        $ advance_minutes(15)
 
-    "{i}Em casa, você larga a mochila na cadeira e abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}"
+        "{i}Em casa, você larga a mochila na cadeira e abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}"
     scene bg quarto_noite_mesa
     with corte_de_plano
     $ cam25_foco(0.7, 0.42, 1.10, t=8.0, desfoque=0.0)
@@ -61,6 +71,7 @@ label st_12_casa_sem3:
     call mensagem_recebida_entrada("st_qualidade") from _feedback_st_12_casa_sem3_55
     show st_qualidade portrait at retrato_remoto
     with dissolve
+    "{i}Junto vem uma foto do monitor dela, com a lista colada na borda.{/i}"
     st_qualidade "(mensagem no grupo) Colei o checklist no monitor. Primeiro: falta algo? Segundo: dá para entender de dois jeitos? Terceiro: contradiz outra regra? Quarto: dá para testar?"
     st_qualidade "(mensagem no grupo) Segunda ninguém escapa. Bom fim de semana, gente!"
     hide st_qualidade

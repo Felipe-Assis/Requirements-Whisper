@@ -3,7 +3,7 @@ label im_startup_retorno_italo:
         return
     show st_npc_italo retorno_neutral at planos_posicao(center_zoom)
     with dissolve
-    "{i}Numa semana depois do primeiro teste, [NOME_ST_NPC_ITALO] chega à mesa do clube com outra camiseta e o mesmo caderno. Desta vez ele reconhece você antes de procurar a prima.{/i}"
+    "{i}Semanas depois do primeiro teste, [NOME_ST_NPC_ITALO] chega à mesa do clube com outra camiseta e o mesmo caderno. Desta vez ele reconhece você antes de procurar a prima.{/i}"
     st_npc_italo "Voltei. A [NOME_ST_NPC_RAYANE] disse que aqui pode errar de propósito. Na Engenharia ainda não me deram essa opção."
     show st_npc_italo retorno_positive
     "{i}Ele abre o caderno numa lista curta: almoço, ônibus, xerox. Você oferece repetir a tarefa com uma amostra fictícia, sem mostrar seus gastos reais.{/i}"

@@ -64,57 +64,69 @@ label scene_19_testes_seguranca:
                 $ testes_realizados.append("unidade")
                 $ checklist_opcoes.remove("unidade")
                 show developer_test enthusiastic at sa_lugar(right_zoom2)
+                with dissolve
                 developer_test "Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!"
                 $ bugs_encontrados += 1
-                hide developer_test
+                hide developer_test with dissolve
             "Testes de integração" if "integracao" in checklist_opcoes:
                 $ testes_realizados.append("integracao")
                 $ checklist_opcoes.remove("integracao")
                 show developer_quality mesa positive at sa_lugar(left_zoom)
+                with dissolve
                 developer_quality "Testes de integração pegam erros na comunicação entre módulos, como falhas na exportação de relatórios ou notificações não entregues. Boa escolha!"
-                hide developer_quality
+                hide developer_quality with dissolve
             "Validação de permissões" if "permissoes" in checklist_opcoes:
                 $ testes_realizados.append("permissoes")
                 $ checklist_opcoes.remove("permissoes")
                 show developer_security thinking at sa_lugar(right_zoom)
+                with dissolve
                 if rast_lacuna_achada("saude_rast_acesso"):
                     developer_security "Ótimo! A recepção abrindo o histórico, o teste do quadro já tinha pegado. Sobrou outro: o perfil administrativo vê relatório clínico sem precisar. Corrija isso logo!"
                 else:
                     developer_security "Ótimo! Papéis mal definidos são porta de entrada para problemas sérios. Detectou um acesso indevido de usuário comum. Corrija isso logo!"
                 $ vulnerabilidades += 1
-                hide developer_security
+                hide developer_security with dissolve
             "Testes de injeção" if "injeção" in checklist_opcoes:
                 $ testes_realizados.append("injeção")
                 $ checklist_opcoes.remove("injeção")
                 show developer_security enthusiastic at sa_lugar(right_zoom)
+                with dissolve
                 developer_security "Essencial! Encontrou campo vulnerável a SQL Injection. Anote para mitigar imediatamente!"
                 $ vulnerabilidades += 1
-                hide developer_security
+                hide developer_security with dissolve
             "Cobertura de código" if "cobertura" in checklist_opcoes:
                 $ testes_realizados.append("cobertura")
                 $ checklist_opcoes.remove("cobertura")
                 show developer_quality mesa serious at sa_lugar(left_zoom)
+                with dissolve
+                "{i}O relatório mostra 82\% de cobertura. O que falta está nas telas de relatório.{/i}"
                 developer_quality "Cobertura acima de 80\% é o ideal. Me chama se precisar gerar relatório."
-                hide developer_quality
+                hide developer_quality with dissolve
             "Testes de autenticação" if "autenticacao" in checklist_opcoes:
                 $ testes_realizados.append("autenticacao")
                 $ checklist_opcoes.remove("autenticacao")
                 show developer_security serious at sa_lugar(right_zoom)
+                with dissolve
                 developer_security "Valide que links de recuperação de senha expiram corretamente e que login inválido bloqueia após tentativas erradas."
-                hide developer_security
+                "{i}O login bloqueia depois de cinco tentativas, e o link de recuperação expira em uma hora.{/i}"
+                hide developer_security with dissolve
             "Verificação de logs e backups" if "logs" in checklist_opcoes or "backup" in checklist_opcoes:
                 if "logs" in checklist_opcoes:
                     $ testes_realizados.append("logs")
                     $ checklist_opcoes.remove("logs")
                     show developer_ai positive at sa_lugar(right_zoom2)
+                    with dissolve
                     developer_ai "Logs bem feitos facilitam análise de incidentes e rastreamento de bugs. Automatize o envio para SIEM, se puder!"
-                    hide developer_ai
+                    hide developer_ai with dissolve
                 if "backup" in checklist_opcoes:
                     $ testes_realizados.append("backup")
                     $ checklist_opcoes.remove("backup")
                     show developer_test positive at sa_lugar(right_zoom2)
+                    with dissolve
                     developer_test "Testou o backup? Simular restauração é obrigatório! Melhor prevenir do que remediar."
-                    hide developer_test
+                    if not pista_tem("saude_p_backup"):
+                        "{i}A cópia abre no ambiente de teste com todas as fichas.{/i}"
+                    hide developer_test with dissolve
         $ revisoes += 1
 
     $ registrar("saude_reg_testes")
@@ -244,6 +256,7 @@ label scene_19_testes_seguranca:
             $ add_friendship_point("developer_security", 0.5)
             hide developer_security
 
+    "{i}No começo da tarde, a correção passa nos testes e segue para revisão.{/i}"
     $ energia_gastar(1, _("dia inteiro caçando bugs"))
 
     # Tempo livre da semana 7. A cena seguinte já troca o fundo.

@@ -135,9 +135,9 @@ label im_corporativo_s7_conversar_co_mentora:
     co_mentora "Por isso eu sou chata com roteiro e a [NOME_CO_QUALIDADE] é chata com registro. Juntas, a equipe dorme."
     show co_mentora neutral at corp_pos(1120, 0.55)
     if energia_cansaco():
-        co_mentora "E você está com cara de quem não dormiu a semana inteira. Hoje, casa cedo. Amanhã eu quero você aqui com sono em dia."
+        co_mentora "E você está com cara de quem não dormiu a semana inteira. Hoje, casa cedo. Na sexta da janela eu quero você aqui com sono em dia."
     else:
-        co_mentora "Um pedido: amanhã, chega com sono em dia. Janela pede cabeça descansada, não coragem."
+        co_mentora "Um pedido: na sexta da janela, chega com sono em dia. Janela pede cabeça descansada, não coragem."
     hide co_mentora
     with dissolve
     $ cam25_sai()
@@ -261,7 +261,9 @@ label im_corporativo_s7_ajudar_co_qualidade:
     $ corp_foco(0.38, 1.10)
     "{i}[NOME_CO_QUALIDADE] puxa uma segunda cadeira para a mesa dobrável e vira o notebook para você.{/i}"
     co_qualidade "Quer ajudar no último ensaio? É o ensaio da volta."
-    co_qualidade "Duas semanas atrás, a gente ensaiou a ida da carga. Ninguém ensaiou voltar. E eu não confio em plano que só foi lido."
+    # O mesmo tempo que o ensaio da semana 5 mediu para a reversão escolhida.
+    $ renpy.dynamic(co_volta_min=__("quatro") if co_ensaio_reversao == "marca" else __("seis"))
+    co_qualidade "Duas semanas atrás, a gente ensaiou voltar só a carga. Voltar a janela inteira, ninguém ensaiou. E eu não confio em plano que só foi lido."
     co_qualidade "Cópia de produção, aqui no subsolo. Já está como estaria às duas da manhã de sábado, com os quatro primeiros passos aplicados."
     co_qualidade "Duas voltas possíveis. Você cronometra, eu executo."
     "{i}Ela entrega o celular com o cronômetro aberto. No notebook, o roteiro da janela, passo a passo.{/i}"
@@ -276,13 +278,13 @@ label im_corporativo_s7_ajudar_co_qualidade:
     co_qualidade "Antes, eu rodo a carga de novo na cópia, para ter o que desfazer."
     "{i}A carga roda. Depois, o script de reversão. Você aperta o cronômetro.{/i}"
     "{i}A tabela de histórico volta ao estado de antes. O resto continua no lugar: a camada, a regra, a tela de consulta.{/i}"
-    "{i}Seis minutos.{/i}"
-    co_qualidade "Seis. Sem tocar em mais nada."
+    "{i}[co_volta_min!c] minutos.{/i}"
+    co_qualidade "[co_volta_min!c]. Sem tocar em mais nada."
     show co_qualidade neutral at corp_pos(700, 0.62)
-    co_qualidade "Quarenta para voltar tudo, seis para voltar um passo. Agora a gente sabe quanto custa cada volta."
+    co_qualidade "Quarenta para voltar tudo, [co_volta_min] para voltar um passo. Agora a gente sabe quanto custa cada volta."
     "{i}Ela escreve os dois tempos à caneta, na margem do roteiro impresso: um ao lado do passo um, outro ao lado do passo quatro.{/i}"
     co_qualidade "[player_name], confere minha anotação. Número errado em roteiro é pior que número nenhum."
-    "{i}Você compara com o cronômetro: quarenta minutos para a restauração completa, seis para a reversão da carga. Bate.{/i}"
+    "{i}Você compara com o cronômetro: quarenta minutos para a restauração completa, [co_volta_min] para a reversão da carga. Bate.{/i}"
     $ corp_foco("co_qualidade", 1.16, t=1.8)
     co_qualidade "Bateu. Registrado. Agora existe."
     if energia_cansaco():

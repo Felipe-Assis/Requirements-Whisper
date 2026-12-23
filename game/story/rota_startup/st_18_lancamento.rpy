@@ -25,7 +25,7 @@ label st_18_lancamento:
     st_mentora "Bom dia, gente! Bora, que hoje a 1.0 sai de casa."
     if energia_cansaco():
         st_mentora "E você, [player_name], dormiu? Semana de lançamento não é semana de heroísmo. Hoje ninguém fica depois das sete."
-    st_mentora "A versão foi para a revisão das lojas na quarta passada, como a gente combinou nos riscos. Falta decidir como liberar."
+    st_mentora "A versão foi para a revisão das lojas na semana passada, como a gente combinou nos riscos. Falta decidir como liberar."
     $ cam25_foco(0.54, 0.34, 1.10, t=2.0)
     st_mobile "Quarta o semestre começa. Os calouros chegam, baixam três apps de finanças e ficam com um. Tem que ser o nosso."
     $ cam25_foco(0.27, 0.34, 1.12, t=2.4)
@@ -175,6 +175,7 @@ label st_18_lancamento:
 
     "{i}O auditório é pequeno, e as cadeiras ainda vão sendo ocupadas. No telão, a logo da aceleradora. Perto do palco, gente de fundo de investimento com caderno no colo.{/i}"
 
+    "{i}Bia aceitou contar a história dela no palco e encontra vocês na entrada do auditório.{/i}"
     show st_ceo neutral at st_lugar("fila")
     show st_estudante neutral at st_lugar("fila_direita")
     with dissolve
@@ -483,6 +484,7 @@ label st_18_foto:
             with dissolve
             call jc_foto_jogo("startup") from _jc_st_18_foto_jogo
         "Deixar que [NOME_ST_MENTORA] escolha":
+            "{i}O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}"
             st_mentora "Vou escolher uma em que eu esteja de olho aberto. É critério de aceitação."
     hide st_mentora
     hide st_ceo

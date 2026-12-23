@@ -81,7 +81,7 @@ label co_15_gestao:
             $ co_erro("co_ok_cab")
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
             co_qualidade "Emergencial é para restaurar serviço parado. Usar para furar fila faz o CAB desconfiar de todo pedido nosso."
-            co_qualidade "Depois de 2019, toda RFC da equipe passou seis meses sendo revisada duas vezes. Não quero repetir."
+            co_qualidade "Em 2019, uma mudança sem registro zerou o relatório da diretoria. Depois disso, toda RFC da equipe passou seis meses sendo revisada duas vezes. Não quero repetir."
         "Implantar numa terça às 15h e avisar por e-mail; é um módulo novo.":
             $ co_erro("co_ok_cab")
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)

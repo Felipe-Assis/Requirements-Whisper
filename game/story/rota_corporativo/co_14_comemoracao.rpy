@@ -129,6 +129,10 @@ label co_14_comemoracao:
             co_mentora "Ri, mas a pergunta é séria. Precisamos guardar o que vocês dois sabem."
             $ cam25_sai()
 
+    if co_contribuicao_festa == "vaquinha":
+        "{i}[NOME_CO_MENTORA] entrega a caneca nova. [NOME_CO_LEGADO] a põe ao lado da antiga e agradece.{/i}"
+    elif co_contribuicao_festa == "cartao":
+        "{i}[NOME_CO_QUALIDADE] entrega o cartão da central. [NOME_CO_LEGADO] lê as assinaturas uma por uma.{/i}"
     show co_dev neutral at corp_chega(1560, 0.58) behind co_mentora, co_legado, co_qualidade
     $ rw_audio_direct("celebracao")
     $ corp_foco("co_dev", 1.12)

@@ -49,7 +49,7 @@ label co_16b_incidente:
     hide co_dev
     $ cg_mostrar("c4")
     co_dev "Meu dedo está no botão de desligar o servidor. Fala alguma coisa antes que eu seja rápido."
-    co_legado "(telefone) Tira o dedo, menino. O registro de hoje ainda não foi copiado. Se você desligar a Tia Neide agora, a central para e a gente perde o rastro."
+    co_legado "(telefone) Tira o dedo, menino. O registro de hoje ainda não foi copiado. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro."
     co_dev "Então eu fico olhando ele levar tudo?"
     co_legado "(telefone) Não. Fecha a porta e deixa a luz acesa."
     $ cg_retirar(animar=False)
@@ -94,9 +94,9 @@ label co_16b_incidente:
     co_dev "Recuperado: senha nova do Edson, com ele do outro lado da linha. E o alerta agora toca no celular do plantão, não numa caixa vazia."
     $ corp_foco("co_legado", 1.14)
     if co_porta_caiu:
-        co_legado "A Tia Neide caiu, voltou e já esqueceu. Mulher forte."
+        co_legado "O servidor caiu, voltou e já esqueceu. A Tia Neide nem piscou. Mulher forte."
     else:
-        co_legado "A Tia Neide não parou um minuto."
+        co_legado "A central não parou um minuto."
     if co_porta_perdeu:
         co_legado "O começo do registro a gente perdeu. O que sobrou está guardado, e na próxima a cópia vem primeiro."
     else:
@@ -200,7 +200,12 @@ label co_16b_aviso:
         "Esperar a investigação terminar, para não assustar ninguém com informação pela metade.":
             $ decisao("co_inc_ok_avisar", False)
             $ set_time(10, 0)
+            scene bg torre_reuniao_mesa
+            with (fade if im_animacoes_ligadas() else None)
+            show co_mentora neutral at torre_mesa_de_pe
             show co_dev mesa_thinking at corp_mesa(930, 270, 0.33)
+            show co_qualidade mesa_neutral at corp_mesa(1500, 190, 0.48)
+            with dissolve
             "{i}Às dez, um técnico da equipe do [NOME_CO_SOLICITANTE] recebe uma ligação. A pessoa sabe o nome dele, o setor e o nome do chefe.{/i}"
             $ corp_foco("co_dev", 1.18)
             co_dev "Ele ficou dez minutos conversando. Se alguém tivesse avisado, desligava no \"bom dia\"."
@@ -232,7 +237,10 @@ label co_16b_aviso:
     co_qualidade "Anotei: a equipe soube às sete e dez. Se houver prazo na lei, ele conta daí. Se é preciso avisar a autoridade e as pessoas, quem decide é a encarregada, com o jurídico."
     show co_dev mesa_neutral at corp_mesa(930, 270, 0.33)
     $ corp_foco("co_dev", 1.18, t=1.8)
-    co_dev "E eu ligo para o Edson, como prometi. A equipe dele precisa saber: se ligarem usando o nome dele, desliga e retorna."
+    if game_hour >= 9:
+        co_dev "Prometi uma hora ao Edson e passou. Ligo agora e começo pedindo desculpa. A equipe dele precisa saber: se ligarem usando o nome dele, desliga e retorna."
+    else:
+        co_dev "E eu ligo para o Edson, como prometi. A equipe dele precisa saber: se ligarem usando o nome dele, desliga e retorna."
     $ cam25_sai()
     return
 

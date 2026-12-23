@@ -6,7 +6,7 @@ label st_07_social:
     $ set_time(17, 30)
 
     play music music_coffee_break_energized fadein 1.0
-    scene bg cafe_casarao_tarde
+    scene bg startup_coworking_tarde
     with fade
 
     "{i}Quinta-feira, fim de expediente. [NOME_ST_MOBILE] fecha o notebook com um estalo e aponta para a escada.{/i}"
@@ -26,6 +26,9 @@ label st_07_social:
     hide st_mobile
     hide st_qualidade
     with dissolve
+    scene bg cafe_casarao_tarde
+    with fade
+    "{i}Vocês descem a escada. O cheiro de pão de queijo chega antes do balcão.{/i}"
     scene bg cafe_casarao_mesinha
     show st_mobile sentado at st_lugar("esquerda")
     show st_qualidade sentada at st_lugar("direita")
@@ -100,6 +103,7 @@ label st_07_social:
 
         "Topo a partida online de sábado.":
             $ add_friendship_point("st_mobile", 1)
+            $ st_partida_combinada = True
             show st_mobile sentado at st_lugar("esquerda")
             st_mobile "Fechou! Te mando o link. Aviso: eu sou péssimo, mas falo muito."
 
@@ -125,6 +129,8 @@ label st_07_social:
     with dissolve
 
     $ advance_minutes(10)
+    scene expression cenario_cobrir(cenario_fachada("casarao")) as bg
+    with fade
     "{i}Você sobe a rua até o ponto de ônibus. A semana foi de post-its, entrevista e números, mas o que fica na cabeça é a risada dos dois na mesinha da janela.{/i}"
     "{i}Na GranaGo, pelo jeito, a equipe também se constrói no intervalo.{/i}"
 

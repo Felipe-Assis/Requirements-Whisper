@@ -53,7 +53,10 @@ label .mapa:
     call screen im_mapa(semana)
     if _return == "encerrar":
         $ im_encerrar_cedo(semana)
-        call im_ir_para_casa from _im_ir_para_casa
+        if im_volta_ao_trabalho(semana):
+            call im_voltar_ao_trabalho(semana) from _im_voltar_ao_trabalho
+        else:
+            call im_ir_para_casa from _im_ir_para_casa
         jump .fim
     if isinstance(_return, (tuple, list)) and _return[0] == "visitar":
         call im_visitar(semana, _return[1]) from _im_visitar_mapa
@@ -69,7 +72,10 @@ label .local:
         jump .mapa
     if _return == "encerrar":
         $ im_encerrar_cedo(semana)
-        call im_ir_para_casa from _im_ir_para_casa_local
+        if im_volta_ao_trabalho(semana):
+            call im_voltar_ao_trabalho(semana) from _im_voltar_ao_trabalho_local
+        else:
+            call im_ir_para_casa from _im_ir_para_casa_local
         jump .fim
     if isinstance(_return, (tuple, list)) and _return[0] == "visitar":
         call im_visitar(semana, _return[1]) from _im_visitar_sala
@@ -167,6 +173,17 @@ label im_ir_para_casa:
     return
 
 
+label im_voltar_ao_trabalho(semana):
+    # A cena seguinte continua com a equipe: a volta é narrada, sem a casa.
+    $ renpy.dynamic("im_volta_texto")
+    $ im_volta_texto = im_volta_ao_trabalho(semana)
+    "{i}[im_volta_texto!t]{/i}"
+    scene black
+    with fade
+    $ im_local = ""
+    return
+
+
 label im_trajeto_telas(desl):
     # Caminhada e tela do meio, ou cartão contextual com transições desligadas.
     if desl.get("tela") and not renpy.is_skipping():
@@ -215,6 +232,9 @@ init python:
         cenas = {
             "saude": {
                 3: (None, (9, 0), "escritorio_interior_manha_ocupado", _("Escritório"), _("Arquitetura")),
+                4: ("sexta", (9, 0), "escritorio_interior_manha_ocupado", _("Escritório")),
+                5: (None, (9, 0), "escritorio_interior_manha_ocupado", _("Escritório"), _("Codificação")),
+                6: (None, (9, 0), "escritorio_interior_manha_ocupado", _("Escritório"), _("Testes")),
                 7: (None, (9, 0), "escritorio_interior_manha_ocupado", _("Escritório"), _("Implantação")),
             },
             "startup": {

@@ -281,7 +281,7 @@ init python:
                 estado = __(fechados_lugar[lid])
             elif casa:
                 estado_lugar = "casa"
-                estado = __("Ir para casa encerra o tempo livre")
+                estado = __("Ninguém agora") if im_volta_ao_trabalho(semana) else __("Ir para casa encerra o tempo livre")
             elif not salas:
                 estado_lugar = "apagado"
                 estado = ""
@@ -310,7 +310,7 @@ init python:
                 trajeto = __("Você está aqui")
             elif salas:
                 trajeto = _im_trajeto_texto(im_trajeto(store.im_local, salas[0]["id"], rota))
-            elif casa and lugar_voce:
+            elif casa and lugar_voce and not im_volta_ao_trabalho(semana):
                 # A volta não sai do tempo livre (mapa-cidade.md §4.1).
                 m, meio = im_trajeto_lugares(lugar_voce, lid) or (40, "onibus")
                 trajeto = __("Daqui: {n} min ({meio}), sem gastar tempo livre").format(
@@ -795,12 +795,12 @@ screen im_painel_conteudo(lg, focar=True, entrar=True):
     vbox:
         spacing 10
         if lg["casa"]:
-            textbutton _("Ir para casa (encerrar o tempo livre)"):
+            textbutton (_("Voltar à equipe (encerrar o tempo livre)") if im_volta_ao_trabalho(im_semana_atual) else _("Ir para casa (encerrar o tempo livre)")):
                 style "im_acao"
                 default_focus focar
                 action Return("encerrar")
             if im_minutos >= IM_CEDO_MINUTOS:
-                text _("Sobram {n} min: indo agora, você ganha +1 de energia.").format(n=im_minutos) style "nb_dica"
+                text (_("Sobram {n} min: encerrando agora, você ganha +1 de energia.") if im_volta_ao_trabalho(im_semana_atual) else _("Sobram {n} min: indo agora, você ganha +1 de energia.")).format(n=im_minutos) style "nb_dica"
         elif lg["estado_lugar"] == "fechado" and not lg["salas"]:
             text lg["estado"] style "nb_dica"
         for p in lg["pessoas"]:
@@ -1065,7 +1065,7 @@ screen im_resumo(semana):
                     if r["trajetos"]:
                         text im_resumo_caminho(r) style "nb_texto" size 24
                     if r["encerrou_cedo"]:
-                        text _("Você foi para casa mais cedo.") style "nb_texto" size 24
+                        text (_("Você encerrou o tempo livre mais cedo.") if im_volta_ao_trabalho(semana) else _("Você foi para casa mais cedo.")) style "nb_texto" size 24
                     if r["fora"]:
                         text _("Ficou para outra vez: {lista}.").format(lista=", ".join(r["fora"])) style "nb_dica" xmaximum 1160
                     text _("Escolher é deixar algo de fora: é a mesma conta da capacidade no planejamento.") style "nb_dica" xmaximum 1160

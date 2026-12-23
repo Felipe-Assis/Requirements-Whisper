@@ -8,7 +8,7 @@
 # A abertura roda antes do mapa, sem fundo de local: mostra a mesa da equipe,
 # que é o ponto de partida.
 label im_startup_abertura_1:
-    scene bg startup_coworking_manha
+    scene bg startup_coworking_tarde
     with dissolve
     show st_mentora neutral at planos_posicao(center_zoom)
     with dissolve

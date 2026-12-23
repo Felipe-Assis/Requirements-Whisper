@@ -20,18 +20,17 @@ label im_startup_abertura_4:
 # Mesa da equipe
 # -------------------------------
 label im_startup_s4_conversar_st_mobile:
-    show st_mobile retorno at planos_posicao(left_zoom)
-    "{i}[NOME_ST_MOBILE] chega de jaqueta azul-petróleo e jeans, com os fones no pescoço.{/i}"
+    show st_mobile neutral at planos_posicao(left_zoom)
     with dissolve
     st_mobile "Chega aí. Tô montando o id único da fila. Olha que lindo."
     "{i}Na tela, cada gasto ganha um código comprido antes de sair do celular.{/i}"
     st_mobile "É tipo o número do pedido da pizza. Se a pizzaria recebe o pedido 42 duas vezes, ela não faz duas pizzas. Faz uma e fala “já tá saindo”."
     st_mobile "O servidor vai fazer igual. Mesmo id chegou de novo? Ignora e responde que já tem."
-    show st_mobile retorno_thinking at planos_posicao(left_zoom)
+    show st_mobile thinking at planos_posicao(left_zoom)
     st_mobile "Agora, assunto sério: a playlist da festa. Me dá uma sugestão, que a do Vinícius é só podcast de pitch."
     st_mobile "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira. Talvez."
     "{i}Você sugere uma música. Davi anota no celular de teste, entre dois prints do app.{/i}"
-    show st_mobile retorno_positive at planos_posicao(left_zoom)
+    show st_mobile neutral at planos_posicao(left_zoom)
     $ cam25_foco(0.75, 0.36, 1.09, t=3.0)
     st_mobile "Fechou. Entra logo depois do brinde. E só toca uma vez, prometo."
     hide st_mobile
@@ -44,8 +43,7 @@ label im_startup_s4_conversar_st_mobile:
 # Sala de vidro
 # -------------------------------
 label im_startup_s4_conversar_st_ceo:
-    show st_ceo retorno at planos_posicao(right_zoom)
-    "{i}O blazer claro de [NOME_ST_CEO] parece escolhido para a foto da comemoração.{/i}"
+    show st_ceo neutral at planos_posicao(right_zoom)
     with dissolve
     # A notícia dos mil corre às 15h (st_14): antes disso o contador ainda não virou.
     if game_hour < 15:
@@ -59,11 +57,11 @@ label im_startup_s4_conversar_st_ceo:
             "{i}Você troca “confiam na GranaGo para cuidar do dinheiro” por “mil estudantes já entraram na GranaGo”. Entrar é fato; confiar ainda precisa de número.{/i}"
             st_ceo "Mais curto e mais verdadeiro. Detesto quando isso acontece. Fica assim!"
         "Pergunto quantos desses mil voltam a usar.":
-            show st_ceo retorno_thinking at planos_posicao(right_zoom)
+            show st_ceo thinking at planos_posicao(right_zoom)
             st_ceo "Mil! ..."
             st_ceo "Tá, tá. Quantos voltam. Eu sei que a Lorena vai perguntar a mesma coisa daqui a pouco."
             st_ceo "Segunda a gente olha esse número com calma, prometo. Hoje deixa eu sorrir!"
-    show st_ceo retorno_positive at planos_posicao(right_zoom)
+    show st_ceo neutral at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.10, t=2.2)
     if game_hour < 15:
         "{i}O celular dele vibra. Ele olha a tela e levanta os dois braços.{/i}"
@@ -78,13 +76,12 @@ label im_startup_s4_conversar_st_ceo:
 
 
 label im_startup_s4_conversar_st_mentora:
-    show st_mentora retorno at planos_posicao(left_zoom)
-    "{i}[NOME_ST_MENTORA] está de blazer leve e jeans nesta sexta. O caderno com abas continua a postos.{/i}"
+    show st_mentora neutral at planos_posicao(left_zoom)
     with dissolve
     st_mentora "Senta aqui um minuto, antes que o Vinícius me chame de novo pro post."
     st_mentora "Me conta: como foi negociar com ele na segunda? Por dentro, não o que ficou no documento."
     "{i}Você conta. Tainá escuta e abre o registro do acordo no notebook.{/i}"
-    show st_mentora retorno_thinking at planos_posicao(left_zoom)
+    show st_mentora thinking at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.34, 1.10, t=2.2)
     if st_acordo_opcao == "investigar_agora":
         st_mentora "Investigar agora. O Otávio já marcou a primeira call com a instituição, terça de manhã."
@@ -92,7 +89,7 @@ label im_startup_s4_conversar_st_mentora:
     else:
         st_mentora "Base primeiro. E o protótipo do consentimento já tem dono: uma tarde do Davi, na semana que vem."
         st_mentora "O Vinícius já contou o acordo para o fundo do mesmo jeito que está aqui. Eu conferi."
-    show st_mentora retorno_positive at planos_posicao(left_zoom)
+    show st_mentora neutral at planos_posicao(left_zoom)
     st_mentora "Acordo bom é aquele que os dois contam do mesmo jeito uma semana depois."
     st_mentora "Agora bora, que eu preciso tirar três exclamações daquele post."
     hide st_mentora
@@ -120,17 +117,16 @@ label im_startup_s4_estudar_sala_vidro:
 # Café da esquina
 # -------------------------------
 label im_startup_s4_conversar_st_techlead:
-    show st_techlead retorno at planos_posicao(right_zoom)
-    "{i}[NOME_ST_TECHLEAD] trocou o cardigã pela camisa de mangas curtas. Na mão, a mesma caneca de borda azul.{/i}"
+    show st_techlead neutral at planos_posicao(right_zoom)
     with dissolve
     "{i}Otávio está na mesinha mais longe da escada, com um espresso e a caneca esmaltada vazia ao lado, só por companhia.{/i}"
     st_techlead "Vim antes do barulho. Lá em cima já estão testando o som."
     st_techlead "Minha filha diz que eu sou o único pai que sai de festa para descansar. Ela estuda Física em Niterói. Liga toda sexta para saber se o manjericão sobreviveu."
-    show st_techlead retorno_thinking at planos_posicao(right_zoom)
+    show st_techlead thinking at planos_posicao(right_zoom)
     st_techlead "Veja bem: manjericão é igual sistema em produção. Não pode ficar sem água, nem com água demais. E ninguém lembra dele até morrer."
     if energia_cansaco():
         st_techlead "E pela sua cara, você também precisa de um modo econômico hoje. Ninguém aqui ganha medalha por ficar até o fim."
-    show st_techlead retorno_positive at planos_posicao(right_zoom)
+    show st_techlead neutral at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.14, t=1.8, desfoque=3.0)
     st_techlead "Eu vou à festa, sim. Festa eu frequento como servidor: ligado, mas em modo econômico."
     hide st_techlead
@@ -144,7 +140,7 @@ label im_startup_s4_conversar_st_techlead:
 # -------------------------------
 label im_startup_s4_conversar_st_estudante:
     show st_estudante retorno at planos_posicao(left_zoom)
-    "{i}[NOME_ST_ESTUDANTE] está de moletom lilás e calça de bolsos. O golfinho rosa continua pendurado na mochila.{/i}"
+    "{i}[NOME_ST_ESTUDANTE] está de moletom lilás e calça de bolsos. O boto-cor-de-rosa continua pendurado na mochila.{/i}"
     with dissolve
     st_estudante "Égua, olha isso. Metade da república baixou o app hoje. Sete pessoas, numa tarde."
     st_estudante "Eu mostrei o caderno, mostrei o total, contei do almoço duplicado e disse que vocês estão consertando."
@@ -172,7 +168,7 @@ label im_startup_s4_observar_bandejao:
     with dissolve
     "{i}A primeira colega abre o app só porque a Bia pediu, olha a tela inicial e fecha. Não lança nada.{/i}"
     "{i}A segunda e a terceira instalaram nesta semana, pelo boca a boca da república. O ícone está lá, na segunda página do celular. Nenhuma das duas lançou um gasto até hoje.{/i}"
-    "{i}A quarta é a Rayane. Ela nem abre.{/i}"
+    "{i}A quarta é a Rayane, colega de república da Bia. Ela nem abre.{/i}"
     $ npc_encontro_registrar("st_npc_rayane")
     show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at planos_posicao(center_zoom)
     st_npc_rayane "Eu só abro no dia 10, pra ver quanto tenho. Depois dá medo."

@@ -14,7 +14,7 @@ label scene_2_escritorio:
         $ cam25_foco(1.0, 0.5, z=1.16, t=0)
         with fade
 
-        "{i}Na recepção, uma jovem de sorriso simpático te espera, já segurando uma prancheta digital com anotações do projeto.{/i}"
+        "{i}Na entrada do escritório, uma jovem de sorriso simpático espera por você, com uma prancheta digital nas mãos.{/i}"
 
         show developer_requirements recepcao at chegada_a(700, 0.66)
         $ cam25_foco(0.0, 0.5, z=1.16, t=3.5)
@@ -31,7 +31,7 @@ label scene_2_escritorio:
         developer_requirements "Hoje vou te apresentar à equipe. Vamos conhecer quem vai te acompanhar nessa jornada?"
         $ advance_minutes(1)
 
-        "{i}Ela te conduz por um corredor até uma sala de trabalho ampla e iluminada, com computadores, quadros brancos e post-its por toda parte.{/i}"
+        "{i}Ela leva você até o meio da sala, entre computadores, quadros brancos e post-its.{/i}"
         $ advance_minutes(2)
         # Emily fica perto; cada colega aparece onde estava trabalhando na sala.
         $ cg_retirar()
@@ -142,7 +142,7 @@ label scene_2_escritorio:
             "{i}Você aponta o post-it no chão para [NOME_DEVELOPER_REQUIREMENTS], que o devolve ao quadro: é o aviso da reunião de abertura, ainda hoje.{/i}"
 
         "{i}Você sente um misto de ansiedade e empolgação ao olhar para aquela equipe diversa e acolhedora.{/i}"
-        "{i}O dia passa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}"
+        "{i}A tarde começa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}"
         $ advance_minutes(30)
 
         stop music fadeout 2.0

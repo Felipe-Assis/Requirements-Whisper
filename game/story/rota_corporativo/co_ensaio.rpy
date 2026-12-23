@@ -247,7 +247,9 @@ label co_ensaio_registro:
     "{i}O script é corrigido ali mesmo e roda de novo. Zero registro corrompido. A equipe transforma o resultado no critério de parada da janela: um único registro corrompido, e a carga volta.{/i}"
 
     if co_ensaio_papel == "descanso" or not co_ensaio_papel:
-        "{i}Do sofá, você recebe a mensagem de [NOME_CO_QUALIDADE]: \"Carga ok na segunda rodada. Testamos a reversão de dois jeitos. Restaurar a tabela apagou 14 linhas da rotina das 72 h, que grava na mesma tabela. Apagar pela marca da carga não apagou nenhuma. O roteiro da janela fica com a marca.\"{/i}"
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
+        "{i}Em casa, você recebe a mensagem de [NOME_CO_QUALIDADE]: \"Carga ok na segunda rodada. Testamos a reversão de dois jeitos. Restaurar a tabela apagou 14 linhas da rotina das 72 h, que grava na mesma tabela. Apagar pela marca da carga não apagou nenhuma. O roteiro da janela fica com a marca.\"{/i}"
         $ co_ensaio_reversao = "marca"
         $ co_ensaio_decidido_por = "equipe"
         return

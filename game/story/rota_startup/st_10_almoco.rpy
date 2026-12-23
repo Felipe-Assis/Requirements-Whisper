@@ -69,12 +69,6 @@ label st_10_almoco:
             if get_friendship_point("st_mobile") >= 4:
                 st_mobile "E você já é oficialmente da roda do almoço. Vai ter que trazer um prato semana que vem, viu?"
 
-            hide st_techlead
-            hide st_mobile
-            hide st_mentora
-            hide st_qualidade
-            with dissolve
-
         "Com Tainá e Lorena.":
             $ add_friendship_point("st_mentora", 1)
             $ add_friendship_point("st_qualidade", 1)
@@ -114,18 +108,12 @@ label st_10_almoco:
                 show st_qualidade sentada at st_lugar("direita")
                 st_qualidade "Quando tiver o teste com os calouros, guardo uma cadeira para você na sala de observação."
 
-            hide st_mentora
-            hide st_qualidade
-            hide st_techlead
-            hide st_mobile
-            with dissolve
-
     $ advance_minutes(35)
 
-    show st_ceo neutral at st_lugar("porta")
+    show st_ceo neutral at st_lugar("entre") behind st_mentora, st_mobile, st_techlead, st_qualidade
     with dissolve
     st_ceo "Time! Não posso ficar, só vim pegar farofa."
-    $ cam25_foco(0.47, 0.34, 1.12, t=1.4)
+    $ cam25_foco(0.57, 0.34, 1.12, t=1.4)
     st_ceo "Notícia quente: consegui reunião com um fundo na semana que vem! Eles querem ver tração!"
     $ cam25_sai(2.0)
     "{i}Ele enche o prato, acena com o garfo e sai falando ao telefone antes que alguém responda.{/i}"
@@ -133,14 +121,15 @@ label st_10_almoco:
     with dissolve
 
     # As duas rodas viram uma: Tainá e Davi no fundo, Lorena e Otávio perto da gente.
+    $ cam25_sai(0)
+    scene bg copa_casarao_mesa
     show st_mentora sentada at st_lugar("fundo_esquerda")
     show st_mobile sentado at st_lugar("fundo_direita")
-    with dissolve
-    "{i}A mesa fica em silêncio por um segundo. As duas rodas se juntam de novo em volta da travessa de farofa, agora vazia.{/i}"
-
     show st_qualidade sentada at st_lugar("esquerda")
     show st_techlead sentado at st_lugar("direita")
-    with dissolve
+    with corte_com_gente
+    "{i}A mesa fica em silêncio por um segundo. As duas rodas se juntam de novo em volta da travessa de farofa, agora vazia.{/i}"
+
     st_qualidade "Tração, ele disse. Cadê a evidência de que alguém volta a usar o app depois da primeira semana?"
     st_techlead "Calma. Ele vai perguntar isso para a gente antes de o fundo perguntar para ele. Dá tempo de ter a resposta."
     show st_qualidade sentada at st_lugar("esquerda")

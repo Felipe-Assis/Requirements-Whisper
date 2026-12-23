@@ -36,6 +36,12 @@ default st_acertos = 0
 default st_decisoes = set()
 
 default st_viu_duplicado = False
+# st_07: aceitou a partida de sábado; o tempo livre da semana 2 lembra do convite.
+default st_partida_combinada = False
+# st_09: aceitou trabalhar com Davi à tarde.
+default st_pareou_confirmacao = False
+# st_17: o bug do total ficou para a manhã seguinte.
+default st_bug_adiado = False
 default st_incidente_sabado = False
 
 default st_d02_mvp = False

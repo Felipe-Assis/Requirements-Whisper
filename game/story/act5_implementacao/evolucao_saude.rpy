@@ -7,7 +7,7 @@ label sa_evo_comparar_fichas:
 
     show developer_test thinking at sa_lugar(right_zoom)
     with dissolve
-    developer_test "Antes de ir, vamos passar duas fichas novas numa cópia do cadastro. Já deixei duas fichas lá pra gente comparar."
+    developer_test "Antes de fechar o módulo, vamos passar duas fichas novas numa cópia do cadastro. Já deixei duas fichas lá pra gente comparar."
     developer_test "A ficha A veio completa. A ficha B veio com o nome em branco. Com a sequência que está na bancada agora, o que sobra no cadastro depois da ficha B?"
 
     menu (tipo="trabalho"):

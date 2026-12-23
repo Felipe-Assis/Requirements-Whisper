@@ -34,12 +34,10 @@ label scene_21_avaliacao_final:
     call im_intermissao(8) from _im_saude_s8
 
     # Transição: trajeto até o instituto
-    scene bg transito_tarde
-    with (dissolve if im_animacoes_ligadas() else None)
     $ set_time(14, 0)
     play sound "audio/effects/bus.ogg"
     scene bg onibus_tarde
-    with corte_de_plano
+    with (fade if im_animacoes_ligadas() else None)
     "{i}Depois de um almoço de comemoração fora do campus, a equipe pega o ônibus de volta, rumo ao Instituto. O trânsito do Rio de Janeiro, como sempre, é imprevisível. Todos revisam mentalmente os pontos principais da apresentação.{/i}"
 
     # Chegada ao Instituto
@@ -171,7 +169,7 @@ label scene_21_avaliacao_final:
 
     # Padding: clima de celebração e encerramento da reunião
     play sound "audio/effects/aplausos.ogg"
-    "{i}A reunião termina com os resultados e os próximos passos registrados. O semestre foi cheio de encontros, tentativas e revisões.{/i}"
+    "{i}A reunião termina com os resultados e os próximos passos registrados. As oito semanas foram cheias de encontros, tentativas e revisões.{/i}"
 
     call scene_21_foto from _jc_scene_21_foto
     # Reflexão e aprendizado final
@@ -203,6 +201,7 @@ label scene_21_foto:
     show developer_coding neutral at planos_pessoa(1330, 1072, 0.585)
     with dissolve
     $ cam25_foco(0.44, 0.40, 1.10, t=1.6)
+    "{i}Na saída, a equipe para na recepção do Instituto.{/i}"
     developer_requirements "Espera! A equipe inteira na recepção, no mesmo horário. Isso nunca aconteceu. Foto!"
     $ cam25_foco(0.70, 0.40, 1.10, t=1.6)
     developer_coding "Deixo o celular no balcão, disparando sozinho. Vinte e quatro vezes. Programar timer eu sei."
@@ -218,6 +217,7 @@ label scene_21_foto:
             with dissolve
             call jc_foto_jogo("saude") from _jc_scene_21_foto_jogo
         "Deixar que [NOME_DEVELOPER_REQUIREMENTS] escolha":
+            "{i}[NOME_DEVELOPER_CODING] aperta o botão e corre. O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}"
             developer_requirements "Deixa comigo. Levo as vinte e quatro para casa e volto com uma."
     hide developer_requirements
     hide developer_coding

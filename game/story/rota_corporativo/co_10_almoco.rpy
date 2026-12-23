@@ -113,7 +113,7 @@ label co_10_almoco:
     $ cam25_corta()
     scene bg compasso_escritorio_tarde_ocupado
     with fade
-    "{i}Na volta, a equipe se encontra de novo no elevador, cada um com um café de copinho na mão.{/i}"
+    "{i}Na volta, a equipe se reencontra no andar, cada um com um café de copinho na mão.{/i}"
 
     show co_legado neutral at corp_chega(820, 0.58)
     with dissolve
@@ -136,5 +136,6 @@ label co_10_almoco:
     hide co_qualidade
     with dissolve
     $ cam25_sai()
+    "{i}Cada um volta para a própria mesa, e a tarde segue sem reunião.{/i}"
 
     return

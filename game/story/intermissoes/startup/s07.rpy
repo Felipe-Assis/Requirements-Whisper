@@ -146,7 +146,7 @@ label im_startup_s7_conversar_st_estudante:
     with dissolve
     st_estudante "Oi! Chegou na hora do feijão. Vem pra fila comigo."
     st_estudante "Tipo assim: obrigada pela resposta de hoje de manhã. Sobre apagar a conta."
-    st_estudante "Mostrei pras meninas da república. A Rayane quase chorou de alívio. Ela achava que o app ia guardar tudo pra sempre."
+    st_estudante "Mostrei pras meninas da república. A Rayane, que mora comigo, quase chorou de alívio. Ela achava que o app ia guardar tudo pra sempre."
     show st_estudante thinking
     st_estudante "Uma vez um site de sorteio vazou o CPF dela. Desde então ela desconfia de qualquer cadastro."
     st_estudante "Égua, e quando eu falei \"em até 15 dias\", ela anotou no caderno. Com a data."

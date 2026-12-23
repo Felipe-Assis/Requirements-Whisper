@@ -4,7 +4,7 @@ label im_saude_retorno_ivo:
         return
     show saude_npc_ivo retorno_neutral at sa_lugar(left_zoom)
     with dissolve
-    "{i}Em outra semana, você encontra [NOME_SAUDE_NPC_IVO] no corredor. Ele está com outra camisa, mas o boné de time continua dobrado entre as mãos. A consulta já terminou; ele espera a condução.{/i}"
+    "{i}Você reencontra [NOME_SAUDE_NPC_IVO] no corredor. Ele está com outra camisa, mas o boné de time continua dobrado entre as mãos. A consulta já terminou; ele espera a condução.{/i}"
     saude_npc_ivo "O pessoal do computador voltou. Hoje não vou dar entrevista sobre o meu time. Está difícil defender."
     show saude_npc_ivo retorno_positive
     "{i}Ele ri e aponta o caderno fechado no seu colo.{/i}"
@@ -41,7 +41,7 @@ label im_saude_retorno_celia:
     with dissolve
     $ cam25_foco(0.3, 0.42, 1.10, t=0)
     $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
-    "{i}Numa semana posterior ao primeiro teste, [NOME_SAUDE_NPC_CELIA] reconhece você na sala de espera. A blusa é outra; os óculos e o cuidado ao segurar o tablet são os mesmos.{/i}"
+    "{i}[NOME_SAUDE_NPC_CELIA] reconhece você na sala de espera. A blusa é outra; os óculos e o cuidado ao segurar o tablet são os mesmos.{/i}"
     saude_npc_celia "Hoje eu já sei que esse negócio não morde. Posso olhar de novo? Sem responder pergunta de saúde, só os botões."
     "{i}Você abre a mesma demonstração com dados fictícios. Não é consulta e não há respostas pessoais para guardar.{/i}"
     show saude_npc_celia retorno_thinking

@@ -216,6 +216,7 @@ label st_09_historias:
         "O que você responde ao Davi?"
         "Bora!":
             $ add_friendship_point("st_mobile", 1)
+            $ st_pareou_confirmacao = True
             st_mobile "Fechou! Duas da tarde. Eu levo o café, você leva os critérios."
         "Hoje prefiro revisar os critérios por conta própria, mas amanhã topo.":
             st_mobile "Fechou, amanhã. Revisa mesmo, que eu vou te cobrar."
@@ -233,5 +234,7 @@ label st_09_historias:
     "{i}Meio-dia. O cartão coral está sozinho na coluna nova, com dois critérios e uma pergunta aberta embaixo.{/i}"
     $ cam25_sai()
     call joice_cel_st_s3 from _jc_gancho_st_s3
+    if st_pareou_confirmacao:
+        "{i}À tarde, você e Davi ligam a confirmação à lista de verdade. Ela aparece na terceira tentativa.{/i}"
 
     return

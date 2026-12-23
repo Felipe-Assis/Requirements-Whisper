@@ -6,6 +6,7 @@ label scene_13_retorno_casa_sem3:
 
     if im_retorno_apresentado(3):
         scene bg quarto_noite
+        with fade
         "{i}É sexta, fim de tarde. Já em casa, você tira o notebook da mochila.{/i}"
     else:
         play music music_streets_focused fadein 1.0

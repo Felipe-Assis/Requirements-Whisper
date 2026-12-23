@@ -426,6 +426,32 @@ init python:
         store.im_minutos = 0
         _im_agregar(semana, im_rota(rota))
 
+    # Semanas em que a cena depois do tempo livre se passa com a equipe. Nelas,
+    # encerrar volta ao trabalho em vez de ir para casa.
+    IM_VOLTA_AO_TRABALHO = {
+        "saude": {
+            4: _("Pouco antes das três, você volta para a sua mesa."),
+            6: _("No fim da tarde, você volta para a sua mesa e fecha o dia com a equipe."),
+            7: _("No fim da tarde, você volta para a sua mesa e fecha o dia com a equipe."),
+            8: _("Perto do meio-dia, você encontra a equipe na portaria para o almoço."),
+        },
+        "startup": {
+            4: _("No fim da tarde, você volta ao casarão."),
+            7: _("O almoço termina, e você volta para a bancada da janela."),
+        },
+        "corporativo": {
+            4: _("Pouco antes das quatro, você volta para a baia."),
+            6: _("No fim da tarde, você volta à torre para fechar o dia."),
+            8: _("Antes das onze e meia, você está de volta à torre para a janela de mudança."),
+        },
+    }
+
+    def im_volta_ao_trabalho(semana, rota=None):
+        """Narração da volta à equipe, ou "" quando encerrar é ir para casa."""
+        if store.im_bloco_atual in ("terca", "quinta"):
+            return ""
+        return IM_VOLTA_AO_TRABALHO.get(im_rota(rota), {}).get(semana, "")
+
     def im_encerrar_cedo(semana, rota=None):
         """Encerrar antes: com 60 min ou mais sobrando, +1 de energia."""
         reg = im_registro_bloco(semana, rota)
@@ -433,7 +459,7 @@ init python:
             return
         if store.im_minutos >= IM_CEDO_MINUTOS:
             reg["encerrou_cedo"] = True
-            energia_ganhar(1, _("foi para casa mais cedo"))
+            energia_ganhar(1, _("encerrou o tempo livre mais cedo") if im_volta_ao_trabalho(semana, rota) else _("foi para casa mais cedo"))
             _im_agregar(semana, im_rota(rota))
 
     def im_encerrar(semana, rota=None):

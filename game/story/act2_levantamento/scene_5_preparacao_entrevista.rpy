@@ -12,11 +12,11 @@ label scene_5_preparacao_entrevista:
     scene bg quarto_manha
     with dissolve
 
-    $ set_time(11, 30)
+    $ set_time(10, 30)
 
     $ advance_minutes(7)
-    "{i}O alarme toca mais uma vez... Você percebe que perdeu a hora!{/i}" id scene_5_preparacao_entrevista_65501ec9
     play sound "audio/local/sfx/alarm_clock.ogg" volume .55
+    "{i}Sexta-feira da semana 2. Você passou os últimos dias montando o roteiro da entrevista com [NOME_DEVELOPER_REQUIREMENTS]. Hoje o alarme toca mais uma vez, e você percebe que perdeu a hora.{/i}" id scene_5_preparacao_entrevista_65501ec9
     "{i}Num salto, você se veste, arruma a mochila às pressas e corre para não perder o ônibus.{/i}" id scene_5_preparacao_entrevista_aa65b802
     stop sound fadeout .2
     $ advance_minutes(5)

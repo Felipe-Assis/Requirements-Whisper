@@ -9,13 +9,13 @@
 # ainda reflete as semanas anteriores.
 
 label im_saude_abertura_4:
-    # A semana 4 começa no dia seguinte à scene_14, que termina à noite: sem
+    # O almoço é na sexta, depois da scene_14 (segunda), que termina à noite: sem
     # este fundo, a abertura do almoço apareceria sobre o escritório escuro.
     scene bg escritorio_interior_tarde_ocupado
     with dissolve
-    "{i}Sexta. O [NOME_DEVELOPER_MANAGEMENT] liberou um almoço estendido até as três: a reunião de arquitetura de ontem rendeu.{/i}"
+    "{i}Sexta. O [NOME_DEVELOPER_MANAGEMENT] liberou um almoço estendido até as três: a reunião de arquitetura de segunda rendeu.{/i}"
     if energia_cansaco():
-        "{i}A reunião de ontem foi até as sete, e o corpo ainda lembra.{/i}"
+        "{i}A semana foi puxada desde a reunião de segunda, e o corpo ainda lembra.{/i}"
     return
 
 
@@ -47,14 +47,14 @@ label im_saude_s4_conversar_developer_security:
     return
 
 
-# Conversar com a Dra. Michelle: o pedido do Adeus Cigarro, um dia depois.
+# Conversar com a Dra. Michelle: o pedido do Adeus Cigarro, dias depois.
 label im_saude_s4_conversar_doutora_1:
     "{i}Na sala das médicas, a [NOME_DOUTORA_1] separa uma pilha de planilhas impressas, com uma caneta marca-texto sem tampa na mão.{/i}"
     show doutora_1 retorno at clinica_enquadramento(right_zoom)
     "{i}Fora do atendimento, [NOME_DOUTORA_1] veste um cardigã castanho sobre a camisa clara. A conversa de hoje é sobre a pilha de relatórios.{/i}"
     with dissolve
     doutora_1 "[player_name]. Pode sentar. Só não mexe nessa pilha, que ela está em ordem. Na minha ordem."
-    doutora_1 "Ontem eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Não foi o melhor momento."
+    doutora_1 "Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Não foi o melhor momento."
     if s14_acordo_escopo == "base_primeiro":
         doutora_1 "Fiquei chateada, confesso. Mas pensei à noite e o autosave é mais urgente mesmo. A [NOME_DOUTORA_2] perde histórico toda semana."
     elif s14_acordo_escopo == "investigar_agora":

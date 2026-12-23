@@ -13,11 +13,14 @@ label co_01_chegada:
     "{i}Dezoito mil funcionários em vinte e dois estados. A partir de hoje, um a mais na lista.{/i}"
 
     $ advance_minutes(10)
-    scene expression cenario_cobrir(cenario_transicao("elevador", 530, 540))
-    "{i}Na recepção, tiram sua foto, imprimem um crachá provisório e entregam um termo de confidencialidade.{/i}"
+    scene bg cafe_torre_terreo_dia
+    with (fade if im_animacoes_ligadas() else None)
+    "{i}Na recepção do térreo, tiram sua foto, imprimem um crachá provisório e entregam um termo de confidencialidade.{/i}"
     "{i}O termo cita a LGPD, a Lei Geral de Proteção de Dados: nada de levar para fora informação de funcionários ou de chamados. Você lê até o fim e assina.{/i}"
 
     $ advance_minutes(5)
+    scene expression cenario_cobrir(cenario_transicao("elevador", 530, 540))
+    with (fade if im_animacoes_ligadas() else None)
     show co_mentora neutral at compasso_posicao(center_zoom)
     with dissolve
     co_mentora "[player_name]? Eu sou a [NOME_CO_MENTORA] Nogueira, analista de sistemas. Vou acompanhar seu estágio. Boas-vindas!"

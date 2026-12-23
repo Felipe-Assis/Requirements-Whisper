@@ -148,12 +148,15 @@ label co_17_testes_seguranca:
     show co_qualidade neutral at corp_pos(620, 0.58)
     $ cam25_foco(0.53, y=0.36, z=1.12, t=0)
     with corp_corte
-    co_dev "Gente. Olha isso aqui."
-    $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)
-    "{i}Procurando a configuração da integração, [NOME_CO_DEV] abre um arquivo antigo do repositório. Numa linha marcada como \"provisório\" está a senha do usuário de integração do SGC.{/i}"
-    "{i}O histórico do arquivo mostra a data: 2012.{/i}"
     if pista_tem("co_p_senha"):
-        "{i}É o arquivo do registro que você e o [NOME_CO_DEV] fizeram na sexta. Agora ele foi aberto com a [NOME_CO_QUALIDADE] do lado.{/i}"
+        co_dev "Está na hora daquele registro de sexta. [NOME_CO_QUALIDADE], senta aqui com a gente."
+        $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)
+        "{i}Com ela ao lado, [NOME_CO_DEV] abre o arquivo. Na linha marcada como \"provisório\" está a senha do usuário de integração do SGC.{/i}"
+    else:
+        co_dev "Gente. Olha isso aqui."
+        $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)
+        "{i}Procurando a configuração da integração, [NOME_CO_DEV] abre um arquivo antigo do repositório. Numa linha marcada como \"provisório\" está a senha do usuário de integração do SGC.{/i}"
+    "{i}O histórico do arquivo mostra a data: 2012.{/i}"
     co_dev "Provisório desde 2012. É mais velho que meu primeiro celular."
     $ cam25_sai()
     show co_qualidade serious at corp_pos(620, 0.58)

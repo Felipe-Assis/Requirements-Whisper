@@ -9,6 +9,11 @@ label scene_18_codificacao_implementacao:
     play sound "audio/effects/teclado.ogg"
     "{i}O dia começa com a equipe focada: hoje é o grande momento da codificação.{/i}"
     "{i}Você se senta ao lado de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_TEST]. Ambos já estão imersos no projeto.{/i}"
+    if s14_acordo_escopo == "investigar_agora":
+        show developer_management serious at sa_lugar(left_zoom)
+        with dissolve
+        developer_management "Antes de começar: a investigação do Adeus Cigarro terminou. O acesso depende de autorização da empresa do app. A [NOME_DOUTORA_1] já tem a resposta por escrito, com a nova data da entrega."
+        hide developer_management with dissolve
 
     scene bg escritorio_manha_bancada
     show developer_coding mesa serious at sa_lugar(left_zoom)
@@ -91,6 +96,11 @@ label scene_18_codificacao_implementacao:
     call sa_evo_comparar_fichas from _s18_evo_comparar
 
     # Simulação de avanço do tempo
+    scene bg escritorio_tarde_bancada
+    show developer_coding mesa neutral at sa_lugar(left_zoom)
+    show developer_test thinking at sa_lugar(right_zoom)
+    with corte_com_gente
+    $ time_at_least(15, 30)
     if tempo_gasto <= 2:
         "{i}Você termina sua implementação ainda durante a tarde, com tempo para revisar e discutir com a equipe.{/i}"
         $ finalizou_no_escritorio = True
@@ -98,7 +108,7 @@ label scene_18_codificacao_implementacao:
         "{i}O tempo voa! Quando percebe, já é fim de tarde, mas ainda dá para fazer uma revisão rápida antes do expediente acabar.{/i}"
         $ finalizou_no_escritorio = True
     else:
-        "{i}Você se empenha tanto que só percebe quando já anoiteceu no escritório. Não conseguiu terminar tudo a tempo...{/i}"
+        "{i}A tarde passa, e o módulo ainda não fechou. Falta uma parte, e o expediente está perto do fim.{/i}"
         $ finalizou_no_escritorio = False
 
     # Feedback dinâmico com developer_coding e developer_test

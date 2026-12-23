@@ -159,7 +159,7 @@ init python:
         s["hora"] = min(CO_PORTA_ULTIMA_HORA, s["hora"] + 5)
         if not s["luz"]:
             s["luz"] = True
-            falas.append(["co_legado neutral", jorge, __("Religuei a Tia Neide. A central voltou.")])
+            falas.append(["co_legado neutral", jorge, __("Religuei o servidor. A central voltou.")])
         if "agenda" in quem:
             if s["dentro"]:
                 s["dentro"] = False

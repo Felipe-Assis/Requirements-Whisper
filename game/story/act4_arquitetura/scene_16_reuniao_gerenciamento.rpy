@@ -133,8 +133,10 @@ label scene_16_reuniao_gerenciamento:
         developer_management "Extra pode ter valor, mas a vaga vai primeiro para o que já foi confirmado."
     else:
         show developer_requirements mesa serious at sa_lugar(left_zoom)
-        developer_requirements "As duas vagas foram para extras. Os gráficos 3D nem passaram na inspeção, lembra? E a integração ainda depende do acordo com a [NOME_DOUTORA_1]."
+        developer_requirements "As duas vagas foram para extras. Os gráficos 3D nem passaram na inspeção, lembra? E a integração não faz parte do que combinamos para esta entrega."
         developer_management "Na primeira entrega, o que pesa é o problema que as usuárias já vivem hoje."
+    if _return != 2:
+        "{i}Vocês refazem o plano juntos: as duas vagas ficam com o autosave e o cálculo da HAD. O resto volta para o backlog.{/i}"
 
     hide developer_management
     hide developer_requirements
@@ -142,7 +144,8 @@ label scene_16_reuniao_gerenciamento:
 
     # Decisão estratégica (com flag de risco)
     scene bg escritorio_manha_quadro
-    with corte_de_plano
+    show developer_management serious at sa_lugar(left_zoom)
+    with corte_com_gente
     menu (tipo="trabalho"):
         "Como lidar com riscos e imprevistos?"
         "Planejar reuniões rápidas diárias para monitorar e ajustar o plano.":
@@ -182,17 +185,17 @@ label scene_16_reuniao_gerenciamento:
 
     hide developer_management
     hide developer_requirements
-
     show developer_quality positive at sa_lugar(center_zoom)
+    with dissolve
     developer_quality "Não esqueçam: registrar tudo no nosso wiki ajuda muito quem entrar depois. Documentação de gestão é qualidade também!"
-    hide developer_quality
+    hide developer_quality with dissolve
     call joice_cel_sa_s5 from _jc_gancho_sa_s5
 
     "{i}Você percebe como o gerenciamento não é só tarefa do gerente, mas uma responsabilidade compartilhada. Comunicação, registro e colaboração: essas são as ferramentas de times de alta performance.{/i}"
 
     play music music_office_relaxed fadein 1.5
-    scene bg escritorio_noite_bancada
-    with fade
-    "{i}O dia termina com o sentimento de que o projeto está bem encaminhado e que, juntos, a equipe pode encarar qualquer desafio.{/i}"
+    scene bg escritorio_tarde_bancada
+    with dissolve
+    "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}"
 
     return

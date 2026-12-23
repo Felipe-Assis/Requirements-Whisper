@@ -56,7 +56,7 @@ label scene_10_criacao_casos_uso:
 
     call mensagem_recebida_entrada("developer_project") from _feedback_scene_10_criacao_casos_uso_51
     show developer_project portrait at retrato_remoto
-    developer_project "(mensagem pelo chat) Vi seu fluxograma. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
+    developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
     hide developer_project
     show developer_requirements mesa neutral
     developer_requirements "Ótima observação, [NOME_DEVELOPER_PROJECT]! Essa separação é fundamental para facilitar manutenções e evitar bugs futuros."
@@ -69,7 +69,7 @@ label scene_10_criacao_casos_uso:
     developer_ai "Vocês já pensaram em usar esses dados para automatizar alertas? Se a gente coletar padrões de evolução clínica, podemos sugerir intervenções com IA ou gerar relatórios inteligentes no futuro!"
     show developer_requirements mesa enthusiastic
     $ cam25_foco(0.33, 0.34, 1.14)
-    developer_requirements "Seria incrível! Por enquanto, o foco é garantir que o fluxo básico funcione, mas vamos deixar isso anotado como caso de uso desejável, como a integração com o app móvel do ByeByeFumo e a geração automática de indicadores."
+    developer_requirements "Seria incrível! Por enquanto, o foco é garantir que o fluxo básico funcione, mas vamos deixar isso anotado como caso de uso desejável, como a integração com o app Adeus Cigarro e a geração automática de indicadores."
     hide developer_ai
     $ advance_minutes(2)
 

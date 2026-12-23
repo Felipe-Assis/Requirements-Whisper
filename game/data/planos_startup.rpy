@@ -148,7 +148,7 @@ define PLANOS_STARTUP = {
     "copa_casarao_mesa": {
         "fundo": "images/planos/copa_mesa_fundo.webp", "meio": "images/planos/copa_mesa_meio.webp",
         "piso": (500, 1080),
-        "lugares": {"esquerda": (560, 0.92, 60), "direita": (1640, 0.96, 60), "fundo_esquerda": (880, 0.62, 60), "fundo_direita": (1300, 0.62, 60), "porta": (900, 0.54)},
+        "lugares": {"esquerda": (560, 0.92, 60), "direita": (1640, 0.96, 60), "fundo_esquerda": (880, 0.62, 60), "fundo_direita": (1300, 0.62, 60), "porta": (900, 0.54), "entre": (1090, 0.54)},
         "pos": {"esquerda": (300, 0.9), "centro": (960, 0.62), "direita": (1620, 0.9)},
     },
     # Mureta do terraço.

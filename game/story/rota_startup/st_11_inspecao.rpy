@@ -133,7 +133,7 @@ label st_11_inspecao:
     call mensagem_recebida_entrada("st_techlead") from _feedback_st_11_inspecao_129
     show st_techlead portrait at retrato_remoto
     with dissolve
-    st_techlead "(mensagem) Veja bem: dado que você não guarda não vaza. Marca o RF08 como bloqueado. Amanhã a gente define finalidade e prazo."
+    st_techlead "(mensagem) Veja bem: dado que você não guarda não vaza. Marca o RF08 como bloqueado. Semana que vem a gente define finalidade e prazo."
     hide st_techlead
     with dissolve
 

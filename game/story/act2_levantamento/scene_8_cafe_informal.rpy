@@ -6,6 +6,7 @@ label scene_8_cafe_informal:
     with fade
 
     $ advance_minutes(12)
+    $ time_at_least(14, 30)
     "{i}No meio da tarde, depois da revisão dos requisitos, você percebe que parte da equipe está reunida na cafeteria do escritório.{/i}"
     with dissolve
     "{i}O aroma do café recém-passado se espalha pelo ambiente.{/i}"
@@ -56,8 +57,9 @@ label scene_8_cafe_informal:
             developer_test "Eu faço mini-metas diárias, tipo: hoje resolvo pelo menos um bug cabeludo!"
         "Conto um perrengue engraçado que vivi em outro estágio.":
             $ add_friendship_point("developer_test", 1)
+            "{i}Você conta do dia em que mandou um relatório de teste para a lista de e-mails inteira do antigo estágio. Os dois riem.{/i}"
             show developer_test cafe enthusiastic at cafe_lugar
-            developer_test "Um dia rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!"
+            developer_test "Eu já rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!"
             show developer_coding cafe neutral at cafe_lugar
             developer_coding "O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!"
 
@@ -89,9 +91,12 @@ label scene_8_cafe_informal:
     with dissolve
 
     # Intervenção surpresa
+    "{i}[NOME_DEVELOPER_AI] entra na copa para encher a garrafa e pega o fim da conversa.{/i}"
     show developer_ai cafe positive at cafe_lugar behind developer_coding
+    with dissolve
     developer_ai "Falando em crescer, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!"
-    hide developer_ai
+    "{i}[NOME_DEVELOPER_CODING] promete pensar. [NOME_DEVELOPER_AI] ri e volta para a sala.{/i}"
+    hide developer_ai with dissolve
 
     "{i}Entre goles de café, você percebe que está se integrando mais à equipe. O ambiente é leve, e o clima de camaradagem motiva todo mundo.{/i}"
 

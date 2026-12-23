@@ -85,7 +85,13 @@ label im_startup_s5_fatura:
     st_techlead "Passou do valor, chega mensagem no meu celular. Ele não conserta nada. Só não deixa a surpresa crescer até o fim do mês."
     show st_techlead neutral at planos_posicao(right_zoom)
     st_techlead "Agora a função tenta três vezes, espera cada vez mais entre uma e outra, e depois para e chama alguém."
-    st_techlead "Gente também devia funcionar assim. Anota essa."
+    st_techlead "E você, [player_name]? Quantas vezes tenta antes de chamar alguém?"
+    menu (tipo="conversa"):
+        "O que você responde?"
+        "Umas três":
+            st_techlead "Bom número. É o mesmo que eu pus na função."
+        "Mais do que devia":
+            st_techlead "Eu também. Por isso pus um limite na nuvem e não em mim."
     return
 
 
@@ -224,7 +230,7 @@ label im_startup_s5_conversar_st_estudante:
 
 label im_startup_s5_observar_bandejao:
     "{i}Fim de tarde no bandejão. A fila do jantar ainda não começou, e as mesas estão cheias de gente estudando.{/i}"
-    "{i}A Bia está numa mesa perto da janela, ajudando a Rayane com o app. Você senta perto, abre o caderno e não interrompe.{/i}"
+    "{i}A Bia está numa mesa perto da janela, ajudando a Rayane, colega de república dela, com o app. Você senta perto, abre o caderno e não interrompe.{/i}"
     show st_estudante neutral at planos_posicao(left_zoom)
     with dissolve
     st_estudante "Lança o café que você tomou agora. Três reais, né?"

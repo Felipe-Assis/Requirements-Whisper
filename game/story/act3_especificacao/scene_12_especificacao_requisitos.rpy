@@ -263,8 +263,9 @@ label scene_12_especificacao_requisitos:
     scene bg escritorio_noite_bancada
     with fade
     $ advance_minutes(18)
+    $ time_at_least(18, 0)
     $ energia_gastar(1, _("especificação até a noite"))
-    "{i}Fim de tarde, sensação de dever cumprido. Com o checklist completo e o documento revisado, você sente que o projeto está cada vez mais sólido.{/i}"
+    "{i}Já escureceu quando vocês terminam. O checklist está completo, e o documento, revisado.{/i}"
     "{i}Colaborar e inspecionar juntos mostrou como cada detalhe faz diferença na Engenharia de Software real.{/i}"
 
     return

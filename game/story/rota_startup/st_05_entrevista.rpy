@@ -208,6 +208,7 @@ label st_05_entrevista:
     st_ceo "O meu também, [player_name]! Se eu estiver pedindo coisa demais, me fala com o impacto. Eu escuto."
     $ add_contact("st_ceo")
 
+    "{i}Bia põe a mochila nas costas e sai. Vinícius vai logo depois, já com o telefone na mão.{/i}"
     hide st_estudante
     hide st_ceo
     with dissolve

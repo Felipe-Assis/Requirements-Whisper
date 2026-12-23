@@ -81,6 +81,7 @@ label scene_17_tarde_estudos_tecnicos:
             $ advance_minutes(32)
         "Prefiro avançar para as próximas tarefas.":
             "{i}Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco.{/i}" id scene_17_tarde_estudos_tecnicos_366dfb95
+            hide notebook with dissolve
 
     # Estatísticas/resumo de desempenho do estudo
     $ total_acertos = acertos_quiz

@@ -12,7 +12,7 @@ label scene_14_discussao_arquitetura:
 
     $ set_time(9, 0)
     $ advance_minutes(10)
-    "{i}Na manhã que abre a semana 4, a equipe se reúne no escritório para desenhar a arquitetura do sistema. No quadro branco já aparecem as primeiras caixas.{/i}" id scene_14_discussao_arquitetura_8670431f
+    "{i}Na segunda-feira que abre a semana 4, a equipe se reúne no escritório para desenhar a arquitetura do sistema. No quadro branco já aparecem as primeiras caixas.{/i}" id scene_14_discussao_arquitetura_8670431f
     play sound "audio/effects/ambiente_reuniao.ogg"
 
     # Junto do quadro: três distâncias entre a parede e as mesas.
@@ -65,9 +65,9 @@ label scene_14_discussao_arquitetura:
     show developer_test thinking at sa_lugar(center_zoom)
     developer_test "Mas microsserviços facilitam testes independentes, e permitem escalar partes críticas sem mexer no sistema todo!"
 
-    # developer_ai entra, disruptivo
-    play sound "audio/effects/abrindo_porta.ogg"
+    # developer_ai volta à conversa, disruptivo
     show developer_ai positive at sa_lugar(right_zoom2)
+    with dissolve
     developer_ai "Posso jogar uma ideia? Já pensaram em usar funções serverless para alguns módulos? Baixo custo e atualização super rápida!"
 
     show developer_coding serious at sa_lugar(right_zoom)
@@ -217,6 +217,7 @@ label scene_14_discussao_arquitetura:
     hide doutora_1
     hide developer_coding
     with dissolve
+    "{i}A chamada termina, e o telão volta a mostrar o quadro da reunião.{/i}"
 
     show developer_test positive at sa_lugar(right_zoom, 1240, 0.62)
     with dissolve

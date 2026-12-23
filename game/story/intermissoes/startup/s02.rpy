@@ -87,9 +87,13 @@ label im_startup_s2_conversar_st_mobile:
     st_mobile "Até hoje eu confiro horário três vezes. Fuso horário? Pra mim é confuso horário."
     show st_mobile neutral at planos_posicao(left_zoom)
     st_mobile "Mano, o tempo é o pior inimigo do programador. Fuso, relógio e prazo."
-    st_mobile "Mudando de assunto: sábado tem partida online de novo. A vaga continua aberta, hein?"
-    "{i}Você diz que vai pensar. Ele finge que acredita.{/i}"
-    st_mobile "Fechou. Se não aparecer, eu digo pro time que você estava descansando. É a única desculpa que a [NOME_ST_QUALIDADE] aceita."
+    if st_partida_combinada:
+        st_mobile "Amanhã tem a partida online. O link já está no seu celular."
+        "{i}Você confirma. Ele promete falar menos durante o jogo.{/i}"
+    else:
+        st_mobile "Mudando de assunto: sábado tem partida online de novo. A vaga continua aberta, hein?"
+        "{i}Você diz que vai pensar. Ele finge que acredita.{/i}"
+        st_mobile "Fechou. Se não aparecer, eu digo pro time que você estava descansando. É a única desculpa que a [NOME_ST_QUALIDADE] aceita."
     hide st_mobile
     with dissolve
     $ cam25_sai(1.2)

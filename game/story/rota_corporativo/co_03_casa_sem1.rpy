@@ -5,7 +5,9 @@
 label co_03_casa_sem1:
     $ set_available('all')
     if im_retorno_apresentado(1):
-        "{i}Você relembra a volta de sexta: o crachá provisório, a sala gelada dos servidores e o chamado 48213, marcado como Resolvido sem uma linha sobre o que foi feito.{/i}"
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
+        "{i}Sexta à noite. Em casa, você pensa no primeiro dia: o crachá provisório, a sala gelada dos servidores e o chamado 48213, marcado como Resolvido sem uma linha sobre o que foi feito.{/i}"
     else:
         $ set_time(19, 30)
 
@@ -39,7 +41,7 @@ label co_03_casa_sem1:
     show npc_roommate base_thinking at compasso_posicao(right_zoom)
     with corte_com_gente
     npc_roommate "De madrugada? Que horror."
-    "\"Lá, três linhas de código já zeraram um relatório da diretoria. Depois de ouvir essa história, o formulário até parece pouco.\""
+    "\"Lá, uma mudança de três linhas já zerou um relatório da diretoria. O formulário até parece pouco.\""
     show npc_roommate base_positive
     npc_roommate "Tá, me convenceu. Mas se pedirem formulário pra fazer café, você me avisa."
     hide npc_roommate

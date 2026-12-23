@@ -43,6 +43,7 @@ label scene_20_deploy_final:
             show developer_quality thinking at sa_lugar(right_zoom)
             developer_quality "Cuidado! Documentação espalhada é receita para confusão no futuro — padronize e use um único repositório sempre."
             hide developer_quality
+            "{i}Você move os arquivos para o wiki antes de seguir.{/i}"
 
     scene bg escritorio_manha_quadro
     show developer_management serious at sa_lugar(left_zoom)
@@ -59,6 +60,7 @@ label scene_20_deploy_final:
             show developer_test thinking at sa_lugar(right_zoom)
             developer_test "Um teste que falha é um alerta. Anote o que aconteceu, corrija a causa e rode a suíte de novo." id scene_20_deploy_final_fcdbba09
             hide developer_test
+            "{i}A equipe corrige a causa e roda a suíte outra vez. Agora passa.{/i}"
 
     "{i}Por fim, segurança dos dados:{/i}"
 
@@ -72,6 +74,7 @@ label scene_20_deploy_final:
             show developer_project serious at sa_lugar(right_zoom)
             developer_project "Nunca deixe para depois! Backup salva projetos e empregos. Documente sempre o hash do backup."
             hide developer_project
+            "{i}O backup leva quinze minutos. Só depois a checagem continua.{/i}"
         "Contar o que você viu na sala de servidores: ninguém nunca restaurou esse backup. Pedir um teste de restauração antes" (tipo="pista") if pista_tem("saude_p_backup"):
             $ pista_usar("saude_p_backup")
             show developer_security serious at sa_lugar(right_zoom)
@@ -224,7 +227,10 @@ label scene_20_deploy_final:
     $ cam25_foco(0.8, 0.36, 1.12)
     developer_quality "Qualidade até o fim! Vocês mostraram o que é Engenharia de Software na prática."
     $ cam25_foco(0.45, 0.36, 1.20)
-    developer_test "Bugs não tiveram vez! Orgulho do time."
+    if sa_cadastro_aberta and not sa_cadastro_pronto():
+        developer_test "A entrega saiu, mas a pendência do cadastro foi junto no relatório. Amanhã a gente mostra as duas coisas, tá?"
+    else:
+        developer_test "Bugs não tiveram vez! Orgulho do time."
     developer_ai "Vamos comemorar! Pizza hoje é por minha conta — mas só depois de um último backup!"
     $ cam25_sai()
     hide developer_management

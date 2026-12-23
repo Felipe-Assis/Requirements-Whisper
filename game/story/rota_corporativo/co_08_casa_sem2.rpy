@@ -6,7 +6,10 @@
 label co_08_casa_sem2:
     $ set_available('all')
     if im_retorno_apresentado(2):
-        "{i}Na volta, você repassou a rotina de 2013, o manual desatualizado e o técnico que esperou um dia por uma resposta. Nada disso estava num único documento: estava nos dados, no código e na cabeça das pessoas.{/i}"
+        play music music_home_dreamy fadein 1.5
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
+        "{i}Sexta à noite. Em casa, você repassa a rotina de 2013, o manual desatualizado e o técnico que esperou um dia por uma resposta. Nada disso estava num único documento: estava nos dados, no código e na cabeça das pessoas.{/i}"
     else:
         $ set_time(20, 0)
 
@@ -22,10 +25,9 @@ label co_08_casa_sem2:
             $ advance_minutes(50)
             call cenario_chegada("republica", forcar=True) from _co_s2_casa_legada
 
-
-    play music music_home_dreamy fadein 1.5
-    scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+        play music music_home_dreamy fadein 1.5
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
 
     "{i}No quarto, você larga a mochila e abre o notebook.{/i}"
     scene bg quarto_noite_mesa

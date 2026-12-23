@@ -156,7 +156,7 @@ label co_09_historias:
     show co_dev mesa_neutral at corp_mesa(1000, 375, 0.44)
     with dissolve
     $ corp_foco("co_dev", 1.12, t=2.0)
-    co_dev "Lembra do protótipo que eu te mostrei no primeiro dia? Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo."
+    co_dev "Tenho um protótipo da tela de consulta desde antes de você chegar. Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo."
 
     # Cartão nativo no lugar do PNG antigo, que punha outra solicitante no 48213.
     show screen co_cartao_chamado("prototipo")

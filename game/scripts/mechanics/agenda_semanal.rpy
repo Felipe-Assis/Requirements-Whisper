@@ -236,6 +236,9 @@ label agenda_noite(semana, noite, mesmo_dia=False):
             call im_executar(semana, _return) from _agenda_executar_noite
     if agenda_compromisso(semana, noite) and noite not in agenda_estado(semana)["realizadas"]:
         "{i}Você não participou do compromisso reservado. A falta fica no calendário. Na próxima conversa, dá para organizar outra ocasião.{/i}"
+    "{i}A noite no campus termina, e você volta para casa.{/i}"
+    scene black
+    with fade
     $ agenda_fechar_noite(semana, noite)
     $ im_encerrar(semana)
     $ im_restaurar_musica(agenda_musica)

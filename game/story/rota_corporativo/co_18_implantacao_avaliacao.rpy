@@ -288,7 +288,15 @@ label co_18_implantacao_avaliacao:
     co_dev "E a carga do histórico já tem nova janela marcada, com o script corrigido e outro ensaio."
 
     $ cam25_sai()
+    if co_ensaio_reversao:
+        "{i}[NOME_CO_QUALIDADE] e [NOME_CO_LEGADO] chegam com a lista do que ficou em aberto.{/i}"
+        show co_qualidade neutral at corp_pos(330, 0.56)
+        show co_legado neutral at corp_pos(1560, 0.56)
+        with dissolve
     call co_acompanhamento_cena from _co18_acompanhamento
+    hide co_qualidade
+    hide co_legado
+    with dissolve
     call co_retrospectiva_fila from _co18_retrospectiva_fila
 
     hide co_supervisora
@@ -381,6 +389,7 @@ label co_18_foto:
             with dissolve
             call jc_foto_jogo("corporativo") from _jc_co_18_foto_jogo
         "Deixar que [NOME_CO_MENTORA] escolha":
+            "{i}O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}"
             co_mentora "Escolho uma e mando no grupo. Sem ata."
     hide co_mentora
     hide co_dev

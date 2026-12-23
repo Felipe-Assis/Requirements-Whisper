@@ -77,6 +77,8 @@ label co_13_arquitetura:
     $ corp_foco("co_dev", 1.14)
     co_dev "Nome de série policial. Mas entendi: o Compasso nem precisa saber que o SGC chama \"Em atendimento\" de código 3."
     $ advance_minutes(25)
+    $ corp_foco("co_mentora", 1.14)
+    co_mentora "Se o [NOME_CO_SOLICITANTE] voltar ao assunto do WhatsApp, você conduz, [player_name]: mostra o impacto, combina a prioridade e registra o acordo."
 
     hide co_legado
     hide co_mentora

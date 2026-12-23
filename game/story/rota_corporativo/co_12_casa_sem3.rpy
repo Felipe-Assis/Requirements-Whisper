@@ -5,16 +5,27 @@
 
 label co_12_casa_sem3:
     $ set_available('all')
-    $ set_time(19, 0)
+    if im_retorno_apresentado(3):
+        # A volta de sexta já foi mostrada ao encerrar o tempo livre.
+        play music music_home_reflecting fadein 1.5
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
+        if co_escrita_status == "rascunho":
+            "{i}Sexta à noite. Em casa, você abre o rascunho que guardou na quinta, sobre reabrir chamado.{/i}"
+        else:
+            "{i}Sexta à noite. Em casa, você larga a mochila perto da mesa.{/i}"
+    else:
+        $ set_time(19, 0)
 
-    play music music_streets_focused fadein 1.0
-    scene bg transito_noite
-    with (fade if im_animacoes_ligadas() else None)
+        play music music_streets_focused fadein 1.0
+        scene bg transito_noite
+        with (fade if im_animacoes_ligadas() else None)
 
-    "{i}Sexta-feira, sete da noite. O ônibus anda devagar pela avenida, e você consegue um lugar na janela.{/i}"
+        "{i}Sexta-feira, sete da noite. O ônibus anda devagar pela avenida, e você consegue um lugar na janela.{/i}"
+        if co_escrita_status == "rascunho":
+            "{i}No celular, você abre o rascunho que guardou na quinta, sobre reabrir chamado. Lido de novo, com a cabeça mais fria:{/i}"
 
     if co_escrita_status == "rascunho":
-        "{i}No celular, você abre o rascunho que guardou na quinta, sobre reabrir chamado. Lido de novo, com a cabeça mais fria:{/i}"
         $ narrator(__("Requisito: ") + co_escrita_requisito)
         $ narrator(__("Critério: ") + co_escrita_criterio)
         "{i}Algumas palavras você trocaria. Mas a ideia está lá: quem reabre, por quê, e o que a pessoa vê depois. Falta conferir se o [NOME_CO_SOLICITANTE] entende o texto do mesmo jeito.{/i}"
@@ -22,14 +33,18 @@ label co_12_casa_sem3:
         "{i}Você lembra do exercício sobre reabrir chamado, que ficou pendente na quinta. O rascunho continua guardado no notebook, esperando uma segunda tentativa.{/i}"
         "{i}Sem pressa. Pendência registrada não se perde.{/i}"
 
-    "{i}Pela janela, uma fila de caminhões da empresa de energia passa no sentido contrário. Alguém, em algum lugar, vai abrir um chamado hoje à noite.{/i}"
+    if im_retorno_apresentado(3):
+        $ advance_minutes(15)
+        "{i}Antes de esquecer, você escreve na primeira página da semana:{/i}"
+    else:
+        "{i}Pela janela, uma fila de caminhões da empresa de energia passa no sentido contrário. Alguém, em algum lugar, vai abrir um chamado hoje à noite.{/i}"
 
-    play music music_home_reflecting fadein 1.5
-    scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
-    $ set_time(20, 15)
+        play music music_home_reflecting fadein 1.5
+        scene bg quarto_noite
+        with (fade if im_animacoes_ligadas() else None)
+        $ set_time(20, 15)
 
-    "{i}Em casa, você larga a mochila e abre o notebook. Antes de esquecer, escreve na primeira página da semana:{/i}"
+        "{i}Em casa, você larga a mochila e abre o notebook. Antes de esquecer, escreve na primeira página da semana:{/i}"
     scene bg quarto_noite_mesa
     with corte_de_plano
     $ cam25_foco(0.35, 0.5, 1.16, t=7.0)

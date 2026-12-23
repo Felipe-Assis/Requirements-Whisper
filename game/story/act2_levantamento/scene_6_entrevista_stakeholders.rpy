@@ -146,7 +146,7 @@ label scene_6_entrevista_stakeholders:
 
     "{i}Você faz perguntas finais sobre escalas automáticas (HAD, AUDIT, Fagerström), integração com o app, backups e acompanhamento dos pacientes ao longo do tempo.{/i}"
     doutora_2 "A escala HAD é essencial para o acompanhamento. Se puder ser aplicada e calculada direto no sistema, economiza muito tempo!"
-    doutora_1 "O cálculo automático da carga tabágica também é prioridade. E queria integração com o app móvel do ByeByeFumo, para puxar dados de recaídas e consumo em tempo real."
+    doutora_1 "O cálculo automático da carga tabágica também é prioridade. E queria integração com o Adeus Cigarro, um app que muitos pacientes já usam, para puxar os dados de recaídas e consumo."
     doutora_2 "E backup frequente, porque ninguém merece perder tudo no meio do plantão de novo!"
     doutora_1 "No acompanhamento, um painel mostrando a evolução dos principais indicadores de cada paciente facilitaria muito."
 
@@ -174,6 +174,7 @@ label scene_6_entrevista_stakeholders:
     $ renpy.show("bg fachada_instituto_" + time_period(), what=cenario_cobrir(cenario_fachada("instituto")))
     with fade
     $ advance_minutes(20)
+    "{i}[NOME_DEVELOPER_REQUIREMENTS] segue na frente, para outra reunião. Vocês combinam de se encontrar no escritório.{/i}"
     "{i}Na volta pelo campus, você para num banco da praça e relê as anotações. A entrevista rendeu mais do que o roteiro previa, e quase tudo de importante veio das histórias que elas contaram.{/i}"
     $ registrar("saude_reg_entrevista")
     "{i}Você marca os pontos principais no notebook antes de chegar.{/i}"

@@ -140,6 +140,7 @@ label scene_3_reuniao_inicial:
     with dissolve
     developer_quality "Antes de continuarmos, que tal um café? Troca de ideia descontraída faz bem para o time."
     "{i}O grupo ri e concorda, criando clima acolhedor. Você se sente cada vez mais parte da equipe.{/i}"
+    "{i}Alguém traz a garrafa térmica, e as xícaras circulam pela mesa. A reunião continua com o café servido.{/i}"
     hide developer_quality
     $ advance_minutes(4)
 

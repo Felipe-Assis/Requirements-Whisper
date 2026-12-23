@@ -14,7 +14,7 @@ label scene_1_quarto:
     $ advance_minutes(2)
     pause 0.8
     stop sound fadeout .2
-    "Ainda sonolento, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!"
+    "Ainda com sono, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!"
     $ advance_minutes(1)
     $ cg_retirar()
     pause 0.6
@@ -84,7 +84,7 @@ label scene_1_quarto:
     # A foto do mural (partida anterior) é uma tela presa ao fundo: com ela, a câmera fica parada.
     if not epi_lembranca():
         $ cam25_foco(0.75, 0.38, z=1.16, t=3.0, desfoque=0.0)
-    "Você se levanta, pega o notebook e se senta à escrivaninha para começar a procurar as melhores vagas."
+    "Você puxa a cadeira para mais perto da escrivaninha e começa a procurar as melhores vagas."
     $ cam25_sai()
     $ advance_minutes(1)
 
@@ -106,7 +106,7 @@ label scene_1_quarto:
     if _return == "saude":
         "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
         "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}" id scene_1_quarto_391c4e45
-        "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com app móvel."
+        "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular."
         "A possibilidade de aprendizado técnico e impacto social é ainda maior."
     elif _return == "startup":
         "{i}Vaga: estágio em desenvolvimento mobile na GranaGo, que faz o app de mesmo nome para universitários controlarem os gastos do mês.{/i}"
@@ -135,21 +135,16 @@ label scene_1_quarto:
     call tutorial_guiado from _scene_1_guia
     "Você pode rever esse guia de uso nas Preferências, quando quiser."
     pause 0.6
-    hide mochila
-
+    hide mochila with dissolve
 
     show item garrafinha as garrafinha at objeto_detalhe
+    with dissolve
     "Ah, quase esqueci da minha garrafinha!"
     $ add_to_inventory("garrafinha")
     pause 0.6
-    hide garrafinha
+    hide garrafinha with dissolve
 
-
-
-    with dissolve
-
-    "Em seguida, confere no espelho se está apresentável para o dia."
-    "Troca de roupa, arruma o cabelo e respira fundo. Chegou a hora dessa nova fase!"
+    "Você troca de roupa, arruma o cabelo e confere no espelho se está apresentável. Chegou a hora."
     $ advance_minutes(2)
 
     stop music fadeout 1.5
@@ -191,7 +186,7 @@ label scene_1_quarto_vaga_legado:
             $ chosen_job = "saude"
             "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
             "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}"
-            "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com app móvel."
+            "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular."
             "A possibilidade de aprendizado técnico e impacto social é ainda maior."
         "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira":
             $ chosen_job = "startup"

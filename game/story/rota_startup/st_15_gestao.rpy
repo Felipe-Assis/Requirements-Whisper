@@ -304,6 +304,7 @@ label .feedback_plano:
     pause 1.1
     window show
 
+    "{i}O resto da semana segue o plano combinado na segunda.{/i}"
     "{i}Fim da Semana 5\n\nCapacidade é finita: escolher é dizer não com motivo. E métrica boa mostra se a vida de alguém melhorou.{/i}"
 
     $ localidades_conteudo_limpar()
