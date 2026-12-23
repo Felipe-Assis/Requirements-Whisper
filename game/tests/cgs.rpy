@@ -432,11 +432,12 @@ testsuite cgs_ganchos:
         assert eval ("j2_cafe" if local == "cafe" else "j2_orla") in cg_vistas
         python hide:
             amostras = [g for g, c in rw_cgs_trilha.linhas if g]
-            assert amostras and all(g.startswith("passeio_") for g in amostras), rw_cgs_trilha.linhas
+            assert amostras and all(g.startswith(("passeio_", "banco_")) for g in amostras), rw_cgs_trilha.linhas
             gestos = set(amostras)
-            assert {"passeio_neutral", "passeio_positive"} <= gestos, gestos
+            # Na orla o passeio termina com Joice sentada no banco, na mesma roupa.
+            assert {"passeio_neutral", "banco_neutral" if rw_cgs_local == "orla" else "passeio_positive"} <= gestos, gestos
             # O positivo só aparece com a CG já fora da tela.
-            assert not [1 for g, c in rw_cgs_trilha.linhas if g == "passeio_positive" and c], rw_cgs_trilha.linhas
+            assert not [1 for g, c in rw_cgs_trilha.linhas if g in ("passeio_positive", "banco_neutral") and c], rw_cgs_trilha.linhas
         if eval local == "orla":
             assert eval "passeio_thinking" in set(g for g, c in rw_cgs_trilha.linhas if g)
 

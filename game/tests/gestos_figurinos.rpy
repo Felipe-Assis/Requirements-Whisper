@@ -23,12 +23,12 @@ init python in rw_gf:
     # Arquivos esperados por favor: as chamadas de expressão que entraram nas falas-chave.
     ESPERADO = {
         "mostra": ("helena", ("positive", "thinking", "retorno_thinking", "retorno_positive")),
-        "prova": ("helena", ("positive", "retorno_thinking")),
+        "prova": ("helena", ("positive", "folhas_neutral", "folhas_thinking")),
         "portfolio": ("nara", ("positive", "thinking", "retorno_thinking", "retorno_positive")),
         "catalogo": ("sergio", ("positive", "thinking", "retorno_positive", "retorno_thinking")),
-        "academia": ("malu", ("positive", "thinking", "retorno_positive", "retorno_thinking")),
+        "academia": ("malu", ("mural", "positive", "retorno_positive", "retorno_thinking")),
         "voluntariado": ("aline", ("positive", "thinking", "retorno_thinking", "retorno_positive")),
-        "animais": ("bento", ("positive", "thinking", "retorno_thinking", "retorno_positive")),
+        "animais": ("bento", ("positive", "thinking", "retorno_neutral", "retorno_thinking")),
     }
 
     # Pessoas novas: (rota, labels reais). Os labels de retorno só rodam no modo retorno.
@@ -290,7 +290,7 @@ testsuite gestos_figurinos:
 
     # Falas-chave no começo das histórias, antes de qualquer menu: expressão aparece e volta à neutral.
     testcase fala_chave_visivel:
-        parameter caso = [("mostra", "favor_historia_mostra", "helena", "positive"), ("portfolio", "favor_historia_portfolio", "nara", "positive"), ("portfolio", "favor_historia_portfolio", "nara", "thinking"), ("catalogo", "favor_historia_catalogo", "sergio", "telefone"), ("catalogo", "favor_historia_catalogo", "sergio", "thinking"), ("academia", "favor_historia_academia", "malu", "positive"), ("voluntariado", "favor_historia_voluntariado", "aline", "faixa")]
+        parameter caso = [("mostra", "favor_historia_mostra", "helena", "caixa_neutral"), ("portfolio", "favor_historia_portfolio", "nara", "positive"), ("portfolio", "favor_historia_portfolio", "nara", "thinking"), ("catalogo", "favor_historia_catalogo", "sergio", "telefone"), ("catalogo", "favor_historia_catalogo", "sergio", "thinking"), ("academia", "favor_historia_academia", "malu", "positive"), ("voluntariado", "favor_historia_voluntariado", "aline", "faixa")]
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ persistent.vida_movimento = not maior

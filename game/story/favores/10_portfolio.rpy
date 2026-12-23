@@ -134,7 +134,7 @@ label favor_historia_portfolio(etapa="preparar"):
         call convivencia_trocar_contato("favor_nara")
         menu (tipo="conversa"):
             "Experimentar uma dobra e comparar as páginas":
-                $ cam25_foco(0.4, 0.55, 1.08, t=2.0)
+                $ cam25_foco(0.45, 0.4, 1.08, t=2.0)
                 "{i}Você dobra a folha. A margem interna diminui; Nara pede que abra antes de marcar o corte.{/i}"
                 $ favor_escolher("portfolio", "oficina", "dobra")
             "Perguntar se pode mostrar uma interface já disponível":

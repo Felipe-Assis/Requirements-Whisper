@@ -13,6 +13,7 @@ label rw_espacial_pontes:
 
 label rw_espacial_varal:
     scene bg favor_aterro_abrigo
+    $ rw_contatos_trocados()
     call favor_historia_varal_chuva("retorno")
     "Fim do varal espacial."
     return
@@ -91,7 +92,7 @@ testsuite seis_pontos_espaciais:
         screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/campus_apoio_%s.png" % maior
         keysym "K_h"
         advance until screen "universidade_aula"
-        keysym "K_ESCAPE"
+        click id "uni_adiar"
         advance until "Fim da aula espacial"
         assert not eval renpy.showing("campus_aula_material")
 
