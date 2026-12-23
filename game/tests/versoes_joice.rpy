@@ -194,6 +194,8 @@ testsuite versoes_joice:
         click "Guardar as duas"
         advance until "Quer escolher uma"
         assert eval joice_lugar == "escrivaninha"
+        advance until screen "choice"
+        click "Uma calma"
         advance until "Depois da cena."
         assert eval tuple(renpy.get_attributes("bg") or ()) == rw_vj["antes"]
 

@@ -274,10 +274,10 @@ screen epilogo_quarto():
         add Transform(quarto_objeto_imagem(oid, objetos=QUARTO_OBJETOS_NOITE), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12)):
             pos QUARTO_OBJETOS_NOITE[oid]["pos"]
 
-    # A lâmpada queimada do varal da festa (st_14), com o número dela.
+    # A lâmpada queimada do varal da festa (st_14), com o número dela, no canto livre da escrivaninha.
     if jl_feitos.get("lampada"):
-        add Transform(jl_img("lampada_queimada"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12), rotate=78, ysize=70, fit="contain") pos (1745, 572) anchor (0.5, 0.5)
-        text str(jl_feitos["lampada"]["numero"]) size 22 color "#f4eee3" outlines [(2, "#0f1a22", 0, 0)] anchor (0.5, 0.5) pos (1688, 578)
+        add Transform(jl_img("lampada_queimada"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12), rotate=78, ysize=70, fit="contain") pos (1352, 566) anchor (0.5, 0.5)
+        text str(jl_feitos["lampada"]["numero"]) size 22 color "#f4eee3" outlines [(2, "#0f1a22", 0, 0)] anchor (0.5, 0.5) pos (1296, 572)
 
     textbutton _("Notebook"):
         style "epi_etiqueta"
