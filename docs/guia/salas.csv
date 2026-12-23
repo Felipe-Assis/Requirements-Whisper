@@ -1,10 +1,10 @@
 ﻿rota;poi;nome;lugar;sublocal;abre_semana;fundo_base;fundo_noite;fundos_por_semana;acoes_basicas;fonte
 saude;mesa;Mesa da equipe;predio_projeto;3º piso · mesa da equipe (térreo = piso 1);1;escritorio_interior_tarde;;{};;game/data/intermissoes_saude.rpy
-saude;sala_reunioes;Sala de reuniões;predio_projeto;3º piso · sala de reuniões (térreo = piso 1);1;sala_reunioes_tarde;;{};estudar;game/data/intermissoes_saude.rpy
+saude;sala_reunioes;Sala de reuniões;predio_projeto;3º piso · sala de reuniões (térreo = piso 1);1;sala_reunioes_mesa_tarde;;{};estudar;game/data/intermissoes_saude.rpy
 saude;cafe;Café;predio_projeto;2º andar · copa;1;empresa_cafe_tarde;;{};descansar;game/data/intermissoes_saude.rpy
 saude;refeitorio;Refeitório;predio_projeto;térreo · refeitório;1;refeitorio_tarde;;{};;game/data/intermissoes_saude.rpy
 saude;praca;Praça em frente;praca_campus;praça em frente ao prédio;1;empresa_exterior_manha;;{};descansar;game/data/intermissoes_saude.rpy
-saude;ambulatorio;Ambulatório do Instituto;instituto;ambulatório;2;escritorio_medica;saude_consultorio_noite;{};observar;game/data/intermissoes_saude.rpy
+saude;ambulatorio;Ambulatório do Instituto;instituto;ambulatório;2;escritorio_medica_mesa;saude_consultorio_mesa_noite;{};observar;game/data/intermissoes_saude.rpy
 saude;servidores;Sala de servidores;predio_projeto;subsolo · sala de servidores;6;sala_servidores;;{};;game/data/intermissoes_saude.rpy
 saude;cidade_instituto;Instituto · entrada pública;instituto;entrada · informações de atendimento, sem acesso aos consultórios;1;fachada_instituto_tarde;;{};visita_publica;game/data/cidade_aberta.rpy
 saude;cidade_casarao;Casarão · mesa aberta do café;casarao;térreo · troca de ideias aberta ao bairro;1;cafe_casarao_dia;;{};visita_publica;game/data/cidade_aberta.rpy
@@ -68,4 +68,5 @@ compartilhada;favor_academia_estudio;Academia Passo Livre · estúdio do grupo;a
 compartilhada;favor_pontes_entrada;Centro Pontes · entrada;pontes;rampa, mural de avisos e rua da ladeira;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
 compartilhada;favor_pontes_sala;Centro Pontes · sala comunitária;pontes;mesa grande e mural;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
 compartilhada;favor_pontes_fazer;Centro Pontes · sala de fazer;pontes;só na sessão reservada;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_joice_mesa;Casa de Joice · escrivaninha;casa_joice;só na visita combinada;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
 compartilhada;favor_quarto;Seu quarto · mesa, parede e criado-mudo;republica;o que você escolheu deixar à vista;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy

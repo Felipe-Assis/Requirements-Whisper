@@ -58,14 +58,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_campus_avesso_cena` · `if etapa == "preparar"` · linha 35 | Esperar a pessoa passar | `favor_escolher("campus_avesso", "terceiro", "esperar")` |
-| `favor_historia_campus_avesso_cena` · `if etapa == "preparar"` · linha 38 | Mudar o ângulo antes de fotografar | `favor_escolher("campus_avesso", "terceiro", "angulo")` |
-| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 92 | Concurso e exposição dentro do campus | `favor_escolher("campus_avesso", "destino", "concurso")` |
-| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 96 | Mural do campus, sem concurso | `favor_escolher("campus_avesso", "destino", "mural")` |
-| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 100 | Álbum privado, sem exposição | `favor_escolher("campus_avesso", "destino", "privado")` |
-| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 104 | Descartar as imagens e guardar só a lembrança | `favor_escolher("campus_avesso", "destino", "descartado")`; `favor_escolher("campus_avesso", "quadros", ())`; `favor_escolher("campus_avesso", "ordem", ())` |
-| `favor_historia_campus_avesso_cena` · `elif etapa == "retorno"; if favor_historia_valor("campus_avesso", "destino") in ("concurso", "mural")` · linha 127 | Manter a série exposta até o fim da mostra | `favor_escolher("campus_avesso", "exposta", True)` |
-| `favor_historia_campus_avesso_cena` · `elif etapa == "retorno"; if favor_historia_valor("campus_avesso", "destino") in ("concurso", "mural")` · linha 130 | Retirar e conservar só o álbum privado autorizado | `favor_escolher("campus_avesso", "exposta", False)`; `favor_escolher("campus_avesso", "destino", "privado")` |
+| `favor_historia_campus_avesso_cena` · `if etapa == "preparar"` · linha 57 | Esperar a pessoa passar | `favor_escolher("campus_avesso", "terceiro", "esperar")`; `cam25_foco(0.6, 0.25, z=1.14, t=1.2)` |
+| `favor_historia_campus_avesso_cena` · `if etapa == "preparar"` · linha 63 | Mudar o ângulo antes de fotografar | `favor_escolher("campus_avesso", "terceiro", "angulo")`; `cam25_foco(0.72, 0.2, z=1.24, t=1.4)` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 134 | Concurso e exposição dentro do campus | `favor_escolher("campus_avesso", "destino", "concurso")` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 138 | Mural do campus, sem concurso | `favor_escolher("campus_avesso", "destino", "mural")` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 142 | Álbum privado, sem exposição | `favor_escolher("campus_avesso", "destino", "privado")` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 146 | Descartar as imagens e guardar só a lembrança | `favor_escolher("campus_avesso", "destino", "descartado")`; `favor_escolher("campus_avesso", "quadros", ())`; `favor_escolher("campus_avesso", "ordem", ())` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "retorno"; if favor_historia_valor("campus_avesso", "destino") in ("concurso", "mural")` · linha 175 | Manter a série exposta até o fim da mostra | `favor_escolher("campus_avesso", "exposta", True)` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "retorno"; if favor_historia_valor("campus_avesso", "destino") in ("concurso", "mural")` · linha 178 | Retirar e conservar só o álbum privado autorizado | `favor_escolher("campus_avesso", "exposta", False)`; `favor_escolher("campus_avesso", "destino", "privado")` |
 
 </details>
 
@@ -76,11 +76,11 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 
 | Linha | Valor | Escolha | Prévia / consequência descrita |
 |---|---|---|---|
-| 27 | `lugar` | O banco visto entre as plantas | Um remendo aparece no assento. Alguém cuidou dele antes de você reparar. |
-| 27 | `engracado` | A placa de silêncio e o carrinho | Placa enorme, carrinho refletido, nenhuma pessoa identificável. Parece uma fotografia que faz barulho. |
-| 27 | `linhas` | As janelas e a persiana pela metade | Uma persiana interrompe a repetição. Mantê-la conta outra coisa sobre o lugar. |
-| 165 | `respiro` | Comparar pelo espaço vazio | Você aponta quanto lugar sobra ao redor da cadeira. |
-| 165 | `borda` | Comparar pelo corte | Você aponta o que passa a ficar fora da imagem. |
+| 43 | `lugar` | O banco visto entre as plantas | Um remendo aparece no assento. Alguém cuidou dele antes de você reparar. |
+| 43 | `engracado` | A placa de silêncio e o carrinho | Placa enorme, carrinho refletido, nenhuma pessoa identificável. Parece uma fotografia que faz barulho. |
+| 43 | `linhas` | As janelas e a persiana pela metade | Uma persiana interrompe a repetição. Mantê-la conta outra coisa sobre o lugar. |
+| 224 | `respiro` | Comparar pelo espaço vazio | Você aponta quanto lugar sobra ao redor da cadeira. |
+| 224 | `borda` | Comparar pelo corte | Você aponta o que passa a ficar fora da imagem. |
 
 </details>
 
@@ -92,53 +92,55 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 15 | `favor_historia_campus_avesso_cena` | `if etapa == "evento"` |
-| 18 | `favor_historia_campus_avesso_cena` | `if etapa == "preparar"` |
-| 23 | `favor_historia_campus_avesso_cena` | `if not _return` |
-| 28 | `favor_historia_campus_avesso_cena` | `if _return is False` |
-| 44 | `favor_historia_campus_avesso_cena` | `elif etapa == "evento"` |
-| 49 | `favor_historia_campus_avesso_cena` | `if favor_historia_valor("campus_avesso", "direcao") == "lugar"` |
-| 52 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "direcao") == "engracado"` |
-| 55 | `favor_historia_campus_avesso_cena` | `else` |
-| 61 | `favor_historia_campus_avesso_cena` | `elif etapa == "selecionar"` |
-| 64 | `favor_historia_campus_avesso_cena` | `if len(fh_quadros) != 3` |
-| 78 | `favor_historia_campus_avesso_cena` | `if _return is False` |
-| 112 | `favor_historia_campus_avesso_cena` | `elif etapa == "retorno"` |
-| 113 | `favor_historia_campus_avesso_cena` | `if favor_historia_valor("campus_avesso", "destino") == "concurso"` |
-| 115 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "destino") == "mural" and len(favor_historia_valor("campus_avesso", "ordem", ())) == 3` |
-| 119 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "destino") == "mural"` |
-| 121 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "destino") == "privado"` |
-| 123 | `favor_historia_campus_avesso_cena` | `else` |
-| 125 | `favor_historia_campus_avesso_cena` | `if favor_historia_valor("campus_avesso", "destino") in ("concurso", "mural")` |
-| 138 | `favor_historia_campus_avesso_cena` | `if fh_dest == "privado"` |
-| 140 | `favor_historia_campus_avesso_cena` | `elif fh_dest in ("concurso", "mural") and fh_titulos` |
-| 142 | `favor_historia_campus_avesso_cena` | `elif fh_dest in ("concurso", "mural")` |
-| 144 | `favor_historia_campus_avesso_cena` | `else` |
-| 149 | `favor_historia_campus_avesso_cena` | `elif etapa == "continuidade"` |
-| 152 | `favor_historia_campus_avesso_cena` | `if not fh_camera` |
-| 158 | `favor_historia_campus_avesso_cena` | `if fh_dest == "privado"` |
-| 160 | `favor_historia_campus_avesso_cena` | `elif fh_dest in ("concurso", "mural")` |
-| 162 | `favor_historia_campus_avesso_cena` | `else` |
-| 166 | `favor_historia_campus_avesso_cena` | `if _return is not False` |
-| 168 | `favor_historia_campus_avesso_cena` | `if _return == "respiro"` |
-| 170 | `favor_historia_campus_avesso_cena` | `else` |
-| 224 | `favor_historia_campus_avesso_cena` | `if not fotos` |
-| 231 | `favor_historia_campus_avesso_cena` | `if foto and renpy.loadable(foto)` |
-| 232 | `favor_historia_campus_avesso_cena` | `if tamanho` |
-| 239 | `favor_historia_campus_avesso_cena` | `if tamanho` |
-| 244 | `favor_historia_campus_avesso_cena` | `for peca in CAMPUS_DESENHO.get(quadro, ())` |
-| 248 | `favor_historia_campus_avesso_cena` | `if giro` |
-| 250 | `favor_historia_campus_avesso_cena` | `else` |
-| 270 | `favor_historia_campus_avesso_cena` | `if 0 <= j < len(o)` |
-| 301 | `favor_historia_campus_avesso_cena` | `for indice, quadro in enumerate(quadros[:3])` |
-| 342 | `favor_historia_campus_avesso_cena` | `if mao is not None` |
-| 344 | `favor_historia_campus_avesso_cena` | `for tecla, passo in (("K_LEFT", -1), ("K_KP4", -1), ("K_RIGHT", 1), ("K_KP6", 1))` |
-| 346 | `favor_historia_campus_avesso_cena` | `else` |
-| 350 | `favor_historia_campus_avesso_cena` | `for vaga, rotulo in enumerate((_("1 · abre a série"), _("2"), _("3 · fecha a série")))` |
-| 358 | `favor_historia_campus_avesso_cena` | `for quadro in quadros` |
-| 391 | `favor_historia_campus_avesso_cena` | `if na_mao` |
-| 436 | `favor_historia_campus_avesso_cena` | `if mao is not None` |
-| 438 | `favor_historia_campus_avesso_cena` | `else` |
+| 16 | `favor_historia_campus_avesso_cena` | `if etapa == "evento"` |
+| 24 | `favor_historia_campus_avesso_cena` | `elif etapa == "preparar"` |
+| 30 | `favor_historia_campus_avesso_cena` | `elif etapa == "selecionar"` |
+| 34 | `favor_historia_campus_avesso_cena` | `if etapa == "preparar"` |
+| 39 | `favor_historia_campus_avesso_cena` | `if not _return` |
+| 44 | `favor_historia_campus_avesso_cena` | `if _return is False` |
+| 72 | `favor_historia_campus_avesso_cena` | `elif etapa == "evento"` |
+| 83 | `favor_historia_campus_avesso_cena` | `if favor_historia_valor("campus_avesso", "direcao") == "lugar"` |
+| 86 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "direcao") == "engracado"` |
+| 89 | `favor_historia_campus_avesso_cena` | `else` |
+| 99 | `favor_historia_campus_avesso_cena` | `elif etapa == "selecionar"` |
+| 102 | `favor_historia_campus_avesso_cena` | `if len(fh_quadros) != 3` |
+| 117 | `favor_historia_campus_avesso_cena` | `if _return is False` |
+| 154 | `favor_historia_campus_avesso_cena` | `elif etapa == "retorno"` |
+| 158 | `favor_historia_campus_avesso_cena` | `if favor_historia_valor("campus_avesso", "destino") == "concurso"` |
+| 160 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "destino") == "mural" and len(favor_historia_valor("campus_avesso", "ordem", ())) == 3` |
+| 164 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "destino") == "mural"` |
+| 166 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "destino") == "privado"` |
+| 168 | `favor_historia_campus_avesso_cena` | `else` |
+| 171 | `favor_historia_campus_avesso_cena` | `if favor_historia_valor("campus_avesso", "destino") in ("concurso", "mural")` |
+| 189 | `favor_historia_campus_avesso_cena` | `if fh_dest == "privado"` |
+| 191 | `favor_historia_campus_avesso_cena` | `elif fh_dest in ("concurso", "mural") and fh_titulos` |
+| 193 | `favor_historia_campus_avesso_cena` | `elif fh_dest in ("concurso", "mural")` |
+| 195 | `favor_historia_campus_avesso_cena` | `else` |
+| 200 | `favor_historia_campus_avesso_cena` | `elif etapa == "continuidade"` |
+| 206 | `favor_historia_campus_avesso_cena` | `if not fh_camera` |
+| 212 | `favor_historia_campus_avesso_cena` | `if fh_dest == "privado"` |
+| 214 | `favor_historia_campus_avesso_cena` | `elif fh_dest in ("concurso", "mural")` |
+| 216 | `favor_historia_campus_avesso_cena` | `else` |
+| 225 | `favor_historia_campus_avesso_cena` | `if _return is not False` |
+| 227 | `favor_historia_campus_avesso_cena` | `if _return == "respiro"` |
+| 230 | `favor_historia_campus_avesso_cena` | `else` |
+| 285 | `favor_historia_campus_avesso_cena` | `if not fotos` |
+| 292 | `favor_historia_campus_avesso_cena` | `if foto and renpy.loadable(foto)` |
+| 293 | `favor_historia_campus_avesso_cena` | `if tamanho` |
+| 300 | `favor_historia_campus_avesso_cena` | `if tamanho` |
+| 305 | `favor_historia_campus_avesso_cena` | `for peca in CAMPUS_DESENHO.get(quadro, ())` |
+| 309 | `favor_historia_campus_avesso_cena` | `if giro` |
+| 311 | `favor_historia_campus_avesso_cena` | `else` |
+| 331 | `favor_historia_campus_avesso_cena` | `if 0 <= j < len(o)` |
+| 362 | `favor_historia_campus_avesso_cena` | `for indice, quadro in enumerate(quadros[:3])` |
+| 403 | `favor_historia_campus_avesso_cena` | `if mao is not None` |
+| 405 | `favor_historia_campus_avesso_cena` | `for tecla, passo in (("K_LEFT", -1), ("K_KP4", -1), ("K_RIGHT", 1), ("K_KP6", 1))` |
+| 407 | `favor_historia_campus_avesso_cena` | `else` |
+| 411 | `favor_historia_campus_avesso_cena` | `for vaga, rotulo in enumerate((_("1 · abre a série"), _("2"), _("3 · fecha a série")))` |
+| 419 | `favor_historia_campus_avesso_cena` | `for quadro in quadros` |
+| 452 | `favor_historia_campus_avesso_cena` | `if na_mao` |
+| 497 | `favor_historia_campus_avesso_cena` | `if mao is not None` |
+| 499 | `favor_historia_campus_avesso_cena` | `else` |
 
 </details>
 
@@ -150,10 +152,16 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 16 | `show expression ("bg " + favor_bg_externo("favor_praca")) as bg` |
-| 17 | `show expression favor_joice_imagem("neutral") as joice at campus_enquadramento()` |
-| 68 | `$ cg_mostrar("favor_campus_avesso")` |
-| 85 | `show expression favor_joice_imagem("positive") as joice at campus_enquadramento()` |
+| 27 | `show expression campus_joice_pose("mural") as joice at g1_pe(1130, 0.68)` |
+| 32 | `show expression campus_joice_mesa("neutral") as joice at campus_enquadramento()` |
+| 49 | `show expression favor_joice_imagem("neutral") as joice at g1_pe(1130, 0.68)` |
+| 51 | `show colega_optativa neutral at g1_pe(470, 0.62)` |
+| 77 | `show expression campus_joice_pose("celular") as joice at g1_pe(880, 0.70)` |
+| 93 | `show expression favor_joice_imagem("neutral") as joice at g1_pe(1000, 0.74)` |
+| 107 | `$ cg_mostrar("favor_campus_avesso")` |
+| 125 | `show expression campus_joice_mesa("positive") as joice at campus_enquadramento()` |
+| 203 | `show expression campus_joice_mesa("neutral") as joice at campus_enquadramento()` |
+| 220 | `show expression favor_joice_imagem("neutral") as joice at g1_pe(1080, 0.72)` |
 
 </details>
 
@@ -166,12 +174,12 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | Linha | Label de origem | Chamada |
 |---|---|---|
 | 7 | `favor_historia_campus_avesso` | `call favor_historia_campus_avesso_cena(etapa) from _favor_historia_campus_avesso_cena` |
-| 22 | `favor_historia_campus_avesso_cena` | `call favor_historia_convite("campus_avesso")` |
-| 27 | `favor_historia_campus_avesso_cena` | `call screen favor_folha(_("A primeira borda"), [(_("Prévia, ainda sem foto"), _("Banco reparado, placa de silêncio e janelas do corredor. Escolha o que fez você parar."))] + [FAVOR_CAMPUS_QUADROS[q] for q in CAMPUS_PRIMEIRA_BORDA], [("lugar", _("O banco visto entre as plantas"), _("Um remendo aparece no assento. Alguém cuidou dele antes de você reparar.")), ("engracado", _("A placa de silêncio e o carrinho"), _("Placa enorme, carrinho refletido, nenhuma pessoa identificável. Parece uma fotografia que faz barulho.")), ("linhas", _("As janelas e a persiana pela metade"), _("Uma persiana interrompe a repetição. Mantê-la conta outra coisa sobre o lugar."))], origem=_("Primeiro passeio · não fotografar antes de confirmar"))` |
-| 77 | `favor_historia_campus_avesso_cena` | `call screen campus_mesa_montagem(fh_quadros)` |
-| 146 | `favor_historia_campus_avesso_cena` | `call favor_historia_presente("campus_avesso", "campus_suporte_fotos", fh_suporte)` |
-| 147 | `favor_historia_campus_avesso_cena` | `call favor_historia_acesso("campus_avesso", _("Há uma oficina de enquadramento na semana 8: trinta minutos, uma câmera emprestada durante o encontro e devolvida antes de sair."))` |
-| 165 | `favor_historia_campus_avesso_cena` | `call screen favor_folha(_("Uma cadeira, dois enquadramentos"), [(_("Com respiro"), _("A cadeira cabe inteira, cercada por espaço.")), (_("Na borda"), _("O encosto chega perto do limite. O lugar parece continuar fora da imagem."))], [("respiro", _("Comparar pelo espaço vazio"), _("Você aponta quanto lugar sobra ao redor da cadeira.")), ("borda", _("Comparar pelo corte"), _("Você aponta o que passa a ficar fora da imagem."))], origem=_("Câmera do campus · uso durante a oficina"))` |
+| 38 | `favor_historia_campus_avesso_cena` | `call favor_historia_convite("campus_avesso")` |
+| 43 | `favor_historia_campus_avesso_cena` | `call screen favor_folha(_("A primeira borda"), [(_("Prévia, ainda sem foto"), _("Banco reparado, placa de silêncio e janelas do corredor. Escolha o que fez você parar."))] + [FAVOR_CAMPUS_QUADROS[q] for q in CAMPUS_PRIMEIRA_BORDA], [("lugar", _("O banco visto entre as plantas"), _("Um remendo aparece no assento. Alguém cuidou dele antes de você reparar.")), ("engracado", _("A placa de silêncio e o carrinho"), _("Placa enorme, carrinho refletido, nenhuma pessoa identificável. Parece uma fotografia que faz barulho.")), ("linhas", _("As janelas e a persiana pela metade"), _("Uma persiana interrompe a repetição. Mantê-la conta outra coisa sobre o lugar."))], origem=_("Primeiro passeio · não fotografar antes de confirmar"))` |
+| 116 | `favor_historia_campus_avesso_cena` | `call screen campus_mesa_montagem(fh_quadros)` |
+| 197 | `favor_historia_campus_avesso_cena` | `call favor_historia_presente("campus_avesso", "campus_suporte_fotos", fh_suporte)` |
+| 198 | `favor_historia_campus_avesso_cena` | `call favor_historia_acesso("campus_avesso", _("Há uma oficina de enquadramento na semana 8: trinta minutos, uma câmera emprestada durante o encontro e devolvida antes de sair."))` |
+| 224 | `favor_historia_campus_avesso_cena` | `call screen favor_folha(_("Uma cadeira, dois enquadramentos"), [(_("Com respiro"), _("A cadeira cabe inteira, cercada por espaço.")), (_("Na borda"), _("O encosto chega perto do limite. O lugar parece continuar fora da imagem."))], [("respiro", _("Comparar pelo espaço vazio"), _("Você aponta quanto lugar sobra ao redor da cadeira.")), ("borda", _("Comparar pelo corte"), _("Você aponta o que passa a ficar fora da imagem."))], origem=_("Câmera do campus · uso durante a oficina"))` |
 
 </details>
 

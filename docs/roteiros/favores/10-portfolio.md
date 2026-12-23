@@ -55,16 +55,16 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 32 | Amostra com capa e uma página | `favor_escolher("portfolio", "amostra", 1)` |
-| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 35 | Amostra com capa e duas páginas | `favor_escolher("portfolio", "amostra", 2)` |
-| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 39 | Legenda autorizada: Às seis, a sombra recolhe a roupa | `favor_escolher("portfolio", "legenda", "sombra")` |
-| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 42 | Legenda: Janela às seis — do zine As casas acordadas | `favor_escolher("portfolio", "legenda", "zine")` |
-| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 61 | Rever com Nara e entregar esta versão | `favor_escolher("portfolio", "aprovado", True)`; `favor_retornar("portfolio", "preparar")`; `favor_concluir("portfolio", "revisao_recebida_por_nara")` |
-| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 66 | Guardar só o rascunho por enquanto | `return False` |
-| `favor_historia_portfolio` · `elif etapa == "retorno"` · linha 88 | Acrescentar História em sequência à apresentação | `favor_escolher("portfolio", "historia_sequencia", True)` |
-| `favor_historia_portfolio` · `elif etapa == "retorno"` · linha 91 | Manter a legenda aprovada | `favor_escolher("portfolio", "historia_sequencia", False)` |
-| `favor_historia_portfolio` · `elif etapa == "continuidade"` · linha 102 | Experimentar uma dobra e comparar as páginas | `favor_escolher("portfolio", "oficina", "dobra")` |
-| `favor_historia_portfolio` · `elif etapa == "continuidade"` · linha 105 | Perguntar se pode mostrar uma interface já disponível | `fh_previa = joice_previa_disponivel()`; `favor_escolher("portfolio", "oficina", "dobra")`; `call screen favor_folha(_("Conversa na mesa de artistas"), [(_("Cópia disponível"), _("Demonstração com dados fictícios ou omitidos. Nara participa por escolha própria.")), (_("Primeiro olhar"), _("Ela procura a ação principal antes dos detalhes e pergunta o que acontece depois."))], origem=_("Observação desta conversa; não aprova o projeto"), interface=fh_previa)`; `favor_escolher("portfolio", "oficina", "conversa_previa")`; `favor_escolher("portfolio", "observacao", "acao_principal_e_depois")` |
+| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 51 | Amostra com capa e uma página | `favor_escolher("portfolio", "amostra", 1)` |
+| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 54 | Amostra com capa e duas páginas | `favor_escolher("portfolio", "amostra", 2)` |
+| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 58 | Legenda autorizada: Às seis, a sombra recolhe a roupa | `favor_escolher("portfolio", "legenda", "sombra")` |
+| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 61 | Legenda: Janela às seis — do zine As casas acordadas | `favor_escolher("portfolio", "legenda", "zine")` |
+| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 81 | Rever com Nara e entregar esta versão | `cam25_foco(0.52, 0.75, 1.14, t=2.4, desfoque=4)`; `favor_escolher("portfolio", "aprovado", True)`; `favor_retornar("portfolio", "preparar")`; `favor_concluir("portfolio", "revisao_recebida_por_nara")` |
+| `favor_historia_portfolio` · `if etapa == "preparar"` · linha 88 | Guardar só o rascunho por enquanto | `g3_fecha(fh_cena_antes)`; `return False` |
+| `favor_historia_portfolio` · `elif etapa == "retorno"` · linha 117 | Acrescentar História em sequência à apresentação | `favor_escolher("portfolio", "historia_sequencia", True)` |
+| `favor_historia_portfolio` · `elif etapa == "retorno"` · linha 120 | Manter a legenda aprovada | `favor_escolher("portfolio", "historia_sequencia", False)` |
+| `favor_historia_portfolio` · `elif etapa == "continuidade"` · linha 137 | Experimentar uma dobra e comparar as páginas | `cam25_foco(0.45, 0.4, 1.08, t=2.0)`; `favor_escolher("portfolio", "oficina", "dobra")` |
+| `favor_historia_portfolio` · `elif etapa == "continuidade"` · linha 141 | Perguntar se pode mostrar uma interface já disponível | `fh_previa = joice_previa_disponivel()`; `favor_escolher("portfolio", "oficina", "dobra")`; `cam25_sai()`; `call screen favor_folha(_("Conversa na mesa de artistas"), [(_("Cópia disponível"), _("Demonstração com dados fictícios ou omitidos. Nara participa por escolha própria.")), (_("Primeiro olhar"), _("Ela procura a ação principal antes dos detalhes e pergunta o que acontece depois."))], origem=_("Observação desta conversa; não aprova o projeto"), interface=fh_previa)`; `favor_escolher("portfolio", "oficina", "conversa_previa")`; `favor_escolher("portfolio", "observacao", "acao_principal_e_depois")` |
 
 </details>
 
@@ -76,27 +76,27 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 4 | `favor_historia_portfolio` | `if etapa == "preparar"` |
-| 15 | `favor_historia_portfolio` | `if not _return` |
-| 23 | `favor_historia_portfolio` | `if _return is False` |
-| 27 | `favor_historia_portfolio` | `if _return == "tema"` |
-| 29 | `favor_historia_portfolio` | `else` |
-| 47 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "abertura") == "tema"` |
-| 49 | `favor_historia_portfolio` | `else` |
-| 51 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "amostra") == 1` |
-| 53 | `favor_historia_portfolio` | `else` |
-| 55 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "legenda") == "sombra"` |
-| 57 | `favor_historia_portfolio` | `else` |
-| 69 | `favor_historia_portfolio` | `elif etapa == "retorno"` |
-| 70 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "abertura") == "tema"` |
+| 10 | `favor_historia_portfolio` | `if etapa == "preparar"` |
+| 27 | `favor_historia_portfolio` | `if not _return` |
+| 40 | `favor_historia_portfolio` | `if _return is False` |
+| 46 | `favor_historia_portfolio` | `if _return == "tema"` |
+| 48 | `favor_historia_portfolio` | `else` |
+| 67 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "abertura") == "tema"` |
+| 69 | `favor_historia_portfolio` | `else` |
+| 71 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "amostra") == 1` |
 | 73 | `favor_historia_portfolio` | `else` |
-| 76 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "amostra") == 1` |
-| 78 | `favor_historia_portfolio` | `else` |
-| 80 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "legenda") == "sombra"` |
-| 82 | `favor_historia_portfolio` | `elif favor_historia_valor("portfolio", "legenda") == "zine"` |
-| 98 | `favor_historia_portfolio` | `elif etapa == "continuidade"` |
-| 108 | `favor_historia_portfolio` | `if fh_previa is None` |
-| 111 | `favor_historia_portfolio` | `else` |
+| 75 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "legenda") == "sombra"` |
+| 77 | `favor_historia_portfolio` | `else` |
+| 92 | `favor_historia_portfolio` | `elif etapa == "retorno"` |
+| 97 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "abertura") == "tema"` |
+| 100 | `favor_historia_portfolio` | `else` |
+| 103 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "amostra") == 1` |
+| 105 | `favor_historia_portfolio` | `else` |
+| 108 | `favor_historia_portfolio` | `if favor_historia_valor("portfolio", "legenda") == "sombra"` |
+| 110 | `favor_historia_portfolio` | `elif favor_historia_valor("portfolio", "legenda") == "zine"` |
+| 129 | `favor_historia_portfolio` | `elif etapa == "continuidade"` |
+| 144 | `favor_historia_portfolio` | `if fh_previa is None` |
+| 147 | `favor_historia_portfolio` | `else` |
 
 </details>
 
@@ -108,7 +108,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 19 | `$ cg_mostrar("favor_portfolio")` |
+| 34 | `$ cg_mostrar("favor_portfolio")` |
 
 </details>
 
@@ -120,16 +120,16 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 8 | `favor_historia_portfolio` | `call convivencia_trocar_contato("favor_nara")` |
-| 14 | `favor_historia_portfolio` | `call favor_historia_convite("portfolio")` |
-| 18 | `favor_historia_portfolio` | `call screen favor_folha(_("Três trabalhos autorizados"), [(_("Arara"), _("Encomenda com reprodução autorizada. Diagonal larga, cores fortes.")), (_("Janela às seis"), _("Do zine As casas acordadas. A vizinha recolhia a roupa quando a sombra chegava ao chão.")), (_("Duas tentativas"), _("Uma impressão desalinhada e outra mais precisa. Nara gosta de conservar as duas.")), (_("Limite da amostra"), _("Capa e uma ou duas páginas. A última página fica no caderno completo apresentado por Nara."))], origem=_("Ilustrações e texto: Nara"), imagem=favor_historia_asset("nara_obras", "artefatos"))` |
-| 22 | `favor_historia_portfolio` | `call screen nara_vitrines(_("Abertura da vitrine"), [(_("O que a primeira imagem promete"), _("A próxima página precisa continuar a mesma conversa. A arara permanece na apresentação."))], [("tema", _("Abrir pela janela e organizar por tema"), _("Janela às seis → histórias pequenas → arara em Encomendas. A amostra fica identificada antes do limite.")), ("processo", _("Abrir pelas impressões e organizar por processo"), _("Duas tentativas → janela → outro uso da técnica na arara. Não chamar de antes/depois: as duas têm valor para Nara."))], origem=_("Prévia local · nenhuma publicação"))` |
-| 59 | `favor_historia_portfolio` | `call screen favor_folha(_("Placa para Nara aprovar"), [(_("O que a revisão mudou"), fh_mudou), (_("Amostra"), fh_amostra_nota), (_("Legenda"), fh_legenda_nota), (_("Crédito"), _("Ilustrações e texto: Nara; revisão feita com você."))], origem=_("Prévia local · só vale depois da aprovação de Nara · nada publicado"), imagem=favor_historia_asset("nara_obras", "artefatos"))` |
-| 72 | `favor_historia_portfolio` | `call convivencia_trocar_contato("favor_nara")` |
-| 95 | `favor_historia_portfolio` | `call favor_historia_presente("portfolio", "nara_zine", _("Nara assina um exemplar físico de As casas acordadas. A oferta não muda o limite da amostra pública."))` |
-| 96 | `favor_historia_portfolio` | `call favor_historia_acesso("portfolio", _("Ela oferece uma oficina de dobra na mesa de artistas: trinta minutos, com reserva e presença dela."))` |
-| 100 | `favor_historia_portfolio` | `call convivencia_trocar_contato("favor_nara")` |
-| 113 | `favor_historia_portfolio` | `call screen favor_folha(_("Conversa na mesa de artistas"), [(_("Cópia disponível"), _("Demonstração com dados fictícios ou omitidos. Nara participa por escolha própria.")), (_("Primeiro olhar"), _("Ela procura a ação principal antes dos detalhes e pergunta o que acontece depois."))], origem=_("Observação desta conversa; não aprova o projeto"), interface=fh_previa)` |
+| 17 | `favor_historia_portfolio` | `call convivencia_trocar_contato("favor_nara")` |
+| 26 | `favor_historia_portfolio` | `call favor_historia_convite("portfolio")` |
+| 31 | `favor_historia_portfolio` | `call screen favor_folha(_("Três trabalhos autorizados"), [(_("Arara"), _("Encomenda com reprodução autorizada. Diagonal larga, cores fortes.")), (_("Janela às seis"), _("Do zine As casas acordadas. A vizinha recolhia a roupa quando a sombra chegava ao chão.")), (_("Duas tentativas"), _("Uma impressão desalinhada e outra mais precisa. Nara gosta de conservar as duas.")), (_("Limite da amostra"), _("Capa e uma ou duas páginas. A última página fica no caderno completo apresentado por Nara."))], origem=_("Ilustrações e texto: Nara"), imagem=favor_historia_asset("nara_obras", "artefatos"))` |
+| 39 | `favor_historia_portfolio` | `call screen nara_vitrines(_("Abertura da vitrine"), [(_("O que a primeira imagem promete"), _("A próxima página precisa continuar a mesma conversa. A arara permanece na apresentação."))], [("tema", _("Abrir pela janela e organizar por tema"), _("Janela às seis → histórias pequenas → arara em Encomendas. A amostra fica identificada antes do limite.")), ("processo", _("Abrir pelas impressões e organizar por processo"), _("Duas tentativas → janela → outro uso da técnica na arara. Não chamar de antes/depois: as duas têm valor para Nara."))], origem=_("Ainda não foi publicado"))` |
+| 79 | `favor_historia_portfolio` | `call screen favor_folha(_("Placa para Nara aprovar"), [(_("O que a revisão mudou"), fh_mudou), (_("Amostra"), fh_amostra_nota), (_("Legenda"), fh_legenda_nota), (_("Crédito"), _("Ilustrações e texto: Nara; revisão feita com você."))], origem=_("Prévia local · só vale depois da aprovação de Nara · nada publicado"), imagem=favor_historia_asset("nara_obras", "artefatos"))` |
+| 99 | `favor_historia_portfolio` | `call convivencia_trocar_contato("favor_nara")` |
+| 126 | `favor_historia_portfolio` | `call favor_historia_presente("portfolio", "nara_zine", _("Nara assina um exemplar físico de As casas acordadas. A oferta não muda o limite da amostra pública."))` |
+| 127 | `favor_historia_portfolio` | `call favor_historia_acesso("portfolio", _("Ela oferece uma oficina de dobra na mesa de artistas: trinta minutos, com reserva e presença dela."))` |
+| 135 | `favor_historia_portfolio` | `call convivencia_trocar_contato("favor_nara")` |
+| 150 | `favor_historia_portfolio` | `call screen favor_folha(_("Conversa na mesa de artistas"), [(_("Cópia disponível"), _("Demonstração com dados fictícios ou omitidos. Nara participa por escolha própria.")), (_("Primeiro olhar"), _("Ela procura a ação principal antes dos detalhes e pergunta o que acontece depois."))], origem=_("Observação desta conversa; não aprova o projeto"), interface=fh_previa)` |
 
 </details>
 

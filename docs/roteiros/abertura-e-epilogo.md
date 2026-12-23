@@ -24,12 +24,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_1_quarto_curriculo_legado` · linha 172 | Feminino | `player_gender = "Feminino"` |
-| `scene_1_quarto_curriculo_legado` · linha 174 | Masculino | `player_gender = "Masculino"` |
-| `scene_1_quarto_curriculo_legado` · linha 176 | Outro | `player_gender = "Outro"` |
-| `scene_1_quarto_vaga_legado` · linha 186 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
-| `scene_1_quarto_vaga_legado` · linha 192 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
-| `scene_1_quarto_vaga_legado` · linha 197 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
+| `scene_1_quarto_curriculo_legado` · linha 171 | Feminino | `player_gender = "Feminino"` |
+| `scene_1_quarto_curriculo_legado` · linha 173 | Masculino | `player_gender = "Masculino"` |
+| `scene_1_quarto_curriculo_legado` · linha 175 | Outro | `player_gender = "Outro"` |
+| `scene_1_quarto_vaga_legado` · linha 185 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
+| `scene_1_quarto_vaga_legado` · linha 191 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
+| `scene_1_quarto_vaga_legado` · linha 196 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
 
 </details>
 
@@ -41,10 +41,11 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 102 | `scene_1_quarto` | `if _return == "saude"` |
-| 107 | `scene_1_quarto` | `elif _return == "startup"` |
-| 111 | `scene_1_quarto` | `elif _return == "corporativo"` |
-| 115 | `scene_1_quarto` | `else` |
+| 85 | `scene_1_quarto` | `if not epi_lembranca()` |
+| 106 | `scene_1_quarto` | `if _return == "saude"` |
+| 111 | `scene_1_quarto` | `elif _return == "startup"` |
+| 115 | `scene_1_quarto` | `elif _return == "corporativo"` |
+| 119 | `scene_1_quarto` | `else` |
 
 </details>
 
@@ -66,10 +67,10 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 52 | `show item caneta as caneta at objeto_detalhe` |
 | 67 | `show item notebook_aberto as notebook at notebook_na_mesa` |
 | 82 | `play sound "audio/effects/computer_typing.ogg"` |
-| 120 | `play sound "audio/effects/computer_typing.ogg"` |
-| 127 | `show expression "images/items/mochila.png" as mochila at left_zoom` |
-| 137 | `show item garrafinha as garrafinha at objeto_detalhe` |
-| 155 | `scene black with fade` |
+| 124 | `play sound "audio/effects/computer_typing.ogg"` |
+| 131 | `show item mochila as mochila at objeto_detalhe` |
+| 140 | `show item garrafinha as garrafinha at objeto_detalhe` |
+| 154 | `scene black with fade` |
 
 </details>
 
@@ -84,11 +85,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 26 | `scene_1_quarto` | `call quarto_pegar("notebook") from _quarto_pegar_notebook` |
 | 36 | `scene_1_quarto` | `call quarto_pegar("celular") from _quarto_pegar_celular` |
 | 72 | `scene_1_quarto` | `call curriculo_preencher from _scene_1_curriculo` |
-| 95 | `scene_1_quarto` | `call joice_apresentacao from _joice_antes_vagas` |
-| 101 | `scene_1_quarto` | `call portal_vagas_candidatura from _scene_1_portal_vagas` |
-| 116 | `scene_1_quarto` | `call scene_1_quarto_vaga_legado from _scene_1_vaga_legado` |
-| 124 | `scene_1_quarto` | `call convite_candidatura from _scene_1_convite` |
-| 131 | `scene_1_quarto` | `call tutorial_guiado from _scene_1_guia` |
+| 99 | `scene_1_quarto` | `call joice_apresentacao from _joice_antes_vagas` |
+| 105 | `scene_1_quarto` | `call portal_vagas_candidatura from _scene_1_portal_vagas` |
+| 120 | `scene_1_quarto` | `call scene_1_quarto_vaga_legado from _scene_1_vaga_legado` |
+| 128 | `scene_1_quarto` | `call convite_candidatura from _scene_1_convite` |
+| 135 | `scene_1_quarto` | `call tutorial_guiado from _scene_1_guia` |
 
 </details>
 
@@ -105,9 +106,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `epilogo_menu_final` · linha 95 | Responder a esta vaga (nova partida) | `renpy.full_restart()` |
-| `epilogo_menu_final` · linha 98 | Ver os créditos | `call creditos_finais from _epilogo_creditos`; `jump epilogo_menu_final` |
-| `epilogo_menu_final` · linha 104 | Encerrar por hoje | `return` |
+| `epilogo_menu_final` · linha 98 | Responder a esta vaga (nova partida) | `renpy.full_restart()` |
+| `epilogo_menu_final` · linha 101 | Ver os créditos | `call creditos_finais from _epilogo_creditos`; `jump epilogo_menu_final` |
+| `epilogo_menu_final` · linha 107 | Encerrar por hoje | `return` |
 
 </details>
 
@@ -119,13 +120,14 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 126 | `creditos_finais` | `if consulta` |
-| 168 | `creditos_finais` | `if obtidas` |
-| 169 | `creditos_finais` | `for a in obtidas` |
-| 171 | `creditos_finais` | `else` |
-| 179 | `creditos_finais` | `if adequadas or com_apoio` |
-| 184 | `creditos_finais` | `if com_apoio` |
-| 186 | `creditos_finais` | `else` |
+| 80 | `scene_epilogo_conquistas_final` | `if "numero" in momentos_vistos` |
+| 130 | `creditos_finais` | `if consulta` |
+| 172 | `creditos_finais` | `if obtidas` |
+| 173 | `creditos_finais` | `for a in obtidas` |
+| 175 | `creditos_finais` | `else` |
+| 183 | `creditos_finais` | `if adequadas or com_apoio` |
+| 188 | `creditos_finais` | `if com_apoio` |
+| 190 | `creditos_finais` | `else` |
 
 </details>
 
@@ -138,9 +140,9 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 2 | `scene bg tela_conquistas` |
-| 100 | `scene bg quarto_noite` |
-| 101 | `show epi_escuro` |
-| 108 | `scene bg creditos` |
+| 103 | `scene bg quarto_noite` |
+| 104 | `show epi_escuro` |
+| 111 | `scene bg creditos` |
 
 </details>
 
@@ -153,8 +155,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | Linha | Label de origem | Chamada |
 |---|---|---|
 | 15 | `scene_epilogo_conquistas_final` | `call favores_epilogo_oferecer from _epilogo_favores_oferecer` |
-| 81 | `scene_epilogo_conquistas_final` | `call epilogo_quarto from _epilogo_quarto` |
-| 99 | `epilogo_menu_final` | `call creditos_finais from _epilogo_creditos` |
+| 84 | `scene_epilogo_conquistas_final` | `call epilogo_quarto from _epilogo_quarto` |
+| 102 | `epilogo_menu_final` | `call creditos_finais from _epilogo_creditos` |
 
 </details>
 
@@ -171,13 +173,17 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 8 | `favores_historias_epilogo` | `while fh_indice < len(fh_ids)` |
-| 10 | `favores_historias_epilogo` | `if favor_estado(fh_id).get("concluido")` |
-| 12 | `favores_historias_epilogo` | `if fh_texto` |
-| 15 | `favores_historias_epilogo` | `if favor_historia_valor("foto_joice", "jardim_encontro")` |
-| 17 | `favores_historias_epilogo` | `if fh_nome` |
-| 19 | `favores_historias_epilogo` | `else` |
-| 21 | `favores_historias_epilogo` | `if favor_historia_valor("foto_joice", "jardim_tigela_entregue")` |
+| 8 | `` | `if poi in FAVORES_BG` |
+| 9 | `` | `if store.fh_cena_antes is None` |
+| 22 | `favores_historias_epilogo` | `if any(favor_estado(f).get("concluido") and favor_historia_recordacao(f) for f in favores_aceitos)` |
+| 24 | `favores_historias_epilogo` | `while fh_indice < len(fh_ids)` |
+| 26 | `favores_historias_epilogo` | `if favor_estado(fh_id).get("concluido")` |
+| 28 | `favores_historias_epilogo` | `if fh_texto` |
+| 29 | `favores_historias_epilogo` | `if favores_epilogo_lugar(fh_id)` |
+| 37 | `favores_historias_epilogo` | `if favor_historia_valor("foto_joice", "jardim_encontro")` |
+| 39 | `favores_historias_epilogo` | `if fh_nome` |
+| 41 | `favores_historias_epilogo` | `else` |
+| 43 | `favores_historias_epilogo` | `if favor_historia_valor("foto_joice", "jardim_tigela_entregue")` |
 
 </details>
 

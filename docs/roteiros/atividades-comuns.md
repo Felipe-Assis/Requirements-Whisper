@@ -19,8 +19,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `cidade_oficina` · linha 30 | Ouvir uma dúvida de quem visita a mostra | `cidade_oficina_escolher("escuta")` |
-| `cidade_oficina` · linha 35 | Experimentar duas versões do cartaz | `cidade_oficina_escolher("prototipo")` |
+| `cidade_oficina` · linha 50 | Ouvir uma dúvida de quem visita a mostra | `cidade_oficina_escolher("escuta")` |
+| `cidade_oficina` · linha 55 | Experimentar duas versões do cartaz | `cidade_oficina_escolher("prototipo")` |
 
 </details>
 
@@ -32,8 +32,8 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 25 | `cidade_oficina` | `if cidade_ultima_escolha == "escuta"` |
-| 27 | `cidade_oficina` | `elif cidade_ultima_escolha == "prototipo"` |
+| 39 | `cidade_oficina` | `if cidade_ultima_escolha == "escuta"` |
+| 41 | `cidade_oficina` | `elif cidade_ultima_escolha == "prototipo"` |
 
 </details>
 
@@ -45,10 +45,11 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 23 | `show developer_quality positive at right_zoom` |
-| 32 | `show developer_quality thinking` |
-| 37 | `show developer_quality thinking` |
-| 40 | `show developer_quality positive` |
+| 36 | `show developer_quality positive at g2_oficina_corredor` |
+| 46 | `show developer_quality positive at g2_oficina_perto` |
+| 52 | `show developer_quality thinking` |
+| 57 | `show developer_quality thinking` |
+| 60 | `show developer_quality positive` |
 
 </details>
 
@@ -67,14 +68,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `cenario_biblioteca_consultar` · `visível se not biblioteca_nota` · linha 71 | Guardar a nota no notebook | `biblioteca_nota = _("Fonte: três pessoas pediram ajuda para encontrar a sala.\nInterpretação: talvez a sinalização esteja confusa.\nPergunta: em qual ponto elas pararam?\nA hipótese ainda precisa ser conferida.")` |
-| `cenario_biblioteca_consultar` · `visível se biblioteca_nota` · linha 73 | Comparar e conservar minha primeira nota | Resposta: "{i}Você relê a primeira versão. Ela continua separando o que foi observado do que precisa ser perguntado.{/i}" |
-| `cenario_biblioteca_consultar` · linha 75 | Só ler, sem guardar | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `cenario_biblioteca_revisitar` · linha 84 | Acrescentar uma pergunta para a próxima leitura | `biblioteca_nota = _("Fonte: três pessoas pediram ajuda para encontrar a sala.\nInterpretação: talvez a sinalização esteja confusa.\nPergunta: em qual ponto elas pararam?\nReleitura: perguntar também o que elas esperavam encontrar naquele ponto.\nA hipótese ainda precisa ser conferida.")` |
-| `cenario_biblioteca_revisitar` · linha 86 | Conservar a primeira versão | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `cenario_laboratorio_amostra` · linha 122 | Comparar a lista antes e depois | Resposta: "{i}Você aponta o terceiro item: o cancelamento não preservou o estado inicial. A mensagem sozinha não basta.{/i}" |
-| `cenario_laboratorio_amostra` · linha 124 | Ouvir outra explicação | Resposta: "{i}Cancelar deveria deixar a lista como estava. Aqui o texto promete isso, mas a operação perdeu um item.{/i}" |
-| `cenario_laboratorio_amostra` · linha 126 | Encerrar a observação | `return` |
+| `cenario_biblioteca_consultar` · `visível se not biblioteca_nota` · linha 73 | Guardar a nota no notebook | `biblioteca_nota = _("Fonte: três pessoas pediram ajuda para encontrar a sala.\nInterpretação: talvez a sinalização esteja confusa.\nPergunta: em qual ponto elas pararam?\nA hipótese ainda precisa ser conferida.")` |
+| `cenario_biblioteca_consultar` · `visível se biblioteca_nota` · linha 75 | Comparar e conservar minha primeira nota | Resposta: "{i}Você relê a primeira versão. Ela continua separando o que foi observado do que precisa ser perguntado.{/i}" |
+| `cenario_biblioteca_consultar` · linha 77 | Só ler, sem guardar | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `cenario_biblioteca_revisitar` · linha 86 | Acrescentar uma pergunta para a próxima leitura | `biblioteca_nota = _("Fonte: três pessoas pediram ajuda para encontrar a sala.\nInterpretação: talvez a sinalização esteja confusa.\nPergunta: em qual ponto elas pararam?\nReleitura: perguntar também o que elas esperavam encontrar naquele ponto.\nA hipótese ainda precisa ser conferida.")` |
+| `cenario_biblioteca_revisitar` · linha 88 | Conservar a primeira versão | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `cenario_laboratorio_amostra` · linha 136 | Comparar a lista antes e depois | Resposta: "{i}Você aponta o terceiro item: o cancelamento não preservou o estado inicial. A mensagem sozinha não basta.{/i}" |
+| `cenario_laboratorio_amostra` · linha 138 | Ouvir outra explicação | Resposta: "{i}Cancelar deveria deixar a lista como estava. Aqui o texto promete isso, mas a operação perdeu um item.{/i}" |
+| `cenario_laboratorio_amostra` · linha 140 | Encerrar a observação | `return` |
 
 </details>
 
@@ -104,6 +105,10 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 51 | `cenario_chegada` | `elif lugar == "galeria"` |
 | 53 | `cenario_chegada` | `elif lugar == "academia"` |
 | 55 | `cenario_chegada` | `elif lugar == "pontes"` |
+| 62 | `cenario_biblioteca_ler` | `if im_semana_atual == 3 and not livro_inexistente_visto` |
+| 100 | `cenario_biblioteca_companhia` | `if campus_colega() == "developer_test"` |
+| 102 | `cenario_biblioteca_companhia` | `elif campus_colega() == "st_estudante"` |
+| 104 | `cenario_biblioteca_companhia` | `elif campus_colega() == "co_dev"` |
 
 </details>
 
@@ -117,7 +122,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | Linha | Label de origem | Chamada |
 |---|---|---|
 | 15 | `cenario_chegada` | `call screen cenario_endereco(lugar, cn_nome)` |
-| 114 | `cenario_laboratorio_rever` | `call cenario_laboratorio_amostra from _cenario_lab_rever` |
+| 63 | `cenario_biblioteca_ler` | `call biblioteca_livro_que_nao_existe from _biblioteca_livro_que_nao_existe` |
+| 128 | `cenario_laboratorio_rever` | `call cenario_laboratorio_amostra from _cenario_lab_rever` |
 
 </details>
 
@@ -161,12 +167,26 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `presenca_elenco_conversa` · linha 11 | Deixar para outra hora | `return` |
 | `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; if semana == 2` · linha 24 | O que a pessoa estava tentando fazer. | Resposta: developer_coding "Isso. Eu já ia pedir o log antes de entender a tarefa. Depois a gente junta as duas coisas." |
 | `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; if semana == 2` · linha 26 | O que apareceu na tela. | Resposta: developer_coding "Ajuda bastante. E vou perguntar o que ela queria terminar. Às vezes eu conserto a mensagem e deixo o problema." |
-| `presenca_elenco_conversa` · `elif pe_cid == "developer_test"` · linha 35 | Também fico com medo de perguntar uma coisa óbvia. | Resposta: developer_test "Eu ainda fico. Mas, quando pergunto, costuma ter mais alguém esperando a resposta." |
-| `presenca_elenco_conversa` · `elif pe_cid == "developer_test"` · linha 37 | Quero levar um exemplo concreto na próxima conversa. | Resposta: developer_test "Leva. Uma situação pequena, com começo e resultado, rende mais do que uma lista de adjetivos." |
-| `presenca_elenco_conversa` · `elif pe_cid == "st_mobile"` · linha 50 | Eu perguntaria à Bia o que ela espera ver. | Resposta: st_mobile "Boa. Vou guardar a pergunta, não inventar a resposta por ela." |
-| `presenca_elenco_conversa` · `elif pe_cid == "st_mobile"` · linha 52 | Eu escreveria um exemplo antes de mexer na tela. | Resposta: st_mobile "Com o valor antes e depois. Se a gente discordar no papel, ainda dá para apagar fácil." |
-| `presenca_elenco_conversa` · `elif pe_cid == "co_dev"` · linha 64 | Começa por quem vai usar. | Resposta: co_dev "O que essa pessoa consegue fazer depois da mudança. Tá. O desenho entra quando ajudar a explicar isso." |
-| `presenca_elenco_conversa` · `elif pe_cid == "co_dev"` · linha 66 | Começa pelo que não pode parar. | Resposta: co_dev "Boa. Se eu esqueço a central funcionando, a proposta nasce faltando metade. Vou anotar." |
+| `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; else` · linha 34 | Levo. Mostra os dois jeitos lado a lado | Resposta: developer_coding "Boa. Assim ninguém responde só ao que imaginou." |
+| `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; else` · linha 36 | Levo, mas começa você | Resposta: developer_coding "Começo. Se eu enrolar, você me corta." |
+| `presenca_elenco_conversa` · `elif pe_cid == "developer_test"` · linha 41 | Também fico com medo de perguntar uma coisa óbvia. | Resposta: developer_test "Eu ainda fico. Mas, quando pergunto, costuma ter mais alguém esperando a resposta." |
+| `presenca_elenco_conversa` · `elif pe_cid == "developer_test"` · linha 43 | Quero levar um exemplo concreto na próxima conversa. | Resposta: developer_test "Leva. Uma situação pequena, com começo e resultado, rende mais do que uma lista de adjetivos." |
+| `presenca_elenco_conversa` · `elif pe_cid == "developer_ai"` · linha 51 | Ajuda quem atende a achar a informação | Resposta: developer_ai "Pronto, sem nenhuma sigla." |
+| `presenca_elenco_conversa` · `elif pe_cid == "developer_ai"` · linha 53 | Eu levaria ele para ver a recepção | Resposta: developer_ai "Isso explica melhor do que eu." |
+| `presenca_elenco_conversa` · `elif pe_cid == "developer_requirements"` · linha 60 | Ficou | Resposta: developer_requirements "Traz assim mesmo na segunda." |
+| `presenca_elenco_conversa` · `elif pe_cid == "developer_requirements"` · linha 62 | Hoje não | Resposta: developer_requirements "Então descansa." |
+| `presenca_elenco_conversa` · `elif pe_cid == "st_mobile"` · linha 68 | Eu perguntaria à Bia o que ela espera ver. | Resposta: st_mobile "Boa. Vou guardar a pergunta, não inventar a resposta por ela." |
+| `presenca_elenco_conversa` · `elif pe_cid == "st_mobile"` · linha 70 | Eu escreveria um exemplo antes de mexer na tela. | Resposta: st_mobile "Com o valor antes e depois. Se a gente discordar no papel, ainda dá para apagar fácil." |
+| `presenca_elenco_conversa` · `elif pe_cid == "st_techlead"` · linha 77 | O que eu toquei antes de quebrar | Resposta: st_techlead "Isso. É a parte que eu nunca consigo adivinhar." |
+| `presenca_elenco_conversa` · `elif pe_cid == "st_techlead"` · linha 79 | Tiro uma foto da tela | Resposta: st_techlead "Ajuda. Só escreve embaixo o que você queria fazer." |
+| `presenca_elenco_conversa` · `elif pe_cid == "st_qualidade"` · linha 86 | Cresceu | Resposta: st_qualidade "Deixa ela ali. Segunda a gente lê junto." |
+| `presenca_elenco_conversa` · `elif pe_cid == "st_qualidade"` · linha 88 | Hoje eu nem abri | Resposta: st_qualidade "Melhor ainda. Me ensina." |
+| `presenca_elenco_conversa` · `elif pe_cid == "co_dev"` · linha 93 | Começa por quem vai usar. | Resposta: co_dev "O que essa pessoa consegue fazer depois da mudança. Tá. O desenho entra quando ajudar a explicar isso." |
+| `presenca_elenco_conversa` · `elif pe_cid == "co_dev"` · linha 95 | Começa pelo que não pode parar. | Resposta: co_dev "Boa. Se eu esqueço a central funcionando, a proposta nasce faltando metade. Vou anotar." |
+| `presenca_elenco_conversa` · `elif pe_cid == "co_legado"` · linha 103 | Por que vocês fizeram assim | Resposta: co_legado "Metade ia responder ‘porque era sexta’. A outra metade ia lembrar do motivo de verdade." |
+| `presenca_elenco_conversa` · `elif pe_cid == "co_legado"` · linha 105 | O que vocês mudariam | Resposta: co_legado "Eu mudaria o nome de umas quarenta tabelas. Uma tem o apelido do meu cachorro." |
+| `presenca_elenco_conversa` · `elif pe_cid == "co_mentora"` · linha 112 | Teve, e eu não quis perguntar na hora | Resposta: co_mentora "Pergunta. Na pior das hipóteses, ninguém sabe, e aí a gente descobriu uma coisa." |
+| `presenca_elenco_conversa` · `elif pe_cid == "co_mentora"` · linha 114 | Ainda não | Resposta: co_mentora "Vai aparecer. Quando aparecer, anota onde você viu." |
 
 </details>
 
@@ -183,15 +203,15 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 20 | `presenca_elenco_conversa` | `if pe_cid == "developer_coding"` |
 | 21 | `presenca_elenco_conversa` | `if semana == 2` |
 | 29 | `presenca_elenco_conversa` | `else` |
-| 32 | `presenca_elenco_conversa` | `elif pe_cid == "developer_test"` |
-| 40 | `presenca_elenco_conversa` | `elif pe_cid == "developer_ai"` |
-| 44 | `presenca_elenco_conversa` | `elif pe_cid == "developer_requirements"` |
-| 47 | `presenca_elenco_conversa` | `elif pe_cid == "st_mobile"` |
-| 55 | `presenca_elenco_conversa` | `elif pe_cid == "st_techlead"` |
-| 58 | `presenca_elenco_conversa` | `elif pe_cid == "st_qualidade"` |
-| 61 | `presenca_elenco_conversa` | `elif pe_cid == "co_dev"` |
-| 69 | `presenca_elenco_conversa` | `elif pe_cid == "co_legado"` |
-| 73 | `presenca_elenco_conversa` | `elif pe_cid == "co_mentora"` |
+| 38 | `presenca_elenco_conversa` | `elif pe_cid == "developer_test"` |
+| 46 | `presenca_elenco_conversa` | `elif pe_cid == "developer_ai"` |
+| 56 | `presenca_elenco_conversa` | `elif pe_cid == "developer_requirements"` |
+| 65 | `presenca_elenco_conversa` | `elif pe_cid == "st_mobile"` |
+| 73 | `presenca_elenco_conversa` | `elif pe_cid == "st_techlead"` |
+| 82 | `presenca_elenco_conversa` | `elif pe_cid == "st_qualidade"` |
+| 90 | `presenca_elenco_conversa` | `elif pe_cid == "co_dev"` |
+| 98 | `presenca_elenco_conversa` | `elif pe_cid == "co_legado"` |
+| 108 | `presenca_elenco_conversa` | `elif pe_cid == "co_mentora"` |
 
 </details>
 
@@ -269,13 +289,14 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 39 | `start` | `call scene_16_reuniao_gerenciamento from _scene_16_reuniao_gerenciamento` |
 | 40 | `start` | `call scene_17_tarde_estudos_tecnicos from _scene_17_tarde_estudos_tecnicos` |
 | 41 | `start` | `call im_ponto_parada(5) from _pp_saude_s5` |
-| 43 | `start` | `call scene_18_codificacao_implementacao from _scene_18_codificacao_implementacao` |
-| 44 | `start` | `call im_ponto_parada(6) from _pp_saude_s6` |
-| 46 | `start` | `call scene_19_testes_seguranca from _scene_19_testes_seguranca` |
-| 47 | `start` | `call im_ponto_parada(7) from _pp_saude_s7` |
-| 49 | `start` | `call scene_20_deploy_final from _scene_20_deploy_final` |
-| 50 | `start` | `call scene_21_avaliacao_final from _scene_21_avaliacao_final` |
-| 51 | `start` | `call scene_epilogo_conquistas_final from _scene_epilogo_conquistas_final` |
+| 43 | `start` | `call scene_17b_resumos_ia from _scene_17b_resumos_ia` |
+| 44 | `start` | `call scene_18_codificacao_implementacao from _scene_18_codificacao_implementacao` |
+| 45 | `start` | `call im_ponto_parada(6) from _pp_saude_s6` |
+| 47 | `start` | `call scene_19_testes_seguranca from _scene_19_testes_seguranca` |
+| 48 | `start` | `call im_ponto_parada(7) from _pp_saude_s7` |
+| 50 | `start` | `call scene_20_deploy_final from _scene_20_deploy_final` |
+| 51 | `start` | `call scene_21_avaliacao_final from _scene_21_avaliacao_final` |
+| 52 | `start` | `call scene_epilogo_conquistas_final from _scene_epilogo_conquistas_final` |
 
 </details>
 

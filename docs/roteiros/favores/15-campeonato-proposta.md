@@ -119,23 +119,26 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `copa_encontro_combinar` · `if not favor_aceito("copa_aterro")` · linha 46 | Ajudo. Futebol eu acompanho melhor pela tabela. | `favor_iniciar("copa_aterro")` |
-| `copa_encontro_combinar` · `if not favor_aceito("copa_aterro")` · linha 49 | Hoje não cabe; quero guardar o convite. | `favor_escolher("copa_aterro", "convite", "adiado")`; `return False` |
-| `copa_encontro_combinar` · `if not favor_aceito("copa_aterro")` · linha 53 | Não consigo assumir esse trabalho. | `favor_escolher("copa_aterro", "convite", "recusado")`; `return False` |
-| `copa_encontro_combinar` · linha 67 | Ordem dos pedidos completos, com comprovante de recebimento. | `copa_alterar("politica", "ordem_completos")` |
-| `copa_encontro_combinar` · linha 72 | Janela de recebimento; mais de quatro, sorteio registrado. | `copa_alterar("politica", "janela_sorteio")` |
-| `copa_encontro_combinar` · linha 78 | Trocar ‘Garantir vaga’ por ‘Enviar pedido’ e explicar a confirmação. | Resposta: copa_danilo "A organização confere elenco e disponibilidade antes de confirmar. Agora o botão cabe no que conseguimos fazer." |
-| `copa_encontro_combinar` · linha 80 | Manter o botão e explicar só no rodapé. | `favor_escolher("copa_aterro", "primeira_redacao", "promessa_no_botao")`; `copa_ajuda("Danilo · redação")` |
-| `copa_encontro_combinar` · linha 84 | Vamos pôr o limite perto da ação. | Resposta: "Enviar pedido. Recebido ainda não é confirmado." |
-| `copa_encontro_combinar` · linha 86 | Prefiro que vocês revisem esse trecho. | `copa_ajuda("Danilo · redação")` |
-| `copa_encontro_conferir` · linha 122 | A narração fica. | Resposta: copa_renato "Contrato verbal, testemunhas presentes." |
-| `copa_encontro_conferir` · linha 124 | Eu fico com a sombra do banco. | Resposta: copa_renato "Ótimo lugar para notar o que a gente não viu." |
-| `copa_encontro_retorno` · linha 303 | Pode usar meu nome escolhido. | `copa_alterar("credito", player_name)` |
-| `copa_encontro_retorno` · linha 305 | Prefiro revisão em conjunto. | `copa_alterar("credito", "revisão em conjunto")` |
-| `copa_encontro_retorno` · linha 310 | Aceitar o cartão. | `favor_entregar("copa_aterro", "copa_cartao")`; `favor_escolher("copa_aterro", "presente_copa_cartao", True)`; `favor_item_destino("copa_cartao", "mochila")`; `favor_item_destino("copa_cartao", "quarto")` |
-| `copa_encontro_retorno` · linha 314 | Guardar na mochila. | `favor_item_destino("copa_cartao", "mochila")` |
-| `copa_encontro_retorno` · linha 316 | Deixar no quarto, se houver espaço. | `favor_item_destino("copa_cartao", "quarto")`; `favor_item_destino("copa_cartao", "mochila")` |
-| `copa_encontro_retorno` · linha 322 | Vou consultar pelo notebook. | `favor_escolher("copa_aterro", "presente_copa_cartao", False)` |
+| `copa_encontro_combinar` · `if not favor_aceito("copa_aterro")` · linha 67 | Ajudo. Futebol eu acompanho melhor pela tabela. | `favor_iniciar("copa_aterro")` |
+| `copa_encontro_combinar` · `if not favor_aceito("copa_aterro")` · linha 70 | Hoje não cabe; quero guardar o convite. | `favor_escolher("copa_aterro", "convite", "adiado")`; `return False` |
+| `copa_encontro_combinar` · `if not favor_aceito("copa_aterro")` · linha 74 | Não consigo assumir esse trabalho. | `favor_escolher("copa_aterro", "convite", "recusado")`; `return False` |
+| `copa_encontro_combinar` · linha 88 | Ordem dos pedidos completos, com comprovante de recebimento. | `copa_alterar("politica", "ordem_completos")` |
+| `copa_encontro_combinar` · linha 93 | Janela de recebimento; mais de quatro, sorteio registrado. | `copa_alterar("politica", "janela_sorteio")` |
+| `copa_encontro_combinar` · linha 99 | Trocar ‘Garantir vaga’ por ‘Enviar pedido’ e explicar a confirmação. | Resposta: copa_danilo "A organização confere elenco e disponibilidade antes de confirmar. Agora o botão cabe no que conseguimos fazer." |
+| `copa_encontro_combinar` · linha 101 | Manter o botão e explicar só no rodapé. | `favor_escolher("copa_aterro", "primeira_redacao", "promessa_no_botao")`; `copa_ajuda("Danilo · redação")` |
+| `copa_encontro_combinar` · linha 105 | Vamos pôr o limite perto da ação. | Resposta: "{i}Ao lado do botão ‘Enviar pedido’, vocês escrevem: ‘Recebido ainda não é confirmado’.{/i}" |
+| `copa_encontro_combinar` · linha 107 | Prefiro que vocês revisem esse trecho. | `copa_ajuda("Danilo · redação")` |
+| `copa_encontro_conferir` · linha 155 | A narração fica. | Resposta: copa_renato "Contrato verbal, testemunhas presentes." |
+| `copa_encontro_conferir` · linha 157 | Eu fico com a sombra do banco. | Resposta: copa_renato "Ótimo lugar para notar o que a gente não viu." |
+| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente"` · linha 258 | O Renato, que cuida dos avisos | Resposta: copa_renato "Eu ligo. Já tenho o número." |
+| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente"` · linha 260 | O Danilo, que conhece o goleiro | Resposta: copa_danilo "Conheço. Ele responde de madrugada, mas responde. Para hoje, melhor o Renato ligar para a responsável." |
+| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente"` · linha 262 | Eu falo | Resposta: copa_renato "Deixa que eu ligo, eles já têm meu número. Você confere o aviso comigo." |
+| `copa_encontro_retorno` · linha 363 | Pode usar meu nome escolhido. | `copa_alterar("credito", player_name)` |
+| `copa_encontro_retorno` · linha 365 | Prefiro revisão em conjunto. | `copa_alterar("credito", "revisão em conjunto")` |
+| `copa_encontro_retorno` · linha 376 | Aceitar o cartão. | `favor_entregar("copa_aterro", "copa_cartao")`; `favor_escolher("copa_aterro", "presente_copa_cartao", True)`; `favor_item_destino("copa_cartao", "mochila")`; `favor_item_destino("copa_cartao", "quarto")` |
+| `copa_encontro_retorno` · linha 380 | Guardar na mochila. | `favor_item_destino("copa_cartao", "mochila")` |
+| `copa_encontro_retorno` · linha 382 | Deixar no quarto, se houver espaço. | `favor_item_destino("copa_cartao", "quarto")`; `favor_item_destino("copa_cartao", "mochila")` |
+| `copa_encontro_retorno` · linha 388 | Vou consultar pelo notebook. | `favor_escolher("copa_aterro", "presente_copa_cartao", False)` |
 
 </details>
 
@@ -147,74 +150,76 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 5 | `favor_historia_copa_aterro` | `if favor_estado("varal_chuva")["concluido"]` |
-| 7 | `favor_historia_copa_aterro` | `if etapa == "combinar"` |
-| 9 | `favor_historia_copa_aterro` | `elif etapa == "conferir"` |
-| 11 | `favor_historia_copa_aterro` | `elif etapa == "remarcar"` |
-| 13 | `favor_historia_copa_aterro` | `elif etapa == "retorno"` |
-| 15 | `favor_historia_copa_aterro` | `else` |
-| 43 | `copa_encontro_combinar` | `if not favor_aceito("copa_aterro")` |
-| 106 | `copa_encontro_conferir` | `if copa_estado()["politica"] == "ordem_completos"` |
-| 108 | `copa_encontro_conferir` | `else` |
-| 130 | `copa_encontro_conferir` | `while copa_estado()["publica"] < 1` |
-| 133 | `copa_encontro_conferir` | `if _copa_acao == "guardar"` |
-| 136 | `copa_encontro_conferir` | `elif _copa_acao == "regulamento"` |
-| 139 | `copa_encontro_conferir` | `elif _copa_acao == "teste"` |
-| 142 | `copa_encontro_conferir` | `elif _copa_acao == "pedido"` |
-| 145 | `copa_encontro_conferir` | `elif _copa_acao == "conferir_pedido"` |
-| 148 | `copa_encontro_conferir` | `elif _copa_acao == "confirmar_pedido"` |
-| 150 | `copa_encontro_conferir` | `if not _copa_confirmou` |
-| 153 | `copa_encontro_conferir` | `elif _copa_acao == "sorteio"` |
-| 155 | `copa_encontro_conferir` | `if not _copa_sorteou` |
-| 158 | `copa_encontro_conferir` | `elif _copa_acao == "ajuda"` |
-| 162 | `copa_encontro_conferir` | `elif _copa_acao == "horario"` |
-| 165 | `copa_encontro_conferir` | `if _copa_valor == 870` |
-| 167 | `copa_encontro_conferir` | `elif _copa_valor == 900` |
-| 169 | `copa_encontro_conferir` | `else` |
-| 171 | `copa_encontro_conferir` | `elif _copa_acao == "trocar"` |
-| 175 | `copa_encontro_conferir` | `elif _copa_acao == "revisao"` |
-| 183 | `copa_encontro_conferir` | `elif _copa_acao == "publicar"` |
-| 185 | `copa_encontro_conferir` | `if copa_impedimentos(1)` |
-| 187 | `copa_encontro_conferir` | `else` |
-| 207 | `copa_encontro_remarcar` | `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente"` |
-| 210 | `copa_encontro_remarcar` | `else` |
-| 212 | `copa_encontro_remarcar` | `if copa_estado()["ajudas"]` |
-| 214 | `copa_encontro_remarcar` | `else` |
-| 223 | `copa_encontro_remarcar` | `if copa_estado()["esperando"]` |
-| 227 | `copa_encontro_remarcar` | `while copa_estado()["publica"] < 2` |
-| 230 | `copa_encontro_remarcar` | `if _copa_acao in ("guardar", "aguardar")` |
-| 231 | `copa_encontro_remarcar` | `if _copa_acao == "aguardar"` |
-| 236 | `copa_encontro_remarcar` | `elif _copa_acao == "regulamento"` |
-| 239 | `copa_encontro_remarcar` | `elif _copa_acao == "formato"` |
-| 241 | `copa_encontro_remarcar` | `if _copa_valor == "comparacao_curta"` |
-| 243 | `copa_encontro_remarcar` | `else` |
-| 245 | `copa_encontro_remarcar` | `elif _copa_acao in ("recebimento", "delegar")` |
-| 246 | `copa_encontro_remarcar` | `if _copa_acao == "delegar"` |
-| 248 | `copa_encontro_remarcar` | `if copa_estado()["recebimentos"].get("D") == "pendente"` |
-| 252 | `copa_encontro_remarcar` | `else` |
-| 254 | `copa_encontro_remarcar` | `elif _copa_acao == "publicar"` |
-| 255 | `copa_encontro_remarcar` | `if copa_impedimentos(2)` |
-| 257 | `copa_encontro_remarcar` | `else` |
-| 281 | `copa_encontro_retorno` | `if copa_estado()["politica"] == "ordem_completos"` |
-| 283 | `copa_encontro_retorno` | `else` |
-| 285 | `copa_encontro_retorno` | `if copa_estado()["formato"] == "comparacao_curta"` |
-| 287 | `copa_encontro_retorno` | `else` |
-| 289 | `copa_encontro_retorno` | `if copa_estado()["ajudas"]` |
-| 292 | `copa_encontro_retorno` | `else` |
-| 295 | `copa_encontro_retorno` | `if im_semana_atual >= 8` |
-| 297 | `copa_encontro_retorno` | `else` |
-| 317 | `copa_encontro_retorno` | `if favor_quarto_cabe("copa_cartao")` |
-| 319 | `copa_encontro_retorno` | `else` |
-| 334 | `copa_consultar` | `while True` |
-| 337 | `copa_consultar` | `if _copa_acao == "guardar"` |
-| 344 | `copa_visita_publica` | `if im_local != "copa_mesa" or im_bloco_atual not in FAVORES_BLOCOS or not 3 <= im_semana_atual <= 8` |
-| 347 | `copa_visita_publica` | `if _copa_registro["escolhas"].get("convite") == "recusado" or not _copa_registro["etapas"]` |
-| 350 | `copa_visita_publica` | `elif "conferir" not in _copa_registro["etapas"] and im_semana_atual > 5` |
-| 353 | `copa_visita_publica` | `elif "remarcar" not in _copa_registro["etapas"] and im_semana_atual > 6` |
-| 357 | `copa_visita_publica` | `elif "retorno" not in _copa_registro["etapas"]` |
-| 359 | `copa_visita_publica` | `elif im_semana_atual >= 8` |
-| 361 | `copa_visita_publica` | `else` |
-| 363 | `copa_visita_publica` | `if _copa_registro["etapas"]` |
+| 7 | `favor_historia_copa_aterro` | `if favor_estado("varal_chuva")["concluido"] and etapa != "conferir"` |
+| 9 | `favor_historia_copa_aterro` | `if etapa == "combinar"` |
+| 11 | `favor_historia_copa_aterro` | `elif etapa == "conferir"` |
+| 13 | `favor_historia_copa_aterro` | `elif etapa == "remarcar"` |
+| 15 | `favor_historia_copa_aterro` | `elif etapa == "retorno"` |
+| 17 | `favor_historia_copa_aterro` | `else` |
+| 26 | `favor_historia_copa_aterro` | `if getattr(store, "_copa_cena_antes", None)` |
+| 64 | `copa_encontro_combinar` | `if not favor_aceito("copa_aterro")` |
+| 131 | `copa_encontro_conferir` | `if copa_estado()["politica"] == "ordem_completos"` |
+| 133 | `copa_encontro_conferir` | `else` |
+| 163 | `copa_encontro_conferir` | `while copa_estado()["publica"] < 1` |
+| 166 | `copa_encontro_conferir` | `if _copa_acao == "guardar"` |
+| 169 | `copa_encontro_conferir` | `elif _copa_acao == "regulamento"` |
+| 172 | `copa_encontro_conferir` | `elif _copa_acao == "teste"` |
+| 175 | `copa_encontro_conferir` | `elif _copa_acao == "pedido"` |
+| 178 | `copa_encontro_conferir` | `elif _copa_acao == "conferir_pedido"` |
+| 181 | `copa_encontro_conferir` | `elif _copa_acao == "confirmar_pedido"` |
+| 183 | `copa_encontro_conferir` | `if not _copa_confirmou` |
+| 186 | `copa_encontro_conferir` | `elif _copa_acao == "sorteio"` |
+| 188 | `copa_encontro_conferir` | `if not _copa_sorteou` |
+| 191 | `copa_encontro_conferir` | `elif _copa_acao == "ajuda"` |
+| 195 | `copa_encontro_conferir` | `elif _copa_acao == "horario"` |
+| 198 | `copa_encontro_conferir` | `if _copa_valor == 870` |
+| 200 | `copa_encontro_conferir` | `elif _copa_valor == 900` |
+| 202 | `copa_encontro_conferir` | `else` |
+| 204 | `copa_encontro_conferir` | `elif _copa_acao == "trocar"` |
+| 208 | `copa_encontro_conferir` | `elif _copa_acao == "revisao"` |
+| 216 | `copa_encontro_conferir` | `elif _copa_acao == "publicar"` |
+| 218 | `copa_encontro_conferir` | `if copa_impedimentos(1)` |
+| 220 | `copa_encontro_conferir` | `else` |
+| 243 | `copa_encontro_remarcar` | `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente"` |
+| 246 | `copa_encontro_remarcar` | `else` |
+| 248 | `copa_encontro_remarcar` | `if copa_estado()["ajudas"]` |
+| 250 | `copa_encontro_remarcar` | `else` |
+| 255 | `copa_encontro_remarcar` | `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente"` |
+| 269 | `copa_encontro_remarcar` | `if copa_estado()["esperando"]` |
+| 273 | `copa_encontro_remarcar` | `while copa_estado()["publica"] < 2` |
+| 276 | `copa_encontro_remarcar` | `if _copa_acao in ("guardar", "aguardar")` |
+| 277 | `copa_encontro_remarcar` | `if _copa_acao == "aguardar"` |
+| 282 | `copa_encontro_remarcar` | `elif _copa_acao == "regulamento"` |
+| 285 | `copa_encontro_remarcar` | `elif _copa_acao == "formato"` |
+| 287 | `copa_encontro_remarcar` | `if _copa_valor == "comparacao_curta"` |
+| 289 | `copa_encontro_remarcar` | `else` |
+| 291 | `copa_encontro_remarcar` | `elif _copa_acao in ("recebimento", "delegar")` |
+| 292 | `copa_encontro_remarcar` | `if _copa_acao == "delegar"` |
+| 294 | `copa_encontro_remarcar` | `if copa_estado()["recebimentos"].get("D") == "pendente"` |
+| 308 | `copa_encontro_remarcar` | `else` |
+| 310 | `copa_encontro_remarcar` | `elif _copa_acao == "publicar"` |
+| 311 | `copa_encontro_remarcar` | `if copa_impedimentos(2)` |
+| 313 | `copa_encontro_remarcar` | `else` |
+| 341 | `copa_encontro_retorno` | `if copa_estado()["politica"] == "ordem_completos"` |
+| 343 | `copa_encontro_retorno` | `else` |
+| 345 | `copa_encontro_retorno` | `if copa_estado()["formato"] == "comparacao_curta"` |
+| 347 | `copa_encontro_retorno` | `else` |
+| 349 | `copa_encontro_retorno` | `if copa_estado()["ajudas"]` |
+| 352 | `copa_encontro_retorno` | `else` |
+| 355 | `copa_encontro_retorno` | `if im_semana_atual >= 8` |
+| 357 | `copa_encontro_retorno` | `else` |
+| 383 | `copa_encontro_retorno` | `if favor_quarto_cabe("copa_cartao")` |
+| 385 | `copa_encontro_retorno` | `else` |
+| 400 | `copa_consultar` | `while True` |
+| 403 | `copa_consultar` | `if _copa_acao == "guardar"` |
+| 410 | `copa_visita_publica` | `if im_local != "copa_mesa" or im_bloco_atual not in FAVORES_BLOCOS or not 3 <= im_semana_atual <= 8` |
+| 413 | `copa_visita_publica` | `if _copa_registro["escolhas"].get("convite") == "recusado" or not _copa_registro["etapas"]` |
+| 416 | `copa_visita_publica` | `elif "conferir" not in _copa_registro["etapas"] and im_semana_atual > 5` |
+| 419 | `copa_visita_publica` | `elif "remarcar" not in _copa_registro["etapas"] and im_semana_atual > 6` |
+| 423 | `copa_visita_publica` | `elif "retorno" not in _copa_registro["etapas"]` |
+| 425 | `copa_visita_publica` | `elif im_semana_atual >= 8` |
+| 427 | `copa_visita_publica` | `else` |
+| 429 | `copa_visita_publica` | `if _copa_registro["etapas"]` |
 
 </details>
 
@@ -226,26 +231,32 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 6 | `show varal_exposicao behind copa_tomas, copa_danilo, copa_renato` |
-| 27 | `show copa_tomas a_prancheta at copa_posicao(0.08)` |
-| 28 | `show copa_danilo a_papel at copa_posicao(0.5)` |
-| 29 | `show copa_renato a_notebook at copa_posicao(0.92)` |
-| 65 | `show copa_danilo a_escuta at copa_posicao(0.5)` |
-| 98 | `show copa_tomas a_comparando at copa_posicao(0.08)` |
-| 99 | `show copa_danilo a_pendencia at copa_posicao(0.5)` |
-| 100 | `show copa_renato a_anotando at copa_posicao(0.92)` |
-| 113 | `show copa_tomas a_aberto at copa_posicao(0.08)` |
-| 115 | `show copa_renato a_narrando at copa_posicao(0.92)` |
-| 199 | `show copa_tomas b_reserva at copa_posicao(0.08)` |
-| 200 | `show copa_danilo b_diferencas at copa_posicao(0.5)` |
-| 201 | `show copa_renato b_celular at copa_posicao(0.92)` |
-| 217 | `show copa_renato b_conversa at copa_posicao(0.92)` |
-| 221 | `show copa_danilo b_escuta at copa_posicao(0.5)` |
-| 260 | `$ cg_mostrar("copa_aterro_revisao_noite" if time_period() == "noite" else "copa_aterro_revisao")` |
-| 269 | `show copa_tomas b_banco at copa_posicao(0.08)` |
-| 270 | `show copa_danilo b_copia at copa_posicao(0.5)` |
-| 271 | `show copa_renato b_seta at copa_posicao(0.92)` |
-| 307 | `show copa_tomas b_cartao at copa_posicao(0.08)` |
+| 8 | `show varal_exposicao behind copa_tomas, copa_danilo, copa_renato` |
+| 35 | `show copa_danilo a_papel at planos_pessoa(1310, 899, 0.44)` |
+| 36 | `show copa_renato a_notebook at planos_pessoa(400, 974, 0.52)` |
+| 37 | `show copa_tomas a_prancheta at planos_pessoa(1640, 1162, 0.72)` |
+| 46 | `show copa_renato a_sentado at planos_pessoa(320, 850, 0.36)` |
+| 47 | `show copa_danilo a_papel at planos_pessoa(1525, 1085, 0.61)` |
+| 48 | `show copa_tomas a_prancheta at planos_pessoa(1765, 1285, 0.80) zorder 42` |
+| 86 | `show copa_danilo a_escuta at planos_pessoa(1525, 1085, 0.61)` |
+| 121 | `show copa_renato a_anotando at planos_pessoa(290, 1080, 0.60)` |
+| 122 | `show copa_tomas a_comparando at planos_pessoa(1060, 1050, 0.58)` |
+| 123 | `show copa_danilo a_pendencia at planos_pessoa(1765, 1290, 0.80) zorder 42` |
+| 139 | `show copa_tomas a_aberto at planos_pessoa(1020, 1050, 0.58)` |
+| 141 | `show copa_renato a_narrando at planos_pessoa(290, 1080, 0.60)` |
+| 150 | `show copa_tomas a_comparando at planos_pessoa(1525, 1050, 0.58)` |
+| 233 | `show copa_renato b_celular at planos_pessoa(1090, 1012, 0.56)` |
+| 234 | `show copa_danilo b_diferencas at planos_pessoa(1530, 1105, 0.66)` |
+| 235 | `show copa_tomas b_reserva at planos_pessoa(610, 1190, 0.75)` |
+| 253 | `show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)` |
+| 266 | `show copa_danilo b_escuta at planos_pessoa(1530, 1105, 0.66)` |
+| 297 | `show copa_renato b_celular at planos_pessoa(1150, 758, 0.29)` |
+| 303 | `show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)` |
+| 326 | `show copa_danilo b_copia at planos_pessoa(830, 1068, 0.62)` |
+| 327 | `show copa_tomas b_sentado at g2_tomas_banco` |
+| 328 | `show copa_renato b_seta at planos_pessoa(420, 1162, 0.72)` |
+| 368 | `show copa_banco at g2_tomas_banco behind copa_danilo` |
+| 371 | `show copa_tomas b_cartao at planos_pessoa(1570, 1087, 0.64)` |
 
 </details>
 
@@ -257,34 +268,34 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 8 | `favor_historia_copa_aterro` | `call copa_encontro_combinar` |
-| 10 | `favor_historia_copa_aterro` | `call copa_encontro_conferir` |
-| 12 | `favor_historia_copa_aterro` | `call copa_encontro_remarcar` |
-| 14 | `favor_historia_copa_aterro` | `call copa_encontro_retorno` |
-| 32 | `copa_encontro_combinar` | `call convivencia_trocar_contato("copa_tomas")` |
-| 34 | `copa_encontro_combinar` | `call convivencia_trocar_contato("copa_renato")` |
-| 37 | `copa_encontro_combinar` | `call convivencia_trocar_contato("copa_danilo")` |
-| 61 | `copa_encontro_combinar` | `call screen favor_folha(_("Um regulamento que cabe na tela"), [(_("Acordo desta copa"), COPA_REGULAMENTO)], origem=_("Dados inventados para testar; sem cadastro de pessoas reais"))` |
-| 103 | `copa_encontro_conferir` | `call convivencia_trocar_contato("copa_danilo")` |
-| 105 | `copa_encontro_conferir` | `call convivencia_trocar_contato("copa_renato")` |
-| 111 | `copa_encontro_conferir` | `call convivencia_trocar_contato("copa_tomas")` |
-| 131 | `copa_encontro_conferir` | `call screen copa_site("conferir", _copa_aba)` |
-| 138 | `copa_encontro_conferir` | `call screen favor_folha(_("Regulamento da copa"), [(_("Acordo dos participantes"), COPA_REGULAMENTO)])` |
-| 204 | `copa_encontro_remarcar` | `call convivencia_trocar_contato("copa_tomas")` |
-| 206 | `copa_encontro_remarcar` | `call convivencia_trocar_contato("copa_danilo")` |
-| 209 | `copa_encontro_remarcar` | `call convivencia_trocar_contato("copa_renato")` |
-| 228 | `copa_encontro_remarcar` | `call screen copa_site("remarcar", _copa_aba)` |
-| 238 | `copa_encontro_remarcar` | `call screen favor_folha(_("Regulamento da copa"), [(_("Acordo dos participantes"), COPA_REGULAMENTO)])` |
-| 274 | `copa_encontro_retorno` | `call convivencia_trocar_contato("copa_renato")` |
-| 278 | `copa_encontro_retorno` | `call convivencia_trocar_contato("copa_tomas")` |
-| 280 | `copa_encontro_retorno` | `call convivencia_trocar_contato("copa_danilo")` |
-| 300 | `copa_encontro_retorno` | `call screen favor_folha(_("Casos que a tabela aprendeu"), [(_("Memória da revisão"), copa_documento())], origem=_("Consulta disponível depois nos Documentos"))` |
-| 335 | `copa_consultar` | `call screen copa_site("consulta", _copa_aba)` |
-| 340 | `copa_consultar` | `call screen favor_folha(_("Regulamento da copa"), [(_("Acordo dos participantes"), COPA_REGULAMENTO)])` |
-| 349 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_tomas")` |
-| 352 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_danilo")` |
-| 355 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_renato")` |
-| 364 | `copa_visita_publica` | `call copa_consultar` |
+| 10 | `favor_historia_copa_aterro` | `call copa_encontro_combinar` |
+| 12 | `favor_historia_copa_aterro` | `call copa_encontro_conferir` |
+| 14 | `favor_historia_copa_aterro` | `call copa_encontro_remarcar` |
+| 16 | `favor_historia_copa_aterro` | `call copa_encontro_retorno` |
+| 42 | `copa_encontro_combinar` | `call convivencia_trocar_contato("copa_tomas")` |
+| 52 | `copa_encontro_combinar` | `call convivencia_trocar_contato("copa_renato")` |
+| 56 | `copa_encontro_combinar` | `call convivencia_trocar_contato("copa_danilo")` |
+| 82 | `copa_encontro_combinar` | `call screen favor_folha(_("Um regulamento que cabe na tela"), [(_("Acordo desta copa"), COPA_REGULAMENTO)], origem=_("Dados inventados para testar; sem cadastro de pessoas reais"))` |
+| 128 | `copa_encontro_conferir` | `call convivencia_trocar_contato("copa_danilo")` |
+| 130 | `copa_encontro_conferir` | `call convivencia_trocar_contato("copa_renato")` |
+| 137 | `copa_encontro_conferir` | `call convivencia_trocar_contato("copa_tomas")` |
+| 164 | `copa_encontro_conferir` | `call screen copa_site("conferir", _copa_aba)` |
+| 171 | `copa_encontro_conferir` | `call screen favor_folha(_("Regulamento da copa"), [(_("Acordo dos participantes"), COPA_REGULAMENTO)])` |
+| 239 | `copa_encontro_remarcar` | `call convivencia_trocar_contato("copa_tomas")` |
+| 242 | `copa_encontro_remarcar` | `call convivencia_trocar_contato("copa_danilo")` |
+| 245 | `copa_encontro_remarcar` | `call convivencia_trocar_contato("copa_renato")` |
+| 274 | `copa_encontro_remarcar` | `call screen copa_site("remarcar", _copa_aba)` |
+| 284 | `copa_encontro_remarcar` | `call screen favor_folha(_("Regulamento da copa"), [(_("Acordo dos participantes"), COPA_REGULAMENTO)])` |
+| 332 | `copa_encontro_retorno` | `call convivencia_trocar_contato("copa_renato")` |
+| 337 | `copa_encontro_retorno` | `call convivencia_trocar_contato("copa_tomas")` |
+| 340 | `copa_encontro_retorno` | `call convivencia_trocar_contato("copa_danilo")` |
+| 360 | `copa_encontro_retorno` | `call screen favor_folha(_("Casos que a tabela aprendeu"), [(_("Memória da revisão"), copa_documento())], origem=_("Consulta disponível depois nos Documentos"))` |
+| 401 | `copa_consultar` | `call screen copa_site("consulta", _copa_aba)` |
+| 406 | `copa_consultar` | `call screen favor_folha(_("Regulamento da copa"), [(_("Acordo dos participantes"), COPA_REGULAMENTO)])` |
+| 415 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_tomas")` |
+| 418 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_danilo")` |
+| 421 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_renato")` |
+| 430 | `copa_visita_publica` | `call copa_consultar` |
 
 </details>
 

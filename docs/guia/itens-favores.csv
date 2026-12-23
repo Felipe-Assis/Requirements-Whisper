@@ -25,3 +25,8 @@ academia_cartao;Cartão do grupo Passo Livre;proprio;academia_cartao;;game/data/
 pontes_chave;Chave da sessão na sala de fazer;emprestimo;pontes_chave_gancho;;game/data/favores_historias.rpy
 pontes_caderno;Caderno feito no Centro Pontes;proprio;pontes_caderno_amarelo;;game/data/favores_historias.rpy
 bento_caderno_campo;Caderno de campo do Pátio Animal;proprio;bento_caderno_campo;;game/data/favores_historias.rpy
+versoes_etiqueta;Etiqueta bordada por Joice;proprio;versoes_etiqueta;;game/data/favores_historias.rpy
+pagina_peca;Peça que você coloriu no ateliê de Joice;proprio;;;game/data/favores_historias.rpy
+guto_conta_lapis;Conta a lápis da sopa;proprio;guto_conta_lapis;;game/data/favores_historias.rpy
+danilo_etiqueta_a0;Etiqueta A0 do time;proprio;danilo_etiqueta_a0;;game/data/favores_historias.rpy
+bento_plaquinha_teste;Chaveiro da primeira plaquinha;proprio;bento_plaquinha_teste;;game/data/favores_historias.rpy

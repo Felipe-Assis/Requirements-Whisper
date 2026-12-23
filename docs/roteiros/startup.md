@@ -92,9 +92,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_01_chegada` · linha 130 | As avaliações dos estudantes. Quero entender o que está dando errado. | `add_friendship_point("st_mentora", 1)` |
-| `st_01_chegada` · linha 134 | O app em si. Quero ver como ele é construído. | `add_friendship_point("st_mobile", 1)` |
-| `st_01_chegada` · linha 140 | Como vocês aguentam o ritmo com tão pouca gente? | `add_friendship_point("st_techlead", 1)` |
+| `st_01_chegada` · linha 149 | As avaliações dos estudantes. Quero entender o que está dando errado. | `add_friendship_point("st_mentora", 1)` |
+| `st_01_chegada` · linha 153 | O app em si. Quero ver como ele é construído. | `add_friendship_point("st_mobile", 1)` |
+| `st_01_chegada` · linha 159 | Como vocês aguentam o ritmo com tão pouca gente? | `add_friendship_point("st_techlead", 1)` |
 
 </details>
 
@@ -106,8 +106,8 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 169 | `st_01_chegada` | `if cena_olhar_feito("startup_coworking", "tocar")` |
-| 175 | `st_01_chegada` | `if cena_olhar_visto("startup_coworking", "parede")` |
+| 189 | `st_01_chegada` | `if cena_olhar_feito("startup_coworking", "tocar")` |
+| 195 | `st_01_chegada` | `if cena_olhar_visto("startup_coworking", "parede")` |
 
 </details>
 
@@ -125,30 +125,34 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 9 | `scene expression cenario_cobrir(cenario_transicao("escada", 540, 545))` |
 | 10 | `play sound "audio/effects/steps.ogg"` |
 | 13 | `$ localidades_conteudo_limpar()` |
-| 14 | `scene bg startup_coworking_manha` |
+| 14 | `scene bg startup_coworking_aberto` |
 | 16 | `$ cg_mostrar("u1")` |
-| 22 | `show st_mentora neutral at center_zoom` |
-| 33 | `show st_mentora neutral at left_zoom` |
-| 34 | `show st_techlead neutral at right_zoom` |
-| 48 | `show st_mobile neutral at right_zoom` |
-| 61 | `show st_qualidade thinking at right_zoom` |
-| 73 | `show st_mobile thinking at right_zoom` |
-| 78 | `show expression "images/artifacts/st_app_gastos.png" as st_tela_app at artefato_tela` |
-| 88 | `show st_mobile neutral at right_zoom` |
-| 89 | `show st_qualidade serious at center_zoom` |
-| 102 | `show st_mentora thinking at left_zoom` |
-| 104 | `show expression "images/artifacts/st_painel_metricas.png" as st_painel at artefato_tela` |
-| 112 | `$ localidades_conteudo_mostrar("coworking", "metricas")` |
-| 117 | `show st_mentora serious at left_zoom` |
-| 120 | `show st_mobile neutral at right_zoom` |
-| 124 | `show st_mentora neutral at left_zoom` |
-| 136 | `show st_mobile thinking at right_zoom` |
-| 142 | `show st_techlead neutral at center_zoom` |
-| 152 | `show st_mobile neutral at right_zoom` |
-| 168 | `$ localidades_conteudo_mostrar("coworking", "metricas")` |
-| 170 | `show st_mobile thinking at right_zoom` |
-| 176 | `show st_mentora thinking at left_zoom` |
-| 183 | `$ localidades_conteudo_limpar()` |
+| 25 | `show st_mentora chegada at planos_posicao(center_zoom)` |
+| 41 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 42 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 60 | `scene bg startup_coworking_chegada` |
+| 61 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 66 | `show st_mobile chegada at planos_posicao(right_zoom)` |
+| 79 | `show st_qualidade thinking at planos_posicao(right_zoom)` |
+| 91 | `show st_mobile thinking at planos_posicao(right_zoom)` |
+| 96 | `show expression "images/artifacts/st_app_gastos.png" as st_tela_app at artefato_tela` |
+| 106 | `show st_mobile neutral at planos_posicao(right_zoom)` |
+| 108 | `show st_qualidade serious at planos_posicao(center_zoom)` |
+| 121 | `show st_mentora thinking at planos_posicao(left_zoom)` |
+| 123 | `show expression "images/artifacts/st_painel_metricas.png" as st_painel at artefato_tela` |
+| 131 | `$ localidades_conteudo_mostrar("coworking", "metricas")` |
+| 136 | `show st_mentora serious at planos_posicao(left_zoom)` |
+| 139 | `show st_mobile neutral at planos_posicao(right_zoom)` |
+| 143 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 155 | `show st_mobile thinking at planos_posicao(right_zoom)` |
+| 161 | `show st_techlead neutral at planos_posicao(center_zoom)` |
+| 171 | `show st_mobile neutral at planos_posicao(right_zoom)` |
+| 183 | `scene bg startup_coworking_aberto` |
+| 184 | `$ localidades_conteudo_mostrar("coworking", "metricas")` |
+| 188 | `$ localidades_conteudo_mostrar("coworking", "metricas")` |
+| 190 | `show st_mobile thinking at planos_posicao(right_zoom)` |
+| 196 | `show st_mentora thinking at planos_posicao(left_zoom)` |
+| 203 | `$ localidades_conteudo_limpar()` |
 
 </details>
 
@@ -162,7 +166,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 |---|---|---|
 | 4 | `st_01_chegada` | `call im_viagem_inicial("casarao", 9, 0) from _im_viagem_inicial_startup` |
 | 6 | `st_01_chegada` | `call cenario_chegada("casarao", forcar=True) from _cn_st_chegada` |
-| 167 | `st_01_chegada` | `call cena_olhar("startup_coworking") from _cena_olhar_startup_coworking` |
+| 187 | `st_01_chegada` | `call cena_olhar("startup_coworking") from _cena_olhar_startup_coworking` |
 
 </details>
 
@@ -184,13 +188,13 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_02_reuniao_ciclo` · linha 84 | A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade. | `st_decidir("st_d02_mvp", True)` |
-| `st_02_reuniao_ciclo` · linha 88 | O app completo, só que sem acabamento, para lançar logo. | `st_decidir("st_d02_mvp", False)` |
-| `st_02_reuniao_ciclo` · linha 98 | Um protótipo bonito para impressionar os investidores. | `st_decidir("st_d02_mvp", False)` |
-| `st_02_reuniao_ciclo` · `if not st_d02_mvp` · linha 109 | Então o MVP precisa resolver um problema e gerar aprendizado com gente real? | Resposta: st_mentora "Exato. Pensa no total do mês." |
-| `st_02_reuniao_ciclo` · linha 123 | Fazendo junto, em par. | `add_friendship_point("st_mobile", 1)` |
-| `st_02_reuniao_ciclo` · linha 126 | Observando e anotando primeiro. | `add_friendship_point("st_mentora", 1)` |
-| `st_02_reuniao_ciclo` · linha 129 | Vendo os usuários usarem o app. | `add_friendship_point("st_qualidade", 1)` |
+| `st_02_reuniao_ciclo` · linha 100 | A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade. | `st_decidir("st_d02_mvp", True)` |
+| `st_02_reuniao_ciclo` · linha 104 | O app completo, só que sem acabamento, para lançar logo. | `st_decidir("st_d02_mvp", False)` |
+| `st_02_reuniao_ciclo` · linha 108 | Um protótipo bonito para impressionar os investidores. | `st_decidir("st_d02_mvp", False)` |
+| `st_02_reuniao_ciclo` · `if not st_d02_mvp` · linha 119 | Então o MVP precisa resolver um problema e gerar aprendizado com gente real? | Resposta: st_mentora "Exato. Pensa no total do mês." |
+| `st_02_reuniao_ciclo` · linha 133 | Fazendo junto, em par. | `add_friendship_point("st_mobile", 1)` |
+| `st_02_reuniao_ciclo` · linha 136 | Observando e anotando primeiro. | `add_friendship_point("st_mentora", 1)` |
+| `st_02_reuniao_ciclo` · linha 139 | Vendo os usuários usarem o app. | `add_friendship_point("st_qualidade", 1)` |
 
 </details>
 
@@ -202,7 +206,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 105 | `st_02_reuniao_ciclo` | `if not st_d02_mvp` |
+| 115 | `st_02_reuniao_ciclo` | `if not st_d02_mvp` |
 
 </details>
 
@@ -216,22 +220,22 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 6 | `play music music_office_concentrated_1 fadein 1.0` |
 | 7 | `scene bg casarao_reuniao_dia` |
-| 13 | `show st_ceo neutral at center_zoom` |
-| 18 | `play sound "audio/effects/phone_rining.ogg"` |
-| 26 | `show st_mobile neutral at right_zoom` |
-| 29 | `show st_mentora neutral at left_zoom` |
-| 34 | `show st_mentora thinking at left_zoom` |
-| 42 | `show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at artefato_tela` |
-| 56 | `show st_techlead thinking at right_zoom` |
-| 64 | `show st_mobile thinking at right_zoom` |
-| 72 | `show st_qualidade neutral at right_zoom` |
-| 79 | `show st_mentora neutral at left_zoom` |
-| 90 | `show st_qualidade neutral at center_zoom` |
-| 91 | `show st_techlead serious at right_zoom` |
-| 96 | `show st_qualidade neutral at right_zoom` |
-| 100 | `show st_qualidade serious at right_zoom` |
-| 103 | `show st_qualidade neutral at right_zoom` |
-| 119 | `show st_mobile neutral at center_zoom` |
+| 13 | `show st_ceo neutral at st_anda("porta", "perto", 1.4)` |
+| 19 | `play sound "audio/effects/phone_rining.ogg"` |
+| 28 | `scene bg casarao_reuniao_quadro` |
+| 29 | `show st_techlead sentado at st_lugar("sentado")` |
+| 32 | `show st_mobile neutral at st_lugar("mesa") behind st_techlead` |
+| 35 | `show st_mentora neutral at st_lugar("quadro")` |
+| 40 | `show st_mentora quadro at st_lugar("quadro")` |
+| 56 | `show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at artefato_tela` |
+| 68 | `show st_mentora neutral at st_lugar("quadro")` |
+| 69 | `show st_techlead sentado at st_lugar("sentado")` |
+| 76 | `show st_mobile thinking at st_lugar("mesa") behind st_techlead` |
+| 85 | `show st_qualidade neutral at st_lugar("mesa") behind st_techlead` |
+| 93 | `show st_mentora neutral at st_lugar("quadro")` |
+| 110 | `show st_qualidade serious at st_lugar("mesa")` |
+| 113 | `show st_qualidade neutral at st_lugar("mesa")` |
+| 129 | `show st_mobile neutral at st_lugar("meio") behind st_qualidade` |
 
 </details>
 
@@ -255,19 +259,19 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 |---|---|---|
 | 5 | `st_03_casa_sem1` | `if im_retorno_apresentado(1)` |
 | 21 | `st_03_casa_sem1` | `if not im_retorno_apresentado(1)` |
-| 34 | `st_03_casa_sem1` | `if not im_retorno_apresentado(1)` |
-| 117 | `st_03_casa_sem1` | `if not st_viu_duplicado` |
-| 143 | `st_incidente_onibus` | `if renpy.is_skipping()` |
-| 145 | `st_incidente_onibus` | `else` |
-| 185 | `st_incidente_onibus` | `if toques != 1` |
-| 192 | `st_incidente_onibus` | `if toques < 2` |
-| 208 | `st_incidente_onibus` | `if toques == 1` |
-| 214 | `st_incidente_onibus` | `else` |
-| 216 | `st_incidente_onibus` | `for _n in range(2)` |
-| 227 | `st_incidente_onibus` | `if apontou` |
-| 242 | `st_incidente_onibus` | `if toques == 0` |
-| 244 | `st_incidente_onibus` | `elif toques == 1` |
-| 246 | `st_incidente_onibus` | `else` |
+| 36 | `st_03_casa_sem1` | `if not im_retorno_apresentado(1)` |
+| 126 | `st_03_casa_sem1` | `if not st_viu_duplicado` |
+| 154 | `st_incidente_onibus` | `if renpy.is_skipping()` |
+| 156 | `st_incidente_onibus` | `else` |
+| 196 | `st_incidente_onibus` | `if toques != 1` |
+| 203 | `st_incidente_onibus` | `if toques < 2` |
+| 219 | `st_incidente_onibus` | `if toques == 1` |
+| 225 | `st_incidente_onibus` | `else` |
+| 227 | `st_incidente_onibus` | `for _n in range(2)` |
+| 238 | `st_incidente_onibus` | `if apontou` |
+| 253 | `st_incidente_onibus` | `if toques == 0` |
+| 255 | `st_incidente_onibus` | `elif toques == 1` |
+| 257 | `st_incidente_onibus` | `else` |
 
 </details>
 
@@ -283,22 +287,25 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 15 | `play music music_streets_focused fadein 1.5` |
 | 16 | `scene bg transito_noite` |
 | 24 | `play sound "audio/effects/bus.ogg"` |
-| 38 | `play music music_home_reflecting fadein 2.0` |
-| 39 | `scene bg quarto_noite` |
-| 43 | `show item notebook_aberto as notebook at notebook_na_mesa` |
-| 58 | `show st_mentora portrait at retrato_remoto` |
-| 72 | `scene bg cozinha_noite` |
-| 76 | `show npc_roommate retorno at right_zoom` |
-| 81 | `show npc_roommate retorno_thinking` |
-| 83 | `show npc_roommate retorno_positive` |
-| 93 | `scene black` |
-| 106 | `scene bg transito_noite` |
-| 110 | `call cenario_chegada("republica", forcar=True) from _st_s1_casa_legada` |
-| 111 | `scene bg quarto_noite` |
-| 120 | `scene bg quarto_manha` |
-| 125 | `scene expression cenario_cobrir(cenario_fachada("casarao")) as bg` |
-| 135 | `scene expression im_transicao_fundo(st_sabado_desl) as bg` |
-| 137 | `call cenario_chegada("republica", forcar=True) from _st_sabado_chegada` |
+| 40 | `play music music_home_reflecting fadein 2.0` |
+| 41 | `scene bg quarto_noite` |
+| 45 | `scene bg quarto_noite_mesa` |
+| 58 | `scene bg quarto_noite` |
+| 63 | `show st_mentora portrait at retrato_remoto` |
+| 77 | `scene bg cozinha_noite` |
+| 81 | `scene bg cozinha_noite_mesa` |
+| 82 | `show npc_roommate retorno at sa_lugar(right_zoom)` |
+| 85 | `show npc_roommate retorno_positive` |
+| 88 | `show npc_roommate retorno_thinking` |
+| 90 | `show npc_roommate retorno_positive` |
+| 102 | `scene black` |
+| 115 | `scene bg transito_noite` |
+| 119 | `call cenario_chegada("republica", forcar=True) from _st_s1_casa_legada` |
+| 120 | `scene bg quarto_noite` |
+| 129 | `scene bg quarto_manha` |
+| 134 | `scene expression cenario_cobrir(cenario_fachada("casarao")) as bg` |
+| 144 | `scene expression im_transicao_fundo(st_sabado_desl) as bg` |
+| 146 | `call cenario_chegada("republica", forcar=True) from _st_sabado_chegada` |
 
 </details>
 
@@ -310,16 +317,16 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 49 | `st_03_casa_sem1` | `call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem1"))` |
-| 57 | `st_03_casa_sem1` | `call mensagem_recebida_entrada("st_mentora") from _st_s1_mensagem_mentora` |
-| 70 | `st_03_casa_sem1` | `call screen contacts_screen` |
-| 80 | `st_03_casa_sem1` | `call convivencia_trocar_contato("npc_roommate")` |
-| 110 | `st_03_casa_sem1` | `call cenario_chegada("republica", forcar=True) from _st_s1_casa_legada` |
-| 122 | `st_03_casa_sem1` | `call im_indicador_dia("sabado", 1) from _st_s1_dia_sabado` |
-| 133 | `st_03_casa_sem1` | `call im_trajeto_telas(st_sabado_desl) from _st_sabado_trajeto` |
-| 136 | `st_03_casa_sem1` | `call st_incidente_onibus from _st_sabado_incidente` |
-| 137 | `st_03_casa_sem1` | `call cenario_chegada("republica", forcar=True) from _st_sabado_chegada` |
-| 147 | `st_incidente_onibus` | `call screen st_onibus_salvar` |
+| 54 | `st_03_casa_sem1` | `call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem1"))` |
+| 62 | `st_03_casa_sem1` | `call mensagem_recebida_entrada("st_mentora") from _st_s1_mensagem_mentora` |
+| 75 | `st_03_casa_sem1` | `call screen contacts_screen` |
+| 87 | `st_03_casa_sem1` | `call convivencia_trocar_contato("npc_roommate")` |
+| 119 | `st_03_casa_sem1` | `call cenario_chegada("republica", forcar=True) from _st_s1_casa_legada` |
+| 131 | `st_03_casa_sem1` | `call im_indicador_dia("sabado", 1) from _st_s1_dia_sabado` |
+| 142 | `st_03_casa_sem1` | `call im_trajeto_telas(st_sabado_desl) from _st_sabado_trajeto` |
+| 145 | `st_03_casa_sem1` | `call st_incidente_onibus from _st_sabado_incidente` |
+| 146 | `st_03_casa_sem1` | `call cenario_chegada("republica", forcar=True) from _st_sabado_chegada` |
+| 158 | `st_incidente_onibus` | `call screen st_onibus_salvar` |
 
 </details>
 
@@ -341,14 +348,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_04_preparacao` · linha 49 | Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos. | `st_decidir("st_d04_roteiro", True)` |
-| `st_04_preparacao` · linha 55 | Levar o desenho da tela nova para eles aprovarem. | `st_decidir("st_d04_roteiro", False)` |
-| `st_04_preparacao` · linha 62 | Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio. | Resposta: st_mentora "Agora sim. Desenho vem depois, quando a gente souber o que ele precisa resolver." |
-| `st_04_preparacao` · linha 66 | Um questionário de sim ou não com a lista de funcionalidades. | `st_decidir("st_d04_roteiro", False)` |
-| `st_04_preparacao` · linha 73 | Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio. | Resposta: st_mentora "Perfeito. Com uma história de verdade, os números ganham sentido." |
-| `st_04_preparacao` · linha 86 | Ofereço um café para a [NOME_ST_MENTORA] antes da entrevista. | `add_friendship_point("st_mentora", 1)` |
-| `st_04_preparacao` · linha 91 | Pergunto à [NOME_ST_QUALIDADE] qual avaliação mais a marcou. | `add_friendship_point("st_qualidade", 1)` |
-| `st_04_preparacao` · linha 97 | Fico revisando o roteiro em silêncio. | Resposta: st_mentora "Concentração também vale. Só não esquece de beber água antes da tarde." |
+| `st_04_preparacao` · linha 75 | Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos. | `st_decidir("st_d04_roteiro", True)` |
+| `st_04_preparacao` · linha 80 | Levar o desenho da tela nova para eles aprovarem. | `st_decidir("st_d04_roteiro", False)` |
+| `st_04_preparacao` · linha 87 | Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio. | Resposta: st_mentora "Agora sim. Desenho vem depois, quando a gente souber o que ele precisa resolver." |
+| `st_04_preparacao` · linha 90 | Um questionário de sim ou não com a lista de funcionalidades. | `st_decidir("st_d04_roteiro", False)` |
+| `st_04_preparacao` · linha 96 | Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio. | Resposta: st_mentora "Perfeito. Com uma história de verdade, os números ganham sentido." |
+| `st_04_preparacao` · linha 117 | Ofereço um café para a [NOME_ST_MENTORA] antes da entrevista. | `add_friendship_point("st_mentora", 1)` |
+| `st_04_preparacao` · linha 121 | Pergunto à [NOME_ST_QUALIDADE] qual avaliação mais a marcou. | `add_friendship_point("st_qualidade", 1)` |
+| `st_04_preparacao` · linha 127 | Fico revisando o roteiro em silêncio. | Resposta: st_mentora "Concentração também vale. Só não esquece de beber água antes da tarde." |
 
 </details>
 
@@ -360,8 +367,8 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 33 | `st_04_preparacao` | `if st_incidente_sabado` |
-| 35 | `st_04_preparacao` | `else` |
+| 45 | `st_04_preparacao` | `if st_incidente_sabado` |
+| 47 | `st_04_preparacao` | `else` |
 
 </details>
 
@@ -375,20 +382,35 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 8 | `play music music_office_relaxed fadein 1.0` |
 | 9 | `scene bg startup_coworking_manha` |
-| 15 | `show st_qualidade thinking at right_zoom` |
-| 22 | `show st_mentora neutral at left_zoom` |
-| 26 | `show st_mentora serious at left_zoom` |
-| 29 | `show st_mentora thinking at left_zoom` |
-| 38 | `show st_qualidade neutral at right_zoom` |
-| 51 | `show st_mentora neutral at left_zoom` |
-| 57 | `show st_qualidade serious at right_zoom` |
-| 63 | `show st_mentora neutral at left_zoom` |
-| 68 | `show st_mentora serious at left_zoom` |
-| 74 | `show st_mentora neutral at left_zoom` |
-| 80 | `play sound "audio/effects/xicara_cafe.ogg"` |
-| 88 | `show st_mentora neutral at left_zoom` |
-| 93 | `show st_qualidade thinking at right_zoom` |
-| 98 | `show st_mentora neutral at left_zoom` |
+| 12 | `show st_qualidade postit at st_lugar("longe")` |
+| 22 | `scene bg startup_coworking_parede` |
+| 24 | `show st_qualidade postit at st_lugar("vidro")` |
+| 32 | `show st_mentora neutral at st_lugar("perto")` |
+| 37 | `show st_mentora serious at st_lugar("perto")` |
+| 40 | `show st_mentora thinking at st_lugar("perto")` |
+| 50 | `show st_qualidade neutral at st_lugar("vidro")` |
+| 52 | `show st_qualidade postit at st_lugar("vidro")` |
+| 66 | `scene bg startup_coworking_chegada` |
+| 67 | `show st_qualidade thinking at st_lugar("atras")` |
+| 68 | `show st_mentora sentada at st_lugar("lado")` |
+| 82 | `show st_qualidade serious at st_lugar("atras")` |
+| 103 | `play sound "audio/effects/xicara_cafe.ogg"` |
+| 108 | `scene bg startup_coworking_manha` |
+| 109 | `show st_qualidade neutral at planos_posicao(right_zoom)` |
+| 110 | `show st_mentora neutral at st_lugar("corredor")` |
+| 123 | `show st_qualidade thinking at planos_posicao(right_zoom)` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 136 | `st_04_preparacao` | `call joice_cel_st_s2 from _jc_gancho_st_s2` |
 
 </details>
 
@@ -410,21 +432,21 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_05_entrevista` · linha 40 | [NOME_ST_ESTUDANTE], você pode contar a última vez em que o app te atrapalhou? | `st_decidir("st_d05_episodio", True)`; `add_friendship_point("st_estudante", 1)` |
-| `st_05_entrevista` · linha 45 | Qual funcionalidade você mais quer: modo escuro ou medalhas? | `st_decidir("st_d05_episodio", False)` |
-| `st_05_entrevista` · linha 52 | [NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu? | Resposta: st_estudante "Ah, isso eu conto. Foi semana passada." |
-| `st_05_entrevista` · linha 55 | Você usaria mais se a tela tivesse menos botões? | `st_decidir("st_d05_episodio", False)` |
-| `st_05_entrevista` · linha 62 | [NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu? | Resposta: st_estudante "Tá. Então deixa eu contar o que aconteceu semana passada." |
-| `st_05_entrevista` · linha 87 | Pergunto o que ela precisa conseguir fazer naquela situação. | `st_decidir("st_d05_ambiguidade", True)` |
-| `st_05_entrevista` · linha 93 | Anoto "o app deve ser fácil" e deixo o time decidir. | `st_decidir("st_d05_ambiguidade", False)` |
-| `st_05_entrevista` · linha 99 | O que precisa acontecer para o problema que você contou não se repetir? | Resposta: st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora." |
-| `st_05_entrevista` · linha 104 | Troco por "moderno e intuitivo", que soa mais profissional. | `st_decidir("st_d05_ambiguidade", False)` |
-| `st_05_entrevista` · linha 110 | O que precisa acontecer para o problema que você contou não se repetir? | Resposta: st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora." |
-| `st_05_entrevista` · linha 134 | Pergunto a cada um que resultado espera e proponho decidir pelo objetivo comum: estudantes que confiam no total e voltam a usar. | `st_decidir("st_d05_conflito", True)`; `add_friendship_point("st_ceo", 1)`; `add_friendship_point("st_estudante", 1)` |
-| `st_05_entrevista` · linha 139 | Fico com o [NOME_ST_CEO]: ele decide o que vai para o demo day. | `st_decidir("st_d05_conflito", False)`; `add_friendship_point("st_ceo", 1)`; `add_friendship_point("st_estudante", 1)` |
-| `st_05_entrevista` · linha 147 | Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum. | `add_friendship_point("st_estudante", 1)` |
-| `st_05_entrevista` · linha 150 | Fico com a [NOME_ST_ESTUDANTE] e descarto o Open Finance. | `st_decidir("st_d05_conflito", False)`; `add_friendship_point("st_estudante", 1)`; `add_friendship_point("st_ceo", 1)` |
-| `st_05_entrevista` · linha 158 | Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum. | `add_friendship_point("st_ceo", 1)` |
+| `st_05_entrevista` · linha 54 | [NOME_ST_ESTUDANTE], você pode contar a última vez em que o app te atrapalhou? | `st_decidir("st_d05_episodio", True)`; `add_friendship_point("st_estudante", 1)` |
+| `st_05_entrevista` · linha 59 | Qual funcionalidade você mais quer: modo escuro ou medalhas? | `st_decidir("st_d05_episodio", False)` |
+| `st_05_entrevista` · linha 66 | [NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu? | Resposta: st_estudante "Ah, isso eu conto. Foi semana passada." |
+| `st_05_entrevista` · linha 69 | Você usaria mais se a tela tivesse menos botões? | `st_decidir("st_d05_episodio", False)` |
+| `st_05_entrevista` · linha 76 | [NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu? | Resposta: st_estudante "Tá. Então deixa eu contar o que aconteceu semana passada." |
+| `st_05_entrevista` · linha 103 | Pergunto o que ela precisa conseguir fazer naquela situação. | `st_decidir("st_d05_ambiguidade", True)` |
+| `st_05_entrevista` · linha 109 | Anoto "o app deve ser fácil" e deixo o time decidir. | `st_decidir("st_d05_ambiguidade", False)` |
+| `st_05_entrevista` · linha 115 | O que precisa acontecer para o problema que você contou não se repetir? | Resposta: st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora." |
+| `st_05_entrevista` · linha 120 | Troco por "moderno e intuitivo", que soa mais profissional. | `st_decidir("st_d05_ambiguidade", False)` |
+| `st_05_entrevista` · linha 126 | O que precisa acontecer para o problema que você contou não se repetir? | Resposta: st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora." |
+| `st_05_entrevista` · linha 156 | Pergunto a cada um que resultado espera e proponho decidir pelo objetivo comum: estudantes que confiam no total e voltam a usar. | `st_decidir("st_d05_conflito", True)`; `add_friendship_point("st_ceo", 1)`; `add_friendship_point("st_estudante", 1)` |
+| `st_05_entrevista` · linha 161 | Fico com o [NOME_ST_CEO]: ele decide o que vai para o demo day. | `st_decidir("st_d05_conflito", False)`; `add_friendship_point("st_ceo", 1)`; `add_friendship_point("st_estudante", 1)` |
+| `st_05_entrevista` · linha 169 | Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum. | `add_friendship_point("st_estudante", 1)` |
+| `st_05_entrevista` · linha 172 | Fico com a [NOME_ST_ESTUDANTE] e descarto o Open Finance. | `st_decidir("st_d05_conflito", False)`; `add_friendship_point("st_estudante", 1)`; `add_friendship_point("st_ceo", 1)` |
+| `st_05_entrevista` · linha 180 | Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum. | `add_friendship_point("st_ceo", 1)` |
 
 </details>
 
@@ -436,8 +458,8 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 77 | `st_05_entrevista` | `if st_incidente_sabado` |
-| 79 | `st_05_entrevista` | `else` |
+| 93 | `st_05_entrevista` | `if st_incidente_sabado` |
+| 95 | `st_05_entrevista` | `else` |
 
 </details>
 
@@ -451,31 +473,34 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 8 | `play music music_office_relaxed fadein 1.0` |
 | 9 | `scene bg casarao_reuniao_dia` |
-| 14 | `show st_mentora neutral at left_zoom` |
+| 14 | `show st_mentora neutral at st_lugar("perto")` |
 | 19 | `play sound "audio/effects/abrindo_porta.ogg"` |
-| 20 | `show st_estudante thinking at right_zoom` |
-| 28 | `show st_ceo neutral at center_zoom` |
-| 48 | `show st_mentora serious at left_zoom` |
-| 58 | `show st_mentora serious at left_zoom` |
-| 66 | `show st_estudante neutral at right_zoom` |
-| 67 | `$ cg_mostrar("u2")` |
-| 71 | `show st_estudante thinking at right_zoom` |
-| 75 | `show st_mentora neutral at left_zoom` |
-| 90 | `show st_mentora neutral at left_zoom` |
-| 95 | `show st_mentora serious at left_zoom` |
-| 101 | `show st_mentora thinking at left_zoom` |
-| 106 | `show st_mentora serious at left_zoom` |
-| 112 | `show st_mentora thinking at left_zoom` |
-| 118 | `show st_estudante neutral at right_zoom` |
-| 121 | `show st_ceo thinking at center_zoom` |
-| 124 | `show st_estudante thinking at right_zoom` |
-| 143 | `show st_mentora serious at left_zoom` |
-| 154 | `show st_mentora serious at left_zoom` |
-| 164 | `show st_mentora neutral at left_zoom` |
-| 166 | `show st_ceo neutral at center_zoom` |
-| 168 | `show st_ceo thinking at center_zoom` |
-| 177 | `show st_estudante neutral at right_zoom` |
-| 181 | `show st_ceo neutral at center_zoom` |
+| 20 | `show st_estudante thinking at st_anda("porta", "entrada", 1.4)` |
+| 35 | `scene bg casarao_reuniao_mesa` |
+| 36 | `show st_estudante sentada at st_lugar("frente")` |
+| 37 | `show st_mentora sentada at st_lugar("lado")` |
+| 39 | `show st_ceo neutral at st_lugar("janela") behind st_estudante` |
+| 62 | `show st_mentora sentada at st_lugar("lado")` |
+| 72 | `show st_mentora sentada at st_lugar("lado")` |
+| 80 | `show st_estudante sentada at st_lugar("frente")` |
+| 81 | `$ cg_mostrar("u2")` |
+| 85 | `show st_estudante sentada at st_lugar("frente")` |
+| 91 | `show st_mentora sentada at st_lugar("lado")` |
+| 106 | `show st_mentora sentada at st_lugar("lado")` |
+| 111 | `show st_mentora sentada at st_lugar("lado")` |
+| 117 | `show st_mentora sentada at st_lugar("lado")` |
+| 122 | `show st_mentora sentada at st_lugar("lado")` |
+| 128 | `show st_mentora sentada at st_lugar("lado")` |
+| 134 | `show st_estudante sentada at st_lugar("frente")` |
+| 139 | `show st_ceo mesa at st_lugar("apoio")` |
+| 144 | `show st_estudante sentada at st_lugar("frente")` |
+| 165 | `show st_mentora sentada at st_lugar("lado")` |
+| 176 | `show st_mentora sentada at st_lugar("lado")` |
+| 187 | `show st_mentora sentada at st_lugar("lado")` |
+| 190 | `show st_ceo mesa at st_lugar("apoio")` |
+| 192 | `show st_ceo mesa at st_lugar("apoio")` |
+| 203 | `show st_estudante sentada at st_lugar("frente")` |
+| 207 | `show st_ceo mesa at st_lugar("apoio")` |
 
 </details>
 
@@ -497,24 +522,24 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_06_classificacao` · linha 37 | Funcional: é um comportamento que o app executa. | `st_decidir("st_d06_funcional", True)` |
-| `st_06_classificacao` · linha 42 | Não funcional, porque é sobre a qualidade do total. | `st_decidir("st_d06_funcional", False)` |
-| `st_06_classificacao` · linha 48 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Funcional, então. Aí o teste é executar: excluir, confirmar e conferir se o gasto saiu e o total mudou." |
-| `st_06_classificacao` · linha 51 | Ideia a validar. | `st_decidir("st_d06_funcional", False)` |
-| `st_06_classificacao` · linha 57 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Funcional. Ideia a validar é para o que ninguém contou ainda. Esse a [NOME_ST_ESTUDANTE] contou com valor e tudo." |
-| `st_06_classificacao` · linha 69 | Não funcional, e precisa de número: abrir em até 2 segundos em 95% das vezes, num celular de entrada com 4G. | `st_decidir("st_d06_nao_funcional", True)` |
-| `st_06_classificacao` · linha 74 | Funcional, porque fala da lista. | `st_decidir("st_d06_nao_funcional", False)` |
-| `st_06_classificacao` · linha 80 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Não funcional. E escreve o número junto: até 2 segundos em 95% das vezes, num celular de entrada com 4G. Sem número, não tem como medir." |
-| `st_06_classificacao` · linha 83 | Não funcional, e "rápido" já é suficiente. | `st_decidir("st_d06_nao_funcional", False)` |
-| `st_06_classificacao` · linha 89 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "A coluna estava certa; faltava a medida. Até 2 segundos em 95% das vezes, num celular de entrada com 4G. Agora dá para medir." |
-| `st_06_classificacao` · linha 100 | Ideia a validar, que depende de restrições: consentimento do Open Finance, parceiro autorizado e LGPD. | `st_decidir("st_d06_ideia", True)` |
-| `st_06_classificacao` · linha 105 | Funcional obrigatório da 1.0, porque o CEO pediu. | `st_decidir("st_d06_ideia", False)` |
-| `st_06_classificacao` · linha 111 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Ideia se testa conversando com estudante, não com código." |
-| `st_06_classificacao` · linha 115 | Descartar, porque a [NOME_ST_ESTUDANTE] não quer. | `st_decidir("st_d06_ideia", False)` |
-| `st_06_classificacao` · linha 121 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Fica na parede até a gente ter evidência para um lado ou para o outro." |
-| `st_06_classificacao` · linha 153 | Me mostra como você anotaria? | `add_friendship_point("st_qualidade", 1)` |
-| `st_06_classificacao` · linha 161 | Posso mandar mensagem para a [NOME_ST_ESTUDANTE] confirmar onde foi? | `add_friendship_point("st_mentora", 1)`; `call mensagem_recebida_entrada("st_estudante") from _feedback_st_06_classificacao_162` |
-| `st_06_classificacao` · linha 178 | É só uma anotação, depois eu lembro. | Resposta: st_qualidade "Daqui a três semanas ninguém lembra. Anotação é memória da equipe." |
+| `st_06_classificacao` · linha 43 | Funcional: é um comportamento que o app executa. | `st_decidir("st_d06_funcional", True)` |
+| `st_06_classificacao` · linha 48 | Não funcional, porque é sobre a qualidade do total. | `st_decidir("st_d06_funcional", False)` |
+| `st_06_classificacao` · linha 54 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Funcional, então. Aí o teste é executar: excluir, confirmar e conferir se o gasto saiu e o total mudou." |
+| `st_06_classificacao` · linha 57 | Ideia a validar. | `st_decidir("st_d06_funcional", False)` |
+| `st_06_classificacao` · linha 63 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Funcional. Ideia a validar é para o que ninguém contou ainda. Esse a [NOME_ST_ESTUDANTE] contou com valor e tudo." |
+| `st_06_classificacao` · linha 75 | Não funcional, e precisa de número: abrir em até 2 segundos em 95% das vezes, num celular de entrada com 4G. | `st_decidir("st_d06_nao_funcional", True)` |
+| `st_06_classificacao` · linha 80 | Funcional, porque fala da lista. | `st_decidir("st_d06_nao_funcional", False)` |
+| `st_06_classificacao` · linha 86 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Não funcional. E escreve o número junto: até 2 segundos em 95% das vezes, num celular de entrada com 4G. Sem número, não tem como medir." |
+| `st_06_classificacao` · linha 89 | Não funcional, e "rápido" já é suficiente. | `st_decidir("st_d06_nao_funcional", False)` |
+| `st_06_classificacao` · linha 95 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "A coluna estava certa; faltava a medida. Até 2 segundos em 95% das vezes, num celular de entrada com 4G. Agora dá para medir." |
+| `st_06_classificacao` · linha 108 | Ideia a validar, que depende de restrições: consentimento do Open Finance, parceiro autorizado e LGPD. | `st_decidir("st_d06_ideia", True)` |
+| `st_06_classificacao` · linha 113 | Funcional obrigatório da 1.0, porque o CEO pediu. | `st_decidir("st_d06_ideia", False)` |
+| `st_06_classificacao` · linha 119 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Ideia se testa conversando com estudante, não com código." |
+| `st_06_classificacao` · linha 123 | Descartar, porque a [NOME_ST_ESTUDANTE] não quer. | `st_decidir("st_d06_ideia", False)` |
+| `st_06_classificacao` · linha 129 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Fica na parede até a gente ter evidência para um lado ou para o outro." |
+| `st_06_classificacao` · linha 163 | Me mostra como você anotaria? | `add_friendship_point("st_qualidade", 1)` |
+| `st_06_classificacao` · linha 171 | Posso mandar mensagem para a [NOME_ST_ESTUDANTE] confirmar onde foi? | `add_friendship_point("st_mentora", 1)`; `call mensagem_recebida_entrada("st_estudante") from _feedback_st_06_classificacao_162` |
+| `st_06_classificacao` · linha 188 | É só uma anotação, depois eu lembro. | Resposta: st_qualidade "Daqui a três semanas ninguém lembra. Anotação é memória da equipe." |
 
 </details>
 
@@ -530,32 +555,35 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 5 | `$ rw_audio_direct("social")` |
 | 9 | `play music music_office_focused fadein 1.0` |
 | 10 | `scene bg startup_coworking_manha` |
-| 15 | `show st_mentora thinking at left_zoom` |
-| 23 | `show st_qualidade neutral at right_zoom` |
-| 30 | `$ rw_audio_direct("foco")` |
-| 39 | `show st_qualidade neutral at right_zoom` |
-| 44 | `show st_qualidade serious at right_zoom` |
-| 53 | `show st_mentora serious at left_zoom` |
-| 58 | `show st_qualidade neutral at right_zoom` |
-| 71 | `show st_qualidade neutral at right_zoom` |
-| 76 | `show st_qualidade serious at right_zoom` |
-| 85 | `show st_qualidade serious at right_zoom` |
-| 102 | `show st_mentora neutral at left_zoom` |
-| 107 | `show st_mentora serious at left_zoom` |
-| 112 | `show st_qualidade neutral at right_zoom` |
-| 117 | `show st_mentora serious at left_zoom` |
-| 122 | `show st_qualidade neutral at right_zoom` |
-| 130 | `$ rw_audio_direct("social")` |
-| 136 | `play music music_office_focused fadein 1.0` |
-| 137 | `scene bg startup_coworking_tarde` |
-| 143 | `show st_qualidade thinking at right_zoom` |
-| 147 | `show st_qualidade serious at right_zoom` |
-| 155 | `show st_qualidade neutral at right_zoom` |
-| 163 | `show st_mentora neutral at left_zoom` |
-| 168 | `show st_estudante portrait at retrato_remoto` |
-| 179 | `show st_qualidade serious at right_zoom` |
-| 181 | `show st_qualidade neutral at right_zoom` |
-| 186 | `show st_mentora neutral at left_zoom` |
+| 16 | `scene bg startup_coworking_parede` |
+| 17 | `show st_mentora thinking at st_lugar("vidro")` |
+| 27 | `show st_qualidade neutral at st_lugar("perto")` |
+| 35 | `$ rw_audio_direct("foco")` |
+| 45 | `show st_qualidade neutral at st_lugar("perto")` |
+| 50 | `show st_qualidade serious at st_lugar("perto")` |
+| 59 | `show st_mentora serious at st_lugar("vidro")` |
+| 64 | `show st_qualidade neutral at st_lugar("perto")` |
+| 77 | `show st_qualidade neutral at st_lugar("perto")` |
+| 82 | `show st_qualidade serious at st_lugar("perto")` |
+| 91 | `show st_qualidade serious at st_lugar("perto")` |
+| 110 | `show st_mentora neutral at st_lugar("vidro")` |
+| 115 | `show st_mentora serious at st_lugar("vidro")` |
+| 120 | `show st_qualidade neutral at st_lugar("perto")` |
+| 125 | `show st_mentora serious at st_lugar("vidro")` |
+| 130 | `show st_qualidade neutral at st_lugar("perto")` |
+| 138 | `$ rw_audio_direct("social")` |
+| 144 | `play music music_office_focused fadein 1.0` |
+| 146 | `scene bg startup_coworking_mesa_tarde` |
+| 151 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 156 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 165 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 173 | `show st_mentora neutral at st_lugar("longe")` |
+| 178 | `show st_estudante portrait at retrato_remoto` |
+| 189 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 191 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 198 | `scene bg startup_coworking_parede_tarde` |
+| 200 | `show st_mentora neutral at st_lugar("meio")` |
+| 201 | `show st_qualidade positive at st_lugar("perto")` |
 
 </details>
 
@@ -567,7 +595,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 167 | `st_06_classificacao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_06_classificacao_162` |
+| 177 | `st_06_classificacao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_06_classificacao_162` |
 
 </details>
 
@@ -589,12 +617,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_07_social` · linha 29 | Como foi seu primeiro app, [NOME_ST_MOBILE]? | `add_friendship_point("st_mobile", 1)` |
-| `st_07_social` · linha 38 | Como foi sair da sala de aula para a tecnologia, [NOME_ST_QUALIDADE]? | `add_friendship_point("st_qualidade", 1)` |
-| `st_07_social` · linha 47 | Qual app de banco mais irrita vocês? | `add_friendship_point("st_mobile", 1)` |
-| `st_07_social` · linha 81 | Topo assistir ao teste de usabilidade com os calouros. | `add_friendship_point("st_qualidade", 1)` |
-| `st_07_social` · linha 86 | Topo a partida online de sábado. | `add_friendship_point("st_mobile", 1)` |
-| `st_07_social` · linha 91 | Vou descansar no fim de semana. | Resposta: st_mobile "Justo. Descanso também entra na sprint." |
+| `st_07_social` · linha 44 | Como foi seu primeiro app, [NOME_ST_MOBILE]? | `add_friendship_point("st_mobile", 1)` |
+| `st_07_social` · linha 53 | Como foi sair da sala de aula para a tecnologia, [NOME_ST_QUALIDADE]? | `add_friendship_point("st_qualidade", 1)` |
+| `st_07_social` · linha 62 | Qual app de banco mais irrita vocês? | `add_friendship_point("st_mobile", 1)` |
+| `st_07_social` · linha 99 | Topo assistir ao teste de usabilidade com os calouros. | `add_friendship_point("st_qualidade", 1)` |
+| `st_07_social` · linha 104 | Topo a partida online de sábado. | `add_friendship_point("st_mobile", 1)`; `st_partida_combinada = True` |
+| `st_07_social` · linha 110 | Vou descansar no fim de semana. | Resposta: st_mobile "Justo. Descanso também entra na sprint." |
 
 </details>
 
@@ -608,23 +636,31 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 8 | `play music music_coffee_break_energized fadein 1.0` |
-| 9 | `scene bg cafe_casarao_tarde` |
-| 14 | `show st_mobile neutral at left_zoom` |
-| 18 | `show st_qualidade neutral at right_zoom` |
-| 23 | `play sound "audio/effects/xicara_cafe.ogg"` |
-| 31 | `show st_mobile thinking at left_zoom` |
-| 34 | `show st_mobile neutral at left_zoom` |
-| 40 | `show st_qualidade thinking at right_zoom` |
-| 43 | `show st_qualidade neutral at right_zoom` |
-| 49 | `show st_mobile neutral at left_zoom` |
-| 53 | `show st_qualidade thinking at right_zoom` |
-| 58 | `show st_mobile thinking at left_zoom` |
-| 61 | `show st_mobile neutral at left_zoom` |
-| 65 | `show st_mobile thinking at left_zoom` |
-| 71 | `show st_qualidade neutral at right_zoom` |
-| 83 | `show st_qualidade neutral at right_zoom` |
-| 88 | `show st_mobile neutral at left_zoom` |
-| 92 | `show st_mobile neutral at left_zoom` |
+| 9 | `scene bg startup_coworking_tarde` |
+| 14 | `show st_mobile neutral at planos_pessoa(800, 1190, 0.64)` |
+| 19 | `show st_qualidade neutral at planos_pessoa(1150, 1090, 0.52)` |
+| 25 | `play sound "audio/effects/xicara_cafe.ogg"` |
+| 29 | `scene bg cafe_casarao_tarde` |
+| 32 | `scene bg cafe_casarao_mesinha` |
+| 33 | `show st_mobile sentado at st_lugar("esquerda")` |
+| 34 | `show st_qualidade sentada at st_lugar("direita")` |
+| 46 | `show st_mobile sentado at st_lugar("esquerda")` |
+| 49 | `show st_mobile sentado at st_lugar("esquerda")` |
+| 55 | `show st_qualidade sentada at st_lugar("direita")` |
+| 58 | `show st_qualidade sentada at st_lugar("direita")` |
+| 64 | `show st_mobile sentado at st_lugar("esquerda")` |
+| 68 | `show st_qualidade sentada at st_lugar("direita")` |
+| 73 | `show st_mobile sentado at st_lugar("esquerda")` |
+| 76 | `show st_mobile sentado at st_lugar("esquerda")` |
+| 80 | `show st_mobile sentado at st_lugar("esquerda")` |
+| 88 | `show st_qualidade sentada at st_lugar("direita")` |
+| 101 | `show st_qualidade sentada at st_lugar("direita")` |
+| 107 | `show st_mobile sentado at st_lugar("esquerda")` |
+| 111 | `show st_mobile sentado at st_lugar("esquerda")` |
+| 117 | `scene bg cafe_casarao_mesinha_noite` |
+| 118 | `show st_mobile sentado at st_lugar("esquerda")` |
+| 119 | `show st_qualidade sentada at st_lugar("direita")` |
+| 132 | `scene expression cenario_cobrir(cenario_fachada("casarao")) as bg` |
 
 </details>
 
@@ -647,10 +683,12 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 6 | `st_08_casa_sem2` | `if im_retorno_apresentado(2)` |
-| 9 | `st_08_casa_sem2` | `else` |
-| 25 | `st_08_casa_sem2` | `if not im_retorno_apresentado(2)` |
-| 50 | `st_08_casa_sem2` | `if st_incidente_sabado` |
-| 52 | `st_08_casa_sem2` | `else` |
+| 12 | `st_08_casa_sem2` | `else` |
+| 30 | `st_08_casa_sem2` | `if not im_retorno_apresentado(2)` |
+| 42 | `st_08_casa_sem2` | `if im_ja_feita(2, "conversar", None, "st_estudante", "startup")` |
+| 44 | `st_08_casa_sem2` | `else` |
+| 60 | `st_08_casa_sem2` | `if st_incidente_sabado` |
+| 62 | `st_08_casa_sem2` | `else` |
 
 </details>
 
@@ -662,15 +700,17 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 12 | `play music music_streets_focused fadein 1.0` |
-| 13 | `scene bg transito_noite` |
-| 16 | `play sound "audio/effects/bus.ogg"` |
-| 27 | `call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada` |
-| 29 | `play music music_home_dreamy fadein 1.5` |
-| 30 | `scene bg quarto_noite` |
-| 35 | `show st_estudante portrait at retrato_remoto` |
-| 46 | `show st_techlead portrait at retrato_remoto` |
-| 73 | `scene black` |
+| 7 | `play music music_home_dreamy fadein 1.5` |
+| 8 | `scene bg quarto_noite` |
+| 15 | `play music music_streets_focused fadein 1.0` |
+| 16 | `scene bg transito_noite` |
+| 19 | `play sound "audio/effects/bus.ogg"` |
+| 32 | `call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada` |
+| 34 | `play music music_home_dreamy fadein 1.5` |
+| 35 | `scene bg quarto_noite` |
+| 40 | `show st_estudante portrait at retrato_remoto` |
+| 56 | `show st_techlead portrait at retrato_remoto` |
+| 84 | `scene black` |
 
 </details>
 
@@ -682,11 +722,12 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 21 | `st_08_casa_sem2` | `call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem2"))` |
-| 27 | `st_08_casa_sem2` | `call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada` |
-| 34 | `st_08_casa_sem2` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_08_casa_sem2_35` |
-| 45 | `st_08_casa_sem2` | `call mensagem_recebida_entrada("st_techlead") from _feedback_st_08_casa_sem2_46` |
-| 64 | `st_08_casa_sem2` | `call screen contacts_screen` |
+| 24 | `st_08_casa_sem2` | `call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem2"))` |
+| 32 | `st_08_casa_sem2` | `call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada` |
+| 39 | `st_08_casa_sem2` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_08_casa_sem2_35` |
+| 55 | `st_08_casa_sem2` | `call mensagem_recebida_entrada("st_techlead") from _feedback_st_08_casa_sem2_46` |
+| 72 | `st_08_casa_sem2` | `call momento_mudei_de_numero from _momento_numero_startup` |
+| 75 | `st_08_casa_sem2` | `call screen contacts_screen` |
 
 </details>
 
@@ -708,28 +749,39 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_09_historias` · linha 45 | "Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável." | `st_decidir("st_d09_historia", True)` |
-| `st_09_historias` · linha 49 | "Como sistema, quero um botão Excluir na lista de gastos." | `st_decidir("st_d09_historia", False)` |
-| `st_09_historias` · linha 54 | Reescrevo dizendo quem é a pessoa, a ação e o benefício. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_09_historias` · linha 58 | "Como usuário, quero um app fácil de usar." | `st_decidir("st_d09_historia", False)` |
-| `st_09_historias` · linha 63 | Reescrevo dizendo quem é a pessoa, a ação e o benefício. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_09_historias` · linha 76 | "Dado um total mensal de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80." | `st_decidir("st_d09_criterio", True)` |
-| `st_09_historias` · linha 81 | "O app deve ter um painel moderno de educação financeira." | `st_decidir("st_d09_criterio", False)` |
-| `st_09_historias` · linha 86 | Escrevo situação inicial, ação e resultado com valores. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_09_historias` · linha 91 | "O botão Excluir deve ficar visível na lista." | `st_decidir("st_d09_criterio", False)` |
-| `st_09_historias` · linha 96 | Escrevo situação inicial, ação e resultado com valores. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_09_historias` · linha 129 | O gasto permanece e o total continua R$ 100; confirmo isso com a Bia. | `st_decidir("st_d09_limite", True)` |
-| `st_09_historias` · linha 133 | O gasto some, mas o total só atualiza quando ela reabrir a tela. | `st_decidir("st_d09_limite", False)` |
-| `st_09_historias` · linha 138 | Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_09_historias` · linha 142 | A janela fecha; não precisa conferir lista nem total. | `st_decidir("st_d09_limite", False)` |
-| `st_09_historias` · linha 147 | Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_09_historias` · linha 157 | Organizar a ordem do total, dos lançamentos e das ações. | `call st_oficina_interface from _st09_oficina_interface` |
-| `st_09_historias` · linha 159 | Manter a disposição atual. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_09_historias` · linha 190 | Bora! | `add_friendship_point("st_mobile", 1)` |
-| `st_09_historias` · linha 193 | Hoje prefiro revisar os critérios por conta própria, mas amanhã topo. | Resposta: st_mobile "Fechou, amanhã. Revisa mesmo, que eu vou te cobrar." |
+| `st_09_historias` · linha 53 | "Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável." | `st_decidir("st_d09_historia", True)` |
+| `st_09_historias` · linha 57 | "Como sistema, quero um botão Excluir na lista de gastos." | `st_decidir("st_d09_historia", False)` |
+| `st_09_historias` · linha 62 | Reescrevo dizendo quem é a pessoa, a ação e o benefício. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 66 | "Como usuário, quero um app fácil de usar." | `st_decidir("st_d09_historia", False)` |
+| `st_09_historias` · linha 71 | Reescrevo dizendo quem é a pessoa, a ação e o benefício. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 84 | "Dado um total mensal de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80." | `st_decidir("st_d09_criterio", True)` |
+| `st_09_historias` · linha 89 | "O app deve ter um painel moderno de educação financeira." | `st_decidir("st_d09_criterio", False)` |
+| `st_09_historias` · linha 94 | Escrevo situação inicial, ação e resultado com valores. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 99 | "O botão Excluir deve ficar visível na lista." | `st_decidir("st_d09_criterio", False)` |
+| `st_09_historias` · linha 104 | Escrevo situação inicial, ação e resultado com valores. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 146 | O gasto permanece e o total continua R$ 100; confirmo isso com a Bia. | `st_decidir("st_d09_limite", True)` |
+| `st_09_historias` · linha 150 | O gasto some, mas o total só atualiza quando ela reabrir a tela. | `st_decidir("st_d09_limite", False)` |
+| `st_09_historias` · linha 155 | Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 159 | A janela fecha; não precisa conferir lista nem total. | `st_decidir("st_d09_limite", False)` |
+| `st_09_historias` · linha 164 | Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 174 | Organizar a ordem do total, dos lançamentos e das ações. | `call st_oficina_interface from _st09_oficina_interface` |
+| `st_09_historias` · linha 176 | Manter a disposição atual. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 217 | Bora! | `add_friendship_point("st_mobile", 1)`; `st_pareou_confirmacao = True` |
+| `st_09_historias` · linha 221 | Hoje prefiro revisar os critérios por conta própria, mas amanhã topo. | Resposta: st_mobile "Fechou, amanhã. Revisa mesmo, que eu vou te cobrar." |
 
 </details>
 
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 237 | `st_09_historias` | `if st_pareou_confirmacao` |
+
+</details>
 
 
 <details>
@@ -741,36 +793,42 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 9 | `play music music_office_concentrated_1 fadein 1.0` |
 | 10 | `scene bg startup_coworking_manha` |
-| 16 | `show st_mentora neutral at left_zoom` |
-| 22 | `show st_mobile neutral at right_zoom` |
-| 29 | `show st_mentora thinking at left_zoom` |
-| 35 | `show st_mentora neutral at left_zoom` |
-| 40 | `show st_mentora thinking at left_zoom` |
-| 47 | `show st_mentora neutral at left_zoom` |
-| 51 | `show st_mentora serious at left_zoom` |
-| 56 | `show st_mentora neutral at left_zoom` |
-| 60 | `show st_mentora serious at left_zoom` |
-| 65 | `show st_mentora neutral at left_zoom` |
-| 71 | `show st_mobile thinking at right_zoom` |
-| 78 | `show st_mobile neutral at right_zoom` |
-| 83 | `show st_mobile serious at right_zoom` |
-| 88 | `show st_mobile neutral at right_zoom` |
-| 93 | `show st_mobile serious at right_zoom` |
-| 98 | `show st_mobile neutral at right_zoom` |
-| 103 | `show st_mobile neutral at right_zoom` |
-| 106 | `show expression "images/artifacts/st_app_gastos.png" as st_prototipo at artefato_tela` |
-| 117 | `show st_estudante portrait at retrato_remoto` |
-| 123 | `show st_mentora thinking at left_zoom` |
-| 131 | `show st_mentora neutral at left_zoom` |
-| 135 | `show st_mentora serious at left_zoom` |
-| 140 | `show st_mentora neutral at left_zoom` |
-| 144 | `show st_mobile serious at right_zoom` |
-| 149 | `show st_mentora neutral at left_zoom` |
-| 164 | `show st_mobile thinking at right_zoom` |
-| 166 | `show st_mentora thinking at left_zoom` |
-| 176 | `show st_estudante portrait at retrato_remoto` |
-| 185 | `show st_mobile neutral at right_zoom` |
-| 196 | `show st_mentora neutral at left_zoom` |
+| 14 | `scene bg startup_coworking_parede` |
+| 20 | `show st_mentora neutral at st_lugar("perto")` |
+| 27 | `show st_mobile neutral at st_lugar("vidro")` |
+| 34 | `show st_mentora thinking at st_lugar("perto")` |
+| 43 | `show st_mentora neutral at st_lugar("perto")` |
+| 48 | `show st_mentora thinking at st_lugar("perto")` |
+| 55 | `show st_mentora neutral at st_lugar("perto")` |
+| 59 | `show st_mentora serious at st_lugar("perto")` |
+| 64 | `show st_mentora neutral at st_lugar("perto")` |
+| 68 | `show st_mentora serious at st_lugar("perto")` |
+| 73 | `show st_mentora neutral at st_lugar("perto")` |
+| 79 | `show st_mobile thinking at st_lugar("vidro")` |
+| 86 | `show st_mobile neutral at st_lugar("vidro")` |
+| 91 | `show st_mobile serious at st_lugar("vidro")` |
+| 96 | `show st_mobile neutral at st_lugar("vidro")` |
+| 101 | `show st_mobile serious at st_lugar("vidro")` |
+| 106 | `show st_mobile neutral at st_lugar("vidro")` |
+| 115 | `scene bg startup_coworking_janela` |
+| 116 | `show st_mentora neutral at st_lugar("atras")` |
+| 117 | `show st_mobile sentado at st_lugar("digitando")` |
+| 123 | `show expression "images/artifacts/st_app_gastos.png" as st_prototipo at artefato_tela` |
+| 134 | `show st_estudante portrait at retrato_remoto` |
+| 140 | `show st_mentora thinking at st_lugar("atras")` |
+| 148 | `show st_mentora neutral at st_lugar("atras")` |
+| 152 | `show st_mentora serious at st_lugar("atras")` |
+| 157 | `show st_mentora neutral at st_lugar("atras")` |
+| 161 | `show st_mobile sentado at st_lugar("digitando")` |
+| 166 | `show st_mentora neutral at st_lugar("atras")` |
+| 181 | `show st_mobile sentado at st_lugar("digitando")` |
+| 183 | `show st_mentora thinking at st_lugar("atras")` |
+| 191 | `scene bg startup_coworking_parede` |
+| 193 | `show st_mentora serious at st_lugar("vidro")` |
+| 194 | `show st_mobile neutral at st_lugar("perto")` |
+| 201 | `show st_estudante portrait at retrato_remoto` |
+| 212 | `show st_mobile neutral at st_lugar("perto")` |
+| 224 | `show st_mentora neutral at st_lugar("vidro")` |
 
 </details>
 
@@ -782,11 +840,12 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 34 | `st_09_historias` | `call amb_atividade("st_amb_total") from _amb_st09` |
-| 116 | `st_09_historias` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_09_historias_117` |
-| 125 | `st_09_historias` | `call pista_lembrar("st_p_cancelar") from _pl_st09_limite` |
-| 158 | `st_09_historias` | `call st_oficina_interface from _st09_oficina_interface` |
-| 175 | `st_09_historias` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_09_historias_176` |
+| 42 | `st_09_historias` | `call amb_atividade("st_amb_total") from _amb_st09` |
+| 133 | `st_09_historias` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_09_historias_117` |
+| 142 | `st_09_historias` | `call pista_lembrar("st_p_cancelar") from _pl_st09_limite` |
+| 175 | `st_09_historias` | `call st_oficina_interface from _st09_oficina_interface` |
+| 200 | `st_09_historias` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_09_historias_176` |
+| 236 | `st_09_historias` | `call joice_cel_st_s3 from _jc_gancho_st_s3` |
 
 </details>
 
@@ -808,12 +867,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_10_almoco` · linha 30 | Com Otávio e Davi. | `add_friendship_point("st_techlead", 1)`; `add_friendship_point("st_mobile", 1)` |
-| `st_10_almoco` · linha 48 | Como vocês resolviam a mensagem duplicada? | `add_friendship_point("st_techlead", 1)` |
-| `st_10_almoco` · linha 52 | Davi, você usaria SMS banking hoje? | `add_friendship_point("st_mobile", 1)` |
-| `st_10_almoco` · linha 67 | Com Tainá e Lorena. | `add_friendship_point("st_mentora", 1)`; `add_friendship_point("st_qualidade", 1)` |
-| `st_10_almoco` · linha 83 | O que você aprendeu no atendimento do banco? | `add_friendship_point("st_mentora", 1)` |
-| `st_10_almoco` · linha 87 | Como é um teste de usabilidade na prática? | `add_friendship_point("st_qualidade", 1)` |
+| `st_10_almoco` · linha 32 | Com Otávio e Davi. | `add_friendship_point("st_techlead", 1)`; `add_friendship_point("st_mobile", 1)`; `cam25_foco(0.28, 0.34, 1.10, t=2.4)`; `cam25_foco(0.84, 0.34, 1.10, t=1.6)`; `cam25_sai(1.6)` |
+| `st_10_almoco` · linha 57 | Como vocês resolviam a mensagem duplicada? | `add_friendship_point("st_techlead", 1)` |
+| `st_10_almoco` · linha 61 | Davi, você usaria SMS banking hoje? | `add_friendship_point("st_mobile", 1)` |
+| `st_10_almoco` · linha 72 | Com Tainá e Lorena. | `add_friendship_point("st_mentora", 1)`; `add_friendship_point("st_qualidade", 1)`; `cam25_foco(0.28, 0.34, 1.12, t=3.2)`; `cam25_foco(0.84, 0.34, 1.08, t=2.0)`; `cam25_sai(1.0)` |
+| `st_10_almoco` · linha 94 | O que você aprendeu no atendimento do banco? | `add_friendship_point("st_mentora", 1)` |
+| `st_10_almoco` · linha 98 | Como é um teste de usabilidade na prática? | `add_friendship_point("st_qualidade", 1)` |
 
 </details>
 
@@ -825,10 +884,10 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 57 | `st_10_almoco` | `if get_friendship_point("st_techlead") >= 4` |
-| 60 | `st_10_almoco` | `if get_friendship_point("st_mobile") >= 4` |
-| 93 | `st_10_almoco` | `if get_friendship_point("st_mentora") >= 4` |
-| 96 | `st_10_almoco` | `if get_friendship_point("st_qualidade") >= 4` |
+| 66 | `st_10_almoco` | `if get_friendship_point("st_techlead") >= 4` |
+| 69 | `st_10_almoco` | `if get_friendship_point("st_mobile") >= 4` |
+| 104 | `st_10_almoco` | `if get_friendship_point("st_mentora") >= 4` |
+| 107 | `st_10_almoco` | `if get_friendship_point("st_qualidade") >= 4` |
 
 </details>
 
@@ -842,23 +901,31 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 9 | `play music music_coffee_break_friendly fadein 1.0` |
 | 10 | `scene bg copa_casarao_almoco` |
-| 16 | `show st_mentora neutral at left_zoom` |
-| 19 | `show st_mobile neutral at right_zoom` |
-| 34 | `show st_techlead neutral at left_zoom` |
-| 35 | `show st_mobile neutral at right_zoom` |
-| 42 | `show st_techlead thinking at left_zoom` |
-| 58 | `show st_techlead neutral at left_zoom` |
-| 71 | `show st_mentora neutral at left_zoom` |
-| 72 | `show st_qualidade neutral at right_zoom` |
-| 77 | `show st_mentora thinking at left_zoom` |
-| 89 | `show st_qualidade thinking at right_zoom` |
-| 94 | `show st_mentora neutral at left_zoom` |
-| 97 | `show st_qualidade neutral at right_zoom` |
-| 106 | `show st_ceo neutral at center_zoom` |
-| 115 | `show bg copa_casarao_almoco at Transform(zoom=2.0, xalign=1.0, yalign=0.5)` |
-| 119 | `show st_qualidade thinking at left_zoom` |
-| 120 | `show st_techlead neutral at right_zoom` |
-| 124 | `show st_qualidade neutral at left_zoom` |
+| 17 | `show st_mentora neutral at st_lugar("atras")` |
+| 21 | `show st_mobile neutral at st_lugar("perto")` |
+| 37 | `scene bg copa_casarao_mesa` |
+| 38 | `show st_mentora sentada at st_lugar("fundo_esquerda")` |
+| 39 | `show st_qualidade sentada at st_lugar("fundo_direita")` |
+| 40 | `show st_techlead sentado at st_lugar("esquerda")` |
+| 41 | `show st_mobile sentado at st_lugar("direita")` |
+| 50 | `show st_techlead sentado at st_lugar("esquerda")` |
+| 67 | `show st_techlead sentado at st_lugar("esquerda")` |
+| 76 | `scene bg copa_casarao_mesa` |
+| 77 | `show st_techlead sentado at st_lugar("fundo_esquerda")` |
+| 78 | `show st_mobile sentado at st_lugar("fundo_direita")` |
+| 79 | `show st_mentora sentada at st_lugar("esquerda")` |
+| 80 | `show st_qualidade sentada at st_lugar("direita")` |
+| 86 | `show st_mentora sentada at st_lugar("esquerda")` |
+| 100 | `show st_qualidade sentada at st_lugar("direita")` |
+| 105 | `show st_mentora sentada at st_lugar("esquerda")` |
+| 108 | `show st_qualidade sentada at st_lugar("direita")` |
+| 113 | `show st_ceo neutral at st_lugar("entre") behind st_mentora, st_mobile, st_techlead, st_qualidade` |
+| 125 | `scene bg copa_casarao_mesa` |
+| 126 | `show st_mentora sentada at st_lugar("fundo_esquerda")` |
+| 127 | `show st_mobile sentado at st_lugar("fundo_direita")` |
+| 128 | `show st_qualidade sentada at st_lugar("esquerda")` |
+| 129 | `show st_techlead sentado at st_lugar("direita")` |
+| 135 | `show st_qualidade sentada at st_lugar("esquerda")` |
 
 </details>
 
@@ -880,23 +947,23 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_11_inspecao` · linha 38 | Ambíguo: "muito" precisa de referência, por exemplo, ao atingir 80% do orçamento do mês. | `st_decidir("st_d11_ambiguo", True)` |
-| `st_11_inspecao` · linha 42 | Inconsistente com outro requisito. | `st_decidir("st_d11_ambiguo", False)` |
-| `st_11_inspecao` · linha 47 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 51 | Está bom, o dev escolhe o limite. | `st_decidir("st_d11_ambiguo", False)` |
-| `st_11_inspecao` · linha 56 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 70 | Ausente: falta a confirmação, o cancelamento e o recálculo do total que combinamos com a Bia. | `st_decidir("st_d11_ausente", True)` |
-| `st_11_inspecao` · linha 74 | Redundante com o RF04, que fala de editar gasto. | `st_decidir("st_d11_ausente", False)` |
-| `st_11_inspecao` · linha 79 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 83 | Está completo e dá para testar. | `st_decidir("st_d11_ausente", False)` |
-| `st_11_inspecao` · linha 88 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 102 | Inconsistentes: o RF08 contradiz o RNF02. Precisamos decidir finalidade e prazo com o Otávio. | `st_decidir("st_d11_inconsistente", True)` |
-| `st_11_inspecao` · linha 106 | O RF08 é só ambíguo; falta dizer onde guarda. | `st_decidir("st_d11_inconsistente", False)` |
-| `st_11_inspecao` · linha 111 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 115 | Não é problema, métrica é importante para o demo day. | `st_decidir("st_d11_inconsistente", False)` |
-| `st_11_inspecao` · linha 120 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 185 | Agradeço à Lorena pelo checklist. | `add_friendship_point("st_qualidade", 1)` |
-| `st_11_inspecao` · linha 188 | Comento que é cansativo, mas útil. | Resposta: st_qualidade "Cansa menos do que consertar em produção. Pergunta para o Otávio sobre a sexta-feira de 2009." |
+| `st_11_inspecao` · linha 41 | Ambíguo: "muito" precisa de referência, por exemplo, ao atingir 80% do orçamento do mês. | `st_decidir("st_d11_ambiguo", True)` |
+| `st_11_inspecao` · linha 45 | Inconsistente com outro requisito. | `st_decidir("st_d11_ambiguo", False)` |
+| `st_11_inspecao` · linha 50 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 54 | Está bom, o dev escolhe o limite. | `st_decidir("st_d11_ambiguo", False)` |
+| `st_11_inspecao` · linha 59 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 75 | Ausente: falta a confirmação, o cancelamento e o recálculo do total que combinamos com a Bia. | `st_decidir("st_d11_ausente", True)` |
+| `st_11_inspecao` · linha 79 | Redundante com o RF04, que fala de editar gasto. | `st_decidir("st_d11_ausente", False)` |
+| `st_11_inspecao` · linha 84 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 88 | Está completo e dá para testar. | `st_decidir("st_d11_ausente", False)` |
+| `st_11_inspecao` · linha 93 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 107 | Inconsistentes: o RF08 contradiz o RNF02. Precisamos decidir finalidade e prazo com o Otávio. | `st_decidir("st_d11_inconsistente", True)` |
+| `st_11_inspecao` · linha 111 | O RF08 é só ambíguo; falta dizer onde guarda. | `st_decidir("st_d11_inconsistente", False)` |
+| `st_11_inspecao` · linha 116 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 120 | Não é problema, métrica é importante para o demo day. | `st_decidir("st_d11_inconsistente", False)` |
+| `st_11_inspecao` · linha 125 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 195 | Agradeço à Lorena pelo checklist. | `add_friendship_point("st_qualidade", 1)` |
+| `st_11_inspecao` · linha 198 | Comento que é cansativo, mas útil. | Resposta: st_qualidade "Cansa menos do que consertar em produção. Pergunta para o Otávio sobre a sexta-feira de 2009." |
 
 </details>
 
@@ -908,10 +975,10 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 138 | `st_11_inspecao` | `if st_inspecao_acertos >= 2` |
-| 140 | `st_11_inspecao` | `else` |
-| 165 | `st_11_inspecao` | `if st_escrita_concluida` |
-| 168 | `st_11_inspecao` | `else` |
+| 143 | `st_11_inspecao` | `if st_inspecao_acertos >= 2` |
+| 145 | `st_11_inspecao` | `else` |
+| 172 | `st_11_inspecao` | `if st_escrita_concluida` |
+| 175 | `st_11_inspecao` | `else` |
 
 </details>
 
@@ -926,33 +993,34 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 7 | `$ rw_audio_direct("social")` |
 | 11 | `play music music_office_focused_2 fadein 1.0` |
 | 12 | `scene bg startup_coworking_tarde` |
-| 17 | `show st_mentora neutral at left_zoom` |
-| 22 | `show st_qualidade thinking at right_zoom` |
-| 24 | `$ rw_audio_direct("foco")` |
-| 40 | `show st_qualidade neutral at right_zoom` |
-| 44 | `show st_qualidade serious at right_zoom` |
-| 49 | `show st_qualidade neutral at right_zoom` |
-| 53 | `show st_mentora serious at left_zoom` |
-| 58 | `show st_qualidade neutral at right_zoom` |
-| 65 | `show st_mentora thinking at left_zoom` |
-| 72 | `show st_mentora neutral at left_zoom` |
-| 76 | `show st_qualidade serious at right_zoom` |
-| 81 | `show st_qualidade neutral at right_zoom` |
-| 85 | `show st_qualidade serious at right_zoom` |
-| 90 | `show st_qualidade neutral at right_zoom` |
-| 104 | `show st_qualidade neutral at right_zoom` |
-| 108 | `show st_qualidade serious at right_zoom` |
-| 113 | `show st_qualidade neutral at right_zoom` |
-| 117 | `show st_mentora serious at left_zoom` |
-| 122 | `show st_qualidade neutral at right_zoom` |
-| 125 | `show st_mentora neutral at left_zoom` |
-| 129 | `show st_techlead portrait at retrato_remoto` |
-| 142 | `$ rw_audio_direct("social")` |
-| 145 | `show st_mentora thinking at left_zoom` |
-| 163 | `show st_mentora neutral at left_zoom` |
-| 172 | `scene bg startup_coworking_noite` |
-| 179 | `show st_qualidade neutral at right_zoom` |
-| 189 | `show st_qualidade serious at right_zoom` |
+| 18 | `scene bg startup_coworking_mesa_tarde` |
+| 19 | `show st_mentora neutral at st_lugar("atras")` |
+| 20 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 25 | `$ rw_audio_direct("foco")` |
+| 43 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 47 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 52 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 56 | `show st_mentora serious at st_lugar("atras")` |
+| 61 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 68 | `show st_mentora thinking at st_lugar("atras")` |
+| 77 | `show st_mentora neutral at st_lugar("atras")` |
+| 81 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 86 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 90 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 95 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 109 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 113 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 118 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 122 | `show st_mentora serious at st_lugar("atras")` |
+| 127 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 130 | `show st_mentora neutral at st_lugar("atras")` |
+| 134 | `show st_techlead portrait at retrato_remoto` |
+| 147 | `$ rw_audio_direct("social")` |
+| 151 | `show st_mentora thinking at st_lugar("atras")` |
+| 170 | `show st_mentora neutral at st_lugar("atras")` |
+| 179 | `scene bg startup_coworking_noite` |
+| 187 | `show st_qualidade neutral at st_lugar("meio")` |
+| 199 | `show st_qualidade serious at st_lugar("meio")` |
 
 </details>
 
@@ -964,10 +1032,10 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 29 | `st_11_inspecao` | `call screen av_documento_tela(checklist_outra_rota("startup"))` |
-| 94 | `st_11_inspecao` | `call vn_reacao_startup from _vn_startup_cancelamento` |
-| 128 | `st_11_inspecao` | `call mensagem_recebida_entrada("st_techlead") from _feedback_st_11_inspecao_129` |
-| 159 | `st_11_inspecao` | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_11_exercicio_escrita` |
+| 32 | `st_11_inspecao` | `call screen av_documento_tela(checklist_outra_rota("startup"))` |
+| 99 | `st_11_inspecao` | `call vn_reacao_startup from _vn_startup_cancelamento` |
+| 133 | `st_11_inspecao` | `call mensagem_recebida_entrada("st_techlead") from _feedback_st_11_inspecao_129` |
+| 166 | `st_11_inspecao` | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_11_exercicio_escrita` |
 
 </details>
 
@@ -989,8 +1057,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_12_casa_sem3` · `else` · linha 40 | Retomar o rascunho agora | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita`; `st_sincronizar_escrita()` |
-| `st_12_casa_sem3` · `else` · linha 48 | Deixar para depois | Resposta: "{i}Hoje não. O pedido continua guardado no notebook, e a semana foi longa.{/i}" |
+| `st_12_casa_sem3` · `else` · linha 57 | Retomar o rascunho agora | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita`; `st_sincronizar_escrita()` |
+| `st_12_casa_sem3` · `else` · linha 65 | Deixar para depois | Resposta: "{i}Hoje não. O pedido continua guardado no notebook, e a semana foi longa.{/i}" |
 
 </details>
 
@@ -1002,10 +1070,12 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 28 | `st_12_casa_sem3` | `if st_escrita_concluida` |
-| 36 | `st_12_casa_sem3` | `else` |
-| 43 | `st_12_casa_sem3` | `if st_escrita_concluida` |
-| 46 | `st_12_casa_sem3` | `else` |
+| 7 | `st_12_casa_sem3` | `if im_retorno_apresentado(3)` |
+| 16 | `st_12_casa_sem3` | `else` |
+| 45 | `st_12_casa_sem3` | `if st_escrita_concluida` |
+| 53 | `st_12_casa_sem3` | `else` |
+| 60 | `st_12_casa_sem3` | `if st_escrita_concluida` |
+| 63 | `st_12_casa_sem3` | `else` |
 
 </details>
 
@@ -1017,13 +1087,16 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 9 | `play music music_streets_focused fadein 1.0` |
-| 10 | `scene bg transito_noite` |
-| 19 | `play music music_home_reflecting fadein 1.5` |
-| 20 | `scene bg quarto_noite` |
-| 55 | `show st_qualidade portrait at retrato_remoto` |
-| 69 | `play music music_home_dreamy fadein 1.0` |
-| 70 | `scene black` |
+| 9 | `play music music_home_reflecting fadein 1.5` |
+| 10 | `scene bg quarto_noite` |
+| 19 | `play music music_streets_focused fadein 1.0` |
+| 20 | `scene bg transito_noite` |
+| 31 | `play music music_home_reflecting fadein 1.5` |
+| 32 | `scene bg quarto_noite` |
+| 37 | `scene bg quarto_noite_mesa` |
+| 72 | `show st_qualidade portrait at retrato_remoto` |
+| 87 | `play music music_home_dreamy fadein 1.0` |
+| 88 | `scene black` |
 
 </details>
 
@@ -1035,10 +1108,10 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 41 | `st_12_casa_sem3` | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita` |
-| 54 | `st_12_casa_sem3` | `call mensagem_recebida_entrada("st_qualidade") from _feedback_st_12_casa_sem3_55` |
-| 66 | `st_12_casa_sem3` | `call presenca_elenco_conversa(3) from _presenca_startup_s3` |
-| 67 | `st_12_casa_sem3` | `call screen contacts_screen` |
+| 58 | `st_12_casa_sem3` | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita` |
+| 71 | `st_12_casa_sem3` | `call mensagem_recebida_entrada("st_qualidade") from _feedback_st_12_casa_sem3_55` |
+| 84 | `st_12_casa_sem3` | `call presenca_elenco_conversa(3) from _presenca_startup_s3` |
+| 85 | `st_12_casa_sem3` | `call screen contacts_screen` |
 
 </details>
 
@@ -1060,27 +1133,27 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_13_arquitetura` · `if not _st13_bancada` · linha 88 | Bloquear lançamentos quando o celular estiver sem internet. | `st_decidir("st_d13_idempotencia", False)` |
-| `st_13_arquitetura` · `if not _st13_bancada` · linha 94 | Faço cada lançamento ter uma identidade própria desde o celular. | Resposta: st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido." |
-| `st_13_arquitetura` · `if not _st13_bancada` · linha 97 | O celular gera um identificador único no momento do lançamento; o servidor ignora repetições com o mesmo id. | `st_decidir("st_d13_idempotencia", True)` |
-| `st_13_arquitetura` · `if not _st13_bancada` · linha 102 | O servidor apaga gastos com o mesmo valor e a mesma data. | `st_decidir("st_d13_idempotencia", False)` |
-| `st_13_arquitetura` · `if not _st13_bancada` · linha 108 | Faço cada lançamento ter uma identidade própria desde o celular. | Resposta: st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido." |
-| `st_13_arquitetura` · linha 128 | Texto, do jeito que aparece na tela: “R$ 20,00”. | `st_decidir("st_d13_valor", False)` |
-| `st_13_arquitetura` · linha 133 | Guardo em centavos inteiros e formato só na tela. | Resposta: st_techlead "Isso. O banco guarda número; a tela mostra o “R$”." |
-| `st_13_arquitetura` · linha 136 | Número decimal de ponto flutuante, que já aceita os centavos. | `st_decidir("st_d13_valor", False)` |
-| `st_13_arquitetura` · linha 141 | Guardo em centavos inteiros e formato só na tela. | Resposta: st_techlead "Isso. Conta com inteiro não tem sobra." |
-| `st_13_arquitetura` · linha 144 | Número inteiro em centavos: R$ 20,00 vira 2000. | `st_decidir("st_d13_valor", True)` |
-| `st_13_negociacao` · linha 192 | Incluir a importação e manter o prazo, sem falar de capacidade. | `st_acordo_ruins += 1`; `jump st_13_negociacao` |
-| `st_13_negociacao` · linha 202 | Recusar o pedido, porque a especificação já está fechada. | `st_acordo_ruins += 1`; `jump st_13_negociacao` |
-| `st_13_negociacao` · linha 210 | Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação. | `jump st_13_negociacao`; `st_confirmar_acordo("base_primeiro")` |
-| `st_13_negociacao` · linha 217 | Rever o acordo antes de confirmar. | `jump st_13_negociacao` |
-| `st_13_negociacao` · linha 219 | Confirmar o acordo com Vinícius, Davi e Tainá. | `st_confirmar_acordo("base_primeiro")` |
-| `st_13_negociacao` · linha 222 | Propor “investigar agora”: Otávio estuda a parceria por uma semana e a data da 1.0 é renegociada. | `jump st_13_negociacao`; `st_confirmar_acordo("investigar_agora")` |
-| `st_13_negociacao` · linha 229 | Rever o acordo antes de confirmar. | `jump st_13_negociacao` |
-| `st_13_negociacao` · linha 231 | Confirmar o acordo com Vinícius, Davi e Tainá. | `st_confirmar_acordo("investigar_agora")` |
-| `st_13_negociacao` · linha 268 | Agradeço ao Otávio pela paciência em reproduzir o bug. | `add_friendship_point("st_techlead", 1)` |
-| `st_13_negociacao` · linha 274 | Pergunto ao Davi como ele vai montar a fila de sincronização. | `add_friendship_point("st_mobile", 1)` |
-| `st_13_negociacao` · linha 280 | Vou direto registrar a decisão no documento. | Resposta: st_mentora "Registro de decisão é ouro daqui a seis meses." |
+| `st_13_arquitetura` · `if not _st13_bancada` · linha 94 | Bloquear lançamentos quando o celular estiver sem internet. | `st_decidir("st_d13_idempotencia", False)` |
+| `st_13_arquitetura` · `if not _st13_bancada` · linha 100 | Faço cada lançamento ter uma identidade própria desde o celular. | Resposta: st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido." |
+| `st_13_arquitetura` · `if not _st13_bancada` · linha 103 | O celular gera um identificador único no momento do lançamento; o servidor ignora repetições com o mesmo id. | `st_decidir("st_d13_idempotencia", True)` |
+| `st_13_arquitetura` · `if not _st13_bancada` · linha 108 | O servidor apaga gastos com o mesmo valor e a mesma data. | `st_decidir("st_d13_idempotencia", False)` |
+| `st_13_arquitetura` · `if not _st13_bancada` · linha 114 | Faço cada lançamento ter uma identidade própria desde o celular. | Resposta: st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido." |
+| `st_13_arquitetura` · linha 138 | Texto, do jeito que aparece na tela: “R$ 20,00”. | `st_decidir("st_d13_valor", False)` |
+| `st_13_arquitetura` · linha 143 | Guardo em centavos inteiros e formato só na tela. | Resposta: st_techlead "Isso. O banco guarda número; a tela mostra o “R$”." |
+| `st_13_arquitetura` · linha 146 | Número decimal de ponto flutuante, que já aceita os centavos. | `st_decidir("st_d13_valor", False)` |
+| `st_13_arquitetura` · linha 151 | Guardo em centavos inteiros e formato só na tela. | Resposta: st_techlead "Isso. Conta com inteiro não tem sobra." |
+| `st_13_arquitetura` · linha 154 | Número inteiro em centavos: R$ 20,00 vira 2000. | `st_decidir("st_d13_valor", True)` |
+| `st_13_negociacao` · linha 214 | Incluir a importação e manter o prazo, sem falar de capacidade. | `st_acordo_ruins += 1`; `jump st_13_negociacao` |
+| `st_13_negociacao` · linha 224 | Recusar o pedido, porque a especificação já está fechada. | `st_acordo_ruins += 1`; `jump st_13_negociacao` |
+| `st_13_negociacao` · linha 232 | Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação. | `jump st_13_negociacao`; `st_confirmar_acordo("base_primeiro")` |
+| `st_13_negociacao` · linha 239 | Rever o acordo antes de confirmar. | `jump st_13_negociacao` |
+| `st_13_negociacao` · linha 241 | Confirmar o acordo com Vinícius, Davi e Tainá. | `st_confirmar_acordo("base_primeiro")` |
+| `st_13_negociacao` · linha 244 | Propor “investigar agora”: Otávio estuda a parceria por uma semana e a data da 1.0 é renegociada. | `jump st_13_negociacao`; `st_confirmar_acordo("investigar_agora")` |
+| `st_13_negociacao` · linha 251 | Rever o acordo antes de confirmar. | `jump st_13_negociacao` |
+| `st_13_negociacao` · linha 253 | Confirmar o acordo com Vinícius, Davi e Tainá. | `st_confirmar_acordo("investigar_agora")` |
+| `st_13_negociacao` · linha 290 | Agradeço ao Otávio pela paciência em reproduzir o bug. | `add_friendship_point("st_techlead", 1)` |
+| `st_13_negociacao` · linha 296 | Pergunto ao Davi como ele vai montar a fila de sincronização. | `add_friendship_point("st_mobile", 1)` |
+| `st_13_negociacao` · linha 302 | Vou direto registrar a decisão no documento. | Resposta: st_mentora "Registro de decisão é ouro daqui a seis meses." |
 
 </details>
 
@@ -1092,18 +1165,18 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 54 | `st_13_arquitetura` | `if st_viu_duplicado` |
-| 56 | `st_13_arquitetura` | `else` |
-| 62 | `st_13_arquitetura` | `if not renpy.is_skipping()` |
-| 66 | `st_13_arquitetura` | `if not _st13_bancada` |
-| 72 | `st_13_arquitetura` | `if _st13_bancada` |
-| 74 | `st_13_arquitetura` | `else` |
-| 78 | `st_13_arquitetura` | `if _st13_bancada and not renpy.is_skipping()` |
-| 81 | `st_13_arquitetura` | `else` |
-| 84 | `st_13_arquitetura` | `if not _st13_bancada` |
-| 114 | `st_13_arquitetura` | `if _st13_bancada or not st_d13_idempotencia` |
-| 242 | `st_13_negociacao` | `if st_acordo_opcao == "base_primeiro"` |
-| 244 | `st_13_negociacao` | `else` |
+| 57 | `st_13_arquitetura` | `if st_viu_duplicado` |
+| 59 | `st_13_arquitetura` | `else` |
+| 65 | `st_13_arquitetura` | `if not renpy.is_skipping()` |
+| 69 | `st_13_arquitetura` | `if not _st13_bancada` |
+| 78 | `st_13_arquitetura` | `if _st13_bancada` |
+| 80 | `st_13_arquitetura` | `else` |
+| 84 | `st_13_arquitetura` | `if _st13_bancada and not renpy.is_skipping()` |
+| 87 | `st_13_arquitetura` | `else` |
+| 90 | `st_13_arquitetura` | `if not _st13_bancada` |
+| 120 | `st_13_arquitetura` | `if _st13_bancada or not st_d13_idempotencia` |
+| 264 | `st_13_negociacao` | `if st_acordo_opcao == "base_primeiro"` |
+| 266 | `st_13_negociacao` | `else` |
 
 </details>
 
@@ -1116,42 +1189,45 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 10 | `play music music_office_concentrated_2 fadein 1.0` |
-| 11 | `scene bg startup_coworking_manha` |
-| 17 | `show st_techlead neutral at center_zoom` |
-| 21 | `show st_mobile neutral at right_zoom` |
-| 25 | `show st_mentora neutral at left_zoom` |
-| 34 | `show expression "images/artifacts/st_diagrama_arquitetura.png" as st_diagrama at artefato_tela` |
-| 49 | `show st_techlead serious at center_zoom` |
-| 50 | `show st_mobile thinking at right_zoom` |
-| 90 | `show st_mobile serious at right_zoom` |
-| 99 | `show st_techlead neutral at center_zoom` |
-| 104 | `show st_techlead thinking at center_zoom` |
-| 111 | `show st_techlead neutral at center_zoom` |
-| 112 | `show st_mobile neutral at right_zoom` |
-| 121 | `show st_techlead thinking at center_zoom` |
-| 130 | `show st_mobile serious at right_zoom` |
-| 146 | `show st_techlead neutral at center_zoom` |
-| 150 | `show st_techlead serious at center_zoom` |
-| 166 | `scene bg startup_coworking_tarde` |
-| 171 | `show st_ceo neutral at right_zoom` |
-| 176 | `show st_mentora thinking at left_zoom` |
-| 177 | `show st_mobile thinking at center_zoom` |
-| 194 | `show st_mobile serious at center_zoom` |
-| 196 | `show st_ceo thinking at right_zoom` |
-| 198 | `show st_mentora serious at left_zoom` |
-| 204 | `show st_ceo thinking at right_zoom` |
-| 206 | `show st_mentora serious at left_zoom` |
-| 212 | `show st_ceo thinking at right_zoom` |
-| 214 | `show st_mobile neutral at center_zoom` |
-| 224 | `show st_mobile neutral at center_zoom` |
-| 226 | `show st_ceo thinking at right_zoom` |
-| 236 | `show st_mentora neutral at left_zoom` |
-| 237 | `show st_mobile neutral at center_zoom` |
-| 238 | `show st_ceo neutral at right_zoom` |
-| 261 | `show st_techlead neutral at center_zoom` |
-| 262 | `show st_mobile neutral at right_zoom` |
-| 276 | `show st_mobile thinking at right_zoom` |
-| 281 | `show st_mentora neutral at left_zoom` |
+| 11 | `scene bg startup_coworking_parede` |
+| 19 | `show st_techlead neutral at st_lugar("vidro")` |
+| 24 | `show st_mobile neutral at st_lugar("perto")` |
+| 28 | `show st_mentora neutral at st_lugar("meio")` |
+| 37 | `show expression "images/artifacts/st_diagrama_arquitetura.png" as st_diagrama at artefato_tela` |
+| 52 | `show st_techlead serious at st_lugar("vidro")` |
+| 53 | `show st_mobile thinking at st_lugar("perto")` |
+| 96 | `show st_mobile serious at st_lugar("perto")` |
+| 105 | `show st_techlead neutral at st_lugar("vidro")` |
+| 110 | `show st_techlead thinking at st_lugar("vidro")` |
+| 117 | `show st_techlead neutral at st_lugar("vidro")` |
+| 118 | `show st_mobile neutral at st_lugar("perto")` |
+| 130 | `show st_techlead thinking at st_lugar("vidro")` |
+| 140 | `show st_mobile serious at st_lugar("perto")` |
+| 156 | `show st_techlead neutral at st_lugar("vidro")` |
+| 160 | `show st_techlead serious at st_lugar("vidro")` |
+| 177 | `scene bg startup_coworking_tarde` |
+| 183 | `show st_ceo neutral at st_anda("longe", "corredor")` |
+| 193 | `scene bg startup_coworking_mesa_tarde` |
+| 194 | `show st_mentora thinking at st_lugar("entre")` |
+| 195 | `show st_mobile sentado at st_lugar("lado")` |
+| 196 | `show st_ceo mesa at st_lugar("apoio")` |
+| 216 | `show st_mobile sentado at st_lugar("lado")` |
+| 218 | `show st_ceo thinking at st_lugar("ponta")` |
+| 220 | `show st_mentora serious at st_lugar("entre")` |
+| 226 | `show st_ceo thinking at st_lugar("ponta")` |
+| 228 | `show st_mentora serious at st_lugar("entre")` |
+| 234 | `show st_ceo thinking at st_lugar("ponta")` |
+| 236 | `show st_mobile sentado at st_lugar("lado")` |
+| 246 | `show st_mobile sentado at st_lugar("lado")` |
+| 248 | `show st_ceo thinking at st_lugar("ponta")` |
+| 258 | `show st_mentora neutral at st_lugar("entre")` |
+| 259 | `show st_mobile sentado at st_lugar("lado")` |
+| 260 | `show st_ceo neutral at st_lugar("ponta")` |
+| 283 | `show st_techlead sentado at st_lugar("sentada")` |
+| 284 | `show st_mobile sentado at st_lugar("lado")` |
+| 298 | `show st_mobile sentado at st_lugar("lado")` |
+| 303 | `show st_mentora neutral at st_lugar("atras")` |
+| 315 | `scene bg startup_coworking_parede_tarde` |
 
 </details>
 
@@ -1163,9 +1239,10 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 64 | `st_13_arquitetura` | `call st_fluxo_bancada("rastro") from _st13_fluxo_rastro` |
-| 76 | `st_13_arquitetura` | `call pista_lembrar("st_p_tunel") from _pl_st13_idempotencia` |
-| 79 | `st_13_arquitetura` | `call st_fluxo_bancada("correcao") from _st13_fluxo_correcao` |
+| 67 | `st_13_arquitetura` | `call st_fluxo_bancada("rastro") from _st13_fluxo_rastro` |
+| 82 | `st_13_arquitetura` | `call pista_lembrar("st_p_tunel") from _pl_st13_idempotencia` |
+| 85 | `st_13_arquitetura` | `call st_fluxo_bancada("correcao") from _st13_fluxo_correcao` |
+| 174 | `st_13_arquitetura` | `call joice_cel_st_s4 from _jc_gancho_st_s4` |
 
 </details>
 
@@ -1187,12 +1264,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_14_comemoracao` · linha 31 | Monto a playlist com o Davi. | `add_friendship_point("st_mobile", 1)` |
-| `st_14_comemoracao` · linha 36 | Escrevo no quadro os nomes dos beta testers que mais mandaram feedback, com a Bia no topo. | `add_friendship_point("st_qualidade", 1)` |
-| `st_14_comemoracao` · linha 46 | Preparo o guaraná com gelo e os copos para todo mundo. | `add_friendship_point("st_mentora", 1)` |
-| `st_14_comemoracao` · linha 81 | “Aos mil, e aos que vão continuar usando.” | `add_friendship_point("st_techlead", 1)` |
-| `st_14_comemoracao` · linha 88 | “Ao time que me recebeu tão bem.” | `add_friendship_point("st_mentora", 1)` |
-| `st_14_comemoracao` · linha 95 | “Ao próximo bug que a gente vai achar antes do usuário.” | `add_friendship_point("st_qualidade", 1)` |
+| `st_14_comemoracao` · linha 35 | Monto a playlist com o Davi. | `add_friendship_point("st_mobile", 1)` |
+| `st_14_comemoracao` · linha 40 | Escrevo no quadro os nomes dos beta testers que mais mandaram feedback, com a Bia no topo. | `add_friendship_point("st_qualidade", 1)` |
+| `st_14_comemoracao` · linha 50 | Preparo o guaraná com gelo e os copos para todo mundo. | `add_friendship_point("st_mentora", 1)` |
+| `st_14_comemoracao` · linha 99 | “Aos mil, e aos que vão continuar usando.” | `add_friendship_point("st_techlead", 1)` |
+| `st_14_comemoracao` · linha 106 | “Ao time que me recebeu tão bem.” | `add_friendship_point("st_mentora", 1)` |
+| `st_14_comemoracao` · linha 113 | “Ao próximo bug que a gente vai achar antes do usuário.” | `add_friendship_point("st_qualidade", 1)` |
+| `st_14_lampada` · linha 194 | Achar a lâmpada queimada com o time. | `call jl_lampada_jogo from _jl_st_14_lampada_jogo`; `cam25_foco(0.80, 0.34, 1.08, t=1.6)`; `cam25_foco(0.50, 0.36, 1.10, t=1.6)`; `cam25_sai()` |
+| `st_14_lampada` · linha 211 | Deixar com [NOME_ST_TECHLEAD]. | Resposta: st_techlead "Deixa comigo. São uns quatro testes." |
 
 </details>
 
@@ -1204,7 +1283,8 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 119 | `st_14_comemoracao` | `if energia_cansaco()` |
+| 142 | `st_14_comemoracao` | `if energia_cansaco()` |
+| 157 | `st_14_comemoracao` | `if jl_feitos.get("lampada")` |
 
 </details>
 
@@ -1218,22 +1298,34 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 9 | `play music music_coffee_break_energized fadein 1.0` |
 | 10 | `scene bg startup_terraco_noite` |
-| 17 | `show st_ceo neutral at center_zoom` |
-| 22 | `show st_mobile neutral at right_zoom` |
-| 23 | `show st_mentora neutral at left_zoom` |
-| 39 | `show st_qualidade neutral at right_zoom` |
-| 60 | `show st_qualidade thinking at left_zoom` |
-| 61 | `show st_techlead neutral at right_zoom` |
-| 73 | `show st_ceo neutral at center_zoom` |
-| 83 | `show st_techlead neutral at right_zoom` |
-| 90 | `show st_mentora neutral at left_zoom` |
-| 97 | `show st_qualidade neutral at left_zoom` |
-| 111 | `$ rw_audio_direct("conversa")` |
-| 114 | `show st_techlead thinking at center_zoom` |
-| 129 | `play music music_home_dreamy fadein 1.5` |
-| 130 | `scene bg quarto_noite` |
-| 135 | `show st_estudante portrait at retrato_remoto` |
-| 144 | `scene black` |
+| 19 | `show st_ceo neutral at st_lugar("perto")` |
+| 26 | `show st_mentora neutral at st_lugar("meio") behind st_ceo` |
+| 27 | `show st_mobile neutral at st_lugar("caixa")` |
+| 43 | `show st_qualidade neutral at st_lugar("caixa")` |
+| 66 | `scene bg startup_terraco_mureta` |
+| 67 | `show st_mobile neutral at st_lugar("fundo")` |
+| 68 | `show st_ceo neutral at st_lugar("longe")` |
+| 69 | `show st_techlead mureta at st_lugar("mureta")` |
+| 70 | `show st_qualidade thinking at st_lugar("lado")` |
+| 87 | `scene bg startup_terraco_noite` |
+| 89 | `show st_ceo neutral at st_lugar("perto")` |
+| 101 | `show st_techlead neutral at st_lugar("caixa")` |
+| 108 | `show st_mentora neutral at st_lugar("caixa")` |
+| 115 | `show st_qualidade neutral at st_lugar("caixa")` |
+| 131 | `$ rw_audio_direct("conversa")` |
+| 132 | `scene bg startup_terraco_mureta` |
+| 136 | `show st_techlead mureta at st_lugar("mureta")` |
+| 153 | `play music music_home_dreamy fadein 1.5` |
+| 154 | `scene bg quarto_noite` |
+| 161 | `show st_estudante portrait at retrato_remoto` |
+| 170 | `scene black` |
+| 183 | `scene bg startup_terraco_apagado` |
+| 186 | `show st_techlead neutral at st_lugar("meio")` |
+| 187 | `show st_mobile thinking at st_lugar("caixa")` |
+| 199 | `scene bg startup_terraco_noite` |
+| 200 | `show st_techlead neutral at st_lugar("meio")` |
+| 201 | `show st_ceo neutral at st_lugar("caixa")` |
+| 217 | `scene bg startup_terraco_noite` |
 
 </details>
 
@@ -1245,8 +1337,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 134 | `st_14_comemoracao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135` |
-| 142 | `st_14_comemoracao` | `call screen contacts_screen` |
+| 61 | `st_14_comemoracao` | `call st_14_lampada from _jl_st_14_lampada` |
+| 128 | `st_14_comemoracao` | `call evolucao_vinicius_lata from _st14_vinicius_lata` |
+| 160 | `st_14_comemoracao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135` |
+| 168 | `st_14_comemoracao` | `call screen contacts_screen` |
+| 198 | `st_14_lampada` | `call jl_lampada_jogo from _jl_st_14_lampada_jogo` |
 
 </details>
 
@@ -1268,19 +1363,19 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_15_gestao` · `else` · linha 91 | Refaço o plano com os dois itens que a Bia confirmou como necessidade. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_15_gestao` · linha 110 | Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade. | `st_decidir("st_d15_riscos", True)` |
-| `st_15_gestao` · linha 114 | Resolver os riscos quando aparecerem; somos rápidos. | `st_decidir("st_d15_riscos", False)` |
-| `st_15_gestao` · linha 120 | Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um. | Resposta: st_mentora "Isso. Poucos riscos, cada um com alguém cuidando." |
-| `st_15_gestao` · linha 123 | Fazer uma planilha com todos os riscos possíveis, sem dono. | `st_decidir("st_d15_riscos", False)` |
-| `st_15_gestao` · linha 131 | Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um. | Resposta: st_mentora "Isso. Poucos riscos, cada um com alguém cuidando." |
-| `st_15_gestao` · linha 170 | Total de downloads. | `st_decidir("st_d15_metrica", False)` |
-| `st_15_gestao` · linha 176 | Escolho um número que mostre se o estudante voltou e confiou no total. | Resposta: st_ceo "Gente voltando e confiando. Isso responde a pergunta que todo fundo faz." |
-| `st_15_gestao` · linha 180 | Retenção semanal (estudantes que voltam a lançar gastos) e quantos fecharam o mês com o total conferido. | `st_decidir("st_d15_metrica", True)` |
-| `st_15_gestao` · linha 185 | Número de funcionalidades entregues. | `st_decidir("st_d15_metrica", False)` |
-| `st_15_gestao` · linha 193 | Escolho um número que mostre se o estudante voltou e confiou no total. | Resposta: st_ceo "Gente voltando e confiando. Isso responde a pergunta que todo fundo faz." |
-| `st_15_gestao` · linha 241 | “Com honestidade: a ansiedade aparece, mas o plano ajudou.” | `add_friendship_point("st_mentora", 1)` |
-| `st_15_gestao` · linha 247 | “Tudo tranquilo!” | Resposta: st_mentora "Que bom. Se mudar, me fala." |
+| `st_15_gestao` · `else` · linha 93 | Refaço o plano com os dois itens que a Bia confirmou como necessidade. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_15_gestao` · linha 115 | Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade. | `st_decidir("st_d15_riscos", True)` |
+| `st_15_gestao` · linha 119 | Resolver os riscos quando aparecerem; somos rápidos. | `st_decidir("st_d15_riscos", False)` |
+| `st_15_gestao` · linha 125 | Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um. | Resposta: st_mentora "Isso. Poucos riscos, cada um com alguém cuidando." |
+| `st_15_gestao` · linha 128 | Fazer uma planilha com todos os riscos possíveis, sem dono. | `st_decidir("st_d15_riscos", False)` |
+| `st_15_gestao` · linha 136 | Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um. | Resposta: st_mentora "Isso. Poucos riscos, cada um com alguém cuidando." |
+| `st_15_gestao` · linha 181 | Total de downloads. | `st_decidir("st_d15_metrica", False)` |
+| `st_15_gestao` · linha 187 | Escolho um número que mostre se o estudante voltou e confiou no total. | Resposta: st_ceo "Gente voltando e confiando. Isso responde a pergunta que todo fundo faz." |
+| `st_15_gestao` · linha 191 | Retenção semanal (estudantes que voltam a lançar gastos) e quantos fecharam o mês com o total conferido. | `st_decidir("st_d15_metrica", True)` |
+| `st_15_gestao` · linha 196 | Número de funcionalidades entregues. | `st_decidir("st_d15_metrica", False)` |
+| `st_15_gestao` · linha 206 | Escolho um número que mostre se o estudante voltou e confiou no total. | Resposta: st_ceo "Gente voltando e confiando. Isso responde a pergunta que todo fundo faz." |
+| `st_15_gestao` · linha 262 | “Com honestidade: a ansiedade aparece, mas o plano ajudou.” | `add_friendship_point("st_mentora", 1)` |
+| `st_15_gestao` · linha 268 | “Tudo tranquilo!” | Resposta: st_mentora "Que bom. Se mudar, me fala." |
 
 </details>
 
@@ -1294,12 +1389,12 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 |---|---|---|
 | 35 | `st_15_gestao` | `if st_acordo_opcao == "investigar_agora"` |
 | 37 | `st_15_gestao` | `else` |
-| 64 | `st_15_gestao` | `if st_plano_cobertura == len(ST_PLANO_NECESSARIOS)` |
-| 74 | `st_15_gestao` | `else` |
-| 81 | `st_15_gestao` | `if st_plano_cobertura == 0` |
-| 83 | `st_15_gestao` | `elif 0 not in st_plano_selecionados` |
-| 85 | `st_15_gestao` | `else` |
-| 209 | `st_15_gestao` | `if mentoria_passos.get("startup", 0) >= 3` |
+| 66 | `st_15_gestao` | `if st_plano_cobertura == len(ST_PLANO_NECESSARIOS)` |
+| 76 | `st_15_gestao` | `else` |
+| 83 | `st_15_gestao` | `if st_plano_cobertura == 0` |
+| 85 | `st_15_gestao` | `elif 0 not in st_plano_selecionados` |
+| 87 | `st_15_gestao` | `else` |
+| 223 | `st_15_gestao` | `if mentoria_passos.get("startup", 0) >= 3` |
 
 </details>
 
@@ -1313,45 +1408,50 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 10 | `play music music_office_focused fadein 1.0` |
 | 11 | `$ localidades_conteudo_limpar()` |
-| 12 | `scene bg casarao_reuniao_dia` |
-| 17 | `show st_mentora neutral at left_zoom` |
-| 18 | `show st_techlead neutral at center_zoom` |
-| 19 | `show st_mobile neutral at right_zoom` |
-| 42 | `show st_mentora thinking at left_zoom` |
-| 43 | `show st_qualidade neutral at right_zoom` |
-| 65 | `show st_mentora neutral at left_zoom` |
-| 70 | `show st_estudante portrait at retrato_remoto` |
-| 80 | `show st_estudante portrait at retrato_remoto` |
-| 88 | `show st_mentora serious at left_zoom` |
-| 100 | `show st_mentora neutral at left_zoom` |
-| 101 | `show st_mobile thinking at right_zoom` |
-| 116 | `show st_mobile serious at right_zoom` |
-| 125 | `show st_qualidade serious at center_zoom` |
-| 134 | `show st_mobile neutral at right_zoom` |
-| 149 | `show st_ceo neutral at right_zoom` |
-| 155 | `show expression "images/artifacts/st_painel_metricas.png" as st_painel at artefato_tela` |
-| 161 | `show st_ceo thinking at right_zoom` |
-| 162 | `show st_qualidade thinking at left_zoom` |
-| 172 | `show st_qualidade serious at left_zoom` |
-| 177 | `show st_ceo neutral at right_zoom` |
-| 182 | `show st_ceo neutral at right_zoom` |
-| 187 | `show st_techlead serious at center_zoom` |
-| 194 | `show st_ceo neutral at right_zoom` |
-| 197 | `show st_qualidade neutral at left_zoom` |
-| 204 | `show st_mentora neutral at center_zoom` |
-| 223 | `$ localidades_conteudo_limpar()` |
-| 224 | `scene bg startup_coworking_tarde` |
-| 229 | `$ localidades_conteudo_mostrar("coworking", "kanban")` |
-| 232 | `show st_mentora thinking at center_zoom` |
-| 243 | `show st_mentora neutral at center_zoom` |
-| 248 | `show st_mentora neutral at center_zoom` |
-| 263 | `play music music_home_reflecting fadein 1.5` |
-| 264 | `$ localidades_conteudo_limpar()` |
-| 265 | `scene bg quarto_noite` |
-| 274 | `play music music_home_dreamy fadein 1.0` |
-| 275 | `$ localidades_conteudo_limpar()` |
-| 276 | `scene black` |
-| 284 | `$ localidades_conteudo_limpar()` |
+| 12 | `scene bg casarao_reuniao_quadro` |
+| 17 | `show st_mentora neutral at st_lugar("quadro")` |
+| 18 | `show st_mobile neutral at st_lugar("mesa")` |
+| 19 | `show st_techlead sentado at st_lugar("sentado")` |
+| 42 | `show st_mentora thinking at st_lugar("quadro")` |
+| 43 | `show st_qualidade neutral at st_lugar("mesa")` |
+| 67 | `show st_mentora neutral at st_lugar("quadro")` |
+| 72 | `show st_estudante portrait at retrato_remoto` |
+| 82 | `show st_estudante portrait at retrato_remoto` |
+| 90 | `show st_mentora serious at st_lugar("quadro")` |
+| 102 | `show st_mentora neutral at st_lugar("quadro")` |
+| 104 | `show st_mobile thinking at st_lugar("mesa")` |
+| 121 | `show st_mobile serious at st_lugar("mesa")` |
+| 130 | `show st_qualidade serious at st_lugar("meio") behind st_mobile` |
+| 139 | `show st_mobile neutral at st_lugar("mesa")` |
+| 152 | `scene bg casarao_reuniao_dia` |
+| 156 | `show st_ceo neutral at st_anda("porta", "perto", 1.4)` |
+| 162 | `show expression "images/artifacts/st_painel_metricas.png" as st_painel at artefato_tela` |
+| 169 | `scene bg casarao_reuniao_mesa` |
+| 170 | `show st_qualidade sentada at st_lugar("frente")` |
+| 171 | `show st_ceo mesa at st_lugar("apoio")` |
+| 183 | `show st_qualidade sentada at st_lugar("frente")` |
+| 188 | `show st_ceo mesa at st_lugar("apoio")` |
+| 193 | `show st_ceo mesa at st_lugar("apoio")` |
+| 199 | `show st_techlead serious at st_lugar("janela") behind st_qualidade` |
+| 203 | `show st_ceo mesa at st_lugar("apoio")` |
+| 207 | `show st_ceo mesa at st_lugar("apoio")` |
+| 210 | `show st_qualidade sentada at st_lugar("frente")` |
+| 217 | `show st_mentora neutral at st_lugar("janela") behind st_qualidade` |
+| 239 | `$ localidades_conteudo_limpar()` |
+| 240 | `scene bg startup_coworking_tarde` |
+| 246 | `scene bg startup_coworking_mesa_tarde` |
+| 247 | `$ localidades_conteudo_mostrar("coworking", "kanban")` |
+| 251 | `show st_mentora sentada at st_lugar("lado")` |
+| 264 | `show st_mentora sentada at st_lugar("lado")` |
+| 269 | `show st_mentora sentada at st_lugar("lado")` |
+| 284 | `play music music_home_reflecting fadein 1.5` |
+| 285 | `$ localidades_conteudo_limpar()` |
+| 286 | `scene bg quarto_noite` |
+| 290 | `scene bg quarto_noite_mesa` |
+| 299 | `play music music_home_dreamy fadein 1.0` |
+| 300 | `$ localidades_conteudo_limpar()` |
+| 301 | `scene black` |
+| 310 | `$ localidades_conteudo_limpar()` |
 
 </details>
 
@@ -1363,17 +1463,18 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 55 | `st_15_gestao` | `call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2) from _st_15_plano_primeiro` |
-| 69 | `st_15_gestao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_gestao_67` |
-| 77 | `st_15_gestao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_gestao_75` |
-| 79 | `st_15_gestao` | `call st_kanban_ensaio_bia(st_plano_selecionados) from _st_15_ensaio_bia` |
-| 93 | `st_15_gestao` | `call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2, retomar=True) from _st_15_plano_revisao` |
-| 138 | `st_15_gestao` | `call screen av_documento_tela(anotacoes_documento("st_doc_riscos"))` |
-| 165 | `st_15_gestao` | `call pista_lembrar("st_p_bolsa") from _pl_st15_metrica` |
-| 214 | `st_15_gestao` | `call screen av_documento_tela(av_documentos_didaticos("startup")[0])` |
-| 228 | `st_15_gestao` | `call screen artefatos_vivos_tela(rota="startup", em_cena=True)` |
-| 258 | `st_15_gestao` | `call im_intermissao(5) from _im_startup_s5` |
-| 272 | `st_15_gestao` | `call screen contacts_screen` |
+| 57 | `st_15_gestao` | `call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2) from _st_15_plano_primeiro` |
+| 71 | `st_15_gestao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_gestao_67` |
+| 79 | `st_15_gestao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_gestao_75` |
+| 81 | `st_15_gestao` | `call st_kanban_ensaio_bia(st_plano_selecionados) from _st_15_ensaio_bia` |
+| 95 | `st_15_gestao` | `call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2, retomar=True) from _st_15_plano_revisao` |
+| 143 | `st_15_gestao` | `call screen av_documento_tela(anotacoes_documento("st_doc_riscos"))` |
+| 176 | `st_15_gestao` | `call pista_lembrar("st_p_bolsa") from _pl_st15_metrica` |
+| 230 | `st_15_gestao` | `call screen av_documento_tela(av_documentos_didaticos("startup")[0])` |
+| 244 | `st_15_gestao` | `call joice_cel_st_s5 from _jc_gancho_st_s5` |
+| 245 | `st_15_gestao` | `call screen artefatos_vivos_tela(rota="startup", em_cena=True)` |
+| 279 | `st_15_gestao` | `call im_intermissao(5) from _im_startup_s5` |
+| 297 | `st_15_gestao` | `call screen contacts_screen` |
 
 </details>
 
@@ -1395,20 +1496,20 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_16_codificacao` · linha 45 | Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno. | `st_escolher_abordagem("teste_pr")` |
-| `st_16_codificacao` · linha 51 | Codifico rápido e testo depois no celular do Davi. | `st_escolher_abordagem("rapida")` |
-| `st_16_codificacao` · linha 57 | Aproveito para reescrever a tela de gastos com uma biblioteca nova de animações. | `st_escolher_abordagem("reescrever")` |
-| `st_16_codificacao` · `if st_abordagem != "teste_pr"` · linha 71 | Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão. | `st_escolher_abordagem("teste_pr")` |
-| `st_16_codificacao` · `if universidade_estado_tema("criterio", "startup") == "preparada"` · linha 93 | Reler a pergunta da aula antes de abrir a bancada. | Resposta: "Na margem da folha você lê: “A tela diz que cancelou. O que a lista e o total da Bia mostram?”" |
-| `st_16_codificacao` · `if universidade_estado_tema("criterio", "startup") == "preparada"` · linha 98 | Abrir a bancada. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_16_codificacao` · linha 152 | O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes. | `st_decidir("st_d16_review", True)` |
-| `st_16_codificacao` · linha 160 | Aprovo: o CI passou e o Davi tem mais experiência. | `st_decidir("st_d16_review", False)` |
-| `st_16_codificacao` · linha 166 | Comento "isso está estranho, refaz". | `st_decidir("st_d16_review", False)` |
-| `st_16_codificacao` · `if not st_d16_review` · linha 180 | Aponto a linha, explico o risco e sugiro a correção. | Resposta: "{i}Você escreve: \"Linha 42: o log grava e-mail, descrição e valor do gasto. São dados pessoais e iriam para o monitoramento. Sugestão: registrar só o id e o status. Falta também um teste que envie o mesmo id duas vezes.\"{/i}" |
-| `st_16_codificacao` · linha 198 | "Valeu, ajustei o nome." | `add_friendship_point("st_mobile", 1)` |
-| `st_16_codificacao` · linha 203 | Explico por que escolhi o nome e pergunto o que ele acha. | `add_friendship_point("st_mobile", 1)` |
-| `st_16_codificacao` · linha 209 | Ajusto sem responder. | Resposta: st_mobile "Tudo certo, mas um \"ok\" ajuda a fechar a conversa." |
-| `st_16_codificacao` · `visível se pista_tem("st_p_leitor")` · linha 213 | "Ajustei. E lembrei do clube: no leitor de tela, a lixeira dizia só 'botão'." | `pista_usar("st_p_leitor")`; `add_friendship_point("st_mobile", 1)` |
+| `st_16_codificacao` · linha 50 | Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno. | `st_escolher_abordagem("teste_pr")` |
+| `st_16_codificacao` · linha 56 | Codifico rápido e testo depois no celular do Davi. | `st_escolher_abordagem("rapida")` |
+| `st_16_codificacao` · linha 62 | Aproveito para reescrever a tela de gastos com uma biblioteca nova de animações. | `st_escolher_abordagem("reescrever")` |
+| `st_16_codificacao` · `if st_abordagem != "teste_pr"` · linha 76 | Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão. | `st_escolher_abordagem("teste_pr")` |
+| `st_16_codificacao` · `if universidade_estado_tema("criterio", "startup") == "preparada"` · linha 98 | Reler a pergunta da aula antes de abrir a bancada. | Resposta: "Na margem da folha você lê: “A tela diz que cancelou. O que a lista e o total da Bia mostram?”" |
+| `st_16_codificacao` · `if universidade_estado_tema("criterio", "startup") == "preparada"` · linha 103 | Abrir a bancada. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_16_codificacao` · linha 163 | O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes. | `st_decidir("st_d16_review", True)` |
+| `st_16_codificacao` · linha 171 | Aprovo: o CI passou e o Davi tem mais experiência. | `st_decidir("st_d16_review", False)` |
+| `st_16_codificacao` · linha 177 | Comento "isso está estranho, refaz". | `st_decidir("st_d16_review", False)` |
+| `st_16_codificacao` · `if not st_d16_review` · linha 191 | Aponto a linha, explico o risco e sugiro a correção. | Resposta: "{i}Você escreve: \"Linha 42: o log grava e-mail, descrição e valor do gasto. São dados pessoais e iriam para o monitoramento. Sugestão: registrar só o id e o status. Falta também um teste que envie o mesmo id duas vezes.\"{/i}" |
+| `st_16_codificacao` · linha 209 | "Valeu, ajustei o nome." | `add_friendship_point("st_mobile", 1)` |
+| `st_16_codificacao` · linha 214 | Explico por que escolhi o nome e pergunto o que ele acha. | `add_friendship_point("st_mobile", 1)` |
+| `st_16_codificacao` · linha 220 | Ajusto sem responder. | Resposta: st_mobile "Tudo certo, mas um \"ok\" ajuda a fechar a conversa." |
+| `st_16_codificacao` · `visível se pista_tem("st_p_leitor")` · linha 224 | "Ajustei. E lembrei do clube: no leitor de tela, a lixeira dizia só 'botão'." | `pista_usar("st_p_leitor")`; `add_friendship_point("st_mobile", 1)` |
 
 </details>
 
@@ -1420,25 +1521,25 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 22 | `st_16_codificacao` | `if energia_cansaco()` |
-| 63 | `st_16_codificacao` | `if st_abordagem != "teste_pr"` |
-| 91 | `st_16_codificacao` | `if universidade_estado_tema("criterio", "startup") == "preparada"` |
-| 94 | `st_16_codificacao` | `if universidade_caderno["startup"]["criterio"]["ideia"] == "resposta_visivel"` |
-| 96 | `st_16_codificacao` | `else` |
-| 109 | `st_16_codificacao` | `if _st_comparacao` |
-| 113 | `st_16_codificacao` | `if _st_comparacao["presente"]` |
-| 115 | `st_16_codificacao` | `else` |
-| 117 | `st_16_codificacao` | `if _st_concluido` |
-| 119 | `st_16_codificacao` | `else` |
-| 172 | `st_16_codificacao` | `if not st_d16_review` |
-| 234 | `st_16_codificacao` | `if rast_lacuna_achada("st_rast_exclusao")` |
-| 236 | `st_16_codificacao` | `else` |
-| 253 | `st_16_codificacao` | `if st_oficina_gastos.get("concluido") and st_gastos_pronto()` |
-| 255 | `st_16_codificacao` | `else` |
-| 271 | `st_16_codificacao` | `if "st_p_leitor" in pistas_usadas` |
-| 274 | `st_16_codificacao` | `else` |
-| 277 | `st_16_codificacao` | `if st_abordagem_primeira == "teste_pr"` |
-| 279 | `st_16_codificacao` | `else` |
+| 25 | `st_16_codificacao` | `if energia_cansaco()` |
+| 68 | `st_16_codificacao` | `if st_abordagem != "teste_pr"` |
+| 96 | `st_16_codificacao` | `if universidade_estado_tema("criterio", "startup") == "preparada"` |
+| 99 | `st_16_codificacao` | `if universidade_caderno["startup"]["criterio"]["ideia"] == "resposta_visivel"` |
+| 101 | `st_16_codificacao` | `else` |
+| 114 | `st_16_codificacao` | `if _st_comparacao` |
+| 118 | `st_16_codificacao` | `if _st_comparacao["presente"]` |
+| 120 | `st_16_codificacao` | `else` |
+| 122 | `st_16_codificacao` | `if _st_concluido` |
+| 124 | `st_16_codificacao` | `else` |
+| 183 | `st_16_codificacao` | `if not st_d16_review` |
+| 245 | `st_16_codificacao` | `if rast_lacuna_achada("st_rast_exclusao")` |
+| 247 | `st_16_codificacao` | `else` |
+| 269 | `st_16_codificacao` | `if st_oficina_gastos.get("concluido") and st_gastos_pronto()` |
+| 271 | `st_16_codificacao` | `else` |
+| 290 | `st_16_codificacao` | `if "st_p_leitor" in pistas_usadas` |
+| 293 | `st_16_codificacao` | `else` |
+| 296 | `st_16_codificacao` | `if st_abordagem_primeira == "teste_pr"` |
+| 298 | `st_16_codificacao` | `else` |
 
 </details>
 
@@ -1452,44 +1553,48 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 10 | `play music music_office_concentrated_1 fadein 1.0` |
 | 11 | `scene bg startup_coworking_manha` |
-| 17 | `show st_mobile neutral at left_zoom` |
-| 18 | `show st_techlead neutral at right_zoom` |
-| 29 | `show expression "images/artifacts/st_app_gastos.png" as tela_app at artefato_tela` |
-| 36 | `show st_mobile neutral at left_zoom` |
-| 37 | `show st_techlead thinking at right_zoom` |
-| 47 | `show st_techlead neutral at right_zoom` |
-| 53 | `show st_techlead serious at right_zoom` |
-| 59 | `show st_mobile serious at left_zoom` |
-| 64 | `show st_techlead neutral at right_zoom` |
-| 86 | `show st_mobile neutral at left_zoom` |
-| 105 | `show st_mobile neutral at left_zoom` |
-| 129 | `scene bg startup_coworking_tarde` |
-| 135 | `show st_mobile neutral at left_zoom` |
-| 136 | `show st_techlead neutral at right_zoom` |
-| 146 | `show st_techlead thinking at right_zoom` |
-| 154 | `show st_mobile serious at left_zoom` |
-| 157 | `show st_techlead neutral at right_zoom` |
-| 162 | `show st_techlead serious at right_zoom` |
-| 168 | `show st_mobile serious at left_zoom` |
-| 173 | `show st_techlead neutral at right_zoom` |
-| 182 | `show st_mobile neutral at left_zoom` |
-| 185 | `show st_techlead neutral at right_zoom` |
-| 191 | `show st_mobile thinking at left_zoom` |
-| 200 | `show st_mobile neutral at left_zoom` |
-| 206 | `show st_mobile neutral at left_zoom` |
-| 210 | `show st_mobile neutral at left_zoom` |
-| 216 | `show st_mobile thinking at left_zoom` |
-| 227 | `show st_techlead thinking at center_zoom` |
-| 233 | `show st_techlead neutral at center_zoom` |
-| 245 | `show st_qualidade neutral at center_zoom` |
-| 251 | `show st_qualidade thinking at center_zoom` |
-| 258 | `scene bg startup_coworking_noite` |
-| 264 | `show st_mobile neutral at left_zoom` |
-| 265 | `show st_qualidade neutral at center_zoom` |
-| 266 | `show st_techlead neutral at right_zoom` |
-| 301 | `play music music_home_reflecting fadein 1.5` |
-| 303 | `scene bg quarto_noite` |
-| 316 | `scene black` |
+| 18 | `scene bg startup_coworking_janela` |
+| 19 | `show st_techlead neutral at st_lugar("atras")` |
+| 20 | `show st_mobile digitando at st_lugar("digitando")` |
+| 29 | `show st_mobile sentado at st_lugar("digitando")` |
+| 34 | `show expression "images/artifacts/st_app_gastos.png" as tela_app at artefato_tela` |
+| 41 | `show st_mobile sentado at st_lugar("digitando")` |
+| 42 | `show st_techlead thinking at st_lugar("atras")` |
+| 52 | `show st_techlead neutral at st_lugar("atras")` |
+| 58 | `show st_techlead serious at st_lugar("atras")` |
+| 64 | `show st_mobile sentado at st_lugar("digitando")` |
+| 69 | `show st_techlead neutral at st_lugar("atras")` |
+| 91 | `show st_mobile sentado at st_lugar("digitando")` |
+| 110 | `show st_mobile sentado at st_lugar("digitando")` |
+| 134 | `scene bg startup_coworking_janela_tarde` |
+| 135 | `show st_mobile digitando at st_lugar("digitando")` |
+| 141 | `show st_mobile sentado at st_lugar("digitando")` |
+| 143 | `show st_techlead neutral at st_lugar("atras")` |
+| 155 | `show st_techlead thinking at st_lugar("atras")` |
+| 165 | `show st_mobile sentado at st_lugar("digitando")` |
+| 168 | `show st_techlead neutral at st_lugar("atras")` |
+| 173 | `show st_techlead serious at st_lugar("atras")` |
+| 179 | `show st_mobile sentado at st_lugar("digitando")` |
+| 184 | `show st_techlead neutral at st_lugar("atras")` |
+| 193 | `show st_mobile sentado at st_lugar("digitando")` |
+| 196 | `show st_techlead neutral at st_lugar("atras")` |
+| 202 | `show st_mobile digitando at st_lugar("digitando")` |
+| 211 | `show st_mobile sentado at st_lugar("digitando")` |
+| 217 | `show st_mobile sentado at st_lugar("digitando")` |
+| 221 | `show st_mobile sentado at st_lugar("digitando")` |
+| 227 | `show st_mobile digitando at st_lugar("digitando")` |
+| 238 | `show st_techlead thinking at st_lugar("atras")` |
+| 244 | `show st_techlead neutral at st_lugar("atras")` |
+| 257 | `scene bg startup_coworking_tarde` |
+| 259 | `show st_qualidade neutral at st_anda("longe", "corredor")` |
+| 265 | `show st_qualidade thinking at st_lugar("corredor")` |
+| 276 | `scene bg startup_coworking_mesa_noite` |
+| 277 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 283 | `show st_techlead neutral at st_lugar("ponta")` |
+| 284 | `show st_mobile sentado at st_lugar("lado")` |
+| 321 | `play music music_home_reflecting fadein 1.5` |
+| 323 | `scene bg quarto_noite` |
+| 339 | `scene black` |
 
 </details>
 
@@ -1501,11 +1606,13 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 103 | `st_16_codificacao` | `call st_oficina_exclusao from _st16_oficina_exclusao` |
-| 232 | `st_16_codificacao` | `call rast_atividade("st_rast_exclusao") from _rast_st16` |
-| 288 | `st_16_codificacao` | `call st_reserva_transferencia from _st16_reserva_transferencia` |
-| 298 | `st_16_codificacao` | `call im_intermissao(6) from _im_startup_s6` |
-| 312 | `st_16_codificacao` | `call screen contacts_screen` |
+| 108 | `st_16_codificacao` | `call st_oficina_exclusao from _st16_oficina_exclusao` |
+| 243 | `st_16_codificacao` | `call rast_atividade("st_rast_exclusao") from _rast_st16` |
+| 308 | `st_16_codificacao` | `call st_reserva_transferencia from _st16_reserva_transferencia` |
+| 318 | `st_16_codificacao` | `call im_intermissao(6) from _im_startup_s6` |
+| 332 | `st_16_codificacao` | `call screen contacts_screen` |
+| 334 | `st_16_codificacao` | `call joice_projeto_startup from _joice_projeto_startup` |
+| 336 | `st_16_codificacao` | `call st_16b_duas_noites from _st_16b_duas_noites` |
 
 </details>
 
@@ -1527,23 +1634,23 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_17_testes_seguranca` · linha 43 | Simular dez vezes os cadastros e lançamentos de um dia normal, concentrados no horário do almoço, medindo se a lista abre em até 2 segundos. | `st_decidir("st_d17_carga", True)` |
-| `st_17_testes_seguranca` · linha 49 | Pedir para cinco colegas abrirem o app ao mesmo tempo. | `st_decidir("st_d17_carga", False)` |
-| `st_17_testes_seguranca` · linha 55 | Não precisa: serverless escala sozinho. | `st_decidir("st_d17_carga", False)` |
-| `st_17_testes_seguranca` · `if not st_d17_carga` · linha 69 | Reproduzo o volume e o horário do pico e meço contra a meta de 2 segundos. | Resposta: st_qualidade "Agora o resultado diz alguma coisa, passe ou falhe. Roda à tarde, depois dos outros testes." |
-| `st_17_testes_seguranca` · linha 97 | No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta; o app nunca pede senha do banco. | `st_decidir("st_d17_token", True)` |
-| `st_17_testes_seguranca` · linha 101 | No armazenamento comum do app, para facilitar. | `st_decidir("st_d17_token", False)` |
-| `st_17_testes_seguranca` · linha 107 | Pedir a senha do banco e guardá-la criptografada no servidor. | `st_decidir("st_d17_token", False)` |
-| `st_17_testes_seguranca` · `if not st_d17_token` · linha 120 | Uso o cofre do sistema e o consentimento da instituição, sem senha. | Resposta: st_techlead "Isso. Dado que você não guarda não vaza. E chave guardada no cofre vaza bem menos." |
-| `st_17_testes_seguranca` · linha 140 | Apagar conta e dados financeiros no prazo do RNF02, revogar consentimentos, manter só o que a lei obriga, e explicar isso a ela. | `st_decidir("st_d17_exclusao", True)` |
-| `st_17_testes_seguranca` · linha 145 | Desativar a conta, mas manter os gastos para métricas. | `st_decidir("st_d17_exclusao", False)` |
-| `st_17_testes_seguranca` · linha 151 | Apagar só do celular dela. | `st_decidir("st_d17_exclusao", False)` |
-| `st_17_testes_seguranca` · `if not st_d17_exclusao` · linha 164 | Apago nos dois lugares, revogo o consentimento e confirmo para a Bia. | Resposta: st_techlead "Isso. E vira uma tela de verdade: Configurações, Minha conta, Excluir conta. Com o prazo escrito." |
-| `st_17_testes_seguranca` · linha 207 | Peço à Lorena para reproduzirmos juntos. | `add_friendship_point("st_qualidade", 1)` |
-| `st_17_testes_seguranca` · linha 216 | Peço ao Otávio para olhar os logs da sincronização comigo. | `add_friendship_point("st_techlead", 1)` |
-| `st_17_testes_seguranca` · linha 226 | Tento resolver por conta própria até tarde. | `energia_gastar(2, _("ficou até tarde sozinho"))`; `im_hora_extra_somar(60)`; `call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233` |
-| `st_17_testes_seguranca` · `visível se rast_lacuna_achada("st_rast_exclusao")` · linha 242 | Rodar o teste que você pediu na semana passada | `add_friendship_point("st_qualidade", 0.5)` |
-| `st_17_testes_seguranca` · `visível se pista_tem("st_p_logs")` · linha 249 | Peço os logs ao Otávio e conferimos também o relatório de falhas que mandava o e-mail | `pista_usar("st_p_logs")`; `add_friendship_point("st_techlead", 1)` |
+| `st_17_testes_seguranca` · linha 46 | Simular dez vezes os cadastros e lançamentos de um dia normal, concentrados no horário do almoço, medindo se a lista abre em até 2 segundos. | `st_decidir("st_d17_carga", True)` |
+| `st_17_testes_seguranca` · linha 52 | Pedir para cinco colegas abrirem o app ao mesmo tempo. | `st_decidir("st_d17_carga", False)` |
+| `st_17_testes_seguranca` · linha 58 | Não precisa: serverless escala sozinho. | `st_decidir("st_d17_carga", False)` |
+| `st_17_testes_seguranca` · `if not st_d17_carga` · linha 72 | Reproduzo o volume e o horário do pico e meço contra a meta de 2 segundos. | Resposta: st_qualidade "Agora o resultado diz alguma coisa, passe ou falhe. Roda à tarde, depois dos outros testes." |
+| `st_17_testes_seguranca` · linha 106 | No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta; o app nunca pede senha do banco. | `st_decidir("st_d17_token", True)` |
+| `st_17_testes_seguranca` · linha 110 | No armazenamento comum do app, para facilitar. | `st_decidir("st_d17_token", False)` |
+| `st_17_testes_seguranca` · linha 116 | Pedir a senha do banco e guardá-la criptografada no servidor. | `st_decidir("st_d17_token", False)` |
+| `st_17_testes_seguranca` · `if not st_d17_token` · linha 129 | Uso o cofre do sistema e o consentimento da instituição, sem senha. | Resposta: st_techlead "Isso. Dado que você não guarda não vaza. E chave guardada no cofre vaza bem menos." |
+| `st_17_testes_seguranca` · linha 149 | Apagar conta e dados financeiros no prazo do RNF02, revogar consentimentos, manter só o que a lei obriga, e explicar isso a ela. | `st_decidir("st_d17_exclusao", True)` |
+| `st_17_testes_seguranca` · linha 154 | Desativar a conta, mas manter os gastos para métricas. | `st_decidir("st_d17_exclusao", False)` |
+| `st_17_testes_seguranca` · linha 160 | Apagar só do celular dela. | `st_decidir("st_d17_exclusao", False)` |
+| `st_17_testes_seguranca` · `if not st_d17_exclusao` · linha 173 | Apago nos dois lugares, revogo o consentimento e confirmo para a Bia. | Resposta: st_techlead "Isso. E vira uma tela de verdade: Configurações, Minha conta, Excluir conta. Com o prazo escrito." |
+| `st_17_testes_seguranca` · linha 220 | Peço à Lorena para reproduzirmos juntos. | `add_friendship_point("st_qualidade", 1)` |
+| `st_17_testes_seguranca` · linha 229 | Peço ao Otávio para olhar os logs da sincronização comigo. | `add_friendship_point("st_techlead", 1)` |
+| `st_17_testes_seguranca` · linha 239 | Tento resolver por conta própria até tarde. | `energia_gastar(2, _("ficou até tarde sozinho"))`; `im_hora_extra_somar(60)`; `call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233`; `st_bug_adiado = True` |
+| `st_17_testes_seguranca` · `visível se rast_lacuna_achada("st_rast_exclusao")` · linha 256 | Rodar o teste que você pediu na semana passada | `add_friendship_point("st_qualidade", 0.5)` |
+| `st_17_testes_seguranca` · `visível se pista_tem("st_p_logs")` · linha 263 | Peço os logs ao Otávio e conferimos também o relatório de falhas que mandava o e-mail | `pista_usar("st_p_logs")`; `add_friendship_point("st_techlead", 1)` |
 
 </details>
 
@@ -1555,19 +1662,22 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 22 | `st_17_testes_seguranca` | `if st_oficina_gastos` |
-| 23 | `st_17_testes_seguranca` | `if st_oficina_gastos.get("concluido") and st_gastos_pronto()` |
-| 25 | `st_17_testes_seguranca` | `else` |
-| 27 | `st_17_testes_seguranca` | `if energia_cansaco()` |
-| 35 | `st_17_testes_seguranca` | `if rast_lacuna_achada("st_rast_exclusao")` |
-| 61 | `st_17_testes_seguranca` | `if not st_d17_carga` |
-| 73 | `st_17_testes_seguranca` | `if st_d17_carga` |
-| 79 | `st_17_testes_seguranca` | `else` |
-| 85 | `st_17_testes_seguranca` | `if st_acordo_opcao == "investigar_agora"` |
-| 87 | `st_17_testes_seguranca` | `else` |
-| 113 | `st_17_testes_seguranca` | `if not st_d17_token` |
-| 157 | `st_17_testes_seguranca` | `if not st_d17_exclusao` |
-| 201 | `st_17_testes_seguranca` | `if not rast_lacuna_achada("st_rast_exclusao")` |
+| 25 | `st_17_testes_seguranca` | `if st_oficina_gastos` |
+| 26 | `st_17_testes_seguranca` | `if st_oficina_gastos.get("concluido") and st_gastos_pronto()` |
+| 28 | `st_17_testes_seguranca` | `else` |
+| 30 | `st_17_testes_seguranca` | `if energia_cansaco()` |
+| 38 | `st_17_testes_seguranca` | `if rast_lacuna_achada("st_rast_exclusao")` |
+| 64 | `st_17_testes_seguranca` | `if not st_d17_carga` |
+| 76 | `st_17_testes_seguranca` | `if st_d17_carga` |
+| 82 | `st_17_testes_seguranca` | `else` |
+| 93 | `st_17_testes_seguranca` | `if st_acordo_opcao == "investigar_agora"` |
+| 95 | `st_17_testes_seguranca` | `else` |
+| 122 | `st_17_testes_seguranca` | `if not st_d17_token` |
+| 166 | `st_17_testes_seguranca` | `if not st_d17_exclusao` |
+| 204 | `st_17_testes_seguranca` | `if not st_d17_carga` |
+| 213 | `st_17_testes_seguranca` | `if not rast_lacuna_achada("st_rast_exclusao")` |
+| 275 | `st_17_testes_seguranca` | `if not st_bug_adiado` |
+| 297 | `st_17_testes_seguranca` | `if st_bug_adiado` |
 
 </details>
 
@@ -1581,37 +1691,38 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 10 | `play music music_office_concentrated_2 fadein 1.0` |
 | 11 | `scene bg startup_coworking_manha` |
-| 17 | `show st_qualidade neutral at left_zoom` |
-| 18 | `show st_techlead neutral at right_zoom` |
-| 29 | `show st_qualidade thinking at left_zoom` |
-| 45 | `show st_qualidade neutral at left_zoom` |
-| 51 | `show st_qualidade serious at left_zoom` |
-| 57 | `show st_techlead serious at right_zoom` |
-| 62 | `show st_qualidade thinking at left_zoom` |
-| 70 | `show st_qualidade neutral at left_zoom` |
-| 76 | `show st_techlead thinking at right_zoom` |
-| 82 | `show st_techlead neutral at right_zoom` |
-| 103 | `show st_techlead serious at right_zoom` |
-| 109 | `show st_techlead serious at right_zoom` |
-| 114 | `show st_techlead thinking at right_zoom` |
-| 121 | `show st_techlead neutral at right_zoom` |
-| 128 | `show st_estudante portrait at retrato_remoto` |
-| 134 | `show st_qualidade neutral at left_zoom` |
-| 147 | `show st_techlead serious at right_zoom` |
-| 153 | `show st_qualidade serious at left_zoom` |
-| 158 | `show st_techlead thinking at right_zoom` |
-| 165 | `show st_techlead neutral at right_zoom` |
-| 171 | `show st_estudante portrait at retrato_remoto` |
-| 189 | `scene bg startup_coworking_tarde` |
-| 197 | `show st_qualidade serious at left_zoom` |
-| 209 | `show st_qualidade neutral at left_zoom` |
-| 218 | `show st_techlead neutral at right_zoom` |
-| 228 | `scene bg startup_coworking_noite` |
-| 235 | `show st_qualidade portrait at retrato_remoto` |
-| 252 | `show st_techlead neutral at right_zoom` |
-| 262 | `play music music_home_reflecting fadein 1.5` |
-| 263 | `scene bg quarto_noite` |
-| 276 | `scene black` |
+| 15 | `scene bg startup_coworking_chegada` |
+| 16 | `show st_techlead sentado at st_lugar("ponta_sentada")` |
+| 17 | `show st_qualidade sentada at st_lugar("lado")` |
+| 32 | `show st_qualidade sentada at st_lugar("lado")` |
+| 48 | `show st_qualidade sentada at st_lugar("lado")` |
+| 54 | `show st_qualidade sentada at st_lugar("lado")` |
+| 60 | `show st_techlead sentado at st_lugar("ponta_sentada")` |
+| 65 | `show st_qualidade sentada at st_lugar("lado")` |
+| 73 | `show st_qualidade sentada at st_lugar("lado")` |
+| 79 | `show st_techlead sentado at st_lugar("ponta_sentada")` |
+| 88 | `show st_techlead neutral at st_lugar("ponta")` |
+| 112 | `show st_techlead serious at st_lugar("ponta")` |
+| 118 | `show st_techlead serious at st_lugar("ponta")` |
+| 123 | `show st_techlead thinking at st_lugar("ponta")` |
+| 130 | `show st_techlead neutral at st_lugar("ponta")` |
+| 137 | `show st_estudante portrait at retrato_remoto` |
+| 143 | `show st_qualidade sentada at st_lugar("lado")` |
+| 156 | `show st_techlead serious at st_lugar("ponta")` |
+| 162 | `show st_qualidade sentada at st_lugar("lado")` |
+| 167 | `show st_techlead thinking at st_lugar("ponta")` |
+| 174 | `show st_techlead neutral at st_lugar("ponta")` |
+| 180 | `show st_estudante portrait at retrato_remoto` |
+| 199 | `scene bg startup_coworking_janela_tarde` |
+| 200 | `show st_qualidade sentada at st_lugar("digitando")` |
+| 222 | `show st_qualidade sentada at st_lugar("digitando")` |
+| 231 | `show st_techlead neutral at st_lugar("atras")` |
+| 241 | `scene bg startup_coworking_noite` |
+| 248 | `show st_qualidade portrait at retrato_remoto` |
+| 266 | `show st_techlead neutral at st_lugar("atras")` |
+| 280 | `play music music_home_reflecting fadein 1.5` |
+| 281 | `scene bg quarto_noite` |
+| 294 | `scene black` |
 
 </details>
 
@@ -1623,12 +1734,13 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 38 | `st_17_testes_seguranca` | `call pista_lembrar("st_p_conexoes") from _pl_st17_carga` |
-| 127 | `st_17_testes_seguranca` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_17_testes_seguranca_128` |
-| 170 | `st_17_testes_seguranca` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_17_testes_seguranca_170` |
-| 187 | `st_17_testes_seguranca` | `call im_intermissao(7) from _im_startup_s7` |
-| 234 | `st_17_testes_seguranca` | `call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233` |
-| 272 | `st_17_testes_seguranca` | `call screen contacts_screen` |
+| 41 | `st_17_testes_seguranca` | `call pista_lembrar("st_p_conexoes") from _pl_st17_carga` |
+| 136 | `st_17_testes_seguranca` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_17_testes_seguranca_128` |
+| 179 | `st_17_testes_seguranca` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_17_testes_seguranca_170` |
+| 196 | `st_17_testes_seguranca` | `call im_intermissao(7) from _im_startup_s7` |
+| 247 | `st_17_testes_seguranca` | `call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233` |
+| 277 | `st_17_testes_seguranca` | `call encontro_vinicius from _st17_encontro_vinicius` |
+| 290 | `st_17_testes_seguranca` | `call screen contacts_screen` |
 
 </details>
 
@@ -1650,15 +1762,17 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_18_lancamento` · linha 34 | Enviar às lojas com antecedência, liberar aos poucos (10%, depois 50%, depois 100%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista. | `st_decidir("st_d18_rollout", True)` |
-| `st_18_lancamento` · linha 40 | Liberar para 100% hoje à noite, de uma vez, para os números subirem antes do demo day. | `st_decidir("st_d18_rollout", False)` |
-| `st_18_lancamento` · linha 46 | Esperar o demo day passar para lançar com calma. | `st_decidir("st_d18_rollout", False)` |
-| `st_18_lancamento` · `if not st_d18_rollout` · linha 60 | Libero em etapas, com a novidade desligável e o painel aberto. | Resposta: st_mentora "Isso. Dez por cento hoje, metade amanhã, todo mundo na quarta cedo, se o painel deixar." |
-| `st_18_lancamento` · linha 176 | Ensaio a fala da Bia com a Tainá. | `add_friendship_point("st_mentora", 1)` |
-| `st_18_lancamento` · linha 184 | Confiro o painel de métricas com o Otávio. | `add_friendship_point("st_techlead", 1)` |
-| `st_18_lancamento` · linha 191 | Testo o celular da demo com o Davi. | `add_friendship_point("st_mobile", 1)` |
-| `st_18_lancamento` · linha 198 | Reviso com a Lorena se os slides têm contraste e legenda. | `add_friendship_point("st_qualidade", 1)` |
-| `st_18_lancamento` · `visível se pista_tem("st_p_retencao")` · linha 205 | Ensaio com o Vinícius e a Tainá a resposta sobre retenção, a única pergunta do ensaio na Maré | `pista_usar("st_p_retencao")`; `add_friendship_point("st_mentora", 1)`; `add_friendship_point("st_ceo", 0.5)` |
+| `st_18_lancamento` · linha 39 | Enviar às lojas com antecedência, liberar aos poucos (10%, depois 50%, depois 100%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista. | `st_decidir("st_d18_rollout", True)` |
+| `st_18_lancamento` · linha 45 | Liberar para 100% hoje à noite, de uma vez, para os números subirem antes do demo day. | `st_decidir("st_d18_rollout", False)` |
+| `st_18_lancamento` · linha 51 | Esperar o demo day passar para lançar com calma. | `st_decidir("st_d18_rollout", False)` |
+| `st_18_lancamento` · `if not st_d18_rollout` · linha 65 | Libero em etapas, com a novidade desligável e o painel aberto. | Resposta: st_mentora "Isso. Dez por cento hoje, metade amanhã, todo mundo na quarta cedo, se o painel deixar." |
+| `st_18_lancamento` · linha 198 | Ensaio a fala da Bia com a Tainá. | `add_friendship_point("st_mentora", 1)` |
+| `st_18_lancamento` · linha 206 | Confiro o painel de métricas com o Otávio. | `add_friendship_point("st_techlead", 1)` |
+| `st_18_lancamento` · linha 213 | Testo o celular da demo com o Davi. | `add_friendship_point("st_mobile", 1)` |
+| `st_18_lancamento` · linha 220 | Reviso com a Lorena se os slides têm contraste e legenda. | `add_friendship_point("st_qualidade", 1)` |
+| `st_18_lancamento` · `visível se pista_tem("st_p_retencao")` · linha 227 | Ensaio com o Vinícius e a Tainá a resposta sobre retenção, a única pergunta do ensaio na Maré | `pista_usar("st_p_retencao")`; `add_friendship_point("st_mentora", 1)`; `add_friendship_point("st_ceo", 0.5)` |
+| `st_18_foto` · linha 481 | Escolher a foto da equipe | `call jc_foto_jogo("startup") from _jc_st_18_foto_jogo` |
+| `st_18_foto` · linha 490 | Deixar que [NOME_ST_MENTORA] escolha | Resposta: "{i}O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}" |
 
 </details>
 
@@ -1670,33 +1784,33 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 24 | `st_18_lancamento` | `if energia_cansaco()` |
-| 52 | `st_18_lancamento` | `if not st_d18_rollout` |
-| 77 | `st_18_lancamento` | `if st_d17_exclusao` |
-| 82 | `st_18_lancamento` | `else` |
-| 116 | `st_18_lancamento` | `if st_d17_carga` |
-| 121 | `st_18_lancamento` | `else` |
-| 242 | `st_18_lancamento` | `if "st_p_retencao" in pistas_usadas` |
-| 247 | `st_18_lancamento` | `if st_acordo_opcao == "investigar_agora"` |
-| 249 | `st_18_lancamento` | `else` |
-| 273 | `st_18_lancamento` | `if _st_entrega` |
-| 274 | `st_18_lancamento` | `if projeto_avaliar("startup")["status"] == "consistente"` |
-| 276 | `st_18_lancamento` | `else` |
-| 278 | `st_18_lancamento` | `if mentoria_conq_startup` |
-| 300 | `st_18_lancamento` | `if _st_status == "consistente"` |
-| 302 | `st_18_lancamento` | `elif _st_status == "revisao"` |
-| 304 | `st_18_lancamento` | `elif _st_status == "pendente"` |
-| 306 | `st_18_lancamento` | `else` |
-| 310 | `st_18_lancamento` | `if _st_reserva["estado"] == "concluido"` |
-| 311 | `st_18_lancamento` | `if _st_reserva["defeito_visto"]` |
-| 313 | `st_18_lancamento` | `else` |
-| 315 | `st_18_lancamento` | `elif _st_reserva["estado"] == "pendente"` |
-| 317 | `st_18_lancamento` | `if _st_reserva["estado"] != "nao_feito" or universidade_estado_tema("criterio", "startup") != "nova"` |
-| 324 | `st_18_lancamento` | `if get_friendship_point("st_mentora") >= 6` |
-| 331 | `st_18_lancamento` | `if get_friendship_point("st_techlead") >= 6` |
-| 338 | `st_18_lancamento` | `if get_friendship_point("st_mobile") >= 6` |
-| 345 | `st_18_lancamento` | `if get_friendship_point("st_qualidade") >= 6` |
-| 352 | `st_18_lancamento` | `if st_conq_equipe` |
+| 26 | `st_18_lancamento` | `if energia_cansaco()` |
+| 57 | `st_18_lancamento` | `if not st_d18_rollout` |
+| 90 | `st_18_lancamento` | `if st_d17_exclusao` |
+| 95 | `st_18_lancamento` | `else` |
+| 131 | `st_18_lancamento` | `if st_d17_carga` |
+| 136 | `st_18_lancamento` | `else` |
+| 275 | `st_18_lancamento` | `if "st_p_retencao" in pistas_usadas` |
+| 280 | `st_18_lancamento` | `if st_acordo_opcao == "investigar_agora"` |
+| 282 | `st_18_lancamento` | `else` |
+| 323 | `st_18_lancamento` | `if _st_entrega` |
+| 324 | `st_18_lancamento` | `if projeto_avaliar("startup")["status"] == "consistente"` |
+| 326 | `st_18_lancamento` | `else` |
+| 328 | `st_18_lancamento` | `if mentoria_conq_startup` |
+| 360 | `st_18_lancamento` | `if _st_status == "consistente"` |
+| 362 | `st_18_lancamento` | `elif _st_status == "revisao"` |
+| 364 | `st_18_lancamento` | `elif _st_status == "pendente"` |
+| 366 | `st_18_lancamento` | `else` |
+| 370 | `st_18_lancamento` | `if _st_reserva["estado"] == "concluido"` |
+| 371 | `st_18_lancamento` | `if _st_reserva["defeito_visto"]` |
+| 373 | `st_18_lancamento` | `else` |
+| 375 | `st_18_lancamento` | `elif _st_reserva["estado"] == "pendente"` |
+| 377 | `st_18_lancamento` | `if _st_reserva["estado"] != "nao_feito" or universidade_estado_tema("criterio", "startup") != "nova"` |
+| 384 | `st_18_lancamento` | `if get_friendship_point("st_mentora") >= 6` |
+| 392 | `st_18_lancamento` | `if get_friendship_point("st_techlead") >= 6` |
+| 400 | `st_18_lancamento` | `if get_friendship_point("st_mobile") >= 6` |
+| 408 | `st_18_lancamento` | `if get_friendship_point("st_qualidade") >= 6` |
+| 418 | `st_18_lancamento` | `if st_conq_equipe` |
 
 </details>
 
@@ -1711,59 +1825,77 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 10 | `play music music_office_motivated fadein 1.0` |
 | 11 | `$ localidades_conteudo_limpar()` |
 | 12 | `scene bg startup_coworking_manha` |
-| 18 | `show st_mentora neutral at left_zoom` |
-| 19 | `show st_mobile neutral at center_zoom` |
-| 20 | `show st_techlead neutral at right_zoom` |
-| 36 | `show st_techlead neutral at right_zoom` |
-| 42 | `show st_techlead serious at right_zoom` |
-| 48 | `show st_mentora serious at left_zoom` |
-| 53 | `show st_mobile thinking at center_zoom` |
-| 61 | `show st_mentora neutral at left_zoom` |
-| 64 | `show st_mobile neutral at center_zoom` |
-| 74 | `show st_qualidade neutral at left_zoom` |
-| 96 | `play music music_office_concentrated_2 fadein 1.0` |
-| 97 | `$ localidades_conteudo_limpar()` |
-| 100 | `scene bg startup_coworking_tarde` |
-| 105 | `show expression "images/artifacts/st_painel_metricas.png" as tela_painel at artefato_tela` |
-| 110 | `$ localidades_conteudo_mostrar("coworking", "metricas")` |
-| 112 | `show st_qualidade thinking at left_zoom` |
-| 113 | `show st_techlead thinking at right_zoom` |
-| 122 | `$ rw_audio_direct("problema")` |
-| 125 | `show st_mobile serious at center_zoom` |
-| 131 | `$ rw_audio_direct("recuperacao")` |
-| 146 | `$ localidades_conteudo_limpar()` |
-| 148 | `scene bg transito_tarde` |
-| 154 | `$ localidades_conteudo_limpar()` |
-| 156 | `scene bg demo_day_auditorio` |
-| 162 | `show st_ceo neutral at left_zoom` |
-| 163 | `show st_estudante neutral at right_zoom` |
-| 178 | `show st_mentora neutral at left_zoom` |
-| 179 | `show st_estudante neutral at right_zoom` |
-| 186 | `show st_techlead neutral at right_zoom` |
-| 193 | `show st_mobile neutral at center_zoom` |
-| 200 | `show st_qualidade thinking at left_zoom` |
-| 209 | `show st_mentora neutral at left_zoom` |
-| 210 | `show st_ceo thinking at right_zoom` |
-| 224 | `show bg demo_day_auditorio at demoday_luz(0.62)` |
-| 229 | `show st_ceo neutral at demoday_palco` |
-| 255 | `show st_estudante neutral at demoday_palco` |
-| 258 | `$ cg_mostrar("u5")` |
-| 291 | `show bg demo_day_auditorio at demoday_luz(1.0)` |
-| 296 | `show st_mentora neutral at center_zoom` |
-| 298 | `$ rw_audio_direct("resultado")` |
-| 325 | `show st_mentora neutral at left_zoom` |
-| 332 | `show st_techlead neutral at right_zoom` |
-| 339 | `show st_mobile neutral at left_zoom` |
-| 346 | `show st_qualidade neutral at right_zoom` |
-| 353 | `show st_mentora neutral at left_zoom` |
-| 354 | `show st_mobile neutral at center_zoom` |
-| 355 | `show st_techlead neutral at right_zoom` |
-| 366 | `play music music_home_reflecting fadein 1.5` |
-| 368 | `$ localidades_conteudo_limpar()` |
-| 369 | `scene bg quarto_noite` |
-| 382 | `$ localidades_conteudo_limpar()` |
-| 383 | `scene black` |
-| 391 | `$ localidades_conteudo_limpar()` |
+| 19 | `show st_techlead neutral at st_lugar("canto")` |
+| 20 | `show st_mobile neutral at st_lugar("passagem")` |
+| 21 | `show st_mentora neutral at st_lugar("frente")` |
+| 41 | `show st_techlead neutral at st_lugar("canto")` |
+| 47 | `show st_techlead serious at st_lugar("canto")` |
+| 53 | `show st_mentora serious at st_lugar("frente")` |
+| 58 | `show st_mobile thinking at st_lugar("passagem")` |
+| 66 | `show st_mentora neutral at st_lugar("frente")` |
+| 69 | `show st_mobile neutral at st_lugar("passagem")` |
+| 83 | `scene bg startup_coworking_chegada` |
+| 84 | `show st_techlead neutral at st_lugar("ponta")` |
+| 85 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 86 | `show st_mobile sentado at st_lugar("lado")` |
+| 110 | `play music music_office_concentrated_2 fadein 1.0` |
+| 111 | `$ localidades_conteudo_limpar()` |
+| 114 | `scene bg startup_coworking_tarde` |
+| 119 | `show expression "images/artifacts/st_painel_metricas.png" as tela_painel at artefato_tela` |
+| 124 | `scene bg startup_coworking_mesa_tarde` |
+| 125 | `$ localidades_conteudo_mostrar("coworking", "metricas")` |
+| 126 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 127 | `show st_techlead thinking at st_lugar("ponta")` |
+| 137 | `$ rw_audio_direct("problema")` |
+| 140 | `show st_mobile sentado at st_lugar("lado")` |
+| 146 | `$ rw_audio_direct("recuperacao")` |
+| 162 | `$ localidades_conteudo_limpar()` |
+| 164 | `scene bg transito_tarde` |
+| 170 | `$ localidades_conteudo_limpar()` |
+| 172 | `scene bg demo_day_auditorio` |
+| 179 | `show st_ceo neutral at st_lugar("fila")` |
+| 180 | `show st_estudante neutral at st_lugar("fila_direita")` |
+| 191 | `scene bg demo_day_coxia` |
+| 200 | `show st_mentora neutral at st_lugar("lado")` |
+| 201 | `show st_estudante neutral at st_lugar("perto")` |
+| 208 | `show st_techlead neutral at st_lugar("perto")` |
+| 215 | `show st_mobile neutral at st_lugar("lado")` |
+| 222 | `show st_qualidade thinking at st_lugar("perto")` |
+| 231 | `show st_mentora neutral at st_lugar("lado")` |
+| 232 | `show st_ceo thinking at st_lugar("perto")` |
+| 247 | `show bg demo_day_coxia at demoday_luz(0.62)` |
+| 252 | `show st_ceo neutral at st_anda("longe", "pulpito", 1.6)` |
+| 263 | `scene bg demo_day_auditorio` |
+| 267 | `show st_ceo neutral at demoday_palco` |
+| 287 | `scene bg demo_day_coxia` |
+| 288 | `show bg demo_day_coxia at demoday_luz(0.62)` |
+| 290 | `show st_ceo neutral at st_lugar("pulpito")` |
+| 296 | `show st_ceo neutral at st_anda("pulpito", "longe", 1.4)` |
+| 298 | `show st_estudante neutral at st_anda("perto", "lado", 1.4)` |
+| 307 | `$ cg_mostrar("u5")` |
+| 311 | `show st_ceo neutral at st_lugar("longe")` |
+| 312 | `show st_estudante neutral at st_lugar("lado")` |
+| 334 | `scene bg demo_day_auditorio` |
+| 337 | `show st_estudante neutral at demoday_palco` |
+| 354 | `scene bg demo_day_coxia` |
+| 356 | `show st_mentora neutral at st_lugar("lado")` |
+| 358 | `$ rw_audio_direct("resultado")` |
+| 385 | `show st_mentora neutral at st_lugar("lado")` |
+| 393 | `show st_techlead neutral at st_lugar("perto")` |
+| 401 | `show st_mobile neutral at st_lugar("lado")` |
+| 409 | `show st_qualidade neutral at st_lugar("perto")` |
+| 419 | `show st_mentora neutral at st_lugar("perto")` |
+| 420 | `show st_mobile neutral at st_lugar("lado")` |
+| 421 | `show st_techlead neutral at st_lugar("longe")` |
+| 435 | `play music music_home_reflecting fadein 1.5` |
+| 437 | `$ localidades_conteudo_limpar()` |
+| 439 | `scene bg quarto_noite` |
+| 454 | `$ localidades_conteudo_limpar()` |
+| 455 | `scene black` |
+| 463 | `$ localidades_conteudo_limpar()` |
+| 472 | `show st_mentora neutral at st_lugar("lado")` |
+| 473 | `show st_ceo positive at st_lugar("perto")` |
+| 485 | `show st_ceo corrida at foto_vem(1330, 1072, 0.62)` |
 
 </details>
 
@@ -1775,12 +1907,17 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 29 | `st_18_lancamento` | `call pista_lembrar("st_p_loja") from _pl_st18_rollout` |
-| 142 | `st_18_lancamento` | `call im_intermissao(8) from _im_startup_s8` |
-| 238 | `st_18_lancamento` | `call screen av_documento_tela(notebook_documento("st_doc_coorte"))` |
-| 265 | `st_18_lancamento` | `call screen projeto_painel("startup", em_cena=True, publicar=True)` |
-| 271 | `st_18_lancamento` | `call screen st_produto_previa` |
-| 378 | `st_18_lancamento` | `call screen contacts_screen` |
+| 34 | `st_18_lancamento` | `call pista_lembrar("st_p_loja") from _pl_st18_rollout` |
+| 158 | `st_18_lancamento` | `call im_intermissao(8) from _im_startup_s8` |
+| 245 | `st_18_lancamento` | `call evolucao_vinicius_caderno from _st18_vinicius_caderno` |
+| 257 | `st_18_lancamento` | `call evolucao_vinicius_palco from _st18_vinicius_palco` |
+| 271 | `st_18_lancamento` | `call screen av_documento_tela(notebook_documento("st_doc_coorte"))` |
+| 315 | `st_18_lancamento` | `call screen projeto_painel("startup", em_cena=True, publicar=True)` |
+| 321 | `st_18_lancamento` | `call screen st_produto_previa` |
+| 416 | `st_18_lancamento` | `call evolucao_vinicius_despedida from _st18_vinicius_despedida` |
+| 433 | `st_18_lancamento` | `call st_18_foto from _jc_st_18_foto` |
+| 450 | `st_18_lancamento` | `call screen contacts_screen` |
+| 489 | `st_18_foto` | `call jc_foto_jogo("startup") from _jc_st_18_foto_jogo` |
 
 </details>
 
@@ -1798,8 +1935,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_startup_mentoria_2` · linha 95 | "O que você acha?" | Resposta: st_npc_rayane "Acho que é arrastando. Tô arrastando... não vai." |
-| `im_startup_mentoria_2` · linha 99 | Apontar o lugar certo na tela | Resposta: st_npc_rayane "Ah, tá. Pronto." |
+| `im_startup_mentoria_2` · linha 97 | "O que você acha?" | Resposta: st_npc_rayane "Acho que é arrastando. Tô arrastando... não vai." |
+| `im_startup_mentoria_2` · linha 101 | Apontar o lugar certo na tela | Resposta: st_npc_rayane "Ah, tá. Pronto." |
 
 </details>
 
@@ -1813,26 +1950,26 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 |---|---|---|
 | 15 | `im_startup_mentoria_1` | `if im_op["poi"] == "terraco"` |
 | 17 | `im_startup_mentoria_1` | `else` |
-| 59 | `im_startup_mentoria_1` | `if energia_cansaco()` |
-| 75 | `im_startup_mentoria_2` | `if im_op["poi"] == "terraco"` |
-| 77 | `im_startup_mentoria_2` | `else` |
-| 86 | `im_startup_mentoria_2` | `if im_semana_atual <= 5` |
-| 88 | `im_startup_mentoria_2` | `else` |
-| 113 | `im_startup_mentoria_2` | `if im_semana_atual <= 5` |
-| 115 | `im_startup_mentoria_2` | `else` |
-| 136 | `im_startup_mentoria_3` | `if im_op["poi"] == "terraco"` |
-| 138 | `im_startup_mentoria_3` | `else` |
-| 151 | `im_startup_mentoria_3` | `if im_semana_atual <= 5` |
-| 159 | `im_startup_mentoria_3` | `if im_semana_atual <= 4` |
-| 161 | `im_startup_mentoria_3` | `else` |
-| 163 | `im_startup_mentoria_3` | `else` |
-| 179 | `im_startup_mentoria_3` | `if energia_cansaco()` |
-| 191 | `im_startup_mentoria_4` | `if im_op["poi"] == "terraco"` |
-| 193 | `im_startup_mentoria_4` | `else` |
-| 222 | `im_startup_mentoria_4` | `if im_semana_atual >= 8` |
-| 226 | `im_startup_mentoria_4` | `else` |
-| 255 | `im_startup_mentoria_5` | `if im_op["poi"] == "terraco"` |
-| 257 | `im_startup_mentoria_5` | `else` |
+| 61 | `im_startup_mentoria_1` | `if energia_cansaco()` |
+| 77 | `im_startup_mentoria_2` | `if im_op["poi"] == "terraco"` |
+| 79 | `im_startup_mentoria_2` | `else` |
+| 88 | `im_startup_mentoria_2` | `if im_semana_atual <= 5` |
+| 90 | `im_startup_mentoria_2` | `else` |
+| 115 | `im_startup_mentoria_2` | `if im_semana_atual <= 5` |
+| 117 | `im_startup_mentoria_2` | `else` |
+| 140 | `im_startup_mentoria_3` | `if im_op["poi"] == "terraco"` |
+| 142 | `im_startup_mentoria_3` | `else` |
+| 156 | `im_startup_mentoria_3` | `if im_semana_atual <= 5` |
+| 164 | `im_startup_mentoria_3` | `if im_semana_atual <= 4` |
+| 166 | `im_startup_mentoria_3` | `else` |
+| 168 | `im_startup_mentoria_3` | `else` |
+| 184 | `im_startup_mentoria_3` | `if energia_cansaco()` |
+| 197 | `im_startup_mentoria_4` | `if im_op["poi"] == "terraco"` |
+| 199 | `im_startup_mentoria_4` | `else` |
+| 230 | `im_startup_mentoria_4` | `if im_semana_atual >= 8` |
+| 234 | `im_startup_mentoria_4` | `else` |
+| 263 | `im_startup_mentoria_5` | `if im_op["poi"] == "terraco"` |
+| 265 | `im_startup_mentoria_5` | `else` |
 
 </details>
 
@@ -1844,72 +1981,72 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 19 | `show st_qualidade neutral at left_zoom` |
-| 20 | `show st_estudante neutral at right_zoom` |
-| 24 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom` |
+| 19 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 20 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 24 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at planos_posicao(center_zoom)` |
 | 26 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana` |
-| 30 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
-| 36 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane` |
-| 39 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane` |
-| 42 | `show st_qualidade thinking` |
-| 47 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana at center_zoom` |
-| 50 | `show st_estudante thinking` |
-| 53 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
-| 56 | `show st_qualidade neutral` |
-| 57 | `show st_estudante neutral` |
-| 79 | `show st_qualidade neutral at left_zoom` |
-| 92 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at center_zoom` |
-| 96 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 100 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane` |
-| 102 | `show st_qualidade serious` |
-| 105 | `show st_qualidade neutral` |
-| 109 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana at center_zoom` |
-| 111 | `show st_qualidade thinking` |
-| 117 | `show st_qualidade neutral` |
-| 121 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at center_zoom` |
-| 140 | `show st_qualidade neutral at left_zoom` |
-| 143 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom` |
-| 146 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana` |
-| 149 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
-| 154 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
-| 156 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
-| 158 | `show st_qualidade thinking` |
-| 166 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
-| 168 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
-| 170 | `show st_qualidade thinking` |
-| 175 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
-| 177 | `show st_qualidade neutral` |
-| 195 | `show st_qualidade neutral at left_zoom` |
-| 196 | `show st_estudante neutral at right_zoom` |
-| 199 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
-| 203 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo at center_zoom` |
-| 207 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo` |
-| 210 | `show expression npc_sprite("st_npc_italo", "thinking") as st_npc_italo` |
-| 213 | `show st_qualidade thinking` |
-| 218 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
-| 221 | `show st_estudante thinking` |
-| 224 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 228 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 231 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo at center_zoom` |
-| 233 | `show st_qualidade neutral` |
-| 236 | `show st_estudante neutral` |
-| 237 | `show expression npc_sprite("st_npc_italo", "positive") as st_npc_italo` |
-| 240 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
-| 259 | `show st_qualidade neutral at left_zoom` |
-| 260 | `show st_estudante neutral at right_zoom` |
-| 263 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
-| 266 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 268 | `show st_qualidade thinking` |
-| 273 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 276 | `show st_qualidade neutral` |
-| 282 | `show st_mobile portrait at retrato_remoto` |
-| 287 | `show st_estudante neutral at right_zoom` |
-| 289 | `show st_qualidade neutral` |
-| 291 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
-| 295 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana at center_zoom` |
-| 299 | `show st_estudante thinking` |
-| 302 | `show st_estudante neutral` |
-| 305 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
+| 32 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 38 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane` |
+| 41 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane` |
+| 44 | `show st_qualidade thinking` |
+| 49 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana at planos_posicao(center_zoom)` |
+| 52 | `show st_estudante thinking` |
+| 55 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 58 | `show st_qualidade neutral` |
+| 59 | `show st_estudante neutral` |
+| 81 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 94 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 98 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 102 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane` |
+| 104 | `show st_qualidade serious` |
+| 107 | `show st_qualidade neutral` |
+| 111 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana at planos_posicao(center_zoom)` |
+| 113 | `show st_qualidade thinking` |
+| 119 | `show st_qualidade neutral` |
+| 125 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 144 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 147 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at planos_posicao(center_zoom)` |
+| 150 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana` |
+| 153 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
+| 159 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
+| 161 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
+| 163 | `show st_qualidade thinking` |
+| 171 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
+| 173 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
+| 175 | `show st_qualidade thinking` |
+| 180 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
+| 182 | `show st_qualidade neutral` |
+| 201 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 202 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 206 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 210 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo at planos_posicao(center_zoom)` |
+| 215 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo` |
+| 218 | `show expression npc_sprite("st_npc_italo", "thinking") as st_npc_italo` |
+| 221 | `show st_qualidade thinking` |
+| 226 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 229 | `show st_estudante thinking` |
+| 232 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 236 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 239 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo at planos_posicao(center_zoom)` |
+| 241 | `show st_qualidade neutral` |
+| 244 | `show st_estudante neutral` |
+| 245 | `show expression npc_sprite("st_npc_italo", "positive") as st_npc_italo` |
+| 248 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 267 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 268 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 271 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 274 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 277 | `show st_qualidade thinking` |
+| 282 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 285 | `show st_qualidade neutral` |
+| 292 | `show st_mobile portrait at retrato_remoto` |
+| 297 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 299 | `show st_qualidade neutral` |
+| 301 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 305 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana at planos_posicao(center_zoom)` |
+| 309 | `show st_estudante thinking` |
+| 312 | `show st_estudante neutral` |
+| 315 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at planos_posicao(center_zoom)` |
 
 </details>
 
@@ -1921,16 +2058,16 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 67 | `im_startup_mentoria_1` | `call convivencia_trocar_contato("st_npc_joana")` |
-| 68 | `im_startup_mentoria_1` | `call convivencia_trocar_contato("st_npc_rayane")` |
-| 128 | `im_startup_mentoria_2` | `call convivencia_trocar_contato("st_npc_rayane")` |
-| 129 | `im_startup_mentoria_2` | `call convivencia_trocar_contato("st_npc_joana")` |
-| 184 | `im_startup_mentoria_3` | `call convivencia_trocar_contato("st_npc_joana")` |
-| 247 | `im_startup_mentoria_4` | `call convivencia_trocar_contato("st_npc_rayane")` |
-| 248 | `im_startup_mentoria_4` | `call convivencia_trocar_contato("st_npc_italo")` |
-| 281 | `im_startup_mentoria_5` | `call mensagem_recebida_entrada("st_mobile") from _feedback_mentoria_281` |
-| 313 | `im_startup_mentoria_5` | `call convivencia_trocar_contato("st_npc_rayane")` |
-| 314 | `im_startup_mentoria_5` | `call convivencia_trocar_contato("st_npc_joana")` |
+| 69 | `im_startup_mentoria_1` | `call convivencia_trocar_contato("st_npc_joana")` |
+| 70 | `im_startup_mentoria_1` | `call convivencia_trocar_contato("st_npc_rayane")` |
+| 132 | `im_startup_mentoria_2` | `call convivencia_trocar_contato("st_npc_rayane")` |
+| 133 | `im_startup_mentoria_2` | `call convivencia_trocar_contato("st_npc_joana")` |
+| 190 | `im_startup_mentoria_3` | `call convivencia_trocar_contato("st_npc_joana")` |
+| 255 | `im_startup_mentoria_4` | `call convivencia_trocar_contato("st_npc_rayane")` |
+| 256 | `im_startup_mentoria_4` | `call convivencia_trocar_contato("st_npc_italo")` |
+| 291 | `im_startup_mentoria_5` | `call mensagem_recebida_entrada("st_mobile") from _feedback_mentoria_281` |
+| 323 | `im_startup_mentoria_5` | `call convivencia_trocar_contato("st_npc_rayane")` |
+| 324 | `im_startup_mentoria_5` | `call convivencia_trocar_contato("st_npc_joana")` |
 
 </details>
 
@@ -1948,8 +2085,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_startup_retorno_italo` · linha 15 | Anotar a diferença entre lembrar e entender na primeira vez | Resposta: st_npc_italo "Então não coloca que todo mundo entende só porque eu consegui agora. Eu treinei." |
-| `im_startup_retorno_italo` · linha 17 | Pedir que ele explique a tarefa com as próprias palavras | Resposta: st_npc_italo "Eu comprei o almoço. Quero guardar quanto foi e conferir quanto já saiu neste mês. Sem adivinhar o nome de cada botão." |
+| `im_startup_retorno_italo` · linha 17 | Anotar a diferença entre lembrar e entender na primeira vez | Resposta: st_npc_italo "Então não coloca que todo mundo entende só porque eu consegui agora. Eu treinei." |
+| `im_startup_retorno_italo` · linha 19 | Pedir que ele explique a tarefa com as próprias palavras | Resposta: st_npc_italo "Eu comprei o almoço. Quero guardar quanto foi e conferir quanto já saiu neste mês. Sem adivinhar o nome de cada botão." |
 
 </details>
 
@@ -1962,7 +2099,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 2 | `im_startup_retorno_italo` | `if not npc_retorno_disponivel("st_npc_italo")` |
-| 24 | `im_startup_retorno_italo` | `if energia_cansaco()` |
+| 26 | `im_startup_retorno_italo` | `if energia_cansaco()` |
 
 </details>
 
@@ -1974,12 +2111,12 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 4 | `show st_npc_italo retorno_neutral at center_zoom` |
+| 4 | `show st_npc_italo retorno_neutral at planos_posicao(center_zoom)` |
 | 8 | `show st_npc_italo retorno_positive` |
 | 12 | `show st_npc_italo retorno_thinking` |
-| 18 | `show st_npc_italo retorno_neutral` |
 | 20 | `show st_npc_italo retorno_neutral` |
-| 26 | `show st_npc_italo retorno_positive` |
+| 22 | `show st_npc_italo retorno_neutral` |
+| 28 | `show st_npc_italo retorno_positive` |
 
 </details>
 
@@ -1991,7 +2128,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 31 | `im_startup_retorno_italo` | `call convivencia_trocar_contato("st_npc_italo")` |
+| 33 | `im_startup_retorno_italo` | `call convivencia_trocar_contato("st_npc_italo")` |
 
 </details>
 
@@ -2009,12 +2146,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_startup_s1_conversar_st_mentora` · linha 164 | Por que tanta gente desinstala o app. | Resposta: st_mentora "Essa é das boas. Ninguém aqui sabe responder ainda, só tem palpite." |
-| `im_startup_s1_conversar_st_mentora` · linha 166 | Se o total errado acontece sempre ou só às vezes. | Resposta: st_mentora "Ótima. A gente só tem as reclamações. Ninguém viu acontecer ainda." |
-| `im_startup_s1_conversar_st_mentora` · linha 168 | Como saber o que o estudante precisa, e não o que a gente acha. | Resposta: st_mentora "Essa é a pergunta do meu trabalho inteiro. Bom começo." |
-| `im_startup_s1_conversar_st_ceo` · linha 222 | "Um milhão de estudantes." | Resposta: st_ceo "Ótimo! Número redondo gruda. Era essa a ideia!" |
-| `im_startup_s1_conversar_st_ceo` · linha 225 | "Que é um app de dinheiro. Não sei bem para quê." | Resposta: st_ceo "Ai. Justo. Muito justo. Eu falo de mercado antes de falar de quem usa." |
-| `im_startup_s1_conversar_st_ceo` · linha 228 | "A parte em que você contava moeda no fim do mês." | Resposta: st_ceo "Sério? Essa parte dura quinze segundos! Talvez devesse durar mais." |
+| `im_startup_s1_conversar_st_mentora` · linha 181 | Por que tanta gente desinstala o app. | Resposta: st_mentora "Essa é das boas. Ninguém aqui sabe responder ainda, só tem palpite." |
+| `im_startup_s1_conversar_st_mentora` · linha 183 | Se o total errado acontece sempre ou só às vezes. | Resposta: st_mentora "Ótima. A gente só tem as reclamações. Ninguém viu acontecer ainda." |
+| `im_startup_s1_conversar_st_mentora` · linha 185 | Como saber o que o estudante precisa, e não o que a gente acha. | Resposta: st_mentora "Essa é a pergunta do meu trabalho inteiro. Bom começo." |
+| `im_startup_s1_conversar_st_ceo` · linha 243 | "Um milhão de estudantes." | Resposta: st_ceo "Ótimo! Número redondo gruda. Era essa a ideia!" |
+| `im_startup_s1_conversar_st_ceo` · linha 246 | "Que é um app de dinheiro. Não sei bem para quê." | Resposta: st_ceo "Ai. Justo. Muito justo. Eu falo de mercado antes de falar de quem usa." |
+| `im_startup_s1_conversar_st_ceo` · linha 249 | "A parte em que você contava moeda no fim do mês." | Resposta: st_ceo "Sério? Essa parte dura quinze segundos! Talvez devesse durar mais." |
 
 </details>
 
@@ -2026,16 +2163,16 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 36 | `im_startup_descansar_cafe` | `if energia_cansaco()` |
-| 41 | `im_startup_descansar_cafe` | `else` |
-| 49 | `im_startup_descansar_terraco` | `if im_semana_atual == 6` |
-| 50 | `im_startup_descansar_terraco` | `if game_hour < 19` |
-| 52 | `im_startup_descansar_terraco` | `else` |
-| 54 | `im_startup_descansar_terraco` | `if energia_cansaco()` |
+| 39 | `im_startup_descansar_cafe` | `if energia_cansaco()` |
+| 44 | `im_startup_descansar_cafe` | `else` |
+| 54 | `im_startup_descansar_terraco` | `if im_semana_atual == 6` |
+| 55 | `im_startup_descansar_terraco` | `if game_hour < 19` |
 | 57 | `im_startup_descansar_terraco` | `else` |
-| 65 | `im_startup_descansar_ponto` | `if energia_cansaco()` |
-| 69 | `im_startup_descansar_ponto` | `elif im_semana_atual == 1` |
-| 73 | `im_startup_descansar_ponto` | `else` |
+| 59 | `im_startup_descansar_terraco` | `if energia_cansaco()` |
+| 62 | `im_startup_descansar_terraco` | `else` |
+| 73 | `im_startup_descansar_ponto` | `if energia_cansaco()` |
+| 77 | `im_startup_descansar_ponto` | `elif im_semana_atual == 1` |
+| 81 | `im_startup_descansar_ponto` | `else` |
 
 </details>
 
@@ -2048,33 +2185,33 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 11 | `scene bg startup_coworking_tarde` |
-| 13 | `show st_mentora neutral at center_zoom` |
-| 16 | `show st_mentora thinking at center_zoom` |
-| 20 | `show st_mentora neutral at center_zoom` |
-| 34 | `play sound "audio/effects/xicara_cafe.ogg"` |
-| 85 | `show st_mobile neutral at left_zoom` |
-| 90 | `show st_mobile thinking at left_zoom` |
-| 93 | `show st_mobile neutral at left_zoom` |
-| 105 | `show st_mobile neutral at left_zoom` |
-| 108 | `play sound "audio/effects/teclado.ogg"` |
-| 111 | `show st_mobile thinking at left_zoom` |
-| 118 | `show st_mobile neutral at left_zoom` |
-| 124 | `show st_mobile thinking at left_zoom` |
-| 128 | `show st_mobile neutral at left_zoom` |
-| 135 | `show st_techlead neutral at right_zoom` |
-| 139 | `show st_techlead thinking at right_zoom` |
-| 142 | `show st_techlead neutral at right_zoom` |
-| 155 | `show st_mentora neutral at left_zoom` |
-| 160 | `show st_mentora thinking at left_zoom` |
-| 170 | `show st_mentora neutral at left_zoom` |
-| 184 | `show st_mentora neutral at left_zoom` |
-| 195 | `show st_qualidade neutral at right_zoom` |
-| 200 | `show st_qualidade thinking at right_zoom` |
-| 206 | `show st_qualidade neutral at right_zoom` |
-| 215 | `show st_ceo neutral at center_zoom` |
-| 226 | `show st_ceo thinking at center_zoom` |
-| 230 | `show st_ceo thinking at center_zoom` |
-| 233 | `show st_ceo base_positive at center_zoom` |
+| 13 | `show st_mentora neutral at planos_posicao(center_zoom)` |
+| 16 | `show st_mentora thinking at planos_posicao(center_zoom)` |
+| 20 | `show st_mentora neutral at planos_posicao(center_zoom)` |
+| 36 | `play sound "audio/effects/xicara_cafe.ogg"` |
+| 94 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 99 | `show st_mobile thinking at planos_posicao(left_zoom)` |
+| 102 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 116 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 119 | `play sound "audio/effects/teclado.ogg"` |
+| 122 | `show st_mobile thinking at planos_posicao(left_zoom)` |
+| 130 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 136 | `show st_mobile thinking at planos_posicao(left_zoom)` |
+| 140 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 148 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 152 | `show st_techlead thinking at planos_posicao(right_zoom)` |
+| 156 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 170 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 177 | `show st_mentora thinking at planos_posicao(left_zoom)` |
+| 187 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 201 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 214 | `show st_qualidade neutral at planos_posicao(right_zoom)` |
+| 219 | `show st_qualidade thinking at planos_posicao(right_zoom)` |
+| 226 | `show st_qualidade neutral at planos_posicao(right_zoom)` |
+| 236 | `show st_ceo neutral at planos_posicao(center_zoom)` |
+| 247 | `show st_ceo thinking at planos_posicao(center_zoom)` |
+| 251 | `show st_ceo thinking at planos_posicao(center_zoom)` |
+| 255 | `show st_ceo base_positive at planos_posicao(center_zoom)` |
 
 </details>
 
@@ -2086,8 +2223,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 171 | `im_startup_s1_conversar_st_mentora` | `call objeto_emprestimo_caneta("st_mentora") from _objeto_caneta_startup` |
-| 175 | `im_startup_s1_conversar_st_mentora` | `call objeto_devolver_caneta("st_mentora") from _objeto_caneta_startup_volta` |
+| 188 | `im_startup_s1_conversar_st_mentora` | `call objeto_emprestimo_caneta("st_mentora") from _objeto_caneta_startup` |
+| 192 | `im_startup_s1_conversar_st_mentora` | `call objeto_devolver_caneta("st_mentora") from _objeto_caneta_startup_volta` |
 
 </details>
 
@@ -2105,7 +2242,9 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 12 | `im_startup_abertura_2` | `if energia_cansaco()` |
+| 13 | `im_startup_abertura_2` | `if energia_cansaco()` |
+| 90 | `im_startup_s2_conversar_st_mobile` | `if st_partida_combinada` |
+| 93 | `im_startup_s2_conversar_st_mobile` | `else` |
 
 </details>
 
@@ -2118,35 +2257,35 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 8 | `scene bg startup_coworking_tarde` |
-| 17 | `show st_techlead neutral at right_zoom` |
-| 21 | `show st_techlead thinking at right_zoom` |
-| 34 | `show st_techlead serious at right_zoom` |
-| 38 | `show st_mobile neutral at left_zoom` |
-| 43 | `show st_techlead neutral at right_zoom` |
-| 54 | `show st_techlead neutral at right_zoom` |
-| 59 | `show st_techlead thinking at right_zoom` |
-| 64 | `show st_techlead neutral at right_zoom` |
-| 73 | `show st_mobile neutral at left_zoom` |
-| 77 | `show st_mobile thinking at left_zoom` |
-| 81 | `show st_mobile neutral at left_zoom` |
-| 91 | `show st_ceo neutral at center_zoom` |
-| 95 | `show st_ceo thinking at center_zoom` |
-| 101 | `show st_ceo neutral at center_zoom` |
-| 121 | `show st_mentora neutral at left_zoom` |
-| 126 | `show st_mentora thinking at left_zoom` |
-| 130 | `show st_mentora neutral at left_zoom` |
-| 139 | `show st_estudante neutral at right_zoom` |
-| 144 | `show st_estudante thinking at right_zoom` |
-| 148 | `show st_estudante base_positive at right_zoom` |
-| 157 | `show st_qualidade neutral at left_zoom` |
-| 161 | `show st_qualidade thinking at left_zoom` |
-| 166 | `show st_estudante neutral at right_zoom` |
-| 174 | `show st_qualidade neutral at left_zoom` |
-| 179 | `show st_estudante thinking at right_zoom` |
-| 183 | `show st_qualidade thinking at left_zoom` |
-| 193 | `show st_qualidade neutral at left_zoom` |
-| 198 | `show st_qualidade thinking at left_zoom` |
-| 202 | `show st_qualidade neutral at left_zoom` |
+| 19 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 25 | `show st_techlead thinking at planos_posicao(right_zoom)` |
+| 38 | `show st_techlead serious at planos_posicao(right_zoom)` |
+| 42 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 47 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 58 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 63 | `show st_techlead thinking at planos_posicao(right_zoom)` |
+| 69 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 79 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 83 | `show st_mobile thinking at planos_posicao(left_zoom)` |
+| 88 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 103 | `show st_ceo neutral at planos_posicao(center_zoom)` |
+| 107 | `show st_ceo thinking at planos_posicao(center_zoom)` |
+| 113 | `show st_ceo neutral at planos_posicao(center_zoom)` |
+| 137 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 144 | `show st_mentora thinking at planos_posicao(left_zoom)` |
+| 148 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 157 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 162 | `show st_estudante thinking at planos_posicao(right_zoom)` |
+| 167 | `show st_estudante base_positive at planos_posicao(right_zoom)` |
+| 177 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 181 | `show st_qualidade thinking at planos_posicao(left_zoom)` |
+| 186 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 194 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 200 | `show st_estudante thinking at planos_posicao(right_zoom)` |
+| 204 | `show st_qualidade thinking at planos_posicao(left_zoom)` |
+| 215 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 220 | `show st_qualidade thinking at planos_posicao(left_zoom)` |
+| 224 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
 
 </details>
 
@@ -2158,7 +2297,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 117 | `im_startup_s2_estudar_sala_vidro` | `call interior_examinar("trocado_roteiro") from _interior_trocado_roteiro` |
+| 133 | `im_startup_s2_estudar_sala_vidro` | `call interior_examinar("trocado_roteiro") from _interior_trocado_roteiro` |
 
 </details>
 
@@ -2176,9 +2315,9 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 12 | `im_startup_abertura_3` | `if energia_cansaco()` |
-| 56 | `im_startup_s3_conversar_st_techlead` | `if st_incidente_sabado` |
-| 58 | `im_startup_s3_conversar_st_techlead` | `else` |
+| 13 | `im_startup_abertura_3` | `if energia_cansaco()` |
+| 62 | `im_startup_s3_conversar_st_techlead` | `if st_incidente_sabado` |
+| 64 | `im_startup_s3_conversar_st_techlead` | `else` |
 
 </details>
 
@@ -2191,27 +2330,27 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 8 | `scene bg startup_coworking_tarde` |
-| 17 | `show st_mobile neutral at left_zoom` |
-| 21 | `show st_mobile thinking at left_zoom` |
-| 24 | `show st_mobile neutral at left_zoom` |
-| 35 | `show st_mentora neutral at left_zoom` |
-| 39 | `show st_mentora thinking at left_zoom` |
-| 45 | `show st_mentora neutral at left_zoom` |
-| 53 | `show st_techlead thinking at right_zoom` |
-| 64 | `show st_techlead neutral at right_zoom` |
-| 85 | `show st_ceo neutral at center_zoom` |
-| 89 | `show st_ceo thinking at center_zoom` |
-| 95 | `show st_ceo neutral at center_zoom` |
-| 103 | `show st_estudante neutral at right_zoom` |
-| 109 | `show st_estudante thinking at right_zoom` |
-| 113 | `show st_estudante neutral at right_zoom` |
-| 121 | `show st_qualidade neutral at left_zoom` |
-| 127 | `show st_estudante neutral at right_zoom` |
-| 136 | `show st_estudante thinking at right_zoom` |
-| 141 | `show st_qualidade thinking at left_zoom` |
-| 153 | `show st_qualidade neutral at left_zoom` |
-| 157 | `show st_qualidade thinking at left_zoom` |
-| 161 | `show st_qualidade neutral at left_zoom` |
+| 19 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 25 | `show st_mobile thinking at planos_posicao(left_zoom)` |
+| 28 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 39 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 43 | `show st_mentora thinking at planos_posicao(left_zoom)` |
+| 49 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 59 | `show st_techlead thinking at planos_posicao(right_zoom)` |
+| 70 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 95 | `show st_ceo neutral at planos_posicao(center_zoom)` |
+| 99 | `show st_ceo thinking at planos_posicao(center_zoom)` |
+| 106 | `show st_ceo neutral at planos_posicao(center_zoom)` |
+| 115 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 123 | `show st_estudante thinking at planos_posicao(right_zoom)` |
+| 127 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 135 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 141 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 150 | `show st_estudante thinking at planos_posicao(right_zoom)` |
+| 155 | `show st_qualidade thinking at planos_posicao(left_zoom)` |
+| 169 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 173 | `show st_qualidade thinking at planos_posicao(left_zoom)` |
+| 178 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
 
 </details>
 
@@ -2229,8 +2368,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_startup_s4_conversar_st_ceo` · linha 54 | Ajudo a deixar o texto mais simples. | Resposta: "{i}Você troca “confiam na GranaGo para cuidar do dinheiro” por “mil estudantes já entraram na GranaGo”. Entrar é fato; confiar ainda precisa de número.{/i}" |
-| `im_startup_s4_conversar_st_ceo` · linha 57 | Pergunto quantos desses mil voltam a usar. | Resposta: st_ceo "Mil! ..." |
+| `im_startup_s4_conversar_st_ceo` · linha 56 | Ajudo a deixar o texto mais simples. | Resposta: "{i}Você troca “confiam na GranaGo para cuidar do dinheiro” por “mil estudantes já entraram na GranaGo”. Entrar é fato; confiar ainda precisa de número.{/i}" |
+| `im_startup_s4_conversar_st_ceo` · linha 59 | Pergunto quantos desses mil voltam a usar. | Resposta: st_ceo "Mil! ..." |
 
 </details>
 
@@ -2242,16 +2381,16 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 12 | `im_startup_abertura_4` | `if energia_cansaco()` |
-| 47 | `im_startup_s4_conversar_st_ceo` | `if game_hour < 15` |
-| 50 | `im_startup_s4_conversar_st_ceo` | `else` |
-| 63 | `im_startup_s4_conversar_st_ceo` | `if game_hour < 15` |
-| 66 | `im_startup_s4_conversar_st_ceo` | `else` |
-| 82 | `im_startup_s4_conversar_st_mentora` | `if st_acordo_opcao == "investigar_agora"` |
-| 85 | `im_startup_s4_conversar_st_mentora` | `else` |
-| 101 | `im_startup_s4_estudar_sala_vidro` | `if energia_cansaco()` |
-| 103 | `im_startup_s4_estudar_sala_vidro` | `else` |
-| 121 | `im_startup_s4_conversar_st_techlead` | `if energia_cansaco()` |
+| 13 | `im_startup_abertura_4` | `if energia_cansaco()` |
+| 49 | `im_startup_s4_conversar_st_ceo` | `if game_hour < 15` |
+| 52 | `im_startup_s4_conversar_st_ceo` | `else` |
+| 66 | `im_startup_s4_conversar_st_ceo` | `if game_hour < 15` |
+| 69 | `im_startup_s4_conversar_st_ceo` | `else` |
+| 86 | `im_startup_s4_conversar_st_mentora` | `if st_acordo_opcao == "investigar_agora"` |
+| 89 | `im_startup_s4_conversar_st_mentora` | `else` |
+| 107 | `im_startup_s4_estudar_sala_vidro` | `if energia_cansaco()` |
+| 109 | `im_startup_s4_estudar_sala_vidro` | `else` |
+| 127 | `im_startup_s4_conversar_st_techlead` | `if energia_cansaco()` |
 
 </details>
 
@@ -2264,28 +2403,28 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 8 | `scene bg startup_coworking_tarde` |
-| 21 | `show st_mobile retorno at left_zoom` |
-| 28 | `show st_mobile retorno_thinking at left_zoom` |
-| 32 | `show st_mobile retorno_positive at left_zoom` |
-| 43 | `show st_ceo retorno at right_zoom` |
-| 58 | `show st_ceo retorno_thinking at right_zoom` |
-| 62 | `show st_ceo retorno_positive at right_zoom` |
-| 75 | `show st_mentora retorno at left_zoom` |
-| 81 | `show st_mentora retorno_thinking at left_zoom` |
-| 88 | `show st_mentora retorno_positive at left_zoom` |
-| 113 | `show st_techlead retorno at right_zoom` |
-| 119 | `show st_techlead retorno_thinking at right_zoom` |
-| 123 | `show st_techlead retorno_positive at right_zoom` |
-| 134 | `show st_estudante retorno at left_zoom` |
-| 139 | `show st_estudante retorno_thinking at left_zoom` |
-| 142 | `show st_estudante retorno_positive at left_zoom` |
-| 152 | `show st_estudante neutral at left_zoom` |
-| 162 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at center_zoom` |
-| 165 | `show st_estudante thinking at left_zoom` |
-| 170 | `show st_qualidade thinking at right_zoom` |
-| 182 | `show st_qualidade neutral at right_zoom` |
-| 187 | `show st_qualidade thinking at right_zoom` |
-| 190 | `show st_qualidade neutral at right_zoom` |
+| 23 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 29 | `show st_mobile thinking at planos_posicao(left_zoom)` |
+| 33 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 46 | `show st_ceo neutral at planos_posicao(right_zoom)` |
+| 60 | `show st_ceo thinking at planos_posicao(right_zoom)` |
+| 64 | `show st_ceo neutral at planos_posicao(right_zoom)` |
+| 79 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 84 | `show st_mentora thinking at planos_posicao(left_zoom)` |
+| 92 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 120 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 125 | `show st_techlead thinking at planos_posicao(right_zoom)` |
+| 129 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 142 | `show st_estudante retorno at planos_posicao(left_zoom)` |
+| 147 | `show st_estudante retorno_thinking at planos_posicao(left_zoom)` |
+| 150 | `show st_estudante retorno_positive at planos_posicao(left_zoom)` |
+| 162 | `show st_estudante neutral at planos_posicao(left_zoom)` |
+| 173 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 176 | `show st_estudante thinking at planos_posicao(left_zoom)` |
+| 182 | `show st_qualidade thinking at planos_posicao(right_zoom)` |
+| 194 | `show st_qualidade neutral at planos_posicao(right_zoom)` |
+| 199 | `show st_qualidade thinking at planos_posicao(right_zoom)` |
+| 203 | `show st_qualidade neutral at planos_posicao(right_zoom)` |
 
 </details>
 
@@ -2303,8 +2442,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_startup_s5_conversar_st_mobile` · linha 91 | Rio junto: o pão de queijo dourado é bom demais. | Resposta: st_mobile "Né? Levei uma tarde nesse pão de queijo. Tem até brilho." |
-| `im_startup_s5_conversar_st_mobile` · linha 94 | Lembro que as medalhas não morreram, só foram para depois. | Resposta: st_mobile "Depois da 1.0. Eu sei, eu sei. Eu tava na sala." |
+| `im_startup_s5_fatura` · linha 70 | Perguntar o que é aquele gráfico | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `im_startup_s5_fatura` · linha 72 | Deixar o Otávio trabalhar | `return` |
+| `im_startup_s5_fatura` · linha 91 | Umas três | Resposta: st_techlead "Bom número. É o mesmo que eu pus na função." |
+| `im_startup_s5_fatura` · linha 93 | Mais do que devia | Resposta: st_techlead "Eu também. Por isso pus um limite na nuvem e não em mim." |
+| `im_startup_s5_conversar_st_mobile` · linha 133 | Rio junto: o pão de queijo dourado é bom demais. | Resposta: st_mobile "Né? Levei uma tarde nesse pão de queijo. Tem até brilho." |
+| `im_startup_s5_conversar_st_mobile` · linha 136 | Lembro que as medalhas não morreram, só foram para depois. | Resposta: st_mobile "Depois da 1.0. Eu sei, eu sei. Eu tava na sala." |
 
 </details>
 
@@ -2316,11 +2459,11 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 10 | `im_startup_abertura_5` | `if energia_cansaco()` |
-| 119 | `im_startup_s5_conversar_st_mentora` | `if energia_cansaco()` |
-| 132 | `im_startup_s5_estudar_sala_vidro` | `if energia_cansaco()` |
-| 216 | `im_startup_s5_conversar_st_qualidade` | `if mentoria_feitos() >= 3` |
-| 219 | `im_startup_s5_conversar_st_qualidade` | `else` |
+| 11 | `im_startup_abertura_5` | `if energia_cansaco()` |
+| 164 | `im_startup_s5_conversar_st_mentora` | `if energia_cansaco()` |
+| 179 | `im_startup_s5_estudar_sala_vidro` | `if energia_cansaco()` |
+| 271 | `im_startup_s5_conversar_st_qualidade` | `if mentoria_feitos() >= 3` |
+| 274 | `im_startup_s5_conversar_st_qualidade` | `else` |
 
 </details>
 
@@ -2332,40 +2475,55 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 19 | `show st_techlead neutral at right_zoom` |
-| 24 | `show st_techlead thinking at right_zoom` |
-| 31 | `show st_techlead serious at right_zoom` |
-| 34 | `show st_techlead neutral at right_zoom` |
-| 44 | `show st_techlead neutral at right_zoom` |
-| 48 | `show st_techlead thinking at right_zoom` |
-| 51 | `show st_techlead neutral at right_zoom` |
-| 59 | `show st_mobile serious at left_zoom` |
-| 65 | `show st_mobile thinking at left_zoom` |
-| 71 | `show st_mobile serious at left_zoom` |
-| 75 | `show st_mobile neutral at left_zoom` |
-| 85 | `show st_mobile serious at left_zoom` |
-| 92 | `show st_mobile neutral at left_zoom` |
-| 95 | `show st_mobile thinking at left_zoom` |
-| 97 | `show st_mobile neutral at left_zoom` |
-| 109 | `show st_mentora neutral at left_zoom` |
-| 113 | `show st_mentora thinking at left_zoom` |
-| 117 | `show st_mentora neutral at left_zoom` |
-| 142 | `show st_ceo neutral at right_zoom` |
-| 147 | `play sound "audio/effects/cell_vibration.ogg"` |
-| 149 | `show st_ceo thinking at right_zoom` |
-| 154 | `show st_ceo neutral at right_zoom` |
-| 165 | `show st_estudante thinking at left_zoom` |
-| 171 | `show st_estudante neutral at left_zoom` |
-| 182 | `show st_estudante neutral at left_zoom` |
-| 186 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
-| 190 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane` |
-| 192 | `show st_estudante thinking at left_zoom` |
-| 194 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane` |
-| 198 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 210 | `show st_qualidade neutral at right_zoom` |
-| 213 | `show st_qualidade thinking at right_zoom` |
-| 217 | `show st_qualidade neutral at right_zoom` |
-| 221 | `show st_qualidade neutral at right_zoom` |
+| 21 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 26 | `show st_techlead thinking at planos_posicao(right_zoom)` |
+| 33 | `show st_techlead serious at planos_posicao(right_zoom)` |
+| 37 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 48 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 52 | `show st_techlead thinking at planos_posicao(right_zoom)` |
+| 56 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 75 | `show st_techlead serious at planos_posicao(right_zoom)` |
+| 80 | `show st_techlead thinking at planos_posicao(right_zoom)` |
+| 86 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 99 | `show st_mobile serious at planos_posicao(left_zoom)` |
+| 107 | `show st_mobile thinking at planos_posicao(left_zoom)` |
+| 113 | `show st_mobile serious at planos_posicao(left_zoom)` |
+| 117 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 127 | `show st_mobile serious at planos_posicao(left_zoom)` |
+| 134 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 137 | `show st_mobile thinking at planos_posicao(left_zoom)` |
+| 139 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 153 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 157 | `show st_mentora thinking at planos_posicao(left_zoom)` |
+| 161 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 190 | `show st_ceo neutral at planos_posicao(right_zoom)` |
+| 195 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 197 | `show st_ceo thinking at planos_posicao(right_zoom)` |
+| 203 | `show st_ceo neutral at planos_posicao(right_zoom)` |
+| 215 | `show st_estudante thinking at planos_posicao(left_zoom)` |
+| 223 | `show st_estudante neutral at planos_posicao(left_zoom)` |
+| 234 | `show st_estudante neutral at planos_posicao(left_zoom)` |
+| 238 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 242 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane` |
+| 244 | `show st_estudante thinking at planos_posicao(left_zoom)` |
+| 247 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane` |
+| 251 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 264 | `show st_qualidade neutral at planos_posicao(right_zoom)` |
+| 267 | `show st_qualidade thinking at planos_posicao(right_zoom)` |
+| 272 | `show st_qualidade neutral at planos_posicao(right_zoom)` |
+| 276 | `show st_qualidade neutral at planos_posicao(right_zoom)` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 58 | `im_startup_s5_conversar_st_techlead` | `call im_startup_s5_fatura from _im_startup_s5_fatura` |
 
 </details>
 
@@ -2383,14 +2541,14 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 10 | `im_startup_abertura_6` | `if energia_cansaco()` |
-| 50 | `im_startup_s6_conversar_st_mobile` | `if energia_cansaco()` |
-| 65 | `im_startup_s6_ajudar_st_techlead` | `if pista_tem("st_p_conexoes")` |
-| 67 | `im_startup_s6_ajudar_st_techlead` | `else` |
-| 109 | `im_startup_s6_estudar_sala_vidro` | `if energia_cansaco()` |
-| 121 | `im_startup_s6_conversar_st_estudante` | `if mentoria_feitos() >= 1` |
-| 123 | `im_startup_s6_conversar_st_estudante` | `else` |
-| 149 | `im_startup_s6_observar_cafe` | `if mentoria_feitos() < 1` |
+| 11 | `im_startup_abertura_6` | `if energia_cansaco()` |
+| 56 | `im_startup_s6_conversar_st_mobile` | `if energia_cansaco()` |
+| 71 | `im_startup_s6_ajudar_st_techlead` | `if pista_tem("st_p_conexoes")` |
+| 73 | `im_startup_s6_ajudar_st_techlead` | `else` |
+| 120 | `im_startup_s6_estudar_sala_vidro` | `if energia_cansaco()` |
+| 133 | `im_startup_s6_conversar_st_estudante` | `if mentoria_feitos() >= 1` |
+| 135 | `im_startup_s6_conversar_st_estudante` | `else` |
+| 164 | `im_startup_s6_observar_cafe` | `if mentoria_feitos() < 1` |
 
 </details>
 
@@ -2402,44 +2560,44 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 19 | `show st_mobile neutral at left_zoom` |
-| 25 | `show st_mobile thinking at left_zoom` |
-| 30 | `show st_mobile serious at left_zoom` |
-| 34 | `show st_mobile neutral at left_zoom` |
-| 43 | `show st_mobile neutral at left_zoom` |
-| 48 | `show st_mobile thinking at left_zoom` |
-| 52 | `show st_mobile neutral at left_zoom` |
-| 60 | `show st_techlead neutral at right_zoom` |
-| 69 | `show st_techlead thinking at right_zoom` |
-| 76 | `show st_techlead serious at right_zoom` |
-| 78 | `show st_techlead neutral at right_zoom` |
-| 87 | `show st_techlead neutral at right_zoom` |
-| 91 | `show st_techlead thinking at right_zoom` |
-| 94 | `show st_techlead neutral at right_zoom` |
-| 119 | `show st_estudante neutral at left_zoom` |
-| 126 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom` |
-| 129 | `show st_estudante thinking at left_zoom` |
-| 133 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
-| 135 | `show st_estudante neutral at left_zoom` |
-| 147 | `show st_estudante neutral at left_zoom` |
-| 155 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom` |
-| 157 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana` |
-| 163 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
-| 165 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 167 | `show st_estudante thinking at left_zoom` |
-| 170 | `show st_estudante neutral at left_zoom` |
-| 184 | `show st_mentora neutral at left_zoom` |
-| 188 | `show st_mentora thinking at left_zoom` |
-| 191 | `show st_mentora neutral at left_zoom` |
-| 200 | `show st_qualidade neutral at right_zoom` |
-| 204 | `show st_qualidade thinking at right_zoom` |
-| 208 | `show st_qualidade neutral at right_zoom` |
-| 220 | `show st_ceo neutral at right_zoom` |
-| 228 | `show st_ceo thinking at right_zoom` |
-| 236 | `show st_ceo neutral at right_zoom` |
-| 246 | `show st_ceo neutral at right_zoom` |
-| 249 | `show st_ceo thinking at right_zoom` |
-| 252 | `show st_ceo neutral at right_zoom` |
+| 21 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 27 | `show st_mobile thinking at planos_posicao(left_zoom)` |
+| 32 | `show st_mobile serious at planos_posicao(left_zoom)` |
+| 37 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 47 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 54 | `show st_mobile thinking at planos_posicao(left_zoom)` |
+| 58 | `show st_mobile neutral at planos_posicao(left_zoom)` |
+| 66 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 75 | `show st_techlead thinking at planos_posicao(right_zoom)` |
+| 83 | `show st_techlead serious at planos_posicao(right_zoom)` |
+| 85 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 95 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 99 | `show st_techlead thinking at planos_posicao(right_zoom)` |
+| 103 | `show st_techlead neutral at planos_posicao(right_zoom)` |
+| 131 | `show st_estudante neutral at planos_posicao(left_zoom)` |
+| 138 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at planos_posicao(center_zoom)` |
+| 141 | `show st_estudante thinking at planos_posicao(left_zoom)` |
+| 145 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 147 | `show st_estudante neutral at planos_posicao(left_zoom)` |
+| 161 | `show st_estudante neutral at planos_posicao(left_zoom)` |
+| 170 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at planos_posicao(center_zoom)` |
+| 173 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana` |
+| 179 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at planos_posicao(center_zoom)` |
+| 181 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 183 | `show st_estudante thinking at planos_posicao(left_zoom)` |
+| 186 | `show st_estudante neutral at planos_posicao(left_zoom)` |
+| 200 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 204 | `show st_mentora thinking at planos_posicao(left_zoom)` |
+| 208 | `show st_mentora neutral at planos_posicao(left_zoom)` |
+| 218 | `show st_qualidade neutral at planos_posicao(right_zoom)` |
+| 222 | `show st_qualidade thinking at planos_posicao(right_zoom)` |
+| 226 | `show st_qualidade neutral at planos_posicao(right_zoom)` |
+| 240 | `show st_ceo neutral at planos_posicao(right_zoom)` |
+| 248 | `show st_ceo thinking at planos_posicao(right_zoom)` |
+| 256 | `show st_ceo neutral at planos_posicao(right_zoom)` |
+| 268 | `show st_ceo neutral at planos_posicao(right_zoom)` |
+| 271 | `show st_ceo thinking at planos_posicao(right_zoom)` |
+| 275 | `show st_ceo neutral at planos_posicao(right_zoom)` |
 
 </details>
 
@@ -2457,17 +2615,17 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 11 | `im_startup_abertura_7` | `if energia_cansaco()` |
-| 33 | `im_startup_s7_conversar_st_techlead` | `if energia_cansaco()` |
-| 57 | `im_startup_s7_ajudar_st_mobile` | `if pista_tem("st_p_loja")` |
-| 60 | `im_startup_s7_ajudar_st_mobile` | `else` |
-| 69 | `im_startup_s7_ajudar_st_mobile` | `if energia_cansaco()` |
-| 122 | `im_startup_s7_conversar_st_mentora` | `if energia_cansaco()` |
-| 156 | `im_startup_s7_observar_bandejao` | `if st_d17_carga` |
-| 158 | `im_startup_s7_observar_bandejao` | `else` |
-| 200 | `im_startup_s7_ajudar_st_ceo` | `if pista_tem("st_p_retencao")` |
-| 202 | `im_startup_s7_ajudar_st_ceo` | `else` |
-| 221 | `im_startup_s7_ajudar_st_ceo` | `if energia_cansaco()` |
+| 12 | `im_startup_abertura_7` | `if energia_cansaco()` |
+| 36 | `im_startup_s7_conversar_st_techlead` | `if energia_cansaco()` |
+| 62 | `im_startup_s7_ajudar_st_mobile` | `if pista_tem("st_p_loja")` |
+| 65 | `im_startup_s7_ajudar_st_mobile` | `else` |
+| 74 | `im_startup_s7_ajudar_st_mobile` | `if energia_cansaco()` |
+| 134 | `im_startup_s7_conversar_st_mentora` | `if energia_cansaco()` |
+| 171 | `im_startup_s7_observar_bandejao` | `if st_d17_carga` |
+| 173 | `im_startup_s7_observar_bandejao` | `else` |
+| 219 | `im_startup_s7_ajudar_st_ceo` | `if pista_tem("st_p_retencao")` |
+| 221 | `im_startup_s7_ajudar_st_ceo` | `else` |
+| 241 | `im_startup_s7_ajudar_st_ceo` | `if energia_cansaco()` |
 
 </details>
 
@@ -2479,33 +2637,45 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 20 | `show st_techlead neutral at center_zoom` |
-| 24 | `show st_techlead thinking` |
-| 29 | `show st_techlead neutral` |
-| 45 | `show st_mobile neutral at center_zoom` |
-| 50 | `show st_mobile thinking` |
-| 55 | `show st_mobile neutral` |
-| 77 | `show st_mobile thinking at center_zoom` |
-| 83 | `show st_mobile neutral` |
-| 97 | `show st_mobile neutral at right_zoom` |
-| 111 | `show st_mentora thinking at center_zoom` |
-| 116 | `show st_mentora neutral` |
-| 133 | `show st_estudante neutral at center_zoom` |
-| 138 | `show st_estudante thinking` |
-| 141 | `show st_estudante neutral` |
-| 151 | `show st_estudante neutral at right_zoom` |
-| 160 | `show st_estudante thinking` |
-| 166 | `show st_estudante neutral` |
-| 175 | `show st_qualidade pesquisa_neutral at center_zoom` |
-| 179 | `show st_qualidade pesquisa_thinking` |
-| 184 | `show st_qualidade pesquisa_positive` |
-| 196 | `show st_ceo neutral at center_zoom` |
-| 209 | `show st_ceo thinking at center_zoom` |
-| 216 | `show st_ceo serious` |
-| 218 | `show st_ceo neutral` |
-| 229 | `show st_ceo neutral at center_zoom` |
-| 233 | `show st_ceo thinking` |
-| 237 | `show st_ceo neutral` |
+| 22 | `show st_techlead neutral at planos_posicao(center_zoom)` |
+| 26 | `show st_techlead thinking` |
+| 31 | `show st_techlead neutral` |
+| 49 | `show st_mobile neutral at planos_posicao(center_zoom)` |
+| 54 | `show st_mobile thinking` |
+| 59 | `show st_mobile neutral` |
+| 83 | `show st_mobile thinking at planos_posicao(center_zoom)` |
+| 89 | `show st_mobile neutral` |
+| 105 | `show st_mobile neutral at planos_posicao(right_zoom)` |
+| 121 | `show st_mentora thinking at planos_posicao(center_zoom)` |
+| 128 | `show st_mentora neutral` |
+| 145 | `show st_estudante neutral at planos_posicao(center_zoom)` |
+| 150 | `show st_estudante thinking` |
+| 153 | `show st_estudante neutral` |
+| 166 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 175 | `show st_estudante thinking` |
+| 182 | `show st_estudante neutral` |
+| 192 | `show st_qualidade pesquisa_neutral at planos_posicao(center_zoom)` |
+| 196 | `show st_qualidade pesquisa_thinking` |
+| 202 | `show st_qualidade pesquisa_positive` |
+| 215 | `show st_ceo neutral at planos_posicao(center_zoom)` |
+| 228 | `show st_ceo thinking at planos_posicao(center_zoom)` |
+| 235 | `show st_ceo serious` |
+| 238 | `show st_ceo neutral` |
+| 250 | `show st_ceo neutral at planos_posicao(center_zoom)` |
+| 256 | `show st_ceo thinking` |
+| 260 | `show st_ceo neutral` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 158 | `im_startup_s7_conversar_st_estudante` | `call im_startup_s7_conselho from _im_startup_s7_conselho` |
 
 </details>
 
@@ -2523,9 +2693,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_startup_s8_conversar_st_mentora` · linha 70 | Pediria ajuda mais cedo, em vez de tentar tudo por conta própria primeiro. | Resposta: st_mentora "Boa. Pedir cedo custa cinco minutos de vergonha. Pedir tarde custa uma noite." |
-| `im_startup_s8_conversar_st_mentora` · linha 74 | Ia mais vezes ao bandejão ver a Bia usando o app. | Resposta: st_mentora "Também acho. Toda vez que alguém foi lá, voltou com alguma coisa que a entrevista não pegou." |
-| `im_startup_s8_conversar_st_mentora` · linha 78 | Testaria o pico com mais folga, antes de tudo ficar apertado. | Resposta: st_mentora "Isso. O teste veio, mas veio colado no lançamento. Folga também é requisito." |
+| `im_startup_s8_conversar_st_mentora` · linha 76 | Pediria ajuda mais cedo, em vez de tentar tudo por conta própria primeiro. | Resposta: st_mentora "Boa. Pedir cedo custa cinco minutos de vergonha. Pedir tarde custa uma noite." |
+| `im_startup_s8_conversar_st_mentora` · linha 80 | Ia mais vezes ao bandejão ver a Bia usando o app. | Resposta: st_mentora "Também acho. Toda vez que alguém foi lá, voltou com alguma coisa que a entrevista não pegou." |
+| `im_startup_s8_conversar_st_mentora` · linha 84 | Testaria o pico com mais folga, antes de tudo ficar apertado. | Resposta: st_mentora "Isso. O teste veio, mas veio colado no lançamento. Folga também é requisito." |
 
 </details>
 
@@ -2537,20 +2707,20 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 9 | `im_startup_abertura_8` | `if st_d17_carga` |
-| 11 | `im_startup_abertura_8` | `else` |
-| 14 | `im_startup_abertura_8` | `if energia_cansaco()` |
-| 27 | `im_startup_s8_conversar_st_mobile` | `if not st_d17_carga` |
-| 43 | `im_startup_s8_conversar_st_techlead` | `if st_d17_carga` |
-| 47 | `im_startup_s8_conversar_st_techlead` | `else` |
-| 85 | `im_startup_s8_conversar_st_mentora` | `if energia_cansaco()` |
-| 136 | `im_startup_s8_observar_bandejao` | `if mentoria_feitos() >= 4` |
-| 138 | `im_startup_s8_observar_bandejao` | `else` |
-| 154 | `im_startup_s8_conversar_st_qualidade` | `if not st_d17_carga` |
-| 156 | `im_startup_s8_conversar_st_qualidade` | `else` |
-| 187 | `im_startup_s8_ajudar_st_ceo` | `if pista_tem("st_p_retencao")` |
-| 191 | `im_startup_s8_ajudar_st_ceo` | `else` |
-| 200 | `im_startup_s8_ajudar_st_ceo` | `if energia_cansaco()` |
+| 10 | `im_startup_abertura_8` | `if st_d17_carga` |
+| 12 | `im_startup_abertura_8` | `else` |
+| 15 | `im_startup_abertura_8` | `if energia_cansaco()` |
+| 29 | `im_startup_s8_conversar_st_mobile` | `if not st_d17_carga` |
+| 47 | `im_startup_s8_conversar_st_techlead` | `if st_d17_carga` |
+| 51 | `im_startup_s8_conversar_st_techlead` | `else` |
+| 92 | `im_startup_s8_conversar_st_mentora` | `if energia_cansaco()` |
+| 148 | `im_startup_s8_observar_bandejao` | `if mentoria_feitos() >= 4` |
+| 150 | `im_startup_s8_observar_bandejao` | `else` |
+| 166 | `im_startup_s8_conversar_st_qualidade` | `if not st_d17_carga` |
+| 168 | `im_startup_s8_conversar_st_qualidade` | `else` |
+| 202 | `im_startup_s8_ajudar_st_ceo` | `if pista_tem("st_p_retencao")` |
+| 206 | `im_startup_s8_ajudar_st_ceo` | `else` |
+| 215 | `im_startup_s8_ajudar_st_ceo` | `if energia_cansaco()` |
 
 </details>
 
@@ -2562,39 +2732,201 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 23 | `show st_mobile neutral at center_zoom` |
-| 28 | `show st_mobile thinking` |
-| 30 | `show st_mobile neutral` |
-| 41 | `show st_techlead neutral at center_zoom` |
-| 48 | `show st_techlead thinking` |
-| 52 | `show st_techlead neutral` |
-| 65 | `show st_mentora neutral at center_zoom` |
-| 71 | `show st_mentora thinking` |
-| 75 | `show st_mentora thinking` |
-| 79 | `show st_mentora thinking` |
-| 82 | `show st_mentora neutral` |
-| 96 | `show st_estudante thinking at center_zoom` |
-| 100 | `show st_estudante neutral` |
-| 112 | `show st_qualidade neutral at left_zoom` |
-| 113 | `show st_estudante neutral at right_zoom` |
-| 123 | `show st_estudante thinking at right_zoom` |
-| 134 | `show st_qualidade thinking at left_zoom` |
-| 148 | `show st_qualidade neutral at center_zoom` |
-| 152 | `show st_qualidade thinking` |
-| 158 | `show st_qualidade neutral` |
-| 170 | `show st_ceo neutral at center_zoom` |
-| 179 | `show st_ceo serious at center_zoom` |
-| 183 | `show st_ceo neutral` |
-| 192 | `show st_ceo thinking` |
+| 25 | `show st_mobile neutral at planos_posicao(center_zoom)` |
+| 30 | `show st_mobile thinking` |
+| 32 | `show st_mobile neutral` |
+| 45 | `show st_techlead neutral at planos_posicao(center_zoom)` |
+| 52 | `show st_techlead thinking` |
+| 56 | `show st_techlead neutral` |
+| 71 | `show st_mentora neutral at planos_posicao(center_zoom)` |
+| 77 | `show st_mentora thinking` |
+| 81 | `show st_mentora thinking` |
+| 85 | `show st_mentora thinking` |
+| 88 | `show st_mentora neutral` |
+| 104 | `show st_estudante thinking at planos_posicao(center_zoom)` |
+| 110 | `show st_estudante neutral` |
+| 122 | `show st_qualidade neutral at planos_posicao(left_zoom)` |
+| 123 | `show st_estudante neutral at planos_posicao(right_zoom)` |
+| 133 | `show st_estudante thinking at planos_posicao(right_zoom)` |
+| 146 | `show st_qualidade thinking at planos_posicao(left_zoom)` |
+| 160 | `show st_qualidade neutral at planos_posicao(center_zoom)` |
+| 164 | `show st_qualidade thinking` |
+| 170 | `show st_qualidade neutral` |
+| 184 | `show st_ceo neutral at planos_posicao(center_zoom)` |
+| 193 | `show st_ceo serious at planos_posicao(center_zoom)` |
 | 197 | `show st_ceo neutral` |
-| 209 | `show st_ceo thinking at center_zoom` |
-| 213 | `show st_ceo neutral` |
-| 216 | `show st_ceo thinking` |
-| 219 | `show st_ceo neutral` |
+| 207 | `show st_ceo thinking` |
+| 212 | `show st_ceo neutral` |
+| 225 | `show st_ceo thinking at planos_posicao(center_zoom)` |
+| 229 | `show st_ceo neutral` |
+| 233 | `show st_ceo thinking` |
+| 236 | `show st_ceo neutral` |
 
 </details>
 
 <!-- story-docs:end -->
+### Semana 6 · Programei em duas noites
+
+Sexta, 14h, depois da visita de Joice: Vinícius mostra um app feito com IA sem revisão do código. A equipe fecha o acesso, avisa as 212 pessoas e guarda a ideia. Minijogo opcional: "Passa o celular".
+
+Fonte: [game/story/rota_startup/st_16b_duas_noites.rpy](../../game/story/rota_startup/st_16b_duas_noites.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_16b_duas_noites.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_16b_duas_noites` · linha 52 | Ia, sim. Eu também ficaria abrindo o banco toda hora | Resposta: st_ceo "Está vendo, pessoal? Não era só eu, meu!" |
+| `st_16b_duas_noites` · linha 54 | Antes eu ia querer saber o que ele faz com o meu telefone | Resposta: st_ceo "Ele guarda para mandar o aviso. Acho que é só isso. Boa pergunta, eu não fui olhar." |
+| `st_16b_lista` · linha 89 | Pôr uma senha na página, manter o aviso no ar e revisar com calma na segunda. | `decisao("st_vc_ok_lista", False)`; `cam25_foco(0.42, 0.36, 1.14, t=1.8)`; `cam25_sai()` |
+| `st_16b_lista` · linha 96 | Apagar a lista agora e pedir que as pessoas se inscrevam de novo depois. | `decisao("st_vc_ok_lista", False)`; `cam25_foco(0.62, 0.34, 1.14, t=1.8)`; `cam25_sai()` |
+| `st_16b_lista` · linha 103 | Tirar do ar, ver na hospedagem quem abriu a lista e chamar a Tainá. | `st_vc_ok_lista = True`; `decisao("st_vc_ok_lista", True)` |
+| `st_16b_lista` · `if not st_vc_ok_lista` · linha 112 | Tirar o app do ar, guardar a lista fechada, olhar os acessos na hospedagem e chamar a Tainá. | `st_vc_ok_lista = True` |
+| `st_16b_codigo` · linha 152 | A ideia. O aviso entra na lista de pedidos e é refeito com teste e com alguém que leia o código. | `st_vc_ok_codigo = True`; `decisao("st_vc_ok_codigo", True)` |
+| `st_16b_codigo` · linha 155 | O código. Vai para o GranaGo, e vocês revisam só a parte dos telefones. | `decisao("st_vc_ok_codigo", False)`; `cam25_foco(0.42, 0.36, 1.14, t=1.8)`; `cam25_sai()` |
+| `st_16b_codigo` · linha 161 | Nada. E fica combinado que só quem programa usa IA para criar app. | `decisao("st_vc_ok_codigo", False)`; `cam25_foco(0.80, 0.34, 1.12, t=1.8)`; `cam25_sai()` |
+| `st_16b_codigo` · `if not st_vc_ok_codigo` · linha 172 | Alguém leu, testou e responde pelo código. O aviso da bolsa pode ser refeito assim, mais para a frente. | `st_vc_ok_codigo = True` |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 77 | `st_16b_duas_noites` | `if _return == "equipe"` |
+| 107 | `st_16b_lista` | `if not st_vc_ok_lista` |
+| 167 | `st_16b_codigo` | `if not st_vc_ok_codigo` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 15 | `play music music_office_concentrated_1 fadein 1.0` |
+| 17 | `scene bg startup_coworking_manha` |
+| 20 | `show st_ceo notebook at st_lugar("corredor")` |
+| 26 | `scene bg startup_coworking_janela` |
+| 27 | `show st_techlead neutral at st_lugar("atras")` |
+| 28 | `show st_mobile sentado at st_lugar("digitando")` |
+| 37 | `$ cg_mostrar("u6")` |
+| 46 | `show st_mobile sentado at st_lugar("digitando")` |
+| 47 | `show st_ceo notebook at st_lugar("atras")` |
+| 60 | `show st_ceo notebook_serio at st_lugar("atras")` |
+| 63 | `show st_techlead thinking at st_lugar("perto")` |
+| 92 | `show st_mobile digitando at st_lugar("digitando")` |
+| 98 | `show st_ceo notebook_serio at st_lugar("atras")` |
+| 108 | `show st_techlead neutral at st_lugar("perto")` |
+| 115 | `show st_mobile digitando at st_lugar("digitando")` |
+| 116 | `show st_techlead neutral at st_lugar("perto")` |
+| 125 | `scene bg startup_coworking_janela` |
+| 126 | `show st_mobile sentado at st_lugar("digitando")` |
+| 127 | `show st_techlead thinking at st_lugar("atras")` |
+| 141 | `scene bg startup_coworking_janela` |
+| 142 | `show st_mobile sentado at st_lugar("digitando")` |
+| 143 | `show st_ceo notebook_serio at st_lugar("atras")` |
+| 144 | `show st_techlead neutral at st_lugar("perto")` |
+| 157 | `show st_mobile digitando at st_lugar("digitando")` |
+| 168 | `show st_mobile sentado at st_lugar("digitando")` |
+| 175 | `show st_mobile sentado at st_lugar("digitando")` |
+| 188 | `scene bg startup_coworking_manha` |
+| 189 | `show st_mentora neutral at st_lugar("meio")` |
+| 190 | `show st_ceo thinking at st_lugar("passagem")` |
+| 196 | `show st_ceo neutral at st_lugar("passagem")` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 71 | `st_16b_duas_noites` | `call st_16b_lista from _st_16b_lista` |
+| 76 | `st_16b_duas_noites` | `call minijogo("celular") from _st_16b_celular` |
+| 78 | `st_16b_duas_noites` | `call st_16b_teste_contado from _st_16b_teste_contado` |
+| 80 | `st_16b_duas_noites` | `call st_16b_codigo from _st_16b_codigo` |
+| 81 | `st_16b_duas_noites` | `call st_16b_fim from _st_16b_fim` |
+
+</details>
+
+<!-- story-docs:end -->
+
+### Semanas 4 e 8 · Vinícius, a lata e o caderno
+
+A lata da semana 4, o caderno da mãe, o corte do pitch de três minutos e a despedida.
+
+Fonte: [game/story/rota_startup/evolucao_vinicius.rpy](../../game/story/rota_startup/evolucao_vinicius.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/evolucao_vinicius.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `evolucao_vinicius_lata` · linha 16 | Perguntar se ela já viu o app | `add_friendship_point("st_ceo", 1)` |
+| `evolucao_vinicius_lata` · linha 19 | Perguntar quanto deu a pizza | `add_friendship_point("st_ceo", 1)` |
+| `evolucao_vinicius_caderno` · linha 44 | O problema, quem volta a usar e a Bia com o app na mão | `st_pitch_corte = "essencial"` |
+| `evolucao_vinicius_caderno` · linha 47 | Os oito slides, só que falando mais rápido | `st_pitch_corte = "rapido"` |
+| `evolucao_vinicius_caderno` · linha 52 | O mercado e os próximos passos, que é o que investidor quer ver | `st_pitch_corte = "mercado"` |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 79 | `evolucao_vinicius_despedida` | `if st_pitch_corte` |
+| 81 | `evolucao_vinicius_despedida` | `else` |
+| 85 | `evolucao_vinicius_despedida` | `if st_pitch_corte` |
+| 88 | `evolucao_vinicius_despedida` | `if get_friendship_point("st_ceo") >= 6` |
+| 91 | `evolucao_vinicius_despedida` | `if st_pitch_corte` |
+| 94 | `evolucao_vinicius_despedida` | `else` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 9 | `show st_ceo thinking at st_lugar("caixa")` |
+| 22 | `show st_ceo neutral at st_lugar("caixa")` |
+| 33 | `show st_ceo caderno_thinking at st_lugar("perto")` |
+| 59 | `show st_ceo caderno_neutral at st_lugar("perto")` |
+| 71 | `$ cg_mostrar("st_vinicius_palco")` |
+| 80 | `show st_ceo caderno_neutral at st_lugar("perto")` |
+| 82 | `show st_ceo neutral at st_lugar("perto")` |
+| 92 | `show st_ceo caderno_thinking at st_lugar("perto")` |
+
+</details>
+
+<!-- story-docs:end -->
+
 ## Fontes complementares
 
 - [game/data/routes.rpy](../../game/data/routes.rpy) · produto, equipe, registros e conquistas.
