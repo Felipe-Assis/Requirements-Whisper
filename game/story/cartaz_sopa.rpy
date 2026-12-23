@@ -84,6 +84,9 @@ label .cozinha:
     with dissolve
     favor_guto "Ela pôs dois pontos de interrogação. Isso é bom?"
 
+    hide favor_guto
+    with dissolve
+
     # Joice chega porque quem joga chamou.
     $ cam25_sai(0)
     show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)
@@ -98,7 +101,7 @@ label .cozinha:
             "Joice, este é o Guto. O cartaz é dele.":
                 favor_guto "Prazer. O cartaz é meu. A folha, pelo visto, não."
             "Guto, esta é a Joice. A folha é dela.":
-                favor_guto "Prazer, Joice. Eu queria ter conhecido você antes da folha."
+                favor_guto "Prazer, Joice. Então era com você que eu tinha que ter falado."
     $ guto_joice_apresentados = True
     $ cam25_foco(0.36, 0.34, 1.14, t=2.0)
     joice "Está bonito, Guto. E é a minha folha torta mesmo, ó."
