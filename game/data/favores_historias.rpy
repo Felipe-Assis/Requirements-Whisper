@@ -103,6 +103,18 @@ init -1 python:
             ("preparar", _("O arquivo que encolheu"), 4, 7, "predio_projeto", 45, -1),
             ("retorno", _("A cópia volta quando precisa?"), 5, 8, "cafe_esquina", 30, 0),
             ("continuidade", _("Um recado para cada versão"), 6, 8, "casa_joice", 30, 0)]),
+        "conta_sopa": ("retorno", [
+            ("preparar", _("A quinta da sopa dá prejuízo"), 4, 7, "republica", 45, -1),
+            ("retorno", _("Sessenta reais por extenso"), 5, 8, "republica", 30, 0),
+            ("continuidade", _("Quem avisa até terça"), 6, 8, "republica", 15, 0)]),
+        "camisas": ("retorno", [
+            ("preparar", _("Nove pessoas, oito camisas"), 4, 7, "mercado", 45, -1),
+            ("retorno", _("Quem fica com a 10"), 5, 8, "aterro", 30, 0),
+            ("continuidade", _("A camisa que sobrou"), 6, 8, "mercado", 15, 0)]),
+        "plaquinha": ("retorno", [
+            ("preparar", _("O que cabe na coleira"), 4, 7, "pontes", 45, -1),
+            ("retorno", _("Perdido de mentira"), 5, 8, "pontes", 30, 0),
+            ("continuidade", _("Uma ligação de verdade"), 6, 8, "pontes", 15, 0)]),
     }
     FAVORES_HISTORIAS = {}
     for _fh_id, (_fh_conclusao, _fh_etapas) in _FAVOR_ETAPAS_HISTORIAS.items():
@@ -141,6 +153,9 @@ init python:
         "pontes_caderno": {"nome": _("Caderno feito no Centro Pontes"), "tipo": "proprio", "asset": "pontes_caderno_amarelo"},
         "bento_caderno_campo": {"nome": _("Caderno de campo do Pátio Animal"), "tipo": "proprio", "asset": "bento_caderno_campo"},
         "versoes_etiqueta": {"nome": _("Etiqueta bordada por Joice"), "tipo": "proprio", "asset": "versoes_etiqueta"},
+        "guto_conta_lapis": {"nome": _("Conta a lápis da sopa"), "tipo": "proprio", "asset": "guto_conta_lapis"},
+        "danilo_etiqueta_a0": {"nome": _("Etiqueta A0 do time"), "tipo": "proprio", "asset": "danilo_etiqueta_a0"},
+        "bento_plaquinha_teste": {"nome": _("Chaveiro da primeira plaquinha"), "tipo": "proprio", "asset": "bento_plaquinha_teste"},
     }
 
     FAVOR_CAMPUS_QUADROS = {
@@ -258,4 +273,10 @@ init python:
             return _("O cartaz de Jujuba conserva a pergunta ainda aberta. Pingo continua vivendo com Bento; a conversa não virou adoção nem prêmio.")
         if favor_id == "versoes_joice":
             return _("Joice guardou o desenho inteiro, o pequeno e o primeiro de todos. A cópia de segurança passou no teste de voltar, e agora ela repete o teste sem esperar um susto.")
+        if favor_id == "conta_sopa":
+            return _("A quinta da sopa continua. Quando alguém muda a planilha, Guto refaz aquele primeiro mês do papel antes de confiar no total.")
+        if favor_id == "camisas":
+            return _("As camisas das Amendoeiras têm códigos que ninguém vê. Danilo joga com a 23 e diz a quem pergunta que é metade de dez, arredondada com boa vontade.")
+        if favor_id == "plaquinha":
+            return _("Pingo continua com a plaquinha virada para fora. Na geladeira de Bento há três nomes, e um deles é o seu.")
         return ""

@@ -26,13 +26,13 @@ class FavoresTests(unittest.TestCase):
         load_init("game/data/favores.rpy", self.ns)
         load_init("game/logic/favores.rpy", self.ns)
 
-    def test_catalogo_tem_dezesseis_simbolos_distintos_validos(self):
+    def test_catalogo_tem_dezenove_simbolos_distintos_validos(self):
         catalogo = self.ns["FAVORES"]
-        self.assertEqual(len(catalogo), 16)
+        self.assertEqual(len(catalogo), 19)
         self.assertIn("copa_aterro", catalogo)
         icons = [ROOT / "game" / favor["icone"] for favor in catalogo.values()]
-        self.assertEqual(len(set(icons)), 16)
-        self.assertEqual(len({path.read_text(encoding="utf-8") for path in icons}), 16)
+        self.assertEqual(len(set(icons)), 19)
+        self.assertEqual(len({path.read_text(encoding="utf-8") for path in icons}), 19)
         for icon in icons:
             self.assertEqual(ET.parse(icon).getroot().tag, "{http://www.w3.org/2000/svg}svg")
 

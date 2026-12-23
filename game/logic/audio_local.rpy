@@ -363,6 +363,7 @@ init 20 python:
             "09_foto_joice": "foto_joice", "10_portfolio": "portfolio", "11_catalogo": "catalogo",
             "12_academia": "academia", "13_voluntariado": "voluntariado", "14_animais": "animais",
             "16_campeonato": "copa_aterro", "17_versoes_joice": "versoes_joice",
+            "18_conta_sopa": "conta_sopa", "19_camisas": "camisas", "20_plaquinha": "plaquinha",
         }
         # O jardim é um arco próprio no mesmo arquivo da foto.
         if stem == "09_foto_joice" and fallback.startswith("favor_jardim_"):
@@ -424,6 +425,7 @@ init 20 python:
             "catalogo": ("favor_sergio", .45), "academia": ("favor_academia", .45),
             "voluntariado": ("favor_voluntariado", .45), "animais": ("favor_animais", .45),
             "copa_aterro": ("favor_campeonato", .45),
+            "conta_sopa": ("favor_jantar", .45), "camisas": ("favor_campeonato", .45), "plaquinha": ("favor_animais", .45),
         }
         story = label.removeprefix("favor_historia_").removesuffix("_cena") if label.startswith("favor_historia_") else None
         if story in stories:

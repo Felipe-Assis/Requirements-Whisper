@@ -17,4 +17,7 @@ init -2 python:
         "voluntariado": {"titulo": _("Sábado não tem gente infinita"), "icone": "gui/favores/voluntariado.svg", "alt": _("Mesa comunitária com três assentos"), "resumo": _("Ajudar Aline a combinar uma atividade com quem pode participar.")},
         "animais": {"titulo": _("Conhecer antes de levar"), "icone": "gui/favores/animais.svg", "alt": _("Tigela com uma pequena onda de água"), "resumo": _("Revisar com Bento uma apresentação para conhecer Jujuba.")},
         "versoes_joice": {"titulo": _("Final, agora vai"), "icone": "gui/favores/versoes_joice.svg", "alt": _("Três folhas empilhadas com uma seta de voltar"), "resumo": _("Ajudar Joice a recuperar um desenho e a confiar na cópia de segurança.")},
+        "conta_sopa": {"titulo": _("A conta que não fecha"), "icone": "gui/favores/conta_sopa.svg", "alt": _("Tigela de sopa com um sinal de igual"), "resumo": _("Descobrir com Guto por que a sopa de quinta sempre sai do bolso dele.")},
+        "camisas": {"titulo": _("Dois camisas 10"), "icone": "gui/favores/camisas.svg", "alt": _("Duas camisas de time sobrepostas"), "resumo": _("Ajudar Danilo e Joice a fechar a lista de uniformes do time.")},
+        "plaquinha": {"titulo": _("A plaquinha do Pingo"), "icone": "gui/favores/plaquinha.svg", "alt": _("Medalha redonda presa a uma coleira"), "resumo": _("Escolher com Bento o que a plaquinha do Pingo precisa dizer.")},
     }

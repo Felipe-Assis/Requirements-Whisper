@@ -191,6 +191,22 @@
    ]
   }
  },
+ "images/characters/bento/guia_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/bento__guia_neutral__olhos.webp",
+   "pos": [
+    418,
+    125
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/bento__guia_neutral__boca.webp",
+   "pos": [
+    479,
+    223
+   ]
+  }
+ },
  "images/characters/bento/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/bento__neutral__olhos.webp",
@@ -305,6 +321,22 @@
    "pos": [
     436,
     225
+   ]
+  }
+ },
+ "images/characters/bento/telefone.png": {
+  "olhos": {
+   "arquivo": "images/rostos/bento__telefone__olhos.webp",
+   "pos": [
+    406,
+    113
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/bento__telefone__boca.webp",
+   "pos": [
+    473,
+    203
    ]
   }
  },
@@ -1245,6 +1277,54 @@
    "pos": [
     460,
     211
+   ]
+  }
+ },
+ "images/characters/copa_danilo/camisa23_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/copa_danilo__camisa23_neutral__olhos.webp",
+   "pos": [
+    445,
+    134
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/copa_danilo__camisa23_neutral__boca.webp",
+   "pos": [
+    446,
+    213
+   ]
+  }
+ },
+ "images/characters/copa_danilo/camisa23_positive.png": {
+  "olhos": {
+   "arquivo": "images/rostos/copa_danilo__camisa23_positive__olhos.webp",
+   "pos": [
+    445,
+    112
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/copa_danilo__camisa23_positive__boca.webp",
+   "pos": [
+    457,
+    202
+   ]
+  }
+ },
+ "images/characters/copa_danilo/camisa_maos.png": {
+  "olhos": {
+   "arquivo": "images/rostos/copa_danilo__camisa_maos__olhos.webp",
+   "pos": [
+    454,
+    154
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/copa_danilo__camisa_maos__boca.webp",
+   "pos": [
+    465,
+    232
    ]
   }
  },
@@ -3036,6 +3116,38 @@
    ]
   }
  },
+ "images/characters/favor_guto/mesa_positive.png": {
+  "olhos": {
+   "arquivo": "images/rostos/favor_guto__mesa_positive__olhos.webp",
+   "pos": [
+    356,
+    130
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/favor_guto__mesa_positive__boca.webp",
+   "pos": [
+    380,
+    176
+   ]
+  }
+ },
+ "images/characters/favor_guto/mesa_thinking.png": {
+  "olhos": {
+   "arquivo": "images/rostos/favor_guto__mesa_thinking__olhos.webp",
+   "pos": [
+    348,
+    142
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/favor_guto__mesa_thinking__boca.webp",
+   "pos": [
+    388,
+    201
+   ]
+  }
+ },
  "images/characters/favor_guto/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/favor_guto__neutral__olhos.webp",
@@ -3816,6 +3928,54 @@
    ]
   }
  },
+ "images/characters/joaos/atrasado.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joaos__atrasado__olhos.webp",
+   "pos": [
+    199,
+    84
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joaos__atrasado__boca.webp",
+   "pos": [
+    231,
+    139
+   ]
+  }
+ },
+ "images/characters/joaos/goleiro.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joaos__goleiro__olhos.webp",
+   "pos": [
+    152,
+    125
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joaos__goleiro__boca.webp",
+   "pos": [
+    174,
+    175
+   ]
+  }
+ },
+ "images/characters/joaos/goleiro_vinho.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joaos__goleiro__olhos.webp",
+   "pos": [
+    152,
+    125
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joaos__goleiro__boca.webp",
+   "pos": [
+    174,
+    175
+   ]
+  }
+ },
  "images/characters/joice/abraco_neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/joice__abraco_neutral__olhos.webp",
@@ -4174,6 +4334,22 @@
    "pos": [
     323,
     371
+   ]
+  }
+ },
+ "images/characters/joice/fita_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__fita_neutral__olhos.webp",
+   "pos": [
+    395,
+    153
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__fita_neutral__boca.webp",
+   "pos": [
+    440,
+    224
    ]
   }
  },
