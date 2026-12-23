@@ -54,14 +54,14 @@ label joice_cel_sa_s5:
     show joice portrait at retrato_remoto
     show screen chamada_recebida_aviso("joice", atendida=True)
     joice "(no viva-voz) Você está perto de alguém que entende de impressora? A do ateliê se recusa a imprimir o molde. Já desliguei e liguei três vezes. Com raiva crescente."
-    show developer_coding thinking at sa_lugar(right_zoom)
+    show developer_coding thinking at sa_lugar(left_zoom)
     with dissolve
-    $ cam25_foco(0.58, 0.34, 1.12, t=2.4)
+    $ cam25_foco(0.28, 0.34, 1.12, t=2.4)
     developer_coding "Com raiva não muda o resultado. O que aparece na tela dela?"
     joice "(no viva-voz) Uma mensagem de erro. Eu fechei."
     developer_coding "Abre de novo. E desta vez lê para mim. Ela está tentando te contar uma coisa."
     joice "(no viva-voz) ‘Papel carregado: A4. Papel do arquivo: A3.’ Ah. Ela foi até educada."
-    show developer_coding neutral at sa_lugar(right_zoom)
+    show developer_coding neutral at sa_lugar(left_zoom)
     developer_coding "Quase sempre são. A gente é que fecha a janela na cara delas."
     joice "(no viva-voz) Quem é esse? Gostei. Pergunta se ele sabe consertar jantar também. Ontem eu queimei macarrão."
     $ cam25_sai()
