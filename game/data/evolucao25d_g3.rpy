@@ -16,6 +16,8 @@ image favor_lia mesa = "images/characters/favor_lia/mesa.png"
 image favor_guto mesa = "images/characters/favor_guto/mesa.png"
 image npc_roommate mesa = "images/characters/amigo/mesa.png"
 image favor_ademar poltrona = "images/characters/favor_ademar/poltrona.png"
+# Do tamanho da tela: a câmera refaz a posição do que recua com o fundo, e uma imagem com "at" seria cortada.
+image g3_grupo academia = Composite((1920, 1080), (446, 278), Transform("images/planos/g3/academia_grupo.webp", zoom=0.5))
 
 init python:
     G3_PASTA = "images/planos/g3/"

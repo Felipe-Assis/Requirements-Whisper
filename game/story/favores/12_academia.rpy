@@ -95,7 +95,7 @@ label favor_historia_academia(etapa="preparar"):
         $ favor_retornar("academia", "retorno")
     elif etapa == "continuidade":
         # Figurantes sem fala, arrumando o salão ao fundo.
-        show expression "images/planos/g3/academia_grupo.webp" as g3_grupo at planos_objeto(830, 790, 0.5)
+        show g3_grupo academia
         $ favor_historia_pessoa("malu", "neutral", lugar=MALU_ESTUDIO)
         with corte_de_plano
         $ cam25_foco(0.62, 0.35, 1.06, t=3.0)
