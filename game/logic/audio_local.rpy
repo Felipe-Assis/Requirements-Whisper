@@ -409,8 +409,8 @@ init 20 python:
                 return "corporativo_plantao", .4, 1.5
             return route + "_foco", .4, 1.5
         technical = {
-            "saude": ("scene_5_preparacao_entrevista", "scene_7_avaliacao_requisitos", "scene_10_criacao_casos_uso", "scene_12_especificacao_requisitos", "scene_14_discussao_arquitetura", "scene_16_reuniao_gerenciamento", "scene_17_tarde_estudos_tecnicos", "scene_18_codificacao_implementacao", "scene_18_2_codificacao_final", "scene_19_testes_seguranca", "scene_20_deploy_final", "scene_21_avaliacao_final"),
-            "startup": ("st_04_preparacao", "st_06_classificacao", "st_09_historias", "st_11_inspecao", "st_13_arquitetura", "st_15_gestao", "st_16_codificacao", "st_17_testes_seguranca"),
+            "saude": ("scene_5_preparacao_entrevista", "scene_7_avaliacao_requisitos", "scene_10_criacao_casos_uso", "scene_12_especificacao_requisitos", "scene_14_discussao_arquitetura", "scene_16_reuniao_gerenciamento", "scene_17_tarde_estudos_tecnicos", "scene_17b_resumos_ia", "scene_18_codificacao_implementacao", "scene_18_2_codificacao_final", "scene_19_testes_seguranca", "scene_20_deploy_final", "scene_21_avaliacao_final"),
+            "startup": ("st_04_preparacao", "st_06_classificacao", "st_09_historias", "st_11_inspecao", "st_13_arquitetura", "st_15_gestao", "st_16_codificacao", "st_16b_duas_noites", "st_17_testes_seguranca"),
             "corporativo": ("co_02_ciclo_legado", "co_04_preparacao", "co_06_avaliacao", "co_09_historias", "co_11_inspecao", "co_13_arquitetura", "co_15_gestao", "co_16_codificacao", "co_16b_incidente", "co_17_testes_seguranca"),
         }
         if office and label in technical.get(route, ()) and not (route == "corporativo" and (bg or "").startswith("bg sala_reunioes")):

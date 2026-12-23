@@ -177,6 +177,9 @@ init 3 python:
          "text": _("Defina o cenário (quantas pessoas, fazendo o quê, em que horário) e a meta (por exemplo, lista em até 2 s em 95% das vezes). Além do tempo, observe erros, conexões abertas no banco, filas e custo. Suba a carga aos poucos até ver onde quebra. Use dados fictícios, nunca dados reais de pessoas. Teste sem meta vira opinião.")},
         {"id": "st_extra_rollout", "title": _("Lançamento gradual nas lojas"),
          "text": _("Nas lojas, cada versão passa por revisão (horas ou dias) e uma instalação não se desfaz. Por isso: envie com folga, libere em etapas (no Google você escolhe a porcentagem; na Apple a liberação em fases leva sete dias), deixe o que é novo atrás de uma feature flag que desliga sem versão nova e acompanhe falhas e tempos no painel.")},
+        # Vem da st_16b_duas_noites, não do tempo livre.
+        {"id": "st_extra_prototipo", "title": _("Protótipo aposentado"),
+         "text": _("Pedir um programa a uma IA e usar sem ler o código serve para testar uma ideia, com dados inventados. Com dado de verdade, alguém precisa entender, testar e responder pelo que vai ao ar. Teste também como outra pessoa: quem se cadastrou, quem só tem o link, quem tenta mudar o que não é seu. A regra de acesso fica em cada dado, não só na tela de entrada. Mudou o app, teste tudo de novo.")},
     ]
 
     ROUTES["startup"]["mentoria"] = {

@@ -156,6 +156,9 @@ init 3 python:
          "text": _("Muitos testes de unidade (rápidos e baratos), menos testes de integração e poucos testes de ponta a ponta (lentos e frágeis). Com a pirâmide invertida, a pipeline demora e as falhas aparecem tarde.")},
         {"id": "saude_extra_rollback", "title": _("Plano de rollback"),
          "text": _("Antes do deploy, escreva como voltar: para qual versão, quem decide, em quanto tempo e o que acontece com os dados gravados na versão nova. Ensaie a volta em homologação. Rollback nunca testado é só uma esperança.")},
+        # Vem da scene_17b_resumos_ia, não do tempo livre.
+        {"id": "saude_extra_fonte", "title": _("Rascunho com fonte"),
+         "text": _("Tirar o nome não basta para esconder uma pessoa: idade, trabalho, bairro e um dia da semana podem apontar para uma só. Antes de colar um texto numa ferramenta, veja para onde ele vai, o que está combinado sobre ele e quem autorizou. Resposta de IA é rascunho. Cada frase precisa mostrar de onde saiu, o que ficou de fora também conta, e uma pessoa lê, corrige e assina antes de valer.")},
     ]
 
     ROUTES["saude"]["mentoria"] = {

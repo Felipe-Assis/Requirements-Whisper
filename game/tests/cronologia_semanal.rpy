@@ -17,6 +17,8 @@ testsuite cronologia_semanal:
     testcase fase_saude_no_historico_apos_carregar:
         parameter caso = [(4, "_scene_13_retorno_casa_sem3", "Arquitetura", "desenhar a arquitetura"), (8, "_scene_19_testes_seguranca", "Implantação", "implantar o sistema")]
         $ chosen_job = "saude"
+        # O momento curto da semana tem suíte própria (temas_restantes).
+        $ momentos_vistos = ["pudim"]
         run Jump(caso[1])
         pause until screen "agenda_virada"
         click id "agenda_virada_comecar"

@@ -80,6 +80,7 @@ label co_08_casa_sem2:
 
     $ advance_minutes(15)
     "{i}Antes de dormir, você pega o celular de novo.{/i}"
+    call momento_mudei_de_numero from _momento_numero_corporativo
     "Quem será que ainda está online?"
 
     call screen contacts_screen

@@ -371,6 +371,10 @@ init 6 python:
             caminho = favor_historia_asset(asset, pasta)
             if caminho and visivel():
                 saida.append({"id": oid, "caminho": caminho, "pos": pos, "tam": tam, "nome": __(nome), "texto": texto})
+        if sala == "favor_republica_cozinha" and store.cartaz_sopa_pronto:
+            # Montado pelo jogador (cartaz_sopa): imagem composta na hora, na porta do armário.
+            saida.append({"id": "cartaz_sopa", "caminho": cartaz_sopa_imagem(store.cartaz_sopa_pronto), "pos": (822, 262), "tam": (96, 91), "nome": __("Cartaz da sopa"),
+                          "texto": lambda: __("O cartaz que você montou com Joice e Guto, preso na porta do armário. O nome dos dois está nele.")})
         return saida
 
     def favor_sala_com_objetos(sala):

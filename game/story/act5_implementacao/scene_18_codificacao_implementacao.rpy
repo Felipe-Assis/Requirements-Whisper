@@ -2,12 +2,12 @@ label scene_18_codificacao_implementacao:
     $ set_available("developer_management", "developer_requirements", "developer_project", "developer_security")
     play music music_office_concentrated_1 fadein 1.0
     scene bg escritorio_interior_manha_ocupado
-    with dissolve
+    with fade
 
     $ set_time(9, 0)
     $ advance_minutes(14)
     play sound "audio/effects/teclado.ogg"
-    "{i}O dia começa com a equipe focada: hoje é o grande momento da codificação.{/i}"
+    "{i}Terça-feira de manhã. A equipe já está focada: hoje é o grande dia da codificação.{/i}"
     "{i}Você se senta ao lado de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_TEST]. Ambos já estão imersos no projeto.{/i}"
     if s14_acordo_escopo == "investigar_agora":
         show developer_management serious at sa_lugar(left_zoom)

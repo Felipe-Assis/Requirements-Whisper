@@ -145,6 +145,8 @@ testsuite cenarios_novos:
         $ set_time(15, 0)
         $ im_minutos = 120
         $ rw_cn_poi, rw_cn_acao = "biblioteca", "biblioteca_ler"
+        # A conversa do balcão tem suíte própria (temas_restantes).
+        $ livro_inexistente_visto = True
         run Jump("rw_cenarios_visita")
         advance until "Quinze minutos"
         screenshot rw_insp.cap("biblioteca_leitura_" + rota)

@@ -40,6 +40,7 @@ label start:
         call scene_17_tarde_estudos_tecnicos from _scene_17_tarde_estudos_tecnicos
         call im_ponto_parada(5) from _pp_saude_s5
         $ agenda_entrar_semana(6)
+        call scene_17b_resumos_ia from _scene_17b_resumos_ia
         call scene_18_codificacao_implementacao from _scene_18_codificacao_implementacao
         call im_ponto_parada(6) from _pp_saude_s6
         $ agenda_entrar_semana(7)

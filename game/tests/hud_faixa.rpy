@@ -17,7 +17,8 @@ label rw_hud_cena:
 testsuite hud_faixa:
     before testcase:
         python hide:
-            renpy._rw_hud_prefs = (persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, _preferences.text_cps)
+            renpy._rw_hud_prefs = (persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, _preferences.text_cps, persistent.im_pular)
+            persistent.im_pular = False
             _preferences.text_cps = 0
             renpy.set_physical_size((1920, 1080))
         if not screen "main_menu":
@@ -40,7 +41,7 @@ testsuite hud_faixa:
         run Hide("notebook_registros")
         python hide:
             hud_avisos_limpar()
-            persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, _preferences.text_cps = renpy._rw_hud_prefs
+            persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, _preferences.text_cps, persistent.im_pular = renpy._rw_hud_prefs
             del renpy._rw_hud_prefs
 
     testcase faixa_no_dialogo_e_no_mapa:
@@ -214,7 +215,8 @@ label rw_hud_escolha:
 testsuite hud_faixa_colisoes:
     before testcase:
         python hide:
-            renpy._rw_hudc_prefs = (persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, _preferences.text_cps)
+            renpy._rw_hudc_prefs = (persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, _preferences.text_cps, persistent.im_pular)
+            persistent.im_pular = False
             _preferences.text_cps = 0
             renpy.set_physical_size((1920, 1080))
         if not screen "main_menu":
@@ -236,7 +238,7 @@ testsuite hud_faixa_colisoes:
     after testcase:
         python hide:
             hud_avisos_limpar()
-            persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, _preferences.text_cps = renpy._rw_hudc_prefs
+            persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, _preferences.text_cps, persistent.im_pular = renpy._rw_hudc_prefs
             del renpy._rw_hudc_prefs
 
     testcase simultaneos_no_dialogo:

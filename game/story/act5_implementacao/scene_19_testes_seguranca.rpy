@@ -168,7 +168,7 @@ label scene_19_testes_seguranca:
 
     menu (tipo="trabalho", questao="scene_19_testes_seguranca_questao_3"):
         "E se houver um vazamento de dados amanhã?"
-        "Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto e os pacientes afetados." (ajuda=True, orientacao=_("Um plano de resposta define como conter o vazamento, avaliar seu impacto e comunicar os afetados. Isso permite agir com responsabilidades claras em vez de improvisar ou ocultar o incidente.")):
+        "Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto, os pacientes afetados e, se o risco for relevante, a ANPD." (ajuda=True, orientacao=_("Um plano de resposta define como conter o vazamento, avaliar seu impacto e comunicar os afetados. Isso permite agir com responsabilidades claras em vez de improvisar ou ocultar o incidente.")):
             $ s19_pontos_maturidade += 2
             developer_security "Isso. Com o plano escrito, ninguém precisa improvisar sob pressão."
         "Corrigir a falha logo e avisar só se alguém perguntar.":

@@ -50,6 +50,7 @@ label im_corporativo_s6_conversar_co_dev:
     co_dev "Agora toda regra nova eu escrevo duas vezes: na tela e no servidor. Com teste nas duas."
     $ corp_foco("co_dev", 1.20, t=1.8)
     co_dev "Botão desabilitado é só a porta da frente. Agora eu tranco as duas."
+    call im_corporativo_s6_explica_a_linha from _im_corporativo_s6_explica_a_linha
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano

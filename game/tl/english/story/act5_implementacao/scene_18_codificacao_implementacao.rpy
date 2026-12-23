@@ -3,8 +3,8 @@
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:9
 translate english scene_18_codificacao_implementacao_d93e15c4:
 
-    # "{i}O dia começa com a equipe focada: hoje é o grande momento da codificação.{/i}"
-    "{i}O dia começa com a equipe focada: hoje é o grande momento da codificação.{/i}"
+    # "{i}Terça-feira de manhã. A equipe já está focada: hoje é o grande dia da codificação.{/i}"
+    "{i}Terça-feira de manhã. A equipe já está focada: hoje é o grande dia da codificação.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:10
 translate english scene_18_codificacao_implementacao_7d286999:

@@ -206,6 +206,8 @@ label im_trajeto_telas(desl):
 label im_ponto_parada(semana):
     # Fim de cada semana (1 a 7): autosave, nome do save e a tela com o
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
+    # Antes do autosave, o momento curto da semana (story/momentos_curtos.rpy).
+    call momentos_da_semana(semana) from _im_parada_momento
     if semana == 7 and rede_convite is None:
         # Antes do resumo, para o registro novo aparecer nele.
         call rede_convite_semana7 from _rede_convite_semana7
@@ -233,7 +235,7 @@ init python:
             "saude": {
                 3: (None, (9, 0), "escritorio_interior_manha_ocupado", _("Escritório"), _("Arquitetura")),
                 4: ("sexta", (9, 0), "escritorio_interior_manha_ocupado", _("Escritório")),
-                5: (None, (9, 0), "escritorio_interior_manha_ocupado", _("Escritório"), _("Codificação")),
+                5: ("segunda", (14, 10), "escritorio_interior_tarde_ocupado", _("Escritório")),
                 6: (None, (9, 0), "escritorio_interior_manha_ocupado", _("Escritório"), _("Testes")),
                 7: (None, (9, 0), "escritorio_interior_manha_ocupado", _("Escritório"), _("Implantação")),
             },

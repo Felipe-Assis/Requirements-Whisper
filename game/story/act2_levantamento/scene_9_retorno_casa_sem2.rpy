@@ -47,6 +47,9 @@ label scene_9_retorno_casa_sem2:
     "{i}Para não esquecer, decide criar um checklist rápido para as próximas entrevistas: sempre perguntar por situações concretas, explorar não só o que o usuário deseja, mas também o que realmente precisa no dia a dia.{/i}" id scene_9_retorno_casa_sem2_29b26bc1
     $ advance_minutes(10)
 
+    call momento_mudei_de_numero from _momento_numero_saude
+    scene bg quarto_noite
+    with corte_de_plano
     $ cam25_foco(0.7, 0.4, 1.10, t=6.0, desfoque=0.0)
     "{i}Antes de dormir, abre o celular e lê algumas anotações antigas da disciplina de Engenharia de Software.{/i}"
     $ cam25_sai()

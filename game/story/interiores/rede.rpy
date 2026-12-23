@@ -22,8 +22,13 @@ label rede_convite_semana7:
     show npc_roommate preocupado at rede_lugar(1130, 214, 0.72)
     with fade
     $ cam25_foco(0.58, 0.32, 1.10, t=2.4)
-    npc_roommate "Você ainda está de pé? Preciso de ajuda. Sabe o cartaz da matrícula, com um código para ler no celular?"
-    npc_roommate "Era falso. Eu entrei nele e digitei minha senha."
+    if "aviso" in momentos_vistos:
+        # Na semana 5, quem joga já viu a secretaria tirar o primeiro cartaz.
+        npc_roommate "Você ainda está de pé? Preciso de ajuda. Lembra do cartaz falso da matrícula? Colaram outro, no bandejão, com um código para ler no celular."
+        npc_roommate "Eu entrei nele e digitei minha senha."
+    else:
+        npc_roommate "Você ainda está de pé? Preciso de ajuda. Sabe o cartaz da matrícula, com um código para ler no celular?"
+        npc_roommate "Era falso. Eu entrei nele e digitei minha senha."
     npc_roommate "A professora [NOME_FAVOR_HELENA] está no laboratório com a equipe da rede no telefone. Ela pediu gente para ajudar."
     menu:
         "Vou agora":

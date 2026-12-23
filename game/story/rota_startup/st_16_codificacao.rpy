@@ -332,6 +332,8 @@ label st_16_codificacao:
     call screen contacts_screen
 
     call joice_projeto_startup from _joice_projeto_startup
+    # A sexta da mesma semana: Vinícius e o app feito em duas noites.
+    call st_16b_duas_noites from _st_16b_duas_noites
     $ rw_player_pause(end_day=True)
     stop music fadeout 1.5
     scene black

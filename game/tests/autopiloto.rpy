@@ -80,7 +80,7 @@ init 999 python in autopiloto:
             "scene_10_criacao_casos_uso", "scene_11_almoco_equipe",
             "scene_12_especificacao_requisitos", "scene_13_retorno_casa_sem3",
             "scene_14_discussao_arquitetura", "scene_15_aniversario_surpresa",
-            "scene_16_reuniao_gerenciamento", "almoco_sonia", "scene_17_tarde_estudos_tecnicos",
+            "scene_16_reuniao_gerenciamento", "almoco_sonia", "scene_17_tarde_estudos_tecnicos", "scene_17b_resumos_ia",
             "scene_18_codificacao_implementacao", "scene_19_testes_seguranca",
             "scene_20_deploy_final", "scene_21_avaliacao_final",
         ],
@@ -89,7 +89,7 @@ init 999 python in autopiloto:
             "st_04_preparacao", "st_05_entrevista", "st_06_classificacao",
             "st_07_social", "st_08_casa_sem2", "st_09_historias", "st_10_almoco",
             "st_11_inspecao", "st_12_casa_sem3", "st_13_arquitetura",
-            "st_14_comemoracao", "st_15_gestao", "st_16_codificacao",
+            "st_14_comemoracao", "st_15_gestao", "st_16_codificacao", "st_16b_duas_noites",
             "st_17_testes_seguranca", "st_18_lancamento",
         ],
         "corporativo": ["scene_1_quarto", "scene_2_escritorio", "rota_corporativo"] + [
@@ -822,6 +822,28 @@ init 999 python in autopiloto:
                     store.co_porta_ajudar()
                 store.co_porta_concluir()
                 valor = "fim"
+        elif renpy.get_screen("mj_tela"):
+            # Mesma divisão: "ultima" não joga; os outros vão até o fim pela ajuda.
+            _tela("mj_tela")
+            valor = "equipe"
+            if ap.modo != "ultima":
+                store.mj_comecar(store.mj_jogo)
+                while not store.mj_pronta(store.mj_jogo):
+                    store.mj_ajudar(store.mj_jogo)
+                store.mj_concluir(store.mj_jogo)
+                valor = "fim"
+        elif renpy.get_screen("ia_antes_de_escolher"):
+            _tela("ia_antes_de_escolher")
+        elif renpy.get_screen("momento_foto"):
+            _tela("momento_foto")
+        elif renpy.get_screen("momento_contatos"):
+            _tela("momento_contatos")
+            valor = "leo"
+        elif renpy.get_screen("momento_pudim_mesa"):
+            _tela("momento_pudim_mesa")
+        elif renpy.get_screen("momento_aviso_papel"):
+            _tela("momento_aviso_papel")
+            valor = "passar" if ap.modo == "ultima" else "tirinha"
         elif renpy.get_screen("co_ensaio_monitor"):
             # Só leitura: o mesmo Return(True) de "Seguir a janela".
             _tela("co_ensaio_monitor")

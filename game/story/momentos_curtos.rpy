@@ -1,0 +1,429 @@
+# momentos_curtos.rpy
+# Cinco momentos que toda rota vê: três mangas (semana 1), mudei de número (2), o pudim (3),
+# a fórmula (passagem para a 5) e o aviso (caminho da 6). Quatro entram em im_ponto_parada, por onde
+# as três rotas passam mesmo com o tempo livre pulado; o de Rafa entra na noite em casa da semana 2.
+# Nenhum tem resposta certa nem recompensa, nenhum mexe no relógio, e nenhuma fala futura depende
+# deles. momentos_vistos evita repetir. Junto, o cartaz da sopa (semana 6, opcional).
+
+default momentos_vistos = []
+default momento_pudim = {}
+
+init python:
+    def momento_falta(mid):
+        return mid not in store.momentos_vistos
+
+    def momento_marcar(mid):
+        if mid not in store.momentos_vistos:
+            store.momentos_vistos.append(mid)
+
+label momentos_da_semana(semana):
+    $ renpy.dynamic("momento_relogio")
+    $ momento_relogio = show_clock
+    # A hora do jogo ainda é a do fim da cena anterior: o relógio só atrapalharia.
+    $ show_clock = False
+    if semana == 1 and momento_falta("mangas") and joice_conhece():
+        call momento_tres_mangas from _momento_tres_mangas
+    elif semana == 3 and momento_falta("pudim"):
+        call momento_o_pudim from _momento_o_pudim
+    elif semana == 4 and momento_falta("formula"):
+        call momento_a_formula from _momento_a_formula
+    elif semana == 5 and momento_falta("aviso"):
+        call momento_o_aviso from _momento_o_aviso
+    elif semana == 6 and not cartaz_sopa_visto and joice_conhece():
+        call cartaz_sopa from _cartaz_sopa
+    $ show_clock = momento_relogio
+    return
+
+
+# ---------------- semana 1: três mangas ----------------
+
+label momento_tres_mangas:
+    $ momento_marcar("mangas")
+    $ cam25_corta()
+    scene bg quarto_noite
+    with dissolve
+    "{i}Domingo à noite. O celular acende em cima da cama.{/i}"
+    call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem
+    show joice portrait at retrato_remoto
+    with dissolve
+    joice "(mensagem) Oii, vc entende de IA? Pedi um molde de blusa e segui certinho"
+    joice "(mensagem) Olha como ficou 😅"
+    window hide
+    call screen momento_foto
+    window auto
+    joice "(mensagem) O texto era ótimo. Tinha até dica de tecido"
+    joice "(mensagem) Eu tava prendendo a do meio e pensei: ué, falta braço?"
+    joice "(mensagem) Vc usaria?"
+    menu (tipo="conversa"):
+        "Joice espera a sua resposta."
+        "Usaria, com orgulho":
+            joice "(mensagem) Kkkk então a próxima é sua. Me manda sua medida. Pera, das três mangas ou das duas?"
+        "Só se der para guardar o celular na do meio":
+            joice "(mensagem) Testei agora, cabe! Cabe o carregador tb 😅"
+    joice "(mensagem) Vou usar em casa msm. Mas da próxima eu leio o molde inteiro antes de cortar o pano"
+    hide joice
+    with dissolve
+    scene black
+    with dissolve
+    return
+
+# A foto de Joice: só olhar, e tocar para ver de perto.
+screen momento_foto():
+    modal True
+    zorder 125
+    default perto = False
+    $ tam = 32 if texto_maior_ativo() else 26
+    add Solid("#10201eee")
+    button:
+        id "momento_foto_ver"
+        align (0.5, 0.42)
+        padding (12, 12)
+        background Solid("#fff8e6")
+        hover_background Solid("#ffe2a0")
+        alt (__("Foto da blusa de Joice, amarela com flores pequenas. Ela tem três mangas: duas nos lados e uma no meio da frente.") + " " + (__("Toque para ver inteira.") if perto else __("Toque para ver de perto.")))
+        action ToggleScreenVariable("perto")
+        if perto:
+            add Transform("images/momentos/blusa.webp", crop=(300, 260, 300, 380), xysize=(645, 817))
+        else:
+            add Transform("images/momentos/blusa.webp", xysize=(645, 860))
+    hbox:
+        align (0.5, 0.97)
+        spacing 18
+        textbutton (__("Ver inteira") if perto else __("Ver de perto")):
+            id "momento_foto_zoom"
+            style "co_porta_botao"
+            text_size tam
+            action ToggleScreenVariable("perto")
+        textbutton __("Voltar para a conversa"):
+            id "momento_foto_voltar"
+            style "co_porta_botao"
+            text_size tam
+            default_focus 10
+            action Return(True)
+
+
+# ---------------- semana 2: mudei de número ----------------
+
+label momento_mudei_de_numero:
+    if not momento_falta("numero"):
+        return
+    $ momento_marcar("numero")
+    $ cam25_corta()
+    scene bg quarto_noite
+    show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)
+    with corte_de_plano
+    $ cam25_foco(0.60, 0.34, 1.10, t=2.4)
+    "{i}[NOME_NPC_ROOMMATE] entra no quarto com uma caneca na mão. O café já esfriou.{/i}"
+    npc_roommate "E aí, você ainda está de pé? Meu primo trocou de número e bateu o carro. Ele precisa de quatrocentos reais agora."
+    npc_roommate "É a foto dele, é o jeito dele. Ele até me chamou de Rafinha. Eu mando, né?"
+    menu (tipo="conversa"):
+        "[NOME_NPC_ROOMMATE] já está com o aplicativo do banco aberto."
+        "Espera. Você ouviu a voz dele?":
+            npc_roommate "Não. Ele disse que está sem áudio. Pô, falando assim fica esquisito."
+        "Liga para ele antes, só para ter certeza":
+            npc_roommate "Ele pediu para não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca."
+    $ cam25_sai()
+    "{i}Ele te entrega o celular para você escolher o número. O antigo, do primo, ainda está salvo.{/i}"
+    window hide
+    call screen momento_contatos
+    window auto
+    show npc_roommate celular at planos_pessoa(1180, 1180, 0.76)
+    with None
+    $ cam25_foco(0.60, 0.32, 1.14, t=2.0)
+    "{i}Chama três vezes. Alguém atende, com uma televisão ligada ao fundo.{/i}"
+    npc_roommate "Alô? Léo? Você está em casa? ... Vendo novela? E o carro? ... Que carro?"
+    "{i}[NOME_NPC_ROOMMATE] fica um tempo só ouvindo.{/i}"
+    npc_roommate "Tá. Não, nada. Depois eu te explico. Dá um beijo na tia."
+    show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)
+    npc_roommate "Ele nem dirige. Eu sabia disso, pô. Li \"agora\" e já fui abrindo o aplicativo do banco."
+    $ cam25_sai()
+    "{i}Ele bloqueia o número novo e avisa a família no grupo. Depois volta para a cozinha, onde a água do macarrão já estava fervendo.{/i}"
+    hide npc_roommate
+    with dissolve
+    return
+
+screen momento_contatos():
+    modal True
+    zorder 125
+    default dito = ""
+    $ tam = 32 if texto_maior_ativo() else 26
+    add Solid("#0b2522e6")
+    frame:
+        background Solid("#10201e")
+        align (0.30, 0.42)
+        xysize (640, 800)
+        padding (18, 18)
+        frame:
+            background Solid("#fff8e6")
+            xysize (604, 764)
+            padding (22, 18)
+            vbox:
+                spacing 14
+                text __("Número desconhecido") style "co_porta_texto" size tam bold True color "#2e2412"
+                text __("agora há pouco") style "co_porta_texto" size (tam - 6) color "#6a5730"
+                for t in (__("Oi Rafinha, é o Léo! troquei de número, salva esse aqui"), __("Bati o carro 😭 preciso de R$ 400 pro guincho AGORA"), __("Não liga q to sem áudio. Te devolvo amanhã cedo")):
+                    frame:
+                        background Solid("#dcebc8")
+                        padding (16, 10)
+                        xmaximum 520
+                        text t style "co_porta_texto" size tam color "#2e2412"
+    vbox:
+        pos (1080, 130)
+        xsize 700
+        spacing 18
+        text __("Para quem ligar?") style "nb_titulo" size (tam + 18) color "#ffe2a0"
+        for cid, nome, extra in (("novo", __("Número da mensagem"), __("chegou hoje")), ("leo", __("Léo (primo)"), __("salvo há quatro anos")), ("vo", __("Vó Lúcia"), __("salva desde sempre"))):
+            button:
+                id ("momento_ligar_" + cid)
+                xfill True
+                padding (22, 16)
+                background Solid("#1a403c")
+                hover_background Solid("#2a6a60")
+                alt (nome + ", " + extra)
+                default_focus (10 if cid == "leo" else False)
+                action (Return("leo") if cid == "leo" else SetScreenVariable("dito", cid))
+                vbox:
+                    text nome style "co_porta_texto" size tam bold True
+                    text extra style "co_porta_texto" size (tam - 4) color "#c3d3cc"
+        if dito == "novo":
+            text __("Chama e cai. Logo depois chega outra mensagem: “falei q to sem áudio, faz logo”. Por este número, quem responde é sempre quem está pedindo.") style "co_porta_texto" size tam color "#ffe2a0"
+        elif dito == "vo":
+            text __("A avó atende feliz e pergunta se ele jantou. Do Léo ela só sabe que ele foi ao mercado a pé.") style "co_porta_texto" size tam color "#ffe2a0"
+
+
+# ---------------- semana 3: o pudim ----------------
+
+init python:
+    # Contas de quatro almoços de R$ 20 e um pudim de R$ 8.
+    PUDIM_GENTE = (("colega", _("Colega")), ("voce", _("Você")), ("ana", _("Ana")), ("beto", _("Beto")))
+
+    def pudim_por(quem):
+        s = store.momento_pudim
+        if s["vez"] < 2:
+            s["quem"], s["vez"] = quem, s["vez"] + 1
+        s["mov"] += 1
+
+    def pudim_solta(pecas, lugar):
+        if pecas[0].drag_moved:
+            if lugar:
+                ui_manter_tela(pudim_por, lugar.drag_name)
+            else:
+                store.momento_pudim["mov"] += 1
+            renpy.restart_interaction()
+
+label momento_o_pudim:
+    $ momento_marcar("pudim")
+    $ momento_pudim = {"vez": 0, "quem": "", "mov": 0}
+    $ cam25_corta()
+    scene bg bandejao_universitario_tarde_ocupado
+    with dissolve
+    "{i}No sábado, você almoça no bandejão com Ana, Beto e um colega de turma. Quando as bandejas já estão vazias, ele apoia o celular no copo, virado para a mesa.{/i}"
+    "Colega" "Esse é o Rachaí. Ele divide a conta. Fiz ontem, entre o almoço e a aula, pedindo para uma IA."
+    "Colega" "Quatro almoços de vinte reais e um pudim de oito. Diz para ele quem comeu o pudim."
+    window hide
+    call screen momento_pudim_mesa
+    window auto
+    $ momento_pudim = {}
+    "Colega" "Tá, o pudim eu não testei. Eu só tinha testado com almoço. Você usaria, mesmo assim?"
+    menu (tipo="conversa"):
+        "Ele parece querer saber de verdade."
+        "Para dividir igual, usaria":
+            "Colega" "Então hoje ninguém pede sobremesa."
+        "Só depois que ele aprender o que é um pudim":
+            "Colega" "Eu ia ter que ensinar pudim, suco e metade de coxinha."
+    "{i}Vocês fazem a conta do pudim de cabeça. Leva uns dez segundos.{/i}"
+    "Colega" "Para dividir igual, entre nós quatro, ele serve. Se eu fosse passar para outras pessoas, ia ter que ler o que ele fez. E eu não li nada."
+    scene black
+    with dissolve
+    return
+
+screen momento_pudim_mesa():
+    modal True
+    zorder 125
+    $ s = momento_pudim
+    $ tam = 32 if texto_maior_ativo() else 26
+    $ vez = s["vez"]
+    add Solid("#0b2522f0")
+    text (__("Arraste o pudim até quem comeu, ou toque na pessoa.") if vez == 0 else __("Tente de novo: leve o pudim até quem comeu.") if vez == 1 else __("O app errou de dois jeitos diferentes.")) style "co_porta_texto" size (tam + 4) color "#ffe2a0" xalign 0.5 ypos 40
+    draggroup:
+        id "pudim_grupo"
+        pos (80, 120)
+        xysize (1080, 860)
+        for i, (p, nome) in enumerate(PUDIM_GENTE):
+            drag:
+                drag_name p
+                id ("pudim_prato_" + p)
+                draggable False
+                droppable True
+                drag_raise False
+                pos (i % 2 * 540, i // 2 * 330)
+                xysize (520, 310)
+                button:
+                    id ("pudim_bt_" + p)
+                    style "co_porta_lugar"
+                    xysize (520, 310)
+                    sensitive (vez < 2)
+                    alt (__("{nome} comeu o pudim").format(nome=__(nome)))
+                    action Function(ui_manter_tela, pudim_por, p)
+                    fixed:
+                        add Solid("#5a4330")
+                        add Transform("images/minijogos/recorte_prato.webp", fit="contain", xysize=(330, 220)) align (0.5, 0.2)
+                        text __(nome) style "co_porta_texto" size tam bold True align (0.5, 0.96)
+        if vez < 2 or s["quem"]:
+            $ i = next((n for n, g in enumerate(PUDIM_GENTE) if g[0] == s["quem"]), None)
+            drag:
+                drag_name "pudim"
+                id "pudim_peca"
+                draggable (vez < 2)
+                droppable False
+                mouse_drop True
+                pos ((440, 665 + s["mov"] % 2) if i is None else (i % 2 * 540 + 160, i // 2 * 330 + 40 + s["mov"] % 2))
+                dragged pudim_solta
+                fixed:
+                    xysize (200, 180)
+                    add Transform("images/minijogos/recorte_pudim.webp", fit="contain", xysize=(200, 170)) align (0.5, 0.5)
+                    null alt __("Pudim")
+    frame:
+        background Solid("#10201e")
+        pos (1220, 120)
+        xysize (620, 700)
+        padding (18, 18)
+        frame:
+            background Solid("#fff8e6")
+            xysize (584, 664)
+            padding (26, 20)
+            vbox:
+                spacing 14
+                text __("Rachaí") style "co_porta_texto" size (tam + 10) bold True color "#14695f"
+                text __("Total da mesa: R$ 88") style "co_porta_texto" size tam color "#2e2412"
+                if vez:
+                    for p, nome in PUDIM_GENTE:
+                        text ("%s: R$ %d" % (__(nome), 22 if vez == 1 else 20)) style "co_porta_texto" size tam color "#2e2412"
+                    if vez == 2:
+                        text __("Mesa: R$ 8") style "co_porta_texto" size tam bold True color "#a5402a"
+                    text (__("Ele dividiu o pudim por quatro.") if vez == 1 else __("Agora ele cobrou o pudim da mesa.")) style "co_porta_texto" size tam italic True color "#6a5730"
+                    text (__("Colega: “Ué. Parece que todo mundo comeu. Tenta de novo.”") if vez == 1 else __("Colega: “E a mesa vai pagar como?”")) style "co_porta_texto" size tam color "#2e2412"
+                else:
+                    text __("Quem comeu o quê?") style "co_porta_texto" size tam italic True color "#6a5730"
+    if vez == 2:
+        textbutton __("Seguir"):
+            id "pudim_seguir"
+            style "co_porta_botao"
+            text_size (tam + 2)
+            align (0.88, 0.93)
+            default_focus 10
+            action Return(True)
+
+
+# ---------------- passagem para a semana 5: a fórmula ----------------
+
+label momento_a_formula:
+    $ momento_marcar("formula")
+    $ cam25_corta()
+    scene bg quarto_noite
+    with dissolve
+    "{i}Domingo à noite. O celular vibra em cima da mesa.{/i}"
+    call mensagem_recebida_entrada("npc_roommate") from _momento_formula_mensagem
+    show npc_roommate portrait at retrato_remoto
+    with dissolve
+    npc_roommate "(mensagem) a IA me deu uma fórmula pra planilha das contas. Funcionou de primeira 😂"
+    npc_roommate "(mensagem) só agora eu vi q ela somou a luz do mês passado. Te cobrei 30 a mais, já devolvi, blz?"
+    menu (tipo="conversa"):
+        "O que você responde a [NOME_NPC_ROOMMATE]?"
+        "Blz! Como vc descobriu?":
+            npc_roommate "(mensagem) somei no papel pq achei caro. O papel ganhou 😂"
+        "Valeu por devolver! Confere o mês q vem tb":
+            npc_roommate "(mensagem) pode deixar, agora eu olho linha por linha. São só nove kkk"
+    hide npc_roommate
+    scene black
+    with dissolve
+    return
+
+
+# ---------------- caminho da semana 6: o aviso ----------------
+
+label momento_o_aviso:
+    $ momento_marcar("aviso")
+    $ cam25_corta()
+    scene bg campus_sala_dia
+    with dissolve
+    "{i}Sábado de manhã, na sala de estudo da faculdade. Duas pessoas olham um papel novo no mural, e uma delas já está com o celular na mão.{/i}"
+    "Estudante" "Oi, você é daqui também? Isso é verdade? Eu paguei tudo e aqui diz que cancelam hoje."
+    window hide
+    call screen momento_aviso_papel
+    window auto
+    if _return == "tirinha":
+        "{i}Você arranca uma tirinha e leva até a secretaria. A atendente compara com um papel dela e balança a cabeça.{/i}"
+        "Atendente" "Esse não é nosso. Que bom que você trouxe, eu já aviso o pessoal."
+        "{i}Quando você volta, alguém já está tirando o cartaz do mural.{/i}"
+        "Estudante" "Era falso mesmo? Eu ia pôr a senha. Ainda bem que você apareceu."
+    else:
+        "{i}Você mostra o endereço, com uma letra sobrando, e diz que não apontaria o celular para aquilo.{/i}"
+        "Estudante" "Nossa, eu nem li o endereço. Vou passar na secretaria antes da aula."
+        "{i}Na volta, uma pessoa da secretaria já está tirando o cartaz do mural.{/i}"
+    "{i}Antes de você ir embora, já há outro papel no lugar: \"A secretaria não cancela matrícula por cartaz. Dúvidas no balcão, das 9h às 18h\".{/i}"
+    scene black
+    with dissolve
+    return
+
+screen momento_aviso_papel():
+    modal True
+    zorder 125
+    default foco = None
+    $ tam = 32 if texto_maior_ativo() else 26
+    $ pontos = (
+        ("pressa", (60, 60, 690, 160), __("O título"), __("Cancelada hoje, sem dizer por quê nem dar prazo. Quem lê com medo aponta o celular antes de pensar.")),
+        ("endereco", (60, 470, 690, 90), __("O endereço"), __("É quase o da faculdade. Sobra uma letra em “universiidade”.")),
+        ("codigo", (100, 680, 150, 140), __("O código"), __("Dá para fazer um desses em um minuto e colar em qualquer parede. O código não diz de quem é.")),
+        ("carimbo", (510, 625, 210, 210), __("O carimbo"), __("Está borrado e não tem o nome de nenhum setor.")),
+        ("lapis", (260, 760, 240, 90), __("A frase a lápis"), __("Alguém passou antes de você: “a secretaria não conhece este cartaz”.")))
+    add Solid("#0b2522e6")
+    fixed:
+        pos (110, 0)
+        xysize (810, 1080)
+        add Transform("images/momentos/aviso.webp", xysize=(810, 1080))
+        text __("SUA MATRÍCULA SERÁ CANCELADA HOJE") size 44 bold True color "#ffffff" text_align 0.5 xanchor 0.5 pos (405, 82) xmaximum 560
+        text __("Para continuar estudando, entre agora pelo código abaixo e confirme seu CPF e sua senha.") size 34 color "#2e2412" text_align 0.5 xanchor 0.5 pos (405, 270) xmaximum 600
+        text "portal.universiidade" size 38 bold True color "#1b3f8a" xanchor 0.5 pos (405, 490)
+        text __("a secretaria não\nconhece este cartaz") size 24 italic True color "#77706a" text_align 0.5 xanchor 0.5 pos (380, 775)
+        for pid, (x, y, l, a), nome, texto in pontos:
+            button:
+                id ("aviso_" + pid)
+                pos (x, y)
+                xysize (l, a)
+                background None
+                hover_background Solid("#ffd27a55")
+                selected_background Solid("#ffd27a40")
+                selected (foco == pid)
+                alt (nome + ". " + texto)
+                hovered SetScreenVariable("foco", pid)
+                action SetScreenVariable("foco", pid)
+    vbox:
+        pos (1010, 130)
+        xsize 800
+        spacing 24
+        text __("Um cartaz no mural") style "nb_titulo" size (tam + 18) color "#ffe2a0"
+        text __("Passe o ponteiro ou toque nas partes do papel para olhar de perto.") style "co_porta_texto" size tam color "#c3d3cc"
+        frame:
+            background Solid("#12332f")
+            xysize (800, 360)
+            padding (28, 24)
+            vbox:
+                spacing 12
+                $ visto = next((p for p in pontos if p[0] == foco), None)
+                if visto:
+                    text visto[2] style "co_porta_texto" size (tam + 2) bold True color "#ffe2a0"
+                    text visto[3] style "co_porta_texto" size (tam + 2)
+                else:
+                    text __("Um papel com faixa vermelha, um código e tirinhas para levar. Uma tirinha já saiu.") style "co_porta_texto" size (tam + 2)
+        textbutton __("Levar uma tirinha à secretaria"):
+            id "aviso_tirinha"
+            style "co_porta_botao"
+            text_size (tam + 2)
+            default_focus 10
+            action Return("tirinha")
+        textbutton __("Responder que parece falso"):
+            id "aviso_passar"
+            style "co_porta_botao"
+            text_size (tam + 2)
+            action Return("passar")
