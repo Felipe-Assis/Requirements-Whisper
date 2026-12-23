@@ -63,16 +63,16 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
 | `favor_versoes_joice_recuperar` · linha 60 | Parar de salvar e baixar a versão de ontem com outro nome | `favor_escolher("versoes_joice", "recuperar", "historico")` |
-| `favor_versoes_joice_recuperar` · linha 62 | Aumentar a imagem até o tamanho que a gráfica pediu | `favor_escolher("versoes_joice", "recuperar", "ampliar")`; `versoes_mostrar("ampliada")`; `cam25_foco(0.86, 0.26, z=1.22, t=1.8, desfoque=0.0)`; `cam25_foco(0.40, 0.28, z=1.12, t=1.8)` |
-| `favor_versoes_joice_recuperar` · linha 72 | Copiar a pasta do pen drive por cima e trocar tudo de uma vez | `favor_escolher("versoes_joice", "recuperar", "pendrive")`; `versoes_mostrar("pendrive")`; `cam25_foco(0.86, 0.26, z=1.22, t=1.8, desfoque=0.0)`; `cam25_foco(0.40, 0.28, z=1.12, t=1.8)` |
-| `favor_versoes_joice_recuperar` · linha 94 | Combinar um dia fixo, com lembrete no celular | `favor_escolher("versoes_joice", "rotina", "dia")` |
-| `favor_versoes_joice_recuperar` · linha 97 | Combinar que toda peça terminada ganha uma cópia | `favor_escolher("versoes_joice", "rotina", "peca")` |
-| `favor_versoes_joice_conferir` · linha 124 | Restaurar um desenho numa pasta separada e abrir em outro computador | `favor_escolher("versoes_joice", "conferir", "restaurar")` |
-| `favor_versoes_joice_conferir` · linha 129 | Confiar no aviso de cópia concluída | `favor_escolher("versoes_joice", "conferir", "aviso")`; `cam25_foco(0.60, 0.34, z=1.38, t=1.8, desfoque=6.0)` |
-| `favor_versoes_joice_conferir` · linha 136 | Contar os arquivos e ver se o número bate | `favor_escolher("versoes_joice", "conferir", "contar")`; `cam25_foco(0.60, 0.34, z=1.38, t=1.8, desfoque=6.0)` |
-| `favor_versoes_joice_recados` · linha 173 | Ombro solto: o braço levanta sem puxar a costura | `favor_escolher("versoes_joice", "recado", "motivo")` |
-| `favor_versoes_joice_recados` · linha 176 | Ajustes | `favor_escolher("versoes_joice", "recado", "ajustes")` |
-| `favor_versoes_joice_recados` · linha 181 | Versão 9, final | `favor_escolher("versoes_joice", "recado", "numero")` |
+| `favor_versoes_joice_recuperar` · linha 62 | Aumentar a imagem até o tamanho que a gráfica pediu | `favor_escolher("versoes_joice", "recuperar", "ampliar")`; `versoes_mostrar("ampliada")`; `cam25_foco(0.70, 0.26, z=1.12, t=1.8, desfoque=0.0)`; `cam25_foco(0.40, 0.28, z=1.12, t=1.8)` |
+| `favor_versoes_joice_recuperar` · linha 72 | Copiar a pasta do pen drive por cima e trocar tudo de uma vez | `favor_escolher("versoes_joice", "recuperar", "pendrive")`; `versoes_mostrar("pendrive")`; `cam25_foco(0.70, 0.26, z=1.12, t=1.8, desfoque=0.0)`; `cam25_foco(0.40, 0.28, z=1.12, t=1.8)` |
+| `favor_versoes_joice_recuperar` · linha 96 | Combinar um dia fixo, com lembrete no celular | `favor_escolher("versoes_joice", "rotina", "dia")` |
+| `favor_versoes_joice_recuperar` · linha 99 | Combinar que toda peça terminada ganha uma cópia | `favor_escolher("versoes_joice", "rotina", "peca")` |
+| `favor_versoes_joice_conferir` · linha 126 | Restaurar um desenho numa pasta separada e abrir em outro computador | `favor_escolher("versoes_joice", "conferir", "restaurar")` |
+| `favor_versoes_joice_conferir` · linha 131 | Confiar no aviso de cópia concluída | `favor_escolher("versoes_joice", "conferir", "aviso")`; `cam25_foco(0.60, 0.34, z=1.38, t=1.8, desfoque=6.0)` |
+| `favor_versoes_joice_conferir` · linha 138 | Contar os arquivos e ver se o número bate | `favor_escolher("versoes_joice", "conferir", "contar")`; `cam25_foco(0.60, 0.34, z=1.38, t=1.8, desfoque=6.0)` |
+| `favor_versoes_joice_recados` · linha 175 | Ombro solto: o braço levanta sem puxar a costura | `favor_escolher("versoes_joice", "recado", "motivo")` |
+| `favor_versoes_joice_recados` · linha 178 | Ajustes | `favor_escolher("versoes_joice", "recado", "ajustes")` |
+| `favor_versoes_joice_recados` · linha 183 | Versão 9, final | `favor_escolher("versoes_joice", "recado", "numero")` |
 
 </details>
 
@@ -88,11 +88,11 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 17 | `favor_historia_versoes_joice_cena` | `elif etapa == "retorno"` |
 | 19 | `favor_historia_versoes_joice_cena` | `else` |
 | 36 | `favor_versoes_joice_recuperar` | `if not _return` |
-| 115 | `favor_versoes_joice_conferir` | `if favor_historia_valor("versoes_joice", "rotina") == "peca"` |
-| 117 | `favor_versoes_joice_conferir` | `else` |
-| 192 | `favor_versoes_joice_recados` | `if current_route() == "saude"` |
-| 194 | `favor_versoes_joice_recados` | `elif current_route() == "startup"` |
-| 196 | `favor_versoes_joice_recados` | `else` |
+| 117 | `favor_versoes_joice_conferir` | `if favor_historia_valor("versoes_joice", "rotina") == "peca"` |
+| 119 | `favor_versoes_joice_conferir` | `else` |
+| 194 | `favor_versoes_joice_recados` | `if current_route() == "saude"` |
+| 196 | `favor_versoes_joice_recados` | `elif current_route() == "startup"` |
+| 198 | `favor_versoes_joice_recados` | `else` |
 
 </details>
 
@@ -110,16 +110,16 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 52 | `show joice lab_thinking` |
 | 85 | `show joice lab_positive` |
 | 89 | `show joice lab_neutral` |
-| 100 | `show joice lab_positive` |
-| 111 | `show joice hd_neutral at planos_pessoa(1075, 1010, 0.52)` |
-| 120 | `show joice hd_thinking` |
-| 143 | `show joice hd_neutral` |
-| 145 | `show joice hd_positive` |
-| 159 | `show joice casa_positive at g1_pe(1330, 0.66)` |
-| 165 | `show joice escrivaninha_neutral at planos_pessoa(*JOICE_ESCRIVANINHA)` |
-| 170 | `show joice escrivaninha_thinking` |
-| 189 | `show joice escrivaninha_neutral` |
-| 200 | `show joice escrivaninha_positive` |
+| 102 | `show joice lab_positive` |
+| 113 | `show joice hd_neutral at planos_pessoa(1075, 1010, 0.52)` |
+| 122 | `show joice hd_thinking` |
+| 145 | `show joice hd_neutral` |
+| 147 | `show joice hd_positive` |
+| 161 | `show joice casa_positive at g1_pe(1330, 0.66)` |
+| 167 | `show joice escrivaninha_neutral at planos_pessoa(*JOICE_ESCRIVANINHA)` |
+| 172 | `show joice escrivaninha_thinking` |
+| 191 | `show joice escrivaninha_neutral` |
+| 202 | `show joice escrivaninha_positive` |
 
 </details>
 
@@ -137,8 +137,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 20 | `favor_historia_versoes_joice_cena` | `call favor_versoes_joice_recados from _favor_versoes_joice_recados` |
 | 35 | `favor_versoes_joice_recuperar` | `call favor_historia_convite("versoes_joice") from _favor_versoes_joice_convite` |
 | 56 | `favor_versoes_joice_recuperar` | `call screen versoes_comparar` |
-| 150 | `favor_versoes_joice_conferir` | `call favor_historia_presente("versoes_joice", "versoes_etiqueta", _("Joice tira da bolsa uma etiqueta de algodão que bordou enquanto a cópia andava: ‘agora vai’. A linha solta no fim ficou de propósito.")) from _favor_versoes_joice_presente` |
-| 151 | `favor_versoes_joice_conferir` | `call favor_historia_acesso("versoes_joice", _("Ela quer escrever um recado para cada versão, na mesa de casa, e pergunta se você passaria lá outro dia. A cópia já está pronta; seria só pela companhia.")) from _favor_versoes_joice_acesso` |
+| 152 | `favor_versoes_joice_conferir` | `call favor_historia_presente("versoes_joice", "versoes_etiqueta", _("Joice tira da bolsa uma etiqueta de algodão que bordou enquanto a cópia andava: ‘agora vai’. A linha solta no fim ficou de propósito.")) from _favor_versoes_joice_presente` |
+| 153 | `favor_versoes_joice_conferir` | `call favor_historia_acesso("versoes_joice", _("Ela quer escrever um recado para cada versão, na mesa de casa, e pergunta se você passaria lá outro dia. A cópia já está pronta; seria só pela companhia.")) from _favor_versoes_joice_acesso` |
 
 </details>
 
