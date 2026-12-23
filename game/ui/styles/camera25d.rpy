@@ -77,15 +77,16 @@ init python:
             # O nome não basta: várias cenas usam what= ou scene expression ... as bg.
             # Tira os transforms e reaproveita o próprio fundo que está na tela.
             fundo = renpy.game.context().scene_lists.get_displayable_by_tag("master", tag)
+            lugar = fundo.get_placement() if fundo is not None else None
             while isinstance(fundo, renpy.display.motion.Transform):
                 fundo = fundo.child
             if fundo is not None:
                 if tag == "bg":
                     fundo = frente_fundo_limpo() or fundo
                 if not isinstance(fundo, renpy.display.layout.MultiBox):
-                    # Há fundo mais alto que a tela e preso ao topo; a caixa do
+                    # Há fundo mais alto que a tela, preso ao topo ou embaixo; a caixa do
                     # tamanho da tela o mantém onde a cena o desenhou.
-                    fundo = Fixed(fundo)
+                    fundo = Fixed(Transform(fundo, ypos=lugar[1] or 0, yanchor=lugar[3] or 0))
                 renpy.show((tag,) + (renpy.get_attributes(tag, layer="master") or ()), what=fundo, at_list=[transform])
 
     def cam25_corta():

@@ -99,5 +99,134 @@
    "game/images/favores/bg/pontes_sala_fazer.png",
    "game/images/characters/aline/retorno_neutral.png"
   ]
+ },
+ {
+  "id": "jt-fundo",
+  "prompt": "Edite a imagem 1: retire a pessoa ou as pessoas, as cadeiras e a mesa ou bancada inteira do primeiro plano com tudo o que está sobre ela, e complete o ambiente que ficava atrás. É a cozinha da imagem 2: bancada inferior verde-sálvia com fogão à esquerda e pia ao centro, geladeira e estante à direita, piso de cerâmica cinza na parte de baixo. MESMA câmera, mesma perspectiva, mesmas cores e mesma luz da imagem 1: tudo o que já aparece do ambiente continua exatamente no mesmo lugar e do mesmo tamanho. Nenhuma pessoa, nenhuma cadeira, nenhum móvel novo. Traço do jogo: ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, cor chapada com uma sombra suave em cel, paleta levemente dessaturada, leve textura de papel. Rostos simples: pele de um tom só, olhos com um único brilho, nariz como um traço curto, sem maquiagem nem textura. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:jt-chave",
+   "game/images/favores/bg/republica_cozinha_tarde.png"
+  ]
+ },
+ {
+  "id": "jt-recorte",
+  "prompt": "Edite a imagem 1: troque TODO o ambiente (paredes, janelas, móveis e objetos ao fundo, teto, piso) por fundo magenta puro e liso #FF00FF, inclusive nos vãos entre braços, corpo, cabelo e cadeira. Mantenha EXATAMENTE iguais, no mesmo lugar, do mesmo tamanho e com o mesmo traço: as três pessoas, as cadeiras delas, a mesa inteira e tudo o que está sobre a mesa. Não redesenhe rostos nem mãos. Vidro dos copos, se houver, opaco e azul-claro, sem magenta aparecendo. Sem halo, sem sombra no magenta. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:jt-chave"
+  ]
+ },
+ {
+  "id": "jt-comida",
+  "prompt": "DUAS PEÇAS separadas para recortar, vistas de leve de cima, no mesmo ângulo dos pratos da mesa da imagem 1, lado a lado com pelo menos 200 px de magenta entre elas: À ESQUERDA, uma travessa oval branca de louça com arroz soltinho e legumes cozidos (cenoura, ervilha, abobrinha), duas colheradas de vapor nenhuma. À DIREITA, uma cestinha de vime rasa com um pano listrado azul e branco, um pão redondo rústico partido ao meio e três frutas (duas bananas e uma maçã). Cada peça com cerca de 600 px de largura, inteira, sem mesa, sem sombra, sobre fundo magenta puro e liso #FF00FF. Traço do jogo: ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, cor chapada com uma sombra suave em cel, paleta levemente dessaturada, leve textura de papel. Rostos simples: pele de um tom só, olhos com um único brilho, nariz como um traço curto, sem maquiagem nem textura. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Imagem horizontal 1536x1024.",
+  "refs": [
+   "saida:jt-chave"
+  ]
+ },
+ {
+  "id": "nr-fundo",
+  "prompt": "Edite a imagem 1: retire a pessoa ou as pessoas, as cadeiras e a mesa ou bancada inteira do primeiro plano com tudo o que está sobre ela, e complete o ambiente que ficava atrás. É a galeria da imagem 2: a passagem coberta foge para o fundo à esquerda; à direita, a parede creme com barrado de azulejos azuis segue até o piso claro. Na parte de baixo, o piso da galeria. MESMA câmera, mesma perspectiva, mesmas cores e mesma luz da imagem 1: tudo o que já aparece do ambiente continua exatamente no mesmo lugar e do mesmo tamanho. Nenhuma pessoa, nenhuma cadeira, nenhum móvel novo. Traço do jogo: ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, cor chapada com uma sombra suave em cel, paleta levemente dessaturada, leve textura de papel. Rostos simples: pele de um tom só, olhos com um único brilho, nariz como um traço curto, sem maquiagem nem textura. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:nr-chave",
+   "game/images/favores/bg/galeria_corredor_tarde.png"
+  ]
+ },
+ {
+  "id": "nr-recorte",
+  "prompt": "Edite a imagem 1: troque TODO o ambiente (paredes, janelas, móveis e objetos ao fundo, teto, piso) por fundo magenta puro e liso #FF00FF, inclusive nos vãos entre braços, corpo, cabelo e cadeira. Mantenha EXATAMENTE iguais, no mesmo lugar, do mesmo tamanho e com o mesmo traço: a mulher, a cadeira dela, a mesa inteira, a folha branca, o pote de lápis, a dobradeira e o zine lilás. Não redesenhe rostos nem mãos. Vidro dos copos, se houver, opaco e azul-claro, sem magenta aparecendo. Sem halo, sem sombra no magenta. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:nr-chave"
+  ]
+ },
+ {
+  "id": "sg-fundo",
+  "prompt": "Edite a imagem 1: retire a pessoa ou as pessoas, as cadeiras e a mesa ou bancada inteira do primeiro plano com tudo o que está sobre ela, e complete o ambiente que ficava atrás. É a oficina da imagem 2: janela em arco à esquerda, painel de ferramentas e prateleira na parede da direita, barrado de azulejos azuis até o piso de cerâmica. A luminária preta, o torno e o gaveteiro também saem. MESMA câmera, mesma perspectiva, mesmas cores e mesma luz da imagem 1: tudo o que já aparece do ambiente continua exatamente no mesmo lugar e do mesmo tamanho. Nenhuma pessoa, nenhuma cadeira, nenhum móvel novo. Traço do jogo: ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, cor chapada com uma sombra suave em cel, paleta levemente dessaturada, leve textura de papel. Rostos simples: pele de um tom só, olhos com um único brilho, nariz como um traço curto, sem maquiagem nem textura. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:sg-chave",
+   "game/images/favores/bg/galeria_bancada.png"
+  ]
+ },
+ {
+  "id": "sg-recorte",
+  "prompt": "Edite a imagem 1: troque TODO o ambiente (paredes, janelas, móveis e objetos ao fundo, teto, piso) por fundo magenta puro e liso #FF00FF, inclusive nos vãos entre braços, corpo, cabelo e cadeira. Mantenha EXATAMENTE iguais, no mesmo lugar, do mesmo tamanho e com o mesmo traço: o homem, a dobradiça com as duas tabuinhas, a bancada inteira, o gaveteiro verde, o torno azul e a luminária preta. Não redesenhe rostos nem mãos. Vidro dos copos, se houver, opaco e azul-claro, sem magenta aparecendo. Sem halo, sem sombra no magenta. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:sg-chave"
+  ]
+ },
+ {
+  "id": "al-fundo",
+  "prompt": "Edite a imagem 1: retire só a mulher, o caderno amarelo que ela segura e o banquinho dela, e complete o que ficava atrás: a borda da bancada que segue reta até embaixo, a frente da bancada, a parede turquesa e o piso. MESMA câmera, mesma perspectiva, mesmas cores e mesma luz: a bancada, os cadernos e potes sobre ela, a estante, os desenhos, a janela e a porta continuam exatamente no mesmo lugar e do mesmo tamanho. Nenhuma pessoa, nenhum banco. Traço do jogo: ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, cor chapada com uma sombra suave em cel, paleta levemente dessaturada, leve textura de papel. Rostos simples: pele de um tom só, olhos com um único brilho, nariz como um traço curto, sem maquiagem nem textura. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:al-chave"
+  ]
+ },
+ {
+  "id": "al-recorte",
+  "prompt": "Edite a imagem 1: troque TODO o ambiente (bancada e tudo sobre ela, estante, paredes, janela, teto, luminárias, porta, rua, piso) por fundo magenta puro e liso #FF00FF, inclusive no vão entre o braço erguido e o corpo. Mantenha EXATAMENTE iguais, no mesmo lugar, do mesmo tamanho e com o mesmo traço, só a mulher, o caderno amarelo na mão dela e o banquinho. As duas mãos e a perna que encostam na bancada ficam inteiras. Não redesenhe o rosto. Sem halo, sem sombra no magenta. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:al-chave"
+  ]
+ },
+ {
+  "id": "pl-acesa",
+  "prompt": "Edite a imagem 1 (sala de cineclube vista do fundo, público de costas): redesenhe SÓ as onze pessoas sentadas, no traço das figuras das imagens 2 e 3: contorno escuro fino e contínuo em volta de cabelo, cabeça, orelha e roupa, cor chapada com uma única sombra suave em cel, cabelo em mechas grandes e simples, sem fios soltos, sem pele ou tecido pintados, sem textura de foto. São as MESMAS pessoas da imagem 2, vistas de costas, nos MESMOS lugares e do mesmo tamanho em que estão na imagem 1: mesma cor de cabelo, mesma pele, mesma roupa. Cabeças viradas para a tela. A sala (paredes, tela, teto, luzes, poltronas, corredor) continua EXATAMENTE igual e no mesmo lugar. Traço do jogo: ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, cor chapada com uma sombra suave em cel, paleta levemente dessaturada, leve textura de papel. Rostos simples: pele de um tom só, olhos com um único brilho, nariz como um traço curto, sem maquiagem nem textura. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Imagem horizontal 1536x1024.",
+  "refs": [
+   "game/images/favores/bg/cine_sala_acesa_publico.png",
+   "game/images/planos/g3/cine_plateia_fundo.webp",
+   "game/images/characters/favor_ademar/neutral.png"
+  ]
+ },
+ {
+  "id": "pl-projecao",
+  "depends": "pl-acesa",
+  "prompt": "A imagem 1 é a sala com as luzes acesas e o público de costas; a imagem 2 é a mesma sala, vazia, no escuro, com a tela branca acesa. Refaça a imagem 2 com as onze pessoas da imagem 1, nos MESMOS lugares, do mesmo tamanho e com o MESMO traço (contorno escuro, cor chapada, uma sombra em cel), agora com a luz da imagem 2: roupas e cabelos escurecidos, ainda reconhecíveis, com um filete claro e frio da tela no contorno de cabeça e ombros. Sala, tela, poltronas e luzes de piso EXATAMENTE como na imagem 2. Traço do jogo: ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, cor chapada com uma sombra suave em cel, paleta levemente dessaturada, leve textura de papel. Rostos simples: pele de um tom só, olhos com um único brilho, nariz como um traço curto, sem maquiagem nem textura. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Imagem horizontal 1536x1024.",
+  "refs": [
+   "game/images/favores/bg/cine_sala_projecao.png"
+  ]
+ },
+ {
+  "id": "pl-escura",
+  "depends": "pl-acesa",
+  "prompt": "A imagem 1 é a sala com as luzes acesas e o público de costas; a imagem 2 é a mesma sala, vazia, quase toda apagada, com a tela desligada. Refaça a imagem 2 com as onze pessoas da imagem 1, nos MESMOS lugares, do mesmo tamanho e com o MESMO traço (contorno escuro, cor chapada, uma sombra em cel), agora com a luz da imagem 2: roupas e cabelos escurecidos, ainda reconhecíveis, sem brilho da tela. Sala, tela, poltronas e luzes de piso EXATAMENTE como na imagem 2. Traço do jogo: ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, cor chapada com uma sombra suave em cel, paleta levemente dessaturada, leve textura de papel. Rostos simples: pele de um tom só, olhos com um único brilho, nariz como um traço curto, sem maquiagem nem textura. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Imagem horizontal 1536x1024.",
+  "refs": [
+   "game/images/favores/bg/cine_sala_escura.png"
+  ]
+ },
+ {
+  "id": "folha01",
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel numa grade de 2 colunas por 3 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) os dois olhos fechados naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca trocada: se está ABERTA na imagem, fechada num sorriso leve, só com um traço, na mesma posição; se está FECHADA, aberta de leve como quem fala uma vogal curta, pequena, com interior escuro simples, na mesma posição. Barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Saída em 1024x1536.",
+  "refs": [
+   "staging/rostos/folha01.png"
+  ]
+ },
+ {
+  "id": "folha02",
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel numa grade de 2 colunas por 3 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) os dois olhos fechados naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca trocada: se está ABERTA na imagem, fechada num sorriso leve, só com um traço, na mesma posição; se está FECHADA, aberta de leve como quem fala uma vogal curta, pequena, com interior escuro simples, na mesma posição. Barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Saída em 1024x1536.",
+  "refs": [
+   "staging/rostos/folha02.png"
+  ]
+ },
+ {
+  "id": "jt-fundo-noite",
+  "prompt": "Edite a imagem 1 (cozinha, de dia): agora é NOITE, com a mesma luz da imagem 2 (a mesma cozinha à noite): janela mostrando céu azul-marinho e prédios com janelinhas acesas, luz quente das luminárias do teto e da coifa sobre os armários verde-sálvia, nenhum raio de sol nem mancha de sol nas paredes, no piso ou no batente. MESMA câmera e mesmo desenho da imagem 1: todos os móveis, objetos e contornos continuam EXATAMENTE no mesmo lugar, do mesmo tamanho e com o mesmo traço; só a luz muda. Traço do jogo: ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, cor chapada com uma sombra suave em cel, paleta levemente dessaturada, leve textura de papel. Rostos simples: pele de um tom só, olhos com um único brilho, nariz como um traço curto, sem maquiagem nem textura. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:jt-fundo",
+   "game/images/favores/bg/republica_cozinha_noite.png"
+  ]
+ },
+ {
+  "id": "jt-mesa-noite",
+  "prompt": "Edite a imagem 1: SÓ no tampo de madeira da mesa e no que está sobre ele, tire os raios e as manchas de sol: o tampo fica com luz de lâmpada, quente, uniforme e um pouco mais escura, como na cozinha noturna da imagem 2. Pratos, copos, talheres, tigela, pessoas, cadeiras e o fundo magenta puro e liso #FF00FF ficam como estão. MESMA câmera e mesmo desenho da imagem 1: todos os móveis, objetos e contornos continuam EXATAMENTE no mesmo lugar, do mesmo tamanho e com o mesmo traço; só a luz muda. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:jt-recorte",
+   "game/images/favores/bg/republica_cozinha_noite.png"
+  ]
+ },
+ {
+  "id": "al-fundo-noite",
+  "prompt": "Edite a imagem 1 (sala de oficina, de dia): agora é NOITE, com a mesma luz da imagem 2 (a mesma sala à noite): janelas e porta mostrando rua escura, casas com janelas acesas, luz quente das luminárias pretas do teto sobre a bancada, paredes turquesa mais escuras, nenhum raio de sol. MESMA câmera e mesmo desenho da imagem 1: todos os móveis, objetos e contornos continuam EXATAMENTE no mesmo lugar, do mesmo tamanho e com o mesmo traço; só a luz muda. Traço do jogo: ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, cor chapada com uma sombra suave em cel, paleta levemente dessaturada, leve textura de papel. Rostos simples: pele de um tom só, olhos com um único brilho, nariz como um traço curto, sem maquiagem nem textura. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Imagem horizontal 16:9, 1672x941.",
+  "refs": [
+   "saida:al-fundo",
+   "game/images/favores/bg/pontes_sala_fazer_noite.png"
+  ]
  }
 ]

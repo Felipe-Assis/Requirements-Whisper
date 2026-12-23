@@ -1,0 +1,5 @@
+{
+ "images/characters/amigo/mesa.png": {"olhos": [422, 130, 512, 186], "boca": [452, 190, 512, 222]},
+ "images/characters/sergio/telefone.png": {"olhos": [488, 160, 625, 240], "boca": [482, 258, 566, 322]},
+ "images/characters/nara/mesa.png": {"olhos": [1240, 175, 1475, 315], "boca": [1360, 328, 1445, 390]}
+}
