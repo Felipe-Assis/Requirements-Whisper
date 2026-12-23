@@ -9,7 +9,7 @@ label favor_historia_portfolio(etapa="preparar"):
     $ set_available("all")
     if etapa == "preparar":
         $ favor_historia_pessoa("nara", "neutral", lugar=NARA_BANCA)
-        $ g3_objeto("nara_banca", 1290, 1050, 846, zorder=40, no_piso=True, chega=True)
+        $ g3_objeto("nara_banca", 1290, 1050, 846, zorder=40, chega=True)
         "{i}No corredor da Galeria Estação, o ventilador faz a ponta do cartaz bater no expositor.{/i}"
         "{i}[NOME_FAVOR_NARA], ilustradora, está meio escondida atrás da própria banca, com um caderno dobrado na mão e tinta violeta na unha.{/i}"
         $ favor_historia_pessoa("nara", "positive", lugar=NARA_BANCA)
@@ -90,7 +90,7 @@ label favor_historia_portfolio(etapa="preparar"):
                 $ g3_fecha(fh_cena_antes)
                 return False
     elif etapa == "retorno":
-        $ g3_objeto("nara_banca", 1340, 905, 660, no_piso=True)
+        $ g3_objeto("nara_banca", 1340, 905, 660)
         # A janela às seis agora abre a vitrine: uma vez, ou nas duas tentativas de impressão.
         $ g3_objeto("nara_folha_" + ("tema" if favor_historia_valor("portfolio", "abertura") == "tema" else "processo"), 1340, 905, 660, tag="g3_objeto_b")
         $ favor_historia_pessoa("nara", "retorno_neutral", lugar=NARA_FRENTE)

@@ -1,15 +1,13 @@
 init python:
     INTERIOR_OBJETOS = {
-        "saude_ficha": {"arquivo": "images/evolucao/interiores/saude_prancheta.png", "recorte": (140, 55, 1885, 625), "tamanho": (260, 86), "pos": (490, 746)},
-        "trocado_roteiro": {"arquivo": "images/evolucao/interiores/trocado_pasta_recibo.png", "recorte": (105, 133, 1940, 505), "tamanho": (240, 63), "pos": (460, 680)},
-        "farol_atendimento": {"arquivo": "images/evolucao/interiores/farol_terminal.png", "recorte": (178, 169, 1145, 712), "tamanho": (160, 100), "pos": (80, 695)},
+        "saude_ficha": {"arquivo": "images/evolucao/interiores/saude_prancheta.png", "tamanho": (250, 80), "pos": (495, 752)},
+        "trocado_roteiro": {"arquivo": "images/evolucao/interiores/trocado_pasta_recibo.png", "tamanho": (240, 60), "pos": (460, 678)},
+        "farol_atendimento": {"arquivo": "images/evolucao/interiores/farol_terminal.png", "tamanho": (160, 100), "pos": (80, 697)},
     }
 
     def interior_objeto_imagem(evidencia, foco=False):
         objeto = INTERIOR_OBJETOS[evidencia]
-        noite = store.game_hour >= 18 or store.game_hour < 6
-        luz = (-0.12 if noite else 0.0) + (0.16 if foco else 0.0)
-        return Transform(objeto["arquivo"], crop=objeto["recorte"], xysize=objeto["tamanho"], matrixcolor=BrightnessMatrix(luz))
+        return objeto_apoiado(objeto["arquivo"], *objeto["tamanho"], brilho=0.16 if foco else 0.0, lado=-1)
 
 label interior_examinar(evidencia):
     if evidencia not in INTERIOR_EVIDENCIAS or INTERIOR_EVIDENCIAS[evidencia]["rota"] != current_route():

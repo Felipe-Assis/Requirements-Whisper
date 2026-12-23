@@ -49,30 +49,30 @@ transform favor_chao(x=640, y=735, z=0.13):
     ypos y
     zoom z
 
-# Variantes de noite: o mesmo fundo escurecido e esfriado, como o mapa faz (im_mapa_luz).
-image bg favor_academia_estudio_noite = Transform("images/favores/bg/academia_estudio.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_academia_recepcao_noite = Transform("images/favores/bg/academia_recepcao_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+# Variantes de noite: arte própria, com a mesma composição e o mesmo corte do fundo de dia.
+image bg favor_academia_estudio_noite = Transform("images/favores/bg/academia_estudio_noite.png", xysize=(1920, 1080), fit="cover")
+image bg favor_academia_recepcao_noite = Transform("images/favores/bg/academia_recepcao_noite.png", xysize=(1920, 1080), fit="cover")
 image bg favor_aterro_abrigo_noite = Transform("images/favores/bg/aterro_abrigo_noite.png", xysize=(1920, 1080), fit="cover")
 image bg favor_cine_foyer_noite = bg_cobrir("images/favores/bg/cine_foyer_noite.png")
 image bg favor_cine_sala_acesa_noite = bg_cobrir("images/favores/bg/cine_sala_acesa.png")
 image bg favor_cine_sala_escura_noite = bg_cobrir("images/favores/bg/cine_sala_escura.png")
-image bg favor_galeria_balcao_noite = Transform("images/favores/bg/galeria_balcao_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_galeria_bancada_noite = Transform("images/favores/bg/galeria_bancada.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_galeria_corredor_noite = Transform("images/favores/bg/galeria_corredor_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_jardim_joice_noite = Transform("images/favores/bg/jardim_joice.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+image bg favor_galeria_balcao_noite = Transform("images/favores/bg/galeria_balcao_noite.png", xysize=(1920, 1080), fit="cover")
+image bg favor_galeria_bancada_noite = Transform("images/favores/bg/galeria_bancada_noite.png", xysize=(1920, 1080), fit="cover")
+image bg favor_galeria_corredor_noite = Transform("images/favores/bg/galeria_corredor_noite.png", xysize=(1920, 1080), fit="cover")
+image bg favor_jardim_joice_noite = Transform("images/favores/bg/jardim_joice_noite.png", xysize=(1920, 1080), fit="cover")
 image bg favor_mercado_atelie_noite = bg_cobrir("images/favores/bg/mercado_atelie_noite.png")
-image bg favor_mercado_salao_noite = Transform("images/favores/bg/mercado_salao.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_orla_noite = Transform("images/favores/bg/orla_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_pontes_entrada_noite = Transform("images/favores/bg/pontes_exterior.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+image bg favor_mercado_salao_noite = Transform("images/favores/bg/mercado_salao_noite.png", xysize=(1920, 1080), fit="cover")
+image bg favor_orla_noite = Transform("images/favores/bg/orla_noite.png", xysize=(1920, 1080), fit="cover")
+image bg favor_pontes_entrada_noite = Transform("images/favores/bg/pontes_exterior_noite.png", xysize=(1920, 1080), fit="cover")
 image bg favor_pontes_sala_fazer_noite = bg_cobrir("images/favores/bg/pontes_sala_fazer_noite.png")
 image bg favor_pontes_sala_janela_noite = bg_cobrir("images/favores/bg/pontes_sala_manha_noite.png")
 image bg favor_pontes_sala_plantao_noite = bg_cobrir("images/favores/bg/pontes_sala_tarde_noite.png")
 image bg favor_praca_feira_ocupada = bg_cobrir("images/favores/bg/praca_feira_ocupada.png")
 image bg favor_praca_feira_ocupada_noite = bg_cobrir("images/favores/bg/praca_feira_ocupada_noite.png")
-image bg favor_praca_feira_noite = Transform("images/favores/bg/praca_feira.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_praca_noite = Transform("images/favores/bg/praca_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+image bg favor_praca_feira_noite = Transform("images/favores/bg/praca_feira_noite.png", xysize=(1920, 1080), fit="cover")
+image bg favor_praca_noite = Transform("images/favores/bg/praca_noite.png", xysize=(1920, 1080), fit="cover")
 image bg favor_republica_cozinha_noite = bg_cobrir("images/favores/bg/republica_cozinha_noite.png")
-image bg favor_republica_porta_noite = Transform("images/favores/bg/republica_porta.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+image bg favor_republica_porta_noite = Transform("images/favores/bg/republica_porta_noite.png", xysize=(1920, 1080), fit="cover")
 
 # Mesa da Copa: o Aterro seco, sem a chuva do Varal. Só o relógio escolhe entre os dois (favor_sala_bg).
 image bg copa_aterro_dia = Transform("images/favores/bg/copa_aterro_dia.png", xysize=(1920, 1080), fit="cover")

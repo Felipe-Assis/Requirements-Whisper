@@ -51,7 +51,7 @@ init python:
         """No retorno, o expositor repete no balcão o arranjo da página confirmada."""
         caminho = catalogo_expositor_imagem(favor_historia_valor("catalogo", "formato"))
         if caminho:
-            renpy.show("catalogo_expositor", what=Transform(caminho, xysize=(440, 300), fit="contain"),
+            renpy.show("catalogo_expositor", what=objeto_apoiado(caminho, 315),
                        at_list=[store.catalogo_expositor_retorno], zorder=NO_MEIO_ZORDER)
 
 transform catalogo_pisca:
@@ -72,7 +72,7 @@ transform catalogo_expositor_retorno:
     # Em cima do balcão, ao lado de Sérgio; acima da caixa de fala.
     xpos 480
     xanchor 0.5
-    ypos 700
+    ypos 668
     yanchor 1.0
 
 # Contorno de 4 px e texto: a cor nunca é o único sinal de onde está a resposta.

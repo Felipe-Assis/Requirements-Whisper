@@ -47,7 +47,7 @@ def rodar(t):
     if dep:
         refs.insert(0, saida(dep))
     # O prompt vai por stdin ("-") antes dos -i, porque -i aceita vários valores.
-    cmd = [shutil.which("codex"), "exec", "--skip-git-repo-check", "-s", "workspace-write", "-C", pasta,
+    cmd = [shutil.which("codex"), "exec", "-m", "gpt-6.2-sol", "--skip-git-repo-check", "-s", "workspace-write", "-C", pasta,
            "-o", os.path.join(pasta, "ultima.txt"), "-"]
     for r in refs:
         cmd += ["-i", r]

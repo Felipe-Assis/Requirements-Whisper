@@ -267,43 +267,45 @@ init 6 python:
         return descricao
 
     # (id, arquivo, pasta, (x do centro, y do pé), (largura, altura), nome, visível, texto)
+    # Posição: (x do centro, y da base) do desenho sobre o móvel; tamanho do desenho, sem a margem do PNG.
     FAVORES_OBJETOS = {
         "favor_galeria_corredor": [
-            ("expositor", "nara_expositor", "objetos", (360, 770), (520, 340), _("Expositor das gravuras de Nara"),
+            ("expositor", "nara_banca", "objetos", (650, 905), (430, 307), _("Expositor das gravuras de Nara"),
              lambda: True,
              lambda: (_("As três obras autorizadas de Nara continuam na ordem que ela decidiu: ave grande, janela com sombra de varal e uma terceira. Olhar a exposição não muda a vitrine.")
                       if not _fetapa("portfolio", "preparar") else
                       _("A vitrine segue a abertura combinada com Nara. Ela decide o que expor; sua parte foi a revisão que ela aceitou."))),
-            ("placa", "nara_placa_tema", "objetos", (900, 790), (240, 170), _("Placa da abertura"),
+            # A folha pendurada na banca, no lugar exato da que já está desenhada nela.
+            ("placa", "nara_folha_tema", "objetos", (573, 725), (142, 104), _("Placa da abertura"),
              lambda: _fetapa("portfolio", "preparar") and _fe("portfolio", "abertura") == "tema",
              lambda: _nara_placa(_("Placa da abertura por tema: as histórias pequenas aparecem primeiro, antes da seção de encomendas."))),
-            ("placa", "nara_placa_processo", "objetos", (900, 790), (240, 170), _("Placa da abertura"),
+            ("placa", "nara_folha_processo", "objetos", (573, 725), (142, 104), _("Placa da abertura"),
              lambda: _fetapa("portfolio", "preparar") and _fe("portfolio", "abertura") not in (None, "tema"),
              lambda: _nara_placa(_("Placa da abertura pelo processo: duas impressões abrem a conversa sobre como as histórias de Nara são feitas."))),
         ],
         "favor_galeria_balcao": [
-            ("luminaria", "sergio_luminaria", "objetos", (700, 940), (330, 240), _("Luminária reservada"),
+            ("luminaria", "sergio_luminaria", "objetos", (650, 940), (236, 290), _("Luminária reservada"),
              lambda: not _fetapa("catalogo", "retorno"),
              lambda: _("Luminária de haste flexível, reservada. Olhar não guarda outra igual nem compra: a loja combina tudo por telefone ou no balcão.")),
             # Depois do retorno, o expositor ocupa o lugar da luminária com o arranjo da abertura confirmada.
-            ("expositor", "sergio_expositor_catalogo", "objetos", (650, 960), (400, 270), _("Expositor de cartões"),
+            ("expositor", "sergio_expositor_catalogo", "objetos", (620, 950), (320, 220), _("Expositor de cartões"),
              lambda: _fetapa("catalogo", "retorno") and _fe("catalogo", "formato") == "catalogo",
              lambda: _("Na frente, os cartões do que dá para consultar hoje. No outro compartimento, Reservados e Peças que passaram por aqui. Sérgio troca um cartão de lugar quando a peça muda.")),
-            ("expositor", "sergio_expositor_vitrine", "objetos", (650, 960), (400, 270), _("Expositor de cartões"),
+            ("expositor", "sergio_expositor_vitrine", "objetos", (620, 950), (320, 220), _("Expositor de cartões"),
              lambda: _fetapa("catalogo", "retorno") and _fe("catalogo", "formato") == "vitrine",
              lambda: _("Cada peça tem o cartão grande e uma tira com a história e o estado. ‘Já entregue’ fica escrito, não escondido.")),
-            ("caixa", "sergio_caixa", "objetos", (960, 960), (230, 150), _("Caixa de costura"),
+            ("caixa", "sergio_caixa", "objetos", (950, 954), (215, 147), _("Caixa de costura"),
              lambda: True,
              lambda: {"visivel": _("Na etiqueta da caixa: ‘Risco visível na tampa; ver foto’. A palavra ‘pequeno’ saiu."),
                       "detalhe_pendente": _("Na etiqueta da caixa: ‘Foto de detalhe pendente’. Sérgio não finge que já tirou.")}.get(
                           _fe("catalogo", "risco") if _fetapa("catalogo", "retorno") else None,
                           _("Caixa de costura com um risco na tampa. Perguntar sobre ela é uma conversa com Sérgio."))),
-            ("vaso", "sergio_vaso", "objetos", (1140, 950), (170, 190), _("Vaso reparado"),
+            ("vaso", "sergio_vaso", "objetos", (1140, 936), (122, 183), _("Vaso reparado"),
              lambda: True,
              lambda: _("Vaso com uma emenda visível. A condição fica escrita, não escondida.")),
         ],
         "favor_academia_recepcao": [
-            ("banco", "academia_banco", "objetos", (700, 900), (360, 230), _("Banco de apoio"),
+            ("banco", "academia_banco", "objetos", (1450, 1000), (560, 345), _("Banco de apoio"),
              lambda: True,
              lambda: (_("Banco de apoio, agora livre da passagem. O cartão do grupo só ganha marca depois de comparecer ao estúdio.")
                       if _fetapa("academia", "retorno") else
@@ -320,56 +322,64 @@ init 6 python:
             ("manequim", "manequim_peca", "objetos", None, (260, 400), _("Manequim com a peça"),
              lambda: _fetapa("concurso_joice", "confirmar"),
              lambda: _("O manequim mostra a peça simplificada para a apresentação combinada. Autorização de retrato não foi necessária.")),
-            ("carretel", "carretel_coral", "objetos", (875, 449), (60, 52), _("Carretel coral"),
+            ("carretel", "carretel_coral", "objetos", (868, 452), (32, 32), _("Carretel coral"),
              lambda: favor_aceito("concurso_joice"),
              lambda: _("Carretel coral com uma ponta de linha solta, deixado na mesa de corte.")),
         ],
         "favor_cine_foyer": [
-            ("envelope", "cine_envelope", "objetos", (450, 585), (170, 110), _("Envelope da montadora"),
+            ("envelope", "cine_envelope", "objetos", (430, 583), (62, 66), _("Envelope da montadora"),
              lambda: favor_aceito("cineclube") and not _fetapa("cineclube", "evento"),
              lambda: _("Envelope com a descrição das duas cópias: a curta, de doze minutos, e a longa, que não chegou.")),
         ],
         "favor_pontes_sala": [
-            ("tigela", "bento_tigela", "objetos", (700, 930), (190, 130), _("Tigela de água"),
+            ("tigela", "bento_tigela", "objetos", (700, 900), (96, 60), _("Tigela de água"),
              lambda: favor_aceito("animais"),
              lambda: _("Tigela de água ao lado da cadeira de Bento. Pingo conhece o caminho e segue deitado fora da passagem.")),
         ],
         "favor_praca": [
-            ("luminaria", "feira_luminaria", "objetos", (1500, 790), (170, 230), _("Luminária de Nair"),
+            ("luminaria", "feira_luminaria", "objetos", (1412, 690), (71, 105), _("Luminária de Nair"),
              lambda: favor_aceito("feira") and _fitem("feira_luminaria") not in ("emprestado",),
              lambda: _("Luminária à mostra. Como empréstimo, sai com dono e prazo; olhar não a leva embora.")),
-            ("caixa", "feira_caixa_costura", "objetos", (1650, 800), (200, 150), _("Caixa de costura"),
+            ("caixa", "feira_caixa_costura", "objetos", (1760, 706), (106, 78), _("Caixa de costura"),
              lambda: favor_aceito("feira") and _fitem("feira_caixa_costura") is None,
              lambda: _("Caixa de costura com a tampa riscada. Só troca por um objeto próprio que Nair aceite.")),
-            ("radio", "feira_radio", "objetos", (1790, 795), (170, 140), _("Rádio remendado"),
+            ("radio", "feira_radio", "objetos", (1625, 690), (111, 87), _("Rádio remendado"),
              lambda: favor_aceito("feira"),
              lambda: _("Rádio remendado, sem garantia. Funciona; a estação é por sua conta.")),
-            ("retrato", "feira_porta_retrato", "objetos", (1560, 735), (140, 140), _("Porta-retrato restaurado"),
+            ("retrato", "feira_porta_retrato", "objetos", (1520, 672), (99, 82), _("Porta-retrato restaurado"),
              lambda: favor_aceito("feira") and _fitem("feira_porta_retrato") is None,
              lambda: _("Porta-retrato restaurado, vazio. Fica em pé sozinho.")),
-            ("caderno", "feira_caderno_receitas", "objetos", (1730, 735), (160, 120), _("Caderno de receitas"),
+            ("caderno", "feira_caderno_receitas", "objetos", (1528, 713), (126, 40), _("Caderno de receitas"),
              lambda: favor_aceito("feira"),
              lambda: _("Caderno de receitas de Nair. Não sai da mesa; dá para copiar uma receita, com a lacuna anotada.")),
         ],
         "favor_republica_cozinha": [
-            ("panela", "jantar_panela_funda", "objetos", (610, 502), (160, 115), _("Panela funda"),
+            ("panela", "jantar_panela_funda", "objetos", (600, 503), (118, 98), _("Panela funda"),
              lambda: favor_aceito("jantar") and _fitem("jantar_panela_funda") != "emprestado",
              lambda: _("Panela funda do colega de República, lavada e no lugar dela.")),
-            ("bilhete", "jantar_bilhete_tigela", "objetos", (800, 501), (155, 105), _("Bilhete da cozinha"),
+            ("bilhete", "jantar_bilhete_tigela", "objetos", (800, 506), (98, 78), _("Bilhete da cozinha"),
              lambda: _favor_ref("jantar")["concluido"],
              lambda: _("Bilhete preso na cozinha com as contribuições confirmadas do jantar.")),
         ],
     }
     # (x, y, largura, altura) do painel de leitura; padrão à direita. Escolhido para não cobrir os objetos.
-    FAVORES_OBJETOS_PAINEL = {"favor_praca": (40, 150, 620, 760), "favor_quarto": (40, 500, 820, 420)}
+    FAVORES_OBJETOS_PAINEL = {"favor_academia_recepcao": (40, 150, 620, 760), "favor_praca": (40, 150, 620, 760), "favor_quarto": (40, 500, 820, 420)}
 
     def favor_objetos_visiveis(sala):
         if sala == "favor_quarto":
             return favor_quarto_objetos()
         saida = []
+        fundo = im_poi_bg(sala, store.im_semana_atual) or ""
+        if sala == "favor_praca" and "_feira" not in fundo:
+            return saida  # Sem a mesa da feira, os objetos de Nair ficariam no ar.
         for oid, asset, pasta, pos, tam, nome, visivel, texto in FAVORES_OBJETOS.get(sala, []):
             caminho = favor_historia_asset(asset, pasta)
             if caminho and visivel():
+                if sala == "favor_praca":
+                    # Recortes pintados sobre a mesa da feira, já com a sombra.
+                    caminho = "images/planos_g2/feira/%s%s.webp" % (asset, "_noite" if time_period() == "noite" else "")
+                    if "_ocupada" not in fundo:
+                        pos = (pos[0], pos[1] + 100)  # A praça vazia entra na tela 100 px mais baixa.
                 saida.append({"id": oid, "caminho": caminho, "pos": pos, "tam": tam, "nome": __(nome), "texto": texto})
         if sala == "favor_republica_cozinha" and store.cartaz_sopa_pronto:
             # Montado pelo jogador (cartaz_sopa): imagem composta na hora, na porta do armário.

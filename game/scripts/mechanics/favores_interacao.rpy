@@ -62,7 +62,10 @@ init python:
         return bool(sala and favor_sala_com_objetos(sala))
 
     def favor_objeto_imagem(objeto, foco=False):
-        return favor_peca_imagem(objeto["caminho"], objeto["tam"], 0.16 if foco else 0.0)
+        brilho = 0.16 if foco else 0.0
+        if objeto["pos"] and objeto["caminho"] in OBJETOS_APOIO:
+            return objeto_apoiado(objeto["caminho"], *objeto["tam"], brilho=brilho)
+        return favor_peca_imagem(objeto["caminho"], objeto["tam"], brilho)
 
     def favor_peca_imagem(caminho, tam, brilho=0.0):
         """Uma peça ou várias lado a lado (tupla), no tamanho pedido."""

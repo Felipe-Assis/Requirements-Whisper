@@ -171,7 +171,8 @@ transform telao_lugar:
 init 1 python:
     _antes_saude = set(CENARIO_FRENTE)
     for _plano in ("escritorio_medica_mesa", "saude_consultorio_mesa_noite"):
-        frente_registra(_plano, _plano, perto=60.0, desfoque=0.0)
+        # O fundo do consultório não traz a mesa: as telas que cobrem a cena a desenham por cima.
+        frente_registra(_plano, _plano, perto=60.0, desfoque=0.0, inteiro=True)
     for _plano in ("sala_reunioes_mesa_manha", "sala_reunioes_mesa_tarde", "sala_reunioes_mesa_noite",
                    "escritorio_manha_bancada", "escritorio_tarde_bancada", "escritorio_noite_bancada"):
         frente_registra(_plano, _plano, perto=110.0, desfoque=0.0)

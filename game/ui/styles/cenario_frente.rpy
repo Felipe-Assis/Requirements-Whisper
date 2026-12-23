@@ -85,7 +85,7 @@ init python:
     def cenario_inteiro(nome):
         """O cenário para telas que cobrem a cena: com o móvel, se o fundo não o trouxer."""
         dados = dict(CENARIO_PLANOS.get(nome, {}), **CENARIO_FRENTE.get(nome, {}))
-        if "meio" not in dados or "limpo" in dados:
+        if ("meio" not in dados and "inteiro" not in dados) or "limpo" in dados:
             return "bg " + nome
         planos = [dados[qual] for qual in ("meio", "arquivo") if qual in dados]
         return Fixed("bg " + nome, *planos, xysize=(config.screen_width, config.screen_height))

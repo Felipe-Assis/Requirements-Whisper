@@ -61,21 +61,27 @@ init 2 python:
         "joice_caderno": {"arquivo": "images/evolucao/joice/caderno_colecao.png", "recorte": (0, 0, 1536, 1024), "tamanho": (230, 65)},
         "referencias_cores": {"arquivo": "images/evolucao/joice/amostras_tecido.png", "recorte": (170, 120, 675, 1290), "tamanho": (45, 85)},
     }
-    # Pontos de apoio nos móveis das bases já usadas pelo jogo.
+    # Quarto: a arte e estas posições são cuidadas à parte (canto de cima do recorte inteiro).
     INTERIOR_EXPLORACAO_POS = {
-        "ambulatorio": {"bloco": (780, 735), "garrafa": (940, 675)},
-        "sala_vidro": {"bloco": (730, 685), "caneta": (700, 775)},
-        "central": {"bloco": (315, 740), "garrafa": (540, 650)},
         "quarto": {"bloco": (1580, 550), "garrafa": (1740, 475)},
-        "campus_sala": {"mural": (770, 300), "bloco": (700, 820), "garrafa": (1040, 700)},
-        "cafe": {"bloco": (690, 640), "garrafa": (1020, 540), "caneta": (550, 660)},
-        "joice_casa": {"joice_caderno": (800, 635), "referencias_cores": (1060, 610), "garrafa": (710, 580)},
     }
-
-    # Quarto e sala do campus de dia: outro enquadramento. (x, y, ampliação) na escala da mesa.
+    # De dia o quarto tem outro enquadramento. (x, y, ampliação) na escala da mesa.
     INTERIOR_EXPLORACAO_DIA = {
         "quarto": {"bloco": (1170, 422, 0.65), "garrafa": (1405, 394, 0.65)},
-        "campus_sala": {"mural": (930, 850, 1.6), "bloco": (395, 790, 1.7), "garrafa": (480, 600, 1.6)},
+    }
+    # Demais salas: a posição é do fundo, não da sala, porque a mesma sala usa fundos diferentes por rota.
+    # Começo do nome do fundo -> objeto: (x do centro, y da base, largura, altura) do desenho sobre o móvel.
+    # "lado": para onde a sombra foge da luz; "painel": x do painel, quando ele cobriria a mesa.
+    INTERIOR_EXPLORACAO_APOIO = {
+        "escritorio_medica_mesa": {"lado": -1, "bloco": (335, 884, 150, 66), "garrafa": (1010, 822, 74, 192)},
+        "saude_consultorio_mesa_noite": {"lado": -1, "bloco": (335, 884, 150, 66), "garrafa": (1010, 822, 74, 192)},
+        "startup_sala_vidro": {"lado": -1, "bloco": (800, 716, 118, 40), "caneta": (935, 700, 78, 20)},
+        "central_atendimento": {"lado": -1, "bloco": (560, 802, 112, 34), "garrafa": (470, 786, 44, 116)},
+        "campus_sala": {"lado": -1, "mural": (1070, 954, 320, 96), "bloco": (520, 930, 215, 105), "garrafa": (545, 806, 86, 222)},
+        "empresa_cafe": {"lado": 1, "garrafa": (795, 590, 46, 120), "bloco": (890, 603, 96, 25), "caneta": (1010, 596, 58, 13)},
+        "cafe_esquina": {"lado": -1, "painel": 40, "garrafa": (1235, 598, 42, 108), "bloco": (1330, 622, 116, 36), "caneta": (1440, 612, 66, 16)},
+        "cafe_torre_terreo": {"lado": 1, "painel": 40, "garrafa": (1455, 553, 30, 78), "bloco": (1530, 560, 80, 15), "caneta": (1605, 556, 46, 10)},
+        "joice_casa": {"lado": 1, "joice_caderno": (900, 680, 190, 44), "referencias_cores": (1050, 672, 40, 44), "garrafa": (760, 650, 44, 116)},
     }
 
     # Objetos para olhar dentro de uma cena da campanha, sem abrir o mapa. Coordenadas na

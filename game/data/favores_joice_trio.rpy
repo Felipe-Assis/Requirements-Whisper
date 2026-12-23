@@ -55,12 +55,17 @@ init 9 python:
     def trio_objeto(arquivo, x, y, largura, tag="trio_objeto", zorder=0):
         """Objeto apoiado no cenário: centro em x, base em y."""
         caminho = arquivo if "/" in arquivo else "images/favores/objetos/" + arquivo
-        noite = TintMatrix("#b9b2d6") * BrightnessMatrix(-0.06) if time_period() == "noite" else None
-        l, a = renpy.image_size(caminho)
-        altura = int(a * largura / float(l))
+        if caminho in OBJETOS_APOIO:
+            area = OBJETOS_APOIO[caminho][0]
+            altura = int(round(area[3] * largura / float(area[2])))
+            peca = objeto_apoiado(caminho, largura, altura)
+        else:
+            l, a = renpy.image_size(caminho)
+            altura = int(a * largura / float(l))
+            peca = Transform(caminho, xysize=(largura, altura), matrixcolor=objeto_tom())
         # Do tamanho da tela: é assim que a câmera recua o objeto junto com o fundo (CAM25_NO_FUNDO).
         renpy.show(tag, what=Composite((config.screen_width, config.screen_height), (int(x - largura / 2), int(y - altura)),
-                                       Transform(caminho, xysize=(largura, altura), matrixcolor=noite)), zorder=zorder)
+                                       peca), zorder=zorder)
 
     def trio_corre(x0, zoom0, x, zoom, t=1.7):
         """Vem correndo do gramado, na perspectiva do piso; sem movimento, já chegou. O recorte dos
