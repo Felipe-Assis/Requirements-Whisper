@@ -5,7 +5,8 @@ seguinte, porque um commit não contém o próprio SHA.
 
 Data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 ---|---|---|---|---
-2026-12-23 02:17 -03 | (este) | s01 a s08, mentoria e retornos | nenhum | conferir a gravação; suítes e piloto da rota
+2026-12-23 02:17 -03 | (este) | st_17 | nenhum | conferir a gravação; suítes e piloto da rota
+2026-12-23 02:17 -03 | `9c3b466c` | s01 a s08, mentoria e retornos | nenhum | conferir a gravação; suítes e piloto da rota
 2026-12-23 02:17 -03 | `00859849` | st_04, st_05, st_09, st_11, st_14 a st_16 | nenhum | conferir a gravação; suítes e piloto da rota
 2026-12-23 02:17 -03 | `2893ecc8` | st_03, st_08, st_12 | nenhum | conferir a gravação; suítes e piloto da rota
 2026-12-23 02:17 -03 | `954036c4` | st_18 | nenhum | conferir a gravação; suítes e piloto da rota
@@ -14,7 +15,7 @@ Data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 2026-12-23 02:17 -03 | `ed1d05da` | st_07 | nenhum | conferir a gravação; suítes e piloto da rota
 2026-12-23 02:17 -03 | `cf8d0cfa` | st_06 | nenhum | conferir a gravação; suítes e piloto da rota
 2026-12-23 02:17 -03 | `10086f17` | st_02 | nenhum | conferir a gravação; suítes e piloto da rota
-2026-12-23 02:17 -03 | `9a57d3a6` | base dos planos | `camera25d.rpy`: num plano com móvel, o quadro e o telão recuam com a parede (1 linha em `cam25_mostra_fundo` ou vizinha) | conferir a gravação; suítes e piloto da rota
+2026-12-23 02:17 -03 | `9a57d3a6` | base dos planos | `camera25d.rpy`: num plano com móvel, o quadro e o telão recuam com a parede (1 linha) | conferir a gravação; suítes e piloto da rota
 2026-12-23 01:26 -03 | `365c80f7` | st_15 | nenhum | suítes e piloto da rota
 2026-12-23 01:25 -03 | `1457ecdd` | st_05 | nenhum | suítes e piloto da rota
 2026-12-23 01:25 -03 | `ab012eea` | st_14 | nenhum | suítes e piloto da rota

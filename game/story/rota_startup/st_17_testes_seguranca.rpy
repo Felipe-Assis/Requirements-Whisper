@@ -83,6 +83,8 @@ label st_17_testes_seguranca:
         $ advance_minutes(60)
 
     # Otávio se levanta: a conversa passa a ser dele.
+    hide st_techlead
+    with dissolve
     show st_techlead neutral at st_lugar("ponta")
     with dissolve
     $ cam25_foco(0.76, 0.32, 1.10, t=2.0)
