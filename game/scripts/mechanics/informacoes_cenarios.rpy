@@ -20,7 +20,7 @@ init python:
             conteudo = localidades_conteudo("pontes", etapa)
             if conteudo:
                 return (conteudo["titulo"], conteudo["cartoes"][0][1])
-        if any(renpy.showing("bg " + nome + "_ocupado") for nome in (
+        if renpy.showing("bg refeitorio_tarde_perto") or any(renpy.showing("bg " + nome + "_ocupado") for nome in (
                 "refeitorio_tarde", "refeitorio_noite", "refeitorio_torre_tarde",
                 "refeitorio_torre_noite", "bandejao_universitario_tarde", "bandejao_universitario_noite")):
             return (_("Refeitório · serviço aberto"),
@@ -94,6 +94,9 @@ init python:
             elif renpy.showing("bg refeitorio_torre_tarde_ocupado") or renpy.showing("bg refeitorio_torre_noite_ocupado"):
                 oferta = ((170, 525), (295, 525), (295, 580), (170, 580))
                 devolucao = ((485, 445), (540, 445), (540, 475), (485, 475))
+            elif renpy.showing("bg refeitorio_tarde_perto"):
+                oferta = ((1325, 154), (1513, 154), (1513, 218), (1325, 218))
+                devolucao = ((1593, 193), (1649, 190), (1649, 225), (1593, 228))
             else:
                 oferta = ((580, 245), (695, 245), (695, 292), (580, 292))
                 devolucao = ((1460, 470), (1550, 493), (1550, 540), (1460, 515))

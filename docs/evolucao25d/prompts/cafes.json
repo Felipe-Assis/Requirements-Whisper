@@ -1,0 +1,158 @@
+[
+ {
+  "id": "cafe_quadro",
+  "prompt": "Desenhe um quadro de visual novel com MUITA profundidade. O LUGAR é o da imagem 1 (a cafeteria do escritório): paredes azul-acinzentadas com roda-teto escuro, armários azuis de porta almofadada, balcão de madeira clara com frente de ripas, banquetas redondas de madeira, cafeteira preta de filtro, micro-ondas de inox na prateleira, escorredor com pratos, janela grande de moldura de madeira com vista de árvores e prédios de telhado vermelho, mural de cortiça, poltrona marrom, piso de madeira escura, sol da tarde. É o mesmo lugar, visto de OUTRA câmera: a câmera está sentada na PONTA do balcão de madeira, na altura dos olhos de quem está sentado, olhando ao longo dele em três quartos. O balcão começa enorme na parte de baixo do quadro, largo quase de borda a borda, e foge em diagonal para o fundo, afinando até um ponto de fuga um pouco à DIREITA do centro, a 42% da altura. As linhas do teto, dos armários altos (na parede da esquerda, fugindo), do piso e da janela (na parede da direita, fugindo em perspectiva e jogando luz no tampo) vão todas para esse ponto. No fundo, pequeno e longe: a parede com a cafeteira, o micro-ondas, o mural de cortiça com dois papéis sem texto, a poltrona marrom ao lado de uma porta aberta que deixa ver um corredor claro. Três luminárias pendentes de metal azul em fila sobre o balcão, diminuindo com a distância. PERSONAGENS sentados em banquetas, um de cada lado do balcão, dentro do ambiente, com os antebraços apoiados NO tampo: à ESQUERDA e mais perto, grande, o homem da imagem 2 (careca, barba grisalha curta, blazer marrom, camisa preta), virado em três quartos para o centro, segurando a caneca preta com as duas mãos sobre o tampo, cabeça entre 14% e 34% da altura do quadro; à DIREITA e um pouco mais longe, menor (cabeça cerca de 80% do tamanho da dele), o homem da imagem 3 (boné azul, óculos redondos, barba preta, polo azul-marinho, crachá azul), virado em três quartos para o centro, um cotovelo no tampo e a outra mão gesticulando animado, sorriso aberto. Mesmas pessoas, mesmas roupas, mesmo traço de rosto simples. A parte de baixo dos corpos some atrás da lateral do balcão. O centro do quadro, ao longe na outra ponta do balcão, fica LIVRE, com espaço para uma terceira pessoa em pé. Sobre o tampo, entre eles: duas canecas, um bule de vidro com café e um pote de açúcar de louça, com sombra de contato. Os 35% de baixo do quadro são só tampo de madeira vazio (a caixa de texto cobre essa parte). Imagem 4 é só referência de traço. Traço do jogo (imagem de estilo): ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, paleta suave levemente dessaturada, leve textura de papel, luz contida. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Saída em paisagem 16:9 (1672x941 ou maior).",
+  "refs": [
+   "game/images/bg/empresa_cafe_tarde.png",
+   "game/images/characters/developer_coding/neutral.png",
+   "game/images/characters/developer_test/enthusiastic.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ]
+ },
+ {
+  "id": "ref_quadro",
+  "prompt": "Desenhe um quadro de visual novel com MUITA profundidade. O LUGAR é o da imagem 1 (o refeitório do instituto): vigas e paredes de concreto claro, janelões de montante escuro com brises de madeira e jardim tropical do lado de fora, mesas de tampo creme com pés de metal, cadeiras verde-petróleo, luminárias lineares pendentes, balcão de servir de inox com vidro e cubas de comida, duas pessoas da cozinha de touca e avental verde, estante de inox com bandejas, duas gravuras de folhas emolduradas, vaso alto com palmeira. É o mesmo lugar, visto de OUTRA câmera: a câmera está sentada a uma mesa comprida, na altura dos olhos de quem está sentado, girada em três quartos, com perspectiva de dois pontos. O tampo creme da mesa atravessa toda a parte de baixo do quadro; a borda de trás dele é uma linha reta inclinada, a 63% da altura no lado esquerdo e 57% no lado direito, livre, sem objeto encostado. À ESQUERDA, os janelões com brises e o jardim fogem rápido para o fundo, com sol entrando em faixas. À DIREITA, o balcão de inox foge em diagonal para o fundo, com as duas pessoas da cozinha servindo, menores, e a estante de bandejas. No fundo, no centro: fileiras de mesas e cadeiras verdes diminuindo com a distância, quatro ou cinco figurantes comendo, de costas ou de lado, bem pequenos; a parede de concreto com as DUAS gravuras de folhas lado a lado; uma porta de cozinha de inox com um relógio digital retangular preto apagado em cima, bem visível; uma placa retangular creme em branco pendurada sobre o balcão de servir; uma placa creme em branco ao lado da estante de bandejas. Vigas e luminárias do teto em diagonal forte. PERSONAGENS sentados do outro lado da mesa, em cadeiras verdes, vistos do peito para cima, cortados pela borda de trás do tampo: à ESQUERDA e mais perto, grande, a mulher da imagem 2 (cabelo cacheado preto na altura do queixo, óculos redondos, camiseta verde-clara), cabeça entre 14% e 36% da altura do quadro; à DIREITA, um pouco mais longe e menor (cabeça cerca de 82% do tamanho da dela), o homem da imagem 3 (suéter bege, camisa branca, óculos, cabelo preto). Os dois virados em três quartos para o centro, conversando. Mesmas pessoas, mesmas roupas, mesmo traço de rosto simples. O encosto verde da cadeira aparece atrás de cada um. Sobre o tampo, na frente deles: bandejas com prato de arroz, feijão e legumes, copos de suco e talheres, com sombra de contato, tudo abaixo de 60% da altura. Imagem 4 é só referência de traço. Traço do jogo (imagem de estilo): ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, paleta suave levemente dessaturada, leve textura de papel, luz contida. Nada de foto, 3D ou anime genérico. Nenhum texto legível, nenhum logotipo. Saída em paisagem 16:9 (1672x941 ou maior).",
+  "refs": [
+   "game/images/bg/refeitorio_tarde_ocupado.png",
+   "game/images/characters/developer_quality/positive.png",
+   "game/images/characters/developer_project/confident.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ]
+ },
+ {
+  "id": "ref_quadro2",
+  "prompt": "Desenhe um quadro de visual novel com MUITA profundidade. O LUGAR é o da imagem 1 (o refeitório do instituto): vigas e paredes de concreto claro, janelões de montante escuro com brises de madeira e jardim tropical lá fora, mesas de tampo creme com pés de metal, cadeiras verde-petróleo, luminárias lineares pendentes, balcão de servir de inox com vidro e comida, duas pessoas da cozinha de touca e avental verde, estante de inox com bandejas, duas gravuras de folhas, palmeira em vaso alto. O MESMO lugar visto de OUTRA câmera, com enquadramento de cinema: a câmera está sentada na QUINA de uma mesa muito comprida, na altura dos olhos de quem está sentado, girada 40 graus. A mesa de tampo creme é uma cunha gigante: entra ocupando toda a base do quadro e foge em DIAGONAL para a direita e para o fundo, afinando. A borda de trás do tampo é uma única linha reta inclinada, bem marcada: começa no lado esquerdo do quadro a 60% da altura e sobe até 45% da altura no lado direito. PERSONAGENS sentados em cadeiras verdes do lado de lá da mesa, do peito para cima, cortados por essa borda: à ESQUERDA, perto da câmera, grande, a mulher da imagem 2 (cabelo cacheado preto, óculos redondos, camiseta verde-clara), altura da cabeça cerca de 21% do quadro, topo do cabelo a 15%; à DIREITA, bem mais longe na mesma mesa, menor (cabeça cerca de 14% do quadro, topo do cabelo a 17%), o homem da imagem 3 (suéter bege, camisa branca, óculos). Virados um para o outro, conversando, com sorriso. O encosto verde aparece atrás de cada um. Mesmas pessoas e roupas, rosto simples. Sobre o tampo, na faixa entre 50% e 64% da altura do quadro, em perspectiva achatada: bandejas de inox com prato de arroz, feijão e legumes e copo de suco, com sombra de contato, diminuindo com a distância. Abaixo de 65% da altura só tampo vazio com faixas de sol (a caixa de texto cobre essa parte). FUNDO: atrás deles, os janelões com brises e o jardim ensolarado fogem na diagonal pela esquerda até o meio do quadro; fileiras de mesas e cadeiras verdes diminuindo; quatro figurantes pequenos comendo, de costas ou de lado; na parede de concreto do fundo, as DUAS gravuras de folhas lado a lado, entre os dois personagens e bem visíveis; à direita, o balcão de inox com as duas pessoas servindo, em diagonal, uma placa creme em branco pendurada no alto sobre o balcão, uma porta de cozinha de inox com um relógio digital retangular preto apagado em cima, e a estante de bandejas com uma placa creme em branco. As vigas e as luminárias do teto fogem em diagonal forte. Traço do jogo (última imagem, só estilo): ilustração de visual novel feita à mão, contorno escuro com leve textura de lápis, paleta suave levemente dessaturada, leve textura de papel, luz contida. Nenhum texto legível, nenhum logotipo. Saída em paisagem 16:9 (1672x941).",
+  "refs": [
+   "game/images/bg/refeitorio_tarde_ocupado.png",
+   "game/images/characters/developer_quality/positive.png",
+   "game/images/characters/developer_project/confident.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ]
+ },
+ {
+  "id": "cafe_limpo",
+  "prompt": "Edite a imagem anexada (cenário de visual novel). TIRE as duas pessoas sentadas, a caneca preta, o bule de vidro e o açucareiro, com as sombras deles, e complete o que estava atrás: à esquerda, a parede, o fim dos armários altos, a bancada com pia que continua para a frente e uma banqueta de madeira vazia encostada no balcão; à direita, a janela de moldura de madeira, o peitoril, a parede e uma banqueta vazia; o tampo do balcão inteiro e vazio, com as faixas de sol. TODO O RESTO idêntico, na mesma posição de pixels e com as mesmas cores: ângulo, linhas do balcão, armários, luminárias, cafeteira, micro-ondas, mural, poltrona, porta, corredor, janela, planta, escorredor de pratos, piso, teto. Sem pessoas, sem texto. Saída em 1672x941.",
+  "refs": [
+   "staging/cafe_quadro/out.png"
+  ]
+ },
+ {
+  "id": "frente_cafe",
+  "prompt": "Folha de objetos para recortar, em paisagem 1536x1024, sobre fundo magenta puro chapado (#FF00FF), SEM sombra no fundo e sem halo, bem separados uns dos outros, sem se tocar e sem encostar na borda. Todos vistos na altura dos olhos de quem está sentado ao balcão (quase de lado, com a boca dos recipientes aparecendo só um pouco). Objetos: (1) à esquerda, grande, ocupando a altura toda: um moedor de café manual antigo de madeira escura com cúpula de metal e manivela; (2) ao lado, um vaso de cerâmica azul-acinzentada alto com ramos cheios de eucalipto verde-acinzentado, volumoso, ocupando a altura toda; (3) um bule de café de esmalte azul-escuro com alça, opaco; (4) um açucareiro de louça branca com ramos azuis e tampa; (5) uma caneca de cerâmica verde-clara cheia de café; (6) um prato de louça branca com três pães de queijo dourados. Traço igual ao da imagem anexada (só estilo): contorno escuro com leve textura de lápis, cores suaves, sol da tarde vindo da direita. Nenhum texto.",
+  "refs": [
+   "staging/cafe_quadro/out.png"
+  ]
+ },
+ {
+  "id": "frente_ref",
+  "prompt": "Folha de objetos para recortar, em paisagem 1536x1024, sobre fundo magenta puro chapado (#FF00FF), SEM sombra no fundo e sem halo, bem separados uns dos outros, sem se tocar e sem encostar na borda. Todos vistos na altura dos olhos de quem está sentado à mesa (quase de lado). Objetos de refeitório: (1) à esquerda, ocupando a altura toda: uma suqueira de bancada com base e tampa de inox, torneirinha, cheia até em cima de suco de laranja OPACO; (2) ocupando a altura toda: folhas grandes de costela-de-adão e helicônia saindo de um vaso de concreto claro; (3) um porta-guardanapos de inox com guardanapos brancos; (4) um galheteiro de inox com azeite e vinagre escuros; (5) uma bandeja de inox vista quase de lado, com prato de arroz, feijão e legumes e um copo de suco de laranja opaco. Traço igual ao da imagem anexada (só estilo): contorno escuro com leve textura de lápis, cores suaves, luz do dia vindo da esquerda. Nenhum texto.",
+  "refs": [
+   "game/images/bg/refeitorio_tarde_ocupado.png"
+  ]
+ },
+ {
+  "id": "cesar_neutral",
+  "prompt": "Sprite de visual novel para compor sobre um cenário. A personagem é a da imagem 1 (careca, barba grisalha curta, blazer marrom, camisa preta, relógio): MESMA pessoa, mesmo rosto, mesma roupa, mesmas cores e mesmo traço. A imagem 2 mostra a pose, o ângulo e a perspectiva: copie dela a posição do tronco, dos braços e das mãos. Sentado ao balcão, em três quartos virado para a DIREITA da imagem, tronco levemente inclinado para a frente, os dois antebraços apoiados numa superfície horizontal invisível na altura do peito baixo, segurando a caneca preta com as duas mãos. EXPRESSÃO: sobrancelhas grossas relaxadas, olhos abertos olhando para a frente e um pouco para a direita, meio sorriso de boca fechada, acolhedor. O rosto é o da imagem 1, em três quartos, os DOIS olhos visíveis (não de perfil). Meio corpo, da cabeça até logo abaixo da cintura, figura inteira dentro do quadro com folga de 6% em cima e nos lados; cabeça com cerca de 24% da altura do quadro. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. Fundo magenta puro chapado (#FF00FF) em TUDO que não é a personagem: sem balcão, sem mesa, sem banqueta, sem cenário, sem sombra no fundo, sem halo, contorno nítido. Sem texto (crachá só com retângulos). Saída 1024x1536 em retrato.",
+  "refs": [
+   "game/images/characters/developer_coding/neutral.png",
+   "rec_cesar.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ]
+ },
+ {
+  "id": "lucas_enthusiastic",
+  "prompt": "Sprite de visual novel para compor sobre um cenário. A personagem é a da imagem 1 (boné azul-marinho, óculos redondos, barba preta cheia, polo azul-marinho, cordão azul com crachá, relógio preto): MESMA pessoa, mesmo rosto, mesma roupa, mesmas cores e mesmo traço. A imagem 2 mostra a pose, o ângulo e a perspectiva: copie dela a posição do tronco, dos braços e das mãos. Sentado ao balcão, em três quartos virado para a ESQUERDA da imagem, um antebraço apoiado numa superfície horizontal invisível na altura do peito baixo, a outra mão aberta gesticulando na altura do peito. EXPRESSÃO: sobrancelhas erguidas, olhos bem abertos, sorriso grande de boca aberta, empolgado. Os DOIS olhos visíveis. Meio corpo, da cabeça até logo abaixo da cintura, figura inteira dentro do quadro com folga de 6% em cima e nos lados; cabeça com cerca de 24% da altura do quadro. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. Fundo magenta puro chapado (#FF00FF) em TUDO que não é a personagem: sem balcão, sem mesa, sem banqueta, sem cenário, sem sombra no fundo, sem halo, contorno nítido. Sem texto (crachá só com retângulos). Saída 1024x1536 em retrato.",
+  "refs": [
+   "game/images/characters/developer_test/enthusiastic.png",
+   "rec_lucas.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ]
+ },
+ {
+  "id": "vini_positive",
+  "prompt": "Sprite de visual novel para compor sobre um cenário. A personagem é a da imagem 1 (cabelo loiro espetado, óculos pretos retangulares, camisa de botão creme com estampa de flores laranja, mochila preta nas costas): MESMA pessoa, mesmo rosto, mesma roupa, mesmas cores e mesmo traço. EM PÉ atrás de um balcão, de frente, inclinado para a frente, com as duas mãos espalmadas apoiadas numa superfície horizontal invisível na altura da cintura, braços esticados, como quem se mete animado na conversa. EXPRESSÃO: sobrancelhas erguidas, olhos abertos, sorriso aberto maroto, cabeça levemente inclinada. Meio corpo, da cabeça até logo abaixo da cintura, figura inteira dentro do quadro com folga de 6% em cima e nos lados; cabeça com cerca de 24% da altura do quadro. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. Fundo magenta puro chapado (#FF00FF) em TUDO que não é a personagem: sem balcão, sem mesa, sem banqueta, sem cenário, sem sombra no fundo, sem halo, contorno nítido. Sem texto (crachá só com retângulos). Saída 1024x1536 em retrato.",
+  "refs": [
+   "game/images/characters/developer_ai/positive.png",
+   "game/images/characters/developer_ai/thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ]
+ },
+ {
+  "id": "aline_positive",
+  "prompt": "Sprite de visual novel para compor sobre um cenário. A personagem é a da imagem 1 (cabelo cacheado preto na altura do queixo, óculos redondos, brinco dourado, camiseta verde-clara): MESMA pessoa, mesmo rosto, mesma roupa, mesmas cores e mesmo traço. A imagem 2 mostra outra pessoa sentada ao balcão: use só a posição. Sentada ao balcão, em três quartos virada para a DIREITA da imagem, os dois antebraços apoiados numa superfície horizontal invisível na altura do peito baixo; uma mão segura uma caneca de louça azul, a outra repousa ao lado de um caderno laranja fechado com marcadores coloridos. EXPRESSÃO: sobrancelhas relaxadas, olhos abertos, sorriso aberto simpático. Os DOIS olhos visíveis. Meio corpo, da cabeça até logo abaixo da cintura, figura inteira dentro do quadro com folga de 6% em cima e nos lados; cabeça com cerca de 24% da altura do quadro. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. Fundo magenta puro chapado (#FF00FF) em TUDO que não é a personagem: sem balcão, sem mesa, sem banqueta, sem cenário, sem sombra no fundo, sem halo, contorno nítido. Sem texto (crachá só com retângulos). Saída 1024x1536 em retrato.",
+  "refs": [
+   "game/images/characters/developer_quality/positive.png",
+   "rec_cesar.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ]
+ },
+ {
+  "id": "aline_bandeja",
+  "prompt": "Sprite de visual novel para compor sobre um cenário. A personagem é a da imagem 1 (cabelo cacheado preto na altura do queixo, óculos redondos, brinco dourado, camiseta verde-clara, calça jeans clara): MESMA pessoa, mesmo rosto, mesma roupa, mesmas cores e mesmo traço. EM PÉ, em três quartos virada para a ESQUERDA da imagem, segurando com uma das mãos por baixo e a outra na lateral uma bandeja de inox na altura da cintura, com prato de arroz, feijão e legumes e um copo de suco de laranja opaco, como quem chama alguém para sentar. EXPRESSÃO: sobrancelhas levemente erguidas, olhos abertos olhando para a frente, sorriso aberto acolhedor. Os DOIS olhos visíveis. Meio corpo, da cabeça até logo abaixo da cintura, figura inteira dentro do quadro com folga de 6% em cima e nos lados; cabeça com cerca de 24% da altura do quadro. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. Fundo magenta puro chapado (#FF00FF) em TUDO que não é a personagem: sem balcão, sem mesa, sem banqueta, sem cenário, sem sombra no fundo, sem halo, contorno nítido. Sem texto (crachá só com retângulos). Saída 1024x1536 em retrato.",
+  "refs": [
+   "game/images/characters/developer_quality/positive.png",
+   "game/images/characters/developer_quality/serious.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ]
+ },
+ {
+  "id": "cesar_serious",
+  "depends": "cesar_neutral",
+  "refs": [
+   "game/images/characters/developer_coding/serious.png"
+  ],
+  "prompt": "Edite a imagem 1 (sprite de visual novel sobre magenta puro #FF00FF). A pessoa, a roupa, o tamanho, a posição da cabeça, do tronco e dos ombros, o traço, as cores e o fundo magenta chapado ficam IDÊNTICOS e na mesma posição de pixels. MUDE SÓ: (1) o rosto: sobrancelhas baixas e juntas, olhar firme e atento, boca reta fechada; (2) a mão de trás solta a caneca e repousa fechada sobre a superfície, ao lado dela; o antebraço da frente e a caneca continuam no mesmo lugar. A imagem 2 é a mesma pessoa em outra pose, só como referência da expressão. Rosto simples: pele chapada, íris escura com um brilho, sobrancelhas grossas, boca em forma simples, os dois olhos visíveis. Sem texto, sem halo, sem sombra no fundo. Saída 1024x1536."
+ },
+ {
+  "id": "cesar_thinking",
+  "depends": "cesar_neutral",
+  "refs": [
+   "game/images/characters/developer_coding/thinking.png"
+  ],
+  "prompt": "Edite a imagem 1 (sprite de visual novel sobre magenta puro #FF00FF). A pessoa, a roupa, o tamanho, a posição da cabeça, do tronco e dos ombros, o traço, as cores e o fundo magenta chapado ficam IDÊNTICOS e na mesma posição de pixels. MUDE SÓ: (1) o rosto: uma sobrancelha erguida, olhos voltados para cima e para a direita, boca fechada de lado, pensativo; (2) a mão de trás solta a caneca e vai ao queixo, com o cotovelo apoiado na superfície na mesma altura do antebraço da frente; o antebraço da frente e a caneca, segura só por uma mão, continuam no mesmo lugar. A imagem 2 é a mesma pessoa em outra pose, só como referência da expressão. Rosto simples: pele chapada, íris escura com um brilho, sobrancelhas grossas, boca em forma simples, os dois olhos visíveis. Sem texto, sem halo, sem sombra no fundo. Saída 1024x1536."
+ },
+ {
+  "id": "lucas_confident",
+  "depends": "lucas_enthusiastic",
+  "refs": [
+   "game/images/characters/developer_test/confident.png"
+  ],
+  "prompt": "Edite a imagem 1 (sprite de visual novel sobre magenta puro #FF00FF). A pessoa, a roupa, o tamanho, a posição da cabeça, do tronco e dos ombros, o traço, as cores e o fundo magenta chapado ficam IDÊNTICOS e na mesma posição de pixels. MUDE SÓ: (1) o rosto: uma sobrancelha erguida, olhar direto e tranquilo, sorriso de lado de boca fechada; (2) a mão que gesticulava desce e segura o celular com capinha colorida (verde, amarelo e laranja), em pé sobre a superfície, com o antebraço apoiado na mesma altura do outro. A imagem 2 é a mesma pessoa em outra pose, só como referência da expressão. Rosto simples: pele chapada, íris escura com um brilho, sobrancelhas grossas, boca em forma simples, os dois olhos visíveis. Sem texto, sem halo, sem sombra no fundo. Saída 1024x1536."
+ },
+ {
+  "id": "lucas_thinking",
+  "depends": "lucas_enthusiastic",
+  "refs": [
+   "game/images/characters/developer_test/thinking.png"
+  ],
+  "prompt": "Edite a imagem 1 (sprite de visual novel sobre magenta puro #FF00FF). A pessoa, a roupa, o tamanho, a posição da cabeça, do tronco e dos ombros, o traço, as cores e o fundo magenta chapado ficam IDÊNTICOS e na mesma posição de pixels. MUDE SÓ: (1) o rosto: sobrancelhas levemente franzidas, olhar para a frente, boca fechada, curioso; (2) a mão que gesticulava vai ao queixo, com o cotovelo apoiado na superfície na mesma altura do outro antebraço. A imagem 2 é a mesma pessoa em outra pose, só como referência da expressão. Rosto simples: pele chapada, íris escura com um brilho, sobrancelhas grossas, boca em forma simples, os dois olhos visíveis. Sem texto, sem halo, sem sombra no fundo. Saída 1024x1536."
+ },
+ {
+  "id": "ref_limpo",
+  "refs": [
+   "staging/ref_quadro2/out.png"
+  ],
+  "prompt": "Edite a imagem anexada (cenário de visual novel). TIRE só as DUAS pessoas grandes sentadas à mesa da frente (a mulher de camiseta verde e o homem de suéter bege) e complete o que estava atrás delas: o encosto inteiro das duas cadeiras verdes, vazias, os janelões com brises e o jardim, a mesa e as cadeiras do fundo, o piso, a palmeira e o vaso. TODO O RESTO idêntico, na mesma posição de pixels e com as mesmas cores: a mesa da frente com a borda inclinada, as duas bandejas com prato e copo, as faixas de sol, as mesas do fundo e os quatro figurantes pequenos, as duas gravuras, a porta com o relógio preto, o balcão de inox com as duas pessoas de touca, as placas em branco, a estante, as vigas e luminárias. Sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "ref_fundo",
+  "refs": [
+   "staging/ref_limpo/out.png"
+  ],
+  "prompt": "Edite a imagem anexada (cenário de visual novel). TIRE a mesa grande da frente inteira (o tampo creme que ocupa a parte de baixo do quadro), as duas bandejas com prato e copo, e o relógio redondo de ponteiros da parede. Complete o que estava atrás: o piso de concreto cinza-azulado polido com faixas de sol continua até a base do quadro; as duas cadeiras verdes da frente ficam inteiras, com assento e pernas de metal; as mesas e cadeiras do meio ganham suas pernas; à esquerda, a mureta dos janelões; à direita, a base do balcão de inox e da estante. TODO O RESTO acima idêntico, na mesma posição de pixels e com as mesmas cores: janelões com brises, jardim, vigas, luminárias, gravuras, palmeira, porta, figurantes, cozinha, placas em branco, estante, encosto das duas cadeiras verdes. Sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "ref_placas",
+  "refs": [
+   "staging/ref_fundo/out.png"
+  ],
+  "prompt": "Edite a imagem anexada (cenário de visual novel). MUDE SÓ três coisas, todas do lado direito: (1) a placa creme grande e inclinada pendurada no teto vira uma placa creme em branco vista DE FRENTE, um retângulo perfeito com bordas horizontais e verticais, moldura fina de madeira, pendurada por duas hastes finas no teto, no mesmo lugar, virada para quem está nas mesas, cerca de 210 px de largura por 95 px de altura; o que estava atrás da placa antiga (azulejos, coifa de inox, teto) aparece completo em volta dela; (2) o visor preto pequeno na parede lateral de azulejos some, e no lugar dele ficam só azulejos; (3) sobre a porta cinza do meio, na parede de concreto do fundo, entra um relógio digital de parede: caixa retangular preta de frente, moldura cinza-escura, visor escuro APAGADO e vazio, cerca de 78 px de largura por 34 px de altura, centralizado acima da porta. A placa creme pequena ao lado da estante de bandejas também fica de frente, retangular e em branco, no mesmo lugar. TODO O RESTO idêntico, na mesma posição de pixels e com as mesmas cores. Sem texto, sem números. Saída em 1672x941."
+ },
+ {
+  "id": "ref_aberto",
+  "refs": [
+   "staging/ref_placas/out.png"
+  ],
+  "prompt": "Edite a imagem anexada (cenário de visual novel, refeitório). MUDE SÓ isto: remova as DUAS CADEIRAS VERDES GRANDES do primeiro plano (a da esquerda, inteira, e a do centro-direita, inteira, com assento, encosto, pernas e sombras). No lugar delas fica o piso polido vazio, contínuo, com as mesmas faixas de luz do sol e reflexos em diagonal que já existem em volta, e a parede baixa da janela à esquerda completa. As cadeiras e mesas menores do meio e do fundo, as pessoas, a janela, as placas em branco, o relógio apagado, o balcão, a estante e a planta do fundo ficam IDÊNTICOS, na mesma posição de pixels e com as mesmas cores. Nenhum objeto novo, sem pessoas novas, sem texto. Saída em 1672x941."
+ }
+]
