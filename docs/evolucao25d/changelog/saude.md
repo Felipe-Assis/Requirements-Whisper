@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 02:20 -03 | este commit | 16 | nenhum | suítes e autopiloto no fim do lote
+2026-12-23 02:20 -03 | este commit | 21 | nenhum | suítes e autopiloto no fim do lote
+
+2026-12-23 02:20 -03 | `92b379c8` | 16 | nenhum | suítes e autopiloto no fim do lote
 
 2026-12-23 02:20 -03 | `4af1d62e` | 14 | `game/scripts/mechanics/quadros_cena.rpy`: o desenho acompanha o plano do quadro, letra menor nas caixas e o desenho que sai fica no lugar durante o dissolve | suítes e autopiloto no fim do lote
 
