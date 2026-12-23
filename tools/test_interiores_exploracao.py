@@ -330,7 +330,7 @@ class InteriorBackgroundTests(unittest.TestCase):
         opcao = {'poi': 'mesa', 'acao': 'conversar', 'alvo': 'developer_quality',
                  'valor': ('acao', 'mesa', 'conversar', 'developer_quality'), 'ok': True}
         self.ns.update(config=SimpleNamespace(screen_width=1920, overlay_screens=[]),
-                       im_opcoes=lambda *args, **kwargs: [opcao], favor_presentes=lambda *args: [],
+                       im_opcoes=lambda *args, **kwargs: [opcao], favor_presentes=lambda *args: [], favor_locais=lambda semana: {}, convivencia_agenda=dict,
                        mentoria_disponivel=lambda *args: None, im_pista_lugar=lambda ops: None,
                        im_pista_rotulo=lambda pista: '')
         renpy = self.ns['renpy']

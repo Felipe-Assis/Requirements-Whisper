@@ -674,10 +674,10 @@ init 6 python:
                 locais.setdefault(cid, "copa_mesa")
         return locais
 
-    def favor_presentes_missao(poi_id, semana):
+    def favor_presentes_missao(poi_id, semana, locais=None):
         """Quem está no local agora por causa de um favor já aceito e de uma etapa aberta.
         Ter o nome no registro não conta como encontro: sem aceite e sem etapa aberta, ninguém aparece."""
-        locais = favor_locais(semana)
+        locais = favor_locais(semana) if locais is None else locais
         if poi_id == "copa_mesa":
             return [cid for cid in COPA_TRIO if locais.get(cid) == poi_id]
         return [cid for cid in FAVORES_PESSOAS if locais.get(cid) == poi_id]
@@ -691,11 +691,12 @@ init 6 python:
         return [im_nome(cid) for cid in FAVORES_PESSOAS if favor_pessoa_participa(cid, a) and cid in locais
                 and im_lugar_do_poi(locais[cid]) != aqui]
 
-    def favor_presentes(poi_id, semana):
-        presentes = favor_presentes_missao(poi_id, semana)
+    def favor_presentes(poi_id, semana, locais=None, agenda=None):
+        """O mapa pergunta por sala e passa `locais` e `agenda` prontos, para não refazer a conta em cada uma."""
+        presentes = favor_presentes_missao(poi_id, semana, locais)
         if store.im_semana_atual != semana or "convivencia_agenda" not in globals():
             return presentes
-        agenda = list(convivencia_agenda().values())
+        agenda = list((convivencia_agenda() if agenda is None else agenda).values())
         passeando = {e["cid"] for e in agenda}
         presentes = [cid for cid in presentes if cid not in passeando]
         presentes.extend(e["cid"] for e in agenda if e["poi"] == poi_id and e["cid"] not in presentes)
