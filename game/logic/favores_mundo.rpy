@@ -580,19 +580,10 @@ init 6 python:
         return [i for i, r in _favor_itens().items()
                 if r["estado"] == "posse" and i in FAVORES_QUARTO_TIPO and favor_item_imagem(i)]
 
-    def quarto_de_manha():
-        """O quarto à vista é o da manhã? A arte da noite tem outro enquadramento."""
-        if renpy.showing("bg quarto_manha"):
-            return True
-        return not renpy.showing("bg quarto_noite") and time_period() != "noite"
-
     def favor_quarto_lugar(item_id, n):
-        """(posição, tamanho) do objeto no quarto que está à vista."""
-        tipo = FAVORES_QUARTO_TIPO[item_id]
+        """(posição, tamanho) do objeto no quarto."""
         w, h = FAVORES_QUARTO_TAM.get(item_id, (150, 110))
-        if not quarto_de_manha():
-            return FAVORES_QUARTO_SLOTS[tipo][n], (w, h)
-        x, y, escala = QUARTO_MANHA_SLOTS[tipo][n]
+        x, y, escala = FAVORES_QUARTO_SLOTS[FAVORES_QUARTO_TIPO[item_id]][n]
         return (x, y), (int(w * escala), int(h * escala))
 
     def favor_quarto_desenho():

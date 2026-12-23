@@ -5,9 +5,6 @@ init 902 python:
     if _ev_os.environ.get("RW_EV_ANTES"):
         renpy.image("bg quarto_manha", bg_cobrir("images/evolucao/quarto/quarto_manha_base.png", largura=1672, altura=941))
         renpy.image("bg transito_noite", bg_cobrir("images/bg/transito_noite.png"))
-        QUARTO_OBJETOS["notebook"].update(tamanho=(210, 39), pos=(1574, 558))
-        QUARTO_OBJETOS["celular"].update(arquivo="images/evolucao/quarto/celular_manha.png", recorte=(84, 216, 2012, 386), tamanho=(95, 18), pos=(225, 652))
-        del NOTEBOOK_ANCORAS["bg quarto_manha"]
 
 label rw_casa_rua_mural:
     scene bg quarto_manha

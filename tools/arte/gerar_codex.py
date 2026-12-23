@@ -3,7 +3,7 @@
 Uso: python gerar_codex.py tarefas.json pasta_staging [paralelo]
 Cada tarefa: {"id", "prompt", "refs": [caminhos de imagens de referência], "depends": "id opcional"}
 A saída de "depends" entra como PRIMEIRA referência (identidade do personagem, ambiente base).
-Opcionais: "modelo_codex" (padrão da sessão), "candidatas" (1), "espacial" (true),
+Opcionais: "modelo_codex" ("gpt-6.2-sol"), "candidatas" (1), "espacial" (true),
 "tamanho" ("1536x1024") e "qualidade" ("alta"). Os dois últimos são pedidos visuais, sem garantia.
 A primeira saída, <id>/out.png, alimenta depends. Extras em <id>/candidata-2/out.png etc.
 Cada candidata válida é reutilizada na retomada. Compare visualmente antes de publicar.
@@ -71,8 +71,7 @@ def gerar(t, pasta, refs):
     # O prompt vai por stdin ("-") antes dos -i, porque -i aceita vários valores.
     cmd = [shutil.which("codex"), "exec", "--skip-git-repo-check", "-s", "workspace-write", "-C", pasta,
            "-o", os.path.join(pasta, "ultima.txt")]
-    if t.get("modelo_codex"):
-        cmd += ["-m", t["modelo_codex"]]
+    cmd += ["-m", t.get("modelo_codex", "gpt-6.2-sol")]
     cmd.append("-")
     for r in refs:
         cmd += ["-i", os.path.abspath(r)]

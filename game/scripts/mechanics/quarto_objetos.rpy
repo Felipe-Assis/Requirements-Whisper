@@ -1,29 +1,22 @@
 # Os recortes excluem margens transparentes da geração. Fundo e objetos
 # compartilham perspectiva/luz; a coleta e seus minutos ficam na cena.
 init python:
+    # Manhã e noite são o mesmo quarto, no mesmo ângulo: as posições valem para as duas.
     QUARTO_OBJETOS = {
         "notebook": {
             "nome": _("Notebook"),
-            "arquivo": "images/evolucao/quarto/notebook_fechado_mesa_manha.webp",
-            "recorte": (0, 0, 516, 108),
-            "tamanho": (172, 36), "pos": (1250, 454),
+            "arquivo": "images/evolucao/quarto/notebook_fechado_quarto.webp",
+            "recorte": (80, 32, 380, 90),
+            "tamanho": (190, 45), "pos": (1606, 556),
             "dica": _("Na escrivaninha. Primeiro, o currículo."),
         },
         "celular": {
             "nome": _("Celular"),
             "arquivo": "images/evolucao/quarto/celular_em_pe_manha.webp",
             "recorte": (0, 0, 180, 230),
-            "tamanho": (180, 230), "pos": (153, 420),
+            "tamanho": (76, 97), "pos": (226, 592),
             "dica": _("No criado-mudo. Chegaram oportunidades de estágio."),
         },
-    }
-
-    # O quarto da noite (epílogo) é visto de outro ângulo e tem recortes próprios.
-    QUARTO_OBJETOS_NOITE = {
-        "notebook": {"arquivo": "images/evolucao/quarto/notebook_fechado_manha.png",
-                     "recorte": (80, 190, 2010, 374), "tamanho": (210, 39), "pos": (1574, 558)},
-        "celular": {"arquivo": "images/evolucao/quarto/celular_manha.png",
-                    "recorte": (84, 216, 2012, 386), "tamanho": (95, 18), "pos": (225, 652)},
     }
 
     def quarto_mural_progresso():
@@ -41,8 +34,8 @@ init python:
             linhas.append(__("Demonstração · revisão {n}").format(n=entrega["revisao"]))
         return linhas
 
-    def quarto_objeto_imagem(oid, destaque=False, objetos=QUARTO_OBJETOS):
-        dados = objetos[oid]
+    def quarto_objeto_imagem(oid, destaque=False):
+        dados = QUARTO_OBJETOS[oid]
         return Transform(dados["arquivo"], crop=dados["recorte"],
                          xysize=dados["tamanho"],
                          matrixcolor=BrightnessMatrix(0.18) if destaque else None)
@@ -58,7 +51,7 @@ label quarto_pegar(alvo):
     return
 
 screen quarto_ambiente(oculto=None):
-    # Abaixo da caixa de fala: o criado-mudo está perto da câmera e desce até ela.
+    # Abaixo da caixa de fala.
     zorder -1
     for oid, dados in QUARTO_OBJETOS.items():
         if oid != oculto and not getattr(store, "item_" + oid, False):

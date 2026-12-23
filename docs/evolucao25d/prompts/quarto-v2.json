@@ -1,0 +1,17 @@
+[
+ {
+  "id": "quarto_manha",
+  "refs": [
+   "game/images/evolucao/quarto/quarto_noite_base.png",
+   "game/images/bg/planos/quarto_manha_cabeceira.webp"
+  ],
+  "prompt": "Cenario de visual novel, 1672x941. A IMAGEM 1 e a referencia PRINCIPAL: o quarto do jogador A NOITE. A IMAGEM 2 e so referencia de luz, paleta e textura: o mesmo quarto de manha (paredes rosadas claras, sol dourado entrando pela janela, ceu azul com morro e casas de telhado vermelho, contorno fino marrom, textura leve). NAO copie a disposicao nem a camera da imagem 2.\nTAREFA: repinte a IMAGEM 1 como MANHA DE SOL (7 h). Mesma camera, mesmo enquadramento e cada movel na MESMA posicao de pixels da imagem 1; so mudam luz, cores e a vista da janela.\nESPACO (coordenadas em 1672x941): dois pontos de fuga; horizonte perto de y=330. Parede ESQUERDA foge para a direita ate o canto em x=587; coluna saliente de x=587 a x=686; parede da JANELA de x=686 ate a borda direita. CABECEIRA em arco encostada na parede esquerda, entre os postes em x=334-375 e x=581-610, topo em y=402. A CAMA sai da cabeceira para a direita, comprimento paralelo a parede da janela, lateral comprida virada para nos, pe da cama em x=850-1095; travesseiro branco encostado na cabeceira, lencol dobrado, colcha azul, estrado e pes de madeira apoiados no chao. CRIADO-MUDO encostado na cabeceira do lado da camera, tampo de x=106 a 376 em y=558-608, gaveta com puxador e tres livros embaixo; despertador redondo pequeno no canto de tras do tampo, em (175,555); o resto do tampo fica VAZIO. MURAL de cortica vazio na parede esquerda, x=99-434, y=95-328. Quadro de folhas em x=67-145, y=351-519. JANELA de duas folhas em x=835-1236, y=66-434, cortina azul presa do lado esquerdo e varao de latao. ESCRIVANINHA com quatro pernas, tampo de x=1093 a 1604 em y=476-535, VAZIA, com a CADEIRA de assento azul na frente dela, x=1235-1446. Porta-lapis de parede em x=1519-1573, y=305-415. Tapete azul no chao, x=220-872, y=757-927.\nLUZ: o sol entra pela janela e desenha manchas claras em losango no piso, na colcha e na parede esquerda perto da cabeceira; sombra de contato sob todos os moveis. Sem pessoas, sem texto, sem objetos novos, nada flutuando. Manha fresca e aberta: branco do travesseiro limpo, parede rosada clara, sol delicado."
+ },
+ {
+  "id": "quarto_manha_limpo",
+  "refs": [
+   "saída da tarefa quarto_manha"
+  ],
+  "prompt": "A imagem 1 e um cenario de visual novel, 1672x941. Repinte a MESMA imagem, com o MESMO enquadramento, tamanho e posicao de pixels, retirando so: a cama inteira (cabeceira, postes, travesseiro, lencol, colcha, estrado e pes) e o criado-mudo inteiro com os livros e o despertador. No lugar deles mostre o que estaria atras: a parede esquerda rosada lisa com as mesmas manchas de sol, a coluna do canto, a parede da janela, o rodape de madeira continuo (na parede esquerda ele desce de (587,640) ate (0,790); na parede da janela segue de (686,625) ate (1093,690)) e o piso de tabuas com a mesma direcao, cor e brilho. O tapete azul fica inteiro no lugar. MANTENHA IDENTICOS, na mesma posicao de pixels: mural de cortica, quadro de folhas, cortina, varao, janela e vista, escrivaninha, cadeira, porta-lapis, tapete e manchas de sol no piso. Sem moveis novos, sem pessoas, sem texto."
+ }
+]

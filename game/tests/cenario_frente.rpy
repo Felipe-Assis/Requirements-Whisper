@@ -56,7 +56,7 @@ testsuite cenario_frente:
 
     # O dono recusou as peças de borda em todos os cenários: só os refeitos em planos têm camada.
     testcase sem_barreira_no_resto:
-        assert eval set(CENARIO_FRENTE) - FRENTES_SAUDE == {"campus_sala_dia", "escritorio_chegada_perto", "quarto_manha", "transito_noite", "startup_coworking_chegada", "compasso_escritorio_chegada", "empresa_cafe_tarde_balcao", "refeitorio_tarde_perto", "torre_reuniao_mesa", "startup_coworking_mesa_tarde", "startup_coworking_mesa_noite", "startup_mesa_visita_noite", "campus_sala_estudo", "campus_sala_noite", "mostra_palco", "favor_pontes_fazer_g3", "favor_pontes_fazer_g3_noite"}
+        assert eval set(CENARIO_FRENTE) - FRENTES_SAUDE == {"campus_sala_dia", "escritorio_chegada_perto", "quarto_manha", "quarto_manha_cabeceira", "transito_noite", "startup_coworking_chegada", "compasso_escritorio_chegada", "empresa_cafe_tarde_balcao", "refeitorio_tarde_perto", "torre_reuniao_mesa", "startup_coworking_mesa_tarde", "startup_coworking_mesa_noite", "startup_mesa_visita_noite", "campus_sala_estudo", "campus_sala_noite", "mostra_palco", "favor_pontes_fazer_g3", "favor_pontes_fazer_g3_noite"}
 
     testcase fundo_por_expressao:
         if not screen "main_menu":
@@ -66,7 +66,7 @@ testsuite cenario_frente:
         pause until screen "say"
         run Jump("rw_frente_expressao")
         pause until "Quarto por expressão."
-        assert eval renpy.get_attributes("frente", layer="frente") == ("quarto_manha",)
+        assert eval renpy.get_attributes("meio", layer="meio") == ("quarto_manha",) and renpy.get_attributes("frente", layer="frente") is None
         advance until "Só com a mesa."
         # O fundo em cena vai para o save.
         run FileSave("rw_cenario_frente", confirm=False)

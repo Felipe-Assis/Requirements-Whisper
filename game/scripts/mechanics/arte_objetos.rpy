@@ -27,7 +27,6 @@ init python:
     NOTEBOOK_ANCORAS = {
         "bg escritorio_interior_tarde_ocupado": (1166, 620, 0.17),
         "bg cozinha_noite": (800, 580, 0.19),
-        "bg quarto_manha": (1335, 481, 0.17),
     }
     NOTEBOOK_ANCORA_PADRAO = (1712, 602, 0.25)
 

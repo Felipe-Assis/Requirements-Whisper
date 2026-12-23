@@ -31,13 +31,13 @@ testsuite quarto_progresso:
         $ persistent.texto_maior = maior
         advance until screen "quarto_objetos"
         assert eval quarto_mural_progresso() == []
-        move pos (1340, 465)
+        move pos (1700, 580)
         pause 0.3
         assert eval renpy.get_screen("quarto_objetos").scope["foco"] == "notebook"
         screenshot rw_insp.cap("quarto_notebook_hover", maior)
         click id "quarto_obj_notebook"
         advance until screen "quarto_objetos"
-        move pos (235, 530)
+        move pos (258, 640)
         pause 0.3
         assert eval renpy.get_screen("quarto_objetos").scope["foco"] == "celular"
         screenshot rw_insp.cap("quarto_celular_hover", maior)
