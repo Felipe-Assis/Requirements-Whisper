@@ -7,11 +7,11 @@ default mj_celular = {}
 default st_cel_feito = False
 default st_conq_mao = False
 
-init 2 python:
-    ROUTES["startup"]["conquistas_cenas"] = [
-        {"id": "st_conq_mao", "var": "st_conq_mao", "title": _("De Mão em Mão"),
-         "desc": _("Testou o app de Vinícius na mão de três pessoas até fechar a lista.")},
-    ]
+# Depois de conquistas_extra (data/intermissoes_*.rpy, init 3).
+init 4 python:
+    ROUTES["startup"]["conquistas_extra"].append(
+        {"id": "st_conq_mao", "var": "st_conq_mao", "cena": True, "title": _("De Mão em Mão"),
+         "desc": _("Testou o app de Vinícius na mão de três pessoas até fechar a lista.")})
 
 init python:
     CEL_GENTE = {"vini": ("st_ceo", NOME_ST_CEO, _("fez o app")), "davi": ("st_mobile", NOME_ST_MOBILE, _("se inscreveu")),

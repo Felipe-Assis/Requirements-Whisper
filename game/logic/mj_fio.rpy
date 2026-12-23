@@ -7,11 +7,11 @@ default mj_fio = {}
 default sa_fio_feito = False
 default sa_conq_fio = False
 
-init 2 python:
-    ROUTES["saude"]["conquistas_cenas"] = [
-        {"id": "sa_conq_fio", "var": "sa_conq_fio", "title": _("O Fio da Meada"),
-         "desc": _("Achou de onde veio cada frase de um resumo feito por IA.")},
-    ]
+# Depois de conquistas_extra (data/intermissoes_*.rpy, init 3).
+init 4 python:
+    ROUTES["saude"]["conquistas_extra"].append(
+        {"id": "sa_conq_fio", "var": "sa_conq_fio", "cena": True, "title": _("O Fio da Meada"),
+         "desc": _("Achou de onde veio cada frase de um resumo feito por IA.")})
 
 init python:
     # Nome, idade mínima, trabalho, bairro e dia do grupo.
