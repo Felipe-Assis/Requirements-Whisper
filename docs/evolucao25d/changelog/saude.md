@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 02:30 -03 | este commit | co_03, co_08, co_12, st_03 e st_12 (só os trechos no quarto e na cozinha da república) | cenas das outras rotas: `co_03`, `co_08`, `co_12`, `st_03`, `st_12`, só nos trechos de casa | suítes e autopiloto no fim do lote
+2026-12-23 02:37 -03 | este commit | st_15 (só o trecho no quarto) | cena `st_15` da startup, só o trecho de casa. `st_15:102` ainda dissolve duas poses da Tainá; é do grupo da startup | suítes e autopiloto no fim do lote
+
+2026-12-23 02:30 -03 | `28dcf25c` | co_03, co_08, co_12, st_03 e st_12 (só os trechos no quarto e na cozinha da república) | cenas das outras rotas: `co_03`, `co_08`, `co_12`, `st_03`, `st_12`, só nos trechos de casa | suítes e autopiloto no fim do lote
 
 2026-12-23 02:20 -03 | `b970025e` | 21 | nenhum | suítes e autopiloto no fim do lote
 

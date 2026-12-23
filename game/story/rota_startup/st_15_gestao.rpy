@@ -266,7 +266,11 @@ label .feedback_plano:
     with fade
 
     "{i}Em casa, você abre o notebook e relê o plano do dia. Dois itens. Parecia pouco de manhã; agora parece a escolha certa.{/i}"
+    scene bg quarto_noite_mesa
+    with corte_de_plano
+    $ cam25_foco(0.35, 0.5, 1.16, t=7.0)
     "{i}Na disciplina, gerência de projeto era um capítulo de cronogramas. Na GranaGo, foi dizer não para medalhas, com motivo, e escolher um número que mostre se a vida da Bia melhorou.{/i}"
+    $ cam25_sai()
     "{i}O celular está ao lado do teclado. Talvez valha conversar com alguém antes de dormir.{/i}"
 
     call screen contacts_screen
