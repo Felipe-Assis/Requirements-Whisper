@@ -27,15 +27,15 @@ label co_03_casa_sem1:
     scene bg cozinha_noite
     with fade
 
-    show npc_roommate neutral at compasso_posicao(right_zoom)
-    with dissolve
+    pause 0.8
+    scene bg cozinha_noite_mesa
+    show npc_roommate mesa at cozinha_mesa_rafa
+    with corte_de_plano
     npc_roommate "E aí, [player_name]! Primeira semana em empresa grande. Conta: é só reunião mesmo?"
     call convivencia_trocar_contato("npc_roommate")
     "\"Tem reunião, sim\", você responde. \"E até mudança tem formulário. Para mexer no sistema, tem pedido, comitê e horário marcado de madrugada.\""
-    show npc_roommate base_thinking
     npc_roommate "De madrugada? Que horror."
     "\"Lá, três linhas de código já zeraram um relatório da diretoria. Depois de ouvir essa história, o formulário até parece pouco.\""
-    show npc_roommate base_positive
     npc_roommate "Tá, me convenceu. Mas se pedirem formulário pra fazer café, você me avisa."
     hide npc_roommate
     with dissolve
@@ -45,7 +45,10 @@ label co_03_casa_sem1:
     with (fade if im_animacoes_ligadas() else None)
 
     "{i}No quarto, você abre o notebook e revisa as anotações da semana.{/i}"
-    show item notebook_aberto as notebook at notebook_na_mesa
+    scene bg quarto_noite_mesa
+    $ cam25_foco(0.35, 0.55, 1.18, t=0, desfoque=3.0)
+    with corte_de_plano
+    $ cam25_sai(3.5)
     show screen memoria_do_dia
     with dissolve
     $ anotacoes_disponiveis.add("co_doc_anotacoes_sem1")
@@ -53,8 +56,8 @@ label co_03_casa_sem1:
     call screen av_documento_tela(anotacoes_documento("co_doc_anotacoes_sem1"))
     window show
     hide screen memoria_do_dia
-    hide notebook
-    with dissolve
+    scene bg quarto_noite
+    with corte_de_plano
     $ advance_minutes(40)
 
     "{i}O celular vibra em cima da cama.{/i}"

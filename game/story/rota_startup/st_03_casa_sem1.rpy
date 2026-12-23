@@ -40,7 +40,10 @@ label .chegou:
     with (fade if im_animacoes_ligadas() else None)
 
     "{i}Em casa, você larga a mochila na cadeira e abre o notebook para revisar a semana.{/i}"
-    show item notebook_aberto as notebook at notebook_na_mesa
+    scene bg quarto_noite_mesa
+    $ cam25_foco(0.2, 0.45, 1.12, t=0, desfoque=0.0)
+    with corte_de_plano
+    $ cam25_sai(3.0)
     show screen memoria_do_dia
     with dissolve
     pause 0.5
@@ -50,8 +53,8 @@ label .chegou:
     window show
     "{i}Embaixo, você cola a anotação do ônibus. Tem horário, lugar e o que você fez. Do jeito que a Tainá pediu.{/i}"
     hide screen memoria_do_dia
-    hide notebook
-    with dissolve
+    scene bg quarto_noite
+    with corte_de_plano
     $ advance_minutes(15)
 
     call mensagem_recebida_entrada("st_mentora") from _st_s1_mensagem_mentora
@@ -73,15 +76,18 @@ label .chegou:
     with dissolve
     $ advance_minutes(25)
     "{i}Na cozinha, o colega de república esquenta a janta e olha o celular ao mesmo tempo.{/i}"
-    show npc_roommate retorno at right_zoom
+    scene bg cozinha_noite_mesa
+    show npc_roommate retorno at sa_lugar(right_zoom)
+    with corte_de_plano
     "{i}Seu colega está de moletom verde e calça de malha, com a caneca na mão. Os fones descansam no pescoço.{/i}"
-    with dissolve
     npc_roommate "E aí, [player_name]! Sobreviveu à primeira semana na startup?"
     call convivencia_trocar_contato("npc_roommate")
     show npc_roommate retorno_thinking
     "{i}Você conta do app e do lanche que apareceu duas vezes.{/i}"
     show npc_roommate retorno_positive
+    $ cam25_foco(0.55, 0.34, 1.16)
     npc_roommate "Por isso eu controlo tudo numa planilha. App nenhum acerta. Na planilha, se der errado, pelo menos o erro é meu."
+    $ cam25_sai()
     "{i}Ele mostra a planilha: uma aba por mês, cores para cada categoria e uma fórmula só para dividir o aluguel da república.{/i}"
     "{i}Você pensa nos 800 estudantes do beta. Quantos deles mantêm uma planilha escondida porque não confiam no total?{/i}"
     hide npc_roommate

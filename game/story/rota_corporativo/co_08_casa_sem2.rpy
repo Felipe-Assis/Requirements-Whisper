@@ -28,7 +28,10 @@ label co_08_casa_sem2:
     with (fade if im_animacoes_ligadas() else None)
 
     "{i}No quarto, você larga a mochila e abre o notebook.{/i}"
-    show item notebook_aberto as notebook at notebook_na_mesa
+    scene bg quarto_noite_mesa
+    $ cam25_foco(0.62, 0.55, 1.18, t=0, desfoque=3.0)
+    with corte_de_plano
+    $ cam25_sai(3.5)
     pause 0.7
 
     "{i}Você relê as anotações da semana:{/i}"
@@ -37,7 +40,8 @@ label co_08_casa_sem2:
     call screen av_documento_tela(anotacoes_documento("co_doc_anotacoes_sem2"))
     window show
     "{i}Você sublinha uma frase da [NOME_CO_MENTORA]: \"Quando duas fontes discordam, aí tem pergunta boa.\"{/i}"
-    hide notebook
+    scene bg quarto_noite
+    with corte_de_plano
     $ advance_minutes(20)
 
     call mensagem_recebida_entrada("co_dev") from _feedback_co_08_casa_sem2_44

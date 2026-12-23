@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 02:20 -03 | este commit | 21 | nenhum | suítes e autopiloto no fim do lote
+2026-12-23 02:30 -03 | este commit | co_03, co_08, co_12, st_03 e st_12 (só os trechos no quarto e na cozinha da república) | cenas das outras rotas: `co_03`, `co_08`, `co_12`, `st_03`, `st_12`, só nos trechos de casa | suítes e autopiloto no fim do lote
+
+2026-12-23 02:20 -03 | `b970025e` | 21 | nenhum | suítes e autopiloto no fim do lote
 
 2026-12-23 02:20 -03 | `92b379c8` | 16 | nenhum | suítes e autopiloto no fim do lote
 
@@ -104,6 +106,7 @@ feitas antes do pedido do dono de manter os originais (ele dispensou reverter):
 |---|---|---|---|
 | 12, 14, 15, 16, 18 (dois pontos) e 20, fecho à noite | `escritorio_interior_noite` | `escritorio_noite_bancada` | variar o ângulo no fecho; não havia defeito. O aberto da noite continua no jogo vazio na cena 17 e com gente na 19 |
 | 21, volta para casa | `transito_tarde` | `onibus_tarde` | o texto diz "No ônibus, a cidade passa pela janela"; a rua continua na ida |
+| Tempo livre, sala de reuniões e consultório das médicas (dia e noite) | `sala_reunioes_tarde`, `escritorio_medica`, `saude_consultorio_noite` | os mesmos lugares, à mesa | defeito: a pessoa aparecia sobre o móvel. Os abertos seguem nas cenas 3, 6 e 21 |
 
 ## Aprendizados
 
@@ -118,3 +121,5 @@ data | contexto | o que aconteceu | regra prática
 2026-12-23 | fotos para revisão | as capturas paradas saíam com as transições desligadas e escondiam o movimento e o defeito do dissolve | conferir também o filme (`RW_SA_FILME=1` e `tools/evolucao25d/filme_saude.py`)
 
 2026-12-23 | suíte de capturas | a lista de cenas vinha da compilação anterior e a cena seguia para a próxima | apagar o `.rpyc` da suíte antes de rodar e limpar a pilha de retorno
+
+2026-12-23 | câmera 2.5D | `cam25_foco(..., t=0)` seguido de `cam25_sai(...)` sem nada entre os dois apagou o fundo (quadriculado): a volta parte de uma câmera que ainda não foi desenhada | entre abrir perto e recuar, pôr uma fala, um `with` ou uma pausa, como em `co_01` e `st_01`

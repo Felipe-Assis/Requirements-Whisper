@@ -22,8 +22,13 @@ label st_12_casa_sem3:
     $ advance_minutes(15)
 
     "{i}Em casa, você larga a mochila na cadeira e abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}"
+    scene bg quarto_noite_mesa
+    with corte_de_plano
+    $ cam25_foco(0.7, 0.42, 1.10, t=8.0, desfoque=0.0)
     "{i}Na disciplina, inspeção parecia burocracia: uma lista de defeitos para decorar antes da prova.{/i}"
+    $ cam25_foco(0.35, 0.5, 1.18, t=3.0)
     "{i}Na GranaGo, cada defeito tinha um rosto. O \"muito\" do alerta era a bolsa da Bia. O RF05 incompleto era o almoço que sumia sem confirmar.{/i}"
+    $ cam25_sai()
 
     if st_escrita_concluida:
         "{i}No fim do documento está o seu rascunho, do jeito que ficou na quarta. Você relê devagar.{/i}"
