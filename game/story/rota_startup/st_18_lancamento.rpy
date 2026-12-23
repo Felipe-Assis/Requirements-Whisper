@@ -385,7 +385,6 @@ label st_18_lancamento:
         st_mentora "Lembra das avaliações que a [NOME_ST_QUALIDADE] mostrou no seu primeiro dia? Olha quanta coisa a gente resolveu desde então." id st_18_lancamento_651f40a1
         hide st_mentora
         with dissolve
-        $ cam25_sai(1.0)
 
     if get_friendship_point("st_techlead") >= 6:
         show st_techlead neutral at st_lugar("perto")
@@ -394,11 +393,11 @@ label st_18_lancamento:
         st_techlead "Faz tempo que eu não ensinava alguém que pergunta \"e se o 4G cair?\" antes de mim. Obrigado por isso."
         hide st_techlead
         with dissolve
-        $ cam25_sai(1.0)
 
     if get_friendship_point("st_mobile") >= 6:
         show st_mobile neutral at st_lugar("lado")
         with dissolve
+        $ cam25_sai(1.0)
         st_mobile "Melhor dupla de pair programming que eu tive. E você riu dos meus trocadilhos. Quase todos."
         hide st_mobile
         with dissolve
@@ -410,7 +409,6 @@ label st_18_lancamento:
         st_qualidade "Gostei de trabalhar com você. Quando voltar, aparece para um suco e me conta como estão as coisas."
         hide st_qualidade
         with dissolve
-        $ cam25_sai(1.0)
 
     if st_conq_equipe:
         show st_mentora neutral at st_lugar("perto")

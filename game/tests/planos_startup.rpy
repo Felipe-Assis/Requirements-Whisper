@@ -24,9 +24,17 @@ testsuite planos_startup:
         $ _preferences.transitions = rw_ps_pref
 
     testcase auditorio_escurece_com_as_cadeiras:
-        run Function(renpy.show, "bg demo_day_auditorio")
-        pause 0.2
+        run Jump("ps_auditorio")
+        pause until "Plateia acesa"
         assert eval renpy.showing("cenario_meio")
-        $ st_demoday_luz(0.62)
-        pause 0.2
+        advance
+        pause until "Plateia escura"
         assert eval renpy.showing("cenario_meio") and renpy.showing("bg demo_day_auditorio")
+        assert eval all(renpy.get_at_list(t, layer="master") for t in ("bg", "cenario_meio"))
+
+label ps_auditorio:
+    scene bg demo_day_auditorio
+    "Plateia acesa."
+    $ st_demoday_luz(0.62)
+    "Plateia escura."
+    return
