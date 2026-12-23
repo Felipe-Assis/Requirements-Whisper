@@ -1,14 +1,18 @@
 # Save feito antes dos deslocamentos na história. Copie este arquivo para uma cópia do jogo em
 # 4798c5c9 e rode cidade_save_base; passe o jogo atual por cima, mantendo os .rpyc, e rode
 # cidade_save_carregado com o mesmo --savedir.
-# (rota, ponto da cadeia, fala em que salva, fala depois de carregar, menus até salvar, plano que deve aparecer)
+# (rota, ponto da cadeia, fala em que salva, fala depois de carregar, menus até salvar, planos vistos até lá)
+# O carregamento refaz o que vem depois da última fala já vista: salvo na primeira fala da cena, a passagem nova
+# aparece uma vez antes dela; salvo adiante, nada volta.
 init python:
     RW_CIDADE_SAVES = [
-        ("saude", "_agenda_saude_s2_legado", "Hoje você vai participar da entrevista", "No Instituto, uma secretária", 2, "instituto_corredor"),
-        ("saude", "_scene_5_preparacao_entrevista", "No Instituto, uma secretária", "quero apresentar", 0, None),
-        ("startup", "_im_startup_s4", "Às seis, você sobe", "Mil! Mil estudantes", 0, None),
-        ("corporativo", "_co_09_historias", "Terça-feira, meio-dia e meia", "Você para um segundo", 0, None),
-        ("corporativo", "_im_corporativo_s8", "Semana 8. Sexta-feira", "Boa noite, gente", 0, None)]
+        ("saude", "_agenda_saude_s2_legado", "Hoje você vai participar da entrevista", "No Instituto, uma secretária", 2, ["campus_manha", "instituto_manha_gente", "instituto_corredor"]),
+        ("saude", "_scene_5_preparacao_entrevista", "No Instituto, uma secretária", "No Instituto, uma secretária", 0, ["instituto_corredor"]),
+        ("startup", "_im_startup_s4", "Às seis, você sobe", "Mil! Mil estudantes", 0, ["casarao_noite_gente"]),
+        ("startup", "_im_startup_s4", "Mil! Mil estudantes", "A pizza chega", 0, []),
+        ("corporativo", "_co_09_historias", "Terça-feira, meio-dia e meia", "Você para um segundo", 0, ["torre_elevador"]),
+        ("corporativo", "_co_09_historias", "Na saída do bufê", "Você para um segundo", 0, []),
+        ("corporativo", "_im_corporativo_s8", "Semana 8. Sexta-feira", "Boa noite, gente", 0, ["torre_noite_gente"])]
 
 label _agenda_saude_s2_legado:
     call scene_5_preparacao_entrevista from _rw_cs_scene_5
@@ -18,7 +22,7 @@ label _agenda_saude_s2_legado:
 testsuite cidade_save_base:
     enabled False
     testcase salva:
-        parameter n = [0, 1, 2, 3, 4]
+        parameter n = [0, 1, 2, 3, 4, 5, 6]
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -43,12 +47,11 @@ testsuite cidade_save_base:
 testsuite cidade_save_carregado:
     enabled False
     testcase segue:
-        parameter n = [0, 1, 2, 3, 4]
+        parameter n = [0, 1, 2, 3, 4, 5, 6]
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
         run FileLoad("cidade_%d" % n, page="planos", confirm=False)
         pause until screen "say"
-        assert eval cidade_vistos == [] and cidade_viagens == {}
         advance until expression RW_CIDADE_SAVES[n][3]
-        assert eval RW_CIDADE_SAVES[n][5] is None or cidade_vistos[-1] == RW_CIDADE_SAVES[n][5]
+        assert eval cidade_vistos == RW_CIDADE_SAVES[n][5]
