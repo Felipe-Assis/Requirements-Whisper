@@ -42,6 +42,12 @@ Branch `evolucao25d-final`, criada da `main` em `dd2e5aac`. Mais novo no topo. U
 | Joice só aparecia sentada nos encontros da semana | recebe de pé no café, no sofá e no tapete, senta em seguida, e se despede de pé no campus; corte com escuro curto, sem fundir as poses, e sem mudar falas (`86569965`) |
 | Rafa bocejando em todas as falas do jantar e no mapa | pose acordada nova, `amigo/neutral.png`; o bocejo fica na `st_03` (`ff92d3fa`) |
 | Risadas de Joice e 47 retratos parados | piscam e mexem a boca na caixa de fala; no chat só piscam; a grade de contatos e o mapa seguem parados (`ff92d3fa`) |
+| Fala com dentes cerrados quase o tempo todo em 60 das 485 poses | terceira forma de boca (`boca_aberta` ou `boca_dentes` em `rostos.json`): os dentes ficam em 12% da fala; `tools/rostos/bocas.py` gera e recorta |
+
+Peças de boca retiradas de `game/images/rostos/` porque a nova forma tomou o lugar delas e nada mais as usa:
+`developer_quality__mesa_serious`, `developer_quality__mesa_thinking`, `developer_requirements__mesa_serious`,
+`developer_requirements__mesa_thinking`, `figurinos__emily_campo_thinking`, `figurinos__joice_casual_preto_positive` e
+`st_mobile__thinking` (todas `__boca.webp`; a última versão está no commit `ff92d3fa`).
 
 ## Poses novas comparadas com as originais
 
