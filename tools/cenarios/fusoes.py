@@ -16,7 +16,10 @@ PESSOA = re.compile(r"(developer_|doutora_|co_|st_|joice\b|celina\b|favor_)")
 MOSTRA = re.compile(r"show (\w+)((?: (?!at\b|with\b|as\b|behind\b|zorder\b)\w+)*)(?: at (.+?))?(?: with (.+?))?:?$")
 EXPRESSAO = re.compile(r"show expression (.+?) as (\w+)(?: at (.+?))?(?: with (.+?))?:?$")
 CAMERA = re.compile(r"\$ cam(?:25)?_(foco|sai|corta|reset)\(")
-SEM_FUSAO = re.compile(r"None\b|fade\b|Fade\(|corte_com_gente\b")
+# corte_g1 passa por um escuro e surge_g1 troca a pose de uma vez (cenarios_g1.rpy).
+SEM_FUSAO = re.compile(r"None\b|fade\b|Fade\(|corte_g1\b|surge_g1\b|corte_com_gente\b")
+# Ajudantes de cenarios_g1.rpy que tiram todo mundo de cena antes de trocar o plano.
+TIRA_GENTE = re.compile(r"\$ (g1_tira_gente|campus_corte|atelie_corte|campus_avesso_lugar)\(")
 
 
 def fusoes(texto):
@@ -31,6 +34,9 @@ def fusoes(texto):
     for n, linha in enumerate(texto.splitlines(), 1):
         s = linha.split(" #")[0].strip()
         if s.startswith("label "):
+            agora.clear()
+            assenta()
+        elif TIRA_GENTE.match(s):
             agora.clear()
             assenta()
         elif s.startswith("scene"):

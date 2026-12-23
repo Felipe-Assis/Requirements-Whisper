@@ -17,4 +17,4 @@ init 4 python:
         ROUTES[_campus_rota]["mapa"]["pois"].append(dict(CAMPUS_POI))
 
 image bg campus_sala_dia = "images/evolucao/campus/planos/sala_dia_fundo.webp"
-image bg campus_sala_noite = Transform("images/evolucao/campus/campus_noite_mesa.png", xysize=(1920, 1080), fit="cover")
+image bg campus_sala_noite = "images/evolucao/campus/planos/sala_noite_fundo.webp"

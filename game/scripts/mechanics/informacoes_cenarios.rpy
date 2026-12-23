@@ -147,22 +147,28 @@ init python:
                 "resultado": ["resultado", "problema", "tentativa"]}.get(
                     primeira, ["problema", "tentativa", "resultado"])
 
+    MOSTRA_PLANOS = {"mostra_auditorio": (
+        (((1036, 484), (1093, 484), (1087, 552), (1027, 552)),
+         ((1126, 484), (1185, 484), (1180, 552), (1119, 552)),
+         ((1217, 484), (1275, 484), (1269, 552), (1210, 552))),
+        ((620, 198), (1285, 198), (1285, 465), (620, 465)), (1536, 1024))}
+
     def mostra_cartoes_mostrar(corrigido=True):
-        if not renpy.showing("bg mostra_auditorio"):
+        # Cartões e telão de cada plano do auditório (o próximo é de cenarios_g1.rpy).
+        plano = MOSTRA_PLANOS.get(plano_nome())
+        if not plano:
             return
+        quads, telao, arte = plano
         cartoes = {"problema": (_("Problema"), _("Quais estão livres?")),
             "tentativa": (_("Tentativa"), _("Etiquetas no suporte")),
             "resultado": (_("Observado"), _("2 retiradas\nDevolução em aberto"))}
-        quads = (((1036, 484), (1093, 484), (1087, 552), (1027, 552)),
-                 ((1126, 484), (1185, 484), (1180, 552), (1119, 552)),
-                 ((1217, 484), (1275, 484), (1269, 552), (1210, 552)))
         partes = []
         for chave, quad in zip(mostra_ordem_cartoes(), quads):
             titulo, corpo = cartoes[chave]
             papel = Composite((300, 360), (0, 0), Solid("#00000000"),
                 (8, 12), Text(titulo, size=49, color="#28322f", xmaximum=284),
                 (10, 100), Text(corpo, size=40, color="#28322f", xmaximum=280))
-            partes += [(0, 0), localidade_material_projetado(papel, quad)]
+            partes += [(0, 0), localidade_material_projetado(papel, quad, arte)]
         frase = _("Duas retiradas observadas\nDevolução: pergunta em aberto") if corrigido else _("Resolve o empréstimo")
         seta = favor_historia_valor("mostra", "formato") == "seta" and corrigido
         slide = Composite((1200, 480), (0, 0), Solid("#e0edf3"),
@@ -170,8 +176,7 @@ init python:
             (40, 130), Text(frase, size=50, color="#28322f", xmaximum=1120),
             (40, 340), Text(_("Etiqueta → retirada"),
                 size=65 if seta else 20, color="#28322f"))
-        partes += [(0, 0), localidade_material_projetado(slide,
-            ((620, 198), (1285, 198), (1285, 465), (620, 465)))]
+        partes += [(0, 0), localidade_material_projetado(slide, telao, arte)]
         atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "mostra_cartoes")]
         renpy.show("mostra_cartoes", what=Composite((1920, 1080), *partes), behind=atores)
 

@@ -77,6 +77,11 @@ init python:
 
     def joice_sprite(estado="neutral"):
         look = joice_roupa()
+        # Sentada no café, no tapete ou no sofá: a pose é a do lugar (cenarios_g1.rpy).
+        if store.joice_lugar:
+            for candidato in (estado, "positive" if estado in ("caring", "laugh") else "neutral", "neutral"):
+                if renpy.has_image("joice %s_%s" % (store.joice_lugar, candidato), exact=True):
+                    return "joice %s_%s" % (store.joice_lugar, candidato)
         if look == "campus" and campus_na_mesa() and renpy.has_image("joice mesa_" + estado, exact=True):
             return "joice mesa_" + estado
         return "joice " + look + "_" + JOICE_ESTADO_NO_LOOK.get(look, {}).get(estado, estado)

@@ -1,0 +1,209 @@
+[
+ {
+  "id": "noite-fundo",
+  "refs": [
+   "game/images/evolucao/campus/planos/sala_dia_fundo.webp",
+   "game/images/evolucao/campus/campus_noite_mesa.png"
+  ],
+  "prompt": "Edite a imagem 1 (sala de estudo de visual novel, de dia) para a NOITE. Enquadramento, posição e tamanho em pixels de paredes, janelas, vigas, quadro, mural, mesas, cadeiras, estante, plantas e piso IDÊNTICOS aos da imagem 1. A imagem 2 mostra a mesma sala à noite por outro ângulo: use dela só a cor da luz e o que se vê pela janela. MUDE: o céu e o jardim nas janelas ficam azul-noite escuros, com a primavera e as árvores em silhueta roxa e verde-escura e os arcos do prédio com luzinhas quentes; somem todas as faixas de sol do piso, da parede e do quadro; as luminárias pendentes acendem, com luz âmbar que cai em poças suaves no piso e reflete de leve no caixilho das janelas; os cantos ficam um pouco mais escuros, com a sala ainda aconchegante e legível. O quadro branco continua limpo e claro o bastante para receber texto escuro. Mesmo traço: contorno escuro, cores suaves, sem realismo de foto. Sem pessoas, sem texto. Saída 16:9 em 1672x941."
+ },
+ {
+  "id": "quadro-fundo",
+  "refs": [
+   "game/images/evolucao/campus/planos/sala_dia_fundo.webp",
+   "game/images/evolucao/campus/campus_mesa.png"
+  ],
+  "prompt": "CENÁRIO de visual novel, sem pessoas. As imagens 1 e 2 mostram a mesma sala de estudo de uma faculdade carioca. Desenhe o MESMO lugar visto de perto da parede do quadro, por quem está em pé (olhos a 1,50 m, horizonte a 32% da altura), em três quartos leves: a parede foge da direita, perto, para a esquerda, longe, com perspectiva visível no topo do quadro, no rodapé e no piso. NA PAREDE: à esquerda, o quadro branco grande e limpo, moldura cinza, canaleta com dois marcadores e apagador, ocupando dos 8% aos 54% da largura e dos 9% aos 50% da altura; à direita dele, o mural de cortiça com moldura de madeira, dos 63% aos 93% da largura e dos 7% aos 52% da altura, com poucos papéis coloridos presos só nas bordas e o MEIO do mural vazio. Parede creme em cima e faixa verde-petróleo embaixo. Uma jiboia pendente entre os dois. Ao fundo, na ponta esquerda, o canto da sala com a estante de aço verde e a monstera, pequenas. Embaixo do quadro, afastada, uma mesinha baixa com uma cadeira azul. Piso de lajota livre em primeiro plano. LUZ clara e difusa, SEM faixas de sol, para servir de dia e de noite; nenhuma janela no quadro. Fundo um pouco menos contrastado que um personagem. Contorno escuro com leve textura de lápis, cores suaves, sem realismo de foto. Sem texto em lugar nenhum. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "helena-quadro",
+  "refs": [
+   "game/images/characters/helena/neutral.png",
+   "game/images/characters/helena/thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Helena (identidade, cabelo, óculos amarelos, brincos verdes e roupa EXATOS). A última imagem é só referência de traço. POSE: em pé, escrevendo num quadro que está à esquerda dela (NÃO desenhe o quadro): corpo de três quartos, de costas parciais, virado para a esquerda da imagem; o braço esquerdo da imagem erguido, com um marcador preto encostado num ponto invisível na altura dos olhos; a outra mão segura um segundo marcador, vermelho, junto da cintura. A cabeça se volta por cima do ombro para nós, com o rosto inteiro visível em três quartos e um meio sorriso de quem achou graça da caneta que falhou. Boca fechada. Sem o livro. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "joice-mural",
+  "refs": [
+   "game/images/characters/joice/campus_neutral.png",
+   "game/images/characters/joice/campus_thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice (identidade, cabelo cacheado volumoso, argolas, colar e roupa EXATOS). A última imagem é só referência de traço. POSE: em pé diante de um mural que está à direita dela (NÃO desenhe o mural): corpo em três quartos virado para a direita da imagem, na ponta dos pés de um lado, os dois braços erguidos ajeitando um CARTAZ de papel creme na altura do rosto, segurado pelos cantos, à direita da cabeça e sem encostar nela. O cartaz é simples, com três retângulos vazios em tons de verde, ocre e azul, e está levemente torto. O rosto se volta para nós, em três quartos, com uma sobrancelha erguida e sorriso de canto, boca fechada. Sem o caderno. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "colega",
+  "refs": [
+   "game/images/characters/joice/campus_neutral.png",
+   "game/images/characters/helena/neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. Personagem NOVO, figurante com poucas falas: estudante universitário carioca de uns 21 anos, pardo, cabelo castanho-escuro ondulado curto e meio despenteado, camiseta amarelo-mostarda lisa com camisa xadrez azul-acinzentada aberta por cima, calça cáqui, tênis brancos. Não pode parecer com nenhum dos personagens das imagens anexadas: elas são só referência de traço e proporção. A última imagem é só referência de traço. POSE: acabou de chegar: corpo em três quartos virado para a esquerda da imagem, inclinado de leve para a frente, mochila azul-marinho ainda pendurada num ombro só e segurada pela alça, a outra mão apoiando um caderno espiral contra o peito. Rosto voltado para a esquerda e um pouco para nós, sobrancelhas erguidas, expressão de quem pede desculpa pelo atraso, boca fechada num sorriso sem graça. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "helena-mesa",
+  "refs": [
+   "game/images/characters/helena/retorno_neutral.png",
+   "game/images/characters/helena/retorno_thinking.png",
+   "game/images/cgs/favor_prova.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Helena (identidade, cabelo, óculos amarelos, brincos verdes e roupa EXATOS). A última imagem é só referência de traço. POSE: SENTADA a uma mesa que NÃO deve ser desenhada, vista de frente em três quartos, enquadrada da cabeça até um pouco abaixo da cintura (as pernas ficam fora). Cardigã amarelo sobre o vestido vinho e crachá. Um antebraço apoiado na horizontal, como sobre um tampo, a mão segurando pela borda DUAS folhas de papel com linhas de lápis ilegíveis, levantadas de leve na nossa direção; a outra mão segura uma caneta verde perto do queixo, sem tocar no rosto. Tronco inclinado para nós, olhar atento e meio sorriso, boca fechada. Sem cadeira, sem livro. Aqui a figura pode terminar em corte reto embaixo, na altura do quadril; a cabeça mede cerca de um quarto da altura da imagem. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "helena-caixa",
+  "refs": [
+   "game/images/characters/helena/neutral.png",
+   "game/images/characters/helena/positive.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Helena (identidade, cabelo, óculos amarelos, brincos verdes e roupa EXATOS). A última imagem é só referência de traço. POSE: SENTADA de lado numa cadeira azul de plástico da faculdade, corpo de perfil para a esquerda, os joelhos virados para o lado porque não cabem embaixo da mesa (NÃO desenhe a mesa). No colo, abraça com um braço uma CAIXA DE PAPELÃO grande e aberta, de onde saem bases dobradas de papelão pardo; a outra mão faz um gesto de rendição, com a palma para cima. O rosto se volta para nós em três quartos, com um sorriso de quem perdeu a briga com a caixa, boca fechada. A caixa não encobre o rosto nem os ombros. Sem livro. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "publico",
+  "refs": [
+   "game/images/bg/mostra_auditorio.png",
+   "game/images/characters/joice/campus_neutral.png",
+   "game/images/characters/favor_nina/alternativo_neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Folha de FIGURANTES de visual novel, todos vistos DE COSTAS, da cabeça até o meio das costas, sentados em cadeiras de auditório. A imagem 1 é o lugar; as imagens 2, 3 e 4 são só referência do TRAÇO do elenco: não copie as pessoas. Numa única fileira horizontal, com espaço vazio entre eles, QUATRO pessoas diferentes e adultas, sem rosto à mostra: (1) homem negro de cabelo crespo curto e camisa verde; (2) mulher branca de cabelo castanho liso preso num coque e blusa cinza; (3) mulher negra de tranças longas e jaqueta vinho; (4) homem idoso de cabelo branco ralo e camisa azul-clara, com a cabeça virada um pouco para a pessoa ao lado, sem mostrar o rosto. Atrás de cada um, o encosto cinza-escuro da cadeira cobre a parte de baixo das costas. Luz de palco fria vinda da frente deles, com um fio claro no contorno dos cabelos e ombros. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem horizontal 1536x1024."
+ },
+ {
+  "id": "mesa-neutra",
+  "refs": [
+   "staging/mesa_magenta.png",
+   "game/images/evolucao/campus/campus_noite_mesa.png"
+  ],
+  "prompt": "Edite a imagem 1 (só um tampo de mesa com objetos sobre magenta, 1672x941). O resultado substitui a imagem 1 no jogo: tampo, bordas, caneca, copinho de lápis e a pilha de dois livros ficam IDÊNTICOS, na mesma posição de pixels, com a mesma luz e o mesmo traço. MUDE SÓ o que está no meio da mesa: saem o caderno de croquis de moda e os retalhos de tecido; no lugar deles, na mesma perspectiva e dentro da mesma área, entra um LIVRO de estudo aberto, com linhas cinzentas ilegíveis e um gráfico simples, e à direita dele um bloquinho amarelo de post-its com duas tirinhas coloridas e um lápis. A imagem 2 mostra esses objetos no traço certo. Sombra de contato suave embaixo. Fora do tampo e dos objetos, magenta puro e liso #FF00FF, sem reflexo magenta. Sem texto legível. Saída 16:9 em 1672x941."
+ },
+ {
+  "id": "mostra-perto",
+  "refs": [
+   "game/images/bg/mostra_auditorio.png",
+   "game/images/cgs/favor_mostra.png"
+  ],
+  "prompt": "CENÁRIO de visual novel, vazio. As imagens 1 e 2 mostram o mesmo auditório. Desenhe o palco visto DA PRIMEIRA FILEIRA, em três quartos, por quem está sentado um pouco à direita: horizonte a 40% da altura, perspectiva marcada fugindo para a esquerda. No MEIO, uma mesa baixa e comprida de madeira clara, inteira, em diagonal suave: o tampo cruza a imagem dos 22% aos 88% da largura, com a borda da frente entre 57% e 61% da altura e pernas simples; sobre ela, em pé e bem separados, TRÊS CARTÕES de papel creme em branco dobrados em cavalete, cada um com cerca de 11% da largura da imagem, todos do lado DIREITO da mesa, dos 48% aos 86% da largura, com o topo a 44% da altura. O lado esquerdo do tampo fica vazio. ATRÁS: a tela de projeção azul-clara acesa, grande e vazia, em perspectiva, dos 44% aos 97% da largura e dos 5% aos 38% da altura; parede de ripas de madeira; à esquerda, o púlpito com microfone, menor e mais longe, e uma planta; janela com persiana torta na ponta esquerda, com luz de fim de tarde; refletores no teto. O piso do palco aparece em volta da mesa. Espaço livre atrás da mesa, entre 24% e 46% da largura, para uma pessoa em pé. Contorno escuro com leve textura de lápis, cores suaves, sem realismo de foto. Sem pessoas, sem texto em lugar nenhum, sem logotipo. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "atelie-mesa",
+  "refs": [
+   "game/images/favores/bg/mercado_atelie_tarde.png"
+  ],
+  "prompt": "CENÁRIO de visual novel, vazio. A imagem 1 é um ateliê dentro de um mercado de ferro e telha. Desenhe o MESMO lugar visto de quem está sentado à mesa de corte: olhos a 1,20 m, horizonte a 34% da altura, três quartos. A MESA DE CORTE de madeira fica na frente e cruza a imagem em diagonal: a borda de trás vai de 55% da altura na esquerda a 62% na direita, e o tampo segue até embaixo, ocupando a largura toda. Sobre ela, um RETALHO de tecido cor de mostarda, comprido, esticado em diagonal desde o fundo da mesa, a 36% da largura, onde está preso por um alfineteiro redondo, até sair pela borda DIREITA da imagem a 60% da altura, como se alguém ao nosso lado segurasse a ponta; no meio, o pano faz duas dobras macias bem visíveis. Também, pequenos e junto da borda de trás: tesoura de costura, fita métrica enrolada e giz. Nada além disso na mesa. ATRÁS, mais claro e menos contrastado: a máquina de costura na bancada à esquerda, longe; as duas araras com peças coloridas à direita, longe; o espelho; colunas e arcos de ferro verde; toldos listrados do mercado; luminária pendente. Espaço livre no meio, para duas pessoas em pé atrás da mesa. Luz de tarde. Contorno escuro com leve textura de lápis, cores suaves, sem realismo de foto. Sem pessoas, sem texto em lugar nenhum, sem logotipo. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "nina-cadeira",
+  "refs": [
+   "game/images/characters/favor_nina/neutral.png",
+   "game/images/characters/favor_nina/reacao.png",
+   "game/images/favores/bg/mercado_atelie_tarde.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Nina (identidade, cabelo black power volumoso, argolas e vestido estampado EXATOS). A última imagem é só referência de traço. POSE: SENTADA numa cadeira de madeira simples, igual à da última imagem de cenário, desenhada junto com ela, em três quartos para a direita da imagem. Tronco reto, uma mão puxa de leve a barra do vestido sobre o joelho, a outra ergue o braço dobrado para testar a costura do ombro, sem cobrir o rosto. Pés no chão, tornozelos cruzados. Rosto para nós, em três quartos, sobrancelha erguida e boca fechada de quem não está convencida. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "joice-celular",
+  "refs": [
+   "game/images/characters/joice/campus_neutral.png",
+   "game/images/characters/joice/campus_positive.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice (identidade, cabelo cacheado volumoso, argolas, colar e roupa EXATOS). A última imagem é só referência de traço. POSE: dobrada para a frente a fim de FOTOGRAFAR algo baixo que está à esquerda da imagem (NÃO desenhe esse objeto): joelhos flexionados, tronco inclinado para a esquerda, as duas mãos segurando um celular na horizontal à frente do peito, à esquerda e ABAIXO do rosto. O rosto se volta para nós em três quartos, por cima do ombro, com sorriso aberto de quem encontrou uma coisa engraçada. O cabelo cai para o lado sem cobrir o rosto. Sem o caderno. Pés inteiros no chão. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "joice-banco",
+  "refs": [
+   "game/images/characters/joice/passeio_neutral.png",
+   "game/images/characters/joice/passeio_positive.png",
+   "game/images/cgs/j2_orla.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice com o vestido de passeio (identidade, cabelo, argolas e roupa EXATOS). A última imagem é só referência de traço. POSE: SENTADA no meio de um banco de ripas de madeira com pés de ferro, igual ao da última imagem de cenário, desenhado inteiro junto com ela, visto em três quartos. Ela está de lado, com um pé recolhido sobre o assento sob a saia e o outro no chão, um braço esticado ao longo do encosto e a outra mão largada no colo, corpo solto. Rosto para nós em três quartos, sorriso calmo, boca fechada. Sobra lugar vazio no banco, à direita dela, para outra pessoa. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem horizontal 1536x1024."
+ },
+ {
+  "id": "mao-celular",
+  "refs": [
+   "game/images/characters/joice/campus_neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "PRIMEIRO PLANO de uma cena de visual novel vista pelos olhos de quem joga: UMA MÃO de adulto, pele morena média, manga dobrada de camisa azul-acinzentada, entra pela borda de BAIXO, no lado esquerdo da imagem, e segura um CELULAR na vertical, visto por trás do ombro: vemos a TELA inteira e de frente, sem nenhuma inclinação, um retângulo de cantos arredondados com moldura preta fina. A TELA é um retângulo LISO de verde puro #00FF00, sem reflexo e sem ícones. O polegar encosta na moldura e não cobre a tela. O celular ocupa dos 8% aos 30% da largura e dos 12% aos 74% da altura; a mão e o punho seguem até a borda de baixo. As imagens anexadas são só referência do traço. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "joice-cafe",
+  "refs": [
+   "game/images/evolucao/figurinos/joice_casual_preto_neutral.png",
+   "game/images/evolucao/figurinos/joice_casual_preto_positive.png",
+   "game/images/cgs/j7_casual_preto.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice com roupa preta (identidade, cabelo, gargantilha, argolas e roupa EXATOS). A última imagem é só referência de traço. POSE: SENTADA numa cadeira (NÃO desenhe a cadeira nem a mesa), corpo em três quartos virado para a direita da imagem, pernas cruzadas sob uma mesa que não aparece. Um cotovelo apoiado na altura de um tampo, a mão junto da nuca, mexendo no cabelo; a outra mão pousada na horizontal, como sobre a mesa, com um celular virado para baixo sob os dedos. Rosto para nós em três quartos, boca fechada, sorriso contido de quem está ansiosa. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "joice-tapete",
+  "refs": [
+   "game/images/characters/joice/casa_neutral.png",
+   "game/images/characters/joice/casa_thinking.png",
+   "game/images/cgs/j9_casa.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice com a roupa de casa (identidade, cabelo, cardigã verde, blusa creme, calça terracota EXATOS). A última imagem é só referência de traço. POSE: SENTADA NO CHÃO, de pernas cruzadas, atrás de uma mesa de centro baixa que NÃO deve ser desenhada. De frente, em três quartos leves, tronco inclinado para a frente, um antebraço apoiado na horizontal, como sobre o tampo, a outra mão segurando no ar, ao lado do rosto e sem encobri-lo, uma folha de desenho com o croqui de um vestido mostarda voltado para nós. Rosto para nós, boca fechada, olhar animado de quem quer mostrar. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "joice-sofa",
+  "refs": [
+   "game/images/characters/joice/chuva_neutral.png",
+   "game/images/characters/joice/chuva_positive.png",
+   "game/images/cgs/j8_chuva.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Desenhe UM personagem de visual novel em pose nova. As primeiras imagens são a personagem Joice com o casaco de chuva (identidade, cabelo, jaqueta verde-azulada, camiseta creme e jeans escuro EXATOS). A última imagem é só referência de traço. POSE: SENTADA num sofá que NÃO deve ser desenhado: corpo em três quartos para a direita da imagem, afundada de lado, joelhos recolhidos sobre o assento, um cotovelo no alto, como no encosto, a mão apoiando a cabeça; a outra mão segura uma almofada terracota contra a barriga. Descalça, de meias creme. Rosto para nós, boca fechada, cansada e contente por estar no seco. Sem o guarda-chuva. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. A figura inteira cabe na imagem, com folga em volta, sem cortar cabelo, mãos ou pés. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "salao-pecas",
+  "refs": [
+   "game/images/cgs/j3.png",
+   "game/images/characters/favor_nina/alternativo_neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Folha de peças de uma cena de visual novel, duas figuras bem separadas. A imagem 1 mostra o lugar e o MANEQUIM; as imagens 2 e 3 são só referência do traço do elenco. À ESQUERDA: o manequim de costura em pé de madeira torneada, com o vestido amarelo-mostarda de um ombro só, EXATAMENTE o da imagem 1, inteiro, de frente. À DIREITA: um VISITANTE visto DE COSTAS, da cabeça até as coxas, adulto, careca com barba grisalha aparecendo só no contorno, camisa de linho creme, bolsa de lona a tiracolo, cabeça virada um pouco para a esquerda sem mostrar o rosto, uma mão no queixo de quem observa. As duas figuras têm a mesma altura de imagem disponível, cada uma na sua metade. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem horizontal 1536x1024."
+ },
+ {
+  "id": "atelie-livre",
+  "refs": [
+   "game/images/favores/bg/mercado_atelie_tarde.png"
+  ],
+  "prompt": "Edite a imagem 1. Tire SÓ a cadeira de madeira do centro e a sombra dela, completando o que estava atrás: a parede, o pé direito da mesa de corte e o piso de tábuas, com a mesma luz de tarde. TODO o resto fica IDÊNTICO, na mesma posição de pixels: mesa, molde na parede, máquina de costura, araras, espelho, luminária, estrutura de ferro e toldos. Sem pessoas, sem objetos novos, sem texto. Mesmo tamanho e enquadramento da imagem 1 (1536x1024)."
+ },
+ {
+  "id": "folhas-frente",
+  "refs": [
+   "game/images/favores/bg/praca_tarde.png",
+   "game/images/favores/bg/jardim_joice.png"
+  ],
+  "prompt": "PRIMEIRO PLANO de uma cena de visual novel: só folhagem muito perto da câmera, com desfoque suave de lente, no mesmo traço e nas mesmas cores das imagens 1 e 2. No canto INFERIOR ESQUERDO, um tufo de folhas largas verdes (como as do vaso da imagem 2) sobe da borda de baixo até 45% da altura e ocupa até 17% da largura. No canto SUPERIOR DIREITO, um galho com folhas e duas flores rosadas (como a árvore da imagem 1) desce da borda de cima até 30% da altura e ocupa dos 80% aos 100% da largura. O centro da imagem fica totalmente vazio. Nada mais. Traço do projeto (estilo C, igual ao da Emily): adulto com cerca de 7,5 cabeças, contorno escuro contínuo com leve textura de lápis, cores chapadas e suaves com UMA sombra em cel de borda definida; olhos com íris escura simples e um brilho branco; nariz em traço curto; sem textura de pele, sem degradê fotográfico, sem realismo. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra no chão, sem halo, sem brilho nem reflexo magenta no desenho. Sem texto, sem logotipo, sem moldura. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "rostos-folha01",
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel numa grade de 2 colunas por 3 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) os dois olhos fechados naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca trocada: se está ABERTA na imagem, fechada num sorriso leve, só com um traço, na mesma posição; se está FECHADA, aberta de leve como quem fala uma vogal curta, pequena, com interior escuro simples, na mesma posição. Barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Saída em 1024x1536.",
+  "refs": [
+   "staging/rostos/folha01.png"
+  ]
+ },
+ {
+  "id": "rostos-folha02",
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel numa grade de 2 colunas por 3 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) os dois olhos fechados naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca trocada: se está ABERTA na imagem, fechada num sorriso leve, só com um traço, na mesma posição; se está FECHADA, aberta de leve como quem fala uma vogal curta, pequena, com interior escuro simples, na mesma posição. Barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Saída em 1024x1536.",
+  "refs": [
+   "staging/rostos/folha02.png"
+  ]
+ },
+ {
+  "id": "expr-folha01",
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com seis cabeças de personagens de visual novel numa grade de 2 colunas por 3 linhas, uma por célula de 512x512. Em CADA cabeça mude SOMENTE a expressão do rosto: sobrancelhas, olhos e boca, no mesmo traço e nas mesmas cores. Célula 1 (linha 1, esquerda): pensativa, uma sobrancelha um pouco erguida, olhos para baixo e para o lado, boca fechada e apertada de leve. Célula 2 (linha 1, direita): curiosa e atenta, sobrancelhas erguidas, olhos bem abertos, boca fechada pequena, sem sorriso. Célula 3 (linha 2, esquerda): contente e aliviada, sobrancelhas relaxadas, olhos abertos e sorriso aberto pequeno, mostrando os dentes de cima. Célula 4 (linha 2, direita): pensativa e concentrada, sobrancelhas levemente franzidas, olhar para o lado, boca fechada sem sorriso. Célula 5 (linha 3, esquerda): cansada e um pouco chateada, sobrancelhas inclinadas para cima no meio, olhos voltados para baixo, boca fechada num traço reto. Célula 6 (linha 3, direita): insegura e sem jeito, sobrancelhas inclinadas, olhar para o lado, boca fechada torta de leve. Posição da cabeça, contorno do rosto, nariz, cabelo, orelhas, brincos, óculos, mãos, roupa, fundo cinza liso e linhas da grade idênticos, na mesma posição e no mesmo tamanho. Não recentre, não redimensione, não acrescente halo, sombra ou texto. Saída em 1024x1536.",
+  "refs": [
+   "staging/expr/folha01.png"
+  ]
+ }
+]
