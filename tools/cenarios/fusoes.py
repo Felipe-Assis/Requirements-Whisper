@@ -16,7 +16,8 @@ PESSOA = re.compile(r"(developer_|doutora_|co_|st_|joice\b|celina\b|favor_)")
 MOSTRA = re.compile(r"show (\w+)((?: (?!at\b|with\b|as\b|behind\b|zorder\b)\w+)*)(?: at (.+?))?(?: with (.+?))?:?$")
 EXPRESSAO = re.compile(r"show expression (.+?) as (\w+)(?: at (.+?))?(?: with (.+?))?:?$")
 CAMERA = re.compile(r"\$ cam(?:25)?_(foco|sai|corta|reset)\(")
-SEM_FUSAO = re.compile(r"None\b|fade\b|Fade\(")
+LIMPA = re.compile(r"\$ (corp_plano|im_mostrar_local)\(")  # trocam o fundo e tiram todos
+SEM_FUSAO = re.compile(r"None\b|fade\b|Fade\(|corp_corte\b")
 
 
 def fusoes(texto):
@@ -33,7 +34,7 @@ def fusoes(texto):
         if s.startswith("label "):
             agora.clear()
             assenta()
-        elif s.startswith("scene"):
+        elif s.startswith("scene") or LIMPA.match(s):
             agora.clear()
             motivos.add("plano")
         elif CAMERA.match(s):

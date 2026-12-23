@@ -8,7 +8,10 @@
 
 | Data e hora (-03) | SHA | Cenas | Arquivos compartilhados tocados e o quê | Pendências |
 |---|---|---|---|---|
-| 2026-12-23 02:39 | este commit | co_14 | nenhum | nenhuma; filme olhado |
+| 2026-12-23 04:42 | este commit | apoio de todas | game/data/emotes_cabecas.json (regenerado: poses novas e a mediana de co_dev, co_legado e co_mentora); tools/cenarios/fusoes.py (corp_corte, corp_plano e im_mostrar_local contam como corte); tools/test_cgs.py (aceita cg_retirar com argumentos) | nenhuma; testes das ferramentas passam |
+| 2026-12-23 04:02 | `de7c6de3` | merge da `main` (`dd2e5aac`): evolução integrada e saves antigos | nenhum conflito | conferir save antigo do grupo |
+| 2026-12-23 03:01 | `57a53cc7` | merge da integração (`6b80c6bc`): correção das mãos duplicadas | nenhum conflito | rodar `fusoes.py` nas cenas do grupo |
+| 2026-12-23 02:39 | `d4668991` | co_14 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 02:39 | `17ca47c6` | co_06 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 02:30 | `2e29763c` | co_15 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 02:30 | `86ec3d1f` | co_13 | nenhum | nenhuma; filme olhado |
@@ -84,3 +87,5 @@ Só o que foi confirmado; o coordenador consolida em `docs/APRENDIZADOS.md`.
 | 2026-12-23 | pose sentada (cortada no quadril) no plano dos monitores | com a caixa de fala, ninguém via; na transição, sem a caixa, o corte aparecia flutuando acima da mesa | o móvel tem de cobrir o corte com pelo menos 20 px de folga, medido com a caixa escondida |
 | 2026-12-23 | chegada andando | quem vinha da porta, menor e ao fundo, passava na frente de quem estava mais perto | `corp_chega(...) behind` as pessoas mais próximas |
 | 2026-12-23 | ilustração (CG) que sai | o dissolve da saída misturava a pessoa pintada com o sprite dela | `cg_retirar(animar=False)` seguido de `corp_corte` ou da troca de plano |
+| 2026-12-23 | câmera no mesmo instante do dissolve | quem já estava em cena dobrava, porque o quadro de antes tinha a câmera parada e o de depois já se movia; 69 casos nas cenas e conversas do grupo | primeiro o dissolve de quem entra ou sai, depois `cam25_sai`/`corp_foco`; confira com `tools/cenarios/fusoes.py` |
+| 2026-12-23 | poses novas | os emotes ficavam sem a âncora da cabeça nas poses `mesa_*`, `ilha_*`, `quadro`, `celular` e `apoiado` | rode `tools/emotes_cabecas.py` ao acrescentar pose |
