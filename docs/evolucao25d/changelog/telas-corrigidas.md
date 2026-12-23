@@ -19,6 +19,17 @@ Branch `telas-corrigidas`, criada de `evolucao25d-final` em `fb84b92c`. Artes em
   o desenho original ficou em `planos/startup_*_notebook_aberto.webp`, ligado pela chave `"aberto"` do plano.
 - `cgs/j6_campus`, `cgs/j9_casa` e `cgs/j9_casa_noite` ficaram como estavam, por decisão do dono. `co_16b` está em outra branch.
 
+## Quarto do jogador
+
+- `bg/planos/quarto_manha` e `frente/quarto_manha_meio`: a cabeceira estava no plano da parede esquerda, e a cama corre paralela a ela.
+  Agora atravessa a largura da cama, atrás do travesseiro, vista por trás. Só cama e criado-mudo foram trocados, sobre o `quarto_manha_limpo` de antes.
+- Notebook fechado da manhã: `evolucao/quarto/notebook_fechado_mesa_manha.webp`, na perspectiva do tampo e com sombra de contato.
+  Como ficou mais fino, o clique vale no retângulo inteiro do objeto (`quarto_objetos.rpy`).
+- Epílogo: notebook e celular usavam as posições da manhã e flutuavam no quarto da noite. `QUARTO_OBJETOS_NOITE` devolve os recortes e lugares da noite.
+- Os planos da noite (`quarto_noite` e `quarto_noite_mesa`) estavam certos. Não há arte de tarde nem de chuva do quarto.
+- Passaram no motor: `casa_rua_capturas`, `quarto_interativo`, `quarto_progresso` e `epilogo_vivo`; lint limpo.
+- Na junção com `evolucao-total`: a lâmpada da `st_14` no epílogo está em (1745, 572), onde o notebook volta a ficar. Precisa de outro lugar.
+
 ## Arquivos compartilhados
 
 A mesa do coworking mexeu em `escritorios_profundidade.rpy`, `planos_startup.rpy` (chave `"aberto"`) e `coworking_tela.rpy`
