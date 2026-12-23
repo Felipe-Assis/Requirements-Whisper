@@ -13,10 +13,13 @@ label scene_6_entrevista_stakeholders:
     "{i}Pouco depois, as médicas — suas stakeholders — chegam, com uma pilha de fichas e aquele olhar de quem já viveu muitos plantões.{/i}"
     $ advance_minutes(3)
 
-    show developer_requirements neutral at left_zoom
-    show doutora_1 neutral at center_zoom
-    show doutora_2 neutral at right_zoom
-    with dissolve
+    # A conversa é em volta da mesa: Emily longe, a Dra. Michelle no meio e a Dra. Nathalia
+    # quase ao lado de quem joga.
+    scene bg escritorio_medica_mesa
+    show developer_requirements entrevista neutral at cafe_lugar
+    show doutora_1 mesa neutral at cafe_lugar
+    show doutora_2 mesa neutral at cafe_lugar
+    with corte_de_plano
 
     developer_requirements "Doutoras, quero apresentar [player_name], que acabou de entrar na nossa equipe de desenvolvimento. Hoje a ideia é ouvir vocês."
     $ advance_minutes(2)
@@ -32,14 +35,14 @@ label scene_6_entrevista_stakeholders:
         "Como você começa a entrevista?"
         "Pergunto quais funções elas gostariam de ter no sistema novo.":
             $ decisao("saude_d6_abertura", False)
-            show developer_requirements thinking at left_zoom
+            show developer_requirements entrevista thinking
             developer_requirements "(baixinho) Uma lista de funções ajuda, mas cada pedido chega sem o motivo. Sem saber o problema por trás, a gente pode construir a função errada."
         "Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento." (ajuda=True, orientacao=_("Um episódio recente mostra quem foi afetado, o que aconteceu e o prejuízo no atendimento. Isso revela a necessidade antes de sugerir funções ou telas.")):
             if decisao("saude_d6_abertura", True):
                 $ add_friendship_point("doutora_2", 1)
         "Pergunto se preferem um sistema com uma tela só ou com várias abas.":
             $ decisao("saude_d6_abertura", False)
-            show developer_requirements thinking at left_zoom
+            show developer_requirements entrevista thinking
             developer_requirements "(baixinho) Essa pergunta já traz a solução pronta. Elas podem escolher uma das opções sem contar o que realmente atrapalha."
 
     if not decisao_adequada("saude_d6_abertura"):
@@ -49,14 +52,18 @@ label scene_6_entrevista_stakeholders:
                 pass
 
     doutora_2 "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente."
-    show doutora_2 serious at right_zoom
+    show doutora_2 mesa serious
+    $ cam25_foco(0.76, 0.36, 1.14)
     doutora_2 "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar."
-    show doutora_1 serious at center_zoom
+    show doutora_1 mesa serious
+    $ cam25_foco(0.49, 0.38, 1.20)
     doutora_1 "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando."
     doutora_1 "Passei dois dias conferindo fichas de papel para corrigir os números."
     $ advance_minutes(4)
 
-    show developer_requirements positive at left_zoom
+    $ cam25_sai()
+    show doutora_1 mesa thinking
+    show developer_requirements entrevista enthusiastic
     if decisao_adequada("saude_d6_abertura"):
         developer_requirements "Viu como um caso real rende? Já sabemos quem sofre, o que acontece e o que se perde."
     else:
@@ -64,17 +71,17 @@ label scene_6_entrevista_stakeholders:
     "{i}Você anota: salvar automaticamente durante o preenchimento, mostrar os campos obrigatórios antes de salvar, registrar quem alterou cada dado e quando.{/i}"
 
     "{i}Você aproveita e pede que contem também como é um dia comum.{/i}"
-    show doutora_2 neutral at right_zoom
+    show doutora_2 mesa neutral
     doutora_2 "Começo cadastrando pacientes novos. São muitos dados de identificação, e o sistema podia puxar o que já existe das visitas anteriores."
     doutora_2 "Depois registro evoluções, incluo exames, confiro pendências e acompanho as tentativas de parar de fumar."
-    show doutora_1 neutral at center_zoom
+    show doutora_1 mesa neutral
     doutora_1 "Eu uso os relatórios clínicos nas reuniões com a diretoria e nas pesquisas. Preciso de filtros por estágio motivacional e por carga tabágica, e de exportar em PDF ou Excel. Hoje, exportar é um sofrimento."
     $ advance_minutes(5)
 
     "{i}Enquanto vocês conversam, as doutoras trocam opiniões sobre o que é mais urgente no sistema.{/i}"
     doutora_1 "[NOME_DOUTORA_2], você acha mesmo que notificações são prioridade? Para mim, relatórios e painéis vêm primeiro, por causa dos indicadores e da prestação de contas."
     doutora_2 "Relatórios são importantes, doutora, mas sem avisos eu deixo passar coisa urgente no plantão! Preciso saber rápido de exames, retornos e situações de risco."
-    show developer_requirements thinking at left_zoom
+    show developer_requirements entrevista thinking
     developer_requirements "Parece que precisamos atender bem os dois lados. O que você acha, [player_name]?"
 
     menu (tipo="negociacao"):
@@ -82,7 +89,7 @@ label scene_6_entrevista_stakeholders:
         "Priorizar notificações, mas sem esquecer relatórios.":
             $ add_friendship_point("doutora_2", 1)
             $ add_friendship_point("doutora_1", 1)
-            show developer_requirements enthusiastic at left_zoom
+            show developer_requirements entrevista enthusiastic
             developer_requirements "Boa solução! Vamos equilibrar essas demandas no levantamento, pensando em fluxos práticos para cada perfil de usuário."
         "Concordo com a [NOME_DOUTORA_1], relatórios bem feitos são essenciais.":
             $ add_friendship_point("doutora_1", 1)
@@ -103,11 +110,11 @@ label scene_6_entrevista_stakeholders:
         "O que fazer com a palavra \"prático\"?"
         "Anoto \"o cadastro deve ser prático\" e deixo a equipe decidir o que isso quer dizer.":
             $ decisao("saude_d6_ambiguidade", False)
-            show developer_requirements thinking at left_zoom
+            show developer_requirements entrevista thinking
             developer_requirements "(baixinho) Cada pessoa da equipe vai entender \"prático\" de um jeito, e a doutora de outro. Melhor descobrir agora o que ela espera."
         "Sugiro um cadastro mais moderno, com menos campos na tela.":
             $ decisao("saude_d6_ambiguidade", False)
-            show developer_requirements thinking at left_zoom
+            show developer_requirements entrevista thinking
             developer_requirements "(baixinho) Isso já é uma solução, e pode cortar campos que o atendimento exige. E \"moderno\" é tão vago quanto \"prático\"."
         "Pergunto o que ela precisa conseguir fazer no cadastro que hoje não consegue." (ajuda=True, orientacao=_("Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.")):
             $ decisao("saude_d6_ambiguidade", True)
@@ -120,7 +127,7 @@ label scene_6_entrevista_stakeholders:
 
     doutora_2 "Digitar de novo o que o sistema já tem das visitas anteriores. O endereço podia completar pelo CEP. E quero ver os campos obrigatórios marcados antes de clicar em salvar, não depois."
     doutora_1 "E o sistema avisar quando o CPF já estiver cadastrado. Hoje temos paciente duplicado, com o histórico dividido em duas fichas."
-    show developer_requirements positive at left_zoom
+    show developer_requirements entrevista positive
     developer_requirements "Agora \"prático\" virou coisas que dá para conferir: dados reaproveitados, endereço pelo CEP, obrigatórios visíveis e aviso de CPF duplicado."
     $ advance_minutes(4)
 
@@ -143,13 +150,18 @@ label scene_6_entrevista_stakeholders:
     doutora_2 "E backup frequente, porque ninguém merece perder tudo no meio do plantão de novo!"
     doutora_1 "No acompanhamento, um painel mostrando a evolução dos principais indicadores de cada paciente facilitaria muito."
 
-    show developer_requirements enthusiastic at left_zoom
+    show developer_requirements entrevista enthusiastic
     developer_requirements "Muito bom, [player_name]. Saímos daqui com casos reais, não só com uma lista de desejos. Agora é organizar tudo para a próxima etapa."
     $ advance_minutes(5)
 
+    hide doutora_1
+    hide doutora_2
+    show doutora_1 neutral at center_zoom
+    show doutora_2 neutral at right_zoom
+    with corte_com_gente
     "{i}Ao final, as doutoras se levantam e pegam o celular.{/i}"
     doutora_1 "Se surgir qualquer dúvida, pode me chamar pelo app, viu? Prefiro resolver as coisas direto com quem está na linha de frente do sistema."
-    show doutora_2 positive at right_zoom
+    show doutora_2 positive
     doutora_2 "Exatamente! Pode contar comigo também, [player_name]. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)"
     $ add_contact("doutora_1")
     $ add_contact("doutora_2")
