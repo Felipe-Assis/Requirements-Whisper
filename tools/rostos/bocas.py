@@ -1,6 +1,6 @@
 """Mais uma forma de boca para quem só alternava boca fechada e dentes cerrados.
 
-  python tools/rostos/bocas.py folhas <staging> aberta|fechada <pose> [<pose> ...]
+  python tools/rostos/bocas.py folhas <staging> <tipo> <pose> [<pose> ...]     (tipos em BOCAS)
   python tools/rostos/bocas.py recortar <staging> [--trocar <pose> ...] [--ajustes a.json]
 
 Chaves opcionais do registro (data/rostos.json), além de "olhos" e "boca":
@@ -11,8 +11,10 @@ Sem elas a pose alterna o original com "boca", como sempre.
 "folhas" soma folhas de seis rostos em <staging> para tools/arte/gerar_codex.py.
 "recortar" usa os recortes que já existem para saber onde fica a boca, grava as
 peças e o registro e monta conferencia-NN.png, que precisa ser olhada. Nas poses
-de --trocar a forma nova toma o lugar de "boca". --jogo lê os sprites de outra
-pasta game/ (antes de "folhas" ou "recortar"); --saida grava em outra.
+de --trocar a forma nova toma o lugar da que já existe (a aberta, se a pose tem
+"boca_aberta"; senão "boca"). --jogo lê os sprites de outra pasta game/ (antes de
+"folhas" ou "recortar"); --saida grava em outra. Lábios quase da cor da pele no
+original: a força fica em labio_claro.json.
 """
 
 import argparse
@@ -39,7 +41,39 @@ BOCAS = {
         "queixo entre o lábio de baixo e o contorno do rosto, e o cavanhaque ou a barba não são cobertos"
     ),
     "fechada": "a boca FECHADA num sorriso leve, só com um traço, sem dentes",
+    # Quem tem lábios pintados no original: só um traço ou um buraco escuro parece outra pessoa.
+    "aberta_labios": (
+        "a boca entreaberta de quem está falando, no meio de uma sílaba numa conversa calma, COM OS DOIS LÁBIOS DESENHADOS: o lábio "
+        "de cima e o lábio de baixo continuam cheios, com a mesma cor de batom, o mesmo brilho, a mesma espessura e a mesma largura que "
+        "têm na imagem, contornando a abertura inteira. Eles só se afastam um pouco. A abertura é pequena; dentro dela, vinho médio "
+        "(nunca preto) com a ponta dos dentes de cima e um pouco da língua rosada. O ar do rosto é o mesmo: quem está sério, pensativo "
+        "ou preocupado continua assim, com os cantos da boca como estavam, sem virar sorriso; quem sorri continua sorrindo"
+    ),
+    "aberta_lisa": (
+        "a boca entreaberta de quem está falando, no meio de uma sílaba numa conversa calma, no traço fino do desenho e sem batom: "
+        "abertura pequena, pouco mais estreita que a boca original, com a mesma inclinação; dentro dela, vinho médio (nunca preto) com a "
+        "ponta dos dentes de cima e um pouco da língua rosada, e um traço curto de sombra sob o lábio de baixo. Se há bigode, ele fica "
+        "exatamente como está e a abertura começa encostada embaixo dele. O ar do rosto é o mesmo: quem está sério, pensativo ou "
+        "preocupado continua assim, sem virar sorriso"
+    ),
+    "fechada_labios": (
+        "a boca FECHADA, em repouso, COM OS DOIS LÁBIOS DESENHADOS: lábio de cima e lábio de baixo cheios, encostados um no outro, com a "
+        "mesma cor de batom, o mesmo brilho e a mesma espessura que têm em volta da boca aberta da imagem, e a linha escura fina entre "
+        "eles. Sem dentes. Nunca só um traço. O ar do rosto é o mesmo: quem sorri fecha num sorriso leve; quem está sério ou preocupado "
+        "fecha sério"
+    ),
+    "olhos": "",
 }
+PROMPT_OLHOS = (
+    "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel numa grade de 2 colunas por "
+    "3 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE os dois olhos: fechados, no meio de um piscar, com a "
+    "pálpebra lisa na cor da pele, uma dobra fina e clara da pálpebra e um traço escuro de cílios curvado PARA BAIXO (como um U aberto), "
+    "na altura da pálpebra de baixo, na mesma inclinação dos olhos originais. Sem íris nem branco do olho, sem sobra do traço do olho aberto. "
+    "As SOBRANCELHAS ficam idênticas: mesma forma, mesma altura, mesma inclinação e mesma cor. Boca, nariz, óculos, barba, mão no queixo, "
+    "contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e "
+    "mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. "
+    "Células vazias continuam vazias. Saída em 1024x1536."
+)
 PROMPT = (
     "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel numa grade de 2 colunas por "
     "3 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE a boca: {boca}, na mesma posição "
@@ -94,7 +128,7 @@ def folhas(staging, jogo, tipo, poses, ajustes):
         for li in (1, 2):
             d.line((0, li * CELULA, tela.width, li * CELULA), fill=(120, 120, 120), width=2)
         tela.save(staging / f"{fid}.png")
-        tarefas.append({"id": fid, "prompt": PROMPT.format(boca=BOCAS[tipo]), "refs": [(staging / f"{fid}.png").resolve().as_posix()]})
+        tarefas.append({"id": fid, "prompt": PROMPT_OLHOS if tipo == "olhos" else PROMPT.format(boca=BOCAS[tipo]), "refs": [(staging / f"{fid}.png").resolve().as_posix()]})
     arq.write_text(json.dumps(todas, indent=1), encoding="utf-8")
     (staging / "tarefas.json").write_text(json.dumps(tarefas, ensure_ascii=False, indent=1), encoding="utf-8")
     print(len(todas), "folhas em", staging)
@@ -115,7 +149,32 @@ def queixo(base, regiao, boca):
     return m
 
 
-def processar(jogo, saida, item, tela, registro, ajuste):
+def chave_da_peca(item, pecas, trocar):
+    """Chave do registro que recebe a peça."""
+    if item["tipo"] == "olhos":
+        return "olhos"
+    forma = item["tipo"].split("_")[0]
+    if item["pose"] in trocar and not (forma == "aberta" and "boca_aberta" in pecas):
+        return "boca"
+    return "boca_" + forma
+
+
+# Quem tem no original lábios quase da cor da pele: quanto da cor de batom da folha volta para o tom da pele.
+LABIO_CLARO = json.loads((Path(__file__).parent / "labio_claro.json").read_text("utf-8"))
+
+
+def clarear_labios(rgba, quanto):
+    lab = cv2.cvtColor(rgba[..., :3].astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    solido = rgba[..., 3] > 200
+    pele = np.median(lab[solido & (lab[..., 0] > np.percentile(lab[..., 0][solido], 50))], axis=0)
+    # Só o lábio: mais vermelho que a pele e sem ser traço nem interior da boca.
+    peso = np.clip((lab[..., 1] - pele[1] - 2) / 6, 0, 1) * np.clip((lab[..., 0] - pele[0] * 0.5) / (pele[0] * 0.12), 0, 1)
+    peso = cv2.GaussianBlur(peso.astype(np.float32), (0, 0), 0.6)[..., None] * quanto
+    cor = cv2.cvtColor((lab + (pele - lab) * peso).astype(np.float32), cv2.COLOR_LAB2RGB)
+    return np.dstack([(cor * 255).clip(0, 255).round().astype(np.uint8), rgba[..., 3]])
+
+
+def processar(jogo, saida, item, tela, registro, ajuste, chave):
     pose, pecas = item["pose"], registro[item["pose"]]
     im = Image.open(jogo / pose).convert("RGBA")
     _, cx_boca, dist = medidas(jogo, pose, pecas, ajuste)
@@ -133,8 +192,11 @@ def processar(jogo, saida, item, tela, registro, ajuste):
     nova, _, cc = R.alinhar(base, np.array(quadro))
     dif = cv2.GaussianBlur(np.abs(base.astype(int) - nova.astype(int)).max(axis=2).astype(np.float32), (0, 0), 1.0)
     lista, rotulos, forte = R.manchas(dif, alfa)
-    # Área onde a boca pode mudar: folga para os lados e mais para baixo.
-    c = cx_boca + np.array([-0.3, -0.1, 0.3, 0.42]) * dist
+    # Área onde a boca pode mudar: folga para os lados e, se ela abre, mais para baixo (na fechada, isso pegaria o queixo).
+    abaixo = 0.08 if item["tipo"].startswith("fechada_") else 0.2 if "_" in item["tipo"] else 0.42
+    c = cx_boca + np.array([-0.3, -0.1, 0.3, abaixo]) * dist
+    if chave == "olhos":
+        c = caixa(jogo, pecas["olhos"])
     a, b, e, g = np.clip(((c - [x0, y0, x0, y0]) * fator).round().astype(int), 0, LADO)
     dentro = np.zeros_like(forte)
     dentro[b:g, a:e] = 1
@@ -155,6 +217,8 @@ def processar(jogo, saida, item, tela, registro, ajuste):
     # De volta ao tamanho do sprite, com a cor multiplicada pelo alfa para a borda não escurecer.
     cheio = np.zeros((LADO, LADO, 4), np.float32)
     cheio[py:py + imagem.height, px:px + imagem.width] = np.array(imagem)
+    if chave == "olhos":
+        m[:] = 0
     canal = cheio[..., 3:] * (1 - m[..., None])
     cheio = np.dstack([cheio[..., :3] * canal / 255, canal])
     cheio = cv2.resize(cheio, (lado, lado), interpolation=cv2.INTER_AREA if lado < LADO else cv2.INTER_LINEAR)
@@ -163,20 +227,26 @@ def processar(jogo, saida, item, tela, registro, ajuste):
     rgba = np.dstack([cor, np.where(canal > 2, canal, 0)]).clip(0, 255).round().astype(np.uint8)
     ys, xs = np.where(rgba[..., 3] > 0)
     rgba = rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    arquivo = R.nome_da_peca(pose, "boca_" + item["tipo"])
+    if chave != "olhos" and pose in LABIO_CLARO:
+        rgba = clarear_labios(rgba, LABIO_CLARO[pose])
+    # O nome pode vir de outra forma (os dentes de mesa_caring estão em __boca): quem já tem arquivo fica com ele.
+    arquivo = pecas[chave]["arquivo"] if chave in pecas else R.nome_da_peca(pose, chave)
     (saida / arquivo).parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(rgba, "RGBA").save(saida / arquivo, lossless=True, method=6)
+    imagem, canto = Image.fromarray(rgba, "RGBA"), (int(xs.min()) + x0, int(ys.min()) + y0)
+    if chave != "olhos" and pose in R.CONTORNO_DA_BOCA:
+        imagem, canto = R.dentro_do_contorno(imagem, canto, R.CONTORNO_DA_BOCA[pose])
+    imagem.save(saida / arquivo, lossless=True, method=6)
     aviso = [f"cor longe: {desvio}"] if max(abs(desvio)) > 14 else []
     if cc < 0.9:
         aviso.append(f"alinhamento {cc:.3f}")
     print(f"{pose[len('images/'):]:52s} {item['tipo']:8s} cc {cc:.3f}", "; ".join(aviso) or "ok")
-    return {"arquivo": arquivo, "pos": [int(xs.min()) + x0, int(ys.min()) + y0]}
+    return {"arquivo": arquivo, "pos": list(canto)}
 
 
 def conferencia(jogo, saida, linhas, arquivo):
     """Original e cada forma de boca, ampliados."""
     s = 420
-    cols = ("", "boca", "boca_dentes", "boca_aberta")
+    cols = ("", "boca", "boca_dentes", "boca_aberta", "olhos")
     tela = Image.new("RGB", (s * len(cols), (s + 22) * len(linhas)), (142, 168, 152))
     d = ImageDraw.Draw(tela)
     for n, (pose, cx, pecas) in enumerate(linhas):
@@ -209,15 +279,16 @@ def recortar(staging, jogo, saida, ajustes, trocar):
             tela = tela.resize((1024, 1536), Image.LANCZOS)
         for item in itens:
             pose = item["pose"]
-            nova = processar(jogo, saida, item, tela, base, ajustes.get(pose))
+            chave = chave_da_peca(item, base[pose], trocar)
+            nova = processar(jogo, saida, item, tela, base, ajustes.get(pose), chave)
             if nova is None:
                 continue
-            if pose in trocar:
-                registro[pose]["boca"] = nova
+            if chave in ("boca", "olhos") or pose in trocar:
+                registro[pose][chave] = nova
             elif pose in DENTES_NA_TROCA:
                 registro[pose].update(boca=nova, boca_dentes=base[pose].get("boca_dentes", base[pose]["boca"]))
             else:
-                registro[pose]["boca_" + item["tipo"]] = nova
+                registro[pose][chave] = nova
             linhas.append((pose, item["caixa"], registro[pose]))
     destino = saida / "data/rostos.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
