@@ -62,6 +62,11 @@ BOCAS = {
         "eles. Sem dentes. Nunca só um traço. O ar do rosto é o mesmo: quem sorri fecha num sorriso leve; quem está sério ou preocupado "
         "fecha sério"
     ),
+    "fechada_seria": (
+        "a boca FECHADA, em repouso e SÉRIA, só com um traço fino quase reto, sem dentes, sem batom e sem lábios cheios, com um traço curto "
+        "de sombra embaixo. Os cantos NÃO sobem: nunca um sorriso, porque o rosto está sério, pensativo ou assustado. Se há bigode ou "
+        "barba, os fios ficam exatamente como estão"
+    ),
     "olhos": "",
 }
 PROMPT_OLHOS = (
