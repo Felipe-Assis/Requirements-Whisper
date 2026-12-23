@@ -47,6 +47,13 @@ A lista de lugares com camada é a do teste `cenario_frente.sem_barreira_no_rest
 - `e8a18bf5`, só teste, sem mudar o jogo: `tools/test_hud_resumo.py` passa a conhecer a ilustração ativa.
 - `6864db7e`, muda o jogo: a mesma pessoa não aparece mais dobrada (dois rostos, quatro mãos) no meio de um dissolve. Corrigido em `co_01`, `co_05`, `st_01`, `scene_2`, `scene_8` e na sala de estudo de `joice.rpy`: ela sai antes de o plano, a pose ou a ilustração mudar, e a câmera só volta depois da troca de colega. As linhas citadas em `emotes_cenas.json` e `audio_voice_cues.json` acompanham.
 - `tools/cenarios/fusoes.py` acha esses casos e `tools/test_fusoes.py` guarda as cenas já conferidas. Ao juntar, rode-o nas cenas da sua branch.
+- `8eb3841e`, 2026-12-23 03:51, muda o jogo: correções da revisão independente.
+  - Save antigo no encontro com Joice: toda troca de pose em `joice.rpy` repete `at campus_enquadramento()`; antes sobrava um torso flutuando.
+  - Save antigo no meio de `co_05` ou no "olhar" do andar corporativo: `game/logic/planos_save_antigo.rpy` põe em cena o plano para o qual as poses e as áreas foram feitas.
+  - A reunião à mesa (`bg torre_reuniao_mesa`) usa o som da sala; o teste `audio_local.todo_plano_tem_som_de_sala` cobra isso de todo plano novo.
+  - O objeto ampliado (`objeto_detalhe`) sobe 30 px, em todas as cenas que o usam: a cama cobria a base do celular.
+  - `game/tests/compatibilidade_planos.rpy` grava saves em `e6563980` e os carrega na versão atual.
+  - Ao juntar em `evolucao25d-g1` e `evolucao25d-joice` há conflito em `joice.rpy`: fique com o texto da sua branch e o `at` em toda pose de Joice.
 
 ## Pendências
 

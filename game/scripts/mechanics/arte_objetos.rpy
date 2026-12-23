@@ -9,10 +9,12 @@ init python:
     def memoria_registros():
         return [r for r in route_records() if r["id"] in store.registros][-2:]
 
+# No quarto, o móvel em primeiro plano começa em y=537: o celular, o mais alto,
+# termina logo acima dele.
 transform objeto_detalhe:
     xalign 0.5
     yanchor 0.5
-    ypos 360
+    ypos 330
 
 # Notebook apoiado numa superfície do cenário. As cenas continuam usando
 # `show item notebook_aberto as notebook at notebook_na_mesa`; o transform troca
