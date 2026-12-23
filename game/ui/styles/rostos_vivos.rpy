@@ -75,6 +75,15 @@ init -1 python:
             self.tag = tag
             self.quem = quem
             self.base = Image(arquivo)
+            self.encaixar(pecas)
+            self.agenda = _rv_agenda(quem or tag or arquivo, self.PISCAR - 7, (0.8, 4.0), _rv_piscadas)
+
+        def __setstate__(self, estado):
+            # O save guarda o rosto da versão em que foi feito: as peças são sempre as de hoje.
+            super(RostoVivo, self).__setstate__(estado)
+            self.encaixar(ROSTOS.get(self.filename) or {})
+
+        def encaixar(self, pecas):
             self.pecas = {nome: (Image(p["arquivo"]), tuple(p["pos"])) for nome, p in pecas.items()}
             # Recorte de cada forma (None é o desenho original). Sem forma a mais, a boca só alterna.
             self.formas = None
@@ -82,7 +91,6 @@ init -1 python:
                 self.formas = {"f": "boca", "a": "boca_aberta", "d": None}
             elif "boca_dentes" in self.pecas:
                 self.formas = {"f": None, "a": "boca", "d": "boca_dentes"}
-            self.agenda = _rv_agenda(quem or tag or arquivo, self.PISCAR - 7, (0.8, 4.0), _rv_piscadas)
 
         def fala_dela(self):
             if self.quem:

@@ -123,6 +123,19 @@ testsuite rostos_vivos:
                 assert r.trocas(8.01)[0] == [], extra
             RostoVivo.fala = (0.0, 0.0)
 
+    testcase save_antigo_recebe_as_pecas_de_hoje:
+        python:
+            # Um save de antes das bocas novas: sem `formas` e com um recorte que foi apagado.
+            for arquivo in ("images/characters/st_mobile/thinking.png", "images/characters/helena/neutral.png"):
+                estado = dict(vars(rosto_vivo(arquivo, "x")) if arquivo in ROSTOS else vars(RostoVivo(arquivo, {}, "x")))
+                estado.pop("formas")
+                estado["pecas"] = {"boca": (Image("images/rostos/apagado.webp"), (0, 0))}
+                r = RostoVivo.__new__(RostoVivo)
+                r.__setstate__(estado)
+                assert set(r.pecas) == set(ROSTOS.get(arquivo) or {}), arquivo
+                assert all([renpy.loadable(peca.filename) for peca, _pos in r.pecas.values()]), arquivo
+                r.trocas(1.0)
+
     testcase boca_so_de_quem_fala_e_frente_por_cenario:
         run Jump("rw_rostos_cena")
         pause until "Ninguém fala."
