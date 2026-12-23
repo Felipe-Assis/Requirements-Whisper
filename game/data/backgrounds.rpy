@@ -49,7 +49,10 @@ image bg empresa_exterior_noite = bg_cobrir("images/bg/empresa_exterior_noite.pn
 # Escritório - Interior
 image bg escritorio_interior_festa = bg_cobrir("images/bg/escritorio_interior_festa.png")
 image bg escritorio_interior_manha = bg_cobrir("images/bg/escritorio_interior_manha.png")
-image bg escritorio_interior_tarde = bg_cobrir("images/bg/escritorio_interior_tarde.png")
+# Recomposto com mais profundidade em 12/2026 (docs/evolucao25d/processo.md). Para
+# voltar: "images/bg/escritorio_interior_tarde.png" aqui e em CENA_OLHAR
+# (interiores_exploracao.rpy), e tirar a entrada de CENARIO_FRENTE.
+image bg escritorio_interior_tarde = bg_cobrir("images/bg/profundidade/escritorio_interior_tarde.webp")
 image bg escritorio_interior_noite = bg_cobrir("images/bg/escritorio_interior_noite.png")
 image bg escritorio_interior_vazio = bg_cobrir("images/bg/escritorio_interior_vazio.png")
 # Rotas Startup e Corporativo (arte gerada com o Codex em 2026-11-02; ver docs/rotas/*-assets.json)

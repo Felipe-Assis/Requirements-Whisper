@@ -53,12 +53,17 @@ init python:
     def cam_tempo(t):
         return 0 if _preferences.transitions == 0 else t
 
+    def cam_mostra(at_list):
+        # O primeiro plano (cenario_frente.rpy) tem camada própria.
+        for camada in ("master", "frente"):
+            renpy.show_layer_at(at_list, layer=camada, camera=True)
+
     def cam_foco(x=0.5, z=1.04, t=0.8):
         """Aproxima a câmera (camada master) em direção a x. Par de cam_reset()."""
         if not persistent.vida_movimento:
             return
         cam25_corta()  # camera25d.rpy: não herda a perspectiva
-        renpy.show_layer_at([cam_aproxima(x=x, z=z, t=cam_tempo(t))], layer="master", camera=True)
+        cam_mostra([cam_aproxima(x=x, z=z, t=cam_tempo(t))])
         store.cam_ativo = True
 
     def cam_reset(t=0.6):
@@ -66,5 +71,5 @@ init python:
         if store.cam_ativo and store.cam25_camera:
             cam25_sai(t)
         elif store.cam_ativo:
-            renpy.show_layer_at([cam_neutra(t=cam_tempo(t))], layer="master", camera=True)
+            cam_mostra([cam_neutra(t=cam_tempo(t))])
         store.cam_ativo = False

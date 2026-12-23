@@ -113,7 +113,7 @@ init 2 python:
     CENA_OLHAR = {
         "saude_escritorio": {
             "nome": _("Sala da equipe ByeByeFumo"),
-            "arquivo": "images/bg/escritorio_interior_tarde.png",
+            "arquivo": "images/bg/profundidade/escritorio_interior_tarde.webp",
             "ordem": ["quadro", "postit", "pastas"],
             # Desenhado no fundo durante toda a cena, já sem texto (escala da sala).
             "adereco": _CENA_QUADRO_SAUDE + [{"tipo": "nota", "rect": (614, 664, 34, 30), "cor": "#f2d65c", "giro": -16}],

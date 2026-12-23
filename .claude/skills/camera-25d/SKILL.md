@@ -52,7 +52,7 @@ $ cam25_sai()
   parecerem escorregar.
 - Testado só com dois personagens, no escritório. Três personagens, outros fundos, web, celular e
   tela sem a caixa de fala não foram testados. Objeto de cenário fora do `bg` se move com os
-  personagens.
+  personagens, salvo se a tag estiver em `CAM25_NO_FUNDO`.
 - "Movimento dos personagens: não" desliga a câmera; "Transições: desligadas" a leva direto ao
   destino. A função já cuida disso, a cena não precisa testar.
 

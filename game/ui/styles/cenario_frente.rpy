@@ -1,0 +1,65 @@
+# cenario_frente.rpy
+# -------------------------------
+# PRIMEIRO PLANO DOS CENÁRIOS (camada na frente dos personagens)
+# -------------------------------
+# Um cenário com entrada em CENARIO_FRENTE ganha a camada sozinho, em qualquer
+# cena, e a perde quando o fundo muda. Ela some enquanto há CG ou artefato.
+# As câmeras (cam_foco e cam25_foco) a movem junto; a 2.5D a trata como mais
+# próxima que os personagens, então ela corre mais que eles.
+#
+# "arquivo": imagem com transparência, 1920x1080, nas laterais da tela. A caixa
+# de fala cobre os 40% de baixo; rosto e mãos dos personagens ficam livres.
+# "perto": distância à frente dos personagens. "desfoque": só com a câmera ativa.
+define CENARIO_FRENTE = {
+    "escritorio_interior_tarde": {"arquivo": "images/frente/escritorio_interior_tarde.webp", "perto": 250.0, "desfoque": 3.0},
+}
+
+# Camada própria, e não master: várias telas contam quem está em cena pelas
+# tags de master. Fica abaixo da camada "cg" (scripts/mechanics/cgs.rpy).
+init -1 python:
+    renpy.add_layer("frente", above="master", menu_clear=True, sticky=False)
+
+transform frente_move(x, y, z, b, t):
+    subpixel True
+    xalign 0.5 yalign 0.5
+    ease t zoom z xoffset x yoffset y blur b
+
+transform frente_volta(t):
+    subpixel True
+    xalign 0.5 yalign 0.5
+    ease t zoom 1.0 xoffset 0.0 yoffset 0.0 blur 0.0
+    blur None
+
+init python:
+
+    def frente_cenario():
+        """Nome do cenário cuja camada deve estar à mostra, ou None."""
+        nome = " ".join(renpy.get_attributes("bg", layer="master") or ())
+        if nome not in CENARIO_FRENTE or getattr(store, "cg_ativa", None):
+            return None
+        for tag in renpy.get_showing_tags("master"):
+            if artefato_tela in (renpy.get_at_list(tag, layer="master") or []):
+                return None
+        return nome
+
+    def frente_sincroniza():
+        # No começo de cada interação, inclusive das transições: a camada entra
+        # e sai no mesmo efeito que troca o fundo ou abre a CG.
+        nome = frente_cenario()
+        atual = " ".join(renpy.get_attributes("frente", layer="frente") or ()) or None
+        if nome == atual:
+            return
+        renpy.scene(layer="frente")
+        if nome:
+            renpy.show(("frente", nome), what=Image(CENARIO_FRENTE[nome]["arquivo"]), layer="frente")
+
+    config.start_interact_callbacks.append(frente_sincroniza)
+
+    def frente_camera25(px, py, pz, t):
+        """Acompanha cam25_move (deslocamento e distância da câmera, em pixels)
+        com a mesma projeção do motor, para um plano mais próximo."""
+        dados = CENARIO_FRENTE.get(frente_cenario(), {"perto": 250.0, "desfoque": 0.0})
+        d = config.perspective[1]
+        ate = d - dados["perto"] + pz
+        renpy.show_layer_at([frente_move(-px * d / ate, -py * d / ate, (ate - pz) / ate, dados["desfoque"], t)],
+                            layer="frente", camera=True)

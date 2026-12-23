@@ -226,7 +226,8 @@ testsuite cgs:
         assert eval cg_vistas.count("rw_teste") == 1
 
     testcase camada_fica_entre_cena_e_telas:
-        assert eval config.layers.index("cg") == config.layers.index("master") + 1
+        assert eval config.layers.index("cg") > config.layers.index("master")
+        assert eval config.layers.index("cg") == config.layers.index("frente") + 1
         assert eval config.layers.index("cg") < config.layers.index("screens")
         $ persistent.texto_maior = True
         run Jump("rw_cgs_cena")
