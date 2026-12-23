@@ -126,14 +126,14 @@ label favor_historia_mostra_cena(etapa="preparar"):
         # De pé ao lado do mural, onde a lembrança da mostra está presa.
         $ campus_corte("quadro")
         $ campus_mural_mostra()
-        $ favor_pose("helena", "retorno_thinking", 960, 0.68)
+        $ favor_pose("helena", "retorno_thinking", 780, 0.68)
         with corte_de_plano
         $ cam25_foco(0.78, 0.3, z=1.26, t=0, desfoque=0.0)
         pause 0.01
         $ cam25_foco(0.54, 0.2, z=1.1, t=3.0)
         favor_helena "Trouxe a pergunta que sobrou. Quer conversar ou guardar?"
         call convivencia_trocar_contato("favor_helena")
-        $ favor_pose("helena", "retorno_neutral", 960, 0.68)
+        $ favor_pose("helena", "retorno_neutral", 780, 0.68)
         menu (tipo="conversa"):
             "Perguntar onde seria registrada a devolução em outra sala":
                 favor_helena "Eu ia dizer ‘na nossa ficha’. Mas a outra sala tem outra ficha. Primeiro precisamos ouvir quem recebe."
@@ -141,7 +141,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
             "Guardar como pergunta em aberto":
                 favor_helena "Então fica como pergunta. Não vou escrever ‘resolvido’ por cima."
                 $ favor_escolher("mostra", "retorno_pergunta", "guardada")
-        $ favor_pose("helena", "retorno_positive", 960, 0.68)
+        $ favor_pose("helena", "retorno_positive", 780, 0.68)
         if favor_historia_valor("mostra", "formato") == "seta":
             favor_helena "A seta gigante aparece na foto do mural. Ocupa quase tanto espaço quanto a caixa."
         elif favor_historia_valor("mostra", "formato") == "mesa":
@@ -155,8 +155,8 @@ label favor_historia_mostra_cena(etapa="preparar"):
             favor_helena "A legenda do mural diz ‘grupo da optativa’. Os nomes entram quando cada pessoa confirmar; não escrevi nenhum por palpite."
         elif favor_historia_valor("mostra", "credito") == "grupo_optativa_montagem":
             favor_helena "A legenda do mural diz ‘grupo da optativa’, com a montagem identificada. Os outros nomes continuam coletivos."
-        $ favor_pose("helena", "retorno_neutral", 960, 0.68)
-        $ cam25_foco(0.5, 0.22, z=1.18, t=2.0, desfoque=4.0)
+        $ favor_pose("helena", "retorno_neutral", 780, 0.68)
+        $ cam25_foco(0.44, 0.22, z=1.14, t=2.0, desfoque=4.0)
         call favor_historia_acesso("mostra", _("Helena oferece uma visita acompanhada de vinte minutos à próxima montagem. A reserva depende da agenda; o passe sozinho não abre a área."))
         $ favor_retornar("mostra", "retorno")
     elif etapa == "continuidade":
