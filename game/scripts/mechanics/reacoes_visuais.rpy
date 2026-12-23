@@ -47,6 +47,8 @@ label vn_reacao_saude:
 
 label vn_reacao_startup:
     # Lorena continua sentada: as outras poses dela são de pé.
+    show st_mentora neutral
+    with None
     show screen vn_folha(_("RF05 · exclusão de gasto"), _("Se confirmar: tirar o gasto e recalcular o total.\n\nSe cancelar: manter a lista e o total."), _("Especificação GranaGo 1.0 · revisão"))
     show screen vn_sinal_releitura
     with vn_reacao_suave

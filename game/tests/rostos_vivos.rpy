@@ -119,7 +119,7 @@ testsuite rostos_vivos:
                 assert {v for v in visto} == set(r.formas.values()), extra
                 assert visto.count(dentes) < 0.2 * len(visto), extra
                 # Nem a boca aberta nem a fechada domina.
-                assert all(visto.count(f) > 0.3 * len(visto) for f in r.formas.values() if f != dentes), extra
+                assert all([visto.count(f) > 0.3 * len(visto) for f in r.formas.values() if f != dentes]), extra
                 assert r.trocas(8.01)[0] == [], extra
             RostoVivo.fala = (0.0, 0.0)
 
