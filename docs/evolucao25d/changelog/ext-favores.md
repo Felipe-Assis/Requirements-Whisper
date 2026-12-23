@@ -1,14 +1,15 @@
 # Changelog de `ext-favores`
 
 Lote 1 do plano de Joice e dos seis colegas: favores de Guto, Danilo e Bento, cada um com Joice.
-Base: `evolucao25d-final` em `52d16feb`. Mais novo no topo; um commit não contém o próprio SHA.
+Base: `evolucao25d-final` em `fcbe0cea`. Mais novo no topo; um commit não contém o próprio SHA.
 
 | Quando (-03) | SHA | O que mudou | Compartilhados |
 |---|---|---|---|
-| 2026-12-23 15:55 | `f5d9601a` | a cobertura consolidada passa a ler os percursos `saude-H` e `corporativo-I` e trata `favor_joice_mesa` como lugar condicional | `game/tests/revisao_percursos.rpy` |
-| 2026-12-23 15:14 | `f10b4fdd` | a revisão dos percursos joga os três favores e também `versoes_joice`, que faltava antes deste lote; os testes esperam o piloto parar | `game/tests/revisao_percursos.rpy` |
-| 2026-12-23 13:52 | `44c32666` | plano novo da calçada, com Pingo de perto; painéis, enquadramentos, foco do teclado no gesto de Guto e piso padrão para a corrida dos Joões | `game/data/audio_local.json`, `audio_voice_cues.json` |
-| 2026-12-23 | `0df0508c` | os três favores: 9 etapas, imagens, sons, fichas e testes | a lista abaixo |
+| 2026-12-23 16:49 | `913466bd` | revisão pedida pelo dono: quem joga conduz as 9 etapas, com motivo para estar ali, nome nas falas e perguntas a responder; Joice volta a coadjuvante | `game/data/audio_voice_cues.json` |
+| 2026-12-23 15:55 | `942af7bb` | a cobertura consolidada passa a ler os percursos `saude-H` e `corporativo-I` e trata `favor_joice_mesa` como lugar condicional | `game/tests/revisao_percursos.rpy` |
+| 2026-12-23 15:14 | `82a4fc7a` | a revisão dos percursos joga os três favores e também `versoes_joice`, que faltava antes deste lote; os testes esperam o piloto parar | `game/tests/revisao_percursos.rpy` |
+| 2026-12-23 13:52 | `d7103839` | plano novo da calçada, com Pingo de perto; painéis, enquadramentos, foco do teclado no gesto de Guto e piso padrão para a corrida dos Joões | `game/data/audio_local.json`, `audio_voice_cues.json` |
+| 2026-12-23 | `beb207a8` | os três favores: 9 etapas, imagens, sons, fichas e testes | a lista abaixo |
 
 ## Favores
 
@@ -20,7 +21,10 @@ Base: `evolucao25d-final` em `52d16feb`. Mais novo no topo; um commit não cont�
 
 Os favores passam de 16 para 19 e a grade de símbolos, de 18 para 21 lugares (7 por 3). As decisões ficam só nas escolhas do
 favor: não entram em `aprendizagem`, nos registros nem no final. O gesto de Guto tem ajuda sob demanda, funciona no teclado e
-pode ser deixado para Joice terminar.
+pode ser deixado para Guto terminar.
+
+Quem joga não aparece na arte. Cada etapa abre dizendo por que a pessoa está ali e tem de dois a cinco menus de resposta a perguntas,
+listados nas fichas. As respostas de conversa ficam só nas escolhas do favor.
 
 ## Arquivos compartilhados
 
@@ -34,6 +38,13 @@ Só acréscimos, salvo os números de quantidade e as linhas citadas.
 `emotes_cabecas.json` foi gerado de novo pela ferramenta: a medida padrão de `favor_guto` mudou um pouco, porque é a mediana das poses.
 
 ## Conferência
+
+Depois da revisão das falas: lint, testes Python, `favores_joice_trio` (61 casos, com um por etapa que exige ao menos duas
+perguntas e aprendizagem e registros intactos), `favores`, `favores_historias`, `favores_historias_fluxo`, `favores_integracao`,
+`audio_favores_percursos`, `convivencia` e a campanha `J` nas três rotas. As cenas foram fotografadas e olhadas de novo; a deixa
+"Pode perguntar" de Guto entrou depois das fotos. `revisao_percursos` não rodou de novo. A base trouxe depois só testes e documentos.
+
+Na primeira entrega:
 
 - Lint limpo e os testes Python de `tools/`.
 - Suítes: `favores_joice_trio` (52 casos: decisões, gestos, teclado, salvar, carregar e desfazer, sem transições e texto maior),
@@ -62,6 +73,10 @@ abertos de verdade nesta; o som de ouvido; a junção com `ext-celular`.
   fichas novas têm o índice em dia; as outras não foram tocadas.
 
 ## Aprendizados
+
+- Favor com duas personagens em cena vira conversa entre elas. Conferir, etapa por etapa, por que quem joga está ali, quem pergunta
+  a ela e o que ela decide.
+- Menu sem legenda some com a caixa de fala. Pôr a pergunta do personagem dentro do `menu`.
 
 - Objeto que anda com o fundo na câmera 2.5D (`CAM25_NO_FUNDO`) precisa ser desenhado numa imagem do tamanho da tela. Solto, ele
   sai do lugar: a panela apareceu flutuando. Use `trio_objeto`.
