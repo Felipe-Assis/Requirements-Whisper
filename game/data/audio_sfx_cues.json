@@ -6,7 +6,7 @@
     "sfx": "walk_wood",
     "volume": 0.36,
     "reason": "Subida presente pela escada de madeira; o efeito de passos anterior terminou no exterior.",
-    "source": "game/story/rota_startup/st_01_chegada.rpy:25"
+    "source": "game/story/rota_startup/st_01_chegada.rpy:18"
   },
   {
     "character": null,
@@ -15,7 +15,7 @@
     "sfx": "pen_mark",
     "volume": 0.32,
     "reason": "Escreve agora as quatro colunas no vidro; não sonorizar os post-its só por serem citados.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:18"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:20"
   },
   {
     "character": null,
@@ -24,7 +24,7 @@
     "sfx": "paper_handle",
     "volume": 0.3,
     "reason": "Entrega física do primeiro post-it, antes da pergunta de classificação.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:30"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:37"
   },
   {
     "character": null,
@@ -33,7 +33,7 @@
     "sfx": "chair_slide",
     "volume": 0.34,
     "reason": "Lorena puxa a cadeira ao lado do jogador, ação presente antes da revisão.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:135"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:149"
   },
   {
     "character": null,
@@ -42,7 +42,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escrita atual do primeiro teste, sem som de aprovação dos testes vermelhos esperados.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:81"
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:86"
   },
   {
     "character": null,
@@ -51,7 +51,7 @@
     "sfx": "chair_slide",
     "volume": 0.34,
     "reason": "Puxa a cadeira para o jogador e abre a consulta no monitor.",
-    "source": "game/story/rota_corporativo/co_01_chegada.rpy:65"
+    "source": "game/story/rota_corporativo/co_01_chegada.rpy:81"
   },
   {
     "character": null,
@@ -69,7 +69,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escreve o teste da API e depois corrige a regra; digitação discreta, sem fanfarra.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:175"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:176"
   },
   {
     "character": null,
@@ -78,7 +78,7 @@
     "sfx": "laptop_open",
     "volume": 0.35,
     "reason": "Abre o computador para consultar roteiro e formulário na entrevista.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:28"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:31"
   },
   {
     "character": null,
@@ -87,7 +87,7 @@
     "sfx": "laptop_close",
     "volume": 0.35,
     "reason": "Fecha o notebook de fato ao encerrar a reunião; não um fechamento hipotético.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:217"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:234"
   },
   {
     "character": null,
@@ -96,7 +96,7 @@
     "sfx": "document_close",
     "volume": 0.28,
     "reason": "Bia fecha a apostila para explicar a dúvida do jogador.",
-    "source": "game/story/intermissoes/startup/s03.rpy:105"
+    "source": "game/story/intermissoes/startup/s03.rpy:121"
   },
   {
     "character": null,
@@ -114,7 +114,7 @@
     "sfx": "object_place",
     "volume": 0.28,
     "reason": "Joice pousa o celular virado para baixo; o riso descrito é do jogador e não recebe voz.",
-    "source": "game/story/joice.rpy:137"
+    "source": "game/story/joice.rpy:164"
   },
   {
     "character": null,
@@ -123,7 +123,7 @@
     "sfx": "water_drink",
     "volume": 0.3,
     "reason": "Gole de café presente no ramo do campus; não tratar fala anterior sobre abrir três vezes como nova ação.",
-    "source": "game/story/joice.rpy:176"
+    "source": "game/story/joice.rpy:207"
   },
   {
     "character": null,
@@ -132,7 +132,7 @@
     "sfx": "group_laugh_soft",
     "volume": 0.4,
     "reason": "Riso coletivo explicitamente presente; nenhuma voz individual inferida.",
-    "source": "game/story/favores/01_mostra.rpy:80"
+    "source": "game/story/favores/01_mostra.rpy:108"
   },
   {
     "character": null,
@@ -141,7 +141,7 @@
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Nair endireita a etiqueta agora, antes da conversa sobre o rádio.",
-    "source": "game/story/favores/04_feira.rpy:13"
+    "source": "game/story/favores/04_feira.rpy:17"
   },
   {
     "character": null,
@@ -150,7 +150,7 @@
     "sfx": "object_place",
     "volume": 0.32,
     "reason": "Luminária é devolvida e posta na mesa somente no ramo de entrega confirmada.",
-    "source": "game/story/favores/04_feira.rpy:90"
+    "source": "game/story/favores/04_feira.rpy:120"
   },
   {
     "character": null,
@@ -159,7 +159,7 @@
     "sfx": "plate_place",
     "volume": 0.32,
     "reason": "Coloca pratos mantendo a passagem livre no ramo de pôr a mesa.",
-    "source": "game/story/favores/05_jantar.rpy:77"
+    "source": "game/story/favores/05_jantar.rpy:90"
   },
   {
     "character": null,
@@ -168,7 +168,7 @@
     "sfx": "cutlery",
     "volume": 0.32,
     "reason": "O texto diz que só se ouvem os talheres; nenhum som de preparo passado.",
-    "source": "game/story/favores/05_jantar.rpy:83"
+    "source": "game/story/favores/05_jantar.rpy:95"
   },
   {
     "character": null,
@@ -177,7 +177,7 @@
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Dora retira a etiqueta molhada agora; a chuva forte já passou e não pede temporal novo.",
-    "source": "game/story/favores/07_varal.rpy:13"
+    "source": "game/story/favores/07_varal.rpy:18"
   },
   {
     "character": null,
@@ -186,7 +186,7 @@
     "sfx": "camera_shutter",
     "volume": 0.34,
     "reason": "Primeira fotografia realmente tirada depois de terceiros saírem do quadro.",
-    "source": "game/story/favores/08_campus_avesso.rpy:41"
+    "source": "game/story/favores/08_campus_avesso.rpy:69"
   },
   {
     "character": null,
@@ -195,7 +195,7 @@
     "sfx": "camera_shutter",
     "volume": 0.34,
     "reason": "Fotografias presentes; espera a pessoa passar e não dispara quando ela entra no fundo.",
-    "source": "game/story/favores/09_foto_joice.rpy:57"
+    "source": "game/story/favores/09_foto_joice.rpy:86"
   },
   {
     "character": null,
@@ -204,7 +204,7 @@
     "sfx": "paper_handle",
     "volume": 0.28,
     "reason": "Dobra física atual da folha na oficina; não sonorizar impressão torta contada no passado.",
-    "source": "game/story/favores/10_portfolio.rpy:82"
+    "source": "game/story/favores/10_portfolio.rpy:103"
   },
   {
     "character": null,
@@ -231,7 +231,7 @@
     "sfx": "object_place",
     "volume": 0.3,
     "reason": "Chave devolvida ao gancho; não usar key_turn, pois não há giro de fechadura.",
-    "source": "game/story/favores/13_voluntariado.rpy:93"
+    "source": "game/story/favores/13_voluntariado.rpy:100"
   },
   {
     "character": null,
@@ -240,7 +240,7 @@
     "sfx": "chair_slide",
     "volume": 0.3,
     "reason": "Bento move a cadeira para abrir espaço; cão não late no texto.",
-    "source": "game/story/favores/14_animais.rpy:36"
+    "source": "game/story/favores/14_animais.rpy:52"
   },
   {
     "character": null,
@@ -249,6 +249,6 @@
     "sfx": "paws",
     "volume": 0.3,
     "reason": "Passos atuais de Pingo até a porta; não inventar latido nem passeio concluído antes da escolha.",
-    "source": "game/story/favores/14_animais.rpy:96"
+    "source": "game/story/favores/14_animais.rpy:129"
   }
 ]

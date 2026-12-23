@@ -45,9 +45,9 @@ label .chegou:
     scene bg quarto_noite_mesa
     $ cam25_foco(0.2, 0.45, 1.12, t=0, desfoque=0.0)
     with corte_de_plano
-    $ cam25_sai(3.0)
     show screen memoria_do_dia
     with dissolve
+    $ cam25_sai(3.0)
     pause 0.5
     $ anotacoes_disponiveis.add("st_doc_anotacoes_sem1")
     window hide

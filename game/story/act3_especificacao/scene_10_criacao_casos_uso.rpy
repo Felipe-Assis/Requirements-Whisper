@@ -113,7 +113,7 @@ label scene_10_criacao_casos_uso:
     show developer_requirements mesa enthusiastic
     $ cam25_foco(0.35, 0.32, 1.18, t=4.0)
     developer_requirements "Equipe colaborativa faz toda a diferença. Essa revisão em dupla vai garantir um material de qualidade!"
-    $ cam25_sai()
+    $ cam25_sai(0)
 
     hide developer_requirements
 

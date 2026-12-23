@@ -91,11 +91,11 @@ label joice_encontro:
                 joice "Combinado. Eu levo meu caderno, você leva sua companhia."
     $ joice_encontro_concluir(im_semana_atual, joice_escolha)
     $ disponivel_joice = True
-    $ cam25_sai(0.5)
     $ joice_sentar()
     $ g1_folhas()
     hide joice
     with dissolve
+    $ cam25_sai(0.5)
     return
 
 

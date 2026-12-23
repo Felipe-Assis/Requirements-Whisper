@@ -147,8 +147,8 @@ label favor_historia_animais_cena(etapa="preparar"):
             # Um save antigo pode voltar aqui ainda com o fundo da porta.
             $ g2_corte(None if plano_nome().startswith("pontes_rua") else "pontes_rua")
             $ g2_bento_pose("bento_passeio", g2_passeio_perto)
-            $ cam25_foco(0.60, 0.40, 1.04, t=2.4)
             with g2_entra
+            $ cam25_foco(0.60, 0.40, 1.04, t=2.4)
             favor_bento "Acho que o passeio dele tem capítulos. Sempre relê esse canto."
             $ cam25_foco(0.48, 0.52, 1.14, t=2.6)
             favor_bento "Ele volta pra casa comigo, claro. Hoje você só veio de acompanhante."
@@ -167,6 +167,6 @@ label favor_historia_animais_cena(etapa="preparar"):
 label g2_passeio_na_rua:
     $ g2_corte("pontes_rua")
     $ g2_bento_pose("bento_passeio", g2_passeio_longe)
-    $ cam25_foco(0.52, 0.46, 1.06, t=3.0)
     with g2_entra
+    $ cam25_foco(0.52, 0.46, 1.06, t=3.0)
     return

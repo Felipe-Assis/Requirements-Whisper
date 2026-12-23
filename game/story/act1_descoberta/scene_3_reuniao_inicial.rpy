@@ -158,7 +158,7 @@ label scene_3_reuniao_inicial:
             developer_security "Exatamente, [player_name]! Custa tempo, dinheiro e reputação. Por isso no ByeByeFumo já planejamos criptografia e controle de acesso desde a arquitetura."
         "Nunca pensei nisso, mas quero aprender.":
             developer_security "Ótimo! Já começamos bem, então. Vamos falar bastante sobre segurança durante o projeto, inclusive revisando logs e acessos, como pede a LGPD."
-    $ cam25_sai()
+    $ cam25_sai(0)
     hide developer_security
     $ advance_minutes(2)
 

@@ -2,7 +2,7 @@
  "about": "Momentos editoriais de emote: cena (arquivo:linha de referência), personagem que reage, motivo e emote. Casados no início da fala por arquivo + texto exato, como as deixas de voz; nunca pela pontuação.",
  "momentos": [
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:53",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:57",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "frustracao",
@@ -10,7 +10,7 @@
    "reason": "Relata a perda da entrevista inteira; frustração com o sistema atual."
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:153",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:165",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "riso",
@@ -18,7 +18,7 @@
    "reason": "Brincadeira da tela verdinha (risos); combina com a vocalização."
   },
   {
-   "source": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:40",
+   "source": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:43",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "ideia",
@@ -42,7 +42,7 @@
    "reason": "Conta que rodou limpeza na base errada."
   },
   {
-   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:187",
+   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:202",
    "speaker": "developer_ai",
    "character": "developer_ai",
    "emote": "constrangimento",
@@ -50,7 +50,7 @@
    "reason": "Confessa ter tentado hackear o próprio sistema."
   },
   {
-   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:214",
+   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:225",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "cansaco",
@@ -66,7 +66,7 @@
    "reason": "Log, café, mais log."
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:87",
+   "source": "game/story/intermissoes/saude/s04.rpy:93",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "surpresa",
@@ -74,7 +74,7 @@
    "reason": "Estimativa 8 inesperada no planning poker."
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:108",
+   "source": "game/story/intermissoes/saude/s04.rpy:115",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "duvida",
@@ -82,7 +82,7 @@
    "reason": "Pede para lembrar a regra da HAD."
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:143",
+   "source": "game/story/intermissoes/saude/s04.rpy:152",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "preocupacao",
@@ -90,7 +90,7 @@
    "reason": "Faz tudo duas vezes depois de já ter perdido fichas."
   },
   {
-   "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:199",
+   "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:216",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "reflexao",
@@ -194,7 +194,7 @@
    "reason": "Retoma o roteiro com calma antes de alterar o legado."
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:104",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:109",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "reflexao",
@@ -202,7 +202,7 @@
    "reason": "Pede para consultar o plano antes de agir."
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:127",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:135",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "preocupacao",
@@ -210,7 +210,7 @@
    "reason": "Assume que o script de carga era dele."
   },
   {
-   "source": "game/story/joice.rpy:54",
+   "source": "game/story/joice.rpy:61",
    "speaker": "joice",
    "character": "joice",
    "emote": "lembranca_caneta",
@@ -218,7 +218,7 @@
    "reason": "Lembra da caneta que o protagonista emprestou antes de devolvê-la."
   },
   {
-   "source": "game/story/joice.rpy:216",
+   "source": "game/story/joice.rpy:241",
    "speaker": "joice",
    "character": "joice",
    "emote": "afeto",
@@ -226,7 +226,7 @@
    "reason": "Agradece por levarem o trabalho dela a sério."
   },
   {
-   "source": "game/story/joice.rpy:350",
+   "source": "game/story/joice.rpy:389",
    "speaker": "joice",
    "character": "joice",
    "emote": "constrangimento",
@@ -234,7 +234,7 @@
    "reason": "Teve medo de não ter assunto sem os desenhos."
   },
   {
-   "source": "game/story/favores/01_mostra.rpy:10",
+   "source": "game/story/favores/01_mostra.rpy:22",
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "constrangimento",
@@ -242,7 +242,7 @@
    "reason": "A caixa da atividade 'desmente' o anúncio pequeno que ela fez."
   },
   {
-   "source": "game/story/favores/01_mostra.rpy:70",
+   "source": "game/story/favores/01_mostra.rpy:93",
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "surpresa",
@@ -250,7 +250,7 @@
    "reason": "Pergunta do público que não estava no ensaio."
   },
   {
-   "source": "game/story/favores/02_prova.rpy:27",
+   "source": "game/story/favores/02_prova.rpy:54",
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "riso",
@@ -266,7 +266,7 @@
    "reason": "Reconhece a própria voz no texto revisado."
   },
   {
-   "source": "game/story/favores/10_portfolio.rpy:95",
+   "source": "game/story/favores/10_portfolio.rpy:116",
    "speaker": "favor_nara",
    "character": "favor_nara",
    "emote": "reflexao",
@@ -282,7 +282,7 @@
    "reason": "Página promete peça que já não existe ('irmã gêmea')."
   },
   {
-   "source": "game/story/favores/11_catalogo.rpy:47",
+   "source": "game/story/favores/11_catalogo.rpy:48",
    "speaker": "favor_sergio",
    "character": "favor_sergio",
    "emote": "alegria",
@@ -326,7 +326,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/joice.rpy:322",
+   "source": "game/story/joice.rpy:357",
    "speaker": "joice",
    "character": "joice",
    "emote": "ideia",
@@ -390,7 +390,7 @@
    "reason": "Sugere um bolo para a surpresa."
   },
   {
-   "source": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:41",
+   "source": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:49",
    "speaker": "developer_requirements",
    "character": "developer_requirements",
    "emote": "preocupacao",
@@ -398,7 +398,7 @@
    "reason": "Esperava a chegada do protagonista."
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:56",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:61",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "cansaco",
@@ -406,7 +406,7 @@
    "reason": "Conta os dois dias gastos conferindo fichas."
   },
   {
-   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:68",
+   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:83",
    "speaker": "developer_ai",
    "character": "developer_ai",
    "emote": "ideia",
@@ -438,7 +438,7 @@
    "reason": "Percebe que esqueceu de documentar a etapa."
   },
   {
-   "source": "game/story/intermissoes/saude/s01.rpy:34",
+   "source": "game/story/intermissoes/saude/s01.rpy:38",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "confusao",
@@ -470,7 +470,7 @@
    "reason": "Percebe que o teste pode passar com o total errado."
   },
   {
-   "source": "game/story/rota_corporativo/co_01_chegada.rpy:156",
+   "source": "game/story/rota_corporativo/co_01_chegada.rpy:157",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "riso",
@@ -510,7 +510,7 @@
    "reason": "Le a brincadeira registrada no requisito."
   },
   {
-   "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:51",
+   "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:64",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "frustracao",
@@ -518,7 +518,7 @@
    "reason": "Lembra de projetos que ignoraram testes e documentacao."
   },
   {
-   "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:68",
+   "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:80",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "alegria",
@@ -574,7 +574,7 @@
    "reason": "Brinca sobre o cabelo na foto antiga."
   },
   {
-   "source": "game/story/intermissoes/saude/s03.rpy:85",
+   "source": "game/story/intermissoes/saude/s03.rpy:90",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "frustracao",
@@ -582,7 +582,7 @@
    "reason": "Pede desculpas ao paciente pelo historico perdido."
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:59",
+   "source": "game/story/intermissoes/saude/s04.rpy:61",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "afeto",
@@ -590,7 +590,7 @@
    "reason": "Agradece a honestidade sobre a investigacao."
   },
   {
-   "source": "game/story/intermissoes/saude/s02.rpy:50",
+   "source": "game/story/intermissoes/saude/s02.rpy:52",
    "speaker": "developer_coding",
    "character": "developer_coding",
    "emote": "riso",
@@ -598,7 +598,7 @@
    "reason": "Esclarece a brincadeira sobre a culpa."
   },
   {
-   "source": "game/story/intermissoes/saude/s02.rpy:121",
+   "source": "game/story/intermissoes/saude/s02.rpy:129",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "constrangimento",

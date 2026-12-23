@@ -44,8 +44,8 @@ label cidade_oficina:
     hide developer_quality
     with g2_entra
     show developer_quality positive at g2_oficina_perto
-    $ cam25_foco(0.64, 0.36, 1.05, t=2.6)
     with g2_entra
+    $ cam25_foco(0.64, 0.36, 1.05, t=2.6)
     menu:
         "Ouvir uma dúvida de quem visita a mostra":
             $ cidade_oficina_escolher("escuta")

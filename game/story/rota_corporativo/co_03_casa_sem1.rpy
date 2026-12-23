@@ -53,9 +53,9 @@ label co_03_casa_sem1:
     scene bg quarto_noite_mesa
     $ cam25_foco(0.35, 0.55, 1.18, t=0, desfoque=3.0)
     with corte_de_plano
-    $ cam25_sai(3.5)
     show screen memoria_do_dia
     with dissolve
+    $ cam25_sai(3.5)
     $ anotacoes_disponiveis.add("co_doc_anotacoes_sem1")
     window hide
     call screen av_documento_tela(anotacoes_documento("co_doc_anotacoes_sem1"))

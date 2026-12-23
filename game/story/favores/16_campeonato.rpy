@@ -147,8 +147,8 @@ label copa_encontro_conferir:
     hide copa_tomas
     with g2_entra
     show copa_tomas a_comparando at planos_pessoa(1525, 1050, 0.58)
-    $ cam25_foco(0.50, 0.40, 1.01, t=1.8)
     with g2_entra
+    $ cam25_foco(0.50, 0.40, 1.01, t=1.8)
     copa_danilo "Querem resolver a tabela ou vender ingresso para essa discussão?"
     menu (tipo="conversa"):
         "A narração fica.":
@@ -286,14 +286,14 @@ label copa_encontro_remarcar:
                 hide copa_renato
                 with g2_entra
                 show copa_renato b_celular at planos_pessoa(1150, 758, 0.29)
-                $ cam25_foco(0.58, 0.46, 1.16, t=2.0)
                 with g2_entra
+                $ cam25_foco(0.58, 0.46, 1.16, t=2.0)
                 "{i}Renato se afasta por um instante com o telefone.{/i}"
                 hide copa_renato
                 with g2_entra
                 show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
-                $ cam25_foco(0.54, 0.38, 1.10, t=2.0)
                 with g2_entra
+                $ cam25_foco(0.54, 0.38, 1.10, t=2.0)
                 copa_renato "Falei com a pessoa responsável. Leu os dois horários de volta para mim. Agora sim posso marcar que recebeu."
                 $ copa_confirmar_recebimento("D", "Renato")
             else:
@@ -360,8 +360,8 @@ label copa_encontro_retorno:
     hide copa_tomas
     with g2_entra
     show copa_tomas b_cartao at planos_pessoa(1570, 1087, 0.64)
-    $ cam25_foco(0.78, 0.34, 1.10, t=2.2)
     with g2_entra
+    $ cam25_foco(0.78, 0.34, 1.10, t=2.2)
     copa_tomas "Fiz cópias pequenas do calendário. Uma pode ir com você. Não vale como passe de jogador. Já tentei mostrar para a trave e ela não respondeu."
     menu (tipo="conversa"):
         "Aceitar o cartão.":

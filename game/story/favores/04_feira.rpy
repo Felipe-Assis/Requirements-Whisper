@@ -36,8 +36,8 @@ label favor_historia_feira_cena(etapa="preparar"):
         favor_nair "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar."
         $ cg_retirar()
         show favor_nair reacao at favor_corpo_feira
-        $ cam25_foco(0.60, 0.44, 1.03, t=2.6)
         with g2_entra
+        $ cam25_foco(0.60, 0.44, 1.03, t=2.6)
         $ renpy.dynamic("fh_feira_feita", "fh_trocas", "fh_oferecido", "fh_recebido", "fh_nome_oferecido", "fh_nome_recebido")
         $ fh_feira_feita = False
         while not fh_feira_feita:

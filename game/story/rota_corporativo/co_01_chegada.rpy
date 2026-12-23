@@ -41,6 +41,7 @@ label co_01_chegada:
     $ cam25_sai()
 
     window hide
+    pause 1.0
     show co_mentora chegada at planos_posicao(left_zoom)
     show co_legado chegada at planos_posicao(right_zoom)
     with dissolve
