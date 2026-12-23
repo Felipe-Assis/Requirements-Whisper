@@ -178,6 +178,9 @@ testsuite informacoes_cenarios:
         click id "favor_confirmar"
         pause until screen "say"
         assert eval favor_historia_valor("mostra", "formato") == ["mesa", "seta", "dupla"][variante]
+        # A ilustração da fala em dupla esconde o painel até a pergunta do visitante.
+        if eval variante == 2:
+            advance until "Tenho um guarda-chuva"
         click "Ler painel"
         screenshot rw_insp.cap("mostra_leitura_" + str(variante), maior)
         click "Fechar leitura"

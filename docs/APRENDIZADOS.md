@@ -121,3 +121,11 @@ Em 23/12/2026, dois grupos declararam `npc_roommate mesa` com artes diferentes. 
 ## Teste de pose fica para trás quando a cena ganha pose nova
 
 Em 23/12/2026, `cgs_ganchos`, `gestos_figurinos`, `gestos_figurinos_favores`, `preparacao_visual_cgs` e `corpos_favores` falharam depois da junção, e as cenas estavam certas: as listas esperavam poses e posições antigas. Ao trocar a pose de uma cena, procure o nome antigo em `game/tests/` e rode essas suítes no mesmo trabalho.
+
+## Expressão geradora dentro de `python:` num testcase não enxerga as variáveis do bloco
+
+Em 23/12/2026, `all(f(x) for x in lista if x != dentes)` deu `NameError: dentes` em `game/tests/rostos_vivos.rpy`, embora `dentes` tivesse sido definida duas linhas antes. Use lista (`all([...])`), que o Python 3.12 resolve no próprio bloco. Rode a suíte no motor: a lint não acusa.
+
+## Copiar o jogo sem os `.rpyc` deixa os órfãos ativos
+
+Em 23/12/2026, um teste avulso apagado continuou mandando fotos para a pasta antiga: o `robocopy /MIR /XF *.rpyc` não remove o `.rpyc` que ficou na cópia, e o Ren'Py o carrega. Apague os `.rpyc` sem `.rpy` na cópia antes de rodar.
