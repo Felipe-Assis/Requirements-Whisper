@@ -362,7 +362,7 @@ init 20 python:
             "07_varal": "varal_chuva", "08_campus_avesso": "campus_avesso",
             "09_foto_joice": "foto_joice", "10_portfolio": "portfolio", "11_catalogo": "catalogo",
             "12_academia": "academia", "13_voluntariado": "voluntariado", "14_animais": "animais",
-            "16_campeonato": "copa_aterro", "17_versoes_joice": "versoes_joice",
+            "16_campeonato": "copa_aterro", "17_versoes_joice": "versoes_joice", "21_pagina_joice": "pagina_joice",
         }
         # O jardim é um arco próprio no mesmo arquivo da foto.
         if stem == "09_foto_joice" and fallback.startswith("favor_jardim_"):
@@ -421,7 +421,7 @@ init 20 python:
         stories = {
             "mostra": ("favor_helena", .45), "prova": ("favor_helena", .35),
             "concurso_joice": ("favor_joice", .45), "campus_avesso": ("favor_joice", .40),
-            "foto_joice": ("favor_joice", .35), "versoes_joice": ("favor_joice", .40), "feira": ("favor_feira", .50),
+            "foto_joice": ("favor_joice", .35), "versoes_joice": ("favor_joice", .40), "pagina_joice": ("favor_joice", .40), "feira": ("favor_feira", .50),
             "jantar": ("favor_jantar", .45), "cineclube": ("favor_cineclube", .45),
             "varal_chuva": ("favor_varal", .45), "portfolio": ("favor_nara", .45),
             "catalogo": ("favor_sergio", .45), "academia": ("favor_academia", .45),

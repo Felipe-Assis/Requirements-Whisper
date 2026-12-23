@@ -74,7 +74,7 @@ testsuite audio_favores_percursos:
             del renpy._rw_af_prefs
 
     testcase primeira_etapa_real:
-        parameter favor = ["mostra", "prova", "concurso_joice", "feira", "jantar", "cineclube", "varal_chuva", "campus_avesso", "foto_joice", "portfolio", "catalogo", "academia", "voluntariado", "animais", "copa_aterro", "versoes_joice"]
+        parameter favor = ["mostra", "prova", "concurso_joice", "feira", "jantar", "cineclube", "varal_chuva", "campus_avesso", "foto_joice", "portfolio", "catalogo", "academia", "voluntariado", "animais", "copa_aterro", "versoes_joice", "pagina_joice"]
         parameter rota = ["saude", "startup", "corporativo"]
         $ chosen_job = rota
         $ rw_af_favor = favor

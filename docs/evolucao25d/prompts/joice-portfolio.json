@@ -1,0 +1,48 @@
+[
+ {
+  "id": "cafe-olhos",
+  "refs": [
+   "game/images/characters/joice/cafe_positive.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice. Mude SOMENTE isto: ela está brincando de adivinhar, com os OLHOS FECHADOS com força de propósito (pálpebras fechadas, cílios para baixo), sobrancelhas erguidas, sorriso fechado e divertido, a cabeça levemente erguida; a mão que estava perto do rosto agora fica ao lado da têmpora, dois dedos apontados para cima, como quem se concentra, sem encobrir o rosto. O celular preto some e a outra mão pousa aberta, na horizontal. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto adulto, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a roupa, as unhas vinho e o contorno FINO. NÃO simplifique, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira."
+ },
+ {
+  "id": "quadro",
+  "refs": [
+   "game/images/characters/joice/campus_neutral.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice. Mude SOMENTE os braços e o que ela segura: os cadernos verdes somem e ela segura diante do tronco, com as DUAS mãos, uma pelo lado esquerdo e outra pelo lado direito, um CARTÃO DE PAPEL GROSSO vertical, retangular, totalmente LISO E BRANCO, de frente para nós, sem inclinação, proporção 2 de largura por 3 de altura, com cerca de 300 pixels de largura e 450 de altura, bordas retas, os quatro cantos visíveis; só os dedos passam um pouco à frente das bordas laterais. O topo do cartão fica logo abaixo do colar e não encobre o rosto nem o cabelo. Nada desenhado no cartão. Expressão: sorriso fechado, um pouco tímida, olhos abertos com íris castanha. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto adulto, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a roupa, as unhas vinho e o contorno FINO. NÃO simplifique, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira."
+ },
+ {
+  "id": "quadro-positive",
+  "refs": [
+   "game/images/characters/joice/campus_positive.png (sobre magenta)"
+  ],
+  "depends": "quadro",
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice com um cartão branco. A imagem 2 é a mesma personagem, só para conferir o rosto. Mude SOMENTE a expressão: sobrancelhas relaxadas e sorriso aberto, com os dentes de cima, olhos abertos e contentes. O cartão continua branco, liso e exatamente no mesmo lugar. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto adulto, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a roupa, as unhas vinho e o contorno FINO. NÃO simplifique, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira."
+ },
+ {
+  "id": "mesa-cima",
+  "refs": [
+   "game/images/evolucao/joice/planos/escrivaninha.webp"
+  ],
+  "prompt": "CENÁRIO de visual novel, sem pessoas. Desenhe um TAMPO DE MESA de madeira visto EXATAMENTE DE CIMA, a câmera apontada para baixo, sem perspectiva, no mesmo traço e na mesma madeira da escrivaninha da imagem 1. O tampo ocupa a imagem inteira, sem mostrar borda nem chão. O CENTRO fica totalmente vazio (dos 22% aos 78% da largura). Só nos cantos, cortados pela margem: em cima à esquerda, um copo de cerâmica com lápis visto de cima; embaixo à esquerda, uma borracha e aparas de lápis; em cima à direita, retalhos de tecido mostarda e terracota; embaixo à direita, um estojo de tinta com pastilhas gastas. Luz neutra, difusa e uniforme, SEM faixa de sol e sem sombras longas. Contorno escuro com leve textura de lápis, cores suaves, sem realismo de foto. Sem texto, sem logotipo. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "luminaria",
+  "refs": [
+   "game/images/evolucao/joice/planos/escrivaninha.webp"
+  ],
+  "prompt": "OBJETO isolado de visual novel. Desenhe a luminária de mesa articulada cor de cobre da imagem 1 vista EXATAMENTE DE CIMA: a base redonda, o braço dobrado e a cúpula redonda acesa, com um anel de luz amarela na borda. Contorno escuro com leve textura de lápis, cores suaves. Fundo inteiro magenta puro e liso #FF00FF, sem sombra e sem halo. Sem texto. Imagem quadrada 1024x1024, objeto inteiro com folga."
+ },
+ {
+  "id": "camiseta",
+  "prompt": "Uma camiseta de algodão lisa, cor creme bem clara (#F6EFE0), vista exatamente de frente, estendida e plana, mangas curtas abertas, gola redonda, poucas dobras e só nas laterais: o peito fica liso e vazio, pronto para receber uma estampa. Imagem 1024x1024. Estilo de visual novel ilustrada: contorno escuro limpo e uniforme, cores chapadas com sombra suave em dois tons, luz quente. Objeto único, inteiro, centralizado, com folga nas bordas. Fundo liso magenta puro #FF00FF, sem sombra no fundo. Sem estampa, sem texto, sem logotipo, sem pessoas.",
+  "refs": []
+ },
+ {
+  "id": "caneca",
+  "prompt": "Uma caneca de cerâmica cilíndrica lisa, branca quente (#FBF6EA), vista de frente na altura dos olhos, alça à direita, borda superior quase reta mostrando uma elipse muito fina, corpo cilíndrico reto e vazio, pronto para receber uma estampa. Imagem 1024x1024. Estilo de visual novel ilustrada: contorno escuro limpo e uniforme, cores chapadas com sombra suave em dois tons, luz quente. Objeto único, inteiro, centralizado, com folga nas bordas. Fundo liso magenta puro #FF00FF, sem sombra no fundo. Sem estampa, sem texto, sem logotipo, sem pessoas.",
+  "refs": []
+ }
+]

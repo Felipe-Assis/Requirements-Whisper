@@ -65,6 +65,11 @@ screen joice_caderno():
                         if favor_estado("versoes_joice")["concluido"]:
                             text _("Num canto da página, uma lista a lápis: guardar o original, salvar o pequeno com outro nome, abrir a cópia de vez em quando para ver se ela volta.") style "nb_documento_texto" size tam xmaximum 1324
                         text _("Joice mantém os rascunhos juntos para contar o que quis mudar. São desenhos em estudo; experimentar a roupa é outra etapa do trabalho dela.") style "nb_documento_meta" size tam
+            if pagina_etapas():
+                textbutton _("Ver a página dos desenhos"):
+                    style "nb_botao"
+                    id "joice_caderno_pagina"
+                    action Return("pagina")
             textbutton _("Voltar à conversa · Esc"):
                 style "nb_botao"
                 id "joice_caderno_fechar"

@@ -17,4 +17,5 @@ init -2 python:
         "voluntariado": {"titulo": _("Sábado não tem gente infinita"), "icone": "gui/favores/voluntariado.svg", "alt": _("Mesa comunitária com três assentos"), "resumo": _("Ajudar Aline a combinar uma atividade com quem pode participar.")},
         "animais": {"titulo": _("Conhecer antes de levar"), "icone": "gui/favores/animais.svg", "alt": _("Tigela com uma pequena onda de água"), "resumo": _("Revisar com Bento uma apresentação para conhecer Jujuba.")},
         "versoes_joice": {"titulo": _("Final, agora vai"), "icone": "gui/favores/versoes_joice.svg", "alt": _("Três folhas empilhadas com uma seta de voltar"), "resumo": _("Ajudar Joice a recuperar um desenho e a confiar na cópia de segurança.")},
+        "pagina_joice": {"titulo": _("Uma página para os desenhos"), "icone": "gui/favores/pagina_joice.svg", "alt": _("Uma página aberta com uma flor desenhada"), "resumo": _("Ajudar Joice a mostrar os desenhos numa página, com o nome dela, e a cuidar dos primeiros pedidos.")},
     }

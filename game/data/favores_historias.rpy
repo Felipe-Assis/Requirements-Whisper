@@ -103,6 +103,14 @@ init -1 python:
             ("preparar", _("O arquivo que encolheu"), 4, 7, "predio_projeto", 45, -1),
             ("retorno", _("A cópia volta quando precisa?"), 5, 8, "cafe_esquina", 30, 0),
             ("continuidade", _("Um recado para cada versão"), 6, 8, "casa_joice", 30, 0)]),
+        "pagina_joice": ("robo", [
+            ("preparar", _("Uma foto sem a sombra dela"), 3, 7, "predio_projeto", 30, -1),
+            ("catalogo", _("Uma frase para cada desenho"), 4, 7, "cafe_esquina", 30, 0),
+            ("cor", _("Que cor você daria?"), 5, 7, "casa_joice", 45, 0),
+            ("bilhetes", _("Os pedidos em bilhetes"), 5, 8, "predio_projeto", 30, -1),
+            ("painel", _("Um painel no lugar dos bilhetes"), 6, 8, "predio_projeto", 45, -1),
+            ("robo", _("As regras do robô"), 7, 8, "casa_joice", 30, 0),
+            ("continuidade", _("As tulipas de Bento"), 8, 8, "pontes", 20, 0)]),
     }
     FAVORES_HISTORIAS = {}
     for _fh_id, (_fh_conclusao, _fh_etapas) in _FAVOR_ETAPAS_HISTORIAS.items():
@@ -141,6 +149,7 @@ init python:
         "pontes_caderno": {"nome": _("Caderno feito no Centro Pontes"), "tipo": "proprio", "asset": "pontes_caderno_amarelo"},
         "bento_caderno_campo": {"nome": _("Caderno de campo do Pátio Animal"), "tipo": "proprio", "asset": "bento_caderno_campo"},
         "versoes_etiqueta": {"nome": _("Etiqueta bordada por Joice"), "tipo": "proprio", "asset": "versoes_etiqueta"},
+        "pagina_peca": {"nome": _("Peça que você coloriu no ateliê de Joice"), "tipo": "proprio", "asset": None},
     }
 
     FAVOR_CAMPUS_QUADROS = {
@@ -256,6 +265,8 @@ init python:
             return _("Aline contou o que houve no sábado. O mural preserva a manhã realizada e o que ficou para combinar; ouvir o relato não criou uma presença sua na oficina.")
         if favor_id == "animais":
             return _("O cartaz de Jujuba conserva a pergunta ainda aberta. Pingo continua vivendo com Bento; a conversa não virou adoção nem prêmio.")
+        if favor_id == "pagina_joice":
+            return _("A página de Joice continua no ar, com o nome dela em cada desenho. Os pedidos chegam pelo painel, o robô responde o que é fácil, e ela voltou a ter tempo para pintar.")
         if favor_id == "versoes_joice":
             return _("Joice guardou o desenho inteiro, o pequeno e o primeiro de todos. A cópia de segurança passou no teste de voltar, e agora ela repete o teste sem esperar um susto.")
         return ""
