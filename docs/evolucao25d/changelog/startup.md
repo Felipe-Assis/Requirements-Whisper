@@ -5,9 +5,11 @@ seguinte, porque um commit não contém o próprio SHA.
 
 Data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 ---|---|---|---|---
-2026-12-23 03:40 -03 | (este) | todas (`st_lugar`) | nenhum | piloto da rota
+2026-12-23 08:58 -03 | (este) | nenhuma; `fotos_startup.rpy` e verificação | nenhum | `cena_olhar`: repetir as duas esperas estouradas em scene_2 e st_01
+2026-12-23 04:02 -03 | `f5f022c6` | nenhuma; merge da main (`dd2e5aac`) | nenhum | conferir saves antigos
+2026-12-23 03:40 -03 | `e7e130b7` | todas (`st_lugar`) | nenhum | piloto da rota
 2026-12-23 02:58 -03 | `5538c08d` | índices; merge de `6b80c6bc` (integração) feito antes desta linha, `fusoes.py` sem achados na rota | `emotes_cenas.json` e `audio_voice_cues.json`: só o número da linha de 59 falas da rota | suítes e piloto da rota
-2026-12-23 02:54 -03 | `771e3372` | st_18; tempo livre no terraço | nenhum | suítes e piloto da rota
+2026-12-23 02:54 -03 | `cfad8ab9` | st_18; tempo livre no terraço | nenhum | suítes e piloto da rota
 2026-12-23 02:40 -03 | `6261862d` | st_18 | nenhum | tempo livre, suítes e piloto da rota
 2026-12-23 02:17 -03 | `6dcdf403` | st_17 | nenhum | conferir a gravação; suítes e piloto da rota
 2026-12-23 02:17 -03 | `9c3b466c` | s01 a s08, mentoria e retornos | nenhum | conferir a gravação; suítes e piloto da rota
@@ -70,6 +72,18 @@ st_13 | volta ao aberto original quando o Vinícius chega; o aberto da manhã sa
 st_16 | mantém os abertos da manhã e da tarde; o da noite saiu, porque a Lorena testava de pé sobre a mesa
 st_17 | mantém os abertos da manhã e da noite; o da tarde saiu, porque o Davi mexe no computador e agora está sentado nele
 
+## Verificação
+
+Depois do merge da main (`dd2e5aac`):
+
+- Piloto da rota: primeira, última e três sorteios até o epílogo, 0 erros, 8 de 8 registros. O piloto desliga as transições.
+- Com transições ligadas: gravação de todas as cenas e do tempo livre, 0 erros, ninguém dobrado no meio das trocas.
+- Saves antigos: 61 saves feitos em `26e1753e`, em vários pontos de `st_01` a `st_18`, abertos na versão atual e seguidos por
+  7 interações, 0 erros. O fundo antigo continua até a próxima troca de plano; nesse trecho algumas pessoas aparecem menores
+  ou mais baixas. `compatibilidade_planos.rpy` cobre saúde, corporativo e Joice, que não mudaram aqui, e não rodou nesta branch.
+- Suítes que falham igual em `26e1753e`, sem relação com esta branch: `informacoes_cenarios`, `seis_pontos_espaciais` e
+  `mainquest_documentos`.
+
 ## Aprendizados
 
 Data | contexto | o que aconteceu | regra prática
@@ -83,3 +97,6 @@ Data | contexto | o que aconteceu | regra prática
 2026-12-23 | escrita no cenário | as setas diagonais viravam emoji na tela; só → ↓ ← ↑ saem na fonte do jogo | usar apenas setas retas em `Text`
 2026-12-23 | áudio | `RW_AUDIO` só existe depois do `init 20` | apelidos de som de um plano novo entram em `init 25` ou depois
 2026-12-23 | medição | gravar as transições pelo piloto sem ligar `_preferences.transitions` mostra tudo parado, porque ele desliga as transições | religar a preferência depois de `_aplicar_prefs()` antes de julgar movimento
+2026-12-23 | medição | gravar uma cena isolada sem o estado das anteriores fazia `av_documento_tela` receber `None`; o piloto ignora o erro, a pilha de telas fica aberta e a exceção aparece várias falas depois | ao ver "non-empty widget/layer stack", procurar o primeiro erro engolido; dar à cena isolada os registros de que ela depende
+2026-12-23 | saves antigos | `st_lugar` supunha que o plano novo estava em cena e quebrava num save feito no fundo antigo ou num salto para o meio da cena (a suíte `documentos` pegou) | posição que depende do cenário precisa de saída para outro fundo; testar com saves feitos na versão anterior
+2026-12-23 | vagas do jogo | a máquina suspendeu; na volta, vagas em uso pareciam ter mais de 30 min, foram tratadas como sobra e trocaram de dono | ao devolver, conferir se a pasta ainda é a que você criou; depois de uma suspensão, conferir os processos antes de limpar vaga

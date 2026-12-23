@@ -10,6 +10,9 @@ init python:
     def fotos_startup_local(rotulo):
         """No tempo livre, abre antes o lugar em que a pessoa está naquela semana."""
         p = rotulo.split("_")
+        # A ficha que a st_18 abre no palco nasce deste registro, da st_15.
+        if rotulo == "st_18_lancamento":
+            store.registros.add("st_reg_metricas")
         if rotulo.startswith("im_startup_descansar_"):
             semana, poi = 5, p[-1]
         elif rotulo.startswith("im_startup_s") and p[2][1:].isdigit():
