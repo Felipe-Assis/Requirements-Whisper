@@ -90,8 +90,12 @@ init python:
 
     def coworking_tela_dinamica(st, at, etapa, plano=None):
         # O plano vem de quando a tela foi mostrada: num corte, a imagem que sai fica no lugar.
-        quad, tamanho, largura = CENARIO_PLANOS.get(plano, {}).get("tela", (COWORKING_TELA_QUAD, (1536, 1024), 960))
-        return localidade_material_projetado(coworking_tela_material(etapa, largura), quad, tamanho), None
+        dados = CENARIO_PLANOS.get(plano, {})
+        quad, tamanho, largura = dados.get("tela", (COWORKING_TELA_QUAD, (1536, 1024), 960))
+        tela = localidade_material_projetado(coworking_tela_material(etapa, largura), quad, tamanho)
+        if dados.get("aberto"):
+            tela = Fixed(Image(dados["aberto"]), tela, xysize=(1920, 1080))
+        return tela, None
 
     def coworking_tela_mostrar(etapa):
         material = DynamicDisplayable(coworking_tela_dinamica, etapa, plano_nome())

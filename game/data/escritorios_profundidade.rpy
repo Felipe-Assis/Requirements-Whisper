@@ -36,6 +36,8 @@ init 1 python:
     # "pos": x e zoom de cada posição usual das cenas.
     # "meio": o móvel na frente das pessoas. Sem ele, os pés aparecem e ganham sombra.
     # "tela": quatro cantos da tela do notebook, tamanho da arte e largura do material.
+    # "aberto": o notebook virado para nós. Na mesa ele fica de costas, para quem está atrás
+    # dela, e só vira quando a cena mostra o que há na tela.
     CENARIO_PLANOS = {
         "startup_coworking_aberto": {
             "piso": (470, 1146),
@@ -50,6 +52,7 @@ init 1 python:
             "meio": "images/planos/startup_chegada_meio.webp", "piso": (460, 1105),
             "pos": {"esquerda": (610, 0.84), "centro": (980, 0.80), "direita": (1440, 0.74)},
             "tela": (((1077, 534), (1280, 534), (1265, 656), (1061, 656)), (1920, 1080), 1410),
+            "aberto": "images/planos/startup_chegada_notebook_aberto.webp",
         },
         "compasso_escritorio_chegada": {
             "meio": "images/planos/compasso_chegada_meio.webp", "piso": (380, 1196),

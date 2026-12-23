@@ -9,24 +9,27 @@ Branch `telas-corrigidas`, criada de `evolucao25d-final` em `fb84b92c`. Artes em
 | `evolucao/interiores/saude_atendimento_dia` e `_noite` | monitor e teclado para o lado do paciente | costas do monitor para nós e teclado do lado da cadeira da médica |
 | `cgs/s6` | notebook com a tela para o jogador | tampa para nós, tela para as doutoras e Emily |
 | `st_estudante/sentada` | tela do celular para o jogador | verso do celular, no tom da pose `thinking` |
-| `co_qualidade`: `neutral`, `mesa_neutral`, `mesa_thinking`, `mesa_serious`, `portrait`; `co_qualidade_retorno`, `_positive`, `_thinking` | lista do tablet para o jogador enquanto ela escreve | verso do tablet; nas poses de mesa a ponta da caneta passa por trás dele |
 | `planos/startup_janela_meio`, `_tarde_meio` e `_noite_meio` | tela do celular no suporte para o jogador | verso do celular, com a luz de cada horário |
+| `planos/startup_chegada_meio`, `startup_mesa_tarde_meio` e `startup_mesa_noite_meio` | notebook da mesa do coworking com a tela para o jogador | tampa para nós, com a luz de cada horário |
 
 - O consultório e a `s6` foram editados com `tools/arte/gerar_codex.py`, e só a área do aparelho entrou na arte original.
   Tablet e celulares foram repintados direto no desenho. Fora dessas áreas os PNG são iguais aos anteriores.
-- As três poses de colete não estavam na auditoria; tinham o mesmo defeito.
-- `serious`, `thinking`, `quadro` e `ilha_*` de Ingrid já mostravam o verso do tablet e não mudaram.
+- As oito poses de Ingrid viradas em `21891297` voltaram ao original em `1406990c`: o dono prefere que ela mostre o tablet.
+- Quando a cena mostra métricas ou quadro no notebook da mesa (`st_01`, `st_15`, `st_18` e o tempo livre), ele vira para nós:
+  o desenho original ficou em `planos/startup_*_notebook_aberto.webp`, ligado pela chave `"aberto"` do plano.
 - `cgs/j6_campus`, `cgs/j9_casa` e `cgs/j9_casa_noite` ficaram como estavam, por decisão do dono. `co_16b` está em outra branch.
 
 ## Arquivos compartilhados
 
-Nenhum código, JSON ou texto do jogo mudou, só as 15 imagens. `rostos.json` e `emotes_cabecas.json` continuam valendo: a área
+A mesa do coworking mexeu em `escritorios_profundidade.rpy`, `planos_startup.rpy` (chave `"aberto"`) e `coworking_tela.rpy`
+(desenha o notebook aberto sob o conteúdo). JSON e textos do jogo não mudaram. `rostos.json` e `emotes_cabecas.json` continuam valendo: a área
 trocada não encosta nos recortes de olhos e boca.
 
 ## Conferido
 
 - No jogo, com o piloto: `im_saude_s3` e `s4_observar_ambulatorio`, `scene_21`, `st_05`, `st_16`, `co_06` e as conversas
   com Ingrid das semanas 2, 3 e 4.
+- Mesa do coworking de manhã, de tarde e de noite, com a tampa e com a tela mostrada, num teste temporário; `escritorios_profundidade` passou.
 - Lint limpo. Passaram `rostos_vivos`, `cgs`, `emotes_cabecas.py --check` e os testes Python de CGs, figurinos, emotes,
   harmonização, interiores, catálogo e histórias.
 - `planos_startup` (limite de posição, linha 14) e `figurinos_expressoes` (espera de 5 s na `st_03`) falham igual com as
@@ -34,10 +37,9 @@ trocada não encosta nos recortes de olhos e boca.
 
 ## Sem verificar
 
-- No jogo: `mesa_serious`, o retrato de Ingrid e o plano noturno da janela da startup. Foram vistos só na folha de antes e depois.
-- Piloto completo das três rotas: não rodou, porque nenhum caminho mudou.
+- No jogo: o plano noturno da janela da startup, visto só na folha de antes e depois.
+- Piloto completo das três rotas: não rodou.
 - O catálogo (`docs/catalogo/integral-data.js`) guarda o hash das artes antigas. Refazer uma vez, depois da junção.
-  `check_catalog_preservation.py` passa a listar mais três artes de Ingrid para revisão, sem falha.
 
 ## Aprendizados
 
