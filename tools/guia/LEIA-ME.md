@@ -10,6 +10,10 @@
 
 As capturas são temporárias; os prints escolhidos ficam em `docs/catalogo/guia/`.
 
+`docs/catalogo/novidades.html` ("O que há de novo") é outra página: `python tools/guia/novidades.py`.
+Rode depois de cada junção. Cenas novas e "como chegar" são escritos em `novidades.json`; arte nova,
+commits, verificações e pendências saem do git e de `docs/evolucao25d/changelog`.
+
 ## Formato de uma cena
 
 ```json
