@@ -149,6 +149,7 @@ testsuite informacoes_cenarios:
         parameter variante = [0, 1, 2]
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
+        $ rw_contatos_trocados()
         $ favor_iniciar("mostra")
         $ favor_escolher("mostra", "ordem", ["problema", "tentativa", "resultado"][variante])
         $ hud_avisos_limpar()
@@ -177,6 +178,9 @@ testsuite informacoes_cenarios:
         click id "favor_confirmar"
         pause until screen "say"
         assert eval favor_historia_valor("mostra", "formato") == ["mesa", "seta", "dupla"][variante]
+        # A ilustração da fala em dupla esconde o painel até a pergunta do visitante.
+        if eval variante == 2:
+            advance until "Tenho um guarda-chuva"
         click "Ler painel"
         screenshot rw_insp.cap("mostra_leitura_" + str(variante), maior)
         click "Fechar leitura"
