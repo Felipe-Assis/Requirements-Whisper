@@ -60,7 +60,7 @@
     "sfx": "pen_mark",
     "volume": 0.32,
     "reason": "Escreve as colunas no quadro durante a classificação.",
-    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:40"
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:50"
   },
   {
     "character": null,
@@ -69,7 +69,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escreve o teste da API e depois corrige a regra; digitação discreta, sem fanfarra.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:176"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:191"
   },
   {
     "character": null,
@@ -105,7 +105,7 @@
     "sfx": "cup_place",
     "volume": 0.3,
     "reason": "O atendente deixa agora um copo de água ao lado, apenas no ramo de cansaço.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:152"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:177"
   },
   {
     "character": null,

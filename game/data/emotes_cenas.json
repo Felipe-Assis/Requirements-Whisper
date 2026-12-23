@@ -162,7 +162,7 @@
    "reason": "Técnico parado um dia inteiro na base."
   },
   {
-   "source": "game/story/rota_corporativo/co_07_cafe.rpy:24",
+   "source": "game/story/rota_corporativo/co_07_cafe.rpy:33",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "constrangimento",
@@ -178,7 +178,7 @@
    "reason": "Relaxa os ombros ao saber de quem é a decisão."
   },
   {
-   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:98",
+   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:116",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "afeto",
@@ -186,7 +186,7 @@
    "reason": "Agradece a homenagem antes da aposentadoria."
   },
   {
-   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:61",
+   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:69",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "determinacao",
@@ -194,7 +194,7 @@
    "reason": "Retoma o roteiro com calma antes de alterar o legado."
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:109",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:120",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "reflexao",
@@ -202,7 +202,7 @@
    "reason": "Pede para consultar o plano antes de agir."
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:135",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:153",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "preocupacao",
@@ -366,7 +366,7 @@
    "reason": "Encontra o total incorreto depois de religar a rede."
   },
   {
-   "source": "game/story/rota_corporativo/co_04_preparacao.rpy:63",
+   "source": "game/story/rota_corporativo/co_04_preparacao.rpy:69",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "preocupacao",
@@ -374,7 +374,7 @@
    "reason": "Reconhece o risco de conhecimento ficar com uma pessoa."
   },
   {
-   "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:78",
+   "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:95",
    "speaker": "co_qualidade",
    "character": "co_qualidade",
    "emote": "constrangimento",
@@ -382,7 +382,7 @@
    "reason": "Admite ser autora do requisito."
   },
   {
-   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:22",
+   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:23",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "ideia",
@@ -422,7 +422,7 @@
    "reason": "Brinca que o aparelho lento manda no trabalho."
   },
   {
-   "source": "game/story/intermissoes/corporativo/s01.rpy:39",
+   "source": "game/story/intermissoes/corporativo/s01.rpy:42",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "riso",
@@ -430,7 +430,7 @@
    "reason": "Brinca que o pato encontra bugs antes dele."
   },
   {
-   "source": "game/story/intermissoes/corporativo/s01.rpy:66",
+   "source": "game/story/intermissoes/corporativo/s01.rpy:76",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "constrangimento",
@@ -478,7 +478,7 @@
    "reason": "Brinca com a origem do apelido da maquina."
   },
   {
-   "source": "game/story/rota_corporativo/co_02_ciclo_legado.rpy:103",
+   "source": "game/story/rota_corporativo/co_02_ciclo_legado.rpy:111",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "riso",
@@ -486,7 +486,7 @@
    "reason": "Brinca com a propria memoria."
   },
   {
-   "source": "game/story/rota_corporativo/co_09_historias.rpy:137",
+   "source": "game/story/rota_corporativo/co_09_historias.rpy:159",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "constrangimento",
@@ -494,7 +494,7 @@
    "reason": "Confessa ter trabalhado no prototipo no domingo."
   },
   {
-   "source": "game/story/rota_corporativo/co_10_almoco.rpy:52",
+   "source": "game/story/rota_corporativo/co_10_almoco.rpy:67",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "reflexao",
@@ -502,7 +502,7 @@
    "reason": "Reflete sobre o lugar que virou casa."
   },
   {
-   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:136",
+   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:152",
    "speaker": "co_qualidade",
    "character": "co_qualidade",
    "emote": "riso",
@@ -550,7 +550,7 @@
    "reason": "Teme que as despesas das colegas dupliquem."
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:36",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:40",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "ideia",
@@ -558,7 +558,7 @@
    "reason": "Inventa uma placa para a maquina antiga."
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:204",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:232",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "alegria",
@@ -566,7 +566,7 @@
    "reason": "Fica feliz quando a equipe pergunta antes de apagar."
   },
   {
-   "source": "game/story/intermissoes/corporativo/s03.rpy:222",
+   "source": "game/story/intermissoes/corporativo/s03.rpy:255",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "riso",
@@ -606,7 +606,7 @@
    "reason": "Conta a vergonha de corrigir o dado enviado."
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:66",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:73",
    "speaker": "co_supervisora",
    "character": "co_supervisora",
    "emote": "alegria",
@@ -614,7 +614,7 @@
    "reason": "Imagina aposentar a planilha de auditoria."
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:150",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:177",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reflexao",
@@ -630,7 +630,7 @@
    "reason": "Agradece a anotacao que ajudou a procurar o problema."
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:127",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:147",
    "speaker": "co_solicitante",
    "character": "co_solicitante",
    "emote": "frustracao",

@@ -1,0 +1,382 @@
+[
+ {
+  "id": "ilha",
+  "refs": [
+   "game/images/bg/torre_reuniao_dia.png",
+   "game/images/bg/profundidade/torre_reuniao_mesa.webp",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ],
+  "prompt": "As imagens 1 e 2 são a MESMA sala de reuniões de uma torre no Rio, vista de dois pontos. Desenhe um TERCEIRO ponto de vista da mesma sala, com muita profundidade: a câmera está na cabeceira da mesa, do lado das janelas, e olha ao COMPRIDO dela para a parede da porta de vidro. Olho a 1,45 m do chão, lente grande-angular, um ponto de fuga a 42% da largura, horizonte a 34% da altura. MESA: tampo claro com borda metálica escura, NO MEIO da sala, como uma ilha: vista em cunha forte, a cabeceira de cá começa a 78% da altura e vai de 30% a 74% da largura; a cabeceira de lá, pequena, fica a 50% da altura. Dos dois lados da mesa há piso de carpete livre até as paredes. Seis cadeiras pretas de tela, três de cada lado, afastadas um pouco da mesa e cada vez menores para o fundo. Sobre o tampo: notebook fechado, jarra, dois copos, papéis em branco. À ESQUERDA: a parede do quadro branco em fuga, com o quadro limpo e o projetor no teto. À DIREITA: as janelas com persianas em fuga e a cidade. AO FUNDO: porta e parede de vidro com o corredor iluminado e o vaso de planta. Luz de dia, faixas de sol no carpete. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura. SEM PESSOAS. Imagem horizontal 16:9, 1672x941. A última imagem anexada é só referência de traço: não copie pessoas nem objetos dela."
+ },
+ {
+  "id": "neide",
+  "refs": [
+   "game/images/bg/sala_servidores.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ],
+  "prompt": "A imagem 1 é a sala de servidores de uma empresa. Desenhe a MESMA sala (racks pretos com luzes azuis e verdes, piso elevado perfurado, eletrocalhas com cabos azuis, luminárias em linha, aparelhos de ar-condicionado no fim) de outro ponto: câmera a 1,45 m do chão, em três quartos, o corredor foge para a ESQUERDA com ponto de fuga a 26% da largura e horizonte a 36% da altura. NO MEIO DO AMBIENTE, a 66% da largura, sozinho e solto no piso, um RACK ANTIGO BEGE de 2008, mais baixo que os outros (topo a 30% da altura, base a 86%), 17% da largura da imagem: gabinete bege amarelado com cantos arredondados, grade de ventilação, gaveta de fita, duas luzes verdes e uma etiqueta de papel amarelada sem texto colada torta na frente; visto em três quartos, mostrando a frente e a lateral esquerda. À direita dele, encostada na borda, uma mesa dobrável clara com um notebook aberto. À esquerda do rack bege, piso livre para uma pessoa de pé. Luz fria azulada, com um brilho quente fraco saindo do rack bege. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura. SEM PESSOAS. Imagem horizontal 16:9, 1672x941. A última imagem anexada é só referência de traço: não copie pessoas nem objetos dela."
+ },
+ {
+  "id": "central",
+  "refs": [
+   "game/images/evolucao/interiores/farol_central_dia_ocupado.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ],
+  "prompt": "A imagem 1 é a central de atendimento de uma empresa. Desenhe a MESMA central (divisórias azul-acinzentadas, tampos de madeira clara, cadeiras azuis, persianas, TV grande na parede do fundo, quadro de cortiça, jiboia) vista por quem está SENTADO dentro de uma baia, ao lado de um atendente. Câmera a 1,20 m do chão, três quartos, horizonte a 33% da altura, muita profundidade: fileiras de baias em fuga até a parede do fundo, janelas à direita em fuga. NA FRENTE: a baia desta mesa. O tampo de madeira atravessa a parte de baixo em diagonal, da borda esquerda (62% da altura) para a direita (74% da altura). Sobre ele, à DIREITA, dois monitores vistos em três quartos por trás e de lado, com a tela meio visível em tons claros sem texto, um teclado, um post-it amarelo em branco e um telefone. A divisória azul de cá, baixa, corre atrás do tampo com o topo a 50% da altura e tem um vão no meio, entre 38% e 60% da largura. À ESQUERDA do tampo, uma cadeira azul vazia vista de lado, virada para os monitores, com o encosto a 46% da altura. Luz de tarde suave. As outras baias estão vazias. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura. SEM PESSOAS. Imagem horizontal 16:9, 1672x941. A última imagem anexada é só referência de traço: não copie pessoas nem objetos dela."
+ },
+ {
+  "id": "copa",
+  "refs": [
+   "game/images/bg/copa_torre_tarde.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ],
+  "prompt": "A imagem 1 é a copa do andar de uma empresa. Desenhe a MESMA copa (armários cinza, bancada clara com luz embutida, janela com prédios, porta aberta para o corredor de vidro, paredes de concreto claro) vista de trás da bancada, como se a câmera estivesse encostada na parede da pia e olhasse para a sala. Câmera a 1,40 m, três quartos, horizonte a 34% da altura; a sala foge para a esquerda até a porta aberta e o corredor comprido, bem fundo. NA FRENTE, a bancada clara cruza a parte de baixo em DIAGONAL: a borda de lá do tampo começa na lateral esquerda a 70% da altura e sobe até a direita a 58%. Sobre ela, à DIREITA, entre 66% e 90% da largura, uma MÁQUINA DE EXPRESSO de metal, grande, vista por trás e de lado em três quartos, topo a 30% da altura, um pouco amassada na lateral; perto dela três xícaras e, ao centro-esquerda, um prato com pães de queijo. No meio da sala, a mesinha branca com duas cadeiras cinza, mais longe. Janela à direita atrás da máquina. Luz da tarde. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura. SEM PESSOAS. Imagem horizontal 16:9, 1672x941. A última imagem anexada é só referência de traço: não copie pessoas nem objetos dela."
+ },
+ {
+  "id": "janela",
+  "refs": [
+   "game/images/bg/compasso_escritorio_manha.png",
+   "game/images/planos/compasso_chegada.webp",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ],
+  "prompt": "As imagens 1 e 2 são o MESMO andar de uma empresa no Rio. Desenhe um canto dele que ainda não apareceu: a MESA REDONDA perto da janela. Câmera a 1,50 m do chão, três quartos, lente grande-angular, horizonte a 34% da altura. À ESQUERDA, os janelões do chão ao forro, com caixilhos escuros, persianas de rolo e a vista do centro do Rio com o Corcovado, fogem da borda esquerda, enormes, até um ponto a 60% da largura. À DIREITA, o andar com baias de feltro cinza, armários com jiboia e a sala de vidro ao longe. NO MEIO, uma MESA REDONDA de tampo claro com pé central escuro, elipse bem visível: vai de 27% a 77% da largura, a borda de lá do tampo a 56% da altura e a borda de cá a 82%. Sobre ela, papéis em branco, um caderno vinho fechado, duas canetas, um pacote de biscoito aberto sem marca e um notebook aberto visto por trás. Três cadeiras pretas de tela em volta: uma atrás à esquerda, uma atrás à direita, uma à direita de cá, meio cortada. Um vaso alto de planta no chão, à direita. Carpete cinza-azulado com faixas de sol compridas. Luz da manhã. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura. SEM PESSOAS. Imagem horizontal 16:9, 1672x941. A última imagem anexada é só referência de traço: não copie pessoas nem objetos dela."
+ },
+ {
+  "id": "refeitorio",
+  "refs": [
+   "game/images/bg/refeitorio_torre_tarde.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ],
+  "prompt": "A imagem 1 é o refeitório de uma empresa. Desenhe o MESMO refeitório (piso claro, mesas de madeira clara, cadeiras azuis, colunas de pedra clara, bufê de inox ao fundo à esquerda, janelões à direita com árvores e prédios) visto por quem está SENTADO a uma mesa junto da janela. Câmera a 1,25 m, três quartos, horizonte a 34% da altura, muita profundidade: mesas vazias em fuga até o bufê, lá longe; os janelões fogem da borda direita para o fundo. NA FRENTE, a MESA: tampo de madeira clara em TRÊS QUARTOS, com a quina de lá bem marcada a 64% da largura e 55% da altura; dali uma borda desce para a esquerda até sair do quadro a 72% da altura e a outra desce para a direita até sair a 66%. Sobre o tampo, três bandejas cinza com prato de comida brasileira (arroz, feijão, estrogonofe), copo de suco e talheres, uma delas virada para nós, perto da câmera. Sem cadeiras na frente da mesa. Luz do meio-dia. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura. SEM PESSOAS. Imagem horizontal 16:9, 1672x941. A última imagem anexada é só referência de traço: não copie pessoas nem objetos dela."
+ },
+ {
+  "id": "s_mentora",
+  "refs": [
+   "game/images/characters/co_mentora/neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Sprite de visual novel, retrato 2:3 (1024x1536), PNG com fundo totalmente transparente. A imagem 1 é a personagem: mantenha EXATAMENTE a mesma pessoa, rosto, cabelo, corpo, roupa, cores e acessórios. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: pessoa SENTADA atrás de uma mesa que NÃO aparece. A figura vai do topo da cabeça até o quadril e ocupa quase toda a altura da imagem; embaixo é cortada RETA na horizontal na altura do quadril, encostada na borda de baixo. Só a pessoa: sem mesa, sem cadeira, sem pernas. Mãos e tudo o que elas seguram ficam ACIMA do umbigo, bem visíveis. Proporção de adulto, igual à do sprite. Contorno escuro, cel com uma sombra, sem halo nem contorno claro. Mulher negra de cabelo grisalho curto e crespo, óculos vermelhos, blazer amarelo, crachá azul. Tronco em três quartos virado para a DIREITA da imagem, rosto voltado para nós com sorriso leve de boca fechada. Uma mão segura uma caneta apoiada sobre o caderno vinho ABERTO, na altura do peito baixo; a outra gesticula de palma aberta, explicando."
+ },
+ {
+  "id": "s_legado",
+  "refs": [
+   "game/images/characters/co_legado/neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Sprite de visual novel, retrato 2:3 (1024x1536), PNG com fundo totalmente transparente. A imagem 1 é a personagem: mantenha EXATAMENTE a mesma pessoa, rosto, cabelo, corpo, roupa, cores e acessórios. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: pessoa SENTADA atrás de uma mesa que NÃO aparece. A figura vai do topo da cabeça até o quadril e ocupa quase toda a altura da imagem; embaixo é cortada RETA na horizontal na altura do quadril, encostada na borda de baixo. Só a pessoa: sem mesa, sem cadeira, sem pernas. Mãos e tudo o que elas seguram ficam ACIMA do umbigo, bem visíveis. Proporção de adulto, igual à do sprite. Contorno escuro, cel com uma sombra, sem halo nem contorno claro. Homem mais velho de cabelo grisalho e bigode, camisa azul de manga curta, colete cinza, óculos no cordão. Recostado, tronco em três quartos virado para a ESQUERDA da imagem, rosto voltado para nós, meio sorriso irônico de boca fechada. As duas mãos em volta da caneca branca de listra azul, na altura do peito baixo."
+ },
+ {
+  "id": "s_dev",
+  "refs": [
+   "game/images/characters/co_dev/neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Sprite de visual novel, retrato 2:3 (1024x1536), PNG com fundo totalmente transparente. A imagem 1 é a personagem: mantenha EXATAMENTE a mesma pessoa, rosto, cabelo, corpo, roupa, cores e acessórios. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: pessoa SENTADA atrás de uma mesa que NÃO aparece. A figura vai do topo da cabeça até o quadril e ocupa quase toda a altura da imagem; embaixo é cortada RETA na horizontal na altura do quadril, encostada na borda de baixo. Só a pessoa: sem mesa, sem cadeira, sem pernas. Mãos e tudo o que elas seguram ficam ACIMA do umbigo, bem visíveis. Proporção de adulto, igual à do sprite. Contorno escuro, cel com uma sombra, sem halo nem contorno claro. Rapaz de cabelo escuro preso atrás, casaco verde com capuz, camiseta preta, fone preto no pescoço. Inclinado para a frente, à vontade, tronco em três quartos virado para a ESQUERDA da imagem, rosto voltado para nós, sorriso animado de boca fechada. Um antebraço dobrado à frente do corpo e a outra mão erguida na altura do ombro com o indicador para cima, no meio de uma ideia."
+ },
+ {
+  "id": "s_qualidade",
+  "refs": [
+   "game/images/characters/co_qualidade/neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Sprite de visual novel, retrato 2:3 (1024x1536), PNG com fundo totalmente transparente. A imagem 1 é a personagem: mantenha EXATAMENTE a mesma pessoa, rosto, cabelo, corpo, roupa, cores e acessórios. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: pessoa SENTADA atrás de uma mesa que NÃO aparece. A figura vai do topo da cabeça até o quadril e ocupa quase toda a altura da imagem; embaixo é cortada RETA na horizontal na altura do quadril, encostada na borda de baixo. Só a pessoa: sem mesa, sem cadeira, sem pernas. Mãos e tudo o que elas seguram ficam ACIMA do umbigo, bem visíveis. Proporção de adulto, igual à do sprite. Contorno escuro, cel com uma sombra, sem halo nem contorno claro. Mulher de cabelo loiro claro curto e repicado, olhos azuis, camisa xadrez vinho aberta sobre camiseta cinza, crachá no bolso. Tronco em três quartos virado para a DIREITA da imagem, rosto voltado para nós, sorriso seguro de boca fechada. Segura o tablet preto com uma lista de verificação, inclinado na altura do peito baixo, e aponta para ele com a caneta branca."
+ },
+ {
+  "id": "quadro",
+  "refs": [
+   "game/images/bg/compasso_escritorio_tarde.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ],
+  "prompt": "Um QUADRO BRANCO SOBRE RODAS, para o escritório da imagem 1. Objeto inteiro, visto em três quartos leve pela direita (o lado esquerdo do quadro mais perto e maior), moldura de alumínio cinza, painel branco LIMPO e liso sem nada escrito, calha com três canetas e apagador, pés metálicos em T com quatro rodízios pretos. O quadro ocupa 90% da altura da imagem. Imagem horizontal 1536x1024. Fundo magenta puro e liso #FF00FF em toda a área vazia, inclusive nos vãos, sem sombra no chão e sem reflexo magenta no objeto. Contorno escuro com leve textura de lápis, cores suaves, sombra em um tom, igual à referência. Sem pessoas, sem texto legível, sem logotipo."
+ },
+ {
+  "id": "monitores",
+  "refs": [
+   "game/images/planos/compasso_chegada.webp",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ],
+  "prompt": "Uma MESA DE TRABALHO vista de FRENTE POR TRÁS DOS MONITORES, para o andar da imagem 1: primeiro plano de visual novel, para pessoas ficarem do lado de lá olhando para as telas. Imagem horizontal 16:9, 1672x941. A borda de lá do tampo claro cruza a imagem numa diagonal suave, de 70% da altura à esquerda a 64% à direita, e o tampo cobre tudo daí para baixo. Sobre ele, DOIS MONITORES pretos vistos por trás, em três quartos: o da ESQUERDA, de 4% a 25% da largura, topo a 44% da altura; o da DIREITA, de 72% a 97% da largura, topo a 38%; o MEIO, entre 27% e 70%, fica livre acima do tampo. Pés dos monitores, cabos presos com velcro, uma luminária baixa apagada à direita, um caderno e um porta-canetas no meio do tampo. Fundo magenta puro e liso #FF00FF em toda a área vazia, inclusive nos vãos, sem sombra no chão e sem reflexo magenta no objeto. Contorno escuro com leve textura de lápis, cores suaves, sombra em um tom, igual à referência. Sem pessoas, sem texto legível, sem logotipo."
+ },
+ {
+  "id": "bolo",
+  "refs": [
+   "game/images/bg/compasso_escritorio_festa.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ],
+  "prompt": "FOLHA DE DUAS PEÇAS para a festa da imagem 1, imagem horizontal 1536x1024, com pelo menos 100 px de magenta entre elas. PEÇA 1, à esquerda, 900 px de largura: um CARRINHO de escritório de duas prateleiras com rodízios, visto em três quartos; em cima, um bolo retangular grande cuja cobertura imita uma tela de computador antiga (retângulo cinza, barra azul em degradê no topo, linhas de tabela sem texto, um campo vazio), velas apagadas, pilha de pratinhos, garfos e copos de papel; embaixo, guardanapos e duas garrafas de refrigerante sem marca. PEÇA 2, à direita, 420 px de largura: três balões (laranja, azul, rosa) presos por fitas a um peso, altura toda. Fundo magenta puro e liso #FF00FF em toda a área vazia, inclusive nos vãos, sem sombra no chão e sem reflexo magenta no objeto. Contorno escuro com leve textura de lápis, cores suaves, sombra em um tom, igual à referência. Sem pessoas, sem texto legível, sem logotipo."
+ },
+ {
+  "id": "ilha_gente",
+  "refs": [
+   "staging/ilha/out.png",
+   "game/images/characters/co_legado/neutral.png",
+   "game/images/characters/co_qualidade/neutral.png"
+  ],
+  "prompt": "Edite a imagem 1 (sala de reunião, 1672x941) acrescentando DUAS pessoas sentadas nas duas cadeiras mais PRÓXIMAS da câmera. Na cadeira da DIREITA, o homem da imagem 2 (bigode, colete cinza): sentado, recostado, tronco virado para a mesa e para nós, segurando a caneca branca de listra azul com as duas mãos na altura do peito. Na cadeira da ESQUERDA, a mulher da imagem 3 (cabelo loiro curto, camisa xadrez vinho): sentada, inclinada para a mesa, segurando o tablet preto em pé sobre as pernas, caneta na outra mão. Escala de adulto sentado nessas cadeiras: a cabeça inteira fica acima do encosto, com o topo do cabelo perto de 31% da altura da imagem; os joelhos entram embaixo do tampo e os pés ficam no carpete. As pessoas têm proporção de adulto, contorno escuro, cel com uma sombra, exatamente o mesmo rosto, cabelo, corpo, roupa e cores das imagens delas; rosto voltado para nós, olhos abertos, boca fechada. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, luz nem cores, não recentre, não corte. Mesmo traço. Sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "ilha_recorte",
+  "refs": [],
+  "depends": "ilha_gente",
+  "prompt": "Edite a imagem 1: mantenha SOMENTE as DUAS PESSOAS sentadas e as duas cadeiras em que elas estão (com rodízios) e pinte TODO o resto de magenta puro e liso #FF00FF, inclusive nos vãos. O que fica continua EXATAMENTE no mesmo lugar, tamanho, forma e cor de pixels, com bordas nítidas e completas. Não recentre, não redimensione, não acrescente nada, sem reflexo magenta. Saída em 1672x941."
+ },
+ {
+  "id": "neide_limpo",
+  "refs": [
+   "staging/neide/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (sala de servidores, 1672x941): RETIRE só o rack antigo BEGE e a sombra dele. No lugar aparece o que estava atrás: a fileira de racks pretos em fuga, completa até o piso, e o piso elevado perfurado. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, luz nem cores, não recentre, não corte. Mesmo traço. Sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "p_legado_apoiado",
+  "refs": [
+   "game/images/characters/co_legado/neutral.png",
+   "game/images/characters/co_legado/chegada.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Sprite de visual novel, retrato 2:3 (1024x1536), PNG com fundo totalmente transparente. As imagens 1 e 2 são o personagem: mantenha EXATAMENTE rosto, bigode, cabelo grisalho, óculos no cordão, camisa azul de manga curta, colete cinza, calça bege, sapatos e cores. A última imagem é só referência de traço. POSE NOVA, de pé, corpo inteiro: ele está APOIADO num móvel da altura do peito que NÃO aparece, ao lado DIREITO da imagem: o antebraço do lado direito da imagem dobrado e deitado na horizontal, na altura do peito, com a mão espalmada para baixo, como quem descansa o braço em cima de uma máquina querida; a outra mão segura a caneca branca de listra azul junto da cintura. Corpo um pouco inclinado para a direita, pernas cruzadas nos tornozelos, rosto voltado para nós, sorriso orgulhoso de boca fechada. Figura com cerca de 1490 px de altura, pés a 22 px da base, braços inteiros dentro da imagem. Só ele, sem móvel, sem halo. Proporção de adulto com 7,5 cabeças; contorno escuro, cel com uma sombra."
+ },
+ {
+  "id": "p_qualidade_quadro",
+  "refs": [
+   "game/images/characters/co_qualidade/neutral.png",
+   "game/images/characters/co_qualidade/thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Sprite de visual novel, retrato 2:3 (1024x1536), PNG com fundo totalmente transparente. As imagens 1 e 2 são a personagem: mantenha EXATAMENTE rosto, cabelo loiro curto repicado, camisa xadrez vinho, camiseta cinza, crachá, calça escura, botas e cores. A última imagem é só referência de traço. POSE NOVA, de pé, corpo inteiro: ela ESCREVE num quadro que NÃO aparece, do lado ESQUERDO da imagem. Corpo em três quartos de costas para nós, virado para a esquerda; o braço do lado esquerdo estendido para cima e para a esquerda, na altura da testa, com uma caneta de quadro azul; a cabeça VIRADA PARA TRÁS por cima do ombro, rosto em três quartos bem visível, olhando para nós, sorriso de boca fechada. O tablet preto fica embaixo do outro braço. Figura com cerca de 1490 px de altura, pés a 22 px da base, braços inteiros dentro da imagem. Só ela, sem quadro, sem halo. Proporção de adulto com 7,5 cabeças; contorno escuro, cel com uma sombra."
+ },
+ {
+  "id": "p_dev_celular",
+  "refs": [
+   "game/images/characters/co_dev/neutral.png",
+   "game/images/characters/co_dev/thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "Sprite de visual novel, retrato 2:3 (1024x1536), PNG com fundo totalmente transparente. As imagens 1 e 2 são o personagem: mantenha EXATAMENTE rosto, cabelo escuro preso, casaco verde, camiseta preta, fone no pescoço, calça cinza, tênis branco e cores. A última imagem é só referência de traço. POSE NOVA, de pé, corpo inteiro: ele MOSTRA O CELULAR para nós. O braço do lado direito da imagem dobrado, com o celular na altura do ombro e a TELA virada para nós (tela escura com linhas claras de código, sem texto legível); a outra mão aponta para a tela com o indicador. Tronco um pouco inclinado para a frente, rosto voltado para nós, sorriso maroto de boca fechada. Figura com cerca de 1490 px de altura, pés a 22 px da base, braços inteiros dentro da imagem. Só ele, sem cenário, sem halo. Proporção de adulto com 7,5 cabeças; contorno escuro, cel com uma sombra."
+ },
+ {
+  "id": "compasso_tarde",
+  "refs": [
+   "game/images/planos/compasso_chegada_fundo.webp",
+   "game/images/bg/compasso_escritorio_tarde_ocupado.png"
+  ],
+  "prompt": "Edite a imagem 1 (andar de escritório, de manhã) para o FIM DA TARDE do mesmo dia, com a luz quente e baixa da tarde: faixas de sol alaranjadas e compridas no carpete, céu dourado claro com nuvens rosadas sobre a mesma cidade e o mesmo morro, interior um pouco mais escuro e azulado na sombra. A imagem 2 é o mesmo andar à tarde, para o carpete. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, não recentre, não corte. Mesmo traço. Sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "compasso_noite",
+  "refs": [
+   "game/images/planos/compasso_chegada_fundo.webp",
+   "game/images/bg/compasso_escritorio_noite_ocupado.png"
+  ],
+  "prompt": "Edite a imagem 1 (andar de escritório, de manhã) para a NOITE: céu azul-escuro, a mesma cidade com janelas acesas e o mesmo morro em silhueta com o Cristo iluminado pequeno, reflexo discreto do teto nos vidros, luminárias do teto acesas mais fracas, interior escuro e frio, sem faixas de sol no carpete, e ninguém nas mesas do fundo (só cadeiras). A imagem 2 é o mesmo andar à noite, para a paleta. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, não recentre, não corte. Mesmo traço. Sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "ilha_meio",
+  "refs": [
+   "staging/ilha/out.png"
+  ],
+  "prompt": "Edite a imagem 1: mantenha SOMENTE a MESA com tudo o que está sobre ela (notebook, jarra, copos, papéis) e os pés da mesa; as cadeiras saem e pinte TODO o resto de magenta puro e liso #FF00FF, inclusive nos vãos. O que fica continua EXATAMENTE no mesmo lugar, tamanho, forma e cor de pixels, com bordas nítidas e completas. Não recentre, não redimensione, não acrescente nada, sem sombra solta e sem reflexo magenta. Saída em 1672x941."
+ },
+ {
+  "id": "ilha_limpo",
+  "refs": [
+   "staging/ilha/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (1672x941): RETIRE a mesa inteira, os objetos sobre ela e a sombra dela. No lugar aparecem o carpete com as faixas de sol, a parte de baixo da porta e da parede de vidro e as cadeiras completas, nos mesmos lugares. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, luz nem cores, não recentre, não corte. Mesmo traço. Sem pessoas, sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "central_meio",
+  "refs": [
+   "staging/central/out.png"
+  ],
+  "prompt": "Edite a imagem 1: mantenha SOMENTE a mesa de madeira da frente com os dois monitores, telefone, teclado e post-it e pinte TODO o resto de magenta puro e liso #FF00FF, inclusive nos vãos. O que fica continua EXATAMENTE no mesmo lugar, tamanho, forma e cor de pixels, com bordas nítidas e completas. Não recentre, não redimensione, não acrescente nada, sem sombra solta e sem reflexo magenta. Saída em 1672x941."
+ },
+ {
+  "id": "central_limpo",
+  "refs": [
+   "staging/central/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (1672x941): RETIRE a mesa de madeira da frente com os monitores, o telefone, o teclado e o post-it. No lugar aparecem as divisórias azuis completas, as baias do fundo, o carpete e a cadeira azul completa, no mesmo lugar. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, luz nem cores, não recentre, não corte. Mesmo traço. Sem pessoas, sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "copa_meio",
+  "refs": [
+   "staging/copa/out.png"
+  ],
+  "prompt": "Edite a imagem 1: mantenha SOMENTE a bancada da frente com a máquina de expresso, o moedor, as xícaras e o prato de pães de queijo e pinte TODO o resto de magenta puro e liso #FF00FF, inclusive nos vãos. O que fica continua EXATAMENTE no mesmo lugar, tamanho, forma e cor de pixels, com bordas nítidas e completas. Não recentre, não redimensione, não acrescente nada, sem sombra solta e sem reflexo magenta. Saída em 1672x941."
+ },
+ {
+  "id": "copa_limpo",
+  "refs": [
+   "staging/copa/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (1672x941): RETIRE a bancada da frente com a máquina de expresso, as xícaras e o prato. No lugar aparecem o piso claro da copa com faixas de sol, a parede e a janela inteira, e a mesinha com as duas cadeiras completas. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, luz nem cores, não recentre, não corte. Mesmo traço. Sem pessoas, sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "janela_meio",
+  "refs": [
+   "staging/janela/out.png"
+  ],
+  "prompt": "Edite a imagem 1: mantenha SOMENTE a MESA REDONDA com o pé central e os objetos sobre ela e a cadeira da DIREITA mais perto da câmera; as duas cadeiras de trás saem e pinte TODO o resto de magenta puro e liso #FF00FF, inclusive nos vãos. O que fica continua EXATAMENTE no mesmo lugar, tamanho, forma e cor de pixels, com bordas nítidas e completas. Não recentre, não redimensione, não acrescente nada, sem sombra solta e sem reflexo magenta. Saída em 1672x941."
+ },
+ {
+  "id": "janela_limpo",
+  "refs": [
+   "staging/janela/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (1672x941): RETIRE a mesa redonda com os objetos e a cadeira preta mais perto da câmera, à direita. No lugar aparecem o carpete com as faixas de sol, a parede baixa das janelas e as duas cadeiras de trás completas, nos mesmos lugares. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, luz nem cores, não recentre, não corte. Mesmo traço. Sem pessoas, sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "refeitorio_meio",
+  "refs": [
+   "staging/refeitorio/out.png"
+  ],
+  "prompt": "Edite a imagem 1: mantenha SOMENTE a mesa de madeira da FRENTE com as três bandejas e pinte TODO o resto de magenta puro e liso #FF00FF, inclusive nos vãos. O que fica continua EXATAMENTE no mesmo lugar, tamanho, forma e cor de pixels, com bordas nítidas e completas. Não recentre, não redimensione, não acrescente nada, sem sombra solta e sem reflexo magenta. Saída em 1672x941."
+ },
+ {
+  "id": "refeitorio_limpo",
+  "refs": [
+   "staging/refeitorio/out.png"
+  ],
+  "prompt": "Edite a imagem 1 (1672x941): RETIRE a mesa da frente com as três bandejas. No lugar aparece o piso claro do refeitório, com a base dos janelões completa e as mesas de trás inteiras, nos mesmos lugares. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, luz nem cores, não recentre, não corte. Mesmo traço. Sem pessoas, sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "neide_meio",
+  "refs": [
+   "staging/neide/out.png"
+  ],
+  "prompt": "Edite a imagem 1: mantenha SOMENTE o rack antigo BEGE inteiro, com a etiqueta e os pés e pinte TODO o resto de magenta puro e liso #FF00FF, inclusive nos vãos. O que fica continua EXATAMENTE no mesmo lugar, tamanho, forma e cor de pixels, com bordas nítidas e completas. Não recentre, não redimensione, não acrescente nada, sem sombra solta e sem reflexo magenta. Saída em 1672x941."
+ },
+ {
+  "id": "neusa",
+  "refs": [
+   "staging/central/out.png",
+   "docs/arte/referencias/estilo-c-emily.png",
+   "docs/arte/referencias/estilo-c-rostos.png"
+  ],
+  "prompt": "Edite a imagem 1 (central de atendimento, 1672x941) acrescentando UMA atendente. Mulher parda de uns 50 anos, cabelo castanho com fios grisalhos preso num coque baixo, óculos de leitura na ponta do nariz, cardigã azul-petróleo sobre blusa clara, crachá; expressão atenta e paciente. Pessoa no MESMO traço das personagens das imagens 2 e 3 (contorno escuro com leve textura, pele chapada com uma sombra, nariz como traço curto, proporção de adulto), mas SEM copiar nenhuma delas: é outra pessoa. Está sentada na cadeira azul da esquerda, virada para os monitores, vista de lado em três quartos de costas: aparecem o perfil do rosto, o ombro e o braço de cá; mãos no teclado, que ela alcança. Headset preto com microfone. Topo da cabeça a 24% da altura da imagem; o encosto da cadeira cobre parte das costas. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, luz nem cores, não recentre, não corte. Mesmo traço. Sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "neusa_recorte",
+  "refs": [],
+  "depends": "neusa",
+  "prompt": "Edite a imagem 1: mantenha SOMENTE a ATENDENTE com o headset e a cadeira azul em que ela está sentada e pinte TODO o resto de magenta puro e liso #FF00FF, inclusive nos vãos. O que fica continua EXATAMENTE no mesmo lugar, tamanho, forma e cor de pixels, com bordas nítidas e completas. Não recentre, não redimensione, não acrescente nada, sem sombra solta e sem reflexo magenta. Saída em 1672x941."
+ },
+ {
+  "id": "paulo",
+  "refs": [
+   "staging/central/out.png",
+   "docs/arte/referencias/estilo-c-emily.png",
+   "docs/arte/referencias/estilo-c-rostos.png"
+  ],
+  "prompt": "Edite a imagem 1 (central de atendimento, 1672x941) acrescentando UM atendente. Rapaz negro de uns 24 anos, cabelo crespo curto com laterais baixas, camisa polo cor de tijolo, crachá; expressão concentrada, boca entreaberta falando ao microfone. Pessoa no MESMO traço das personagens das imagens 2 e 3 (contorno escuro com leve textura, pele chapada com uma sombra, nariz como traço curto, proporção de adulto), mas SEM copiar nenhuma delas: é outra pessoa. Está sentada na cadeira azul da esquerda, virada para os monitores, vista de lado em três quartos de costas: aparecem o perfil do rosto, o ombro e o braço de cá; mãos no teclado, que ela alcança. Headset preto com microfone. Topo da cabeça a 24% da altura da imagem; o encosto da cadeira cobre parte das costas. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, luz nem cores, não recentre, não corte. Mesmo traço. Sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "paulo_recorte",
+  "refs": [],
+  "depends": "paulo",
+  "prompt": "Edite a imagem 1: mantenha SOMENTE o ATENDENTE com o headset e a cadeira azul em que ele está sentado e pinte TODO o resto de magenta puro e liso #FF00FF, inclusive nos vãos. O que fica continua EXATAMENTE no mesmo lugar, tamanho, forma e cor de pixels, com bordas nítidas e completas. Não recentre, não redimensione, não acrescente nada, sem sombra solta e sem reflexo magenta. Saída em 1672x941."
+ },
+ {
+  "id": "expr1",
+  "refs": [
+   "staging/expr/expr1.png"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel, uma por célula de 512x512. Em cada cabeça mude SOMENTE a expressão do rosto (sobrancelhas, olhos e boca), assim: linha 1, coluna 1 (mulher de óculos vermelhos): PENSATIVA: olhar desviado para o lado e um pouco para cima, uma sobrancelha mais alta que a outra, boca fechada, pequena e puxada para um lado; linha 1, coluna 2 (mulher de óculos vermelhos): SÉRIA: olhar direto para nós, sobrancelhas baixas e um pouco franzidas, boca fechada e reta, sem sorriso; linha 2, coluna 1 (homem de bigode): PENSATIVA: olhar desviado para o lado e um pouco para cima, uma sobrancelha mais alta que a outra, boca fechada, pequena e puxada para um lado; linha 2, coluna 2 (homem de bigode): SÉRIA: olhar direto para nós, sobrancelhas baixas e um pouco franzidas, boca fechada e reta, sem sorriso; linha 3, coluna 1 (rapaz de cabelo preso): PENSATIVA: olhar desviado para o lado e um pouco para cima, uma sobrancelha mais alta que a outra, boca fechada, pequena e puxada para um lado; linha 3, coluna 2 (rapaz de cabelo preso): SÉRIA: olhar direto para nós, sobrancelhas baixas e um pouco franzidas, boca fechada e reta, sem sorriso. A diferença precisa ser clara mesmo em tamanho pequeno. Cabelo, orelhas, óculos, bigode, barba, brincos, contorno do rosto, pescoço, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço. Não gire a cabeça, não recentre, não redimensione, sem halo, sem texto. Saída em 1024x1536."
+ },
+ {
+  "id": "expr2",
+  "refs": [
+   "staging/expr/expr2.png"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x512 com cabeças de personagens de visual novel, uma por célula de 512x512. Em cada cabeça mude SOMENTE a expressão do rosto (sobrancelhas, olhos e boca), assim: linha 1, coluna 1 (mulher loira): PENSATIVA: olhar desviado para o lado e um pouco para cima, uma sobrancelha mais alta que a outra, boca fechada, pequena e puxada para um lado; linha 1, coluna 2 (mulher loira): SÉRIA: olhar direto para nós, sobrancelhas baixas e um pouco franzidas, boca fechada e reta, sem sorriso. A diferença precisa ser clara mesmo em tamanho pequeno. Cabelo, orelhas, óculos, bigode, barba, brincos, contorno do rosto, pescoço, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço. Não gire a cabeça, não recentre, não redimensione, sem halo, sem texto. Saída em 1024x512."
+ },
+ {
+  "id": "janela_tarde",
+  "refs": [
+   "staging/janela_limpo/out.png",
+   "game/images/bg/compasso_escritorio_tarde_ocupado.png"
+  ],
+  "prompt": "Edite a imagem 1 (andar de escritório, de manhã) para o FIM DA TARDE do mesmo dia: faixas de sol alaranjadas e compridas no carpete, céu dourado claro com nuvens rosadas sobre a mesma cidade e o mesmo morro, interior um pouco mais escuro e azulado na sombra. A imagem 2 é o mesmo andar à tarde, para o carpete e a paleta. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo nem objetos, não recentre, não corte. Mesmo traço. Sem pessoas, sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "janela_noite",
+  "refs": [
+   "staging/janela_limpo/out.png",
+   "game/images/bg/compasso_escritorio_noite_ocupado.png"
+  ],
+  "prompt": "Edite a imagem 1 (andar de escritório, de manhã) para a NOITE: céu azul-escuro, a mesma cidade com janelas acesas e o mesmo morro em silhueta com o Cristo iluminado pequeno, luminárias do teto acesas mais fracas, interior escuro e frio, sem faixas de sol no carpete. A imagem 2 é o mesmo andar à noite, para a paleta. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo nem objetos, não recentre, não corte. Mesmo traço. Sem pessoas, sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "arquivo",
+  "refs": [
+   "game/images/bg/sala_arquivo_tarde.png",
+   "docs/arte/referencias/estilo-c-escritorio.png"
+  ],
+  "prompt": "A imagem 1 é a sala de arquivo de uma empresa, no fim da tarde. Desenhe a MESMA sala (estantes de aço cinza com caixas de papelão e pastas suspensas, parede verde-azulada, piso de madeira, janela basculante com pôr do sol, luz laranja) de outro ponto: a câmera está entre as estantes, a 1,45 m do chão, em três quartos, e o corredor de estantes foge fundo para a DIREITA, com ponto de fuga a 66% da largura e horizonte a 34% da altura. As estantes da ESQUERDA são altas, enormes perto de nós e cada vez menores. No fim do corredor, a porta aberta com luz do prédio. NO MEIO DO CORREDOR, uma MESA de consulta de madeira em três quartos, como uma ilha: o tampo vai de 24% a 72% da largura, a borda de lá a 57% da altura e a de cá a 80%. Sobre ela, um manual grosso encadernado em espiral ABERTO com páginas de quadradinhos e linhas sem texto, uma luminária de mesa acesa de cúpula verde à direita, uma caixa de papelão aberta com pastas à esquerda. Atrás da mesa, piso livre para duas pessoas de pé. Partículas de poeira na faixa de sol. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura. SEM PESSOAS. Imagem horizontal 16:9, 1672x941. A última imagem anexada é só referência de traço: não copie pessoas nem objetos dela."
+ },
+ {
+  "id": "arquivo_meio",
+  "refs": [],
+  "depends": "arquivo",
+  "prompt": "Edite a imagem 1: mantenha SOMENTE a MESA com tudo o que está sobre ela (manual, luminária, caixa) e os pés da mesa e pinte TODO o resto de magenta puro e liso #FF00FF, inclusive nos vãos. O que fica continua EXATAMENTE no mesmo lugar, tamanho, forma e cor de pixels, com bordas nítidas e completas. Não recentre, não redimensione, não acrescente nada, sem sombra solta e sem reflexo magenta. Saída em 1672x941."
+ },
+ {
+  "id": "arquivo_limpo",
+  "refs": [
+   "staging/arquivo/out.png"
+  ],
+  "depends": "arquivo",
+  "prompt": "Edite a imagem 1 (1672x941): RETIRE a mesa com o manual, a luminária e a caixa que está sobre ela, e a sombra dela. No lugar aparecem o piso de madeira com as faixas de sol e a base das estantes completa. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo, luz nem cores, não recentre, não corte. Mesmo traço. Sem pessoas, sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "expr3",
+  "refs": [
+   "staging/expr/expr3.png"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x1024 com cabeças de personagens de visual novel, uma por célula de 512x512. Em cada cabeça mude SOMENTE a expressão do rosto (sobrancelhas, olhos e boca), assim: linha 1, coluna 1 (mulher loira): PENSATIVA: olhar desviado para o lado e um pouco para cima, uma sobrancelha mais alta que a outra, boca fechada, pequena e puxada para um lado; linha 1, coluna 2 (mulher loira): SÉRIA: olhar direto para nós, sobrancelhas baixas e um pouco franzidas, boca fechada e reta, sem sorriso; linha 2, coluna 1 (homem de bigode): PENSATIVA: olhar desviado para o lado e um pouco para cima, uma sobrancelha mais alta que a outra, boca fechada, pequena e puxada para um lado; linha 2, coluna 2 (homem de bigode): SÉRIA: olhar direto para nós, sobrancelhas baixas e um pouco franzidas, boca fechada e reta, sem sorriso. A diferença precisa ser clara mesmo em tamanho pequeno. Cabelo, orelhas, óculos, bigode, barba, brincos, contorno do rosto, pescoço, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço. Não gire a cabeça, não recentre, não redimensione, sem halo, sem texto. Saída em 1024x1024."
+ },
+ {
+  "id": "expr4",
+  "refs": [
+   "staging/expr/expr4.png"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x1024 com cabeças de personagens de visual novel, uma por célula de 512x512. Em cada cabeça mude SOMENTE a expressão do rosto (sobrancelhas, olhos e boca), assim: linha 1, coluna 1 (rapaz de cabelo preso): PENSATIVA: olhar desviado para o lado e um pouco para cima, uma sobrancelha mais alta que a outra, boca fechada, pequena e puxada para um lado; linha 1, coluna 2 (rapaz de cabelo preso): SÉRIA: olhar direto para nós, sobrancelhas um pouco baixas, preocupada mas sem raiva, boca fechada e reta, sem sorriso; linha 2, coluna 1 (mulher loira): PENSATIVA: olhar desviado para o lado e um pouco para cima, uma sobrancelha mais alta que a outra, boca fechada, pequena e puxada para um lado; linha 2, coluna 2 (mulher loira): SÉRIA: olhar direto para nós, sobrancelhas um pouco baixas, preocupada mas sem raiva, boca fechada e reta, sem sorriso. A diferença precisa ser clara mesmo em tamanho pequeno. Cabelo, orelhas, óculos, bigode, barba, brincos, contorno do rosto, pescoço, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço. Não gire a cabeça, não recentre, não redimensione, sem halo, sem texto. Saída em 1024x1024."
+ },
+ {
+  "id": "expr5",
+  "refs": [
+   "staging/expr/expr5.png"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x1024 com cabeças de personagens de visual novel, uma por célula de 512x512. Em cada cabeça mude SOMENTE a expressão do rosto (sobrancelhas, olhos e boca), assim: linha 1, coluna 1 (mulher de óculos vermelhos): PENSATIVA: olhar desviado para o lado e um pouco para cima, uma sobrancelha mais alta que a outra, boca fechada, pequena e puxada para um lado; linha 1, coluna 2 (mulher de óculos vermelhos): SÉRIA: olhar direto para nós, sobrancelhas um pouco baixas, preocupada mas sem raiva, boca fechada e reta, sem sorriso; linha 2, coluna 1 (homem de bigode): PENSATIVA: olhar desviado para o lado e um pouco para cima, uma sobrancelha mais alta que a outra, boca fechada, pequena e puxada para um lado; linha 2, coluna 2 (homem de bigode): SÉRIA: olhar direto para nós, sobrancelhas um pouco baixas, preocupada mas sem raiva, boca fechada e reta, sem sorriso. A diferença precisa ser clara mesmo em tamanho pequeno. Cabelo, orelhas, óculos, bigode, barba, brincos, contorno do rosto, pescoço, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço. Não gire a cabeça, não recentre, não redimensione, sem halo, sem texto. Saída em 1024x1024."
+ },
+ {
+  "id": "rostos/folha01",
+  "refs": [
+   "staging/rostos/folha01.png"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel numa grade de 2 colunas por 3 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) os dois olhos fechados naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca trocada: se está ABERTA na imagem, fechada num sorriso leve, só com um traço, na mesma posição; se está FECHADA, aberta de leve como quem fala uma vogal curta, pequena, com interior escuro simples, na mesma posição. Barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Saída em 1024x1536."
+ },
+ {
+  "id": "rostos/folha02",
+  "refs": [
+   "staging/rostos/folha02.png"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x1024 com cabeças de personagens de visual novel numa grade de 2 colunas por 2 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) os dois olhos fechados naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca trocada: se está ABERTA na imagem, fechada num sorriso leve, só com um traço, na mesma posição; se está FECHADA, aberta de leve como quem fala uma vogal curta, pequena, com interior escuro simples, na mesma posição. Barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Saída em 1024x1024."
+ },
+ {
+  "id": "central_tarde",
+  "refs": [
+   "staging/central_limpo/out.png",
+   "game/images/evolucao/interiores/farol_central_dia_ocupado.png"
+  ],
+  "prompt": "Edite a imagem 1 (central de atendimento, de manhã) para o FIM DA TARDE do mesmo dia: céu laranja e rosado com sol baixo atrás dos mesmos prédios nas janelas, luz laranja passando pelas persianas, faixas de sol alaranjadas no piso e nas divisórias, interior um pouco mais escuro e azulado na sombra. A imagem 2 é a mesma sala no fim da tarde, para o céu e a paleta; não copie as pessoas nem as telas dela. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo nem objetos, não recentre, não corte. Mesmo traço. Sem pessoas, sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "rostos_perfil",
+  "refs": [
+   "game/images/characters/figurantes_corp/neusa.png e paulo.png, recortados em folha de 2x2"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x1024 com cabeças de personagens de visual novel numa grade de 2 colunas por 2 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) o olho visível (as cabeças estão de PERFIL) fechado naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca trocada: se está ABERTA na imagem, fechada num sorriso leve, só com um traço, na mesma posição; se está FECHADA, aberta de leve como quem fala uma vogal curta, pequena, com interior escuro simples, na mesma posição. Microfone, fone, barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Saída em 1024x1024."
+ }
+]

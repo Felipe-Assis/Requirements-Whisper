@@ -12,18 +12,24 @@ label co_11_inspecao:
     scene bg compasso_escritorio_tarde_ocupado
     with fade
 
+    $ corp_foco(0.72, 1.12, t=5.0, y=0.4, desfoque=0)
     "{i}Quinta-feira, duas da tarde. A mesa do canto virou sala de inspeção: o documento de requisitos projetado na parede, três cópias impressas e um pacote de biscoito aberto.{/i}"
 
-    show co_qualidade neutral at compasso_posicao(right_zoom)
-    with dissolve
+    $ cam25_corta()
+    scene bg compasso_escritorio_janela_tarde
+    show co_qualidade neutral at corp_pos(1240, 0.62)
+    with corte_de_plano
     co_qualidade "Boas-vindas à parte que todo mundo diz que é chata. E que mais economiza retrabalho."
-    show co_mentora neutral at compasso_posicao(left_zoom)
+    show co_mentora mesa_neutral at corp_mesa(720, 225, 0.34)
     with dissolve
+    $ corp_foco("co_mentora", 1.12)
     co_mentora "A [NOME_CO_QUALIDADE] conduz. Eu observo e dou palpite quando ela deixar."
 
-    show co_qualidade thinking at compasso_posicao(right_zoom)
+    $ corp_foco("co_qualidade", 1.12)
+    show co_qualidade thinking at corp_pos(1240, 0.62)
     $ rw_audio_direct("foco")
     co_qualidade "Checklist curto. Para cada requisito, cinco perguntas:"
+    $ cam25_sai()
     $ co_checklist_disponivel = True
     window hide
     call screen av_documento_tela(checklist_outra_rota("corporativo"))
@@ -36,7 +42,7 @@ label co_11_inspecao:
         "O que você aponta no RF-05?"
         "Faltam as condições: quem pode reabrir, até quando, se o motivo é obrigatório e o que acontece com a solução anterior." (ajuda=True, orientacao=_("A frase sobre reabrir deixa regras essenciais em aberto: perfil, prazo, motivo e destino da solução anterior. Sem essas condições não há um comportamento único para implementar e testar.")):
             $ co_acerto("co_ok_insp_ausente")
-            show co_qualidade neutral at compasso_posicao(right_zoom)
+            show co_qualidade neutral at corp_pos(1240, 0.62)
             co_qualidade "Isso. Informação ausente. A frase parece completa porque é curta, mas deixa quatro perguntas sem resposta."
         "Está completo; o desenvolvedor decide os detalhes.":
             $ co_erro("co_ok_insp_ausente")
@@ -50,13 +56,15 @@ label co_11_inspecao:
         menu (tipo="trabalho", questao="co_ok_insp_ausente"):
             "Que perguntas o requisito não responde?"
             "Quem, até quando, com qual motivo e o que acontece com a solução anterior." (ajuda=True, orientacao=_("A frase sobre reabrir deixa regras essenciais em aberto: perfil, prazo, motivo e destino da solução anterior. Sem essas condições não há um comportamento único para implementar e testar.")):
-                show co_qualidade neutral at compasso_posicao(right_zoom)
+                show co_qualidade neutral at corp_pos(1240, 0.62)
                 co_qualidade "Isso. Cada pergunta sem resposta vira uma decisão tomada às pressas por quem está codando. Agora fica anotada."
 
     $ advance_minutes(25)
+    $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Próximo."
     "\"RNF-01: A consulta do chamado deve ser rápida mesmo nos horários de pico.\""
 
+    $ cam25_sai()
     menu (tipo="trabalho", questao="co_ok_insp_ambiguo"):
         "O que fazer com o RNF-01?"
         "Trocar por 'deve ser muito rápida e eficiente'.":
@@ -67,7 +75,7 @@ label co_11_inspecao:
             co_qualidade "O Compasso lê o mesmo Oracle da central. Sem requisito, ninguém testa carga, e no pico das nove a tela do atendente trava junto."
         "Definir tempo, percentual, carga e onde medir, como fizemos na classificação." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
             $ co_acerto("co_ok_insp_ambiguo")
-            show co_qualidade neutral at compasso_posicao(right_zoom)
+            show co_qualidade neutral at corp_pos(1240, 0.62)
             co_qualidade "Isso. 3 s para 95\% das consultas, com 1.500 usuários, no pico das 9h. Agora o teste de carga tem uma meta."
 
     if not co_ok_insp_ambiguo:
@@ -75,7 +83,7 @@ label co_11_inspecao:
         menu (tipo="trabalho", questao="co_ok_insp_ambiguo"):
             "Quais palavras têm mais de uma leitura?"
             "'Rápida' e 'pico': substituir por 3 s, 95\%, 1.500 usuários, 9h." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
-                show co_qualidade neutral at compasso_posicao(right_zoom)
+                show co_qualidade neutral at corp_pos(1240, 0.62)
                 co_qualidade "Isso. Ambiguidade se resolve com número que a [NOME_CO_SUPERVISORA] e o [NOME_CO_DEV] leem igual."
 
     # Eco da caça à ambiguidade da co_09, depois da decisão para não dar a resposta.
@@ -83,11 +91,13 @@ label co_11_inspecao:
         co_qualidade "É o mesmo 'rápida' que vocês caçaram no termo de abertura. Palavra vaga volta quando alguém copia frase velha."
 
     $ advance_minutes(25)
-    show co_qualidade serious at compasso_posicao(right_zoom)
+    show co_qualidade serious at corp_pos(1240, 0.62)
+    $ corp_foco(0.60, 1.14, t=2.4, y=0.4)
     co_qualidade "Agora o que a [NOME_CO_MENTORA] anotou na segunda. Dois itens lado a lado."
     "\"RF-03: O sistema deve impedir que um chamado seja resolvido sem descrição.\""
     "\"RN-07 (herdada do SGC): chamados de Reset de senha são resolvidos automaticamente após 72 h sem retorno.\""
 
+    $ cam25_sai()
     menu (tipo="trabalho", questao="co_ok_insp_inconsistente"):
         "O que fazer com RF-03 e RN-07?"
         "Apagar a RN-07; é regra velha do legado.":
@@ -95,7 +105,7 @@ label co_11_inspecao:
             co_qualidade "Ela fecha uns 300 chamados de senha por semana. Sem ela, a fila da central volta a crescer. Regra velha tem motivo: essa nasceu de uma greve."
         "Apontar o conflito e levar a decisão à [NOME_CO_SUPERVISORA], dona da regra, com uma proposta." (ajuda=True, orientacao=_("Duas regras incompatíveis não podem ser satisfeitas ao mesmo tempo. Mostrar o conflito e consultar a dona do processo permite decidir e registrar qual comportamento deve valer.")):
             $ co_acerto("co_ok_insp_inconsistente")
-            show co_qualidade neutral at compasso_posicao(right_zoom)
+            show co_qualidade neutral at corp_pos(1240, 0.62)
             co_qualidade "Isso. Inconsistência não se resolve na mesa da equipe. Leva para quem é dona do processo, já com uma sugestão."
         "Manter as duas; o código decide qual roda primeiro.":
             $ co_erro("co_ok_insp_inconsistente")
@@ -106,11 +116,13 @@ label co_11_inspecao:
         menu (tipo="trabalho", questao="co_ok_insp_inconsistente"):
             "Quem pode decidir qual regra vale?"
             "Quem é dona do processo: a [NOME_CO_SUPERVISORA]." (ajuda=True, orientacao=_("Duas regras incompatíveis não podem ser satisfeitas ao mesmo tempo. Mostrar o conflito e consultar a dona do processo permite decidir e registrar qual comportamento deve valer.")):
-                show co_qualidade neutral at compasso_posicao(right_zoom)
+                show co_qualidade neutral at corp_pos(1240, 0.62)
                 co_qualidade "Isso. A gente mostra o conflito e uma proposta. Quem decide é quem responde pela central."
 
+    $ corp_foco("co_mentora", 1.14)
     co_mentora "Proposta: a rotina continua, mas grava uma descrição padrão e registra a ação na trilha. Manda para ela, [player_name]."
     "{i}Você escreve para [NOME_CO_SUPERVISORA] com o conflito, a proposta e o motivo. A resposta chega antes do biscoito acabar.{/i}"
+    $ cam25_sai()
 
     hide co_mentora
     hide co_qualidade
@@ -122,23 +134,30 @@ label co_11_inspecao:
     hide co_supervisora
     with dissolve
 
-    show co_mentora neutral at compasso_posicao(left_zoom)
-    show co_qualidade neutral at compasso_posicao(right_zoom)
+    # A folha da exceção entra entre as duas, sem cobrir rosto.
+    show co_mentora mesa_neutral at corp_mesa(585, 225, 0.34)
+    show co_qualidade neutral at corp_pos(1480, 0.62)
     with dissolve
+    $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Registrado. RF-03 ganha uma exceção com dona, motivo e data. Agora as duas regras falam a mesma língua."
+    $ cam25_sai()
     call vn_reacao_corporativo from _vn_corporativo_regra
 
     $ advance_minutes(30)
-    show co_qualidade thinking at compasso_posicao(right_zoom)
+    show co_qualidade thinking at corp_pos(1480, 0.62)
     $ rw_audio_direct("social")
     co_qualidade "Último, e esse é bônus. Apareceu no documento ontem à noite:"
     "\"RF-12: O Compasso deve ter um chatbot com avatar 3D para receber o solicitante.\""
+    $ corp_foco("co_qualidade", 1.14)
     co_qualidade "Autor: [NOME_CO_DEV]. Comentário dele: \"brincadeira, mas e se?\". Estranho ao contexto, sem necessidade de ninguém. Cortado."
+    $ corp_foco("co_mentora", 1.14)
     co_mentora "Ele vai reclamar no café."
+    $ corp_foco("co_qualidade", 1.18, t=1.0)
     co_qualidade "Vou registrar a reclamação. Prioridade baixa."
 
     $ advance_minutes(20)
-    show co_mentora neutral at compasso_posicao(left_zoom)
+    $ cam25_sai()
+    show co_mentora mesa_neutral at corp_mesa(585, 225, 0.34)
     co_mentora "Agora uma escrita sua. O [NOME_CO_SOLICITANTE] pediu para reabrir chamado quando a solução não funciona. Escreve o requisito e um critério de aceitação."
     co_mentora "Depois você mesmo revisa com quatro perguntas: quem age, sob quais condições, que resultado dá para observar e que caso deve ser recusado."
     "O jogo não corrige o texto. Ele guarda o que você escrever e a sua autoavaliação."
@@ -150,9 +169,12 @@ label co_11_inspecao:
     call exercicio_escrita("co_reabrir", _("A pessoa solicitante precisa reabrir um chamado resolvido quando a solução falhar. Ela deve informar o motivo; o chamado volta a Em atendimento e preserva a solução anterior no histórico."))
     $ co_sincronizar_escrita()
 
-    show co_mentora neutral at compasso_posicao(left_zoom)
-    show co_qualidade neutral at compasso_posicao(right_zoom)
-    with dissolve
+    scene bg compasso_escritorio_janela_poente
+    show co_mentora mesa_neutral at corp_mesa(720, 225, 0.34)
+    show co_qualidade neutral at corp_pos(1240, 0.62)
+    $ corp_foco(0.66, 1.12, t=0, desfoque=0)
+    with corte_de_plano
+    $ corp_foco("co_mentora", 1.14, t=3.0)
     if co_escrita_status == "rascunho":
         co_mentora "Rascunho guardado. Na próxima semana a gente lê junto com o [NOME_CO_SOLICITANTE] e vê se ele entende o mesmo que você."
     else:
@@ -160,12 +182,15 @@ label co_11_inspecao:
 
     $ co_registrar("co_reg_inspecao")
 
-    scene bg compasso_escritorio_noite
+    $ cam25_corta()
+    scene bg compasso_escritorio_janela_noite
     with fade
     $ set_time(18, 15)
-    show co_mentora neutral at compasso_posicao(left_zoom)
-    show co_qualidade neutral at compasso_posicao(right_zoom)
+    show co_mentora neutral at corp_pos(700, 0.60)
+    show co_qualidade mesa_neutral at corp_mesa(1200, 225, 0.33)
+    $ corp_foco(0.30, 1.14, t=0, desfoque=0)
     with dissolve
+    $ cam25_sai(3.5)
     "{i}Lá fora, a cidade já acendeu as luzes. O documento tem marcas em quase toda página.{/i}"
     co_qualidade "Quatro horas, três defeitos, uma regra resolvida com a dona e um avatar 3D a menos. Dia produtivo."
 
@@ -176,7 +201,8 @@ label co_11_inspecao:
             co_qualidade "É isso. Inspeção não é caça ao erro de alguém. É o documento sendo lido por mais olhos antes de virar código."
         "Sinto insegurança com tanto detalhe. Será que um dia acerto tudo?":
             $ add_friendship_point("co_mentora", 1)
-            show co_mentora serious at compasso_posicao(left_zoom)
+            show co_mentora serious at corp_pos(700, 0.60)
+            $ corp_foco("co_mentora", 1.16, t=2.0, desfoque=4.0)
             co_mentora "Ninguém revisa sozinho. Por isso a gente inspeciona junto. Eu escrevi \"o sistema deve ser ágil\" em 2009 e ninguém me demitiu."
         "Acho cansativo, mas entendo o motivo.":
             co_qualidade "Chato hoje, barato amanhã. Defeito achado no papel custa uma conversa. No código, custa uma RFC."
@@ -188,6 +214,7 @@ label co_11_inspecao:
     hide co_mentora
     hide co_qualidade
     with dissolve
+    $ cam25_sai()
     "{i}Você salva o documento revisado e fecha o notebook. Pela primeira vez, o requisito parece um acordo, não um palpite.{/i}"
 
     return

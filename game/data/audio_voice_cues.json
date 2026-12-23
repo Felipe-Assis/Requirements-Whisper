@@ -95,35 +95,35 @@
     "text": "[NOME_CO_SUPERVISORA] também viu. Ela suspira, mas não levanta da cadeira.",
     "reaction": "suspiro",
     "reason": "Suspiro escrito, dono explícito.",
-    "source": "game/story/intermissoes/corporativo/s02.rpy:97"
+    "source": "game/story/intermissoes/corporativo/s02.rpy:114"
   },
   {
     "character": "co_solicitante",
     "text": "Ele ri, termina o pão de queijo em duas mordidas e vai para o elevador com o notebook do Wellington.",
     "reaction": "risada_curta",
     "reason": "Ele ri da própria provocação à diretoria.",
-    "source": "game/story/intermissoes/corporativo/s02.rpy:133"
+    "source": "game/story/intermissoes/corporativo/s02.rpy:155"
   },
   {
     "character": "co_qualidade",
     "text": "Ela ri sozinha.",
     "reaction": "risadinha",
     "reason": "Ela ri sozinha da brincadeira anterior.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:166"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:194"
   },
   {
     "character": "co_legado",
     "text": "[NOME_CO_LEGADO] ri, tira os óculos de leitura e fica um tempo olhando para a caneca.",
     "reaction": "risada_contida",
     "reason": "Riso emocionado ao receber a caneca.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:61"
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:70"
   },
   {
     "character": "co_legado",
     "text": "A sala cai na risada. [NOME_CO_LEGADO] ri mais alto que todo mundo.",
     "reaction": "risada_aberta",
     "reason": "Texto diz que ri mais alto que a sala.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:102"
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:121"
   },
   {
     "character": "joice",
@@ -312,14 +312,14 @@
     "text": "Exatamente. Agora as exceções do UC01. O que pode dar errado quando alguém consulta?",
     "reaction": "concordancia",
     "reason": "Confirma a observação de que os atores já correspondem aos perfis de acesso e passa às exceções.",
-    "source": "game/story/rota_corporativo/co_09_historias.rpy:47"
+    "source": "game/story/rota_corporativo/co_09_historias.rpy:55"
   },
   {
     "character": "co_mentora",
     "text": "Boa, [NOME_CO_DEV]. Isso é um caso limite. [player_name], o que você propõe?",
     "reaction": "concordancia_aham",
     "reason": "Reconhece como válida a preocupação do colega com resolver chamado sem descrição; devolve a decisão ao jogador.",
-    "source": "game/story/rota_corporativo/co_09_historias.rpy:93"
+    "source": "game/story/rota_corporativo/co_09_historias.rpy:109"
   },
   {
     "character": "co_solicitante",
@@ -333,28 +333,28 @@
     "text": "Faz sentido. Até quinta, então, eu só brinco no protótipo.",
     "reaction": "concordancia",
     "reason": "Aceita aguardar a discussão da rotina de 72 horas e restringir o trabalho ao protótipo.",
-    "source": "game/story/rota_corporativo/co_09_historias.rpy:166"
+    "source": "game/story/rota_corporativo/co_09_historias.rpy:190"
   },
   {
     "character": "co_legado",
     "text": "Fechado. Vou ter que dizer menos, senão não tem caderno que chegue.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a regra proposta pelo jogador: registrar a data quando disser que uma rotina tem história.",
-    "source": "game/story/intermissoes/corporativo/mentoria.rpy:42"
+    "source": "game/story/intermissoes/corporativo/mentoria.rpy:44"
   },
   {
     "character": "co_qualidade",
     "text": "Fechado. Lista registrada na RFC.",
     "reaction": "concordancia",
     "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
-    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:133"
+    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:142"
   },
   {
     "character": "co_solicitante",
     "text": "Entendi o tamanho. Mas meu problema continua lá na Baixada.",
     "reaction": "percepcao",
     "reason": "Entende o tamanho e o efeito no prazo da integração pedida, embora preserve sua demanda; percepção sem fingir concordância total.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:163"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:188"
   },
   {
     "character": "npc_roommate",
@@ -564,70 +564,70 @@
     "text": "Isso. Fala de como o sistema se comporta, e tem número. Dá para medir e dá para reprovar.",
     "reaction": "concordancia_aham",
     "reason": "Confirma desempenho como não funcional; apenas a resposta selecionada recebe assentimento.",
-    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:66"
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:80"
   },
   {
     "character": "co_qualidade",
     "text": "Exato. Ninguém usa isso na tela. É uma cerca em volta de como a gente pode construir.",
     "reaction": "concordancia",
     "reason": "Confirma a restrição de ambiente e CAB, depois de outra pergunta e bloco de trabalho.",
-    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:87"
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:105"
   },
   {
     "character": "co_legado",
     "text": "Isso. E com a central atendendo o tempo todo, que ninguém aqui pode parar.",
     "reaction": "concordancia",
     "reason": "Concorda com a reformulação do colega: substituir aos poucos, mantendo a central aberta.",
-    "source": "game/story/rota_corporativo/co_07_cafe.rpy:63"
+    "source": "game/story/rota_corporativo/co_07_cafe.rpy:84"
   },
   {
     "character": "co_dev",
     "text": "Nome de série policial. Mas entendi: o Compasso nem precisa saber que o SGC chama \"Em atendimento\" de código 3.",
     "reaction": "percepcao",
     "reason": "Compreende que a camada traduz o código 3 do legado; gesto de descoberta, sem dizer Certo.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:70"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:78"
   },
   {
     "character": "co_qualidade",
     "text": "Isso. Cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá.",
     "reaction": "concordancia_aham",
     "reason": "Valida histórico só de inclusão no ramo que o propõe.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:104"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:117"
   },
   {
     "character": "co_dev",
     "text": "Destino e caminho. Gostei. Então eu guardo o desenho para daqui a uns anos.",
     "reaction": "concordancia",
     "reason": "Aceita guardar os microsserviços como destino e começar pelo caminho gradual.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:132"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:149"
   },
   {
     "character": "co_solicitante",
     "text": "Fechado. Pela primeira vez alguém me explica o porquê em vez de só dizer não.",
     "reaction": "concordancia_aham",
     "reason": "Confirma o acordo depois da revisão com os dois, sem prometer WhatsApp fora do ramo escolhido.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:203"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:232"
   },
   {
     "character": "co_legado",
     "text": "Isso. Primeiro você fotografa o que o sistema faz, certo ou errado. Depois mexe.",
     "reaction": "concordancia",
     "reason": "Concorda com caracterizar o comportamento antes da mudança pequena.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:48"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:58"
   },
   {
     "character": "co_dev",
     "text": "Pegou. Os testes passavam porque nenhum chamava a API direto.",
     "reaction": "percepcao",
     "reason": "Reconhece a falha descoberta no review: nenhum teste chamava a API diretamente.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:163"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:177"
   },
   {
     "character": "co_dev",
     "text": "Isso. Eu escrevi a regra onde eu via o botão. Erro meu, sem drama.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a reformulação sobre validar no servidor; não afirma correção antes de escrever o teste.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:174"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:188"
   },
   {
     "character": "developer_management",
@@ -648,14 +648,14 @@
     "text": "Olha só. Então vocês já estavam pensando nisso antes de ele perguntar.",
     "reaction": "percepcao",
     "reason": "Descobre que a inspeção fez as mesmas perguntas sobre reabertura que Wellington faria.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:85"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:98"
   },
   {
     "character": "co_solicitante",
     "text": "Fechada. Prometo.",
     "reaction": "concordancia",
     "reason": "Aceita observar a central em silêncio, sem encobrir a conversa do atendimento com mais vozes.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:98"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:117"
   },
   {
     "character": "joice",
@@ -1292,7 +1292,7 @@
     "text": "Próximo. Este é meu, confesso.",
     "reaction": "risada_contida",
     "reason": "Este é meu, confesso.",
-    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:78",
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:95",
     "curation": "e7-20261114"
   },
   {
@@ -1300,7 +1300,7 @@
     "text": "E olha, ninguém acerta tudo de primeira. Uma vez eu classifiquei \"relatório em PDF\" como restrição. Passei vergonha no CAB.",
     "reaction": "risadinha",
     "reason": "Conta um erro próprio de classificação.",
-    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:118",
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:144",
     "curation": "e7-20261114"
   },
   {
@@ -1308,7 +1308,7 @@
     "text": "Culpado. Sexta à noite, 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
     "reaction": "risada_contida",
     "reason": "Culpado. Sexta à noite, 2010.",
-    "source": "game/story/rota_corporativo/co_07_cafe.rpy:24",
+    "source": "game/story/rota_corporativo/co_07_cafe.rpy:33",
     "curation": "e7-20261114"
   },
   {
@@ -1316,7 +1316,7 @@
     "text": "O servidor esquentava e desmaiava. A gente fez um cartaz, ela virou nossa maior aliada, e o servidor ganhou o nome dela.",
     "reaction": "risadinha",
     "reason": "Anedota do servidor que desmaiava.",
-    "source": "game/story/rota_corporativo/co_07_cafe.rpy:50",
+    "source": "game/story/rota_corporativo/co_07_cafe.rpy:66",
     "curation": "e7-20261114"
   },
   {
@@ -1324,7 +1324,7 @@
     "text": "Obrigado, pessoal. E até março eu prometo responder qualquer pergunta. Até as bobas.",
     "reaction": "risadinha",
     "reason": "Promete responder até as perguntas bobas.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:98",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:116",
     "curation": "e7-20261114"
   },
   {
@@ -1332,7 +1332,7 @@
     "text": "Ri, mas a pergunta é séria. Precisamos guardar o que vocês dois sabem.",
     "reaction": "risadinha",
     "reason": "Ri, mas a pergunta é séria.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:104",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:124",
     "curation": "e7-20261114"
   },
   {
@@ -1340,7 +1340,7 @@
     "text": "Te mando o modelo. É menos chato do que parece.",
     "reaction": "risadinha",
     "reason": "É menos chato do que parece.",
-    "source": "game/story/rota_corporativo/co_15_gestao.rpy:87",
+    "source": "game/story/rota_corporativo/co_15_gestao.rpy:98",
     "curation": "e7-20261114"
   },
   {
@@ -1348,7 +1348,7 @@
     "text": "Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:135",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:153",
     "curation": "e7-20261114"
   },
   {
@@ -1356,7 +1356,7 @@
     "text": "Vão para casa. A Tia Neide e eu cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:179",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:205",
     "curation": "e7-20261114"
   },
   {
@@ -1364,7 +1364,7 @@
     "text": "A gente olhou, entendeu e riu. Apelidou de 'hora do Norte'. Virou piada de corredor.",
     "reaction": "risadinha",
     "reason": "Lembra que todos riram da hora do Norte.",
-    "source": "game/story/intermissoes/corporativo/mentoria.rpy:107",
+    "source": "game/story/intermissoes/corporativo/mentoria.rpy:118",
     "curation": "e7-20261114"
   },
   {
@@ -1372,7 +1372,7 @@
     "text": "A réplica na Tia Neide. Pelo menos três relatórios leem dela, e eu não juro que são só três.",
     "reaction": "risadinha",
     "reason": "Não juro que são só três.",
-    "source": "game/story/intermissoes/corporativo/mentoria.rpy:190",
+    "source": "game/story/intermissoes/corporativo/mentoria.rpy:214",
     "curation": "e7-20261114"
   },
   {
@@ -1380,7 +1380,7 @@
     "text": "Em 2016 a gente chamava de reescrita e prometia tudo para um sábado. Deu catorze meses e uma caixa de CDs no arquivo.",
     "reaction": "risada_contida",
     "reason": "Catorze meses e uma caixa de CDs.",
-    "source": "game/story/intermissoes/corporativo/s04.rpy:37",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:39",
     "curation": "e7-20261114"
   },
   {
@@ -1388,7 +1388,7 @@
     "text": "Perdi a reescrita, ganhei um tradutor. Camada anticorrupção parece nome de série policial.",
     "reaction": "risadinha",
     "reason": "Nome de série policial.",
-    "source": "game/story/intermissoes/corporativo/s04.rpy:154",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:182",
     "curation": "e7-20261114"
   },
   {
@@ -1396,7 +1396,7 @@
     "text": "Boas-vindas ao templo. Brincadeira. É só uma sala com mesa comprida e café ruim.",
     "reaction": "risadinha",
     "reason": "Boas-vindas ao templo. Brincadeira.",
-    "source": "game/story/intermissoes/corporativo/s05.rpy:180",
+    "source": "game/story/intermissoes/corporativo/s05.rpy:208",
     "curation": "e7-20261114"
   },
   {
@@ -1404,7 +1404,7 @@
     "text": "E valeu de novo pela revisão de segunda. Eu tinha trancado a porta da frente e deixado a dos fundos aberta.",
     "reaction": "risada_contida",
     "reason": "Porta da frente trancada e a dos fundos aberta.",
-    "source": "game/story/intermissoes/corporativo/s06.rpy:40",
+    "source": "game/story/intermissoes/corporativo/s06.rpy:44",
     "curation": "e7-20261114"
   },
   {
@@ -1412,7 +1412,7 @@
     "text": "Não é para o treinamento de amanhã. É para eu não passar vergonha na frente do Paulo.",
     "reaction": "risada_contida",
     "reason": "Não quer passar vergonha na frente do Paulo.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:82",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:94",
     "curation": "e7-20261114"
   },
   {
@@ -1420,7 +1420,7 @@
     "text": "Integração com o RH, entrega numa sexta, pressa. A desculpa de sempre.",
     "reaction": "suspiro",
     "reason": "A desculpa de sempre.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:183",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:210",
     "curation": "e7-20261114"
   },
   {
@@ -1428,7 +1428,7 @@
     "text": "Daqui a pouco eu subo. Prometo. Está registrado, e você é testemunha.",
     "reaction": "risadinha",
     "reason": "Prometo; você é testemunha.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:216",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:246",
     "curation": "e7-20261114"
   },
   {

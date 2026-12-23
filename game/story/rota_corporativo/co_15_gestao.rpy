@@ -14,30 +14,39 @@ label co_15_gestao:
 
     "{i}Semana 5, segunda-feira. [NOME_CO_MENTORA] abre a reunião com o calendário de mudanças projetado na parede.{/i}"
 
-    show co_mentora neutral at compasso_posicao(center_zoom)
+    show co_mentora neutral at corp_pos(700, 0.62)
     with dissolve
     co_mentora "Vamos por partes. A janela reservada para nós é no sábado da semana 8, das 0h às 4h."
     co_mentora "O CAB se reúne às quintas. Nossa RFC precisa entrar até a quinta da semana 7. Se perder, só na janela seguinte."
-    show co_qualidade serious at compasso_posicao(right_zoom)
-    with dissolve
+    scene bg torre_reuniao_mesa
+    show co_mentora neutral at torre_mesa_de_pe
+    show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
+    $ corp_foco(0.30, 1.12, t=0)
+    with corp_corte
+    $ corp_foco("co_qualidade", 1.14, t=2.6)
     co_qualidade "Uma semana para código, uma para testes e CAB, e a janela logo depois. Quem quiser mudar de ideia, muda hoje."
 
+    show co_dev mesa_thinking at corp_mesa(930, 270, 0.33)
+    with dissolve
+
+    $ corp_foco("co_mentora", 1.10)
     if co_negociacao_opcao == "investigar_agora":
-        show co_dev thinking at compasso_posicao(left_zoom)
-        with dissolve
         co_mentora "Antes, o acordo da semana passada. [NOME_CO_DEV], como foi a investigação do WhatsApp?"
+        $ corp_foco("co_dev", 1.18, t=2.0)
         co_dev "Achei os dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. O jurídico pediu 20 dias."
         co_mentora "Então seguimos o combinado. Na janela da semana 8 entram a central e o piloto da equipe do [NOME_CO_SOLICITANTE]. A liberação para todos fica para a janela seguinte."
     else:
-        show co_dev neutral at compasso_posicao(left_zoom)
-        with dissolve
         co_mentora "Antes, o acordo da semana passada: consulta e bloqueio primeiro, para todos. O WhatsApp fica para a próxima rodada, sem data."
+        show co_dev mesa_neutral at corp_mesa(930, 270, 0.33)
+        $ corp_foco("co_dev", 1.18, t=2.0)
         co_dev "O [NOME_CO_SOLICITANTE] já me perguntou quando a gente começa a investigar. Respondi: depois da janela. Ele mandou um joinha."
     $ advance_minutes(20)
 
+    $ corp_foco(0.26, 1.14)
     co_mentora "Agora a capacidade. A camada, a trilha e a reabertura de chamado já estão em andamento. Até a janela, cabem só mais dois itens grandes, e temos quatro candidatos."
     co_mentora "[player_name], monta o plano. Depois a gente confere junto."
 
+    $ cam25_sai()
     call atividade_planejamento("co_plano", CO_PLANO_ITENS, [0, 1], capacidade=2)
     $ co_plano_cobertura = _return
     $ co_plano_selecionados = list(planejamentos["co_plano"]["selecionados"])
@@ -57,9 +66,11 @@ label co_15_gestao:
         co_mentora "O comitê de produto fechou o recorte com a consulta e o bloqueio, que vieram da entrevista. A gente segue com os dois, e o seu plano fica anotado para a conversa de revisão."
     $ advance_minutes(25)
 
-    show co_qualidade thinking at compasso_posicao(right_zoom)
+    show co_qualidade mesa_thinking at corp_mesa(1500, 190, 0.48)
+    $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Próximo ponto: o CAB. [player_name], como você levaria a implantação até lá?"
 
+    $ cam25_sai()
     menu (tipo="trabalho", questao="co_ok_cab"):
         "Como levar a implantação ao CAB?"
         "Registrar uma RFC normal: o que muda, impacto, janela de sábado, testes de regressão, plano de rollback e responsáveis." (ajuda=True, orientacao=_("A RFC reúne mudança, impacto, janela, responsáveis, testes e reversão. Esses elementos permitem aprovar uma alteração sabendo como executá-la e como recuperar o serviço se houver falha.")):
@@ -68,12 +79,12 @@ label co_15_gestao:
             co_qualidade "Plano de rollback é a primeira coisa que eu leio. Se não tem, devolvo antes do CAB. Nada pessoal."
         "Pedir como mudança emergencial, para não esperar a reunião de quinta.":
             $ co_erro("co_ok_cab")
-            show co_qualidade serious at compasso_posicao(right_zoom)
+            show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
             co_qualidade "Emergencial é para restaurar serviço parado. Usar para furar fila faz o CAB desconfiar de todo pedido nosso."
             co_qualidade "Depois de 2019, toda RFC da equipe passou seis meses sendo revisada duas vezes. Não quero repetir."
         "Implantar numa terça às 15h e avisar por e-mail; é um módulo novo.":
             $ co_erro("co_ok_cab")
-            show co_qualidade serious at compasso_posicao(right_zoom)
+            show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
             co_qualidade "O Compasso lê o mesmo Oracle da central, no meio do expediente, sem plano de volta combinado."
             co_qualidade "Se travar, 140 atendentes param. E um e-mail não pergunta a ninguém se pode."
 
@@ -82,20 +93,27 @@ label co_15_gestao:
         menu (tipo="trabalho", questao="co_ok_cab"):
             "Como você reformula?"
             "O que muda, o impacto, quando, como testamos e como voltamos." (ajuda=True, orientacao=_("A RFC reúne mudança, impacto, janela, responsáveis, testes e reversão. Esses elementos permitem aprovar uma alteração sabendo como executá-la e como recuperar o serviço se houver falha.")):
-                show co_qualidade neutral at compasso_posicao(right_zoom)
+                show co_qualidade mesa_neutral at corp_mesa(1500, 190, 0.48)
                 co_qualidade "Então é uma RFC normal, com a janela de sábado, os testes de regressão, o plano de rollback e quem responde por cada passo."
                 co_qualidade "Te mando o modelo. É menos chato do que parece."
 
     "{i}Você abre o notebook na página sobre mudança controlada: RFC, CAB, janela, plano de volta, revisão depois. Pela primeira vez, a lista vira tarefa de verdade.{/i}"
     $ advance_minutes(20)
 
-    hide co_dev
-    show co_legado serious at compasso_posicao(left_zoom)
-    with dissolve
+    $ cam25_corta()
+    scene bg torre_reuniao_ilha
+    show co_mentora thinking at corp_ponta(900)
+    show co_qualidade ilha_neutral at corp_tela
+    show co_legado ilha_serious at corp_tela
+    $ cam25_foco(0.70, y=0.42, z=1.16, t=0)
+    with corp_corte
+    $ cam25_sai(2.5)
     co_legado "Agora o que me tira o sono: a carga do histórico. São 200 mil descrições do SGC indo para a tabela nova."
+    $ corp_foco("co_legado", 1.18, t=2.4, desfoque=4.0)
     co_legado "Tem texto de 2008, tem gente que colou do Word, tem campo com 4 mil caracteres. Isso aí tem história, e nem toda é bonita."
 
     # Pista do segundo encontro da mentoria (semanas 3 e 4). Fora da contagem.
+    $ cam25_sai()
     call pista_lembrar("co_p_acentos") from _pl_co15_risco
 
     menu (tipo="trabalho", questao="co_ok_risco"):
@@ -106,7 +124,7 @@ label co_15_gestao:
             co_legado "Risco comigo de sobreaviso é sorte. E sorte não entra em RFC."
         "Ensaiar a carga numa cópia de produção, definir um critério de parada e testar o script de reversão." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
             $ co_acerto("co_ok_risco")
-            show co_legado neutral at compasso_posicao(left_zoom)
+            show co_legado ilha_neutral at corp_tela
             co_legado "Isso. Com dados de verdade, não com os 50 chamados bonitinhos que o [NOME_CO_DEV] escreveu ontem."
             co_qualidade "E o critério de parada combinado antes. Ninguém decide nada às 2h da manhã."
         "Rodar a carga direto na janela; o script funcionou com 50 chamados de teste.":
@@ -119,16 +137,18 @@ label co_15_gestao:
         menu (tipo="trabalho", questao="co_ok_risco"):
             "Como você reformula?"
             "Ensaiar com dados reais e combinar quando parar e como voltar." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
-                show co_legado neutral at compasso_posicao(left_zoom)
+                show co_legado ilha_neutral at corp_tela
                 co_legado "Isso. Ensaio numa cópia de produção, critério de parada combinado e script de reversão testado."
                 co_qualidade "Fica como risco na RFC, com o ensaio como resposta."
 
+    $ corp_foco("co_qualidade", 1.14)
     co_qualidade "Então tem ensaio na quarta à noite, numa cópia de produção. Quem fica comigo?"
     if energia_cansaco():
         co_qualidade "E você, pensa bem antes de ficar. Está com olheira de quem já fez a janela."
 
     # Energia: o ensaio pesa mais e tira 30 min do tempo livre de sexta; a
     # revisão do rollback pesa menos; descansar não gasta.
+    $ cam25_sai()
     menu (tipo="conversa"):
         "Quem fica no ensaio de quarta à noite?"
         "\"Eu fico com você no ensaio.\"":
@@ -153,37 +173,47 @@ label co_15_gestao:
 
     $ set_time(14, 0)
     scene bg compasso_escritorio_tarde_ocupado
+    $ corp_foco(0.66, 1.14, t=0, y=0.4, desfoque=0)
     with fade
 
+    $ cam25_sai(5.0)
     "{i}À tarde, a equipe escreve a RFC. Você cuida da seção de impacto: quem usa, quais tabelas o Compasso lê, o que acontece com a central se algo falhar.{/i}"
     show expression "images/artifacts/co_farol_arquitetura.png" as co_diagrama at artefato_tela
     with dissolve
     "{i}O diagrama da semana passada vai como anexo. Cada caixa ganha um responsável e um teste.{/i}"
     hide co_diagrama
     with dissolve
-    show co_dev neutral at compasso_posicao(right_zoom)
-    with dissolve
+    scene bg compasso_escritorio_janela_tarde
+    show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
+    $ corp_foco(0.35, 1.12, t=0, desfoque=0)
+    with corte_de_plano
+    $ corp_foco("co_dev", 1.14, t=3.0)
     co_dev "Primeira RFC da sua vida? A minha voltou três vezes. Na terceira eu aprendi o que era plano de rollback."
     hide co_dev
     with dissolve
+    $ cam25_sai()
 
     # Resumo: ensaio de quarta à noite e sexta.
     $ set_time(22, 30)
     scene bg compasso_escritorio_noite
     with fade
 
+    $ corp_foco(0.60, 1.12, t=5.0, y=0.36, desfoque=0)
     if co_ok_risco:
         "{i}Quarta, 22h30. O ensaio estava no plano desde segunda, e a cópia de produção ficou pronta a tempo.{/i}"
     else:
         "{i}Quarta, 22h30. O ensaio entrou no plano depois da revisão de segunda, e a cópia de produção ficou pronta em cima da hora.{/i}"
     # Rodadas, registro da reversão e escolha (quem ficou no ensaio) ou mensagem (quem descansou).
+    $ cam25_sai()
     call co_ensaio_registro from _co15_ensaio_registro
     $ set_time(15, 0)
     scene bg compasso_escritorio_tarde_ocupado
     with (fade if im_animacoes_ligadas() else None)
+    $ corp_foco(0.40, 1.08, t=4.0, y=0.4, desfoque=0)
     "{i}Na sexta, às três da tarde, [NOME_CO_QUALIDADE] devolve a RFC com dois comentários pequenos. Nenhum sobre o plano de volta.{/i}"
 
     # Tempo livre da semana 5 (gancho B): sexta à tarde, antes do cartão.
+    $ cam25_sai()
     call im_intermissao(5) from _im_corporativo_s5
 
     scene black

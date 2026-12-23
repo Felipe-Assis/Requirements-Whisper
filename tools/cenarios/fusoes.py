@@ -17,9 +17,10 @@ MOSTRA = re.compile(r"show (\w+)((?: (?!at\b|with\b|as\b|behind\b|zorder\b)\w+)*
 EXPRESSAO = re.compile(r"show expression (.+?) as (\w+)(?: at (.+?))?(?: with (.+?))?:?$")
 CAMERA = re.compile(r"\$ cam(?:25)?_(foco|sai|corta|reset)\(")
 # corte_g1 passa por um escuro e surge_g1 troca a pose de uma vez (cenarios_g1.rpy).
-SEM_FUSAO = re.compile(r"None\b|fade\b|Fade\(|corte_g1\b|surge_g1\b|corte_com_gente\b")
+SEM_FUSAO = re.compile(r"None\b|fade\b|Fade\(|corte_g1\b|surge_g1\b|corte_com_gente\b|corp_corte\b")
 # Ajudantes de cenarios_g1.rpy e planos_g2.rpy que tiram todo mundo de cena antes de trocar o plano.
 TIRA_GENTE = re.compile(r"\$ (g1_tira_gente|campus_corte|atelie_corte|campus_avesso_lugar|g2_corte|g2_cg)\(")
+LIMPA = re.compile(r"\$ (corp_plano|im_mostrar_local)\(")  # trocam o fundo e tiram todos
 
 
 def fusoes(texto):
@@ -40,7 +41,7 @@ def fusoes(texto):
         elif TIRA_GENTE.match(s):
             agora.clear()
             assenta()
-        elif s.startswith("scene"):
+        elif s.startswith("scene") or LIMPA.match(s):
             agora.clear()
             motivos.add("plano")
         elif CAMERA.match(s):

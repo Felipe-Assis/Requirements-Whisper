@@ -65,15 +65,15 @@ testsuite rostos_vivos:
             for arquivo, pecas in ROSTOS.items():
                 assert renpy.loadable(arquivo), arquivo
                 largura, altura = renpy.image_size(arquivo)
-                # Olhos fechados no desenho: só a boca mexe.
-                assert set(pecas) in ({"olhos", "boca"}, {"boca"}), arquivo
+                # Olhos fechados no desenho: só a boca mexe. Paulo não tem falas: só pisca.
+                assert set(pecas) in ({"olhos", "boca"}, {"boca"}) or arquivo.endswith("/paulo.png"), arquivo
                 for p in pecas.values():
                     assert renpy.loadable(p["arquivo"]), p["arquivo"]
                     l, a = renpy.image_size(p["arquivo"])
                     x, y = p["pos"]
                     # O recorte cabe no terço de cima do sprite: é um rosto. Vale mais em quem está
                     # sentado (até a metade) e nas poses do balcão, que são quadros da tela inteira.
-                    limite = altura / 2 if arquivo.rsplit("/", 1)[1].startswith(("mesa_", "folhas_", "sofa_", "tapete_")) or "_sentado" in arquivo else altura * 0.54 if "/entrevista_" in arquivo else altura * 0.4 if largura > altura else altura / 3
+                    limite = altura * 0.55 if "/figurantes_corp/" in arquivo else altura / 2 if arquivo.rsplit("/", 1)[1].startswith(("mesa_", "ilha_", "folhas_", "sofa_", "tapete_")) or "_sentado" in arquivo else altura * 0.54 if "/entrevista_" in arquivo else altura * 0.4 if largura > altura else altura / 3
                     assert 0 <= x and x + l <= largura and 0 <= y and y + a <= limite, p["arquivo"]
             # Toda imagem declarada que usa um sprite registrado ficou viva.
             for nome in renpy.list_images():

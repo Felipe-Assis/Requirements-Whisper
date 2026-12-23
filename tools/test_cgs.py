@@ -51,7 +51,7 @@ def janelas(texto):
     for i, linha in enumerate(linhas):
         if "cg_mostrar(" in linha:
             for j in range(i + 1, len(linhas)):
-                if "cg_retirar()" in linhas[j]:
+                if "cg_retirar(" in linhas[j]:
                     saida.append((i + 1, caminho(linhas[i + 1:j], indent(linha))))
                     break
             else:
@@ -131,7 +131,7 @@ class Ganchos(unittest.TestCase):
         # Ramos diferentes podem abrir a CG (J2 café/orla) e fechar no mesmo ponto.
         for rel in sorted(set(CGS.values())):
             linhas = ler(rel).splitlines()
-            retirar = [i for i, l in enumerate(linhas) if "cg_retirar()" in l]
+            retirar = [i for i, l in enumerate(linhas) if "cg_retirar(" in l]
             abre = [i for i, l in enumerate(linhas) if "cg_mostrar(" in l]
             self.assertTrue(abre and retirar, rel)
             for r in retirar:

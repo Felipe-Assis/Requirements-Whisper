@@ -7,9 +7,9 @@ from pathlib import Path
 HISTORIA = Path(__file__).resolve().parents[1] / "game" / "story"
 CENAS = sorted(HISTORIA.rglob("*.rpy"))
 # cam25_sai(0) e t=0 cortam na hora: não há movimento para misturar.
-ANDA = re.compile(r"\$ cam25_(sai|foco)\((?!.*\bt=0[,)])(?!0\))")
+ANDA = re.compile(r"\$ (?:cam25_(?:sai|foco)|corp_foco)\((?!.*\bt=0[,)])(?!0\))")
 # Passam por uma cor ou trocam a imagem de uma vez.
-SEM_MISTURA = re.compile(r"with (None|fade\b|Fade\(|corte_com_gente|corte_g1|surge_g1)")
+SEM_MISTURA = re.compile(r"with (None|fade\b|Fade\(|corte_com_gente|corte_g1|surge_g1|corp_corte)")
 FALA = re.compile(r'("|\w+ "|\w+ \w+ "|menu\b|call\b|pause\b|label |jump |return|elif |else:)')
 
 
@@ -20,8 +20,9 @@ def camera_dentro_de_transicao(texto):
         linha = linha.strip()
         if ANDA.match(linha):
             camera = True
-        elif linha.startswith("with ") and not SEM_MISTURA.match(linha) and camera:
-            achados.append(numero)
+        elif linha.startswith("with ") and linha != "with None":
+            if camera and not SEM_MISTURA.match(linha):
+                achados.append(numero)
             camera = False
         elif FALA.match(linha) or linha.startswith("$ cam25_corta"):
             camera = False

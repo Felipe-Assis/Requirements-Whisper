@@ -253,14 +253,20 @@ label co_ensaio_registro:
         return
 
     if co_ensaio_papel == "rollback":
-        show co_legado neutral at compasso_posicao(center_zoom)
-        with dissolve
+        scene bg compasso_escritorio_telas_noite
+        show co_legado mesa_neutral at corp_mesa(980, 205, 0.46)
+        with corte_de_plano
+        $ cam25_foco(0.51, y=0.34, z=1.14)
         "{i}Na mesa de [NOME_CO_LEGADO], o registro do ensaio chega em tempo real no notebook. Ao lado, os dois scripts de reversão que ele escreveu.{/i}"
         co_legado "Escrevi os dois e só confio em um. Não vou dizer qual. Deixa o registro responder."
     else:
-        show co_qualidade neutral at compasso_posicao(center_zoom)
-        with dissolve
+        scene bg compasso_escritorio_telas_noite
+        show co_qualidade neutral at corp_pos(900, 0.62)
+        with corte_de_plano
+        $ cam25_foco(0.40, y=0.32, z=1.12, t=2.0)
         "{i}[NOME_CO_QUALIDADE] projeta o registro do ensaio na parede. Além da carga, há duas linhas que ninguém pediu na segunda: a reversão testada de dois jeitos.{/i}"
+
+    $ cam25_sai()
 
 label .abrir:
     menu (tipo="trabalho"):
