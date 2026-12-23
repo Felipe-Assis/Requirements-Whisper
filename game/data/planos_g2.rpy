@@ -125,19 +125,23 @@ init python:
     def g2_projeta(v, centro, z):
         return absolute(v + (v - centro) * g2_recuo(z) / config.perspective[1])
 
-    def g2_poe(tag, lugares):
-        """Muda o lugar de quem já está em cena, com a mesma figura."""
+    def g2_poe(tag, lugares, pose=None, zorder=None, do_zero=False):
+        """Muda o lugar de quem já está em cena, com a mesma figura (ou outra pose). do_zero:
+        não herda nada do lugar anterior, como se a pessoa entrasse agora."""
         nome, figura = (tag,) + tuple(renpy.get_attributes(tag) or ()), None
         if not renpy.has_image(nome, exact=True):
             # Mostrada pelo arquivo, sem imagem declarada.
             figura = renpy.game.context().scene_lists.get_displayable_by_tag("master", tag)
             while isinstance(figura, renpy.display.motion.Transform):
                 figura = figura.child
-        ordem = dict(renpy.get_zorder_list("master")).get(tag, 0)
-        if figura:
+        elif pose:
+            nome = (tag, pose)
+        ordem = dict(renpy.get_zorder_list("master")).get(tag, 0) if zorder is None else zorder
+        if figura or do_zero:
             # Sem isto o lugar novo herda o zoom do anterior, e a pessoa encolhe duas vezes.
             renpy.hide(tag)
-        renpy.show(nome, what=figura, at_list=lugares, zorder=ordem)
+        # config.show, como no script: põe os transforms de vida, e a próxima pose não repete o zoom.
+        (config.show if do_zero else renpy.show)(nome, what=figura, at_list=lugares, zorder=ordem)
 
     def g2_profundidade_sincroniza():
         nome = plano_nome()
@@ -278,7 +282,7 @@ init 2 python:
         "rafa_praca": (297, 0.46, ((0.24, 0.42, 1.08), (0.42, 0.40, 1.03), (0.22, 0.34, 1.22))),
         "lia_praca": (400, 0.62, ((0.28, 0.34, 1.06), (0.55, 0.36, 1.12), (0.25, 0.28, 1.15))),
         "ivo_praca": (1560, 0.60, ((0.74, 0.36, 1.06), (0.84, 0.14, 1.12), (0.76, 0.30, 1.12))),
-        "celina_praca": (330, 0.68, ((0.26, 0.36, 1.04), (0.15, 0.12, 1.14), (0.20, 0.28, 1.14))),
+        "celina_praca": (265, 0.68, ((0.26, 0.36, 1.04), (0.15, 0.12, 1.14), (0.20, 0.28, 1.14))),
         "sergio_feira": (1620, 0.60, ((0.76, 0.40, 1.08), (0.82, 0.56, 1.16), (0.78, 0.32, 1.14))),
         "dora_feira": (1540, 0.70, ((0.72, 0.42, 1.05), (0.84, 0.56, 1.16), (0.50, 0.40, 1.05))),
         "rosangela_praca": (1600, 0.56, ((0.78, 0.40, 1.10), (0.82, 0.32, 1.16), (0.86, 0.50, 1.22))),
@@ -290,7 +294,7 @@ init 2 python:
         "danilo_cafe": (880, 0.72, ((0.46, 0.32, 1.06), (0.30, 0.40, 1.18), (0.46, 0.28, 1.12))),
         "sonia_cafe": (760, 0.70, ((0.40, 0.32, 1.08), (0.40, 0.24, 1.16), (0.66, 0.55, 1.10))),
         "joana_cafe": (960, 0.70, ((0.50, 0.32, 1.05), (0.50, 0.26, 1.15), (0.80, 0.35, 1.10))),
-        "italo_cafe": (310, 0.52, ((0.34, 0.36, 1.10), (0.28, 0.40, 1.16), (0.62, 0.50, 1.08))),
+        "italo_cafe": (235, 0.52, ((0.34, 0.36, 1.10), (0.28, 0.40, 1.16), (0.62, 0.50, 1.08))),
         "aline_galeria": (340, 0.53, ((0.32, 0.34, 1.07), (0.85, 0.30, 1.14), (0.30, 0.26, 1.16))),
         "ademar_galeria": (1500, 0.60, ((0.72, 0.32, 1.05), (0.76, 0.24, 1.12), (0.20, 0.35, 1.10))),
         "nair_galeria": (1530, 0.60, ((0.74, 0.36, 1.06), (0.78, 0.28, 1.14), (0.50, 0.38, 1.05))),
@@ -375,3 +379,67 @@ init 2 python:
             renpy.show(("feira_coisas",) + atributos, what=g2_feira_desenho(coisas, nome.endswith("_noite")), zorder=NO_MEIO_ZORDER)
 
     config.start_interact_callbacks.append(g2_feira_sincroniza)
+
+# ---------------- saves feitos antes destes planos ----------------
+# O save guarda o fundo e o lugar de cada um como eram. O resto da cena foi escrito para os planos
+# daqui; por isso, ao carregar, o elenco vai para o lugar novo antes de a tela ser desenhada.
+# Quem já está num lugar destes planos (planos_pessoa) nunca passa por aqui.
+init 4 python:
+    G2_COPA_LUGARES = {
+        "combinar": ("copa_mesa", {"copa_renato": ("a_sentado", planos_pessoa(320, 850, 0.36), 0),
+                     "copa_danilo": (None, planos_pessoa(1525, 1085, 0.61), 0), "copa_tomas": (None, planos_pessoa(1765, 1285, 0.80), 42)}),
+        "conferir": ("copa_mesa", {"copa_renato": (None, planos_pessoa(290, 1080, 0.60), 0),
+                     "copa_tomas": (None, planos_pessoa(1525, 1050, 0.58), 0), "copa_danilo": (None, planos_pessoa(1765, 1290, 0.80), 42)}),
+        "remarcar": (None, {"copa_renato": (None, planos_pessoa(1090, 1012, 0.56), 0),
+                     "copa_danilo": (None, planos_pessoa(1530, 1105, 0.66), 0), "copa_tomas": (None, planos_pessoa(610, 1190, 0.75), 0)}),
+        "retorno": (None, {"copa_danilo": (None, planos_pessoa(830, 1068, 0.62), 0),
+                    "copa_tomas": ("b_sentado", g2_tomas_banco, 0), "copa_renato": (None, planos_pessoa(420, 1162, 0.72), 0)}),
+    }
+
+    def g2_lugar_antigo(tag):
+        return renpy.showing(tag, layer="master") and not any(
+            set(getattr(getattr(t, "context", None), "context", {})) == {"x", "y", "z"}
+            for t in renpy.get_at_list(tag, layer="master") or [])
+
+    def g2_save_antigo():
+        if plano_nome().replace("_noite", "") in G2_PLANOS:
+            return
+        etapa, pilha, passeio = getattr(store, "etapa", None), renpy.get_return_stack(), getattr(store, "cv_id", None)
+        if g2_lugar_antigo("copa_danilo") and etapa in G2_COPA_LUGARES:
+            plano, lugares = G2_COPA_LUGARES[etapa]
+            if not getattr(store, "_copa_cena_antes", None):
+                store._copa_cena_antes = {"bg": tuple(renpy.get_attributes("bg") or ()), "tags": {}}
+            if plano:
+                renpy.hide("varal_exposicao")
+                renpy.show("bg " + g2_plano(plano))
+            for tag, (pose, lugar, ordem) in lugares.items():
+                if renpy.showing(tag + " b_cartao"):
+                    pose, lugar = None, planos_pessoa(1570, 1087, 0.64)
+                g2_poe(tag, [lugar], pose=pose, zorder=ordem, do_zero=True)
+        elif g2_lugar_antigo("favor_nair") and "_favor_historia_feira_cena" in pilha:
+            renpy.hide("servico_local")
+            renpy.show("bg " + g2_plano("feira_mesa"))
+            if etapa == "retorno":
+                g2_poe("favor_nair", [planos_pessoa(1650, 1392, 0.84)], zorder=42, do_zero=True)
+            else:
+                g2_poe("favor_nair", [favor_corpo_feira], do_zero=True)
+        elif g2_lugar_antigo("favor_iara") and "_favor_historia_varal_chuva_cena" in pilha:
+            if etapa == "retorno":
+                renpy.show("bg " + g2_plano("varal_corda"))
+                renpy.show("varal_exposicao corda")
+            iara, dora = {"retorno": ((1520, 1165, 0.72), (1145, 1048, 0.62)), "continuidade": ((1540, 1330, 0.84), None)}.get(
+                etapa, ((1330, 1012, 0.56), (560, 1068, 0.62)))
+            for tag, lugar in (("favor_dora", dora), ("favor_iara", iara)):
+                if lugar and renpy.showing(tag):
+                    g2_poe(tag, [planos_pessoa(*lugar)], do_zero=True)
+        elif g2_lugar_antigo("favor_pessoa") and "_favor_historia_animais_cena" in pilha and etapa in ("preparar", "retorno"):
+            renpy.show("bg " + g2_plano("animais_sala"))
+            g2_animal("pingo_deitado", 520, 736, 0.22)
+            perto = etapa == "retorno"
+            g2_poe("favor_pessoa", [planos_pessoa(1330, 1110, 0.63) if perto else planos_pessoa(1480, 1072, 0.60)],
+                   zorder=42 if perto else 0, do_zero=True)
+        elif passeio in G2_PASSEIOS and passeio != "antonio_orla" and plano_nome() and not _planos_pes():
+            if g2_passeio_lugar(passeio) is not center_zoom:
+                convivencia_mostrar(CONVIVENCIA_ENCONTROS[passeio]["cid"], passeio)
+
+    config.start_interact_callbacks.insert(0, g2_save_antigo)
