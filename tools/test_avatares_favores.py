@@ -10,7 +10,7 @@ class AvataresTest(unittest.TestCase):
         state = SimpleNamespace(cg_ativa=None)
         current = [None]
         renpy = SimpleNamespace(get_say_image_tag=lambda: current[0], get_showing_tags=lambda layer: [])
-        ns = {'store': state, 'renpy': renpy}
+        ns = {'store': state, 'renpy': renpy, 'rosto_vivo': lambda arquivo, tag=None: arquivo}
         source = (ROOT/'game/ui/styles/sprite_transforms.rpy').read_text(encoding='utf-8')
         code = source.split('init python:\n', 1)[1].split('\n# Pé no piso', 1)[0]
         exec(textwrap.dedent(code), ns)

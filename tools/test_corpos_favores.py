@@ -46,7 +46,8 @@ class CorposTest(unittest.TestCase):
         renpy = SimpleNamespace(get_say_image_tag=lambda: 'favor_nair',
                                 get_showing_tags=lambda layer: showing,
                                 get_at_list=lambda tag, layer: [])
-        ns = {'store': state, 'renpy': renpy, 'retrato_remoto': object()}
+        ns = {'store': state, 'renpy': renpy, 'retrato_remoto': object(),
+              'rosto_vivo': lambda arquivo, tag=None: arquivo}
         code = (ROOT/'game/ui/styles/sprite_transforms.rpy').read_text(encoding='utf8')
         exec(textwrap.dedent(code.split('init python:\n',1)[1].split('\n# Pé no piso',1)[0]),ns)
         query = ns['retrato_remoto_na_fala']

@@ -170,7 +170,8 @@ class JoiceNarrativeTests(unittest.TestCase):
         return source.split("label " + label + ":\n", 1)[1].split("\nlabel ", 1)[0]
 
     def opening(self, label, **state):
-        source = self.source_label(label).split("    show ", 1)[0]
+        # Só as falas da abertura: para na primeira pose ou quando ela se senta.
+        source = re.split(r"    show |    if im_local == .* and not joice_lugar:", self.source_label(label), maxsplit=1)[0]
         source = re.sub(r'^(\s*)joice (".*")$', r'\1falas.append(\2)', source, flags=re.M)
         context = dict(state, falas=[])
         exec(textwrap.dedent(source), context)
