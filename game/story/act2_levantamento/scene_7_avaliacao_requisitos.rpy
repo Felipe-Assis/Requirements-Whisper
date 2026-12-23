@@ -170,5 +170,6 @@ label scene_7_avaliacao_requisitos:
     with dissolve
     $ advance_minutes(5)
     "{i}Você salva o arquivo e se levanta para esticar as pernas. Ainda é meio da tarde, e o cheiro de café chega até a sua mesa.{/i}"
+    call joice_cel_sa_s2 from _jc_gancho_sa_s2
 
     return

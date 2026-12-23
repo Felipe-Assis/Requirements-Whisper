@@ -161,6 +161,7 @@ label scene_18_2_codificacao_final:
     with fade
 
     "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer." id scene_18_2_codificacao_final_1b511769
+    call joice_cel_sa_s6 from _jc_gancho_sa_s6
     "{i}Você percebe como pequenas melhorias cotidianas levam a grandes resultados no longo prazo.{/i}"
 
     # Fechamento da semana

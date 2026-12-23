@@ -52,6 +52,9 @@ init 25 python:
         store.mensagem_remota_corrente = cid
         if renpy.is_skipping() or renpy.in_rollback() or mensagem_vibracao_tocando():
             return
+        # Numa ligação a pessoa fala seguido; não chega mensagem a cada resposta.
+        if renpy.get_screen("chamada_recebida_aviso"):
+            return
         inventario_feedback("mensagem", "message_new")
 
     config.all_character_callbacks.append(mensagem_recebida_callback)

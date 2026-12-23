@@ -241,6 +241,7 @@ label .feedback_plano:
     with fade
 
     "{i}À tarde, o quadro está diferente. Os dois cartões escolhidos estão em “Pronto para desenvolver”. Medalhas e redes sociais foram para uma coluna nova, “Depois da 1.0”.{/i}"
+    call joice_cel_st_s5 from _jc_gancho_st_s5
     call screen artefatos_vivos_tela(rota="startup", em_cena=True)
     scene bg startup_coworking_mesa_tarde
     $ localidades_conteudo_mostrar("coworking", "kanban")
