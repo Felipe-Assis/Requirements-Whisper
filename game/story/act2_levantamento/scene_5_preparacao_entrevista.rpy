@@ -25,9 +25,18 @@ label scene_5_preparacao_entrevista:
     with (fade if im_animacoes_ligadas() else None)
     $ advance_minutes(20)
     "{i}Enquanto espera o ônibus, você sente aquele frio na barriga: hoje é dia de entrevistar os stakeholders do projeto.{/i}" id scene_5_preparacao_entrevista_fff45538
+    # Do ponto: quem espera está perto e o ônibus vem crescendo do fundo da avenida.
+    scene bg transito_manha_ponto
+    show onibus_linha at onibus_longe
+    with corte_de_plano
     "{i}O trânsito parece mais lento que o normal. Você aproveita para revisar rapidamente suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto.{/i}" id scene_5_preparacao_entrevista_093ee42c
     play sound "audio/effects/bus.ogg"
-    pause 0.8
+    if persistent.vida_movimento:
+        show onibus_linha at onibus_para
+        pause 1.8
+    else:
+        show onibus_linha at onibus_parado
+        pause 0.8
     $ advance_minutes(10)
 
     play music music_office_relaxed fadein 1.0
@@ -36,7 +45,7 @@ label scene_5_preparacao_entrevista:
     $ advance_minutes(5)
 
     # Chegada ao escritório, developer_requirements já está lá
-    show developer_requirements thinking at left_zoom
+    show developer_requirements thinking at sa_lugar(left_zoom)
     developer_requirements "Bom dia, [player_name]! Achei que você não ia chegar... Tudo bem por aí?"
     menu (tipo="conversa"):
         "Como você responde?"
@@ -65,12 +74,16 @@ label scene_5_preparacao_entrevista:
     hide developer_requirements
 
     # Orientação sobre a entrevista, reforço de amizade e contexto técnico
-    show developer_requirements enthusiastic at left_zoom
+    scene bg escritorio_manha_bancada
+    show developer_requirements mesa enthusiastic at sa_lugar(left_zoom)
+    with corte_com_gente
     developer_requirements "Hoje você vai participar da entrevista com duas stakeholders: a [NOME_DOUTORA_1] e a [NOME_DOUTORA_2], médicas do Instituto que usam o sistema atual todos os dias."
     developer_requirements "Prepare perguntas que ajudem a entender tanto as necessidades técnicas quanto o dia a dia delas. Lembre-se: o objetivo é captar dores reais, não só o que o sistema deveria fazer."
+    $ cam25_foco(0.40, 0.34, 1.16)
     developer_requirements "Perguntas abertas ajudam a extrair mais detalhes. Peça exemplos de situações reais, anote pontos-chave e não tenha medo de perguntar sobre o cotidiano — muitas vezes surgem requisitos importantes fora do roteiro!"
     developer_requirements "Aliás, seu notebook já tem um roteiro inicial e o questionário clínico do Instituto. Mas se sentir confiança, pode improvisar e aprofundar onde achar necessário. Escuta ativa é tudo!"
     $ advance_minutes(5)
+    $ cam25_sai()
 
     "{i}Vocês atravessam juntos a praça do campus até o Instituto, onde as médicas atendem. O clima é de leve tensão, mas também de expectativa pelo que você pode aprender hoje.{/i}"
     hide developer_requirements
