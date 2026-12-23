@@ -134,6 +134,8 @@ testsuite presenca_elenco:
         $ st_escrita_concluida = True
         $ st_escrita_requisito = "Rascunho guardado"
         $ st_escrita_criterio = "Critério guardado"
+        # O momento de Rafa, antes desta conversa, tem suíte própria (temas_restantes).
+        $ momentos_vistos = ["numero"]
         run Jump(pe_teste_label)
         if eval chosen_job == "saude":
             advance until screen "av_documento_tela"
