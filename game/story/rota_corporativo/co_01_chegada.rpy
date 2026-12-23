@@ -49,13 +49,13 @@ label co_01_chegada:
     co_mentora "Este é o [NOME_CO_LEGADO] Takeda. Ele está no SGC, o Sistema de Gestão de Chamados, desde o começo."
     $ cam25_foco(0.52)
     co_legado "Desde 2008, [player_name]. Eu e esta caneca. Ela já sobreviveu a três reestruturações. Eu, a duas e meia."
-    $ cam25_sai()
     $ add_contact("co_legado")
     $ add_friendship_point("co_legado", 1)
 
     hide co_legado
     show co_dev neutral at planos_posicao(right_zoom)
     with dissolve
+    $ cam25_sai()
     co_dev "E aí! Eu sou o [NOME_CO_DEV]. Cuido do módulo novo, o Compasso. Bora, que tem muita coisa pra te mostrar."
     $ add_contact("co_dev")
     $ add_friendship_point("co_dev", 1)
