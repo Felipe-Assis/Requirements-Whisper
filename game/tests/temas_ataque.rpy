@@ -219,6 +219,24 @@ testsuite temas_ataque:
         advance until "O Edson mandou uma foto"
         assert eval "co_extra_incidente" in registros and co_score == rw_antes and (game_hour, game_minute) == (15, 10)
 
+    testcase aviso_espera_o_cartao:
+        # O aviso da decisão cobria o título do cartão; agora espera e volta depois dele.
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ _preferences.transitions = 2
+        run Jump("co_16b_regra")
+        advance until screen "choice"
+        click "Ligar de volta"
+        pause until screen "hud_avisos"
+        $ _preferences.transitions = 0
+        advance until screen "co_cartao_confirmacao"
+        pause 0.6
+        assert eval renpy.get_screen("hud_avisos") and hud_avisos_esperam()
+        assert eval renpy.get_widget("hud_avisos", "hud_avisos_coluna") is None
+        screenshot rw_insp.cap("cartao", maior)
+        advance until "esse tempo aparece separado"
+        assert eval not hud_avisos_esperam()
+
     testcase conversas_opcionais:
         parameter aceita = [True, False]
         $ store.chosen_job = "startup"
