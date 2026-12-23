@@ -5,7 +5,7 @@ screen joice_mensagem_abertura():
     frame:
         background Solid("#f9f4e9f8")
         padding (30, 18)
-        xalign 0.5 ypos 170
+        xalign 0.5 ypos (104 if texto_maior_ativo() else 170)
         xsize 1120
         vbox:
             spacing 12

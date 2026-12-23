@@ -4,6 +4,10 @@ Mais novo no topo: data e hora | SHA | o que mudou | arquivos compartilhados toc
 
 | Quando (-03) | SHA | O que mudou | Compartilhados |
 |---|---|---|---|
+| 2026-12-23 04:03 | `d44bc052` | merge da `main` com a integração. Conflito em `game/story/joice.rpy`: ficou o texto desta branch, e toda pose de Joice repete `at joice_enquadramento()`, que no campus devolve `campus_enquadramento()` | `game/data/cenarios_g1.rpy` (`joice_enquadramento` passa a conhecer o passeio) |
+| 2026-12-23 03:52 | `679a2c06` | merge de `evolucao25d-g1`: até `a7fb02d5` (piso e folha do banco) | os do grupo g1 |
+| 2026-12-23 03:32 | `31889768` | semana 6 volta a começar no tapete; a escrivaninha soma um plano | `game/tests/g1_planos.rpy` |
+| 2026-12-23 03:25 | `4e2c03a5` | merge de `evolucao25d-g1`: até `bd47818a` (personagem sai antes do corte) | os do grupo g1 |
 | 2026-12-23 03:23 | `7dcb0298` | preparo dos testes e da captura das visitas | `game/tests/favores.rpy` (a grade de selos passou de 15 para 18 lugares) |
 | 2026-12-23 03:19 | `e066656f` | enquadramentos das três visitas, tela de comparar versões, selfie da abertura e nome próprio para o laboratório | nenhum |
 | 2026-12-23 02:49 | `217568fe` | encontro opcional com Davi (Startup), César (Saúde) e Edson (Corporativo) | os três arquivos de rota da tabela de ganchos |
