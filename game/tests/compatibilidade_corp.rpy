@@ -64,6 +64,8 @@ testsuite corp_save_carregado:
         python hide:
             import renpy.test.testsettings as ts
             ts._test.timeout = 90
+        # Sem os saves de corp_save_base no mesmo --savedir não há o que conferir.
+        assert eval renpy.can_load("corp-classificacao")
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"

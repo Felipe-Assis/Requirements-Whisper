@@ -3,6 +3,11 @@
 # Aponte RENPY_PATH_TO_SAVES para o temporário antes de iniciar o SDK.
 #   & "<sdk>\lib\py3-windows-x86_64\python.exe" "<sdk>\renpy.py" "<cópia>" test --savedir "<temporário>/saves" --report-detailed
 testsuite global:
+    before testcase:
+        # Numa instalação nova as transições vêm ligadas, e a tela da fala aparece antes de a primeira
+        # fala da abertura valer: o Jump das suítes saía sem ponto de retorno, e carregar ou voltar caía
+        # no começo da história. Quem testa transição liga a sua.
+        $ _preferences.transitions = 0
     teardown:
         exit
 

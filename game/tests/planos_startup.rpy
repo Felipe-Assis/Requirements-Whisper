@@ -10,8 +10,8 @@ testsuite planos_startup:
     testcase registro_completo:
         assert eval all(renpy.loadable(p[c]) for p in PLANOS_STARTUP.values() for c in ("fundo", "meio") if c in p)
         assert eval all(renpy.has_image("bg " + nome, exact=True) for nome in PLANOS_STARTUP)
-        # Cada lugar cabe na tela, e as três posições usuais têm rosto de quem fala (110 px).
-        assert eval all(200 <= l[0] <= 1720 for p in PLANOS_STARTUP.values() for l in p["lugares"].values())
+        # Em cada lugar o corpo (uns 580 px na arte) cabe na tela, e as três posições usuais têm rosto de quem fala (110 px).
+        assert eval all(290 * l[1] <= l[0] <= 1920 - 290 * l[1] for p in PLANOS_STARTUP.values() for l in p["lugares"].values())
         assert eval all(z >= 0.44 for p in PLANOS_STARTUP.values() for x, z in p["pos"].values())
         assert eval all(rw_audio_resolve("bg " + nome, "startup", "st_11_inspecao") for nome in PLANOS_STARTUP)
 
