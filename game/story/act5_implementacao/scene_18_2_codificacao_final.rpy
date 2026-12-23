@@ -7,12 +7,15 @@ label scene_18_2_codificacao_final:
     $ advance_minutes(11)
     play sound "audio/effects/teclado.ogg"
     "{i}Depois de uma boa noite de sono, você chega cedo ao escritório com uma meta: finalizar o módulo de cadastro de pacientes com o máximo de qualidade.{/i}"
-    show developer_coding serious at left_zoom
-    show developer_test enthusiastic at right_zoom
-    with dissolve
+    scene bg escritorio_manha_bancada
+    show developer_coding mesa serious at sa_lugar(left_zoom)
+    show developer_test enthusiastic at sa_lugar(right_zoom)
+    with corte_de_plano
 
+    $ cam25_foco(0.33, 0.34, 1.20, t=2.5)
     developer_coding "Foco total agora, [player_name]. Lembre-se: pequenas revisões fazem grande diferença!"
-    show developer_test confident at right_zoom
+    show developer_test confident at sa_lugar(right_zoom)
+    $ cam25_sai(2.0)
     developer_test "Se quiser revisar juntos, estou por aqui. Vários olhos enxergam mais bugs!"
 
     call sa_oficina_cadastro from _s18_2_oficina_cadastro
@@ -32,25 +35,25 @@ label scene_18_2_codificacao_final:
             "Refatora a função para código limpo." if "função" in revisoes_restantes:
                 $ revisoes_realizadas.append("função")
                 $ revisoes_restantes.remove("função")
-                show developer_coding positive at left_zoom
+                show developer_coding mesa positive at sa_lugar(left_zoom)
                 developer_coding "Excelente! Código limpo facilita a vida de todo mundo, inclusive a sua no futuro."
                 $ add_friendship_point("developer_coding", 1)
             "Adiciona validação ao campo." if "validação" in revisoes_restantes:
                 $ revisoes_realizadas.append("validação")
                 $ revisoes_restantes.remove("validação")
-                show developer_test thinking at right_zoom
+                show developer_test thinking at sa_lugar(right_zoom)
                 developer_test "Boa! Validação previne bugs e problemas para o usuário final."
                 $ add_friendship_point("developer_test", 1)
             "Chama [NOME_DEVELOPER_QUALITY] para revisar documentação." if "documentação" in revisoes_restantes:
                 $ revisoes_realizadas.append("documentação")
                 $ revisoes_restantes.remove("documentação")
-                show developer_quality positive at center_zoom
+                show developer_quality positive at sa_lugar(center_zoom)
                 developer_quality "Ótima iniciativa! Documentação clara agiliza suporte e facilita onboarding de novos devs."
                 $ add_friendship_point("developer_quality", 1)
                 hide developer_quality
             "Pede dica para [NOME_DEVELOPER_AI] sobre automação de testes." if "automacao" not in revisoes_realizadas:
                 $ revisoes_realizadas.append("automacao")
-                show developer_ai positive at center_zoom
+                show developer_ai positive at sa_lugar(center_zoom)
                 developer_ai "Se quiser, te passo um script para rodar cenários de teste automaticamente!"
                 developer_ai "Só que o script ajuda a achar bug, não corrige o que já está no diff, viu?"
                 hide developer_ai
@@ -74,28 +77,30 @@ label scene_18_2_codificacao_final:
     pause 0.7
 
     # Feedback de outro NPC para dinâmica
-    show developer_requirements positive at right_zoom2
+    show developer_requirements positive at sa_lugar(right_zoom2)
+    $ cam25_foco(0.88, 0.32, 1.18)
     developer_requirements "Lembrem sempre de alinhar as implementações aos requisitos! Qualquer dúvida, me chama."
+    $ cam25_sai()
     hide developer_requirements
 
     # Padding: escolha de entrega
     menu (tipo="trabalho"):
         "Como você encaminha o módulo para a equipe?"
         "Faz uma demo para a equipe antes de dar merge.":
-            show developer_coding positive at left_zoom
+            show developer_coding mesa positive at sa_lugar(left_zoom)
             developer_coding "Ótima prática! Demonstração facilita feedback imediato e fortalece o trabalho em equipe."
-            show developer_test positive at right_zoom
+            show developer_test positive at sa_lugar(right_zoom)
             developer_test "Assim todo mundo aprende com a solução!"
             $ add_friendship_point("developer_coding", 1)
             $ add_friendship_point("developer_test", 1)
             $ entrega_pr = "demo"
         "Comenta no pull request e detalha as decisões tomadas.":
-            show developer_coding positive at left_zoom
+            show developer_coding mesa positive at sa_lugar(left_zoom)
             developer_coding "Transparência na revisão é fundamental. Isso é maturidade técnica!"
             $ add_friendship_point("developer_coding", 1)
             $ entrega_pr = "pr"
         "Entrega direto, mas deixa um recado avisando no grupo.":
-            show developer_test thinking at right_zoom
+            show developer_test thinking at sa_lugar(right_zoom)
             developer_test "Importante avisar, mas tente sempre garantir uma revisão coletiva antes. Previne sustos!"
             $ add_friendship_point("developer_test", 1)
             $ entrega_pr = "direto"
@@ -139,11 +144,14 @@ label scene_18_2_codificacao_final:
     $ inventario.append("mindfulness_dev")
 
     # Feedback dos membros
-    show developer_quality positive at right_zoom
+    show developer_quality positive at sa_lugar(right_zoom)
+    $ cam25_foco(0.76, 0.34, 1.14)
     developer_quality "Parabéns, [player_name]! Seu compromisso com qualidade inspira o time."
     hide developer_quality
-    show developer_ai positive at left_zoom
+    show developer_ai mesa positive at sa_lugar(left_zoom)
+    $ cam25_foco(0.33, 0.34, 1.14)
     developer_ai "Bora pensar juntos em automatizar ainda mais o fluxo na próxima sprint!"
+    $ cam25_sai()
     hide developer_ai
 
     play sound "audio/effects/feedback_positive.ogg"

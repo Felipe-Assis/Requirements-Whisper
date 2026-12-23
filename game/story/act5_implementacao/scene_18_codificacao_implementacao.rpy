@@ -10,13 +10,18 @@ label scene_18_codificacao_implementacao:
     "{i}O dia começa com a equipe focada: hoje é o grande momento da codificação.{/i}"
     "{i}Você se senta ao lado de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_TEST]. Ambos já estão imersos no projeto.{/i}"
 
-    show developer_coding serious at left_zoom
-    show developer_test enthusiastic at right_zoom
+    scene bg escritorio_manha_bancada
+    show developer_coding mesa serious at sa_lugar(left_zoom)
+    show developer_test enthusiastic at sa_lugar(right_zoom)
+    with corte_de_plano
 
+    $ cam25_foco(0.32, 0.34, 1.14)
     developer_coding "Vamos direto ao ponto, [player_name]. Aqui o código precisa ser limpo, eficiente e seguro. Nada de 'gambiarra' ou copia e cola!"
     hide developer_test
-    show developer_test confident at right_zoom
+    show developer_test confident at sa_lugar(right_zoom)
+    $ cam25_foco(0.74, 0.34, 1.18)
     developer_test "Qualquer coisa, já me chama — quero testar cada pedaço assim que ficar pronto!"
+    $ cam25_sai()
 
     # Ficha DEMO e controles de validação, sem a captura antiga.
     show screen sa_cadastro_demonstracao("ficha")
@@ -39,47 +44,47 @@ label scene_18_codificacao_implementacao:
             $ bugs_detectados += 2
             $ feedback_coding = "Desempenho foi bom, mas a qualidade deixou a desejar. Prepare-se para corrigir bugs depois!"
             hide developer_coding
-            show developer_coding serious at left_zoom
+            show developer_coding mesa serious at sa_lugar(left_zoom)
             developer_coding "Esse código tá rodando, mas falta clareza. Se eu não entender, ninguém mais vai!"
             hide developer_test
-            show developer_test thinking at right_zoom
+            show developer_test thinking at sa_lugar(right_zoom)
             developer_test "Já achei alguns bugs nos testes automatizados. Bora corrigir juntos?"
         "Seguir à risca as boas práticas: testes, documentação, padrão, mas demora mais.":
             $ tempo_gasto += 3
             $ bugs_detectados += 0
             $ feedback_coding = "Trabalho impecável, mas demorou além do previsto. O prazo ficou apertado!"
             hide developer_coding
-            show developer_coding positive at left_zoom
+            show developer_coding mesa positive at sa_lugar(left_zoom)
             developer_coding "Excelente padrão! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, o prazo não perdoa."
             hide developer_test
-            show developer_test enthusiastic at right_zoom
+            show developer_test enthusiastic at sa_lugar(right_zoom)
             developer_test "Testar código assim é uma alegria. Quase não achei falhas!"
         "Buscar ajuda do time, fazer pair programming por notebook/telefone.":
             $ tempo_gasto += 2
             $ bugs_detectados += 1
             $ feedback_coding = "Colaboração rendeu bons resultados, mas ainda restam detalhes para revisar."
             play sound "audio/effects/cell_vibration.ogg"
-            show developer_ai positive at center_zoom
+            show developer_ai positive at sa_lugar(center_zoom)
             developer_ai "Se precisar de snippet pra validação de dados ou até automação, te mando agora!"
-            show developer_quality thinking at right_zoom2
+            show developer_quality thinking at sa_lugar(right_zoom2)
             developer_quality "Aproveita pra usar o checklist de qualidade! Diminui o risco de bug bobo."
             hide developer_ai
             hide developer_quality
             hide developer_coding
-            show developer_coding thinking at left_zoom
+            show developer_coding mesa thinking at sa_lugar(left_zoom)
             developer_coding "O código ficou bom, mas revise mais uma vez para garantir clareza e padrão."
             hide developer_test
-            show developer_test confident at right_zoom
+            show developer_test confident at sa_lugar(right_zoom)
             developer_test "Apareceram uns bugs pequenos. Nada grave, mas dá uma olhada nos testes que falharam." id scene_18_codificacao_implementacao_0aa1fd74
         "Tentar uma solução super inovadora, mas mais arriscada e difícil de manter.":
             $ tempo_gasto += 4
             $ bugs_detectados += 2
             $ feedback_coding = "Ideia criativa! Mas o código ficou difícil de entender e corrigir."
             hide developer_coding
-            show developer_coding serious at left_zoom
+            show developer_coding mesa serious at sa_lugar(left_zoom)
             developer_coding "Inovação é legal, mas aqui precisamos de previsibilidade. Vai ter que explicar essa abordagem para o time todo!"
             hide developer_test
-            show developer_test thinking at right_zoom
+            show developer_test thinking at sa_lugar(right_zoom)
             developer_test "Detectei falhas inesperadas. Melhor simplificar antes de entregar!"
 
     call sa_oficina_cadastro from _s18_oficina_cadastro
@@ -98,15 +103,17 @@ label scene_18_codificacao_implementacao:
 
     # Feedback dinâmico com developer_coding e developer_test
     hide developer_coding
-    show developer_coding neutral at left_zoom
+    show developer_coding mesa neutral at sa_lugar(left_zoom)
+    $ cam25_foco(0.35, 0.32, 1.18, t=3.0)
     developer_coding "[feedback_coding]"
+    $ cam25_sai()
     if bugs_detectados > 0:
         hide developer_test
-        show developer_test thinking at right_zoom
+        show developer_test thinking at sa_lugar(right_zoom)
         developer_test "Vamos ajustar esses bugs juntos antes de fechar o dia?"
     else:
         hide developer_test
-        show developer_test enthusiastic at right_zoom
+        show developer_test enthusiastic at sa_lugar(right_zoom)
         developer_test "Na abordagem que você escolheu, os testes previstos passaram de primeira. As pendências da bancada continuam registradas à parte."
 
     # Listagem lida do ensaio da bancada, sem a captura antiga.
@@ -119,7 +126,7 @@ label scene_18_codificacao_implementacao:
     # volta ao escritório à noite (o caminho "terminou" não tem scene própria).
     call im_intermissao(6) from _im_saude_s6
     $ time_at_least(18, 0)
-    scene bg escritorio_interior_noite
+    scene bg escritorio_noite_bancada
     with dissolve
     play music music_office_relaxed fadein 1.0
 
@@ -136,6 +143,8 @@ label scene_18_codificacao_implementacao:
                 play music music_home_reflecting fadein 1.3
                 scene bg quarto_noite
                 with (fade if im_animacoes_ligadas() else None)
+                scene bg quarto_noite_mesa
+                with corte_de_plano
                 "{i}Em casa, você abre o notebook na escrivaninha e segue sem pausa, entre um café e outro.{/i}"
                 $ set_time(3, 10)
                 "{i}Passa das três da manhã quando o último teste fica verde. Você fecha o notebook, mas a cabeça não desliga.{/i}"
@@ -149,11 +158,14 @@ label scene_18_codificacao_implementacao:
 
     # Feedback positivo extra de outros NPCs, caso termine no escritório
     if finalizou_no_escritorio:
-        show developer_quality positive at right_zoom2
+        show developer_quality positive at sa_lugar(right_zoom2)
+        $ cam25_foco(0.88, 0.34, 1.18)
         developer_quality "Ótimo trabalho, [player_name]! Código limpo e bem testado é sinal de equipe madura."
         hide developer_quality
-        show developer_ai positive at center_zoom
+        show developer_ai positive at sa_lugar(center_zoom)
+        $ cam25_foco(0.5, 0.34, 1.12)
         developer_ai "Se quiser automatizar build e deploy, me chama! Podemos otimizar o processo juntos."
+        $ cam25_sai()
         hide developer_ai
 
     "{i}Você percebe como cada escolha de implementação influencia não só o produto final, mas todo o andamento do projeto — inclusive sua rotina, saúde e a relação com os colegas.{/i}"
@@ -168,7 +180,7 @@ label scene_18_codificacao_implementacao:
 
     play sound "audio/effects/feedback_positive.ogg"
     if finalizou_no_escritorio:
-        scene bg escritorio_interior_noite
+        scene bg escritorio_noite_bancada
         with fade
         $ advance_minutes(21)
         "{i}O expediente termina com aquele misto de alívio e aprendizado. A cada semana, o trabalho fica mais natural e os próximos desafios assustam menos.{/i}"
@@ -179,7 +191,9 @@ label scene_18_codificacao_implementacao:
         scene bg quarto_noite
         with fade
         $ advance_minutes(17)
+        $ cam25_foco(0.35, 0.45, 1.10, t=7.0, desfoque=0.0)
         "{i}Em casa, você relembra como aplicar conceitos avançados de programação, testabilidade e boas práticas mudou o resultado do projeto.{/i}"
+        $ cam25_sai()
         "{i}A teoria da faculdade, finalmente, faz sentido na prática.{/i}"
     else:
         $ set_available('all')
