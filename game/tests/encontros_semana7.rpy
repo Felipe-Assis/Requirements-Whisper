@@ -84,6 +84,45 @@ testsuite encontros_semana7:
         assert eval not cam_ativo and not cg_ativa and not renpy.showing("joice") and not renpy.showing(rw_jv_quem)
         assert eval not any(renpy.get_screen(t) for t in ("loja_frase", "salao_clientes", "salao_antigo"))
 
+    # O papel que Joice cita na semana 7 é escrito aqui, e sai com as mesmas três faltas.
+    testcase almoco_em_que_sonia_escreve:
+        parameter rw_jv_a = ["quase não cozinha", "porta da geladeira"]
+        $ rw_jv = {"rota": "saude", "label": "almoco_sonia", "semana": 5, "bg": "escritorio_manha_quadro", "hora": (10, 0)}
+        $ rw_jv_lido = []
+        run Jump("rw_jv_cena")
+        advance until eval renpy.showing("saude_npc_recepcao") and not disponivel_saude_npc_recepcao
+        advance until eval (rw_jv_lido.append(_last_say_what or "") or "Está tudo aí" in (_last_say_what or ""))
+        assert screen "receita_sonia"
+        advance until screen "choice"
+        # O papel não pode cobrir as respostas.
+        assert not screen "receita_sonia"
+        click expression rw_jv_a
+        advance until eval (rw_jv_lido.append(_last_say_what or "") or _last_say_what == "Depois da cena.")
+        assert eval all(any(f in l for l in rw_jv_lido) for f in ("Caldo aos poucos", "‘Se der errado, me chama.’", "porta da geladeira da república"))
+        assert eval not any(f in l.lower() for l in rw_jv_lido for f in ("arbóreo", "quente", "concha"))
+        assert eval rw_jv_avaliacao() == rw_jv["antes"] and rw_jv_disponiveis() == rw_jv["disp"] and not encontros_semana7
+        assert eval (game_hour, game_minute) == (13, 30) and not cam_ativo
+        assert eval not renpy.get_screen("receita_sonia") and not renpy.showing("saude_npc_recepcao")
+
+    testcase almoco_salvar_desfazer_e_texto_maior:
+        $ persistent.texto_maior, _preferences.transitions, persistent.vida_movimento = True, 0, False
+        $ rw_jv = {"rota": "saude", "label": "almoco_sonia", "semana": 5, "bg": "escritorio_manha_quadro", "hora": (10, 0)}
+        run Jump("rw_jv_cena")
+        advance until eval "Está tudo aí" in (_last_say_what or "")
+        assert eval plano_nome() == "refeitorio_almoco_sonia" and bool(renpy.get_screen("receita_sonia"))
+        run FileSave("rw_jv", confirm=False)
+        advance
+        run FileLoad("rw_jv", confirm=False)
+        pause until eval "Está tudo aí" in (_last_say_what or "")
+        assert eval plano_nome() == "refeitorio_almoco_sonia" and bool(renpy.get_screen("receita_sonia"))
+        run Rollback()
+        pause until eval "Está tudo aí" not in (_last_say_what or "")
+        advance until screen "choice"
+        click "quase não cozinha"
+        advance until "Depois da cena."
+        assert eval rw_jv_disponiveis() == rw_jv["disp"] and not renpy.get_screen("receita_sonia")
+        $ persistent.texto_maior, _preferences.transitions, persistent.vida_movimento = renpy._rw_jv_prefs[0], renpy._rw_jv_prefs[2], renpy._rw_jv_prefs[3]
+
     testcase recusar_nao_guarda_nada:
         parameter caso = [("saude", "sonia", "Dizer que hoje"), ("startup", "vinicius", "Dizer que hoje"), ("corporativo", "kaua", "Mandar um abraço")]
         $ rw_jv = {"rota": caso[0], "label": "encontro_" + caso[1]}

@@ -12,7 +12,14 @@ image bg cozinha_risoto_noite = "images/planos/g3/cozinha_mesa_fundo_noite.webp"
 # A mesa do coworking com o notebook virado para quem o usa, do lado de lá.
 image bg startup_mesa_visita_noite = "images/planos/startup_mesa_noite_fundo.webp"
 
+# O refeitório do projeto visto da mesa, com as três bandejas à frente.
+image bg refeitorio_almoco_sonia = "images/planos/refeitorio_almoco_fundo.webp"
+
 init 2 python:
+    CENARIO_PLANOS["refeitorio_almoco_sonia"] = {
+        "meio": "images/planos/refeitorio_mesa_meio.webp", "meio_perto": 120.0, "piso": (343, 1367),
+        "pos": {"esquerda": (560, 0.85), "centro": (960, 0.85), "direita": (1500, 0.85)}}
+
     CENARIO_PLANOS["cafe_torre_mesa_noite"] = {
         "meio": "images/planos/cafe_torre_mesa_meio.webp", "meio_perto": 120.0, "piso": (360, 1100),
         "pos": {"esquerda": (400, 0.8), "centro": (960, 0.7), "direita": (1450, 0.8)}}
@@ -39,6 +46,7 @@ init 3 python:
     CENARIO_FRENTE["startup_mesa_visita_noite"] = CENARIO_FRENTE["startup_coworking_mesa_noite"]
 
 init 21 python:
+    RW_AUDIO["bindings"]["bg refeitorio_almoco_sonia"] = RW_AUDIO["bindings"]["bg refeitorio_tarde_ocupado"]
     RW_AUDIO["bindings"]["bg startup_mesa_visita_noite"] = RW_AUDIO["bindings"]["bg startup_coworking_noite"]
     RW_AUDIO["bindings"]["bg cafe_torre_mesa_noite"] = RW_AUDIO["bindings"]["bg cafe_torre_terreo_noite"]
     RW_AUDIO["bindings"]["bg cozinha_risoto_noite"] = RW_AUDIO["bindings"]["bg favor_republica_cozinha_noite"]
@@ -117,6 +125,20 @@ transform visita_papel:
         ease 0.35 alpha 1.0
     on hide:
         ease 0.25 alpha 0.0
+
+# A receita como Sônia a escreveu no almoço da semana 5.
+screen receita_sonia():
+    zorder 20
+    frame at visita_papel:
+        xpos 150 ypos 96
+        xsize 540
+        background Solid("#f7f5effa")
+        padding (30, 24)
+        vbox:
+            spacing 12
+            text _("RISOTO") size hud_tam(34) bold True color "#22406e" font gui.interface_text_font
+            for linha in (_("REFOGUE A CEBOLA."), _("PONHA O ARROZ."), _("CALDO AOS POUCOS."), _("NO FIM, QUEIJO.")):
+                text linha size hud_tam(28) color "#22406e" font gui.interface_text_font
 
 # A frase da loja de aplicativos, com o contador de letras.
 screen loja_frase(qual):

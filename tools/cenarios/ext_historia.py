@@ -82,7 +82,15 @@ def coworking():
     mesa.save(JOGO / "images/planos/startup_mesa_visita_meio_noite.webp", quality=92, method=6)
 
 
+def almoco():
+    """O refeitório do projeto visto da mesa: olho de quem está sentado, sem a placa nem o relógio de perto."""
+    fundo = Image.open(JOGO / "images/bg/profundidade/refeitorio_tarde_perto.webp").convert("RGB")
+    fundo = fundo.crop((180, 130, 1300, 760)).resize(TELA, Image.LANCZOS)
+    fundo.filter(ImageFilter.GaussianBlur(2.2)).save(JOGO / "images/planos/refeitorio_almoco_fundo.webp", quality=90, method=6)
+
+
 if __name__ == "__main__":
+    almoco()
     coworking()
     cafe(Path(sys.argv[1]))
     cozinha(Path(sys.argv[1]))

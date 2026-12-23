@@ -167,6 +167,9 @@ label scene_16_reuniao_gerenciamento:
     hide developer_management
     hide developer_requirements
 
+    # A receita que volta na semana 7 (encontros_semana7.rpy).
+    call almoco_sonia from _s16_almoco_sonia
+
     scene bg escritorio_interior_tarde_ocupado
     with dissolve
     play sound "audio/effects/xicara_cafe.ogg"

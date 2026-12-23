@@ -7,6 +7,7 @@
 # não tem fala própria: o que ele diz aparece na narração.
 # Nada daqui muda amizade, registros, aprendizagem ou final: a escolha só fica em
 # encontros_semana7. Cada cena entra por uma linha de call no fim da semana 7 da rota.
+# O almoço da semana 5, em que Sônia escreve a receita, também fica aqui.
 
 default encontros_semana7 = {}
 
@@ -31,6 +32,62 @@ init python:
             renpy.music.play(musica, fadeout=1.0, fadein=1.0)
         else:
             renpy.music.stop(fadeout=1.0)
+
+
+# -------------------------------
+# SAÚDE, SEMANA 5: o almoço em que Sônia escreve a receita
+# -------------------------------
+# No caminho de toda partida. O papel sai sem o tipo de arroz, o caldo quente e a medida da concha:
+# ela faz isso de memória, e só a semana 7 mostra a falta. A mão que alcança a segunda panela é a pista.
+label almoco_sonia:
+    $ renpy.dynamic("enc_antes", "enc_musica")
+    $ enc_antes, enc_musica = encontro_comecar("saude_npc_recepcao"), renpy.music.get_playing()
+    play music music_coffee_break_friendly fadein 1.0
+    $ cam25_sai(0)
+    $ set_time(12, 55)
+    scene bg refeitorio_tarde_perto
+    $ cenario_servico_mostrar()
+    show saude_npc_recepcao neutral at refeitorio_meio
+    with fade
+    "{i}Na hora do almoço, [NOME_DEVELOPER_REQUIREMENTS] chama você para comer com uma convidada: [NOME_SAUDE_NPC_RECEPCAO], da recepção do ambulatório. Ela veio trazer fichas de cadastro em branco para a equipe.{/i}"
+    saude_npc_recepcao "Oi, [player_name]. Vamos pegar logo aquela mesa? Hoje eu quero almoçar sentada."
+    $ cam25_sai(0)
+    scene bg refeitorio_almoco_sonia
+    show saude_npc_recepcao neutral at sa_lugar(right_zoom)
+    with corte_com_gente
+    "{i}[NOME_DEVELOPER_REQUIREMENTS] mal pousa a bandeja e sai para atender uma ligação. Ficam você, [NOME_SAUDE_NPC_RECEPCAO] e o arroz.{/i}"
+    show saude_npc_recepcao thinking
+    saude_npc_recepcao "Este arroz está bom, mas é só arroz. No domingo eu faço risoto lá em casa, e ninguém deixa nem um grão na panela."
+    "{i}Você pergunta se é difícil de fazer.{/i}"
+    show saude_npc_recepcao positive
+    $ cam25_foco(0.68, 0.32, 1.10, t=2.4)
+    saude_npc_recepcao "Difícil nada. Eu escrevo para você, quer ver?"
+    "{i}Ela tira do bolso um papel de rascunho do ambulatório e escreve em letra de forma, dizendo cada linha em voz alta.{/i}"
+    show saude_npc_recepcao neutral
+    saude_npc_recepcao "Refogue a cebola. Ponha o arroz. Caldo aos poucos. No fim, queijo."
+    "{i}Enquanto fala, a mão livre mexe uma panela que não está ali e alcança outra, ao lado. No papel, entra só ‘Caldo aos poucos’.{/i}"
+    show screen receita_sonia
+    "{i}[NOME_SAUDE_NPC_RECEPCAO] vira o papel para você ler.{/i}"
+    show saude_npc_recepcao positive
+    saude_npc_recepcao "Pronto. Está tudo aí."
+    # O papel sai antes das respostas para não ficar por cima delas.
+    hide screen receita_sonia
+    $ cam25_sai(1.6)
+    menu (tipo="conversa"):
+        "O que você responde?"
+        "Avisar que você quase não cozinha":
+            saude_npc_recepcao "Então é a receita certa para começar. Eu faço isso de olho fechado."
+        "Dizer que o papel vai direto para a porta da geladeira":
+            saude_npc_recepcao "É o melhor lugar. Na minha casa, papel que não está na geladeira some."
+    show saude_npc_recepcao neutral
+    "{i}Ela pega o papel de volta e anota o telefone no verso: ‘Se der errado, me chama.’{/i}"
+    saude_npc_recepcao "Mas não vai dar errado, tá? Agora come, que o seu está esfriando."
+    "{i}À noite, a receita vai para a porta da geladeira da república, presa por um ímã.{/i}"
+    hide saude_npc_recepcao
+    with dissolve
+    $ advance_minutes(35)
+    call encontro_terminar from _almoco_sonia_fim
+    return
 
 
 # -------------------------------
