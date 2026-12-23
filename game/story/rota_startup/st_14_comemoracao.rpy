@@ -12,11 +12,14 @@ label st_14_comemoracao:
 
     "{i}Sexta-feira, fim de tarde. A notícia correu pelo grupo da equipe às três da tarde: o beta passou de mil estudantes cadastrados.{/i}"
     "{i}Ninguém comprou anúncio. Foi boca a boca, de república em república. Vinícius encomendou pizza e chamou todo mundo para o terraço do casarão.{/i}"
+    $ cam25_foco(0.70, 0.30, 1.10, t=6.0, desfoque=0.6)
     "{i}Lá em cima, um varal de lâmpadas amarelas cruza o deck de madeira. Ao fundo, o Pão de Açúcar aparece escuro contra o céu de Botafogo.{/i}"
 
     show st_ceo neutral at st_lugar("perto")
     with dissolve
+    $ cam25_foco(0.33, 0.36, 1.10, t=1.6)
     st_ceo "Mil! Mil estudantes, gente! Três meses atrás eram oitenta, e metade era primo de alguém aqui."
+    $ cam25_sai(2.0)
     st_ceo "A pizza chega em vinte minutos. Até lá, todo mundo ajuda a deixar isso aqui com cara de festa!"
 
     show st_mentora neutral at st_lugar("meio") behind st_ceo
@@ -64,9 +67,11 @@ label st_14_comemoracao:
     show st_techlead mureta at st_lugar("mureta")
     show st_qualidade thinking at st_lugar("lado")
     with corte_de_plano
+    $ cam25_foco(0.66, 0.36, 1.10, t=3.0)
     "{i}Perto do guarda-corpo, Lorena olha o celular, depois a festa, e fala baixinho para você e Otávio:{/i}"
     st_qualidade "Tô feliz, juro. Mas mil cadastros não quer dizer mil pessoas usando. Cadê a evidência de que elas voltam?"
     st_qualidade "A retenção ainda tá em 22%%. Primeiro, a gente comemora. Segundo, a gente não confunde as duas coisas."
+    $ cam25_foco(0.40, 0.36, 1.10, t=1.8)
     st_techlead "Concordo. Segunda isso entra na pauta. Hoje é dia de pizza."
 
     hide st_qualidade
@@ -76,13 +81,16 @@ label st_14_comemoracao:
     with dissolve
 
     $ advance_minutes(30)
+    $ cam25_corta()
     scene bg startup_terraco_noite
     with corte_de_plano
     show st_ceo neutral at st_lugar("perto")
     with dissolve
     st_ceo "Atenção, time! Brinde! E quem faz o brinde é a pessoa mais nova da casa. [player_name], a palavra é sua!"
+    $ cam25_foco(0.50, 0.34, 1.08, t=2.6)
     "{i}Sete copos de guaraná se erguem na sua direção. Você respira fundo.{/i}"
 
+    $ cam25_sai(1.0)
     menu (tipo="conversa"):
         "O que você diz no brinde?"
 

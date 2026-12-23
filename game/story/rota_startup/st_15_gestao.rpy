@@ -42,11 +42,13 @@ label st_15_gestao:
     show st_mentora thinking at st_lugar("quadro")
     show st_qualidade neutral at st_lugar("mesa")
     with dissolve
+    $ cam25_foco(0.66, 0.36, 1.10, t=2.0)
     st_qualidade "Primeiro, os quatro pedidos. Segundo, de onde veio cada um. Tem coisa que veio da Bia e das avaliações, e tem coisa que veio de reunião."
     hide st_mentora
     hide st_qualidade
     show screen st_kanban_previa("origem")
     with dissolve
+    $ cam25_sai(0.8)
     st_mentora "[player_name], monta o plano. Duas vagas. Depois a gente confere junto."
 
     hide screen st_kanban_previa
@@ -98,12 +100,15 @@ label .feedback_plano:
     $ advance_minutes(25)
 
     show st_mentora neutral at st_lugar("quadro")
+    with None
     show st_mobile thinking at st_lugar("mesa")
     with dissolve
+    $ cam25_foco(0.30, 0.40, 1.10, t=3.0)
     st_mentora "Plano fechado. Agora a parte que ninguém gosta: o que pode dar errado nessas três semanas."
     st_mobile "Pô, dá pra fazer uma lista de cem coisas."
     st_mentora "Por isso mesmo. [player_name], como a gente trata os riscos?"
 
+    $ cam25_sai(1.0)
     menu (tipo="trabalho", questao="st_d15_riscos"):
         "Como tratar os riscos destas três semanas?"
 
@@ -165,7 +170,9 @@ label .feedback_plano:
     show st_qualidade sentada at st_lugar("frente")
     show st_ceo mesa at st_lugar("apoio")
     with corte_de_plano
+    $ cam25_foco(0.74, 0.36, 1.12, t=2.4)
     st_ceo "O gráfico de cadastros é lindo, né? Mas a Lorena me lembrou da retenção na sexta. [player_name], qual número a gente leva?"
+    $ cam25_sai(1.0)
     call pista_lembrar("st_p_bolsa") from _pl_st15_metrica
 
     menu (tipo="trabalho", questao="st_d15_metrica"):
@@ -210,13 +217,16 @@ label .feedback_plano:
     show st_mentora neutral at st_lugar("janela") behind st_qualidade
     with dissolve
     st_qualidade "Mais uma coisa, antes de todo mundo levantar. Quero mudar a nossa definição de pronto."
+    $ cam25_foco(0.52, 0.34, 1.12, t=2.4)
     st_qualidade "Primeiro: um cartão só está pronto se o teste do caso limite passou. Cancelar a exclusão e o total continuar em R$ 100."
     st_qualidade "Segundo: o botão Excluir precisa ter um nome que o leitor de tela fale. Hoje ele é só um ícone de lixeira."
     if mentoria_passos.get("startup", 0) >= 3:
         st_qualidade "Quem me mostrou isso foi a Joana, no clube."
+    $ cam25_foco(0.78, 0.32, 1.10, t=1.6)
     st_mentora "Aprovado. Escreve no quadro, Lorena."
 
     $ registrar("st_reg_metricas")
+    $ cam25_sai(0.8)
     call screen av_documento_tela(av_documentos_didaticos("startup")[0])
     st_qualidade "Essa é a medida que acabamos de combinar, mesmo que a primeira ideia tenha sido outra. A retenção de trinta dias continua separada da semanal."
 
@@ -241,8 +251,10 @@ label .feedback_plano:
     with dissolve
     $ st_av_itens = "; ".join(artefato_vivo("startup")["no_ciclo"])
     st_mentora "Ficaram no ciclo: [st_av_itens]. A definição de pronto vale para esses cartões; os adiados continuam fora desta entrega."
+    $ cam25_foco(0.30, 0.36, 1.14, t=3.4)
     st_mentora "Ei, [player_name]. Antes de você ir: como você tá com essa pressão toda? Três semanas, lojas, demo day..."
 
+    $ cam25_sai(1.4)
     menu (tipo="conversa"):
         "Como você responde à Tainá?"
 

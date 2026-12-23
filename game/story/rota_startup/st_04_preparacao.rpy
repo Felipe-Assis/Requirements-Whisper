@@ -12,11 +12,13 @@ label st_04_preparacao:
     show st_qualidade postit at st_lugar("longe")
     with dissolve
     "{i}Segunda-feira, semana 2. O coworking ainda está meio vazio. Tem cheiro de café passado e alguém encostando a bicicleta perto do sofá.{/i}"
+    $ cam25_foco(0.32, 0.42, 1.12, t=4.0)
     "{i}Na parede de vidro, [NOME_ST_QUALIDADE] colou dezenas de post-its em montinhos de cores diferentes. Cada montinho tem um número escrito à caneta.{/i}"
 
     # A parede de perto: os montinhos no tamanho de quem está na frente deles.
     hide st_qualidade
     with dissolve
+    $ cam25_corta()
     scene bg startup_coworking_parede
     $ st_montinhos()
     show st_qualidade postit at st_lugar("vidro")
@@ -48,9 +50,12 @@ label st_04_preparacao:
     show st_qualidade neutral at st_lugar("vidro")
     st_qualidade "Oxe! Aconteceu com você também? Então é mais uma evidência. E com horário e lugar, que é o que quase nenhuma avaliação traz."
     show st_qualidade postit at st_lugar("vidro")
+    with None
     $ st_montinhos(15)
     with dissolve
+    $ cam25_foco(0.20, 0.46, 1.16, t=2.2)
     "{i}[NOME_ST_QUALIDADE] escreve um post-it novo e cola no montinho do total errado. Agora são 15.{/i}"
+    $ cam25_sai(1.4)
     st_mentora "Viu? Você já é fonte de dado. Agora bora montar o roteiro da tarde."
 
     # À mesa: Tainá escreve ao lado, Lorena acompanha de pé.
@@ -91,6 +96,7 @@ label st_04_preparacao:
                 "Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio." (ajuda=True, orientacao=_("Perguntas abertas sobre episódios recentes revelam o que aconteceu sem sugerir a resposta. Cruzar o relato com as avaliações permite conferir a recorrência e investigar divergências.")):
                     st_mentora "Perfeito. Com uma história de verdade, os números ganham sentido."
 
+    $ cam25_foco(0.34, 0.40, 1.10, t=4.0, desfoque=3.0)
     "{i}O roteiro fica curto: pedir um episódio recente, entender o que a pessoa tentava fazer, o que aconteceu e o que esperava. Os números da parede vão numa folha à parte, só para conferir.{/i}"
 
     $ advance_minutes(45)
@@ -98,6 +104,7 @@ label st_04_preparacao:
     hide st_mentora
     hide st_qualidade
     with dissolve
+    $ cam25_corta()
     scene bg startup_coworking_manha
     show st_qualidade neutral at planos_posicao(right_zoom)
     show st_mentora neutral at st_lugar("corredor")

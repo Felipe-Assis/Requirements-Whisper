@@ -139,12 +139,15 @@ label st_16_codificacao:
     "{i}Depois do almoço, a luz entra laranja pelas janelas em arco. Davi gira a cadeira na sua direção.{/i}"
 
     show st_mobile sentado at st_lugar("digitando")
+    with None
     show st_techlead neutral at st_lugar("atras")
     with dissolve
 
     st_mobile "Seu PR tá na minha fila. Mas antes: abri o meu, da fila de sincronização. Cada lançamento sai do celular com um id único, e o servidor ignora repetição."
+    $ cam25_foco(0.38, 0.36, 1.10, t=2.0)
     st_mobile "É o fim do almoço duplicado da Bia. Revisa pra mim? Quem chegou agora vê coisa que a gente já não enxerga."
 
+    $ cam25_sai(1.2)
     "{i}Você abre o diff. São seis arquivos, e a lógica do id está clara. Até que uma linha chama sua atenção:{/i}"
     "log.info(\"sync\", estudante.email, gasto.descricao, gasto.valor)"
     "{i}Você procura nos testes. Há o caminho feliz: um lançamento enviado uma vez. Não há nenhum teste que envie o mesmo id duas vezes, justamente o caso do túnel.{/i}"
@@ -260,12 +263,16 @@ label st_16_codificacao:
     st_qualidade "Me passa os dois PRs, que eu trouxe o celular perfeito pra isso."
     "{i}Ela tira da bolsa um Android de entrada, com a tela trincada no canto e pouca memória.{/i}"
     show st_qualidade thinking at st_lugar("corredor")
+    $ cam25_foco(0.32, 0.36, 1.12, t=2.4)
     st_qualidade "Primeiro: rede lenta. Segundo: modo avião no meio da exclusão. Terceiro: cancelar, porque usuário desiste o tempo todo."
+    $ cam25_sai(1.2)
     if st_oficina_gastos.get("concluido") and st_gastos_pronto():
         st_qualidade "Li também o seu ensaio. AL-18 saiu pelo ID e TR-09 ficou. Mesmo preço não era motivo para excluir o transporte. Agora vou conferir a integração do PR no celular."
     else:
         st_qualidade "Sua bancada ainda tem pendências. Deixei isso separado no relatório; estes testes no celular são da versão do PR da equipe."
 
+    hide st_qualidade
+    with dissolve
     scene bg startup_coworking_mesa_noite
     show st_qualidade sentada at st_lugar("sentada")
     with dissolve

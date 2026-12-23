@@ -34,8 +34,11 @@ label st_09_historias:
     show st_mentora thinking at st_lugar("perto")
     st_mentora "Antes do cartão, um aquecimento. Na sexta, o Vinícius colou isso no quadro de ideias."
     "\"O app deve mostrar o total do mês atualizado rapidamente e deixar a pessoa excluir gastos facilmente, sem perder dados.\""
+    $ cam25_foco(0.36, 0.36, 1.10, t=1.6)
     st_mobile "Pô, parece ótimo."
+    $ cam25_foco(0.76, 0.36, 1.12, t=1.8)
     st_mentora "Parece. Agora tenta escrever o teste. Marca as palavras que cada um aqui leria de um jeito."
+    $ cam25_sai(0.8)
     call amb_atividade("st_amb_total") from _amb_st09
     show st_mentora neutral at st_lugar("perto")
     st_mentora "Agora o Vinícius lê e reconhece o pedido dele. E a Lorena consegue testar cada pedaço."
@@ -201,9 +204,11 @@ label st_09_historias:
     hide st_estudante
     with dissolve
 
+    $ cam25_foco(0.22, 0.44, 1.14, t=2.4)
     "{i}Tainá arrasta o cartão para a coluna \"Pronto para desenvolver\". Davi faz um barulho de vitória baixinho.{/i}"
     $ advance_minutes(10)
 
+    $ cam25_sai(1.4)
     show st_mobile neutral at st_lugar("perto")
     st_mobile "[player_name], bora parear no protótipo à tarde? Quero ligar a confirmação na lista de verdade."
 

@@ -20,9 +20,12 @@ label st_05_entrevista:
     show st_estudante thinking at st_anda("porta", "entrada", 1.4)
     with dissolve
     "{i}Uma estudante entra ainda de mochila, com uma garrafa d'água presa na lateral e um chaveiro de boto-cor-de-rosa balançando.{/i}"
+    $ cam25_foco(0.28, 0.38, 1.12, t=2.2)
     st_estudante "Oi, gente. Desculpa a correria, saí agora da aula de Cálculo. Tenho até umas três e meia."
+    $ cam25_foco(0.70, 0.36, 1.08, t=2.2)
     st_mentora "Imagina, [NOME_ST_ESTUDANTE]! Obrigada por vir. [player_name] chegou na equipe semana passada e vai conduzir a conversa comigo."
     st_estudante "Prazer. Já aviso: eu sou chata com esse app. Uso todo dia."
+    $ cam25_sai(1.0)
     st_mentora "Melhor ainda. É de gente assim que a gente precisa."
 
     # Todo mundo se senta; Vinícius fica de pé, perto da janela.
@@ -37,11 +40,14 @@ label st_05_entrevista:
     with dissolve
     "{i}[NOME_ST_CEO] entra logo atrás, terminando uma ligação no fone sem fio.{/i}"
     st_ceo "Fechado, falamos quinta! ... Pronto, desculpa. Fundo de investimento não dorme."
+    $ cam25_foco(0.78, 0.32, 1.10, t=2.0)
     st_ceo "Olha, vou direto: precisamos de um jeito fácil de controlar os gastos. E que impressione no demo day!"
 
     $ advance_minutes(5)
+    $ cam25_foco(0.26, 0.34, 1.08, t=2.4)
     "{i}[NOME_ST_MENTORA] olha para você e faz um sinal discreto com a cabeça. A primeira pergunta é sua.{/i}"
 
+    $ cam25_sai(1.0)
     menu (tipo="trabalho", questao="st_d05_episodio"):
         "Como você começa?"
 
@@ -78,8 +84,10 @@ label st_05_entrevista:
     st_estudante "Quando o sinal voltou, o almoço estava lá duas vezes. O total ficou R$ 20 acima."
     show st_estudante sentada at st_lugar("frente")
     $ cg_retirar()
+    $ cam25_foco(0.52, 0.34, 1.16, t=2.6, desfoque=3.0)
     st_estudante "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar."
 
+    $ cam25_sai(1.4)
     show st_mentora sentada at st_lugar("lado")
     st_mentora "(baixinho) Agora a gente sabe quem, o quê e qual consequência."
     if st_incidente_sabado:
@@ -126,15 +134,20 @@ label st_05_entrevista:
     show st_estudante sentada at st_lugar("frente")
     st_estudante "É isso. Simples assim."
 
+    hide st_ceo
+    with dissolve
     show st_ceo mesa at st_lugar("apoio")
     with dissolve
     st_ceo "Concordo que tem que funcionar. Mas, pra mim, fácil de verdade é nem precisar lançar nada!"
+    $ cam25_foco(0.76, 0.34, 1.10, t=2.0)
     st_ceo "A gente importa os gastos direto do banco, via Open Finance. E coloca medalhas para engajar. Investidor ama engajamento."
     show st_estudante sentada at st_lugar("frente")
+    $ cam25_foco(0.48, 0.34, 1.14, t=1.2)
     st_estudante "Com todo respeito, eu não dou acesso ao meu banco para um app que erra o total."
     st_estudante "E medalha não paga almoço."
     st_ceo "Mas pensa na praticidade..."
 
+    $ cam25_sai(1.6)
     "{i}Os dois olham para você. [NOME_ST_MENTORA] não diz nada, mas o caderno dela está aberto numa página com uma palavra circulada: \"objetivo\".{/i}"
 
     menu (tipo="trabalho", questao="st_d05_conflito"):
@@ -177,9 +190,11 @@ label st_05_entrevista:
     show st_ceo mesa at st_lugar("apoio")
     st_ceo "Retenção. É exatamente o que o fundo vai perguntar."
     show st_ceo mesa at st_lugar("apoio")
+    $ cam25_foco(0.78, 0.34, 1.14, t=3.0, desfoque=3.0)
     st_ceo "Vou abrir o jogo: a retenção de 30 dias está em 22%%. Era 40. É isso que me tira o sono."
     st_estudante "Égua. Então não sou só eu."
 
+    $ cam25_sai(1.4)
     "{i}Você registra as duas coisas no roteiro, uma embaixo da outra:{/i}"
     "Prioridade: total confiável, com exclusão segura do gasto lançado por engano.\nHipótese a investigar: importar gastos do banco, que depende do consentimento da pessoa."
     st_mentora "Ninguém perdeu nada aqui. Um pedido virou prioridade e o outro virou pergunta que a gente vai responder com calma."
@@ -198,9 +213,11 @@ label st_05_entrevista:
     with dissolve
 
     $ advance_minutes(10)
+    $ cam25_foco(0.26, 0.34, 1.10, t=2.6)
     st_mentora "Viu? Duas vozes, um app. Bora passar isso a limpo enquanto está fresco."
     hide st_mentora
     with dissolve
+    $ cam25_sai(1.0)
 
     "{i}Você relê o roteiro. Na margem, três anotações: pedir o episódio, trocar o adjetivo por tarefa e resultado, e procurar o objetivo comum quando as pessoas discordam.{/i}"
     $ registrar("st_reg_elicitacao")

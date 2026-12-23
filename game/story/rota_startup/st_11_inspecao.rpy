@@ -66,8 +66,10 @@ label st_11_inspecao:
 
     "\"RF05: Ao excluir um gasto, ele é removido da lista.\""
     show st_mentora thinking at st_lugar("atras")
+    $ cam25_foco(0.70, 0.34, 1.10, t=2.0)
     st_mentora "Esse aqui é o nosso cartão de segunda. Olha com carinho."
 
+    $ cam25_sai(1.0)
     menu (tipo="trabalho", questao="st_d11_ausente"):
         "Qual é o defeito do RF05?"
         "Ausente: falta a confirmação, o cancelamento e o recálculo do total que combinamos com a Bia." (ajuda=True, orientacao=_("A frase omite confirmação, cancelamento e recálculo do total, que fazem parte da necessidade combinada. Explicitar esses resultados impede uma exclusão que pareça concluída mas deixe o total errado.")):
