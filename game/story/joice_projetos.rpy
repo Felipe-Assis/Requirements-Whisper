@@ -43,7 +43,7 @@ label joice_projeto_startup:
     play music music_office_concentrated_2 fadein 1.0
     $ cam25_sai(0)
     scene bg startup_coworking_aberto
-    show joice campus_neutral at g1_vem(560, 0.30, 390, 0.48)
+    show joice campus_neutral at g1_vem(430, 0.30, 380, 0.48)
     show st_mobile chegada at planos_posicao(right_zoom, x=690)
     with fade
     "{i}Sexta, dez da manhã. [NOME_ST_QUALIDADE] está na sala de vidro com os calouros. [NOME_ST_MOBILE] ficou com a mesa comprida e com [NOME_JOICE], que olha os post-its como quem escolhe tecido.{/i}"

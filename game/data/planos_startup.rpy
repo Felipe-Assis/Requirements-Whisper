@@ -153,7 +153,7 @@ define PLANOS_STARTUP = {
     "startup_terraco_mureta": {
         "fundo": "images/planos/terraco_mureta_fundo.webp",
         "piso": (450, 1130),
-        "lugares": {"mureta": (760, 0.8), "lado": (1330, 0.88), "longe": (1240, 0.42), "fundo": (1440, 0.38)},
+        "lugares": {"mureta": (760, 0.8), "lado": (1330, 0.88), "longe": (1590, 0.40), "fundo": (1790, 0.37)},
         "pos": {"esquerda": (760, 0.8), "centro": (1080, 0.7), "direita": (1330, 0.88)},
     },
     # Coxia do Demo Day, com a plateia e o púlpito.

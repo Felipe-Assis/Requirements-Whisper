@@ -106,7 +106,7 @@ label scene_19_testes_seguranca:
                 if "logs" in checklist_opcoes:
                     $ testes_realizados.append("logs")
                     $ checklist_opcoes.remove("logs")
-                    show developer_ai mesa positive at sa_lugar(left_zoom)
+                    show developer_ai positive at sa_lugar(right_zoom2)
                     developer_ai "Logs bem feitos facilitam análise de incidentes e rastreamento de bugs. Automatize o envio para SIEM, se puder!"
                     hide developer_ai
                 if "backup" in checklist_opcoes:

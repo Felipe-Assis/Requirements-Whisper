@@ -51,6 +51,8 @@ testsuite corpos_favores:
                 rw_pv_poi = "favor_cine_sala"
             corpo_tag = "favor_" + cid
             corpo_prefixo = "alternativo_" if alternativa else ""
+            # Na roda do cineclube Ademar conta a história sentado na primeira fileira.
+            corpo_relato = "poltrona" if alternativa and cid == "ademar" else corpo_prefixo + "explicando"
             # No abrigo as duas abrem a cena com um objeto na mão, em poses próprias.
             corpo_abertura = "neutral" if alternativa else {"dora": "agachada", "iara": "envelope"}.get(cid, "neutral")
             favor_escolher("varal_chuva", "composicao", "rodizio")
@@ -70,7 +72,7 @@ testsuite corpos_favores:
         if eval not alternativa and cid in ("iara", "lia", "guto"):
             advance until screen "choice"
             click "Aceitar este favor"
-        advance until eval renpy.get_say_image_tag() == corpo_tag and renpy.get_attributes(corpo_tag) == (corpo_prefixo + "explicando",)
+        advance until eval renpy.get_say_image_tag() == corpo_tag and renpy.get_attributes(corpo_tag) == (corpo_relato,)
         assert eval retrato_remoto_na_fala() is None and cg_ativa is None
         if eval not alternativa and cid in ("dora", "nair"):
             advance until screen "choice"
