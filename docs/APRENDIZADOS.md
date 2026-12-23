@@ -137,3 +137,11 @@ Em 23/12/2026, `RostoVivo` ganhou `formas` no `__init__` e um save anterior caiu
 ## `--savedir` não isola as preferências: `game/saves` também é lido
 
 Em 23/12/2026, `celular_feedback` e `emotes_personagens` passavam na cópia usada o dia todo e falhavam (3 e 5 casos) em worktree limpo, já na `main`. O motor junta o `persistent` de `game/saves`, e suítes anteriores tinham deixado as transições desligadas. Com elas ligadas, `pause until screen "say"` vale antes da primeira fala da abertura; o `Jump` sai sem ponto de retorno, e carregar ou voltar cai no começo. `game/tests/global.rpy` agora fixa as transições antes de cada caso. Apague `game/saves` da cópia antes de cada suíte para o resultado valer.
+
+## Imagem recortada pelo motor derruba o jogo no desenho por software
+
+Em 23/12/2026, três partidas caíram com 0xc0000005 em `librenpython.dll`. Sem placa de vídeo utilizável, o Ren'Py desenha por software; ao reduzir `notebook.png`, que ele mesmo tinha recortado em 1247 × 1253, lia além da última linha. Um projeto mínimo com `--safe-mode` caiu em 4 de 4 partidas com a imagem comum e em nenhuma de 4 com `Image(..., optimize_bounds=False)`. `game/options.rpy` desliga o recorte só nesse modo, porque outras 285 imagens têm recorte parecido. Para reproduzir, `RENPY_RENDERER=sw` não serve: a 8.5.3 ignora o valor e usa `gl2`.
+
+## Fala reescrita precisa guardar o `id` da tradução
+
+Em 23/12/2026, 25 blocos em inglês ficaram sem fala depois que o texto em português mudou, porque o identificador vem do texto. Ao reescrever uma fala que já tem bloco em `game/tl/english`, ponha `id <identificador antigo>` no fim da linha. `documentos_estudos` acusa em três cenas; para ver todas, compare `language_translates` com `default_translates` no motor.

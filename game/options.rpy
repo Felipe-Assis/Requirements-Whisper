@@ -254,3 +254,12 @@ init python:
 ## by a slash.
 
 # define build.itch_project = "renpytom/test-project"
+
+# Sem placa de vídeo utilizável, o Ren'Py desenha por software, e reduzir uma imagem que ele recortou pode ler
+# fora dela e derrubar o jogo. Nesse modo o recorte não traz ganho, então fica desligado. Ver docs/APRENDIZADOS.md.
+init python:
+    def rw_sem_recorte_por_software():
+        if renpy.get_renderer_info()["renderer"] == "sw":
+            renpy.config.optimize_texture_bounds = False
+
+    config.display_start_callbacks.append(rw_sem_recorte_por_software)
