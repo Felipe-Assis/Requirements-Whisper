@@ -4,6 +4,7 @@ Mais novo no topo: data e hora | SHA | o que mudou | arquivos compartilhados toc
 
 | Quando (-03) | SHA | O que mudou | Compartilhados |
 |---|---|---|---|
+| 2026-12-23 09:35 | `dac32d12` | a selfie é um retrato de perto: o teste dos rostos aceita o rosto até a metade do sprite | `game/tests/rostos_vivos.rpy` |
 | 2026-12-23 06:06 | `40237c9b` | merge de `evolucao25d-g1`: até `c1ad72b3` (últimas conferências) | os do grupo g1 |
 | 2026-12-23 04:03 | `d44bc052` | merge da `main` com a integração. Conflito em `game/story/joice.rpy`: ficou o texto desta branch, e toda pose de Joice repete `at joice_enquadramento()`, que no campus devolve `campus_enquadramento()` | `game/data/cenarios_g1.rpy` (`joice_enquadramento` passa a conhecer o passeio) |
 | 2026-12-23 03:52 | `679a2c06` | merge de `evolucao25d-g1`: até `a7fb02d5` (piso e folha do banco) | os do grupo g1 |
@@ -45,6 +46,11 @@ Uma linha de `call` em cada um; nenhuma fala existente mudou.
 | `game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy` | 192 | depois dos dois finais da noite, antes do cartão da semana |
 | `game/story/rota_corporativo/co_16_codificacao.rpy` | 239 | depois do tempo livre, antes do cartão da semana |
 
+## Conferência no estado final
+
+- Saves de `e6563980` abertos nesta versão: os sete de `compatibilidade_planos.rpy` e os seis encontros de `compatibilidade_joice.rpy`, com foto antes do menu, no menu e depois da escolha. Joice aparece no lugar da cena em todos.
+- Rotas completas: `ponta_a_ponta`, piloto automático (`primeira` e `ultima`) e `favores_campanha` com os conjuntos `D` e `I`, nas três rotas. Os outros conjuntos não foram repetidos nesta branch.
+
 ## Aprendizados
 
 - Procurar no jogo antes de pedir arte: o laboratório didático e a calçada do café já existiam e quase não apareciam.
@@ -54,3 +60,5 @@ Uma linha de `call` em cada um; nenhuma fala existente mudou.
 - Teste de encontro precisa de `joice_entrada_semana`; sem ele `joice_encontro` sai na primeira linha e o teste só estoura o tempo.
 - Captura de várias visitas no mesmo processo precisa zerar `joice_projetos`: a segunda visita da mesma rota é pulada, como deve ser no jogo.
 - Favor novo passa pelas telas de teste com grade fixa (`rw_favores_simbolos`), que quebram com "Grid overfull".
+- Uma pose nova de perto (selfie) cai fora da regra do terço de cima em `rostos_vivos.rpy`; incluir o prefixo dela na lista.
+- `favores_campanha` inteira passa de 30 minutos; rodar só os conjuntos do que mudou.
