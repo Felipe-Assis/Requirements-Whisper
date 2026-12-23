@@ -38,7 +38,7 @@ init python:
         return caminho if caminho and renpy.loadable(caminho) else None
 
     def im_bg_disp(bg):
-        return "bg " + bg if bg and renpy.has_image("bg " + bg) else Solid("#26313a")
+        return cenario_inteiro(bg) if bg and renpy.has_image("bg " + bg) else Solid("#26313a")
 
     def im_icone(icone, lado=32):
         """Ícone de atividade (por id de MAPA_ATIVIDADES ou de arquivo)."""

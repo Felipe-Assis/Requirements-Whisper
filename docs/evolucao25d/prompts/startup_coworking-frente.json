@@ -1,0 +1,8 @@
+{"cenario": "images/bg/profundidade/startup_coworking_manha.webp",
+ "previa": [["images/characters/st_mentora/neutral.png", 0.0],
+            ["images/characters/st_techlead/neutral.png", 1.0]],
+ "pecas": [
+  {"caixa": [738, 0, 816, 1024], "escala": 1.15, "em": [-34, -40]},
+  {"caixa": [60, 0, 590, 1024], "escala": 0.66, "em": [-140, 470]},
+  {"caixa": [915, 0, 1536, 1024], "escala": 1.0, "em": [1800, 60]}
+ ]}

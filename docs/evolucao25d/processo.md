@@ -46,6 +46,46 @@ quando a câmera anda.
 `python tools/evolucao25d/capturar.py <pasta>` fotografa a cena antes e depois; com `--anima`, grava a fala de
 Emily. Testes: `rostos_vivos`, `camera25d`, `cena_olhar`, `cgs` e `python -m unittest tools.test_cena_olhar`.
 
+## Todos os cenários da história
+
+Lote de 22/12/2026. O registro de `CENARIO_FRENTE` lista cada fundo com camada; a mesma camada serve a
+vários fundos e o `tom` a escurece ou esquenta conforme a hora.
+
+- **Recompostos** (`images/bg/profundidade/`): sala da Saúde (8), coworking (3) e Compasso (7). Os PNG
+  originais continuam em `images/bg/`; para voltar atrás, reverta o commit da família, que também devolve
+  as coordenadas.
+- **Só com primeiro plano**: quarto, cozinha, salas de reunião, copas, cafés, refeitórios, trânsito e
+  auditórios. O fundo não mudou, então nenhuma coordenada mudou.
+- **Sem camada**: arquivo, servidores, terraço, central de atendimento, consultório, sala de estudo do campus
+  e cinema já têm mesa, poltrona ou estante perto da câmera. Conquistas e créditos não têm profundidade.
+  `escritorio_interior_vazio` só aparece no mapa. Os locais dos favores (praça, Pontes, academia, mercado,
+  orla, república, galeria) ficaram como estão: servem a atividades e pontos clicáveis próprios, e uma peça
+  na lateral pode cobri-los. Cada um precisa ser conferido com a atividade aberta antes de receber camada.
+- **Tentado e descartado**: a sala de reuniões da Saúde foi recomposta, mas a mesa encolheu; ficou a original,
+  com a camada.
+
+`scene expression "bg x" as bg` não deixa atributo no `bg`; a camada acha o nome pela referência da imagem
+(teste `cenario_frente.fundo_por_expressao`).
+
+### Variações de hora sem gerar de novo
+
+O gerador mantém o alinhamento de pixels do original. Então basta gerar uma variação: a diferença entre a
+arte nova e a original da mesma hora dá a máscara do que mudou; fora dela vale a original de cada hora, e
+dentro entra a arte nova com a cor ajustada por mínimos quadrados entre os dois originais, região por região
+(piso, parede, móveis). Faixas de sol precisam sair à parte na versão da noite. Compare sempre lado a lado:
+cor extrapolada para fora das amostras deu piso preto.
+
+### Conferir a sobreposição
+
+Antes de fechar a montagem, componha a camada sobre todas as poses que a história usa naquele fundo e conte os
+pixels cobertos acima de y=650. As mãos abertas de Vinícius (`right_zoom`) e Emily (`left_zoom`) são as que
+chegam mais perto da borda.
+
+### Custo do lote
+
+Treze imagens, uma tentativa cada, 494.478 tokens no log do Codex; uma foi descartada. As variações derivadas
+não gastaram geração. Os prompts estão em `prompts/` e as montagens das camadas nos arquivos `*-frente.json`.
+
 ## Custo do piloto
 
 Quatro imagens, nenhuma refeita, 149.322 tokens no log do Codex: duas folhas de rosto (12 poses), um fundo e
@@ -63,3 +103,38 @@ Custo desta leva: 50 folhas geradas (6 cabeças cada), 1,65 milhão de tokens, n
 
 Cabeça inclinada ou olhos quase fechados fazem o detector falhar ou errar a região: confira a folha e
 passe as caixas com `--ajustes`.
+
+## Cenas recompostas em planos (piloto: sala de estudo e chegada na Saúde)
+
+A primeira rodada mexia só na câmera e na frente de um fundo desenhado de frente, e o dono achou o ganho
+pequeno. Aqui o fundo é outro enquadramento, em três quartos, e a pessoa tem a escala da distância dela.
+
+**Nem toda cena leva um móvel na frente.** Foi o segundo retorno do dono. O padrão é o plano aberto: sem
+nada na frente, profundidade pela perspectiva, pessoas em distâncias diferentes e a câmera andando. O móvel
+só entra quando a conversa se junta em volta dele.
+
+- Sala de estudo: Joice sentada à mesa; mesa (camada `mesa`) e estante desfocada (camada `frente`).
+- Chegada na Saúde: plano aberto do começo ao fim das apresentações; corte para o plano próximo, no balcão,
+  quando Emily fala do sistema e dos formulários; volta ao aberto quando ela aponta o quadro e a estante. O
+  próximo é um recorte do mesmo fundo com o balcão na frente, sem arte nova.
+
+Como fazer:
+
+1. Gere uma arte completa da cena, com a pessoa dentro. É ela que decide ângulo, horizonte e escala.
+2. Com essa arte como referência, gere no mesmo enquadramento o fundo sem ninguém e, se a cena pedir, a
+   pessoa, o móvel e o primeiro plano sobre magenta.
+3. Recorte com `python tools/cenarios/planos.py <montagem.json>`. `sobe` levanta o móvel até ele aparecer
+   acima da caixa de diálogo, que cobre a tela a partir de y=728.
+4. Uma folha de rostos traz o piscar, a fala e as outras expressões da pose. `tools/rostos/expressoes.py`
+   troca só o rosto, então o corpo não muda entre as falas.
+5. Registre em `CENARIO_FRENTE` só se houver móvel ou primeiro plano.
+
+Escala: ache o horizonte do fundo e ponha nele os olhos de quem está de pé; o tamanho sai da distância
+(`chegada_a(x, zoom)`). Confira com a cadeira ao lado: o assento bate no joelho e o encosto, na cintura. Os
+desenhos de corpo inteiro servem a qualquer distância; os pés ficam atrás da caixa de diálogo.
+
+A sala do campus à noite continua com a arte e o enquadramento antigos. Capturas:
+`python tools/evolucao25d/capturar_profundidade.py <pasta> [--anima]`.
+
+Custo: 11 imagens, 402.242 tokens no log do Codex. Uma, o primeiro plano do escritório, saiu depois do
+retorno do dono. Prompts e montagens em `prompts/planos-*.json`.

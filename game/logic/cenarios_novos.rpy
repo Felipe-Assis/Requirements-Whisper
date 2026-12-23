@@ -47,8 +47,14 @@ init python:
     def clinica_recepcionista():
         return recepcao_balcao if store.cenario_local_ativo == "saude_recepcao" else left_zoom
 
+    def campus_na_mesa():
+        """True na sala de estudo de dia, a única em quatro planos por enquanto."""
+        return renpy.showing("bg campus_sala_dia")
+
     def campus_enquadramento():
-        if renpy.showing("bg campus_sala_dia") or renpy.showing("bg campus_sala_noite"):
+        if campus_na_mesa():
+            return campus_sentado
+        if renpy.showing("bg campus_sala_noite"):
             return campus_pessoa
         return center_zoom
 

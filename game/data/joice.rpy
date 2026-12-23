@@ -76,6 +76,12 @@ image joice celebracao_thinking = "images/characters/joice/celebracao_thinking.p
 image joice celebracao_positive = "images/characters/joice/celebracao_positive.png"
 image joice campus_caring = "images/characters/joice/campus_caring.png"
 image joice campus_laugh = "images/characters/joice/campus_laugh.png"
+# Sentada à mesa da sala de estudo (campus_sentado). A mesma arte com o rosto de cada estado.
+image joice mesa_neutral = "images/characters/joice/mesa_neutral.png"
+image joice mesa_thinking = "images/characters/joice/mesa_thinking.png"
+image joice mesa_positive = "images/characters/joice/mesa_positive.png"
+image joice mesa_caring = "images/characters/joice/mesa_caring.png"
+image joice mesa_laugh = "images/characters/joice/mesa_laugh.png"
 image joice portrait = "images/characters/joice/portrait.png"
 image bg joice_casa_dia = Transform("images/evolucao/joice/casa_dia.png", xysize=(1920, 1080), fit="cover")
 image bg joice_casa_tarde = Transform("images/evolucao/joice/casa_tarde.png", xysize=(1920, 1080), fit="cover")

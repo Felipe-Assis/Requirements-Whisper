@@ -1,0 +1,28 @@
+{
+ "planos": [
+  {
+   "origem": "st/campus-fundo/out.png",
+   "saida": "images/evolucao/campus/planos/sala_dia_fundo.webp",
+   "opaco": true
+  },
+  {
+   "origem": "st/campus-joice/out.png",
+   "saida": "images/characters/joice/mesa_neutral.png",
+   "tela": [
+    707,
+    40,
+    1.0
+   ]
+  },
+  {
+   "origem": "st/campus-mesa/out.png",
+   "saida": "images/evolucao/campus/planos/sala_dia_mesa.webp",
+   "sobe": 85
+  },
+  {
+   "origem": "st/campus-frente/out.png",
+   "saida": "images/evolucao/campus/planos/sala_dia_frente.webp",
+   "desfocado": true
+  }
+ ]
+}

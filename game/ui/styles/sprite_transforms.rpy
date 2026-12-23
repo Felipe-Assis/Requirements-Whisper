@@ -73,6 +73,33 @@ transform campus_pessoa:
     ypos 660
     zoom 0.31
 
+# Sentado à mesa (campus_sala_dia, em quatro planos): a mesa cobre da cintura
+# para baixo. joice mesa_* foi desenhada para cair no lugar com este transform.
+transform campus_sentado:
+    xanchor 0.5
+    xpos 1219
+    yanchor 0.0
+    ypos 58
+    zoom 0.88
+
+# Chegada na sala da Saúde (escritorio_interior_tarde e escritorio_chegada_perto).
+# No plano aberto o horizonte está em y=335, a 1,50 m: os olhos de quem está de pé
+# ficam nele e o tamanho sai da distância. A 0,37 a pessoa está ao lado da primeira
+# cadeira; a 0,78, a dois passos da câmera.
+transform chegada_a(x, z):
+    xanchor 0.5
+    xpos x
+    yanchor 0.0
+    ypos int(335 - 200 * z)
+    zoom z
+
+transform chegada_recepcao:
+    xanchor 0.0
+    xpos 546
+    yanchor 0.0
+    ypos 59
+    zoom 0.9
+
 transform clinica_profissional:
     xanchor 0.5
     xpos 530

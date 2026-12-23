@@ -39,7 +39,9 @@ label co_01_chegada:
     show co_legado neutral at compasso_posicao(right_zoom)
     with dissolve
     co_mentora "Este é o [NOME_CO_LEGADO] Takeda. Ele está no SGC, o Sistema de Gestão de Chamados, desde o começo."
+    $ cam25_foco(0.52)
     co_legado "Desde 2008, [player_name]. Eu e esta caneca. Ela já sobreviveu a três reestruturações. Eu, a duas e meia."
+    $ cam25_sai()
     $ add_contact("co_legado")
     $ add_friendship_point("co_legado", 1)
 

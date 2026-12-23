@@ -1,0 +1,28 @@
+{
+ "cenario": "images/bg/empresa_cafe_tarde.png",
+ "previa": [
+  [
+   "images/characters/developer_requirements/enthusiastic.png",
+   0.0
+  ],
+  [
+   "images/characters/developer_ai/positive.png",
+   1.0
+  ]
+ ],
+ "pecas": [
+  {
+   "caixa": [
+    800,
+    0,
+    930,
+    1024
+   ],
+   "escala": 1.1,
+   "em": [
+    -26,
+    -20
+   ]
+  }
+ ]
+}

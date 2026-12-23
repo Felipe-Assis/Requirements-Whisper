@@ -91,6 +91,7 @@ image developer_requirements portrait = "images/characters/developer_requirement
 image developer_requirements enthusiastic = "images/characters/developer_requirements/enthusiastic.png"
 image developer_requirements positive = "images/characters/developer_requirements/enthusiastic.png"
 image developer_requirements neutral = "images/characters/developer_requirements/neutral.png"
+image developer_requirements recepcao = "images/characters/developer_requirements/recepcao.png"
 image developer_requirements serious = "images/characters/developer_requirements/serious.png"
 image developer_requirements thinking = "images/characters/developer_requirements/thinking.png"
 

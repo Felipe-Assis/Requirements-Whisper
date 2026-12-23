@@ -77,6 +77,8 @@ init python:
 
     def joice_sprite(estado="neutral"):
         look = joice_roupa()
+        if look == "campus" and campus_na_mesa() and renpy.has_image("joice mesa_" + estado, exact=True):
+            return "joice mesa_" + estado
         return "joice " + look + "_" + JOICE_ESTADO_NO_LOOK.get(look, {}).get(estado, estado)
 
     def joice_encontro_disponivel(semana=None):

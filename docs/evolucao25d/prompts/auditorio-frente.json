@@ -1,0 +1,28 @@
+{
+ "cenario": "images/bg/demo_day_auditorio.png",
+ "previa": [
+  [
+   "images/characters/st_mentora/neutral.png",
+   0.0
+  ],
+  [
+   "images/characters/st_ceo/neutral.png",
+   1.0
+  ]
+ ],
+ "pecas": [
+  {
+   "caixa": [
+    1290,
+    0,
+    1536,
+    1024
+   ],
+   "escala": 1.06,
+   "em": [
+    1805,
+    -4
+   ]
+  }
+ ]
+}

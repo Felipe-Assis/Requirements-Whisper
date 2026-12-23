@@ -1,0 +1,32 @@
+{
+ "cenario": "images/bg/transito_tarde.png",
+ "previa": [],
+ "pecas": [
+  {
+   "caixa": [
+    20,
+    0,
+    165,
+    1024
+   ],
+   "escala": 1.06,
+   "em": [
+    -45,
+    -4
+   ]
+  },
+  {
+   "caixa": [
+    305,
+    0,
+    765,
+    400
+   ],
+   "escala": 0.9,
+   "em": [
+    1640,
+    -20
+   ]
+  }
+ ]
+}

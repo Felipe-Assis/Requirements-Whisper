@@ -1,0 +1,41 @@
+{
+ "cenario": "images/evolucao/quarto/quarto_noite_base.png",
+ "previa": [
+  [
+   "images/characters/developer_requirements/neutral.png",
+   0.0
+  ],
+  [
+   "images/characters/developer_ai/positive.png",
+   1.0
+  ]
+ ],
+ "pecas": [
+  {
+   "caixa": [
+    150,
+    0,
+    345,
+    1024
+   ],
+   "escala": 1.1,
+   "em": [
+    -95,
+    -30
+   ]
+  },
+  {
+   "caixa": [
+    425,
+    0,
+    690,
+    1015
+   ],
+   "escala": 1.1,
+   "em": [
+    1740,
+    40
+   ]
+  }
+ ]
+}

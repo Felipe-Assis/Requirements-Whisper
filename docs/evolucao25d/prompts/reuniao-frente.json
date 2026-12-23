@@ -1,0 +1,41 @@
+{
+ "cenario": "images/bg/casarao_reuniao_dia.png",
+ "previa": [
+  [
+   "images/characters/st_mentora/neutral.png",
+   0.0
+  ],
+  [
+   "images/characters/st_ceo/neutral.png",
+   1.0
+  ]
+ ],
+ "pecas": [
+  {
+   "caixa": [
+    740,
+    0,
+    1290,
+    1024
+   ],
+   "escala": 0.75,
+   "em": [
+    -245,
+    505
+   ]
+  },
+  {
+   "caixa": [
+    420,
+    0,
+    705,
+    1024
+   ],
+   "escala": 1.1,
+   "em": [
+    1822,
+    -20
+   ]
+  }
+ ]
+}

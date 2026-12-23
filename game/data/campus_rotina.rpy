@@ -16,5 +16,5 @@ init 4 python:
     for _campus_rota in ("saude", "startup", "corporativo"):
         ROUTES[_campus_rota]["mapa"]["pois"].append(dict(CAMPUS_POI))
 
-image bg campus_sala_dia = Transform("images/evolucao/campus/campus_mesa.png", xysize=(1920, 1080), fit="cover")
+image bg campus_sala_dia = "images/evolucao/campus/planos/sala_dia_fundo.webp"
 image bg campus_sala_noite = Transform("images/evolucao/campus/campus_noite_mesa.png", xysize=(1920, 1080), fit="cover")

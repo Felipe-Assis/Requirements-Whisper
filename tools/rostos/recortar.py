@@ -64,6 +64,7 @@ MANTER_CONTORNO = {
 PARADOS = {
     "images/characters/amigo/base.png",
     "images/characters/joice/campus_laugh.png",
+    "images/characters/joice/mesa_laugh.png",
     "images/evolucao/figurinos/npc_roommate_retorno.png",
 }
 
