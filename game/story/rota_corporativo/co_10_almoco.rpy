@@ -14,12 +14,12 @@ label co_10_almoco:
 
     $ corp_foco(0.30, 1.12, t=5.0, y=0.4, desfoque=0)
     "{i}Terça-feira, meio-dia e meia. O refeitório do Grupo Vértice ocupa um andar inteiro: filas de bandejas, cheiro de feijão e centenas de conversas ao mesmo tempo.{/i}"
-    $ cam25_sai()
     show co_legado neutral at corp_pos(1330, 0.33)
     show co_qualidade neutral at corp_pos(1215, 0.36)
     show co_mentora neutral at corp_pos(560, 0.52)
     show co_dev neutral at corp_pos(790, 0.47)
     with dissolve
+    $ cam25_sai()
     "{i}Na saída do bufê, a equipe se divide sem combinar. [NOME_CO_LEGADO] e [NOME_CO_QUALIDADE] pegam uma mesa perto da janela. [NOME_CO_MENTORA] e [NOME_CO_DEV] ficam numa mesa do meio, olhando alguma coisa no celular dele.{/i}"
     "{i}Você para um segundo com a bandeja na mão.{/i}"
 
@@ -124,17 +124,17 @@ label co_10_almoco:
         co_legado "Bom almoço. Agora é digestão e PL/SQL, nessa ordem."
 
     show co_qualidade neutral at corp_pos(1120, 0.44)
-    $ corp_foco("co_qualidade", 1.18, t=1.6)
     with dissolve
+    $ corp_foco("co_qualidade", 1.18, t=1.6)
     if get_friendship_point("co_qualidade") >= 4:
         co_qualidade "Quinta de manhã tem CAB. Se quiser assistir como ouvinte, ponho seu nome na lista. Leva caneta: sempre aparece pergunta difícil."
     else:
         co_qualidade "De volta ao plano de testes. Ele não se revisa sozinho."
 
-    $ cam25_sai()
     $ set_time(13, 30)
     hide co_legado
     hide co_qualidade
     with dissolve
+    $ cam25_sai()
 
     return
