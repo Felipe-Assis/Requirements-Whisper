@@ -30,11 +30,13 @@ label co_04_preparacao:
     with dissolve
 
     show co_mentora thinking at planos_posicao(left_zoom)
+    $ corp_foco("co_mentora", 1.12, t=2.0)
     co_mentora "Nove em trinta. Quase um terço. Quem abriu esses chamados não sabe o que foi feito. E a central também não."
     co_mentora "Na quarta a gente entrevista a [NOME_CO_SUPERVISORA], supervisora da central, e o [NOME_CO_SOLICITANTE], que abre chamado toda semana."
     co_mentora "Num legado, a preparação começa descobrindo o que o sistema faz de verdade."
+    $ cam25_sai()
 
-    show co_legado neutral at corp_chega(1290, 0.70)
+    show co_legado neutral at corp_chega(1290, 0.70) behind co_mentora
     with dissolve
     co_legado "Ouvi meu nome? Não ouvi, mas ouvi \"SGC\". Dá no mesmo."
     "{i}[NOME_CO_LEGADO] para ao lado da mesa, com a caneca de 2008 nas duas mãos.{/i}"
@@ -116,22 +118,25 @@ label co_04_preparacao:
     co_legado "Isso aí tem história. Se existe um papel sobre o SGC, ele está nesta sala. Se está certo, aí é outra conversa."
     scene bg sala_arquivo_mesa
     show co_legado thinking at corp_pos(800, 0.62)
-    with corte_de_plano
+    with corp_corte
+    $ corp_foco("co_legado", 1.12, t=2.4, desfoque=4.0)
     "{i}Ele puxa uma pasta encadernada em espiral: \"SGC_manual_v3_FINAL_revisado2.doc\", impresso em 2011.{/i}"
     "{i}Na página dos estados, lá está ele: Pendente. O estado que deixou de existir em 2015.{/i}"
     co_legado "Viu? O manual mostra o que alguém planejou. O banco mostra o que roda."
+    $ cam25_sai()
 
     $ advance_minutes(90)
     "{i}Você abre o notebook ao lado das folhas da manhã e cruza os nove chamados vazios com os dados do banco.{/i}"
     "{i}Sete são de \"Reset de senha\". E os sete foram fechados exatamente 72 horas depois de abertos. Nem um minuto a mais.{/i}"
 
     show co_mentora thinking at corp_pos(1190, 0.56)
+    $ corp_foco("co_mentora", 1.14)
     co_mentora "72 horas cravadas não é gente. Gente não é tão pontual."
 
     show co_legado serious at corp_pos(800, 0.62)
     co_legado "Não é gente. É a TRG_FECHA_SENHA_72H. Uma rotina do banco."
     co_legado "Nasceu em 2013, depois de uma greve. A fila de senha passou de três mil chamados. A gente fez a rotina para fechar sozinha os chamados sem resposta em 72 horas."
-    $ cam25_foco(0.40, y=0.30, z=1.15)
+    $ corp_foco("co_legado", 1.20, desfoque=4.0)
     co_legado "Funcionou. E ninguém registrou. Nem eu."
 
     "{i}[NOME_CO_LEGADO] segura a pasta empoeirada, meio sem jeito.{/i}"
@@ -162,11 +167,14 @@ label co_04_preparacao:
     show co_mentora neutral at corp_pos(1190, 0.56)
     co_mentora "Agora o roteiro de quarta. Perguntas abertas. Pedir um episódio concreto. Atenção a palavras vagas, tipo \"fácil\"."
     show co_mentora thinking at corp_pos(1190, 0.56)
+    $ corp_foco("co_mentora", 1.12, t=2.2)
     co_mentora "E espere um conflito. A [NOME_CO_SUPERVISORA] cuida da fila, o [NOME_CO_SOLICITANTE] cuida do campo. Cada um vai puxar para um lado."
     show co_legado neutral at corp_pos(800, 0.62)
+    $ corp_foco("co_legado", 1.12)
     co_legado "Leva o dado das 72 horas. Pergunta difícil com dado na mão vira conversa."
 
     $ set_time(17, 30)
+    $ cam25_sai()
     "{i}Você fecha o notebook. Três fontes, uma regra escondida e um roteiro pronto para quarta.{/i}"
 
     $ co_conceder("co_conq_arqueologia")
