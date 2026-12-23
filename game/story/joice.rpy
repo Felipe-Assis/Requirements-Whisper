@@ -41,7 +41,8 @@ label joice_encontro:
         $ cam25_foco(1.0, 0.5, t=0)
         pause 0.01
         $ cam25_foco(0.46, 0.5, t=3.5)
-    $ joice_sentar({2: "cafe", 5: "sofa", 6: "tapete"}.get(im_semana_atual))
+    # Joice recebe você de pé e se senta em seguida, dentro da semana. No primeiro encontro ela já está à mesa.
+    $ joice_sentar("cafe" if im_semana_atual == 2 and not joice_conhecida else None)
     if not joice_conhecida:
         show expression joice_sprite("neutral") as joice at joice_enquadramento()
         with surge_g1
@@ -96,8 +97,19 @@ label joice_encontro:
     hide joice
     if im_local == "joice_casa" and not (plano_nome() or "").startswith("joice_casa_"):
         $ joice_plano("casa")
+    elif (plano_nome() or "").startswith("campus_sala_quadro"):
+        $ campus_corte("mesa")
     with dissolve
     $ cam25_sai(0.5)
+    return
+
+
+# A despedida no campus: ela sai da mesa e fica de pé, perto do quadro.
+label joice_levanta:
+    if campus_na_mesa() and joice_roupa() == "campus":
+        $ campus_corte("quadro")
+        show expression joice_sprite("positive") as joice at joice_enquadramento()
+        with corte_g1
     return
 
 
@@ -151,6 +163,7 @@ label joice_semana_1:
                 joice "Claro. O lápis está aqui justamente para essas horas."
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     $ cam25_sai(1.6)
+    call joice_levanta from _joice_levanta_s1
     "{i}Ela separa os desenhos numa pasta. A primeira conversa termina com espaço para a próxima, com vontade de comparar os próximos rascunhos.{/i}"
     return
 
@@ -160,7 +173,14 @@ label joice_semana_2:
         joice "Eu pedi um café e já olhei três vezes se veio o meu. A moça está atendendo cinco mesas. Minha ansiedade não faz o café correr."
     else:
         joice "Trouxe café na garrafa e já abri três vezes para ver se ainda está quente. Não sei se quero beber ou só arrumar o que fazer com as mãos."
-    show expression joice_sprite("thinking") as joice at joice_enquadramento()
+    if im_local == "joice_cafe" and not joice_lugar:
+        $ g1_tira_gente()
+        $ cam25_sai(0)
+        $ joice_sentar("cafe")
+        show expression joice_sprite("thinking") as joice at joice_enquadramento()
+        with corte_g1
+    else:
+        show expression joice_sprite("thinking") as joice at joice_enquadramento()
     if joice_lugar:
         $ cam25_foco(0.62, 0.5, z=1.32, t=1.8, desfoque=5.0)
     "{i}Você ri. Ela deixa o celular virado para baixo.{/i}"
@@ -290,6 +310,8 @@ label joice_semana_4:
         joice "E mandei aquela mensagem que te mostrei. A pessoa respondeu 'tudo bem'. Passei dois dias com medo de duas palavras."
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     $ cam25_sai(1.6)
+    if joice_escolha != "abraco":  # no abraço ela já se levantou
+        call joice_levanta from _joice_levanta_s4
     joice "Semana que vem posso estar enrolada com os tecidos. Se não der para sair, a gente combina outro dia."
     return
 
@@ -301,7 +323,15 @@ label joice_semana_5:
     else:
         "{i}Uma chuva forte prende vocês no campus. Vocês puxam as cadeiras para longe da janela aberta e esperam o barulho diminuir.{/i}"
         joice "Bom. A previsão do tempo decidiu que hoje tem pausa."
-    show expression joice_sprite("thinking") as joice at joice_enquadramento()
+    if im_local == "joice_casa" and not joice_lugar:
+        $ g1_tira_gente()
+        $ cam25_sai(0)
+        $ joice_sentar("sofa")
+        show expression joice_sprite("thinking") as joice at joice_enquadramento()
+        with corte_g1
+        $ joice_camera()
+    else:
+        show expression joice_sprite("thinking") as joice at joice_enquadramento()
     joice "Não quero passar esse intervalo inteiro olhando uma tela. Quer me ouvir contar uma pequena frustração ou prefere falar da sua?"
     menu (tipo="conversa"):
         "Ouvir a frustração dela":
@@ -344,7 +374,14 @@ label joice_semana_6:
         joice "Pode entrar. Separei o desenho antigo e o novo aqui na mesa. Quero te mostrar uma coisa."
     else:
         joice "Trouxe o desenho antigo e o novo na pasta. Olha o que mudou."
-    show expression joice_sprite("thinking") as joice at joice_enquadramento()
+    if im_local == "joice_casa" and not joice_lugar:
+        $ g1_tira_gente()
+        $ cam25_sai(0)
+        $ joice_sentar("tapete")
+        show expression joice_sprite("thinking") as joice at joice_enquadramento()
+        with corte_g1
+    else:
+        show expression joice_sprite("thinking") as joice at joice_enquadramento()
     "{i}No desenho novo, a peça tem menos recortes. Ao lado, uma anotação sobre movimento e conforto. Ela aponta uma costura que deixou de existir.{/i}"
     $ joice_aproxima()
     joice "Eu tinha medo de simplificar e parecer que tinha trabalhado menos. Mas foi justamente o trabalho que me deixou tirar isso."

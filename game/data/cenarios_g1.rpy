@@ -177,6 +177,10 @@ init 7 python:
             return g1_pe(1330, 0.66)
         if store.im_local == "joice_passeio":
             return g1_pe(1010, 0.74)
+        if store.im_local == "joice_cafe":
+            return g1_pe(800, 0.64)
+        if (plano_nome() or "").startswith("campus_sala_quadro"):
+            return g1_pe(980, 0.74)
         return campus_enquadramento()
 
     def joice_aproxima():

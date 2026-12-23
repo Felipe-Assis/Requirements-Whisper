@@ -632,10 +632,12 @@ testsuite gestos_figurinos_joice:
         assert eval autopiloto.relatorio()["erros"] == []
         assert eval set(joice_encontros) == set(range(1, 9))
         # Os gestos dos looks novos aparecem; o café e a praça deixam de usar o passeio, que segue nos favores.
-        assert eval {"joice casual_preto_neutral", "joice casual_preto_positive", "joice casual_preto_chiclete"} <= set(rw_gf.nomes)
+        # No café ela recebe de pé e depois se senta: aparecem as duas poses. O campus também.
+        assert eval {"joice casual_preto_neutral", "joice campus_positive", "joice mesa_positive"} <= set(rw_gf.nomes)
+        assert eval {"joice cafe_neutral", "joice cafe_positive"} <= set(rw_gf.nomes)
         assert eval {"joice praia_neutral", "joice praia_positive", "joice praia_thinking"} <= set(rw_gf.nomes)
         assert eval not [n for n in rw_gf.nomes if n.startswith("joice passeio_")]
-        assert eval rw_gf.viu_todos([joice_look_arquivo(l, e) for l, es in JOICE_LOOKS_NOVOS.items() for e in es]) == []
+        assert eval rw_gf.viu_todos([joice_look_arquivo("praia", e) for e in JOICE_LOOKS_NOVOS["praia"]]) == []
         $ rw_gf.salvar("joice_oito_encontros_%s_%s" % (rota, modo))
 
     testcase looks_novos_com_arte_real_sem_alias:

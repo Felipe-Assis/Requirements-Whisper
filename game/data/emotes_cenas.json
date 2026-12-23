@@ -210,7 +210,7 @@
    "reason": "Assume que o script de carga era dele."
   },
   {
-   "source": "game/story/joice.rpy:61",
+   "source": "game/story/joice.rpy:62",
    "speaker": "joice",
    "character": "joice",
    "emote": "lembranca_caneta",
@@ -218,7 +218,7 @@
    "reason": "Lembra da caneta que o protagonista emprestou antes de devolvê-la."
   },
   {
-   "source": "game/story/joice.rpy:243",
+   "source": "game/story/joice.rpy:263",
    "speaker": "joice",
    "character": "joice",
    "emote": "afeto",
@@ -226,7 +226,7 @@
    "reason": "Agradece por levarem o trabalho dela a sério."
   },
   {
-   "source": "game/story/joice.rpy:411",
+   "source": "game/story/joice.rpy:448",
    "speaker": "joice",
    "character": "joice",
    "emote": "constrangimento",
@@ -326,7 +326,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/joice.rpy:379",
+   "source": "game/story/joice.rpy:416",
    "speaker": "joice",
    "character": "joice",
    "emote": "ideia",

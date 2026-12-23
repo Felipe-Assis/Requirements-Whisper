@@ -200,7 +200,7 @@
     "text": "Estudo as coisas que a gente veste, mas reparo em quase tudo. Inclusive em cadeira bonita que dá dor nas costas.",
     "reaction": "risadinha",
     "reason": "Humor sobre cadeira bonita que dá dor nas costas; direção de riso discreto.",
-    "source": "game/story/joice.rpy:49"
+    "source": "game/story/joice.rpy:50"
   },
   {
     "character": "favor_nara",
@@ -662,21 +662,21 @@
     "text": "Claro. O lápis está aqui justamente para essas horas.",
     "reaction": "concordancia",
     "reason": "Acolhe o jogador ficar com a própria caneta; não cria empréstimo.",
-    "source": "game/story/joice.rpy:151"
+    "source": "game/story/joice.rpy:163"
   },
   {
     "character": "joice",
     "text": "Está bem. Eu guardo os desenhos e fico aqui com você.",
     "reaction": "concordancia_aham",
     "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
-    "source": "game/story/joice.rpy:282"
+    "source": "game/story/joice.rpy:302"
   },
   {
     "character": "joice",
     "text": "Eu também. Até ficar olhando essas folhas fica melhor com você aqui.",
     "reaction": "concordancia",
     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
-    "source": "game/story/joice.rpy:420"
+    "source": "game/story/joice.rpy:457"
   },
   {
     "character": "favor_nina",
@@ -1444,7 +1444,7 @@
     "text": "Antes que eu esqueça: sua caneta. Guardei num bolso só para ela não sumir no meio dos meus recortes. Obrigada.",
     "reaction": "percepcao",
     "reason": "Lembra da caneta emprestada (antes que eu esqueça).",
-    "source": "game/story/joice.rpy:61",
+    "source": "game/story/joice.rpy:62",
     "curation": "e7-20261114"
   },
   {
@@ -1452,7 +1452,7 @@
     "text": "Aquela parece uma bolsa que eu teria vergonha de vender.",
     "reaction": "risadinha",
     "reason": "Bolsa que teria vergonha de vender.",
-    "source": "game/story/joice.rpy:325",
+    "source": "game/story/joice.rpy:355",
     "curation": "e7-20261114"
   },
   {
