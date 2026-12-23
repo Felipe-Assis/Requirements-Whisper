@@ -2239,6 +2239,119 @@
       "ambience": "audio/local/ambience/cidade_noite.ogg",
       "route_music": {},
       "layers": []
+    },
+    "bg campus_sala_estudo": {
+      "music": "audio/local/music/estudo.ogg",
+      "ambience": "audio/local/ambience/estudo.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg campus_sala_quadro": {
+      "music": "audio/local/music/estudo.ogg",
+      "ambience": "audio/local/ambience/estudo.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg campus_sala_quadro_noite": {
+      "music": "audio/local/music/estudo.ogg",
+      "ambience": "audio/local/ambience/estudo.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg mostra_palco": {
+      "music": "audio/local/music/galeria.ogg",
+      "ambience": "audio/local/ambience/galeria.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg atelie_livre": {
+      "music": "audio/local/music/joice.ogg",
+      "ambience": "audio/local/ambience/mercado_atelie.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg atelie_mesa": {
+      "music": "audio/local/music/joice.ogg",
+      "ambience": "audio/local/ambience/mercado_atelie.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg atelie_livre_noite": {
+      "music": "audio/local/music/joice_noite.ogg",
+      "ambience": "audio/local/ambience/mercado_atelie.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg atelie_mesa_noite": {
+      "music": "audio/local/music/joice_noite.ogg",
+      "ambience": "audio/local/ambience/mercado_atelie.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg laboratorio_monitor": {
+      "music": "audio/local/music/estudo.ogg",
+      "ambience": "audio/local/ambience/estudo.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg laboratorio_visita_dia": {
+      "music": "audio/local/music/estudo.ogg",
+      "ambience": "audio/local/ambience/estudo.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg laboratorio_visita_noite": {
+      "music": "audio/local/music/estudo.ogg",
+      "ambience": "audio/local/ambience/estudo.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg joice_escrivaninha": {
+      "music": "audio/local/music/joice.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg joice_escrivaninha_tarde": {
+      "music": "audio/local/music/joice.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg joice_tapete_dia": {
+      "music": "audio/local/music/joice.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg joice_tapete_tarde": {
+      "music": "audio/local/music/joice.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg joice_tapete_noite": {
+      "music": "audio/local/music/joice_noite.ogg",
+      "ambience": "audio/local/ambience/casa_noite.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg joice_sofa_chuva": {
+      "music": "audio/local/music/joice_chuva.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": [
+        {
+          "path": "audio/local/ambience/chuva_janela.ogg",
+          "condition": "chuva presente na cena"
+        }
+      ]
+    },
+    "bg joice_escrivaninha_noite": {
+      "music": "audio/local/music/joice_noite.ogg",
+      "ambience": "audio/local/ambience/casa_noite.ogg",
+      "route_music": {},
+      "layers": []
     }
   },
   "legacy_sfx": {
