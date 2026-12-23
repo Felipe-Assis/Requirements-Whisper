@@ -130,21 +130,21 @@
     "text": "Vou pensar e dormir antes de desmanchar. Hoje estou defendendo essa linha como se ela pagasse aluguel.",
     "reaction": "risadinha",
     "reason": "Direção: autocrítica com a linha que pagaria aluguel.",
-    "source": "game/story/favores/03_concurso_joice.rpy:75"
+    "source": "game/story/favores/03_concurso_joice.rpy:77"
   },
   {
     "character": "joice",
     "text": "Passei a semana tirando excesso e vim vestida de sobra.",
     "reaction": "risada_curta",
     "reason": "Direção: humor sobre tirar excesso e vir vestida de sobra.",
-    "source": "game/story/favores/03_concurso_joice.rpy:102"
+    "source": "game/story/favores/03_concurso_joice.rpy:115"
   },
   {
     "character": "joice",
     "text": "Era justamente o que tirei para conseguir terminar. Estou um pouco frustrada. Ainda gosto dela.",
     "reaction": "suspiro",
     "reason": "Direção: frustração declarada após não ganhar; tomada serena, sem dramatização.",
-    "source": "game/story/favores/03_concurso_joice.rpy:118"
+    "source": "game/story/favores/03_concurso_joice.rpy:131"
   },
   {
     "character": "favor_malu",
@@ -662,28 +662,28 @@
     "text": "Claro. O lápis está aqui justamente para essas horas.",
     "reaction": "concordancia",
     "reason": "Acolhe o jogador ficar com a própria caneta; não cria empréstimo.",
-    "source": "game/story/joice.rpy:163"
+    "source": "game/story/joice.rpy:173"
   },
   {
     "character": "joice",
     "text": "Está bem. Eu guardo os desenhos e fico aqui com você.",
     "reaction": "concordancia_aham",
     "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
-    "source": "game/story/joice.rpy:302"
+    "source": "game/story/joice.rpy:314"
   },
   {
     "character": "joice",
     "text": "Eu também. Até ficar olhando essas folhas fica melhor com você aqui.",
     "reaction": "concordancia",
     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
-    "source": "game/story/joice.rpy:458"
+    "source": "game/story/joice.rpy:488"
   },
   {
     "character": "favor_nina",
     "text": "Combinado. Me pergunta quando não entender. Minha careta também pode ser fome.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o formato de observação escolhido, sem transformar careta em diagnóstico.",
-    "source": "game/story/favores/03_concurso_joice.rpy:72"
+    "source": "game/story/favores/03_concurso_joice.rpy:74"
   },
   {
     "character": "favor_lia",
@@ -1444,7 +1444,7 @@
     "text": "Antes que eu esqueça: sua caneta. Guardei num bolso só para ela não sumir no meio dos meus recortes. Obrigada.",
     "reaction": "percepcao",
     "reason": "Lembra da caneta emprestada (antes que eu esqueça).",
-    "source": "game/story/joice.rpy:62",
+    "source": "game/story/joice.rpy:64",
     "curation": "e7-20261114"
   },
   {
@@ -1452,7 +1452,7 @@
     "text": "Aquela parece uma bolsa que eu teria vergonha de vender.",
     "reaction": "risadinha",
     "reason": "Bolsa que teria vergonha de vender.",
-    "source": "game/story/joice.rpy:355",
+    "source": "game/story/joice.rpy:367",
     "curation": "e7-20261114"
   },
   {

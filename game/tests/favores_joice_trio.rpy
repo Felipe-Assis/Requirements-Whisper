@@ -1,20 +1,20 @@
 # Favores de Guto, Danilo e Bento com Joice (conta_sopa, camisas, plaquinha).
-default rw_tr = {}
+default rw_trio_dados = {}
 
 label rw_trio:
-    $ player_name, chosen_job = "Ana", rw_tr.get("rota", "saude")
-    $ im_semana_atual, im_local, im_bloco_atual = rw_tr["semana"], rw_tr["poi"], "principal"
+    $ player_name, chosen_job = "Ana", rw_trio_dados.get("rota", "saude")
+    $ im_semana_atual, im_local, im_bloco_atual = rw_trio_dados["semana"], rw_trio_dados["poi"], "principal"
     $ joice_conhecida, joice_entrada_semana, joice_encontros = True, 1, {}
     python:
         for cid in AMIGOS_DATA:
             setattr(store, "contato_" + cid, True)
-    $ set_time(rw_tr.get("hora", 15), 0)
+    $ set_time(rw_trio_dados.get("hora", 15), 0)
     $ im_mostrar_local({"poi": im_local})
-    $ rw_tr["bg"] = tuple(renpy.get_attributes("bg") or ())
-    $ rw_tr["avaliacao"] = (repr(aprendizagem), repr(registros))
+    $ rw_trio_dados["bg"] = tuple(renpy.get_attributes("bg") or ())
+    $ rw_trio_dados["avaliacao"] = (repr(aprendizagem), repr(registros))
     "Antes da cena."
-    call expression FAVORES_HISTORIAS[rw_tr["favor"]]["label"] pass (rw_tr["etapa"]) from _rw_trio
-    $ rw_tr["ok"] = _return
+    call expression FAVORES_HISTORIAS[rw_trio_dados["favor"]]["label"] pass (rw_trio_dados["etapa"]) from _rw_trio
+    $ rw_trio_dados["ok"] = _return
     # Sem isto o piloto dispensa a fala final e entra na história antes da conferência.
     $ rw_fh_piloto.desligar()
     "Depois da cena."
@@ -25,16 +25,16 @@ init python:
 
     def rw_tr_montar(favor, etapa, semana, hora=15, rota="saude"):
         poi = FAVORES_ETAPA_POI[favor][etapa]
-        store.rw_tr = {"favor": favor, "etapa": etapa, "semana": semana, "poi": poi, "hora": hora, "rota": rota}
+        store.rw_trio_dados = {"favor": favor, "etapa": etapa, "semana": semana, "poi": poi, "hora": hora, "rota": rota}
         if etapa != "preparar":
             favor_iniciar(favor)
 
     def rw_tr_limpo():
         """Voltou ao lugar de antes: fundo, câmera, pessoas, objetos e telas. A avaliação não mudou."""
-        return (tuple(renpy.get_attributes("bg") or ()) == rw_tr["bg"] and not cam_ativo
+        return (tuple(renpy.get_attributes("bg") or ()) == rw_trio_dados["bg"] and not cam_ativo
                 and not any(renpy.showing(t) for t in FAVORES_TAGS_CENA)
                 and not any(renpy.get_screen(t) for t in TRIO_TELAS)
-                and (repr(aprendizagem), repr(registros)) == rw_tr["avaliacao"])
+                and (repr(aprendizagem), repr(registros)) == rw_trio_dados["avaliacao"])
 
     def rw_tr_ok():
         """A cena salva voltou inteira: plano, pessoas e material aberto."""
@@ -135,7 +135,7 @@ testsuite favores_joice_trio:
         advance until eval rw_tr_no_menu(resposta)
         click expression resposta
         advance until "Depois da cena."
-        assert eval rw_tr["ok"] is False and not favor_aceito(favor) and rw_tr_limpo()
+        assert eval rw_trio_dados["ok"] is False and not favor_aceito(favor) and rw_tr_limpo()
 
     testcase cada_decisao_volta_ao_mesmo_ponto:
         parameter caso = [
@@ -171,9 +171,9 @@ testsuite favores_joice_trio:
         $ rw_tr_esperar(rw_tr_texto)
         advance until eval rw_tr_no_menu(rw_tr_texto)
         click expression rw_tr_texto
-        assert eval favor_historia_valor(rw_tr["favor"], rw_tr_chave) == rw_tr_valor
+        assert eval favor_historia_valor(rw_trio_dados["favor"], rw_tr_chave) == rw_tr_valor
         advance until eval rw_tr_fala in (_last_say_what or "")
-        assert eval (repr(aprendizagem), repr(registros)) == rw_tr["avaliacao"]
+        assert eval (repr(aprendizagem), repr(registros)) == rw_trio_dados["avaliacao"]
 
     testcase cada_etapa_pergunta_ao_jogador:
         # Fora convite, lembrança e visita, toda etapa tem um menu de resposta a uma pergunta de alguém.
@@ -183,7 +183,7 @@ testsuite favores_joice_trio:
         run Jump("rw_trio")
         advance until "Depois da cena."
         assert eval rw_tr_perguntas() >= 2
-        assert eval (repr(aprendizagem), repr(registros)) == rw_tr["avaliacao"]
+        assert eval (repr(aprendizagem), repr(registros)) == rw_trio_dados["avaliacao"]
 
     testcase favor_inteiro_termina_limpo:
         parameter favor = ["conta_sopa", "camisas", "plaquinha"]
@@ -192,12 +192,12 @@ testsuite favores_joice_trio:
         $ rw_tr_montar(favor, "preparar", 4, hora)
         run Jump("rw_trio")
         pause until "Depois da cena." timeout 60
-        assert eval rw_tr["ok"] is True and rw_tr_limpo() and not favor_estado(favor)["concluido"]
+        assert eval rw_trio_dados["ok"] is True and rw_tr_limpo() and not favor_estado(favor)["concluido"]
         $ rw_tr_montar(favor, "retorno", 5, hora)
         $ rw_fh_piloto.ligar(0)
         run Jump("rw_trio")
         pause until "Depois da cena." timeout 60
-        assert eval rw_tr["ok"] is True and rw_tr_limpo() and favor_estado(favor)["concluido"]
+        assert eval rw_trio_dados["ok"] is True and rw_tr_limpo() and favor_estado(favor)["concluido"]
         assert eval all(favor_item_imagem(i) for i in favores_itens) and len(favores_itens) == 1
         assert eval favor_historia_recordacao(favor)
         $ im_semana_atual = 6
@@ -206,7 +206,7 @@ testsuite favores_joice_trio:
         $ rw_fh_piloto.ligar(0)
         run Jump("rw_trio")
         pause until "Depois da cena." timeout 60
-        assert eval rw_tr["ok"] is True and rw_tr_limpo()
+        assert eval rw_trio_dados["ok"] is True and rw_tr_limpo()
         $ rw_fh_piloto.desligar()
 
     # ------------------------------------------------ o gesto de Guto
@@ -312,9 +312,9 @@ testsuite favores_joice_trio:
         $ rw_tr_esperar(RW_TR_TODOS)
         advance until eval rw_tr_fala in (_last_say_what or "")
         assert eval rw_tr_ok()
-        run FileSave("rw_tr", confirm=False)
+        run FileSave("rw_trio_dados", confirm=False)
         advance
-        run FileLoad("rw_tr", confirm=False)
+        run FileLoad("rw_trio_dados", confirm=False)
         pause until eval rw_tr_fala in (_last_say_what or "")
         assert eval rw_tr_ok()
         run Rollback()
@@ -329,5 +329,5 @@ testsuite favores_joice_trio:
         $ rw_tr_montar(*etapa)
         run Jump("rw_trio")
         pause until "Depois da cena." timeout 60
-        assert eval rw_tr["ok"] is True and rw_tr_limpo()
+        assert eval rw_trio_dados["ok"] is True and rw_tr_limpo()
         $ rw_fh_piloto.desligar()

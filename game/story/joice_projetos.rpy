@@ -30,6 +30,7 @@ label joice_projeto_startup:
         return
     $ renpy.dynamic("jp_conta", "jp_apoio")
     "{i}Na quinta, chega um recado de [NOME_ST_QUALIDADE]: faltou gente para a sessão de amanhã. Ela pergunta se você conhece alguém que nunca abriu o GranaGo.{/i}"
+    "{i}Você repassa o recado a [NOME_JOICE]. A resposta chega logo depois.{/i}"
     joice "(mensagem) Eu nunca abri. E só anoto gasto quando já me arrependi dele. Sirvo?"
     menu (tipo="conversa"):
         "Combinar com ela na sexta de manhã":
@@ -153,6 +154,7 @@ label joice_projeto_saude:
             "{i}Você responde aos dois que hoje prefere descansar. Eles mandam o mesmo coração, sem combinar.{/i}"
             return
 
+    "{i}Você troca de roupa e vai a pé até o café da esquina.{/i}"
     $ joice_projeto_ausentes("developer_test")
     $ set_time(16, 30)
     play music music_home_reflecting fadein 1.0
@@ -162,17 +164,25 @@ label joice_projeto_saude:
     with fade
     "{i}[NOME_DEVELOPER_TEST] está de pé na calçada, com o celular na mão e a cara de quem não consegue sair do lugar.{/i}"
     $ cam25_foco(0.64, 0.34, z=1.20, t=2.4)
+    developer_test "[player_name], que bom que você veio. Me ajuda a sair do lugar."
     developer_test "Preciso de dez pacientes inventados para os testes. No terceiro, todo mundo já se chamava Fulano."
     $ cam25_foco(0.52, 0.36, z=1.08, t=2.0)
     show joice campus_neutral at g1_vem(300, 0.34, 700, 0.58)
     with surge_g1
+    "{i}Você apresenta os dois: [NOME_JOICE], sua amiga do campus, que faz roupa; [NOME_DEVELOPER_TEST], que testa o sistema da clínica.{/i}"
     joice "Oi! Fulano tem quantos anos?"
     developer_test "Trinta. Todos têm trinta."
     show joice campus_laugh
     joice "Ninguém tem trinta anos com essa frequência."
     $ cam25_foco(0.62, 0.34, z=1.24, t=2.4)
     developer_test "O jeito rápido seria pegar uma cópia da base da clínica e trocar os nomes. Aí eu lembro que não pode, e volto para o Fulano."
-    "{i}Você explica para [NOME_JOICE] por que não basta trocar o nome: a idade, o bairro, o trabalho e a data da consulta ainda podem apontar para alguém.{/i}"
+    joice "Trocar o nome não resolve?"
+    developer_test "Explica para ela, [player_name]. Eu já me enrolei nessa hoje."
+    menu (tipo="conversa"):
+        "A idade, o bairro e a data ainda apontam para alguém":
+            developer_test "Isso. O nome sai e a pessoa fica."
+        "Daria para trocar o bairro também":
+            developer_test "E aí eu troco a idade, o trabalho, a data da consulta... Se esquecer um, ainda dá para achar a pessoa."
     show joice campus_thinking
     $ cam25_foco(0.42, 0.34, z=1.24, t=2.0)
     joice "Lá no prédio, ‘a costureira do terceiro andar que parou de fumar em março’ é uma pessoa só. Eu saberia quem é. E ela ia odiar."
@@ -187,6 +197,15 @@ label joice_projeto_saude:
     joice "E o Seu Jó. Só Jó."
     show developer_test retorno_thinking at g1_pe(1320, 0.48)
     developer_test "Duas letras... Será que o cadastro aceita? Esse eu testo primeiro."
+    show developer_test retorno at g1_pe(1320, 0.48)
+    developer_test "Agora um seu, [player_name]. Quem mais aparece na recepção?"
+    menu (tipo="conversa"):
+        "Alguém que trocou de telefone três vezes":
+            show developer_test retorno_thinking at g1_pe(1320, 0.48)
+            developer_test "E qual dos três vale? Ninguém me disse. Anotado!"
+        "Alguém que veio com a neta e esqueceu o documento":
+            show developer_test retorno_thinking at g1_pe(1320, 0.48)
+            developer_test "Sem documento e com outra pessoa respondendo por ela. Dois casos. Anotado!"
     show joice campus_neutral
     $ cam25_foco(0.42, 0.34, z=1.24, t=2.4)
     joice "E uma moça que parou de fumar, voltou e parou de novo. Ela não quer explicar isso em voz alta na recepção."
@@ -200,7 +219,8 @@ label joice_projeto_saude:
     show joice campus_laugh
     $ cam25_sai(2.0)
     joice "Se ela não conseguir, quero falar com o responsável."
-    "{i}O responsável, com a boca cheia de pão de queijo, levanta a mão.{/i}"
+    "{i}[NOME_DEVELOPER_TEST], de boca cheia de pão de queijo, levanta a mão.{/i}"
+    "{i}Vocês terminam o café na calçada, e cada um segue para casa.{/i}"
     $ joice_projeto_guardar("saude")
     jump joice_projeto_fim
 
@@ -211,10 +231,10 @@ label joice_projeto_saude:
 label joice_projeto_corporativo:
     if not joice_projeto_pode("corporativo"):
         return
-    joice "(mensagem) Vim comprar botão no Centro e estou no café do seu prédio. Desce?"
+    joice "(mensagem) Vim comprar botão no Centro e tô no café do térreo da torre onde vc trabalha. Ainda dá tempo de um café?"
     menu (tipo="conversa"):
         "Descer para um café":
-            pass
+            "{i}Você arruma a mochila e desce até o térreo.{/i}"
         "Deixar para outro dia":
             joice "(mensagem) Tranquilo. O botão me faz companhia até o ônibus."
             return
@@ -223,7 +243,7 @@ label joice_projeto_corporativo:
     # O tempo livre pode ter terminado antes ou depois das seis.
     if game_hour < 17:
         $ set_time(17, 15)
-    $ advance_minutes(10)
+    $ advance_minutes(5)
     play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     scene bg cafe_torre_terreo_dia
@@ -235,7 +255,8 @@ label joice_projeto_corporativo:
     show co_solicitante retorno at g1_vem(860, 0.34, 1180, 0.62)
     with surge_g1
     co_solicitante "Fala, [player_name]! Vim da rua. Cinco minutos de ar-condicionado e eu volto para o trânsito."
-    joice "Você trabalha com eles?"
+    "{i}Você apresenta [NOME_JOICE], sua amiga do campus.{/i}"
+    joice "Prazer. Você trabalha com [player_name]?"
     show co_solicitante retorno_positive at g1_pe(1180, 0.62)
     co_solicitante "Eu peço, eles consertam. Aliás, olha só o que me aparece aqui..."
     $ cam25_foco(0.57, 0.26, z=1.20, t=2.0)
@@ -243,6 +264,15 @@ label joice_projeto_corporativo:
     show co_solicitante retorno_thinking at g1_pe(1180, 0.62)
     co_solicitante "Opa. Tem razão, isso não sai da empresa. Conto sem a tela, que o problema cabe numa frase."
     co_solicitante "Eu peço um conserto e volta escrito ‘Resolvido’. Só isso. Meu técnico chega lá sem saber no que mexeram."
+    co_solicitante "[player_name], me diz você: o que tinha de vir escrito no lugar de ‘Resolvido’?"
+    menu (tipo="conversa"):
+        "O que foi feito":
+            show co_solicitante retorno_positive at g1_pe(1180, 0.62)
+            co_solicitante "Isso! Trocou cabo, escreve ‘troquei o cabo’."
+        "Quem mexeu e quando":
+            co_solicitante "Ajuda. Eu ligo para a pessoa certa. Mas ainda chego lá sem saber no que mexeram."
+        "‘Pode testar’":
+            co_solicitante "Testar o quê? Aí eu ligo de novo."
     show joice campus_thinking
     $ cam25_foco(0.35, 0.26, z=1.20, t=2.2)
     joice "No ateliê da faculdade tinha uma arara assim. A etiqueta dizia ‘pronto’. Pronto o quê? A bainha? O zíper? A pessoa vestia para descobrir."
@@ -255,9 +285,14 @@ label joice_projeto_corporativo:
     show co_solicitante retorno at g1_pe(1180, 0.62)
     $ cam25_foco(0.46, 0.28, z=1.08, t=2.2)
     "{i}Você conta que a equipe está nessa parte: para marcar um chamado como resolvido, vai ser preciso escrever o que foi feito.{/i}"
-    joice "E quem diz que ficou bom? Quem costurou ou quem veste?"
-    show co_solicitante retorno_thinking at g1_pe(1180, 0.62)
-    co_solicitante "Quem veste. Se não ficou, eu quero poder devolver a peça."
+    joice "E quem diz que ficou bom? Quem costurou ou quem veste? O que você acha, [player_name]?"
+    menu (tipo="conversa"):
+        "Quem veste":
+            show co_solicitante retorno_positive at g1_pe(1180, 0.62)
+            co_solicitante "Quem veste. Se não ficou, eu quero poder devolver a peça."
+        "Quem costurou":
+            show co_solicitante retorno_thinking at g1_pe(1180, 0.62)
+            co_solicitante "Quem costurou acha que ficou. Quem está na rua com a peça sou eu. Se não ficou, eu quero poder devolver."
     "{i}Reabrir o chamado já está na lista de requisitos. Você guarda a pergunta dela para conferir com a equipe: quem lê a solução entende que a última palavra é de quem pediu?{/i}"
     show joice campus_positive
     $ cam25_foco(0.52, 0.32, z=1.18, t=2.4)
@@ -268,6 +303,7 @@ label joice_projeto_corporativo:
     show co_solicitante retorno_positive at g1_pe(1180, 0.62)
     $ cam25_sai(1.8)
     co_solicitante "Prendeu! Isso, sim, é um chamado bem fechado."
+    "{i}[NOME_CO_SOLICITANTE] volta para o trânsito. Você acompanha [NOME_JOICE] até o metrô.{/i}"
     $ joice_projeto_guardar("corporativo")
     jump joice_projeto_fim
 

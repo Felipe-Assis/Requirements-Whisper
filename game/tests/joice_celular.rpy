@@ -7,17 +7,17 @@ init python:
     # id: rota, semana, hora, fundo, escolhas do menu e quem reage na sala.
     RW_JC = {
         "sa_s2": ("saude", 2, (15, 20), "escritorio_tarde_bancada", ("Sugerir que ela", "Responder que é"), None),
-        "sa_s3": ("saude", 3, (16, 30), "escritorio_interior_tarde_ocupado", (), None),
-        "sa_s5": ("saude", 5, (14, 30), "escritorio_interior_tarde_ocupado", (), "developer_coding"),
+        "sa_s3": ("saude", 3, (16, 30), "escritorio_interior_tarde_ocupado", ("Tem. Para quando", "Não tem."), None),
+        "sa_s5": ("saude", 5, (14, 30), "escritorio_interior_tarde_ocupado", ("O que está escrito", "Qual é o tamanho"), "developer_coding"),
         "sa_s6": ("saude", 6, (15, 17), "escritorio_manha_bancada", ("Votar no lençol", "Votar em cortar"), None),
         "st_s2": ("startup", 2, (11, 30), "startup_coworking_manha", ("Perguntar o que elas", "Responder que amigas"), None),
-        "st_s3": ("startup", 3, (12, 0), "startup_coworking_parede", (), "st_mobile"),
-        "st_s4": ("startup", 4, (11, 5), "startup_coworking_parede", (), "st_techlead"),
+        "st_s3": ("startup", 3, (12, 0), "startup_coworking_parede", ("Um alfinete", "Um risco de giz"), "st_mobile"),
+        "st_s4": ("startup", 4, (11, 5), "startup_coworking_parede", ("É de um dos três", "Divide o centímetro"), "st_techlead"),
         "st_s5": ("startup", 5, (15, 40), "startup_coworking_tarde", ("Perguntar qual dos", "Comemorar as"), None),
-        "co_s2": ("corporativo", 2, (16, 0), "sala_arquivo_mesa", (), "co_legado"),
-        "co_s3": ("corporativo", 3, (15, 0), "compasso_escritorio_telas_tarde", (), "co_dev"),
-        "co_s4": ("corporativo", 4, (16, 50), "compasso_escritorio_telas_poente", (), None),
-        "co_s5": ("corporativo", 5, (15, 0), "compasso_escritorio_tarde_ocupado", (), "co_legado"),
+        "co_s2": ("corporativo", 2, (16, 0), "sala_arquivo_mesa", ("Descobrir antes", "Testar numa manga"), "co_legado"),
+        "co_s3": ("corporativo", 3, (15, 0), "compasso_escritorio_telas_tarde", ("Fala para ela", "É só uma festa"), "co_dev"),
+        "co_s4": ("corporativo", 4, (16, 50), "compasso_escritorio_telas_poente", ("Mandar uma foto", "Perguntar se a faixa"), None),
+        "co_s5": ("corporativo", 5, (15, 0), "compasso_escritorio_tarde_ocupado", ("Sempre que desse", "Só se a cliente"), "co_legado"),
     }
 
     def rw_jc_avaliacao():
@@ -87,14 +87,14 @@ testsuite joice_celular:
             persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento = renpy._rw_jc_prefs
 
     testcase cada_contato_uma_vez:
-        parameter caso = [("sa_s2", 0), ("sa_s2", 1), ("sa_s3", 0), ("sa_s5", 0), ("sa_s6", 0), ("sa_s6", 1), ("st_s2", 0), ("st_s2", 1), ("st_s3", 0), ("st_s4", 0), ("st_s5", 0), ("st_s5", 1), ("co_s2", 0), ("co_s3", 0), ("co_s4", 0), ("co_s5", 0)]
+        parameter caso = [("sa_s2", 0), ("sa_s2", 1), ("sa_s3", 0), ("sa_s3", 1), ("sa_s5", 0), ("sa_s5", 1), ("sa_s6", 0), ("sa_s6", 1), ("st_s2", 0), ("st_s2", 1), ("st_s3", 0), ("st_s3", 1), ("st_s4", 0), ("st_s4", 1), ("st_s5", 0), ("st_s5", 1), ("co_s2", 0), ("co_s2", 1), ("co_s3", 0), ("co_s3", 1), ("co_s4", 0), ("co_s4", 1), ("co_s5", 0), ("co_s5", 1)]
         $ rw_jc = {"id": caso[0], "opcao": caso[1]}
         run Jump("rw_joice_celular")
         pause until "Antes do contato."
-        if eval RW_JC[rw_jc["id"]][4]:
-            advance until screen "choice"
-            assert eval disponivel_joice
-            click expression RW_JC[rw_jc["id"]][4][rw_jc["opcao"]]
+        # Todo contato tem uma resposta de quem joga.
+        advance until screen "choice"
+        assert eval disponivel_joice
+        click expression RW_JC[rw_jc["id"]][4][rw_jc["opcao"]]
         if eval RW_JC[rw_jc["id"]][5]:
             advance until eval renpy.get_say_image_tag() == RW_JC[rw_jc["id"]][5]
             # Quem está na sala fala com o próprio corpo, sem o retrato de Joice, e não aceita mensagem.
@@ -127,15 +127,19 @@ testsuite joice_celular:
         python hide:
             renpy._rw_jc_som, renpy._rw_jc_original = [], inventario_feedback
             store.inventario_feedback = lambda *a, **k: renpy._rw_jc_som.append(a)
+        advance until screen "choice"
+        click id "choice_opcao_0"
         advance until "Depois do contato."
         $ inventario_feedback = renpy._rw_jc_original
         assert eval renpy._rw_jc_som == []
 
     testcase salvar_carregar_e_desfazer:
-        parameter caso = [("sa_s5", "Ela está tentando"), ("st_s4", "Esse centímetro"), ("co_s3", "Não deixa!")]
+        parameter caso = [("sa_s5", "Ela está tentando"), ("st_s4", "Esse centímetro"), ("co_s3", "É assim que começa")]
         $ rw_jc = {"id": caso[0]}
         $ rw_jc_fala, rw_jc_colega = caso[1], RW_JC[caso[0]][5]
         run Jump("rw_joice_celular")
+        advance until screen "choice"
+        click id "choice_opcao_0"
         advance until eval rw_jc_fala in (_last_say_what or "")
         run FileSave("rw_jc", confirm=False)
         advance
@@ -153,6 +157,8 @@ testsuite joice_celular:
         $ _preferences.transitions, persistent.vida_movimento, persistent.texto_maior = 0, False, True
         $ rw_jc = {"id": mid}
         run Jump("rw_joice_celular")
+        advance until screen "choice"
+        click id "choice_opcao_1"
         advance until "Depois do contato."
         assert eval not renpy.showing("joice") and not cam_ativo
         python hide:
@@ -178,6 +184,13 @@ testsuite joice_celular_fotos:
         advance until eval renpy.get_say_image_tag() == "joice"
         pause 1.0
         $ rw_jc_foto(rw_jc["id"] + "-joice")
+        advance until screen "choice"
+        pause 2.5
+        $ rw_jc_foto(rw_jc["id"] + "-escolha")
+        click id "choice_opcao_0"
+        pause until screen "say"
+        pause 1.0
+        $ rw_jc_foto(rw_jc["id"] + "-resposta")
         if eval RW_JC[rw_jc["id"]][5]:
             advance until eval renpy.get_say_image_tag() == RW_JC[rw_jc["id"]][5]
             pause 3.0
