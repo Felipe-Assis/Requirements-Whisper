@@ -40,13 +40,15 @@ label co_02_ciclo_legado:
     show co_qualidade ilha_neutral at corp_tela
     show co_legado ilha_neutral at corp_tela
     $ cam25_foco(0.40, y=0.40, z=1.10, t=0)
-    with corte_de_plano
+    with corp_corte
     $ cam25_sai(3.0)
     co_qualidade "Minha parte. A gente usa um pedaço do ITIL, um conjunto de boas práticas para operar serviços de TI. Só o pedaço útil."
     co_qualidade "Incidente: algo parou e precisa voltar a funcionar. Problema: a causa de um ou mais incidentes."
     co_qualidade "Mudança: qualquer alteração planejada em produção. Começa numa RFC, o pedido de mudança: o que muda, impacto, janela, testes, plano de volta e responsáveis."
     co_qualidade "A RFC vai para o CAB, que se reúne às quintas. Aprovada, a mudança entra numa janela, um horário combinado. A nossa é sábado, da meia-noite às quatro."
+    $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Deu errado? Rollback: volta ao estado anterior. Em lista parece chato. Na madrugada de sábado, é o que deixa todo mundo dormir no domingo."
+    $ cam25_sai()
     $ advance_minutes(20)
 
     show co_dev neutral at corp_ponta(1030)
@@ -54,7 +56,6 @@ label co_02_ciclo_legado:
     co_dev "Posso ser sincero? Tanto processo pra mexer num sistema de 2008... Era mais fácil reescrever tudo em microsserviços. Começa limpo, sem herança."
 
     show co_legado ilha_serious at corp_tela
-    with dissolve
     co_legado "Isso aí tem história, [NOME_CO_DEV]. Em 2016 a diretoria aprovou uma reescrita. Equipe nova, tecnologia nova, apresentação bonita."
     $ cam25_foco(0.68, y=0.40, z=1.18)
     co_legado "Catorze meses depois, cancelaram. Toda semana alguém descobria uma regra do SGC que não estava em documento nenhum."
@@ -64,7 +65,6 @@ label co_02_ciclo_legado:
     co_legado "Eles também diziam isso."
 
     show co_qualidade ilha_thinking at corp_tela
-    with dissolve
     co_mentora "[player_name], o Compasso vai depender do fechamento de chamados do SGC. O que você faria primeiro?"
     $ advance_minutes(10)
 
@@ -106,20 +106,26 @@ label co_02_ciclo_legado:
         "Ao [NOME_CO_LEGADO]: \"Como vocês descobrem o que o SGC faz sem documentação?\"":
             $ add_friendship_point("co_legado", 1)
             show co_legado ilha_thinking at corp_tela
+            $ corp_foco("co_legado", 1.16, t=2.2)
             co_legado "Três jeitos. Olho os dados, leio o código e pergunto para quem usa. Quando os três discordam, tem coisa escondida."
             co_legado "E tem o quarto jeito: a memória deste senhor aqui. É o menos confiável. Pergunte à minha esposa, [player_name]."
+            $ cam25_sai()
 
         "À [NOME_CO_QUALIDADE]: \"Qual mudança já deu mais errado aqui?\"":
             $ add_friendship_point("co_qualidade", 1)
             show co_qualidade ilha_serious at corp_tela
+            $ corp_foco("co_qualidade", 1.16, t=2.2)
             co_qualidade "Uma sexta-feira de 2019. Três linhas no fechamento subiram sem passar pelo CAB. Na segunda, o relatório mensal da diretoria saiu zerado."
             co_qualidade "Ninguém foi demitido. A gente perguntou o que no processo deixou aquilo passar, não quem errou. Dali veio a regra: nada sobe sem RFC."
             co_qualidade "Foi ali que ganhei a fama de chata do CAB. Fama registrada e aceita."
+            $ cam25_sai()
 
         "À [NOME_CO_MENTORA]: \"Posso acompanhar você nas conversas com a central?\"":
             $ add_friendship_point("co_mentora", 1)
+            $ corp_foco("co_mentora", 1.14)
             co_mentora "Pode e deve. Eu comecei atendendo telefone lá, em 2004. Quem usa o sistema sabe coisas que nenhum documento sabe."
             co_mentora "Logo a gente senta uma manhã ao lado de uma atendente. Leva o caderno."
+            $ cam25_sai()
 
     $ advance_minutes(10)
     show co_legado ilha_neutral at corp_tela
@@ -138,8 +144,11 @@ label co_02_ciclo_legado:
 
     "{i}A sala de servidores é gelada e barulhenta. Racks pretos piscam em azul e verde até o fim do corredor.{/i}"
     scene bg sala_servidores_neide
+    $ corp_foco(0.35, 1.12, t=0, y=0.4, desfoque=0)
     with corte_de_plano
+    $ corp_foco(0.68, 1.14, t=4.5, y=0.42, desfoque=0)
     "{i}No canto, destoando de tudo, um rack bege com uma etiqueta de papel amarelada.{/i}"
+    $ cam25_sai()
 
     show co_legado apoiado at corp_pos(985, 0.62)
     with dissolve

@@ -8,7 +8,8 @@
 
 | Data e hora (-03) | SHA | Cenas | Arquivos compartilhados tocados e o quê | Pendências |
 |---|---|---|---|---|
-| 2026-12-23 02:30 | este commit | apoio de todas: `corp_foco`, `corp_corte`, profundidade do móvel, central conforme a hora, rostos de Neusa e Paulo, testes | game/data/rostos.json (só entradas novas, de Neusa e Paulo) | suíte do grupo ainda não rodou |
+| 2026-12-23 02:30 | este commit | co_02 | nenhum | nenhuma; filme olhado |
+| 2026-12-23 02:30 | `8d4ba76b` | apoio de todas: `corp_foco`, `corp_corte`, profundidade do móvel, central conforme a hora, rostos de Neusa e Paulo, testes | game/data/rostos.json (só entradas novas, de Neusa e Paulo) | suíte do grupo ainda não rodou |
 | 2026-12-23 01:18 | `0539f9d7` | co_06 | nenhum | conferir o título Não funcional menor no quadro |
 | 2026-12-23 01:18 | `63546ac6` | co_04 | nenhum | demais cenas |
 | 2026-12-23 01:17 | `57a27637` | co_02; base visual do grupo: cenários próximos, poses à mesa, rostos, quadro sobre rodas e ferramenta de planos | `game/logic/audio_local.rpy` (2 linhas no início de `rw_audio_resolve`: a festa próxima usa o som da festa); `game/data/rostos.json` (só entradas novas) | demais cenas |
