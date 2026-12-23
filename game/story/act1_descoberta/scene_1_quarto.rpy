@@ -81,7 +81,11 @@ label scene_1_quarto:
     "Ótimo, [player_name]! Currículo atualizado. Agora sim, hora de procurar vagas de estágio."
     play sound "audio/effects/computer_typing.ogg"
     $ advance_minutes(4)
+    # A foto do mural (partida anterior) é uma tela presa ao fundo: com ela, a câmera fica parada.
+    if not epi_lembranca():
+        $ cam25_foco(0.75, 0.38, z=1.16, t=3.0, desfoque=0.0)
     "Você se levanta, pega o notebook e se senta à escrivaninha para começar a procurar as melhores vagas."
+    $ cam25_sai()
     $ advance_minutes(1)
 
 #     # --- CHAT INTEGRADO ---
@@ -124,7 +128,7 @@ label scene_1_quarto:
     call convite_candidatura from _scene_1_convite
     "Depois de ler, você sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio." id scene_1_quarto_a31140ae
     # Adicionando a mochila agora, como gesto simbólico de se preparar para sair
-    show expression "images/items/mochila.png" as mochila at left_zoom
+    show item mochila as mochila at objeto_detalhe
     "Você pega sua mochila preferida, pronta para receber todos os itens essenciais."
     $ add_to_inventory("mochila")
     # Guia pulável pelas telas reais; pode ser revisto nas Preferências.

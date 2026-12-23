@@ -41,6 +41,7 @@ class FavoresNucleoTests(unittest.TestCase):
             "MAPA_LUGARES": {}, "IM_ACOES": {}, "IM_ORDEM_ACOES": [], "MAPA_ICONE_ACAO": {},
             "ROUTES": {r: {"mapa": {"pois": []}} for r in ("saude", "startup", "corporativo")},
             "renpy": SimpleNamespace(
+                showing=lambda *a, **k: False,
                 image=lambda *a, **k: None,
                 show_screen=lambda *a, **k: self.avisos.append((a, k)),
                 sound=SimpleNamespace(play=lambda *a, **k: self.sons.append(a)),

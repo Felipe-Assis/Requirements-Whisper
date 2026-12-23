@@ -1,0 +1,10 @@
+{"fundo": "images/bg/planos/quarto_manha_limpo.webp",
+ "saidas": {
+  "images/frente/quarto_manha_meio.webp": {"recorte_de": ["images/bg/planos/quarto_manha.webp", "images/bg/planos/quarto_manha_limpo.webp"],
+    "contorno": [[0,90],[20,86],[105,86],[140,93],[166,108],[182,128],[184,226],[240,238],[330,300],[400,385],[455,385],[467,400],[467,586],[520,598],[572,618],[597,617],[993,540],[1131,544],[1158,551],[1168,566],[1177,668],[1150,706],[878,1080],[0,1080]]},
+  "images/evolucao/quarto/celular_em_pe_manha.webp": {"tamanho": [180, 230], "em": [153, 420], "pecas": [
+    {"folha": "quarto_frente", "caixa": [550, 610, 805, 1010], "escala": 0.5, "em": [8, 8], "sombra": [84, 193, 100, 14, 150]}]},
+  "images/frente/quarto_manha.webp": {"desfoque": 5, "pecas": [
+    {"folha": "quarto_frente", "caixa": [0, 0, 540, 560], "escala": 1.0, "em": [-60, -40], "luz": [0.8, 0.76, 0.8]},
+    {"folha": "quarto_frente", "caixa": [1070, 0, 1536, 1024], "escala": 1.2, "em": [1560, -60], "luz": [0.82, 0.78, 0.82]}]}
+ }}

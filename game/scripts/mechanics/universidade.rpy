@@ -110,7 +110,7 @@ label universidade_aula_aberta:
     $ renpy.dynamic("uni_nova", "uni_convite")
     show campus_aula_material
     if campus_na_mesa():
-        show campus_aula_folhas onlayer mesa
+        show campus_aula_folhas onlayer meio
     "{i}[NOME_DEVELOPER_QUALITY] conduz a atividade como convidada da aula aberta. A experiência dela com qualidade ajuda a propor os exemplos de hoje.{/i}"
     $ uni_convite = universidade_convite()
     $ uni_nova = universidade_iniciar(universidade_tema_inicial())
@@ -131,7 +131,7 @@ label universidade_aula_aberta:
     else:
         "{i}Você deixa a folha para depois, sem guardar nota. O encontro já usou o tempo da aula e conta como presença; a folha continua nova para outra noite.{/i}"
     hide campus_aula_material
-    hide campus_aula_folhas onlayer mesa
+    hide campus_aula_folhas onlayer meio
     return
 
 screen universidade_folha_hierarquia(a, tam):

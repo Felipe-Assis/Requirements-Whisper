@@ -572,15 +572,28 @@ init 6 python:
         return [i for i, r in _favor_itens().items()
                 if r["estado"] == "posse" and i in FAVORES_QUARTO_TIPO and favor_item_imagem(i)]
 
+    def quarto_de_manha():
+        """O quarto à vista é o da manhã? A arte da noite tem outro enquadramento."""
+        if renpy.showing("bg quarto_manha"):
+            return True
+        return not renpy.showing("bg quarto_noite") and time_period() != "noite"
+
+    def favor_quarto_lugar(item_id, n):
+        """(posição, tamanho) do objeto no quarto que está à vista."""
+        tipo = FAVORES_QUARTO_TIPO[item_id]
+        w, h = FAVORES_QUARTO_TAM.get(item_id, (150, 110))
+        if not quarto_de_manha():
+            return FAVORES_QUARTO_SLOTS[tipo][n], (w, h)
+        x, y, escala = QUARTO_MANHA_SLOTS[tipo][n]
+        return (x, y), (int(w * escala), int(h * escala))
+
     def favor_quarto_desenho():
         """Peças à vista no quarto: (imagem, posição, tamanho). Só quem está em posse e foi deixado lá."""
         saida = []
         for item_id in favor_quarto_itens():
             registro = _favor_itens()[item_id]
             if registro.get("destino") == "quarto" and registro.get("slot") is not None:
-                tipo = FAVORES_QUARTO_TIPO[item_id]
-                saida.append((favor_item_imagem(item_id), FAVORES_QUARTO_SLOTS[tipo][registro["slot"]],
-                              FAVORES_QUARTO_TAM.get(item_id, (150, 110))))
+                saida.append((favor_item_imagem(item_id),) + favor_quarto_lugar(item_id, registro["slot"]))
         return saida
 
     def favor_quarto_texto(item_id):
@@ -603,10 +616,10 @@ init 6 python:
         for item_id in favor_quarto_itens():
             registro = _favor_itens()[item_id]
             no_quarto = registro.get("destino") == "quarto" and registro.get("slot") is not None
-            tipo = FAVORES_QUARTO_TIPO[item_id]
+            pos, tam = favor_quarto_lugar(item_id, registro["slot"]) if no_quarto else (None, FAVORES_QUARTO_TAM.get(item_id, (150, 110)))
             saida.append({"id": item_id, "caminho": favor_item_imagem(item_id),
-                          "pos": FAVORES_QUARTO_SLOTS[tipo][registro["slot"]] if no_quarto else None,
-                          "tam": FAVORES_QUARTO_TAM.get(item_id, (150, 110)),
+                          "pos": pos,
+                          "tam": tam,
                           "nome": __(FAVORES_HISTORIAS_ITENS[item_id]["nome"]),
                           "texto": (lambda i=item_id: favor_quarto_texto(i)),
                           "mover": "mochila" if no_quarto else "quarto"})

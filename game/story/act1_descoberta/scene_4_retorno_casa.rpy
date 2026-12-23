@@ -11,11 +11,14 @@ label scene_4_retorno_casa:
         scene bg transito_noite
         with (dissolve if im_animacoes_ligadas() else None)
 
+        # A câmera anda devagar do ponto para a porta do ônibus.
+        $ cam25_foco(0.54, 0.4, z=1.10, t=8.0, desfoque=0.0)
         if not im_retorno_apresentado(1):
             $ advance_minutes(50)
         "{i}O dia chega ao fim e, depois de um longo expediente, você embarca no ônibus para casa.{/i}" id scene_4_retorno_casa_c297cdbb
         "{i}As luzes da cidade passam rápido pela janela enquanto você relembra tudo o que aconteceu hoje no escritório.{/i}" id scene_4_retorno_casa_5f756954
         play sound "audio/effects/bus.ogg"
+        $ cam25_sai()
         pause 1.2
         stop sound
         if not im_retorno_apresentado(1):

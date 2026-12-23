@@ -86,6 +86,32 @@ chegam mais perto da borda.
 Treze imagens, uma tentativa cada, 494.478 tokens no log do Codex; uma foi descartada. As variações derivadas
 não gastaram geração. Os prompts estão em `prompts/` e as montagens das camadas nos arquivos `*-frente.json`.
 
+## Casa e rua em planos separados (segunda rodada)
+
+A primeira rodada só pôs peças nas laterais do mesmo desenho e o dono não viu diferença. Aqui o ângulo é novo e
+cada plano é uma imagem: fundo, meio e primeiro plano desfocado. Piloto em `quarto_manha` e `transito_noite`;
+os outros horários continuam com a arte anterior. Registro em `game/data/cenario_casa_rua.rpy`.
+
+1. Gere o fundo com a câmera descrita (altura, horizonte em % da tela, ponto de fuga), sem pessoas.
+2. Gere as folhas em magenta do meio e da frente, com o fundo como referência. Para um móvel do próprio fundo
+   virar plano do meio, gere o fundo sem ele: o gerador mantém os pixels e a diferença dá o recorte.
+3. Monte: `python tools/cenarios/planos_casa.py docs/evolucao25d/casa-rua/<cena>.json <staging> previa.png`.
+4. Fotografe: `python tools/evolucao25d/capturar.py <pasta> --casa-rua`.
+
+**Escala de quem está no cenário.** Meça a altura da câmera por um objeto conhecido (o ônibus tem 3,1 m). Uma
+pessoa com os pés em `y` tem `(y - horizonte) / altura_da_câmera` pixels por metro. Na avenida, com o horizonte
+em 540 e a câmera a 1,03 m: 405, 486 e 594 px para os três passageiros.
+
+O quarto da manhã tem coordenadas próprias (objetos, mural e lembranças em `QUARTO_MANHA_SLOTS`); a noite usa
+as antigas. Ao recompor a noite, junte as duas.
+
+**A caixa de fala corta os móveis.** Na primeira versão, a caixa escondia o meio da cama e o encosto do pé parecia
+uma segunda cama; o tampo do criado-mudo também sumia e o celular parecia solto. O que liga as partes de um móvel
+e o apoio dos objetos precisam aparecer acima de `y = 648`. Confira sempre com a caixa na tela.
+
+Custo: oito imagens, 294.528 tokens. Seis da primeira versão (217.890) e duas para refazer a cama e subir o
+criado-mudo (76.638).
+
 ## Custo do piloto
 
 Quatro imagens, nenhuma refeita, 149.322 tokens no log do Codex: duas folhas de rosto (12 poses), um fundo e
@@ -113,7 +139,7 @@ pequeno. Aqui o fundo é outro enquadramento, em três quartos, e a pessoa tem a
 nada na frente, profundidade pela perspectiva, pessoas em distâncias diferentes e a câmera andando. O móvel
 só entra quando a conversa se junta em volta dele.
 
-- Sala de estudo: Joice sentada à mesa; mesa (camada `mesa`) e estante desfocada (camada `frente`).
+- Sala de estudo: Joice sentada à mesa; mesa (camada `meio`) e estante desfocada (camada `frente`).
 - Chegada na Saúde: plano aberto do começo ao fim das apresentações; corte para o plano próximo, no balcão,
   quando Emily fala do sistema e dos formulários; volta ao aberto quando ela aponta o quadro e a estante. O
   próximo é um recorte do mesmo fundo com o balcão na frente, sem arte nova.

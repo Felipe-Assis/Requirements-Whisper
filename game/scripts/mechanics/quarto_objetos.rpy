@@ -6,14 +6,14 @@ init python:
             "nome": _("Notebook"),
             "arquivo": "images/evolucao/quarto/notebook_fechado_manha.png",
             "recorte": (80, 190, 2010, 374),
-            "tamanho": (210, 39), "pos": (1574, 558),
+            "tamanho": (156, 29), "pos": (1262, 449),
             "dica": _("Na escrivaninha. Primeiro, o currículo."),
         },
         "celular": {
             "nome": _("Celular"),
-            "arquivo": "images/evolucao/quarto/celular_manha.png",
-            "recorte": (84, 216, 2012, 386),
-            "tamanho": (95, 18), "pos": (225, 652),
+            "arquivo": "images/evolucao/quarto/celular_em_pe_manha.webp",
+            "recorte": (0, 0, 180, 230),
+            "tamanho": (180, 230), "pos": (153, 420),
             "dica": _("No criado-mudo. Chegaram oportunidades de estágio."),
         },
     }
@@ -50,7 +50,8 @@ label quarto_pegar(alvo):
     return
 
 screen quarto_ambiente(oculto=None):
-    zorder 5
+    # Abaixo da caixa de fala: o criado-mudo está perto da câmera e desce até ela.
+    zorder -1
     for oid, dados in QUARTO_OBJETOS.items():
         if oid != oculto and not getattr(store, "item_" + oid, False):
             add quarto_objeto_imagem(oid) pos dados["pos"]
@@ -59,7 +60,7 @@ screen quarto_ambiente(oculto=None):
     $ lembranca = epi_lembranca()
     if lembranca:
         frame:
-            pos (152, 146)
+            pos QUARTO_MURAL_FOTO
             background Solid("#efe6d2")
             padding (8, 8)
             add epi_foto(lembranca["cg"], 300, 169)
@@ -67,7 +68,7 @@ screen quarto_ambiente(oculto=None):
             style "epi_etiqueta"
             id "quarto_foto_tirar"
             anchor (0.5, 0.0)
-            pos (307, 392)
+            pos (QUARTO_MURAL_FOTO[0] + 155, QUARTO_MURAL_FOTO[1] + 252)
             text_size epi_tam(22)
             action Function(epi_tirar_lembranca)
             alt (_("Tirar a foto do mural: {legenda}").format(legenda=epi_legenda(lembranca["cg"])))

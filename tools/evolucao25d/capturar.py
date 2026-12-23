@@ -1,6 +1,7 @@
 """Fotografa a chegada ao escritório antes e depois da evolução visual.
 
   python tools/evolucao25d/capturar.py <pasta> [--anima]
+  python tools/evolucao25d/capturar.py <pasta> --casa-rua   # quarto da manhã e avenida à noite
 
 Grava <pasta>/antes e <pasta>/depois em PNG 1920x1080; com --anima, também
 <pasta>/fala.webp (Emily se apresentando, depois). Abre a janela do jogo.
@@ -17,11 +18,14 @@ RAIZ = Path(__file__).resolve().parents[2]
 SDK = os.environ.get("RENPY_SDK", "C:/Program Files (x86)/renpy-8.5.3-sdk")
 
 
+SUITE = "casa_rua_capturas" if "--casa-rua" in sys.argv else "evolucao25d_capturas"
+
+
 def rodar(pasta, **extra):
     pasta.mkdir(parents=True, exist_ok=True)
     ambiente = dict(os.environ, RW_EV_DIR=pasta.as_posix(), RENPY_HIGHDPI="1", **extra)
     subprocess.run([f"{SDK}/lib/py3-windows-x86_64/python.exe", f"{SDK}/renpy.py", str(RAIZ), "test",
-                    "evolucao25d_capturas", "--savedir", str(pasta / "saves")], env=ambiente, check=True, timeout=600)
+                    SUITE, "--savedir", str(pasta / "saves")], env=ambiente, check=True, timeout=600)
 
 
 def main():
