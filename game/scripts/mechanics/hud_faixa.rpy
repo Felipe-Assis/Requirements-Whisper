@@ -364,7 +364,7 @@ init 10 python:
         rota = current_route()
         icone, cor = HUD_ROTA_MARCA.get(rota, (None, "#44505c"))
         if c["origem"] != _("Projeto"):
-            icone, cor = "images/mapa/icones/cafe.png", HUD_COR_TEMPO_LIVRE
+            icone, cor = c.get("icone") or "images/mapa/icones/cafe.png", HUD_COR_TEMPO_LIVRE
         return {"id": "conq_" + c["id"], "title": c["title"], "desc": c["desc"],
                 "icone": icone, "cor": cor, "origem": c["origem"]}
 

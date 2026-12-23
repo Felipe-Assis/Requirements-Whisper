@@ -196,7 +196,12 @@
       "zipper": "audio/local/sfx/zipper.wav",
       "tapa_lata": "audio/local/sfx/tapa_lata.wav",
       "chiado_vapor": "audio/local/sfx/chiado_vapor.wav",
-      "fosforo_risca": "audio/local/sfx/fosforo_risca.wav"
+      "fosforo_risca": "audio/local/sfx/fosforo_risca.wav",
+      "rede_luz": "audio/local/sfx/rede_luz.wav",
+      "rede_lampiao": "audio/local/sfx/rede_lampiao.wav",
+      "rede_traca": "audio/local/sfx/rede_traca.wav",
+      "rede_varre": "audio/local/sfx/rede_varre.wav",
+      "rede_fecha": "audio/local/sfx/rede_fecha.wav"
     },
     "ui": {
       "achievement_unlocked": "audio/local/ui/achievement_unlocked.wav",
@@ -9318,6 +9323,36 @@
       "path": "audio/local/sfx/fosforo_risca.wav",
       "sha256": "a677e66c1b9738fd290eeddb2f79b71f1fcc2877ef3b5f9018c026655b3c25c4",
       "source_id": "sfx__fosforo_risca__01",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/sfx/rede_luz.wav",
+      "sha256": "3aec21f64481eb5e0f5d75a7e865f3d917b44bbd215199c1065b9247829afb71",
+      "source_id": "rede_luz",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/sfx/rede_lampiao.wav",
+      "sha256": "6a61713ba8db7c57541cf72a56fd41c5ac381531d218b690b9e468cd7b0e5609",
+      "source_id": "rede_lampiao",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/sfx/rede_traca.wav",
+      "sha256": "f6ebbd37e7fc9f2bd98454016f408b9142cb9ac2b34db3b12f28fc8919d0b1d3",
+      "source_id": "rede_traca",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/sfx/rede_varre.wav",
+      "sha256": "6b05443e84650873b31cac543fbc141ee9680ddbd50174bae9435a375f44e2ef",
+      "source_id": "rede_varre",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/sfx/rede_fecha.wav",
+      "sha256": "74b43e1245aeda079a23f1de85d2fb3819a112ae5ae5f3c22785aac73ba7f0cd",
+      "source_id": "rede_fecha",
       "reference_sha256": null
     }
   ],

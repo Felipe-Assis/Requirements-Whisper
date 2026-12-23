@@ -16,6 +16,7 @@ init python:
                     "title": conquista["title"],
                     "desc": conquista["desc"],
                     "origem": origem,
+                    "icone": conquista.get("icone"),
                 })
         return resultado
 

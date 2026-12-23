@@ -376,6 +376,9 @@ init 20 python:
         store.rw_audio_moment = (owner, moment)
 
     def rw_audio_direction(bg, route, label, moment=None, activity=False):
+        # Atividade com tema próprio: rw_audio_activity traz o nome da música.
+        if isinstance(activity, str):
+            return activity, .4, 1.
         label = label.split(".", 1)[0]
         office = (bg or "").startswith(("bg escritorio_interior", "bg startup_coworking", "bg startup_sala", "bg sala_reunioes", "bg compasso_escritorio", "bg casarao_reuniao", "bg torre_reuniao"))
         if label == "co_14_comemoracao" and bg in ("bg escritorio_interior_festa", "bg compasso_escritorio_festa") and moment == "silencio":
