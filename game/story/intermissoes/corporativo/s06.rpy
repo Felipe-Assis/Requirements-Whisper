@@ -141,7 +141,7 @@ label im_corporativo_s6_observar_central:
     $ corp_plano("central_atendimento_baia")
     show co_paulo baia at corp_tela
     with corte_de_plano
-    show co_supervisora serious at corp_pos(960, 0.60)
+    show co_supervisora serious at corp_pos(1070, 0.60) behind co_paulo
     with dissolve
     $ corp_foco(0.50, 1.12)
     co_supervisora "Senta aí e escuta. Hoje é dia de VPN caindo."
@@ -154,11 +154,11 @@ label im_corporativo_s6_observar_central:
     co_supervisora "Onze desde o almoço. Todo mundo voltou a funcionar. E ninguém sabe por que caiu."
     "{i}Você lembra da apostila de ITIL do arquivo. Cada ligação é um incidente: algo parou e precisa voltar agora.{/i}"
     "{i}As onze juntas apontam para outra coisa: uma causa só, que ninguém está procurando, porque todo mundo está ocupado fazendo voltar.{/i}"
-    show co_supervisora thinking at corp_pos(960, 0.60)
+    show co_supervisora thinking at corp_pos(1070, 0.60) behind co_paulo
     co_supervisora "Minha equipe faz voltar. Isso a gente sabe fazer de olho fechado."
     co_supervisora "Descobrir por que cai não é com a central. Eu abro o problema e mando para a infraestrutura, com os onze números."
     "{i}Ela digita rápido. No campo de descrição, cola a lista de chamados e escreve: \"VPN cai às sextas à tarde. Onze casos. Mesmo sintoma.\"{/i}"
-    show co_supervisora neutral at corp_pos(960, 0.60)
+    show co_supervisora neutral at corp_pos(1070, 0.60) behind co_paulo
     $ corp_foco("co_supervisora", 1.16, t=2.0)
     co_supervisora "Hoje é dia de apagar incêndio. Segunda alguém descobre quem acendeu."
     hide co_supervisora

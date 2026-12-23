@@ -102,7 +102,7 @@ label im_corporativo_s7_observar_central:
     "{i}Você anota no caderno, sem nome: \"Modelo de descrição para impressora. Pedido da central. Pico na sexta à tarde.\"{/i}"
     "Neusa" "E acesso a sistema de campo. Esse o pessoal do [NOME_CO_SOLICITANTE] pede toda segunda de manhã."
     "{i}Mais uma linha no caderno. Ela espia e aprova com a cabeça.{/i}"
-    show co_supervisora neutral at corp_chega(1000, 0.58)
+    show co_supervisora neutral at corp_chega(1070, 0.58) behind co_neusa
     with dissolve
     $ corp_foco(0.56, 1.10)
     co_supervisora "Neusa, você está na pausa."

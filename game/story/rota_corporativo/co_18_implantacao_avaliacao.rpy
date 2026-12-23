@@ -212,9 +212,9 @@ label co_18_implantacao_avaliacao:
     $ cenario_servico_mostrar()
     "{i}Segunda-feira, três da tarde.{fast} Na central, o painel de filas parece mais calmo do que na semana passada.{/i}" id co_18_implantacao_avaliacao_52255fb9 with (fade if im_animacoes_ligadas() else None)
 
-    show co_supervisora neutral at corp_pos(705, 0.66)
-    show co_mentora neutral at corp_pos(915, 0.44)
-    show co_solicitante neutral at corp_pos(1130, 0.54)
+    show co_supervisora neutral at corp_pos(640, 0.62)
+    show co_mentora neutral at corp_pos(930, 0.56)
+    show co_solicitante neutral at corp_pos(1220, 0.58)
     with dissolve
 
     $ corp_foco("co_mentora", 1.16)
@@ -240,9 +240,9 @@ label co_18_implantacao_avaliacao:
     hide screen co_consulta_solicitante
     scene bg central_atendimento_tarde
     $ cenario_servico_mostrar()
-    show co_supervisora neutral at corp_pos(705, 0.66)
-    show co_mentora neutral at corp_pos(915, 0.44)
-    show co_solicitante neutral at corp_pos(1130, 0.54)
+    show co_supervisora neutral at corp_pos(640, 0.62)
+    show co_mentora neutral at corp_pos(930, 0.56)
+    show co_solicitante neutral at corp_pos(1220, 0.58)
     with corte_de_plano
     $ corp_foco("co_solicitante", 1.18, t=2.0, desfoque=4.0)
     co_solicitante "Ninguém ligou para ninguém. Pela primeira vez."
@@ -272,7 +272,7 @@ label co_18_implantacao_avaliacao:
 
     hide co_mentora
     hide co_qualidade
-    show co_dev neutral at corp_chega(925, 0.48) behind co_supervisora, co_solicitante
+    show co_dev neutral at corp_chega(930, 0.55) behind co_supervisora, co_solicitante
     with dissolve
     if co_negociacao_opcao == "investigar_agora":
         $ corp_foco("co_dev", 1.14)

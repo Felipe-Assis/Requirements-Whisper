@@ -61,18 +61,18 @@ label im_corporativo_s5_conversar_co_supervisora:
     $ corp_plano("central_atendimento_baia")
     show co_neusa baia at corp_tela
     with corte_de_plano
-    show co_supervisora neutral at corp_pos(960, 0.60)
+    show co_supervisora neutral at corp_pos(1070, 0.60) behind co_neusa
     with dissolve
     $ corp_foco(0.50, 1.12)
     co_supervisora "Os modelos de descrição. Pedi na entrevista e resolvi escrever eu mesma. Quem atende sabe o que cabe."
     co_supervisora "Faz um favor. Lê esse aqui em voz alta, como se fosse um atendente com cliente na linha."
     "{i}Ela aperta o cronômetro do relógio dourado. Você lê o modelo de VPN: o que foi feito, o que o técnico precisa fazer, quando ligar de novo.{/i}"
-    show co_supervisora thinking at corp_pos(960, 0.60)
+    show co_supervisora thinking at corp_pos(1070, 0.60) behind co_neusa
     $ corp_foco(0.30, 1.12, t=3.2, desfoque=0)
     co_supervisora "Vinte e oito segundos. Passou de vinte, tem que reescrever."
     co_supervisora "Neusa, corta o \"prezado colaborador\". Ninguém fala assim com a fila cheia."
     "{i}A Neusa risca a linha. Você lê de novo. Dezenove segundos.{/i}"
-    show co_supervisora base_positive at corp_pos(960, 0.60)
+    show co_supervisora base_positive at corp_pos(1070, 0.60) behind co_neusa
     $ corp_foco("co_supervisora", 1.16, t=2.0)
     co_supervisora "Agora sim. Modelo bom cabe numa respiração. O resto é romance."
     $ cam25_corta()
@@ -109,7 +109,7 @@ label im_corporativo_s5_observar_central:
     $ corp_plano("central_atendimento_baia")
     show co_neusa baia at corp_tela
     with corte_de_plano
-    show co_supervisora thinking at corp_pos(985, 0.58)
+    show co_supervisora thinking at corp_pos(1070, 0.58) behind co_neusa
     with dissolve
     $ corp_foco(0.52, 1.12)
     co_supervisora "Hoje é teste de verdade. Fila real, modelo em papel. Eu marco o tempo, ela atende."
@@ -120,7 +120,7 @@ label im_corporativo_s5_observar_central:
     "{i}Entre uma ligação e outra, a Neusa vira a folha para você e aponta com a caneta.{/i}"
     "{i}Ela riscou \"conforme solicitado\" e escreveu por cima, à mão: \"Senha nova enviada por SMS. Trocar no primeiro acesso.\"{/i}"
     "{i}Terceira ligação. Desta vez ela nem olha o papel.{/i}"
-    show co_supervisora neutral at corp_pos(985, 0.58)
+    show co_supervisora neutral at corp_pos(1070, 0.58) behind co_neusa
     $ corp_foco("co_supervisora", 1.20, t=2.4, desfoque=4.0)
     co_supervisora "Vinte e três segundos. Cabe no meu TMA."
     co_supervisora "Viu o que aconteceu? O modelo não ficou bom na minha mesa. Ficou bom na terceira ligação, na mão dela."

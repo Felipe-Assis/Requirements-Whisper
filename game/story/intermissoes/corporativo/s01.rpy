@@ -140,7 +140,7 @@ label im_corporativo_s1_observar_central:
     "{i}Vinte minutos. Três ligações. Nenhuma delas era um problema novo: as três só queriam saber o que já tinha acontecido.{/i}"
     "{i}Paulo olha o post-it e solta o ar.{/i}"
     "{i}\"Três. E ainda nem deu quatro horas.\"{/i}"
-    show co_supervisora thinking at corp_chega(960, 0.60)
+    show co_supervisora thinking at corp_chega(1070, 0.60) behind co_paulo
     with dissolve
     $ cam25_sai()
     "{i}Na saída, a supervisora passa por você com uma prancheta.{/i}"

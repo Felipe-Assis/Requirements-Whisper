@@ -82,7 +82,7 @@ label im_corporativo_s4_observar_central:
     $ corp_plano("central_atendimento_baia")
     show co_neusa baia at corp_tela
     with corte_de_plano
-    show co_supervisora thinking at corp_pos(960, 0.60)
+    show co_supervisora thinking at corp_pos(1070, 0.60) behind co_neusa
     with dissolve
     $ corp_foco(0.50, 1.10)
     co_supervisora "Hoje são sete atendentes para catorze posições. Repara no painel."
@@ -94,7 +94,7 @@ label im_corporativo_s4_observar_central:
     co_supervisora "Então segura até o próximo. A Neusa almoça primeiro, que ela já está na terceira de senha seguida."
     "{i}Em cinco minutos, a barra da fila de senha para de crescer. A da fila geral desce um pouco.{/i}"
     "{i}Você anota no caderno: mudou a escala, mudou a espera. Sem tela nova, sem sistema novo.{/i}"
-    show co_supervisora neutral at corp_pos(960, 0.60)
+    show co_supervisora neutral at corp_pos(1070, 0.60) behind co_neusa
     co_supervisora "Ninguém trabalhou mais rápido. Eu só mudei quem senta onde, e quando."
     co_supervisora "Quando o Compasso entrar, quero ver se ele me ajuda nisso ou se é só mais uma aba para abrir."
     co_supervisora "Hora do almoço é quando o SLA mostra quem planejou e quem torceu."
