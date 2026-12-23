@@ -17,7 +17,7 @@ label im_saude_abertura_2:
 
 label im_saude_s2_ajudar_developer_coding:
     # O README (sem pista)
-    show developer_coding neutral at center_zoom
+    show developer_coding neutral at sa_lugar(center_zoom)
     "{i}[NOME_DEVELOPER_CODING] está cercado de janelas de terminal. Na tela do meio, o repositório do ByeByeFumo no GitLab, ainda quase vazio.{/i}"
     developer_coding "Chegou na hora certa. Lint configurado, modelo de mensagem de commit pronto. Falta a parte que eu mais adio."
     developer_coding "O README. Mais exatamente, a seção 'Como rodar o projeto'."
@@ -36,6 +36,7 @@ label im_saude_s2_ajudar_developer_coding:
         "Pedir para [NOME_DEVELOPER_CODING] rodar do zero enquanto você anota cada passo":
             "{i}Ele apaga a pasta, clona tudo de novo e vai devagar. Você anota cada passo, até o que parece bobo.{/i}"
             developer_coding "Repara: eu copiei o arquivo de configuração sem nem pensar. Se isso não estiver escrito, ninguém mais vai saber que precisa."
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     "{i}Você reescreve a seção em passos numerados:{/i}"
     "{i}1. Clone o repositório. 2. Na pasta do projeto, copie o arquivo .env.exemplo para .env. 3. Rode docker compose up. 4. Abra o navegador em localhost, porta 8080.{/i}"
     show developer_coding thinking
@@ -47,6 +48,7 @@ label im_saude_s2_ajudar_developer_coding:
     developer_coding "É tudo a mesma coisa, né? Requisito, README, mensagem de commit. Se não dá para conferir, não está pronto."
     developer_coding "Valeu pela ajuda. Vou pedir para a próxima pessoa que chegar testar o seu README. Se ela travar, a culpa é sua."
     show developer_coding thinking
+    $ cam25_sai()
     developer_coding "Brincadeira. Metade é minha."
     hide developer_coding
     return
@@ -55,7 +57,8 @@ label im_saude_s2_ajudar_developer_coding:
 label im_saude_s2_estudar_sala_reunioes:
     # Fluxo alternativo e exceção (saude_extra_fluxos)
     "{i}Você se senta no fundo da sala de reuniões com o material sobre casos de uso. No quadro branco, sobrou um canto livre.{/i}"
-    show developer_project thinking at center_zoom
+    show developer_project thinking at sa_lugar(center_zoom)
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     "{i}[NOME_DEVELOPER_PROJECT] levanta, pega um pincel e desenha uma linha reta com uma seta no fim. Depois, dois desvios.{/i}"
     developer_project "Caminho principal. O paciente chega, tem documento, é cadastrado."
     "{i}Ele aponta o primeiro desvio, que volta a encontrar a linha antes da seta.{/i}"
@@ -64,6 +67,7 @@ label im_saude_s2_estudar_sala_reunioes:
     "{i}O segundo desvio termina num X.{/i}"
     developer_project "O outro não chega. E o sistema tem que dizer o que fazer."
     "{i}Você lê o resto com o desenho na cabeça. O primeiro é um fluxo alternativo; o segundo, uma exceção. Os dois entram no caso de uso, com o passo onde começam.{/i}"
+    $ cam25_sai()
     developer_project "Pode ficar com o desenho. Eu apago amanhã."
     hide developer_project
     "{i}Você tira uma foto do quadro e resume tudo no notebook.{/i}"
@@ -99,7 +103,9 @@ label im_saude_s2_observar_ambulatorio:
     doutora_2 "Veio mesmo! Viu os papéis?"
     show doutora_2 serious at clinica_enquadramento(center_zoom)
     doutora_2 "Esses papéis somem. Aí o paciente volta e é como se fosse a primeira vez. Sem histórico, sem nada."
+    $ cam25_foco(0.5, 0.32, 1.18)
     doutora_2 "E às vezes ele ganha uma ficha nova, com outro número. Pronto: dois pacientes no sistema que são a mesma pessoa."
+    $ cam25_sai()
     "{i}Você lembra da [NOME_DOUTORA_1] na entrevista, falando de paciente duplicado. Agora você sabe de onde ele vem.{/i}"
     hide doutora_2
     "{i}No caderno, você escreve: 'Paciente sem documento: a recepção anota no papel e o cadastro fica para depois. Três papéis no monitor.' Sem o nome de ninguém.{/i}"
@@ -114,7 +120,9 @@ label im_saude_s2_observar_ambulatorio:
 label im_saude_s2_conversar_doutora_1:
     # Dra. Michelle: o dado alterado sem registro
     show doutora_1 neutral at clinica_enquadramento(center_zoom)
+    $ cam25_foco(0.5, 0.32, 1.18, t=0)
     doutora_1 "[player_name]. Que bom. Queria falar com alguém da equipe sem a sala cheia."
+    $ cam25_sai(3.5)
     doutora_1 "Na entrevista eu contei dos dois dias conferindo fichas de papel. Não contei a pior parte."
     show doutora_1 serious at clinica_enquadramento(center_zoom)
     doutora_1 "O número errado já tinha ido para o relatório da diretoria. E para um resumo de pesquisa, enviado a um congresso."

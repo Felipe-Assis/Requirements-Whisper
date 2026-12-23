@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 02:37 -03 | este commit | 20 (só o corte para a equipe em V) | nenhum | suítes e autopiloto no fim do lote
+2026-12-23 02:37 -03 | este commit | 63 conversas do tempo livre, mentoria e retornos; oficina e evolução da Saúde (posições) | `game/data/intermissoes_saude.rpy`: sala de reuniões e consultório abrem no plano da mesa; `game/scripts/mechanics/oficina_saude.rpy` e `game/story/act5_implementacao/evolucao_saude.rpy`: só a posição das pessoas | nove conversas conferidas em filme, as outras só pelo padrão repetido; suítes e autopiloto no fim do lote
+
+2026-12-23 02:37 -03 | `076ce64e` | 20 (só o corte para a equipe em V) | nenhum | suítes e autopiloto no fim do lote
 
 2026-12-23 02:37 -03 | `e316277e` | st_15 (só o trecho no quarto) | cena `st_15` da startup, só o trecho de casa. `st_15:102` ainda dissolve duas poses da Tainá; é do grupo da startup | suítes e autopiloto no fim do lote
 

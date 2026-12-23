@@ -23,8 +23,9 @@ label im_saude_abertura_6:
 # Estudar na sala de reuniões: o triângulo do Heitor (extra saude_extra_piramide).
 label im_saude_s6_estudar_sala_reunioes:
     "{i}A sala de reuniões está vazia, a não ser por [NOME_DEVELOPER_PROJECT], de pé diante do quadro branco.{/i}"
-    show developer_project thinking at right_zoom
+    show developer_project thinking at sa_lugar(right_zoom)
     with dissolve
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     "{i}Ele desenha um triângulo grande, divide em três faixas e estende o pincel para você. Não diz nada.{/i}"
     "{i}Você abre no notebook um texto sobre a pirâmide de testes e lê duas vezes antes de levantar.{/i}"
     "{i}Na base, a faixa mais larga: unidade. Muitos testes, rápidos e baratos. Como o cálculo da HAD: entra um conjunto de respostas, sai um escore.{/i}"
@@ -36,6 +37,7 @@ label im_saude_s6_estudar_sala_reunioes:
     "{i}Ele desenha o mesmo triângulo de ponta-cabeça: quase tudo de ponta a ponta em cima, quase nada de unidade embaixo.{/i}"
     developer_project "Sistema antigo. Teste só na mão, pela tela. Quarenta minutos para saber que quebrou."
     "{i}Você entende sem ele precisar dizer: com a pirâmide invertida, a pipeline demora e o erro aparece tarde, quando já custa caro.{/i}"
+    $ cam25_sai()
     developer_project "O nosso não vai ser assim."
     hide developer_project
     with dissolve
@@ -65,7 +67,9 @@ label im_saude_s6_observar_ambulatorio:
             doutora_2 "Um erro que serve para tudo não diz nada."
         "Perguntar o que ela fazia nas outras vezes":
             doutora_2 "Na dúvida, eu anoto no papel e digito de novo à noite. O papel é o meu botão de desfazer."
+    $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Você anota no caderno, sem nome: mensagem de erro também é requisito. Ela precisa dizer o que aconteceu, se algo se perdeu e o que fazer agora, com palavras de gente.{/i}"
+    $ cam25_sai()
     doutora_2 "Escreve isso em letra grande. E manda para o [NOME_DEVELOPER_CODING] antes que ele invente outro código de erro."
     hide doutora_2
     with dissolve
@@ -77,7 +81,7 @@ label im_saude_s6_observar_ambulatorio:
 # (im_saude_s7_ajudar_developer_security, em s07.rpy).
 label im_saude_ajudar_developer_security:
     "{i}No subsolo, a sala de servidores está fria e barulhenta. [NOME_DEVELOPER_SECURITY] tira caixas do chão para abrir espaço num rack para o servidor novo.{/i}"
-    show developer_security serious at right_zoom
+    show developer_security serious at sa_lugar(right_zoom)
     with dissolve
     developer_security "Chegou ajuda. Pega a ponta dessa caixa, por favor. Devagar, que tem cabo por baixo."
     "{i}Vocês passam meia hora tirando poeira, caixas vazias e um monitor de tubo que ninguém sabe de onde veio.{/i}"
@@ -98,7 +102,9 @@ label im_saude_ajudar_developer_security:
             developer_security "Tudo o que ninguém lembrou de incluir. O backup copia o que mandaram copiar, não o que a gente precisa."
     "{i}Ele anota no caderno de capa preta: 'Testar restauração do backup. Depois do deploy.'{/i}"
     developer_security "Escrevi. Assim não fica só na minha cabeça."
+    $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Vocês voltam às caixas. No fim, o rack tem espaço, os cabos estão presos com velcro e o monitor de tubo foi para o corredor, à espera de alguém com coragem de levar embora.{/i}"
+    $ cam25_sai()
     developer_security "Obrigado, [player_name]. Arrumar sala de servidor é a parte do trabalho que ninguém vê."
     hide developer_security
     with dissolve

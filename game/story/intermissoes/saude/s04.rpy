@@ -22,7 +22,7 @@ label im_saude_abertura_4:
 # Conversar com Mateus: "Um dia comum" (retorno na scene_15).
 label im_saude_s4_conversar_developer_security:
     "{i}[NOME_DEVELOPER_SECURITY] almoça na própria mesa: marmita aberta, garfo trazido de casa e, ao lado do monitor, o bonsai de sempre.{/i}"
-    show developer_security serious at right_zoom
+    show developer_security serious at sa_lugar(right_zoom)
     with dissolve
     developer_security "Senta aí, [player_name]. A cadeira do [NOME_DEVELOPER_CODING] está livre, ele desceu para o refeitório."
     developer_security "Eu prefiro comer aqui. Refeitório na sexta parece estação de metrô."
@@ -38,7 +38,9 @@ label im_saude_s4_conversar_developer_security:
     developer_security "Se um prontuário vazar, a gente sabe que alguém entrou. Não sabe em qual ficha."
     developer_security "No sistema novo, cada vez que alguém abrir um histórico fica o rastro: quem, quando e de qual paciente. Sem isso, auditoria vira adivinhação."
     "{i}Ele fala devagar, como sempre, e não olha mais para o celular.{/i}"
+    $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Você decide não comentar a mensagem. Se ele quisesse contar, teria contado.{/i}"
+    $ cam25_sai()
     developer_security "Obrigado pela companhia. O bonsai é ótimo para almoçar junto, mas não discute log."
     hide developer_security
     with dissolve
@@ -60,7 +62,9 @@ label im_saude_s4_conversar_doutora_1:
     else:
         doutora_1 "Mas vocês me ouviram sem prometer nada no impulso. Isso já é mais do que eu costumo ter."
     show doutora_1 retorno_thinking at clinica_enquadramento(right_zoom)
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     doutora_1 "Já ouvi muito 'sim' de fornecedor. Sim para tudo, prazo para nada. O último sistema chegou um ano depois, sem metade do que tinham prometido."
+    $ cam25_sai()
     doutora_1 "Prefiro ouvir 'ainda não sei' a ouvir 'sim' e esperar um ano."
     menu (tipo="conversa"):
         "Perguntar para que servem os números da pilha":
@@ -78,9 +82,11 @@ label im_saude_s4_conversar_doutora_1:
 
 # Estudar na sala de reuniões: o cartão do autosave (extra saude_extra_estimativa).
 label im_saude_s4_estudar_sala_reunioes:
-    show developer_management thinking at left_zoom
-    show developer_project serious at right_zoom
+    show developer_management thinking at sa_lugar(left_zoom)
+    show developer_project serious at sa_lugar(right_zoom)
     with dissolve
+    $ cam25_foco(0.3, 0.42, 1.10, t=0)
+    $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
     "{i}No quadro, os cartões dos casos de uso estão em fila, esperando estimativa. [NOME_DEVELOPER_MANAGEMENT] e [NOME_DEVELOPER_PROJECT] olham para o mesmo cartão: autosave do histórico.{/i}"
     developer_management "Eu diria 3. É salvar um rascunho de tempos em tempos."
     developer_project "8."
@@ -92,6 +98,7 @@ label im_saude_s4_estudar_sala_reunioes:
     developer_project "Eu estava estimando a internet do ambulatório."
     "{i}O número não era o ponto. A distância entre 3 e 8 mostrou um risco que só um dos dois estava vendo.{/i}"
     developer_management "Fica 5, e a queda de conexão vira um cartão separado. Tamanho relativo, não horas. Depois a gente compara com o que a equipe entrega numa semana."
+    $ cam25_sai()
     developer_management "E na próxima rodada a gente vota junto, [player_name]. Você também mostra a carta."
     hide developer_management
     hide developer_project
@@ -102,7 +109,7 @@ label im_saude_s4_estudar_sala_reunioes:
 # Ajudar César: "A massa de testes da HAD" (sem pista).
 label im_saude_s4_ajudar_developer_test:
     "{i}No refeitório, [NOME_DEVELOPER_TEST] empurra a bandeja para o lado e abre um guardanapo na mesa como se fosse um mapa.{/i}"
-    show developer_test enthusiastic at right_zoom
+    show developer_test enthusiastic at sa_lugar(right_zoom)
     with dissolve
     developer_test "[player_name], me salva. Segunda eu começo a escrever os testes do cálculo da HAD, antes do código, e quero chegar com a massa de testes pronta."
     developer_test "Você estava na especificação. Me lembra a regra?"
@@ -124,7 +131,9 @@ label im_saude_s4_ajudar_developer_test:
     show developer_test enthusiastic
     developer_test "Teste bom não confirma que funciona. Procura onde não funciona."
     "{i}Quando o guardanapo acaba, tem duas colunas de casos, uma mancha de feijão e três setas que só vocês dois entendem.{/i}"
+    $ cam25_foco(0.5, 0.32, 1.18)
     developer_test "Esse vai para o bolso. Segunda cedo vira teste automatizado."
+    $ cam25_sai()
     "{i}Ele dobra o guardanapo com cuidado, como quem guarda um documento oficial. Para ele, é.{/i}"
     hide developer_test
     with dissolve
@@ -152,7 +161,9 @@ label im_saude_s4_observar_ambulatorio:
     show doutora_1 serious at clinica_enquadramento(right_zoom)
     doutora_1 "À noite eu digito isso em casa. Cansada, eu erro número. Aí o relatório da pesquisa sai torto e eu volto para as fichas."
     doutora_1 "O problema não é só perder. É o que vem depois de perder."
+    $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Você anota no caderno, sem nome: paciente C, escala HAD, a rede caiu na pergunta 10, o sistema perdeu, o papel salvou. Custo: digitar tudo de novo à noite.{/i}"
+    $ cam25_sai()
     doutora_1 "Sem nome. Gostei. Nome de paciente não sai desta sala."
     if pista_tem("saude_p_autosave"):
         "{i}É a segunda vez que você vê a mesma perda, com outra médica. Já não é azar: é padrão.{/i}"

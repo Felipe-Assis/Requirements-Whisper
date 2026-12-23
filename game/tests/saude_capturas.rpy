@@ -17,9 +17,12 @@ init 999 python:
             self.espera = 0
             self.n = 0
 
+        def rota(self, cena):
+            return {"st_": "startup", "co_": "corporativo"}.get(cena[:3], "saude")
+
         def comeca(self, cena):
             self.cena, self.vista, self.espera, self.n = cena, None, 0, 0
-            autopiloto.ligar("saude", _sa_os.environ.get("RW_SA_MODO", "primeira"), mapa="pular")
+            autopiloto.ligar(self.rota(cena), _sa_os.environ.get("RW_SA_MODO", "primeira"), mapa="pular")
             autopiloto.ap.pausado = True
             self.fundo, self.ate, self.quadro, self.avanco = None, 0, 0, 0
             if _sa_os.environ.get("RW_SA_MOVIMENTO") or _sa_os.environ.get("RW_SA_FILME"):
@@ -108,7 +111,7 @@ testsuite saude_capturas:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        $ chosen_job = "saude"
+        $ chosen_job = renpy._sa_capturas.rota(cena)
         $ player_name = "Ana"
         # Sem retorno na pilha, o fim da cena volta ao menu em vez de seguir a história.
         $ renpy.set_return_stack([])

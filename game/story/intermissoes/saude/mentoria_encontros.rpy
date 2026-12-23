@@ -33,7 +33,9 @@ label im_saude_mentoria_1:
     doutora_2 "E o papel não me avisa de nada. Daqui a três meses, alguém pega essa folha e acha que o escore é baixo, quando na verdade está faltando resposta."
     "{i}Você anota no notebook, sem nome: 'paciente novo pulou 2 perguntas da HAD por vergonha; escore incompleto não é escore baixo'.{/i}"
     doutora_2 "Isso. Anota o que aconteceu, não quem. Ele confiou em deixar você na sala."
+    $ cam25_foco(0.5, 0.32, 1.18)
     "{i}E percebe uma coisa que a entrevista não contou: o usuário pula, hesita, contorna. Ninguém descreve isso quando fala do próprio trabalho, porque nem nota que faz.{/i}"
+    $ cam25_sai()
     doutora_2 "Volta outro dia? Tem muita coisa que eu nunca ia lembrar de te contar numa sala de reunião."
     hide doutora_2
     with dissolve
@@ -47,7 +49,7 @@ label im_saude_mentoria_2:
     doutora_2 "Hoje é dia de retorno. Vou te apresentar o paciente mais teimoso e mais querido do programa."
     "{i}Seu Ivo tem setenta e poucos anos, um boné de time na mão e o jeito de quem conhece todo mundo no corredor. Ele aperta sua mão antes que você se apresente.{/i}"
     $ npc_encontro_registrar("saude_npc_ivo")
-    show expression npc_sprite("saude_npc_ivo", "positive") as saude_npc_ivo at left_zoom
+    show expression npc_sprite("saude_npc_ivo", "positive") as saude_npc_ivo at sa_lugar(left_zoom)
     saude_npc_ivo "Da turma do computador? Então senta aí e aprende comigo o que não fazer. (risos)"
     "{i}É o terceiro retorno dele. A [NOME_DOUTORA_2] abre a pasta e espalha três fichas na mesa: a do primeiro atendimento, a do primeiro retorno e a do segundo.{/i}"
     "{i}Ela passa o dedo pela linha de cigarros por dia em cada uma. Vinte. Oito. Três. Depois, levanta os olhos.{/i}"
@@ -73,8 +75,10 @@ label im_saude_mentoria_2:
     doutora_2 "Cigarro, estágio, remédio, o que aconteceu na vida. O resto eu converso."
     "{i}Você anota a diferença entre o que se pede e o que se precisa: não 'um gráfico', mas 'ver o que mudou desde o último retorno'.{/i}"
     show doutora_2 serious at clinica_enquadramento(right_zoom)
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     doutora_2 "E sabe qual é o meu maior medo? Não é o Seu Ivo recair. É o paciente que recai e não volta mais."
     doutora_2 "Esse eu só descubro semanas depois, quando alguém estranha a pasta parada."
+    $ cam25_sai()
     "{i}Você lembra do aviso de falta ao retorno que ela pediu pelo app. Agora o pedido tem um rosto, e um boné de time.{/i}"
     hide doutora_2
     with dissolve
@@ -117,7 +121,8 @@ label im_saude_mentoria_3:
     hide saude_npc_recepcao
     hide doutora_2
     $ im_mostrar_local({"poi": im_local})
-    show doutora_2 serious at right_zoom
+    show doutora_2 serious at sa_lugar(right_zoom)
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     "{i}Ela fica vermelha e puxa você de volta para o corredor.{/i}"
     doutora_2 "Ninguém aqui quer burlar nada. A senha emprestada é o jeito que a gente achou de trabalhar."
     doutora_2 "Pedi três vezes para o perfil da recepção abrir a agenda. Nunca veio."
@@ -125,6 +130,7 @@ label im_saude_mentoria_3:
     "{i}Você anota, sem culpa e sem nome: um contorno é sinal de requisito mal atendido. A recepção precisava da agenda; como não tinha, ganhou acesso a tudo.{/i}"
     doutora_2 "Você vai contar para o pessoal de segurança, né?"
     "{i}Você diz que sim, e que a ideia é dar à recepção o que ela precisa, para ninguém mais depender de senha emprestada.{/i}"
+    $ cam25_sai()
     doutora_2 "Então pode contar. Se for para a Sônia ter a agenda dela, eu mesma levo o café na reunião."
     hide doutora_2
     with dissolve
@@ -132,7 +138,7 @@ label im_saude_mentoria_3:
     $ cenario_exibir("saude_recepcao")
     "{i}Antes de sair, você passa de novo pelo balcão. Sônia levanta os olhos da agenda.{/i}"
     "{i}Ela sai pela lateral do balcão para conversar com você.{/i}"
-    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at left_zoom
+    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at sa_lugar(left_zoom)
     with dissolve
     call convivencia_trocar_contato("saude_npc_recepcao")
     hide saude_npc_recepcao
@@ -168,8 +174,10 @@ label im_saude_mentoria_4:
     "{i}Você percebe o que tem nas mãos: não uma opinião sobre o sistema, mas um número. 'O cadastro é lento' qualquer um diz. 'Seis de quinze minutos na tela' dá para medir de novo depois.{/i}"
     "{i}E lembra de uma das reescritas da semana dos casos de uso: registrar um retorno sem mudanças em até três minutos. Agora dá para conferir se o número faz sentido.{/i}"
     doutora_2 "Faz isso de novo quando o sistema novo estiver no ar? Quero ver esse seis virar três."
+    $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Você anota: tempo de tarefa medido antes. Medir depois do mesmo jeito, com a mesma médica e o mesmo tipo de consulta.{/i}"
     show doutora_2 positive at clinica_enquadramento(right_zoom)
+    $ cam25_sai()
     doutora_2 "Olha só, engenharia de software com cronômetro. Vou contar para a [NOME_DOUTORA_1]. Ela adora um número."
     hide doutora_2
     with dissolve
@@ -186,14 +194,16 @@ label im_saude_mentoria_5:
     else:
         doutora_2 "Último encontro. Hoje quem trabalha não sou eu: é uma paciente."
         "{i}Na sala de espera, um tablet com o protótipo clicável da escala HAD que o [NOME_DEVELOPER_TEST] montou. Ele deixou tudo pronto de manhã, com um bilhete: 'Pode quebrar'.{/i}"
+    $ cam25_foco(0.5, 0.32, 1.18, t=0)
     doutora_2 "A Dona Célia aceitou responder a escala sozinha no tablet. Sessenta e dois anos, primeira vez num tablet."
+    $ cam25_sai(3.5)
     doutora_2 "Regras: ela pensa em voz alta, você anota onde ela trava, e ninguém ajuda. Nem eu, nem você. Combinado?"
     "{i}Você concorda. É mais difícil do que parece.{/i}"
     hide doutora_2
     with dissolve
     "{i}Dona Célia senta, ajeita os óculos e segura o tablet com as duas mãos, longe do rosto.{/i}"
     $ npc_encontro_registrar("saude_npc_celia")
-    show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia at left_zoom
+    show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia at sa_lugar(left_zoom)
     saude_npc_celia "Bom. Vamos ver. Pergunta um... 'Eu me sinto tensa ou contraída.' Às vezes, né? Esse aqui."
     "{i}Ela toca na resposta. Nada parece acontecer. Procura um botão para seguir, aproxima o tablet do rosto, afasta de novo.{/i}"
     show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia

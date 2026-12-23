@@ -7,7 +7,7 @@
 # em comum.rpy. O motor aplica as recompensas depois de cada label.
 
 label im_saude_abertura_8:
-    show developer_management serious at left_zoom
+    show developer_management serious at sa_lugar(left_zoom)
     developer_management "A apresentação está pronta. Até o almoço, cada um faz o que precisa."
     if energia_cansaco():
         developer_management "E quem estiver no limite: hoje não precisa provar nada."
@@ -17,10 +17,13 @@ label im_saude_abertura_8:
 
 # Conversar com Emily: "O caderno". O menu só muda a resposta dela.
 label im_saude_s8_conversar_developer_requirements:
-    show developer_requirements neutral at left_zoom
+    show developer_requirements neutral at sa_lugar(left_zoom)
     with dissolve
+    $ cam25_foco(0.3, 0.42, 1.10, t=0)
+    $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
     "{i}[NOME_DEVELOPER_REQUIREMENTS] fecha o notebook quando você chega. Ao lado do teclado há um caderno pequeno, de capa verde.{/i}"
     developer_requirements "Último dia. Eu sempre faço a mesma pergunta para quem passa por aqui."
+    $ cam25_sai()
     developer_requirements "O que você leva destas oito semanas? Uma coisa só."
     menu (tipo="conversa"):
         "Ouvir casos reais. Quase tudo de importante veio de alguém contando o que aconteceu.":
@@ -69,7 +72,9 @@ label im_saude_s8_observar_ambulatorio:
     "{i}O paciente sai com o próximo retorno marcado. Ela se vira para você, com o café que sempre aparece do nada.{/i}"
     doutora_2 "E aí? O que você viu?"
     "{i}Você conta: o 'Salvo às 10:42', o aviso da HAD e o botão Cancelar.{/i}"
+    $ cam25_foco(0.5, 0.32, 1.18)
     doutora_2 "O botão eu nem ia lembrar de falar. Ia só reclamar baixinho daqui a um mês."
+    $ cam25_sai()
     doutora_2 "Na primeira semana você ouviu como deveria ser. Hoje viu como é."
     hide doutora_2
     with dissolve

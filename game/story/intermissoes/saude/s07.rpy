@@ -19,8 +19,9 @@ label im_saude_abertura_7:
 
 # Ajudar César: "O teste das 3h" (pista saude_p_memoria, dada pelo motor).
 label im_saude_s7_ajudar_developer_test:
-    show developer_test thinking at right_zoom
+    show developer_test thinking at sa_lugar(right_zoom)
     with dissolve
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     "{i}Na mesa da equipe, [NOME_DEVELOPER_TEST] encara um gráfico que sobe, sobe, sobe e cai a zero sempre no mesmo ponto.{/i}"
     developer_test "Olha isso. Teste de resistência no cadastro: um robô cadastrando paciente sem parar, quarenta e oito horas seguidas."
     developer_test "Só que ele nunca passa da madrugada. Três da manhã, morre. Ontem, anteontem, hoje."
@@ -37,6 +38,7 @@ label im_saude_s7_ajudar_developer_test:
     show developer_test thinking
     developer_test "Se tiver alguma coisa crescendo devagar, memória, conexão aberta, arquivo temporário, o reinício esconde. Todo dia ele limpa a sujeira antes de alguém ver."
     "{i}Desligar a rotina não depende de vocês: o servidor de testes é da infraestrutura do Instituto. [NOME_DEVELOPER_TEST] escreve o pedido ali mesmo, com o trecho do log colado.{/i}"
+    $ cam25_sai()
     developer_test "Pedido feito. Prioridade alta, para a semana do deploy. Se demorar, eu fico de olho na memória na mão mesmo."
     if pista_tem("saude_p_memoria"):
         developer_test "Espera. É a mesma rotina que o [NOME_DEVELOPER_CODING] achou. Ninguém desligou."
@@ -54,7 +56,7 @@ label im_saude_s7_ajudar_developer_test:
 # O label sem semana (im_saude_ajudar_developer_security) é o da semana 6.
 label im_saude_s7_ajudar_developer_security:
     "{i}No subsolo, o ar-condicionado faz barulho de avião. [NOME_DEVELOPER_SECURITY] etiqueta cabos com uma caneta, devagar, um por um.{/i}"
-    show developer_security serious at right_zoom
+    show developer_security serious at sa_lugar(right_zoom)
     with dissolve
     if pista_tem("saude_p_backup"):
         developer_security "Voltou para o subsolo, [player_name]? Senta. Hoje eu aceito ajuda e aceito cobrança."
@@ -71,12 +73,14 @@ label im_saude_s7_ajudar_developer_security:
         "{i}Ele abre o wiki da equipe e procura: 'restauração', 'restore', 'recuperar'. Nada. Só a página que explica como configurar a rotina, escrita dois anos atrás.{/i}"
         developer_security "Verde quer dizer que o arquivo foi gravado. Não quer dizer que ele abre."
         developer_security "Backup que nunca foi restaurado é um arquivo que a gente torce para estar certo."
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     "{i}Vocês passam a hora seguinte arrumando o rack para o servidor novo. Ele fala pouco, mas explica o motivo de cada etiqueta.{/i}"
     show developer_security serious
     developer_security "Etiqueta parece bobagem. Às três da manhã, com o sistema fora do ar, é o que separa o cabo certo do errado."
     developer_security "Em incidente ninguém lembra de nada. A gente só segue o que estava escrito antes."
     "{i}No fim, ele cola um post-it amarelo na borda do monitor do backup: 'Testar restauração'.{/i}"
     developer_security "Três noites lendo log de acesso. Eu já não confio nem no meu relógio."
+    $ cam25_sai()
     developer_security "Semana que vem, sem falta."
     hide developer_security
     with dissolve
@@ -85,8 +89,8 @@ label im_saude_s7_ajudar_developer_security:
 
 # Estudar na sala de reuniões: rascunho do plano de rollback (extra saude_extra_rollback).
 label im_saude_s7_estudar_sala_reunioes:
-    show developer_management thinking at left_zoom
-    show developer_project serious at right_zoom
+    show developer_management thinking at sa_lugar(left_zoom)
+    show developer_project serious at sa_lugar(right_zoom)
     with dissolve
     "{i}O quadro ainda tem o checklist da manhã. [NOME_DEVELOPER_MANAGEMENT] apaga um canto e escreve uma pergunta só.{/i}"
     developer_management "Se o deploy da semana que vem der errado, quem decide voltar? E em quanto tempo?"
@@ -95,7 +99,9 @@ label im_saude_s7_estudar_sala_reunioes:
     "{i}Você puxa uma cadeira e começa o rascunho: para qual versão voltar, quem decide, o prazo para decidir e o que fazer com o que for gravado na versão nova.{/i}"
     developer_project "Os dados. Paciente cadastrado no dia do deploy não pode sumir na volta."
     developer_management "Quinze minutos de problema sem solução à vista, e a gente volta. Quem decide sou eu. Se eu não atender, o [NOME_DEVELOPER_PROJECT]."
+    $ cam25_foco(0.5, 0.32, 1.18)
     "{i}No fim da hora, o rascunho cabe numa página. [NOME_DEVELOPER_MANAGEMENT] tira uma foto do quadro.{/i}"
+    $ cam25_sai()
     developer_management "Antes do deploy, a gente ensaia a volta em homologação. Rollback que nunca foi testado é só uma esperança."
     hide developer_management
     hide developer_project
@@ -107,7 +113,7 @@ label im_saude_s7_estudar_sala_reunioes:
 # é a Dra. Michelle).
 label im_saude_s7_observar_ambulatorio:
     "{i}Você atravessa a praça até o Instituto. Na sala das médicas, a [NOME_DOUTORA_1] está debruçada sobre o notebook, com uma pilha de fichas de um lado e um café frio do outro.{/i}"
-    show doutora_1 neutral at right_zoom
+    show doutora_1 neutral at sa_lugar(right_zoom)
     with dissolve
     doutora_1 "Pode sentar, [player_name]. Só não repara: é planilha de pesquisa. A parte chata da ciência."
     "{i}Ela explica: o Instituto vai mandar os dados do programa para um grupo de pesquisa de outra universidade. Antes, ela precisa tirar a identificação dos pacientes.{/i}"
@@ -120,13 +126,15 @@ label im_saude_s7_observar_ambulatorio:
     "{i}Você aponta o telefone, a data de nascimento ao lado do bairro e a linha das observações.{/i}"
     "{i}Com o telefone, qualquer pessoa liga e descobre quem é. Data de nascimento e bairro juntos quase dizem o nome. E o Seu Ivo está ali, escrito por extenso.{/i}"
     doutora_1 "..."
-    show doutora_1 serious at right_zoom
+    show doutora_1 serious at sa_lugar(right_zoom)
     doutora_1 "Nossa. Eu ia mandar isso hoje."
     doutora_1 "Sabe que ninguém nunca me explicou o que 'anonimizar' quer dizer na prática? Todo mundo fala. Ninguém mostra."
     "{i}Vocês fazem juntos uma lista curta na margem de uma ficha: tirar telefone e contato; trocar a data de nascimento por faixa de idade; trocar o bairro pela região; revisar o campo de observações linha por linha, ou nem mandar.{/i}"
     doutora_1 "Faixa de idade serve para a pesquisa. Ninguém precisa saber o dia do aniversário de ninguém."
-    show doutora_1 positive at right_zoom
+    show doutora_1 positive at sa_lugar(right_zoom)
+    $ cam25_foco(0.5, 0.32, 1.18)
     doutora_1 "Obrigada, [player_name]. E obrigada por falar com jeito. Detesto quando apontam erro como se fosse crime."
+    $ cam25_sai()
     "{i}Você anota no notebook, sem nomes. A pergunta da manhã, exportar com ou sem identificação, agora tem rosto: uma médica cansada, no fim da tarde, apagando nomes à mão.{/i}"
     hide doutora_1
     with dissolve
@@ -135,12 +143,12 @@ label im_saude_s7_observar_ambulatorio:
 
 # Conversar com a Dra. Michelle: a frase para as colegas.
 label im_saude_s7_conversar_doutora_1:
-    show doutora_1 neutral at right_zoom
+    show doutora_1 neutral at sa_lugar(right_zoom)
     with dissolve
     doutora_1 "[player_name], me ajuda numa coisa. Depois da entrega, eu vou apresentar o sistema para as colegas do Instituto."
     doutora_1 "São doze médicas, meia hora de reunião e nenhuma paciência para slide."
     doutora_1 "Se eu não consigo explicar em uma frase, as minhas colegas não vão usar."
-    show doutora_1 thinking at right_zoom
+    show doutora_1 thinking at sa_lugar(right_zoom)
     doutora_1 "Então me diz: em uma frase, o que muda para elas?"
     menu (tipo="conversa"):
         "O formulário se salva sozinho. Ninguém mais perde uma consulta pela metade.":
@@ -150,7 +158,9 @@ label im_saude_s7_conversar_doutora_1:
         "O sistema foi feito ouvindo vocês, então ele segue a rotina do ambulatório.":
             doutora_1 "Bonito. Mas médica não se convence com 'ouvimos vocês'. Médica se convence com o que economiza tempo."
             doutora_1 "Me dá um exemplo, que a frase vem junto."
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     doutora_1 "Vou começar com uma história, não com a tela. Aprendi com vocês na entrevista: caso real rende."
+    $ cam25_sai()
     doutora_1 "Depois eu mostro um botão. Um só."
     hide doutora_1
     with dissolve

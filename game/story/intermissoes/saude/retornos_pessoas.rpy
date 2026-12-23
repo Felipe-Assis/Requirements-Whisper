@@ -2,7 +2,7 @@
 label im_saude_retorno_ivo:
     if not npc_retorno_disponivel("saude_npc_ivo"):
         return
-    show saude_npc_ivo retorno_neutral at left_zoom
+    show saude_npc_ivo retorno_neutral at sa_lugar(left_zoom)
     with dissolve
     "{i}Em outra semana, você encontra [NOME_SAUDE_NPC_IVO] no corredor. Ele está com outra camisa, mas o boné de time continua dobrado entre as mãos. A consulta já terminou; ele espera a condução.{/i}"
     saude_npc_ivo "O pessoal do computador voltou. Hoje não vou dar entrevista sobre o meu time. Está difícil defender."
@@ -23,7 +23,9 @@ label im_saude_retorno_ivo:
     if energia_cansaco():
         saude_npc_ivo "Pode guardar esse caderno. Sua cara está pedindo o mesmo ônibus que eu."
     show saude_npc_ivo retorno_positive
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     saude_npc_ivo "Quando você voltar, pode cumprimentar. Não precisa estar trabalhando toda vez."
+    $ cam25_sai()
     "{i}Você se despede sem perguntar pelo tratamento. O encontro confirma uma necessidade de informação e um limite: acompanhar uma história não é tomar posse dela.{/i}"
     $ npc_retorno_concluir("saude_npc_ivo")
     hide saude_npc_ivo
@@ -35,14 +37,17 @@ label im_saude_retorno_ivo:
 label im_saude_retorno_celia:
     if not npc_retorno_disponivel("saude_npc_celia"):
         return
-    show saude_npc_celia retorno_neutral at left_zoom
+    show saude_npc_celia retorno_neutral at sa_lugar(left_zoom)
     with dissolve
+    $ cam25_foco(0.3, 0.42, 1.10, t=0)
+    $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
     "{i}Numa semana posterior ao primeiro teste, [NOME_SAUDE_NPC_CELIA] reconhece você na sala de espera. A blusa é outra; os óculos e o cuidado ao segurar o tablet são os mesmos.{/i}"
     saude_npc_celia "Hoje eu já sei que esse negócio não morde. Posso olhar de novo? Sem responder pergunta de saúde, só os botões."
     "{i}Você abre a mesma demonstração com dados fictícios. Não é consulta e não há respostas pessoais para guardar.{/i}"
     show saude_npc_celia retorno_thinking
     saude_npc_celia "Da outra vez o Próximo estava escondido lá embaixo. Deixa eu ver se lembro..."
     "{i}Ela rola a página e encontra o controle. Você mantém as mãos longe da tela.{/i}"
+    $ cam25_sai()
     saude_npc_celia "Achei. Mas achei porque já passei vergonha procurando antes."
     menu (tipo="conversa"):
         "Perguntar o que alguém usando pela primeira vez precisaria ver":

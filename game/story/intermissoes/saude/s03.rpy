@@ -16,7 +16,7 @@ label im_saude_abertura_3:
 
 label im_saude_s3_ajudar_developer_management:
     # Do caso de uso ao cartão (sem pista)
-    show developer_management serious at center_zoom
+    show developer_management serious at sa_lugar(center_zoom)
     "{i}[NOME_DEVELOPER_MANAGEMENT] projeta o quadro do Trello na parede. A coluna 'A fazer' tem um cartão só, enorme: 'Fazer o cadastro'.{/i}"
     developer_management "A especificação ficou boa. Agora preciso transformar isso em trabalho que caiba numa semana. Me ajuda?"
     developer_management "Vamos começar pelo UC1, o cadastro de paciente, e pelo UC5, a escala HAD."
@@ -37,6 +37,7 @@ label im_saude_s3_ajudar_developer_management:
     developer_management "Gostei. Cada cartão tem começo e fim. E cada um dá para testar separado."
     if "saude_p_cpf" in pistas_usadas:
         developer_management "E esse do paciente sem CPF veio daquela tarde na recepção, não foi? Dá para ver. Está escrito do jeito que acontece."
+    $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     developer_management "E o UC5?"
     "{i}Você separa a HAD em três cartões: aplicar as perguntas, calcular os escores de ansiedade e de depressão, e salvar uma escala incompleta para terminar depois.{/i}"
     developer_management "O cálculo separado da tela. O [NOME_DEVELOPER_PROJECT] vai gostar disso."
@@ -44,6 +45,7 @@ label im_saude_s3_ajudar_developer_management:
     show developer_management thinking
     developer_management "Sabe o que era aquele cartão gigante? Uma preocupação. Isto aqui é trabalho."
     developer_management "Cartão que ninguém consegue terminar numa semana é só uma preocupação com nome bonito."
+    $ cam25_sai()
     developer_management "Na semana que vem a gente estima esses cartões juntos, com a equipe toda. Você vai ver como os números brigam."
     hide developer_management
     return
@@ -51,14 +53,17 @@ label im_saude_s3_ajudar_developer_management:
 
 label im_saude_s3_estudar_sala_reunioes:
     # Coesão e acoplamento (saude_extra_acoplamento)
-    show developer_requirements thinking at center_zoom
+    show developer_requirements thinking at sa_lugar(center_zoom)
+    $ cam25_foco(0.3, 0.42, 1.10, t=0)
+    $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
     "{i}[NOME_DEVELOPER_REQUIREMENTS] pede para ver a mensagem que [NOME_DEVELOPER_PROJECT] te mandou no dia dos casos de uso. Você mostra no celular.{/i}"
     developer_requirements "'Melhor separar a persistência de dados da lógica de negócios.' Concordo. Mas, sinceramente? Só sei explicar o porquê pela metade."
+    $ cam25_sai()
     developer_requirements "Você estuda e me explica? Uma hora. Eu pago o café."
     hide developer_requirements
     "{i}Você lê sobre coesão e acoplamento. Um módulo coeso faz uma coisa só. Acoplamento baixo quer dizer que mudar um módulo não obriga a mexer nos outros.{/i}"
     "{i}A teoria só faz sentido de verdade quando você pensa nas escalas.{/i}"
-    show developer_requirements neutral at center_zoom
+    show developer_requirements neutral at sa_lugar(center_zoom)
     "{i}Você explica: o cálculo da HAD soma pontos e devolve dois escores. Ele não precisa saber em que tabela a resposta está guardada.{/i}"
     "{i}Se um dia o banco mudar, o cálculo continua igual. E dá para testar o cálculo sem banco nenhum, só com as respostas.{/i}"
     show developer_requirements enthusiastic
@@ -95,7 +100,9 @@ label im_saude_s3_observar_ambulatorio:
     doutora_2 "Viu? É disso que eu falava."
     doutora_2 "Não é a internet que cai. Internet cai em qualquer lugar. É o sistema que não guarda nada até eu clicar em salvar, lá no fim."
     "{i}No caderno, você escreve: 'Paciente A, consulta de retorno. A conexão caiu aos 15 minutos, o formulário se perdeu e foi refeito com o paciente esperando.'{/i}"
+    $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Ela se inclina para ler.{/i}"
+    $ cam25_sai()
     doutora_2 "Boa. Nome de paciente não sai daqui."
     hide doutora_2
     return
