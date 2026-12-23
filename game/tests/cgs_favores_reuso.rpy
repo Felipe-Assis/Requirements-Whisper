@@ -61,6 +61,8 @@ testsuite cgs_favores_reuso:
         $ favor_escolher("concurso_joice", "modalidade", "acabada")
         $ rw_pv_label, rw_pv_poi, rw_pv_etapa = "favor_historia_concurso_joice", "favor_mercado_salao", "evento"
         run Jump("rw_pv_chamar")
+        advance until screen "choice"
+        click id "choice_opcao_0"
         advance until eval cg_ativa == "j3"
         assert eval not favor_historia_valor("concurso_joice", "resultado")
         pause .2

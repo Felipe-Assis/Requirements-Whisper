@@ -29,7 +29,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             hide joice
             $ localidades_conteudo_limpar()
             return False
-        "{i}No encontro combinado, a peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] prende o cabelo e olha para a prancheta.{/i}"
+        "{i}No encontro combinado, [NOME_FAVOR_NINA], amiga de [NOME_JOICE], chega ao ateliê para a prova. A peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] já está com a versão de teste, costurada num retalho estampado. Ela prende o cabelo e olha para a prancheta na sua mão.{/i}"
         # Três distâncias: Nina perto, a peça no meio e Joice mais ao fundo.
         $ atelie_corte("livre")
         $ concurso_objeto("peca_cadeira_original", 1010, 850, 0.38)
@@ -37,6 +37,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1440, 0.62)
         with corte_de_plano
         favor_nina "Posso sentar antes de vocês me olharem com cara de pesquisa?"
+        favor_nina "Você é [player_name], né? A [NOME_JOICE] avisou que você anota tudo. Então anota: vim de sapato confortável."
         call convivencia_trocar_contato("favor_nina")
         $ cam25_foco(0.76, 0.3, z=1.2, t=1.0)
         joice "Por favor. Essa é justamente uma das coisas."
@@ -52,6 +53,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         show favor_nina neutral at g1_pe(700, 0.74)
         call screen favor_folha(_("A cadeira entra no desenho"), [(_("Desenho antigo"), _("O recorte que Joice quer preservar atravessa a área apontada por Nina.")), (_("Costura marcada"), _("Nina relatou tensão ao levantar o braço. A careta sozinha não explica o que sentiu.")), (_("Cadeira"), _("O caimento muda ao sentar. A pessoa pode parar a observação a qualquer momento."))], [("repetir", _("Pedir uma repetição, se estiver confortável"), _("Nina aceita repetir uma vez, devagar, e depois tirar a peça. Anotar esse movimento apenas.")), ("relato", _("Parar e comparar com a peça fora do corpo"), _("Guardar o relato e apontar o desenho. Nenhuma nova prova é atribuída a Nina.")), ("esconder", _("Sugerir esconder essa área na foto"), _("Uma mudança de ângulo não altera a tensão da costura. Conversar com Joice antes de decidir."))], origem=_("Observação da mesma peça da semana 3"), imagem=favor_historia_asset("peca_cadeira"))
         if _return is False:
+            joice "Tudo bem. A gente continua a prova outro dia."
             hide joice
             $ localidades_conteudo_limpar()
             return False
@@ -83,6 +85,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         $ localidades_conteudo_mostrar("atelie", "confirmar")
         call screen favor_folha(_("Ficha do Mercado das Oficinas"), [(_("Peça autoral em estudo"), _("Protótipos aceitos com limites declarados. A inscrição não exige uma coleção pronta.")), (_("Depois da revisão"), _("O recorte removido não volta para nenhuma modalidade. Evento na semana 7; escolha confirmada com Joice."))], [("acabada", _("Sugerir uma versão menor e acabada"), _("Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento.")), ("prototipo", _("Sugerir o protótipo com limites declarados"), _("Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação.")), ("aberta", _("Sugerir a mostra sem julgamento"), _("Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa."))], origem=_("Autoria e decisão final de Joice"), imagem=favor_historia_asset("ficha_regulamento", "artefatos"))
         if _return is False:
+            joice "Tudo bem. A gente decide isso outro dia."
             hide joice
             $ localidades_conteudo_limpar()
             return False
@@ -97,6 +100,16 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         # Joice ao lado do manequim; quem visita chega pelo primeiro plano, de costas.
         $ concurso_objeto("manequim_joice", 1420, 985, 0.84)
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1010, 0.74)
+        with corte_de_plano
+        "{i}O salão do Mercado das Oficinas está cheio. [NOME_JOICE] guardou um lugar para você ao lado do manequim com a peça.{/i}"
+        joice "[player_name], falo primeiro do que mudei ou mostro logo a peça?"
+        menu (tipo="conversa"):
+            "Mostra a peça":
+                joice "Boa. Aí eles me perguntam, e eu só respondo."
+            "Fala do que mudou":
+                joice "Então fica com o desenho antigo na mão. Se eu travar, você levanta ele."
+            "Respira primeiro":
+                joice "Isso eu tinha esquecido."
         $ g1_escurece("j3")
         $ cg_mostrar("j3")
         joice "Passei a semana tirando excesso e vim vestida de sobra."
@@ -137,6 +150,10 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             elif favor_historia_valor("concurso_joice", "observacao") == "relato":
                 joice "Foi por um relato de quem provou a peça: contou onde puxava e eu conferi no desenho."
             $ favor_escolher("concurso_joice", "resultado", "mostra_sem_juri")
+        hide concurso_visitante
+        with dissolve
+        $ cam25_sai(1.8)
+        "{i}Quando o salão começa a esvaziar, você ajuda [NOME_JOICE] a cobrir o manequim. Vocês se despedem na porta.{/i}"
         $ favor_escolher("concurso_joice", "presenca_evento", True)
         $ favor_retornar("concurso_joice", "evento")
     elif etapa == "relato":
@@ -147,6 +164,12 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         $ cam25_foco(0.55, 0.2, z=1.12, t=2.8)
         joice "Senti falta da sua companhia, mas consegui apresentar. Levei os dois desenhos e a peça no manequim. Depois quero te mostrar o comentário que recebi."
         $ cam25_foco(0.52, 0.24, z=1.22, t=1.8, desfoque=4.0)
+        joice "O que você quer saber primeiro, [player_name]?"
+        menu (tipo="conversa"):
+            "O que falaram da peça":
+                joice "Vou contar sem enfeitar."
+            "Como você ficou":
+                joice "Tremi no começo. Depois me perguntaram da costura, e aí eu esqueci de tremer."
         # Quem não foi ao evento ouve o resultado de Joice; o jogo não o registra como visto.
         if favor_historia_valor("concurso_joice", "modalidade") == "acabada":
             joice "O júri elogiou a clareza e pediu mais variedade. Não fiquei entre as premiadas."
@@ -155,7 +178,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         elif favor_historia_valor("concurso_joice", "modalidade") == "aberta":
             joice "Foi uma mostra sem júri. Conversei bastante com quem parou para olhar."
         $ cam25_sai(2.0)
-        "{i}Você recebe o relato dela. Não ganha foto de bastidores nem presença no evento.{/i}"
+        "{i}Você ouve como foi, do começo ao fim.{/i}"
         $ favor_escolher("concurso_joice", "presenca_evento", False)
         $ favor_escolher("concurso_joice", "relato_recebido", True)
         $ favor_retornar("concurso_joice", "relato")
@@ -164,6 +187,22 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         show expression campus_joice_mesa("thinking") as joice at campus_enquadramento()
         with corte_de_plano
         joice "Queria gostar de tudo ao mesmo tempo. Da peça, do resultado, de como falei. Por enquanto gostei de partes."
+        if favor_historia_valor("concurso_joice", "presenca_evento"):
+            joice "E você, [player_name]? O que viu, olhando de longe?"
+            menu (tipo="conversa"):
+                "Que a barra não saiu do lugar":
+                    joice "Não saiu mesmo! Eu olhei para ela o tempo todo."
+                "Que você falou depressa, mas bem":
+                    joice "Depressa eu sei. Do ‘bem’ eu vou me lembrar."
+                "Que ainda falta acabamento":
+                    joice "Falta. Pelo menos agora eu sei onde."
+        else:
+            joice "E você, [player_name]? Quando termina uma coisa, gosta dela logo ou demora?"
+            menu (tipo="conversa"):
+                "Demoro para gostar":
+                    joice "Que alívio. Achei que fosse defeito meu."
+                "Gosto logo e me arrependo depois":
+                    joice "Eu faço na ordem contrária. Juntando as duas, dá uma pessoa tranquila."
         if favor_historia_valor("concurso_joice", "modalidade") == "aberta":
             joice "Ainda fiquei curiosa com o concurso. Posso ficar curiosa e ter gostado de ir assim."
         else:
@@ -182,6 +221,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         show favor_nina alternativo_neutral at g1_pe(300, 0.74)
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1230, 0.74)
         with corte_de_plano
+        "{i}No ateliê, há uma mesa reservada para vocês três.{/i}"
         favor_nina "Hoje vim só olhar o retalho."
         call convivencia_trocar_contato("favor_nina")
         $ cam25_foco(0.62, 0.34, z=1.08, t=2.0)
@@ -190,6 +230,12 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         show favor_nina alternativo_explicando at g1_pe(300, 0.74)
         $ cam25_foco(0.24, 0.3, z=1.08, t=1.6)
         favor_nina "Dá para comparar as dobras sem vestir de novo."
+        favor_nina "Você está segurando a ponta, [player_name]. Qual das duas dobras puxa menos?"
+        menu (tipo="conversa"):
+            "A de cima":
+                favor_nina "Também acho. É a que eu ia querer vestir."
+            "A de baixo":
+                favor_nina "Com o pano parado, sim. Agora levanta um pouco a ponta. Viu?"
         $ localidades_conteudo_mostrar("atelie", "continuidade")
         show favor_nina alternativo_reacao at g1_pe(300, 0.74)
         favor_nina "Assim eu acompanho sem virar prova outra vez."

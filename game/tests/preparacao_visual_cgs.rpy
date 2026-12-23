@@ -310,6 +310,8 @@ testsuite preparacao_visual_cgs:
         else:
             $ rw_pv_poi = "favor_mercado_salao"
             run Jump("rw_pv_chamar")
+            advance until screen "choice"
+            click id "choice_opcao_0"
             advance until "Passei a semana tirando excesso e vim vestida de sobra."
             pause 0.3
             assert eval FAVORES_DIAG.joice == "joice passeio_neutral"

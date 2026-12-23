@@ -85,6 +85,9 @@ testsuite g1_planos:
         $ rw_g1_label, rw_g1_etapa, rw_g1_semana, rw_g1_poi = caso
         $ rw_g1_hora, rw_g1_favor_id = 15, rw_g1_label.replace("favor_historia_", "")
         run Jump("rw_g1_favor")
+        if eval rw_g1_label == "favor_historia_concurso_joice":
+            advance until screen "choice"
+            click id "choice_opcao_0"
         advance until "Depois da cena."
         assert eval tuple(renpy.get_attributes("bg") or ()) == rw_g1_antes and not cam_ativo
         assert eval not any(renpy.showing(t) for t in FAVORES_TAGS_CENA)

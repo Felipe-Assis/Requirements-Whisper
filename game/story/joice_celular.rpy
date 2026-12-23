@@ -42,6 +42,11 @@ label joice_cel_sa_s3:
     joice "(áudio) Aí a caloura perguntou: e se a linha arrebentar no dois? Eu ia dizer que não arrebenta. Arrebentou enquanto eu falava."
     "{i}Você responde que passou o dia escrevendo exatamente os ‘e se’.{/i}"
     joice "(áudio) Então me diz que tem fim. Eu já estou no ‘e se faltar luz’."
+    menu (tipo="conversa"):
+        "Tem. Para quando o próximo ‘e se’ não muda nada":
+            joice "(áudio) Então a falta de luz sai. Sem luz ninguém costura mesmo."
+        "Não tem. Você só escolhe onde parar":
+            joice "(áudio) Escolhi: linha, agulha e dedo. O resto a caloura me pergunta na hora."
     hide joice
     return
 
@@ -51,19 +56,28 @@ label joice_cel_sa_s5:
     $ joice_celular["sa_s5"] = True
     call chamada_recebida_entrada("joice") from _jc_sa_s5
     "{i}O celular vibra em cima da mesa. É [NOME_JOICE].{/i}"
+    "{i}Você atende e põe no viva-voz.{/i}"
     show joice portrait at retrato_remoto
     show screen chamada_recebida_aviso("joice", atendida=True)
     joice "(no viva-voz) Você está perto de alguém que entende de impressora? A do ateliê se recusa a imprimir o molde. Já desliguei e liguei três vezes. Com raiva crescente."
     show developer_coding thinking at sa_lugar(left_zoom)
     with dissolve
     $ cam25_foco(0.28, 0.34, 1.12, t=2.4)
-    developer_coding "Com raiva não muda o resultado. O que aparece na tela dela?"
+    developer_coding "Com raiva não muda o resultado. [player_name], o que você perguntaria para ela primeiro?"
+    # O aviso da ligação sai para não cobrir as opções com texto maior.
+    hide screen chamada_recebida_aviso
+    menu (tipo="conversa"):
+        "O que está escrito na tela?":
+            developer_coding "Isso. Lê para a gente. O que aparece na tela?"
+        "Qual é o tamanho do papel?":
+            developer_coding "Pode ser. Mas a impressora já deve estar dizendo. O que aparece na tela?"
+    show screen chamada_recebida_aviso("joice", atendida=True)
     joice "(no viva-voz) Uma mensagem de erro. Eu fechei."
     developer_coding "Abre de novo. E desta vez lê para mim. Ela está tentando te contar uma coisa."
     joice "(no viva-voz) ‘Papel carregado: A4. Papel do arquivo: A3.’ Ah. Ela foi até educada."
     show developer_coding neutral at sa_lugar(left_zoom)
     developer_coding "Quase sempre são. A gente é que fecha a janela na cara delas."
-    joice "(no viva-voz) Quem é esse? Gostei. Pergunta se ele sabe consertar jantar também. Ontem eu queimei macarrão."
+    joice "(no viva-voz) Quem é esse, [player_name]? Gostei. Pergunta se ele sabe consertar jantar também. Ontem eu queimei macarrão."
     $ cam25_sai()
     developer_coding "Jantar eu documento. Vou escrever uma receita de risoto e mando por você. Não tem como errar."
     hide screen chamada_recebida_aviso
@@ -121,6 +135,15 @@ label joice_cel_st_s3:
     joice "(no viva-voz) Quem falou isso tem toda a razão e nenhum tato."
     st_mobile "Foi mal! Aqui, antes de apagar, a gente pergunta. E, se a pessoa muda de ideia, volta tudo como estava."
     joice "(no viva-voz) Então eu preciso de uma tesoura que pergunte ‘tem certeza?’."
+    st_mobile "Precisa mesmo! E aí, [player_name]? O que ela já tem na mesa que pergunta isso antes do corte?"
+    # O aviso da ligação sai para não cobrir as opções com texto maior.
+    hide screen chamada_recebida_aviso
+    menu (tipo="conversa"):
+        "Um alfinete":
+            st_mobile "Isso!"
+        "Um risco de giz":
+            st_mobile "Serve! Se errar, sai com a mão. Só não segura o pano. Para segurar..."
+    show screen chamada_recebida_aviso("joice", atendida=True)
     st_mobile "Alfinete! Prende, olha, e só depois corta. É a janelinha de confirmação de vocês."
     $ cam25_sai()
     joice "(no viva-voz) Hum. Eu tenho duzentos alfinetes e nunca pensei neles como uma janelinha. Vou almoçar. O corte vira gola."
@@ -139,10 +162,15 @@ label joice_cel_st_s4:
     show joice portrait at retrato_remoto
     "{i}Na hora do almoço aparece ‘mensagem apagada’. Depois outra. Na terceira, ela desiste de apagar.{/i}"
     joice "(mensagem) Dividi um metro de fita em três. Deu 33,3. Cortei 33, 33 e 33. Sobrou um centímetro, e eu estou há dez minutos procurando de quem ele é."
+    menu (tipo="conversa"):
+        "É de um dos três, e você anota de qual":
+            joice "(mensagem) Tá. Vou escolher um antes que eles briguem 😅"
+        "Divide o centímetro também":
+            joice "(mensagem) Em três de novo? Vc quer que eu não almoce hj 😅"
     show st_techlead neutral at st_lugar("vidro")
     with dissolve
     $ cam25_foco(0.40, 0.36, 1.12, t=2.4)
-    st_techlead "Esse centímetro me persegue. Em dinheiro, ele some e ninguém sabe onde. Ela decidiu quem fica com a sobra?"
+    st_techlead "Esse centímetro me persegue, [player_name]. Em dinheiro, ele some e ninguém sabe onde. Ela decidiu quem fica com a sobra?"
     joice "(mensagem) A do meio ficou com 34. Anotei no molde, para ninguém achar que foi erro."
     $ cam25_sai()
     st_techlead "Regra escrita e soma de cem. Diz a ela que tem gente do ramo que não faz isso."
@@ -178,9 +206,14 @@ label joice_cel_co_s2:
     show joice portrait at retrato_remoto
     "{i}A foto mostra um molde amarelado. Na manga, a lápis: tirar 2 cm sempre.{/i}"
     joice "(mensagem) Molde antigo do ateliê. Todo mundo tira dois centímetros da manga e ninguém sabe por quê. Posso parar?"
+    menu (tipo="conversa"):
+        "Descobrir antes por que começou":
+            joice "(mensagem) Tá, vc venceu. Vou perguntar para as mais antigas daqui."
+        "Testar numa manga só":
+            joice "(mensagem) Testei sem tirar nada. Ficou certinha! Agora quero saber por que mandaram tirar 😅"
     show co_legado thinking
     $ corp_foco("co_legado", 1.12, t=2.4)
-    co_legado "Amiga sua? Diz para ela não parar antes de achar quem escreveu. Todo ‘sempre’ desses nasceu num dia ruim."
+    co_legado "Amiga sua, [player_name]? Diz para ela não parar antes de achar quem escreveu. Todo ‘sempre’ desses nasceu num dia ruim."
     joice "(mensagem) Achei! Foi uma senhora que ainda mora aqui perto. O tecido daquela época esticava. O de hoje não estica. Posso parar."
     show co_legado neutral
     co_legado "Agora sim. E ela apaga o recado ou escreve embaixo?"
@@ -203,6 +236,13 @@ label joice_cel_co_s3:
     $ corp_foco("co_dev", 1.12, t=2.0)
     co_dev "Não deixa! Eu conheço essa história. O protótipo sai uma vez e nunca mais volta para casa."
     joice "(mensagem) Avisei que tem alfinete. Ela disse que toma cuidado ao sentar."
+    menu (tipo="conversa"):
+        "Fala para ela não usar":
+            co_dev "Obrigado, [player_name]. Alguém aqui tem juízo."
+            joice "(mensagem) Vou tentar. Ela já escolheu o sapato 😅"
+        "É só uma festa":
+            joice "(mensagem) Foi o que ela disse! Com essas palavras."
+            co_dev "Até você, [player_name]?"
     co_dev "É assim que começa. ‘Só este fim de semana.’ Quando você vê, tem oito anos e ninguém pode sentar."
     $ cam25_sai()
     joice "(mensagem) Vou esconder o vestido. E dizer que um menino do seu trabalho ficou muito nervoso."
@@ -217,8 +257,12 @@ label joice_cel_co_s4:
     show joice portrait at retrato_remoto
     joice "(áudio) Vitória do dia: a calça do meu avô e um cós novo. Um não conversa com o outro. Medida diferente, tecido diferente, temperamento diferente."
     joice "(áudio) Costurei uma faixa no meio. De um lado ela fala com a calça, do outro fala com o cós. Ninguém precisou mudar de personalidade."
-    "{i}Você olha para o diagrama do dia, com uma caixa estreita entre o SGC e o Compasso, e manda uma foto só da caixa.{/i}"
-    joice "(áudio) Olha aí a minha faixa! Ficou meio quadrada em você, mas é ela."
+    "{i}Você olha para o diagrama do dia, com uma caixa estreita entre o SGC e o Compasso.{/i}"
+    menu (tipo="conversa"):
+        "Mandar uma foto só da caixa":
+            joice "(áudio) Olha aí a minha faixa! Ficou meio quadrada em você, mas é ela."
+        "Perguntar se a faixa aguenta":
+            joice "(áudio) Aguenta se eu cuidar das duas costuras. É nelas que arrebenta. No meio ninguém puxa."
     hide joice
     return
 
@@ -235,6 +279,12 @@ label joice_cel_co_s5:
     with dissolve
     $ corp_foco("co_legado", 1.10, t=2.0)
     co_legado "Li por cima do ombro, desculpa. Trinta segundos para voltar atrás. Eu queria ter essa bainha em 2013."
+    co_legado "E você, [player_name]? Alinhavaria também?"
+    menu (tipo="conversa"):
+        "Sempre que desse para voltar atrás":
+            co_legado "Então você já começa melhor do que eu. Costurei muita coisa direto."
+        "Só se a cliente fosse indecisa":
+            co_legado "Toda cliente é. Umas avisam."
     hide joice
     hide co_legado
     with dissolve

@@ -64,14 +64,23 @@ testsuite joice_projetos:
         assert eval disponivel_st_mobile and disponivel_joice and not renpy.showing("joice")
 
     testcase curtas_seguem_ate_o_fim:
-        parameter caso = [("saude", "Juntar os dois", "developer_test", 21), ("corporativo", "Descer para", "co_solicitante", 15), ("corporativo", "Descer para", "co_solicitante", 18)]
+        parameter caso = [("saude", "Juntar os dois", "developer_test", 21, "A idade, o bairro", "trocou de telefone"),
+                          ("saude", "Juntar os dois", "developer_test", 21, "Daria para trocar", "veio com a neta"),
+                          ("corporativo", "Voltar ao Centro", "co_solicitante", 15, "O que foi feito", "Quem veste"),
+                          ("corporativo", "Voltar ao Centro", "co_solicitante", 15, "Quem mexeu", "Quem costurou"),
+                          ("corporativo", "Voltar ao Centro", "co_solicitante", 18, "Pode testar", "Quem veste")]
         $ rw_jp = {"rota": caso[0], "hora": caso[3]}
-        $ rw_jp_aceite, rw_jp_colega = caso[1], caso[2]
+        $ rw_jp_aceite, rw_jp_colega, rw_jp_r1, rw_jp_r2 = caso[1], caso[2], caso[4], caso[5]
         run Jump("rw_joice_projeto")
         advance until screen "choice"
         click expression rw_jp_aceite
         advance until eval renpy.showing(rw_jp_colega) and renpy.showing("joice")
         assert eval not getattr(store, "disponivel_" + rw_jp_colega) and not disponivel_joice
+        # Duas perguntas são para quem joga.
+        advance until screen "choice"
+        click expression rw_jp_r1
+        advance until screen "choice"
+        click expression rw_jp_r2
         advance until "Depois da visita."
         assert eval list(joice_projetos) == [chosen_job] and rw_jp_avaliacao() == rw_jp["antes"]
         assert eval getattr(store, "disponivel_" + rw_jp_colega) and disponivel_joice and not cam_ativo
@@ -97,7 +106,7 @@ testsuite joice_projetos:
     testcase salvar_carregar_e_desfazer:
         parameter caso = [("startup", "Combinar com ela", "Onde mora o zíper", "startup_coworking_chegada", "st_mobile"),
                           ("saude", "Juntar os dois", "E o Seu Jó", "cafe_esquina_exterior_dia", "developer_test"),
-                          ("corporativo", "Descer para", "Uma vez foi na escada", "cafe_torre_terreo_noite", "co_solicitante")]
+                          ("corporativo", "Voltar ao Centro", "Uma vez foi na escada", "cafe_torre_terreo_noite", "co_solicitante")]
         $ rw_jp = {"rota": caso[0]}
         $ rw_jp_aceite, rw_jp_fala, rw_jp_bg, rw_jp_colega = caso[1:]
         run Jump("rw_joice_projeto")
@@ -106,6 +115,9 @@ testsuite joice_projetos:
         if eval rw_jp["rota"] == "startup":
             advance until screen "choice"
             click "A conta de ensaio"
+        else:
+            advance until screen "choice"
+            click id "choice_opcao_0"
         advance until eval rw_jp_fala in (_last_say_what or "")
         assert eval plano_nome() == rw_jp_bg and renpy.showing("joice") and renpy.showing(rw_jp_colega)
         run FileSave("rw_jp", confirm=False)
@@ -119,7 +131,7 @@ testsuite joice_projetos:
         assert eval plano_nome() == rw_jp_bg and not joice_projetos
 
     testcase sem_transicoes_e_texto_maior:
-        parameter caso = [("startup", "Combinar com ela"), ("saude", "Juntar os dois"), ("corporativo", "Descer para")]
+        parameter caso = [("startup", "Combinar com ela"), ("saude", "Juntar os dois"), ("corporativo", "Voltar ao Centro")]
         $ persistent.texto_maior, _preferences.transitions, persistent.vida_movimento = True, 0, False
         $ rw_jp = {"rota": caso[0]}
         $ rw_jp_aceite = caso[1]
@@ -131,6 +143,11 @@ testsuite joice_projetos:
             click "A conta de ensaio"
             advance until screen "choice"
             click "Segurar a ajuda"
+        else:
+            advance until screen "choice"
+            click id "choice_opcao_0"
+            advance until screen "choice"
+            click id "choice_opcao_1"
         advance until "Depois da visita."
         assert eval list(joice_projetos) == [chosen_job]
         $ persistent.texto_maior, _preferences.transitions, persistent.vida_movimento = renpy._rw_jp_prefs[0], renpy._rw_jp_prefs[2], renpy._rw_jp_prefs[3]
