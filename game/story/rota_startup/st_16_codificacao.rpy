@@ -311,6 +311,7 @@ label st_16_codificacao:
 
     call screen contacts_screen
 
+    call joice_projeto_startup from _joice_projeto_startup
     $ rw_player_pause(end_day=True)
     stop music fadeout 1.5
     scene black

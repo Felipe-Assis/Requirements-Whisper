@@ -72,40 +72,42 @@ pode ficar num só. O laboratório didático já existia e quase não era visto:
 | Semana 6 | escrivaninha de lado (novo) no lugar do tapete, que fica com a semana 3 | foco do desenho ao rosto |
 | Semana 8 | igual, com uma lembrança do favor se ele aconteceu | |
 
-## Arte prevista
+## Arte gerada
 
-Onze imagens: o laboratório visto da bancada, a escrivaninha, seis poses, a etiqueta bordada e duas folhas de rosto.
-O que for gerado, com custo, fica no fim deste arquivo.
+Onze imagens, pela assinatura do Codex com `tools/arte/gerar_codex.py`, uma ou duas por vez, sem excedente pago:
 
-## Proposta: Joice perto dos projetos principais
+- dois planos: bancada do laboratório de perto e a escrivaninha da casa dela (a noite é tratamento da mesma imagem);
+- seis poses: notebook no antebraço, sentada na cadeira do laboratório, HD na mão, apoiada na cadeira da
+  escrivaninha, braços abertos e a selfie com o caderno;
+- a etiqueta bordada;
+- duas folhas de rosto: piscar e falar das seis poses, e as expressões de laboratório, HD e escrivaninha.
 
-**Só proposta. Nada disto está implementado; depende da confirmação do dono.**
+Os desenhos que aparecem nas telas saem do caderno que já existia (`caderno_colecao.png`), sem imagem nova.
+Prompts em `prompts/joice.json` e caixas dos rostos em `prompts/joice-rostos.json`.
 
-Joice não entra na equipe. Ela é a pessoa de fora: estuda moda, usa celular e computador como todo mundo e não conhece
-o jargão. Isso serve para o que a equipe já não enxerga, como palavra difícil, passo escondido e mensagem que não diz o
-que fazer. Ela não vê código, registros, telas da empresa nem dados de pacientes, e não aprova entrega.
+## Joice perto dos projetos principais
 
-O limite faz parte da cena. Antes de mostrar qualquer coisa, a pessoa jogadora escolhe o que levar: **uma versão de
-ensaio, com dados inventados e combinada com a mentora** (adequada), a tela real com os nomes cobertos (distratora: data,
-bairro e horário ainda identificam alguém) ou uma captura do sistema só para ela (distratora: a imagem fica no celular
-dela e sai do controle da empresa). A revisão é feita com a própria Joice: "Se fosse a minha consulta, eu não ia querer
-isso no telefone de ninguém."
+O dono pediu e confirmou em 23/12/2026: um encontro opcional por rota, na semana 6, com Joice e um colega homem da
+equipe, porque as três rotas já têm bastante presença feminina. A Startup é a maior e tem escolhas; Saúde e Corporativo
+são curtas. Roteiro em `game/story/joice_projetos.rpy`.
 
-| Rota | O que ela faz | Tema | Quando caberia |
+Joice é a pessoa de fora. Não entra na equipe, não vê código, tela da empresa nem dado de gente real, e não decide nada.
+O encontro não muda amizade, registros, avaliação nem final; as escolhas ficam só em `joice_projetos`, para uma fala na
+semana 8.
+
+| Rota | Com quem | O que acontece | Tema |
 |---|---|---|---|
-| Saúde (ByeByeFumo) | Faz de conta que é paciente e tenta registrar um dia sem fumar num protótipo com dados inventados. A pessoa jogadora pede que ela pense em voz alta e não ajuda. Ela trava numa palavra clínica | Teste de usabilidade com tarefa, dado fictício e diferença entre trocar nomes e anonimizar | Semana 6, depois da arquitetura e antes dos testes da semana 7 |
-| Startup (GranaGo) | Testadora convidada na sessão de sexta que Lorena já anuncia em `st_16`. Usa uma conta de ensaio para lançar tecido, linha e ônibus, e procura "aviamento" nas categorias | Observar em vez de explicar, uma pessoa não representa todas, achado vira história com critério de aceitação | Semana 6, na sessão que já existe na história |
-| Corporativo (Compasso) | Não testa nada: o sistema é interno. No café, a pessoa jogadora conta o problema sem nome, tela nem número. Ela compara com a fila de consertos do ateliê: "Fechou para quem, para vocês ou para quem pediu?" | Confidencialidade, analogia para rever uma regra, levar a pergunta de volta à equipe em vez da resposta | Semana 5 ou 6, conversa curta |
+| Startup | Davi, que faz o app no celular e tem pressa de ajudar | Sessão de teste de sexta, já anunciada por Lorena em `st_16`. Joice tenta registrar aviamento e para na categoria | Conta de ensaio, observar em vez de explicar, uma pessoa é pista e não prova |
+| Saúde | César, dos testes, sem ideia para os pacientes de ensaio | Na calçada do café, ela inventa pacientes como inventa quem veste suas roupas. Dona Amparo Sant'Anna d'Ávila vale três casos de teste | Dado fictício do zero, por que trocar o nome não anonimiza, casos de borda |
+| Corporativo | Edson, que abre os chamados e recebe só "Resolvido" | No café do térreo, ele quase mostra a lista com nomes e guarda o celular. Ela compara com a etiqueta "pronto" do ateliê | Confidencialidade, solução escrita, quem confirma que ficou bom é quem pediu |
 
-O resultado seria uma anotação para levar à equipe ("ela não entendeu X; falta conferir com mais gente"), nunca uma
-decisão pronta. Uma opinião sozinha não muda requisito.
+Escolhas da Startup, sem punição e com a revisão dentro da conversa:
 
-**Tamanho.** Um encontro opcional por rota, uns 15 minutos do relógio do jogo, uma decisão com revisão guiada. Dá para
-usar as poses com notebook e os cenários que já existem, sem imagem nova.
+| Decisão | Adequada | Distratoras e o que acontece |
+|---|---|---|
+| Com que conta ela entra | A de ensaio, de uma estudante inventada | A de Davi: o pastel das 2h10 aparece antes do teste. A de uma usuária sem o nome: os outros gastos ainda a identificam; Davi não abre |
+| Ela para no meio da tarefa | Segurar a ajuda e perguntar o que esperava encontrar | Apontar: ela salva em quatro segundos, e para de novo quando ninguém aponta. Perguntar se gostou: "É bonito" não diz o que mudar |
 
-**Onde encaixar.** Recomendo começar como encontro de Joice, fora dos arquivos das rotas: a história principal continua
-igual para quem não a conhece. Na rota entraria só uma fala condicional, por exemplo Lorena comentando o achado, depois
-que o dono aprovar.
-
-**A decidir pelo dono.** Fazer as três ou começar pela startup, que já tem a sessão marcada; e se o achado dela pode ser
-citado pela equipe na semana 7.
+Lucas, Otávio e Kauã ficaram de fora desta vez. Lucas e Kauã têm menos relação com a tarefa de cada cena, e Kauã
+repetiria o tom brincalhão de Davi. Só poses e cenários que já existiam; a calçada do café estava em arquivo e nunca
+tinha aparecido no jogo.
