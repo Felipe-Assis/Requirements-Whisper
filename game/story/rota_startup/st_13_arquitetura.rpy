@@ -8,21 +8,24 @@ label st_13_arquitetura:
     $ set_time(10, 0)
 
     play music music_office_concentrated_2 fadein 1.0
-    scene bg startup_coworking_manha
+    scene bg startup_coworking_parede
+    $ st_vidro_desenho(1)
+    $ cam25_foco(0.24, 0.45, 1.14, t=0)
     with fade
 
     "{i}Segunda-feira, semana 4. A luz da manhã entra pelas janelas em arco e bate num desenho novo na parede de vidro, feito com caneta azul.{/i}"
     "{i}Otávio está ao lado dele, caneca na mão, com a calma de quem espera a água do café ferver.{/i}"
 
-    show st_techlead neutral at center_zoom
+    show st_techlead neutral at st_lugar("vidro")
     with dissolve
+    $ cam25_sai(2.0)
     st_techlead "Bom dia, [player_name]. Puxa uma cadeira. Hoje a gente descobre por que o almoço da Bia aparece duas vezes."
 
-    show st_mobile neutral at right_zoom
+    show st_mobile neutral at st_lugar("perto")
     with dissolve
     st_mobile "Trouxe três celulares de teste e um carregador. Se é pra quebrar o app, que seja aqui e não no ônibus."
 
-    show st_mentora neutral at left_zoom
+    show st_mentora neutral at st_lugar("meio")
     with dissolve
     st_mentora "Eu vim de ouvinte. Quero entender a causa antes de prometer qualquer coisa pra Bia."
 
@@ -46,8 +49,8 @@ label st_13_arquitetura:
 
     $ advance_minutes(25)
 
-    show st_techlead serious at center_zoom
-    show st_mobile thinking at right_zoom
+    show st_techlead serious at st_lugar("vidro")
+    show st_mobile thinking at st_lugar("perto")
     with dissolve
 
     st_techlead "Agora, o bug. Lembra do horário que você me mandou na semana 2?"
@@ -66,9 +69,12 @@ label st_13_arquitetura:
     if not _st13_bancada:
         st_techlead "Fui no registro daquele minuto. Dois pedidos iguais, com poucos segundos de diferença. Mesmo valor, mesma descrição, mesmo celular."
         "{i}Davi corta a rede na volta, igual no túnel: o banco recebe o café, a resposta se perde, o app reenvia e o banco recebe o café outra vez. O total salta de R$ 5 para R$ 10.{/i}"
+    $ cam25_foco(0.40, 0.34, 1.12, t=2.2)
     st_techlead "Aí está. O app enviou, a resposta se perdeu no caminho e ele não sabe se o servidor recebeu. Na dúvida, reenvia."
     st_techlead "E o servidor acha que cada envio é um gasto novo. É como pedir uma pizza, a ligação cair e você ligar de novo. Se a pizzaria não perguntar o número do pedido, chegam duas."
+    $ cam25_foco(0.76, 0.34, 1.10, t=1.6)
     st_mobile "E a Bia paga as duas, pelo menos na tela."
+    $ cam25_sai(1.0)
     if _st13_bancada:
         st_techlead "Então, [player_name]. Como você evitaria o gasto duplicado? Testa antes de me responder."
     else:
@@ -87,7 +93,7 @@ label st_13_arquitetura:
 
             "Bloquear lançamentos quando o celular estiver sem internet.":
                 $ st_decidir("st_d13_idempotencia", False)
-                show st_mobile serious at right_zoom
+                show st_mobile serious at st_lugar("perto")
                 st_mobile "A Bia lança no ônibus e no bandejão, justamente onde o sinal some. Sem poder salvar, ela esquece o gasto e o total fica errado para menos."
                 st_techlead "Trocamos um total alto demais por um total baixo demais. Pensa no número do pedido da pizza."
                 menu (tipo="trabalho", questao="st_d13_idempotencia"):
@@ -96,20 +102,20 @@ label st_13_arquitetura:
 
             "O celular gera um identificador único no momento do lançamento; o servidor ignora repetições com o mesmo id." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
                 $ st_decidir("st_d13_idempotencia", True)
-                show st_techlead neutral at center_zoom
+                show st_techlead neutral at st_lugar("vidro")
                 st_techlead "Isso tem nome: idempotência. Pode repetir à vontade que o resultado é o mesmo."
 
             "O servidor apaga gastos com o mesmo valor e a mesma data.":
                 $ st_decidir("st_d13_idempotencia", False)
-                show st_techlead thinking at center_zoom
+                show st_techlead thinking at st_lugar("vidro")
                 st_techlead "E os dois cafés de R$ 5 que a Bia toma no mesmo dia? Viram um só. Trocamos um erro por outro."
                 st_mobile "Valor e data não dizem quem é quem. Precisa de algo que seja só daquele lançamento."
                 menu (tipo="trabalho", questao="st_d13_idempotencia"):
                     "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
                         st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido."
 
-    show st_techlead neutral at center_zoom
-    show st_mobile neutral at right_zoom
+    show st_techlead neutral at st_lugar("vidro")
+    show st_mobile neutral at st_lugar("perto")
     st_techlead "O id nasce no celular, antes do primeiro envio. Se o mesmo pedido chegar três vezes, o servidor vê que já conhece aquele id e devolve a mesma resposta, sem criar gasto novo."
     if _st13_bancada or not st_d13_idempotencia:
         st_techlead "Isso tem nome: idempotência. Pode repetir o pedido quantas vezes for, o resultado é o mesmo."
@@ -117,9 +123,13 @@ label st_13_arquitetura:
 
     $ advance_minutes(40)
 
+    $ st_vidro_desenho(2)
+    with dissolve
+    $ cam25_foco(0.28, 0.45, 1.10, t=2.0)
     "{i}Otávio apaga metade do quadro e desenha quatro caixas. Em cima de cada uma, um nome: Estudante, Gasto, Categoria, Consentimento.{/i}"
-    show st_techlead thinking at center_zoom
+    show st_techlead thinking at st_lugar("vidro")
     st_techlead "Agora os dados. O Gasto tem o id que nasce no celular, o valor, a data, a categoria, a origem, que pode ser manual ou banco, quando foi criado e quando foi excluído."
+    $ cam25_sai()
     st_techlead "Antes de seguir, uma pergunta que parece boba. Como a gente guarda o valor?"
 
     menu (tipo="trabalho", questao="st_d13_valor"):
@@ -127,7 +137,7 @@ label st_13_arquitetura:
 
         "Texto, do jeito que aparece na tela: “R$ 20,00”.":
             $ st_decidir("st_d13_valor", False)
-            show st_mobile serious at right_zoom
+            show st_mobile serious at st_lugar("perto")
             st_mobile "Aí pra somar o total eu converto tudo de volta. E na hora de ordenar, R$ 100 aparece antes de R$ 20, porque o texto compara letra por letra."
             menu (tipo="trabalho", questao="st_d13_valor"):
                 "Guardo em centavos inteiros e formato só na tela." (ajuda=True, orientacao=_("Guardar centavos inteiros evita diferenças de arredondamento ao somar e subtrair valores monetários. A formatação da moeda fica na tela, separada do cálculo do total.")):
@@ -143,11 +153,11 @@ label st_13_arquitetura:
 
         "Número inteiro em centavos: R$ 20,00 vira 2000." (ajuda=True, orientacao=_("Guardar centavos inteiros evita diferenças de arredondamento ao somar e subtrair valores monetários. A formatação da moeda fica na tela, separada do cálculo do total.")):
             $ st_decidir("st_d13_valor", True)
-            show st_techlead neutral at center_zoom
+            show st_techlead neutral at st_lugar("vidro")
             st_techlead "Exato. Dinheiro em float é como medir farinha com régua. Centavo é inteiro."
             st_mobile "E a vírgula só aparece na tela. Fechou."
 
-    show st_techlead serious at center_zoom
+    show st_techlead serious at st_lugar("vidro")
     st_techlead "Mais dois detalhes. “Excluído em” guarda a data em que a Bia apagou o gasto. Assim, se um envio atrasado chegar depois, o servidor não ressuscita o almoço."
     st_techlead "Depois de um prazo combinado, apagamos de vez. Foi o que a Tainá e eu decidimos para o RF08 depois da inspeção: nada de guardar para sempre."
     st_techlead "E o Consentimento guarda a instituição, o que a pessoa autorizou, a validade e quando ela revogou. Só existe se um dia houver importação."
@@ -168,21 +178,32 @@ label st_13_arquitetura:
 
     "{i}Depois do almoço, a porta da escada bate. Vinícius entra com o celular ainda na orelha, encerra a ligação e abre os braços.{/i}"
 
-    show st_ceo neutral at right_zoom
+    # Ele vem do fundo da sala até a gente, de braços abertos.
+    show st_ceo neutral at st_anda("longe", "corredor")
     with dissolve
     st_ceo "Time! Acabei de sair da reunião com o fundo. Eles amaram a história da Bia!"
+    $ cam25_foco(0.32, 0.34, 1.14, t=1.8, desfoque=3.0)
     st_ceo "Mas perguntaram uma coisa: e a importação bancária? Todo mundo tá falando de Open Finance. Quero isso na 1.0. Imagina a Bia sem precisar lançar nada!"
 
-    show st_mentora thinking at left_zoom
-    show st_mobile thinking at center_zoom
+    # A conversa se junta na mesa.
+    hide st_ceo
     with dissolve
+    $ cam25_corta()
+    scene bg startup_coworking_mesa_tarde
+    show st_mentora thinking at st_lugar("entre")
+    show st_mobile sentado at st_lugar("lado")
+    show st_ceo mesa at st_lugar("apoio")
+    with corte_de_plano
 
     st_mobile "Pô, Vinícius, deixa eu mostrar o que tem dentro desse pedido."
     st_mobile "Primeiro, precisa de parceria com uma instituição autorizada. Segundo, uma tela de consentimento com prazo e com jeito de revogar. Terceiro, tratar falha: banco fora do ar, consentimento vencido, gasto que chega repetido do banco."
     st_mobile "Se entra agora, a exclusão segura e a correção do duplicado vão pra depois do semestre. Não cabe tudo em quatro semanas com o mesmo time."
+    $ cam25_foco(0.76, 0.34, 1.10, t=1.8)
     st_ceo "Mas sem novidade eu chego no demo day com o quê?"
+    $ cam25_foco(0.54, 0.34, 1.10, t=2.0)
     st_mentora "[player_name], você estava na entrevista com os dois. Como a gente conduz isso?"
 
+    $ cam25_sai(1.0)
     jump st_13_negociacao
 
 label st_13_negociacao:
@@ -191,27 +212,27 @@ label st_13_negociacao:
 
         "Incluir a importação e manter o prazo, sem falar de capacidade.":
             $ st_acordo_ruins += 1
-            show st_mobile serious at center_zoom
+            show st_mobile sentado at st_lugar("lado")
             st_mobile "Pra caber, eu corto o teste do cancelamento e a correção do duplicado. A Bia continua vendo o almoço duas vezes."
-            show st_ceo thinking at right_zoom
+            show st_ceo thinking at st_lugar("ponta")
             st_ceo "Então eu mostraria uma novidade em cima de um total errado. Não é isso que eu quero."
-            show st_mentora serious at left_zoom
+            show st_mentora serious at st_lugar("entre")
             st_mentora "Tenta de novo. Impacto dito em voz alta, e um caminho que proteja o que a Bia pediu."
             jump st_13_negociacao
 
         "Recusar o pedido, porque a especificação já está fechada.":
             $ st_acordo_ruins += 1
-            show st_ceo thinking at right_zoom
+            show st_ceo thinking at st_lugar("ponta")
             st_ceo "O documento não é contrato com o universo. O fundo vai perguntar de novo."
-            show st_mentora serious at left_zoom
+            show st_mentora serious at st_lugar("entre")
             st_mentora "A necessidade continua lá: seis avaliações pedem pra digitar menos. Precisamos decidir quando investigar, não se ela existe."
             jump st_13_negociacao
 
         "Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação." (ajuda=True, orientacao=_("Base primeiro preserva a exclusão segura e a correção do duplicado na entrega. A importação fica como investigação e protótipo de consentimento; o custo é adiar o recurso sem prometer integração pronta.")):
             "{i}Acordo proposto: entregar na 1.0 a exclusão segura e a correção do duplicado. A importação vira investigação: no demo day, mostramos o protótipo do consentimento como próximo passo, sem dados reais e sem data prometida.{/i}"
-            show st_ceo thinking at right_zoom
+            show st_ceo thinking at st_lugar("ponta")
             st_ceo "Um protótipo do consentimento... Investidor gosta de ver que a gente sabe o próximo passo. E eu não prometo data que não posso cumprir."
-            show st_mobile neutral at center_zoom
+            show st_mobile sentado at st_lugar("lado")
             st_mobile "E eu entrego a base sem cortar teste."
             menu (tipo="negociacao"):
                 "Rever o acordo antes de confirmar.":
@@ -221,9 +242,9 @@ label st_13_negociacao:
 
         "Propor “investigar agora”: Otávio estuda a parceria por uma semana e a data da 1.0 é renegociada." (ajuda=True, orientacao=_("Investigar a parceria agora reduz a incerteza da importação. O custo é renegociar a data da entrega, preservando a exclusão segura, o caso limite e a correção do duplicado, sem prometer tudo no mesmo prazo.")):
             "{i}Acordo proposto: Otávio investiga a parceria por uma semana agora; a data da 1.0 é renegociada, preservando a exclusão segura, o caso limite e a correção do duplicado. Se não couber antes do semestre, a importação fica para depois.{/i}"
-            show st_mobile neutral at center_zoom
+            show st_mobile sentado at st_lugar("lado")
             st_mobile "Uma semana dá pra saber se o parceiro existe e quanto custa. Construir, não dá. Mas a base fica protegida."
-            show st_ceo thinking at right_zoom
+            show st_ceo thinking at st_lugar("ponta")
             st_ceo "Data nova eu converso com o fundo, desde que a gente chegue no semestre com o total certo."
             menu (tipo="negociacao"):
                 "Rever o acordo antes de confirmar.":
@@ -233,10 +254,10 @@ label st_13_negociacao:
 
     $ advance_minutes(35)
 
-    show st_mentora neutral at left_zoom
-    show st_mobile neutral at center_zoom
-    show st_ceo neutral at right_zoom
-    with dissolve
+    show st_mentora neutral at st_lugar("entre")
+    show st_mobile sentado at st_lugar("lado")
+    show st_ceo neutral at st_lugar("ponta")
+    with None
 
     st_mentora "Fechado. Vou escrever no documento quem pediu, o que foi combinado e por quê. Daqui a um mês ninguém vai lembrar da conversa, mas vai lembrar do registro."
     if st_acordo_opcao == "base_primeiro":
@@ -258,8 +279,8 @@ label st_13_negociacao:
     $ set_time(16, 50)
     "{i}O fim da tarde chega devagar. Otávio volta de uma call e se senta na ponta da mesa, ao lado de Davi.{/i}"
 
-    show st_techlead neutral at center_zoom
-    show st_mobile neutral at right_zoom
+    show st_techlead sentado at st_lugar("sentada")
+    show st_mobile sentado at st_lugar("lado")
     with dissolve
 
     menu (tipo="conversa"):
@@ -273,12 +294,12 @@ label st_13_negociacao:
 
         "Pergunto ao Davi como ele vai montar a fila de sincronização.":
             $ add_friendship_point("st_mobile", 1)
-            show st_mobile thinking at right_zoom
+            show st_mobile sentado at st_lugar("lado")
             st_mobile "Cada lançamento entra na fila com o id dele. O app tenta enviar; se falhar, espera um pouco mais a cada tentativa."
             st_mobile "E só tira da fila quando o servidor confirma. Amanhã a gente pareia nisso, bora?"
 
         "Vou direto registrar a decisão no documento.":
-            show st_mentora neutral at left_zoom
+            show st_mentora neutral at st_lugar("atras")
             with dissolve
             st_mentora "Registro de decisão é ouro daqui a seis meses."
             hide st_mentora
@@ -290,6 +311,11 @@ label st_13_negociacao:
     hide st_mobile
     with dissolve
 
+    scene bg startup_coworking_parede_tarde
+    $ st_vidro_desenho(1)
+    with corte_de_plano
+    $ cam25_foco(0.24, 0.45, 1.12, t=3.0)
     "{i}Você guarda o notebook na mochila. No quadro, o desenho de Otávio continua lá: celular, fila, funções, banco. E, agora, um número para cada pedido.{/i}"
+    $ cam25_sai()
 
     return
