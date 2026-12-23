@@ -20,7 +20,7 @@ label scene_8_cafe_informal:
     scene bg empresa_cafe_tarde_balcao
     show developer_coding cafe neutral at cafe_lugar
     show developer_test cafe enthusiastic at cafe_lugar
-    with dissolve
+    with corte_com_gente
     $ cam25_foco(0.4, y=0.5, z=1.06, prof=500.0)
     "{i}Você se senta ao lado deles, pegando uma caneca de café. O papo começa leve e descontraído.{/i}"
 

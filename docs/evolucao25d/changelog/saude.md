@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 02:20 -03 | este commit | 7 | nenhum | suítes e autopiloto no fim do lote
+2026-12-23 02:20 -03 | este commit | 8 (só o corte) | cena 8, já aprovada: o corte para o balcão virou `corte_com_gente` | suítes e autopiloto no fim do lote
+
+2026-12-23 02:20 -03 | `55a90b13` | 7 | nenhum | suítes e autopiloto no fim do lote
 
 2026-12-23 02:20 -03 | `28e7fe20` | 3 (foco novo e corte sem fundir poses) | nenhum | suítes e autopiloto no fim do lote
 
