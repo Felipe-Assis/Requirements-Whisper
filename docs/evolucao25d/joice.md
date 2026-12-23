@@ -68,8 +68,9 @@ pode ficar num só. O laboratório didático já existia e quase não era visto:
 | `retorno` | café aberto (original), mesa da janela | aproximação no HD entre os dedos; o fundo sai de foco quando o teste falha; abre no fim |
 | `continuidade` | sala da casa (original), escrivaninha de lado (novo) | começa de pé, no plano aberto; corte para a escrivaninha; a câmera sobe até o mural |
 | Abertura | quarto, com a mensagem de Joice viva: pisca e fala | sem câmera |
-| Semana 4 | mural primeiro, mesa depois | abraço com pose própria |
-| Semana 6 | tapete com o desenho na mão (original), escrivaninha de lado a partir da escolha (novo), sala no fim | foco do desenho ao rosto |
+| Semana 4 | mesa a cena toda (original); a sala do quadro só no abraço aceito | sentada como base; de pé para o abraço, e de volta à mesa |
+| Semanas 3 e 6 | sala (original), tapete de perto com a mesinha ao lado (novo); na 6, escrivaninha de lado a partir da escolha | foco do desenho ao rosto; os dois planos seguem a mesma hora |
+| Semana 5 | sala na chuva (original), sofá de perto (novo) | dela para a janela |
 | Semana 8 | igual, com uma lembrança do favor se ele aconteceu | |
 
 ## Arte gerada
@@ -84,6 +85,23 @@ Onze imagens, pela assinatura do Codex com `tools/arte/gerar_codex.py`, uma ou d
 
 Os desenhos que aparecem nas telas saem do caderno que já existia (`caderno_colecao.png`), sem imagem nova.
 Prompts em `prompts/joice.json` e caixas dos rostos em `prompts/joice-rostos.json`.
+
+### Segunda leva, depois da revisão do dono
+
+O dono achou a pose de braços abertos menor, mais magra e menos detalhada que Joice. Lado a lado com as originais,
+o mesmo valia para o HD, o café, o mural, o celular e o notebook; no tapete e nas poses com cadeira o cabelo tinha outra cor.
+Todas foram refeitas como edição do desenho original dela (campus, casa ou casual preto), mudando só braços, pernas e objetos.
+Passaram sem mudança as poses da mesa, do sofá, do banco e a selfie.
+
+Vinte e cinco imagens: 17 poses e expressões, um estudo do tapete que só serviu de referência, quatro planos próximos
+(tapete de dia, de tarde e de noite; sofá na chuva) e três folhas de piscar e falar. A tarde da escrivaninha é
+tratamento da imagem que já existia.
+
+| Lugar | Antes | Agora |
+|---|---|---|
+| Tapete | Joice com cerca do dobro do tamanho da mesinha, que cobria as pernas | plano próximo com a mesinha ao lado, na escala dela |
+| Sofá | a mesma diferença, com o braço do sofá recortado na frente | plano próximo na escala dela |
+| Escrivaninha | Joice pequena perto da mesa (zoom 0,60) | zoom 0,86, com a cadeira na altura da mesa |
 
 ## Joice perto dos projetos principais
 

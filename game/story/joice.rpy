@@ -95,6 +95,8 @@ label joice_encontro:
     $ joice_sentar()
     $ g1_folhas()
     hide joice
+    if im_local == "joice_casa" and not (plano_nome() or "").startswith("joice_casa_"):
+        $ joice_plano("casa")
     with dissolve
     return
 
@@ -257,30 +259,27 @@ label joice_semana_4:
         "Admitir que hoje precisa só de companhia":
             $ joice_escolha = "pausa"
             show expression joice_sprite("caring") as joice at joice_enquadramento()
-            $ renpy.dynamic("joice_de_pe")
-            $ joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"
-            if joice_de_pe:
-                # Ela se levanta e dá a volta na mesa; o abraço é um convite.
-                $ campus_corte("quadro")
-                show joice abraco_neutral at g1_pe(980, 0.70)
-                with corte_g1
-                $ cam25_foco(0.51, 0.22, z=1.20, t=2.2, desfoque=5.0)
-            else:
-                $ joice_aproxima()
+            $ joice_aproxima()
             joice "Então eu fico aqui. Quer um abraço ou só companhia quietinha do seu lado?"
             menu (tipo="conversa"):
                 "Aceitar um abraço":
                     $ joice_escolha = "abraco"
+                    $ renpy.dynamic("joice_de_pe")
+                    $ joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"
                     if joice_de_pe:
-                        $ cam25_foco(0.51, 0.24, z=1.42, t=2.4, desfoque=8.0)
+                        # Só para o abraço ela se levanta e dá a volta na mesa.
+                        $ campus_corte("quadro")
+                        show joice abraco_neutral at planos_pessoa(980, 1200, 0.74)
+                        with corte_g1
+                        $ cam25_foco(0.51, 0.06, z=1.05, t=2.4, desfoque=6.0)
                     "{i}Vocês se abraçam por um instante. Ela espera você se afastar antes de perguntar se quer sentar.{/i}"
+                    if joice_de_pe:
+                        $ campus_corte("mesa")
+                        show expression joice_sprite("caring") as joice at joice_enquadramento()
+                        with corte_g1
                 "Preferir só a companhia":
                     $ joice_escolha = "companhia"
                     joice "Está bem. Eu guardo os desenhos e fico aqui com você."
-            if joice_de_pe:
-                $ campus_corte("mesa")
-                show expression joice_sprite("caring") as joice at joice_enquadramento()
-                with corte_g1
         "Perguntar como ela escolheu o que adiar":
             $ joice_escolha = "ouvir"
             joice "Fiquei com o que eu tinha combinado de verdade. O resto era uma promessa que eu tinha feito na minha cabeça e ninguém mais sabia."
@@ -351,7 +350,7 @@ label joice_semana_6:
     joice "Eu tinha medo de simplificar e parecer que tinha trabalhado menos. Mas foi justamente o trabalho que me deixou tirar isso."
     call joice_olhar_caderno from _joice_caderno_s6
     if im_local == "joice_casa" and joice_roupa() == "casa":
-        # Do tapete, com o desenho na mão, para a mesa dela; a sala volta no fim, com a escolha da música.
+        # Do tapete, com o desenho na mão, para a mesa dela.
         $ joice_plano("joice_escrivaninha")
         $ joice_lugar = "escrivaninha"
         show expression joice_sprite("thinking") as joice at joice_enquadramento()
@@ -385,12 +384,6 @@ label joice_semana_6:
     show expression joice_sprite("neutral") as joice at joice_enquadramento()
     $ joice_camera()
     joice "Hoje consegui parar numa versão. Amanhã ainda posso mudar de ideia, mas não vou passar a noite mexendo só para sentir que mereci descansar."
-    if joice_lugar == "escrivaninha":
-        $ joice_plano("casa")
-        $ joice_lugar = ""
-        show expression joice_sprite("positive") as joice at joice_enquadramento()
-        with corte_g1
-        $ joice_camera()
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     joice "Quer escolher uma música antes de ir? Agora essa é a decisão mais difícil da mesa."
     return
