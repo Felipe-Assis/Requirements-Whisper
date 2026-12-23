@@ -543,6 +543,22 @@
    ]
   }
  },
+ "images/characters/colega_optativa/neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/colega_optativa__neutral__olhos.webp",
+   "pos": [
+    323,
+    169
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/colega_optativa__neutral__boca.webp",
+   "pos": [
+    371,
+    240
+   ]
+  }
+ },
  "images/characters/copa_danilo/a_escuta.png": {
   "olhos": {
    "arquivo": "images/rostos/copa_danilo__a_escuta__olhos.webp",
@@ -2120,6 +2136,22 @@
    ]
   }
  },
+ "images/characters/favor_nina/cadeira_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/favor_nina__cadeira_neutral__olhos.webp",
+   "pos": [
+    463,
+    248
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/favor_nina__cadeira_neutral__boca.webp",
+   "pos": [
+    524,
+    336
+   ]
+  }
+ },
  "images/characters/favor_nina/explicando.png": {
   "olhos": {
    "arquivo": "images/rostos/favor_nina__explicando__olhos.webp",
@@ -2168,6 +2200,70 @@
    ]
   }
  },
+ "images/characters/helena/caixa_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/helena__caixa_neutral__olhos.webp",
+   "pos": [
+    606,
+    215
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/helena__caixa_neutral__boca.webp",
+   "pos": [
+    651,
+    291
+   ]
+  }
+ },
+ "images/characters/helena/caixa_thinking.png": {
+  "olhos": {
+   "arquivo": "images/rostos/helena__caixa_thinking__olhos.webp",
+   "pos": [
+    600,
+    212
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/helena__caixa_thinking__boca.webp",
+   "pos": [
+    680,
+    300
+   ]
+  }
+ },
+ "images/characters/helena/folhas_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/helena__folhas_neutral__olhos.webp",
+   "pos": [
+    411,
+    358
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/helena__folhas_neutral__boca.webp",
+   "pos": [
+    502,
+    527
+   ]
+  }
+ },
+ "images/characters/helena/folhas_thinking.png": {
+  "olhos": {
+   "arquivo": "images/rostos/helena__folhas_thinking__olhos.webp",
+   "pos": [
+    396,
+    379
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/helena__folhas_thinking__boca.webp",
+   "pos": [
+    536,
+    535
+   ]
+  }
+ },
  "images/characters/helena/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/helena__neutral__olhos.webp",
@@ -2197,6 +2293,22 @@
    "pos": [
     542,
     212
+   ]
+  }
+ },
+ "images/characters/helena/quadro_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/helena__quadro_neutral__olhos.webp",
+   "pos": [
+    433,
+    94
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/helena__quadro_neutral__boca.webp",
+   "pos": [
+    469,
+    229
    ]
   }
  },
@@ -2261,6 +2373,70 @@
    "pos": [
     523,
     242
+   ]
+  }
+ },
+ "images/characters/joice/banco_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__banco_neutral__olhos.webp",
+   "pos": [
+    479,
+    116
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__banco_neutral__boca.webp",
+   "pos": [
+    520,
+    179
+   ]
+  }
+ },
+ "images/characters/joice/banco_thinking.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__banco_thinking__olhos.webp",
+   "pos": [
+    482,
+    126
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__banco_thinking__boca.webp",
+   "pos": [
+    515,
+    177
+   ]
+  }
+ },
+ "images/characters/joice/cafe_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__cafe_neutral__olhos.webp",
+   "pos": [
+    343,
+    164
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__cafe_neutral__boca.webp",
+   "pos": [
+    307,
+    247
+   ]
+  }
+ },
+ "images/characters/joice/cafe_positive.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__cafe_positive__olhos.webp",
+   "pos": [
+    340,
+    186
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__cafe_positive__boca.webp",
+   "pos": [
+    405,
+    262
    ]
   }
  },
@@ -2410,6 +2586,22 @@
    ]
   }
  },
+ "images/characters/joice/celular_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__celular_neutral__olhos.webp",
+   "pos": [
+    324,
+    234
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__celular_neutral__boca.webp",
+   "pos": [
+    379,
+    305
+   ]
+  }
+ },
  "images/characters/joice/chuva_neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/joice__chuva_neutral__olhos.webp",
@@ -2515,6 +2707,22 @@
    ]
   }
  },
+ "images/characters/joice/mural_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__mural_neutral__olhos.webp",
+   "pos": [
+    322,
+    166
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__mural_neutral__boca.webp",
+   "pos": [
+    295,
+    221
+   ]
+  }
+ },
  "images/characters/joice/passeio_neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/joice__passeio_neutral__olhos.webp",
@@ -2553,6 +2761,70 @@
    "pos": [
     442,
     216
+   ]
+  }
+ },
+ "images/characters/joice/sofa_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__sofa_neutral__olhos.webp",
+   "pos": [
+    263,
+    357
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__sofa_neutral__boca.webp",
+   "pos": [
+    410,
+    454
+   ]
+  }
+ },
+ "images/characters/joice/sofa_thinking.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__sofa_thinking__olhos.webp",
+   "pos": [
+    330,
+    367
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__sofa_thinking__boca.webp",
+   "pos": [
+    407,
+    467
+   ]
+  }
+ },
+ "images/characters/joice/tapete_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__tapete_neutral__olhos.webp",
+   "pos": [
+    405,
+    354
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__tapete_neutral__boca.webp",
+   "pos": [
+    478,
+    448
+   ]
+  }
+ },
+ "images/characters/joice/tapete_thinking.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__tapete_thinking__olhos.webp",
+   "pos": [
+    396,
+    359
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__tapete_thinking__boca.webp",
+   "pos": [
+    476,
+    448
    ]
   }
  },
