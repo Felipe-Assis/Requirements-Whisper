@@ -10,6 +10,12 @@ default rw_pv_poi = ""
 
 image rw_pv_sentinela = Solid("#d94f4f", xysize=(120, 120))
 
+init python:
+    def rw_contatos_trocados():
+        """Sem o menu de trocar contato no meio das falas: as suítes esperam as escolhas da história."""
+        for cid in CONTATOS_CIDADE:
+            setattr(store, "contato_" + cid, True)
+
 # Chama uma história pelo nome e termina com uma fala-marcador (a cena fica na tela até ela).
 label rw_pv_chamar:
     # Como o despachante: o fundo do local da etapa já está na tela quando a história começa.
@@ -17,6 +23,7 @@ label rw_pv_chamar:
         # O mapa faz as duas coisas ao chegar (fundo e im_local); sem im_local a faixa de local fica errada.
         $ im_local = rw_pv_poi
         $ im_mostrar_local({"poi": rw_pv_poi})
+    $ rw_contatos_trocados()
     call expression rw_pv_label pass (etapa=rw_pv_etapa) from _rw_pv_chamar_historia
     $ rw_pv_retorno = _return
     "Fim da cena de teste."
@@ -25,6 +32,7 @@ label rw_pv_chamar:
 label rw_pv_cenario_original:
     scene bg quarto_manha
     show rw_pv_sentinela at left
+    $ rw_contatos_trocados()
     call expression rw_pv_label pass (etapa=rw_pv_etapa) from _rw_pv_cenario_historia
     $ rw_pv_retorno = _return
     "De volta ao cenário original."

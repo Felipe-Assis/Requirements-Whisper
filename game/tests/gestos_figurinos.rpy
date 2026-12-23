@@ -300,6 +300,7 @@ testsuite gestos_figurinos:
         $ rw_gf.ligar()
         $ renpy.scene()
         $ renpy.show("bg campus_sala_dia")
+        $ rw_contatos_trocados()
         run Jump("rw_gf_cena")
         advance until eval rw_gf.agora(caso[2], caso[3])
         pause 0.3
