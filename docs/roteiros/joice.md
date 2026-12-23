@@ -71,8 +71,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `joice_semana_3` · linha 230 | Oferecer ajuda para anotar os movimentos | `joice_escolha = "estudar"`; `favor_aceitar("concurso_joice")` |
 | `joice_semana_3` · linha 236 | Ouvir por que essa peça importa para ela | `joice_escolha = "ouvir"` |
 | `joice_semana_4` · linha 256 | Compartilhar uma situação concreta do estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_prazos_projeto` |
-| `joice_semana_4` · linha 259 | Admitir que hoje precisa só de companhia | `joice_escolha = "pausa"`; `joice_aproxima()`; `joice_escolha = "abraco"`; `joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"`; `campus_corte("quadro")`; `cam25_foco(0.51, 0.06, z=1.05, t=2.4, desfoque=6.0)`; `campus_corte("mesa")`; `joice_escolha = "companhia"` |
-| `joice_semana_4` · linha 265 | Aceitar um abraço | `joice_escolha = "abraco"`; `joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"`; `campus_corte("quadro")`; `cam25_foco(0.51, 0.06, z=1.05, t=2.4, desfoque=6.0)`; `campus_corte("mesa")` |
+| `joice_semana_4` · linha 259 | Admitir que hoje precisa só de companhia | `joice_escolha = "pausa"`; `joice_aproxima()`; `joice_escolha = "abraco"`; `joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"`; `campus_corte("quadro")`; `cam25_foco(0.51, 0.06, z=1.10, t=2.4, desfoque=6.0)`; `campus_corte("mesa")`; `joice_escolha = "companhia"` |
+| `joice_semana_4` · linha 265 | Aceitar um abraço | `joice_escolha = "abraco"`; `joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"`; `campus_corte("quadro")`; `cam25_foco(0.51, 0.06, z=1.10, t=2.4, desfoque=6.0)`; `campus_corte("mesa")` |
 | `joice_semana_4` · linha 280 | Preferir só a companhia | `joice_escolha = "companhia"` |
 | `joice_semana_4` · linha 283 | Perguntar como ela escolheu o que adiar | `joice_escolha = "ouvir"` |
 | `joice_semana_5` · linha 307 | Ouvir a frustração dela | `joice_escolha = "ouvir"` |

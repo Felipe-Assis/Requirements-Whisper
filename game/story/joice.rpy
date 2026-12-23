@@ -289,9 +289,9 @@ label joice_semana_4:
                     if joice_de_pe:
                         # Só para o abraço ela se levanta e dá a volta na mesa.
                         $ campus_corte("quadro")
-                        show joice abraco_neutral at planos_pessoa(980, 1200, 0.74)
+                        show joice abraco_neutral at planos_pessoa(980, 1167, 0.74)
                         with corte_g1
-                        $ cam25_foco(0.51, 0.06, z=1.05, t=2.4, desfoque=6.0)
+                        $ cam25_foco(0.51, 0.06, z=1.10, t=2.4, desfoque=6.0)
                     "{i}Vocês se abraçam por um instante. Ela espera você se afastar antes de perguntar se quer sentar.{/i}"
                     if joice_de_pe:
                         $ campus_corte("mesa")

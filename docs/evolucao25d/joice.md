@@ -69,7 +69,7 @@ pode ficar num só. O laboratório didático já existia e quase não era visto:
 | `continuidade` | sala da casa (original), escrivaninha de lado (novo) | começa de pé, no plano aberto; corte para a escrivaninha; a câmera sobe até o mural |
 | Abertura | quarto, com a mensagem de Joice viva: pisca e fala | sem câmera |
 | Semana 4 | mesa a cena toda (original); a sala do quadro só no abraço aceito | sentada como base; de pé para o abraço, e de volta à mesa |
-| Semanas 3 e 6 | sala (original), tapete de perto com a mesinha ao lado (novo); na 6, escrivaninha de lado a partir da escolha | foco do desenho ao rosto; os dois planos seguem a mesma hora |
+| Semanas 3 e 6 | sala (original), tapete com a mesinha ao lado (novo); na 6, escrivaninha de lado a partir da escolha | foco do desenho ao rosto; os dois planos seguem a mesma hora |
 | Semana 5 | sala na chuva (original), sofá de perto (novo) | dela para a janela |
 | Semana 8 | igual, com uma lembrança do favor se ele aconteceu | |
 
@@ -102,6 +102,14 @@ tratamento da imagem que já existia.
 | Tapete | Joice com cerca do dobro do tamanho da mesinha, que cobria as pernas | plano próximo com a mesinha ao lado, na escala dela |
 | Sofá | a mesma diferença, com o braço do sofá recortado na frente | plano próximo na escala dela |
 | Escrivaninha | Joice pequena perto da mesa (zoom 0,60) | zoom 0,86, com a cadeira na altura da mesa |
+
+### Ajuste fino, depois do aceite
+
+- Abraço: a câmera fica entre as duas versões anteriores e a blusa voltou à malha lisa do desenho original. Só a
+  blusa mudou na pose, então os recortes de olhos e boca continuam valendo.
+- Tapete: o plano `joice_chao_*` afasta e sobe a câmera. O tapete e as pernas cruzadas ficam acima da caixa de fala,
+  também com texto maior. O pedaço que já existia ficou na mesma escala, e Joice encolheu junto com ele. Os planos
+  `joice_tapete_*` ficam para os saves que pararam neles.
 
 ## Joice perto dos projetos principais
 

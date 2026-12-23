@@ -31,6 +31,18 @@ testsuite joice_base:
         pause 0.3
         assert eval renpy.can_load("planos-joice-%d" % rw_cj_semana)
 
+    # Este save sai de 80b1ce68, a última versão com o tapete visto de perto.
+    testcase tapete_de_perto:
+        $ chosen_job, joice_conhecida, joice_convite_casa, joice_entrada_semana = "saude", True, True, 1
+        $ set_time(*im_dados(3)["inicio"])
+        $ im_iniciar(3)
+        $ im_local = "joice_casa"
+        run Call("im_executar", 3, ("acao", "joice_casa", "conversar", "joice"))
+        advance until "Estou tentando fazer uma pe"
+        assert eval plano_nome().startswith("joice_tapete_")
+        run FileSave("joice-tapete", page="planos", confirm=False)
+        pause 0.3
+
 testsuite joice_carregado:
     enabled False
     before testcase:
@@ -52,8 +64,23 @@ testsuite joice_carregado:
         $ rw_planos_foto("joice-s%d-1-menu" % semana)
         # A pose nova fica no lugar que o encontro dá a ela, sem herdar o do save.
         assert eval im_semana_atual == semana and renpy.showing("joice")
-        assert eval 0.4 < rw_planos_zoom("joice") < 0.95
+        assert eval 0.35 < rw_planos_zoom("joice") < 0.95
         click id "choice_opcao_1"
         pause 1.0
         $ rw_planos_foto("joice-s%d-2-depois" % semana)
         assert eval renpy.get_screen("say") or renpy.get_screen("choice")
+
+    testcase tapete_de_perto:
+        run FileLoad("joice-tapete", page="planos", confirm=False)
+        pause until screen "say"
+        pause 1.0
+        $ rw_planos_foto("joice-tapete-0-carregado")
+        advance until screen "choice"
+        click "Continuar a conversa"
+        pause 0.5
+        advance until screen "choice"
+        click "Ouvir por que"
+        pause 1.0
+        $ rw_planos_foto("joice-tapete-1-depois")
+        # Ao mostrar Joice de novo, o fundo e o tamanho dela mudam juntos.
+        assert eval plano_nome().startswith("joice_chao_") and abs(rw_planos_zoom("joice") - 0.40) < 0.02

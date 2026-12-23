@@ -2326,6 +2326,24 @@
       "route_music": {},
       "layers": []
     },
+    "bg joice_chao_dia": {
+      "music": "audio/local/music/joice.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg joice_chao_tarde": {
+      "music": "audio/local/music/joice.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg joice_chao_noite": {
+      "music": "audio/local/music/joice_noite.ogg",
+      "ambience": "audio/local/ambience/casa_noite.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg joice_tapete_dia": {
       "music": "audio/local/music/joice.ogg",
       "ambience": "audio/local/ambience/joice.ogg",

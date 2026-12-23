@@ -263,5 +263,40 @@
    "<staging>/hd/out.png"
   ],
   "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice sentada com um HD externo azul na mão. Mude SOMENTE o rosto: contente e aliviada, sobrancelhas erguidas, sorriso aberto com os dentes de cima, olhos abertos. O HD, as mãos e o resto ficam como estão. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a textura do tecido do vestido, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos às sandálias."
+ },
+ {
+  "id": "abraco-blusa",
+  "refs": [
+   "game/images/characters/joice/abraco_neutral.png (sobre magenta)",
+   "game/images/characters/joice/campus_laugh.png (sobre magenta)",
+   "game/images/characters/joice/campus_neutral.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é um sprite da personagem Joice, uma mulher adulta, de pé. As imagens 2 e 3 são os sprites ORIGINAIS dela e mostram como é a blusa. Mude SOMENTE a blusa marrom de gola alta, entre as duas bordas abertas da jaqueta: na imagem 1 ela ficou justa e marcada demais no busto, com sombra forte embaixo e textura canelada. Desenhe-a como nas imagens 2 e 3: malha lisa e opaca, marrom mais fosco e um pouco mais frio, caimento reto e natural, busto na MESMA proporção discreta das imagens 2 e 3, só uma dobra curta e suave embaixo dele, e poucas dobras horizontais leves perto da cintura. Sem canelado, sem brilho e sem sombra em arco de um lado a outro. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos, a boca, cada cacho do cabelo, o colar com o coração, a jaqueta com botões e costuras, os braços, as mãos abertas, o jeans, os tênis, a largura de ombros, cintura e quadril, e o contorno FINO. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos aos tênis."
+ },
+ {
+  "id": "chao-tarde",
+  "refs": [
+   "plano tapete_tarde a 63%, no alto de um quadro 1920x1080, com x = 400",
+   "game/images/evolucao/joice/casa_tarde.png"
+  ],
+  "prompt": "CENÁRIO de visual novel, SEM PESSOAS. A imagem 1 é uma GUIA: no centro, em cima, está um plano pronto da sala; em volta há uma faixa marrom lisa vazia à esquerda, à direita e embaixo. A imagem 2 é a sala original inteira, para saber o que existe fora do quadro. A câmera se AFASTOU e SUBIU um pouco: complete a guia, preenchendo só as faixas vazias, sem emenda visível. O que já está desenhado fica IGUAL: mesmo lugar, MESMO TAMANHO, mesmo traço, mesmas cores (sofá, vaso, janela com a vista, cortinas, arara, mesinha com as duas folhas e o lápis, tapete). À ESQUERDA, continua o sofá verde com almofadas e a manta de tricô creme no braço, a cortina e a parede, na mesma escala do pedaço que já aparece. À DIREITA, continuam a mesinha até a outra ponta e a escrivaninha de madeira com a cadeira rosa, encostadas na parede da direita. EMBAIXO, o tapete claro felpudo continua por igual e termina numa borda da frente reta, quase horizontal, a 86% da altura; abaixo dela, o piso de tábuas de madeira. O centro do tapete fica livre, sem objeto nenhum. Contorno escuro com leve textura de lápis, cores suaves, sem realismo de foto, sem desfoque. Luz de fim de tarde, com as faixas de sol suaves continuando no tapete. Sem texto, sem moldura. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "chao-noite",
+  "depends": "chao-tarde",
+  "refs": [
+   "game/images/evolucao/joice/planos/tapete_noite.webp",
+   "game/images/evolucao/joice/casa_noite.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, um cenário de visual novel sem pessoas. Mantenha IGUAIS o enquadramento, cada móvel, objeto, folha de papel, contorno e posição. Mude SOMENTE a luz e a vista da janela para NOITE: céu escuro com as luzinhas das casas do morro, e a sala iluminada por luz quente de abajur, SEM faixas de sol no tapete nem no piso, como na imagem 2, que é a mesma sala nessa hora em plano próximo. Sem texto. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "chao-dia",
+  "depends": "chao-tarde",
+  "refs": [
+   "game/images/evolucao/joice/planos/tapete_dia.webp",
+   "game/images/evolucao/joice/casa_dia.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, um cenário de visual novel sem pessoas. Mantenha IGUAIS o enquadramento, cada móvel, objeto, folha de papel, contorno e posição. Mude SOMENTE a luz e a vista da janela para MANHÃ de céu azul: luz clara e neutra, paredes rosadas mais claras, tapete quase branco e faixas de sol pálidas no tapete, como na imagem 2, que é a mesma sala nessa hora em plano próximo. Sem texto. Imagem 16:9 horizontal, 1672x941."
  }
 ]
