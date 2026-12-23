@@ -34,6 +34,11 @@ testsuite audio_local:
         assert eval len(RW_AUDIO_LOG) == rw_audio_n
         assert eval renpy.loadable(RW_AUDIO["voices"]["favor_malu"]["risadinha"])
 
+    testcase todo_plano_tem_som_de_sala:
+        # Fundo novo sem contexto fica mudo: cada plano herda o som da sala dele.
+        assert eval [n for n in set(CENARIO_FRENTE) | set(CENARIO_PLANOS) if rw_audio_resolve("bg " + n, "corporativo", "co_05_entrevista") is None] == []
+        assert eval rw_audio_resolve("bg torre_reuniao_mesa", "corporativo", "co_05_entrevista") == rw_audio_resolve("bg torre_reuniao_dia", "corporativo", "co_05_entrevista")
+
     testcase legado_nao_reenfileira_durante_fade:
         $ rw_audio_legacy_seen = None
         run Play("music", RW_AUDIO["legacy_music"][0])
