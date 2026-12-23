@@ -1,0 +1,44 @@
+{
+ "images/characters/co_solicitante/mesa_neutral.png": {
+  "olhos": [
+   228,
+   136,
+   373,
+   208
+  ],
+  "boca": [
+   261,
+   214,
+   380,
+   281
+  ]
+ },
+ "images/characters/co_supervisora/mesa_thinking.png": {
+  "olhos": [
+   269,
+   192,
+   418,
+   255
+  ],
+  "boca": [
+   340,
+   280,
+   397,
+   312
+  ]
+ },
+ "images/characters/co_supervisora/mesa_neutral.png": {
+  "olhos": [
+   242,
+   174,
+   396,
+   231
+  ],
+  "boca": [
+   290,
+   254,
+   369,
+   295
+  ]
+ }
+}
