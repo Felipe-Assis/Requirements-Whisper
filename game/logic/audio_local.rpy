@@ -428,6 +428,7 @@ init 20 python:
         return "", .55, 1.
 
     def rw_audio_resolve(bg, route, label, stage=None, cinema=None, moment=None, activity=False, projection=None):
+        bg = RW_AUDIO_PLANOS.get(bg, bg)
         # As fachadas têm arte própria e compartilham o som do campus ou da rua.
         alias = {"bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
                  "bg fachada_instituto_manha": "bg fachada_instituto_tarde",

@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 04:56 -03 | este commit | 3, 6, 7, 10, 12, 14, 15, 16, 18, 18.2, 19 e 20 com save antigo; merge da main (`18c480a2`) | `tools/cenarios/fusoes.py`: reconhece `corte_com_gente` como corte. Novos: `game/logic/planos_save_antigo_saude.rpy`, `game/tests/compatibilidade_planos_saude.rpy` | suítes e autopiloto em andamento
+2026-12-23 05:00 -03 | este commit | nenhuma (o jogo já tocava certo; faltava na consulta direta usada pelo teste da integração) | `game/logic/audio_local.rpy`: `rw_audio_resolve` traduz o plano para o fundo da sala | suítes e autopiloto em andamento
+
+2026-12-23 04:56 -03 | `58c5b281` | 3, 6, 7, 10, 12, 14, 15, 16, 18, 18.2, 19 e 20 com save antigo; merge da main (`18c480a2`) | `tools/cenarios/fusoes.py`: reconhece `corte_com_gente` como corte. Novos: `game/logic/planos_save_antigo_saude.rpy`, `game/tests/compatibilidade_planos_saude.rpy` | suítes e autopiloto em andamento
 
 2026-12-23 02:57 -03 | `65f80d45` | 2 e 8 | cenas 2 e 8: iguais às da ponta `6b80c6bc`, sem os meus cortes, para a junção não ter conflito | somar `corte_com_gente` a `SEM_FUSAO` em `tools/cenarios/fusoes.py` na junção
 
