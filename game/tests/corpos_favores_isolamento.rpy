@@ -75,7 +75,8 @@ testsuite corpos_favores_isolamento:
         advance until screen "favor_folha"
         click id "favor_voltar"
         advance until eval renpy.get_say_image_tag() == "favor_ademar"
-        assert eval renpy.get_attributes("favor_ademar") == ("alternativo_explicando",)
+        # Depois do curta ele fala da poltrona, ainda com o público.
+        assert eval renpy.get_attributes("favor_ademar") == ("poltrona" if formato == "curta" else "alternativo_explicando",)
         assert eval retrato_remoto_na_fala() is None
 
     testcase save_roupa_alternativa:

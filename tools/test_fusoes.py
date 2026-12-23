@@ -22,6 +22,12 @@ CENAS = (
     "rota_corporativo/co_01_chegada.rpy",
     "rota_corporativo/co_05_entrevista.rpy",
     "rota_startup/st_01_chegada.rpy",
+    "favores/05_jantar.rpy",
+    "favores/10_portfolio.rpy",
+    "favores/11_catalogo.rpy",
+    "favores/12_academia.rpy",
+    "favores/13_voluntariado.rpy",
+    "favores/15_epilogo.rpy",
 )
 
 

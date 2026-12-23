@@ -151,28 +151,28 @@
     "text": "Está acompanhando a curvatura da Terra. Pode sentar no banco. Foi comprado para isso; até agora recebeu mais mochilas.",
     "reaction": "risadinha",
     "reason": "Direção: humor com o banco que recebe mais mochilas.",
-    "source": "game/story/favores/12_academia.rpy:10"
+    "source": "game/story/favores/12_academia.rpy:25"
   },
   {
     "character": "favor_malu",
     "text": "Consegui sentar antes de guardar mochila aqui. Estou evoluindo.",
     "reaction": "risada_curta",
     "reason": "Direção: brincadeira sobre conseguir sentar no banco.",
-    "source": "game/story/favores/12_academia.rpy:49"
+    "source": "game/story/favores/12_academia.rpy:76"
   },
   {
     "character": "favor_nara",
     "text": "Gosto da arara. Só não quero morar dentro do bico pelo resto da vida.",
     "reaction": "risadinha",
     "reason": "Direção: humor sobre morar no bico da arara.",
-    "source": "game/story/favores/10_portfolio.rpy:20"
+    "source": "game/story/favores/10_portfolio.rpy:34"
   },
   {
     "character": "favor_nara",
     "text": "Agora parece minha voz quando esqueço de ficar com vergonha. A arara continua empregada, com expediente menor.",
     "reaction": "risada_curta",
     "reason": "Direção: humor da arara empregada com expediente menor.",
-    "source": "game/story/favores/10_portfolio.rpy:28"
+    "source": "game/story/favores/10_portfolio.rpy:46"
   },
   {
     "character": "favor_helena",
@@ -207,7 +207,7 @@
     "text": "Essa arara é muito sociável. Fez amizade com todo mundo que passa. Só que agora acham que só faço bicho para estampa.",
     "reaction": "risadinha",
     "reason": "Direção: humor sobre a arara sociável que fez amizade com todos os visitantes.",
-    "source": "game/story/favores/10_portfolio.rpy:7"
+    "source": "game/story/favores/10_portfolio.rpy:15"
   },
   {
     "character": "developer_quality",
@@ -361,7 +361,7 @@
     "text": "Fechado. Não vou guardar prato como se você tivesse confirmado.",
     "reaction": "concordancia_aham",
     "reason": "Acolhe a recusa do convite sem reservar prato; assentimento ao limite do jogador, não confirmação de presença no jantar.",
-    "source": "game/story/favores/05_jantar.rpy:34"
+    "source": "game/story/favores/05_jantar.rpy:81"
   },
   {
     "character": "favor_helena",
@@ -690,7 +690,7 @@
     "text": "Isso, por favor.",
     "reaction": "concordancia",
     "reason": "Aceita o compromisso de comer primeiro enquanto os outros assumem serviço e limpeza.",
-    "source": "game/story/favores/05_jantar.rpy:67"
+    "source": "game/story/favores/05_jantar.rpy:118"
   },
   {
     "character": "favor_iara",
@@ -711,21 +711,21 @@
     "text": "Essa frase eu quero. Pode usar.",
     "reaction": "concordancia",
     "reason": "Aprova somente a legenda proposta neste ramo, sem autorizar publicação.",
-    "source": "game/story/favores/10_portfolio.rpy:41"
+    "source": "game/story/favores/10_portfolio.rpy:59"
   },
   {
     "character": "favor_sergio",
     "text": "Esse consigo manter. Se precisar de você para trocar uma palavra, a página envelhece no balcão.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a rotina de manutenção escolhida; não implica loja ou compra publicadas.",
-    "source": "game/story/favores/11_catalogo.rpy:36"
+    "source": "game/story/favores/11_catalogo.rpy:56"
   },
   {
     "character": "favor_aline",
     "text": "Conferi a caixa: cabe assim. Vamos manter passagem livre.",
     "reaction": "concordancia",
     "reason": "Confirma a distribuição de mesas escolhida e conserva passagem livre.",
-    "source": "game/story/favores/13_voluntariado.rpy:39"
+    "source": "game/story/favores/13_voluntariado.rpy:56"
   },
   {
     "character": "developer_requirements",
@@ -1460,7 +1460,7 @@
     "text": "O macarrão ficou para outro dia. Dessa vez eu não perdi a conversa.",
     "reaction": "risadinha",
     "reason": "Desta vez não perdeu a conversa.",
-    "source": "game/story/favores/05_jantar.rpy:148",
+    "source": "game/story/favores/05_jantar.rpy:213",
     "curation": "e7-20261114"
   },
   {
@@ -1476,7 +1476,7 @@
     "text": "Também prometo demais quando quero receber bem. ‘A gente adapta’ é fácil antes de ouvir o que precisa combinar.",
     "reaction": "risada_contida",
     "reason": "Admite que também promete demais.",
-    "source": "game/story/favores/12_academia.rpy:22",
+    "source": "game/story/favores/12_academia.rpy:41",
     "curation": "e7-20261114"
   },
   {

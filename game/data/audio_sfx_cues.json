@@ -159,7 +159,7 @@
     "sfx": "plate_place",
     "volume": 0.32,
     "reason": "Coloca pratos mantendo a passagem livre no ramo de pôr a mesa.",
-    "source": "game/story/favores/05_jantar.rpy:90"
+    "source": "game/story/favores/05_jantar.rpy:141"
   },
   {
     "character": null,
@@ -168,7 +168,7 @@
     "sfx": "cutlery",
     "volume": 0.32,
     "reason": "O texto diz que só se ouvem os talheres; nenhum som de preparo passado.",
-    "source": "game/story/favores/05_jantar.rpy:95"
+    "source": "game/story/favores/05_jantar.rpy:146"
   },
   {
     "character": null,
@@ -204,7 +204,7 @@
     "sfx": "paper_handle",
     "volume": 0.28,
     "reason": "Dobra física atual da folha na oficina; não sonorizar impressão torta contada no passado.",
-    "source": "game/story/favores/10_portfolio.rpy:103"
+    "source": "game/story/favores/10_portfolio.rpy:138"
   },
   {
     "character": null,
@@ -213,7 +213,7 @@
     "sfx": "phone_ring_soft",
     "volume": 0.34,
     "reason": "Telefone toca agora; o apoio da luminária não ganha um segundo efeito na mesma âncora.",
-    "source": "game/story/favores/11_catalogo.rpy:6"
+    "source": "game/story/favores/11_catalogo.rpy:17"
   },
   {
     "character": null,
@@ -222,7 +222,7 @@
     "sfx": "tape_peel",
     "volume": 0.28,
     "reason": "Retira fita do cartão vazio para reaproveitar como rascunho.",
-    "source": "game/story/favores/13_voluntariado.rpy:24"
+    "source": "game/story/favores/13_voluntariado.rpy:36"
   },
   {
     "character": null,
@@ -231,7 +231,7 @@
     "sfx": "object_place",
     "volume": 0.3,
     "reason": "Chave devolvida ao gancho; não usar key_turn, pois não há giro de fechadura.",
-    "source": "game/story/favores/13_voluntariado.rpy:100"
+    "source": "game/story/favores/13_voluntariado.rpy:133"
   },
   {
     "character": null,

@@ -33,7 +33,8 @@ def fusoes(texto):
 
     for n, linha in enumerate(texto.splitlines(), 1):
         s = linha.split(" #")[0].strip()
-        if s.startswith("label "):
+        if s.startswith(("label ", "elif etapa ")):
+            # Cada etapa de um favor é uma cena à parte.
             agora.clear()
             assenta()
         elif TIRA_GENTE.match(s):

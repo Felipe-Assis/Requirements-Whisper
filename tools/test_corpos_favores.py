@@ -13,18 +13,21 @@ GESTURES = ('neutral', 'explicando', 'reacao', 'alternativo_neutral',
 
 class CorposTest(unittest.TestCase):
     def test_guto_foot_compensation_uses_pixel_coordinates(self):
-        source = (ROOT/'game/data/favores_corpos.rpy').read_text(encoding='utf8')
-        expression = source.split('transform favor_corpo_cozinha_direita(apoio=0):',1)[1].split('ypos ',1)[1].split('\n',1)[0]
+        script = (ROOT/'game/story/favores/05_jantar.rpy').read_text(encoding='utf8')
         feet = {'neutral':1487, 'explicando':1517, 'reacao':1499,
                 'alternativo_neutral':1488, 'alternativo_explicando':1498, 'alternativo_reacao':1503}
-        script = (ROOT/'game/story/favores/05_jantar.rpy').read_text(encoding='utf8')
-        positions = []
-        for pose, foot in feet.items():
-            offset = int(re.search(r'show favor_guto '+pose+r' at favor_corpo_cozinha_direita\((\d+)\)',script).group(1))
-            ypos = eval(expression, {'int':int,'round':round}, {'apoio':offset})
-            self.assertIs(type(ypos),int)  # Ren'Py interpreta float como fração da tela.
-            positions.append(ypos-(1536-foot)*0.5)
-        self.assertLessEqual(max(positions)-min(positions),1.0)
+        # Primeira visita (jantar_guto) e volta (jantar_guto_pia): em cada uma, as poses pisam na mesma linha.
+        for transform, prefix in (('jantar_guto',''),('jantar_guto_pia','alternativo_')):
+            body = script.split('transform '+transform+'(apoio=0):',1)[1]
+            expression = body.split('ypos ',1)[1].split('\n',1)[0]
+            zoom = float(body.split('zoom ',1)[1].split('\n',1)[0])
+            positions = []
+            for pose in (prefix+'neutral',prefix+'explicando',prefix+'reacao'):
+                offset = int(re.search(r'show favor_guto '+pose+r' at '+transform+r'\((\d+)\)',script).group(1))
+                ypos = eval(expression, {'int':int,'round':round}, {'apoio':offset})
+                self.assertIs(type(ypos),int)  # Ren'Py interpreta float como fração da tela.
+                positions.append(ypos-(1536-feet[pose])*zoom)
+            self.assertLessEqual(max(positions)-min(positions),1.0)
 
     def test_every_delivered_pose_has_production_consumer(self):
         definitions = (ROOT/'game/data/favores_corpos.rpy').read_text(encoding='utf8')

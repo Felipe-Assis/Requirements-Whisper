@@ -164,9 +164,13 @@ init python:
         caminho = "images/favores/{}/{}.png".format(tipo, nome)
         return caminho if renpy.loadable(caminho) else None
 
-    def favor_historia_pessoa(nome, expressao="neutral"):
+    def favor_historia_pessoa(nome, expressao="neutral", lugar=None):
         # Conceitos de documentação não substituem sprites produzidos.
         caminho = "images/characters/{}/{}.png".format(nome, expressao)
+        if lugar:
+            # A cena escolheu onde a pessoa está (planos_pessoa) e cuida dos objetos em volta.
+            renpy.show("favor_pessoa", what=rosto_vivo(caminho, "favor_pessoa", "favor_" + nome), at_list=[lugar])
+            return
         renpy.hide("favor_pessoa")
         renpy.hide("favor_banco")
         if nome == "malu" and expressao.startswith("retorno_"):

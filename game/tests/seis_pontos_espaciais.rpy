@@ -6,6 +6,7 @@ label rw_espacial_campus:
 
 label rw_espacial_pontes:
     scene bg favor_pontes_sala_fazer
+    $ rw_contatos_trocados()
     call favor_historia_voluntariado("continuidade")
     "Fim da sessão espacial."
     return

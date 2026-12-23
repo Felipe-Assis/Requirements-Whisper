@@ -51,11 +51,6 @@ transform favor_corpo_feira:
     yanchor 1.0 ypos 1180
     zoom 0.66
 
-transform favor_corpo_cinema:
-    xanchor 0.5 xpos 1280
-    yanchor 1.0 ypos 1000
-    zoom 0.47
-
 transform favor_corpo_atelie:
     xanchor 0.5 xpos 580
     yanchor 1.0 ypos 970
@@ -70,14 +65,3 @@ transform favor_corpo_varal_direita:
     xanchor 0.5 xpos 1280
     yanchor 1.0 ypos 960
     zoom 0.55
-
-transform favor_corpo_cozinha_esquerda:
-    xanchor 0.5 xpos 580
-    yanchor 1.0 ypos 960
-    zoom 0.5
-
-# Guto: compensar a linha dos pés medida sem alterar os PNGs.
-transform favor_corpo_cozinha_direita(apoio=0):
-    xanchor 0.5 xpos 1300
-    yanchor 1.0 ypos (960 + int(round(apoio * 0.5)))
-    zoom 0.5

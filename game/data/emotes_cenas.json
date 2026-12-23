@@ -258,7 +258,7 @@
    "reason": "Brinca que não ganha ponto por confundir a turma."
   },
   {
-   "source": "game/story/favores/10_portfolio.rpy:28",
+   "source": "game/story/favores/10_portfolio.rpy:46",
    "speaker": "favor_nara",
    "character": "favor_nara",
    "emote": "alegria",
@@ -266,7 +266,7 @@
    "reason": "Reconhece a própria voz no texto revisado."
   },
   {
-   "source": "game/story/favores/10_portfolio.rpy:116",
+   "source": "game/story/favores/10_portfolio.rpy:152",
    "speaker": "favor_nara",
    "character": "favor_nara",
    "emote": "reflexao",
@@ -274,7 +274,7 @@
    "reason": "Pondera a diferença entre o que viu primeiro e o que precisava fazer."
   },
   {
-   "source": "game/story/favores/11_catalogo.rpy:13",
+   "source": "game/story/favores/11_catalogo.rpy:27",
    "speaker": "favor_sergio",
    "character": "favor_sergio",
    "emote": "frustracao",
@@ -282,7 +282,7 @@
    "reason": "Página promete peça que já não existe ('irmã gêmea')."
   },
   {
-   "source": "game/story/favores/11_catalogo.rpy:48",
+   "source": "game/story/favores/11_catalogo.rpy:75",
    "speaker": "favor_sergio",
    "character": "favor_sergio",
    "emote": "alegria",

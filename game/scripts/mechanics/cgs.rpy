@@ -31,7 +31,17 @@ init python:
         # Sem dissolve com "Transições: desligadas" ou sem movimento.
         if _preferences.transitions == 0 or not persistent.vida_movimento:
             return None
-        return Dissolve(0.4)
+        return cg_troca
+
+    def cg_troca(old_widget=None, new_widget=None):
+        """A ilustração traz a própria pessoa pintada: com alguém em cena, o dissolve misturaria as
+        duas figuras e mostraria mãos em dobro. Aí a passagem é por um escuro curto."""
+        gente = []
+        for quadro in (old_widget, new_widget):
+            if quadro is not None:
+                quadro.visit_all(lambda d: gente.append(d) if isinstance(d, RostoVivo) else None)
+        efeito = Fade(0.16, 0.02, 0.34, color="#12191d") if gente else Dissolve(0.4)
+        return efeito(old_widget=old_widget, new_widget=new_widget)
 
     def cg_mostrar(cid):
         # Devolve True se a CG entrou. Arte ausente não derruba a cena: o

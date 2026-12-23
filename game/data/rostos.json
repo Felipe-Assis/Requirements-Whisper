@@ -6126,5 +6126,165 @@
     217
    ]
   }
+ },
+ "images/characters/aline/caderno.png": {
+  "olhos": {
+   "arquivo": "images/rostos/aline__caderno__olhos.webp",
+   "pos": [
+    983,
+    173
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/aline__caderno__boca.webp",
+   "pos": [
+    1070,
+    291
+   ]
+  }
+ },
+ "images/characters/aline/faixa.png": {
+  "olhos": {
+   "arquivo": "images/rostos/aline__faixa__olhos.webp",
+   "pos": [
+    444,
+    108
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/aline__faixa__boca.webp",
+   "pos": [
+    523,
+    191
+   ]
+  }
+ },
+ "images/characters/amigo/mesa.png": {
+  "olhos": {
+   "arquivo": "images/rostos/amigo__mesa__olhos.webp",
+   "pos": [
+    413,
+    121
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/amigo__mesa__boca.webp",
+   "pos": [
+    454,
+    183
+   ]
+  }
+ },
+ "images/characters/favor_ademar/poltrona.png": {
+  "olhos": {
+   "arquivo": "images/rostos/favor_ademar__poltrona__olhos.webp",
+   "pos": [
+    352,
+    192
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/favor_ademar__poltrona__boca.webp",
+   "pos": [
+    380,
+    262
+   ]
+  }
+ },
+ "images/characters/favor_guto/mesa.png": {
+  "olhos": {
+   "arquivo": "images/rostos/favor_guto__mesa__olhos.webp",
+   "pos": [
+    336,
+    122
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/favor_guto__mesa__boca.webp",
+   "pos": [
+    375,
+    186
+   ]
+  }
+ },
+ "images/characters/favor_lia/mesa.png": {
+  "olhos": {
+   "arquivo": "images/rostos/favor_lia__mesa__olhos.webp",
+   "pos": [
+    540,
+    182
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/favor_lia__mesa__boca.webp",
+   "pos": [
+    598,
+    259
+   ]
+  }
+ },
+ "images/characters/malu/mural.png": {
+  "olhos": {
+   "arquivo": "images/rostos/malu__mural__olhos.webp",
+   "pos": [
+    396,
+    115
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/malu__mural__boca.webp",
+   "pos": [
+    450,
+    192
+   ]
+  }
+ },
+ "images/characters/nara/mesa.png": {
+  "olhos": {
+   "arquivo": "images/rostos/nara__mesa__olhos.webp",
+   "pos": [
+    1239,
+    166
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/nara__mesa__boca.webp",
+   "pos": [
+    1351,
+    328
+   ]
+  }
+ },
+ "images/characters/sergio/bancada.png": {
+  "olhos": {
+   "arquivo": "images/rostos/sergio__bancada__olhos.webp",
+   "pos": [
+    696,
+    124
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/sergio__bancada__boca.webp",
+   "pos": [
+    664,
+    203
+   ]
+  }
+ },
+ "images/characters/sergio/telefone.png": {
+  "olhos": {
+   "arquivo": "images/rostos/sergio__telefone__olhos.webp",
+   "pos": [
+    485,
+    151
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/sergio__telefone__boca.webp",
+   "pos": [
+    473,
+    249
+   ]
+  }
  }
 }
