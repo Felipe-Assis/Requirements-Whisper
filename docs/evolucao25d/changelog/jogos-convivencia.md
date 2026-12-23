@@ -4,7 +4,7 @@ Três jogos curtos e opcionais dentro das cenas. Base: `10ebfbe6` (`evolucao25d-
 
 | Quando (-03) | SHA | O que mudou | Compartilhados |
 |---|---|---|---|
-| 2026-12-23 | `@@SHA@@` | Três jogos opcionais, sala de Joice à noite, seis poses com rosto vivo, sons e testes | `rostos.json`, `emotes_*.json`, `audio_*.json`, `audio-recursos.csv`, `epilogo_vivo.rpy`, `notebook_screen.rpy`, `correspondencia.rpy`, `joice.rpy`, `autopiloto.rpy`, `intermissoes.rpy`, `rostos_vivos.rpy`, `build_full_catalog.py`, `test_interiores_exploracao.py` |
+| 2026-12-23 | `5ffe7532` | Três jogos opcionais, sala de Joice à noite, seis poses com rosto vivo, sons e testes | `rostos.json`, `emotes_*.json`, `audio_*.json`, `audio-recursos.csv`, `epilogo_vivo.rpy`, `notebook_screen.rpy`, `correspondencia.rpy`, `joice.rpy`, `autopiloto.rpy`, `intermissoes.rpy`, `rostos_vivos.rpy`, `build_full_catalog.py`, `test_interiores_exploracao.py` |
 
 ## Onde ver
 
