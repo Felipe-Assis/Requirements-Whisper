@@ -158,7 +158,7 @@ init 999 python in rw_percursos:
     def consolidar():
         from pathlib import Path
         arquivos = []
-        for nome in ("saude-visitas", "startup-visitas", "corporativo-visitas", "saude-A", "startup-B", "corporativo-C", "saude-D", "startup-E", "corporativo-F", "startup-G"):
+        for nome in ("saude-visitas", "startup-visitas", "corporativo-visitas", "saude-A", "startup-B", "corporativo-C", "saude-D", "startup-E", "corporativo-F", "startup-G", "saude-H", "corporativo-I"):
             caminho = Path(pasta()) / (nome + ".json")
             arquivos.append(json.loads(caminho.read_text(encoding="utf-8")))
         lugares = {v["lugar"] for d in arquivos for v in d["visitas"].values()}
@@ -166,7 +166,7 @@ init 999 python in rw_percursos:
         concluidos = {f for d in arquivos for f, estado in d["favores"].items() if estado["concluido"]}
         esperados = set(store.MAPA_LUGARES) - {"subestacao"}
         condicionais = {"joice_casa", "favor_cine_cabine", "favor_galeria_mesa", "favor_galeria_bancada",
-            "favor_academia_estudio", "favor_pontes_fazer", "favor_quarto"}
+            "favor_academia_estudio", "favor_pontes_fazer", "favor_quarto", "favor_joice_mesa"}
         lacunas_tour = {}
         for rota in ("saude", "startup", "corporativo"):
             tour = next(d for d in arquivos if d["rota"] == rota and d["grupo"] == "visitas")
