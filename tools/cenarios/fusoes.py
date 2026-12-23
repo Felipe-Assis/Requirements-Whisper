@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-PESSOA = re.compile(r"(developer_|doutora_|co_|st_|joice\b|celina\b|favor_)")
+PESSOA = re.compile(r"(developer_|doutora_|co_|st_|copa_|npc_|saude_npc_|joice\b|celina\b|favor_|colega_optativa\b)")
 MOSTRA = re.compile(r"show (\w+)((?: (?!at\b|with\b|as\b|behind\b|zorder\b)\w+)*)(?: at (.+?))?(?: with (.+?))?:?$")
 EXPRESSAO = re.compile(r"show expression (.+?) as (\w+)(?: at (.+?))?(?: with (.+?))?:?$")
 CAMERA = re.compile(r"\$ cam(?:25)?_(foco|sai|corta|reset)\(")

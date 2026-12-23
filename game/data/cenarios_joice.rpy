@@ -127,16 +127,6 @@ init 8 python:
         if renpy.loadable(arquivo):
             renpy.show("joice_movel", what=renpy.displayable(arquivo), zorder=2)
 
-# Os planos novos soam como o lugar a que pertencem. RW_AUDIO é lido em init 20.
-init 21 python:
-    for _j_bg, _j_base in (("laboratorio_monitor", "laboratorio_dia_ativo"), ("laboratorio_visita_dia", "laboratorio_dia_ativo"),
-                           ("laboratorio_visita_noite", "laboratorio_noite_ativo"), ("joice_escrivaninha", "joice_casa_dia"),
-                           ("joice_escrivaninha_tarde", "joice_casa_tarde"), ("joice_tapete_dia", "joice_casa_dia"),
-                           ("joice_tapete_tarde", "joice_casa_tarde"), ("joice_tapete_noite", "joice_casa_noite"),
-                           ("joice_sofa_chuva", "joice_casa_chuva"),
-                           ("joice_escrivaninha_noite", "joice_casa_noite")):
-        RW_AUDIO["bindings"]["bg " + _j_bg] = RW_AUDIO["bindings"]["bg " + _j_base]
-
 # Comparar antes de decidir: a lista à esquerda, o arquivo escolhido em tamanho real à direita.
 screen versoes_comparar():
     modal True

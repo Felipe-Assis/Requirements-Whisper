@@ -205,6 +205,13 @@
     429,
     202
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/bento__neutral__boca_aberta.webp",
+   "pos": [
+    428,
+    202
+   ]
   }
  },
  "images/characters/bento/portrait.png": {
@@ -220,6 +227,13 @@
    "pos": [
     493,
     514
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/bento__portrait__boca_aberta.webp",
+   "pos": [
+    505,
+    527
    ]
   }
  },
@@ -252,6 +266,13 @@
    "pos": [
     463,
     202
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/bento__retorno_neutral__boca_aberta.webp",
+   "pos": [
+    443,
+    204
    ]
   }
  },
@@ -381,6 +402,13 @@
     449,
     193
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/co_dev__neutral__boca_aberta.webp",
+   "pos": [
+    451,
+    194
+   ]
   }
  },
  "images/characters/co_dev/portrait.png": {
@@ -396,6 +424,13 @@
    "pos": [
     212,
     191
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/co_dev__portrait__boca_aberta.webp",
+   "pos": [
+    215,
+    190
    ]
   }
  },
@@ -973,6 +1008,13 @@
     435,
     165
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/co_solicitante__neutral__boca_aberta.webp",
+   "pos": [
+    436,
+    171
+   ]
   }
  },
  "images/characters/co_solicitante/portrait.png": {
@@ -988,6 +1030,13 @@
    "pos": [
     233,
     152
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/co_solicitante__portrait__boca_aberta.webp",
+   "pos": [
+    235,
+    153
    ]
   }
  },
@@ -1837,6 +1886,13 @@
     516,
     349
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/developer_quality__cafe_positive__boca_aberta.webp",
+   "pos": [
+    495,
+    352
+   ]
   }
  },
  "images/characters/developer_quality/mesa_neutral.png": {
@@ -1864,10 +1920,10 @@
    ]
   },
   "boca": {
-   "arquivo": "images/rostos/developer_quality__mesa_serious__boca.webp",
+   "arquivo": "images/rostos/developer_quality__mesa_serious__boca_aberta.webp",
    "pos": [
-    299,
-    260
+    321,
+    253
    ]
   }
  },
@@ -1880,10 +1936,10 @@
    ]
   },
   "boca": {
-   "arquivo": "images/rostos/developer_quality__mesa_thinking__boca.webp",
+   "arquivo": "images/rostos/developer_quality__mesa_thinking__boca_aberta.webp",
    "pos": [
-    302,
-    260
+    296,
+    253
    ]
   }
  },
@@ -1901,6 +1957,13 @@
     188,
     238
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/developer_quality__portrait__boca_aberta.webp",
+   "pos": [
+    190,
+    241
+   ]
   }
  },
  "images/characters/developer_quality/positive.png": {
@@ -1916,6 +1979,13 @@
    "pos": [
     460,
     241
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/developer_quality__positive__boca_aberta.webp",
+   "pos": [
+    461,
+    242
    ]
   }
  },
@@ -2072,10 +2142,10 @@
    ]
   },
   "boca": {
-   "arquivo": "images/rostos/developer_requirements__mesa_serious__boca.webp",
+   "arquivo": "images/rostos/developer_requirements__mesa_serious__boca_aberta.webp",
    "pos": [
-    388,
-    235
+    381,
+    223
    ]
   }
  },
@@ -2088,10 +2158,10 @@
    ]
   },
   "boca": {
-   "arquivo": "images/rostos/developer_requirements__mesa_thinking__boca.webp",
+   "arquivo": "images/rostos/developer_requirements__mesa_thinking__boca_aberta.webp",
    "pos": [
-    388,
-    235
+    377,
+    263
    ]
   }
  },
@@ -2301,6 +2371,13 @@
     455,
     226
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/developer_test__confident__boca_aberta.webp",
+   "pos": [
+    475,
+    227
+   ]
   }
  },
  "images/characters/developer_test/enthusiastic.png": {
@@ -2332,6 +2409,13 @@
    "pos": [
     311,
     219
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/developer_test__mesa_neutral__boca_aberta.webp",
+   "pos": [
+    296,
+    206
    ]
   }
  },
@@ -2998,6 +3082,13 @@
     470,
     214
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/favor_guto__reacao__boca_aberta.webp",
+   "pos": [
+    467,
+    217
+   ]
   }
  },
  "images/characters/favor_iara/alternativo_explicando.png": {
@@ -3334,6 +3425,13 @@
     589,
     462
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/favor_nair__portrait__boca_aberta.webp",
+   "pos": [
+    586,
+    458
+   ]
   }
  },
  "images/characters/favor_nair/reacao.png": {
@@ -3583,6 +3681,13 @@
     552,
     224
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/helena__neutral__boca_aberta.webp",
+   "pos": [
+    527,
+    222
+   ]
   }
  },
  "images/characters/helena/portrait.png": {
@@ -3598,6 +3703,13 @@
    "pos": [
     569,
     536
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/helena__portrait__boca_aberta.webp",
+   "pos": [
+    512,
+    526
    ]
   }
  },
@@ -3646,6 +3758,13 @@
    "pos": [
     531,
     202
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/helena__retorno_neutral__boca_aberta.webp",
+   "pos": [
+    508,
+    190
    ]
   }
  },
@@ -3775,6 +3894,13 @@
     402,
     257
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/joice__cafe_positive__boca_aberta.webp",
+   "pos": [
+    374,
+    265
+   ]
   }
  },
  "images/characters/joice/campus_caring.png": {
@@ -3815,6 +3941,13 @@
    "pos": [
     433,
     221
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/joice__campus_neutral__boca_aberta.webp",
+   "pos": [
+    421,
+    210
    ]
   }
  },
@@ -3904,6 +4037,13 @@
    "pos": [
     444,
     224
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/joice__celebracao_neutral__boca_aberta.webp",
+   "pos": [
+    445,
+    225
    ]
   }
  },
@@ -4067,6 +4207,13 @@
     402,
     256
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/joice__hd_positive__boca_aberta.webp",
+   "pos": [
+    375,
+    265
+   ]
   }
  },
  "images/characters/joice/hd_thinking.png": {
@@ -4142,6 +4289,13 @@
    ]
   },
   "boca": {
+   "arquivo": "images/rostos/joice__mesa_caring__boca_aberta.webp",
+   "pos": [
+    482,
+    234
+   ]
+  },
+  "boca_dentes": {
    "arquivo": "images/rostos/joice__mesa_caring__boca.webp",
    "pos": [
     482,
@@ -4172,6 +4326,13 @@
     483,
     250
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/joice__mesa_neutral__boca_aberta.webp",
+   "pos": [
+    469,
+    235
+   ]
   }
  },
  "images/characters/joice/mesa_positive.png": {
@@ -4188,6 +4349,13 @@
     483,
     244
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/joice__mesa_positive__boca_aberta.webp",
+   "pos": [
+    488,
+    231
+   ]
   }
  },
  "images/characters/joice/mesa_thinking.png": {
@@ -4199,6 +4367,13 @@
    ]
   },
   "boca": {
+   "arquivo": "images/rostos/joice__mesa_thinking__boca_aberta.webp",
+   "pos": [
+    498,
+    233
+   ]
+  },
+  "boca_dentes": {
    "arquivo": "images/rostos/joice__mesa_thinking__boca.webp",
    "pos": [
     482,
@@ -4293,6 +4468,13 @@
     555,
     537
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/joice__portrait__boca_aberta.webp",
+   "pos": [
+    527,
+    544
+   ]
   }
  },
  "images/characters/joice/selfie_neutral.png": {
@@ -4356,6 +4538,13 @@
    "pos": [
     473,
     442
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/joice__tapete_neutral__boca_aberta.webp",
+   "pos": [
+    455,
+    448
    ]
   }
  },
@@ -4665,6 +4854,13 @@
     459,
     169
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/saude_npc_celia__positive__boca_aberta.webp",
+   "pos": [
+    438,
+    164
+   ]
   }
  },
  "images/characters/saude_npc_celia/retorno_neutral.png": {
@@ -4695,6 +4891,13 @@
    "arquivo": "images/rostos/saude_npc_celia__retorno_positive__boca.webp",
    "pos": [
     460,
+    175
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/saude_npc_celia__retorno_positive__boca_aberta.webp",
+   "pos": [
+    462,
     175
    ]
   }
@@ -4889,6 +5092,13 @@
     429,
     152
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/saude_npc_recepcao__positive__boca_aberta.webp",
+   "pos": [
+    457,
+    163
+   ]
   }
  },
  "images/characters/saude_npc_recepcao/retorno_neutral.png": {
@@ -4920,6 +5130,13 @@
    "pos": [
     458,
     163
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/saude_npc_recepcao__retorno_positive__boca_aberta.webp",
+   "pos": [
+    445,
+    179
    ]
   }
  },
@@ -5016,6 +5233,13 @@
    "pos": [
     446,
     192
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/sergio__positive__boca_aberta.webp",
+   "pos": [
+    448,
+    193
    ]
   }
  },
@@ -5193,6 +5417,13 @@
     570,
     272
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/st_mentora__chegada__boca_aberta.webp",
+   "pos": [
+    573,
+    275
+   ]
   }
  },
  "images/characters/st_mentora/neutral.png": {
@@ -5208,6 +5439,13 @@
    "pos": [
     519,
     263
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/st_mentora__neutral__boca_aberta.webp",
+   "pos": [
+    522,
+    266
    ]
   }
  },
@@ -5225,6 +5463,13 @@
     230,
     261
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/st_mentora__portrait__boca_aberta.webp",
+   "pos": [
+    232,
+    264
+   ]
   }
  },
  "images/characters/st_mentora/quadro.png": {
@@ -5241,6 +5486,13 @@
     566,
     272
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/st_mentora__quadro__boca_aberta.webp",
+   "pos": [
+    568,
+    275
+   ]
   }
  },
  "images/characters/st_mentora/sentada.png": {
@@ -5256,6 +5508,13 @@
    "pos": [
     523,
     261
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/st_mentora__sentada__boca_aberta.webp",
+   "pos": [
+    525,
+    264
    ]
   }
  },
@@ -5321,6 +5580,13 @@
     506,
     190
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/st_mobile__digitando__boca_aberta.webp",
+   "pos": [
+    508,
+    194
+   ]
   }
  },
  "images/characters/st_mobile/neutral.png": {
@@ -5336,6 +5602,13 @@
    "pos": [
     467,
     173
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/st_mobile__neutral__boca_aberta.webp",
+   "pos": [
+    502,
+    182
    ]
   }
  },
@@ -5396,10 +5669,10 @@
    ]
   },
   "boca": {
-   "arquivo": "images/rostos/st_mobile__thinking__boca.webp",
+   "arquivo": "images/rostos/st_mobile__thinking__boca_aberta.webp",
    "pos": [
-    489,
-    207
+    479,
+    210
    ]
   }
  },
@@ -5881,6 +6154,13 @@
     449,
     198
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__co_dev_retorno__boca_aberta.webp",
+   "pos": [
+    450,
+    194
+   ]
   }
  },
  "images/evolucao/figurinos/co_dev_retorno_positive.png": {
@@ -5937,6 +6217,13 @@
    "pos": [
     487,
     188
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__co_mentora_retorno_positive__boca_aberta.webp",
+   "pos": [
+    489,
+    191
    ]
   }
  },
@@ -6011,6 +6298,13 @@
     432,
     175
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__co_solicitante_base_positive__boca_aberta.webp",
+   "pos": [
+    423,
+    177
+   ]
   }
  },
  "images/evolucao/figurinos/co_solicitante_retorno.png": {
@@ -6026,6 +6320,13 @@
    "pos": [
     430,
     183
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__co_solicitante_retorno__boca_aberta.webp",
+   "pos": [
+    431,
+    168
    ]
   }
  },
@@ -6074,6 +6375,13 @@
    "pos": [
     462,
     173
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__co_supervisora_base_positive__boca_aberta.webp",
+   "pos": [
+    462,
+    181
    ]
   }
  },
@@ -6202,6 +6510,13 @@
    "pos": [
     547,
     168
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__developer_coding_retorno_positive__boca_aberta.webp",
+   "pos": [
+    531,
+    171
    ]
   }
  },
@@ -6347,6 +6662,13 @@
     460,
     241
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__developer_quality_retorno__boca_aberta.webp",
+   "pos": [
+    461,
+    243
+   ]
   }
  },
  "images/evolucao/figurinos/developer_quality_retorno_positive.png": {
@@ -6451,6 +6773,13 @@
    "pos": [
     445,
     181
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__developer_test_retorno__boca_aberta.webp",
+   "pos": [
+    474,
+    227
    ]
   }
  },
@@ -6616,10 +6945,10 @@
    ]
   },
   "boca": {
-   "arquivo": "images/rostos/figurinos__emily_campo_thinking__boca.webp",
+   "arquivo": "images/rostos/figurinos__emily_campo_thinking__boca_aberta.webp",
    "pos": [
-    453,
-    341
+    417,
+    285
    ]
   }
  },
@@ -6657,10 +6986,10 @@
  },
  "images/evolucao/figurinos/joice_casual_preto_positive.png": {
   "boca": {
-   "arquivo": "images/rostos/figurinos__joice_casual_preto_positive__boca.webp",
+   "arquivo": "images/rostos/figurinos__joice_casual_preto_positive__boca_fechada.webp",
    "pos": [
-    469,
-    322
+    426,
+    219
    ]
   }
  },
@@ -7014,11 +7343,25 @@
     518,
     263
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__st_mentora_retorno__boca_aberta.webp",
+   "pos": [
+    521,
+    266
+   ]
   }
  },
  "images/evolucao/figurinos/st_mentora_retorno_positive.png": {
   "boca": {
    "arquivo": "images/rostos/figurinos__st_mentora_retorno_positive__boca.webp",
+   "pos": [
+    518,
+    263
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__st_mentora_retorno_positive__boca_aberta.webp",
    "pos": [
     518,
     263
@@ -7055,6 +7398,13 @@
     513,
     180
    ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__st_mobile_retorno__boca_aberta.webp",
+   "pos": [
+    507,
+    183
+   ]
   }
  },
  "images/evolucao/figurinos/st_mobile_retorno_positive.png": {
@@ -7062,6 +7412,13 @@
    "arquivo": "images/rostos/figurinos__st_mobile_retorno_positive__boca.webp",
    "pos": [
     512,
+    180
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/figurinos__st_mobile_retorno_positive__boca_aberta.webp",
+   "pos": [
+    505,
     180
    ]
   }
@@ -7271,6 +7628,13 @@
    "pos": [
     499,
     197
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/harmonizacao__lorena_original_positive__boca_aberta.webp",
+   "pos": [
+    501,
+    199
    ]
   }
  },
@@ -7511,6 +7875,13 @@
    "pos": [
     1036,
     147
+   ]
+  },
+  "boca_aberta": {
+   "arquivo": "images/rostos/pessoas__bento_passeio__boca_aberta.webp",
+   "pos": [
+    1039,
+    151
    ]
   }
  },

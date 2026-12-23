@@ -66,7 +66,10 @@ testsuite rostos_vivos:
                 assert renpy.loadable(arquivo), arquivo
                 largura, altura = renpy.image_size(arquivo)
                 # Olhos fechados no desenho: só a boca mexe. Paulo não tem falas: só pisca.
-                assert set(pecas) in ({"olhos", "boca"}, {"boca"}) or arquivo.endswith("/paulo.png"), arquivo
+                # Uma forma de boca a mais, e só uma, em quem só mostrava os dentes cerrados.
+                extras = set(pecas) & {"boca_aberta", "boca_dentes"}
+                assert len(extras) <= 1, arquivo
+                assert set(pecas) - extras in ({"olhos", "boca"}, {"boca"}) or arquivo.endswith("/paulo.png"), arquivo
                 for p in pecas.values():
                     assert renpy.loadable(p["arquivo"]), p["arquivo"]
                     l, a = renpy.image_size(p["arquivo"])
@@ -104,6 +107,21 @@ testsuite rostos_vivos:
             assert r.fala_dela()
             RostoVivo.falante = "favor_sergio"
             assert not r.fala_dela()
+
+    testcase dentes_cerrados_so_de_passagem:
+        python:
+            RostoVivo.falante = "st_mentora"
+            for extra, dentes in (("boca_aberta", None), ("boca_dentes", "boca_dentes")):
+                peca = {"arquivo": "images/characters/helena/neutral.png", "pos": [0, 0]}
+                r = RostoVivo("images/characters/helena/neutral.png", {"boca": peca, extra: peca}, "x", "st_mentora")
+                RostoVivo.fala = (0.0, 8.0)
+                visto = [(r.trocas(i * 0.01)[0] or [None])[0] for i in range(800)]
+                assert {v for v in visto} == set(r.formas.values()), extra
+                assert visto.count(dentes) < 0.2 * len(visto), extra
+                # Nem a boca aberta nem a fechada domina.
+                assert all([visto.count(f) > 0.3 * len(visto) for f in r.formas.values() if f != dentes]), extra
+                assert r.trocas(8.01)[0] == [], extra
+            RostoVivo.fala = (0.0, 0.0)
 
     testcase boca_so_de_quem_fala_e_frente_por_cenario:
         run Jump("rw_rostos_cena")

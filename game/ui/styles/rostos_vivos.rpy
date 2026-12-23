@@ -11,6 +11,8 @@
 #
 # Piscar: intervalos sorteados por personagem, às vezes duplo. A agenda é da
 # personagem e não da pose, então trocar de expressão não recomeça o piscar.
+# Quem só mostrava os dentes cerrados tem uma forma a mais (ver RostoVivo.formas),
+# e a fala passa a alternar fechada e aberta, com os dentes de vez em quando.
 # Boca: só na fala da própria personagem e pelo tempo de dizer o texto; depois
 # volta ao desenho original, mesmo com a caixa ainda aberta.
 # "Movimento dos personagens: não" mostra só o desenho original.
@@ -44,10 +46,24 @@ init -1 python:
         i = _rv_bisect.bisect_right(agenda, t)
         return i % 2 == 1, (agenda[i] if i < len(agenda) else ciclo + agenda[0]) - t
 
+    def _rv_fala_formas(ciclo):
+        """[(instante, forma)] da fala com três formas: f fechada, a aberta, d dentes."""
+        r = _rv_random.Random(11)
+        t, formas, antes = 0.06, [(0.0, "f")], "f"
+        while t < ciclo - 0.2:
+            # Os dentes só aparecem de passagem, depois da boca aberta.
+            forma = {"f": "a", "d": "f"}.get(antes) or ("d" if r.random() < 0.35 else "f")
+            formas.append((t, forma))
+            t += {"f": r.uniform(0.09, 0.2), "a": r.uniform(0.1, 0.18), "d": r.uniform(0.07, 0.1)}[forma]
+            antes = forma
+        formas.append((t, "f"))
+        return formas
+
     class RostoVivo(renpy.Displayable):
         PISCAR = 90.0
         FALAR = 8.0
         fala_agenda = _rv_agenda(7, FALAR - 0.4, (0.05, 0.1), lambda r: (r.uniform(0.09, 0.17), r.uniform(0.08, 0.2)))
+        fala_formas = _rv_fala_formas(FALAR)
         # (início, duração) da fala atual. Na classe: não entra em save nem rollback.
         fala = (0.0, 0.0)
         falante = None
@@ -60,6 +76,12 @@ init -1 python:
             self.quem = quem
             self.base = Image(arquivo)
             self.pecas = {nome: (Image(p["arquivo"]), tuple(p["pos"])) for nome, p in pecas.items()}
+            # Recorte de cada forma (None é o desenho original). Sem forma a mais, a boca só alterna.
+            self.formas = None
+            if "boca_aberta" in self.pecas:
+                self.formas = {"f": "boca", "a": "boca_aberta", "d": None}
+            elif "boca_dentes" in self.pecas:
+                self.formas = {"f": None, "a": "boca", "d": "boca_dentes"}
             self.agenda = _rv_agenda(quem or tag or arquivo, self.PISCAR - 7, (0.8, 4.0), _rv_piscadas)
 
         def fala_dela(self):
@@ -83,9 +105,15 @@ init -1 python:
             inicio, duracao = RostoVivo.fala
             t = agora - inicio
             if "boca" in self.pecas and 0 <= t < duracao and self.fala_dela():
-                trocada, falta = _rv_estado(self.fala_agenda, self.FALAR, t)
-                if trocada:
-                    mostra.append("boca")
+                if self.formas:
+                    i = _rv_bisect.bisect_right(self.fala_formas, (t, "z")) - 1
+                    peca = self.formas[self.fala_formas[i][1]]
+                    falta = (self.fala_formas[i + 1][0] if i + 1 < len(self.fala_formas) else self.FALAR) - t
+                else:
+                    trocada, falta = _rv_estado(self.fala_agenda, self.FALAR, t)
+                    peca = "boca" if trocada else None
+                if peca:
+                    mostra.append(peca)
                 falta = min(falta, duracao - t)
                 espera = falta if espera is None else min(espera, falta)
             return mostra, espera

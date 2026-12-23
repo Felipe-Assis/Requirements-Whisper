@@ -15,6 +15,7 @@ Branch `evolucao25d-final`, criada da `main` em `dd2e5aac`. Mais novo no topo. U
 | 7 | `evolucao25d-joice` | `aeac8f4a` | `3a9a399c` |
 | 8 | `evolucao25d-joice`, com as poses refeitas | `a755dbc7` | `f9f4dd3b` |
 | 9 | `evolucao25d-joice`, só o changelog | `33f6aa59` | `e1527c7d` |
+| 10 | `evolucao25d-joice`, manifesto de som | `9b744d12` | `03996c16` |
 
 ## O que foi corrigido na junção
 
@@ -42,6 +43,16 @@ Branch `evolucao25d-final`, criada da `main` em `dd2e5aac`. Mais novo no topo. U
 | Joice só aparecia sentada nos encontros da semana | recebe de pé no café, no sofá e no tapete, senta em seguida, e se despede de pé no campus; corte com escuro curto, sem fundir as poses, e sem mudar falas (`86569965`) |
 | Rafa bocejando em todas as falas do jantar e no mapa | pose acordada nova, `amigo/neutral.png`; o bocejo fica na `st_03` (`ff92d3fa`) |
 | Risadas de Joice e 47 retratos parados | piscam e mexem a boca na caixa de fala; no chat só piscam; a grade de contatos e o mapa seguem parados (`ff92d3fa`) |
+| Fala com dentes cerrados quase o tempo todo em 60 das 485 poses | terceira forma de boca (`boca_aberta` ou `boca_dentes` em `rostos.json`): os dentes ficam em 12% da fala; `tools/rostos/bocas.py` gera e recorta |
+| 37 trocas que fundiam duas poses da mesma pessoa, vistas na branch de Joice | já corrigidas pelos grupos Startup, corporativo e Saúde antes da junção; restavam 3, nas reações do documento, corrigidas em `067a1623`. `tools/test_fusoes.py` agora lê a história inteira e as telas, com todas as personagens |
+| Resto de recorte na borda esquerda de três retratos (`co_mentora`, `developer_project`, `developer_quality`), visível na caixa de fala | apagado |
+| Lorena sentada virava a pose em pé no mesmo lugar, na inspeção da st_11 | continua sentada (`067a1623`) |
+| 35 planos da Startup, do corporativo e das fachadas fora do manifesto de som, o que reprovava `tools/audio/test_bindings.py` | declarados com o som que já tocavam (`0d257f31`) |
+
+Peças de boca retiradas de `game/images/rostos/` porque a nova forma tomou o lugar delas e nada mais as usa:
+`developer_quality__mesa_serious`, `developer_quality__mesa_thinking`, `developer_requirements__mesa_serious`,
+`developer_requirements__mesa_thinking`, `figurinos__emily_campo_thinking`, `figurinos__joice_casual_preto_positive` e
+`st_mobile__thinking` (todas `__boca.webp`; a última versão está no commit `ff92d3fa`).
 
 ## Poses novas comparadas com as originais
 
@@ -65,3 +76,14 @@ Reprovadas na comparação e o que foi feito:
 | `co_legado chegada` | um pouco mais magro; caso de fronteira | redesenhada |
 | Demais poses de lugar de Joice (café, HD, celular, escrivaninha, laboratório, mural, tapete) | refeitas a pedido do dono junto com as duas acima | redesenhadas e conferidas ao lado das originais |
 | `doutora_2 mesa_*` | contorno mais grosso e pele mais viva que as da original | redesenhada |
+
+## Conferências no estado final
+
+RESULTADOS
+
+## Pendências
+
+- Topo do cabelo de Lorena e de Bia fica um pouco atrás da faixa do lugar, no bandejão.
+- A história da Startup usa o coworking do pôr do sol a partir de 13h40; no tempo livre ele só entra às 16h.
+- Os prints da campanha no guia visual são anteriores à evolução 2.5D; os dos favores foram refeitos.
+- `mainquest_documentos` tem dois casos que falham desde a `main`: esperam menus que hoje vêm depois de um documento na tela.
