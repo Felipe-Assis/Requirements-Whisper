@@ -165,3 +165,56 @@ label im_saude_s7_conversar_doutora_1:
     hide doutora_1
     with dissolve
     return
+
+
+# Conversar com Mateus, semana 7: o fio dele, como sempre, e depois um convite opcional.
+label im_saude_s7_conversar_developer_security:
+    call im_saude_conversar_developer_security from _im_saude_s7_fio_security
+    call im_saude_s7_ensaio from _im_saude_s7_ensaio
+    return
+
+
+# "Uma hora sem sistema": ensaio no papel, sem recompensa e sem efeito em outra cena.
+label im_saude_s7_ensaio:
+    show developer_security serious at sa_lugar(center_zoom)
+    with dissolve
+    developer_security "Vou ao Instituto agora. Marquei com a Sônia uma hora sem sistema. De mentira. Quer ver o começo?"
+    menu (tipo="conversa"):
+        "O que você responde?"
+        "Ir com ele até a recepção":
+            pass
+        "Deixar para outro dia":
+            developer_security "Tudo bem. O papel eu trago de volta e te mostro."
+            hide developer_security
+            with dissolve
+            return
+    hide developer_security
+    $ cam25_corta()
+    $ cenario_exibir("saude_recepcao")
+    # Câmera 2D: na 2.5D ela sairia de trás do balcão, que faz parte do fundo.
+    $ npc_encontro_registrar("saude_npc_recepcao")
+    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()
+    show developer_security serious at clinica_enquadramento(right_zoom)
+    with fade
+    "{i}Na recepção do Instituto, [NOME_DEVELOPER_SECURITY] apaga a tela do balcão e põe uma pasta azul em cima do teclado.{/i}"
+    $ cam_foco(0.32, 1.12, t=1.8)
+    developer_security "O sistema caiu. É de mentira, pode respirar. Quem é o próximo da fila?"
+    show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao
+    $ cam_foco(0.56, 1.22, t=1.8)
+    saude_npc_recepcao "O próximo é o seu Antônio, retorno das quatro. Eu sei porque eu imprimi a agenda hoje cedo. Isso vale?"
+    developer_security "Isso é a resposta certa. Todo dia, antes de abrir, a agenda no papel."
+    "{i}Sônia anota nome, hora e telefone numa ficha. A fila anda. Ninguém na sala de espera percebe a tela apagada.{/i}"
+    saude_npc_recepcao "E depois? Quem passa isso para o sistema?"
+    $ cam_foco(0.32, 1.12, t=1.8)
+    show developer_security thinking at clinica_enquadramento(right_zoom)
+    developer_security "Boa pergunta. Não estava escrito. Agora está: quem voltar primeiro digita, e outra pessoa confere."
+    show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao
+    saude_npc_recepcao "Então deixa a pasta aqui. Se cair de verdade, eu já sei onde ela mora."
+    show developer_security serious at clinica_enquadramento(right_zoom)
+    developer_security "Um dia cai. Defeito, ataque, falta de luz. O paciente continua chegando igual."
+    $ cam_reset(0)
+    hide saude_npc_recepcao
+    hide developer_security
+    $ im_mostrar_local({"poi": im_local})
+    with fade
+    return
