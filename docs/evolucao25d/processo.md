@@ -171,3 +171,11 @@ O plano próximo é montado assim:
 Fotos da sequência: `python tools/evolucao25d/capturar_escritorios.py <pasta> [--anima]`. Teste: `escritorios_profundidade`.
 Custo: 15 imagens (2 artes-chave refeitas por causa do móvel reto), 498.223 tokens no log do Codex. Juntar os
 dois planos não gerou imagem nova.
+
+## Figurantes
+
+Pessoa pintada no fundo segue o traço do elenco: contorno escuro, cor chapada e uma sombra em cel. Os
+atendentes dos três cafés de rua (dez horários) e os passageiros da rua à noite eram realistas e foram
+redesenhados em 22/12/2026. Prompts em `prompts/figurantes.json` (a folha `rua_meio_cel` substitui a
+`rua_meio` de `prompts/casa-rua.json`); `tools/cenarios/figurantes.py` leva o mesmo atendente para todos os
+horários, só na área da pessoa e com a luz de cada um.

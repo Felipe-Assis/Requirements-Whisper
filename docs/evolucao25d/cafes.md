@@ -1,6 +1,6 @@
 # Cafés e refeitórios
 
-Piloto de 22/12/2026, à espera da aprovação do dono: o café da empresa (cenas 8 e 20) e o refeitório do
+Piloto de 22/12/2026, aprovado pelo dono: o café da empresa (cenas 8 e 20) e o refeitório do
 Instituto (cena 11), só de dia. As visitas do tempo livre continuam com os fundos antigos.
 
 ## Dois planos do mesmo lugar
