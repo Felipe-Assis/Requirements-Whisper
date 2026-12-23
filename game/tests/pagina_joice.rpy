@@ -388,6 +388,39 @@ testsuite pagina_joice:
         keysym "K_ESCAPE"
         advance until "Depois da tela."
 
+    # A predição monta a tela antes da hora: isso não pode criar uma pintura no save.
+    testcase atelie_desenhar_a_tela_nao_grava:
+        $ rw_pj_prepara("bilhetes")
+        run Function(renpy.display.screen.predict_screen, "atelie_tela")
+        assert eval atelie_versoes == {}
+
+    testcase atelie_borracha_tira_a_cor_da_conta:
+        python hide:
+            v = atelie_nova("bruxa_lua")
+            linha = [(x, 420) for x in range(150, 451, 10)]
+            def passa(v, tipo, pontos, largura=26, **extra):
+                v["gestos"].append(dict({"tipo": tipo, "camada": 0, "area": "", "largura": largura, "textura": "marcador", "pontos": pontos}, **extra))
+            passa(v, "pincel", linha, cor="#c8202f")
+            passa(v, "pincel", [(x, y + 200) for x, y in linha], cor="#1f55b0")
+            assert atelie_usadas(v) == {"#c8202f", "#1f55b0"}
+            # Metade apagada ainda se vê; outra camada não apaga esta.
+            passa(v, "borracha", linha[:12], 60)
+            passa(v, "borracha", linha, 60, camada=1)
+            assert atelie_usadas(v) == {"#c8202f", "#1f55b0"}
+            passa(v, "borracha", linha, 60)
+            assert atelie_usadas(v) == {"#1f55b0"}
+            # Pintar de novo por cima volta a contar, e desfazer também.
+            passa(v, "pincel", linha, cor="#f4bd14")
+            assert atelie_usadas(v) == {"#1f55b0", "#f4bd14"}
+            del v["gestos"][-2:]
+            assert atelie_usadas(v) == {"#c8202f", "#1f55b0"}
+            # O balde apagado inteiro deixa de responder ao pedido do cliente.
+            v = atelie_nova("bruxa_lua")
+            v["gestos"].append({"tipo": "balde", "camada": 0, "area": "lua", "cor": "#f4bd14", "textura": "marcador"})
+            assert atelie_cor_da_area(v, "lua") == "#f4bd14"
+            passa(v, "borracha", [(x, y) for y in range(0, 866, 40) for x in range(0, 601, 60)], 90)
+            assert atelie_cor_da_area(v, "lua") is None
+
     testcase atelie_pinta_desfaz_e_guarda:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior

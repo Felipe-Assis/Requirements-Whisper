@@ -470,10 +470,13 @@ init python:
         e["ajuda"] = __("Ajuda {n} de 3 · {nome}: {assunto}").format(n=e["passo"], nome=__(PAGINA_GENTE[falha["quem"]][0]), assunto=__(falha["titulo"])) + "\n" + passos[e["passo"] - 1]
 
     # ---- 3. O ateliê: critérios, falas e peças ----
-    def atelie_versao(obra):
-        if obra not in atelie_versoes:
-            atelie_versoes[obra] = atelie_nova(obra)
-        return atelie_versoes[obra]
+    def atelie_versao(obra, em_branco=None):
+        """Só consulta: a tela é montada também na predição, e isso não pode mexer no save."""
+        return atelie_versoes.get(obra) or em_branco or atelie_nova(obra)
+
+    def atelie_poe_na_mesa(m):
+        """Ao abrir o desenho, a folha em branco da mesa passa a ser a versão dele."""
+        atelie_versoes.setdefault(m["obra"], m["em_branco"])
 
     def atelie_abertos():
         """Os croquis vêm primeiro; a bruxa e as tulipas chegam com a história."""
