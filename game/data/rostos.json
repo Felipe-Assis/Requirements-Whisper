@@ -243,15 +243,15 @@
   "olhos": {
    "arquivo": "images/rostos/co_legado__chegada__olhos.webp",
    "pos": [
-    436,
-    115
+    441,
+    130
    ]
   },
   "boca": {
    "arquivo": "images/rostos/co_legado__chegada__boca.webp",
    "pos": [
-    500,
-    207
+    475,
+    195
    ]
   }
  },
@@ -1315,15 +1315,15 @@
   "olhos": {
    "arquivo": "images/rostos/developer_requirements__entrevista_neutral__olhos.webp",
    "pos": [
-    373,
-    426
+    374,
+    425
    ]
   },
   "boca": {
    "arquivo": "images/rostos/developer_requirements__entrevista_neutral__boca.webp",
    "pos": [
-    413,
-    502
+    406,
+    486
    ]
   }
  },
@@ -1332,14 +1332,14 @@
    "arquivo": "images/rostos/developer_requirements__entrevista_positive__olhos.webp",
    "pos": [
     374,
-    427
+    426
    ]
   },
   "boca": {
    "arquivo": "images/rostos/developer_requirements__entrevista_positive__boca.webp",
    "pos": [
-    411,
-    482
+    406,
+    487
    ]
   }
  },
@@ -1347,15 +1347,15 @@
   "olhos": {
    "arquivo": "images/rostos/developer_requirements__entrevista_thinking__olhos.webp",
    "pos": [
-    374,
-    428
+    368,
+    431
    ]
   },
   "boca": {
    "arquivo": "images/rostos/developer_requirements__entrevista_thinking__boca.webp",
    "pos": [
-    405,
-    482
+    419,
+    490
    ]
   }
  },
@@ -1667,15 +1667,15 @@
   "olhos": {
    "arquivo": "images/rostos/doutora_1__mesa_neutral__olhos.webp",
    "pos": [
-    883,
-    386
+    951,
+    374
    ]
   },
   "boca": {
    "arquivo": "images/rostos/doutora_1__mesa_neutral__boca.webp",
    "pos": [
-    900,
-    457
+    965,
+    445
    ]
   }
  },
@@ -1683,15 +1683,15 @@
   "olhos": {
    "arquivo": "images/rostos/doutora_1__mesa_serious__olhos.webp",
    "pos": [
-    890,
-    401
+    965,
+    403
    ]
   },
   "boca": {
    "arquivo": "images/rostos/doutora_1__mesa_serious__boca.webp",
    "pos": [
-    936,
-    473
+    993,
+    463
    ]
   }
  },
@@ -1699,15 +1699,15 @@
   "olhos": {
    "arquivo": "images/rostos/doutora_1__mesa_thinking__olhos.webp",
    "pos": [
-    873,
-    393
+    950,
+    374
    ]
   },
   "boca": {
    "arquivo": "images/rostos/doutora_1__mesa_thinking__boca.webp",
    "pos": [
-    891,
-    461
+    964,
+    446
    ]
   }
  },
@@ -6147,15 +6147,15 @@
   "olhos": {
    "arquivo": "images/rostos/aline__faixa__olhos.webp",
    "pos": [
-    444,
-    108
+    451,
+    106
    ]
   },
   "boca": {
    "arquivo": "images/rostos/aline__faixa__boca.webp",
    "pos": [
-    523,
-    191
+    520,
+    192
    ]
   }
  },
@@ -6243,15 +6243,15 @@
   "olhos": {
    "arquivo": "images/rostos/nara__mesa__olhos.webp",
    "pos": [
-    1239,
-    166
+    1221,
+    227
    ]
   },
   "boca": {
    "arquivo": "images/rostos/nara__mesa__boca.webp",
    "pos": [
-    1351,
-    328
+    1322,
+    375
    ]
   }
  },
