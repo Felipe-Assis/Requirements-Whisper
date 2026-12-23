@@ -195,7 +195,15 @@ init 2 python:
     def st_lugar(nome):
         """Posição de um lugar do plano em cena."""
         dados = cenario_plano()
-        x, z, desce = (tuple(dados["lugares"][nome]) + (0,))[:3]
+        lugar = dados.get("lugares", {}).get(nome)
+        if not lugar:
+            # Save de antes destes planos ou salto para o meio da cena: há outro cenário na tela.
+            x = next(p["lugares"][nome][0] for p in PLANOS_STARTUP.values() if nome in p["lugares"])
+            lado = "esquerda" if x < 700 else "direita" if x > 1220 else "centro"
+            if not dados:
+                return planos_pessoa({"esquerda": 480, "centro": 960, "direita": 1440}[lado], 1240, 0.735)
+            lugar = dados["pos"][lado]
+        x, z, desce = (tuple(lugar) + (0,))[:3]
         horizonte, por_zoom = dados["piso"]
         return planos_pessoa(x, int(horizonte + (por_zoom + desce) * z), z)
 
@@ -208,8 +216,7 @@ init 2 python:
         a, b = ponto(de), ponto(para)
         return st_passo(a["x"], a["y"], a["z"], b["x"], b["y"], b["z"], t if im_animacoes_ligadas() else 0)
 
-    # Telão visto da coxia (demoday_telao, informacoes_cenarios.rpy).
-    # Visto pela câmera 2.5D, ele recua com a parede.
+    # Telão visto da coxia (demoday_telao, informacoes_cenarios.rpy): na câmera 2.5D, recua com a parede.
     CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("demoday_slide",)
     ST_COXIA_TELAO = ((1412, 258), (1823, -156), (1823, 666), (1412, 532))
 

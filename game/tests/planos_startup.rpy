@@ -23,12 +23,20 @@ testsuite planos_startup:
         assert eval st_anda("longe", "corredor").context.context["t"] == (1.1 if im_animacoes_ligadas() else 0)
         $ _preferences.transitions = rw_ps_pref
 
+    testcase lugar_em_cenario_de_save_antigo:
+        # O save guarda o cenário de antes; a cena continua pedindo o lugar do plano novo.
+        parameter fundo = ["casarao_reuniao_dia", "startup_coworking_manha", "quarto_noite"]
+        run Jump("ps_auditorio")
+        pause until "Plateia acesa"
+        $ renpy.scene()
+        $ renpy.show("bg " + fundo)
+        assert eval all(200 <= st_lugar(n).context.context["x"] <= 1720 for p in PLANOS_STARTUP.values() for n in p["lugares"])
+
     testcase auditorio_escurece_com_as_cadeiras:
         run Jump("ps_auditorio")
         pause until "Plateia acesa"
         assert eval renpy.showing("cenario_meio")
-        advance
-        pause until "Plateia escura"
+        advance until "Plateia escura"
         assert eval renpy.showing("cenario_meio") and renpy.showing("bg demo_day_auditorio")
         assert eval all(renpy.get_at_list(t, layer="master") for t in ("bg", "cenario_meio"))
 
