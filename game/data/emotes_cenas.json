@@ -226,7 +226,7 @@
    "reason": "Agradece por levarem o trabalho dela a sério."
   },
   {
-   "source": "game/story/joice.rpy:389",
+   "source": "game/story/joice.rpy:418",
    "speaker": "joice",
    "character": "joice",
    "emote": "constrangimento",
@@ -326,7 +326,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/joice.rpy:357",
+   "source": "game/story/joice.rpy:380",
    "speaker": "joice",
    "character": "joice",
    "emote": "ideia",

@@ -669,14 +669,14 @@
     "text": "Está bem. Eu guardo os desenhos e fico aqui com você.",
     "reaction": "concordancia_aham",
     "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
-    "source": "game/story/joice.rpy:268"
+    "source": "game/story/joice.rpy:279"
   },
   {
     "character": "joice",
     "text": "Eu também. Até ficar olhando essas folhas fica melhor com você aqui.",
     "reaction": "concordancia",
     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
-    "source": "game/story/joice.rpy:398"
+    "source": "game/story/joice.rpy:427"
   },
   {
     "character": "favor_nina",
@@ -1452,7 +1452,7 @@
     "text": "Aquela parece uma bolsa que eu teria vergonha de vender.",
     "reaction": "risadinha",
     "reason": "Bolsa que teria vergonha de vender.",
-    "source": "game/story/joice.rpy:311",
+    "source": "game/story/joice.rpy:326",
     "curation": "e7-20261114"
   },
   {

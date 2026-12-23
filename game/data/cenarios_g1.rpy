@@ -160,10 +160,13 @@ init 7 python:
             renpy.show("joice_movel", what=renpy.displayable(arquivo), zorder=2)
 
     def joice_enquadramento():
+        """O lugar de Joice na cena. Toda pose repete este `at`: um save antigo voltaria com ela solta."""
         if store.joice_lugar:
             return planos_pessoa(*JOICE_LUGARES[store.joice_lugar][3:6])
         if store.im_local == "joice_casa":
             return g1_pe(1330, 0.66)
+        if store.im_local == "joice_passeio":
+            return g1_pe(1010, 0.74)
         return campus_enquadramento()
 
     def joice_aproxima():

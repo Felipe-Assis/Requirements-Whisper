@@ -203,6 +203,8 @@ label scene_18_codificacao_implementacao:
         "{i}Quando o despertador toca, parece que você acabou de deitar. O módulo está entregue, mas o cansaço cobra o preço: [NOME_DEVELOPER_TEST] já avisou no grupo que encontrou falhas para corrigir.{/i}"
         "{i}A noite em claro rendeu código, mas também os erros que só a pressa e o sono deixam passar.{/i}"
 
+    call joice_projeto_saude from _joice_projeto_saude
+
     window hide
     pause 1.1
     window show

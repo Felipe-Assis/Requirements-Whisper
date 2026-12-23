@@ -266,6 +266,7 @@ label co_16_codificacao:
 
     # Tempo livre da semana 6 (gancho B): sexta à tarde, antes do cartão.
     call im_intermissao(6) from _im_corporativo_s6
+    call joice_projeto_corporativo from _joice_projeto_corporativo
 
     scene black
     with fade

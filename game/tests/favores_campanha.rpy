@@ -12,7 +12,7 @@ init python:
     import json as _rw_json
     import os as _rw_os
 
-    # Quatro conjuntos cobrem os 14 favores: cabem no tempo livre das semanas 3 a 8.
+    # Os conjuntos cobrem os favores: cabem no tempo livre das semanas 3 a 8.
     RW_COV_CONJUNTOS = {
         "A": ["jantar", "mostra", "prova"],
         "B": ["portfolio", "catalogo", "academia", "feira", "varal_chuva"],
@@ -23,10 +23,11 @@ init python:
         # Campus pelo avesso e jardim sozinhos (sobra tempo na semana 8) e as duas variantes da foto.
         "F": ["campus_avesso", "jardim"],
         "G": ["foto_joice:preparar:cafe", "foto_joice:retorno", "foto_joice:continuidade"],
+        "I": ["versoes_joice"],
         "H": ["foto_joice:preparar:curto", "foto_joice:retorno", "foto_joice:continuidade"],
     }
     RW_COV_EXCLUIR = {"E": ["concurso_joice:evento"]}
-    RW_COV_COM_JOICE = ("D", "E", "F", "G", "H")
+    RW_COV_COM_JOICE = ("D", "E", "F", "G", "H", "I")
 
     # Sem isto o piloto reveza as opções de um mesmo menu e acaba adiando ou recusando convites;
     # aqui o objetivo é percorrer cada favor até o fim. Recusar e adiar têm testes próprios.
@@ -119,7 +120,7 @@ testsuite favores_campanha:
 
     testcase matriz_campanha:
         parameter rota = ["saude", "startup", "corporativo"]
-        parameter conjunto = ["A", "B", "C", "D", "E", "F", "G", "H"]
+        parameter conjunto = ["A", "B", "C", "D", "E", "F", "G", "H", "I"]
         $ autopiloto.ligar(rota, "primeira", forcar=RW_COV_FORCAR, mapa="favores", favores=[a for a in autopiloto.alvos_de(RW_COV_CONJUNTOS[conjunto]) if a not in RW_COV_EXCLUIR.get(conjunto, [])], pausar=True, joice=(conjunto in RW_COV_COM_JOICE))
         run Start()
         pause until eval autopiloto.ap.pausado or autopiloto.terminou() timeout 1200

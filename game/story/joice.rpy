@@ -257,15 +257,30 @@ label joice_semana_4:
         "Admitir que hoje precisa só de companhia":
             $ joice_escolha = "pausa"
             show expression joice_sprite("caring") as joice at joice_enquadramento()
-            $ joice_aproxima()
+            $ renpy.dynamic("joice_de_pe")
+            $ joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"
+            if joice_de_pe:
+                # Ela se levanta e dá a volta na mesa; o abraço é um convite.
+                $ campus_corte("quadro")
+                show joice abraco_neutral at g1_pe(980, 0.70)
+                with corte_g1
+                $ cam25_foco(0.51, 0.22, z=1.20, t=2.2, desfoque=5.0)
+            else:
+                $ joice_aproxima()
             joice "Então eu fico aqui. Quer um abraço ou só companhia quietinha do seu lado?"
             menu (tipo="conversa"):
                 "Aceitar um abraço":
                     $ joice_escolha = "abraco"
+                    if joice_de_pe:
+                        $ cam25_foco(0.51, 0.24, z=1.42, t=2.4, desfoque=8.0)
                     "{i}Vocês se abraçam por um instante. Ela espera você se afastar antes de perguntar se quer sentar.{/i}"
                 "Preferir só a companhia":
                     $ joice_escolha = "companhia"
                     joice "Está bem. Eu guardo os desenhos e fico aqui com você."
+            if joice_de_pe:
+                $ campus_corte("mesa")
+                show expression joice_sprite("caring") as joice at joice_enquadramento()
+                with corte_g1
         "Perguntar como ela escolheu o que adiar":
             $ joice_escolha = "ouvir"
             joice "Fiquei com o que eu tinha combinado de verdade. O resto era uma promessa que eu tinha feito na minha cabeça e ninguém mais sabia."
@@ -335,6 +350,14 @@ label joice_semana_6:
     $ joice_aproxima()
     joice "Eu tinha medo de simplificar e parecer que tinha trabalhado menos. Mas foi justamente o trabalho que me deixou tirar isso."
     call joice_olhar_caderno from _joice_caderno_s6
+    if im_local == "joice_casa" and joice_roupa() == "casa":
+        # Do tapete, com o desenho na mão, para a mesa dela; a sala volta no fim, com a escolha da música.
+        $ joice_plano("joice_escrivaninha")
+        $ joice_lugar = "escrivaninha"
+        show expression joice_sprite("thinking") as joice at joice_enquadramento()
+        with corte_g1
+        $ joice_camera()
+        pause 0.4
     menu (tipo="conversa"):
         "Pedir que ela conte a decisão que deu mais trabalho":
             $ joice_escolha = "ouvir"
@@ -362,6 +385,12 @@ label joice_semana_6:
     show expression joice_sprite("neutral") as joice at joice_enquadramento()
     $ joice_camera()
     joice "Hoje consegui parar numa versão. Amanhã ainda posso mudar de ideia, mas não vou passar a noite mexendo só para sentir que mereci descansar."
+    if joice_lugar == "escrivaninha":
+        $ joice_plano("casa")
+        $ joice_lugar = ""
+        show expression joice_sprite("positive") as joice at joice_enquadramento()
+        with corte_g1
+        $ joice_camera()
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     joice "Quer escolher uma música antes de ir? Agora essa é a decisão mais difícil da mesa."
     return
@@ -427,6 +456,17 @@ label joice_semana_8:
             $ joice_escolha = "pausa"
             show expression joice_sprite("neutral") as joice at joice_enquadramento()
             joice "A gente vai conversando. Pega seu copo, que eu já estou pronta para brindar."
+    if favor_estado("versoes_joice")["concluido"]:
+        show expression joice_sprite("neutral") as joice at joice_enquadramento()
+        joice "E está tudo copiado. Testei hoje cedo: abri a cópia no computador da biblioteca antes de comprar os copos."
+    if current_route() in joice_projetos:
+        show expression joice_sprite("neutral") as joice at joice_enquadramento()
+        if current_route() == "saude":
+            joice "E a Dona Amparo, como vai? Ainda tem noventa e sete, espero."
+        elif current_route() == "startup":
+            joice "Contei para a turma que testei um aplicativo parada, olhando para um garfo. Ninguém acreditou que eu ajudei."
+        else:
+            joice "Se encontrar o [NOME_CO_SOLICITANTE], pergunta da alça do colete. Eu costurei, mas quem diz se ficou bom é ele."
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     $ g1_escurece("j5_casa" if im_local == "joice_casa" else "j5_campus")
     $ cg_mostrar("j5_casa" if im_local == "joice_casa" else "j5_campus")
