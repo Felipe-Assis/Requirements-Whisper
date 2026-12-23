@@ -82,7 +82,7 @@ init 5 python:
     FAVORES_SEMANA_INICIAL = 3
     FAVORES_BLOCOS = ("principal", "legado")
     FAVORES_ORDEM = list(FAVORES)
-    FAVORES_COM_JOICE = ("concurso_joice", "campus_avesso", "foto_joice", "versoes_joice", "pagina_joice")
+    FAVORES_COM_JOICE = ("concurso_joice", "campus_avesso", "foto_joice", "versoes_joice", "pagina_joice", "conta_sopa", "camisas", "plaquinha")
     # A continuidade destes dois é uma conversa ("achou um canto para o presente?"), não uma visita
     # reservada: as histórias não oferecem reserva e é ali que o presente vai para o quarto ou a mochila.
     FAVORES_CONTINUIDADE_CONVERSA = ("varal_chuva", "foto_joice")
@@ -207,6 +207,9 @@ init 5 python:
         "versoes_joice": {"preparar": "campus_sala", "retorno": "favor_cafe_esquina", "continuidade": "favor_joice_mesa"},
         "pagina_joice": {"preparar": "campus_sala", "catalogo": "favor_cafe_esquina", "cor": "favor_joice_mesa", "bilhetes": "campus_sala",
                          "painel": "campus_sala", "robo": "favor_joice_mesa", "continuidade": "favor_pontes_entrada"},
+        "conta_sopa": {"preparar": "favor_republica_cozinha", "retorno": "favor_republica_cozinha", "continuidade": "favor_republica_cozinha"},
+        "camisas": {"preparar": "favor_mercado_atelie", "retorno": "favor_aterro", "continuidade": "favor_mercado_atelie"},
+        "plaquinha": {"preparar": "favor_pontes_sala", "retorno": "favor_pontes_entrada", "continuidade": "favor_pontes_sala"},
     }
     # Etapas que Astra escreveu mas que não estão na lista de FAVORES_HISTORIAS.
     FAVORES_ETAPAS_EXTRA = {
@@ -247,6 +250,7 @@ init 5 python:
         "nara_zine": "portfolio", "sergio_folha_catalogo": "catalogo", "academia_cartao": "academia",
         "pontes_chave": "voluntariado", "pontes_caderno": "voluntariado", "bento_caderno_campo": "animais",
         "versoes_etiqueta": "versoes_joice", "pagina_peca": "pagina_joice",
+        "guto_conta_lapis": "conta_sopa", "danilo_etiqueta_a0": "camisas", "bento_plaquinha_teste": "plaquinha",
     }
     # Só o que é seu e não tem destino reservado pode sair numa troca.
     FAVORES_ITENS_TROCAVEIS = ("passe_colaborador", "amostra_tecido", "cine_cartao_programa",
@@ -305,6 +309,7 @@ init 5 python:
         "cine_cartao_programa": "mesa", "academia_cartao": "mesa", "campus_suporte_fotos": "parede",
         "bento_caderno_campo": "mesa", "pontes_caderno": "mesa",
         "versoes_etiqueta": "mesa", "pagina_peca": "mesa",
+        "guto_conta_lapis": "mesa", "danilo_etiqueta_a0": "mesa", "bento_plaquinha_teste": "mesa",
     }
     FAVORES_QUARTO_TAM = {"foto_joice_moldura": (170, 150), "foto_joice_bilhete": (150, 105),
                           "varal_impressao": (140, 95), "campus_suporte_fotos": (140, 95),
@@ -327,7 +332,7 @@ init 5 python:
     FAVORES_PESSOAS = {
         "npc_roommate": {"nome": NOME_NPC_ROOMMATE, "arquivo": "images/characters/amigo/neutral.png", "favores": ("jantar",)},
         "copa_tomas": {"nome": NOME_COPA_TOMAS, "arquivo": "images/characters/copa_tomas/a_prancheta.png", "favores": ("copa_aterro",)},
-        "copa_danilo": {"nome": NOME_COPA_DANILO, "arquivo": "images/characters/copa_danilo/a_papel.png", "favores": ("copa_aterro",)},
+        "copa_danilo": {"nome": NOME_COPA_DANILO, "arquivo": "images/characters/copa_danilo/a_papel.png", "favores": ("copa_aterro", "camisas")},
         "copa_renato": {"nome": NOME_COPA_RENATO, "arquivo": "images/characters/copa_renato/a_notebook.png", "favores": ("copa_aterro",)},
         "favor_celina": {"nome": NOME_FAVOR_CELINA, "arquivo": "images/favores/personagens/celina_portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("cineclube",)},
         "favor_helena": {"nome": NOME_FAVOR_HELENA, "arquivo": "images/characters/helena/neutral.png", "favores": ("mostra", "prova")},
@@ -335,11 +340,11 @@ init 5 python:
         "favor_sergio": {"nome": NOME_FAVOR_SERGIO, "arquivo": "images/characters/sergio/neutral.png", "favores": ("catalogo",)},
         "favor_malu": {"nome": NOME_FAVOR_MALU, "arquivo": "images/characters/malu/neutral.png", "favores": ("academia",)},
         "favor_aline": {"nome": NOME_FAVOR_ALINE, "arquivo": "images/characters/aline/neutral.png", "favores": ("voluntariado",)},
-        "favor_bento": {"nome": NOME_FAVOR_BENTO, "arquivo": "images/characters/bento/neutral.png", "favores": ("animais",)},
+        "favor_bento": {"nome": NOME_FAVOR_BENTO, "arquivo": "images/characters/bento/neutral.png", "favores": ("animais", "plaquinha")},
         "favor_nina": {"nome": NOME_FAVOR_NINA, "arquivo": "images/characters/favor_nina/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("concurso_joice",), "etapas": ("preparar", "continuidade")},
         "favor_nair": {"nome": NOME_FAVOR_NAIR, "arquivo": "images/characters/favor_nair/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("feira",)},
         "favor_lia": {"nome": NOME_FAVOR_LIA, "arquivo": "images/characters/favor_lia/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("jantar",)},
-        "favor_guto": {"nome": NOME_FAVOR_GUTO, "arquivo": "images/characters/favor_guto/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("jantar",)},
+        "favor_guto": {"nome": NOME_FAVOR_GUTO, "arquivo": "images/characters/favor_guto/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("jantar", "conta_sopa")},
         "favor_ademar": {"nome": NOME_FAVOR_ADEMAR, "arquivo": "images/characters/favor_ademar/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("cineclube",), "etapas": ("preparar", "evento", "retorno")},
         "favor_dora": {"nome": NOME_FAVOR_DORA, "arquivo": "images/characters/favor_dora/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("varal_chuva",)},
         "favor_iara": {"nome": NOME_FAVOR_IARA, "arquivo": "images/characters/favor_iara/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("varal_chuva",)},

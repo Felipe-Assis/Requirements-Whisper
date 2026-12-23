@@ -18,4 +18,7 @@ init -2 python:
         "animais": {"titulo": _("Conhecer antes de levar"), "icone": "gui/favores/animais.svg", "alt": _("Tigela com uma pequena onda de água"), "resumo": _("Revisar com Bento uma apresentação para conhecer Jujuba.")},
         "versoes_joice": {"titulo": _("Final, agora vai"), "icone": "gui/favores/versoes_joice.svg", "alt": _("Três folhas empilhadas com uma seta de voltar"), "resumo": _("Ajudar Joice a recuperar um desenho e a confiar na cópia de segurança.")},
         "pagina_joice": {"titulo": _("Uma página para os desenhos"), "icone": "gui/favores/pagina_joice.svg", "alt": _("Uma página aberta com uma flor desenhada"), "resumo": _("Ajudar Joice a mostrar os desenhos numa página, com o nome dela, e a cuidar dos primeiros pedidos.")},
+        "conta_sopa": {"titulo": _("A conta que não fecha"), "icone": "gui/favores/conta_sopa.svg", "alt": _("Tigela de sopa com um sinal de igual"), "resumo": _("Descobrir com Guto por que a sopa de quinta sempre sai do bolso dele.")},
+        "camisas": {"titulo": _("Dois camisas 10"), "icone": "gui/favores/camisas.svg", "alt": _("Duas camisas de time sobrepostas"), "resumo": _("Ajudar Danilo e Joice a fechar a lista de uniformes do time.")},
+        "plaquinha": {"titulo": _("A plaquinha do Pingo"), "icone": "gui/favores/plaquinha.svg", "alt": _("Medalha redonda presa a uma coleira"), "resumo": _("Escolher com Bento o que a plaquinha do Pingo precisa dizer.")},
     }

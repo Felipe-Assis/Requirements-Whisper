@@ -122,7 +122,7 @@ testsuite favores_historias:
             del renpy._rw_fh_prefs
 
     testcase historias_com_etapas_reais:
-        assert eval len(FAVORES_HISTORIAS) == 17 and "copa_aterro" in FAVORES_HISTORIAS
+        assert eval len(FAVORES_HISTORIAS) == 20 and "copa_aterro" in FAVORES_HISTORIAS
         assert eval all(renpy.has_label(h["label"]) for h in FAVORES_HISTORIAS.values())
         assert eval all(h["conclusao"] != "convite" for h in FAVORES_HISTORIAS.values())
 
@@ -254,7 +254,7 @@ testsuite favores_historias_fluxo:
 
     testcase cenas_todas_etapas:
         parameter rota = ["saude", "startup", "corporativo"]
-        parameter favor = ["mostra", "prova", "concurso_joice", "feira", "jantar", "cineclube", "varal_chuva", "campus_avesso", "foto_joice", "portfolio", "catalogo", "academia", "voluntariado", "animais", "versoes_joice", "pagina_joice"]
+        parameter favor = ["mostra", "prova", "concurso_joice", "feira", "jantar", "cineclube", "varal_chuva", "campus_avesso", "foto_joice", "portfolio", "catalogo", "academia", "voluntariado", "animais", "versoes_joice", "pagina_joice", "conta_sopa", "camisas", "plaquinha"]
         parameter variante = [0, 1, 2]
         $ chosen_job = rota
         $ rw_fh_id = favor

@@ -1,0 +1,333 @@
+# Favores de Guto, Danilo e Bento com Joice (conta_sopa, camisas, plaquinha).
+default rw_tr = {}
+
+label rw_trio:
+    $ player_name, chosen_job = "Ana", rw_tr.get("rota", "saude")
+    $ im_semana_atual, im_local, im_bloco_atual = rw_tr["semana"], rw_tr["poi"], "principal"
+    $ joice_conhecida, joice_entrada_semana, joice_encontros = True, 1, {}
+    python:
+        for cid in AMIGOS_DATA:
+            setattr(store, "contato_" + cid, True)
+    $ set_time(rw_tr.get("hora", 15), 0)
+    $ im_mostrar_local({"poi": im_local})
+    $ rw_tr["bg"] = tuple(renpy.get_attributes("bg") or ())
+    $ rw_tr["avaliacao"] = (repr(aprendizagem), repr(registros))
+    "Antes da cena."
+    call expression FAVORES_HISTORIAS[rw_tr["favor"]]["label"] pass (rw_tr["etapa"]) from _rw_trio
+    $ rw_tr["ok"] = _return
+    # Sem isto o piloto dispensa a fala final e entra na história antes da conferência.
+    $ rw_fh_piloto.desligar()
+    "Depois da cena."
+    return
+
+init python:
+    import types
+
+    def rw_tr_montar(favor, etapa, semana, hora=15, rota="saude"):
+        poi = FAVORES_ETAPA_POI[favor][etapa]
+        store.rw_tr = {"favor": favor, "etapa": etapa, "semana": semana, "poi": poi, "hora": hora, "rota": rota}
+        if etapa != "preparar":
+            favor_iniciar(favor)
+
+    def rw_tr_limpo():
+        """Voltou ao lugar de antes: fundo, câmera, pessoas, objetos e telas. A avaliação não mudou."""
+        return (tuple(renpy.get_attributes("bg") or ()) == rw_tr["bg"] and not cam_ativo
+                and not any(renpy.showing(t) for t in FAVORES_TAGS_CENA)
+                and not any(renpy.get_screen(t) for t in TRIO_TELAS)
+                and (repr(aprendizagem), repr(registros)) == rw_tr["avaliacao"])
+
+    def rw_tr_ok():
+        """A cena salva voltou inteira: plano, pessoas e material aberto."""
+        return ((rw_tr_bg is None or plano_nome() == rw_tr_bg) and all(renpy.showing(t) for t in rw_tr_tags)
+                and (rw_tr_tela is None or renpy.get_screen(rw_tr_tela) is not None))
+
+    # Os favores perguntam várias coisas a quem joga. O teste espera o menu que lhe interessa e
+    # responde à primeira opção nos outros.
+    RW_TR_TODOS = "(nenhum menu tem este texto)"
+    rw_tr_menu = types.SimpleNamespace(alvo=None, vistos=[])
+
+    def rw_tr_opcoes():
+        menu = renpy.get_screen("choice")
+        return [i for i in menu.scope.get("items", ()) if i.action is not None] if menu else []
+
+    def rw_tr_no_menu(texto):
+        return any(texto in str(i.caption) for i in rw_tr_opcoes())
+
+    def rw_tr_esperar(texto):
+        rw_tr_menu.alvo, rw_tr_menu.vistos = texto, []
+
+    def rw_tr_responder():
+        if rw_tr_menu.alvo is None or renpy.context()._menu:
+            return
+        if rw_tr_menu.alvo == RW_TR_TODOS and renpy.get_screen("sopa_quebrar"):
+            renpy.end_interaction(False)
+        opcoes = rw_tr_opcoes()
+        if opcoes and not rw_tr_no_menu(rw_tr_menu.alvo):
+            rw_tr_menu.vistos.append((_last_say_who, _last_say_what or "", len(opcoes)))
+            renpy.end_interaction(opcoes[0].action())
+
+    def rw_tr_perguntas():
+        return len([1 for quem, fala, n in rw_tr_menu.vistos if quem and fala.endswith("?") and 2 <= n <= 3])
+
+    config.periodic_callbacks.append(rw_tr_responder)
+
+    def rw_tr_gesto(nome):
+        return renpy.get_screen("sopa_quebrar").scope[nome]
+
+testsuite favores_joice_trio:
+    setup:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        python hide:
+            renpy._rw_tr_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento)
+        $ _preferences.text_cps = 0
+        $ _test.timeout = 25.0
+
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        run Function(cg_retirar, False, False)
+        run Hide("quarto_ambiente")
+        $ favores_dados, favores_aceitos, favores_itens = {}, {}, {}
+
+    after testcase:
+        python hide:
+            persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento = renpy._rw_tr_prefs
+            _preferences.text_cps = 0
+        $ rw_tr_menu.alvo = None
+
+    teardown:
+        python hide:
+            persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento = renpy._rw_tr_prefs
+
+    testcase calendario_e_presenca:
+        parameter favor = ["conta_sopa", "camisas", "plaquinha"]
+        $ chosen_job, im_bloco_atual, joice_conhecida, im_semana_atual = "saude", "principal", True, 3
+        assert eval favor_etapa_bloqueio(favor_alvo(favor + ":preparar")) == "janela"
+        $ im_semana_atual = 4
+        assert eval favor_etapa_bloqueio(favor_alvo(favor + ":preparar")) is None
+        $ joice_conhecida = False
+        assert eval favor_etapa_bloqueio(favor_alvo(favor + ":preparar")) == "joice"
+        $ joice_conhecida, im_semana_atual = True, 6
+        assert eval favor_etapa_bloqueio(favor_alvo(favor + ":continuidade")) == "conclusao"
+
+    testcase contas_e_codigos_conferem:
+        # O papel, o erro, a palavra no meio e a conta que falta.
+        assert eval 260 + 80 + 60 + 80 == 480 and 480 / 8 == int(SOPA_PLANILHA["certa"][2])
+        assert eval (260 + 80 + 60) / 8 == int(SOPA_PLANILHA["erro"][2]) and (260 + 80 + 80) / 8 == 52.5
+        assert eval SOPA_PLANILHA["texto"][1:3] == ("420", "52,50") and 480 / 6 == 80
+        assert eval [l[0] for l in CAMISAS_NOVE] == ["A%d" % n for n in range(1, 10)] and len(CAMISAS_OITO) == 8
+        assert eval [l[2] for l in camisas_lista("codigo")[0]].count("10") == 2
+        # Trocar o número não muda o código, e quem saiu continua contado.
+        assert eval [l for l in camisas_lista("trocou")[0] if l[0] == "A6"] == [("A6", "Danilo", "23", "M")]
+        assert eval len(camisas_lista("historico")[0]) == 9 and "Téo" in camisas_lista("historico")[2]
+
+    testcase adiar_e_recusar_saem_limpo:
+        parameter favor = ["conta_sopa", "camisas", "plaquinha"]
+        parameter resposta = ["Conferir a agenda e decidir depois", "Recusar este favor"]
+        $ rw_tr_montar(favor, "preparar", 4, 19)
+        run Jump("rw_trio")
+        $ rw_tr_esperar(resposta)
+        advance until eval rw_tr_no_menu(resposta)
+        click expression resposta
+        advance until "Depois da cena."
+        assert eval rw_tr["ok"] is False and not favor_aceito(favor) and rw_tr_limpo()
+
+    testcase cada_decisao_volta_ao_mesmo_ponto:
+        parameter caso = [
+            ("conta_sopa", "preparar", 4, "Escolher um mês", "comeco", "papel", "Então eu dito"),
+            ("conta_sopa", "preparar", 4, "Escrever o valor certo", "comeco", "por_cima", "Então eu dito"),
+            ("conta_sopa", "preparar", 4, "Apagar tudo", "comeco", "nova", "Então eu dito"),
+            ("conta_sopa", "retorno", 5, "Aceitar só número", "trava", "validar", "Agora alguém precisa"),
+            ("conta_sopa", "retorno", 5, "Pedir no grupo", "trava", "aviso", "Agora alguém precisa"),
+            ("conta_sopa", "retorno", 5, "Deixar só o Guto", "trava", "so_guto", "Agora alguém precisa"),
+            ("conta_sopa", "continuidade", 6, "A regra numa frase", "regra", "exemplo", "No seu estágio"),
+            ("conta_sopa", "continuidade", 6, "A fórmula explicada", "regra", "formula", "No seu estágio"),
+            ("conta_sopa", "continuidade", 6, "Em caso de dúvida", "regra", "perguntar", "No seu estágio"),
+            ("camisas", "preparar", 4, "Dar a cada camisa", "identificar", "codigo", "A1 até A9"),
+            ("camisas", "preparar", 4, "Usar o número", "identificar", "numero", "A1 até A9"),
+            ("camisas", "preparar", 4, "Escrever nome e sobrenome", "identificar", "sobrenome", "A1 até A9"),
+            ("camisas", "retorno", 5, "Marcar que o Téo", "saida", "historico", "Devolvo os quarenta"),
+            ("camisas", "retorno", 5, "Apagar o Téo", "saida", "por_cima", "Devolvo os quarenta"),
+            ("camisas", "retorno", 5, "Apagar a linha", "saida", "apagar", "Devolvo os quarenta"),
+            ("plaquinha", "preparar", 4, "Pingo, um telefone", "gravar", "minimo", "E no verso eu queria"),
+            ("plaquinha", "preparar", 4, "Tudo o que está na lista", "gravar", "tudo", "E no verso eu queria"),
+            ("plaquinha", "preparar", 4, "Só um código QR", "gravar", "qr", "E no verso eu queria"),
+            ("plaquinha", "retorno", 5, "Fixar um endereço", "endereco", "fixo", "Regravo o verso"),
+            ("plaquinha", "retorno", 5, "Gravar outra plaquinha", "endereco", "regravar", "Regravo o verso"),
+            ("plaquinha", "retorno", 5, "Combinar que ninguém", "endereco", "congelar", "Regravo o verso"),
+        ]
+        $ rw_tr_texto, rw_tr_chave, rw_tr_valor, rw_tr_fala = caso[3:]
+        $ rw_tr_montar(*caso[:3])
+        run Jump("rw_trio")
+        if eval caso[1] == "preparar":
+            $ rw_tr_esperar("Aceitar este favor")
+            advance until eval rw_tr_no_menu("Aceitar este favor")
+            click "Aceitar este favor"
+        $ rw_tr_esperar(rw_tr_texto)
+        advance until eval rw_tr_no_menu(rw_tr_texto)
+        click expression rw_tr_texto
+        assert eval favor_historia_valor(rw_tr["favor"], rw_tr_chave) == rw_tr_valor
+        advance until eval rw_tr_fala in (_last_say_what or "")
+        assert eval (repr(aprendizagem), repr(registros)) == rw_tr["avaliacao"]
+
+    testcase cada_etapa_pergunta_ao_jogador:
+        # Fora convite, lembrança e visita, toda etapa tem um menu de resposta a uma pergunta de alguém.
+        parameter etapa = [(f, e, s) for f in ("conta_sopa", "camisas", "plaquinha") for e, s in (("preparar", 4), ("retorno", 5), ("continuidade", 6))]
+        $ rw_tr_montar(*etapa)
+        $ rw_tr_esperar(RW_TR_TODOS)
+        run Jump("rw_trio")
+        advance until "Depois da cena."
+        assert eval rw_tr_perguntas() >= 2
+        assert eval (repr(aprendizagem), repr(registros)) == rw_tr["avaliacao"]
+
+    testcase favor_inteiro_termina_limpo:
+        parameter favor = ["conta_sopa", "camisas", "plaquinha"]
+        parameter hora = [15, 19]
+        $ rw_fh_piloto.ligar(0)
+        $ rw_tr_montar(favor, "preparar", 4, hora)
+        run Jump("rw_trio")
+        pause until "Depois da cena." timeout 60
+        assert eval rw_tr["ok"] is True and rw_tr_limpo() and not favor_estado(favor)["concluido"]
+        $ rw_tr_montar(favor, "retorno", 5, hora)
+        $ rw_fh_piloto.ligar(0)
+        run Jump("rw_trio")
+        pause until "Depois da cena." timeout 60
+        assert eval rw_tr["ok"] is True and rw_tr_limpo() and favor_estado(favor)["concluido"]
+        assert eval all(favor_item_imagem(i) for i in favores_itens) and len(favores_itens) == 1
+        assert eval favor_historia_recordacao(favor)
+        $ im_semana_atual = 6
+        assert eval favor_etapa_bloqueio(favor_alvo(favor + ":continuidade")) is None
+        $ rw_tr_montar(favor, "continuidade", 6, hora)
+        $ rw_fh_piloto.ligar(0)
+        run Jump("rw_trio")
+        pause until "Depois da cena." timeout 60
+        assert eval rw_tr["ok"] is True and rw_tr_limpo()
+        $ rw_fh_piloto.desligar()
+
+    # ------------------------------------------------ o gesto de Guto
+    testcase quebrar_a_planilha:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_tr_montar("conta_sopa", "retorno", 5)
+        run Jump("rw_trio")
+        $ rw_tr_esperar("Aceitar só número")
+        advance until eval rw_tr_no_menu("Aceitar só número")
+        click "Aceitar só número"
+        advance until screen "sopa_quebrar"
+        # Palavra: recusada, e o critério se marca sozinho.
+        click id "sopa_peca_sessenta"
+        assert eval rw_tr_gesto("na_mao") == "sessenta"
+        click id "sopa_celula"
+        assert eval rw_tr_gesto("ultima") == "sessenta" and sopa_cumpridos(rw_tr_gesto("testadas")) == {"palavra"}
+        # O gás é número: entra, e quem reclama é a contagem.
+        click id "sopa_peca_gas"
+        click id "sopa_celula"
+        assert eval sopa_cumpridos(rw_tr_gesto("testadas")) == {"palavra", "contagem"}
+        click id "sopa_ajuda"
+        assert eval rw_tr_gesto("ajuda") and not renpy.get_widget("sopa_quebrar", "sopa_continuar")
+        click id "sopa_peca_reais"
+        click id "sopa_celula"
+        pause 0.2
+        screenshot rw_insp.cap("sopa_quebrar_fim", maior)
+        click id "sopa_continuar"
+        assert eval favor_historia_valor("conta_sopa", "quebrou") is True
+        advance until "Ela reclamou"
+
+    testcase quebrar_pelo_teclado_e_sair:
+        $ rw_tr_montar("conta_sopa", "retorno", 5)
+        run Jump("rw_trio")
+        $ rw_tr_esperar("Aceitar só número")
+        advance until eval rw_tr_no_menu("Aceitar só número")
+        click "Aceitar só número"
+        advance until screen "sopa_quebrar"
+        # Enter pega o papel, a célula recebe o foco sozinha e Enter solta.
+        run Function(renpy.set_focus, "sopa_quebrar", "sopa_peca_sessenta")
+        keysym "K_RETURN"
+        pause until eval rw_tr_gesto("na_mao")
+        pause 0.2
+        keysym "K_RETURN"
+        pause until eval rw_tr_gesto("ultima")
+        assert eval len(rw_tr_gesto("testadas")) == 1
+        # Esc com papel na mão só devolve o papel; de mãos vazias, passa a vez para Joice.
+        click id "sopa_peca_gas"
+        keysym "K_ESCAPE"
+        pause until eval rw_tr_gesto("na_mao") is None
+        assert screen "sopa_quebrar"
+        keysym "K_ESCAPE"
+        pause until not screen "sopa_quebrar"
+        assert eval favor_historia_valor("conta_sopa", "quebrou") is False
+        advance until "Então apaga a linha do gás"
+        advance until "Ela reclamou"
+
+    # ------------------------------------------------ o gesto de Danilo
+    testcase chamar_os_joaos:
+        parameter caso = [("nome", True), ("camisa_nova", True), ("esperar", False)]
+        $ rw_tr_modo, rw_tr_dois = caso
+        $ rw_tr_montar("camisas", "retorno", 5)
+        run Jump("rw_trio")
+        $ rw_tr_esperar("Marcar que o Téo")
+        advance until eval rw_tr_no_menu("Marcar que o Téo")
+        click "Marcar que o Téo"
+        $ rw_tr_esperar("Chamar ‘João!’")
+        advance until eval rw_tr_no_menu("Chamar ‘João!’")
+        if eval rw_tr_dois:
+            click "Chamar ‘João!’"
+            pause until eval renpy.showing("joao_atrasado") and renpy.showing("joao_goleiro")
+            $ rw_tr_esperar("Chamar pelo código")
+            advance until eval rw_tr_no_menu("Chamar pelo código")
+            if eval rw_tr_modo == "camisa_nova":
+                click "Entregar a camisa do goleiro"
+                pause until eval renpy.showing("joao_goleiro vinho") and renpy.showing("joao_atrasado")
+            else:
+                click "Chamar pelo código"
+        else:
+            click "Esperar o João"
+        advance until "Aquele é o João que se atrasa"
+        # O código, ou a espera, traz um só.
+        assert eval renpy.showing("joao_atrasado") and not renpy.showing("joao_goleiro")
+        assert eval favor_historia_valor("camisas", "chamou") == rw_tr_modo
+
+    # Cada caso: favor, etapa, semana, hora, trecho da fala, fundo, o que está em cena e a tela aberta.
+    testcase salvar_carregar_e_desfazer:
+        parameter caso = [
+            ("conta_sopa", "preparar", 4, 15, "Achei que quem faz panelinha", "favor_cozinha_mesa_g3", ("favor_guto", "joice"), "planilha_sopa"),
+            ("conta_sopa", "retorno", 5, 19, "Para você, é um valor", "favor_cozinha_mesa_g3_noite", ("favor_guto", "joice", "npc_roommate"), "planilha_sopa"),
+            ("camisas", "preparar", 4, 19, "Eu mandei o tamanho", "atelie_mesa_camisas_noite", ("copa_danilo", "joice"), "lista_camisas"),
+            ("camisas", "continuidade", 6, 15, "É também economia", "atelie_livre", ("copa_danilo", "joice"), None),
+            ("plaquinha", "preparar", 4, 15, "Isso não é uma plaquinha", None, ("joice", "favor_pessoa", "favor_animal"), "placa_pingo"),
+            ("plaquinha", "retorno", 5, 19, "Mas ontem abria", None, ("joice", "favor_pessoa", "favor_animal"), "placa_pingo"),
+        ]
+        $ rw_tr_fala, rw_tr_bg, rw_tr_tags, rw_tr_tela = caso[4:]
+        $ rw_tr_montar(*caso[:4])
+        run Jump("rw_trio")
+        if eval caso[1] == "preparar":
+            $ rw_tr_esperar("Aceitar este favor")
+            advance until eval rw_tr_no_menu("Aceitar este favor")
+            click "Aceitar este favor"
+        $ rw_tr_esperar(RW_TR_TODOS)
+        advance until eval rw_tr_fala in (_last_say_what or "")
+        assert eval rw_tr_ok()
+        run FileSave("rw_tr", confirm=False)
+        advance
+        run FileLoad("rw_tr", confirm=False)
+        pause until eval rw_tr_fala in (_last_say_what or "")
+        assert eval rw_tr_ok()
+        run Rollback()
+        pause until eval rw_tr_fala not in (_last_say_what or "")
+        advance until eval rw_tr_fala in (_last_say_what or "")
+        assert eval rw_tr_ok()
+
+    testcase sem_transicoes_e_sem_movimento:
+        parameter etapa = [("conta_sopa", "preparar", 4), ("camisas", "retorno", 5), ("plaquinha", "retorno", 5)]
+        $ persistent.texto_maior, _preferences.transitions, persistent.vida_movimento = True, 0, False
+        $ rw_fh_piloto.ligar(1)
+        $ rw_tr_montar(*etapa)
+        run Jump("rw_trio")
+        pause until "Depois da cena." timeout 60
+        assert eval rw_tr["ok"] is True and rw_tr_limpo()
+        $ rw_fh_piloto.desligar()

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "joaos",
+  "prompt": "Folha horizontal 1536x1024 com DOIS personagens de visual novel, um em cada metade, separados por pelo menos 200 px de vazio, os dois de corpo inteiro, do topo do cabelo aos pés, sem cortar nada. As imagens anexadas são só referência de TRAÇO: não copie as pessoas. São dois adultos de uns 25 anos, amadores de um time de bairro do Rio, os dois chamados João, e precisam ser fáceis de distinguir de longe. METADE ESQUERDA: João atrasado, homem alto e forte, pele morena clara, cabelo castanho cacheado médio, sem barba, camiseta branca lisa sem número, short preto, meia branca, um tênis só no pé e o OUTRO TÊNIS na mão, erguido; corre meio torto na nossa direção, sorriso de quem pede desculpa. METADE DIREITA: João goleiro, homem magro, pele negra, cabelo raspado baixo, cavanhaque curto, camisa de goleiro de manga comprida verde-limão lisa sem número, short preto, luvas de goleiro cinza-claras, chuteira preta; corre na nossa direção com uma mão levantada, animado. Os dois correndo de frente em três quartos, olhos abertos, dois braços e duas pernas cada, mãos corretas. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. Fundo TOTALMENTE transparente (PNG com alfa), sem chão, sem sombra, sem texto, sem números, sem contorno claro nem halo.",
+  "refs": [
+   "game/images/characters/copa_danilo/camisa23_positive.png",
+   "docs/arte/referencias/estilo-c-emily.png",
+   "docs/arte/referencias/estilo-c-rostos.png"
+  ]
+ },
+ {
+  "id": "arara",
+  "refs": [
+   "<trabalho>/arara_ref.png",
+   "game/images/characters/copa_danilo/camisa_maos.png"
+  ],
+  "prompt": "A imagem 1 é um recorte de um cenário de visual novel: uma arara preta de rodinhas com tecidos coloridos pendurados. A imagem 2 mostra a camisa de time cor de vinho com gola em V e barra das mangas creme que o personagem segura. Repinte a imagem 1 trocando SÓ os tecidos pendurados na arara por OITO camisas de time iguais à da imagem 2 (cor de vinho, gola em V creme, barra das mangas creme, sem número e sem texto), penduradas em cabides de madeira, em fila, vistas quase de lado e um pouco sobrepostas, como na arara original. A arara, os canos, as rodinhas, a parede, a viga, o chão, a luz, as sombras, o enquadramento e a perspectiva ficam idênticos, nos mesmos pixels. Mesmo traço pintado do cenário. Sem pessoas, sem texto. Saída quadrada 1024x1024."
+ },
+ {
+  "id": "sacola",
+  "refs": [
+   "game/images/characters/copa_danilo/camisa_maos.png",
+   "game/images/favores/bg/aterro_abrigo.png"
+  ],
+  "prompt": "Objeto isolado para visual novel, sobre fundo TOTALMENTE transparente (PNG com alfa): uma sacola grande de lona crua com alças, aberta e apoiada, vista de frente e um pouco de cima, com uma pilha de camisas de time dobradas cor de vinho aparecendo na boca da sacola e mais três camisas dobradas empilhadas ao lado dela. As camisas são iguais à da imagem 1: cor de vinho, gola em V creme, barra das mangas creme. A imagem 2 só mostra a luz e o traço do cenário onde o objeto vai entrar: luz de dia nublado. Contorno escuro fino, sombras suaves de um tom, cores levemente dessaturadas. Sem pessoas, sem banco, sem chão, sem sombra projetada, sem texto e sem números. Objeto inteiro com folga de 5% nas bordas. Imagem horizontal 1536x1024."
+ },
+ {
+  "id": "folha01",
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel numa grade de 2 colunas por 3 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) os dois olhos fechados naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca trocada: se está ABERTA na imagem, fechada num sorriso leve, só com um traço, na mesma posição; se está FECHADA, aberta de leve como quem fala uma vogal curta, pequena, com interior escuro simples, na mesma posição. Barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Saída em 1024x1536.",
+  "refs": [
+   "<trabalho>/rostos/folha01.png"
+  ]
+ }
+]

@@ -17,6 +17,8 @@ init 999 python in rw_percursos:
         "F": ["copa_aterro"],
         "G": ["jardim"],
         "H": ["versoes_joice"],
+        "I": ["conta_sopa", "camisas", "plaquinha"],
+        "J": ["pagina_joice"],
     }
     ativo = False
     grupo = None
@@ -47,7 +49,7 @@ init 999 python in rw_percursos:
         if "concurso_joice" in ids:
             alvos = [a for a in alvos if a != "concurso_joice:relato"]
         piloto.ligar(rota, "primeira", mapa="favores" if conjunto != "visitas" else "prioridade",
-            favores=alvos, joice=conjunto in ("D", "E", "G", "H"),
+            favores=alvos, joice=conjunto in ("D", "E", "G", "H", "I", "J"),
             forcar=["Aceitar este favor", "Quero conferir uma janela", "Aceitar a lembrança",
                     "Aceitar combinar uma visita", "Ajudo. Futebol", "Pode usar meu nome"])
 
@@ -157,7 +159,7 @@ init 999 python in rw_percursos:
     def consolidar():
         from pathlib import Path
         arquivos = []
-        for nome in ("saude-visitas", "startup-visitas", "corporativo-visitas", "saude-A", "startup-B", "corporativo-C", "saude-D", "startup-E", "corporativo-F", "startup-G"):
+        for nome in ("saude-visitas", "startup-visitas", "corporativo-visitas", "saude-A", "startup-B", "corporativo-C", "saude-D", "startup-E", "corporativo-F", "startup-G", "saude-H", "corporativo-I", "saude-J"):
             caminho = Path(pasta()) / (nome + ".json")
             arquivos.append(json.loads(caminho.read_text(encoding="utf-8")))
         lugares = {v["lugar"] for d in arquivos for v in d["visitas"].values()}
@@ -165,7 +167,7 @@ init 999 python in rw_percursos:
         concluidos = {f for d in arquivos for f, estado in d["favores"].items() if estado["concluido"]}
         esperados = set(store.MAPA_LUGARES) - {"subestacao"}
         condicionais = {"joice_casa", "favor_cine_cabine", "favor_galeria_mesa", "favor_galeria_bancada",
-            "favor_academia_estudio", "favor_pontes_fazer", "favor_quarto"}
+            "favor_academia_estudio", "favor_pontes_fazer", "favor_quarto", "favor_joice_mesa"}
         lacunas_tour = {}
         for rota in ("saude", "startup", "corporativo"):
             tour = next(d for d in arquivos if d["rota"] == rota and d["grupo"] == "visitas")
@@ -239,7 +241,7 @@ testsuite revisao_percursos:
         assert eval "favor_cine_cabine" not in rw_percursos.visitas
 
     testcase casos_complementares:
-        parameter caso = [("saude", "A"), ("startup", "G")]
+        parameter caso = [("saude", "A"), ("startup", "G"), ("saude", "H"), ("corporativo", "I"), ("saude", "J")]
         $ rw_percursos.iniciar(*caso)
         run Start()
         pause until eval autopiloto.terminou() timeout 900

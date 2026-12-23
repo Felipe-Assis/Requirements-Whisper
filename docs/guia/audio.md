@@ -2,7 +2,7 @@
 
 O áudio combina música de lugar e de situação, ambiência, efeitos de ações, avisos da interface e vocalizações curtas de personagens. O jogo reproduz arquivos locais; os modelos e ferramentas usados na produção não rodam durante a partida. Não há dublagem integral das falas.
 
-Os dezessete favores têm doze temas próprios, com chaves `favor_*` que não
+Os vinte favores têm doze temas próprios, com chaves `favor_*` que não
 substituem as músicas dos lugares. As cinco histórias de Joice compartilham
 `favor_joice`, com ganhos 0,45/0,40/0,35; Mostra e preparação/devolutiva da
 Prova compartilham `favor_helena`. O jardim continua independente. A visita
