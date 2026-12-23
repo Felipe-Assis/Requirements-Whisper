@@ -89,3 +89,31 @@ Em 23/12/2026, o dono viu Valéria com mãos duplicadas por um instante. A arte 
 ## Save antigo guarda o fundo e o lugar da pessoa, não o plano novo
 
 Em 23/12/2026, a revisão achou poses com cadeira sobre a sala antiga, Joice com o torso flutuando e áreas do "olhar" fora dos objetos. O save guarda o fundo e o transform de antes; `show` sem `at` herda esse transform. Ao trocar fundo, pose ou área de uma cena que já existia, repita o `at` e confira um save feito antes da mudança com `game/tests/compatibilidade_planos.rpy`. Em Python, recoloque a pessoa com `config.show`, não `renpy.show`: sem os transforms de vida, a pose seguinte aplica o zoom duas vezes.
+
+## Ordem do diálogo com câmera: mostrar, transição, câmera
+
+Em 23/12/2026, a volta suave da câmera antes de um `with` dobrou pessoas em mais de cem pontos das três rotas. A ordem é `show`, `with`, `cam25_foco`. Para cortar, use `cam25_sai(0)`: `cam25_corta()` mantém `cam_ativo` e a cena seguinte herda o enquadramento. Entre `cam25_foco(..., t=0)` e a volta, ponha uma fala ou pausa; sem ela o fundo some. `tools/test_transicoes_camera.py` cobre a ordem e `tools/cenarios/fusoes.py`, a troca de pose.
+
+## Plano próximo precisa da mesma hora do plano aberto
+
+Em 23/12/2026, na junção dos grupos, havia sol no tampo de planos noturnos feitos por tingimento, sala com luz da manhã no fim da tarde e café de dia às 19 h. Compare o plano com o fundo aberto da mesma hora e confira o relógio da cena, não só o nome da imagem. `time_at_least` só avança a hora; `set_time` para uma hora anterior vira o dia. `tools/cenarios/luz_noturna.py` refaz as artes noturnas.
+
+## O que uma pose ou um plano novo exige além da arte
+
+Em 23/12/2026, vários grupos deixaram um destes passos para trás. Pose: `rostos.json`, `python tools/emotes_cabecas.py` e a pose inteira em todo `show` (`mesa_positive`, não `positive`, que traz a versão de pé). Plano: entrada em `CENARIO_PLANOS`, apelido de som em `init 25` (`RW_AUDIO` só existe depois do `init 20`) e móvel que cubra o corte do corpo também sem a caixa de fala. O que está preso à parede entra em `CAM25_NO_FUNDO`. Pasta nova de arte entra em `category()` de `tools/build_full_catalog.py`.
+
+## Converter save antigo antes da primeira linha da cena
+
+Em 23/12/2026, corrigir o plano só no início da interação falhou: o Python da cena roda antes e já mistura a pessoa nova com o fundo antigo. Converta em `config.after_load_callbacks` e dê `default` a variável criada em label que já existia. Os testes são `game/tests/compatibilidade_*.rpy` e `evolucao25d_g3_saves`; cada um diz no cabeçalho em que versão gravar o save.
+
+## Suíte de favores parada no menu "Trocar contato"
+
+Em 23/12/2026, suítes que passavam na rodada completa estouravam o tempo quando rodavam sozinhas, porque a história abre esse menu. Chame `rw_contatos_trocados()` antes de entrar na história. Se a falha for por tempo, leia a pilha antes de culpar a cena.
+
+## Duas suítes na mesma cópia do jogo disputam o arquivo persistente
+
+Em 23/12/2026, uma suíte sem defeito terminou com `PermissionError` em `game/saves/persistent`: o SDK grava ali mesmo com `--savedir` próprio. Use uma cópia do jogo por fila e congele a cópia enquanto a fila roda. Repita sozinha antes de tratar como regressão.
+
+## Nome de imagem repetido só aparece depois do merge
+
+Em 23/12/2026, dois grupos declararam `npc_roommate mesa` com artes diferentes. O Git juntou sem conflito e uma arte trocou a outra em silêncio. Depois de juntar branches, procure declarações repetidas de `image`, `define` e `label`, e rode `python tools/linhas_citadas.py --corrige`, porque as falas citadas em JSON mudam de linha.
