@@ -5166,5 +5166,149 @@
     228
    ]
   }
+ },
+ "images/planos_g2/pessoas/aline_banco.webp": {
+  "olhos": {
+   "arquivo": "images/rostos/pessoas__aline_banco__olhos.webp",
+   "pos": [
+    372,
+    87
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/pessoas__aline_banco__boca.webp",
+   "pos": [
+    429,
+    227
+   ]
+  }
+ },
+ "images/planos_g2/pessoas/bento_passeio.webp": {
+  "olhos": {
+   "arquivo": "images/rostos/pessoas__bento_passeio__olhos.webp",
+   "pos": [
+    1007,
+    77
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/pessoas__bento_passeio__boca.webp",
+   "pos": [
+    1036,
+    147
+   ]
+  }
+ },
+ "images/planos_g2/pessoas/bento_sentado.webp": {
+  "olhos": {
+   "arquivo": "images/rostos/pessoas__bento_sentado__olhos.webp",
+   "pos": [
+    277,
+    164
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/pessoas__bento_sentado__boca.webp",
+   "pos": [
+    308,
+    257
+   ]
+  }
+ },
+ "images/planos_g2/pessoas/dora_agachada.webp": {
+  "olhos": {
+   "arquivo": "images/rostos/pessoas__dora_agachada__olhos.webp",
+   "pos": [
+    386,
+    199
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/pessoas__dora_agachada__boca.webp",
+   "pos": [
+    447,
+    296
+   ]
+  }
+ },
+ "images/planos_g2/pessoas/guto_banco.webp": {
+  "olhos": {
+   "arquivo": "images/rostos/pessoas__guto_banco__olhos.webp",
+   "pos": [
+    471,
+    253
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/pessoas__guto_banco__boca.webp",
+   "pos": [
+    504,
+    313
+   ]
+  }
+ },
+ "images/planos_g2/pessoas/iara_envelope.webp": {
+  "olhos": {
+   "arquivo": "images/rostos/pessoas__iara_envelope__olhos.webp",
+   "pos": [
+    392,
+    175
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/pessoas__iara_envelope__boca.webp",
+   "pos": [
+    442,
+    249
+   ]
+  }
+ },
+ "images/planos_g2/pessoas/rafa_banco.webp": {
+  "olhos": {
+   "arquivo": "images/rostos/pessoas__rafa_banco__olhos.webp",
+   "pos": [
+    273,
+    142
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/pessoas__rafa_banco__boca.webp",
+   "pos": [
+    357,
+    215
+   ]
+  }
+ },
+ "images/planos_g2/pessoas/renato_sentado.webp": {
+  "olhos": {
+   "arquivo": "images/rostos/pessoas__renato_sentado__olhos.webp",
+   "pos": [
+    407,
+    367
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/pessoas__renato_sentado__boca.webp",
+   "pos": [
+    442,
+    508
+   ]
+  }
+ },
+ "images/planos_g2/pessoas/tomas_banco.webp": {
+  "olhos": {
+   "arquivo": "images/rostos/pessoas__tomas_banco__olhos.webp",
+   "pos": [
+    274,
+    97
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/pessoas__tomas_banco__boca.webp",
+   "pos": [
+    326,
+    217
+   ]
+  }
  }
 }

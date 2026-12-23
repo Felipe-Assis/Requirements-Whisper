@@ -1,0 +1,377 @@
+# planos_g2.rpy
+# -------------------------------
+# CENAS EXTERNAS E DA CIDADE EM PLANOS (feira, varal, Pontes, Copa)
+# -------------------------------
+# Segue o mecanismo de data/escritorios_profundidade.rpy: o nome do bg diz o plano, e dele
+# saem o móvel na frente das pessoas, a sombra dos pés e as posições. As artes são montadas
+# por tools/cenarios/planos_g2.py. Um corte de plano dentro de um favor é
+#     $ g2_corte("feira_mesa")
+#     show favor_nair neutral at planos_pessoa(1590, 1180, 0.66)
+#     with g2_entra
+# O corte não usa "scene": a história do favor devolve ao chamador o que já estava na tela.
+
+init python:
+    # nome do plano: (móvel na frente?, piso, lugar cujo som ele herda)
+    G2_PLANOS = {
+        "feira_mesa": (True, (402, 1179), "favor_praca_feira_ocupada"),
+        "varal_corda": (False, (545, 800), "favor_aterro_abrigo"),
+        "animais_sala": (True, (292, 1300), "favor_pontes_sala_plantao"),
+        "pontes_rua": (False, (365, 1480), "favor_pontes_entrada"),
+        "copa_mesa": (True, (470, 1010), "copa_aterro_dia"),
+    }
+    # Planos abertos que já existiam: só ganham a perspectiva, para a sombra dos pés.
+    G2_ABERTOS = {
+        "favor_praca_feira_ocupada": (362, 1272), "favor_praca_feira_ocupada_noite": (362, 1272),
+        "favor_praca_manha": (262, 1272), "favor_praca_tarde": (262, 1272), "favor_praca_noite": (262, 1272),
+        "favor_orla_manha": (400, 960), "favor_orla_tarde": (400, 960), "favor_orla_noite": (400, 960),
+        "copa_aterro_dia": (487, 937), "copa_aterro_noite": (487, 937),
+        "favor_aterro_abrigo": (487, 937), "favor_aterro_abrigo_exposicao": (487, 937), "favor_aterro_abrigo_noite": (487, 937),
+    }
+
+    for _g2_nome in G2_PLANOS:
+        for _g2_luz in ("", "_noite"):
+            renpy.image("bg " + _g2_nome + _g2_luz, "images/planos_g2/%s_fundo%s.webp" % (_g2_nome, _g2_luz))
+
+    def g2_plano(nome):
+        """O plano na luz da hora."""
+        return nome + ("_noite" if time_period() == "noite" else "")
+
+    def g2_cam25_animal(x, y, z, t=1.6):
+        """cam25_foco com o animal no plano do fundo: ele está deitado ou parado no cenário,
+        e não pode deslizar sobre a almofada quando a câmera anda."""
+        cam25_foco(x, y, z, t=t)
+        bicho = renpy.game.context().scene_lists.get_displayable_by_tag("master", "favor_animal")
+        if bicho is None or not store.cam25_camera:
+            return
+        caixa = bicho
+        while isinstance(caixa, renpy.display.motion.Transform):
+            caixa = caixa.child
+        if not isinstance(caixa, renpy.display.layout.MultiBox):
+            caixa = Fixed(bicho)
+        nome = ("favor_animal",) + renpy.get_attributes("favor_animal")
+        # Sem esconder antes, a câmera herdaria o zoom e a posição de favor_chao.
+        renpy.hide("favor_animal")
+        renpy.show(nome, what=caixa, at_list=[cam25_fundo(1200.0, 0.0, cam_tempo(t))])
+
+    def g2_animal(pose, x, y, z):
+        """Põe o animal no chão do lugar, sem nada da câmera anterior."""
+        renpy.hide("favor_animal")
+        renpy.show("favor_animal " + pose, at_list=[favor_chao(x, y, z)])
+
+    def g2_bento(expressao="neutral", x=1480, y=1072, z=0.60, zorder=0):
+        """Bento num lugar do plano; sem lugar, atrás da mesa dos folhetos."""
+        renpy.show("favor_pessoa", what=rosto_vivo("images/characters/bento/%s.png" % expressao, "favor_pessoa", "favor_bento"),
+                   at_list=[planos_pessoa(x, y, z)], zorder=zorder)
+
+    def g2_bento_pose(pose, transform, zorder=0, quem="favor_bento"):
+        renpy.show("favor_pessoa", what=rosto_vivo("images/planos_g2/pessoas/%s.webp" % pose, "favor_pessoa", quem),
+                   at_list=[transform], zorder=zorder)
+
+    def g2_some():
+        """Tira o elenco de cena. Antes de um corte ou de uma ilustração, para a transição
+        nunca fundir duas poses da mesma pessoa."""
+        for tag in FAVORES_TAGS_CENA + tuple(COPA_POSES) + ("servico_local", "varal_exposicao"):
+            renpy.hide(tag)
+
+    def g2_corte(nome=None, foco=None, some=True):
+        """Troca o enquadramento em dois tempos: aqui entra o fundo novo, já vazio; quem
+        continua é mostrado depois, com "with g2_entra". Sem nome, só troca de lugar no
+        mesmo fundo. foco: onde a câmera já está quando o plano abre."""
+        g2_some()
+        if nome:
+            cam25_corta()
+            renpy.show("bg " + g2_plano(nome))
+        if foco:
+            cam25_foco(*foco, t=0)
+        renpy.with_statement(g2_troca if nome else g2_entra)
+
+    def g2_cg(cid):
+        """Ilustração: as pessoas saem antes, e a cena volta sem elas."""
+        g2_some()
+        cam25_corta()
+        renpy.with_statement(g2_entra)
+        cg_mostrar(cid)
+
+define g2_troca = Dissolve(0.55)
+define g2_entra = Dissolve(0.25)
+
+init 2 python:
+    for _g2_nome, (_g2_movel, _g2_piso, _g2_som) in G2_PLANOS.items():
+        for _g2_luz in ("", "_noite"):
+            CENARIO_PLANOS[_g2_nome + _g2_luz] = {"piso": _g2_piso, "pos": {}}
+            if _g2_movel:
+                CENARIO_PLANOS[_g2_nome + _g2_luz]["meio"] = "images/planos_g2/%s_meio%s.webp" % (_g2_nome, _g2_luz)
+    for _g2_nome, _g2_piso in G2_ABERTOS.items():
+        CENARIO_PLANOS[_g2_nome] = {"piso": _g2_piso, "pos": {}}
+    # As fotos na corda são do fundo: recuam com ele.
+    CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("varal_exposicao",)
+
+# O plano próximo soa como o lugar dele (o manifesto é lido em init 20).
+init 21 python:
+    for _g2_nome, (_g2_movel, _g2_piso, _g2_som) in G2_PLANOS.items():
+        for _g2_luz in ("", "_noite"):
+            RW_AUDIO["bindings"].setdefault("bg " + _g2_nome + _g2_luz,
+                RW_AUDIO["bindings"].get("bg " + _g2_som + _g2_luz) or RW_AUDIO["bindings"]["bg " + _g2_som])
+
+# Com a câmera 2.5D ligada, quem está mais longe também recua (zpos): pessoas, móvel e
+# fundo correm cada um no seu passo. A posição e o tamanho em repouso não mudam.
+init python:
+    # Poses em que o zoom do recorte não diz a distância da pessoa.
+    G2_SEM_RECUO = {("favor_dora", "agachada"), ("copa_tomas", "b_sentado"), ("copa_renato", "a_sentado"), ("copa_banco",)}
+
+    def g2_recuo(z):
+        return min(300.0, max(-90.0, (0.72 - z) * 1100.0))
+
+    def g2_projeta(v, centro, z):
+        return absolute(v + (v - centro) * g2_recuo(z) / config.perspective[1])
+
+    def g2_poe(tag, lugares):
+        """Muda o lugar de quem já está em cena, com a mesma figura."""
+        nome, figura = (tag,) + tuple(renpy.get_attributes(tag) or ()), None
+        if not renpy.has_image(nome, exact=True):
+            # Mostrada pelo arquivo, sem imagem declarada.
+            figura = renpy.game.context().scene_lists.get_displayable_by_tag("master", tag)
+            while isinstance(figura, renpy.display.motion.Transform):
+                figura = figura.child
+        ordem = dict(renpy.get_zorder_list("master")).get(tag, 0)
+        if figura:
+            # Sem isto o lugar novo herda o zoom do anterior, e a pessoa encolhe duas vezes.
+            renpy.hide(tag)
+        renpy.show(nome, what=figura, at_list=lugares, zorder=ordem)
+
+    def g2_profundidade_sincroniza():
+        nome = plano_nome()
+        if nome.replace("_noite", "") not in G2_PLANOS and nome not in G2_ABERTOS:
+            return
+        ligada = store.cam25_camera and store.cam_ativo
+        for tag in renpy.get_showing_tags("master"):
+            atuais = renpy.get_at_list(tag, layer="master") or []
+            novos = []
+            for t in atuais:
+                c = getattr(getattr(t, "context", None), "context", {})
+                if set(c) == {"x", "y", "z"} and (tag,) + tuple(renpy.get_attributes(tag) or ()) not in G2_SEM_RECUO:
+                    recuado = getattr(t, "g2_recuado", False)
+                    # Gesto novo com a câmera já desligada herda o recuo do anterior.
+                    posto = renpy.game.context().scene_lists.get_displayable_by_tag("master", tag)
+                    if ligada != recuado or (not ligada and getattr(getattr(posto, "state", None), "zpos", 0)):
+                        t = (g2_pessoa_recuada if ligada else g2_pessoa_plana)(c["x"], c["y"], c["z"])
+                        t.g2_recuado = ligada
+                novos.append(t)
+            if any(a is not b for a, b in zip(atuais, novos)):
+                g2_poe(tag, novos)
+
+    config.start_interact_callbacks.append(g2_profundidade_sincroniza)
+
+transform g2_pessoa_recuada(x, y, z):
+    subpixel True
+    xanchor 0.5 xpos g2_projeta(x, 960.0, z)
+    yanchor 1.0 ypos g2_projeta(y, 540.0, z)
+    zoom z zpos -g2_recuo(z) zzoom True
+
+transform g2_pessoa_plana(x, y, z):
+    subpixel True
+    xanchor 0.5 xpos x
+    yanchor 1.0 ypos y
+    zoom z zpos 0.0 zzoom False
+
+# ---------------- poses feitas para estes planos ----------------
+image favor_dora agachada = "images/planos_g2/pessoas/dora_agachada.webp"
+image copa_renato a_sentado = "images/planos_g2/pessoas/renato_sentado.webp"
+image copa_tomas b_sentado = "images/planos_g2/pessoas/tomas_banco.webp"
+# O mesmo banco, no mesmo lugar do recorte, para quando ele se levanta.
+image copa_banco = "images/planos_g2/pessoas/banco_vazio.webp"
+image favor_aline banco = "images/planos_g2/pessoas/aline_banco.webp"
+image favor_guto banco = "images/planos_g2/pessoas/guto_banco.webp"
+image npc_roommate banco = "images/planos_g2/pessoas/rafa_banco.webp"
+image favor_iara envelope = "images/planos_g2/pessoas/iara_envelope.webp"
+
+# ---------------- varal: a corda vista de quem está ao lado dela ----------------
+init 2 python:
+    # Da ponta perto da câmera à ponta no painel (1920x1080). A distância da corda ao
+    # horizonte dá o tamanho: a foto da ponta de cá é a maior.
+    G2_CORDA = ((310.0, 270.0), (988.0, 474.0), 545.0)
+
+    def g2_corda_em(e):
+        """(x, y) da corda onde a escala é e (1.0 na ponta perto)."""
+        (x0, y0), (x1, y1), horizonte = G2_CORDA
+        longe = (horizonte - y1) / (horizonte - y0)
+        return x0 + (x1 - x0) * (1.0 - e) / (1.0 - longe), horizonte - (horizonte - y0) * e
+
+    def g2_varal_corda(st, at):
+        periodos = varal_periodos()
+        partes = [(0, 0), Solid("#00000000", xysize=(1920, 1080))]
+        escalas = (0.86, 0.63, 0.45) if len(periodos) > 1 else (0.74,)
+        # De longe para perto.
+        for periodo, e in reversed(list(zip(periodos, escalas))):
+            lados = [g2_corda_em(e * (1 + d)) for d in (0.13, -0.13)]
+            alto = [200.0 * e * (1 + d) for d in (0.13, -0.13)]
+            quad = ((lados[0][0], lados[0][1] + 5 * e), (lados[1][0], lados[1][1] + 5 * e),
+                    (lados[1][0], lados[1][1] + alto[1]), (lados[0][0], lados[0][1] + alto[0]))
+            foto = Transform(varal_foto_caminho(periodo), xysize=(720, 480))
+            partes += [(0, 0), localidade_material_projetado(foto, quad, (1920, 1080))]
+            x, y = g2_corda_em(e)
+            w, h = int(24 * e), int(58 * e)
+            partes += [(int(x - w / 2), int(y - h * 0.45)),
+                       Transform(Crop((1200, 195, 175, 420), "images/favores/objetos/varal_linha.png"), xysize=(w, h))]
+        return Composite((1920, 1080), *partes), None
+
+image varal_exposicao corda = DynamicDisplayable(g2_varal_corda)
+
+# ---------------- animais: Bento e Pingo ----------------
+# Sentado ao lado da almofada, virado para o cão.
+transform g2_bento_cadeira:
+    subpixel True
+    xanchor 0.5 xpos 245
+    yanchor 1.0 ypos 905
+    xzoom -1.0 zoom 0.37
+
+# O banco de concreto vem no recorte; os pés ficam no piso do abrigo.
+transform g2_tomas_banco:
+    planos_pessoa(1620, 1030, 0.45)
+
+# O passeio é um recorte só: Bento, guia e Pingo. Primeiro a calçada toda, depois perto.
+transform g2_passeio_longe:
+    subpixel True
+    xanchor 0.5 xpos 1010
+    yanchor 1.0 ypos 727
+    zoom 0.355
+
+transform g2_passeio_perto:
+    subpixel True
+    xanchor 0.5 xpos 1285
+    yanchor 1.0 ypos 870
+    zoom 0.66
+
+# Corredor do auditório da Aceleradora, na escala das cadeiras ao lado.
+transform g2_oficina_corredor:
+    planos_pessoa(1090, 1200, 0.62)
+
+# Deste lado da última fileira, com os pés fora do quadro.
+transform g2_oficina_perto:
+    planos_pessoa(1610, 1430, 0.83)
+
+init 3 python:
+    G2_CABECAS = (
+        ("favor_dora", "agachada", [0.427, 0.014, 0.354]),
+        ("favor_iara", "envelope", [0.482, 0.021, 0.302]),
+        ("favor_guto", "banco", [0.554, 0.055, 0.206]),
+        ("npc_roommate", "banco", [0.332, 0.014, 0.212]),
+    )
+    # Cabeça das poses novas (centro x, topo, meia largura x2; frações do recorte), para o emote.
+    for _g2_tag, _g2_pose, _g2_cabeca in G2_CABECAS:
+        VN_EMOTES_CABECAS.setdefault(_g2_tag, {}).setdefault("poses", {})[_g2_pose] = _g2_cabeca
+
+# ---------------- passeios da convivência ----------------
+init 2 python:
+    # Começo do nome do bg -> piso, quando ele não está em CENARIO_PLANOS.
+    G2_PISOS_PASSEIO = {"cafe_esquina": (490, 870), "favor_galeria_corredor": (400, 910), "favor_cine_foyer": (380, 1414)}
+
+    # encontro: (x dos pés, zoom, focos da câmera: chegada, quando a conversa pega assunto e
+    # despedida). O y sai do piso do lugar. Quem o texto põe
+    # sentado usa o banco da pose, por cima do banco do cenário; ninguém fica na faixa do menu.
+    G2_PASSEIOS = {
+        "aline_orla": (380, 0.44, ((0.26, 0.42, 1.12), (0.55, 0.36, 1.12), (0.26, 0.34, 1.22))),
+        "antonio_orla": (1500, 0.52, ((0.74, 0.40, 1.06), (0.45, 0.38, 1.10), (0.76, 0.36, 1.12))),
+        "tomas_orla": (1120, 0.70, ((0.56, 0.30, 1.05), (0.58, 0.26, 1.15), (0.36, 0.36, 1.06))),
+        "rayane_orla": (290, 0.68, ((0.24, 0.34, 1.05), (0.20, 0.30, 1.13), (0.55, 0.40, 1.05))),
+        "guto_praca": (297, 0.46, ((0.22, 0.44, 1.12), (0.20, 0.34, 1.24), (0.45, 0.38, 1.05))),
+        "rafa_praca": (297, 0.46, ((0.24, 0.42, 1.08), (0.42, 0.40, 1.03), (0.22, 0.34, 1.22))),
+        "lia_praca": (400, 0.62, ((0.28, 0.34, 1.06), (0.55, 0.36, 1.12), (0.25, 0.28, 1.15))),
+        "ivo_praca": (1560, 0.60, ((0.74, 0.36, 1.06), (0.84, 0.14, 1.12), (0.76, 0.30, 1.12))),
+        "celina_praca": (330, 0.68, ((0.26, 0.36, 1.04), (0.15, 0.12, 1.14), (0.20, 0.28, 1.14))),
+        "sergio_feira": (1620, 0.60, ((0.76, 0.40, 1.08), (0.82, 0.56, 1.16), (0.78, 0.32, 1.14))),
+        "dora_feira": (1540, 0.70, ((0.72, 0.42, 1.05), (0.84, 0.56, 1.16), (0.50, 0.40, 1.05))),
+        "rosangela_praca": (1600, 0.56, ((0.78, 0.40, 1.10), (0.82, 0.32, 1.16), (0.86, 0.50, 1.22))),
+        "nara_aterro": (420, 0.62, ((0.32, 0.36, 1.07), (0.55, 0.36, 1.12), (0.26, 0.28, 1.16))),
+        "bento_aterro": (1400, 0.72, ((0.68, 0.36, 1.05), (0.72, 0.28, 1.14), (0.42, 0.36, 1.08))),
+        "nina_cafe": (820, 0.54, ((0.40, 0.34, 1.10), (0.30, 0.40, 1.20), (0.42, 0.28, 1.14))),
+        "antonio_cafe": (1560, 0.58, ((0.70, 0.40, 1.05), (0.76, 0.34, 1.12), (0.40, 0.40, 1.05))),
+        "helena_cafe": (1250, 0.74, ((0.62, 0.32, 1.04), (0.65, 0.24, 1.16), (0.50, 0.40, 1.02))),
+        "danilo_cafe": (880, 0.72, ((0.46, 0.32, 1.06), (0.30, 0.40, 1.18), (0.46, 0.28, 1.12))),
+        "sonia_cafe": (760, 0.70, ((0.40, 0.32, 1.08), (0.40, 0.24, 1.16), (0.66, 0.55, 1.10))),
+        "joana_cafe": (960, 0.70, ((0.50, 0.32, 1.05), (0.50, 0.26, 1.15), (0.80, 0.35, 1.10))),
+        "italo_cafe": (310, 0.52, ((0.34, 0.36, 1.10), (0.28, 0.40, 1.16), (0.62, 0.50, 1.08))),
+        "aline_galeria": (340, 0.53, ((0.32, 0.34, 1.07), (0.85, 0.30, 1.14), (0.30, 0.26, 1.16))),
+        "ademar_galeria": (1500, 0.60, ((0.72, 0.32, 1.05), (0.76, 0.24, 1.12), (0.20, 0.35, 1.10))),
+        "nair_galeria": (1530, 0.60, ((0.74, 0.36, 1.06), (0.78, 0.28, 1.14), (0.50, 0.38, 1.05))),
+        "renato_galeria": (780, 0.56, ((0.40, 0.30, 1.05), (0.60, 0.30, 1.14), (0.40, 0.22, 1.10))),
+        "celia_galeria": (1540, 0.58, ((0.76, 0.34, 1.07), (0.90, 0.35, 1.16), (0.80, 0.28, 1.14))),
+        "nina_cine": (1560, 0.64, ((0.76, 0.44, 1.07), (0.80, 0.34, 1.14), (0.22, 0.36, 1.12))),
+        "guto_cine": (1520, 0.72, ((0.74, 0.46, 1.04), (0.86, 0.25, 1.16), (0.76, 0.36, 1.12))),
+        "iara_cine": (360, 0.62, ((0.24, 0.44, 1.08), (0.50, 0.40, 1.10), (0.20, 0.34, 1.16))),
+    }
+    G2_PASSEIOS_BANCO = {"aline_orla": "aline_banco", "guto_praca": "favor_guto banco", "rafa_praca": "npc_roommate banco"}
+
+    def g2_passeio_lugar(encontro_id):
+        """Transform de quem está passeando; o centro de sempre se o lugar não tem piso medido."""
+        nome = plano_nome()
+        piso = CENARIO_PLANOS.get(nome, {}).get("piso")
+        for inicio, medida in G2_PISOS_PASSEIO.items():
+            if nome.startswith(inicio):
+                piso = medida
+        if encontro_id not in G2_PASSEIOS or not piso:
+            return center_zoom
+        x, z, _foco = G2_PASSEIOS[encontro_id]
+        return planos_pessoa(x, int(piso[0] + piso[1] * z), z)
+
+    def g2_passeio_camera(encontro_id, momento=0):
+        """momento: 0 na chegada, 1 e 2 no meio do texto. Longe da pessoa, o cenário fica nítido."""
+        if encontro_id in G2_PASSEIOS and plano_nome():
+            onde, _zoom, focos = G2_PASSEIOS[encontro_id]
+            x, y, z = focos[momento]
+            cam25_foco(x, y, z, t=(3.5, 2.2, 2.8)[momento], desfoque=2.0 if abs(x * 1920 - onde) < 330 else 0.0)
+
+# ---------------- feira: o que está em cima da mesa ----------------
+init 2 python:
+    # objeto: (x do centro, y do apoio, altura) na mesa, de trás para a frente.
+    G2_FEIRA_COISAS = (
+        ("feira_porta_retrato", 1385, 628, 150),
+        ("feira_luminaria", 1235, 650, 232),
+        ("feira_radio", 1010, 662, 168),
+        ("feira_caixa_costura", 1815, 672, 138),
+        ("feira_caderno_receitas", 1190, 718, 84),
+        ("feira_camera", 1515, 716, 104),
+    )
+
+    # As fotos dos objetos têm margem: (x, y, largura, altura) do que aparece.
+    G2_FEIRA_RECORTE = {
+        "feira_porta_retrato": (319, 42, 923, 927), "feira_luminaria": (446, 34, 660, 953),
+        "feira_radio": (245, 52, 1010, 932), "feira_caixa_costura": (249, 69, 1036, 903),
+        "feira_caderno_receitas": (150, 77, 1249, 864), "feira_camera": (242, 59, 1052, 923),
+    }
+
+    def g2_feira_na_mesa():
+        """O que a visita levou não está mais ali; o que ficou em troca ocupa o lugar."""
+        escolha = favor_historia_valor("feira", "escolha")
+        fora = {escolha} if escolha in ("feira_caixa_costura", "feira_porta_retrato") else set()
+        if escolha == "luminaria" and not favor_historia_valor("feira", "luminaria_devolvida"):
+            fora.add("feira_luminaria")
+        deixado = favor_historia_valor("feira", "oferecido") if escolha in fora else None
+        return tuple((deixado if c[0] == escolha and deixado in FAVORES_HISTORIAS_ITENS else c[0],) + c[1:]
+                     for c in G2_FEIRA_COISAS if c[0] not in fora or (c[0] == escolha and deixado in FAVORES_HISTORIAS_ITENS))
+
+    def g2_feira_desenho(coisas, escuro):
+        pecas = []
+        for nome, x, y, alto in coisas:
+            arte = favor_historia_asset(nome)
+            if not isinstance(arte, str):
+                continue
+            pecas.append(Transform("images/planos/sombra.webp", xysize=(int(alto * 1.5), int(alto * 0.34)),
+                                   anchor=(0.5, 0.55), pos=(x + 6, y - 4), alpha=0.8))
+            pecas.append(Transform(arte, crop=G2_FEIRA_RECORTE.get(nome, (0, 0, 1.0, 1.0)), ysize=alto, fit="contain",
+                                   anchor=(0.5, 1.0), pos=(x, y),
+                                   matrixcolor=TintMatrix("#8f8fa8") if escuro else None))
+        return Fixed(*pecas, xysize=(config.screen_width, config.screen_height))
+
+    def g2_feira_sincroniza():
+        # Como o móvel em planos_sincroniza: entra e sai na mesma transição do fundo.
+        nome = plano_nome()
+        coisas = g2_feira_na_mesa() if nome in ("feira_mesa", "feira_mesa_noite") and renpy.showing("cenario_meio") else ()
+        atributos = tuple(c[0] for c in coisas) + ((nome,) if coisas else ())
+        if atributos == tuple(renpy.get_attributes("feira_coisas", layer="master") or ()):
+            return
+        renpy.hide("feira_coisas")
+        if coisas:
+            renpy.show(("feira_coisas",) + atributos, what=g2_feira_desenho(coisas, nome.endswith("_noite")), zorder=NO_MEIO_ZORDER)
+
+    config.start_interact_callbacks.append(g2_feira_sincroniza)

@@ -44,10 +44,12 @@ image favor_guto alternativo_explicando = "images/characters/favor_guto/alternat
 image favor_guto alternativo_reacao = "images/characters/favor_guto/alternativo_reacao.png"
 
 # Apoios iniciais para canvas 1024×1536; validar superfícies na janela SDK.
+# Atrás da mesa da feira (data/planos_g2.rpy): a toalha cobre da cintura para baixo.
 transform favor_corpo_feira:
-    xanchor 0.5 xpos 600
-    yanchor 1.0 ypos 950
-    zoom 0.52
+    subpixel True
+    xanchor 0.5 xpos 1620
+    yanchor 1.0 ypos 1180
+    zoom 0.66
 
 transform favor_corpo_cinema:
     xanchor 0.5 xpos 1280
