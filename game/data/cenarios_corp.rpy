@@ -165,6 +165,24 @@ init 2 python:
 
     config.start_interact_callbacks.append(corp_movel_sincroniza)
 
+    # Save feito antes dos planos próximos: a cena segue no fundo aberto de antes, sem o móvel que
+    # cobre o corte das poses sentadas. Quem tem par de pé fica de pé; os atendentes, que são só
+    # da baia, não aparecem. A próxima troca de fundo da cena já acerta tudo.
+    CORP_DE_PE = {"co_mentora": 560, "co_qualidade": 740, "co_legado": 920, "co_dev": 1100}
+
+    def corp_save_antigo():
+        if cenario_meio() or plano_nome() == "torre_reuniao_mesa":
+            return
+        for quem, x in CORP_DE_PE.items():
+            pose = (renpy.get_attributes(quem, layer="master") or ("",))[0]
+            if pose.startswith(("mesa_", "ilha_")):
+                config.show((quem, pose.split("_", 1)[1]), at_list=[corp_pos(x, 0.54)])
+        for quem in ("co_neusa", "co_paulo"):
+            if renpy.showing(quem, layer="master"):
+                renpy.hide(quem)
+
+    config.start_interact_callbacks.insert(0, corp_save_antigo)
+
     def corp_ponta(x):
         """De pé na outra ponta da mesa comprida: o tampo cobre as pernas."""
         return planos_pessoa(x, 835, 0.48)
@@ -293,7 +311,7 @@ init python:
         largura = 1280 // len(colunas)
         altura = [130] * len(colunas)
         for i, nome in enumerate(colunas):
-            partes += [(i * largura + 18, 34), Text(__(nome), size=36, bold=True, color=tinta)]
+            partes += [(i * largura + 18, 34), Text(__(nome), size=36 if len(__(nome)) < 12 else 31, bold=True, color=tinta)]
             if i:
                 partes += [(i * largura, 30), Solid(tinta, xysize=(5, 580))]
         for entra, coluna, texto in itens:

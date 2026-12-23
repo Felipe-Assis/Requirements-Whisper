@@ -51,6 +51,8 @@ init 999 python in corp_fotos:
             with open("%s/piloto-parou.txt" % os.environ["RW_EV_DIR"], "w", encoding="utf-8") as f:
                 f.write("%s\n%r\n%r" % (cena, ap.relatorio, ap.erros))
         if not (renpy.get_screen("say") or renpy.get_screen("choice")):
+            # Uma tela de atividade depois da última fala não tem foto: solta o piloto.
+            ap.pausado = False
             return
         agora = encenacao()
         if agora != marca:

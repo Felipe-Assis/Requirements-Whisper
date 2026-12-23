@@ -44,4 +44,6 @@ testsuite evolucao25d_corp:
         advance until "pareceu pequeno"
         assert eval renpy.showing("bg compasso_escritorio_quadro_tarde") and cam_ativo
         advance until eval not renpy.showing("bg compasso_escritorio_quadro_tarde")
-        assert eval renpy.showing("bg compasso_escritorio_tarde_ocupado") and not cam_ativo
+        pause until screen "say" or eval renpy.showing("bg compasso_escritorio_tarde_ocupado")
+        assert eval plano_nome() == "compasso_escritorio_tarde_ocupado"
+        assert eval not cam_ativo

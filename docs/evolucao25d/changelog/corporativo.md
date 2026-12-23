@@ -8,7 +8,8 @@
 
 | Data e hora (-03) | SHA | Cenas | Arquivos compartilhados tocados e o quê | Pendências |
 |---|---|---|---|---|
-| 2026-12-23 04:52 | este commit | co_15 | nenhum | nenhuma; filme olhado |
+| 2026-12-23 09:12 | este commit | apoio de todas: saves antigos, título menor no quadro e testes | game/ui/styles/camera25d.rpy (1 linha em cam25_corta: zera cam_ativo); game/tests/rostos_vivos.rpy (limites para ilha_*, Neusa e Paulo) | nenhuma; save antigo conferido em 3 cenas |
+| 2026-12-23 04:52 | `901b843b` | co_15 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 04:52 | `350af1e3` | co_14 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 04:52 | `bfa0854a` | co_13 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 04:52 | `36c1fcfc` | co_10 | nenhum | nenhuma; filme olhado |
@@ -56,8 +57,8 @@ Rostos: todas as poses à mostra piscam e mexem a boca quando a pessoa fala (`ga
 | co_14 | sim | Kauã na ideia do bolo; aproximação longa em Jorge no anúncio; passa por Ingrid e Valéria no fator ônibus |
 | co_15 | sim | assenta na mesa e vai a cada um que fala; Jorge no risco da carga; deriva no escritório à noite |
 | co_16 | sim | passeia pelo quadro; fecha na tela quando o teste falha; Jorge nos três espaços |
-| co_17 | sim | quadro, de Ingrid para Kauã; fecha em Kauã na senha de 2012; na central, vai de Paulo a Neusa e a Rosângela |
-| co_18 | sim | roteiro lido na sala; servidores; troca rápida entre Kauã, Jorge e Ingrid na falha; acompanha Kauã andando; alterna os três na central; caneca de Jorge |
+| co_17 | sim | quadro, de Ingrid para Kauã; fecha em Kauã na senha de 2012; a trilha de auditoria corta para o plano dos monitores vazio; na central, vai de Paulo a Neusa e a Rosângela |
+| co_18 | sim | roteiro lido na sala; servidores; troca rápida entre Kauã, Jorge e Ingrid na falha; acompanha Kauã andando; alterna os três na central e corta para a baia vazia no chamado reaberto; caneca de Jorge |
 | co_ensaio | sim | aproxima de Jorge ou de Ingrid conforme o papel escolhido |
 | tempo livre | sim | plano próprio em cada conversa, com aproximação em quem fala; as chegadas ao lugar usam a do mapa |
 
@@ -97,3 +98,6 @@ Só o que foi confirmado; o coordenador consolida em `docs/APRENDIZADOS.md`.
 | 2026-12-23 | ilustração (CG) que sai | o dissolve da saída misturava a pessoa pintada com o sprite dela | `cg_retirar(animar=False)` seguido de `corp_corte` ou da troca de plano |
 | 2026-12-23 | câmera no mesmo instante do dissolve | quem já estava em cena dobrava, porque o quadro de antes tinha a câmera parada e o de depois já se movia; 69 casos nas cenas e conversas do grupo | primeiro o dissolve de quem entra ou sai, depois `cam25_sai`/`corp_foco`; confira com `tools/cenarios/fusoes.py` |
 | 2026-12-23 | poses novas | os emotes ficavam sem a âncora da cabeça nas poses `mesa_*`, `ilha_*`, `quadro`, `celular` e `apoiado` | rode `tools/emotes_cabecas.py` ao acrescentar pose |
+| 2026-12-23 | cartões de documento em cena (`co_cartao_chamado`, `co_cartao_auditoria`, `co_consulta_solicitante`, `vn_folha`) | cobriam o rosto de quem estava no plano, até de quem falava (co_09) | antes de mostrar um cartão, corte para um plano sem gente, tire as pessoas ou ponha quem fala fora dele: os cartões do Compasso ocupam x de 210 a 1710 até perto de y=450, e a folha, x de 630 a 1290 |
+| 2026-12-23 | save antigo com plano novo | quando a linha do save muda de identidade, o Ren'Py volta à última fala que reconhece; e a pose `mesa_*` podia aparecer no fundo aberto, com o corte à mostra | `corp_save_antigo` (cenarios_corp.rpy) põe de pé quem tem pose sentada e está num fundo sem móvel; confira com `game/tests/compatibilidade_corp.rpy`, usando o autopiloto para o save ter histórico |
+| 2026-12-23 | cópia do projeto só para comparar com a `main` | rodada sem `RW_INSPECAO_DIR`, a suíte comparou com as capturas de outra versão em `integracao-rotas/capturas/atual`, acusou 38 falhas falsas e deixou lá 70 arquivos `.new.png` e `.diff.png` (apagados); `audio_cenarios` tem o caminho fixo no teste e faz o mesmo em `audio-contextos` | defina `RW_INSPECAO_DIR` em todo comando que rode suítes e, para `audio_cenarios`, troque o caminho numa cópia; falha de `RenpyTestScreenshotError` fala da imagem guardada, não do jogo |

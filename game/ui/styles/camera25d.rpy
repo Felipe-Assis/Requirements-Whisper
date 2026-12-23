@@ -97,6 +97,7 @@ init python:
             # Com a volta já terminada o fundo está no lugar: não mexe nele.
             if store.cam_ativo or (isinstance(fundo, renpy.display.motion.Transform) and fundo.state.zpos):
                 cam25_mostra_fundo(cam25_fundo_volta(0))
+            store.cam_ativo = False
         store.cam25_camera = False
 
     def cam25_foco(x=0.5, y=0.3, z=1.10, t=1.4, prof=1200.0, desfoque=2.0):
