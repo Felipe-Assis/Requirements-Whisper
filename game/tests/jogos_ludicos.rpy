@@ -549,6 +549,10 @@ testsuite jogos_ludicos:
         if eval rw_jogos.CAPTURA:
             pause 1.8
             screenshot rw_jogos.foto("lampada_8_festa")
+        # A volta para casa cita o número da lâmpada: o texto precisa abrir, não só o jogo.
+        advance until screen "choice"
+        click "Ao time que me recebeu"
+        advance until "queimada na mesa, ao lado do notebook"
         run Jump("rw_epi_quarto")
         advance until screen "epilogo_quarto"
         if eval rw_jogos.CAPTURA:

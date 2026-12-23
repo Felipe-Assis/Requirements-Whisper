@@ -152,7 +152,7 @@ label st_14_comemoracao:
     with fade
 
     if jl_feitos.get("lampada"):
-        "{i}Você põe a lâmpada queimada na mesa, ao lado do notebook. Era a número [jl_feitos[lampada][numero]] de dezesseis.{/i}"
+        "{i}Você põe a lâmpada queimada na mesa, ao lado do notebook. Era a número [jl_feitos['lampada']['numero']] de dezesseis.{/i}"
     "{i}Em casa, você tira o tênis com cheiro de guaraná e se joga na cama. O celular vibra.{/i}"
     call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135
     show st_estudante portrait at retrato_remoto
