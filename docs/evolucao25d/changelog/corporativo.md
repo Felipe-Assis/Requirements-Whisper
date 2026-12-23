@@ -8,7 +8,8 @@
 
 | Data e hora (-03) | SHA | Cenas | Arquivos compartilhados tocados e o quê | Pendências |
 |---|---|---|---|---|
-| 2026-12-23 04:52 | este commit | co_06 | nenhum | nenhuma; filme olhado |
+| 2026-12-23 04:52 | este commit | co_07 | nenhum | nenhuma; filme olhado |
+| 2026-12-23 04:52 | `227917f1` | co_06 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 04:42 | `3e81b215` | co_04 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 04:42 | `d2806dae` | co_02 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 04:42 | `9acd9049` | apoio de todas | game/data/emotes_cabecas.json (regenerado: poses novas e a mediana de co_dev, co_legado e co_mentora); tools/cenarios/fusoes.py (corp_corte, corp_plano e im_mostrar_local contam como corte); tools/test_cgs.py (aceita cg_retirar com argumentos) | nenhuma; testes das ferramentas passam |

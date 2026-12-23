@@ -14,10 +14,10 @@ label co_07_cafe:
     $ corp_foco(0.58, 1.12, t=4.0, y=0.42, desfoque=0)
     "{i}Sexta-feira, 15h30. O café do andar tem cheiro de pão de queijo e uma máquina de expresso que só funciona com tapa.{/i}"
 
-    $ cam25_sai()
     show co_dev neutral at corp_pos(600, 0.50)
     show co_legado neutral at corp_pos(1090, 0.62)
     with dissolve
+    $ cam25_sai()
 
     co_dev "[player_name], olha isso. Achei hoje lendo o código do fechamento."
     $ cam25_corta()
