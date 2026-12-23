@@ -46,6 +46,7 @@ Branch `evolucao25d-final`, criada da `main` em `dd2e5aac`. Mais novo no topo. U
 | Fala com dentes cerrados quase o tempo todo em 60 das 485 poses | terceira forma de boca (`boca_aberta` ou `boca_dentes` em `rostos.json`): os dentes ficam em 12% da fala; `tools/rostos/bocas.py` gera e recorta |
 | 37 trocas que fundiam duas poses da mesma pessoa, vistas na branch de Joice | já corrigidas pelos grupos Startup, corporativo e Saúde antes da junção; restavam 3, nas reações do documento, corrigidas em `067a1623`. `tools/test_fusoes.py` agora lê a história inteira e as telas, com todas as personagens |
 | Resto de recorte na borda esquerda de três retratos (`co_mentora`, `developer_project`, `developer_quality`), visível na caixa de fala | apagado |
+| Um save antigo com rosto na tela quebrava o jogo depois das bocas novas (o rosto salvo não tinha o campo novo e podia citar recorte apagado) | ao carregar, o rosto recebe as peças de hoje; teste `save_antigo_recebe_as_pecas_de_hoje` |
 | Lorena sentada virava a pose em pé no mesmo lugar, na inspeção da st_11 | continua sentada (`067a1623`) |
 | 35 planos da Startup, do corporativo e das fachadas fora do manifesto de som, o que reprovava `tools/audio/test_bindings.py` | declarados com o som que já tocavam (`0d257f31`) |
 
@@ -79,11 +80,34 @@ Reprovadas na comparação e o que foi feito:
 
 ## Conferências no estado final
 
-RESULTADOS
+| Conferência | Resultado |
+|---|---|
+| Lint | sem apontamentos |
+| Testes Python em `tools/` | 732 passaram, 2 pulados |
+| Autopiloto oficial, primeira e última opção nas três rotas | 6 de 6 chegaram ao epílogo com 8 de 8 registros, sem erro, imagem ou som faltando |
+| `favores_campanha` completa | 30 de 30, em cópia anterior às bocas, aos retratos e a Joice de pé |
+| Suítes do jogo das áreas mexidas | 91 suítes de saves, retorno de falas e encenação, repetidas como instalação nova (sem `game/saves`): passaram. O caso opcional `save_original_defaults_e_continuidade` pede um save externo e não rodou |
+| Saves antigos (`*_carregado`) | joice 6, planos 7, corp 3, g1 12, planos_saude 24, g2 13, g3 80: todos passaram |
+| Trocas de pose com fusão, na história inteira | nenhuma (`tools/test_fusoes.py`) |
+
+Testes que esperavam a encenação antiga e foram atualizados: `versoes_joice` (Joice de pé e sentada),
+`informacoes_cenarios` (contato e ilustração na Mostra), `interiores_integracao` (consultório no plano da mesa),
+`localidades_cenarios`, `rostos_vivos`. `mainquest_documentos` e `figurinos_expressoes` não fechavam documentos
+que a `main` já mostrava na história.
+
+Falhas vistas por outra sessão num worktree limpo:
+
+| Suíte | Causa | Correção |
+|---|---|---|
+| `celular_feedback` (3), `emotes_personagens` (5) | teste: com as transições ligadas (padrão), a suíte saltava da abertura antes da primeira fala, sem ponto de retorno. As duas também falham na `main` limpa; as cópias daqui escondiam, com transições desligadas por outras suítes. Quem joga não é afetado | `game/tests/global.rpy` fixa as transições antes de cada caso |
+| `planos_startup` (1) | teste: o limite de posição não contava a escala, e Davi foi para x 1790 no fundo do terraço, inteiro na tela | limite proporcional ao tamanho da figura |
+| `figurinos_expressoes` (2) | teste: não fechava o documento da st_03 | `80b1ce68` |
+| `revisao_aprendizagem` (2, já na `main`) | teste: clicava em "Rever guia de uso" sem rolar as Preferências; o botão funciona | o teste rola antes |
+| `corp_save_carregado::classificacao` | falta dos saves de `corp_save_base`, gerados antes em `e6563980`; com eles, 3 de 3 | a suíte agora acusa isso na hora |
 
 ## Pendências
 
 - Topo do cabelo de Lorena e de Bia fica um pouco atrás da faixa do lugar, no bandejão.
 - A história da Startup usa o coworking do pôr do sol a partir de 13h40; no tempo livre ele só entra às 16h.
 - Os prints da campanha no guia visual são anteriores à evolução 2.5D; os dos favores foram refeitos.
-- `mainquest_documentos` tem dois casos que falham desde a `main`: esperam menus que hoje vêm depois de um documento na tela.
+- `tools/audio` tem testes que precisam de `soundfile` e `pyloudnorm`, que não estão instalados aqui; só `test_bindings.py` rodou.

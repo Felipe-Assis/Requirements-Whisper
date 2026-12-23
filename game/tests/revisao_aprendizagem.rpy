@@ -143,6 +143,9 @@ testsuite revisao_aprendizagem:
             assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True).is_sensitive() == (not menu_inicial)
             if not eval menu_inicial:
                 $ renpy._rw_review_partida = (game_hour, game_minute, energia_diaria, dict(aprendizagem), set(registros))
+                # O botão fica abaixo da dobra das Preferências.
+                scroll amount 10 pos (1400, 500)
+                pause 0.3
                 click id "pref_rever_guia"
                 pause until screen "tutorial_passo"
                 assert eval renpy.get_screen("tutorial_passo").scope["rever"]

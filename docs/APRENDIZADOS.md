@@ -129,3 +129,11 @@ Em 23/12/2026, `all(f(x) for x in lista if x != dentes)` deu `NameError: dentes`
 ## Copiar o jogo sem os `.rpyc` deixa os órfãos ativos
 
 Em 23/12/2026, um teste avulso apagado continuou mandando fotos para a pasta antiga: o `robocopy /MIR /XF *.rpyc` não remove o `.rpyc` que ficou na cópia, e o Ren'Py o carrega. Apague os `.rpyc` sem `.rpy` na cópia antes de rodar.
+
+## Campo novo num displayable próprio quebra os saves antigos
+
+Em 23/12/2026, `RostoVivo` ganhou `formas` no `__init__` e um save anterior caiu com `AttributeError` ao desenhar: o displayable vai inteiro para o save e o `__init__` não roda ao carregar. Refaça no `__setstate__` o que depende da versão, como as peças do rosto, e repita as suítes `*_carregado` depois de mexer em classe própria. No teste, o erro aparece como `Block is not a TestHook`; o motivo real está no `traceback.txt`. Confirmado por `save_antigo_recebe_as_pecas_de_hoje`.
+
+## `--savedir` não isola as preferências: `game/saves` também é lido
+
+Em 23/12/2026, `celular_feedback` e `emotes_personagens` passavam na cópia usada o dia todo e falhavam (3 e 5 casos) em worktree limpo, já na `main`. O motor junta o `persistent` de `game/saves`, e suítes anteriores tinham deixado as transições desligadas. Com elas ligadas, `pause until screen "say"` vale antes da primeira fala da abertura; o `Jump` sai sem ponto de retorno, e carregar ou voltar cai no começo. `game/tests/global.rpy` agora fixa as transições antes de cada caso. Apague `game/saves` da cópia antes de cada suíte para o resultado valer.
