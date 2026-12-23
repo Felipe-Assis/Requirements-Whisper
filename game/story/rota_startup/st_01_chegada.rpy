@@ -37,6 +37,7 @@ label st_01_chegada:
     $ advance_minutes(10)
 
     # Otávio, entre duas reuniões
+    hide st_mentora with dissolve
     show st_mentora neutral at planos_posicao(left_zoom)
     show st_techlead neutral at planos_posicao(right_zoom)
     with dissolve
@@ -103,6 +104,7 @@ label st_01_chegada:
     $ advance_minutes(20)
 
     show st_mobile neutral at planos_posicao(right_zoom)
+    with None
     show st_qualidade serious at planos_posicao(center_zoom)
     with dissolve
     st_qualidade "Agora a parte menos bonita. Separei duas avaliações reais do beta, de ontem."

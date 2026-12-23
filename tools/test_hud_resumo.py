@@ -17,7 +17,7 @@ class ResumoHudTests(unittest.TestCase):
         nodes = [node for node in tree.body if
                  isinstance(node, ast.FunctionDef) and node.name in names or
                  isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id in assignments for t in node.targets)]
-        self.ns = dict(renpy=SimpleNamespace(get_screen=lambda name: name == 'im_resumo'),
+        self.ns = dict(store=SimpleNamespace(cg_ativa=None), renpy=SimpleNamespace(get_screen=lambda name: name == 'im_resumo'),
             sala_modal_por_cima=lambda allowed: 'im_resumo' not in allowed)
         exec(compile(ast.Module(body=nodes, type_ignores=[]), '<hud>', 'exec'), self.ns)
 
