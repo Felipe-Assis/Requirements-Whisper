@@ -8,7 +8,8 @@
 
 | Data e hora (-03) | SHA | Cenas | Arquivos compartilhados tocados e o quê | Pendências |
 |---|---|---|---|---|
-| 2026-12-23 09:12 | este commit | co_09 | nenhum | nenhuma; fotos olhadas |
+| 2026-12-23 09:12 | este commit | co_11 | nenhum | nenhuma; fotos olhadas |
+| 2026-12-23 09:12 | `8c37c3b8` | co_09 | nenhum | nenhuma; fotos olhadas |
 | 2026-12-23 09:12 | `bf14e6db` | apoio de todas: saves antigos, título menor no quadro e testes | game/ui/styles/camera25d.rpy (1 linha em cam25_corta: zera cam_ativo); game/tests/rostos_vivos.rpy (limites para ilha_*, Neusa e Paulo) | nenhuma; save antigo conferido em 3 cenas |
 | 2026-12-23 04:52 | `901b843b` | co_15 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 04:52 | `350af1e3` | co_14 | nenhum | nenhuma; filme olhado |

@@ -134,8 +134,9 @@ label co_11_inspecao:
     hide co_supervisora
     with dissolve
 
-    show co_mentora mesa_neutral at corp_mesa(720, 225, 0.34)
-    show co_qualidade neutral at corp_pos(1240, 0.62)
+    # A folha da exceção entra entre as duas, sem cobrir rosto.
+    show co_mentora mesa_neutral at corp_mesa(585, 225, 0.34)
+    show co_qualidade neutral at corp_pos(1480, 0.62)
     with dissolve
     $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Registrado. RF-03 ganha uma exceção com dona, motivo e data. Agora as duas regras falam a mesma língua."
@@ -143,7 +144,7 @@ label co_11_inspecao:
     call vn_reacao_corporativo from _vn_corporativo_regra
 
     $ advance_minutes(30)
-    show co_qualidade thinking at corp_pos(1240, 0.62)
+    show co_qualidade thinking at corp_pos(1480, 0.62)
     $ rw_audio_direct("social")
     co_qualidade "Último, e esse é bônus. Apareceu no documento ontem à noite:"
     "\"RF-12: O Compasso deve ter um chatbot com avatar 3D para receber o solicitante.\""
@@ -156,7 +157,7 @@ label co_11_inspecao:
 
     $ advance_minutes(20)
     $ cam25_sai()
-    show co_mentora mesa_neutral at corp_mesa(720, 225, 0.34)
+    show co_mentora mesa_neutral at corp_mesa(585, 225, 0.34)
     co_mentora "Agora uma escrita sua. O [NOME_CO_SOLICITANTE] pediu para reabrir chamado quando a solução não funciona. Escreve o requisito e um critério de aceitação."
     co_mentora "Depois você mesmo revisa com quatro perguntas: quem age, sob quais condições, que resultado dá para observar e que caso deve ser recusado."
     "O jogo não corrige o texto. Ele guarda o que você escrever e a sua autoavaliação."
