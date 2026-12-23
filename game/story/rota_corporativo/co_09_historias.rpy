@@ -20,8 +20,8 @@ label co_09_historias:
     "{i}[NOME_CO_MENTORA] já está na mesa redonda perto da janela, com o caderno vinho e duas canetas de cores diferentes.{/i}"
 
     co_mentora "Bom dia, [player_name]. Hoje a gente transforma conversa em especificação. Vamos por partes."
-    co_mentora "Lembra do episódio do [NOME_CO_SOLICITANTE]? O notebook do Wellington sem VPN, três ligações e um dia de campo perdido."
     $ cam25_sai()
+    co_mentora "Lembra do episódio do [NOME_CO_SOLICITANTE]? O notebook do Wellington sem VPN, três ligações e um dia de campo perdido."
 
     show expression "images/artifacts/co_sgc_legado.png" as tela_sgc at corp_artefato zorder 45
     with dissolve
@@ -34,11 +34,11 @@ label co_09_historias:
     $ corp_foco("co_mentora", 1.14, t=2.0)
     "\"Como solicitante, quero consultar o estado e a solução registrada do meu chamado, para não precisar ligar para a central.\""
     co_mentora "Repara no \"para\". Ele guarda o motivo. Se a tela ficar bonita e as ligações continuarem, a gente errou."
-    $ cam25_sai()
 
     $ advance_minutes(40)
     show co_dev neutral at corp_chega(1215, 0.56)
     with dissolve
+    $ cam25_sai()
     co_dev "Bom dia! Cheguei na parte boa? Ouvi falar em história. Tô dentro."
     co_mentora "Chegou na hora dos casos de uso. Puxa uma cadeira, [NOME_CO_DEV]."
 
@@ -152,26 +152,26 @@ label co_09_historias:
     $ set_time(14, 30)
 
     "{i}Depois do almoço, [NOME_CO_DEV] puxa uma cadeira para perto da sua mesa, com o notebook cheio de adesivos.{/i}"
-    show co_dev mesa_neutral at corp_mesa(1000, 230, 0.44)
+    # Mais baixo que nos outros planos: o cartão do protótipo desce até perto do cabelo.
+    show co_dev mesa_neutral at corp_mesa(1000, 375, 0.44)
     with dissolve
     $ corp_foco("co_dev", 1.12, t=2.0)
     co_dev "Lembra do protótipo que eu te mostrei no primeiro dia? Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo."
 
     # Cartão nativo no lugar do PNG antigo, que punha outra solicitante no 48213.
-    $ cam25_sai()
     show screen co_cartao_chamado("prototipo")
     with dissolve
+    $ cam25_sai()
     "{i}Na tela, um cartão limpo com o chamado 48213: linha do tempo, nome do atendente, uma caixa \"Solução registrada\" e um botão \"Reabrir chamado\".{/i}"
     co_dev "Peguei o número daquele chamado do SGC e troquei os dados pro teste. Aqui o [NOME_CO_SOLICITANTE] já vê quem atendeu e o que fez pra resolver." id co_09_historias_fdfe6ea0
 
+    hide screen co_cartao_chamado
     show co_mentora neutral at corp_pos(660, 0.56)
     with dissolve
     co_mentora "Ficou bonito, [NOME_CO_DEV]. Manda um print para o [NOME_CO_SOLICITANTE] ainda hoje. Ele prefere testar a imaginar."
     co_mentora "Só lembra: protótipo serve para conversar. Ele mostra a ideia e ajuda a achar o que falta. Não vai para produção."
-    hide screen co_cartao_chamado
-    with dissolve
 
-    show co_dev mesa_thinking at corp_mesa(1000, 230, 0.44)
+    show co_dev mesa_thinking at corp_mesa(1000, 375, 0.44)
     $ corp_foco("co_dev", 1.18)
     co_dev "Entendi, entendi. Mas então... já posso começar a codar?"
 
@@ -180,7 +180,7 @@ label co_09_historias:
         "\"Posso começar a codar?\", pergunta [NOME_CO_DEV]."
         "Ainda não. Me ajuda a revisar os critérios? Assim você coda uma vez só.":
             $ add_friendship_point("co_dev", 1)
-            show co_dev mesa_neutral at corp_mesa(1000, 230, 0.44)
+            show co_dev mesa_neutral at corp_mesa(1000, 375, 0.44)
             co_dev "Justo. Codar duas vezes é pior que esperar dois dias. Bora revisar."
             "{i}Vocês passam uma hora lendo cada critério em voz alta. [NOME_CO_DEV] acha duas frases que ele mesmo teria implementado de jeitos diferentes.{/i}"
         "Vamos perguntar à [NOME_CO_MENTORA] o que falta.":
@@ -189,7 +189,7 @@ label co_09_historias:
             co_mentora "O conflito com a rotina das 72 h vai estar na pauta. Melhor achar o problema no papel do que no código."
             co_dev "Faz sentido. Até quinta, então, eu só brinco no protótipo."
         "Manda ver.":
-            show co_dev mesa_neutral at corp_mesa(1000, 230, 0.44)
+            show co_dev mesa_neutral at corp_mesa(1000, 375, 0.44)
             co_dev "Bora!"
             show co_mentora serious at corp_pos(660, 0.56)
             co_mentora "Calma, vocês dois. Protótipo, pode mexer à vontade. Código de produção, só depois da inspeção de quinta."
