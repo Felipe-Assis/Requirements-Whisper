@@ -5,7 +5,8 @@ seguinte, porque um commit não contém o próprio SHA.
 
 Data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 ---|---|---|---|---
-2026-12-23 02:54 -03 | (este) | st_18; tempo livre no terraço | nenhum | suítes e piloto da rota
+2026-12-23 02:58 -03 | (este) | índices; merge de `6b80c6bc` (integração) feito antes desta linha, `fusoes.py` sem achados na rota | `emotes_cenas.json` e `audio_voice_cues.json`: só o número da linha de 59 falas da rota | suítes e piloto da rota
+2026-12-23 02:54 -03 | `771e3372` | st_18; tempo livre no terraço | nenhum | suítes e piloto da rota
 2026-12-23 02:40 -03 | `6261862d` | st_18 | nenhum | tempo livre, suítes e piloto da rota
 2026-12-23 02:17 -03 | `6dcdf403` | st_17 | nenhum | conferir a gravação; suítes e piloto da rota
 2026-12-23 02:17 -03 | `9c3b466c` | s01 a s08, mentoria e retornos | nenhum | conferir a gravação; suítes e piloto da rota

@@ -60,35 +60,35 @@
     "text": "Ele ri da própria piada. Você ri também, mais da risada dele do que da piada.",
     "reaction": "risada_curta",
     "reason": "Davi ri da própria piada; não vocalizar o jogador.",
-    "source": "game/story/intermissoes/startup/s01.rpy:99"
+    "source": "game/story/intermissoes/startup/s01.rpy:109"
   },
   {
     "character": "st_qualidade",
     "text": "Você não faz ideia. Ela também não. As duas risadas saem juntas.",
     "reaction": "risadinha",
     "reason": "Uma das duas risadas é da personagem presente.",
-    "source": "game/story/intermissoes/startup/s01.rpy:209"
+    "source": "game/story/intermissoes/startup/s01.rpy:229"
   },
   {
     "character": "st_mentora",
     "text": "Você confessa que teria tentado convencer um dos dois. Ela ri.",
     "reaction": "risadinha",
     "reason": "Ela ri explicitamente da confissão do jogador.",
-    "source": "game/story/intermissoes/startup/s02.rpy:132"
+    "source": "game/story/intermissoes/startup/s02.rpy:146"
   },
   {
     "character": "st_mobile",
     "text": "Você ri mesmo assim. Ele também, e os ombros dele descem um pouco.",
     "reaction": "risada_contida",
     "reason": "Riso nervoso seguido de relaxamento dos ombros.",
-    "source": "game/story/intermissoes/startup/s07.rpy:86"
+    "source": "game/story/intermissoes/startup/s07.rpy:93"
   },
   {
     "character": "st_ceo",
     "text": "Você boceja no meio do aplauso de mentira. Vinícius ri.",
     "reaction": "risada_curta",
     "reason": "Vinícius ri explicitamente do bocejo.",
-    "source": "game/story/intermissoes/startup/s08.rpy:201"
+    "source": "game/story/intermissoes/startup/s08.rpy:216"
   },
   {
     "character": "co_supervisora",
@@ -263,49 +263,49 @@
     "text": "Perfeito. Com uma história de verdade, os números ganham sentido.",
     "reaction": "concordancia",
     "reason": "Confirma a reformulação do roteiro pelo jogador para episódios recentes, após corrigir perguntas fechadas.",
-    "source": "game/story/rota_startup/st_04_preparacao.rpy:75"
+    "source": "game/story/rota_startup/st_04_preparacao.rpy:97"
   },
   {
     "character": "st_mentora",
     "text": "Perfeito. Cancelar é desistir, então nada muda. Vira um segundo critério, ao lado do primeiro.",
     "reaction": "concordancia_aham",
     "reason": "Confirma que cancelar a exclusão mantém o gasto e transforma a proposta num critério.",
-    "source": "game/story/rota_startup/st_09_historias.rpy:132"
+    "source": "game/story/rota_startup/st_09_historias.rpy:149"
   },
   {
     "character": "st_techlead",
     "text": "Concordo. Segunda isso entra na pauta. Hoje é dia de pizza.",
     "reaction": "concordancia",
     "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:66"
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:75"
   },
   {
     "character": "st_qualidade",
     "text": "Perfeito. As mesmas cinco tarefas. Primeiro uso é outro teste.",
     "reaction": "concordancia_aham",
     "reason": "Aceita observar as mesmas cinco tarefas usadas pela pessoa que anota num caderno; primeiro uso é outro teste.",
-    "source": "game/story/intermissoes/startup/mentoria.rpy:205"
+    "source": "game/story/intermissoes/startup/mentoria.rpy:212"
   },
   {
     "character": "st_ceo",
     "text": "Talvez eu devesse contar isso pra [NOME_ST_ESTUDANTE]. Dez segundos de mãe valem mais que cem slides!",
     "reaction": "percepcao",
     "reason": "Percebe após recordar a mãe que uma história pessoal pode comunicar melhor que cem slides; Ah como descoberta, não aprovação de métrica.",
-    "source": "game/story/intermissoes/startup/s02.rpy:103"
+    "source": "game/story/intermissoes/startup/s02.rpy:112"
   },
   {
     "character": "st_estudante",
     "text": "Talvez seja por isso que eles vão me entender. Eu sei onde a gente se perde.",
     "reaction": "percepcao",
     "reason": "Liga sua antiga dificuldade de caloura à capacidade de orientar quem chega; descoberta pessoal cautelosa.",
-    "source": "game/story/intermissoes/startup/s05.rpy:172"
+    "source": "game/story/intermissoes/startup/s05.rpy:190"
   },
   {
     "character": "st_mentora",
     "text": "Boa. Não sei responder agora, e não quero chutar.",
     "reaction": "duvida",
     "reason": "Diante da pergunta sobre exclusão sem internet, admite não saber e evita chutar; Hum é ponderação dessa lacuna.",
-    "source": "game/story/rota_startup/st_09_historias.rpy:167"
+    "source": "game/story/rota_startup/st_09_historias.rpy:184"
   },
   {
     "character": "co_mentora",
@@ -480,77 +480,77 @@
     "text": "Isso. Eu testo tocando em Excluir, confirmando e olhando a lista e o total.",
     "reaction": "concordancia",
     "reason": "Confirma a classificação funcional e explica sua forma de teste.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:39"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:46"
   },
   {
     "character": "st_mentora",
     "text": "Exato. E a gente cola três post-its de restrição do lado, ligados por uma seta. Assim ninguém esquece do que essa ideia depende.",
     "reaction": "concordancia_aham",
     "reason": "Confirma ideia a validar com restrições; não promete importação na versão 1.0.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:100"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:111"
   },
   {
     "character": "st_qualidade",
     "text": "Claro. Eu volto ao que ela contou e escrevo só o que dá para ver acontecendo.",
     "reaction": "concordancia_aham",
     "reason": "Aceita mostrar como reescrever a anotação durante a revisão da tarde.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:150"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:166"
   },
   {
     "character": "st_techlead",
     "text": "Essa ordem eu assino. Só não conta para ele que eu concordei tão rápido.",
     "reaction": "concordancia",
     "reason": "Concorda com total certo, retenção e só depois investimento, na conversa da marmita.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:126"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:149"
   },
   {
     "character": "st_mobile",
     "text": "Davi ri alto. Você lembra do almoço da Bia aparecendo duas vezes no app.",
     "reaction": "risada_aberta",
     "reason": "Davi é explicitamente quem ri da história do SMS; não atribuir riso ao narrador.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:44"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:53"
   },
   {
     "character": "st_mentora",
     "text": "Tainá ri, e Davi aproveita a distração para cortar mais um pedaço do bolo.",
     "reaction": "risadinha",
     "reason": "Tainá é explicitamente quem ri; cortar bolo pertence a Davi e não pede outra voz.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:127"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:151"
   },
   {
     "character": "st_mentora",
     "text": "Fechado. Vou escrever no documento quem pediu, o que foi combinado e por quê. Daqui a um mês ninguém vai lembrar da conversa, mas vai lembrar do registro.",
     "reaction": "concordancia",
     "reason": "Aceita somente o acordo confirmado, registrando autoria e motivo.",
-    "source": "game/story/rota_startup/st_13_arquitetura.rpy:224"
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:262"
   },
   {
     "character": "st_ceo",
     "text": "Então no demo day eu mostro a Bia confiando no total e o consentimento como próximo passo. Gostei. Dá pra contar essa história.",
     "reaction": "concordancia_aham",
     "reason": "Aceita base primeiro e consentimento como próximo passo, sem confundir protótipo com integração pronta.",
-    "source": "game/story/rota_startup/st_13_arquitetura.rpy:226"
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:264"
   },
   {
     "character": "st_techlead",
     "text": "Gosto disso. O teste é a planta da casa: diz o que precisa ficar de pé antes do primeiro tijolo.",
     "reaction": "concordancia",
     "reason": "Aceita o plano de testes antes do código e PR pequeno, não o resultado de uma bancada ainda não feita.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:48"
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:53"
   },
   {
     "character": "st_mobile",
     "text": "Pô, nem vi. Botei esse log pra depurar e esqueci lá.",
     "reaction": "percepcao",
     "reason": "Descobre o log esquecido após o comentário preciso do jogador; percepção do erro, sem riso.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:135"
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:166"
   },
   {
     "character": "st_mobile",
     "text": "Discussão boa. Fica o seu, com um comentário explicando os dois caminhos.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a explicação do nome da função e combina documentar os dois caminhos.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:187"
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:218"
   },
   {
     "character": "co_mentora",
@@ -641,7 +641,7 @@
     "text": "Oxe. Se eu olhasse só a lista, ia achar que os sucos também estavam errados.",
     "reaction": "percepcao",
     "reason": "Percebe que a lista não distingue dois sucos legítimos dos bandejões duplicados; não afirma erro nos sucos.",
-    "source": "game/story/intermissoes/startup/s03.rpy:140"
+    "source": "game/story/intermissoes/startup/s03.rpy:158"
   },
   {
     "character": "co_solicitante",
@@ -1132,7 +1132,7 @@
     "text": "Oi, gente. Desculpa a correria, saí agora da aula de Cálculo. Tenho até umas três e meia.",
     "reaction": "suspiro",
     "reason": "Chega correndo da aula de Cálculo.",
-    "source": "game/story/rota_startup/st_05_entrevista.rpy:23",
+    "source": "game/story/rota_startup/st_05_entrevista.rpy:24",
     "curation": "e7-20261114"
   },
   {
@@ -1140,7 +1140,7 @@
     "text": "Falando em bug, amanhã eu abro um PR. Pequeno, prometo.",
     "reaction": "risadinha",
     "reason": "Pequeno, prometo, sobre o PR.",
-    "source": "game/story/rota_startup/st_07_social.rpy:59",
+    "source": "game/story/rota_startup/st_07_social.rpy:71",
     "curation": "e7-20261114"
   },
   {
@@ -1148,7 +1148,7 @@
     "text": "\"Rapidamente\" era minha palavra favorita. Era.",
     "reaction": "risada_contida",
     "reason": "Ri de si: rapidamente era a palavra favorita.",
-    "source": "game/story/rota_startup/st_09_historias.rpy:37",
+    "source": "game/story/rota_startup/st_09_historias.rpy:45",
     "curation": "e7-20261114"
   },
   {
@@ -1156,7 +1156,7 @@
     "text": "Pelo menos é engraçada. As do banco não eram.",
     "reaction": "risadinha",
     "reason": "Pelo menos é engraçada.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:75",
+    "source": "game/story/rota_startup/st_10_almoco.rpy:89",
     "curation": "e7-20261114"
   },
   {
@@ -1164,7 +1164,7 @@
     "text": "Que bom que serviu. Eu copiei de uma ficha de correção de redação, sabia? Só troquei \"coesão\" por \"testável\".",
     "reaction": "risadinha",
     "reason": "Confessa que copiou a ficha de correção de redação.",
-    "source": "game/story/rota_startup/st_11_inspecao.rpy:183",
+    "source": "game/story/rota_startup/st_11_inspecao.rpy:197",
     "curation": "e7-20261114"
   },
   {
@@ -1172,7 +1172,7 @@
     "text": "Eu cuido do som. Alguém me salva dessa playlist de pitch do Vinícius?",
     "reaction": "risadinha",
     "reason": "Pede socorro contra a playlist de pitch.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:25",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:28",
     "curation": "e7-20261114"
   },
   {
@@ -1180,7 +1180,7 @@
     "text": "Pera. Tá com olheira de sprint, hein? Toma, café forte da copa. Hoje é PR pequeno, não maratona.",
     "reaction": "risadinha",
     "reason": "Brinca com a olheira de sprint.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:23",
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:26",
     "curation": "e7-20261114"
   },
   {
@@ -1188,7 +1188,7 @@
     "text": "Pô, sério? Liguei o leitor de tela aqui... \"botão\". Só isso.",
     "reaction": "surpresa",
     "reason": "Leitor de tela só diz botão.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:197",
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:228",
     "curation": "e7-20261114"
   },
   {
@@ -1196,7 +1196,7 @@
     "text": "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. Se a rede cair, melhor: é a nossa demo.",
     "reaction": "risadinha",
     "reason": "Se a rede cair, melhor: é a nossa demo.",
-    "source": "game/story/rota_startup/st_18_lancamento.rpy:191",
+    "source": "game/story/rota_startup/st_18_lancamento.rpy:216",
     "curation": "e7-20261114"
   },
   {
@@ -1204,7 +1204,7 @@
     "text": "O terceiro eu nem lembro. Tá na lista de coisas que dão vergonha.",
     "reaction": "risada_contida",
     "reason": "Lista de coisas que dão vergonha.",
-    "source": "game/story/intermissoes/startup/s01.rpy:117",
+    "source": "game/story/intermissoes/startup/s01.rpy:129",
     "curation": "e7-20261114"
   },
   {
@@ -1212,7 +1212,7 @@
     "text": "Senta, senta. Olha essa: \"o app me julgou pelo café\". Cinco palavras, e eu dei risada sozinha aqui na mesa.",
     "reaction": "risada_curta",
     "reason": "Conta que deu risada sozinha com a avaliação.",
-    "source": "game/story/intermissoes/startup/s01.rpy:198",
+    "source": "game/story/intermissoes/startup/s01.rpy:217",
     "curation": "e7-20261114"
   },
   {
@@ -1220,7 +1220,7 @@
     "text": "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira. Talvez.",
     "reaction": "risadinha",
     "reason": "Brincadeira. Talvez.",
-    "source": "game/story/intermissoes/startup/s04.rpy:30",
+    "source": "game/story/intermissoes/startup/s04.rpy:32",
     "curation": "e7-20261114"
   },
   {
@@ -1228,7 +1228,7 @@
     "text": "Segunda a gente olha esse número com calma, prometo. Hoje deixa eu sorrir!",
     "reaction": "risada_curta",
     "reason": "Hoje deixa eu sorrir.",
-    "source": "game/story/intermissoes/startup/s04.rpy:61",
+    "source": "game/story/intermissoes/startup/s04.rpy:65",
     "curation": "e7-20261114"
   },
   {
@@ -1236,7 +1236,7 @@
     "text": "Mano, chegou na hora. Tem uma falha na fila de sincronização que tá me tirando do sério.",
     "reaction": "suspiro",
     "reason": "Falha na fila de sincronização o tirando do sério.",
-    "source": "game/story/intermissoes/startup/s05.rpy:61",
+    "source": "game/story/intermissoes/startup/s05.rpy:68",
     "curation": "e7-20261114"
   },
   {
@@ -1244,7 +1244,7 @@
     "text": "Hoje foi o dia mais calmo de PR desde que eu entrei aqui. Sério. Ninguém gritou, ninguém reverteu nada.",
     "reaction": "suspiro",
     "reason": "Alívio: o dia mais calmo de PR.",
-    "source": "game/story/intermissoes/startup/s06.rpy:47",
+    "source": "game/story/intermissoes/startup/s06.rpy:52",
     "curation": "e7-20261114"
   },
   {
@@ -1252,7 +1252,7 @@
     "text": "Às sete, caiu. A cobrança passou duas vezes para metade dos clientes. E ninguém sabia qual das três mudanças era a culpada.",
     "reaction": "suspiro",
     "reason": "Relembra a queda das sete com cobrança dupla.",
-    "source": "game/story/intermissoes/startup/s07.rpy:26",
+    "source": "game/story/intermissoes/startup/s07.rpy:28",
     "curation": "e7-20261114"
   },
   {
@@ -1260,7 +1260,7 @@
     "text": "Envia hoje e reza. Brincadeira: envia hoje e acompanha.",
     "reaction": "risadinha",
     "reason": "Envia hoje e reza. Brincadeira.",
-    "source": "game/story/intermissoes/startup/s07.rpy:67",
+    "source": "game/story/intermissoes/startup/s07.rpy:72",
     "curation": "e7-20261114"
   },
   {
@@ -1268,7 +1268,7 @@
     "text": "Boa. Pedir cedo custa cinco minutos de vergonha. Pedir tarde custa uma noite.",
     "reaction": "risadinha",
     "reason": "Cinco minutos de vergonha: conselho leve.",
-    "source": "game/story/intermissoes/startup/s08.rpy:72",
+    "source": "game/story/intermissoes/startup/s08.rpy:78",
     "curation": "e7-20261114"
   },
   {
