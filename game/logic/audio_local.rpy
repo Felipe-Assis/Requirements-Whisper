@@ -428,6 +428,8 @@ init 20 python:
         return "", .55, 1.
 
     def rw_audio_resolve(bg, route, label, stage=None, cinema=None, moment=None, activity=False, projection=None):
+        # O plano próximo da festa é a mesma sala.
+        bg = {"bg compasso_escritorio_festa_bolo": "bg compasso_escritorio_festa"}.get(bg, bg)
         # As fachadas têm arte própria e compartilham o som do campus ou da rua.
         alias = {"bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
                  "bg fachada_instituto_manha": "bg fachada_instituto_tarde",

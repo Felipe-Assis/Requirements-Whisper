@@ -13,7 +13,7 @@ label co_02_ciclo_legado:
 
     "{i}Depois do almoço, a equipe ocupa a sala de reuniões. [NOME_CO_MENTORA] destampa uma caneta e vai até o quadro branco.{/i}"
 
-    show co_mentora neutral at compasso_posicao(left_zoom)
+    show co_mentora neutral at corp_pos(650, 0.60)
     with dissolve
     co_mentora "Na faculdade, o ciclo de vida costuma começar do zero: levantar, especificar, projetar, codificar, testar, implantar."
     co_mentora "Aqui o sistema já existe e atende a empresa inteira todo dia. Então o ciclo muda um pouco. Vamos por partes."
@@ -25,6 +25,7 @@ label co_02_ciclo_legado:
     co_mentora "Teste de regressão confere que o que já funcionava continua funcionando depois da mudança."
     $ advance_minutes(20)
 
+    $ cam25_foco(0.36, y=0.30, z=1.14)
     co_mentora "Manutenção também tem tipos. Corretiva conserta defeito. Adaptativa acompanha uma mudança de ambiente, como uma versão nova do banco de dados."
     co_mentora "Evolutiva acrescenta ou melhora uma função. Preventiva reduz um risco antes que ele vire defeito."
     co_mentora "E o Compasso, [player_name]? Em qual delas você acha que ele entra?"
@@ -33,8 +34,14 @@ label co_02_ciclo_legado:
     co_mentora "Isso. O SGC continua fazendo o que faz. A gente acrescenta uma função ao lado dele."
     $ advance_minutes(15)
 
-    show co_qualidade neutral at compasso_posicao(right_zoom)
-    with dissolve
+    $ cam25_corta()
+    scene bg torre_reuniao_ilha
+    show co_mentora neutral at corp_ponta(760)
+    show co_qualidade ilha_neutral at corp_tela
+    show co_legado ilha_neutral at corp_tela
+    $ cam25_foco(0.40, y=0.40, z=1.10, t=0)
+    with corte_de_plano
+    $ cam25_sai(3.0)
     co_qualidade "Minha parte. A gente usa um pedaço do ITIL, um conjunto de boas práticas para operar serviços de TI. Só o pedaço útil."
     co_qualidade "Incidente: algo parou e precisa voltar a funcionar. Problema: a causa de um ou mais incidentes."
     co_qualidade "Mudança: qualquer alteração planejada em produção. Começa numa RFC, o pedido de mudança: o que muda, impacto, janela, testes, plano de volta e responsáveis."
@@ -42,21 +49,21 @@ label co_02_ciclo_legado:
     co_qualidade "Deu errado? Rollback: volta ao estado anterior. Em lista parece chato. Na madrugada de sábado, é o que deixa todo mundo dormir no domingo."
     $ advance_minutes(20)
 
-    hide co_qualidade
-    show co_dev neutral at compasso_posicao(right_zoom)
+    show co_dev neutral at corp_ponta(1030)
     with dissolve
     co_dev "Posso ser sincero? Tanto processo pra mexer num sistema de 2008... Era mais fácil reescrever tudo em microsserviços. Começa limpo, sem herança."
 
-    hide co_dev
-    show co_legado serious at compasso_posicao(right_zoom)
+    show co_legado ilha_serious at corp_tela
     with dissolve
     co_legado "Isso aí tem história, [NOME_CO_DEV]. Em 2016 a diretoria aprovou uma reescrita. Equipe nova, tecnologia nova, apresentação bonita."
+    $ cam25_foco(0.68, y=0.40, z=1.18)
     co_legado "Catorze meses depois, cancelaram. Toda semana alguém descobria uma regra do SGC que não estava em documento nenhum."
     co_legado "Sobrou uma pasta na rede chamada SGC2_NAO_USAR. Está lá até hoje, de luto."
+    $ cam25_sai()
     co_dev "Tá, mas aquela equipe não tinha a gente."
     co_legado "Eles também diziam isso."
 
-    show co_qualidade thinking at compasso_posicao(center_zoom)
+    show co_qualidade ilha_thinking at corp_tela
     with dissolve
     co_mentora "[player_name], o Compasso vai depender do fechamento de chamados do SGC. O que você faria primeiro?"
     $ advance_minutes(10)
@@ -98,13 +105,13 @@ label co_02_ciclo_legado:
 
         "Ao [NOME_CO_LEGADO]: \"Como vocês descobrem o que o SGC faz sem documentação?\"":
             $ add_friendship_point("co_legado", 1)
-            show co_legado thinking at compasso_posicao(right_zoom)
+            show co_legado ilha_thinking at corp_tela
             co_legado "Três jeitos. Olho os dados, leio o código e pergunto para quem usa. Quando os três discordam, tem coisa escondida."
             co_legado "E tem o quarto jeito: a memória deste senhor aqui. É o menos confiável. Pergunte à minha esposa, [player_name]."
 
         "À [NOME_CO_QUALIDADE]: \"Qual mudança já deu mais errado aqui?\"":
             $ add_friendship_point("co_qualidade", 1)
-            show co_qualidade serious at compasso_posicao(center_zoom)
+            show co_qualidade ilha_serious at corp_tela
             co_qualidade "Uma sexta-feira de 2019. Três linhas no fechamento subiram sem passar pelo CAB. Na segunda, o relatório mensal da diretoria saiu zerado."
             co_qualidade "Ninguém foi demitido. A gente perguntou o que no processo deixou aquilo passar, não quem errou. Dali veio a regra: nada sobe sem RFC."
             co_qualidade "Foi ali que ganhei a fama de chata do CAB. Fama registrada e aceita."
@@ -115,38 +122,44 @@ label co_02_ciclo_legado:
             co_mentora "Logo a gente senta uma manhã ao lado de uma atendente. Leva o caderno."
 
     $ advance_minutes(10)
-    show co_legado neutral at compasso_posicao(right_zoom)
+    show co_legado ilha_neutral at corp_tela
     co_legado "Antes de vocês irem embora: alguém quer conhecer a Tia Neide?"
     co_dev "Ah, não. Lá vem."
     hide co_mentora
     hide co_qualidade
     hide co_legado
+    hide co_dev
     with dissolve
 
+    $ cam25_corta()
     scene bg sala_servidores
     with fade
     $ advance_minutes(30)
 
     "{i}A sala de servidores é gelada e barulhenta. Racks pretos piscam em azul e verde até o fim do corredor.{/i}"
+    scene bg sala_servidores_neide
+    with corte_de_plano
     "{i}No canto, destoando de tudo, um rack bege com uma etiqueta de papel amarelada.{/i}"
 
-    show co_legado neutral at compasso_posicao(center_zoom)
+    show co_legado apoiado at corp_pos(985, 0.62)
     with dissolve
     co_legado "Pessoal, a Tia Neide. Rodou o SGC sozinha por anos. Hoje guarda uma réplica do banco, só para consulta."
+    $ cam25_foco(0.56, y=0.38, z=1.14)
     co_legado "Tentaram desligar uma vez, em 2015. Choveu dentro do prédio naquela noite. Coincidência, claro."
 
-    show co_dev serious at compasso_posicao(right_zoom)
+    $ cam25_sai()
+    show co_dev serious at corp_chega(610, 0.52)
     with dissolve
     co_dev "Ele conta isso pra todo estagiário. Faz parte do onboarding."
 
-    show co_mentora neutral at compasso_posicao(left_zoom)
+    hide co_dev
+    show co_mentora neutral at corp_pos(560, 0.74)
     with dissolve
     co_mentora "[player_name], antes que a gente esqueça: anota o ciclo de hoje no notebook. Os tipos de manutenção e o caminho de uma mudança."
     "{i}Você apoia o notebook na mesa dobrável do canto e escreve enquanto os ventiladores zumbem.{/i}"
     $ co_registrar("co_reg_manutencao")
 
-    hide co_dev
-    show co_qualidade neutral at compasso_posicao(right_zoom)
+    show co_qualidade neutral at corp_chega(300, 0.56)
     with dissolve
     co_qualidade "Se não está registrado, não aconteceu. Agora aconteceu."
 

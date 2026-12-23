@@ -1,0 +1,21 @@
+[
+ {"nome": "torre_ilha", "chave": "ilha", "limpo": "ilha_limpo", "meio": "ilha_meio",
+  "pessoas": [{"id": "ilha_recorte", "arte": "ilha_gente", "partes": {"images/characters/co_qualidade/ilha_neutral.png": [0, 940], "images/characters/co_legado/ilha_neutral.png": [980, 1920]}}]},
+ {"nome": "servidores_neide", "chave": "neide", "limpo": "neide_limpo", "meio": "neide_meio"},
+ {"nome": "central_baia", "chave": "central", "limpo": "central_limpo", "meio": "central_meio",
+  "pessoas": [{"id": "neusa_recorte", "arte": "neusa", "partes": {"images/characters/figurantes_corp/neusa.png": [0, 1920]}},
+   {"id": "paulo_recorte", "arte": "paulo", "partes": {"images/characters/figurantes_corp/paulo.png": [0, 1920]}}]},
+ {"nome": "copa_maquina", "chave": "copa", "limpo": "copa_limpo", "meio": "copa_meio", "sobe": 90},
+ {"nome": "compasso_janela", "chave": "janela", "limpo": "janela_limpo", "meio": "janela_meio"},
+ {"nome": "refeitorio_mesa", "chave": "refeitorio", "limpo": "refeitorio_limpo", "meio": "refeitorio_meio"},
+ {"nome": "refeitorio_mesa_meio", "chave": "refeitorio", "limpo": "refeitorio_limpo", "meio": "refeitorio_meio", "espelha": true},
+ {"nome": "compasso_telas_manha", "chave": "images/planos/compasso_chegada_fundo.webp", "no_meio": [{"folha": "monitores", "escala": 1.1484, "em": [0, 60], "luz": [1.0, 0.98, 0.95]}]},
+ {"nome": "compasso_telas_poente", "chave": "compasso_tarde", "no_meio": [{"folha": "monitores", "escala": 1.1484, "em": [0, 60], "luz": [1.0, 0.92, 0.85]}]},
+ {"nome": "compasso_telas_noite", "chave": "compasso_noite", "no_meio": [{"folha": "monitores", "escala": 1.1484, "em": [0, 60], "luz": [0.66, 0.70, 0.84]}]},
+ {"nome": "compasso_quadro_manha", "chave": "images/bg/compasso_escritorio_manha_ocupado.png", "no_fundo": [{"folha": "quadro", "escala": 0.66, "em": [60, 235], "luz": [1.0, 0.98, 0.95]}]},
+ {"nome": "compasso_quadro_tarde", "chave": "images/bg/compasso_escritorio_tarde_ocupado.png", "no_fundo": [{"folha": "quadro", "escala": 0.66, "em": [60, 235], "luz": [0.96, 0.93, 0.92]}]},
+ {"nome": "compasso_festa_bolo", "chave": "images/bg/compasso_escritorio_festa.png", "recorte": [400, 60, 1480], "no_meio": [{"folha": "bolo", "caixa": [60, 100, 960, 1024], "escala": 0.72, "em": [980, 420], "luz": [0.95, 0.88, 0.90]}]},
+ {"nome": "compasso_janela_poente", "chave": "janela_tarde", "no_meio": [{"folha": "images/planos/compasso_janela_meio.webp", "escala": 1, "em": [0, 0], "luz": [0.98, 0.88, 0.82]}]},
+ {"nome": "compasso_janela_noite", "chave": "janela_noite", "no_meio": [{"folha": "images/planos/compasso_janela_meio.webp", "escala": 1, "em": [0, 0], "luz": [0.62, 0.66, 0.80]}]},
+ {"nome": "arquivo_mesa", "chave": "arquivo", "limpo": "arquivo_limpo", "meio": "arquivo_meio"}
+]
