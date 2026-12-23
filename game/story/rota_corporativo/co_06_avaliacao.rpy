@@ -36,9 +36,9 @@ label co_06_avaliacao:
     else:
         co_mentora "No conflito, com apoio, você chegou ao que os dois queriam evitar. Guarde isso: dado que os dois aceitam desarma a briga."
 
-    $ cam25_sai()
     show co_qualidade mesa_neutral at corp_mesa(1200, 232, 0.44)
     with dissolve
+    $ cam25_sai()
     "{i}[NOME_CO_QUALIDADE] puxa uma cadeira, tablet na mão.{/i}"
     co_qualidade "Se não está registrado, não aconteceu. E se está registrado sem tipo, vai acontecer errado. Vamos separar?"
     scene bg compasso_escritorio_quadro_tarde
@@ -134,7 +134,6 @@ label co_06_avaliacao:
     $ corp_foco("co_qualidade", 1.14)
     co_qualidade "Desejo também. Registrado, sem data. Desejo não é lixo, é fila de espera."
 
-    $ cam25_sai()
     show quadro_corp colunas_4 at corp_tela
     with dissolve
     $ corp_foco(0.30, 1.16, t=2.0, y=0.4, desfoque=0)
