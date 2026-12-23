@@ -35,6 +35,7 @@ label convivencia_encontro(encontro_id=None):
     $ convivencia_registrar(cv_id)
     $ convivencia_assunto_registrar(cv_id)
     call convivencia_trocar_contato(cv_encontro["cid"])
+    "{i}Vocês conversam mais um pouco e se despedem.{/i}"
     $ setattr(store, "disponivel_" + cv_encontro["cid"], cv_disponivel)
     $ cam25_corta()
     $ favor_cena_limpar()
@@ -145,6 +146,7 @@ label convivencia_guto_praca:
 
 
 label convivencia_guto_cine:
+    "{i}No saguão do cineclube, [NOME_FAVOR_GUTO] lê os cartazes e acena quando vê você.{/i}"
     favor_guto "Hoje eu escolhi a sessão. Não vale dizer que vim só para acompanhar a [NOME_FAVOR_LIA]. Ela nem decidiu se vem."
     favor_guto "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar."
     $ g2_passeio_camera("guto_cine", 1)
@@ -204,6 +206,7 @@ label convivencia_antonio_orla:
 
 
 label convivencia_antonio_cafe:
+    "{i}[NOME_FAVOR_MALU] está numa mesa do café, com um fone só no ouvido. Tira o fone e puxa uma cadeira para você.{/i}"
     favor_malu "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro."
     $ g2_passeio_camera("antonio_cafe", 1)
     menu (tipo="conversa"):
@@ -245,6 +248,7 @@ label convivencia_sergio_feira:
 
 
 label convivencia_bento_aterro:
+    "{i}Você encontra [NOME_FAVOR_BENTO] parado embaixo de uma árvore do Aterro. Ele chega para o lado e divide a sombra.{/i}"
     favor_bento "Hoje saí sem uma pauta. Já é a segunda árvore em que paro só porque achei a sombra boa."
     $ g2_passeio_camera("bento_aterro", 1)
     menu (tipo="conversa"):
@@ -287,6 +291,7 @@ label convivencia_nara_aterro:
 
 
 label convivencia_dora_feira:
+    "{i}Na feira da praça, [NOME_FAVOR_DORA] vira uma xícara de cabeça para baixo e mostra para você.{/i}"
     favor_dora "Vim olhar as mesas e já achei uma xícara que não preciso. A feira começou forte."
     $ g2_passeio_camera("dora_feira", 1)
     menu (tipo="conversa"):
@@ -300,6 +305,7 @@ label convivencia_dora_feira:
 
 
 label convivencia_iara_cine:
+    "{i}No saguão do cineclube, [NOME_FAVOR_IARA] compara a programação com a tabela de ônibus no celular.{/i}"
     favor_iara "Estou escolhendo uma sessão que termine antes do último ônibus que me serve. Meu gosto por filme também sabe ler tabela de horário."
     $ g2_passeio_camera("iara_cine", 1)
     menu (tipo="conversa"):
@@ -333,6 +339,7 @@ label convivencia_lia_praca:
 
 
 label convivencia_helena_cafe:
+    "{i}[NOME_FAVOR_HELENA] fecha o livro quando você entra no café.{/i}"
     favor_helena "Pode sentar. Hoje o livro é por gosto, não tem questão escondida na última página."
     $ g2_passeio_camera("helena_cafe", 1)
     menu (tipo="conversa"):
@@ -346,6 +353,7 @@ label convivencia_helena_cafe:
 
 
 label convivencia_nair_galeria:
+    "{i}No corredor da galeria, [NOME_FAVOR_NAIR] mede uma moldura com a mão aberta e chama você para opinar.{/i}"
     favor_nair "Estou procurando uma moldura. O desenho é pequeno, mas quero conseguir olhar de longe sem ele desaparecer na parede."
     $ g2_passeio_camera("nair_galeria", 1)
     menu (tipo="conversa"):
@@ -366,6 +374,7 @@ label convivencia_nair_galeria:
 
 
 label convivencia_celina_praca:
+    "{i}[NOME_FAVOR_CELINA] descansa num banco da praça e abre espaço para você sentar.{/i}"
     favor_celina "Se ouvir um estalo, hoje é o banco da praça. Minha cabeça ainda está tentando achar a origem de cada ruído."
     $ g2_passeio_camera("celina_praca", 1)
     menu (tipo="conversa"):
@@ -387,6 +396,7 @@ label convivencia_celina_praca:
 
 
 label convivencia_tomas_orla:
+    "{i}[NOME_COPA_TOMAS] caminha pela orla e diminui o passo para acompanhar você.{/i}"
     copa_tomas "Saí sem a prancheta. Minha mão demorou um quarteirão para aceitar que não estava faltando nada."
     $ g2_passeio_camera("tomas_orla", 1)
     menu (tipo="conversa"):
@@ -400,6 +410,7 @@ label convivencia_tomas_orla:
 
 
 label convivencia_danilo_cafe:
+    "{i}No balcão do café, [NOME_COPA_DANILO] olha a vitrine e pede a sua ajuda.{/i}"
     copa_danilo "Estou comparando dois bolos. Gostaria de registrar que esta análise tem consequências imediatas para o meu café."
     $ g2_passeio_camera("danilo_cafe", 1)
     menu (tipo="conversa"):
@@ -431,6 +442,7 @@ label convivencia_danilo_cafe_lembranca:
 
 
 label convivencia_renato_galeria:
+    "{i}No corredor da galeria, [NOME_COPA_RENATO] está de frente para uma imagem, com o celular guardado no bolso.{/i}"
     copa_renato "Hoje não vim fazer relato nem tirar foto para grupo nenhum. Estou tentando olhar uma imagem sem pensar na legenda."
     $ g2_passeio_camera("renato_galeria", 1)
     menu (tipo="conversa"):
@@ -444,6 +456,7 @@ label convivencia_renato_galeria:
 
 
 label convivencia_rafa_praca:
+    "{i}[NOME_NPC_ROOMMATE] está num banco da praça, com um livro aberto no joelho. Quando vê você, marca a página com o dedo.{/i}"
     npc_roommate "Eu ia direto para casa. Aí achei um banco com sombra e lembrei que ninguém estava cronometrando meu caminho."
     $ g2_passeio_camera("rafa_praca", 1)
     menu (tipo="conversa"):
@@ -457,6 +470,7 @@ label convivencia_rafa_praca:
 
 
 label convivencia_sonia_cafe:
+    "{i}Você entra no café e vê [NOME_SAUDE_NPC_RECEPCAO], da recepção do Instituto, sentada perto da janela.{/i}"
     saude_npc_recepcao "Hoje o café veio numa xícara de verdade. No balcão eu quase sempre percebo que esfriou antes de lembrar de beber."
     $ g2_passeio_camera("sonia_cafe", 1)
     menu (tipo="conversa"):
@@ -470,6 +484,7 @@ label convivencia_sonia_cafe:
 
 
 label convivencia_ivo_praca:
+    "{i}[NOME_SAUDE_NPC_IVO] está na praça, olhando para a copa de uma árvore. Ele cumprimenta você sem tirar os olhos dela.{/i}"
     saude_npc_ivo "Estou tentando descobrir o nome dessa árvore. Se eu chamar só de 'a da sombra boa', vai ficar difícil procurar depois."
     $ g2_passeio_camera("ivo_praca", 1)
     menu (tipo="conversa"):
@@ -483,6 +498,7 @@ label convivencia_ivo_praca:
 
 
 label convivencia_celia_galeria:
+    "{i}[NOME_SAUDE_NPC_CELIA] vira os cartões de um expositor da galeria, um por um, e mostra dois para você.{/i}"
     saude_npc_celia "Quero um cartão bonito, mas com espaço para escrever. Tem uns que já disseram tudo e ainda ocuparam a folha inteira."
     $ g2_passeio_camera("celia_galeria", 1)
     menu (tipo="conversa"):
@@ -496,6 +512,7 @@ label convivencia_celia_galeria:
 
 
 label convivencia_joana_cafe:
+    "{i}[NOME_ST_NPC_JOANA] lê numa mesa do café e baixa o livro quando você chega.{/i}"
     st_npc_joana "Parei num trecho do livro que eu quero reler com calma. Não é dificuldade: às vezes uma frase merece duas passagens."
     $ g2_passeio_camera("joana_cafe", 1)
     menu (tipo="conversa"):
@@ -509,6 +526,7 @@ label convivencia_joana_cafe:
 
 
 label convivencia_rayane_orla:
+    "{i}[NOME_ST_NPC_RAYANE] está sentada na mureta da orla, com a bicicleta encostada ao lado.{/i}"
     st_npc_rayane "A bicicleta está descansando e eu estou acompanhando. Hoje não tem entrega me esperando no fim desse caminho."
     $ g2_passeio_camera("rayane_orla", 1)
     menu (tipo="conversa"):
@@ -522,6 +540,7 @@ label convivencia_rayane_orla:
 
 
 label convivencia_italo_cafe:
+    "{i}[NOME_ST_NPC_ITALO] está na fila do café, ainda com a mochila da aula, e guarda um lugar para você.{/i}"
     st_npc_italo "Acabou a aula e eu ainda estava pensando na última discussão. Resolvi alimentar o cérebro antes de continuar debatendo sozinho."
     $ g2_passeio_camera("italo_cafe", 1)
     menu (tipo="conversa"):

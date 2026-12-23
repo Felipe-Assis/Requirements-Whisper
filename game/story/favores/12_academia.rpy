@@ -18,7 +18,7 @@ label favor_historia_academia(etapa="preparar"):
         $ g3_balcao_academia()
         with corte_de_plano
         $ cam25_foco(0.28, 0.35, 1.1, t=2.6)
-        "{i}Antônio muda uma tachinha de lugar. A folha do mural fica ainda mais torta.{/i}"
+        "{i}Na recepção da academia Passo Livre, Antônio, que conduz o grupo da turma aberta, muda uma tachinha de lugar. A folha do mural fica ainda mais torta.{/i}"
         $ cam25_sai(0)
         $ renpy.hide("g3_movel")
         $ favor_historia_pessoa("malu", "positive", lugar=MALU_PERTO)
@@ -44,6 +44,7 @@ label favor_historia_academia(etapa="preparar"):
         with g3_passagem
         call screen favor_folha(_("Como pedir a primeira visita"), [(_("Horários demonstrativos"), _("Terça, 10h; quarta, 16h; sexta, 15h. Informação fictícia para comparar a página; não confirma vaga."))], [("horarios", _("Mostrar horários e contato"), _("Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas.")), ("pedido", _("Permitir pedido com confirmação posterior"), _("Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários."))], origem=_("Simulação local · sem envio ou dados de saúde"))
         if _return is False:
+            favor_malu "Deixa. O mural espera, e eu também."
             $ g3_fecha(fh_cena_antes)
             return False
         $ favor_escolher("academia", "formato", _return)
@@ -54,10 +55,13 @@ label favor_historia_academia(etapa="preparar"):
         menu (tipo="conversa"):
             "Destacar o caminho até a recepção":
                 $ favor_escolher("academia", "orientacao", "caminho")
+                favor_malu "Boa. Já teve gente que me procurou no vestiário."
             "Destacar o que perguntar antes de vir":
                 $ favor_escolher("academia", "orientacao", "perguntas")
+                favor_malu "Boa. Pergunta por escrito eu respondo sentado."
         call screen favor_folha(_("Conferência de chegada"), [(_("Quadro e página"), _("Recebe novas pessoas mediante confirmação.")), (_("Leitura ampliada"), _("Horário primeiro, condição da visita em seguida, ação depois da explicação inteira. Use a rolagem para conferir o fim.")), (_("Estado da demonstração"), _("Pedido registrado não vira vaga. Nenhum participante real foi inscrito."))], [("conferido", _("Conferir a página com o quadro"), _("Os dois mostram a mesma condição. Antônio aprova a revisão."))], origem=_("Demonstração sem inscrição real"))
         if _return is False:
+            favor_malu "Deixa para outro dia. A folha antiga fica no mural até lá."
             $ g3_fecha(fh_cena_antes)
             return False
         $ cam25_foco(0.56, 0.2, 1.14, t=1.6)
@@ -86,6 +90,12 @@ label favor_historia_academia(etapa="preparar"):
             favor_malu "A pessoa soube onde me encontrar. A indicação da recepção ajudou."
         else:
             favor_malu "Perguntou o horário de chegada antes de vir. Eu costumava explicar quando a pessoa já estava aqui."
+        favor_malu "E você, [player_name]? Teria perguntado o horário antes de vir?"
+        menu (tipo="conversa"):
+            "Teria":
+                favor_malu "Então a página serviu para alguém como você."
+            "Eu ia aparecer sem avisar":
+                favor_malu "Eu também. Por isso pus o horário bem grande."
         $ favor_historia_pessoa("malu", "retorno_thinking", lugar=MALU_BANCO)
         $ cam25_foco(0.57, 0.45, 1.24, t=1.8, desfoque=4)
         favor_malu "A colher foi escolha minha. Confundi a gaveta. Nem toda falha precisa de uma página."
@@ -99,7 +109,8 @@ label favor_historia_academia(etapa="preparar"):
         $ favor_historia_pessoa("malu", "neutral", lugar=MALU_ESTUDIO)
         with corte_de_plano
         $ cam25_foco(0.62, 0.35, 1.06, t=3.0)
-        favor_malu "Hoje o banco já esperava você. A mochila ficou no gancho. Confirmamos este horário para conhecer o grupo."
+        "{i}No estúdio, o grupo arruma o espaço para a turma. Antônio vem receber você.{/i}"
+        favor_malu "Que bom que você veio, [player_name]. Pode deixar a mochila no gancho. Este horário é para você conhecer o grupo."
         call convivencia_trocar_contato("favor_malu")
         menu (tipo="conversa"):
             "Observar como organizam o espaço":

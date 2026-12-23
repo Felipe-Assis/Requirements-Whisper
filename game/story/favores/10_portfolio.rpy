@@ -10,7 +10,8 @@ label favor_historia_portfolio(etapa="preparar"):
     if etapa == "preparar":
         $ favor_historia_pessoa("nara", "neutral", lugar=NARA_BANCA)
         $ g3_objeto("nara_banca", 1290, 1050, 846, zorder=40, no_piso=True, chega=True)
-        "{i}O ventilador faz a ponta do cartaz bater no expositor. [NOME_FAVOR_NARA] segura um caderno dobrado; há tinta violeta na unha.{/i}"
+        "{i}No corredor da Galeria Estação, o ventilador faz a ponta do cartaz bater no expositor.{/i}"
+        "{i}[NOME_FAVOR_NARA], ilustradora, está meio escondida atrás da própria banca, com um caderno dobrado na mão e tinta violeta na unha.{/i}"
         $ favor_historia_pessoa("nara", "positive", lugar=NARA_BANCA)
         favor_nara "Essa arara é muito sociável. Fez amizade com todo mundo que passa. Só que agora acham que só faço bicho para estampa."
         call convivencia_trocar_contato("favor_nara")
@@ -35,7 +36,7 @@ label favor_historia_portfolio(etapa="preparar"):
         $ cg_retirar(animar=False)
         $ favor_historia_pessoa("nara", "neutral", lugar=NARA_BANCA)
         with g3_passagem
-        call screen nara_vitrines(_("Abertura da vitrine"), [(_("O que a primeira imagem promete"), _("A próxima página precisa continuar a mesma conversa. A arara permanece na apresentação."))], [("tema", _("Abrir pela janela e organizar por tema"), _("Janela às seis → histórias pequenas → arara em Encomendas. A amostra fica identificada antes do limite.")), ("processo", _("Abrir pelas impressões e organizar por processo"), _("Duas tentativas → janela → outro uso da técnica na arara. Não chamar de antes/depois: as duas têm valor para Nara."))], origem=_("Prévia local · nenhuma publicação"))
+        call screen nara_vitrines(_("Abertura da vitrine"), [(_("O que a primeira imagem promete"), _("A próxima página precisa continuar a mesma conversa. A arara permanece na apresentação."))], [("tema", _("Abrir pela janela e organizar por tema"), _("Janela às seis → histórias pequenas → arara em Encomendas. A amostra fica identificada antes do limite.")), ("processo", _("Abrir pelas impressões e organizar por processo"), _("Duas tentativas → janela → outro uso da técnica na arara. Não chamar de antes/depois: as duas têm valor para Nara."))], origem=_("Ainda não foi publicado"))
         if _return is False:
             favor_nara "Guardo como rascunho. A placa ainda fica como estava."
             $ g3_fecha(fh_cena_antes)
@@ -110,7 +111,7 @@ label favor_historia_portfolio(etapa="preparar"):
             favor_nara "Quem leu ‘Janela às seis — do zine As casas acordadas’ foi procurar o zine na mesa."
         $ favor_historia_pessoa("nara", "retorno_positive", lugar=NARA_FRENTE)
         $ cam25_sai()
-        favor_nara "A arara recebeu elogios. Está suportando dividir o corredor."
+        favor_nara "A arara recebeu elogios, [player_name]. Está suportando dividir o corredor."
         $ favor_historia_pessoa("nara", "retorno_neutral", lugar=NARA_FRENTE)
         menu (tipo="conversa"):
             "Acrescentar História em sequência à apresentação":

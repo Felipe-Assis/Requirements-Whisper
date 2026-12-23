@@ -496,7 +496,7 @@ testsuite intermissoes:
         $ chosen_job = "saude"
         $ im_noites_inicio = {}
         assert eval im_cena_semana_seguinte("saude", 2) is None
-        assert eval im_cena_semana_seguinte("saude", 5) is None
+        assert eval im_cena_semana_seguinte("saude", 5)
 
     testcase saude_noite_pulada_nao_inventa_campus:
         $ chosen_job = "saude"

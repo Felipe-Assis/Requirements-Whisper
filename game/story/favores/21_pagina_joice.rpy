@@ -60,7 +60,7 @@ label pagina_joice_sombra:
     $ campus_corte("quadro")
     show joice notebook_neutral at g1_vem(620, 0.46, 960, 0.70)
     with corte_g1
-    "{i}[NOME_JOICE] chega com o notebook aberto no braço. Na tela, a mesma folha aparece em sete fotos seguidas.{/i}"
+    "{i}Na sala de estudo do campus, [NOME_JOICE] chega com o notebook aberto no braço. Na tela, a mesma folha aparece em sete fotos seguidas.{/i}"
     joice "Olha a minha situação. Eu desenho faz anos e está tudo guardado em caderno. Quem quer ver tem que me encontrar."
     $ cam25_foco(0.48, 0.22, z=1.16, t=2.4)
     joice "Aí resolvi fazer uma página. Só que toda foto sai torta, amarela ou com a minha sombra no meio. Já tirei sete dessa aqui."
@@ -121,7 +121,7 @@ label pagina_joice_olhos:
     with corte_g1
     "{i}No café da esquina, [NOME_JOICE] começa a falar antes mesmo do oi. A página está no ar.{/i}"
     $ cam25_foco(0.57, 0.34, z=1.26, t=2.6)
-    joice "Está no ar! Mandei pra Dona Nair, toda feliz. Sabe o que ela me respondeu?"
+    joice "Está no ar! Mandei pra Dona Nair, da feira de trocas da praça, toda feliz. Sabe o que ela me respondeu?"
     "{i}O celular de [NOME_JOICE] lê a primeira imagem, com uma voz sem ânimo: “imagem, IMG 2231”.{/i}"
     joice "Ela enxerga pouco, então o celular lê a tela pra ela. E foi isso que ele leu. Você ia saber que desenho é esse?"
     show joice cafe_olhos
@@ -227,10 +227,11 @@ label pagina_joice_bilhetes:
     with corte_g1
     "{i}[NOME_JOICE] chega abraçada ao caderno. Ele está cheio de papeizinhos soltos entre as folhas.{/i}"
     joice "Venderam! As cópias venderam! Foi tanta gente que eu anotei tudo em bilhete."
+    joice "O Guto, lá da cozinha da sua república, ficou cuidando da banca na hora da minha aula."
     show favor_guto explicando at g1_vem(180, 0.50, 520, 0.68)
     with g2_entra
     $ cam25_foco(0.36, 0.28, z=1.10, t=1.8)
-    favor_guto "Eu anotei uns também, quando ela estava em aula. Um era de um cara alto. Deixei em cima da mesa, ou embaixo de alguma coisa."
+    favor_guto "Eu anotei uns também. Um era de um cara alto. Deixei em cima da mesa, ou embaixo de alguma coisa."
     joice "Cara alto. Foi isso que ele escreveu, juro. O nome ficou pra depois."
     favor_guto "Ele estava com pressa, e eu também! Anotei o que deu."
     $ campus_corte("mesa")
@@ -244,7 +245,7 @@ label pagina_joice_bilhetes:
         $ pagina_caneca_conq = True
     show joice mesa_thinking at campus_enquadramento()
     $ cam25_foco(0.56, 0.32, z=1.14, t=2.0)
-    joice "Saiu cópia em dobro, tem dinheiro sem nome na caixa, e o Tomás cansou de esperar e comprou outra coisa."
+    joice "Saiu cópia em dobro, tem dinheiro sem nome na caixa, e um rapaz, o Tomás, cansou de esperar e comprou outra coisa."
     joice "E ninguém fez nada de errado. Todo mundo anotou direitinho! Já aconteceu isso com você?"
     menu (tipo="conversa"):
         "Já perdi um papel que era importante":
@@ -307,7 +308,7 @@ label pagina_joice_painel:
         "{i}Você conta que no aplicativo é parecido: um gasto que aparece duas vezes vira uma regra escrita, e a regra vira um teste.{/i}"
     else:
         "{i}Você conta que na empresa é parecido: um chamado que sempre volta vira uma regra escrita, e a regra vira um teste.{/i}"
-    joice "E chegou uma encomenda de verdade. O Bento quer tulipas. Já comecei, olha: três pintadas e uma ainda no lápis."
+    joice "E chegou uma encomenda de verdade. O Bento, que cuida dos bichos no Centro Pontes, quer tulipas. Já comecei, olha: três pintadas e uma ainda no lápis."
     $ cam25_foco(0.80, 0.26, z=1.14, t=2.2, desfoque=0.0)
     joice "Essa do lápis você pode testar a cor lá no ateliê. A pintura de verdade, a do Bento, eu termino."
     $ cam25_sai(1.4)
@@ -319,7 +320,7 @@ label pagina_joice_robo:
     $ joice_plano("casa")
     show joice casa_thinking at g1_pe(1330, 0.66)
     with corte_g1
-    "{i}O celular de [NOME_JOICE] vibra em cima do sofá. Para, e vibra de novo antes de ela chegar perto.{/i}"
+    "{i}[NOME_JOICE] chamou você para resolver as mensagens da página. Quando você entra, o celular dela vibra no sofá, para e vibra de novo.{/i}"
     joice "Sessenta mensagens hoje. Quase tudo é “quanto é” e “já saiu?”. Faz três dias que eu não encosto nas tulipas."
     $ joice_plano("joice_escrivaninha")
     $ pagina_tela("pedidos")
@@ -370,6 +371,7 @@ label pagina_joice_tulipas:
     "{i}[NOME_JOICE] espera no portão do Centro Pontes com a pintura nas mãos. Ela confere de novo se a tinta secou.{/i}"
     $ cam25_foco(0.30, 0.62, z=1.32, t=2.4)
     joice "Secou faz três dias. Eu sei. Estou conferindo mesmo assim."
+    joice "Vamos combinar uma coisa, [player_name]? Eu digo o preço e paro de falar. Se eu continuar, você me olha feio."
     $ g2_bento("neutral", 1080, 1143, 0.42)
     with g2_entra
     $ cam25_foco(0.44, 0.62, z=1.28, t=2.0)
@@ -380,7 +382,7 @@ label pagina_joice_tulipas:
     "{i}Pingo ouve o nome e abre os olhos, mas não se levanta.{/i}"
     favor_bento "E quanto ficou?"
     $ cam25_foco(0.30, 0.62, z=1.42, t=1.8)
-    "{i}[NOME_JOICE] olha para você. Vocês tinham combinado: ela diz o valor e para de falar.{/i}"
+    "{i}[NOME_JOICE] olha para você. O combinado é dizer o valor e parar de falar.{/i}"
     menu (tipo="conversa"):
         "Esperar em silêncio, com calma":
             $ favor_escolher("pagina_joice", "preco", "esperar")
@@ -388,13 +390,15 @@ label pagina_joice_tulipas:
         "Fazer que sim com a cabeça":
             $ favor_escolher("pagina_joice", "preco", "sinal")
             joice "Cento e oitenta."
-        "Comentar que foram três semanas de trabalho":
+        "Comentar que deu muito trabalho":
             $ favor_escolher("pagina_joice", "preco", "comentar")
-            joice "Foram três semanas mesmo. Ficou cento e oitenta."
+            joice "Deu mesmo. Ficou cento e oitenta."
     "{i}Ela não pede desculpa, não explica e não oferece desconto. Só espera.{/i}"
     $ g2_bento("positive", 1080, 1143, 0.42)
     $ cam25_foco(0.44, 0.62, z=1.28, t=1.8)
-    favor_bento "Combinado. Pago pela sua página, que aí já fica anotado. Vai pra parede da sala hoje."
+    favor_bento "Combinado. Pago pela sua página, que aí já fica anotado. Vou pendurar antes que ele lamba a moldura. Obrigado, gente."
+    $ renpy.hide("favor_pessoa")
+    with dissolve
     show joice quadro_positive
     $ cam25_foco(0.30, 0.62, z=1.38, t=1.8)
     joice "Você viu? Eu falei o preço e não aconteceu nada de ruim!"
@@ -418,5 +422,6 @@ label pagina_joice_tulipas:
         joice "Está tudo ali, com o meu nome. Obrigada por ter me empurrado."
     else:
         joice "Está tudo ali, com o meu nome. Obrigada por ter começado isso comigo."
+    "{i}Vocês voltam juntos até o ponto de ônibus.{/i}"
     $ cam25_sai(1.4)
     return True

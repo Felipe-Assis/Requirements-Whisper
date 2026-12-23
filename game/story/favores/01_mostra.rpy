@@ -18,10 +18,11 @@ label favor_historia_mostra_cena(etapa="preparar"):
         $ favor_pose("helena", "caixa_neutral", 850, 0.66, 1180)
         with corte_de_plano
         $ cam25_foco(0.42, 0.35, z=1.08, t=2.6)
-        "{i}Uma caixa de bases de papelão não cabe embaixo da mesa. [NOME_FAVOR_HELENA] tenta mais uma vez, depois aceita que vai ter de sentar de lado.{/i}"
-        favor_helena "Eu anunciei uma atividade pequena. A caixa está tentando me desmentir."
+        "{i}Na sala de estudo do campus, [NOME_FAVOR_HELENA], professora da sua optativa de Projeto e Sociedade, tenta guardar uma caixa de bases de papelão embaixo da mesa.{/i}"
+        "{i}Não cabe. Ela tenta mais uma vez, depois aceita que vai ter de sentar de lado.{/i}"
+        favor_helena "[player_name], que bom que você passou. Eu anunciei uma atividade pequena. A caixa está tentando me desmentir."
         call convivencia_trocar_contato("favor_helena")
-        favor_helena "Semana que vem, na Maré: três minutos para mostrar uma tentativa. Pode falar ou ajudar na montagem. Hoje são trinta minutos; o evento leva uma hora, além da viagem."
+        favor_helena "Semana que vem, na Aceleradora Maré: três minutos para mostrar uma tentativa. Pode falar ou ajudar na montagem. Hoje são trinta minutos; o evento leva uma hora, além da viagem."
         call favor_historia_convite("mostra")
         if not _return:
             favor_helena "Está bem. Se passar por lá, não vou te puxar para o palco."
@@ -64,6 +65,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
         $ favor_pose("helena", "neutral", 790, 0.17, 660)
         $ mostra_cartoes_mostrar(corrigido=False)
         with corte_de_plano
+        "{i}No auditório da Aceleradora Maré, a mostra já começou, e a mesa do seu grupo é a próxima.{/i}"
         "{i}A persiana emperra. Na projeção, a seta fina parece uma marca da parede. Os cartões continuam legíveis na mesa.{/i}"
         $ cam25_foco(0.66, 0.42, z=1.2, t=1.8, desfoque=0.0)
         "Pessoa no fundo" "Isso é uma seta ou sujeira?"
@@ -78,7 +80,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
         call convivencia_trocar_contato("favor_helena")
         # Do rosto dela para a frase no telão.
         $ cam25_foco(0.74, 0.2, z=1.16, t=1.6, desfoque=0.0)
-        "{i}Você lê a frase grande: ‘Resolve o empréstimo’. Só a retirada foi observada. Você troca a frase antes de apresentar.{/i}"
+        "{i}Você lê a frase grande: ‘Resolve o empréstimo’. Só a retirada foi observada. Você troca a frase antes de o grupo apresentar.{/i}"
         $ mostra_cartoes_mostrar()
         call screen favor_folha(_("O que podemos afirmar"), [(_("Promessa corrigida"), _("Observamos duas retiradas. A devolução ainda é uma pergunta.")), (_("Crédito"), _("Exemplo do grupo da optativa. Os nomes ainda estão por confirmar; vale o crédito coletivo.") if favor_historia_valor("mostra", "credito") == "coletivo_nomes_pendentes" else _("Exemplo do grupo da optativa; apresentação e montagem identificadas separadamente."))], [("mesa", _("Chamar para a mesa"), _("As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois.")), ("seta", _("Desenhar um percurso grande"), _("Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala.")), ("dupla", _("Dividir a demonstração com Helena"), _("Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo."))], origem=_("Mostra dos três minutos · formato da participação"))
         if _return is False:
@@ -89,8 +91,6 @@ label favor_historia_mostra_cena(etapa="preparar"):
         if _return == "mesa":
             "{i}Você chama o público para perto. Duas pessoas ficam no fundo; você separa os cartões ampliados para elas.{/i}"
             "Visitante" "E se eu devolver em outra sala?"
-            $ favor_pose("helena", "thinking", 610, 0.74)
-            favor_helena "Essa pergunta não estava no ensaio. Vamos guardar."
         elif _return == "seta":
             "{i}Você desenha uma seta enorme. Alguém reconhece a seta perdida, agora inteira, e ri.{/i}"
             $ favor_pose("helena", "positive", 610, 0.74)
@@ -102,6 +102,15 @@ label favor_historia_mostra_cena(etapa="preparar"):
             favor_helena "Gostei do sinal com o cartão. Eu já ia continuar a sua parte."
             $ g1_escurece()
             $ cg_retirar()
+        $ favor_pose("helena", "thinking", 610, 0.74)
+        if favor_historia_valor("mostra", "formato") != "mesa":
+            favor_helena "Uma pergunta que veio do fundo: e se a pessoa devolver em outra sala?"
+        menu (tipo="conversa"):
+            "Aí alguém precisa anotar em qual":
+                "Visitante" "Então falta um lugar para escrever a sala."
+            "Por enquanto, só nesta":
+                "Visitante" "Podia estar no cartaz. Eu ia errar."
+        favor_helena "Essa pergunta não estava no ensaio. Vamos guardar."
         $ favor_pose("helena", "positive", 610, 0.74)
         $ cam25_sai(1.6)
         "Visitante" "Tenho um guarda-chuva em casa que nunca descobri de quem era."
@@ -167,7 +176,10 @@ label favor_historia_mostra_cena(etapa="preparar"):
         $ mostra_cartoes_mostrar()
         with corte_de_plano
         $ cam25_foco(0.3, 0.25, z=1.06, t=2.0, desfoque=4.0)
-        favor_helena "Trouxe os três cartões? Hoje vamos olhar pela porta por onde o público entra."
+        if favor_historia_valor("mostra", "presente_cartoes_mostra") is False:
+            favor_helena "Guardei os três cartões. Hoje vamos olhar pela porta por onde o público entra."
+        else:
+            favor_helena "Trouxe os três cartões? Hoje vamos olhar pela porta por onde o público entra."
         call convivencia_trocar_contato("favor_helena")
         "{i}Helena confirma a mesa reservada. Vocês reaproveitam a ordem escolhida, sem mudar a pergunta em aberto por um resultado inventado.{/i}"
         menu (tipo="conversa"):

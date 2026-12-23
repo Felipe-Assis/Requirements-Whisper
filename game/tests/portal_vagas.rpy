@@ -152,7 +152,7 @@ testsuite portal_vagas:
         click id "quarto_pegar"
         advance until screen "curriculo_inicial"
         click id "curriculo_continuar"
-        advance until "Você se levanta, pega o notebook e se senta à escrivaninha para começar a procurar as melhores vagas."
+        advance until "Você puxa a cadeira para mais perto da escrivaninha e começa a procurar as melhores vagas."
         assert eval player_name == "Alex" and player_gender == ""
 
     testcase convite_mostra_dia_hora_e_local_da_rota:

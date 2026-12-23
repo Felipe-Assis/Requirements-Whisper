@@ -12,8 +12,8 @@ init python:
         "animais_passeio": ("animais", "continuidade", 7, "Acho que o passeio dele"),
         "copa_combinar": ("copa_aterro", "combinar", 3, "Tem gente que ensaiou"),
         "copa_conferir": ("copa_aterro", "conferir", 4, "Eu chamaria de teste"),
-        "copa_remarcar": ("copa_aterro", "remarcar", 6, "Quem vai falar com o time"),
-        "copa_retorno": ("copa_aterro", "retorno", 7, "Pensei que fosse um dos times"),
+        "copa_remarcar": ("copa_aterro", "remarcar", 6, "E o time que não respondeu"),
+        "copa_retorno": ("copa_aterro", "retorno", 7, "Você diz que pensou que fosse um dos times"),
     }
 
     def cg2_foto(nome):

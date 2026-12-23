@@ -12,7 +12,8 @@ label favor_historia_voluntariado(etapa="preparar"):
     $ cenario_servico_mostrar()
     if etapa == "preparar":
         $ favor_historia_pessoa("aline", "faixa", lugar=ALINE_FAIXA)
-        "{i}Pela janela, o começo da ladeira e um varal de casa. Uma pessoa devolve lápis, agradece e segue. Aline prende uma faixa com o cotovelo.{/i}"
+        "{i}Pela janela da sala comunitária do Centro Pontes, o começo da ladeira e um varal de casa. Uma pessoa devolve lápis, agradece e segue.{/i}"
+        "{i}Aline, que organiza as oficinas, prende uma faixa com o cotovelo.{/i}"
         $ cam25_foco(0.52, 0.35, 1.12, t=2.2)
         favor_aline "Minha terceira mão desapareceu. Deve estar na gaveta de barbante. Alcança a fita?"
         call convivencia_trocar_contato("favor_aline")
@@ -39,34 +40,38 @@ label favor_historia_voluntariado(etapa="preparar"):
         with g3_passagem
         call screen favor_folha(_("O sábado possível"), [(_("O que Aline quer preservar"), _("Uma mesa onde dê para terminar algo e tempo para Rosa recolher o material sem esticar o dia."))], [("turnos", _("Manhã confirmada e tarde explicitamente pendente"), _("Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado.")), ("menor", _("Uma oficina menor pela manhã"), _("Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário."))], origem=_("Calendário revisado, ainda não oficina realizada"))
         if _return is False:
+            favor_aline "Sem problema. Eu respondo a Rosa quando a gente decidir."
             $ localidades_conteudo_limpar()
             $ g3_fecha(fh_cena_antes)
             return False
         $ favor_escolher("voluntariado", "plano", _return)
         favor_aline "Vou confirmar a função de Rosa com as palavras que ela usou."
-        "{i}Na conversa ficcional de Aline, chega a resposta: apoio de montagem e recolhimento, como combinado.{/i}"
+        "{i}No celular de Aline chega a resposta de Rosa: apoio de montagem e recolhimento, como combinado.{/i}"
         $ cam25_foco(0.68, 0.35, 1.16, t=1.8, desfoque=4)
         favor_aline "Agora o quadradinho tem uma conversa dentro."
         $ cam25_sai()
         menu (tipo="conversa"):
             "Uma mesa comprida, ferramentas no centro":
                 $ favor_escolher("voluntariado", "mesa", "comprida")
+                favor_aline "Uma só, então. Todo mundo vê a tesoura e ninguém esconde a cola."
             "Duas mesas menores, materiais divididos":
                 $ favor_escolher("voluntariado", "mesa", "duas")
+                favor_aline "Duas, então. Eu fico no meio e finjo que é estratégia."
         favor_aline "Conferi a caixa: cabe assim. Vamos manter passagem livre."
         menu (tipo="conversa"):
             "Entregar o calendário revisado a Aline":
                 $ favor_escolher("voluntariado", "calendario_aprovado", True)
                 $ favor_retornar("voluntariado", "preparar")
                 $ favor_historia_pessoa("aline", "positive", lugar=ALINE_PERTO)
-                favor_aline "Consigo olhar para sábado sem fazer conta com o ombro. Depois te conto o que aconteceu."
+                favor_aline "Obrigada, [player_name]. Consigo olhar para sábado sem fazer conta com o ombro. Depois te conto o que aconteceu."
             "Deixar como rascunho, sem substituir o aviso":
+                favor_aline "Certo. O cartaz antigo fica, e a Rosa eu aviso quando a gente fechar."
                 $ localidades_conteudo_limpar()
                 $ g3_fecha(fh_cena_antes)
                 return False
     elif etapa == "retorno":
         $ favor_historia_pessoa("aline", "retorno_neutral", lugar=ALINE_MURAL)
-        "{i}Depois do sábado, há aparas numa caixa e um caderno amarelo sobre a mesa. Você veio ouvir o relato; não esteve automaticamente na oficina.{/i}"
+        "{i}Depois do sábado, há aparas numa caixa e um caderno amarelo sobre a mesa. Você veio saber como foi.{/i}"
         if favor_historia_valor("voluntariado", "plano") == "turnos":
             favor_aline "Davi confirmou que não conseguiria ficar. Avisei antes. De manhã teve caderno; à tarde não houve oficina extra. Não pedi para Rosa cobrir."
             call convivencia_trocar_contato("favor_aline")
@@ -100,6 +105,7 @@ label favor_historia_voluntariado(etapa="preparar"):
                 $ favor_escolher("voluntariado", "lembranca", "foto_mesa")
             "Guardar só uma anotação do relato":
                 $ favor_escolher("voluntariado", "lembranca", "relato")
+                favor_aline "Anota a parte da tesoura. É a única que eu contaria de novo."
         $ favor_retornar("voluntariado", "retorno")
         $ favor_concluir("voluntariado", "calendario_e_devolutiva")
         call favor_historia_acesso("voluntariado", _("Aline oferece consultar uma reserva de quarenta e cinco minutos na sala de fazer, para montar seu próprio caderno. A chave só é retirada presencialmente na sessão e devolvida antes de sair."))
@@ -126,8 +132,10 @@ label favor_historia_voluntariado(etapa="preparar"):
         menu (tipo="conversa"):
             "Reforçar a dobra antes de encerrar":
                 $ favor_escolher("voluntariado", "caderno", "reforcado")
+                favor_aline "Segura uns dez segundos. O meu eu soltei no cinco."
             "Manter a marca e terminar o caderno":
                 $ favor_escolher("voluntariado", "caderno", "marca")
+                favor_aline "Deixa. Assim você sabe qual é o seu na pilha."
         $ cam25_sai()
         $ favor_entregar("voluntariado", "pontes_caderno")
         "{i}Você recolhe as aparas e devolve a chave. Ela volta ao gancho, e o caderno feito fica com você.{/i}"

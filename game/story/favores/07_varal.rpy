@@ -15,7 +15,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         show favor_iara envelope at planos_pessoa(1330, 1012, 0.56)
         show favor_dora agachada at planos_pessoa(600, 935, 0.37)
         $ cam25_foco(0.5, 0.42, 1.07, t=3.0)
-        "{i}A chuva forte já passou. No abrigo, Dora retira uma etiqueta molhada; Iara mantém um envelope seco sob o braço.{/i}"
+        "{i}A chuva forte já passou. No abrigo do Aterro, Dora, que organiza a mostra de varal, retira uma etiqueta molhada. Iara, uma das autoras, mantém um envelope seco sob o braço.{/i}"
         $ cam25_foco(0.30, 0.46, 1.14, t=1.6)
         favor_dora "Veio ver a mostra? Ela ficou menor no caminho. A parte de fora não dá para usar hoje."
         call convivencia_trocar_contato("favor_dora")
@@ -61,7 +61,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         call screen favor_folha(_("O que cabe no abrigo"), [(_("Passagem central"), _("Manter livre. Uma pessoa com carrinho precisa atravessar.")), (_("Linha disponível"), _("Três impressões leves. Molduras pesadas ficam fora do varal.")), (_("Materiais e autoria"), _("Aquarelas úmidas ficam com as autoras. Etiquetas são refeitas consultando o registro e quem fez a obra.")), (_("Três janelas"), _("Manhã, tarde e noite; a comparação pertence ao conjunto de Iara."))], origem=_("Montagem coberta · chuva desta cena"), imagem=favor_historia_asset("varal_impressoes", "artefatos"))
         call screen favor_folha(_("O que aparece hoje"), [(_("Nenhuma composição mostra tudo"), _("Guardar uma obra exige combinar o que acontece com ela depois."))], [("rodizio", _("Rodízio anunciado, com as três janelas juntas depois"), _("Primeiro grupo agora. Dora assume a troca; o segundo inclui as três janelas quando a mãe de Iara chegar.")), ("historia", _("Foto da tarde e história contada por Iara"), _("Iara escolhe uma foto. Você acompanha o começo da conversa até seu horário; ela pode parar.")), ("segunda_etapa", _("Guardar o conjunto para uma etapa a confirmar"), _("Obras menores hoje. As três janelas ficam protegidas, com data explicitamente pendente."))], origem=_("Decisão conversada com Dora e Iara"))
         if _return is False:
-            favor_dora "Obrigada pela ajuda até aqui. Eu assumo a montagem; sua saída não confirma uma composição."
+            favor_dora "Pode ir, e obrigada pela ajuda. A gente ainda não decidiu como vai ficar, e tudo bem."
             $ favor_escolher("varal_chuva", "ajuda_parcial", True)
             hide varal_exposicao
             return False
@@ -98,7 +98,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         show favor_dora alternativo_neutral at planos_pessoa(1145, 1048, 0.62)
         show favor_iara alternativo_neutral at planos_pessoa(1520, 1165, 0.72)
         with g2_entra
-        favor_dora "Que bom que voltou. Vamos conferir o que ficou combinado."
+        favor_dora "Que bom que voltou, [player_name]. Vamos conferir o que ficou combinado."
         call convivencia_trocar_contato("favor_dora")
         $ cam25_foco(0.76, 0.30, 1.08, t=1.8)
         favor_iara "Trouxe as cópias separadas dos originais."
@@ -112,12 +112,24 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
             "{i}Na linha do abrigo, as três fotos mostram a mesma janela de Iara: a cortina de manhã, a sombra à tarde e, à noite, o reflexo dela no vidro fechado.{/i}"
             $ cam25_foco(0.62, 0.34, 1.05, t=2.0)
             favor_iara "Minha mãe achou meu reflexo antes de mim. Pediu uma cópia e perguntou por que nunca abro a janela."
+            favor_iara "Você tinha visto meu reflexo na foto da noite, [player_name]?"
+            menu (tipo="conversa"):
+                "Só agora":
+                    favor_iara "Então minha mãe ganhou de nós três."
+                "Vi, e não quis falar":
+                    favor_iara "Podia ter falado. Eu ia rir."
         elif favor_historia_valor("varal_chuva", "composicao") == "historia":
             favor_dora "A identificação ficou com a foto. Quem chega depois também precisa saber de quem é."
             $ cam25_foco(0.40, 0.40, 1.10, t=2.4)
             "{i}Só a fotografia da tarde ficou na linha: a mesma janela de Iara, com a sombra. As outras duas continuam com ela.{/i}"
             $ cam25_foco(0.62, 0.34, 1.05, t=2.0)
             favor_iara "Deixei a história escrita. Contei seis vezes e comecei a trocar manhã por noite. Minha janela ganhou fuso horário."
+            favor_iara "Você contaria também, ou deixaria só a foto?"
+            menu (tipo="conversa"):
+                "Contaria":
+                    favor_iara "Então confere os horários. Eu troco."
+                "Só a foto":
+                    favor_iara "Também pensei. Aí perguntaram seis vezes."
         else:
             favor_dora "Ainda não liberaram o abrigo. Iara preferiu esperar a levar o conjunto para um lugar pior."
             favor_iara "Está protegido. Não quero trocar cuidado por uma data inventada."
@@ -155,7 +167,12 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
                     favor_iara "Na mochila, longe de chuva e de cotovelo. Também serve."
         else:
             $ cam25_foco(0.78, 0.28, 1.12, t=2.4)
-            favor_iara "A cópia que te mostrei ficou comigo. Trouxe junto das outras para a próxima conversa."
+            favor_iara "A cópia que te mostrei ficou comigo. Trouxe junto das outras. Quer ver de novo, agora sem chuva?"
+            menu (tipo="conversa"):
+                "Quero":
+                    "{i}Ela segura a cópia contra a luz para você ver a sombra.{/i}"
+                "Hoje só vim dar um oi":
+                    favor_iara "Também serve. Senta aqui."
         $ favor_retornar("varal_chuva", "continuidade")
     hide varal_exposicao
     return True

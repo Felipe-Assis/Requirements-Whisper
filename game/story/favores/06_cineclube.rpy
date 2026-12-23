@@ -29,7 +29,8 @@ label favor_historia_cineclube_cena(etapa="preparar"):
     if etapa == "preparar":
         $ celina_mostrar("preparo", "acolher", lugar=CINE_CELINA_PERTO)
         $ cam25_foco(0.35, 0.3, 1.08, t=2.6)
-        favor_celina "Chegou na hora de eu fingir que está tudo pronto. Quer conferir a sessão comigo? Hoje são quarenta e cinco minutos; a sessão leva uma hora em outro bloco."
+        "{i}No saguão do Cineclube do Centro, [NOME_FAVOR_CELINA], que cuida da programação e da projeção, segura um envelope aberto e um cartaz pela metade.{/i}"
+        favor_celina "Chegou na hora de eu fingir que está tudo pronto. Quer conferir a sessão comigo? Hoje são quarenta e cinco minutos; a sessão leva uma hora, em outro dia."
         call convivencia_trocar_contato("favor_celina")
         $ cam25_sai()
         call favor_historia_convite("cineclube")
@@ -43,7 +44,8 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         with None
         $ cg_mostrar("favor_cineclube")
         favor_celina "Ué. Acabou. Eu lembrava de outra última cena."
-        "{i}O envelope da montadora distingue as duas cópias: doze minutos de percurso; dezoito incluem a conversa na antiga parada.{/i}"
+        "{i}O envelope de Rita, a montadora, distingue as duas cópias: doze minutos de percurso; dezoito incluem a conversa na antiga parada.{/i}"
+        "{i}[NOME_FAVOR_ADEMAR], um dos moradores filmados, veio conferir a sessão para a qual foi convidado e ouve da porta da sala.{/i}"
         favor_ademar "Minha filha perguntou se eu tinha tempo de fala."
         # A troca de contato fecha a ilustração: a conversa segue no saguão, com os dois em cena.
         $ cg_retirar(animar=False)
@@ -62,6 +64,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         $ cam25_sai()
         call screen favor_folha(_("Qual sessão podemos anunciar?"), [(_("Cópia disponível"), _("A curta é uma montagem completa de Rita. A longa não foi recebida.")), (_("Conversa de Ademar"), _("Ele aceita conversar se for combinado antes; não quer surpresa diante do público."))], [("curta", _("Exibir a curta com aviso antes da sessão"), _("Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador.")), ("comentada", _("Pedir autorização para um trecho separado"), _("Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme.")), ("roda", _("Fazer uma roda de relatos"), _("Roda realizada; exibição longa ainda sem data. Fotografia da rua não é final de filme."))], origem=_("Cartaz em preparação · nenhuma mensagem externa"), imagem=favor_historia_asset("cine_cartaz", "artefatos"))
         if _return is False:
+            favor_celina "Então o cartaz espera. Não anuncio nada antes de decidir."
             $ localidades_conteudo_limpar()
             $ renpy.hide("celina")
             return False
@@ -77,6 +80,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         $ celina_mostrar("sessao", "acolher", lugar=CINE_CELINA_CORREDOR)
         show favor_ademar alternativo_neutral at CINE_ADEMAR_FRENTE
         with corte_de_plano
+        "{i}É dia de sessão no cineclube. O público já ocupa as fileiras, e [NOME_FAVOR_ADEMAR] veio falar com você antes de se sentar.{/i}"
         favor_ademar "Conferi o programa antes de sair. Agora sei para que conversa eu vim."
         call convivencia_trocar_contato("favor_ademar")
         if favor_historia_valor("cineclube", "formato") == "comentada":
@@ -122,21 +126,26 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         $ cam25_sai()
         $ celina_mostrar("sessao", "acolher", lugar=CINE_CELINA_CORREDOR)
         call favor_cineclube_sombras from _jl_favor_cineclube_sombras
-        favor_celina "Sua tarefa terminou. Obrigada por ajudar a conferir e ficar até encerrarmos."
+        favor_celina "Sua tarefa terminou, [player_name]. Obrigada por ajudar a conferir e ficar até encerrarmos."
         $ favor_retornar("cineclube", "evento")
         $ favor_concluir("cineclube", "formato_realizado")
+        favor_celina "Posso fazer uma foto para o arquivo do cineclube? Se alguém não quiser aparecer, fotografo só as cadeiras."
         menu (tipo="conversa"):
             "Autorizar uma lembrança do grupo":
                 $ favor_escolher("cineclube", "foto", "grupo_autorizado")
+                "{i}Ela faz a foto com quem topou aparecer.{/i}"
             "Preferir a lembrança das cadeiras vazias":
                 $ favor_escolher("cineclube", "foto", "cadeiras")
+                "{i}Ela espera a sala esvaziar e fotografa as cadeiras.{/i}"
         show favor_ademar alternativo_reacao at CINE_ADEMAR_FRENTE
         favor_ademar "O relato pode guardar por escrito no seu caderno. Não precisa me fazer famoso."
         menu (tipo="conversa"):
             "Guardar a transcrição autorizada":
                 $ favor_escolher("cineclube", "relato_guardado", True)
+                favor_ademar "Escreveu ‘ponto’ onde eu disse ‘parada’? Deixa. O ônibus era o mesmo."
             "Só ouvir e guardar a conversa na memória":
                 $ favor_escolher("cineclube", "relato_guardado", False)
+                favor_ademar "Melhor ainda. Se esquecer um pedaço, me pergunta."
         $ rw_audio_direct("presente")
         # O programa que Celina entrega descreve o formato que de fato aconteceu.
         $ renpy.dynamic("fh_cartao")
@@ -177,6 +186,14 @@ label favor_historia_cineclube_cena(etapa="preparar"):
             "{i}A transcrição autorizada do relato de Ademar está no seu caderno, do jeito que ele deixou.{/i}"
         elif fh_relato is False:
             "{i}O relato de Ademar ficou só na memória: nada dele foi anotado.{/i}"
+        favor_celina "O que ficou da sessão para você, [player_name]?"
+        menu (tipo="conversa"):
+            "O ônibus indo embora" if favor_historia_valor("cineclube", "formato") != "roda":
+                favor_celina "O Ademar pergunta desse ônibus até hoje."
+            "A conversa com o Ademar":
+                favor_celina "Para mim também. É a parte que não cabe no cartaz."
+            "Quero ver a longa":
+                favor_celina "Eu também. Quando houver data, eu escrevo a data."
         $ cam25_sai()
         call favor_historia_acesso("cineclube", _("Celina oferece uma visita de vinte minutos à cabine, acompanhada e só com materiais autorizados por Rita."))
         $ favor_retornar("cineclube", "retorno")

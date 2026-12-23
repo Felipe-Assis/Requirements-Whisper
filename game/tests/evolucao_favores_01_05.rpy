@@ -221,6 +221,8 @@ testsuite evolucao_favores_01_05:
         $ rw_ef_preparar("feira", "retorno", 8, {"escolha": "feira_caixa_costura", "oferecido": "passe_colaborador"})
         run Jump("rw_ef_chamar")
         advance until "A divisória e os botões fizeram as pazes?"
+        advance until screen "choice"
+        click "Fizeram, cada um no seu canto"
         advance until "o que você deixou: Passe da edição da mostra"
 
     testcase feira_retorno_luminária_devolvida_risca_a_linha:

@@ -12,7 +12,7 @@ A energia é um recurso de tempo e encenação, com pressão moderada. Ela não 
 | Energia 0–1 | −60 minutos ao abrir o próximo bloco principal |
 | Piso do bloco principal | Pelo menos 60 minutos após os descontos |
 | Fim do bloco principal/legado | +3 uma vez, inclusive se o tempo livre foi pulado |
-| Ir para casa com pelo menos 60 minutos sobrando | +1 uma vez; não vale nas noites de terça/quinta |
+| Encerrar o tempo livre (ir para casa ou voltar ao trabalho) com pelo menos 60 minutos sobrando | +1 uma vez; não vale nas noites de terça/quinta |
 | Descansar | 60 minutos, +2; também pode ocorrer no bloco noturno |
 | Pausa na praia | 30 minutos, +1, conforme disponibilidade |
 | Noites de terça/quinta | 90 minutos fixos; retornam antes do cálculo de desconto de cansaço/hora extra; não dão +3 ao encerrar |

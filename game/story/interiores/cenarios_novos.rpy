@@ -95,7 +95,13 @@ label cenario_biblioteca_companhia:
     "{i}[cn_colega] chegou no horário combinado. Vocês escolhem lugares na mesma mesa e passam meia hora lendo, sem precisar transformar o silêncio em exercício.{/i}"
     $ biblioteca_convite = None
     $ biblioteca_companhia_vista = True
-    "{i}Ao sair, vocês combinam que foi bom compartilhar esse tempo. Cada um retoma sua rotina pelo corredor do campus.{/i}"
+    if campus_colega() == "developer_test":
+        developer_test "Valeu pela companhia, [player_name]. Eu teria parado na terceira página."
+    elif campus_colega() == "st_estudante":
+        st_estudante "Obrigada pela companhia, [player_name]. Sem você eu já estaria no celular."
+    elif campus_colega() == "co_dev":
+        co_dev "Valeu, [player_name]. Fazia tempo que eu não lia nada sem abrir outra aba."
+    "{i}No corredor do campus, vocês se despedem e cada um segue para o seu lado.{/i}"
     $ cenario_voltar_campus()
     return
 

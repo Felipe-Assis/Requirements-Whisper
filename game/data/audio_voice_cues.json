@@ -18,7 +18,7 @@
     "text": "Só não derruba no notebook, hein! (risos)",
     "reaction": "risadinha",
     "reason": "Rubrica `(risos)` ao brincar sobre o notebook.",
-    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:99"
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:102"
   },
   {
     "character": "developer_requirements",
@@ -74,7 +74,7 @@
     "text": "Você confessa que teria tentado convencer um dos dois. Ela ri.",
     "reaction": "risadinha",
     "reason": "Ela ri explicitamente da confissão do jogador.",
-    "source": "game/story/intermissoes/startup/s02.rpy:146"
+    "source": "game/story/intermissoes/startup/s02.rpy:150"
   },
   {
     "character": "st_mobile",
@@ -158,28 +158,28 @@
     "text": "Consegui sentar antes de guardar mochila aqui. Estou evoluindo.",
     "reaction": "risada_curta",
     "reason": "Direção: brincadeira sobre conseguir sentar no banco.",
-    "source": "game/story/favores/12_academia.rpy:76"
+    "source": "game/story/favores/12_academia.rpy:80"
   },
   {
     "character": "favor_nara",
     "text": "Gosto da arara. Só não quero morar dentro do bico pelo resto da vida.",
     "reaction": "risadinha",
     "reason": "Direção: humor sobre morar no bico da arara.",
-    "source": "game/story/favores/10_portfolio.rpy:34"
+    "source": "game/story/favores/10_portfolio.rpy:35"
   },
   {
     "character": "favor_nara",
     "text": "Agora parece minha voz quando esqueço de ficar com vergonha. A arara continua empregada, com expediente menor.",
     "reaction": "risada_curta",
     "reason": "Direção: humor da arara empregada com expediente menor.",
-    "source": "game/story/favores/10_portfolio.rpy:46"
+    "source": "game/story/favores/10_portfolio.rpy:47"
   },
   {
     "character": "favor_helena",
     "text": "Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.",
     "reaction": "risadinha",
     "reason": "Direção: caixa desmente o tamanho pequeno da atividade.",
-    "source": "game/story/favores/01_mostra.rpy:22"
+    "source": "game/story/favores/01_mostra.rpy:23"
   },
   {
     "character": "favor_bento",
@@ -193,7 +193,7 @@
     "text": "Ela está fazendo alguma coisa, não esperando alguém decidir a vida inteira pela foto. Não vamos demitir o focinho, só mudar de lugar.",
     "reaction": "risada_curta",
     "reason": "Direção: brincadeira de não demitir o focinho.",
-    "source": "game/story/favores/14_animais.rpy:63"
+    "source": "game/story/favores/14_animais.rpy:64"
   },
   {
     "character": "joice",
@@ -207,7 +207,7 @@
     "text": "Essa arara é muito sociável. Fez amizade com todo mundo que passa. Só que agora acham que só faço bicho para estampa.",
     "reaction": "risadinha",
     "reason": "Direção: humor sobre a arara sociável que fez amizade com todos os visitantes.",
-    "source": "game/story/favores/10_portfolio.rpy:15"
+    "source": "game/story/favores/10_portfolio.rpy:16"
   },
   {
     "character": "developer_quality",
@@ -228,7 +228,7 @@
     "text": "Boa! Gestos simples valem muito. Eu topo ajudar a desenhar algo especial.",
     "reaction": "concordancia",
     "reason": "Aprova a contribuição coletiva para a festa e oferece ajuda com o desenho.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:42"
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:47"
   },
   {
     "character": "developer_management",
@@ -277,7 +277,7 @@
     "text": "Concordo. Segunda isso entra na pauta. Hoje é dia de pizza.",
     "reaction": "concordancia",
     "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:76"
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:77"
   },
   {
     "character": "st_qualidade",
@@ -291,14 +291,14 @@
     "text": "Talvez eu devesse contar isso pra [NOME_ST_ESTUDANTE]. Dez segundos de mãe valem mais que cem slides!",
     "reaction": "percepcao",
     "reason": "Percebe após recordar a mãe que uma história pessoal pode comunicar melhor que cem slides; Ah como descoberta, não aprovação de métrica.",
-    "source": "game/story/intermissoes/startup/s02.rpy:112"
+    "source": "game/story/intermissoes/startup/s02.rpy:116"
   },
   {
     "character": "st_estudante",
     "text": "Talvez seja por isso que eles vão me entender. Eu sei onde a gente se perde.",
     "reaction": "percepcao",
     "reason": "Liga sua antiga dificuldade de caloura à capacidade de orientar quem chega; descoberta pessoal cautelosa.",
-    "source": "game/story/intermissoes/startup/s05.rpy:218"
+    "source": "game/story/intermissoes/startup/s05.rpy:224"
   },
   {
     "character": "st_mentora",
@@ -354,21 +354,21 @@
     "text": "Entendi o tamanho. Mas meu problema continua lá na Baixada.",
     "reaction": "percepcao",
     "reason": "Entende o tamanho e o efeito no prazo da integração pedida, embora preserve sua demanda; percepção sem fingir concordância total.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:188"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:190"
   },
   {
     "character": "npc_roommate",
     "text": "Fechado. Não vou guardar prato como se você tivesse confirmado.",
     "reaction": "concordancia_aham",
     "reason": "Acolhe a recusa do convite sem reservar prato; assentimento ao limite do jogador, não confirmação de presença no jantar.",
-    "source": "game/story/favores/05_jantar.rpy:81"
+    "source": "game/story/favores/05_jantar.rpy:83"
   },
   {
     "character": "favor_helena",
     "text": "Entendi para que serve. Agora fiquei esperando você mostrar a etiqueta.",
     "reaction": "percepcao",
     "reason": "Ao ouvir o ensaio, passa a entender a utilidade do objeto, mas ainda espera ver a etiqueta.",
-    "source": "game/story/favores/01_mostra.rpy:42"
+    "source": "game/story/favores/01_mostra.rpy:43"
   },
   {
     "character": "developer_requirements",
@@ -382,7 +382,7 @@
     "text": "Perfeito. Prevenção é sempre melhor que remediar depois. É como dizemos no projeto: 'Corrigir bug de segurança no início custa centavos, no fim custa caro!'",
     "reaction": "concordancia",
     "reason": "Confirma a resposta do jogador sobre prevenir vulnerabilidades desde o começo.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:155"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:156"
   },
   {
     "character": "developer_coding",
@@ -414,7 +414,7 @@
   },
   {
     "character": "developer_requirements",
-    "text": "Seria incrível! Por enquanto, o foco é garantir que o fluxo básico funcione, mas vamos deixar isso anotado como caso de uso desejável, como a integração com o app móvel do ByeByeFumo e a geração automática de indicadores.",
+    "text": "Seria incrível! Por enquanto, o foco é garantir que o fluxo básico funcione, mas vamos deixar isso anotado como caso de uso desejável, como a integração com o app Adeus Cigarro e a geração automática de indicadores.",
     "reaction": "concordancia_aham",
     "reason": "Reconhece a ideia de IA, mas mantém o fluxo básico como prioridade; gesto de acolhimento, sem aprovar entrega futura.",
     "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:72"
@@ -459,14 +459,14 @@
     "text": "Exato. Em dado clínico, rastreabilidade é requisito, não luxo.",
     "reaction": "concordancia",
     "reason": "Confirma a resposta específica sobre log de auditoria; não transforma a avaliação inteira em sucesso.",
-    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:150"
+    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:162"
   },
   {
     "character": "developer_project",
     "text": "Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a opção de infraestrutura em nuvem, mantendo as condições sobre custo e região.",
-    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:135"
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:138"
   },
   {
     "character": "st_mentora",
@@ -501,7 +501,7 @@
     "text": "Essa ordem eu assino. Só não conta para ele que eu concordei tão rápido.",
     "reaction": "concordancia",
     "reason": "Concorda com total certo, retenção e só depois investimento, na conversa da marmita.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:149"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:138"
   },
   {
     "character": "st_mobile",
@@ -515,7 +515,7 @@
     "text": "Tainá ri, e Davi aproveita a distração para cortar mais um pedaço do bolo.",
     "reaction": "risadinha",
     "reason": "Tainá é explicitamente quem ri; cortar bolo pertence a Davi e não pede outra voz.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:151"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:140"
   },
   {
     "character": "st_mentora",
@@ -557,7 +557,7 @@
     "text": "Exato. A central trata uns 1.300 chamados por dia, com 140 atendentes. E boa parte das ligações é gente perguntando \"e o meu chamado?\".",
     "reaction": "concordancia",
     "reason": "Confirma a inferência de que a falta de descrição faz a pessoa ligar novamente.",
-    "source": "game/story/rota_corporativo/co_01_chegada.rpy:92"
+    "source": "game/story/rota_corporativo/co_01_chegada.rpy:95"
   },
   {
     "character": "co_qualidade",
@@ -592,21 +592,21 @@
     "text": "Isso. Cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá.",
     "reaction": "concordancia_aham",
     "reason": "Valida histórico só de inclusão no ramo que o propõe.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:117"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:119"
   },
   {
     "character": "co_dev",
     "text": "Destino e caminho. Gostei. Então eu guardo o desenho para daqui a uns anos.",
     "reaction": "concordancia",
     "reason": "Aceita guardar os microsserviços como destino e começar pelo caminho gradual.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:149"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:151"
   },
   {
     "character": "co_solicitante",
     "text": "Fechado. Pela primeira vez alguém me explica o porquê em vez de só dizer não.",
     "reaction": "concordancia_aham",
     "reason": "Confirma o acordo depois da revisão com os dois, sem prometer WhatsApp fora do ramo escolhido.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:232"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:234"
   },
   {
     "character": "co_legado",
@@ -690,7 +690,7 @@
     "text": "Isso, por favor.",
     "reaction": "concordancia",
     "reason": "Aceita o compromisso de comer primeiro enquanto os outros assumem serviço e limpeza.",
-    "source": "game/story/favores/05_jantar.rpy:118"
+    "source": "game/story/favores/05_jantar.rpy:120"
   },
   {
     "character": "favor_iara",
@@ -711,21 +711,21 @@
     "text": "Essa frase eu quero. Pode usar.",
     "reaction": "concordancia",
     "reason": "Aprova somente a legenda proposta neste ramo, sem autorizar publicação.",
-    "source": "game/story/favores/10_portfolio.rpy:59"
+    "source": "game/story/favores/10_portfolio.rpy:60"
   },
   {
     "character": "favor_sergio",
     "text": "Esse consigo manter. Se precisar de você para trocar uma palavra, a página envelhece no balcão.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a rotina de manutenção escolhida; não implica loja ou compra publicadas.",
-    "source": "game/story/favores/11_catalogo.rpy:56"
+    "source": "game/story/favores/11_catalogo.rpy:59"
   },
   {
     "character": "favor_aline",
     "text": "Conferi a caixa: cabe assim. Vamos manter passagem livre.",
     "reaction": "concordancia",
     "reason": "Confirma a distribuição de mesas escolhida e conserva passagem livre.",
-    "source": "game/story/favores/13_voluntariado.rpy:56"
+    "source": "game/story/favores/13_voluntariado.rpy:60"
   },
   {
     "character": "developer_requirements",
@@ -772,15 +772,15 @@
     "text": "E quem sabe a gente não aproveita para falar de bugs e de memes também?",
     "reaction": "risadinha",
     "reason": "Puxa assunto de memes no intervalo.",
-    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:17",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:18",
     "curation": "e7-20261114"
   },
   {
     "character": "developer_test",
-    "text": "Um dia rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!",
+    "text": "Eu já rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!",
     "reaction": "risada_contida",
     "reason": "Conta um perrengue próprio (base errada).",
-    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:60",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:62",
     "curation": "e7-20261114"
   },
   {
@@ -788,7 +788,7 @@
     "text": "O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!",
     "reaction": "risadinha",
     "reason": "Fala explicitamente em rir dos perrengues.",
-    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:62",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:64",
     "curation": "e7-20261114"
   },
   {
@@ -796,7 +796,7 @@
     "text": "Falando em crescer, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!",
     "reaction": "risadinha",
     "reason": "Provocação amistosa sobre o hackathon.",
-    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:93",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:97",
     "curation": "e7-20261114"
   },
   {
@@ -868,7 +868,7 @@
     "text": "Pudim só pra quem compartilha bugs engraçados, hein! Quem vai contar o melhor hoje?",
     "reaction": "risadinha",
     "reason": "Brincadeira do pudim para quem conta bug engraçado.",
-    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:241",
+    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:245",
     "curation": "e7-20261114"
   },
   {
@@ -929,7 +929,7 @@
   },
   {
     "character": "doutora_1",
-    "text": "Ontem eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Não foi o melhor momento.",
+    "text": "Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Não foi o melhor momento.",
     "reaction": "suspiro",
     "reason": "Reconhece que interrompeu a reunião no pior momento.",
     "source": "game/story/intermissoes/saude/s04.rpy:57",
@@ -996,7 +996,7 @@
     "text": "Que nostalgia, [player_name]! Boa ideia para dar boas risadas juntos.",
     "reaction": "risada_curta",
     "reason": "Fala em dar boas risadas juntos na festa.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:63",
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:68",
     "curation": "e7-20261114"
   },
   {
@@ -1004,7 +1004,7 @@
     "text": "Piada digna de deploy em sexta-feira à noite!",
     "reaction": "risada_curta",
     "reason": "Reage a piada de deploy de sexta.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:139",
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:144",
     "curation": "e7-20261114"
   },
   {
@@ -1060,7 +1060,7 @@
     "text": "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
     "reaction": "risadinha",
     "reason": "Promete só falar de IA na pausa.",
-    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:95",
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:98",
     "curation": "e7-20261114"
   },
   {
@@ -1068,7 +1068,7 @@
     "text": "E sobre o Adeus Cigarro: confesso que fiquei chateada na hora. Mas o autosave e as escalas eram mesmo o mais urgente. Agora quero marcar aquela investigação da integração.",
     "reaction": "suspiro",
     "reason": "Confessa que ficou chateada com o adiamento.",
-    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:108",
+    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:106",
     "curation": "e7-20261114"
   },
   {
@@ -1140,7 +1140,7 @@
     "text": "Falando em bug, amanhã eu abro um PR. Pequeno, prometo.",
     "reaction": "risadinha",
     "reason": "Pequeno, prometo, sobre o PR.",
-    "source": "game/story/rota_startup/st_07_social.rpy:71",
+    "source": "game/story/rota_startup/st_07_social.rpy:74",
     "curation": "e7-20261114"
   },
   {
@@ -1156,7 +1156,7 @@
     "text": "Pelo menos é engraçada. As do banco não eram.",
     "reaction": "risadinha",
     "reason": "Pelo menos é engraçada.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:89",
+    "source": "game/story/rota_startup/st_10_almoco.rpy:83",
     "curation": "e7-20261114"
   },
   {
@@ -1172,7 +1172,7 @@
     "text": "Eu cuido do som. Alguém me salva dessa playlist de pitch do Vinícius?",
     "reaction": "risadinha",
     "reason": "Pede socorro contra a playlist de pitch.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:28",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:29",
     "curation": "e7-20261114"
   },
   {
@@ -1196,7 +1196,7 @@
     "text": "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. Se a rede cair, melhor: é a nossa demo.",
     "reaction": "risadinha",
     "reason": "Se a rede cair, melhor: é a nossa demo.",
-    "source": "game/story/rota_startup/st_18_lancamento.rpy:216",
+    "source": "game/story/rota_startup/st_18_lancamento.rpy:217",
     "curation": "e7-20261114"
   },
   {
@@ -1220,7 +1220,7 @@
     "text": "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira. Talvez.",
     "reaction": "risadinha",
     "reason": "Brincadeira. Talvez.",
-    "source": "game/story/intermissoes/startup/s04.rpy:32",
+    "source": "game/story/intermissoes/startup/s04.rpy:31",
     "curation": "e7-20261114"
   },
   {
@@ -1228,7 +1228,7 @@
     "text": "Segunda a gente olha esse número com calma, prometo. Hoje deixa eu sorrir!",
     "reaction": "risada_curta",
     "reason": "Hoje deixa eu sorrir.",
-    "source": "game/story/intermissoes/startup/s04.rpy:65",
+    "source": "game/story/intermissoes/startup/s04.rpy:63",
     "curation": "e7-20261114"
   },
   {
@@ -1236,7 +1236,7 @@
     "text": "Mano, chegou na hora. Tem uma falha na fila de sincronização que tá me tirando do sério.",
     "reaction": "suspiro",
     "reason": "Falha na fila de sincronização o tirando do sério.",
-    "source": "game/story/intermissoes/startup/s05.rpy:96",
+    "source": "game/story/intermissoes/startup/s05.rpy:102",
     "curation": "e7-20261114"
   },
   {
@@ -1388,7 +1388,7 @@
     "text": "Perdi a reescrita, ganhei um tradutor. Camada anticorrupção parece nome de série policial.",
     "reaction": "risadinha",
     "reason": "Nome de série policial.",
-    "source": "game/story/intermissoes/corporativo/s04.rpy:182",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:179",
     "curation": "e7-20261114"
   },
   {
@@ -1436,7 +1436,7 @@
     "text": "Obrigado. Agora chega de slide por hoje.",
     "reaction": "suspiro",
     "reason": "Agora chega de slide por hoje.",
-    "source": "game/story/intermissoes/presenca_elenco.rpy:68",
+    "source": "game/story/intermissoes/presenca_elenco.rpy:97",
     "curation": "e7-20261114"
   },
   {
@@ -1460,7 +1460,7 @@
     "text": "O macarrão ficou para outro dia. Dessa vez eu não perdi a conversa.",
     "reaction": "risadinha",
     "reason": "Desta vez não perdeu a conversa.",
-    "source": "game/story/favores/05_jantar.rpy:213",
+    "source": "game/story/favores/05_jantar.rpy:218",
     "curation": "e7-20261114"
   },
   {
@@ -1484,7 +1484,7 @@
     "text": "Hoje não tem peça para experimentar. Trouxe um retalho meu na bolsa e prometi não transformar o intervalo em trabalho.",
     "reaction": "risadinha",
     "reason": "Promete não transformar o intervalo em prova de roupa.",
-    "source": "game/story/intermissoes/convivencia.rpy:47",
+    "source": "game/story/intermissoes/convivencia.rpy:48",
     "curation": "e7-20261114"
   },
   {
@@ -1492,7 +1492,7 @@
     "text": "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar.",
     "reaction": "risadinha",
     "reason": "Teoria sobre comédia e vergonha.",
-    "source": "game/story/intermissoes/convivencia.rpy:149",
+    "source": "game/story/intermissoes/convivencia.rpy:151",
     "curation": "e7-20261114"
   },
   {
@@ -1500,7 +1500,7 @@
     "text": "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro.",
     "reaction": "risadinha",
     "reason": "Não é para a aula, juro.",
-    "source": "game/story/intermissoes/convivencia.rpy:207",
+    "source": "game/story/intermissoes/convivencia.rpy:210",
     "curation": "e7-20261114"
   },
   {
@@ -1508,7 +1508,7 @@
     "text": "Senta um pouco? Prometo uma conversa que não vale nota.",
     "reaction": "risadinha",
     "reason": "Prometo uma conversa que não vale nota.",
-    "source": "game/story/intermissoes/convivencia.rpy:533",
+    "source": "game/story/intermissoes/convivencia.rpy:552",
     "curation": "e7-20261114"
   },
   {

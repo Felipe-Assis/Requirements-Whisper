@@ -51,7 +51,7 @@
     "sfx": "chair_slide",
     "volume": 0.34,
     "reason": "Puxa a cadeira para o jogador e abre a consulta no monitor.",
-    "source": "game/story/rota_corporativo/co_01_chegada.rpy:81"
+    "source": "game/story/rota_corporativo/co_01_chegada.rpy:84"
   },
   {
     "character": null,
@@ -87,7 +87,7 @@
     "sfx": "laptop_close",
     "volume": 0.35,
     "reason": "Fecha o notebook de fato ao encerrar a reunião; não um fechamento hipotético.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:234"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:235"
   },
   {
     "character": null,
@@ -132,12 +132,12 @@
     "sfx": "group_laugh_soft",
     "volume": 0.4,
     "reason": "Riso coletivo explicitamente presente; nenhuma voz individual inferida.",
-    "source": "game/story/favores/01_mostra.rpy:108"
+    "source": "game/story/favores/01_mostra.rpy:117"
   },
   {
     "character": null,
     "actor": "favor_nair",
-    "text": "Na mesa da praça, uma etiqueta insiste em ficar torta. [NOME_FAVOR_NAIR] endireita, olha e resolve deixar.",
+    "text": "É dia de feira de trocas na Praça das Palmeiras. Numa das mesas, uma etiqueta ficou torta. [NOME_FAVOR_NAIR], a dona das peças, endireita, olha e resolve deixar.",
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Nair endireita a etiqueta agora, antes da conversa sobre o rádio.",
@@ -159,7 +159,7 @@
     "sfx": "plate_place",
     "volume": 0.32,
     "reason": "Coloca pratos mantendo a passagem livre no ramo de pôr a mesa.",
-    "source": "game/story/favores/05_jantar.rpy:141"
+    "source": "game/story/favores/05_jantar.rpy:143"
   },
   {
     "character": null,
@@ -168,12 +168,12 @@
     "sfx": "cutlery",
     "volume": 0.32,
     "reason": "O texto diz que só se ouvem os talheres; nenhum som de preparo passado.",
-    "source": "game/story/favores/05_jantar.rpy:146"
+    "source": "game/story/favores/05_jantar.rpy:148"
   },
   {
     "character": null,
     "actor": "favor_dora",
-    "text": "A chuva forte já passou. No abrigo, Dora retira uma etiqueta molhada; Iara mantém um envelope seco sob o braço.",
+    "text": "A chuva forte já passou. No abrigo do Aterro, Dora, que organiza a mostra de varal, retira uma etiqueta molhada. Iara, uma das autoras, mantém um envelope seco sob o braço.",
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Dora retira a etiqueta molhada agora; a chuva forte já passou e não pede temporal novo.",
@@ -204,12 +204,12 @@
     "sfx": "paper_handle",
     "volume": 0.28,
     "reason": "Dobra física atual da folha na oficina; não sonorizar impressão torta contada no passado.",
-    "source": "game/story/favores/10_portfolio.rpy:138"
+    "source": "game/story/favores/10_portfolio.rpy:139"
   },
   {
     "character": null,
     "actor": "telefone_loja",
-    "text": "O telefone toca. [NOME_FAVOR_SERGIO] tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.",
+    "text": "No balcão da Galeria Estação, o telefone toca. [NOME_FAVOR_SERGIO], que conserta e vende peças usadas, tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.",
     "sfx": "phone_ring_soft",
     "volume": 0.34,
     "reason": "Telefone toca agora; o apoio da luminária não ganha um segundo efeito na mesma âncora.",
@@ -222,7 +222,7 @@
     "sfx": "tape_peel",
     "volume": 0.28,
     "reason": "Retira fita do cartão vazio para reaproveitar como rascunho.",
-    "source": "game/story/favores/13_voluntariado.rpy:36"
+    "source": "game/story/favores/13_voluntariado.rpy:37"
   },
   {
     "character": null,
@@ -231,7 +231,7 @@
     "sfx": "object_place",
     "volume": 0.3,
     "reason": "Chave devolvida ao gancho; não usar key_turn, pois não há giro de fechadura.",
-    "source": "game/story/favores/13_voluntariado.rpy:133"
+    "source": "game/story/favores/13_voluntariado.rpy:141"
   },
   {
     "character": null,
@@ -249,6 +249,6 @@
     "sfx": "paws",
     "volume": 0.3,
     "reason": "Passos atuais de Pingo até a porta; não inventar latido nem passeio concluído antes da escolha.",
-    "source": "game/story/favores/14_animais.rpy:129"
+    "source": "game/story/favores/14_animais.rpy:141"
   }
 ]

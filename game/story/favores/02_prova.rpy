@@ -16,12 +16,12 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ campus_quadro_prova(inteiro=False)
         $ favor_pose("helena", "quadro_neutral", 1010, 0.62)
         with corte_de_plano
-        "{i}A caneta falha em ‘COM CONSULTA’. [NOME_FAVOR_HELENA] termina a palavra com outra cor.{/i}"
+        "{i}[NOME_FAVOR_HELENA], professora da sua optativa de Projeto e Sociedade, escreve o aviso da prova no quadro. A caneta falha em ‘COM CONSULTA’, e ela termina a palavra com outra cor.{/i}"
         $ campus_quadro_prova()
         $ cam25_foco(0.5, 0.2, z=1.22, t=2.2)
-        favor_helena "Dois casos curtos. Quero entender o que vocês fariam e o que ainda precisariam perguntar. Podem trazer os próprios resumos."
+        favor_helena "Chegou na hora, [player_name]. A prova são dois casos curtos. Quero entender o que vocês fariam e o que ainda precisariam perguntar. Podem trazer os próprios resumos."
         call convivencia_trocar_contato("favor_helena")
-        favor_helena "Tem limite de mesa. E recomendo conseguir encontrar uma frase antes que termine a semana. A nota é só desta optativa."
+        favor_helena "A mesa é pequena, então tragam poucos papéis. E deixem o resumo em ordem, para achar as coisas na hora. A nota é só desta optativa."
         call favor_historia_convite("prova")
         if not _return:
             favor_helena "As conversas abertas continuam abertas. Não participar não vira nota zero."
@@ -37,6 +37,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         "{i}Você abre o exemplo do guarda-chuva. Seu resumo repete ‘confirmar com a pessoa’ seis vezes, sem dizer o quê.{/i}"
         call screen favor_folha(_("Trinta minutos antes da prova"), [(_("A folha disponível para todos"), _("Observar o que muda; registrar; perguntar o que falta; conferir com um exemplo.")), (_("Sobre a avaliação"), _("Questão 1: atualização, 2 pontos; verificação, 2. Questão 2: explicitar informação faltante, 3; pergunta ou hipótese coerente, 3. Descanso e amizade não entram na nota."))], [("simulado", _("Fazer perguntas um ao outro"), _("Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha.")), ("fluxo", _("Reconstruir o empréstimo num desenho"), _("Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna.")), ("descanso", _("Guardar a folha e descansar"), _("Você conserva o resumo básico e confere o horário. Não há erro automático por descansar."))], origem=_("Projeto e Sociedade · estudo opcional"), imagem=favor_historia_asset("aviso_prova", "artefatos"), tema="prova")
         if _return is False:
+            favor_colega "Tudo bem. Eu vou relendo daqui, e a gente estuda outra hora."
             return False
         $ favor_escolher("prova", "estudo", _return)
         $ cam25_foco(0.42, 0.28, z=1.16, t=1.6, desfoque=4.0)
@@ -51,6 +52,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ favor_pose("helena", "positive", 1180, 0.74)
         with corte_de_plano
         $ cam25_foco(0.62, 0.25, z=1.1, t=2.4)
+        "{i}É dia da prova. [NOME_FAVOR_HELENA] distribui as folhas e espera todo mundo se sentar.{/i}"
         favor_helena "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês."
         call convivencia_trocar_contato("favor_helena")
         $ favor_pose("helena", "neutral", 1180, 0.74)
@@ -77,6 +79,7 @@ label favor_historia_prova_cena(etapa="preparar"):
                 "Você registra três guarda-chuvas disponíveis e compara a ficha com o suporte: a próxima consulta precisa mostrar a retirada."
             call screen prova_questao(_("Questão 2 · atraso de quem?"), [(_("Enunciado"), _("Quando uma devolução for atrasada, avisar a pessoa responsável.")), (_("Esclarecimento de Helena"), _("O horário e a pessoa responsável não foram definidos. Anote a dúvida ou declare sua hipótese."))], [("ambiguidade", _("Perguntar prazo e responsável antes de definir o aviso"), _("Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações.")), ("hipotese", _("Propor fechamento da sala, explicitamente como hipótese"), _("Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar.")), ("regra", _("Definir aviso a quem pegou emprestado, às 18h"), _("Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário."))], origem=_("Mesmo esclarecimento para toda a turma"), imagem=favor_prova_folha("branco"), solucao="ambiguidade")
             if _return is False:
+                favor_helena "Então paramos aqui. Se quiser, combine a reposição comigo."
                 $ favor_escolher("prova", "interrompida", True)
                 return False
             $ favor_escolher("prova", "resposta_2", _return)
@@ -105,6 +108,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ favor_pose("helena", "folhas_neutral", 1500, 0.5, 765)
         with corte_de_plano
         $ cam25_foco(0.7, 0.4, z=1.12, t=2.6)
+        "{i}Alguns dias depois, [NOME_FAVOR_HELENA] está com as folhas corrigidas na mão e separa a sua.{/i}"
         if biblioteca_nota:
             favor_helena "Sua nota da biblioteca separa fonte, interpretação e pergunta. Pode ajudar a reler meus comentários; a nota da prova continua dependendo das respostas que você entregou."
         $ g1_escurece("favor_prova")
@@ -154,11 +158,18 @@ label favor_historia_prova_cena(etapa="preparar"):
         with corte_de_plano
         $ cam25_foco(0.57, 0.35, z=1.08, t=3.0)
         if favor_historia_valor("prova", "resposta_2") == "regra":
-            favor_helena "Trouxe o exemplo para conferir de onde veio aquele horário?"
+            favor_helena "Trouxe o exemplo para conferir de onde veio aquele horário? Quem poderia confirmar?"
         elif favor_historia_valor("prova", "resposta_2") == "hipotese":
             favor_helena "Vamos pegar sua hipótese do fechamento. Quem poderia confirmar?"
         else:
             favor_helena "Vamos pegar sua pergunta sobre o fechamento. Quem poderia responder?"
+        menu (tipo="conversa"):
+            "Quem fecha a sala no fim do dia":
+                favor_helena "Boa, [player_name]. Essa pessoa sabe a hora sem olhar a regra."
+            "Quem recebe as devoluções":
+                favor_helena "Também. E sabe onde anota."
+            "O cartaz da porta":
+                favor_helena "O cartaz diz o que alguém decidiu um dia. Falta saber se ainda vale."
         call convivencia_trocar_contato("favor_helena")
         # Caso novo: a devolução. O que a pessoa fez na Questão 1 decide se Helena pede ou só acompanha o caminho.
         if favor_historia_valor("prova", "resposta_1") == "registro_verificacao":

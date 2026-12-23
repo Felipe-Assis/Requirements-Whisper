@@ -62,11 +62,13 @@ label favor_historia_jantar_cena(etapa="preparar"):
     $ set_available("all")
     if etapa == "preparar":
         show npc_roommate neutral at favor_colega_cozinha
-        npc_roommate "Vai comer por aqui? A gente está fazendo uma coisa pequena."
+        with dissolve
+        npc_roommate "Vai comer por aqui, [player_name]? A gente está fazendo uma coisa pequena."
         call convivencia_trocar_contato("npc_roommate")
         show favor_guto neutral at jantar_guto(30)
         show favor_lia neutral at jantar_lia_fogao
         with corte_de_plano
+        "{i}[NOME_FAVOR_GUTO] e [NOME_FAVOR_LIA], que também usam a cozinha da República, já estão com as panelas na mão.{/i}"
         favor_guto "Pequena com sete pessoas."
         call convivencia_trocar_contato("favor_guto")
         $ cam25_foco(0.3, 0.35, 1.12)
@@ -82,9 +84,9 @@ label favor_historia_jantar_cena(etapa="preparar"):
             hide npc_roommate
             return False
         if game_hour < 15:
-            "{i}A refeição de hoje cabe no almoço. Ninguém precisa esperar uma noite extra para sentar à mesa.{/i}"
+            "{i}Vocês começam a cozinhar para o almoço.{/i}"
         else:
-            "{i}Vocês começam a refeição no bloco de fim de tarde, com a saída combinada para dali a uma hora.{/i}"
+            "{i}Vocês começam a cozinhar no fim da tarde. Você avisa que sai dali a uma hora.{/i}"
         show favor_lia explicando at jantar_lia_fogao
         $ cam25_foco(0.32, 0.35, 1.14)
         favor_lia "Eu combinei macarrão para três. Para sete, vai ser macarrão com lembrança de molho."
@@ -185,7 +187,8 @@ label favor_historia_jantar_cena(etapa="preparar"):
             $ g3_objeto("jantar_panela_funda", 190, 706, 190)
         show favor_guto alternativo_neutral at jantar_guto_pia(29)
         show favor_lia alternativo_neutral at jantar_lia_perto
-        favor_lia "Pode entrar. Hoje dá para conversar sem disputar a pia."
+        with dissolve
+        favor_lia "Pode entrar, [player_name]. Hoje dá para conversar sem disputar a pia."
         call convivencia_trocar_contato("favor_lia")
         $ cam25_foco(0.62, 0.3, 1.1, t=1.8)
         favor_guto "Dessa vez vou perguntar antes de contar gente."
@@ -193,6 +196,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
         $ cam25_sai()
         if favor_historia_valor("jantar", "panela") == "emprestada":
             show npc_roommate neutral at favor_colega_cozinha
+            with dissolve
             $ cam25_foco(0.85, 0.3, 1.12)
             npc_roommate "Opa. A sobrevivente."
             call convivencia_trocar_contato("npc_roommate")
@@ -207,12 +211,14 @@ label favor_historia_jantar_cena(etapa="preparar"):
                     with corte_de_plano
                     $ favor_devolver("jantar", "jantar_panela_funda")
                     $ favor_escolher("jantar", "panela", "devolvida")
+                    favor_guto "Voltou limpa! Mais limpa do que foi."
                 "Manter a devolução pendente":
                     npc_roommate "Então vamos acertar isso antes da próxima refeição."
         if favor_historia_valor("jantar", "cardapio") == "prato":
             favor_lia "O macarrão ficou para outro dia. Dessa vez eu não perdi a conversa."
         elif favor_historia_valor("jantar", "cardapio") == "turnos":
             show npc_roommate neutral at favor_colega_cozinha
+            with dissolve
             npc_roommate "O segundo grupo veio depois que você saiu. Guardamos as cadeiras, como combinado."
         else:
             favor_lia "Sobrou pão. Não sobrou tudo para mim."
@@ -232,6 +238,14 @@ label favor_historia_jantar_cena(etapa="preparar"):
         $ cam25_sai()
         show favor_lia alternativo_explicando at jantar_lia_perto
         favor_lia "O pessoal concordou em separar uma prateleira comunitária. Podemos planejar a próxima contribuição, sem mexer nos potes particulares."
+        favor_lia "O que você poria nessa prateleira, [player_name]?"
+        menu (tipo="conversa"):
+            "Arroz":
+                favor_lia "Arroz some primeiro. Compra dois."
+            "Café":
+                favor_lia "Aí o Guto não sai mais daqui."
+            "Etiqueta e caneta":
+                favor_lia "Finalmente alguém."
         show favor_guto alternativo_reacao at jantar_guto_pia(14)
         favor_guto "Combinado tem menos surpresa. Ainda pode ter conversa."
         show favor_lia alternativo_reacao at jantar_lia_perto
@@ -243,16 +257,23 @@ label favor_historia_jantar_cena(etapa="preparar"):
     elif etapa == "continuidade":
         show favor_lia alternativo_neutral at jantar_lia_fogao
         $ cam25_foco(0.32, 0.35, 1.16, t=2.4)
-        favor_lia "Escrevi ‘uma panela’ na receita e esqueci de dizer qual tamanho. Ainda bem que dá para perguntar."
+        favor_lia "Escrevi ‘uma panela’ na receita e esqueci de dizer qual tamanho. Para sete pessoas, qual você usaria?"
+        menu (tipo="conversa"):
+            "A funda":
+                favor_lia "A funda. E ainda vai respingar no fogão."
+            "Duas pequenas":
+                favor_lia "Dois fogos, então. Gostei, sai na metade do tempo."
         call convivencia_trocar_contato("favor_lia")
         $ cam25_sai()
         if favor_historia_valor("jantar", "panela") == "devolvida":
             show npc_roommate neutral at favor_colega_cozinha
+            with dissolve
             $ cam25_foco(0.8, 0.3, 1.1)
             npc_roommate "A minha voltou limpa. Hoje podemos planejar com a pequena."
             call convivencia_trocar_contato("npc_roommate")
         elif favor_historia_valor("jantar", "panela") == "emprestada":
             show npc_roommate neutral at favor_colega_cozinha
+            with dissolve
             $ cam25_foco(0.8, 0.3, 1.1)
             npc_roommate "Antes de outra, precisamos acertar quando a minha volta."
             # A pendência só se resolve se a panela voltar de fato; combinar para depois deixa o empréstimo aberto.

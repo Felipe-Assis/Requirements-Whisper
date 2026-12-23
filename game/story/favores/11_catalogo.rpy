@@ -14,7 +14,7 @@ label favor_historia_catalogo(etapa="preparar"):
         $ favor_historia_pessoa("sergio", "telefone", lugar=SERGIO_BALCAO)
         with corte_de_plano
         $ cam25_foco(0.45, 0.35, 1.08, t=3.0)
-        "{i}O telefone toca. [NOME_FAVOR_SERGIO] tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.{/i}"
+        "{i}No balcão da Galeria Estação, o telefone toca. [NOME_FAVOR_SERGIO], que conserta e vende peças usadas, tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.{/i}"
         favor_sergio "A verde está reservada. Não, não tenho uma igualzinha escondida."
         call convivencia_trocar_contato("favor_sergio")
         # A luminária fica no balcão, reservada; na volta o lugar dela está vazio.
@@ -39,6 +39,7 @@ label favor_historia_catalogo(etapa="preparar"):
         favor_sergio "Fiz duas páginas. As duas dizem a verdade; só não dizem na mesma ordem."
         call screen catalogo_paginas(_("Duas maneiras de abrir a loja"), [(_("Ações reais"), _("Caixa: perguntar sobre a peça. Luminária: perguntar sobre a reserva, sem guardar lugar. Vaso: conhecer o reparo."))], [("catalogo", _("Abrir pelo que pode ser consultado agora"), _("Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra.")), ("vitrine", _("Manter peças e histórias com estados ao lado"), _("Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue."))], origem=_("Página local · sem checkout nem publicação"))
         if _return is False:
+            favor_sergio "Então a página fica como está até a gente decidir."
             $ g3_fecha(fh_cena_antes)
             return False
         $ favor_escolher("catalogo", "formato", _return)
@@ -49,8 +50,10 @@ label favor_historia_catalogo(etapa="preparar"):
         menu (tipo="conversa"):
             "Conferir uma lista curta no começo do expediente":
                 $ favor_escolher("catalogo", "manutencao", "lista")
+                favor_sergio "Lista curta eu leio com o café ainda quente."
             "Atualizar o cartão quando a peça mudar de estado":
                 $ favor_escolher("catalogo", "manutencao", "cartao")
+                favor_sergio "Saiu a peça, mudo o cartão. Antes de achar o troco."
         $ favor_historia_pessoa("sergio", "positive", lugar=SERGIO_BALCAO)
         $ cam25_foco(0.42, 0.2, 1.18, t=1.8)
         favor_sergio "Esse consigo manter. Se precisar de você para trocar uma palavra, a página envelhece no balcão."
@@ -72,7 +75,7 @@ label favor_historia_catalogo(etapa="preparar"):
         "{i}A luminária saiu do balcão. Sérgio tenta limpar a espiral de poeira com a manga, percebe e busca um pano.{/i}"
         $ cam25_sai(0)
         $ favor_historia_pessoa("sergio", "retorno_positive", lugar=SERGIO_VOLTA)
-        favor_sergio "Foi embora. E olha: troquei sozinho."
+        favor_sergio "Foi embora. E olha, [player_name]: troquei sozinho."
         call convivencia_trocar_contato("favor_sergio")
         $ favor_historia_pessoa("sergio", "retorno_neutral", lugar=SERGIO_VOLTA)
         $ catalogo_mostrar_expositor()
@@ -98,6 +101,7 @@ label favor_historia_catalogo(etapa="preparar"):
         menu (tipo="conversa"):
             "Usar Risco visível na tampa; ver foto":
                 $ favor_escolher("catalogo", "risco", "visivel")
+                favor_sergio "Assim a pessoa já chega sabendo do risco."
             "Pedir foto mais próxima antes de mudar":
                 $ favor_escolher("catalogo", "risco", "detalhe_pendente")
                 favor_sergio "Então deixo ‘Foto de detalhe pendente’. Não finjo que já tirei."
@@ -118,8 +122,10 @@ label favor_historia_catalogo(etapa="preparar"):
         menu (tipo="conversa"):
             "Comparar a abertura antes e depois":
                 $ favor_escolher("catalogo", "bancada", "comparacao")
+                favor_sergio "Ouviu? Antes raspava. Agora só faz o barulho dela."
             "Anotar o que precisou ser alinhado":
                 $ favor_escolher("catalogo", "bancada", "anotacao")
+                favor_sergio "Anota a borda de cima. É sempre ela, e eu sempre começo pela de baixo."
         $ cam25_sai()
         favor_sergio "Pronto. Agora abre sem depender de boa vontade. Deixa a ferramenta aqui comigo."
         $ favor_retornar("catalogo", "continuidade")

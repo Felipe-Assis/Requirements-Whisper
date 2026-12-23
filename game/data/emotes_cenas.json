@@ -34,11 +34,11 @@
    "reason": "Compreende entrada e resultado ao reler o requisito."
   },
   {
-   "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:60",
+   "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:62",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "constrangimento",
-   "text": "Um dia rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!",
+   "text": "Eu já rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!",
    "reason": "Conta que rodou limpeza na base errada."
   },
   {
@@ -114,7 +114,7 @@
    "reason": "'Rapidamente' era a palavra favorita dele."
   },
   {
-   "source": "game/story/rota_startup/st_10_almoco.rpy:89",
+   "source": "game/story/rota_startup/st_10_almoco.rpy:83",
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "riso",
@@ -130,7 +130,7 @@
    "reason": "Relê a regra de cancelamento e entende o que fica."
   },
   {
-   "source": "game/story/rota_startup/st_14_comemoracao.rpy:73",
+   "source": "game/story/rota_startup/st_14_comemoracao.rpy:74",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "reflexao",
@@ -146,7 +146,7 @@
    "reason": "O leitor de tela só diz 'botão'."
   },
   {
-   "source": "game/story/intermissoes/startup/s04.rpy:65",
+   "source": "game/story/intermissoes/startup/s04.rpy:63",
    "speaker": "st_ceo",
    "character": "st_ceo",
    "emote": "alegria",
@@ -234,7 +234,7 @@
    "reason": "Teve medo de não ter assunto sem os desenhos."
   },
   {
-   "source": "game/story/favores/01_mostra.rpy:22",
+   "source": "game/story/favores/01_mostra.rpy:23",
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "constrangimento",
@@ -242,7 +242,7 @@
    "reason": "A caixa da atividade 'desmente' o anúncio pequeno que ela fez."
   },
   {
-   "source": "game/story/favores/01_mostra.rpy:93",
+   "source": "game/story/favores/01_mostra.rpy:113",
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "surpresa",
@@ -250,7 +250,7 @@
    "reason": "Pergunta do público que não estava no ensaio."
   },
   {
-   "source": "game/story/favores/02_prova.rpy:54",
+   "source": "game/story/favores/02_prova.rpy:56",
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "riso",
@@ -258,7 +258,7 @@
    "reason": "Brinca que não ganha ponto por confundir a turma."
   },
   {
-   "source": "game/story/favores/10_portfolio.rpy:46",
+   "source": "game/story/favores/10_portfolio.rpy:47",
    "speaker": "favor_nara",
    "character": "favor_nara",
    "emote": "alegria",
@@ -266,7 +266,7 @@
    "reason": "Reconhece a própria voz no texto revisado."
   },
   {
-   "source": "game/story/favores/10_portfolio.rpy:152",
+   "source": "game/story/favores/10_portfolio.rpy:153",
    "speaker": "favor_nara",
    "character": "favor_nara",
    "emote": "reflexao",
@@ -282,15 +282,15 @@
    "reason": "Página promete peça que já não existe ('irmã gêmea')."
   },
   {
-   "source": "game/story/favores/11_catalogo.rpy:75",
+   "source": "game/story/favores/11_catalogo.rpy:78",
    "speaker": "favor_sergio",
    "character": "favor_sergio",
    "emote": "alegria",
-   "text": "Foi embora. E olha: troquei sozinho.",
+   "text": "Foi embora. E olha, [player_name]: troquei sozinho.",
    "reason": "Trocou a página sozinho pela primeira vez."
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:46",
+   "source": "game/story/intermissoes/convivencia.rpy:47",
    "speaker": "favor_nina",
    "character": "favor_nina",
    "emote": "riso",
@@ -299,7 +299,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:149",
+   "source": "game/story/intermissoes/convivencia.rpy:151",
    "speaker": "favor_guto",
    "character": "favor_guto",
    "emote": "ideia",
@@ -308,7 +308,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:207",
+   "source": "game/story/intermissoes/convivencia.rpy:210",
    "speaker": "favor_malu",
    "character": "favor_malu",
    "emote": "constrangimento",
@@ -317,7 +317,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:499",
+   "source": "game/story/intermissoes/convivencia.rpy:516",
    "speaker": "st_npc_joana",
    "character": "st_npc_joana",
    "emote": "reflexao",
@@ -342,7 +342,7 @@
    "reason": "Agradece a bebida oferecida."
   },
   {
-   "source": "game/story/rota_startup/st_07_social.rpy:121",
+   "source": "game/story/rota_startup/st_07_social.rpy:125",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "afeto",
@@ -358,7 +358,7 @@
    "reason": "O registro ajudou a localizar o problema."
   },
   {
-   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:209",
+   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:211",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "surpresa",
@@ -470,7 +470,7 @@
    "reason": "Percebe que o teste pode passar com o total errado."
   },
   {
-   "source": "game/story/rota_corporativo/co_01_chegada.rpy:157",
+   "source": "game/story/rota_corporativo/co_01_chegada.rpy:160",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "riso",
@@ -490,7 +490,7 @@
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "constrangimento",
-   "text": "Lembra do protótipo que eu te mostrei no primeiro dia? Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo.",
+   "text": "Tenho um protótipo da tela de consulta desde antes de você chegar. Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo.",
    "reason": "Confessa ter trabalhado no prototipo no domingo."
   },
   {
@@ -542,7 +542,7 @@
    "reason": "Admite ter fingido saber responder."
   },
   {
-   "source": "game/story/intermissoes/startup/s04.rpy:152",
+   "source": "game/story/intermissoes/startup/s04.rpy:148",
    "speaker": "st_estudante",
    "character": "st_estudante",
    "emote": "preocupacao",
@@ -614,7 +614,7 @@
    "reason": "Imagina aposentar a planilha de auditoria."
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:177",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:174",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reflexao",

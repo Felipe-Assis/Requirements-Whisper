@@ -327,15 +327,16 @@ screen choice(items, tipo=None, questao=None):
     ## Page Up/Page Down) em vez de ficar atrás da caixa de diálogo.
     ## viewport_xfill/yfill False: o estilo padrão do viewport ocupa toda a
     ## área, o que jogava a lista para o canto superior esquerdo. Assim ela fica
-    ## do tamanho das opções e centralizada acima da caixa de diálogo. (Sem o
+    ## do tamanho das opções, logo acima da caixa de diálogo. (Sem o
     ## prefixo, xfill/yfill iriam para o side que envolve viewport e barra.)
     viewport:
         id "choice_scroll"
         viewport_xfill False
         viewport_yfill False
         xalign 0.5
-        ypos ((config.screen_height - altura_fala) // 2)
-        yanchor 0.5
+        # Encostada na caixa de fala: no meio da tela, as opções cobriam o rosto de quem pergunta.
+        ypos (config.screen_height - altura_fala - 10)
+        yanchor 1.0
         ymaximum (config.screen_height - altura_fala - 40)
         mousewheel True
         draggable True

@@ -19,6 +19,8 @@ label favores_historias_epilogo:
     $ fh_ids = list(favores_aceitos)
     $ fh_indice = 0
     $ fh_texto = ""
+    if any(favor_estado(f).get("concluido") and favor_historia_recordacao(f) for f in favores_aceitos):
+        "{i}Antes de fechar a semana, você relembra o que fez fora do estágio.{/i}"
     while fh_indice < len(fh_ids):
         $ fh_id = fh_ids[fh_indice]
         if favor_estado(fh_id).get("concluido"):
@@ -35,7 +37,7 @@ label favores_historias_epilogo:
     if favor_historia_valor("foto_joice", "jardim_encontro"):
         $ fh_nome = favor_historia_valor("foto_joice", "gato_nome", "")
         if fh_nome:
-            "{i}Em uma mensagem ficcional, [NOME_JOICE] conta que [fh_nome!q] apareceu no jardim. O mesmo vaso, a mesma sombra; o apelido continua sendo de vocês.{/i}"
+            "{i}Numa mensagem, [NOME_JOICE] conta que [fh_nome!q] apareceu no jardim. O mesmo vaso, a mesma sombra; o apelido continua sendo de vocês.{/i}"
         else:
             "{i}[NOME_JOICE] conta que o gato voltou ao jardim. Ele continua podendo aparecer sem que vocês tenham resolvido um apelido.{/i}"
         if favor_historia_valor("foto_joice", "jardim_tigela_entregue"):

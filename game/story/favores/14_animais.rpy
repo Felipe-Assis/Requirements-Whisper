@@ -57,6 +57,7 @@ label favor_historia_animais_cena(etapa="preparar"):
         with g2_entra
         call screen favor_folha(_("Apresentar sem apertar o passo"), [(_("Informações que permanecem visíveis"), _("Aproximação gradual; convivência ainda a conversar; primeiro encontro acompanhado."))], [("rotina", _("Começar por um pouco do dia de Jujuba"), _("Foto junto da bola → observações → pergunta aberta → combinar conversa com a equipe. O retrato de focinho fica depois.")), ("encontro", _("Começar pelo convite a um encontro acompanhado"), _("Venha conversar sobre conhecer Jujuba → rotina → aproximação gradual → pergunta sobre outros animais."))], origem=_("Página local · sem envio, cobrança ou adoção"), imagem=favor_historia_asset("bento_folhetos", "artefatos"))
         if _return is False:
+            favor_bento "Sem pressa. Os cartões ficam aqui até a gente decidir."
             return False
         $ favor_escolher("animais", "formato", _return)
         if _return == "rotina":
@@ -66,15 +67,18 @@ label favor_historia_animais_cena(etapa="preparar"):
         menu (tipo="conversa"):
             "Jujuba espera a bola com uma pessoa conhecida":
                 $ favor_escolher("animais", "legenda", "bola")
+                favor_bento "Essa eu leio sem precisar explicar."
             "Um momento no acolhimento; conheça também sua rotina":
                 $ favor_escolher("animais", "legenda", "rotina")
+                favor_bento "Essa já convida a perguntar do resto do dia dela."
         call screen favor_folha(_("Revisão com Bento"), [(_("Aproximação"), _("Demora com pessoas novas. Esta informação fica junto da foto, não escondida no fim.")), (_("Ainda precisamos conversar"), _("Convivência com outros animais permanece em aberto.")), (_("Onde Jujuba está"), _("Em lar temporário, com alguém da equipe, até aparecer um lar que combine. Esta apresentação não muda isso.")), (_("Próxima ação"), _("Combinar uma conversa com a equipe. Isso não confirma visita, adoção nem retirada."))], [("aprovado", _("Conferir os cartões com Bento"), _("Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele."))], origem=_("Aprovação da apresentação, não decisão sobre o animal"))
         if _return is False:
+            favor_bento "Tudo bem. Eu guardo este e a gente revisa outro dia."
             return False
         $ favor_escolher("animais", "apresentacao_revisada", True)
         $ g2_bento("positive")
         $ g2_cam25_animal(0.74, 0.32, 1.10, t=1.6)
-        favor_bento "Agora reconheço a Jujuba e reconheço a conversa."
+        favor_bento "Agora reconheço a Jujuba e reconheço a conversa. Valeu, [player_name]."
         $ g2_bento("neutral")
         $ g2_cam25_animal(0.42, 0.46, 1.08, t=2.2)
         menu (tipo="conversa"):
@@ -102,6 +106,14 @@ label favor_historia_animais_cena(etapa="preparar"):
         $ g2_cam25_animal(0.62, 0.34, 1.07, t=2.4)
         favor_bento "A pergunta sobre outros animais continua. Não vou preencher só para o cartaz parecer pronto."
         favor_bento "E ela segue no lar temporário, com a equipe. Hoje ninguém levou bicho nenhum, só ideia."
+        favor_bento "E você, [player_name]? Se fosse conhecer a Jujuba, o que perguntaria primeiro?"
+        menu (tipo="conversa"):
+            "Do que ela tem medo":
+                favor_bento "Barulho de portão. Ninguém tinha me perguntado isso."
+            "Como ela brinca":
+                favor_bento "Ela traz a bola e não devolve. É assim."
+            "Se ela gosta de gente nova":
+                favor_bento "Gosta depois de uns dez minutos. Eu espero junto."
         $ g2_bento("retorno_neutral", 1330, 1110, 0.63, zorder=42)
         if favor_historia_valor("animais", "pingo") == "foto_autorizada":
             $ g2_cam25_animal(0.28, 0.54, 1.16, t=2.4)

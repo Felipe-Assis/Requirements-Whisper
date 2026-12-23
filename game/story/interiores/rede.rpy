@@ -37,7 +37,7 @@ label rede_convite_semana7:
             call rede_jogar from _rede_jogar_convite
             call rede_despedida from _rede_despedida_convite
         "Mais tarde":
-            npc_roommate "Tranquilo. O painel fica no laboratório didático, quando você quiser passar lá."
+            npc_roommate "Tranquilo, eu vou lá. A equipe da rede segura hoje. O painel fica no laboratório didático, se você quiser ver depois."
             $ cam25_sai()
         "Só me conta como foi":
             $ rede_convite = "contado"
@@ -45,7 +45,12 @@ label rede_convite_semana7:
             $ cam25_sai(0)
             hide npc_roommate
             with dissolve
-            "{i}Rafa volta perto da meia-noite, com o celular na mão.{/i}"
+            scene black
+            with fade
+            $ set_time(23, 50)
+            scene bg quarto_noite
+            with fade
+            "{i}[NOME_NPC_ROOMMATE] volta perto da meia-noite, com o celular na mão.{/i}"
             show npc_roommate preocupado at rede_lugar(960, 214, 0.72)
             with dissolve
             npc_roommate "Conseguiram fechar. Primeiro: nenhuma proteção segura tudo. A senha barrou um, o código barrou outros. Só a chave de acesso parou a página falsa."
@@ -59,24 +64,26 @@ label rede_convite_semana7:
     return
 
 label rede_abertura:
+    $ time_at_least(22, 0)
     scene bg laboratorio_noite_ativo
     $ favor_historia_pessoa("helena", "thinking", rede_lugar(690, 196, 0.76))
     show npc_roommate preocupado at rede_lugar(1190, 190, 0.76)
     with fade
     if current_route() == "corporativo":
-        "{i}Laboratório didático, quinta, 21h20.{/i}"
+        "{i}Laboratório didático, quinta, dez da noite.{/i}"
     else:
-        "{i}Laboratório didático, sexta, 21h20.{/i}"
+        "{i}Laboratório didático, sexta, dez da noite.{/i}"
     $ cam25_foco(0.62, 0.32, 1.10, t=2.0)
     npc_roommate "Cheguei com reforço. É aquele cartaz da matrícula, o do código. Digitei minha senha."
     $ cam25_foco(0.36, 0.32, 1.12, t=2.0)
-    favor_helena "Você e mais 41 pessoas. Agora alguém de fora usa essas senhas no Portal do Aluno. Está levando fichas de matrícula: {b}nome, telefone, CPF e foto{/b}."
+    favor_helena "Você e mais 41 pessoas, [NOME_NPC_ROOMMATE]. Agora alguém de fora usa essas senhas no Portal do Aluno. Está levando fichas de matrícula: {b}nome, telefone, CPF e foto{/b}."
     $ cam25_foco(0.62, 0.32, 1.12, t=1.6)
     npc_roommate "Agora? Tipo, agora agora?"
     $ cam25_sai(0)
     $ favor_historia_pessoa("helena", "neutral", rede_lugar(690, 196, 0.76))
     $ cam25_foco(0.40, 0.32, 1.08, t=2.0)
-    favor_helena "Agora. A equipe da rede está no telefone comigo. Este painel desenha o que acontece lá dentro. {b}Você é a seta.{/b} As camadas que ficarem ligadas no fim passam a valer no portal."
+    favor_helena "Agora. [player_name], que bom que você veio. Senta aqui."
+    favor_helena "A equipe da rede está no telefone comigo. Este painel desenha o que acontece lá dentro. {b}Você é a seta.{/b} As camadas que ficarem ligadas no fim passam a valer no portal."
     favor_helena "Seu tiro de luz afasta o invasor por um momento. Quem segura são as camadas. {b}Feche a saída.{/b}"
     $ cam25_sai(0)
     return
@@ -90,6 +97,8 @@ label rede_despedida:
         favor_helena "Sem problema. A equipe da rede segura o resto por hoje. O painel fica aqui no laboratório, quando você quiser voltar."
     $ renpy.hide("favor_pessoa")
     hide npc_roommate
+    with dissolve
+    "{i}Você e [NOME_NPC_ROOMMATE] voltam a pé para casa. Ele troca a senha no caminho.{/i}"
     return
 
 # Laboratório didático, no mapa do campus, depois do convite.

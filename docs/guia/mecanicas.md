@@ -93,7 +93,7 @@ Os ganhos padrão têm teto por pessoa e por bloco; a base registra 1 ponto por 
 
 Atividades específicas de biblioteca, praia e laboratório podem substituir o custo padrão; a oferta efetiva vem dos dados da sala e da semana. Nos favores, consulte o custo de cada etapa na [ficha da história](../roteiros/favores/README.md), separadamente do trajeto.
 
-Ir para casa com pelo menos 60 minutos restantes concede +1 de energia uma vez por bloco, exceto nas noites de terça e quinta. Encerrar um bloco principal ou legado concede +3 de recuperação de fim de semana uma única vez; as noites não repetem esse ganho. O teto continua sendo 10. Essas regras ficam em `im_encerrar_cedo()` e `im_encerrar()` de [intermissao.rpy](../../game/logic/intermissao.rpy).
+Encerrar o tempo livre com pelo menos 60 minutos restantes (indo para casa ou, nas semanas em que a cena seguinte é com a equipe, voltando ao trabalho) concede +1 de energia uma vez por bloco, exceto nas noites de terça e quinta. Encerrar um bloco principal ou legado concede +3 de recuperação de fim de semana uma única vez; as noites não repetem esse ganho. O teto continua sendo 10. Essas regras ficam em `im_encerrar_cedo()` e `im_encerrar()` de [intermissao.rpy](../../game/logic/intermissao.rpy).
 
 ## Agenda, favores e memória
 

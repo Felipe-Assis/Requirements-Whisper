@@ -78,7 +78,7 @@ testsuite colega_jantar:
         run Jump("rw_pv_chamar")
         advance until screen "choice"
         click "Aceitar este favor"
-        advance until "A refeição de hoje cabe no almoço"
+        advance until "Vocês começam a cozinhar para o almoço"
         assert eval renpy.get_say_image_tag() is None and rw_colega_com("favor_lia", "favor_guto") and cg_ativa is None
         advance until screen "favor_folha"
         click id "favor_voltar"

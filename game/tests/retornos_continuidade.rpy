@@ -296,11 +296,11 @@ testsuite retornos_continuidade:
         elif eval caso == ("startup", 1):
             advance until "De volta à república"
         elif eval caso[0] == "startup":
-            advance until "Você relembra a volta de sexta"
+            advance until "Em casa, você confere as anotações"
         elif eval caso[1] == 1:
-            advance until "Você relembra a volta de sexta"
+            advance until "Em casa, você pensa no primeiro dia"
         else:
-            advance until "Na volta, você repassou"
+            advance until "Em casa, você repassa a rotina"
         run FileSave("rw_retorno_legado_%s_%s" % caso, confirm=False)
         pause 0.3
         run FileLoad("rw_retorno_legado_%s_%s" % caso, confirm=False)

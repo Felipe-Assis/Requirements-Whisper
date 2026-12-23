@@ -14,7 +14,7 @@ label favor_historia_feira_cena(etapa="preparar"):
         # Plano aberto: a feira inteira, com Nair ao lado da mesa dela.
         show favor_nair neutral at planos_pessoa(1240, 731, 0.29)
         $ cam25_foco(0.66, 0.44, 1.14, t=3.6)
-        "{i}Na mesa da praça, uma etiqueta insiste em ficar torta. [NOME_FAVOR_NAIR] endireita, olha e resolve deixar.{/i}"
+        "{i}É dia de feira de trocas na Praça das Palmeiras. Numa das mesas, uma etiqueta ficou torta. [NOME_FAVOR_NAIR], a dona das peças, endireita, olha e resolve deixar.{/i}"
         # À mesa: Nair atrás da toalha, com as peças entre ela e você.
         # O corte cai no rádio e a câmera sobe até ela enquanto Nair fala dele.
         $ g2_corte("feira_mesa", foco=(0.52, 0.50, 1.13))
@@ -104,7 +104,7 @@ label favor_historia_feira_cena(etapa="preparar"):
         show favor_nair alternativo_neutral at planos_pessoa(1650, 1392, 0.84) zorder 42
         with g2_entra
         $ cam25_foco(0.74, 0.32, 1.07, t=2.6)
-        favor_nair "Chegou. Hoje deixei espaço na mesa para conferir as devoluções."
+        favor_nair "Chegou, [player_name]. Hoje deixei espaço na mesa para conferir as devoluções."
         call convivencia_trocar_contato("favor_nair")
         show favor_nair alternativo_explicando at planos_pessoa(1650, 1392, 0.84) zorder 42
         if favor_historia_valor("feira", "escolha") == "luminaria":
@@ -124,19 +124,36 @@ label favor_historia_feira_cena(etapa="preparar"):
                     favor_nair "Então continua emprestada. Não vou transformar o prazo numa troca que não fizemos."
                     "{i}A linha da luminária continua aberta no papel, com o prazo combinado ao lado. A luminária segue sendo dela.{/i}"
         elif favor_historia_valor("feira", "escolha") == "feira_porta_retrato":
-            favor_nair "O apoio ficou firme? Pode deixar vazia até escolher uma imagem que possa guardar."
+            favor_nair "O apoio ficou firme?"
+            menu (tipo="conversa"):
+                "Ficou. Já tem foto":
+                    favor_nair "Então ele já está trabalhando."
+                "Ficou, mas ainda está vazio":
+                    favor_nair "Sem pressa. Vazio ele também para em pé."
         elif favor_historia_valor("feira", "escolha") == "feira_caixa_costura":
             if favor_historia_valor("feira", "oferecido") in FAVORES_HISTORIAS_ITENS:
                 favor_nair "A divisória e os botões fizeram as pazes?"
             else:
                 # Save anterior à troca registrada: mantém a fala original.
-                favor_nair "A divisória e os botões fizeram as pazes? O que você trouxe seguiu para alguém que precisava."
+                favor_nair "O que você trouxe seguiu para alguém que precisava. E a divisória e os botões, fizeram as pazes?"
+            menu (tipo="conversa"):
+                "Fizeram, cada um no seu canto":
+                    favor_nair "Que bom. Aqui viviam brigando."
+                "Os botões ainda escapam":
+                    favor_nair "Põe um pano no fundo. Era o que eu fazia."
         elif favor_historia_valor("feira", "escolha") == "desenho":
             favor_nair "Ficou com a curva da luminária, né? Ela mesma continua por aqui."
         elif favor_historia_valor("feira", "escolha") == "receita":
             favor_nair "Ainda estou procurando o tempo do forno debaixo daquela mancha. Sua cópia ficou mais honesta que a minha."
         else:
             favor_nair "Pode olhar à vontade. Nada saiu da mesa sem combinar."
+        if favor_historia_valor("feira", "escolha") not in ("luminaria", "feira_porta_retrato", "feira_caixa_costura"):
+            favor_nair "Quer olhar mais alguma coisa, [player_name]?"
+            menu (tipo="conversa"):
+                "Quero ver o que chegou de novo":
+                    favor_nair "Chegou um bule sem tampa e uma tampa sem bule. Não são um do outro, já testei."
+                "Hoje só vim ver a senhora":
+                    favor_nair "Então senta. Essa cadeira continua sem ninguém querer carregar."
         if (favor_historia_valor("feira", "escolha") in ("feira_porta_retrato", "feira_caixa_costura")
                 and favor_historia_valor("feira", "oferecido") in FAVORES_HISTORIAS_ITENS):
             $ fh_nome_oferecido = __(FAVORES_HISTORIAS_ITENS[favor_historia_valor("feira", "oferecido")]["nome"])
