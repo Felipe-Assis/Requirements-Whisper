@@ -11,98 +11,112 @@ label st_09_historias:
     with fade
 
     "{i}Segunda-feira da semana 3. O coworking ainda está meio vazio, e o cheiro de café passado vem da copa.{/i}"
+    scene bg startup_coworking_parede
+    $ st_vidro_triagem()
+    $ cam25_foco(0.22, 0.45, 1.12, t=0)
+    with corte_de_plano
     "{i}Na parede de vidro, os post-its da semana passada continuam no lugar. No topo da coluna \"funcional\", um papel coral: excluir um gasto lançado por engano.{/i}"
 
-    show st_mentora neutral at left_zoom
+    show st_mentora neutral at st_lugar("perto")
     with dissolve
+    $ cam25_sai(2.0)
     st_mentora "Bom dia, [player_name]! Bora transformar aquele post-it em trabalho de verdade?"
     st_mentora "Aqui cada cartão do Kanban é uma história de usuário. Uma frase curta: quem precisa, o que quer fazer e para quê."
     st_mentora "Embaixo vão os critérios de aceitação. É com eles que a Lorena vai dizer se o cartão ficou pronto."
 
-    show st_mobile neutral at right_zoom
+    show st_mobile neutral at st_lugar("vidro")
     with dissolve
     st_mobile "E é com eles que eu não invento moda. Bom dia, gente!"
     st_mentora "Caso de uso completo, com fluxo principal e todos os desvios, a gente só escreve quando o fluxo tem muitos caminhos. Para excluir um gasto, história e critério dão conta."
     $ advance_minutes(20)
 
     # Caça à ambiguidade (docs/design/intermissoes-startup.md, seção 7).
-    show st_mentora thinking at left_zoom
+    show st_mentora thinking at st_lugar("perto")
     st_mentora "Antes do cartão, um aquecimento. Na sexta, o Vinícius colou isso no quadro de ideias."
     "\"O app deve mostrar o total do mês atualizado rapidamente e deixar a pessoa excluir gastos facilmente, sem perder dados.\""
     st_mobile "Pô, parece ótimo."
     st_mentora "Parece. Agora tenta escrever o teste. Marca as palavras que cada um aqui leria de um jeito."
     call amb_atividade("st_amb_total") from _amb_st09
-    show st_mentora neutral at left_zoom
+    show st_mentora neutral at st_lugar("perto")
     st_mentora "Agora o Vinícius lê e reconhece o pedido dele. E a Lorena consegue testar cada pedaço."
     st_mobile "\"Rapidamente\" era minha palavra favorita. Era."
     $ advance_minutes(15)
 
-    show st_mentora thinking at left_zoom
+    show st_mentora thinking at st_lugar("perto")
     st_mentora "Rabisquei três versões do cartão no fim de semana. Me diz qual vai para o quadro."
 
     menu (tipo="trabalho", questao="st_d09_historia"):
         "Qual história vai para o cartão?"
         "\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\"" (ajuda=True, orientacao=_("Pessoa, ação e benefício ligam a exclusão ao problema do gasto lançado por engano. O benefício é recuperar a confiança no total, e não apenas adicionar um botão à interface.")):
             $ st_decidir("st_d09_historia", True)
-            show st_mentora neutral at left_zoom
+            show st_mentora neutral at st_lugar("perto")
             st_mentora "Essa. Tem a pessoa, a ação e o motivo. Se amanhã aparecer outro cartão disputando a vaga, a gente compara pelo \"para quê\"."
         "\"Como sistema, quero um botão Excluir na lista de gastos.\"":
             $ st_decidir("st_d09_historia", False)
-            show st_mentora serious at left_zoom
+            show st_mentora serious at st_lugar("perto")
             st_mentora "Essa descreve uma tela, não uma pessoa. E sem o \"para quê\", ninguém sabe dizer se ela vale mais que outro cartão."
             menu (tipo="trabalho", questao="st_d09_historia"):
                 "Reescrevo dizendo quem é a pessoa, a ação e o benefício." (ajuda=True, orientacao=_("Pessoa, ação e benefício ligam a exclusão ao problema do gasto lançado por engano. O benefício é recuperar a confiança no total, e não apenas adicionar um botão à interface.")):
                     pass
-            show st_mentora neutral at left_zoom
+            show st_mentora neutral at st_lugar("perto")
             st_mentora "Isso. \"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\" Agora dá para priorizar."
         "\"Como usuário, quero um app fácil de usar.\"":
             $ st_decidir("st_d09_historia", False)
-            show st_mentora serious at left_zoom
+            show st_mentora serious at st_lugar("perto")
             st_mentora "Isso é um épico do tamanho do app inteiro. Não cabe numa semana e não tem como testar. Lembra o que a Bia ensinou sobre \"fácil\"?"
             menu (tipo="trabalho", questao="st_d09_historia"):
                 "Reescrevo dizendo quem é a pessoa, a ação e o benefício." (ajuda=True, orientacao=_("Pessoa, ação e benefício ligam a exclusão ao problema do gasto lançado por engano. O benefício é recuperar a confiança no total, e não apenas adicionar um botão à interface.")):
                     pass
-            show st_mentora neutral at left_zoom
+            show st_mentora neutral at st_lugar("perto")
             st_mentora "Isso. \"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\" Cabe numa semana e dá para conferir."
 
     $ advance_minutes(25)
     "{i}Tainá escreve a história num cartão novo. Embaixo, deixa um espaço em branco com o título \"Critérios\".{/i}"
 
-    show st_mobile thinking at right_zoom
+    show st_mobile thinking at st_lugar("vidro")
     st_mobile "Agora a parte que me interessa. Como eu sei que terminei?"
 
     menu (tipo="trabalho", questao="st_d09_criterio"):
         "Qual critério verifica a regra combinada com a Bia?"
         "\"Dado um total mensal de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\"" (ajuda=True, orientacao=_("Situação inicial e valores permitem calcular o resultado esperado: excluir 20 de um total de 100 deve deixar 80. Confirmar também a ausência do gasto evita conferir só um número isolado.")):
             $ st_decidir("st_d09_criterio", True)
-            show st_mobile neutral at right_zoom
+            show st_mobile neutral at st_lugar("vidro")
             st_mobile "Pô, esse eu consigo transformar em teste quase do jeito que está. Cem, exclui vinte, sobra oitenta."
             st_mentora "Dado, quando, então. Situação inicial com número, a ação e um resultado que qualquer pessoa confere."
         "\"O app deve ter um painel moderno de educação financeira.\"":
             $ st_decidir("st_d09_criterio", False)
-            show st_mobile serious at right_zoom
+            show st_mobile serious at st_lugar("vidro")
             st_mobile "Mano, eu entrego um painel lindo e o total continua errado. E esse critério passa."
             menu (tipo="trabalho", questao="st_d09_criterio"):
                 "Escrevo situação inicial, ação e resultado com valores." (ajuda=True, orientacao=_("Situação inicial e valores permitem calcular o resultado esperado: excluir 20 de um total de 100 deve deixar 80. Confirmar também a ausência do gasto evita conferir só um número isolado.")):
                     pass
-            show st_mobile neutral at right_zoom
+            show st_mobile neutral at st_lugar("vidro")
             st_mentora "Então fica: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\""
             st_mobile "Agora sim. Isso vira teste."
         "\"O botão Excluir deve ficar visível na lista.\"":
             $ st_decidir("st_d09_criterio", False)
-            show st_mobile serious at right_zoom
+            show st_mobile serious at st_lugar("vidro")
             st_mobile "Esse confere que o botão existe. Não diz nada do que acontece com o gasto e com o total depois do toque."
             menu (tipo="trabalho", questao="st_d09_criterio"):
                 "Escrevo situação inicial, ação e resultado com valores." (ajuda=True, orientacao=_("Situação inicial e valores permitem calcular o resultado esperado: excluir 20 de um total de 100 deve deixar 80. Confirmar também a ausência do gasto evita conferir só um número isolado.")):
                     pass
-            show st_mobile neutral at right_zoom
+            show st_mobile neutral at st_lugar("vidro")
             st_mentora "Então fica: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\""
             st_mobile "Agora sim. Isso vira teste."
 
     $ advance_minutes(30)
-    show st_mobile neutral at right_zoom
+    # O protótipo está na bancada do Davi, junto da janela.
+    hide st_mentora
+    hide st_mobile
+    with dissolve
+    scene bg startup_coworking_janela
+    show st_mentora neutral at st_lugar("atras")
+    show st_mobile sentado at st_lugar("digitando")
+    with corte_de_plano
+    $ cam25_foco(0.35, 0.40, 1.08, t=2.0)
     st_mobile "Aproveitei o domingo e fiz um protótipo rapidinho da confirmação. Olha só."
 
+    $ cam25_corta()
     show expression "images/artifacts/st_app_gastos.png" as st_prototipo at artefato_tela
     with dissolve
     "{i}Na tela da esquerda, a lista de outubro: total de R$ 100, o almoço de R$ 20, o bandejão, o ônibus, o café.{/i}"
@@ -120,7 +134,7 @@ label st_09_historias:
     hide st_estudante
     with dissolve
 
-    show st_mentora thinking at left_zoom
+    show st_mentora thinking at st_lugar("atras")
     st_mentora "Ela achou o caso limite antes da gente. O que a gente responde e escreve no cartão?"
     call pista_lembrar("st_p_cancelar") from _pl_st09_limite
 
@@ -128,25 +142,25 @@ label st_09_historias:
         "Bia pergunta: e se eu tocar em Excluir e depois cancelar?"
         "O gasto permanece e o total continua R$ 100; confirmo isso com a Bia." (ajuda=True, orientacao=_("Cancelar é diferente de confirmar a exclusão: o lançamento e o total devem permanecer iguais. Registrar esse caso e confirmá-lo com a estudante evita apagar dados quando ela desistir.")):
             $ st_decidir("st_d09_limite", True)
-            show st_mentora neutral at left_zoom
+            show st_mentora neutral at st_lugar("atras")
             st_mentora "Perfeito. Cancelar é desistir, então nada muda. Vira um segundo critério, ao lado do primeiro."
         "O gasto some, mas o total só atualiza quando ela reabrir a tela.":
             $ st_decidir("st_d09_limite", False)
-            show st_mentora serious at left_zoom
+            show st_mentora serious at st_lugar("atras")
             st_mentora "Cancelar é desistir. Se o gasto some mesmo assim, a confirmação vira enfeite. E o total desatualizado é a queixa número um das avaliações."
             menu (tipo="trabalho", questao="st_d09_limite"):
                 "Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia." (ajuda=True, orientacao=_("Cancelar é diferente de confirmar a exclusão: o lançamento e o total devem permanecer iguais. Registrar esse caso e confirmá-lo com a estudante evita apagar dados quando ela desistir.")):
                     pass
-            show st_mentora neutral at left_zoom
+            show st_mentora neutral at st_lugar("atras")
             st_mentora "Isso: ao cancelar, o gasto continua na lista e o total fica em R$ 100. Vira um segundo critério."
         "A janela fecha; não precisa conferir lista nem total.":
             $ st_decidir("st_d09_limite", False)
-            show st_mobile serious at right_zoom
+            show st_mobile sentado at st_lugar("digitando")
             st_mobile "Fechar a janela não prova nada. Já vi app que apagava no fundo e só mostrava depois. O teste tem que olhar a lista e o total."
             menu (tipo="trabalho", questao="st_d09_limite"):
                 "Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia." (ajuda=True, orientacao=_("Cancelar é diferente de confirmar a exclusão: o lançamento e o total devem permanecer iguais. Registrar esse caso e confirmá-lo com a estudante evita apagar dados quando ela desistir.")):
                     pass
-            show st_mentora neutral at left_zoom
+            show st_mentora neutral at st_lugar("atras")
             st_mentora "Isso: ao cancelar, o gasto continua na lista e o total fica em R$ 100. Vira um segundo critério."
 
     "{i}No cartão, embaixo do primeiro critério, entra o segundo: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante cancelar a exclusão, o gasto continua na lista e o total continua R$ 100.\"{/i}"
@@ -161,13 +175,21 @@ label st_09_historias:
     $ _st_primeiro_modulo = ST_INTERFACE_MODULOS[st_interface_ordem[0]]
     st_mentora "Vamos pedir duas coisas: achar o almoço e conferir o total. A tela começa por [_st_primeiro_modulo]. Isso é uma escolha para experimentar, não uma medida de facilidade."
 
-    show st_mobile thinking at right_zoom
+    show st_mobile sentado at st_lugar("digitando")
     st_mobile "Pergunta chata, mas alguém tem que fazer: e se ela excluir sem internet? No ônibus, no túnel?"
-    show st_mentora thinking at left_zoom
+    show st_mentora thinking at st_lugar("atras")
     st_mentora "Boa. Não sei responder agora, e não quero chutar."
     st_mentora "Vou anotar como pergunta aberta para a arquitetura. O Otávio vai querer olhar isso junto com o duplicado."
     $ advance_minutes(30)
 
+    hide st_mentora
+    hide st_mobile
+    with dissolve
+    scene bg startup_coworking_parede
+    $ st_vidro_triagem()
+    show st_mentora serious at st_lugar("vidro")
+    show st_mobile neutral at st_lugar("perto")
+    with corte_de_plano
     st_mentora "Agora a regra da casa: cartão só vai para \"Pronto para desenvolver\" quando tem história, critério com valores e a confirmação de quem pediu."
     st_mentora "Antes disso, o Davi começaria a codar em cima de suposição."
     "{i}Tainá manda os dois critérios para a Bia. A resposta chega em poucos minutos.{/i}"
@@ -182,7 +204,7 @@ label st_09_historias:
     "{i}Tainá arrasta o cartão para a coluna \"Pronto para desenvolver\". Davi faz um barulho de vitória baixinho.{/i}"
     $ advance_minutes(10)
 
-    show st_mobile neutral at right_zoom
+    show st_mobile neutral at st_lugar("perto")
     st_mobile "[player_name], bora parear no protótipo à tarde? Quero ligar a confirmação na lista de verdade."
 
     menu (tipo="conversa"):
@@ -193,7 +215,7 @@ label st_09_historias:
         "Hoje prefiro revisar os critérios por conta própria, mas amanhã topo.":
             st_mobile "Fechou, amanhã. Revisa mesmo, que eu vou te cobrar."
 
-    show st_mentora neutral at left_zoom
+    show st_mentora neutral at st_lugar("vidro")
     st_mentora "Bom trabalho, [player_name]. Do post-it ao cartão pronto numa manhã."
 
     $ st_checar_conquistas()
@@ -202,6 +224,8 @@ label st_09_historias:
     hide st_mentora
     hide st_mobile
     with dissolve
+    $ cam25_foco(0.24, 0.45, 1.12, t=3.0)
     "{i}Meio-dia. O cartão coral está sozinho na coluna nova, com dois critérios e uma pergunta aberta embaixo.{/i}"
+    $ cam25_sai()
 
     return
