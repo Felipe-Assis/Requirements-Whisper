@@ -12,9 +12,7 @@ label scene_20_deploy_final:
     "{i}Na manhã que abre a semana 8, toda a equipe está no escritório. Chegou o dia de implantar o sistema do Instituto.{/i}" id scene_20_deploy_final_4cc5659b
 
     show developer_management serious at left_zoom
-    $ cam25_foco(0.2)
     developer_management "Atenção, equipe! Chegou o grande momento. Vamos garantir que tudo esteja em ordem antes de ir para produção."
-    $ cam25_sai()
     if energia_cansaco():
         developer_management "Quem estiver no limite me avisa antes. Deploy cansado é deploy com erro."
 

@@ -24,67 +24,36 @@ python tools/rostos/recortar.py <staging>
   `rosto_vivo(arquivo, "<id de quem fala>")` no lugar de `Image(arquivo)`.
 - Teste que compara fotos byte a byte deve mostrar o sprite com `what=Image(...)`, que não pisca.
 
-## Cenário e primeiro plano
+## Situação dos cenários
 
-1. Gere o fundo novo a partir do original (prompt em `prompts/escritorio_interior_tarde.json`), pedindo na
-   mesma posição tudo que tem coordenada no código. Grave em `game/images/bg/profundidade/`.
-2. Gere a folha de peças sobre magenta e monte: `python tools/cenarios/frente.py <folha> <montagem.json>
-   game/images/frente/<fundo>.webp previa.png`. A prévia já traz dois personagens.
-3. Troque o arquivo em `backgrounds.rpy` e, se houver, em `CENA_OLHAR`; registre em `CENARIO_FRENTE`
-   (`game/ui/styles/cenario_frente.rpy`).
+A primeira rodada (peças nas laterais de quase todos os fundos e três salas recompostas no mesmo ângulo) foi
+recusada pelo dono em 22/12/2026 e saiu do jogo. O histórico está em `evolucao25d-cenarios`. Só estes têm
+camada na frente, todos refeitos na segunda rodada; o resto usa a arte original, sem nada na frente:
 
-Espaço livre nas laterais, em 1920 px: Emily entusiasmada em `left_zoom` começa em x=72 (mão, y 370 a 420) e
-quem está em `right_zoom` termina perto de x=1820. Objetos altos cabem nessas margens; os mais largos começam
-abaixo de y=510.
+| Lugar | Plano aberto | Plano próximo |
+|---|---|---|
+| Chegada na Saúde | `escritorio_interior_tarde` (refeito, sem camada) | `escritorio_chegada_perto` |
+| Startup, `st_01` | `startup_coworking_aberto` (arte original) | `startup_coworking_chegada` |
+| Corporativo, `co_01` | `compasso_escritorio_aberto` (arte original) | `compasso_escritorio_chegada` |
+| Torre, `co_05` | `torre_reuniao_dia` (arte original) | `torre_reuniao_mesa` |
+| Café, cenas 8 e 20 | `empresa_cafe_tarde` (arte original) | `empresa_cafe_tarde_balcao` |
+| Refeitório, cena 11 | `refeitorio_tarde_ocupado` (arte original) | `refeitorio_tarde_perto` |
+| Sala de estudo de dia | um plano só: `campus_sala_dia` | |
+| Quarto da manhã | um plano só: `quarto_manha` | |
+| Avenida à noite | um plano só: `transito_noite` | |
 
-A camada `frente` some com CG e com qualquer imagem em `artefato_tela`. O que é desenhado sobre o fundo
-numa imagem do tamanho da tela entra em `CAM25_NO_FUNDO` (`camera25d.rpy`); senão, desliza com os personagens
-quando a câmera anda.
+A camada `frente` e a `meio` somem com CG e com qualquer imagem em `artefato_tela`. O que é desenhado sobre o
+fundo numa imagem do tamanho da tela entra em `CAM25_NO_FUNDO` (`camera25d.rpy`); senão, desliza com os
+personagens quando a câmera anda. `scene expression "bg x" as bg` não deixa atributo no `bg`; a camada acha o
+nome pela referência da imagem (teste `cenario_frente.fundo_por_expressao`).
+
+Cada família tem sua ferramenta de recorte em `tools/cenarios/`: `planos.py` (campus e Saúde),
+`planos_escritorios.py`, `planos_casa.py`, `cafes.py` e `torre_reuniao.py`.
 
 ## Conferir
 
 `python tools/evolucao25d/capturar.py <pasta>` fotografa a cena antes e depois; com `--anima`, grava a fala de
 Emily. Testes: `rostos_vivos`, `camera25d`, `cena_olhar`, `cgs` e `python -m unittest tools.test_cena_olhar`.
-
-## Todos os cenários da história
-
-Lote de 22/12/2026. O registro de `CENARIO_FRENTE` lista cada fundo com camada; a mesma camada serve a
-vários fundos e o `tom` a escurece ou esquenta conforme a hora.
-
-- **Recompostos** (`images/bg/profundidade/`): sala da Saúde (8), coworking (3) e Compasso (7). Os PNG
-  originais continuam em `images/bg/`; para voltar atrás, reverta o commit da família, que também devolve
-  as coordenadas.
-- **Só com primeiro plano**: quarto, cozinha, salas de reunião, copas, cafés, refeitórios, trânsito e
-  auditórios. O fundo não mudou, então nenhuma coordenada mudou.
-- **Sem camada**: arquivo, servidores, terraço, central de atendimento, consultório, sala de estudo do campus
-  e cinema já têm mesa, poltrona ou estante perto da câmera. Conquistas e créditos não têm profundidade.
-  `escritorio_interior_vazio` só aparece no mapa. Os locais dos favores (praça, Pontes, academia, mercado,
-  orla, república, galeria) ficaram como estão: servem a atividades e pontos clicáveis próprios, e uma peça
-  na lateral pode cobri-los. Cada um precisa ser conferido com a atividade aberta antes de receber camada.
-- **Tentado e descartado**: a sala de reuniões da Saúde foi recomposta, mas a mesa encolheu; ficou a original,
-  com a camada.
-
-`scene expression "bg x" as bg` não deixa atributo no `bg`; a camada acha o nome pela referência da imagem
-(teste `cenario_frente.fundo_por_expressao`).
-
-### Variações de hora sem gerar de novo
-
-O gerador mantém o alinhamento de pixels do original. Então basta gerar uma variação: a diferença entre a
-arte nova e a original da mesma hora dá a máscara do que mudou; fora dela vale a original de cada hora, e
-dentro entra a arte nova com a cor ajustada por mínimos quadrados entre os dois originais, região por região
-(piso, parede, móveis). Faixas de sol precisam sair à parte na versão da noite. Compare sempre lado a lado:
-cor extrapolada para fora das amostras deu piso preto.
-
-### Conferir a sobreposição
-
-Antes de fechar a montagem, componha a camada sobre todas as poses que a história usa naquele fundo e conte os
-pixels cobertos acima de y=650. As mãos abertas de Vinícius (`right_zoom`) e Emily (`left_zoom`) são as que
-chegam mais perto da borda.
-
-### Custo do lote
-
-Treze imagens, uma tentativa cada, 494.478 tokens no log do Codex; uma foi descartada. As variações derivadas
-não gastaram geração. Os prompts estão em `prompts/` e as montagens das camadas nos arquivos `*-frente.json`.
 
 ## Casa e rua em planos separados (segunda rodada)
 
@@ -167,8 +136,8 @@ retorno do dono. Prompts e montagens em `prompts/planos-*.json`.
 
 ## Chegada nos escritórios em dois planos (startup e corporativo)
 
-Segunda rodada, 22/12/2026, só nas cenas `st_01` e `co_01`, de dia. Os outros horários e cenas continuam com o
-fundo da primeira rodada. Registro, posições e fundos em `game/data/escritorios_profundidade.rpy`.
+Segunda rodada, 22/12/2026, só nas cenas `st_01` e `co_01`, de dia. Os outros horários e cenas continuam com a
+arte original. Registro, posições e fundos em `game/data/escritorios_profundidade.rpy`.
 
 O dono gostou da arte original e da versão à mesa, e lembrou que nem todo cenário precisa de barreira na frente.
 As duas viraram planos do mesmo lugar, com dois cortes por cena:

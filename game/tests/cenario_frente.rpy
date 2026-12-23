@@ -1,6 +1,6 @@
 label rw_frente_expressao:
     $ quick_menu = False
-    scene expression "bg quarto_noite" as bg
+    scene expression "bg quarto_manha" as bg
     "Quarto por expressão."
     scene bg escritorio_chegada_perto
     "Só com a mesa."
@@ -54,6 +54,10 @@ testsuite cenario_frente:
         advance until "Outro fundo."
         assert eval renpy.get_attributes("meio", layer="meio") is None
 
+    # O dono recusou as peças de borda em todos os cenários: só os refeitos em planos têm camada.
+    testcase sem_barreira_no_resto:
+        assert eval set(CENARIO_FRENTE) == {"campus_sala_dia", "escritorio_chegada_perto", "quarto_manha", "transito_noite", "startup_coworking_chegada", "compasso_escritorio_chegada", "empresa_cafe_tarde_balcao", "refeitorio_tarde_perto", "torre_reuniao_mesa"}
+
     testcase fundo_por_expressao:
         if not screen "main_menu":
             run MainMenu(confirm=False)
@@ -62,7 +66,7 @@ testsuite cenario_frente:
         pause until screen "say"
         run Jump("rw_frente_expressao")
         pause until "Quarto por expressão."
-        assert eval renpy.get_attributes("frente", layer="frente") == ("quarto_noite",)
+        assert eval renpy.get_attributes("frente", layer="frente") == ("quarto_manha",)
         advance until "Só com a mesa."
         # O fundo em cena vai para o save.
         run FileSave("rw_cenario_frente", confirm=False)

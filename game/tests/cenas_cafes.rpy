@@ -8,7 +8,7 @@ init 902 python:
             with open("%s/%s.png" % (_me_os.environ["RW_CAFES_DIR"], nome), "wb") as f:
                 f.write(renpy.screenshot_to_bytes(None))
 
-# O quadro da primeira rodada: fundo antigo com o primeiro plano que ela já tinha.
+# O quadro de antes: plano aberto do começo ao fim, com as posições usuais.
 label rw_cafes_antes_cafe:
     scene bg empresa_cafe_tarde
     show developer_coding neutral at left_zoom

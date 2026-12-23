@@ -56,9 +56,7 @@ label co_18_implantacao_avaliacao:
     show co_dev serious at compasso_posicao(right_zoom)
     with dissolve
     $ rw_audio_direct("problema")
-    $ cam25_foco(0.52)
     co_dev "Opa. A validação acusou registro com caractere quebrado."
-    $ cam25_sai()
 
     if co_ok_risco:
         co_dev "São 0,4\%. Tudo de uma filial que usava outro padrão de acento em 2009. O ensaio não tinha esse caso."

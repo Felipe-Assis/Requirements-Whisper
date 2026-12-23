@@ -10,7 +10,6 @@
 # "arquivo" (opcional se houver "meio"): imagem com transparência, 1920x1080, nas laterais da tela. A caixa
 # de fala cobre os 40% de baixo; rosto e mãos dos personagens ficam livres.
 # "perto": distância à frente dos personagens. "desfoque": só com a câmera ativa.
-# "tom" (opcional): multiplica as cores, para a mesma camada servir à noite.
 # "meio" (opcional): plano entre os personagens e o primeiro plano, na camada própria
 # "meio": o móvel que cobre o corpo de quem está atrás dele. "meio_perto": distância,
 # como em "perto"; negativo, corre menos que os personagens.
@@ -26,22 +25,6 @@ init python:
         for nome in cenarios:
             CENARIO_FRENTE[nome] = dict({"arquivo": "images/frente/%s.webp" % arquivo, "perto": 250.0, "desfoque": 3.0}, **ajustes)
 
-    # Sala da Saúde. A chegada, à tarde, é um plano aberto, sem nada na frente.
-    frente_registra("escritorio_interior_equipe", "escritorio_interior_tarde_ocupado", "escritorio_interior_festa")
-    frente_registra("escritorio_interior_equipe", "escritorio_interior_manha", "escritorio_interior_manha_ocupado", tom="#eeeef4")
-    frente_registra("escritorio_interior_equipe", "escritorio_interior_noite", "escritorio_interior_noite_ocupado", tom="#8f7a66")
-
-    # Coworking do Trocado: montante da porta de vidro, monstera e ráfia.
-    frente_registra("startup_coworking", "startup_coworking_manha")
-    frente_registra("startup_coworking", "startup_coworking_tarde", tom="#f0c49a")
-    frente_registra("startup_coworking", "startup_coworking_noite", tom="#7d7278")
-
-    # Compasso: só a coluna da entrada; à direita estão a mesa e a vista.
-    frente_registra("compasso_escritorio", "compasso_escritorio_manha", "compasso_escritorio_manha_ocupado")
-    frente_registra("compasso_escritorio", "compasso_escritorio_tarde", "compasso_escritorio_tarde_ocupado", tom="#dfe3ee")
-    frente_registra("compasso_escritorio", "compasso_escritorio_festa", tom="#d6c4cc")
-    frente_registra("compasso_escritorio", "compasso_escritorio_noite", "compasso_escritorio_noite_ocupado", tom="#9c9898")
-
     # Cenas em volta de um móvel: o fundo é outro enquadramento e só combina com
     # os transforms feitos para ele. O desfoque do primeiro plano já vem na arte
     # (tools/cenarios/planos.py). Não é padrão: só quando a conversa pede.
@@ -50,29 +33,6 @@ init python:
         "perto": 250.0, "desfoque": 0.0}
     CENARIO_FRENTE["escritorio_chegada_perto"] = {"meio": "images/bg/planos/escritorio_chegada_mesa.webp",
         "meio_perto": 110.0, "perto": 250.0, "desfoque": 0.0}
-
-    # Casa.
-    frente_registra("quarto", "quarto_noite", tom="#8d86a0")
-    frente_registra("cozinha", "cozinha_noite", tom="#e6d2b4")
-
-    # Reuniões, copas, cafés e refeitórios.
-    frente_registra("reuniao", "casarao_reuniao_dia", "sala_reunioes_manha", "sala_reunioes_tarde")
-    frente_registra("reuniao", "sala_reunioes_noite", tom="#c0a88f")
-    frente_registra("empresa_cafe", "empresa_cafe_manha", "empresa_cafe_tarde")
-    frente_registra("empresa_cafe", "empresa_cafe_noite", tom="#a08a78")
-    frente_registra("torre", "torre_reuniao_dia", "copa_torre_tarde", "cafe_torre_terreo_dia", "refeitorio_torre_tarde", "refeitorio_torre_tarde_ocupado")
-    frente_registra("torre", "cafe_torre_terreo_noite", "refeitorio_torre_noite", "refeitorio_torre_noite_ocupado", tom="#8f8d94")
-    frente_registra("casarao", "cafe_casarao_dia", "copa_casarao_almoco", "copa_casarao_tarde", "cafe_esquina_manha", "cafe_esquina_tarde")
-    frente_registra("casarao", "cafe_casarao_tarde", tom="#f3d3a4")
-    frente_registra("casarao", "cafe_esquina_chuva", tom="#b4aea6")
-    frente_registra("casarao", "cafe_casarao_noite", "cafe_esquina_noite", "cafe_esquina_chuva_noite", tom="#8f7a66")
-    frente_registra("refeitorio", "refeitorio_tarde", "refeitorio_tarde_ocupado")
-    frente_registra("refeitorio", "refeitorio_noite", "refeitorio_noite_ocupado", tom="#8f8d94")
-
-    # Rua e auditórios.
-    frente_registra("rua", "transito_manha", "transito_botafogo_manha")
-    frente_registra("rua", "transito_tarde", tom="#f3e4d0")
-    frente_registra("auditorio", "demo_day_auditorio", "mostra_auditorio")
 
 # Camada própria, e não master: várias telas contam quem está em cena pelas
 # tags de master. Fica abaixo da camada "cg" (scripts/mechanics/cgs.rpy).
@@ -122,17 +82,12 @@ init python:
                 return None
         return nome
 
-    def frente_imagem(nome, qual):
-        dados = CENARIO_FRENTE[nome]
-        imagem = Image(dados[qual])
-        return Transform(imagem, matrixcolor=TintMatrix(dados["tom"])) if "tom" in dados else imagem
-
     def cenario_inteiro(nome):
         """O cenário para telas que cobrem a cena: com o móvel, se o fundo não o trouxer."""
         dados = CENARIO_FRENTE.get(nome, {})
         if "meio" not in dados or "limpo" in dados:
             return "bg " + nome
-        planos = [frente_imagem(nome, qual) for qual in ("meio", "arquivo") if qual in dados]
+        planos = [dados[qual] for qual in ("meio", "arquivo") if qual in dados]
         return Fixed("bg " + nome, *planos, xysize=(config.screen_width, config.screen_height))
 
     def frente_sincroniza():
@@ -146,11 +101,11 @@ init python:
         renpy.scene(layer="frente")
         renpy.scene(layer="meio")
         if "meio" in dados:
-            renpy.show(("meio", nome), what=frente_imagem(nome, "meio"), layer="meio")
+            renpy.show(("meio", nome), what=Image(dados["meio"]), layer="meio")
         if "arquivo" in dados:
             chega = dados.get("chega")
             mexe = chega and persistent.vida_movimento and _preferences.transitions != 0
-            renpy.show(("frente", nome), what=frente_imagem(nome, "arquivo"), layer="frente",
+            renpy.show(("frente", nome), what=Image(dados["arquivo"]), layer="frente",
                        at_list=[frente_chega(*chega)] if mexe else [])
 
     def frente_fundo_limpo():

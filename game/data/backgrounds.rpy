@@ -42,17 +42,13 @@ image bg sala_reunioes_tarde = bg_cobrir("images/bg/sala_reunioes_tarde.png")
 image bg quarto_manha = bg_cobrir("images/bg/planos/quarto_manha.webp", largura=1672, altura=941)
 image bg quarto_noite = bg_cobrir("images/evolucao/quarto/quarto_noite_base.png", largura=1672, altura=941)
 
-# Os fundos em images/bg/profundidade/ foram recompostos em 12/2026 (docs/evolucao25d/processo.md),
-# aqui e em cenarios_novos.rpy. Os originais continuam em images/bg/<nome>.png. Para voltar um deles,
-# desfaça as coordenadas que o processo.md lista e tire o nome de cenario_frente.rpy.
-
 # Empresa/Escritório - Exterior
 image bg empresa_exterior_manha = bg_cobrir("images/bg/empresa_exterior_manha.png")
 image bg empresa_exterior_noite = bg_cobrir("images/bg/empresa_exterior_noite.png")
 
 # Escritório - Interior
-image bg escritorio_interior_festa = bg_cobrir("images/bg/profundidade/escritorio_interior_festa.webp")
-image bg escritorio_interior_manha = bg_cobrir("images/bg/profundidade/escritorio_interior_manha.webp")
+image bg escritorio_interior_festa = bg_cobrir("images/bg/escritorio_interior_festa.png")
+image bg escritorio_interior_manha = bg_cobrir("images/bg/escritorio_interior_manha.png")
 # A chegada em dois planos do mesmo lugar (docs/evolucao25d/processo.md): o aberto e
 # um recorte dele, com o quadro e a estante, para a conversa em volta do balcão.
 image bg escritorio_interior_tarde = "images/bg/planos/escritorio_chegada_fundo.webp"
@@ -64,12 +60,12 @@ init python:
 image bg escritorio_chegada_perto = Transform(
     Fixed("images/bg/planos/escritorio_chegada_fundo.webp", DynamicDisplayable(escritorio_chegada_adereco), xysize=(1920, 1080)),
     crop=(130, 90, 1371, 771), xysize=(1920, 1080))
-image bg escritorio_interior_noite = bg_cobrir("images/bg/profundidade/escritorio_interior_noite.webp")
-image bg escritorio_interior_vazio = bg_cobrir("images/bg/profundidade/escritorio_interior_vazio.webp")
+image bg escritorio_interior_noite = bg_cobrir("images/bg/escritorio_interior_noite.png")
+image bg escritorio_interior_vazio = bg_cobrir("images/bg/escritorio_interior_vazio.png")
 # Rotas Startup e Corporativo (arte gerada com o Codex em 2026-11-02; ver docs/rotas/*-assets.json)
-image bg startup_coworking_manha = bg_cobrir("images/bg/profundidade/startup_coworking_manha.webp")
-image bg startup_coworking_tarde = bg_cobrir("images/bg/profundidade/startup_coworking_tarde.webp")
-image bg startup_coworking_noite = bg_cobrir("images/bg/profundidade/startup_coworking_noite.webp")
+image bg startup_coworking_manha = bg_cobrir("images/bg/startup_coworking_manha.png")
+image bg startup_coworking_tarde = bg_cobrir("images/bg/startup_coworking_tarde.png")
+image bg startup_coworking_noite = bg_cobrir("images/bg/startup_coworking_noite.png")
 image bg startup_terraco_noite = bg_cobrir("images/bg/startup_terraco_noite.png")
 image bg startup_terraco_dia = bg_cobrir("images/evolucao/interiores/startup_terraco_dia.png")
 image bg demo_day_auditorio = bg_cobrir("images/bg/demo_day_auditorio.png")

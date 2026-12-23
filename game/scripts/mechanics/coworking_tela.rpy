@@ -1,7 +1,7 @@
 # Projeta o material existente na tela inclinada, sem editar a arte original.
 # Coordenadas da câmera 1536x1024; bg_cobrir remove 80 px em cima e embaixo.
 init python:
-    COWORKING_TELA_QUAD = ((930, 533), (1010, 533), (1010, 584), (930, 584))
+    COWORKING_TELA_QUAD = ((1161, 582), (1253, 594), (1227, 690), (1142, 669))
 
     def coworking_projecao(quad, tamanho=(1536, 1024)):
         """Homografia inversa: ponto da cena -> UV do conteúdo da tela."""
@@ -63,7 +63,7 @@ init python:
                     + _("\n\nTotal da amostra: ") + st_gastos_dinheiro(sum(l["valor"] for l in configuracao["linhas"])))
         return None
 
-    def coworking_tela_material(etapa, largura=1410):
+    def coworking_tela_material(etapa, largura=960):
         resumo = coworking_tela_resumo(etapa)
         if resumo is not None:
             titulo = _("1.0 · quarta\n") if etapa == "lancamento" else ""
@@ -90,7 +90,7 @@ init python:
 
     def coworking_tela_dinamica(st, at, etapa, plano=None):
         # O plano vem de quando a tela foi mostrada: num corte, a imagem que sai fica no lugar.
-        quad, tamanho, largura = CENARIO_PLANOS.get(plano, {}).get("tela", (COWORKING_TELA_QUAD, (1536, 1024), 1410))
+        quad, tamanho, largura = CENARIO_PLANOS.get(plano, {}).get("tela", (COWORKING_TELA_QUAD, (1536, 1024), 960))
         return localidade_material_projetado(coworking_tela_material(etapa, largura), quad, tamanho), None
 
     def coworking_tela_mostrar(etapa):

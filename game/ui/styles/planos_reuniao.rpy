@@ -39,7 +39,5 @@ transform torre_mesa_direita:
     xanchor 0.5 xpos 1575 yanchor 0.0 ypos 175 zoom 0.7292
 
 init 1 python:
-    # O tampo é nítido e está pouco à frente das pessoas. O plano aberto não tem
-    # nada na frente: sai a coluna registrada em cenario_frente.rpy.
+    # O tampo é nítido e está pouco à frente das pessoas.
     frente_registra("torre_reuniao_mesa", "torre_reuniao_mesa", perto=110.0, desfoque=0.0)
-    CENARIO_FRENTE.pop("torre_reuniao_dia", None)

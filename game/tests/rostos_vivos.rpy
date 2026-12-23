@@ -2,7 +2,7 @@
 label rw_rostos_cena:
     $ quick_menu = False
     $ renpy.scene()
-    show bg escritorio_interior_tarde_ocupado
+    show bg startup_coworking_chegada
     show developer_requirements neutral at left_zoom
     show developer_ai enthusiastic at right_zoom
     "Ninguém fala."
@@ -109,7 +109,7 @@ testsuite rostos_vivos:
         run Jump("rw_rostos_cena")
         pause until "Ninguém fala."
         assert eval "boca" not in rw_rosto_pecas("developer_requirements neutral")
-        assert eval rw_frente() == "escritorio_interior_tarde_ocupado"
+        assert eval rw_frente() == "startup_coworking_chegada"
         advance until "Emily fala"
         assert eval "boca" in rw_rosto_pecas("developer_requirements neutral")
         assert eval "boca" not in rw_rosto_pecas("developer_ai positive")
@@ -124,13 +124,13 @@ testsuite rostos_vivos:
         advance until "Com CG."
         assert eval rw_frente() is None
         advance until "Sem CG."
-        assert eval rw_frente() == "escritorio_interior_tarde_ocupado"
+        assert eval rw_frente() == "startup_coworking_chegada"
         advance until "Com artefato."
         assert eval rw_frente() is None
         advance until "Com câmera."
         pause 1.6
         # Mais perto que os personagens (que ampliam 1,10) e com desfoque.
-        assert eval rw_frente_camera()[0] > 1.1 and rw_frente_camera()[1] > 100 and rw_frente_camera()[2] == 3.0
+        assert eval rw_frente_camera()[0] > 1.1 and rw_frente_camera()[1] > 100 and rw_frente_camera()[2] == 2.0
         advance until "Câmera voltou."
         pause 1.3
         assert eval rw_frente_camera() == (1.0, 0, 0)

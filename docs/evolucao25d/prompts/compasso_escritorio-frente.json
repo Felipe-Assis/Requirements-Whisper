@@ -1,5 +1,0 @@
-{"cenario": "images/bg/profundidade/compasso_escritorio_manha_ocupado.webp",
- "previa": [["images/characters/co_mentora/neutral.png", 0.12], ["images/characters/co_dev/neutral.png", 0.62]],
- "pecas": [{"caixa": [90, 845, 400, 1024], "escala": 0.84, "em": [-54, 976]},
-           {"caixa": [90, 845, 400, 1024], "escala": 0.84, "em": [-54, 848]},
-           {"caixa": [90, 0, 400, 1024], "escala": 0.84, "em": [-54, -4]}]}

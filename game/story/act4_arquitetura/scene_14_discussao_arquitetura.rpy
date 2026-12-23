@@ -18,9 +18,7 @@ label scene_14_discussao_arquitetura:
     show developer_project serious at left_zoom
     show developer_coding serious at right_zoom
 
-    $ cam25_foco(0.2)
     developer_project "Hoje vamos definir a arquitetura base do sistema. Toda escolha agora impacta o futuro do projeto — então nada de pressa."
-    $ cam25_sai()
     $ advance_minutes(2)
 
     show developer_coding neutral at right_zoom
