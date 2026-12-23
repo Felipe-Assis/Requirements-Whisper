@@ -5,7 +5,8 @@ seguinte, porque um commit não contém o próprio SHA.
 
 Data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 ---|---|---|---|---
-2026-12-23 02:17 -03 | (este) | st_04, st_05, st_09, st_11, st_14 a st_16 | nenhum | conferir a gravação; suítes e piloto da rota
+2026-12-23 02:17 -03 | (este) | s01 a s08, mentoria e retornos | nenhum | conferir a gravação; suítes e piloto da rota
+2026-12-23 02:17 -03 | `00859849` | st_04, st_05, st_09, st_11, st_14 a st_16 | nenhum | conferir a gravação; suítes e piloto da rota
 2026-12-23 02:17 -03 | `2893ecc8` | st_03, st_08, st_12 | nenhum | conferir a gravação; suítes e piloto da rota
 2026-12-23 02:17 -03 | `954036c4` | st_18 | nenhum | conferir a gravação; suítes e piloto da rota
 2026-12-23 02:17 -03 | `279842c1` | st_13 | nenhum | conferir a gravação; suítes e piloto da rota
