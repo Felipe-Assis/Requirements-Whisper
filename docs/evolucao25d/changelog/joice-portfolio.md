@@ -8,7 +8,8 @@
 
 | Data e hora (-03) | SHA | O que entrou | Arquivos compartilhados tocados e o quê | Pendências |
 |---|---|---|---|---|
-| 23/12/2026 16:30 | este commit | Favor "Uma página para os desenhos": sete encontros, ateliê de pintura, bilhetes, painel, robô com o desafio opcional de Caio, página dos desenhos, cinco conquistas e perguntas ao jogador em todo encontro | `favores.rpy`, `favores_historias.rpy`, `favores_mundo.rpy` (dados e lógica), `rostos.json` e `emotes_cabecas.json`: entradas do favor e das poses novas. `audio_local.rpy`, `hud_faixa.rpy`, `interiores_exploracao.rpy`, `mechanics/joice.rpy`, `story/joice.rpy`: som, faixa do topo, planos e o acesso à página. Contagens e listas nos testes de favores, campanha, histórias, áudio, intermissões e autopiloto. `recortar.py`, `audio.md`, `mecanicas.md`, README dos favores e uma linha em `joice.md` | Ver "Não verificado" |
+| 23/12/2026 16:35 | este commit | SHA da entrega neste changelog | Nenhum | Nenhuma |
+| 23/12/2026 16:30 | `d232d3e5` | Favor "Uma página para os desenhos": sete encontros, ateliê de pintura, bilhetes, painel, robô com o desafio opcional de Caio, página dos desenhos, cinco conquistas e perguntas ao jogador em todo encontro | `favores.rpy`, `favores_historias.rpy`, `favores_mundo.rpy` (dados e lógica), `rostos.json` e `emotes_cabecas.json`: entradas do favor e das poses novas. `audio_local.rpy`, `hud_faixa.rpy`, `interiores_exploracao.rpy`, `mechanics/joice.rpy`, `story/joice.rpy`: som, faixa do topo, planos e o acesso à página. Contagens e listas nos testes de favores, campanha, histórias, áudio, intermissões e autopiloto. `recortar.py`, `audio.md`, `mecanicas.md`, README dos favores e uma linha em `joice.md` | Ver "Não verificado" |
 
 ## Medição da pintura
 
