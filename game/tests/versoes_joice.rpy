@@ -4,7 +4,7 @@ default rw_vj = {}
 label rw_versoes_joice:
     $ player_name, chosen_job = "Ana", rw_vj["rota"]
     $ im_semana_atual, im_local, im_bloco_atual = rw_vj["semana"], rw_vj["poi"], "principal"
-    $ joice_conhecida, joice_convite_casa, joice_encontros = True, True, {}
+    $ joice_conhecida, joice_entrada_semana, joice_convite_casa, joice_encontros = True, 1, True, {}
     python:
         for cid in AMIGOS_DATA:
             setattr(store, "contato_" + cid, True)

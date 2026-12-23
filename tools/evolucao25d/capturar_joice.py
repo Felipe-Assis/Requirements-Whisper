@@ -25,7 +25,7 @@ for rota, hora, casos in (("startup", 21, (["conta de ensaio", "Segurar a ajuda"
     for i, escolhas in enumerate(casos):
         novas.append(dict(id="projeto-%s-%d%s" % (rota, i + 1, "-noite" if hora == 18 else ""), chamar="joice_projeto_" + rota, semana=6,
                           poi=MURAL, hora=hora, rota=rota, escolhas=escolhas,
-                          antes="im_local = ''"))  # fora do tempo livre, como no fim da semana 6
+                          antes="im_local = ''; joice_projetos = {}"))  # fora do tempo livre, e cada caso como primeira visita
 semana4 = next(c for c in base.CENAS if c["id"] == "joice-4")
 base.CENAS += novas + [
     dict(semana4, id="abraco", escolhas=["Admitir que hoje", "Aceitar um abraço"]),

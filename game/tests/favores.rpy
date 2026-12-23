@@ -23,7 +23,8 @@ screen rw_favores_simbolos():
         align (0.5, 0.5)
         spacing 32
         text "Inspeção dos símbolos · catálogo editorial" style "nb_titulo" xalign 0.5
-        grid 5 3:
+        grid 6 3:
+            allow_underfull True
             spacing 18
             for favor in FAVORES.values():
                 frame:
