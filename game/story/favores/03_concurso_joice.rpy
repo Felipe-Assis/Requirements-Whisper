@@ -168,7 +168,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             joice "Ainda fiquei curiosa com o concurso. Posso ficar curiosa e ter gostado de ir assim."
         else:
             joice "Não fiquei entre as premiadas. Quero falar um pouco disso; depois quero escolher um lanche."
-        $ cam25_foco(0.5, 0.52, z=1.2, t=2.0)
+        $ cam25_foco(0.44, 0.42, z=1.14, t=2.0)
         "{i}Ela põe o desenho antigo e o simplificado juntos. Aponta onde a peça agora deixa a pessoa sentar sem ajeitar a barra.{/i}"
         $ cam25_foco(0.55, 0.3, z=1.1, t=1.8)
         joice "Parece pouca coisa olhando rápido. Eu sei o trabalho que deu."
@@ -180,15 +180,15 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         # As duas do outro lado da mesa; o tecido vem até perto de você.
         $ atelie_corte("mesa")
         show favor_nina alternativo_neutral at g1_pe(300, 0.74)
-        show expression favor_joice_imagem("neutral") as joice at g1_pe(1230, 0.78)
+        show expression favor_joice_imagem("neutral") as joice at g1_pe(1230, 0.74)
         with corte_de_plano
         favor_nina "Hoje vim só olhar o retalho."
         call convivencia_trocar_contato("favor_nina")
-        $ cam25_foco(0.62, 0.42, z=1.14, t=2.0)
+        $ cam25_foco(0.62, 0.34, z=1.08, t=2.0)
         joice "Olha como a dobra muda quando prende só uma ponta."
         "{i}Na mesa reservada, ela mostra um retalho seu. Você segura uma ponta enquanto ela compara a dobra; as máquinas continuam sob responsabilidade do ateliê.{/i}"
         show favor_nina alternativo_explicando at g1_pe(300, 0.74)
-        $ cam25_foco(0.2, 0.3, z=1.12, t=1.6)
+        $ cam25_foco(0.24, 0.3, z=1.08, t=1.6)
         favor_nina "Dá para comparar as dobras sem vestir de novo."
         $ localidades_conteudo_mostrar("atelie", "continuidade")
         show favor_nina alternativo_reacao at g1_pe(300, 0.74)

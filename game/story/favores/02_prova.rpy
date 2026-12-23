@@ -33,7 +33,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         "{i}Na mesa de revisão, um colega chega com a mochila ainda no ombro.{/i}"
         favor_colega "Não consegui vir na explicação. Podemos voltar ao começo?"
         # Do colega para os papéis na mesa, e de volta quando ele responde.
-        $ cam25_foco(0.44, 0.58, z=1.2, t=1.8)
+        $ cam25_foco(0.5, 0.4, z=1.14, t=1.8)
         "{i}Você abre o exemplo do guarda-chuva. Seu resumo repete ‘confirmar com a pessoa’ seis vezes, sem dizer o quê.{/i}"
         call screen favor_folha(_("Trinta minutos antes da prova"), [(_("A folha disponível para todos"), _("Observar o que muda; registrar; perguntar o que falta; conferir com um exemplo.")), (_("Sobre a avaliação"), _("Questão 1: atualização, 2 pontos; verificação, 2. Questão 2: explicitar informação faltante, 3; pergunta ou hipótese coerente, 3. Descanso e amizade não entram na nota."))], [("simulado", _("Fazer perguntas um ao outro"), _("Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha.")), ("fluxo", _("Reconstruir o empréstimo num desenho"), _("Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna.")), ("descanso", _("Guardar a folha e descansar"), _("Você conserva o resumo básico e confere o horário. Não há erro automático por descansar."))], origem=_("Projeto e Sociedade · estudo opcional"), imagem=favor_historia_asset("aviso_prova", "artefatos"), tema="prova")
         if _return is False:
@@ -55,7 +55,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         call convivencia_trocar_contato("favor_helena")
         $ favor_pose("helena", "neutral", 1180, 0.74)
         # O que a pessoa fez no estudo aparece na mesa, sem mexer na nota.
-        $ cam25_foco(0.46, 0.6, z=1.16, t=1.8, desfoque=3.0)
+        $ cam25_foco(0.44, 0.32, z=1.12, t=1.8, desfoque=3.0)
         if favor_historia_valor("prova", "estudo") == "simulado":
             "{i}No topo do seu resumo está a pergunta que vocês anotaram: quem recebe o guarda-chuva quando a sala fecha?{/i}"
         elif favor_historia_valor("prova", "estudo") == "fluxo":
@@ -165,7 +165,7 @@ label favor_historia_prova_cena(etapa="preparar"):
             "{i}Dessa vez o caso é uma devolução. Você já sabe o caminho: registrar, atualizar e comparar a ficha com o suporte.{/i}"
         else:
             "{i}Dessa vez o caso é uma devolução. Helena pede que você diga como conferiria o número depois de atualizar.{/i}"
-        $ cam25_foco(0.4, 0.58, z=1.18, t=2.0)
+        $ cam25_foco(0.4, 0.3, z=1.12, t=2.0)
         "{i}Vocês comparam o suporte e a ficha num balcão fictício. Helena faz o papel de quem recebe; você percebe que ainda precisa combinar onde registrar a devolução.{/i}"
         $ cam25_foco(0.57, 0.3, z=1.2, t=1.6, desfoque=4.0)
         favor_helena "E, na próxima prova, vou pedir que alguém leia meu enunciado primeiro."

@@ -20,6 +20,12 @@ image bg atelie_livre_noite = "images/favores/bg/planos/atelie_livre_noite.webp"
 image bg atelie_mesa = "images/favores/bg/planos/atelie_mesa.webp"
 image bg atelie_mesa_noite = "images/favores/bg/planos/atelie_mesa_noite.webp"
 
+# O celular entra pelo canto de baixo, como quem levanta a mão.
+transform g1_sobe:
+    subpixel True
+    yoffset 520
+    ease 0.6 yoffset 0
+
 image g1_escuro = Solid("#1c1511")
 
 init python:
@@ -196,8 +202,8 @@ init 7 python:
         apareceria em duas poses. Os sprites de quem chamou o favor ficam."""
         havia = any(renpy.showing(tag) for tag in FAVORES_TAGS_CENA)
         favor_cena_limpar()
-        if havia:
-            renpy.with_statement(Dissolve(0.3))
+        # Sem ninguém, assenta o quadro: quem acabou de ser escondido ainda estaria no dissolve seguinte.
+        renpy.with_statement(Dissolve(0.3) if havia else None)
 
     def campus_corte(plano):
         """Corta para outro plano da sala, na luz da hora. A cena mostra quem está nele."""
@@ -244,7 +250,8 @@ init 7 python:
         renpy.hide("g1_folhas")
         if nome:
             luz = "_noite" if time_period() == "noite" else ""
-            renpy.show("g1_folhas", what=renpy.displayable("images/favores/bg/planos/folhas_%s%s.webp" % (nome, luz)), zorder=60)
+            renpy.show("g1_folhas", what=Transform("images/favores/bg/planos/folhas_%s%s.webp" % (nome, luz),
+                       zoom=1.4 if nome == "tufo" else 1.0, xalign=1.0, yalign=1.0 if nome == "tufo" else 0.0), zorder=60)
 
     def g1_celular(arquivo=None, lado=0.5):
         """O celular na sua mão com a foto na tela. Sem arquivo, guarda. lado: o que a tela em pé mostra da foto."""
@@ -253,8 +260,11 @@ init 7 python:
             return
         # A tela em pé recorta uma foto deitada: "lado" escolhe a parte que interessa.
         largura = 1131 if arquivo.startswith("images/cgs/") else 954
-        foto = Transform(arquivo, xysize=(largura, 636), fit="cover", crop=(int((largura - 326) * lado), 0, 326, 636), crop_relative=False)
-        renpy.show("g1_celular", what=Composite((1920, 1080), (137, 132), foto, (-60, 0), "images/favores/objetos/mao_celular.webp"), zorder=61)
+        # O recorte fica por fora: num Transform só, "crop" vale antes de "fit". Os 26 px somem com a borda branca.
+        inteira = Transform(arquivo, xysize=(largura, 662), fit="cover")
+        foto = Transform(inteira, crop=(int((largura - 326) * lado), 13, 326, 636), crop_relative=False)
+        renpy.show("g1_celular", what=Composite((1920, 1080), (137, 132), foto, (-60, 0), "images/favores/objetos/mao_celular.webp"), zorder=61,
+                    at_list=[g1_sobe] if persistent.vida_movimento and _preferences.transitions else [])
 
     def campus_joice_pose(pose):
         """Pose própria da cena, desenhada com a roupa do campus; nas outras semanas, a pose da roupa."""

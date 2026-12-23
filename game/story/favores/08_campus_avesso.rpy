@@ -18,9 +18,9 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         show expression ("bg " + favor_bg_externo("favor_praca")) as bg
         $ campus_folha_no_banco()
         $ g1_folhas("tufo")
-        show expression campus_joice_pose("celular") as joice at g1_pe(880, 0.70)
+        # Primeiro só o banco e a folha, de perto; Joice aparece quando a câmera sobe.
+        $ cam25_foco(0.1, 0.85, z=1.5, t=0, desfoque=0.0)
         with corte_de_plano
-        $ cam25_foco(0.3, 0.5, z=1.14, t=2.6)
     elif etapa == "preparar":
         # Ao pé do mural, com o cartaz na mão.
         $ campus_corte("quadro")
@@ -71,7 +71,9 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ favor_retornar("campus_avesso", "preparar")
     elif etapa == "evento":
         "{i}Outra semana, outra luz no mesmo lugar. Uma folha caiu sobre o banco.{/i}"
-        $ cam25_foco(0.4, 0.3, z=1.2, t=1.6)
+        show expression campus_joice_pose("celular") as joice at g1_pe(880, 0.70)
+        with dissolve
+        $ cam25_foco(0.46, 0.28, z=1.1, t=2.4)
         joice "Ele recebeu decoração."
         "{i}Você pergunta se a folha também precisa autorizar.{/i}"
         joice "Se começar a falar, a gente para de fotografar e escuta."
@@ -159,7 +161,6 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         elif favor_historia_valor("campus_avesso", "destino") == "mural":
             joice "Vi alguém voltar para olhar a última. Reconheci nossa ordem de longe."
         elif favor_historia_valor("campus_avesso", "destino") == "privado":
-            $ cam25_foco(0.54, 0.34, z=1.12, t=2.0)
             joice "Quer rever no celular? A série ficou só para nós."
         else:
             $ cam25_foco(0.52, 0.3, z=1.18, t=2.6, desfoque=5.0)

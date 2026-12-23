@@ -73,9 +73,9 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 $ favor_escolher("foto_joice", "momento", "silencio")
             "Mostrar a prévia antes de continuar":
                 $ foto_joice_lugar("thinking")
-                with None
-                $ g1_celular(CGS[("j2_cafe_noite" if time_period() == "noite" else "j2_cafe") if favor_historia_valor("foto_joice", "local") == "cafe" else "j2_orla"]["arquivo"], 0.72)
-                with dissolve
+                # Plano inteiro: o celular é da sua mão e não segue o zoom.
+                $ cam25_sai(0.8)
+                $ g1_celular(CGS[("j2_cafe_noite" if time_period() == "noite" else "j2_cafe") if favor_historia_valor("foto_joice", "local") == "cafe" else "j2_orla"]["arquivo"], 0.72 if favor_historia_valor("foto_joice", "local") == "cafe" else 0.26)
                 joice "Gosto de onde estou, mas não dessa cara. Tentamos mais uma e paramos?"
                 $ g1_celular()
                 with dissolve
