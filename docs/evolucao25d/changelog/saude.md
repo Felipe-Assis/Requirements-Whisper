@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 02:56 -03 | este commit | testes | `game/tests/rostos_vivos.rpy`: o rosto da entrevista, sentado e em quadro inteiro, pode ir até 54% da altura; `game/tests/direcao_cena.rpy`: a volta da cena 21 é no ônibus; `game/tests/seis_pontos_espaciais.rpy`: pontos de parada das cenas 3 e 6 | suítes e autopiloto no fim do lote
+2026-12-23 02:57 -03 | este commit | 2 e 8 | cenas 2 e 8: iguais às da ponta `6b80c6bc`, sem os meus cortes, para a junção não ter conflito | somar `corte_com_gente` a `SEM_FUSAO` em `tools/cenarios/fusoes.py` na junção
+
+2026-12-23 02:56 -03 | `f003b649` | testes | `game/tests/rostos_vivos.rpy`: o rosto da entrevista, sentado e em quadro inteiro, pode ir até 54% da altura; `game/tests/direcao_cena.rpy`: a volta da cena 21 é no ônibus; `game/tests/seis_pontos_espaciais.rpy`: pontos de parada das cenas 3 e 6 | suítes e autopiloto no fim do lote
 
 2026-12-23 02:56 -03 | `0aa48cd1` | 10 e 21 | nenhum | refilmar as duas; suítes e autopiloto no fim do lote
 
@@ -67,13 +69,13 @@ Rosto "sim": toda pose usada na cena tem olhos e boca em `game/data/rostos.json`
 | Cena | Rostos | Movimento | Se não, por quê |
 |---|---|---|---|
 | 1 quarto | sem pessoas | aproximação lenta da janela (aprovada antes) | |
-| 2 chegada | sim | percurso lateral, corte para o notebook, deslize (aprovada antes; só os dois cortes mudaram) | |
+| 2 chegada | sim | percurso lateral, corte para o notebook, deslize (aprovada antes; igual à da integração) | |
 | 3 reunião inicial | sim | aberto, porta, mesa; foco em Daiana, Emily e Mateus | |
 | 4 volta para casa | sim | aproximação lenta da mesa, corte para a cozinha, foco em Rafa jantando | |
 | 5 preparação | sim | ônibus cresce no fundo e para no ponto; corte para a bancada; foco em Emily | |
 | 6 entrevista | sim | corte para a mesa; foco passa da Dra. Nathalia para a Dra. Michelle no relato da perda | |
 | 7 classificação | sim | foco Emily, depois Daiana, diante do quadro; aproximação lenta na bancada | |
-| 8 café informal | sim | aprovada antes; só o corte para o balcão mudou | |
+| 8 café informal | sim | aprovada antes; igual à da integração | |
 | 9 volta para casa | sem pessoas | cidade corre no vidro do ônibus; abre no notebook e recua; aproximação do celular | |
 | 10 casos de uso | sim | foco em Emily, Lucas entra e puxa o foco, volta para ela; aproximação no fecho | |
 | 11 almoço | sim | aprovada antes | |
@@ -133,3 +135,5 @@ data | contexto | o que aconteceu | regra prática
 2026-12-23 | suíte de capturas | a lista de cenas vinha da compilação anterior e a cena seguia para a próxima | apagar o `.rpyc` da suíte antes de rodar e limpar a pilha de retorno
 
 2026-12-23 | câmera 2.5D | `cam25_foco(..., t=0)` seguido de `cam25_sai(...)` sem nada entre os dois apagou o fundo (quadriculado): a volta parte de uma câmera que ainda não foi desenhada | entre abrir perto e recuar, pôr uma fala, um `with` ou uma pausa, como em `co_01` e `st_01`
+
+2026-12-23 | câmera e dissolve | nas cenas 10 e 21, a câmera voltava junto com a entrada de alguém e quem já estava em cena aparecia dobrado | mostrar com `with dissolve` primeiro e mover a câmera na linha seguinte; `tools/cenarios/fusoes.py` (integração) aponta os casos. Nela, `corte_com_gente` precisa entrar em `SEM_FUSAO`: é um `Fade`, não mistura os quadros
