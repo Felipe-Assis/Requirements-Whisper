@@ -9,6 +9,8 @@ docs/evolucao25d/prompts/joice.json. Sem nomes, refaz tudo o que houver.
 import sys
 from pathlib import Path
 
+import cv2
+import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,7 +24,45 @@ POSES = {
     "joice-escrivaninha": "escrivaninha_neutral.png",
     "joice-abraco": "abraco_neutral.png",
     "joice-selfie": "selfie_neutral.png",
+    # Segunda leva: edições dos desenhos originais dela, com o mesmo corpo e o mesmo traço.
+    "abraco": "abraco_neutral.png",
+    "notebook": "notebook_neutral.png",
+    "cafe": "cafe_neutral.png",
+    "cafe-positive": "cafe_positive.png",
+    "mural": "mural_neutral.png",
+    "celular": "celular_neutral.png",
+    "hd": "hd_neutral.png",
+    "hd-thinking": "hd_thinking.png",
+    "hd-positive": "hd_positive.png",
+    "lab": "lab_neutral.png",
+    "lab-thinking": "lab_thinking.png",
+    "lab-positive": "lab_positive.png",
+    "escrivaninha": "escrivaninha_neutral.png",
+    "escrivaninha-thinking": "escrivaninha_thinking.png",
+    "escrivaninha-positive": "escrivaninha_positive.png",
+    "tapete": "tapete_neutral.png",
+    "tapete-thinking": "tapete_thinking.png",
 }
+# Planos em que ela senta sem móvel recortado: a sombra do assento (x, y, rx, ry) já vai no fundo.
+SENTADA = {
+    "tapete-dia": ((700, 1005, 330, 60),),
+    "tapete-tarde": ((700, 1005, 330, 60),),
+    "tapete-noite": ((700, 1005, 330, 60),),
+    "sofa-chuva": ((700, 690, 210, 75),),
+}
+
+
+def so_a_figura(im):
+    """Tira os pontos soltos e o reflexo roxo que o recorte do magenta deixa entre os cachos."""
+    a = np.array(im)
+    perto = cv2.distanceTransform((a[..., 3] > 230).astype(np.uint8), cv2.DIST_L2, 5) < 20
+    cor = a[..., :3].astype(int)
+    roxo = np.where(perto & (cor.max(axis=2) < 170), np.minimum(cor[..., 0], cor[..., 2]) - cor[..., 1], 0).clip(0)
+    a[..., 0] -= roxo.astype(np.uint8)
+    a[..., 2] -= roxo.astype(np.uint8)
+    _, partes, medidas, _ = cv2.connectedComponentsWithStats((a[..., 3] > 0).astype(np.uint8))
+    a[partes != 1 + medidas[1:, cv2.CC_STAT_AREA].argmax()] = 0
+    return Image.fromarray(a, "RGBA")
 
 
 def planos(staging, nome):
@@ -31,9 +71,17 @@ def planos(staging, nome):
         salva(im, IMAGENS / "evolucao/campus/planos/laboratorio_monitor.webp")
         return
     destino = IMAGENS / "evolucao/joice/planos"
-    salva(im, destino / "escrivaninha.webp")
+    if nome in SENTADA:
+        a = np.asarray(im).astype(np.float32)
+        yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
+        for x, y, rx, ry in SENTADA[nome]:
+            a *= 1 - .42 * np.exp(-(((xx - x) / rx) ** 2 + ((yy - y) / ry) ** 2) ** 2)[..., None]
+        salva(Image.fromarray(a.clip(0, 255).astype(np.uint8)), destino / (nome.replace("-", "_") + ".webp"))
+        return
+    salva(luz(im, (1.02, 1.10, 1.20)).convert("RGB"), destino / "escrivaninha.webp")
+    salva(luz(im, (1.0, .93, .84)).convert("RGB"), destino / "escrivaninha_tarde.webp")
     # À noite a sala escurece e a luminária manda mais no quadro.
-    salva(luz(im, (.70, .62, .72), (1560, 560, 560, 420), .55).convert("RGB"), destino / "escrivaninha_noite.webp")
+    salva(luz(im, (.74, .62, .50), (1560, 560, 620, 460), .50).convert("RGB"), destino / "escrivaninha_noite.webp")
 
 
 def etiqueta(staging):
@@ -65,8 +113,8 @@ def main(staging, nomes):
     nomes = nomes or [p.parent.name for p in sorted(staging.glob("*/out.png"))] + ["versoes"]
     for nome in nomes:
         if nome in POSES:
-            salva(recorta_pose(staging / nome / "out.png"), JOICE / POSES[nome])
-        elif nome in ("lab-monitor", "mesa-casa"):
+            salva(so_a_figura(recorta_pose(staging / nome / "out.png")), JOICE / POSES[nome])
+        elif nome in ("lab-monitor", "mesa-casa", *SENTADA):
             planos(staging, nome)
         elif nome == "etiqueta":
             etiqueta(staging)
