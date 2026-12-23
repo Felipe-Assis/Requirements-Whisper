@@ -217,6 +217,7 @@ label scene_20_deploy_final:
     show developer_management thinking at sa_lugar(left_zoom, 340, 0.78)
     show developer_quality positive at sa_lugar(right_zoom, 1450, 0.76)
     $ cam25_foco(0.5, 0.36, 1.18, t=0)
+    with corte_com_gente
     $ cam25_sai(4.0)
     developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
     $ cam25_foco(0.8, 0.36, 1.12)
