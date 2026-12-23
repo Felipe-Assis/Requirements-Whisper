@@ -143,7 +143,8 @@ init python:
             "foyer": ("favor_cine_foyer", "favor_cine_foyer_noite"),
             "atelie": ("favor_mercado_atelie", "favor_mercado_atelie_noite"),
             "pontes": ("favor_pontes_sala_janela", "favor_pontes_sala_plantao", "favor_pontes_sala_fazer",
-                       "favor_pontes_sala_janela_noite", "favor_pontes_sala_plantao_noite", "favor_pontes_sala_fazer_noite"),
+                       "favor_pontes_sala_janela_noite", "favor_pontes_sala_plantao_noite", "favor_pontes_sala_fazer_noite",
+                       "favor_pontes_fazer_g3", "favor_pontes_fazer_g3_noite"),
         }
         if store.main_menu or store._menu or store.cg_ativa:
             return False
