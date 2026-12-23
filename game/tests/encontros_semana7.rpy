@@ -71,7 +71,7 @@ testsuite encontros_semana7:
         click expression rw_jv_a
         advance until eval renpy.showing(rw_jv_quem) and not getattr(store, "disponivel_" + rw_jv_quem)
         # Joice só está na cozinha; na startup e no corporativo quem conversa é o jogador.
-        assert eval renpy.showing("joice") == (rw_jv_rota == "saude") and disponivel_joice == (rw_jv_rota != "saude")
+        assert eval bool(renpy.showing("joice")) == (rw_jv_rota == "saude") and disponivel_joice == (rw_jv_rota != "saude")
         advance until screen "choice"
         click expression rw_jv_b
         advance until screen "choice"
