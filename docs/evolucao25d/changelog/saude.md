@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 02:56 -03 | este commit | 10 e 21 | nenhum | refilmar as duas; suítes e autopiloto no fim do lote
+2026-12-23 02:56 -03 | este commit | testes | `game/tests/rostos_vivos.rpy`: o rosto da entrevista, sentado e em quadro inteiro, pode ir até 54% da altura; `game/tests/direcao_cena.rpy`: a volta da cena 21 é no ônibus; `game/tests/seis_pontos_espaciais.rpy`: pontos de parada das cenas 3 e 6 | suítes e autopiloto no fim do lote
+
+2026-12-23 02:56 -03 | `0aa48cd1` | 10 e 21 | nenhum | refilmar as duas; suítes e autopiloto no fim do lote
 
 2026-12-23 02:37 -03 | `bf596b6b` | 63 conversas do tempo livre, mentoria e retornos; oficina e evolução da Saúde (posições) | `game/data/intermissoes_saude.rpy`: sala de reuniões e consultório abrem no plano da mesa; `game/scripts/mechanics/oficina_saude.rpy` e `game/story/act5_implementacao/evolucao_saude.rpy`: só a posição das pessoas | nove conversas conferidas em filme, as outras só pelo padrão repetido; suítes e autopiloto no fim do lote
 

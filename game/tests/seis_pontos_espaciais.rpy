@@ -47,11 +47,11 @@ testsuite seis_pontos_espaciais:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         run Jump("scene_3_reuniao_inicial")
-        advance until "Vou detalhar"
+        advance until "Mais tarde, a equipe"
         assert eval renpy.showing("polo_pauta")
         run FileSave("pauta", page="espacial", confirm=False)
         run FileLoad("pauta", page="espacial", confirm=False)
-        pause until "Vou detalhar"
+        pause until "Mais tarde, a equipe"
         assert eval renpy.showing("polo_pauta")
         $ hud_avisos_limpar()
         pause .2
@@ -63,7 +63,7 @@ testsuite seis_pontos_espaciais:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         run Jump("scene_6_entrevista_stakeholders")
-        advance until "Você abre o notebook"
+        advance until "No Instituto, uma secretária"
         assert eval renpy.showing("saude_entrevista")
         $ hud_avisos_limpar()
         pause .2
