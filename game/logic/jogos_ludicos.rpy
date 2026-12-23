@@ -405,21 +405,28 @@ init python:
     SOMBRA_TITULOS = (_("O ônibus"), _("A banca de frutas"), _("Alguém na parada"))
     SOMBRA_ABRE = (
         ("celina", _("Recortei janelas numa caixa e já parece um ônibus, só que pequeno. Leva a caixa para perto da luz e vê o que acontece.")),
-        ("celina", _("Agora a banca: um toldo, um balcão e duas melancias. Só que banca não tem janela.")),
+        ("celina", _("Agora a banca: toldo, balcão e uma melancia. Do lado direito do balcão servem duas coisas, e você escolhe qual.")),
         ("ademar", _("Dá para fazer uma sombra minha? Eu esperava o ônibus ali, em pé, vestido para frio e chuva.")),
     )
     SOMBRA_FIM = (
         ("ademar_ri", _("Esse passa na minha rua. E passa mais no horário que o de verdade.")),
-        ("celina", _("Duas melancias. No filme eram laranjas, mas o orçamento cresceu.")),
+        None,
         ("ademar_ri", _("Olha só. No fim, eu entrei no filme.")),
     )
+    # A banca tem uma parte com duas soluções. Cada uma tem a sua fala ao encaixar e a sua fala quando a imagem fica pronta.
+    SOMBRA_ESCOLHA = {
+        "rolo": (("celina", _("Então são duas melancias. O balcão ficou cheio, e dá para ver de longe o que a banca vende.")),
+                 ("ademar_ri", _("O dono da banca cortava uma dessas e dava um pedaço para quem estava no ponto. Eu já perdi ônibus por causa disso."))),
+        "chapeu": (("ademar", _("O dono da banca deixava o chapéu no balcão quando ia tomar café. A gente via o chapéu e esperava ele voltar.")),
+                   ("celina", _("Com o chapéu dá para entender que tem alguém trabalhando ali. Eu não tinha pensado nisso, gostei."))),
+    }
     # Quando a forma não serve naquele pedaço da imagem.
     SOMBRA_TROCADAS = (
         {"caixa": ("celina", _("Roda quadrada. A viagem ia sacudir.")), "rolo": ("celina", _("Redondo demais para ser o ônibus. Ele serve melhor embaixo.")),
          "guarda": ("celina", _("Com guarda-chuva o ônibus saía voando.")), "chapeu": ("ademar", _("Chapéu no ônibus. Elegante, mas não anda.")),
          "paleto": ("ademar", _("Paletó não roda. Já tentei, depois de um casamento."))},
         {"caixa": ("celina", _("A caixa aí, não. A banca precisa dela como balcão.")), "rolo": ("celina", _("Aí não cabe melancia. Tenta em cima do balcão.")),
-         "guarda": ("celina", _("O guarda-chuva cobre a banca, não segura fruta.")), "chapeu": ("ademar", _("Chapéu na banca? Só se for para a melancia.")),
+         "guarda": ("celina", _("O guarda-chuva cobre a banca, não segura fruta.")), "chapeu": ("ademar", _("Aí o chapéu não cabe. Põe no balcão, do lado direito.")),
          "paleto": ("ademar", _("Paletó pendurado é outra loja, na mesma rua."))},
         {"caixa": ("ademar", _("Eu era magro, mas quadrado nunca fui.")), "rolo": ("ademar", _("Roda eu não tinha. Cabeça, sim.")),
          "guarda": ("ademar", _("O guarda-chuva ficava do meu lado, na mão.")), "chapeu": ("ademar", _("Esse chapéu eu usava mais em cima.")),
@@ -435,6 +442,15 @@ init python:
     def sombra_alvos(e):
         return SOMBRA["fases"][e["fase"]]["alvos"]
 
+    def sombra_solucao(alvo, objeto=None):
+        """(tipo, lado, nível) que cobre a parte com esse objeto; sem objeto que sirva, a primeira solução."""
+        solucoes = [alvo[:3]] + alvo[5:]
+        return next((s for s in solucoes if objeto and s[0] == sombra_tipo(objeto)), solucoes[0])
+
+    def sombra_escolhida(e):
+        """O objeto que ficou na parte de duas soluções desta imagem, ou None."""
+        return next((sombra_tipo(e["vagas"][i][0]) for i, alvo in enumerate(sombra_alvos(e)) if len(alvo) > 5 and sombra_estado(e, i) == "certa"), None)
+
     def sombra_vaga_de(e, objeto):
         return next((i for i, v in e["vagas"].items() if v[0] == objeto), None)
 
@@ -443,7 +459,7 @@ init python:
         if i not in e["vagas"]:
             return None
         objeto, lado, nivel = e["vagas"][i]
-        alvo = sombra_alvos(e)[i]
+        alvo = sombra_solucao(sombra_alvos(e)[i], objeto)
         if sombra_tipo(objeto) != alvo[0]:
             return "forma"
         if lado != alvo[1]:
@@ -521,6 +537,11 @@ init python:
             if i is None:
                 return False
             alvo = sombra_alvos(e)[i]
+            duas = len(alvo) > 5
+            alvo = sombra_solucao(alvo, e["vagas"][i][0] if i in e["vagas"] else None)
+            if tipo == "dica" and duas and sombra_estado(e, i) in (None, "forma"):
+                diz("celina_confere", _("Parte {i}: serve o rolo de filme e serve o chapéu. Escolhe o que você quer no balcão."), i=i + 1)
+                return False
             if tipo == "dica":
                 sombra_dica(e, i, alvo, diz)
                 return False
@@ -541,12 +562,15 @@ init python:
         objeto = e["vagas"][i][0]
         if sombra_certas(e) == len(alvos):
             e.update(feito=True, sel=None, feitas=e["feitas"] + (e["fase"],))
-            diz(*SOMBRA_FIM[e["fase"]])
+            diz(*(SOMBRA_FIM[e["fase"]] or SOMBRA_ESCOLHA[sombra_escolhida(e)][1]))
             rw_audio_feedback("conclusao")
         elif estado == "certa":
             rw_audio_sfx("paper_clip")
             falta = len(alvos) - sombra_certas(e)
-            diz("celina", _("{nome}: encaixou. Falta uma parte.") if falta == 1 else _("{nome}: encaixou. Faltam {n} partes."), nome=sombra_nome(objeto), n=falta)
+            if len(alvos[i]) > 5:
+                diz(*SOMBRA_ESCOLHA[sombra_tipo(objeto)][0])
+            else:
+                diz("celina", _("{nome}: encaixou. Falta uma parte.") if falta == 1 else _("{nome}: encaixou. Faltam {n} partes."), nome=sombra_nome(objeto), n=falta)
         elif estado == "forma":
             diz(*SOMBRA_TROCADAS[e["fase"]][sombra_tipo(objeto)])
         elif estado == "lado":

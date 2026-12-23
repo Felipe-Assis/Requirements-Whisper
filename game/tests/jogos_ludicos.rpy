@@ -83,6 +83,36 @@ init 999 python in rw_jogos:
             n += 1
             assert n < 40
 
+    def duas_solucoes():
+        """Rolo ou chapéu no canto do balcão: os dois terminam a banca, cada um com a sua fala no encaixe e no fim."""
+        falas = []
+        for objeto, nivel in (("rolo_b", 1), ("chapeu", 2)):
+            for por_ultimo in (False, True):
+                e = store.sombra_fase(1)
+                poe = lambda: [store.sombra_jogada(e, ("poe", objeto, 3)), store.sombra_jogada(e, ("nivel", nivel))]
+                if not por_ultimo:
+                    poe()
+                    assert store.sombra_estado(e, 3) == "certa", objeto
+                    falas.append(e["fala"])
+                for _i in range(3):
+                    store.sombra_jogada(e, ("equipe",))
+                if por_ultimo:
+                    poe()
+                assert e["feito"] and store.sombra_tipo(e["vagas"][3][0]) == store.sombra_tipo(objeto), (objeto, e["vagas"])
+                falas.append(e["fala"])
+        # No fim da imagem, a fala depende da escolha, e não da ordem.
+        assert falas[1] == falas[2] and falas[4] == falas[5]
+        assert len(set(falas)) == 4, falas
+        # O chapéu longe demais só precisa mudar de lugar no trilho; a equipe respeita a escolha.
+        e = store.sombra_fase(1)
+        store.sombra_jogada(e, ("poe", "chapeu", 3))
+        store.sombra_jogada(e, ("nivel", 1))
+        assert store.sombra_estado(e, 3) == "crescer"
+        for _i in range(4):
+            store.sombra_jogada(e, ("equipe",))
+        assert e["feito"] and e["vagas"][3][0] == "chapeu"
+        return True
+
     def dica_shiu():
         """Seguir a dica peça a peça esconde os seis."""
         e = store.shiu_novo()
@@ -134,9 +164,10 @@ testsuite jogos_ludicos:
         # O plano da equipe some dos dois lugares; cada peça alta aparece atrás de mesa.
         assert eval not any(shiu_aparece(o, k, p) for o in ("porta", "agua") for k, p in SHIU["solucao"].items())
         assert eval any(shiu_aparece(o, "balao", (8, 0)) for o in ("porta", "agua")) and not any(shiu_aparece(o, "bolo", (8, 0)) for o in ("porta", "agua"))
+        assert eval rw_jogos.duas_solucoes()
         # Toda parte de cada imagem tem um objeto que a cobre, e o tamanho inicial (2) não resolve tudo sozinho.
         assert eval all(any(a[2] != 2 for a in f["alvos"]) for f in SOMBRA["fases"])
-        assert eval all(renpy.loadable(jl_img("alvo_%s_%d_%d" % tuple(a[:3]))) for f in SOMBRA["fases"] for a in f["alvos"])
+        assert eval all(renpy.loadable(jl_img(sombra_alvo_nome(a))) for f in SOMBRA["fases"] for a in f["alvos"])
         assert eval all(r["arquivo"] in ROSTOS for r in JL["retratos"].values())
         assert eval all(not im_validar_dados(r) for r in ("saude", "startup", "corporativo"))
         assert eval [a["id"] for a in conquistas_extra("startup")][-2:] == ["jl_conq_lampada", "jl_conq_sombra"]
@@ -392,8 +423,15 @@ testsuite jogos_ludicos:
             screenshot rw_jogos.foto("sombra_7_encolher" + ("_maior" if maior else ""))
         drag pos rw_jogos.centro_trilho(2) to pos rw_jogos.centro_trilho(1) steps 8
         pause until eval sombra_estado(jl_sombra, 2) == "certa"
-        click id "jl_equipe"
+        # A última parte tem duas soluções: normal com o chapéu, texto maior com o segundo rolo.
+        if eval maior:
+            drag pos rw_jogos.centro_mesa("rolo_b") to pos rw_jogos.centro_parte(3) steps 8
+            pause until eval sombra_estado(jl_sombra, 3) == "encolher"
+            click id "jl_nivel_1"
+        else:
+            drag pos rw_jogos.centro_mesa("chapeu") to pos rw_jogos.centro_parte(3) steps 8
         pause until eval jl_sombra["feito"]
+        assert eval sombra_escolhida(jl_sombra) == ("rolo" if maior else "chapeu")
         if eval rw_jogos.CAPTURA:
             screenshot rw_jogos.foto("sombra_8_banca_pronta" + ("_maior" if maior else ""))
         click id "jl_segue"

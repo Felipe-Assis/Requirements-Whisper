@@ -17,6 +17,14 @@ init python:
     def sombra_centro(alvo):
         return SOMBRA_TELA[0] + SOMBRA_TELA[2] * alvo[3] / 100.0, SOMBRA_TELA[1] + SOMBRA_TELA[3] * alvo[4] / 100.0
 
+    def sombra_alvo_nome(alvo):
+        return "alvo_" + "_".join("%s_%d_%d" % tuple(s) for s in [alvo[:3]] + alvo[5:])
+
+    def sombra_alvo_medida(alvo):
+        """Tamanho do contorno. Na parte de duas soluções, o maior dos dois."""
+        medidas = [sombra_medida(*s) for s in [alvo[:3]] + alvo[5:]]
+        return max(m[0] for m in medidas), max(m[1] for m in medidas)
+
     def sombra_canto(e, i, vivo=None):
         objeto, lado, nivel = e["vagas"][i]
         nivel = vivo or nivel
@@ -92,12 +100,12 @@ init python:
 
     def sombra_contornos(alvos):
         """Do mais alto ao mais baixo, para o pequeno continuar clicável."""
-        return sorted(range(len(alvos)), key=lambda i: -sombra_medida(*alvos[i][:3])[1])
+        return sorted(range(len(alvos)), key=lambda i: -sombra_alvo_medida(alvos[i])[1])
 
     # Etiqueta de cada parte e a ponta da linha que a liga ao contorno, em % da tela: ao lado, sem cobrir a sombra.
     SOMBRA_ETIQUETAS = (
         ((50, 14, 50, 27), (34, 94, 34, 82), (66, 94, 66, 82)),
-        ((81, 24, 64, 24), (78, 82, 64, 82), (30, 58, 40.5, 58), (70, 58, 59.5, 58)),
+        ((81, 24, 64, 24), (78, 82, 64, 82), (30, 58, 40.5, 58), (78, 58, 63.5, 58)),
         ((23, 70, 40, 70), (29, 33, 44.5, 33), (67, 15, 50, 15), (75, 76, 58, 76)))
 
     def sombra_ligacao(fase, i):
@@ -109,6 +117,8 @@ init python:
     def sombra_falta_txt(e, i):
         """A primeira imagem diz o que fazer; nas outras, a etiqueta conta o que se vê."""
         estado = sombra_estado(e, i)
+        if estado is None and len(sombra_alvos(e)[i]) > 5:
+            return __("você escolhe")
         if estado == "lado":
             if e["vagas"][i][0] == "guarda":
                 return __("está aberto") if e["vagas"][i][1] else __("está fechado")
@@ -192,9 +202,9 @@ screen jl_sombra_tela():
             $ x, y = sombra_centro(alvo)
             $ escolhida = cur == i and (mao or (arrasta and arrasta != "trilho"))
             if estado != "certa":
-                add jl_img("alvo_%s_%d_%d" % tuple(alvo[:3])) anchor (0.5, 0.5) pos (int(x), int(y)) matrixcolor (BrightnessMatrix(0.35) if escolhida else IdentityMatrix())
+                add jl_img(sombra_alvo_nome(alvo)) anchor (0.5, 0.5) pos (int(x), int(y)) matrixcolor (BrightnessMatrix(0.35) if escolhida else IdentityMatrix())
             if escolhida:
-                $ w, h = sombra_medida(*alvo[:3])
+                $ w, h = sombra_alvo_medida(alvo)
                 $ w, h = max(w, 60) + 24, max(h, 60) + 24
                 fixed:
                     anchor (0.5, 0.5)
@@ -211,7 +221,7 @@ screen jl_sombra_tela():
             for i in sombra_camadas(e):
                 $ objeto, lado, nivel = e["vagas"][i]
                 $ x, y = sombra_canto(e, i)
-                $ anima = jl_parado if not mexe else jl_sombra_anda if e["fase"] == 0 else jl_sombra_pula(i * 0.15) if (e["fase"] == 1 and i > 1) else jl_sombra_acena if (e["fase"] == 2 and i == 2) else jl_parado
+                $ anima = jl_parado if not mexe else jl_sombra_anda if e["fase"] == 0 else jl_sombra_pula(i * 0.15) if (e["fase"] == 1 and sombra_tipo(objeto) == "rolo") else jl_sombra_acena if (e["fase"] == 2 and i == 2) else jl_parado
                 add jl_img("sombra_%s_%d" % (sombra_tipo(objeto), lado)):
                     xysize sombra_medida(sombra_tipo(objeto), lado, nivel)
                     pos (x - SOMBRA_TELA[0], y - SOMBRA_TELA[1])
@@ -425,7 +435,7 @@ screen jl_sombra_tela():
     if mao:
         for i in sombra_contornos(alvos):
             $ x, y = sombra_centro(alvos[i])
-            $ w, h = sombra_medida(*alvos[i][:3])
+            $ w, h = sombra_alvo_medida(alvos[i])
             button:
                 anchor (0.5, 0.5)
                 pos (int(x), int(y))

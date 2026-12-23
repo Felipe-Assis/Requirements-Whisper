@@ -203,11 +203,19 @@ def sombra(dados):
         silhuetas[nome] = cabe(s, 460)
         grava(silhuetas[nome], "objetos/sombra_" + nome)
     for fase in regra["fases"]:
-        for tipo, lado, nivel, _x, _y in fase["alvos"]:
-            nome = "%s_%d" % (tipo, lado)
-            h = round(altura * regra["alturas"][tipo][nivel - 1] / 100)
-            tam = (round(h * regra["proporcao"][nome]), h)
-            grava(contorno(silhuetas[nome].getchannel("A"), tam), "objetos/alvo_%s_%d" % (nome, nivel))
+        for tipo, lado, nivel, _x, _y, *outra in fase["alvos"]:
+            nomes, desenhos = [], []
+            for tipo, lado, nivel in [(tipo, lado, nivel)] + outra:
+                nome = "%s_%d" % (tipo, lado)
+                h = round(altura * regra["alturas"][tipo][nivel - 1] / 100)
+                tam = (round(h * regra["proporcao"][nome]), h)
+                nomes.append("%s_%d" % (nome, nivel))
+                desenhos.append(contorno(silhuetas[nome].getchannel("A"), tam))
+            # Parte com duas soluções: os dois contornos, um sobre o outro.
+            im = Image.new("RGBA", tuple(max(d.size[k] for d in desenhos) for k in (0, 1)), (122, 48, 12, 0))
+            for d in desenhos:
+                im.alpha_composite(d, ((im.width - d.width) // 2, (im.height - d.height) // 2))
+            grava(im, "objetos/alvo_" + "_".join(nomes))
     # A sala do cineclube, aproximada até a tela ocupar o lugar da área de jogo.
     x0, y0, w0 = regra["sala_tela"]
     escala = largura / w0
