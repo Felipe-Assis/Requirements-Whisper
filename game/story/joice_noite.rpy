@@ -37,15 +37,21 @@ label joice_semana_5_noite:
             hide joice
             with dissolve
             call jc_lanterna_jogo from _jc_joice_lanterna
+            if not _return:
+                scene bg joice_sofa_apagao
+                show expression joice_sprite("thinking") as joice at joice_enquadramento(), jc_no_escuro
+                with dissolve
+                jump joice_espera_a_luz
         "Esperar a luz voltar no sofá":
-            joice "Também serve. No escuro ninguém repara que a manta é de três crochês diferentes."
-            "{i}Vocês ficam ouvindo a chuva. Vinte minutos depois, a geladeira volta a fazer barulho e a sala acende.{/i}"
-            $ jc_passa_tempo(20)
-            scene bg joice_sofa_chuva_noite
-            show expression joice_sprite("neutral") as joice at joice_enquadramento()
-            with dissolve
-            "{i}Lá fora, a chuva vai virando pingo.{/i}"
-            return
+            label joice_espera_a_luz:
+                joice "Também serve. No escuro ninguém repara que a manta é de três crochês diferentes."
+                "{i}Vocês ficam ouvindo a chuva. Vinte minutos depois, a geladeira volta a fazer barulho e a sala acende.{/i}"
+                $ jc_passa_tempo(20)
+                scene bg joice_sofa_chuva_noite
+                show expression joice_sprite("neutral") as joice at joice_enquadramento()
+                with dissolve
+                "{i}Lá fora, a chuva vai virando pingo.{/i}"
+                return
     scene bg joice_sofa_vela
     with dissolve
     show joice desenha_neutral at joice_enquadramento(), jc_na_vela
