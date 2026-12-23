@@ -17,6 +17,9 @@ testsuite joice_base:
                           (6, "joice_casa", "Separei o desenho antigo"), (7, "joice_passeio", "Gosto dessa sombra"), (8, "joice_casa", "Terminei uma sequ")]
         $ rw_cj_semana, rw_cj_poi, rw_cj_fala = caso
         $ chosen_job = "saude"
+        python:
+            for cid in AMIGOS_DATA:
+                setattr(store, "contato_" + cid, True)
         $ joice_apresentar()
         $ joice_entrada_semana, joice_convite_casa = 1, True
         $ set_time(*im_dados(rw_cj_semana)["inicio"])
