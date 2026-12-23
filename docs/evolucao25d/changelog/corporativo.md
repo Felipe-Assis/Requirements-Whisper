@@ -8,7 +8,8 @@
 
 | Data e hora (-03) | SHA | Cenas | Arquivos compartilhados tocados e o quê | Pendências |
 |---|---|---|---|---|
-| 2026-12-23 04:52 | este commit | co_14 | nenhum | nenhuma; filme olhado |
+| 2026-12-23 04:52 | este commit | co_15 | nenhum | nenhuma; filme olhado |
+| 2026-12-23 04:52 | `350af1e3` | co_14 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 04:52 | `bfa0854a` | co_13 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 04:52 | `36c1fcfc` | co_10 | nenhum | nenhuma; filme olhado |
 | 2026-12-23 04:52 | `2f88782c` | co_07 | nenhum | nenhuma; filme olhado |

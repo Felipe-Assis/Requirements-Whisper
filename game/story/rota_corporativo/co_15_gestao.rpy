@@ -26,19 +26,18 @@ label co_15_gestao:
     $ corp_foco("co_qualidade", 1.14, t=2.6)
     co_qualidade "Uma semana para código, uma para testes e CAB, e a janela logo depois. Quem quiser mudar de ideia, muda hoje."
 
-    $ cam25_sai()
+    show co_dev mesa_thinking at corp_mesa(930, 270, 0.33)
+    with dissolve
+
+    $ corp_foco("co_mentora", 1.10)
     if co_negociacao_opcao == "investigar_agora":
-        show co_dev mesa_thinking at corp_mesa(930, 270, 0.33)
-        with dissolve
         co_mentora "Antes, o acordo da semana passada. [NOME_CO_DEV], como foi a investigação do WhatsApp?"
         $ corp_foco("co_dev", 1.18, t=2.0)
         co_dev "Achei os dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. O jurídico pediu 20 dias."
         co_mentora "Então seguimos o combinado. Na janela da semana 8 entram a central e o piloto da equipe do [NOME_CO_SOLICITANTE]. A liberação para todos fica para a janela seguinte."
-        $ cam25_sai()
     else:
-        show co_dev mesa_neutral at corp_mesa(930, 270, 0.33)
-        with dissolve
         co_mentora "Antes, o acordo da semana passada: consulta e bloqueio primeiro, para todos. O WhatsApp fica para a próxima rodada, sem data."
+        show co_dev mesa_neutral at corp_mesa(930, 270, 0.33)
         $ corp_foco("co_dev", 1.18, t=2.0)
         co_dev "O [NOME_CO_SOLICITANTE] já me perguntou quando a gente começa a investigar. Respondi: depois da janela. Ele mandou um joinha."
     $ advance_minutes(20)
@@ -174,11 +173,11 @@ label co_15_gestao:
 
     $ set_time(14, 0)
     scene bg compasso_escritorio_tarde_ocupado
+    $ corp_foco(0.66, 1.14, t=0, y=0.4, desfoque=0)
     with fade
 
-    $ corp_foco(0.66, 1.12, t=6.0, y=0.4, desfoque=0)
+    $ cam25_sai(5.0)
     "{i}À tarde, a equipe escreve a RFC. Você cuida da seção de impacto: quem usa, quais tabelas o Compasso lê, o que acontece com a central se algo falhar.{/i}"
-    $ cam25_sai()
     show expression "images/artifacts/co_farol_arquitetura.png" as co_diagrama at artefato_tela
     with dissolve
     "{i}O diagrama da semana passada vai como anexo. Cada caixa ganha um responsável e um teste.{/i}"
@@ -190,9 +189,9 @@ label co_15_gestao:
     with corte_de_plano
     $ corp_foco("co_dev", 1.14, t=3.0)
     co_dev "Primeira RFC da sua vida? A minha voltou três vezes. Na terceira eu aprendi o que era plano de rollback."
-    $ cam25_sai()
     hide co_dev
     with dissolve
+    $ cam25_sai()
 
     # Resumo: ensaio de quarta à noite e sexta.
     $ set_time(22, 30)
