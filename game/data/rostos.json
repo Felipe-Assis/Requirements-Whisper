@@ -1779,15 +1779,15 @@
   "olhos": {
    "arquivo": "images/rostos/doutora_2__mesa_neutral__olhos.webp",
    "pos": [
-    1434,
-    237
+    1440,
+    311
    ]
   },
   "boca": {
    "arquivo": "images/rostos/doutora_2__mesa_neutral__boca.webp",
    "pos": [
-    1497,
-    413
+    1500,
+    412
    ]
   }
  },
@@ -1795,15 +1795,15 @@
   "olhos": {
    "arquivo": "images/rostos/doutora_2__mesa_positive__olhos.webp",
    "pos": [
-    1475,
-    320
+    1451,
+    295
    ]
   },
   "boca": {
    "arquivo": "images/rostos/doutora_2__mesa_positive__boca.webp",
    "pos": [
-    1537,
-    410
+    1539,
+    404
    ]
   }
  },
@@ -1811,15 +1811,15 @@
   "olhos": {
    "arquivo": "images/rostos/doutora_2__mesa_serious__olhos.webp",
    "pos": [
-    1474,
-    322
+    1467,
+    316
    ]
   },
   "boca": {
    "arquivo": "images/rostos/doutora_2__mesa_serious__boca.webp",
    "pos": [
-    1549,
-    423
+    1551,
+    428
    ]
   }
  },
