@@ -1,0 +1,99 @@
+[
+ {
+  "id": "lucas_serio",
+  "refs": [
+   "game/images/characters/developer_ai/thinking.png",
+   "game/images/characters/developer_ai/concentrated.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "As primeiras imagens são LUCAS: mantenha EXATAMENTE a identidade, o rosto, a pele, o cabelo, os acessórios, a roupa, a proporção, as cores e o traço. A última imagem é só referência de traço. POSE NOVA: de pé, corpo quase de frente, mochila no mesmo ombro; uma mão segura a alça da mochila, a outra desceu aberta ao lado do corpo, como quem parou no meio de um gesto. Expressão séria de quem percebeu um erro próprio: sobrancelhas franzidas e um pouco caídas, olhos abertos voltados para nós, boca FECHADA e reta. Corpo inteiro em pé, do topo da cabeça aos pés, vertical 1024x1536, figura com cerca de 1490 px de altura, pés a uns 22 px da base, braços inteiros dentro da imagem. Só essa pessoa. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. FUNDO: magenta puro e liso (#FF00FF) na imagem inteira, sem sombra no chão, sem halo, sem contorno claro, sem texto, sem logotipo, sem moldura."
+ },
+ {
+  "id": "lucas_mesa_serio",
+  "refs": [
+   "game/images/characters/developer_ai/mesa_neutral.png",
+   "game/images/characters/developer_ai/thinking.png"
+  ],
+  "prompt": "A imagem 1 é uma pose pronta de LUCAS sentado na cadeira azul. Refaça a MESMA imagem no mesmo enquadramento e tamanho, mesma cadeira, mesma roupa, mesma cabeça na mesma posição, mudando SOMENTE: (1) o rosto: sobrancelhas franzidas e preocupadas, olhos abertos, boca FECHADA e reta, sem sorriso; (2) as mãos: as duas apoiadas uma sobre a outra à frente do corpo, na altura da barriga, sem gesto de fala. A imagem 2 é o mesmo Lucas pensativo, para conferir o rosto. FUNDO: magenta puro e liso (#FF00FF) na imagem inteira, sem sombra no chão, sem halo, sem contorno claro, sem texto, sem logotipo, sem moldura."
+ },
+ {
+  "id": "vini_notebook",
+  "refs": [
+   "game/images/characters/st_ceo/neutral.png",
+   "game/images/characters/st_ceo/thinking.png",
+   "game/images/characters/st_ceo/mesa.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "As primeiras imagens são VINÍCIUS: mantenha EXATAMENTE a identidade, o rosto, a pele, o cabelo, os acessórios, a roupa, a proporção, as cores e o traço. A última imagem é só referência de traço. POSE NOVA: de pé, corpo em três quartos virado um pouco para a esquerda da imagem. Leva um notebook cinza ABERTO apoiado no antebraço esquerdo dele, contra o peito; vemos as COSTAS lisas da tampa (a tela está virada para ele, nenhuma tela visível para nós). A outra mão aberta, levantada na altura do ombro, no gesto de quem dá uma notícia boa. Sobrancelhas erguidas, olhos abertos, sorriso largo de orgulho com a boca ABERTA. Corpo inteiro em pé, do topo da cabeça aos pés, vertical 1024x1536, figura com cerca de 1490 px de altura, pés a uns 22 px da base, braços inteiros dentro da imagem. Só essa pessoa. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. FUNDO: magenta puro e liso (#FF00FF) na imagem inteira, sem sombra no chão, sem halo, sem contorno claro, sem texto, sem logotipo, sem moldura."
+ },
+ {
+  "id": "vini_notebook_serio",
+  "depends": "vini_notebook",
+  "refs": [
+   "game/images/characters/st_ceo/thinking.png"
+  ],
+  "prompt": "A imagem 1 é uma pose pronta de VINÍCIUS de pé com o notebook aberto no antebraço. Refaça a MESMA imagem, mesmo enquadramento, mesmo corpo, mesma roupa, mesmo notebook e cabeça na mesma posição e tamanho, mudando SOMENTE: (1) o rosto: parou de sorrir, sobrancelhas erguidas no meio e preocupadas, olhos abertos olhando para a tampa do notebook, para baixo, boca FECHADA; (2) o braço livre desceu, e a mão segura a borda do notebook. A imagem 2 é o mesmo personagem, para conferir o rosto. FUNDO: magenta puro e liso (#FF00FF) na imagem inteira, sem sombra no chão, sem halo, sem contorno claro, sem texto, sem logotipo, sem moldura."
+ },
+ {
+  "id": "rafa_celular",
+  "refs": [
+   "game/images/characters/amigo/neutral.png",
+   "game/images/characters/amigo/portrait.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "As primeiras imagens são RAFA: mantenha EXATAMENTE a identidade, o rosto, a pele, o cabelo, os acessórios, a roupa, a proporção, as cores e o traço. A última imagem é só referência de traço. POSE NOVA: de pé, bem ACORDADO, com o celular escuro encostado na orelha direita dele (mão direita, à esquerda da imagem); a outra mão aberta na altura da cintura, palma para cima, no gesto de quem não está entendendo. Sem caneca. Sobrancelhas: uma erguida; olhos bem abertos olhando para o lado; boca FECHADA de lado, desconfiada. Fones no pescoço, a mesma camiseta de futebol, a mesma calça de pijama listrada e os chinelos. Corpo inteiro em pé, do topo da cabeça aos pés, vertical 1024x1536, figura com cerca de 1490 px de altura, pés a uns 22 px da base, braços inteiros dentro da imagem. Só essa pessoa. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. FUNDO: magenta puro e liso (#FF00FF) na imagem inteira, sem sombra no chão, sem halo, sem contorno claro, sem texto, sem logotipo, sem moldura."
+ },
+ {
+  "id": "cg_duas_noites",
+  "refs": [
+   "game/images/characters/st_ceo/neutral.png",
+   "game/images/characters/st_techlead/neutral.png",
+   "game/images/characters/st_mobile/neutral.png",
+   "game/images/planos/startup_chegada_fundo.webp",
+   "game/images/cgs/c1.png"
+  ],
+  "prompt": "As imagens 1, 2 e 3 são os personagens: 1 = VINÍCIUS (cabelo castanho ondulado, colete verde-escuro acolchoado, camisa branca), 2 = OTÁVIO (homem negro de meia-idade, cabelo raspado grisalho, óculos, cardigã cinza, polo azul-marinho), 3 = DAVI (jovem de cabelo preto liso, moletom cinza com robô, fones pretos no pescoço). Copie com fidelidade rosto, pele, cabelo, roupa, proporção e traço. A imagem 4 é o COWORKING onde estão. A imagem 5 é só referência de acabamento: não copie a pessoa nem a composição. ILUSTRAÇÃO HORIZONTAL 16:9 (1672x941), cena única, manhã clara de sexta. Câmera na altura da mesa, em três quartos. Vinícius, no centro-direita, de pé e inclinado sobre a mesa alta de madeira, estende com orgulho um celular na direção de Davi e Otávio, sorriso largo, sobrancelhas erguidas; a tela do celular está virada PARA ELES, à esquerda, e nós vemos as COSTAS do aparelho. À esquerda, sentado, Davi se inclina para ver a tela, curioso, uma mão no queixo. Atrás de Davi, de pé, Otávio abaixa bem devagar uma caneca esmaltada branca de borda azul, olhando o celular por cima dos óculos, sério. Sobre a mesa: um notebook fechado e dois copos de café vazios. Atrás, o coworking em perspectiva funda, um pouco desfocado, com janelas em arco de venezianas verdes e luz de manhã entrando pela direita. Os três rostos entre 20% e 50% da altura; o terço de baixo da imagem é só tampo de mesa e corpo, sem nada importante, porque o texto do jogo cobre essa parte. Exatamente três pessoas; seis mãos no máximo, cinco dedos em cada; anatomia correta. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura, sem marca d'água."
+ },
+ {
+  "id": "cg_cartaz",
+  "refs": [
+   "game/images/characters/joice/casa_neutral.png",
+   "game/images/characters/joice/casa_positive.png",
+   "game/images/characters/favor_guto/neutral.png",
+   "game/images/characters/favor_guto/explicando.png",
+   "game/images/planos/g3/cozinha_mesa_fundo_noite.webp",
+   "game/images/cgs/c1.png"
+  ],
+  "prompt": "As imagens 1 e 2 são JOICE (cabelo preto cacheado comprido, cardigã verde de tricô, blusa clara, colar, brincos). As imagens 3 e 4 são GUTO (homem negro jovem, dreads curtos, barba curta, camiseta amarela listrada). Copie com fidelidade rosto, pele, cabelo, roupa, proporção e traço. A imagem 5 é a COZINHA da república à noite. A imagem 6 é só referência de acabamento: não copie a pessoa nem a composição. ILUSTRAÇÃO HORIZONTAL 16:9 (1672x941), cena única, noite, luz quente do lustre. Vista em três quartos por cima da ponta da mesa de madeira. Guto, à esquerda, sentado, bem concentrado, corta um papel vermelho com uma tesoura, a língua entre os lábios de tanto esforço, sobrancelhas franzidas. Joice, à direita, sentada ao lado dele, com o queixo apoiado na mão, olha o recorte dele e segura o riso, boca fechada; na outra mão, uma flor de papel vermelha meio torta. Na mesa, no centro, uma cartolina amarela em branco, retalhos de papel colorido, um tubo de cola e um pote com canetas. Atrás, a cozinha em perspectiva, um pouco desfocada, janela escura com luzes da cidade. Rostos entre 20% e 48% da altura; o terço de baixo é tampo da mesa com retalhos, sem nada importante. Exatamente duas pessoas, quatro mãos, cinco dedos em cada, anatomia correta. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura, sem marca d'água."
+ },
+ {
+  "id": "recortes",
+  "refs": [
+   "game/images/cgs/c1.png"
+  ],
+  "prompt": "A imagem anexada é só referência de paleta e acabamento, não copie nada dela. Folha QUADRADA 1024x1024 com SEIS recortes de papel colorido feitos à mão com tesoura, vistos de cima, em grade de 3 colunas por 2 linhas, bem separados, cada um centralizado na sua célula com bastante folga. Linha 1: (1) uma flor vermelha de cinco pétalas um pouco desiguais, miolo amarelo, caule verde e UMA folha torta, curvada para o lado errado; (2) uma panela grande azul-petróleo com duas alças, tampa e vapor recortado em papel claro; (3) uma colher de pau marrom em pé. Linha 2: (4) um caracol roxo de casca em espiral, corpo ocre; (5) um pudim de leite caramelo num pratinho branco, desenho normal de objeto e não recorte; (6) um pratinho de sobremesa branco vazio, desenho normal de objeto, visto do mesmo ângulo do pudim. Papel com borda clara fina da tesourada, textura leve e formas simples e reconhecíveis de longe. Contorno escuro com leve textura de lápis. FUNDO: magenta puro e liso (#FF00FF) na imagem inteira, sem sombra no chão, sem halo, sem contorno claro, sem texto, sem logotipo, sem moldura. Nenhum elemento roxo ou rosa pode ter a cor magenta do fundo."
+ },
+ {
+  "id": "grupo",
+  "refs": [
+   "game/images/characters/saude_npc_ivo/neutral.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "As imagens anexadas são só referência de traço: não copie as pessoas. Folha QUADRADA 1024x1024 em grade EXATA de 4 colunas por 4 linhas (células de 256x256), com OITO pacientes inventados de um grupo de apoio, adultos comuns brasileiros de várias cores de pele, cada um aparecendo DUAS vezes: na linha 1 (pessoas 1 a 4) e na linha 3 (pessoas 5 a 8) DE PÉ, corpo inteiro; na linha 2 (pessoas 1 a 4) e na linha 4 (pessoas 5 a 8) a MESMA pessoa, mesma roupa, SENTADA numa cadeira simples de madeira, de frente, corpo inteiro. Pessoas: 1 homem negro de 62 anos, cabelo grisalho curto, camisa azul de porteiro; 2 mulher branca de 65, coque grisalho, blazer verde-oliva de portaria; 3 homem pardo de 63, careca, bigode, dólmã branco de cozinheiro e avental; 4 homem branco de 42, barba curta, camisa vinho de porteiro; 5 homem pardo magro de 66, cabelo branco, óculos, suéter azul-acinzentado; 6 mulher negra de 41, lenço amarelo no cabelo, avental de cozinha; 7 mulher asiática-brasileira de 64, cabelo curto grisalho, avental verde; 8 homem negro de 45, cabeça raspada, camisa polo terracota. Em pé, cada figura tem cerca de 235 px de altura; sentada, cerca de 185 px, apoiada na mesma linha de base da célula. Cada figura centralizada na célula, sem invadir a vizinha. Expressão neutra e simpática. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista (sem textura de foto, sem anatomia detalhada) nem cartunesco (sem cabeça grande, sem olhos enormes). ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem textura, sem sardas, sem rugas, sem marcas de expressão; olhos com íris escura simples e um único brilho branco, cílios só como um traço grosso na pálpebra de cima, sem maquiagem desenhada; nariz como um traço curto; boca em forma simples, sem batom nem lábios detalhados; sobrancelhas como uma faixa escura grossa, que carrega a expressão. Barba, quando houver, como uma mancha lisa de um tom, sem fios. A idade aparece no formato do rosto, no cabelo e na roupa, não em detalhes do rosto. FUNDO: magenta puro e liso (#FF00FF) na imagem inteira, sem sombra no chão, sem halo, sem contorno claro, sem texto, sem logotipo, sem moldura."
+ },
+ {
+  "id": "blusa",
+  "refs": [
+   "game/images/characters/joice/casa_neutral.png",
+   "game/images/bg/quarto_noite.png"
+  ],
+  "prompt": "As imagens são só referência de traço e paleta: não desenhe a pessoa. ILUSTRAÇÃO VERTICAL 3:4 (1024x1365): uma foto de celular tirada de cima, de uma blusa caseira de algodão estendida sobre uma colcha clara. A blusa é amarelo-manteiga com florzinhas, bem costurada, e tem TRÊS MANGAS compridas idênticas: uma do lado esquerdo, uma do lado direito e UMA TERCEIRA saindo do meio da frente, abaixo da gola, estendida para baixo na frente da blusa. As três precisam ser contadas de relance, bem abertas e separadas. Em volta: uma fita métrica, uma tesoura de costura, alfinetes e um pedaço de papel de molde com linhas tracejadas, sem letras. Luz de janela de domingo à tarde. A graça está em a peça ser caprichada e errada. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura, sem marca d'água."
+ },
+ {
+  "id": "aviso",
+  "refs": [
+   "game/images/bg/mostra_auditorio.png"
+  ],
+  "prompt": "A imagem é só referência de traço e paleta. ILUSTRAÇÃO VERTICAL 3:4 (1024x1365): um mural de cortiça de faculdade visto bem de frente, com UMA folha de papel branca grande presa por quatro percevejos, ocupando do 12% ao 88% da largura e do 8% ao 92% da altura. A folha tem: no alto, uma tarja vermelha LISA e vazia de 14% da altura da folha; no meio, uma grande área em branco vazia; embaixo à esquerda, um quadrado de código de barras em blocos pretos e brancos (parecido com um código de celular, mas inventado); embaixo à direita, um carimbo circular azul borrado, com a tinta escorrida, sem letra nenhuma; na borda de baixo, uma fileira de tirinhas de papel cortadas para arrancar, uma delas já faltando. NENHUMA letra, número ou palavra em lugar nenhum: o texto será posto depois. Traço de visual novel do jogo: contorno escuro com leve textura de lápis, cores suaves e um pouco dessaturadas, sombras em um tom, sem aparência de foto. Sem texto legível, sem logotipo, sem moldura, sem marca d'água."
+ }
+]
