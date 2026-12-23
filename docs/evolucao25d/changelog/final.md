@@ -44,17 +44,18 @@ Uma imagem de cada pose nova (desde `e6563980`) foi posta ao lado de uma origina
 tamanho, e olhada em folha. A cor da pele foi medida entre os olhos e a boca. O tamanho do rosto em tela foi medido nos
 quadros do piloto e os pares mais desiguais foram olhados: a diferença vem da distância até a câmera.
 
-Reprovadas, sem correção nesta branch:
+Reprovadas na comparação e o que foi feito:
 
-| Pose | Motivo |
-|---|---|
-| `joice abraco_neutral` | mais magra que a do campus; está sendo refeita |
-| `joice notebook_neutral` (favor "Final, agora vai") | quadril e pernas mais finos que os da pose do campus |
-| `aline faixa` | cintura, quadril e saia mais estreitos |
-| `aline_banco` | cabelo puxado para o rosa e pele mais clara; o corpo está certo |
-| `developer_requirements recepcao` | pele mais clara e alaranjada que a original |
-| `developer_requirements entrevista_*` | pele mais clara, contorno mais grosso e tênis branco em vez de azul |
-| `favor_nina cadeira_*` | pele bem mais clara que a original |
-| `doutora_1 mesa_*` | calça e sapato pretos em vez de cáqui e marrom; a mesa cobre na cena 6 |
-| `nara mesa` | topo do cabelo cortado na borda da tela |
-| `co_legado chegada` | um pouco mais magro; caso de fronteira |
+| Pose | Motivo | Situação |
+|---|---|---|
+| `joice abraco_neutral` | mais magra que a do campus | em refação na branch de Joice |
+| `joice notebook_neutral` (favor "Final, agora vai") | quadril e pernas mais finos que os da pose do campus | em refação na branch de Joice |
+| `aline faixa` | cintura, quadril e saia mais estreitos | redesenhada |
+| `aline_banco` | cabelo puxado para o rosa e pele mais clara; o corpo está certo | só a cor corrigida |
+| `developer_requirements recepcao` | pele mais clara e alaranjada que a original | só a cor corrigida |
+| `developer_requirements entrevista_*` | pele mais clara, contorno mais grosso e tênis branco em vez de azul | redesenhada |
+| `favor_nina cadeira_*` | pele bem mais clara que a original | só a cor corrigida |
+| `doutora_1 mesa_*` | calça e sapato pretos em vez de cáqui e marrom; a mesa cobre na cena 6 | redesenhada |
+| `nara mesa` | topo do cabelo cortado na borda da tela | remontada sem o corte |
+| `co_legado chegada` | um pouco mais magro; caso de fronteira | redesenhada |
+| `doutora_2 mesa_*` | contorno mais grosso e pele mais viva que as da original | redesenhada |

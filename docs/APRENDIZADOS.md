@@ -117,3 +117,7 @@ Em 23/12/2026, uma suíte sem defeito terminou com `PermissionError` em `game/sa
 ## Nome de imagem repetido só aparece depois do merge
 
 Em 23/12/2026, dois grupos declararam `npc_roommate mesa` com artes diferentes. O Git juntou sem conflito e uma arte trocou a outra em silêncio. Depois de juntar branches, procure declarações repetidas de `image`, `define` e `label`, e rode `python tools/linhas_citadas.py --corrige`, porque as falas citadas em JSON mudam de linha.
+
+## Teste de pose fica para trás quando a cena ganha pose nova
+
+Em 23/12/2026, `cgs_ganchos`, `gestos_figurinos`, `gestos_figurinos_favores`, `preparacao_visual_cgs` e `corpos_favores` falharam depois da junção, e as cenas estavam certas: as listas esperavam poses e posições antigas. Ao trocar a pose de uma cena, procure o nome antigo em `game/tests/` e rode essas suítes no mesmo trabalho.

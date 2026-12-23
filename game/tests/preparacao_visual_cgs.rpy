@@ -272,7 +272,7 @@ testsuite preparacao_visual_cgs:
         python hide:
             x, y, w, h = renpy.get_image_bounds("favor_animal")
             renpy._rw_pv_gato = (int(x), int(y + h), int(w))
-        assert eval renpy._rw_pv_gato[1] == 735 and renpy._rw_pv_gato[2] <= 200
+        assert eval renpy._rw_pv_gato[1] == 692 and renpy._rw_pv_gato[2] <= 200
         click "Seguir o caminho sem se aproximar"
         advance until "Fim da cena de teste."
 
@@ -333,7 +333,7 @@ testsuite preparacao_visual_cgs:
         advance until "Ele recebeu decoração."
         pause 0.3
         assert eval FAVORES_DIAG.bg == {9: "favor_praca_manha", 15: "favor_praca_tarde", 19: "favor_praca_noite"}[hora]
-        assert eval FAVORES_DIAG.joice == "joice campus_neutral" and renpy.showing("joice")
+        assert eval favor_joice_roupa() == "campus" and campus_joice_pose("celular") == "joice celular_neutral" and renpy.showing("joice")
         screenshot rw_insp.cap("campus_segundo_passeio_h" + str(hora))
         advance until "Fim da cena de teste."
         assert eval favor_historia_valor("campus_avesso", "segundo_passeio") is True
