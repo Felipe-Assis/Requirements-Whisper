@@ -46,6 +46,14 @@ label scene_17b_resumos_ia:
     developer_coding "Por enquanto, volta para a anotação, que está certa. E a gente te devolve uma regra que dê para testar."
     $ cam25_sai()
 
+    doutora_2 "(chamada) E você, [player_name]? Já colou num chat desses uma coisa que não devia?"
+    menu (tipo="conversa"):
+        "A Dra. Nathalia espera a sua resposta."
+        "Já. Só fui pensar nisso depois":
+            doutora_2 "(chamada) Então não fui só eu. Não conserta nada, mas é um alívio, viu?"
+        "Ainda não, mas podia ter sido eu":
+            doutora_2 "(chamada) Podia mesmo. Eram onze da noite, eu estava cansada, e a página estava ali, aberta."
+
     developer_ai "Bora testar com uma ficha inventada? Assim a gente vê onde dá errado sem expor ninguém."
     hide doutora_2
     with dissolve
@@ -128,7 +136,7 @@ label scene_17b_hoje:
     doutora_2 "(chamada) Tá, e hoje? Eu tenho grupo às cinco."
 
     menu (tipo="trabalho", questao="sa_ia_ok_hoje"):
-        "O que a Dra. Nathalia faz hoje?"
+        developer_ai "E aí, [player_name]? O que você diz para ela fazer hoje?"
         "Continuar usando, mas tirando o nome dos pacientes antes de colar.":
             $ decisao("sa_ia_ok_hoje", False)
             show developer_coding thinking at sa_lugar(right_zoom)
@@ -150,7 +158,7 @@ label scene_17b_hoje:
         show developer_ai mesa serious at sa_lugar(left_zoom)
         developer_ai "Falta uma coisa que nenhuma ferramenta resolve. Catorze anotações já saíram daqui. Quem precisa saber disso?"
         menu (tipo="trabalho", questao="sa_ia_ok_hoje"):
-            "O que vem primeiro?"
+            "O que você responde a Lucas?"
             "Parar, contar à encarregada de dados o que já foi enviado e pedir a ela um ambiente aprovado." (ajuda=True, orientacao=_("Dado de saúde já saiu do Instituto. Quem cuida dos dados precisa saber o que foi enviado para decidir o próximo passo. E a médica precisa de um caminho para pedir a ferramenta do jeito certo, não só de um “não pode”.")):
                 $ sa_ia_ok_hoje = True
 
@@ -168,7 +176,7 @@ label scene_17b_requisito:
     $ cam25_sai()
 
     menu (tipo="trabalho", questao="sa_ia_ok_requisito"):
-        "O que precisa estar escrito no pedido?"
+        developer_coding "Escreve comigo, [player_name]. O que precisa estar no pedido?"
         "Mostrar em cima do texto o aviso \"gerado por IA, pode conter erros\".":
             $ decisao("sa_ia_ok_requisito", False)
             doutora_2 "(chamada) Eu já sei que pode ter erro. O que eu não sei é onde ele está. Com esse aviso eu teria lido do mesmo jeito, cansada."
@@ -184,7 +192,7 @@ label scene_17b_requisito:
         show developer_ai mesa concentrated at sa_lugar(left_zoom)
         developer_ai "Como foi que a gente achou o erro do adesivo? Foi lendo a anotação ao lado do resumo. E se a tela já mostrasse os dois?"
         menu (tipo="trabalho", questao="sa_ia_ok_requisito"):
-            "Como fica o pedido?"
+            "O que você responde a Lucas?"
             "Cada frase mostra de que trecho da anotação saiu, e o resumo só entra no prontuário assinado pela médica." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Frase sem trecho da anotação aparece marcada, e rascunho sem assinatura não entra no prontuário: as duas coisas podem ser testadas, e fica claro quem responde pelo texto.")):
                 $ sa_ia_ok_requisito = True
 

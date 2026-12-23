@@ -45,6 +45,13 @@ label st_16b_duas_noites:
     show st_mobile sentado at st_lugar("digitando")
     show st_ceo notebook at st_lugar("atras")
     with dissolve
+    st_ceo "E você, [player_name]? Se recebesse bolsa, ia usar?"
+    menu (tipo="conversa"):
+        "Vinícius vira a tela para você."
+        "Ia, sim. Eu também ficaria abrindo o banco toda hora":
+            st_ceo "Está vendo, pessoal? Não era só eu, meu!"
+        "Antes eu ia querer saber o que ele faz com o meu telefone":
+            st_ceo "Ele guarda para mandar o aviso. Acho que é só isso. Boa pergunta, eu não fui olhar."
     $ cam25_foco(0.42, 0.36, 1.12, t=1.8)
     st_mobile "Eu gostei. Já me inscrevi. Só que... Vinícius, eu estou vendo o telefone da Bia."
     st_ceo "Como assim, vendo?"
@@ -77,7 +84,7 @@ label st_16b_duas_noites:
 # Decisão 1: a lista está aberta agora.
 label st_16b_lista:
     menu (tipo="trabalho", questao="st_vc_ok_lista"):
-        "A lista está aberta para quem tiver o link. O que fazer agora?"
+        st_techlead "A lista está aberta para quem tiver o link. O que você faria agora, [player_name]?"
         "Pôr uma senha na página, manter o aviso no ar e revisar com calma na segunda.":
             $ decisao("st_vc_ok_lista", False)
             "{i}A IA põe a senha em um minuto. A página inicial agora pede senha.{/i}"
@@ -100,7 +107,7 @@ label st_16b_lista:
         show st_techlead neutral at st_lugar("perto")
         st_techlead "Já me aconteceu parecido, com uma planilha. O que ajudou foi separar: o que a gente fecha agora, o que a gente guarda para entender e quem precisa saber."
         menu (tipo="trabalho", questao="st_vc_ok_lista"):
-            "Então, o que vocês fazem?"
+            "O que você responde a Otávio?"
             "Tirar o app do ar, guardar a lista fechada, olhar os acessos na hospedagem e chamar a Tainá." (ajuda=True, orientacao=_("Primeiro, a lista para de ficar exposta. Depois é preciso saber o que aconteceu enquanto ela esteve aberta, sem apagar o que ajuda a descobrir. E quem decide sobre os dados das pessoas precisa estar na conversa.")):
                 $ st_vc_ok_lista = True
 
@@ -140,7 +147,7 @@ label st_16b_codigo:
     $ cam25_sai()
 
     menu (tipo="trabalho", questao="st_vc_ok_codigo"):
-        "O que fica do \"Caiu?\"?"
+        st_ceo "E você, [player_name]? O que você guardaria do \"Caiu?\"?"
         "A ideia. O aviso entra na lista de pedidos e é refeito com teste e com alguém que leia o código." (ajuda=True, orientacao=_("O protótipo já mostrou que o problema existe. Para ir ao ar com dado de verdade, alguém precisa entender o código, testar e responder por ele. Pode ser com ajuda de IA.")):
             $ st_vc_ok_codigo = True
             $ decisao("st_vc_ok_codigo", True)
@@ -160,7 +167,7 @@ label st_16b_codigo:
         show st_mobile sentado at st_lugar("digitando")
         st_mobile "Pensa na tela que a IA fez para mim ontem. Por que aquela eu pude usar?"
         menu (tipo="trabalho", questao="st_vc_ok_codigo"):
-            "O que muda de um caso para o outro?"
+            "O que você responde a Davi?"
             "Alguém leu, testou e responde pelo código. O aviso da bolsa pode ser refeito assim, mais para a frente." (ajuda=True, orientacao=_("O protótipo já mostrou que o problema existe. Para ir ao ar com dado de verdade, alguém precisa entender o código, testar e responder por ele. Pode ser com ajuda de IA.")):
                 $ st_vc_ok_codigo = True
 

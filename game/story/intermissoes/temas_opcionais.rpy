@@ -31,9 +31,15 @@ label im_saude_s5_trinta_testes:
     "{i}Você lê o primeiro. Ele cadastra uma pessoa e confere se a tela não deu erro.{/i}"
     show developer_test serious at sa_lugar(center_zoom)
     developer_test "Isso! Nenhum deles abre a ficha depois para ver se ela existe. Eles testam se o botão aperta."
-    developer_test "Eu quase mandei para o Joseph dizendo que estava tudo coberto. Fiquei com vergonha só de pensar."
+    developer_test "Eu quase mandei para o Joseph dizendo que estava tudo coberto. E você, o que faria com esses trinta?"
+    menu (tipo="conversa"):
+        "César espera a sua resposta."
+        "Jogaria fora e começaria de novo":
+            developer_test "Eu pensei nisso! Mas os nomes estavam bons. Quem nomeia bem já me adiantou metade, não acha?"
+        "Aproveitaria os que desse para consertar":
+            developer_test "Foi o que eu fiz. E sabe quantos deu?"
     show developer_test confident at sa_lugar(center_zoom)
-    developer_test "Aproveitei quatro e refiz o final. Agora, todo teste novo, eu quebro o código antes e vejo se ele reclama. Se não reclama, para que ele serve?"
+    developer_test "Ficaram quatro, com o final refeito. Agora, todo teste novo, eu quebro o código antes e vejo se ele reclama. Se não reclama, para que ele serve?"
     hide developer_test
     with dissolve
     $ cam25_sai()
@@ -68,6 +74,13 @@ label im_startup_s7_conselho:
     st_mobile "Pô. Eu achei que você ia gostar. O que você queria que ele fizesse?"
     show st_estudante neutral at planos_posicao(left_zoom)
     st_estudante "Eu queria abrir e o total estar certo. O que cortar, eu já sei. Eu só não sei quanto sobrou."
+    st_estudante "E você, ia querer um desses no seu celular?"
+    menu (tipo="conversa"):
+        "Bia e Davi esperam a sua resposta."
+        "Ia, se fosse eu que pedisse":
+            st_estudante "Pois é. Aí eu também ia. Chato é ele se meter sem ninguém chamar."
+        "Não. Eu também só quero o total certo":
+            st_mobile "Dois a zero. Tá bom, eu sei perder."
     st_mobile "Tá. Então isso aqui fica no meu celular. E, se um dia entrar, vem desligado, e só liga quem quiser."
     hide st_mobile
     with dissolve
@@ -95,6 +108,13 @@ label im_corporativo_s5_robo_da_fila:
     co_supervisora "A empresa está estudando um atendente automático. Quase um terço das ligações é para trocar senha. Essas ele poderia pegar."
     show co_solicitante thinking at corp_pos(1420, 0.58) behind co_neusa
     co_solicitante "Se ele souber onde está o meu chamado, eu falo com ele, né? Se não souber, eu quero a Neusa."
+    co_solicitante "E você? Se o seu computador parasse agora, ia querer falar com quem?"
+    menu (tipo="conversa"):
+        "Edson pergunta para você."
+        "Com o robô, se fosse só trocar a senha":
+            co_solicitante "É, para senha eu também falo com ele. Só não me deixa preso lá."
+        "Com uma pessoa":
+            co_solicitante "Fala para eles, então! Comigo eles acham que é implicância."
     co_supervisora "Foi o que eu escrevi. Ele tem duas tentativas. Na terceira, passa para uma pessoa, com tudo o que você já contou."
     "{i}Neusa pergunta quem escreve as respostas do robô. Rosângela demora um pouco.{/i}"
     show co_supervisora thinking at corp_pos(1070, 0.60) behind co_neusa
@@ -134,7 +154,14 @@ label im_corporativo_s6_explica_a_linha:
     show co_dev mesa_thinking at corp_mesa(1215, 225, 0.33)
     "{i}Kauã procura o nome no banco. Procura de novo, sem acento.{/i}"
     co_dev "Não existe. Ela inventou a tabela! E eu ia escrever um teste em cima disso."
-    co_legado "O resto está certo. O prazo vem de um arquivo que o Osvaldo deixava na rede, em 2009. Isso não está escrito em lugar nenhum, então ela não tinha como saber."
+    co_dev "Você também ia acreditar nela, [player_name]? Ou só eu?"
+    menu (tipo="conversa"):
+        "Kauã espera a resposta com a mão no cabelo."
+        "Ia. O texto dela é convincente":
+            co_dev "Obrigado! 213 linhas certas e uma inventada. Como é que eu ia desconfiar?"
+        "Eu teria procurado a tabela antes":
+            co_dev "É. São dez segundos no banco. Eu nem pensei nisso."
+    co_legado "O resto está certo. O prazo vem de um arquivo que o Osvaldo, que trabalhava comigo e já se aposentou, deixava na rede em 2009. Isso não está escrito em lugar nenhum, então ela não tinha como saber."
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
     $ corp_foco("co_dev", 1.14)
     co_dev "Vou continuar usando, porque me poupou um dia. Mas cada linha que ela explicar eu confiro no banco. E agora vou escrever o que você falou do arquivo."
@@ -160,5 +187,13 @@ label biblioteca_livro_que_nao_existe:
     "Bibliotecário" "Acontece quase toda semana. Ela junta um nome de verdade com um título que parece de verdade. Do que é o seu trabalho?"
     "Aluna" "Filas em posto de saúde. É para amanhã."
     "Bibliotecário" "Sobre isso a gente tem. Estante quatro, e dois artigos que dá para abrir daqui. Vem, eu te mostro como procurar pelo assunto."
-    "{i}Ela apaga a citação do trabalho e vai atrás dele, com o caderno aberto.{/i}"
+    "{i}Ela passa pela sua mesa e para.{/i}"
+    "Aluna" "Você ouviu, né? Isso já aconteceu com você?"
+    menu (tipo="conversa"):
+        "Ela está um pouco sem graça."
+        "Já. Agora eu procuro o título antes de citar":
+            "Aluna" "Vou fazer isso hoje mesmo. Tenho mais seis para conferir."
+        "Ainda não, mas eu também teria acreditado":
+            "Aluna" "Tinha até número de página! Quem inventa número de página?"
+    "{i}Ela apaga a citação do trabalho e segue o bibliotecário até as estantes, com o caderno aberto.{/i}"
     return

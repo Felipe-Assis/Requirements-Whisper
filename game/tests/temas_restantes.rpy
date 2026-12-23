@@ -386,6 +386,11 @@ testsuite temas_restantes:
         screenshot rw_insp.cap("saude_2_chamada")
         run Rollback()
         pause until screen "say"
+        advance until screen "choice"
+        if eval hoje == "Parar por enquanto":
+            click "Já. Só fui"
+        else:
+            click "Ainda não"
         advance until screen "mj_tela"
         click id "mj_pular"
         advance until "Agora o texto. Conferi"
@@ -439,6 +444,11 @@ testsuite temas_restantes:
         advance until "Duas noites, meu"
         pause 0.8
         screenshot rw_insp.cap("startup_2_ilustracao")
+        advance until screen "choice"
+        if eval lista == "Tirar do ar":
+            click "Ia, sim"
+        else:
+            click "Antes eu ia"
         advance until "Eu gostei. Já me inscrevi"
         pause 0.8
         screenshot rw_insp.cap("startup_3_lista")
@@ -477,18 +487,26 @@ testsuite temas_restantes:
         assert eval "st_extra_prototipo" in registros and registros_contagem() == rw_antes
 
     testcase cartaz_cena:
-        parameter (rota, vai) = [("saude", True), ("startup", True), ("corporativo", False)]
+        parameter (rota, vai, conhece) = [("saude", True, True), ("startup", True, False), ("corporativo", True, False), ("corporativo", False, True), ("saude", False, False)]
+        $ contato_favor_guto = conhece
         $ rw_tr.rota(rota)
         $ rw_antes = len(aprendizagem)
         run Call("rw_tr_sub", "momentos_da_semana", 6)
         advance until screen "choice"
         if eval vai:
             click "Ir até a cozinha"
+            if eval not conhece:
+                advance until "Eu sou o Guto"
+                pause 0.6
+                screenshot rw_insp.cap("cartaz_cena_0_apresentacao")
             advance until "Está bonito, Guto"
             pause 0.8
             screenshot rw_insp.cap("cartaz_cena_1")
             advance until screen "choice"
-            click "Perguntar a Joice"
+            if eval rota == "saude":
+                click "Que me perguntassem"
+            else:
+                click "Com o meu nome"
             advance until "Vocês espalham papel"
             pause 0.8
             screenshot rw_insp.cap("cartaz_cena_2_ilustracao")
@@ -515,11 +533,21 @@ testsuite temas_restantes:
         pause 0.3
         screenshot rw_insp.cap("momento_1_mangas_perto", maior)
         click id "momento_foto_voltar"
+        advance until screen "choice"
+        if eval maior:
+            click "Usaria, com"
+        else:
+            click "Só se der"
         advance until "Fim do trecho."
         run Call("rw_tr_sub", "momento_mudei_de_numero")
         advance until "Meu primo trocou de número"
         pause 0.8
         screenshot rw_insp.cap("momento_2_rafa", maior)
+        advance until screen "choice"
+        if eval maior:
+            click "Espera. Você"
+        else:
+            click "Liga para ele"
         advance until screen "momento_contatos"
         click id "momento_ligar_novo"
         pause 0.3
@@ -543,18 +571,31 @@ testsuite temas_restantes:
         assert eval momento_pudim["vez"] == 2 and renpy.get_screen("momento_pudim_mesa") is not None
         screenshot rw_insp.cap("momento_3_pudim_c", maior)
         click id "pudim_seguir"
+        advance until screen "choice"
+        if eval maior:
+            click "Para dividir"
+        else:
+            click "Só depois"
         advance until "Fim do trecho."
         run Call("rw_tr_sub", "momentos_da_semana", 4)
         advance until "somou a luz"
         pause 0.4
         screenshot rw_insp.cap("momento_4_formula", maior)
+        advance until screen "choice"
+        if eval maior:
+            click "Blz!"
+        else:
+            click "Valeu por"
         advance until "Fim do trecho."
         run Call("rw_tr_sub", "momentos_da_semana", 5)
         advance until screen "momento_aviso_papel"
         click id "aviso_endereco"
         pause 0.3
         screenshot rw_insp.cap("momento_5_aviso", maior)
-        click id "aviso_tirinha"
+        if eval maior:
+            click id "aviso_tirinha"
+        else:
+            click id "aviso_passar"
         advance until "Fim do trecho."
         # Cada um passa uma vez só, sem mexer no relógio, em registros ou em decisões.
         assert eval momentos_vistos == ["mangas", "numero", "pudim", "formula", "aviso"]
@@ -563,7 +604,7 @@ testsuite temas_restantes:
         advance until "Fim do trecho."
 
     testcase conversas_opcionais:
-        parameter aceita = [True, False]
+        parameter (aceita, outra) = [(True, False), (True, True), (False, False)]
         $ rw_tr.rota("saude", 5)
         $ im_mostrar_local({"poi": "praca"})
         run Call("rw_tr_sub", "im_saude_s5_trinta_testes")
@@ -573,6 +614,11 @@ testsuite temas_restantes:
             advance until "Nenhum deles abre a ficha"
             pause 0.6
             screenshot rw_insp.cap("conversa_cesar")
+            advance until screen "choice"
+            if eval outra:
+                click "Aproveitaria"
+            else:
+                click "Jogaria fora"
         else:
             click "Deixar para depois"
         advance until "Fim do trecho."
@@ -586,6 +632,11 @@ testsuite temas_restantes:
             advance until "ela mandou eu cortar"
             pause 0.6
             screenshot rw_insp.cap("conversa_bia_davi")
+            advance until screen "choice"
+            if eval outra:
+                click "Não. Eu também"
+            else:
+                click "Ia, se fosse"
         else:
             click "Deixar os dois"
         advance until "Fim do trecho."
@@ -599,6 +650,11 @@ testsuite temas_restantes:
             advance until "eu quero a Neusa"
             pause 0.6
             screenshot rw_insp.cap("conversa_rosangela_edson")
+            advance until screen "choice"
+            if eval outra:
+                click "Com uma pessoa"
+            else:
+                click "Com o robô"
         else:
             click "Voltar para os modelos"
         advance until "Fim do trecho."
@@ -612,6 +668,11 @@ testsuite temas_restantes:
             advance until "Que tabela"
             pause 0.6
             screenshot rw_insp.cap("conversa_kaua_jorge")
+            advance until screen "choice"
+            if eval outra:
+                click "Eu teria procurado"
+            else:
+                click "Ia. O texto"
         else:
             click "Deixar os dois"
         advance until "Fim do trecho."
@@ -625,6 +686,8 @@ testsuite temas_restantes:
         advance until "mas ele nunca escreveu"
         pause 0.4
         screenshot rw_insp.cap("conversa_livro")
+        advance until screen "choice"
+        click "Já. Agora eu"
         advance until "Fim do trecho."
         assert eval livro_inexistente_visto
 

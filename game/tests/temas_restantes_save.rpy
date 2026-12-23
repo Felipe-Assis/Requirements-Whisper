@@ -3,6 +3,11 @@
 # Rode com o mesmo --savedir exclusivo. Os trechos novos precisam entrar no caminho do save antigo.
 testsuite temas_restantes_save:
     enabled False
+    setup:
+        $ renpy._rw_tr_pular = persistent.im_pular
+    teardown:
+        $ persistent.im_pular = renpy._rw_tr_pular
+        $ del renpy._rw_tr_pular
     before testcase:
         python hide:
             import renpy.test.testsettings as ts

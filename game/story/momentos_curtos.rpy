@@ -53,6 +53,13 @@ label momento_tres_mangas:
     window auto
     joice "(mensagem) O texto era ótimo. Tinha até dica de tecido"
     joice "(mensagem) Eu tava prendendo a do meio e pensei: ué, falta braço?"
+    joice "(mensagem) Vc usaria?"
+    menu (tipo="conversa"):
+        "Joice espera a sua resposta."
+        "Usaria, com orgulho":
+            joice "(mensagem) Kkkk então a próxima é sua. Me manda sua medida. Pera, das três mangas ou das duas?"
+        "Só se der para guardar o celular na do meio":
+            joice "(mensagem) Testei agora, cabe! Cabe o carregador tb 😅"
     joice "(mensagem) Vou usar em casa msm. Mas da próxima eu leio o molde inteiro antes de cortar o pano"
     hide joice
     with dissolve
@@ -108,9 +115,15 @@ label momento_mudei_de_numero:
     $ cam25_foco(0.60, 0.34, 1.10, t=2.4)
     "{i}[NOME_NPC_ROOMMATE] entra no quarto com uma caneca na mão. O café já esfriou.{/i}"
     npc_roommate "E aí, você ainda está de pé? Meu primo trocou de número e bateu o carro. Ele precisa de quatrocentos reais agora."
-    npc_roommate "É a foto dele, é o jeito dele. Ele até me chamou de Rafinha."
+    npc_roommate "É a foto dele, é o jeito dele. Ele até me chamou de Rafinha. Eu mando, né?"
+    menu (tipo="conversa"):
+        "[NOME_NPC_ROOMMATE] já está com o aplicativo do banco aberto."
+        "Espera. Você ouviu a voz dele?":
+            npc_roommate "Não. Ele disse que está sem áudio. Pô, falando assim fica esquisito."
+        "Liga para ele antes, só para ter certeza":
+            npc_roommate "Ele pediu para não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca."
     $ cam25_sai()
-    "{i}Ele tira o celular do bolso e te entrega. O número antigo do primo ainda está salvo.{/i}"
+    "{i}Ele te entrega o celular para você escolher o número. O antigo, do primo, ainda está salvo.{/i}"
     window hide
     call screen momento_contatos
     window auto
@@ -211,7 +224,13 @@ label momento_o_pudim:
     call screen momento_pudim_mesa
     window auto
     $ momento_pudim = {}
-    "Colega" "Tá, o pudim eu não testei. Eu só tinha testado com almoço."
+    "Colega" "Tá, o pudim eu não testei. Eu só tinha testado com almoço. Você usaria, mesmo assim?"
+    menu (tipo="conversa"):
+        "Ele parece querer saber de verdade."
+        "Para dividir igual, usaria":
+            "Colega" "Então hoje ninguém pede sobremesa."
+        "Só depois que ele aprender o que é um pudim":
+            "Colega" "Eu ia ter que ensinar pudim, suco e metade de coxinha."
     "{i}Vocês fazem a conta do pudim de cabeça. Leva uns dez segundos.{/i}"
     "Colega" "Para dividir igual, entre nós quatro, ele serve. Se eu fosse passar para outras pessoas, ia ter que ler o que ele fez. E eu não li nada."
     scene black
@@ -308,6 +327,12 @@ label momento_a_formula:
     with dissolve
     npc_roommate "(mensagem) a IA me deu uma fórmula pra planilha das contas. Funcionou de primeira 😂"
     npc_roommate "(mensagem) só agora eu vi q ela somou a luz do mês passado. Te cobrei 30 a mais, já devolvi, blz?"
+    menu (tipo="conversa"):
+        "O que você responde a [NOME_NPC_ROOMMATE]?"
+        "Blz! Como vc descobriu?":
+            npc_roommate "(mensagem) somei no papel pq achei caro. O papel ganhou 😂"
+        "Valeu por devolver! Confere o mês q vem tb":
+            npc_roommate "(mensagem) pode deixar, agora eu olho linha por linha. São só nove kkk"
     hide npc_roommate
     scene black
     with dissolve
@@ -322,15 +347,18 @@ label momento_o_aviso:
     scene bg campus_sala_dia
     with dissolve
     "{i}No fim da semana, na sala de estudo da faculdade. Duas pessoas olham um papel novo no mural, e uma delas já está com o celular na mão.{/i}"
+    "Estudante" "Oi, você é daqui também? Isso é verdade? Eu paguei tudo e aqui diz que cancelam hoje."
     window hide
     call screen momento_aviso_papel
     window auto
     if _return == "tirinha":
         "{i}Você arranca uma tirinha e leva até a secretaria. A atendente compara com um papel dela e balança a cabeça.{/i}"
-        "Atendente" "Esse não é nosso. Obrigada por trazer, eu já aviso o pessoal."
+        "Atendente" "Esse não é nosso. Que bom que você trouxe, eu já aviso o pessoal."
         "{i}Quando você volta, alguém já está tirando o cartaz do mural.{/i}"
+        "Estudante" "Era falso mesmo? Eu ia pôr a senha. Ainda bem que você apareceu."
     else:
-        "{i}Você avisa os dois que o endereço está estranho e segue para a aula.{/i}"
+        "{i}Você mostra o endereço, com uma letra sobrando, e diz que não apontaria o celular para aquilo.{/i}"
+        "Estudante" "Nossa, eu nem li o endereço. Vou passar na secretaria antes da aula."
         "{i}Na volta, uma pessoa da secretaria já está tirando o cartaz do mural.{/i}"
     "{i}Na segunda-feira, há outro papel no lugar: \"A secretaria não cancela matrícula por cartaz. Dúvidas no balcão, das 9h às 18h\".{/i}"
     scene black
@@ -393,7 +421,7 @@ screen momento_aviso_papel():
             text_size (tam + 2)
             default_focus 10
             action Return("tirinha")
-        textbutton __("Avisar os dois e seguir"):
+        textbutton __("Responder que parece falso"):
             id "aviso_passar"
             style "co_porta_botao"
             text_size (tam + 2)
