@@ -231,7 +231,7 @@ label joice_projeto_corporativo:
         scene bg cafe_torre_terreo_noite
     show joice campus_neutral at g1_pe(560, 0.60)
     with fade
-    "{i}[NOME_JOICE] espera perto do balcão, com um saquinho de botões na mão. Pela porta de vidro entra [NOME_CO_SOLICITANTE], de colete e capacete debaixo do braço.{/i}"
+    "{i}[NOME_JOICE] espera no café do térreo, com o bolso da jaqueta cheio de botões. Pela porta de vidro entra [NOME_CO_SOLICITANTE], de colete e capacete debaixo do braço.{/i}"
     show co_solicitante retorno at g1_vem(860, 0.34, 1180, 0.62)
     with surge_g1
     co_solicitante "Fala, [player_name]! Vim da rua. Cinco minutos de ar-condicionado e eu volto para o trânsito."
@@ -262,7 +262,7 @@ label joice_projeto_corporativo:
     show joice campus_positive
     $ cam25_foco(0.52, 0.32, z=1.18, t=2.4)
     joice "Falando em peça, a alça do seu colete está por um fio. Tenho agulha na bolsa. Posso?"
-    "{i}Três minutos depois, a alça está firme. [NOME_JOICE] corta a linha e devolve o colete.{/i}"
+    "{i}Ele nem precisa tirar o colete. Três minutos depois, a alça está firme e [NOME_JOICE] corta a linha.{/i}"
     show joice campus_neutral
     joice "Alça esquerda costurada com linha dupla. Puxa para ver se prendeu."
     show co_solicitante retorno_positive at g1_pe(1180, 0.62)
