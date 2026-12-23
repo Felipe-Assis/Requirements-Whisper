@@ -34,10 +34,10 @@ label co_04_preparacao:
     co_mentora "Nove em trinta. Quase um terço. Quem abriu esses chamados não sabe o que foi feito. E a central também não."
     co_mentora "Na quarta a gente entrevista a [NOME_CO_SUPERVISORA], supervisora da central, e o [NOME_CO_SOLICITANTE], que abre chamado toda semana."
     co_mentora "Num legado, a preparação começa descobrindo o que o sistema faz de verdade."
-    $ cam25_sai()
 
     show co_legado neutral at corp_chega(1290, 0.70) behind co_mentora
     with dissolve
+    $ cam25_sai()
     co_legado "Ouvi meu nome? Não ouvi, mas ouvi \"SGC\". Dá no mesmo."
     "{i}[NOME_CO_LEGADO] para ao lado da mesa, com a caneca de 2008 nas duas mãos.{/i}"
 
@@ -98,9 +98,9 @@ label co_04_preparacao:
     "\"Senhor, aqui diz que foi resolvido, mas não diz o que fizeram. Vou abrir outro chamado para perguntar.\""
     "{i}Em uma hora, seis ligações. Nenhuma era um problema novo. Todas eram perguntas sobre um problema antigo.{/i}"
 
-    $ cam25_foco(0.42, y=0.25, z=1.12)
     show co_mentora serious at corp_pos(985, 0.56)
     with dissolve
+    $ cam25_foco(0.42, y=0.25, z=1.12)
     co_mentora "Eu fazia exatamente isso em 2004. Só mudou a cor das abas."
     hide co_mentora
     with dissolve
