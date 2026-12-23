@@ -9,6 +9,8 @@
 #     show co_dev neutral at corp_pos(1240, 0.55)              # x na tela e distância (zoom)
 #     show co_dev neutral at corp_chega(1240, 0.55)            # vem andando da porta do lugar
 #     show co_legado mesa_neutral at corp_mesa(520, 250, 0.33) # sentado: x, topo da cabeça, zoom
+#     $ corp_foco("co_legado", 1.16)                           # câmera 2.5D em quem fala; cam25_sai() volta
+#     with corp_corte      # troca de plano com a mesma pessoa nos dois: não funde duas poses
 # A altura dos pés sai da distância: mudar só o zoom faria a pessoa flutuar.
 # O rosto de quem fala tem 110 px a partir de zoom 0.55 (0.50 com a câmera aproximada).
 # Composição por cena e motivos: docs/evolucao25d/corporativo.md.
@@ -17,6 +19,7 @@
 image bg torre_reuniao_ilha = "images/planos/torre_ilha_fundo.webp"
 image bg sala_servidores_neide = "images/planos/servidores_neide_fundo.webp"
 image bg central_atendimento_baia = "images/planos/central_baia_fundo.webp"
+image bg central_atendimento_baia_poente = "images/planos/central_baia_poente_fundo.webp"
 image bg copa_torre_maquina = "images/planos/copa_maquina_fundo.webp"
 image bg sala_arquivo_mesa = "images/planos/arquivo_mesa_fundo.webp"
 image bg refeitorio_torre_mesa = "images/planos/refeitorio_mesa_fundo.webp"
@@ -56,14 +59,22 @@ image co_qualidade ilha_serious = "images/characters/co_qualidade/ilha_serious.p
 image co_legado ilha_neutral = "images/characters/co_legado/ilha_neutral.png"
 image co_legado ilha_thinking = "images/characters/co_legado/ilha_thinking.png"
 image co_legado ilha_serious = "images/characters/co_legado/ilha_serious.png"
-image co_neusa baia = "images/characters/figurantes_corp/neusa.png"
+# Neusa fala sem Character: o nome da fala diz quando a boca mexe.
+image co_neusa baia = rosto_vivo("images/characters/figurantes_corp/neusa.png", "co_neusa", '"Neusa"')
 image co_paulo baia = "images/characters/figurantes_corp/paulo.png"
 
 image co_legado apoiado = "images/characters/co_legado/apoiado.png"
 image co_qualidade quadro = "images/characters/co_qualidade/quadro.png"
 image co_dev celular = "images/characters/co_dev/celular.png"
 
+# Dissolver entre dois planos com a mesma pessoa mostraria mãos e rosto em dobro. Aqui um plano
+# some antes de o outro entrar. Com gente diferente (ou ninguém) vale o corte_de_plano.
+define corp_corte = Fade(0.16, 0.0, 0.34, color="#141c26")
+
 init 2 python:
+
+    # O que está escrito no quadro acompanha o fundo na câmera 2.5D.
+    CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("quadro_corp",)
 
     # Plano aberto: horizonte, quanto o pé desce por unidade de zoom e a porta por onde se chega.
     for _corp_piso, _corp_porta, _corp_fundos in (
@@ -86,6 +97,7 @@ init 2 python:
         ("torre_reuniao_ilha", (367, 1271), (1000, 0.24), "torre_ilha"),
         ("sala_servidores_neide", (389, 1271), (420, 0.22), "servidores_neide"),
         ("central_atendimento_baia", (356, 1052), (860, 0.30), "central_baia"),
+        ("central_atendimento_baia_poente", (356, 1052), (860, 0.30), "central_baia_poente"),
         ("copa_torre_maquina", (367, 1200), (440, 0.30), "copa_maquina"),
         ("refeitorio_torre_mesa", (367, 1095), (1080, 0.26), "refeitorio_mesa"),
         ("refeitorio_torre_mesa_meio", (367, 1095), (840, 0.26), "refeitorio_mesa_meio"),
@@ -106,6 +118,9 @@ init 2 python:
             "esquerda": (560, 0.62), "centro": (960, 0.62), "direita": (1320, 0.58)}}
         if _corp_movel:
             CENARIO_PLANOS[_corp_fundo]["meio"] = "images/planos/%s_meio.webp" % _corp_movel
+            # Quanto o móvel fica à frente das pessoas para a câmera 2.5D. Na ilha e na baia a
+            # pessoa foi desenhada encostada no tampo: os dois andam juntos.
+            CENARIO_PLANOS[_corp_fundo]["meio_perto"] = 0.0 if _corp_movel.startswith(("torre_ilha", "central_baia")) else 170.0
     del _corp_piso, _corp_porta, _corp_fundos, _corp_fundo, _corp_movel
 
     def corp_pe(z):
@@ -119,6 +134,37 @@ init 2 python:
     def corp_pos(x, z):
         return planos_pessoa(x, corp_pe(z), z)
 
+    # Onde está o rosto na arte já desenhada no lugar.
+    CORP_ROSTOS = {"co_legado": 0.72, "co_qualidade": 0.27, "co_neusa": 0.38, "co_paulo": 0.36}
+
+    def corp_foco(alvo, z=1.14, t=1.4, y=None, desfoque=2.0):
+        """cam25_foco em alguém em cena (pela tag) ou num x da tela (0 a 1). Chamada de novo
+        com outra pessoa, a câmera desliza até ela."""
+        if isinstance(alvo, str):
+            x = CORP_ROSTOS.get(alvo, 0.5)
+            for tr in renpy.get_at_list(alvo, layer="master") or []:
+                x = getattr(getattr(tr, "context", None), "context", {}).get("x", x * config.screen_width) / float(config.screen_width)
+            alvo = x
+        if y is None:
+            # Mirar alto esconderia o móvel atrás da caixa de fala.
+            y = 0.47 if cenario_meio() else 0.34
+        cam25_foco(alvo, y=y, z=z, t=t, desfoque=desfoque)
+
+    def corp_movel_sincroniza():
+        """Com a câmera 2.5D ligada o móvel vai para mais perto que as pessoas e corre mais que elas."""
+        perto = cenario_plano().get("meio_perto")
+        if not perto or not renpy.showing("cenario_meio"):
+            return
+        ligada = bool(cam_ativo and cam25_camera)
+        if ligada == ("perto" in renpy.get_attributes("cenario_meio")):
+            return
+        nome = ("cenario_meio", "perto") if ligada else ("cenario_meio",)
+        renpy.hide("cenario_meio")
+        renpy.show(nome, what=Image(cenario_meio()), zorder=MEIO_ZORDER,
+                   at_list=[corp_movel_perto(perto)] if ligada else [corp_movel_volta(perto)] if cam25_camera and cam_tempo(1) else [])
+
+    config.start_interact_callbacks.append(corp_movel_sincroniza)
+
     def corp_ponta(x):
         """De pé na outra ponta da mesa comprida: o tampo cobre as pernas."""
         return planos_pessoa(x, 835, 0.48)
@@ -129,10 +175,14 @@ init 2 python:
         return corp_vai_andando(x, corp_pe(z), z)
 
     def corp_plano(nome):
-        """Corta para um plano próximo do escritório na luz da hora (telas, janela ou quadro).
+        """Corta para um plano próximo na luz da hora (telas, janela, quadro ou baia da central).
         Usado no tempo livre, em que o relógio varia; depois dele vem o with corte_de_plano."""
         cam25_corta()
         renpy.scene()
+        if nome == "central_atendimento_baia":
+            # A baia só tem dia e sol baixo.
+            renpy.show(("bg", nome + ("_poente" if store.game_hour >= 17 else "")))
+            return
         fundo = nome + "_" + time_period()
         # O quadro não tem arte à noite; o plano aberto tem a mesma câmera.
         renpy.show(("bg", fundo if renpy.has_image("bg " + fundo) else "compasso_escritorio_noite_ocupado"))
@@ -147,7 +197,7 @@ init 21 python:
     # O som é o do plano aberto do mesmo lugar.
     for _corp_novo, _corp_igual in (
         ("torre_reuniao_ilha", "torre_reuniao_dia"), ("sala_servidores_neide", "sala_servidores"),
-        ("central_atendimento_baia", "central_atendimento_tarde"), ("copa_torre_maquina", "copa_torre_tarde"),
+        ("central_atendimento_baia", "central_atendimento_tarde"), ("central_atendimento_baia_poente", "central_atendimento_tarde"), ("copa_torre_maquina", "copa_torre_tarde"),
         ("refeitorio_torre_mesa", "refeitorio_torre_tarde_ocupado"), ("refeitorio_torre_mesa_meio", "refeitorio_torre_tarde_ocupado"),
         ("sala_arquivo_mesa", "sala_arquivo_tarde"),
         ("compasso_escritorio_janela_manha", "compasso_escritorio_manha"), ("compasso_escritorio_janela_tarde", "compasso_escritorio_tarde"),
@@ -172,6 +222,20 @@ transform corp_vai_andando(x, y, z):
     subpixel True
     xanchor 0.5 yanchor 1.0
     ease 1.4 xpos x ypos y zoom z
+
+# zzoom: com a câmera parada o móvel tem o tamanho de sempre.
+transform corp_movel_perto(d):
+    subpixel True
+    xalign 0.5 yalign 0.5
+    zpos d zzoom True
+
+# Termina antes de cam25_sai desligar a perspectiva.
+transform corp_movel_volta(d):
+    subpixel True
+    xalign 0.5 yalign 0.5
+    zpos d zzoom True
+    ease 0.45 zpos 0.0
+    zzoom False
 
 # Quem está sentado: a arte vai até o quadril e o móvel da frente cobre o corte.
 transform corp_mesa(x, topo, z):

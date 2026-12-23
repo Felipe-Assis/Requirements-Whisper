@@ -12,7 +12,7 @@ Cada lugar tem um motivo próprio para a profundidade, tirado do texto da cena:
 |---|---|---|
 | Torre, reuniões | olhar ao longo da mesa, com gente dos dois lados | a mesa, em cunha, até a porta de vidro |
 | Servidores | corredor fundo e o rack bege que o texto descreve e a arte não tinha | a Tia Neide |
-| Arquivo | espiar a conversa pelo vão da estante | a mesa com a pasta aberta |
+| Arquivo | sentar à mesa do arquivo, com as estantes ao longe | a mesa com a pasta aberta |
 | Central | sentar ao lado de quem atende | a baia de Neusa ou Paulo, de perfil |
 | Copa | ver a dupla do lado de lá da máquina de expresso | a máquina que só funciona com tapa |
 | Refeitório | duas mesas em distâncias diferentes; depois, a mesa escolhida | as bandejas |
@@ -30,8 +30,8 @@ não disputar o mesmo cenário. A `co_12` já recebe a avenida em planos.
 
 **co_04, preparação.** Manhã: (a) plano da mesa de Valéria já aprovado; (b) monitores por trás. *Escolhida: (a), com
 Jorge chegando de longe.* Central: (a) corredor central com Valéria; (b) sentar ao lado de Neusa. *Escolhida: aberto na
-chegada e (b) nas ligações.* Arquivo: (a) os dois diante da estante; (b) vão da estante. *Escolhida: (b) enquanto
-Jorge acha a pasta, depois os três à mesa.*
+chegada e (b) nas ligações.* Arquivo: (a) os dois diante da estante; (b) vão da estante. *Escolhida: aberto na chegada
+e a mesa do arquivo quando Jorge acha a pasta; o vão da estante escondia quem fala.*
 
 **co_06, classificação.** (a) à mesa; (b) quadro sobre rodas no corredor do andar, Ingrid escrevendo e Valéria
 encostada mais atrás; (c) quadro de frente em tela cheia. *Escolhida: (b).* As colunas do quadro acompanham as respostas.
@@ -69,8 +69,11 @@ outro.* Servidores: Jorge e a Tia Neide. Na segunda, a central. Na saída, a equ
 
 **co_ensaio.** Quem ficou no ensaio vê o registro nos monitores, à noite, ou na mesa de Jorge.
 
-**Intermissões.** Oitenta conversas usam a mesma posição central. (a) uma arte por conversa; (b) um lugar por pessoa em
+**Intermissões.** As conversas usavam a mesma posição central. (a) uma arte por conversa; (b) um lugar por pessoa em
 cada cenário, com distância e altura tiradas da perspectiva e um objeto do próprio fundo na frente. *Escolhida: (b), com
-o plano próximo só onde o texto pede (central e arquivo).*
+o plano próximo só onde o texto pede (central, arquivo, copa, refeitório, servidores e escritório).*
 
-**Horários.** O plano próximo do Compasso ganha tarde e noite. A sala da torre é usada só de dia na rota.
+**Movimento.** A composição de cada cena serve ao movimento: fundo, pessoas e móvel são planos separados. A tabela por
+cena, com o momento do texto de cada um, está em `changelog/corporativo.md`.
+
+**Horários.** O plano próximo do Compasso ganha tarde, fim de tarde e noite; a baia da central, dia e fim de tarde. A sala da torre é usada só de dia na rota.

@@ -2504,6 +2504,31 @@
    ]
   }
  },
+ "images/characters/figurantes_corp/neusa.png": {
+  "olhos": {
+   "arquivo": "images/rostos/figurantes_corp__neusa__olhos.webp",
+   "pos": [
+    803,
+    430
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/figurantes_corp__neusa__boca.webp",
+   "pos": [
+    813,
+    521
+   ]
+  }
+ },
+ "images/characters/figurantes_corp/paulo.png": {
+  "olhos": {
+   "arquivo": "images/rostos/figurantes_corp__paulo__olhos.webp",
+   "pos": [
+    773,
+    375
+   ]
+  }
+ },
  "images/characters/helena/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/helena__neutral__olhos.webp",

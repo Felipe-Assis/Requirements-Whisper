@@ -363,5 +363,20 @@
    "staging/rostos/folha02.png"
   ],
   "prompt": "Edite a imagem anexada: uma folha 1024x1024 com cabeças de personagens de visual novel numa grade de 2 colunas por 2 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) os dois olhos fechados naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca trocada: se está ABERTA na imagem, fechada num sorriso leve, só com um traço, na mesma posição; se está FECHADA, aberta de leve como quem fala uma vogal curta, pequena, com interior escuro simples, na mesma posição. Barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Saída em 1024x1024."
+ },
+ {
+  "id": "central_tarde",
+  "refs": [
+   "staging/central_limpo/out.png",
+   "game/images/evolucao/interiores/farol_central_dia_ocupado.png"
+  ],
+  "prompt": "Edite a imagem 1 (central de atendimento, de manhã) para o FIM DA TARDE do mesmo dia: céu laranja e rosado com sol baixo atrás dos mesmos prédios nas janelas, luz laranja passando pelas persianas, faixas de sol alaranjadas no piso e nas divisórias, interior um pouco mais escuro e azulado na sombra. A imagem 2 é a mesma sala no fim da tarde, para o céu e a paleta; não copie as pessoas nem as telas dela. TUDO o mais continua IDÊNTICO, no mesmo lugar e tamanho de pixels: não mude ângulo nem objetos, não recentre, não corte. Mesmo traço. Sem pessoas, sem texto. Saída em 1672x941."
+ },
+ {
+  "id": "rostos_perfil",
+  "refs": [
+   "game/images/characters/figurantes_corp/neusa.png e paulo.png, recortados em folha de 2x2"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x1024 com cabeças de personagens de visual novel numa grade de 2 colunas por 2 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) o olho visível (as cabeças estão de PERFIL) fechado naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca trocada: se está ABERTA na imagem, fechada num sorriso leve, só com um traço, na mesma posição; se está FECHADA, aberta de leve como quem fala uma vogal curta, pequena, com interior escuro simples, na mesma posição. Microfone, fone, barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Saída em 1024x1024."
  }
 ]
