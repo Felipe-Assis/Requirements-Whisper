@@ -143,6 +143,9 @@ init 3 python:
          "text": _("Teste de caracterização registra o que o código faz hoje, certo ou errado. Escolha uma entrada real, rode o código, copie a saída para a verificação e dê ao teste o nome do comportamento ('rotina das 72 h fecha sem descrição'). Se o comportamento atual é um defeito, o teste o documenta e um registro de problema guarda a correção para depois, com RFC. A suíte vira uma rede: qualquer mudança que altere o comportamento acende um teste antes de chegar à central.")},
         {"id": "co_extra_parada", "title": _("Critério de parada"),
          "text": _("Critério de parada é a condição, combinada antes da janela, que manda voltar. Bom critério é medível ('zero registro corrompido'), tem dono (quem decide), tem hora limite (até quando dá para tentar) e diz qual passo volta (só a carga ou a janela toda). Saber quanto tempo cada volta leva faz parte do plano. Depois, registre: incidente se algo parou; problema se há causa a investigar.")},
+        # Vem da co_16b_incidente, não do tempo livre.
+        {"id": "co_extra_incidente", "title": _("Porta fechada, luz acesa"),
+         "text": _("Num incidente de segurança, a ordem ajuda mais que a pressa. Conter: bloquear a conta, trocar a senha e encerrar as sessões abertas. Guardar o registro: copiar antes de apagar ou desligar qualquer coisa. Avisar cedo quem decide, separando o que já se sabe do que falta saber. Recuperar: devolver o acesso à pessoa certa, confirmada por um caminho que a empresa já conhecia. Mudar a regra: a próxima madrugada não pode depender de alguém estar atento.")},
     ]
 
     ROUTES["corporativo"]["mentoria"] = {
