@@ -1,0 +1,417 @@
+{
+ "retratos": {
+  "daiana": {
+   "arquivo": "images/characters/developer_quality/serious.png",
+   "quem": "developer_quality",
+   "area": [
+    226,
+    0,
+    470
+   ]
+  },
+  "daiana_ri": {
+   "arquivo": "images/characters/developer_quality/positive.png",
+   "quem": "developer_quality",
+   "area": [
+    248,
+    0,
+    470
+   ]
+  },
+  "daiana_pensa": {
+   "arquivo": "images/characters/developer_quality/thinking.png",
+   "quem": "developer_quality",
+   "area": [
+    224,
+    0,
+    470
+   ]
+  },
+  "cesar": {
+   "arquivo": "images/characters/developer_test/enthusiastic.png",
+   "quem": "developer_test",
+   "area": [
+    374,
+    0,
+    421
+   ]
+  },
+  "lucas": {
+   "arquivo": "images/characters/developer_ai/positive.png",
+   "quem": "developer_ai",
+   "area": [
+    264,
+    0,
+    470
+   ]
+  },
+  "mateus": {
+   "arquivo": "images/characters/developer_security/serious.png",
+   "quem": "developer_security",
+   "area": [
+    277,
+    0,
+    421
+   ]
+  },
+  "otavio": {
+   "arquivo": "images/characters/st_techlead/neutral.png",
+   "quem": "st_techlead",
+   "area": [
+    308,
+    0,
+    330
+   ]
+  },
+  "davi": {
+   "arquivo": "images/characters/st_mobile/neutral.png",
+   "quem": "st_mobile",
+   "area": [
+    322,
+    0,
+    442
+   ]
+  },
+  "davi_pensa": {
+   "arquivo": "images/characters/st_mobile/thinking.png",
+   "quem": "st_mobile",
+   "area": [
+    265,
+    0,
+    463
+   ]
+  },
+  "taina": {
+   "arquivo": "images/characters/st_mentora/neutral.png",
+   "quem": "st_mentora",
+   "area": [
+    383,
+    79,
+    330
+   ]
+  },
+  "celina": {
+   "arquivo": "images/favores/personagens/celina_sessao_explicar.png",
+   "quem": "favor_celina",
+   "area": [
+    300,
+    10,
+    395
+   ]
+  },
+  "celina_confere": {
+   "arquivo": "images/favores/personagens/celina_sessao_conferir.png",
+   "quem": "favor_celina",
+   "area": [
+    294,
+    24,
+    395
+   ]
+  },
+  "ademar": {
+   "arquivo": "images/characters/favor_ademar/alternativo_neutral.png",
+   "quem": "favor_ademar",
+   "area": [
+    334,
+    0,
+    374
+   ]
+  },
+  "ademar_ri": {
+   "arquivo": "images/characters/favor_ademar/alternativo_reacao.png",
+   "quem": "favor_ademar",
+   "area": [
+    326,
+    0,
+    421
+   ]
+  }
+ },
+ "shiu": {
+  "planta": [
+   1536,
+   1024
+  ],
+  "grade": [
+   12,
+   8
+  ],
+  "olhos": {
+   "porta": [
+    30,
+    480
+   ],
+   "agua": [
+    769,
+    800
+   ]
+  },
+  "moveis": [
+   {
+    "alto": true,
+    "r": [
+     105,
+     12,
+     402,
+     119
+    ]
+   },
+   {
+    "alto": true,
+    "r": [
+     464,
+     270,
+     512,
+     738
+    ]
+   },
+   {
+    "alto": false,
+    "r": [
+     842,
+     92,
+     1336,
+     224
+    ]
+   },
+   {
+    "alto": false,
+    "r": [
+     842,
+     709,
+     1336,
+     840
+    ]
+   },
+   {
+    "alto": true,
+    "r": [
+     1012,
+     474,
+     1078,
+     538
+    ]
+   },
+   {
+    "alto": false,
+    "r": [
+     732,
+     885,
+     806,
+     1002
+    ]
+   },
+   {
+    "alto": true,
+    "r": [
+     28,
+     826,
+     176,
+     998
+    ]
+   },
+   {
+    "alto": false,
+    "r": [
+     1400,
+     391,
+     1520,
+     613
+    ]
+   },
+   {
+    "alto": true,
+    "r": [
+     548,
+     564,
+     780,
+     606
+    ]
+   }
+  ],
+  "solucao": {
+   "cesar": [
+    11,
+    0
+   ],
+   "lucas": [
+    4,
+    3
+   ],
+   "daiana": [
+    5,
+    1
+   ],
+   "balao": [
+    9,
+    2
+   ],
+   "bolo": [
+    11,
+    1
+   ],
+   "som": [
+    9,
+    4
+   ]
+  }
+ },
+ "lampada": {
+  "fios": {
+   "seu": [
+    330,
+    150
+   ],
+   "davi": [
+    545,
+    90
+   ]
+  }
+ },
+ "sombra": {
+  "tela": [
+   40,
+   108,
+   1240,
+   532
+  ],
+  "sala_tela": [
+   447,
+   177,
+   813
+  ],
+  "alturas": {
+   "caixa": [
+    20,
+    30,
+    50
+   ],
+   "rolo": [
+    12,
+    18,
+    30
+   ],
+   "guarda": [
+    28,
+    46,
+    76
+   ],
+   "chapeu": [
+    8,
+    12,
+    17
+   ],
+   "paleto": [
+    28,
+    42,
+    60
+   ]
+  },
+  "fases": [
+   {
+    "alvos": [
+     [
+      "caixa",
+      0,
+      3,
+      50,
+      49
+     ],
+     [
+      "rolo",
+      0,
+      2,
+      34,
+      75
+     ],
+     [
+      "rolo",
+      0,
+      2,
+      66,
+      75
+     ]
+    ]
+   },
+   {
+    "alvos": [
+     [
+      "guarda",
+      1,
+      3,
+      50,
+      40
+     ],
+     [
+      "caixa",
+      1,
+      2,
+      50,
+      79
+     ],
+     [
+      "rolo",
+      0,
+      1,
+      42,
+      58
+     ],
+     [
+      "rolo",
+      0,
+      1,
+      58,
+      58,
+      [
+       "chapeu",
+       0,
+       2
+      ]
+     ]
+    ]
+   },
+   {
+    "alvos": [
+     [
+      "paleto",
+      0,
+      3,
+      47,
+      67
+     ],
+     [
+      "rolo",
+      0,
+      2,
+      47,
+      31
+     ],
+     [
+      "chapeu",
+      0,
+      3,
+      47,
+      17
+     ],
+     [
+      "guarda",
+      0,
+      2,
+      57.5,
+      72
+     ]
+    ]
+   }
+  ],
+  "proporcao": {
+   "caixa_0": 2.412,
+   "caixa_1": 2.412,
+   "chapeu_0": 2.093,
+   "guarda_0": 0.207,
+   "guarda_1": 1.111,
+   "paleto_0": 0.784,
+   "rolo_0": 0.987,
+   "rolo_1": 0.154
+  }
+ }
+}

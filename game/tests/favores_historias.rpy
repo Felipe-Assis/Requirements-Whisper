@@ -64,6 +64,8 @@ init 998 python in rw_fh_piloto:
             renpy.end_interaction(valor)
         elif renpy.get_screen("cinema_quadro") or renpy.get_screen("versoes_comparar"):
             renpy.end_interaction(True)
+        elif store.rw_jogos.piloto():
+            renpy.end_interaction(store.rw_jogos.piloto()[1])
         elif renpy.get_screen("campus_mesa_montagem"):
             renpy.end_interaction(tuple(renpy.get_screen("campus_mesa_montagem").scope["ordem"]))
         elif menu:

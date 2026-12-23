@@ -138,6 +138,8 @@ init python:
         return Transform(base, fit="contain", xysize=(largura, altura))
 
     def epi_legenda(cid):
+        if cid == "s4" and jl_legenda_festa():
+            return __(jl_legenda_festa())
         return __(EPI_LEGENDAS.get(cid, EPI_LEGENDAS["quarto"]))
 
     def epi_prender(cid):
@@ -265,6 +267,11 @@ screen epilogo_quarto():
     for oid in ("notebook", "celular"):
         add Transform(quarto_objeto_imagem(oid), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12)):
             pos QUARTO_OBJETOS[oid]["pos"]
+
+    # A lâmpada queimada do varal da festa (st_14), com o número dela.
+    if jl_feitos.get("lampada"):
+        add Transform(jl_img("lampada_queimada"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12), rotate=78, ysize=70, fit="contain") pos (1745, 572) anchor (0.5, 0.5)
+        text str(jl_feitos["lampada"]["numero"]) size 22 color "#f4eee3" outlines [(2, "#0f1a22", 0, 0)] anchor (0.5, 0.5) pos (1688, 578)
 
     textbutton _("Notebook"):
         style "epi_etiqueta"

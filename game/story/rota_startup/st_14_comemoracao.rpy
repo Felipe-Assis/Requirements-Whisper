@@ -57,6 +57,7 @@ label st_14_comemoracao:
     hide st_qualidade
     with dissolve
 
+    call st_14_lampada from _jl_st_14_lampada
     $ advance_minutes(40)
     "{i}A pizza chega. Alguém derruba guaraná no deck, alguém ri alto demais, e por alguns minutos ninguém fala de prazo.{/i}"
 
@@ -150,6 +151,8 @@ label st_14_comemoracao:
     scene bg quarto_noite
     with fade
 
+    if jl_feitos.get("lampada"):
+        "{i}Você põe a lâmpada queimada na mesa, ao lado do notebook. Era a número [jl_feitos['lampada']['numero']] de dezesseis.{/i}"
     "{i}Em casa, você tira o tênis com cheiro de guaraná e se joga na cama. O celular vibra.{/i}"
     call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135
     show st_estudante portrait at retrato_remoto
@@ -169,4 +172,46 @@ label st_14_comemoracao:
 
     "{i}Fim da Semana 4\n\nComemorar é importante. Saber o que o número mede também.{/i}"
 
+    return
+
+# Convite para o jogo "A lâmpada que apagou" (scripts/mechanics/jogo_lampada.rpy). Volta com o varal aceso.
+label st_14_lampada:
+    $ rw_audio_ui("epilogo_interruptor")
+    scene bg startup_terraco_apagado
+    with dissolve
+    "{i}O varal pisca duas vezes e apaga inteiro. Sobram as luminárias da parede e a cidade lá embaixo.{/i}"
+    show st_techlead neutral at st_lugar("meio")
+    show st_mobile thinking at st_lugar("caixa")
+    with dissolve
+    $ cam25_foco(0.80, 0.34, 1.10, t=1.6)
+    st_mobile "Não fui eu. Eu só encostei na tomada, com muito carinho."
+    $ cam25_sai()
+    st_techlead "É cordão em série: queima uma, apagam todas. Tenho uma garra de teste na gaveta. Quer achar a queimada com a gente?"
+    menu (tipo="conversa"):
+        "Achar a lâmpada queimada com o time.":
+            hide st_techlead
+            hide st_mobile
+            with dissolve
+            call jl_lampada_jogo from _jl_st_14_lampada_jogo
+            scene bg startup_terraco_noite
+            show st_techlead neutral at st_lugar("meio")
+            show st_ceo neutral at st_lugar("caixa")
+            with dissolve
+            $ cam25_foco(0.80, 0.34, 1.08, t=1.6)
+            st_ceo "Luz de novo! Essa vai para o próximo pitch: a gente acha o problema antes de a pizza chegar."
+            $ cam25_foco(0.50, 0.36, 1.10, t=1.6)
+            st_techlead "Procurar defeito em programa é igual. A versão de segunda funciona, a de sexta não. Testa a de quarta."
+            $ cam25_sai()
+            hide st_ceo
+        "Deixar com [NOME_ST_TECHLEAD].":
+            st_techlead "Deixa comigo. São uns quatro testes."
+            hide st_mobile
+            hide st_techlead
+            with dissolve
+            $ rw_audio_sfx("cable_connect")
+            scene bg startup_terraco_noite
+            with dissolve
+            "{i}Quatro testes depois, o varal acende de novo. [NOME_ST_TECHLEAD] guarda a garra no bolso e a lâmpada queimada no lixo.{/i}"
+    hide st_techlead
+    with dissolve
     return

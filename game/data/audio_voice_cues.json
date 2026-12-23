@@ -277,7 +277,7 @@
     "text": "Concordo. Segunda isso entra na pauta. Hoje é dia de pizza.",
     "reaction": "concordancia",
     "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:75"
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:76"
   },
   {
     "character": "st_qualidade",
@@ -1004,7 +1004,7 @@
     "text": "Piada digna de deploy em sexta-feira à noite!",
     "reaction": "risada_curta",
     "reason": "Reage a piada de deploy de sexta.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:134",
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:139",
     "curation": "e7-20261114"
   },
   {

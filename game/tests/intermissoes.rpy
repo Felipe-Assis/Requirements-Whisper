@@ -516,7 +516,7 @@ testsuite intermissoes:
         # Isolamento: nada do caminho principal muda.
         assert eval registros_contagem()[0] == 0 and aprendizagem == {}
         assert eval 0 <= energia_semana <= 10
-        assert eval mentoria_passos[rota] == 5 and all(achievement_unlocked(a) for a in conquistas_extra())
+        assert eval mentoria_passos[rota] == 5 and all(achievement_unlocked(a) for a in conquistas_extra() if a["id"].startswith("mentoria_conq"))
         assert eval not any(a["id"].startswith("mentoria_conq") for a in route_achievements())
         assert eval len(pistas) > 0
         assert eval tempo_livre_resumo()["intermissoes"] == 8 and tempo_livre_resumo()["mentoria"] == (5, 5)
