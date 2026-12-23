@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 05:00 -03 | este commit | nenhuma (o jogo já tocava certo; faltava na consulta direta usada pelo teste da integração) | `game/logic/audio_local.rpy`: `rw_audio_resolve` traduz o plano para o fundo da sala | suítes e autopiloto em andamento
+2026-12-23 08:47 -03 | este commit | co_03 (cozinha) | `game/logic/audio_local.rpy`: os planos entram nas ligações de som na carga; `game/tests/seis_pontos_espaciais.rpy` e `tools/test_cronologia_quarto.py`: planos novos; cena `co_03`, só a cozinha | nenhuma
+
+2026-12-23 05:00 -03 | `333343fb` | nenhuma (o jogo já tocava certo; faltava na consulta direta usada pelo teste da integração) | `game/logic/audio_local.rpy`: `rw_audio_resolve` traduz o plano para o fundo da sala | suítes e autopiloto em andamento
 
 2026-12-23 04:56 -03 | `58c5b281` | 3, 6, 7, 10, 12, 14, 15, 16, 18, 18.2, 19 e 20 com save antigo; merge da main (`18c480a2`) | `tools/cenarios/fusoes.py`: reconhece `corte_com_gente` como corte. Novos: `game/logic/planos_save_antigo_saude.rpy`, `game/tests/compatibilidade_planos_saude.rpy` | suítes e autopiloto em andamento
 
@@ -113,6 +115,7 @@ Escolha por cena. "Aberto" é o cenário original:
 | 17, 18, 19 | aberto e bancada, em mais de um horário | trabalho à mesa; o aberto volta na passagem do dia |
 | 5, 21 | aberto do trajeto, ônibus ou ponto e mesa | o caminho faz parte do texto |
 | 4, 9, 13 e a casa nas rotas (co_03, co_08, co_12, st_03, st_12, st_15) | quarto aberto e escrivaninha; cozinha aberta e mesa quando há jantar | cenas curtas, uma troca por ambiente |
+| co_03 (cozinha) | Rafa à mesa; na reação ao horário da madrugada, a cozinha aberta com ele de pé | as poses originais `base_thinking` e `base_positive` tinham ficado sem uso; voltaram |
 | Tempo livre | cada conversa em um plano, o original ou o próximo | poucas falas: o plano varia entre visitas |
 
 Nenhum arquivo de arte foi apagado. Nas cenas, os planos novos entram ao lado do plano aberto original. As exceções,
@@ -123,6 +126,16 @@ feitas antes do pedido do dono de manter os originais (ele dispensou reverter):
 | 12, 14, 15, 16, 18 (dois pontos) e 20, fecho à noite | `escritorio_interior_noite` | `escritorio_noite_bancada` | variar o ângulo no fecho; não havia defeito. O aberto da noite continua no jogo vazio na cena 17 e com gente na 19 |
 | 21, volta para casa | `transito_tarde` | `onibus_tarde` | o texto diz "No ônibus, a cidade passa pela janela"; a rua continua na ida |
 | Tempo livre, sala de reuniões e consultório das médicas (dia e noite) | `sala_reunioes_tarde`, `escritorio_medica`, `saude_consultorio_noite` | os mesmos lugares, à mesa | defeito: a pessoa aparecia sobre o móvel. Os abertos seguem nas cenas 3, 6 e 21 |
+
+## Verificação final
+
+Feita em 23/12/2026, depois do merge da main (`18c480a2`).
+
+- Lint limpo. 727 testes Python passam.
+- Passaram no jogo: camera25d, rostos_vivos, cenario_frente, cenas_cafes, escritorios_profundidade, cena_olhar, cena_olhar_leva2, cgs, cgs_ganchos, cgs_final (com `RW_CGS_FINAL=1`), quadros_cena, direcao_cena, quarto_progresso, cronologia_semanal, narracao_continuidade, audio_cenarios, audio_direction, audio_local, audio_saidas, inspecao_arte, dispositivos, fachadas_transporte, presenca_elenco, figurinos, intermissoes, retornos_continuidade, retornos_pessoas, sa_cadastro_demonstracao, oficina_saude, evolucao_saude, mentoria_saude_sonia, rotas, ponta_a_ponta, reacoes_visuais, harmonizacao, planos_saude_carregado. As que passaram antes do merge (camera25d até quadros_cena, menos cgs_final) não foram repetidas.
+- Autopiloto até o epílogo, sem erro: saúde (primeira, última, aleatório 1), startup e corporativo (primeira).
+- Falhas que já existiam na base: revisao_aprendizagem (2 casos de Preferências com o guia) e seis_pontos_espaciais (12 casos; `polo_pauta` passa).
+- Falham no menu de trocar contato, que essas suítes não preveem: colega_jantar e gestos_figurinos (4 casos). Nada do que elas usam mudou aqui, mas não foram repetidas na base.
 
 ## Aprendizados
 
@@ -147,3 +160,5 @@ data | contexto | o que aconteceu | regra prática
 2026-12-23 | ler a posição de alguém logo depois de carregar | o transform do save ainda não rodou: `state.xpos` vem vazio, e ele não é o mesmo objeto que `left_zoom` | chamar `get_placement()` antes e comparar os valores, não o objeto; `xpos` vem como `position`, e a fração da tela está em `.relative`
 
 2026-12-23 | `python hide` em teste do Ren'Py | o bloco não enxerga o `parameter` do caso, e a lista do `parameter` é lida antes de qualquer `init` | passar o valor numa linha `$` e escrever a lista no próprio `parameter`
+
+2026-12-23 | pose trocada numa cena | ao sentar o Rafa na co_03, duas poses originais ficaram sem uso, e só o teste Python de figurinos avisou | rodar todos os testes Python (`python -m unittest discover -s tools`) antes de fechar o lote, e não só os do assunto

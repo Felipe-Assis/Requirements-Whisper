@@ -24,6 +24,10 @@ init 20 python:
     import collections as _rw_audio_collections
 
     RW_AUDIO = _rw_audio_json.loads(renpy.file("data/audio_local.json").read().decode("utf-8"))
+    # Plano próximo da mesma sala: usa o som dela (lista em cenas_saude.rpy).
+    RW_AUDIO["planos"] = RW_AUDIO_PLANOS
+    for _plano, _sala in RW_AUDIO_PLANOS.items():
+        RW_AUDIO["bindings"].setdefault(_plano, RW_AUDIO["bindings"][_sala])
     RW_AUDIO_ASSETS = RW_AUDIO["assets"]
     RW_AUDIO_CUES = _rw_audio_json.loads(renpy.file("data/audio_voice_cues.json").read().decode("utf-8"))
     RW_AUDIO_SFX_CUES = _rw_audio_json.loads(renpy.file("data/audio_sfx_cues.json").read().decode("utf-8"))
@@ -428,7 +432,6 @@ init 20 python:
         return "", .55, 1.
 
     def rw_audio_resolve(bg, route, label, stage=None, cinema=None, moment=None, activity=False, projection=None):
-        bg = RW_AUDIO_PLANOS.get(bg, bg)
         # As fachadas têm arte própria e compartilham o som do campus ou da rua.
         alias = {"bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
                  "bg fachada_instituto_manha": "bg fachada_instituto_tarde",
@@ -485,7 +488,7 @@ init 20 python:
         attrs = renpy.get_attributes("bg", layer="master")
         if attrs:
             fundo = "bg " + " ".join(attrs)
-            return RW_AUDIO_PLANOS.get(fundo, fundo)
+            return RW_AUDIO.get("planos", {}).get(fundo, fundo)
         # cenario_exibir conserva a identidade do local mesmo com displayable sem atributos.
         local = getattr(store, "cenario_local_ativo", None)
         if local and renpy.showing("bg", layer="master"):

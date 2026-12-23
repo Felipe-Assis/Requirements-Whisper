@@ -34,8 +34,13 @@ label co_03_casa_sem1:
     npc_roommate "E aí, [player_name]! Primeira semana em empresa grande. Conta: é só reunião mesmo?"
     call convivencia_trocar_contato("npc_roommate")
     "\"Tem reunião, sim\", você responde. \"E até mudança tem formulário. Para mexer no sistema, tem pedido, comitê e horário marcado de madrugada.\""
+    # Rafa se levanta para o café: volta o plano aberto, com ele de pé perto da geladeira.
+    scene bg cozinha_noite
+    show npc_roommate base_thinking at compasso_posicao(right_zoom)
+    with corte_com_gente
     npc_roommate "De madrugada? Que horror."
     "\"Lá, três linhas de código já zeraram um relatório da diretoria. Depois de ouvir essa história, o formulário até parece pouco.\""
+    show npc_roommate base_positive
     npc_roommate "Tá, me convenceu. Mas se pedirem formulário pra fazer café, você me avisa."
     hide npc_roommate
     with dissolve

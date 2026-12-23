@@ -16,6 +16,11 @@ label rw_espacial_varal:
     "Fim do varal espacial."
     return
 
+# O save é feito na primeira fala da cena: chega nela pelo roteiro, e não direto do teste.
+label rw_espacial_reuniao:
+    "Antes da reunião espacial."
+    jump scene_3_reuniao_inicial
+
 testsuite seis_pontos_espaciais:
     enabled False
     setup:
@@ -46,7 +51,7 @@ testsuite seis_pontos_espaciais:
     testcase polo_pauta:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
-        run Jump("scene_3_reuniao_inicial")
+        run Jump("rw_espacial_reuniao")
         advance until "Mais tarde, a equipe"
         assert eval renpy.showing("polo_pauta")
         run FileSave("pauta", page="espacial", confirm=False)

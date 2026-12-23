@@ -34,7 +34,7 @@ class CronologiaQuartoTests(unittest.TestCase):
     def test_aniversario_chega_ao_fim_do_dia_antes_dos_fundos_noturnos(self):
         frames = self.fundos("game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
             "    play music music_home_dreamy fadein 1.2", '    "{i}Mais tarde, em casa')
-        self.assertEqual([("bg escritorio_interior_noite", 18, 0), ("bg quarto_noite", 18, 0)], frames)
+        self.assertEqual([("bg escritorio_noite_bancada", 18, 0), ("bg quarto_noite", 18, 0)], frames)
 
     def test_codificacao_conserva_17_e_12_minutos_antes_dos_fundos(self):
         self.ns["set_time"](8, 11)
@@ -48,7 +48,7 @@ class CronologiaQuartoTests(unittest.TestCase):
         self.ns["set_time"](14, 0)
         frames = self.fundos("game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
             "    # Reflexão e aprendizado final", '    "{i}De volta ao quarto')
-        self.assertEqual([("bg transito_tarde", 14, 0), ("bg quarto_manha", 14, 0)], frames)
+        self.assertEqual([("bg onibus_tarde", 14, 0), ("bg quarto_manha", 14, 0)], frames)
 
     def test_startup_codificacao_define_hora_antes_do_fade(self):
         frames = self.fundos("game/story/rota_startup/st_16_codificacao.rpy",
