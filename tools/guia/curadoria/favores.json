@@ -931,6 +931,63 @@
           }
         ]
       }
+    },
+    {
+      "id": "favor-versoes_joice",
+      "texto": [
+        "Joice salvou a imagem pequena, feita para o celular, por cima do desenho original. A gráfica espera o arquivo grande para o painel da turma, e na barra da janela o nome termina em “final_agora_vai”.",
+        "No laboratório, vocês comparam o que ainda existe antes de mexer em qualquer coisa. A nuvem guarda a versão de ontem, mas também copiou o engano na mesma hora. Joice combina uma rotina de cópia num HD que não more na mesma mochila que o notebook.",
+        "No café, o teste mostra uma pasta esquecida. Em casa, cada versão ganha um recado que diz o que mudou e por quê."
+      ],
+      "quadros": [
+        {
+          "quadro": "favores-g/00052",
+          "legenda": "Joice entra com o notebook aberto e medo de fechar a janela."
+        },
+        {
+          "quadro": "favores-g/00061",
+          "legenda": "No monitor grande, o laço do ombro aparece desmanchado."
+        },
+        {
+          "quadro": "favores-g/00064",
+          "legenda": "A pasta mostra o arquivo de hoje, o de ontem e o do pen drive."
+        },
+        {
+          "quadro": "favores-g/00083",
+          "legenda": "No café, Joice ergue o HD da primeira cópia."
+        },
+        {
+          "quadro": "favores-g/00091",
+          "legenda": "O programa disse que terminou, mas os moldes ficaram de fora."
+        },
+        {
+          "quadro": "favores-g/00126",
+          "legenda": "A primeira versão de todas também ganha um recado."
+        }
+      ],
+      "objetos": [
+        {
+          "arte": "favores/objetos/versoes_etiqueta",
+          "nome": "Etiqueta bordada por Joice"
+        }
+      ],
+      "escolha": {
+        "pergunta": "Por onde começar sem piorar?",
+        "opcoes": [
+          {
+            "texto": "Parar de salvar e baixar a versão de ontem com outro nome",
+            "efeito": "A versão de ontem desce para a pasta ao lado da pequena, e nenhuma cobre a outra."
+          },
+          {
+            "texto": "Aumentar a imagem até o tamanho que a gráfica pediu",
+            "efeito": "Numa cópia de teste, o número de pontos sobe e o laço continua borrado, só que enorme. Vocês voltam ao histórico."
+          },
+          {
+            "texto": "Copiar a pasta do pen drive por cima e trocar tudo de uma vez",
+            "efeito": "Um aviso mostra nove arquivos mais novos que os do pen drive. Vocês cancelam, e nada é trocado."
+          }
+        ]
+      }
     }
   ]
 }

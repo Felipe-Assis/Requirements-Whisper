@@ -2985,6 +2985,89 @@
   },
   "percurso": "favores-c"
  },
+ "favor-versoes_joice-1": {
+  "arquivo": "game/story/favores/17_versoes_joice.rpy",
+  "linha": 28,
+  "hora": "15:30",
+  "quem": null,
+  "fala": "Joice entra com o notebook aberto no braço, como quem equilibra uma bandeja cheia.",
+  "cena": {
+   "joice": "notebook_neutral",
+   "servico_local": "",
+   "bg": "campus_sala_quadro"
+  },
+  "percurso": "favores-g"
+ },
+ "favor-versoes_joice-2": {
+  "arquivo": "game/story/favores/17_versoes_joice.rpy",
+  "linha": 51,
+  "hora": "15:30",
+  "quem": "Joice",
+  "fala": "Olha isso. Mil e oitenta pontos de largura. A gráfica vai imprimir em A2 e pediu sete mil. Ontem tinha.",
+  "cena": {
+   "versoes_tela": "",
+   "joice": "lab_neutral",
+   "servico_local": "",
+   "bg": "laboratorio_monitor"
+  },
+  "percurso": "favores-g"
+ },
+ "favor-versoes_joice-3": {
+  "arquivo": "game/story/favores/17_versoes_joice.rpy",
+  "linha": 56,
+  "hora": "15:30",
+  "quem": null,
+  "fala": null,
+  "cena": {
+   "versoes_tela": "",
+   "joice": "lab_thinking",
+   "servico_local": "",
+   "bg": "laboratorio_monitor"
+  },
+  "percurso": "favores-g"
+ },
+ "favor-versoes_joice-4": {
+  "arquivo": "game/story/favores/17_versoes_joice.rpy",
+  "linha": 115,
+  "hora": "17:00",
+  "quem": null,
+  "fala": "No café da esquina, Joice já escolheu a mesa. Quando vê você, ergue um HD pequeno como quem mostra um brinco novo.",
+  "cena": {
+   "joice": "hd_neutral",
+   "joice_movel": "",
+   "servico_local": "",
+   "bg": "cafe_esquina_tarde"
+  },
+  "percurso": "favores-g"
+ },
+ "favor-versoes_joice-5": {
+  "arquivo": "game/story/favores/17_versoes_joice.rpy",
+  "linha": 130,
+  "hora": "17:00",
+  "quem": "Joice",
+  "fala": "Os moldes ficam fora da pasta da coleção. O programa copiou exatamente o que eu pedi. Que decepção.",
+  "cena": {
+   "joice": "hd_thinking",
+   "joice_movel": "",
+   "servico_local": "",
+   "bg": "cafe_esquina_tarde"
+  },
+  "percurso": "favores-g"
+ },
+ "favor-versoes_joice-6": {
+  "arquivo": "game/story/favores/17_versoes_joice.rpy",
+  "linha": 204,
+  "hora": "19:05",
+  "quem": "Joice",
+  "fala": "A primeira de todas também ganhou recado: ‘aqui eu ainda não sabia’. Essa eu não quero perder.",
+  "cena": {
+   "versoes_tela": "",
+   "joice": "escrivaninha_positive",
+   "servico_local": "",
+   "bg": "joice_escrivaninha_noite"
+  },
+  "percurso": "favores-g"
+ },
  "final-epilogo-1": {
   "arquivo": "game/scripts/mechanics/epilogo_vivo.rpy",
   "linha": 241,

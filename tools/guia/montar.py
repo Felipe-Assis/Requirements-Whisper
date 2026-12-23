@@ -121,7 +121,7 @@ def retrato(pid):
 def ler_fundos():
     """nome do bg -> arquivo, lido das declarações `image bg`."""
     mapa = {}
-    for arq in sorted((RAIZ / "game/data").glob("*.rpy")):
+    for arq in sorted([*(RAIZ / "game/data").glob("*.rpy"), *(RAIZ / "game/ui/styles").glob("*.rpy")]):
         for nome, caminho in re.findall(r'^\s*image bg (\w+) = .*?"(images/[^"]+)"', arq.read_text(encoding="utf-8"), re.M):
             mapa[nome] = RAIZ / "game" / caminho
     return mapa
@@ -406,7 +406,8 @@ def favor(fid, dados):
         quando = f"Semana {a}" if a == b else f"Semanas {a} a {b}"
         passos.append(f'<li><strong>{t(p["titulo"])}</strong> <span>{quando}, {p["minutos"]} min, {t(MUNDO["MAPA_LUGARES"][p["lugar"]]["nome"])}</span></li>')
     ids = list(dict.fromkeys(i for q in qs for i in quem_esta(q["fato"]["cena"])))
-    return f'''<details class="cartaz" id="{c['id']}" name="cartaz"><summary>{img(cg(c['cg']))}<span class="cartaz-nome">{t(dados['titulo'])}</span>
+    capa = cg(c["cg"]) if "cg" in c else f"guia/cenas/{c['id']}-1.webp"  # favor sem ilustração: o primeiro print
+    return f'''<details class="cartaz" id="{c['id']}" name="cartaz"><summary>{img(capa)}<span class="cartaz-nome">{t(dados['titulo'])}</span>
 <span class="cartaz-resumo">{t(dados['resumo'])}</span></summary>
 <div class="cartaz-dentro">{palco(qs, c['id'], dados['titulo'])}<div class="cena-texto">{paragrafos(c['texto'])}
 {escolha(c.get('escolha'), c['id'])}{rostos(ids)}{coisas(c.get('objetos'))}</div><div class="passos"><h4>Etapas</h4><ol>{"".join(passos)}</ol></div></div></details>'''

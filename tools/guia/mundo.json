@@ -274,7 +274,7 @@
       "nome": "Sala de reuniões",
       "lugar": "predio_projeto",
       "sub": "3º piso · sala de reuniões (térreo = piso 1)",
-      "bg": "sala_reunioes_tarde",
+      "bg": "sala_reunioes_mesa_tarde",
       "abre": 1,
       "acoes": [
        "estudar"
@@ -320,8 +320,8 @@
       "nome": "Ambulatório do Instituto",
       "lugar": "instituto",
       "sub": "ambulatório",
-      "bg": "escritorio_medica",
-      "bg_noite": "saude_consultorio_noite",
+      "bg": "escritorio_medica_mesa",
+      "bg_noite": "saude_consultorio_mesa_noite",
       "abre": 2,
       "acoes": [
        "observar"
@@ -684,6 +684,16 @@
       "icone": "estudando"
      },
      {
+      "id": "favor_joice_mesa",
+      "nome": "Casa de Joice · escrivaninha",
+      "lugar": "casa_joice",
+      "sub": "só na visita combinada",
+      "bg": "joice_escrivaninha",
+      "abre": 1,
+      "acoes": [],
+      "icone": "programando"
+     },
+     {
       "id": "favor_quarto",
       "nome": "Seu quarto · mesa, parede e criado-mudo",
       "lugar": "republica",
@@ -769,10 +779,10 @@
        "doutora_2",
        "doutora_1"
       ],
-      "joice_cafe": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_cafe": [
        "joice"
       ]
      },
@@ -2035,6 +2045,16 @@
       "icone": "estudando"
      },
      {
+      "id": "favor_joice_mesa",
+      "nome": "Casa de Joice · escrivaninha",
+      "lugar": "casa_joice",
+      "sub": "só na visita combinada",
+      "bg": "joice_escrivaninha",
+      "abre": 1,
+      "acoes": [],
+      "icone": "programando"
+     },
+     {
       "id": "favor_quarto",
       "nome": "Seu quarto · mesa, parede e criado-mudo",
       "lugar": "republica",
@@ -2129,10 +2149,10 @@
        "st_estudante",
        "st_qualidade"
       ],
-      "joice_cafe": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_cafe": [
        "joice"
       ]
      },
@@ -3505,6 +3525,16 @@
       "icone": "estudando"
      },
      {
+      "id": "favor_joice_mesa",
+      "nome": "Casa de Joice · escrivaninha",
+      "lugar": "casa_joice",
+      "sub": "só na visita combinada",
+      "bg": "joice_escrivaninha",
+      "abre": 1,
+      "acoes": [],
+      "icone": "programando"
+     },
+     {
       "id": "favor_quarto",
       "nome": "Seu quarto · mesa, parede e criado-mudo",
       "lugar": "republica",
@@ -3582,10 +3612,10 @@
       "arquivo": [
        "co_legado"
       ],
-      "joice_cafe": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_cafe": [
        "joice"
       ]
      },
@@ -4465,6 +4495,12 @@
    "icone": "gui/favores/animais.svg",
    "alt": "Tigela com uma pequena onda de água",
    "resumo": "Revisar com Bento uma apresentação para conhecer Jujuba."
+  },
+  "versoes_joice": {
+   "titulo": "Final, agora vai",
+   "icone": "gui/favores/versoes_joice.svg",
+   "alt": "Três folhas empilhadas com uma seta de voltar",
+   "resumo": "Ajudar Joice a recuperar um desenho e a confiar na cópia de segurança."
   }
  },
  "FAVORES_HISTORIAS": {
@@ -5025,6 +5061,39 @@
      "energia": -1
     }
    ]
+  },
+  "versoes_joice": {
+   "label": "favor_historia_versoes_joice",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "O arquivo que encolheu",
+     "semana_min": 4,
+     "semana_max": 7,
+     "lugar": "predio_projeto",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "A cópia volta quando precisa?",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "cafe_esquina",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Um recado para cada versão",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "casa_joice",
+     "minutos": 30,
+     "energia": 0
+    }
+   ]
   }
  },
  "FAVORES_HISTORIAS_ITENS": {
@@ -5161,6 +5230,11 @@
    "nome": "Caderno de campo do Pátio Animal",
    "tipo": "proprio",
    "asset": "bento_caderno_campo"
+  },
+  "versoes_etiqueta": {
+   "nome": "Etiqueta bordada por Joice",
+   "tipo": "proprio",
+   "asset": "versoes_etiqueta"
   }
  },
  "ITENS_DESC": {
@@ -5837,6 +5911,11 @@
    "nome": "Renato Nakamura",
    "tag": "copa_renato",
    "cor": "#C6D5A1"
+  },
+  "favor_colega": {
+   "nome": "Colega da optativa",
+   "tag": "colega_optativa",
+   "cor": "#A9C7E8"
   },
   "developer_test": {
    "nome": "César",

@@ -41,6 +41,18 @@ FONTES = {
 }
 
 
+MEIO_CORPO = ("mesa", "ilha_", "sentad", "digitando", "bancada", "folhas_", "refeitorio_", "caderno", "selfie_", "recepcao")
+
+
+def cortada(arquivo):
+    """Pose de meio corpo, que no jogo fica atrás de um móvel: sozinha, mostra o corte."""
+    nome = arquivo.stem
+    if nome.startswith("cafe_"):
+        return arquivo.parent.name != "joice"  # só ela está inteira na cadeira do café
+    # Os sprites de rosto de perto e os figurinos antigos ficam em outras pastas.
+    return arquivo.parent.parent.name == "characters" and nome.startswith(MEIO_CORPO)
+
+
 def poses(pid):
     """[(roupa, arquivo)] dos sprites de corpo inteiro, com o figurino principal primeiro."""
     achados = []
@@ -49,7 +61,7 @@ def poses(pid):
             nome = arquivo.stem.removeprefix("lorena_").removeprefix("bia_").removeprefix(pid + "_") if pasta != "characters/" + pid else arquivo.stem
             for tirar in ("emily_", "jorge_", "celina_", "original_", "base_"):
                 nome = nome.removeprefix(tirar)
-            if nome == "portrait":
+            if nome == "portrait" or cortada(arquivo):
                 continue
             roupa = next((r for r in sorted(ROUPA, key=len, reverse=True) if r and (nome == r or nome.startswith(r + "_"))), "")
             expressao = nome[len(roupa):].strip("_") or "neutral"
