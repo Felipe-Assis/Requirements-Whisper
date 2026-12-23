@@ -56,7 +56,7 @@ testsuite cenario_frente:
 
     # O dono recusou as peças de borda em todos os cenários: só os refeitos em planos têm camada.
     testcase sem_barreira_no_resto:
-        assert eval set(CENARIO_FRENTE) == {"campus_sala_dia", "escritorio_chegada_perto", "quarto_manha", "transito_noite", "startup_coworking_chegada", "compasso_escritorio_chegada", "empresa_cafe_tarde_balcao", "refeitorio_tarde_perto", "torre_reuniao_mesa"}
+        assert eval set(CENARIO_FRENTE) == {"campus_sala_dia", "escritorio_chegada_perto", "quarto_manha", "transito_noite", "startup_coworking_chegada", "compasso_escritorio_chegada", "empresa_cafe_tarde_balcao", "refeitorio_tarde_perto", "torre_reuniao_mesa", "startup_coworking_mesa_tarde", "startup_coworking_mesa_noite"}
 
     testcase fundo_por_expressao:
         if not screen "main_menu":

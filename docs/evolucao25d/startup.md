@@ -71,10 +71,42 @@ em close. Escolhida: b.
 
 **st_03, st_08 e st_12** se passam no quarto, na cozinha e na rua, que são de outro grupo. Não mudam aqui.
 
-**Tempo livre (s01 a s08 e mentoria).** As conversas usam a escala do lugar onde acontecem, sem plano novo: uma pessoa
-de corpo inteiro na sala, na sala de vidro, no terraço ou no auditório, em pontos diferentes.
+**Tempo livre (s01 a s08 e mentoria).** As conversas usam a escala do lugar onde acontecem, sem plano novo. Os rótulos
+continuam dizendo esquerda, centro e direita; `planos_posicao` troca isso pelos pontos de cada lugar. Na sala de vidro,
+a mesa pintada foi recortada para a pessoa ficar atrás dela; no auditório, as duas fileiras da frente.
+
+O pitch da `st_18` ficou na coxia, com o palco escuro, e volta à plateia só quando os números aparecem no telão. O
+enquadramento que já existia para esse momento foi mantido.
+
+## Como usar
+
+`game/data/planos_startup.rpy` guarda os planos. A cena diz só o nome do lugar:
+
+```
+scene bg startup_coworking_janela
+show st_techlead neutral at st_lugar("atras")
+show st_mobile sentado at st_lugar("digitando")
+with corte_de_plano
+```
+
+- `st_anda("porta", "perto")`: a pessoa entra andando entre dois pontos. Com transições desligadas, já aparece no fim.
+- `st_montinhos`, `st_vidro_triagem`, `st_vidro_desenho` e `st_quadro_ciclo`: o que está escrito na parede ou no quadro.
+- `st_demoday_luz`: escurece o fundo e as cadeiras da frente juntos.
+- Quem fala não usa lugar com escala menor que 0,48: o rosto ficaria com menos de 110 px.
+- As poses sentadas acabam na coxa e só servem atrás de uma mesa. Numa cena à mesa a pose não troca a cada fala;
+  a boca e os olhos continuam vivos.
+
+Para ver um plano com pessoas sem abrir o jogo:
+
+`python tools/cenarios/planos_startup.py <staging> --previa saida.jpg casarao_reuniao_mesa frente=st_estudante/sentada`
 
 ## Poses novas
 
 Tainá escrevendo no quadro e sentada; Davi sentado e digitando de lado; Lorena sentada com o tablet e colando um
 papel; Otávio sentado e apoiado na mureta; Vinícius debruçado na mesa; Bia sentada com o celular.
+
+Escala do corpo antes de caber em 1024x1536, para o rosto sair do tamanho do elenco: Tainá sentada 0,56 e no quadro
+0,985; Davi sentado 0,54 e digitando 0,53; Lorena sentada 0,51 e com o papel 0,94; Otávio sentado 0,55 e na mureta
+0,98; Vinícius na mesa 0,53; Bia sentada 0,55. As sardas da Lorena foram postas por script, porque a geração as perdeu.
+
+Foram 30 imagens no Codex: 18 de cenário (fundos, móveis e horários), 10 de pose e 2 folhas de rosto.

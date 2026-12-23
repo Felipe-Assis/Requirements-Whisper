@@ -1,0 +1,231 @@
+[
+ {
+  "id": "quadro-fundo",
+  "refs": [
+   "game/images/bg/casarao_reuniao_dia.png"
+  ],
+  "prompt": "Imagem 1: a sala de reuniões de um casarão antigo no Rio, vista de frente e chapada. Reenquadre o MESMO lugar, com os mesmos materiais (parede creme com moldura no teto, porta dupla de vidro com caixilho verde e azulejo do corredor atrás, quadro branco vazio, três quadrinhos de moldura dourada, planta alta, piso de madeira em espinha de peixe, janela em arco com cortina creme), como um plano de cinema com MUITA profundidade. CÂMERA: três quartos, de quem está de pé na ponta da sala perto da janela, olhos a 1,45 m, horizonte a 40% da altura, grande-angular suave, dois pontos de fuga. A parede do QUADRO BRANCO vem do canto do fundo, a 30% da largura, e cresce com força até a borda DIREITA: o quadro branco grande, vazio e limpo ocupa de 42% a 70% da largura e de 14% a 46% da altura, em perspectiva; depois dele, já maiores, os três quadrinhos e a planta cortada pela borda direita. A parede da PORTA vem do canto até a borda ESQUERDA: a porta dupla verde de vidro, meio aberta, entre 5% e 24% da largura, com o corredor de azulejos e luz atrás. SEM mesa e SEM cadeiras: só o piso livre em perspectiva até a base. Luz de manhã entrando por trás da câmera, à direita, em faixas diagonais no piso e na parede. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "quadro-meio",
+  "refs": [
+   "staging:quadro-fundo",
+   "game/images/bg/casarao_reuniao_dia.png"
+  ],
+  "prompt": "Imagem 1: uma sala vista em três quartos, sem móveis. Imagem 2: a mesa de vidro com estrutura azul-escura e as cadeiras azuis de rodinha dessa sala. Desenhe SOMENTE a mesa e três cadeiras, como ficariam na câmera, na perspectiva e na luz da imagem 1. A MESA de tampo de vidro esverdeado e fosco, OPACO o bastante para esconder o que está atrás, foge em DIAGONAL: a quina mais próxima, muito perto da câmera, fica cortada pela base da imagem, à esquerda do centro; a borda de trás começa na borda ESQUERDA da imagem a 66% da altura e sobe em linha reta até o canto do fundo da mesa, a 52% da largura e 56% da altura; dali a borda desce para a direita até sair pela base a 80% da largura. Duas cadeiras azuis do lado de lá da mesa, só os encostos aparecendo atrás do tampo, a 16% e a 36% da largura, com o topo a 52% da altura; uma cadeira do lado direito, em três quartos, encosto a 72% da largura, topo a 58% da altura. Sobre o tampo, perto da borda de trás: um copo de café a 26% da largura, um bloco com caneta coral a 44%. Pinte TODO o resto da imagem de magenta puro e liso #FF00FF, inclusive nos vãos entre pernas, folhas e alças. Bordas nítidas e completas, sem halo, sem brilho magenta nos objetos, sem sombra no piso, sem parede, sem pessoas. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "amesa-fundo",
+  "refs": [
+   "game/images/bg/casarao_reuniao_dia.png",
+   "staging:quadro-fundo"
+  ],
+  "prompt": "Imagens 1 e 2: a mesma sala de reuniões de um casarão antigo. Reenquadre o MESMO lugar do ponto de vista de quem está SENTADO à mesa, olhos a 1,2 m, horizonte a 42% da altura, olhando para o canto da JANELA. À DIREITA, a janela em arco enorme e próxima, de caixilho verde e cortina creme amarrada, cortada pelo topo e pela borda direita, ocupando de 66% a 100% da largura, com copas de árvore e prédios claros ao fundo e sol da tarde entrando em raios diagonais. O canto da sala fica a 56% da largura, com a planta alta junto dele. À ESQUERDA, a parede creme com os três quadrinhos de moldura dourada, em perspectiva, e, perto da borda esquerda, a ponta do quadro branco vazio, maior e cortada. Moldura do teto convergindo para o canto. SEM mesa e SEM cadeiras: piso de madeira em espinha de peixe livre em perspectiva até a base. Atrás de onde ficarão os rostos (entre 18% e 58% da altura) a parede é clara e calma. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "amesa-meio",
+  "refs": [
+   "staging:amesa-fundo",
+   "game/images/bg/casarao_reuniao_dia.png"
+  ],
+  "prompt": "Imagem 1: uma sala vista por quem está sentado, sem móveis. Imagem 2: a mesa de vidro e as cadeiras azuis dessa sala. Desenhe SOMENTE o tampo da mesa e o que está nele, na câmera, na perspectiva e na luz da imagem 1, visto por quem está sentado a ela. O tampo de vidro esverdeado, fosco e OPACO, com borda grossa de brilho claro, em DIAGONAL: a borda de trás começa na borda DIREITA da imagem a 68% da altura e sobe em linha reta até o canto, a 12% da largura e 59% da altura; dali a borda curta desce para a esquerda e sai pela base a 1% da largura. O tampo cobre tudo dali para baixo até a base. Pousados perto da borda de trás, em escala real, com sombra de contato no vidro: um copo de água a 24% da largura, uma folha impressa com linhas ilegíveis a 40%, um copo de água a 57%, um caderno laranja fechado com marcadores a 80%. Todos entre 58% e 70% da altura. Pinte TODO o resto da imagem de magenta puro e liso #FF00FF, inclusive nos vãos entre pernas, folhas e alças. Bordas nítidas e completas, sem halo, sem brilho magenta nos objetos, sem sombra no piso, sem parede, sem pessoas. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "parede-manha",
+  "refs": [
+   "game/images/bg/startup_coworking_manha.png",
+   "game/images/planos/startup_chegada_fundo.webp"
+  ],
+  "prompt": "Imagens 1 e 2: o coworking de uma startup num casarão antigo do Rio. Reenquadre o MESMO lugar olhando AO LONGO da parede de vidro com post-its, como quem chega para ler o mural. CÂMERA: de pé, olhos a 1,45 m, horizonte a 40% da altura, grande-angular. À DIREITA... a sala; à ESQUERDA, a PAREDE DE VIDRO com caixilho azul-petróleo começa enorme na borda esquerda e foge em perspectiva até 47% da largura, onde está o fundo da sala. O vidro tem quatro painéis altos separados por montantes, LIVRES e limpos, vidro azulado translúcido e liso, SEM nenhum papel: painel 1 de 1% a 15% da largura, painel 2 de 16% a 27%, painel 3 de 28% a 36%, painel 4 de 37% a 43%, todos entre 8% e 66% da altura do lado mais próximo. No quarto e último trecho, ao fundo, pequenos post-its coloridos sem texto. No meio e ao fundo, em segundo plano: a mesa comprida de madeira com cadeiras azuis, vista de longe, o sofá verde, o abajur, a bicicleta e a estante com jiboia. À DIREITA, a parede de tijolo branco com as janelas em arco de venezianas verdes, crescendo até a borda direita, com copas amarelo-esverdeadas e sol da manhã. Luminárias pendentes azul-petróleo em fila fugindo para o fundo, a mais próxima grande e cortada pelo topo a 60% da largura. Piso de madeira em espinha de peixe livre à frente. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "parede-tarde",
+  "refs": [
+   "staging:parede-manha",
+   "game/images/bg/startup_coworking_tarde.png"
+  ],
+  "prompt": "Edite a imagem 1 mudando SÓ a luz e a hora, para o fim de tarde da imagem 2: céu laranja nas janelas, folhas alaranjadas, raios de sol quentes no piso e nas paredes, luminárias acesas, sombras arroxeadas. Todos os objetos, linhas e montantes ficam EXATAMENTE no mesmo lugar e tamanho de pixels da imagem 1. Nada novo. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "bancada-manha",
+  "refs": [
+   "game/images/bg/startup_coworking_manha.png",
+   "game/images/planos/startup_chegada_fundo.webp"
+  ],
+  "prompt": "Imagens 1 e 2: o coworking de uma startup num casarão antigo do Rio. Reenquadre o MESMO lugar no canto da bancada de trabalho junto às janelas em arco. CÂMERA: na altura dos olhos de quem está sentado ao lado, 1,2 m, horizonte a 42% da altura, três quartos. À ESQUERDA, uma janela em arco enorme e próxima, de caixilho e venezianas verdes, cortada pelo topo e pela borda esquerda, ocupando de 0% a 34% da largura, com copas amarelo-esverdeadas e o Corcovado ao longe; a parede de tijolo branco segue em perspectiva para o fundo, com uma segunda janela menor até 52%. À DIREITA e ao fundo, a sala em profundidade: a mesa comprida com cadeiras azuis, a fila de luminárias pendentes azul-petróleo diminuindo, a parede de vidro com post-its bem longe, o sofá verde e a bicicleta. Na frente, SEM bancada e SEM cadeira: só o piso de madeira em espinha de peixe. Sol da manhã em raios que vêm da janela da esquerda. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "bancada-tarde",
+  "refs": [
+   "staging:bancada-manha",
+   "game/images/bg/startup_coworking_tarde.png"
+  ],
+  "prompt": "Edite a imagem 1 mudando SÓ a luz e a hora, para o fim de tarde da imagem 2: céu laranja com sol baixo na janela, folhas alaranjadas, raios quentes, luminárias acesas, sombras arroxeadas. Todos os objetos e linhas ficam EXATAMENTE no mesmo lugar e tamanho de pixels da imagem 1. Nada novo. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "bancada-noite",
+  "refs": [
+   "staging:bancada-manha",
+   "game/images/bg/startup_coworking_noite.png"
+  ],
+  "prompt": "Edite a imagem 1 mudando SÓ a luz e a hora, para a noite da imagem 2: céu azul-escuro com luzes da cidade na janela, sala em penumbra azulada, luminárias pendentes acesas com poças de luz quente. Todos os objetos e linhas ficam EXATAMENTE no mesmo lugar e tamanho de pixels da imagem 1. Nada novo. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "bancada-meio",
+  "refs": [
+   "staging:bancada-manha",
+   "game/images/planos/startup_chegada_meio.webp"
+  ],
+  "prompt": "Imagem 1: o canto de uma sala, sem o móvel da frente. Imagem 2: móvel e objetos do mesmo lugar, para o traço e a madeira. Desenhe SOMENTE uma bancada de trabalho de madeira clara e o que está nela, na câmera, perspectiva e luz da imagem 1, vista por quem está sentado ao lado. O tampo OPACO em DIAGONAL: a borda de trás começa na borda ESQUERDA da imagem a 57% da altura e desce em linha reta até o canto, a 74% da largura e 68% da altura; dali a borda curta desce para a direita e sai pela base a 88% da largura. O tampo cobre tudo dali para baixo até a base. Sobre ele, em escala real, com sombra de contato: um monitor pequeno visto DE COSTAS em três quartos, de 4% a 19% da largura, com o topo a 36% da altura; uma pilha de dois livros a 27%; um celular em pé num suporte de madeira a 35%; uma caneca azul-petróleo a 60% da largura; um vaso baixo de jiboia a 68%. O trecho entre 38% e 57% da largura fica LIVRE. Pinte TODO o resto da imagem de magenta puro e liso #FF00FF, inclusive nos vãos entre pernas, folhas e alças. Bordas nítidas e completas, sem halo, sem brilho magenta nos objetos, sem sombra no piso, sem parede, sem pessoas. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "mesa-tarde",
+  "refs": [
+   "game/images/planos/startup_chegada_fundo.webp",
+   "game/images/bg/startup_coworking_tarde.png"
+  ],
+  "prompt": "Edite a imagem 1 mudando SÓ a luz e a hora, para o fim de tarde da imagem 2: céu laranja nas janelas, folhas alaranjadas, raios de sol quentes no piso e nas paredes, luminárias acesas, sombras arroxeadas. Todos os objetos, linhas e pessoas pequenas do fundo ficam EXATAMENTE no mesmo lugar e tamanho de pixels da imagem 1. Nada novo. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "mesa-noite",
+  "refs": [
+   "game/images/planos/startup_chegada_fundo.webp",
+   "game/images/bg/startup_coworking_noite.png"
+  ],
+  "prompt": "Edite a imagem 1 mudando SÓ a luz e a hora, para a noite da imagem 2: céu azul-escuro com luzes da cidade nas janelas, sala em penumbra azulada, luminárias pendentes acesas com poças de luz quente. RETIRE as duas pessoas pequenas de costas e deixe as cadeiras vazias. Todo o resto fica EXATAMENTE no mesmo lugar e tamanho de pixels da imagem 1. Nada novo. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "mesinha-fundo",
+  "refs": [
+   "game/images/bg/cafe_casarao_tarde.png"
+  ],
+  "prompt": "Imagem 1: o café do térreo de um casarão antigo no Rio. Reenquadre o MESMO lugar do ponto de vista de quem está SENTADO na mesinha junto à JANELA, olhos a 1,15 m, horizonte a 42% da altura. À ESQUERDA, a janela em arco enorme e próxima, de caixilho e venezianas verdes, cortada pelo topo e pela borda esquerda, de 0% a 36% da largura, com a rua, um ipê-rosa e casarões na luz dourada do fim de tarde. A parede amarela descascada com tijolo aparente e a barra de azulejos florais segue em perspectiva para o fundo. No fundo, a 58% da largura, a porta em arco aberta para o saguão, com a escada de madeira iluminada, pequena. À DIREITA, bem longe e pequeno, o começo do balcão verde com a vitrine, SEM atendente. Duas luminárias verdes pendentes, a mais próxima grande e cortada pelo topo a 78% da largura. SEM mesinha e SEM cadeiras na frente: só o piso de madeira escura com reflexos de sol. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "mesinha-meio",
+  "refs": [
+   "staging:mesinha-fundo",
+   "game/images/bg/cafe_casarao_tarde.png"
+  ],
+  "prompt": "Imagem 1: um café visto por quem está sentado, sem a mesa da frente. Imagem 2: as mesinhas redondas e as cadeiras de madeira curvada desse café. Desenhe SOMENTE uma mesa REDONDA de madeira vista bem de perto por quem está sentado a ela, na câmera e na luz da imagem 1, OPACA: o tampo é uma elipse grande e baixa, centro a 50% da largura, borda de trás a 62% da altura no centro, saindo pelas duas laterais da imagem perto de 80% da altura e pela base. Sobre o tampo, em escala real, com sombra de contato: no centro, uma cesta de palha com guardanapo xadrez cheia de pães de queijo dourados, de 42% a 57% da largura, topo a 55% da altura; uma xícara branca com pires a 28% da largura; um celular deitado com capa de adesivos a 36%; outra xícara a 70%. Dos dois lados, atrás do tampo, o alto do encosto curvo de uma cadeira de madeira: um a 20% da largura e outro a 80%, com o topo a 50% da altura. Pinte TODO o resto da imagem de magenta puro e liso #FF00FF, inclusive nos vãos entre pernas, folhas e alças. Bordas nítidas e completas, sem halo, sem brilho magenta nos objetos, sem sombra no piso, sem parede, sem pessoas. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "copa-fundo",
+  "refs": [
+   "game/images/bg/copa_casarao_almoco.png"
+  ],
+  "prompt": "Imagem 1: a copa de um casarão antigo, vista de frente e chapada. Reenquadre o MESMO lugar do ponto de vista de quem está SENTADO na ponta da mesa comprida, olhos a 1,2 m, horizonte a 42% da altura, olhando em três quartos. À DIREITA, as duas janelas em arco de venezianas verdes, a mais próxima enorme e cortada pela borda direita, com o jardim ao sol do meio-dia. No fundo, a 36% da largura, a PORTA verde aberta para o corredor claro. À ESQUERDA, em perspectiva crescente até a borda esquerda, a geladeira de aço, os armários verdes, a pia e a jiboia no alto. Duas luminárias verdes pendentes, a mais próxima grande e cortada pelo topo. Paredes de tijolo branco descascado. SEM mesa e SEM cadeiras: só o piso de madeira em espinha de peixe. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "copa-meio",
+  "refs": [
+   "staging:copa-fundo",
+   "game/images/bg/copa_casarao_almoco.png"
+  ],
+  "prompt": "Imagem 1: uma copa vista por quem está sentado, sem a mesa. Imagem 2: a mesa de madeira, as cadeiras e os pratos desse almoço coletivo. Desenhe SOMENTE a mesa comprida posta e quatro encostos de cadeira, na câmera, perspectiva e luz da imagem 1, vista por quem está sentado na PONTA dela. O tampo OPACO de madeira é um trapézio que foge para o fundo: a ponta de lá, estreita, vai de 40% a 58% da largura a 56% da altura; as duas laterais abrem em leque e saem pelas bordas esquerda e direita da imagem a 82% da altura. Sobre o tampo, em escala real, em duas filas que diminuem para o fundo: travessa de arroz de forno, travessa de farofa de banana, tigela de salada de feijão-fradinho e um bolo de cenoura com cobertura de chocolate já cortado, todos entre 57% e 70% da altura e entre 28% e 72% da largura; copos e dois pratos. Encostos de cadeira de madeira do lado esquerdo a 14% e a 30% da largura e do lado direito a 70% e a 88%, atrás da borda da mesa, topo a 52% da altura. Pinte TODO o resto da imagem de magenta puro e liso #FF00FF, inclusive nos vãos entre pernas, folhas e alças. Bordas nítidas e completas, sem halo, sem brilho magenta nos objetos, sem sombra no piso, sem parede, sem pessoas. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "mureta-fundo",
+  "refs": [
+   "game/images/bg/startup_terraco_noite.png"
+  ],
+  "prompt": "Imagem 1: o terraço de um casarão no Rio, à noite. Reenquadre o MESMO lugar junto ao GUARDA-CORPO, longe da festa. CÂMERA: de pé, olhos a 1,5 m, horizonte a 40% da altura, três quartos. O guarda-corpo de ferro escuro com pilares de reboco claro, cada um com uma luminária quente, começa enorme na borda ESQUERDA, com o corrimão a 60% da altura, e foge em perspectiva forte até 66% da largura, onde fica pequeno. Além dele, a baía escura com reflexos, a orla iluminada e o Pão de Açúcar grande contra o céu azul-profundo, entre 24% e 56% da largura. À DIREITA, em segundo plano e menores, os puffs, a mesinha com caixas de pizza e copos, a porta em arco acesa do casarão e a buganvília. O varal de lâmpadas amarelas sai do alto à direita, com lâmpadas grandes e próximas, e foge para o fundo. Deck de madeira. Nenhuma pessoa em lugar nenhum. O terço de baixo da imagem será coberto por uma caixa de texto: nada importante ali. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "coxia-fundo",
+  "refs": [
+   "game/images/bg/demo_day_auditorio.png"
+  ],
+  "prompt": "Imagem 1: o auditório pequeno de uma aceleradora, visto da plateia. Reenquadre o MESMO lugar visto da LATERAL do palco, ao lado do púlpito, de quem espera para subir. CÂMERA: de pé, olhos a 1,5 m, horizonte a 40% da altura, três quartos, com muita profundidade. À DIREITA, o palco de madeira com o painel ripado; o TELÃO, visto bem de lado, em perspectiva forte, liso e azul-claro SEM gráfico nem texto, entre 74% e 97% da largura; o púlpito de madeira com microfone a 64% da largura, em tamanho médio. À ESQUERDA e ao fundo, a plateia: fileiras de cadeiras cinza-escuras que fogem para o fundo, com oito pessoas sentadas pequenas, de frente para o palco, em roupas de trabalho, desenhadas no traço do projeto (contorno escuro, cor chapada, uma sombra), rostos simples; atrás delas a janela alta com o entardecer rosado. No teto, dutos e refletores acesos, o mais próximo grande e cortado pelo topo a 30% da largura. Piso livre na frente. O terço de baixo será coberto por uma caixa de texto. Mesmo traço do projeto: contorno escuro com leve textura de lápis, sombras suaves de um tom, textura leve de papel e as cores suaves da imagem 1, sem realismo de foto. Sem texto legível, sem logotipo, sem moldura, sem relógio. Imagem horizontal 16:9, 1672x941."
+ },
+ {
+  "id": "p-taina-sentada",
+  "refs": [
+   "game/images/characters/st_mentora/neutral.png",
+   "game/images/characters/st_mentora/thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "A primeira imagem é a Tainá: mantenha EXATAMENTE a identidade, o rosto, o cabelo, os acessórios, a roupa e as cores. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: sentada à mesa, corpo em três quartos virado para a direita da imagem, rosto quase de frente para nós, sorriso leve e atento; uma mão segura uma caneta sobre o caderno laranja aberto, a outra descansa ao lado. Enquadramento: SENTADA, do alto da cabeça até o alto das coxas; a cabeça com o cabelo tem cerca de 300 px de altura, topo do cabelo a 40 px do topo, tronco inteiro e os dois antebraços apoiados numa mesa imaginária, que NÃO é desenhada; não desenhe cadeira. Abaixo dos antebraços o corpo continua até a base da imagem. Só essa pessoa, sem cenário, sem contorno claro nem halo. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista nem cartunesco. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem sardas nem rugas; olhos com íris escura simples e um único brilho branco; nariz como um traço curto; boca em forma simples; sobrancelhas como uma faixa escura grossa. Os dois olhos e a boca bem visíveis. Fundo totalmente transparente (PNG com alfa), sem sombra no chão, sem texto, retrato 2:3, 1024x1536."
+ },
+ {
+  "id": "p-taina-quadro",
+  "refs": [
+   "game/images/characters/st_mentora/neutral.png",
+   "game/images/characters/st_mentora/thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "A primeira imagem é a Tainá: mantenha EXATAMENTE a identidade, o rosto, o cabelo, os acessórios, a roupa e as cores. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: de pé, escrevendo numa parede à DIREITA da imagem: corpo em três quartos virado para a direita, braço do lado direito da imagem erguido e dobrado, caneta na mão na altura da testa, sem cobrir o rosto; a cabeça virada para trás, na nossa direção, com o rosto em três quartos e sorriso de quem explica; o outro braço segura o caderno laranja junto ao quadril. Não desenhe a parede. Corpo inteiro em pé, do topo da cabeça aos pés, figura com cerca de 1490 px de altura, pés a uns 22 px da base, braços inteiros dentro da imagem. Só essa pessoa, sem cenário, sem contorno claro nem halo. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista nem cartunesco. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem sardas nem rugas; olhos com íris escura simples e um único brilho branco; nariz como um traço curto; boca em forma simples; sobrancelhas como uma faixa escura grossa. Os dois olhos e a boca bem visíveis. Fundo totalmente transparente (PNG com alfa), sem sombra no chão, sem texto, retrato 2:3, 1024x1536."
+ },
+ {
+  "id": "p-davi-sentado",
+  "refs": [
+   "game/images/characters/st_mobile/neutral.png",
+   "game/images/characters/st_mobile/thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "A primeira imagem é o Davi: mantenha EXATAMENTE a identidade, o rosto, o cabelo, os acessórios, a roupa e as cores. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: sentado à mesa, inclinado para a frente com os antebraços apoiados, corpo em três quartos virado para a esquerda da imagem, rosto quase de frente para nós, sorriso animado de quem conta uma história; uma mão aberta gesticula na altura do peito, a outra segura o celular de adesivos em pé sobre a mesa. Enquadramento: SENTADA, do alto da cabeça até o alto das coxas; a cabeça com o cabelo tem cerca de 300 px de altura, topo do cabelo a 40 px do topo, tronco inteiro e os dois antebraços apoiados numa mesa imaginária, que NÃO é desenhada; não desenhe cadeira. Abaixo dos antebraços o corpo continua até a base da imagem. Só essa pessoa, sem cenário, sem contorno claro nem halo. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista nem cartunesco. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem sardas nem rugas; olhos com íris escura simples e um único brilho branco; nariz como um traço curto; boca em forma simples; sobrancelhas como uma faixa escura grossa. Os dois olhos e a boca bem visíveis. Fundo totalmente transparente (PNG com alfa), sem sombra no chão, sem texto, retrato 2:3, 1024x1536."
+ },
+ {
+  "id": "p-davi-digitando",
+  "refs": [
+   "game/images/characters/st_mobile/thinking.png",
+   "game/images/characters/st_mobile/serious.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "A primeira imagem é o Davi: mantenha EXATAMENTE a identidade, o rosto, o cabelo, os acessórios, a roupa e as cores. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: sentado de lado, digitando: corpo quase de perfil virado para a ESQUERDA da imagem, braços estendidos para a esquerda com as mãos sobre um teclado preto fino, costas levemente curvadas, a cabeça virada para nós por cima do ombro, rosto em três quartos, sobrancelha erguida e meio sorriso. Desenhe só o teclado. Enquadramento: SENTADA, do alto da cabeça até o alto das coxas; a cabeça com o cabelo tem cerca de 300 px de altura, topo do cabelo a 40 px do topo, tronco inteiro e os dois antebraços apoiados numa mesa imaginária, que NÃO é desenhada; não desenhe cadeira. Abaixo dos antebraços o corpo continua até a base da imagem. Só essa pessoa, sem cenário, sem contorno claro nem halo. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista nem cartunesco. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem sardas nem rugas; olhos com íris escura simples e um único brilho branco; nariz como um traço curto; boca em forma simples; sobrancelhas como uma faixa escura grossa. Os dois olhos e a boca bem visíveis. Fundo totalmente transparente (PNG com alfa), sem sombra no chão, sem texto, retrato 2:3, 1024x1536."
+ },
+ {
+  "id": "p-lorena-sentada",
+  "refs": [
+   "game/images/evolucao/harmonizacao/lorena_original_neutral.png",
+   "game/images/evolucao/harmonizacao/lorena_original_thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "A primeira imagem é a Lorena: mantenha EXATAMENTE a identidade, o rosto, o cabelo, os acessórios, a roupa e as cores. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: sentada à mesa, sem a bolsa a tiracolo, corpo em três quartos virado para a esquerda da imagem, rosto quase de frente para nós, expressão calma e atenta; o tablet de capa laranja em pé, apoiado na mesa e seguro por uma mão, com as costas da capa para nós; a outra mão levanta um dedo, como quem enumera. Enquadramento: SENTADA, do alto da cabeça até o alto das coxas; a cabeça com o cabelo tem cerca de 300 px de altura, topo do cabelo a 40 px do topo, tronco inteiro e os dois antebraços apoiados numa mesa imaginária, que NÃO é desenhada; não desenhe cadeira. Abaixo dos antebraços o corpo continua até a base da imagem. Só essa pessoa, sem cenário, sem contorno claro nem halo. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista nem cartunesco. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem sardas nem rugas; olhos com íris escura simples e um único brilho branco; nariz como um traço curto; boca em forma simples; sobrancelhas como uma faixa escura grossa. Os dois olhos e a boca bem visíveis. Fundo totalmente transparente (PNG com alfa), sem sombra no chão, sem texto, retrato 2:3, 1024x1536."
+ },
+ {
+  "id": "p-lorena-postit",
+  "refs": [
+   "game/images/evolucao/harmonizacao/lorena_original_neutral.png",
+   "game/images/evolucao/harmonizacao/lorena_original_thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "A primeira imagem é a Lorena: mantenha EXATAMENTE a identidade, o rosto, o cabelo, os acessórios, a roupa e as cores. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: de pé, colando um papel numa parede à ESQUERDA da imagem: corpo em três quartos virado para a esquerda, braço do lado esquerdo da imagem estendido com um post-it coral quadrado sem texto preso entre os dedos, na altura do ombro; a cabeça voltada para nós, rosto em três quartos, sorriso discreto; o outro braço segura o tablet laranja contra o corpo. Não desenhe a parede. Corpo inteiro em pé, do topo da cabeça aos pés, figura com cerca de 1490 px de altura, pés a uns 22 px da base, braços inteiros dentro da imagem. Só essa pessoa, sem cenário, sem contorno claro nem halo. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista nem cartunesco. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem sardas nem rugas; olhos com íris escura simples e um único brilho branco; nariz como um traço curto; boca em forma simples; sobrancelhas como uma faixa escura grossa. Os dois olhos e a boca bem visíveis. Fundo totalmente transparente (PNG com alfa), sem sombra no chão, sem texto, retrato 2:3, 1024x1536."
+ },
+ {
+  "id": "p-otavio-sentado",
+  "refs": [
+   "game/images/characters/st_techlead/neutral.png",
+   "game/images/characters/st_techlead/thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "A primeira imagem é o Otávio: mantenha EXATAMENTE a identidade, o rosto, o cabelo, os acessórios, a roupa e as cores. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: sentado à mesa, corpo em três quartos virado para a esquerda da imagem, encostado para trás com calma, rosto quase de frente para nós, olhar sereno de quem ouviu tudo; as duas mãos em volta da caneca esmaltada branca de borda azul pousada na mesa. Enquadramento: SENTADA, do alto da cabeça até o alto das coxas; a cabeça com o cabelo tem cerca de 300 px de altura, topo do cabelo a 40 px do topo, tronco inteiro e os dois antebraços apoiados numa mesa imaginária, que NÃO é desenhada; não desenhe cadeira. Abaixo dos antebraços o corpo continua até a base da imagem. Só essa pessoa, sem cenário, sem contorno claro nem halo. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista nem cartunesco. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem sardas nem rugas; olhos com íris escura simples e um único brilho branco; nariz como um traço curto; boca em forma simples; sobrancelhas como uma faixa escura grossa. Os dois olhos e a boca bem visíveis. Fundo totalmente transparente (PNG com alfa), sem sombra no chão, sem texto, retrato 2:3, 1024x1536."
+ },
+ {
+  "id": "p-otavio-mureta",
+  "refs": [
+   "game/images/characters/st_techlead/neutral.png",
+   "game/images/characters/st_techlead/thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "A primeira imagem é o Otávio: mantenha EXATAMENTE a identidade, o rosto, o cabelo, os acessórios, a roupa e as cores. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: de pé, apoiado de lado num corrimão à ESQUERDA da imagem que NÃO é desenhado: corpo em três quartos virado para a esquerda, um pouco inclinado, antebraço do lado esquerdo da imagem apoiado na altura da cintura com a caneca esmaltada na mão, a outra mão no bolso, pernas cruzadas nos tornozelos; o rosto voltado para nós em três quartos, sorriso cansado e gentil. Corpo inteiro em pé, do topo da cabeça aos pés, figura com cerca de 1490 px de altura, pés a uns 22 px da base, braços inteiros dentro da imagem. Só essa pessoa, sem cenário, sem contorno claro nem halo. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista nem cartunesco. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem sardas nem rugas; olhos com íris escura simples e um único brilho branco; nariz como um traço curto; boca em forma simples; sobrancelhas como uma faixa escura grossa. Os dois olhos e a boca bem visíveis. Fundo totalmente transparente (PNG com alfa), sem sombra no chão, sem texto, retrato 2:3, 1024x1536."
+ },
+ {
+  "id": "p-vinicius-mesa",
+  "refs": [
+   "game/images/characters/st_ceo/neutral.png",
+   "game/images/characters/st_ceo/thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "A primeira imagem é o Vinícius: mantenha EXATAMENTE a identidade, o rosto, o cabelo, os acessórios, a roupa e as cores. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: de pé e debruçado sobre uma mesa imaginária que NÃO é desenhada: tronco inclinado para nós, uma palma apoiada na mesa à esquerda da imagem, a outra mão aberta para cima no meio do gesto de quem defende uma ideia, na altura do peito; rosto de frente, sobrancelhas erguidas, sorriso empolgado. Figura das coxas para cima, cabeça com cerca de 300 px de altura, topo do cabelo a 40 px do topo, corpo até a base da imagem. Braços inteiros dentro da imagem. Só essa pessoa, sem cenário, sem contorno claro nem halo. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista nem cartunesco. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem sardas nem rugas; olhos com íris escura simples e um único brilho branco; nariz como um traço curto; boca em forma simples; sobrancelhas como uma faixa escura grossa. Os dois olhos e a boca bem visíveis. Fundo totalmente transparente (PNG com alfa), sem sombra no chão, sem texto, retrato 2:3, 1024x1536."
+ },
+ {
+  "id": "p-bia-sentada",
+  "refs": [
+   "game/images/evolucao/harmonizacao/bia_base_neutral.png",
+   "game/images/evolucao/harmonizacao/bia_base_thinking.png",
+   "docs/arte/referencias/estilo-c-emily.png"
+  ],
+  "prompt": "A primeira imagem é a Bia: mantenha EXATAMENTE a identidade, o rosto, o cabelo, os acessórios, a roupa e as cores. A última imagem é só referência de traço: não copie a pessoa. POSE NOVA: sentada à mesa, mochila nas costas da cadeira aparecendo só um pouco atrás do ombro, corpo em três quartos virado para a esquerda da imagem, rosto quase de frente para nós, expressão séria e franca de quem conta o que aconteceu; as duas mãos seguram o celular sobre a mesa, na altura do peito. Enquadramento: SENTADA, do alto da cabeça até o alto das coxas; a cabeça com o cabelo tem cerca de 300 px de altura, topo do cabelo a 40 px do topo, tronco inteiro e os dois antebraços apoiados numa mesa imaginária, que NÃO é desenhada; não desenhe cadeira. Abaixo dos antebraços o corpo continua até a base da imagem. Só essa pessoa, sem cenário, sem contorno claro nem halo. Estilo C, IGUAL ao da Emily: proporção de ADULTO com ~7,5 cabeças, cabeça proporcional, ombros e mãos naturais; roupas com costuras, dobras e sombras suaves de 1 tom; contorno escuro com leve textura de lápis; cores suaves e levemente dessaturadas. Nem realista nem cartunesco. ROSTO NO TRAÇO DA EMILY: pele chapada de um tom só com no máximo uma sombra simples, sem sardas nem rugas; olhos com íris escura simples e um único brilho branco; nariz como um traço curto; boca em forma simples; sobrancelhas como uma faixa escura grossa. Os dois olhos e a boca bem visíveis. Fundo totalmente transparente (PNG com alfa), sem sombra no chão, sem texto, retrato 2:3, 1024x1536."
+ }
+]

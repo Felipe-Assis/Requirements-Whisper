@@ -1,0 +1,32 @@
+# Planos da rota startup (data/planos_startup.rpy): arte presente, lugares no quadro e som do lugar.
+testsuite planos_startup:
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    testcase registro_completo:
+        assert eval all(renpy.loadable(p[c]) for p in PLANOS_STARTUP.values() for c in ("fundo", "meio") if c in p)
+        assert eval all(renpy.has_image("bg " + nome, exact=True) for nome in PLANOS_STARTUP)
+        # Cada lugar cabe na tela, e as três posições usuais têm rosto de quem fala (110 px).
+        assert eval all(200 <= l[0] <= 1720 for p in PLANOS_STARTUP.values() for l in p["lugares"].values())
+        assert eval all(z >= 0.44 for p in PLANOS_STARTUP.values() for x, z in p["pos"].values())
+        assert eval all(rw_audio_resolve("bg " + nome, "startup", "st_11_inspecao") for nome in PLANOS_STARTUP)
+
+    testcase entrada_andando_respeita_animacoes:
+        parameter ligadas = [True, False]
+        $ rw_ps_pref = _preferences.transitions
+        $ _preferences.transitions = 2 if ligadas else 0
+        run Function(renpy.show, "bg startup_coworking_tarde")
+        assert eval st_anda("longe", "corredor").context.context["t"] == (1.1 if im_animacoes_ligadas() else 0)
+        $ _preferences.transitions = rw_ps_pref
+
+    testcase auditorio_escurece_com_as_cadeiras:
+        run Function(renpy.show, "bg demo_day_auditorio")
+        pause 0.2
+        assert eval renpy.showing("cenario_meio")
+        $ st_demoday_luz(0.62)
+        pause 0.2
+        assert eval renpy.showing("cenario_meio") and renpy.showing("bg demo_day_auditorio")

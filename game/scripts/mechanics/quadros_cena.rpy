@@ -158,14 +158,19 @@ init python:
             partes += [(790, 640), Transform(_qc_postit(360, 200, "#f2d65c", novo=True), rotate=-4)]
         return Composite((1200, 900), *partes)
 
-    def _quadro_cena_dd(st, at, qid, etapa):
+    def _quadro_cena_dd(st, at, qid, etapa, plano=""):
         if qid == "st06":
-            tarde = renpy.showing("bg startup_coworking_tarde")
-            lavagem = "#7a5a4ee6" if tarde else "#5e8592e6"
+            # O plano vem de quando o quadro foi mostrado. Visto de perto, o vidro já está limpo.
+            quads, tamanho, lavagem = QUADRO_ST06_QUADS, (1536, 1024), "#7a5a4ee6" if plano.endswith("_tarde") else "#5e8592e6"
+            if plano in ST_VIDRO_PLANOS:
+                quads, tamanho, lavagem = ST_VIDRO_COLUNAS, (1920, 1080), "#0000"
             colunas = quadro_st06_cartoes(etapa)
             partes = []
-            for i, quad in enumerate(QUADRO_ST06_QUADS):
-                partes += [(0, 0), localidade_material_projetado(_qc_st06_coluna(i, colunas[i], lavagem), quad)]
+            for i, quad in enumerate(quads):
+                coluna = _qc_st06_coluna(i, colunas[i], lavagem)
+                if plano in ST_VIDRO_PLANOS:
+                    coluna = st_vidro_coluna(i, coluna)
+                partes += [(0, 0), localidade_material_projetado(coluna, quad, tamanho)]
             return Composite((1920, 1080), *partes), None
         return localidade_material_projetado(_qc_s14_material(etapa), QUADRO_S14_QUAD), None
 
@@ -174,7 +179,7 @@ init python:
         store.quadro_cena_id = qid
         store.quadro_cena_etapa = etapa
         atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "quadro_cena")]
-        renpy.show("quadro_cena", what=DynamicDisplayable(_quadro_cena_dd, qid, etapa), behind=atores)
+        renpy.show("quadro_cena", what=DynamicDisplayable(_quadro_cena_dd, qid, etapa, plano_nome()), behind=atores)
 
     def quadro_cena_visivel():
         return (renpy.showing("quadro_cena") and store.quadro_cena_id in ("st06", "s14")

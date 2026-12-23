@@ -139,7 +139,7 @@ init python:
 
     def localidades_conteudo_visivel(local):
         fundos = {
-            "coworking": ("startup_coworking_aberto", "startup_coworking_chegada", "startup_coworking_manha", "startup_coworking_tarde", "startup_coworking_noite"),
+            "coworking": tuple(bg for bg in CENARIO_PLANOS if bg.startswith("startup_coworking_")),
             "foyer": ("favor_cine_foyer", "favor_cine_foyer_noite"),
             "atelie": ("favor_mercado_atelie", "favor_mercado_atelie_noite"),
             "pontes": ("favor_pontes_sala_janela", "favor_pontes_sala_plantao", "favor_pontes_sala_fazer",

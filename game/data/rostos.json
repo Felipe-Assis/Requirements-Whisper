@@ -3104,6 +3104,22 @@
    ]
   }
  },
+ "images/characters/st_ceo/mesa.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_ceo__mesa__olhos.webp",
+   "pos": [
+    471,
+    123
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_ceo__mesa__boca.webp",
+   "pos": [
+    493,
+    174
+   ]
+  }
+ },
  "images/characters/st_ceo/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/st_ceo__neutral__olhos.webp",
@@ -3136,6 +3152,22 @@
    ]
   }
  },
+ "images/characters/st_estudante/sentada.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_estudante__sentada__olhos.webp",
+   "pos": [
+    415,
+    158
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_estudante__sentada__boca.webp",
+   "pos": [
+    483,
+    240
+   ]
+  }
+ },
  "images/characters/st_mentora/chegada.png": {
   "olhos": {
    "arquivo": "images/rostos/st_mentora__chegada__olhos.webp",
@@ -3165,6 +3197,38 @@
    "pos": [
     519,
     263
+   ]
+  }
+ },
+ "images/characters/st_mentora/quadro.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_mentora__quadro__olhos.webp",
+   "pos": [
+    515,
+    188
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_mentora__quadro__boca.webp",
+   "pos": [
+    566,
+    272
+   ]
+  }
+ },
+ "images/characters/st_mentora/sentada.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_mentora__sentada__olhos.webp",
+   "pos": [
+    476,
+    189
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_mentora__sentada__boca.webp",
+   "pos": [
+    523,
+    261
    ]
   }
  },
@@ -3216,6 +3280,22 @@
    ]
   }
  },
+ "images/characters/st_mobile/digitando.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_mobile__digitando__olhos.webp",
+   "pos": [
+    454,
+    120
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_mobile__digitando__boca.webp",
+   "pos": [
+    506,
+    190
+   ]
+  }
+ },
  "images/characters/st_mobile/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/st_mobile__neutral__olhos.webp",
@@ -3229,6 +3309,22 @@
    "pos": [
     467,
     173
+   ]
+  }
+ },
+ "images/characters/st_mobile/sentado.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_mobile__sentado__olhos.webp",
+   "pos": [
+    456,
+    113
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_mobile__sentado__boca.webp",
+   "pos": [
+    477,
+    195
    ]
   }
  },
@@ -3552,6 +3648,54 @@
    ]
   }
  },
+ "images/characters/st_qualidade/postit.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_qualidade__postit__olhos.webp",
+   "pos": [
+    432,
+    235
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_qualidade__postit__boca.webp",
+   "pos": [
+    470,
+    303
+   ]
+  }
+ },
+ "images/characters/st_qualidade/sentada.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_qualidade__sentada__olhos.webp",
+   "pos": [
+    444,
+    145
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_qualidade__sentada__boca.webp",
+   "pos": [
+    494,
+    207
+   ]
+  }
+ },
+ "images/characters/st_techlead/mureta.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_techlead__mureta__olhos.webp",
+   "pos": [
+    428,
+    135
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_techlead__mureta__boca.webp",
+   "pos": [
+    450,
+    199
+   ]
+  }
+ },
  "images/characters/st_techlead/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/st_techlead__neutral__olhos.webp",
@@ -3565,6 +3709,22 @@
    "pos": [
     431,
     174
+   ]
+  }
+ },
+ "images/characters/st_techlead/sentado.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_techlead__sentado__olhos.webp",
+   "pos": [
+    427,
+    106
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_techlead__sentado__boca.webp",
+   "pos": [
+    455,
+    170
    ]
   }
  },
