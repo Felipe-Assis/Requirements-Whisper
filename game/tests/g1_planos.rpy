@@ -3,7 +3,7 @@ default rw_g1_favor_id = None
 
 label rw_g1_favor:
     $ player_name, chosen_job, im_semana_atual, im_local = "Ana", "saude", rw_g1_semana, rw_g1_poi
-    $ im_bloco_atual, joice_conhecida, joice_convite_casa = "principal", True, True
+    $ im_bloco_atual, joice_conhecida, joice_convite_casa, joice_entrada_semana = "principal", True, True, 1
     python:
         for cid in AMIGOS_DATA:
             setattr(store, "contato_" + cid, True)
