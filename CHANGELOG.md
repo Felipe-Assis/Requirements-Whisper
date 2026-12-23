@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-23 19:05 -03 | ctx_dff20f2bc674 | GPT-6.3-Astra Medium | — | base 4798c5c9 | gerador-imagem local: geração por sessão com candidatas e conferência de PNG. Comparação de apoio e sombra sem API paga.
 2026-12-23 04:03 -03 | Claude Code (coordenação) | Sonnet 5.6; integração Opus 5.6 High; revisão Sonnet 5.6; imagens Codex | — | e6563980..eca00260 | Integrada na main local, sem push: rostos vivos, planos e câmera 2.5D nas nove cenas aprovadas, figurantes redesenhados e correções de save antigo. Lint limpo na main.
 2026-12-22 14:05 -03 | Claude Code | Sonnet 5.6; imagens: Codex (image_gen) | — | rostos e camadas | Teste na main local, sem push: rostos vivos (Emily neutral) e cenário em camadas, só em game/tests; página em docs/camadas/comparacao.html.
 2026-12-22 11:32 -03 | Claude Code | Sonnet 5.6 (coordenação), Opus 5.6, Sonnet 5.6 e Haiku 5.5 (pedidos) | — | camera25d | Teste de câmera 2.5D integrado na main local: módulo sem uso nas cenas, correção em cam_foco/cam_reset, comparação em docs/camera25d/comparacao.html. Sem push nem deploy.
