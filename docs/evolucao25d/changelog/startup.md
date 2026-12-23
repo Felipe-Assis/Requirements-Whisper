@@ -5,7 +5,8 @@ seguinte, porque um commit não contém o próprio SHA.
 
 Data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 ---|---|---|---|---
-2026-12-23 02:17 -03 | (este) | base dos planos | `camera25d.rpy`: num plano com móvel, o quadro e o telão recuam com a parede (1 linha em `cam25_mostra_fundo` ou vizinha) | conferir a gravação; suítes e piloto da rota
+2026-12-23 02:17 -03 | (este) | st_02 | nenhum | conferir a gravação; suítes e piloto da rota
+2026-12-23 02:17 -03 | `9a57d3a6` | base dos planos | `camera25d.rpy`: num plano com móvel, o quadro e o telão recuam com a parede (1 linha em `cam25_mostra_fundo` ou vizinha) | conferir a gravação; suítes e piloto da rota
 2026-12-23 01:26 -03 | `365c80f7` | st_15 | nenhum | suítes e piloto da rota
 2026-12-23 01:25 -03 | `1457ecdd` | st_05 | nenhum | suítes e piloto da rota
 2026-12-23 01:25 -03 | `ab012eea` | st_14 | nenhum | suítes e piloto da rota
