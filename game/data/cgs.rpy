@@ -58,6 +58,15 @@ init -2 python:
         "favor_varal_chuva": {"momento": "favor_historia_varal_chuva"},
         "favor_varal_chuva_noite": {"momento": "favor_historia_varal_chuva"},
         "favor_campus_avesso": {"momento": "favor_historia_campus_avesso"},
+        "favor_conta_sopa": {"momento": "favor_conta_sopa_procurar"},
+        "favor_conta_sopa_noite": {"momento": "favor_conta_sopa_procurar"},
+        "favor_camisas": {"momento": "favor_camisas_procurar"},
+        "favor_camisas_noite": {"momento": "favor_camisas_procurar"},
+        "favor_plaquinha": {"momento": "favor_plaquinha_procurar"},
+        "favor_plaquinha_noite": {"momento": "favor_plaquinha_procurar"},
+        "joice_visita_joseph": {"momento": "joice_visita_joseph"},
+        "st_vinicius_palco": {"momento": "evolucao_vinicius_palco"},
+        "joice_visita_kaua": {"momento": "joice_visita_kaua"},
     })
 
     for _cid, _dados in CGS.items():
@@ -132,3 +141,13 @@ image cg_favor_jantar = cg_cobrir(CGS["favor_jantar"]["arquivo"])
 image cg_favor_varal_chuva = cg_cobrir(CGS["favor_varal_chuva"]["arquivo"])
 image cg_favor_varal_chuva_noite = cg_cobrir(CGS["favor_varal_chuva_noite"]["arquivo"])
 image cg_favor_campus_avesso = cg_cobrir(CGS["favor_campus_avesso"]["arquivo"])
+
+image cg_favor_conta_sopa = cg_cobrir(CGS["favor_conta_sopa"]["arquivo"])
+image cg_favor_conta_sopa_noite = cg_cobrir(CGS["favor_conta_sopa_noite"]["arquivo"])
+image cg_favor_camisas = cg_cobrir(CGS["favor_camisas"]["arquivo"])
+image cg_favor_camisas_noite = cg_cobrir(CGS["favor_camisas_noite"]["arquivo"])
+image cg_favor_plaquinha = cg_cobrir(CGS["favor_plaquinha"]["arquivo"])
+image cg_favor_plaquinha_noite = cg_cobrir(CGS["favor_plaquinha_noite"]["arquivo"])
+image cg_joice_visita_joseph = cg_cobrir(CGS["joice_visita_joseph"]["arquivo"])
+image cg_st_vinicius_palco = cg_cobrir(CGS["st_vinicius_palco"]["arquivo"])
+image cg_joice_visita_kaua = cg_cobrir(CGS["joice_visita_kaua"]["arquivo"])

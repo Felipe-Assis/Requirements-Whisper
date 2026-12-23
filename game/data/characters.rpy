@@ -292,3 +292,18 @@ image st_npc_rayane positive = "images/characters/st_npc_rayane/positive.png"
 image st_npc_italo neutral = "images/characters/st_npc_italo/neutral.png"
 image st_npc_italo thinking = "images/characters/st_npc_italo/thinking.png"
 image st_npc_italo positive = "images/characters/st_npc_italo/positive.png"
+
+# --- Poses dos favores e encontros com Joice ---
+# As de Bento não têm nome próprio: ele aparece como favor_pessoa, pelo arquivo
+# (g2_bento("guia_neutral"), g2_bento("telefone")).
+image favor_guto mesa_thinking = "images/characters/favor_guto/mesa_thinking.png"
+image favor_guto mesa_positive = "images/characters/favor_guto/mesa_positive.png"
+image copa_danilo camisa_maos = "images/characters/copa_danilo/camisa_maos.png"
+image copa_danilo camisa23_neutral = "images/characters/copa_danilo/camisa23_neutral.png"
+image copa_danilo camisa23_positive = "images/characters/copa_danilo/camisa23_positive.png"
+image developer_coding bracos_cruzados = "images/characters/developer_coding/bracos_cruzados.png"
+image developer_coding panela = "images/characters/developer_coding/panela.png"
+image st_ceo caderno_neutral = "images/characters/st_ceo/caderno_neutral.png"
+image st_ceo caderno_thinking = "images/characters/st_ceo/caderno_thinking.png"
+image joice fita_neutral = "images/characters/joice/fita_neutral.png"
+image joice colher_thinking = "images/characters/joice/colher_thinking.png"

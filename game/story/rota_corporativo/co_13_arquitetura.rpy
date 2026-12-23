@@ -247,6 +247,7 @@ label .negociar:
     $ co_registrar("co_reg_transicao")
     call screen av_documento_tela(notebook_documento("co_doc_arquitetura_visual"))
     $ co_conceder("co_conq_transicao")
+    call joice_cel_co_s4 from _jc_gancho_co_s4
     $ set_time(17, 0)
 
     return

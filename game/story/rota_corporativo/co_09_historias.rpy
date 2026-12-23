@@ -195,6 +195,7 @@ label co_09_historias:
             co_mentora "Calma, vocês dois. Protótipo, pode mexer à vontade. Código de produção, só depois da inspeção de quinta."
             co_mentora "Se a regra mudar lá, ninguém precisa jogar trabalho fora."
 
+    call joice_cel_co_s3 from _jc_gancho_co_s3
     $ set_time(17, 0)
     hide co_mentora
     hide co_dev

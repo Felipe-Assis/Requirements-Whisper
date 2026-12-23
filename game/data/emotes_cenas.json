@@ -350,7 +350,7 @@
    "reason": "Agradece a companhia no encontro."
   },
   {
-   "source": "game/story/rota_startup/st_13_arquitetura.rpy:291",
+   "source": "game/story/rota_startup/st_13_arquitetura.rpy:292",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "alivio",
