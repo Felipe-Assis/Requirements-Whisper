@@ -4,6 +4,13 @@ Mais novo no topo: data e hora | SHA | o que mudou | arquivos compartilhados toc
 
 | Quando (-03) | SHA | O que mudou | Compartilhados |
 |---|---|---|---|
+| 2026-12-23 03:23 | `7dcb0298` | preparo dos testes e da captura das visitas | `game/tests/favores.rpy` (a grade de selos passou de 15 para 18 lugares) |
+| 2026-12-23 03:19 | `e066656f` | enquadramentos das três visitas, tela de comparar versões, selfie da abertura e nome próprio para o laboratório | nenhum |
+| 2026-12-23 02:49 | `217568fe` | encontro opcional com Davi (Startup), César (Saúde) e Edson (Corporativo) | os três arquivos de rota da tabela de ganchos |
+| 2026-12-23 02:49 | `1415bd4e` | favor "Final, agora vai" e planos novos na abertura e nas semanas 4 e 6 | `game/data/favores.rpy`, `favores_historias.rpy`, `favores_mundo.rpy`; `game/logic/audio_local.rpy`; `game/scripts/mechanics/hud_faixa.rpy`; `game/tests/audio_favores.rpy`, `autopiloto.rpy`, `favores.rpy`, `favores_campanha.rpy`, `favores_historias.rpy`, `g1_planos.rpy`; `tools/test_favores.py`; `docs/guia/audio.md`, `docs/guia/mecanicas.md`; `docs/roteiros/favores/README.md` |
+| 2026-12-23 02:21 | `23d4db6a` | poses e planos novos, com piscada e fala | `game/data/rostos.json`, `game/data/emotes_cabecas.json` |
+| 2026-12-23 02:20 | `4daf22cb` | proposta de participação nas rotas | nenhum |
+| 2026-12-23 02:06 | `0d55ed2a` | plano em `joice.md` | nenhum |
 | 2026-12-23 02:02 | `159eee07` | merge de `evolucao25d-g1` até `807c821f`: traz `9f217744`, `bc739b2b`, `61782bcd` e `dad99c07` | os do grupo g1 |
 | 2026-12-23 01:40 | `e8a18bf5` (base) | branch criada de `evolucao25d-integracao` | nenhum |
 
@@ -39,3 +46,6 @@ Uma linha de `call` em cada um; nenhuma fala existente mudou.
 - Na folha de rostos, busto grande precisa da caixa da cabeça em `folhas.json`; a medida automática pegou só o cabelo da selfie.
 - Contorno de olho justo em `expressoes.json`: com folga, a pálpebra fechada apaga a sobrancelha.
 - Pose nova muda `game/data/emotes_cabecas.json`; rodar `tools/emotes_cabecas.py` junto com o recorte.
+- Teste de encontro precisa de `joice_entrada_semana`; sem ele `joice_encontro` sai na primeira linha e o teste só estoura o tempo.
+- Captura de várias visitas no mesmo processo precisa zerar `joice_projetos`: a segunda visita da mesma rota é pulada, como deve ser no jogo.
+- Favor novo passa pelas telas de teste com grade fixa (`rw_favores_simbolos`), que quebram com "Grid overfull".
