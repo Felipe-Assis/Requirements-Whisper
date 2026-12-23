@@ -15,11 +15,11 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
     # O segundo passeio acontece ao ar livre: a praça, na luz do horário (a semana pede "outra luz").
     if etapa == "evento":
         $ g1_tira_gente()
-        show expression ("bg " + favor_bg_externo("favor_praca")) as bg
+        # Pelo nome: com "show expression ... as bg" o fundo fica sem nome e o piso da praça não vale.
+        $ renpy.show(("bg", favor_bg_externo("favor_praca")))
         $ campus_folha_no_banco()
-        $ g1_folhas("tufo")
-        # Primeiro só o banco e a folha, de perto; Joice aparece quando a câmera sobe.
-        $ cam25_foco(0.1, 0.85, z=1.5, t=0, desfoque=0.0)
+        # Primeiro só o banco e a folha, de perto. Com prof baixo o fundo amplia junto com a câmera.
+        $ cam25_foco(0.1, 0.85, z=1.7, t=0, prof=1.0, desfoque=0.0)
         with corte_de_plano
     elif etapa == "preparar":
         # Ao pé do mural, com o cartaz na mão.
@@ -71,8 +71,11 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ favor_retornar("campus_avesso", "preparar")
     elif etapa == "evento":
         "{i}Outra semana, outra luz no mesmo lugar. Uma folha caiu sobre o banco.{/i}"
+        $ g1_tira_gente()
+        $ cam25_sai(0)
+        $ g1_folhas("tufo")
         show expression campus_joice_pose("celular") as joice at g1_pe(880, 0.70)
-        with dissolve
+        with corte_de_plano
         $ cam25_foco(0.46, 0.28, z=1.1, t=2.4)
         joice "Ele recebeu decoração."
         "{i}Você pergunta se a folha também precisa autorizar.{/i}"

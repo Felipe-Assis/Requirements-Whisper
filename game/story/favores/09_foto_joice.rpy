@@ -14,7 +14,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
     $ set_available("all")
     $ g1_tira_gente()
     if etapa == "preparar" and favor_historia_valor("foto_joice", "local") == "cafe":
-        show expression ("bg cafe_esquina_chuva_noite" if time_period() == "noite" else "bg cafe_esquina_chuva") as bg
+        $ renpy.show(("bg", "cafe_esquina_chuva_noite" if time_period() == "noite" else "cafe_esquina_chuva"))
     # O passeio e as CGs J2 usam o vestido de passeio em qualquer semana da etapa preparar;
     # retorno e continuidade seguem a roupa da rotina.
     if etapa == "preparar" and favor_historia_valor("foto_joice", "local") == "cafe":
@@ -194,7 +194,7 @@ label favor_jardim_joice_cena(etapa="conhecer"):
     # Jardim do prédio (nublado na semana de chuva, escuro à noite), Joice com a roupa da rotina
     # e o gato pequeno no piso, ao lado do banco. A entrega da tigela não mostra o gato.
     $ g1_tira_gente()
-    show expression ("bg " + favor_bg_jardim()) as bg
+    $ renpy.show(("bg", favor_bg_jardim()))
     show expression favor_joice_imagem("neutral") as joice at g1_pe(1330, 0.70)
     $ g1_folhas("tufo")
     if etapa != "tigela":

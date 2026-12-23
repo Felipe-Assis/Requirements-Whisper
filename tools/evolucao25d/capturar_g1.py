@@ -81,6 +81,8 @@ def montar(pasta, cenas):
 
 
 def main():
+    if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
+        sys.exit(__doc__)
     nomes = [a for a in sys.argv[2:] if not a.startswith("--")]
     pasta = Path(sys.argv[1]).resolve()
     pasta.mkdir(parents=True, exist_ok=True)
