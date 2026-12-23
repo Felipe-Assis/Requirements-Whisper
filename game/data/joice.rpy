@@ -82,6 +82,9 @@ image joice mesa_thinking = "images/characters/joice/mesa_thinking.png"
 image joice mesa_positive = "images/characters/joice/mesa_positive.png"
 image joice mesa_caring = "images/characters/joice/mesa_caring.png"
 image joice mesa_laugh = "images/characters/joice/mesa_laugh.png"
+# À mesa da república, com Guto: sem a mão no rosto, olhando para quem joga.
+image joice mesa_conta_neutral = "images/characters/joice/mesa_conta_neutral.png"
+image joice mesa_conta_positive = "images/characters/joice/mesa_conta_positive.png"
 image joice portrait = "images/characters/joice/portrait.png"
 image bg joice_casa_dia = Transform("images/evolucao/joice/casa_dia.png", xysize=(1920, 1080), fit="cover")
 image bg joice_casa_tarde = Transform("images/evolucao/joice/casa_tarde.png", xysize=(1920, 1080), fit="cover")

@@ -185,6 +185,34 @@ testsuite favores_joice_trio:
         assert eval rw_tr_perguntas() >= 2
         assert eval (repr(aprendizagem), repr(registros)) == rw_trio_dados["avaliacao"]
 
+    testcase joice_entra_quando_e_chamada:
+        # A história abre só com quem pediu o favor e quem joga; Joice vem pela escolha de quem joga.
+        parameter caso = [("conta_sopa", "favor_guto", "Joice. Ela já cortou", "Nenhuma entrava em braço"),
+                          ("camisas", "copa_danilo", "Joice. Ela gosta de costura", "Eu corto a que falta"),
+                          ("plaquinha", "favor_pessoa", "Joice. Ela não confia", "fazendo hora extra")]
+        $ rw_tr_favor, rw_tr_quem, rw_tr_chama, rw_tr_fala = caso
+        $ rw_tr_montar(rw_tr_favor, "preparar", 4)
+        run Jump("rw_trio")
+        $ rw_tr_esperar("Aceitar este favor")
+        advance until eval rw_tr_no_menu("Aceitar este favor")
+        assert eval renpy.showing(rw_tr_quem) and not renpy.showing("joice")
+        click "Aceitar este favor"
+        $ rw_tr_esperar(rw_tr_chama)
+        advance until eval rw_tr_no_menu(rw_tr_chama)
+        assert eval renpy.showing(rw_tr_quem) and not renpy.showing("joice")
+        click expression rw_tr_chama
+        $ rw_tr_esperar(RW_TR_TODOS)
+        advance until eval rw_tr_fala in (_last_say_what or "")
+        assert eval renpy.showing(rw_tr_quem) and renpy.showing("joice")
+
+    testcase guto_e_joice_so_se_apresentam_uma_vez:
+        $ guto_joice_apresentados = True
+        $ rw_tr_montar("conta_sopa", "preparar", 4)
+        run Jump("rw_trio")
+        $ rw_tr_esperar(RW_TR_TODOS)
+        advance until "É uma história curta e cara"
+        assert eval not favor_historia_valor("conta_sopa", "apresentou")
+
     testcase favor_inteiro_termina_limpo:
         parameter favor = ["conta_sopa", "camisas", "plaquinha"]
         parameter hora = [15, 19]
@@ -295,11 +323,14 @@ testsuite favores_joice_trio:
     # Cada caso: favor, etapa, semana, hora, trecho da fala, fundo, o que está em cena e a tela aberta.
     testcase salvar_carregar_e_desfazer:
         parameter caso = [
-            ("conta_sopa", "preparar", 4, 15, "Achei que quem faz panelinha", "favor_cozinha_mesa_g3", ("favor_guto", "joice"), "planilha_sopa"),
+            ("conta_sopa", "preparar", 4, 15, "Achei que quem faz panelinha", "favor_cozinha_mesa_g3", ("favor_guto",), "planilha_sopa"),
+            ("conta_sopa", "preparar", 4, 15, "Nenhuma entrava em braço", "favor_cozinha_mesa_g3", ("favor_guto", "joice"), None),
             ("conta_sopa", "retorno", 5, 19, "Para você, é um valor", "favor_cozinha_mesa_g3_noite", ("favor_guto", "joice", "npc_roommate"), "planilha_sopa"),
-            ("camisas", "preparar", 4, 19, "Eu mandei o tamanho", "atelie_mesa_camisas_noite", ("copa_danilo", "joice"), "lista_camisas"),
+            ("camisas", "preparar", 4, 19, "Eu mandei o tamanho", "atelie_mesa_camisas_noite", ("copa_danilo",), "lista_camisas"),
+            ("camisas", "preparar", 4, 19, "Eu corto a que falta", "atelie_mesa_camisas_noite", ("copa_danilo", "joice"), "lista_camisas"),
             ("camisas", "continuidade", 6, 15, "É também economia", "atelie_livre", ("copa_danilo", "joice"), None),
-            ("plaquinha", "preparar", 4, 15, "Isso não é uma plaquinha", None, ("joice", "favor_pessoa", "favor_animal"), "placa_pingo"),
+            ("plaquinha", "preparar", 4, 15, "isso não é uma plaquinha", None, ("favor_pessoa", "favor_animal"), "placa_pingo"),
+            ("plaquinha", "preparar", 4, 15, "fazendo hora extra", None, ("joice", "favor_pessoa", "favor_animal"), None),
             ("plaquinha", "retorno", 5, 19, "Mas ontem abria", None, ("joice", "favor_pessoa", "favor_animal"), "placa_pingo"),
         ]
         $ rw_tr_fala, rw_tr_bg, rw_tr_tags, rw_tr_tela = caso[4:]
