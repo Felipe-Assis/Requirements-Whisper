@@ -2,7 +2,7 @@
 
   python tools/evolucao25d/capturar_g1.py <pasta> [--texto-maior] [--sem-transicoes] [--anima] [cena ...]
 
-Grava PNG 1920x1080 em <pasta>; com --anima, um webp por cena com a câmera andando.
+Grava PNG 1920x1080 em <pasta>; com --anima, também um webp por cena com a câmera andando.
 Sem nomes, fotografa todas. Abre a janela do jogo.
 """
 
@@ -79,7 +79,7 @@ def main():
     if "--anima" in sys.argv:
         ambiente["RW_G1_ANIMA"] = "1"
     subprocess.run([f"{SDK}/lib/py3-windows-x86_64/python.exe", f"{SDK}/renpy.py", str(RAIZ),
-                    "--savedir", str(pasta / "saves")], env=ambiente, check=True, timeout=900)
+                    "--savedir", str(pasta / "saves")], env=ambiente, check=True, timeout=1500)
     if "--anima" in sys.argv:
         for c in cenas:
             nomes = sorted(pasta.glob(c["id"] + "__*.png"))
