@@ -5,7 +5,8 @@ seguinte, porque um commit não contém o próprio SHA.
 
 Data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 ---|---|---|---|---
-2026-12-23 08:58 -03 | (este) | nenhuma; `fotos_startup.rpy` e verificação | nenhum | `cena_olhar`: repetir as duas esperas estouradas em scene_2 e st_01
+2026-12-23 09:08 -03 | (este) | nenhuma; verificação | nenhum | revisão da entrega e integração
+2026-12-23 08:58 -03 | `7f9bcca7` | nenhuma; `fotos_startup.rpy` e verificação | nenhum | `cena_olhar`: repetir as duas esperas estouradas em scene_2 e st_01
 2026-12-23 04:02 -03 | `f5f022c6` | nenhuma; merge da main (`dd2e5aac`) | nenhum | conferir saves antigos
 2026-12-23 03:40 -03 | `e7e130b7` | todas (`st_lugar`) | nenhum | piloto da rota
 2026-12-23 02:58 -03 | `5538c08d` | índices; merge de `6b80c6bc` (integração) feito antes desta linha, `fusoes.py` sem achados na rota | `emotes_cenas.json` e `audio_voice_cues.json`: só o número da linha de 59 falas da rota | suítes e piloto da rota
@@ -81,6 +82,7 @@ Depois do merge da main (`dd2e5aac`):
 - Saves antigos: 61 saves feitos em `26e1753e`, em vários pontos de `st_01` a `st_18`, abertos na versão atual e seguidos por
   7 interações, 0 erros. O fundo antigo continua até a próxima troca de plano; nesse trecho algumas pessoas aparecem menores
   ou mais baixas. `compatibilidade_planos.rpy` cobre saúde, corporativo e Joice, que não mudaram aqui, e não rodou nesta branch.
+- `cena_olhar` estourou duas esperas de 5 s (`scene_2` e `st_01`) numa rodada; repetida duas vezes, passou inteira.
 - Suítes que falham igual em `26e1753e`, sem relação com esta branch: `informacoes_cenarios`, `seis_pontos_espaciais` e
   `mainquest_documentos`.
 
