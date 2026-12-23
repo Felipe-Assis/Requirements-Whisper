@@ -16,6 +16,7 @@ init 999 python in rw_percursos:
         "E": ["foto_joice"],
         "F": ["copa_aterro"],
         "G": ["jardim"],
+        "H": ["versoes_joice"],
     }
     ativo = False
     grupo = None
@@ -46,7 +47,7 @@ init 999 python in rw_percursos:
         if "concurso_joice" in ids:
             alvos = [a for a in alvos if a != "concurso_joice:relato"]
         piloto.ligar(rota, "primeira", mapa="favores" if conjunto != "visitas" else "prioridade",
-            favores=alvos, joice=conjunto in ("D", "E", "G"),
+            favores=alvos, joice=conjunto in ("D", "E", "G", "H"),
             forcar=["Aceitar este favor", "Quero conferir uma janela", "Aceitar a lembrança",
                     "Aceitar combinar uma visita", "Ajudo. Futebol", "Pode usar meu nome"])
 

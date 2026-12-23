@@ -23,6 +23,7 @@ testsuite avatares_favores:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
+        $ rw_contatos_trocados()
         $ cg_retirar(animar=False)
         run Hide("quarto_ambiente")
         $ chosen_job = "saude"

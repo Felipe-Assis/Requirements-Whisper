@@ -31,6 +31,7 @@ testsuite campeonato:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
+        $ rw_contatos_trocados()
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ chosen_job = "saude"

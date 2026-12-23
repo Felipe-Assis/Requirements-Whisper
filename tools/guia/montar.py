@@ -156,6 +156,7 @@ def luz_de(fato):
 
 def importar(capturas):
     """Copia da pasta de capturas só os quadros escolhidos na curadoria."""
+    antigos = ler_json(AQUI / "quadros.json", {})
     fatos, indices, copias = {}, {}, []
     for arquivo in sorted((AQUI / "curadoria").glob("*.json")):
         for bloco in ler_json(arquivo).get("cenas", []):
@@ -167,6 +168,9 @@ def importar(capturas):
                 else:
                     percurso, _, numero = q["quadro"].rpartition("/")
                     percurso = percurso or arquivo.stem
+                    if not (capturas / percurso).exists() and nome in antigos:  # captura só de parte dos percursos
+                        fatos[nome] = antigos[nome]
+                        continue
                     if percurso not in indices:
                         linhas = (capturas / percurso / "quadros.jsonl").read_text(encoding="utf-8").splitlines()
                         indices[percurso] = {f["quadro"][:5]: f for f in map(json.loads, filter(str.strip, linhas))}
@@ -410,7 +414,7 @@ def favor(fid, dados):
 
 def favores():
     cartazes = "".join(favor(fid, dados) for fid, dados in MUNDO["FAVORES"].items())
-    return capitulo("favores", "noite", "Quinze favores", CURADORIA["textos"]["favores"], f'<div class="cartazes">{cartazes}</div>')
+    return capitulo("favores", "noite", f"{len(MUNDO['FAVORES'])} favores", CURADORIA["textos"]["favores"], f'<div class="cartazes">{cartazes}</div>')
 
 
 def objetos():

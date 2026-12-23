@@ -36,10 +36,6 @@ testsuite varal_ensaio:
         $ rw_pv_label, rw_pv_poi, rw_pv_etapa = "favor_historia_varal_chuva", "favor_aterro", "preparar"
         run Jump("rw_pv_chamar")
         advance until screen "choice"
-        click "Deixar a troca de contato para outra ocasião"
-        advance until screen "choice"
-        click "Deixar a troca de contato para outra ocasião"
-        advance until screen "choice"
         click "Aceitar este favor"
         advance until screen "varal_ensaio_convite"
         run Function(hud_avisos_limpar)

@@ -29,6 +29,7 @@ PERCURSOS = {
     "favores-d": ("saude", "D", _FAVOR),
     "favores-e": ("startup", "E", _FAVOR),
     "favores-f": ("corporativo", "F", _FAVOR + ",copa_site"),
+    "favores-g": ("startup", "H", _FAVOR),
     "salas-saude": ("saude", "visitas", "im_interior"),
     "salas-startup": ("startup", "visitas", "im_interior"),
     "salas-corporativo": ("corporativo", "visitas", "im_interior"),

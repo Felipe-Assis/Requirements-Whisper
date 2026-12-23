@@ -15,6 +15,7 @@ testsuite corpos_favores:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
+        $ rw_contatos_trocados()
         $ cg_retirar(animar=False)
         run Hide("quarto_ambiente")
         $ favores_aceitos, favores_dados, favores_itens = {}, {}, {}
