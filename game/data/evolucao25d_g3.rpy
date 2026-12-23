@@ -67,6 +67,13 @@ init python:
     def g3_fecha(antes):
         """Fim da história, em qualquer saída. antes é o que favor_cena_guardar devolveu."""
         cam25_sai(0)
+        if antes is None:
+            # Save feito no meio da cena antes destes planos: volta ao fundo do lugar.
+            fundo = " ".join(renpy.get_attributes("bg") or ())
+            origem = G3_PLANOS.get(fundo.replace("_g3_noite", "_g3"), ("", fundo))[1]
+            if fundo.endswith("_noite") and renpy.has_image("bg " + origem + "_noite", exact=True):
+                origem += "_noite"
+            antes = {"tags": {}, "bg": tuple(origem.split())}
         for tag in G3_TAGS:
             if not antes["tags"].get(tag):
                 renpy.hide(tag)
@@ -118,6 +125,8 @@ transform planos_objeto_chega(ox, oy, oz):
     zoom oz * 1.25
     easein_quad 2.8 xpos ox ypos oy zoom oz
 
+default fh_cena_antes = None
+
 # Depois de CENARIO_PLANOS (escritorios_profundidade.rpy).
 init 2 python:
     for _g3_nome, (_g3_arquivo, _g3_origem, _g3_noite) in G3_PLANOS.items():
@@ -130,6 +139,35 @@ init 2 python:
     for _g3_luz in ("", "_noite"):
         CENARIO_FRENTE["favor_pontes_fazer_g3" + _g3_luz] = {"arquivo": G3_PASTA + "pontes_fazer_frente" + _g3_luz + ".webp",
             "perto": 300.0, "desfoque": 0.0, "chega": (90.0, 0.0, 1.14)}
+
+    # Save feito antes destes planos: quando alguém aparece num lugar que só existe no plano novo e o fundo
+    # ainda é o antigo, o fundo troca. Partidas novas não passam por isto (ver planos_save_antigo.rpy).
+    def g3_save_antigo():
+        fundo = " ".join(renpy.get_attributes("bg", layer="master") or ())
+        for plano, antigo, lugares in (
+                ("favor_galeria_balcao_g3", "favor_galeria_balcao",
+                 {"favor_pessoa": (SERGIO_BALCAO, SERGIO_VOLTA, SERGIO_DEPOSITO)}),
+                ("favor_cine_plateia_g3", "favor_cine_sala_acesa",
+                 {"favor_ademar": (CINE_ADEMAR_FRENTE, CINE_ADEMAR_SENTADO), "celina": (CINE_CELINA_CORREDOR,)})):
+            if "_g3" in fundo or not fundo.startswith(antigo):
+                continue
+            novos = [t for t in lugares if any(l in lugares[t] for l in renpy.get_at_list(t, layer="master") or [])]
+            if not novos:
+                continue
+            cam25_sai(0)
+            # Quem ainda está no lugar antigo passa para o do plano novo.
+            for tag in lugares:
+                if tag not in novos and renpy.showing(tag, layer="master"):
+                    d = renpy.game.context().scene_lists.get_displayable_by_tag("master", tag)
+                    while isinstance(d, renpy.display.motion.Transform):
+                        d = d.child
+                    renpy.show((tag,) + (renpy.get_attributes(tag, layer="master") or ()), what=d, at_list=[lugares[tag][0]])
+            if fundo.endswith("_noite") and renpy.has_image("bg " + plano + "_noite", exact=True):
+                plano += "_noite"
+            renpy.hide("bg")
+            renpy.show("bg " + plano, behind=[t for t in renpy.get_showing_tags("master")])
+
+    config.start_interact_callbacks.insert(0, g3_save_antigo)
 
     # Programa na parede do saguão, quadro da recepção e gente no fundo do salão recuam com o fundo.
     CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("foyer_cartaz", "g3_movel", "g3_grupo")

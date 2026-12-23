@@ -2,11 +2,15 @@
 # confere câmera, fundo e sobras em toda fala e, com RW_G3_CAP definida, grava um quadro por fala.
 # Desligada por padrão; saves e capturas fora do repositório:
 #   $env:RW_G3_CAP = "X:/dev-tmp/requirements-whisper/<tarefa>/cap"
+# RW_G3_SALVAR = "2,7": grava um save (g3-<caso>-<passo>) nesses passos. Para conferir saves antigos, copie este arquivo para
+# a versão anterior, rode evolucao25d_g3 com RW_G3_SALVAR, passe o jogo atual por cima mantendo os .rpyc e rode
+# evolucao25d_g3_saves com o mesmo --savedir exclusivo.
 # RW_G3_FILME = outra pasta: liga as transições e grava também o movimento, vários quadros pequenos por fala.
 #   & "<sdk>\lib\py3-windows-x86_64\python.exe" "<sdk>\renpy.py" "<projeto>" test evolucao25d_g3 --savedir "<pasta>"
 default rw_g3_caso = None
 default rw_g3_retorno = None
 default rw_g3_fim = False
+default rw_g3_bg = None
 
 label rw_g3_cena:
     scene bg quarto_manha
@@ -95,7 +99,7 @@ init 998 python in rw_g3:
         ligar("epilogo")
 
     def fundo_inicial():
-        E["bg"] = renpy.get_attributes("bg")
+        store.rw_g3_bg = renpy.get_attributes("bg")
 
     def ligar(nome):
         E.update(ativo=True, nome=nome, n=0, erros=[], visto=None, desde=0.0, passos=0)
@@ -129,10 +133,15 @@ init 998 python in rw_g3:
             E["erros"].append("%s %d: câmera ligada na folha" % (E["nome"], E["n"]))
         if not renpy.showing("bg"):
             E["erros"].append("%s %d: sem fundo" % (E["nome"], E["n"]))
+        for tag, fundo, lugares in (("favor_pessoa", "favor_galeria_balcao", ("SERGIO_BALCAO", "SERGIO_VOLTA", "SERGIO_DEPOSITO")),
+                ("favor_ademar", "favor_cine_sala", ("CINE_ADEMAR_FRENTE", "CINE_ADEMAR_SENTADO")), ("celina", "favor_cine_sala", ("CINE_CELINA_CORREDOR",))):
+            bg = " ".join(renpy.get_attributes("bg") or ())
+            if bg.startswith(fundo) and not bg.endswith(("_g3", "_g3_noite")) and any(getattr(store, l, None) in (renpy.get_at_list(tag) or []) for l in lugares):
+                E["erros"].append("%s %d: %s no lugar novo e no fundo antigo" % (E["nome"], E["n"], tag))
         if store.rw_g3_fim:
-            if renpy.get_attributes("bg") != E["bg"]:
+            if renpy.get_attributes("bg") != store.rw_g3_bg:
                 E["erros"].append("%s: fundo final %r" % (E["nome"], renpy.get_attributes("bg")))
-            sobras = [t for t in store.G3_TAGS + ("favor_pessoa", "celina", "npc_roommate", "favor_lia", "favor_guto", "favor_ademar") if renpy.showing(t)]
+            sobras = [t for t in getattr(store, "G3_TAGS", ()) + ("favor_pessoa", "celina", "npc_roommate", "favor_lia", "favor_guto", "favor_ademar") if renpy.showing(t)]
             if sobras or store.cam_ativo:
                 E["erros"].append("%s: sobrou %r câmera %r" % (E["nome"], sobras, store.cam_ativo))
 
@@ -156,6 +165,8 @@ init 998 python in rw_g3:
         E.update(visto=None, passos=E["passos"] + 1)
         foto()
         confere()
+        if str(E["passos"]) in os.environ.get("RW_G3_SALVAR", "").split(",") and not store.rw_g3_fim:
+            renpy.save("g3-%s-%02d" % (E["nome"], E["passos"]))
         if store.rw_g3_fim or E["passos"] > 150:
             E["ativo"] = False
             for erro in E["erros"]:
@@ -169,6 +180,9 @@ init 998 python in rw_g3:
             renpy.end_interaction(itens[0].action())
         else:
             renpy.end_interaction(True)
+
+    def saves():
+        return sorted(s for s in renpy.list_slots(r"g3-") if any(s[3:].startswith(f) for f in (filtro or "").split(",")))
 
     store.config.periodic_callbacks.append(passo)
 
@@ -238,3 +252,31 @@ testsuite evolucao25d_g3:
         $ rw_g3.E["ativo"] = True
         pause until eval not rw_g3.E["ativo"]
         assert eval rw_g3_fim and not rw_g3.E["erros"]
+
+# Cada save antigo carrega e segue até o fim da cena, sem erro nem sobra na tela.
+testsuite evolucao25d_g3_saves:
+    enabled False
+
+    before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 60
+            renpy.set_physical_size((1920, 1080))
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+
+    after testcase:
+        $ rw_g3.E["ativo"] = False
+
+    testcase carregado:
+        parameter numero = list(range(80))
+        if eval numero < len(rw_g3.saves()):
+            $ rw_g3.ligar("save-" + rw_g3.saves()[numero][3:])
+            $ rw_g3.E["ativo"] = False
+            run Function(renpy.load, rw_g3.saves()[numero])
+            pause until eval not renpy.get_screen("main_menu") and not renpy.context()._menu and any(renpy.get_screen(s) for s in ("say", "choice", "favor_folha", "nara_vitrines", "cinema_quadro"))
+            $ _preferences.text_cps, _preferences.transitions, persistent.vida_movimento = 0, 0, True
+            $ rw_g3.E["ativo"] = True
+            pause until eval not rw_g3.E["ativo"]
+            assert eval rw_g3_fim and not rw_g3.E["erros"]

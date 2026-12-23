@@ -6,6 +6,9 @@ init python:
         etapas = FAVORES_ETAPA_POI.get(fid, {})
         poi = etapas.get("retorno") or etapas.get("evento")
         if poi in FAVORES_BG:
+            if store.fh_cena_antes is None:
+                # Save feito no meio do epílogo antes destes planos: o fundo de antes ainda está na tela.
+                store.fh_cena_antes = favor_cena_guardar()
             g3_plano(FAVORES_BG[poi])
             return True
         return False
