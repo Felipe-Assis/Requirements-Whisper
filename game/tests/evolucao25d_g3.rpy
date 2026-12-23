@@ -150,6 +150,9 @@ init 998 python in rw_g3:
             return
         if os.environ.get("RW_G3_FILME"):
             filma()
+        if store.rw_jogos.piloto():
+            renpy.end_interaction(store.rw_jogos.piloto()[1])
+            return
         folha, menu = renpy.get_screen("favor_folha"), renpy.get_screen("choice")
         quadro = renpy.get_screen("cinema_quadro") or renpy.get_screen("jantar_mesa_passagem") or renpy.get_screen("campus_mesa_montagem")
         if not (folha or menu or quadro or renpy.get_screen("say")):

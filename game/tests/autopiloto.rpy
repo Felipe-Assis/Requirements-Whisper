@@ -774,6 +774,10 @@ init 999 python in autopiloto:
         elif renpy.get_screen("cena_olhar"):
             _tela("cena_olhar")
             valor = "seguir"
+        elif store.rw_jogos.piloto():
+            # Shiu!, a lâmpada e a sombra: a equipe resolve, uma jogada por vez.
+            tela, valor = store.rw_jogos.piloto()
+            _tela(tela)
         elif renpy.get_screen("projeto_painel"):
             _tela("projeto_painel")
         elif renpy.get_screen("sa_oficina_cadastro_tela"):

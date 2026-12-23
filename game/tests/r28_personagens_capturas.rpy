@@ -103,6 +103,9 @@ testsuite r28_personagens_capturas:
         run Jump("st_14_comemoracao")
         advance until screen "choice"
         click "Monto a playlist com o Davi."
+        advance until "Quer achar a queimada com a gente?"
+        advance until screen "choice"
+        click "Deixar com Otávio."
         advance until "Concordo. Segunda isso entra na pauta."
         screenshot rw_insp.cap("r28_cena_st14", maior)
 

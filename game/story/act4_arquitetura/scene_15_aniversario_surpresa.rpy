@@ -73,6 +73,7 @@ label scene_15_aniversario_surpresa:
     scene bg escritorio_interior_festa
     with fade
     "{i}A sala é fechada rapidinho para montar a surpresa. Cada um colabora: bolo, balões, música e cartões tomam conta do ambiente. O escritório, agora decorado, ganha vida com as cores e a expectativa do grupo.{/i}"
+    call scene_15_shiu from _jl_scene_15_shiu
     # A mesa do bolo em primeiro plano e a porta lá no fundo, por onde ele chega.
     scene bg escritorio_festa_bolo
     show developer_security serious at festa_porta
@@ -110,6 +111,10 @@ label scene_15_aniversario_surpresa:
     $ cg_retirar()
     $ cam25_foco(0.5, 0.36, 1.20, t=2.5)
     developer_security "Nossa, gente... Nem sei o que dizer. Vocês são demais!"
+    if jl_feitos.get("shiu") == "limpo":
+        developer_security "E eu juro que olhei para dentro e não vi ninguém."
+    elif jl_feitos.get("shiu"):
+        developer_security "E eu não vi nada antes da hora. Nada mesmo."
     $ cam25_sai()
     play sound "audio/effects/feedback_positive.ogg"
     # Retorno da conversa "Um dia comum" do tempo livre da semana 4.
@@ -168,4 +173,28 @@ label scene_15_aniversario_surpresa:
 
     "{i}Fim da Semana 4\n\nAprendizado: O trabalho em equipe e a diversidade técnica são a base para a inovação e o sucesso. Saber ouvir, colaborar e celebrar juntos faz toda diferença — no software e na vida.{/i}"
 
+    return
+
+# Convite para o jogo "Shiu!" (scripts/mechanics/jogo_shiu.rpy), com a sala já decorada e vazia.
+label scene_15_shiu:
+    show developer_quality serious at sa_lugar(left_zoom)
+    with dissolve
+    $ cam25_foco(0.30, 0.36, 1.10, t=1.6)
+    developer_quality "[NOME_DEVELOPER_SECURITY] volta em dez minutos e ninguém se escondeu. Da porta, a sala inteira aparece."
+    show developer_coding positive at sa_lugar(right_zoom)
+    with dissolve
+    $ cam25_sai()
+    developer_coding "Eu seguro ele no corredor. Vou perguntar do teclado novo: rende dez minutos, fácil."
+    hide developer_coding
+    with dissolve
+    developer_quality "Me ajuda a esconder todo mundo? Depois a gente confere com os olhos dele: da porta e do bebedouro."
+    menu (tipo="conversa"):
+        "Esconder a equipe com [NOME_DEVELOPER_QUALITY].":
+            hide developer_quality
+            with dissolve
+            call jl_shiu_jogo from _jl_scene_15_shiu_jogo
+        "Deixar cada um achar o seu canto.":
+            developer_quality "Combinado. Cada um acha um canto e reza para o [NOME_DEVELOPER_AI] não rir."
+            hide developer_quality
+            with dissolve
     return

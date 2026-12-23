@@ -121,6 +121,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
             favor_ademar "A rua ficou bonita. Mais apressada do que eu lembro."
         $ cam25_sai()
         $ celina_mostrar("sessao", "acolher", lugar=CINE_CELINA_CORREDOR)
+        call favor_cineclube_sombras from _jl_favor_cineclube_sombras
         favor_celina "Sua tarefa terminou. Obrigada por ajudar a conferir e ficar até encerrarmos."
         $ favor_retornar("cineclube", "evento")
         $ favor_concluir("cineclube", "formato_realizado")
@@ -144,6 +145,8 @@ label favor_historia_cineclube_cena(etapa="preparar"):
             "roda": _("Celina oferece o cartão de participante e o programa da roda realizada, com a exibição longa anunciada, sem data. Não são vaga garantida nem acesso livre à cabine."),
         }.get(favor_historia_valor("cineclube", "formato"), _("Celina oferece o cartão de participante e o programa da sessão curta, com os doze minutos e o aviso. Não são vaga garantida nem acesso livre à cabine."))
         call favor_historia_presente("cineclube", "cine_cartao_programa", fh_cartao)
+        if jl_feitos.get("sombra") and favor_historia_valor("cineclube", "presente_cine_cartao_programa"):
+            call screen favor_folha(_("Verso do programa"), [(_("Depois dos créditos"), _("Sombras de quem ficou: um ônibus, uma banca e Ademar na parada."))], origem=_("Recorte de Celina, feito das sombras de hoje"), imagem=JL_PASTA + "objetos/cine_programa_verso.webp")
     elif etapa == "retorno":
         $ celina_mostrar("sessao", "explicar", lugar=CINE_CELINA_CARTAZ)
         # Devagar até o programa preso na parede, que é o assunto.
@@ -205,3 +208,17 @@ label favor_historia_cineclube_cena(etapa="preparar"):
     $ localidades_conteudo_limpar()
     $ renpy.hide("celina")
     return True
+
+# Convite para o jogo "Sombra na tela" (scripts/mechanics/jogo_sombra.rpy), depois da sessão ou da roda.
+label favor_cineclube_sombras:
+    if favor_historia_valor("cineclube", "formato") == "roda":
+        favor_celina "Ninguém levantou ainda. Com a luminária acesa na frente da tela, dá para fazer um filme de sombras. Quer tentar?"
+    else:
+        favor_celina "O projetor ainda está ligado e sobrou uma tela enorme. Quer fazer um filme de sombras com o que tem na mesa?"
+    menu (tipo="conversa"):
+        "Fazer o filme de sombras com os dois.":
+            call jl_sombra_jogo from _jl_favor_cineclube_sombras_jogo
+            favor_ademar "Esperei tanto ônibus ali e nunca reparei que eu dava sombra."
+        "Encerrar a sessão por aqui.":
+            favor_celina "Então eu desligo tudo. A mesa eu arrumo depois."
+    return
