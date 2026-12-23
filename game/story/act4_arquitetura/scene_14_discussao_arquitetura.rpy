@@ -227,6 +227,7 @@ label scene_14_discussao_arquitetura:
 
     $ advance_minutes(40)
     "{i}A equipe termina a reunião animada, cada um com novas ideias e tarefas. Você percebe como a discussão técnica aberta e colaborativa faz diferença para o sucesso do projeto.{/i}"
+    call evolucao_joseph_renan from _s14_joseph_renan
 
     play music music_office_relaxed fadein 1.5
     scene bg escritorio_noite_bancada

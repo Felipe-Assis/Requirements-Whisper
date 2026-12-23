@@ -87,7 +87,7 @@
     "sfx": "laptop_close",
     "volume": 0.35,
     "reason": "Fecha o notebook de fato ao encerrar a reunião; não um fechamento hipotético.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:235"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:236"
   },
   {
     "character": null,

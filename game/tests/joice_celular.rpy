@@ -199,5 +199,5 @@ testsuite joice_celular_fotos:
             for pose in ("guia_neutral", "telefone"):
                 assert isinstance(rosto_vivo("images/characters/bento/%s.png" % pose), RostoVivo), pose
             for cid in ("favor_conta_sopa", "favor_conta_sopa_noite", "favor_camisas", "favor_camisas_noite", "favor_plaquinha",
-                        "favor_plaquinha_noite", "joice_visita_joseph", "st_vinicius_palco", "joice_visita_kaua"):
+                        "favor_plaquinha_noite", "encontro_sonia", "st_vinicius_palco"):
                 assert cg_disponivel(cid), cid

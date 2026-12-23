@@ -1,0 +1,25 @@
+[
+ {
+  "id": "encontro_sonia",
+  "prompt": "Referência 1: ilustração do jogo (visual novel, cel shading, contorno escuro limpo, cores chapadas com uma sombra). Referência 2: a personagem Sônia, corpo inteiro. Refaça a referência 1 trocando SOMENTE o homem da esquerda pela Sônia da referência 2. Tudo o resto fica igual: a mulher de cabelo cacheado com a concha e a colher de pau, as roupas dela, a panela, o fogão, a coifa, a geladeira, a janela de noite, a mesa, o enquadramento, as cores e a luz. Sônia está em pé no mesmo lugar, inteira dentro do quadro até as coxas, um pouco mais baixa que a mulher do fogão, virada de três quartos para a panela, olhando para dentro dela com atenção e um meio sorriso de quem acabou de perceber uma coisa. Mesmo rosto, mesma idade (cerca de cinquenta anos), mesmo corpo, mesma pele, mesmo cabelo castanho ondulado até os ombros e brincos de argola da referência 2; cardigã azul-marinho aberto com as mangas dobradas, camiseta creme, calça cinza e crachá branco sem texto no peito, como na referência 2. Uma das mãos segura um papel pequeno de receita, com linhas de rabisco ilegíveis; a outra aponta de leve para a panela, sem tocar em nada. Mãos com cinco dedos. Sem texto, sem balões, sem terceira pessoa. Formato paisagem panorâmico 16:9, igual ao da referência 1, com o topo da cabeça das duas mulheres dentro do quadro e uma folga de parede acima do cabelo delas (cerca de 6% da altura). Referência 3: uma versão anterior com as pessoas certas; mantenha as mesmas pessoas, poses e expressões dela.",
+  "refs": [
+   "game/images/cgs/joice_visita_joseph.png (só no commit 92fc9a8f)",
+   "game/images/characters/saude_npc_recepcao/retorno_neutral.png",
+   "primeira versão desta mesma imagem, em 3:2 (não guardada)"
+  ]
+ },
+ {
+  "id": "cafe_torre_mesa",
+  "prompt": "Referência 1: ilustração do jogo (visual novel, cel shading, contorno escuro limpo, cores chapadas com uma sombra). Desenhe SOMENTE o primeiro plano: o tampo da mesa de café de madeira da referência, visto de quem está sentado do lado de cá, olhando por cima dele. O tampo ocupa toda a largura da imagem e desce até a borda de baixo, sem pernas, sem chão. A borda de trás do tampo é uma curva suave, a 58% da altura da imagem no centro, e um pouco mais baixa nas laterais. Em cima do tampo, da esquerda para a direita: uma xícara branca com pires cheia de café a 22% da largura; o notebook prateado aberto visto por trás (a tampa com os adesivos da referência virada para nós) entre 36% e 56% da largura, com o topo da tampa a no máximo 42% da altura; um pato de borracha amarelo a 64%; outra xícara branca com pires a 78%. Objetos em escala real entre si e apoiados no tampo, com sombra de contato. Nada de pessoas, mãos, cadeiras, texto ou fundo. Todo o resto da imagem, acima da mesa, é magenta puro chapado #FF00FF, sem gradiente, sem sombra no magenta. Mesma madeira, mesma luz quente e mesmo traço da referência. Formato paisagem 16:9.",
+  "refs": [
+   "game/images/cgs/joice_visita_kaua.png (só no commit 92fc9a8f)"
+  ]
+ },
+ {
+  "id": "risoto_porcao",
+  "prompt": "Referência 1: ilustração do jogo (visual novel, cel shading, contorno escuro limpo, cores chapadas com uma sombra). Desenhe SOMENTE uma porção de risoto cremoso, como o da panela da referência: um montinho baixo e oval de arroz arbóreo amarelo-claro, com alguns grãos marcados no contorno, um pouco de salsinha picada e lascas de queijo. Visto de lado, quase na altura da mesa, com perspectiva rasa: a porção é bem mais larga que alta, proporção 4 para 1. Mesma luz quente da referência. Sem prato, sem talher, sem mesa, sem vapor, sem texto, sem sombra no chão. Porção centralizada, ocupando 80% da largura da imagem. Todo o fundo é magenta puro chapado #FF00FF.",
+  "refs": [
+   "game/images/cgs/joice_visita_joseph.png (só no commit 92fc9a8f)"
+  ]
+ }
+]

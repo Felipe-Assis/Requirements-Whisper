@@ -279,6 +279,8 @@ label scene_19_testes_seguranca:
         $ inventario.append("conquista_guardiao_privacidade")
         play sound "audio/effects/recompensa.ogg"
 
+    call encontro_sonia from _s19_encontro_sonia
+
     scene bg quarto_noite
     with fade
     "{i}Já em casa, você reflete sobre como aplicar práticas de teste, checklist, e governança é indispensável — e sente orgulho do amadurecimento profissional alcançado ao longo do projeto.{/i}"

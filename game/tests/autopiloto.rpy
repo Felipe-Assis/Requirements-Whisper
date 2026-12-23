@@ -80,7 +80,7 @@ init 999 python in autopiloto:
             "scene_10_criacao_casos_uso", "scene_11_almoco_equipe",
             "scene_12_especificacao_requisitos", "scene_13_retorno_casa_sem3",
             "scene_14_discussao_arquitetura", "scene_15_aniversario_surpresa",
-            "scene_16_reuniao_gerenciamento", "scene_17_tarde_estudos_tecnicos",
+            "scene_16_reuniao_gerenciamento", "almoco_sonia", "scene_17_tarde_estudos_tecnicos",
             "scene_18_codificacao_implementacao", "scene_19_testes_seguranca",
             "scene_20_deploy_final", "scene_21_avaliacao_final",
         ],

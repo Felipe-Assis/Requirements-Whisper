@@ -442,6 +442,7 @@ init python:
         "corporativo": {
             4: _("Pouco antes das quatro, você volta para a baia."),
             6: _("No fim da tarde, você volta à torre para fechar o dia."),
+            7: _("No fim da tarde, você volta à torre para buscar a mochila."),
             8: _("Antes das onze e meia, você está de volta à torre para a janela de mudança."),
         },
     }

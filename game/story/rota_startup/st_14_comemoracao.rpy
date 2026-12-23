@@ -125,6 +125,8 @@ label st_14_comemoracao:
     hide st_qualidade
     with dissolve
 
+    call evolucao_vinicius_lata from _st14_vinicius_lata
+
     $ set_time(20, 40)
     $ rw_audio_direct("conversa")
     scene bg startup_terraco_mureta

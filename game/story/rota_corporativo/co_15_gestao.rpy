@@ -193,6 +193,8 @@ label co_15_gestao:
     with dissolve
     $ cam25_sai()
 
+    call evolucao_kaua_salao from _co15_kaua_salao
+
     # Resumo: ensaio de quarta à noite e sexta.
     $ set_time(22, 30)
     scene bg compasso_escritorio_noite

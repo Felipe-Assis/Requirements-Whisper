@@ -273,7 +273,8 @@ label st_17_testes_seguranca:
             $ set_time(18, 30)
 
     if not st_bug_adiado:
-        "{i}Com o total certo, Davi envia a 1.0 para as lojas.{/i}"
+        "{i}Com o total certo, a 1.0 está pronta. Davi envia para as lojas na quinta, com o texto da página aprovado.{/i}"
+    call encontro_vinicius from _st17_encontro_vinicius
 
     stop music fadeout 1.0
     play music music_home_reflecting fadein 1.5
