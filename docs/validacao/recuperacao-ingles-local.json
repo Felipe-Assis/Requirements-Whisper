@@ -596,8 +596,23 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_f0ff787f",
-      "current_id": "scene_1_quarto_f0ff787f",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_1_quarto_f0ff787f",
+      "reason": "A conferência no espelho virou parte da fala em que a pessoa troca de roupa.",
+      "historico": [
+        {
+          "data": "2026-12-23",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_f0ff787f"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A conferência no espelho virou parte da fala em que a pessoa troca de roupa.",
+          "prova": "A revisão 0c478b55 juntou as duas falas em scene_1_quarto_dfd7546f."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",

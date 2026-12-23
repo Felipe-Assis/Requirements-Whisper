@@ -9,8 +9,8 @@ translate english scene_2_escritorio_ff590d6f:
 # game/story/act1_descoberta/scene_2_escritorio.rpy:18
 translate english scene_2_escritorio_01233184:
 
-    # "{i}Na recepção, uma jovem de sorriso simpático te espera, já segurando uma prancheta digital com anotações do projeto.{/i}"
-    "{i}Na recepção, uma jovem de sorriso simpático te espera, já segurando uma prancheta digital com anotações do projeto.{/i}"
+    # "{i}Na entrada do escritório, uma jovem de sorriso simpático espera por você, com uma prancheta digital nas mãos.{/i}"
+    "{i}Na entrada do escritório, uma jovem de sorriso simpático espera por você, com uma prancheta digital nas mãos.{/i}"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:21
 translate english scene_2_escritorio_6fc90154:
@@ -21,8 +21,8 @@ translate english scene_2_escritorio_6fc90154:
 # game/story/act1_descoberta/scene_2_escritorio.rpy:27
 translate english scene_2_escritorio_d94e3c95:
 
-    # "{i}Ela te conduz por um corredor até uma sala de trabalho ampla e iluminada, com computadores, quadros brancos e post-its por toda parte.{/i}"
-    "{i}Ela te conduz por um corredor até uma sala de trabalho ampla e iluminada, com computadores, quadros brancos e post-its por toda parte.{/i}"
+    # "{i}Ela leva você até o meio da sala, entre computadores, quadros brancos e post-its.{/i}"
+    "{i}Ela leva você até o meio da sala, entre computadores, quadros brancos e post-its.{/i}"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:35
 translate english scene_2_escritorio_631e25db:
@@ -123,7 +123,7 @@ translate english scene_2_escritorio_abed9258:
 # game/story/act1_descoberta/scene_2_escritorio.rpy:106
 translate english scene_2_escritorio_44f0cf31:
 
-    # "{i}O dia passa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}"
-    "{i}O dia passa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}"
+    # "{i}A tarde começa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}"
+    "{i}A tarde começa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:112

@@ -225,8 +225,8 @@ translate english scene_11_almoco_equipe_4dc8033f:
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:198
 translate english scene_11_almoco_equipe_71c0e36c:
 
-    # developer_requirements "Não esqueçam da reunião às 15h, hein! Depois quero ouvir as ideias que surgiram no almoço."
-    developer_requirements "Não esqueçam da reunião às 15h, hein! Depois quero ouvir as ideias que surgiram no almoço."
+    # developer_requirements "Não esqueçam: depois do almoço a gente fecha a especificação. Quero ouvir as ideias que surgiram aqui."
+    developer_requirements "Não esqueçam: depois do almoço a gente fecha a especificação. Quero ouvir as ideias que surgiram aqui."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:200
 translate english scene_11_almoco_equipe_8fe16e5d:

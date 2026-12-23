@@ -69,8 +69,8 @@ translate english scene_10_criacao_casos_uso_f8a1a4f0:
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:44
 translate english scene_10_criacao_casos_uso_9e6fbfed:
 
-    # developer_project "(mensagem pelo chat) Vi seu fluxograma. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
-    developer_project "(mensagem pelo chat) Vi seu fluxograma. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
+    # developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
+    developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:46
 translate english scene_10_criacao_casos_uso_8199aaeb:

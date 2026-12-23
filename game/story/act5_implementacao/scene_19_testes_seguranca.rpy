@@ -72,14 +72,14 @@ label scene_19_testes_seguranca:
                 $ testes_realizados.append("integracao")
                 $ checklist_opcoes.remove("integracao")
                 show developer_quality mesa positive at sa_lugar(left_zoom)
-                with dissolve
+                with corte_com_gente
                 developer_quality "Testes de integração pegam erros na comunicação entre módulos, como falhas na exportação de relatórios ou notificações não entregues. Boa escolha!"
                 hide developer_quality with dissolve
             "Validação de permissões" if "permissoes" in checklist_opcoes:
                 $ testes_realizados.append("permissoes")
                 $ checklist_opcoes.remove("permissoes")
                 show developer_security thinking at sa_lugar(right_zoom)
-                with dissolve
+                with corte_com_gente
                 if rast_lacuna_achada("saude_rast_acesso"):
                     developer_security "Ótimo! A recepção abrindo o histórico, o teste do quadro já tinha pegado. Sobrou outro: o perfil administrativo vê relatório clínico sem precisar. Corrija isso logo!"
                 else:

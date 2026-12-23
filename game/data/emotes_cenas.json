@@ -238,7 +238,7 @@
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "constrangimento",
-   "text": "Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.",
+   "text": "[player_name], que bom que você passou. Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.",
    "reason": "A caixa da atividade 'desmente' o anúncio pequeno que ela fez."
   },
   {

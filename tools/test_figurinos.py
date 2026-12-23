@@ -103,6 +103,9 @@ class FigurinosTests(unittest.TestCase):
                 if c["id"] in {"developer_requirements", "st_qualidade", "co_legado"}:
                     expected.add(c["attr"].replace("neutral", "thinking"))
                     expected.add(c["attr"].replace("neutral", "positive"))
+                if c["attr"] == "neutral":
+                    # Semana 4: no mesmo dia da cena principal, a pessoa fica com a roupa do trabalho.
+                    expected |= {"thinking", "positive", "serious", "confident"}
                 if c["id"] in NEW_IDS:
                     expected = {"retorno_neutral", "retorno_thinking", "retorno_positive"}
                 if c.get("dynamic"):

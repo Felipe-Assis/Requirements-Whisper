@@ -111,8 +111,8 @@ translate english scene_18_codificacao_implementacao_18bcfa05:
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:92
 translate english scene_18_codificacao_implementacao_b5a75190:
 
-    # "{i}Você se empenha tanto que só percebe quando já anoiteceu no escritório. Não conseguiu terminar tudo a tempo...{/i}"
-    "{i}Você se empenha tanto que só percebe quando já anoiteceu no escritório. Não conseguiu terminar tudo a tempo...{/i}"
+    # "{i}A tarde passa, e o módulo ainda não fechou. Falta uma parte, e o expediente está perto do fim.{/i}"
+    "{i}A tarde passa, e o módulo ainda não fechou. Falta uma parte, e o expediente está perto do fim.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:98
 translate english scene_18_codificacao_implementacao_fb53800f:

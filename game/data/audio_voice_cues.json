@@ -176,7 +176,7 @@
   },
   {
     "character": "favor_helena",
-    "text": "Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.",
+    "text": "[player_name], que bom que você passou. Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.",
     "reaction": "risadinha",
     "reason": "Direção: caixa desmente o tamanho pequeno da atividade.",
     "source": "game/story/favores/01_mostra.rpy:23"
@@ -1460,7 +1460,7 @@
     "text": "O macarrão ficou para outro dia. Dessa vez eu não perdi a conversa.",
     "reaction": "risadinha",
     "reason": "Desta vez não perdeu a conversa.",
-    "source": "game/story/favores/05_jantar.rpy:218",
+    "source": "game/story/favores/05_jantar.rpy:219",
     "curation": "e7-20261114"
   },
   {

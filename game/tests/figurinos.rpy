@@ -77,7 +77,7 @@ init python:
             "id": "st_mentora",
             "path": "game/story/intermissoes/startup/s04.rpy",
             "label": "im_startup_s4_conversar_st_mentora",
-            "attr": "retorno",
+            "attr": "neutral",
             "route": "startup",
             "occasion": "Semana 4: sexta-feira dos mil cadastros"
         },
@@ -85,7 +85,7 @@ init python:
             "id": "st_techlead",
             "path": "game/story/intermissoes/startup/s04.rpy",
             "label": "im_startup_s4_conversar_st_techlead",
-            "attr": "retorno",
+            "attr": "neutral",
             "route": "startup",
             "occasion": "Semana 4: sexta-feira dos mil cadastros"
         },
@@ -93,7 +93,7 @@ init python:
             "id": "st_mobile",
             "path": "game/story/intermissoes/startup/s04.rpy",
             "label": "im_startup_s4_conversar_st_mobile",
-            "attr": "retorno",
+            "attr": "neutral",
             "route": "startup",
             "occasion": "Semana 4: sexta-feira dos mil cadastros"
         },
@@ -101,7 +101,7 @@ init python:
             "id": "st_ceo",
             "path": "game/story/intermissoes/startup/s04.rpy",
             "label": "im_startup_s4_conversar_st_ceo",
-            "attr": "retorno",
+            "attr": "neutral",
             "route": "startup",
             "occasion": "Semana 4: sexta-feira dos mil cadastros"
         },
@@ -117,7 +117,7 @@ init python:
             "id": "co_mentora",
             "path": "game/story/intermissoes/corporativo/s04.rpy",
             "label": "im_corporativo_s4_conversar_co_mentora",
-            "attr": "retorno",
+            "attr": "neutral",
             "route": "corporativo",
             "occasion": "Semana 4: almoço após o acordo de escopo"
         },
@@ -125,7 +125,7 @@ init python:
             "id": "co_dev",
             "path": "game/story/intermissoes/corporativo/s04.rpy",
             "label": "im_corporativo_s4_conversar_co_dev",
-            "attr": "retorno",
+            "attr": "neutral",
             "route": "corporativo",
             "occasion": "Semana 4: almoço após o acordo de escopo"
         },
@@ -133,7 +133,7 @@ init python:
             "id": "co_qualidade",
             "path": "game/story/intermissoes/corporativo/s04.rpy",
             "label": "im_corporativo_s4_conversar_co_qualidade",
-            "attr": "retorno",
+            "attr": "neutral",
             "route": "corporativo",
             "occasion": "Semana 4: almoço após o acordo de escopo"
         },

@@ -56,7 +56,7 @@ label scene_10_criacao_casos_uso:
 
     call mensagem_recebida_entrada("developer_project") from _feedback_scene_10_criacao_casos_uso_51
     show developer_project portrait at retrato_remoto
-    developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
+    developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios." id scene_10_criacao_casos_uso_9e6fbfed
     hide developer_project
     show developer_requirements mesa neutral
     developer_requirements "Ótima observação, [NOME_DEVELOPER_PROJECT]! Essa separação é fundamental para facilitar manutenções e evitar bugs futuros."

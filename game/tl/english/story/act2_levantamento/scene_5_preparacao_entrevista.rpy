@@ -3,8 +3,8 @@
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:19
 translate english scene_5_preparacao_entrevista_65501ec9:
 
-    # "{i}O alarme toca mais uma vez... Você percebe que perdeu a hora!{/i}"
-    "{i}O alarme toca mais uma vez... Você percebe que perdeu a hora!{/i}"
+    # "{i}Sexta-feira da semana 2. Você passou os últimos dias montando o roteiro da entrevista com [NOME_DEVELOPER_REQUIREMENTS]. Hoje o alarme toca mais uma vez, e você percebe que perdeu a hora.{/i}"
+    "{i}Sexta-feira da semana 2. Você passou os últimos dias montando o roteiro da entrevista com [NOME_DEVELOPER_REQUIREMENTS]. Hoje o alarme toca mais uma vez, e você percebe que perdeu a hora.{/i}"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:21
 translate english scene_5_preparacao_entrevista_aa65b802:

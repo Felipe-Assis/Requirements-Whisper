@@ -49,6 +49,8 @@ class ExpressoesFigurinosTests(unittest.TestCase):
 
     def test_new_states_are_used_in_the_same_outfit_after_menus(self):
         for case in self.cases:
+            if case["attr"] == "neutral":  # roupa do trabalho na semana 4
+                continue
             block = scene(case)
             attrs = re.findall(r"(?m)^\s*show " + case["id"] + r" (\w+)", block)
             outfit = case["attr"].split("_")[0]

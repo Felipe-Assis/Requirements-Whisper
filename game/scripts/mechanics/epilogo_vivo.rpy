@@ -244,7 +244,7 @@ label epilogo_quarto:
     $ set_time(21, 30)
     scene bg quarto_noite
     with fade
-    "Oito semanas. Já é noite, e você ainda não guardou a mochila nem apagou a luz do quarto."
+    "Oito semanas. Já é noite, e você ainda não guardou a mochila nem apagou a luz do quarto." id epilogo_quarto_954b343c
     window hide
     call screen epilogo_quarto
     # Qualquer retorno apaga a luz, inclusive um valor padrão de ferramenta.

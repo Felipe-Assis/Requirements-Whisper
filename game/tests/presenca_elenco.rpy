@@ -58,14 +58,8 @@ testsuite presenca_elenco:
         assert eval retrato_remoto_na_fala() == pe_teste_cid + " portrait"
         assert eval presenca_elenco_memoria[chosen_job][3] == pe_teste_cid
         screenshot rw_insp.cap("presenca_" + pe_teste_cid, maior)
-        if eval pe_teste_cid in ("developer_test", "st_mobile", "co_dev"):
-            advance until screen "choice"
-            if eval pe_teste_cid == "developer_test":
-                click "Também fico com medo"
-            elif eval pe_teste_cid == "st_mobile":
-                click "Eu perguntaria"
-            else:
-                click "Começa por quem"
+        advance until screen "choice"
+        click id "choice_opcao_0"
         advance until "Conversa encerrada."
         assert eval not renpy.showing("presenca_remota")
         assert eval pe_teste_custos == (game_hour, game_minute, energia_diaria, energia_semana)

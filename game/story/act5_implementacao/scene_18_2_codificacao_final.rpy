@@ -81,8 +81,8 @@ label scene_18_2_codificacao_final:
     with dissolve
     $ cam25_foco(0.88, 0.32, 1.18)
     developer_requirements "Lembrem sempre de alinhar as implementações aos requisitos! Qualquer dúvida, me chama."
-    $ cam25_sai()
     hide developer_requirements with dissolve
+    $ cam25_sai()
 
     # Padding: escolha de entrega
     menu (tipo="trabalho"):

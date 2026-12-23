@@ -14,7 +14,7 @@ label scene_1_quarto:
     $ advance_minutes(2)
     pause 0.8
     stop sound fadeout .2
-    "Ainda com sono, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!"
+    "Ainda com sono, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!" id scene_1_quarto_7db988bd
     $ advance_minutes(1)
     $ cg_retirar()
     pause 0.6
@@ -84,7 +84,7 @@ label scene_1_quarto:
     # A foto do mural (partida anterior) é uma tela presa ao fundo: com ela, a câmera fica parada.
     if not epi_lembranca():
         $ cam25_foco(0.75, 0.38, z=1.16, t=3.0, desfoque=0.0)
-    "Você puxa a cadeira para mais perto da escrivaninha e começa a procurar as melhores vagas."
+    "Você puxa a cadeira para mais perto da escrivaninha e começa a procurar as melhores vagas." id scene_1_quarto_89391fc9
     $ cam25_sai()
     $ advance_minutes(1)
 
@@ -144,7 +144,7 @@ label scene_1_quarto:
     pause 0.6
     hide garrafinha with dissolve
 
-    "Você troca de roupa, arruma o cabelo e confere no espelho se está apresentável. Chegou a hora."
+    "Você troca de roupa, arruma o cabelo e confere no espelho se está apresentável. Chegou a hora." id scene_1_quarto_dfd7546f
     $ advance_minutes(2)
 
     stop music fadeout 1.5

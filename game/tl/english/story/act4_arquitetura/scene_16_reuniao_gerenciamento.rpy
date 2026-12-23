@@ -219,8 +219,8 @@ translate english scene_16_reuniao_gerenciamento_905ecd82:
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:146
 translate english scene_16_reuniao_gerenciamento_2eb52837:
 
-    # "{i}O dia termina com o sentimento de que o projeto está bem encaminhado e que, juntos, a equipe pode encarar qualquer desafio.{/i}"
-    "{i}O dia termina com o sentimento de que o projeto está bem encaminhado e que, juntos, a equipe pode encarar qualquer desafio.{/i}"
+    # "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}"
+    "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}"
 
 translate english strings:
 

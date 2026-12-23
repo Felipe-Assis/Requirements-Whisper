@@ -184,12 +184,11 @@ label scene_16_reuniao_gerenciamento:
     $ cam25_foco(0.5, 0.36, 1.12, t=6.0)
     developer_requirements "Gostei das ideias de hoje. Cronograma atualizado, riscos mapeados e time motivado."
     developer_management "Agora é garantir o foco e manter o ritmo. Se precisar de apoio, estou sempre por aqui para alinhar ou destravar qualquer pendência."
-    $ cam25_sai()
-
     hide developer_management
     hide developer_requirements
     show developer_quality positive at sa_lugar(center_zoom)
     with dissolve
+    $ cam25_sai()
     developer_quality "Não esqueçam: registrar tudo no nosso wiki ajuda muito quem entrar depois. Documentação de gestão é qualidade também!"
     hide developer_quality with dissolve
     call joice_cel_sa_s5 from _jc_gancho_sa_s5
@@ -199,6 +198,6 @@ label scene_16_reuniao_gerenciamento:
     play music music_office_relaxed fadein 1.5
     scene bg escritorio_tarde_bancada
     with dissolve
-    "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}"
+    "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}" id scene_16_reuniao_gerenciamento_2eb52837
 
     return

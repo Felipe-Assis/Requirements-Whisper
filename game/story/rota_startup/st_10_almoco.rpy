@@ -78,7 +78,7 @@ label st_10_almoco:
             show st_mobile sentado at st_lugar("fundo_direita")
             show st_mentora sentada at st_lugar("esquerda")
             show st_qualidade sentada at st_lugar("direita")
-            with corte_de_plano
+            with corte_com_gente
             st_qualidade "Senta aqui. A gente tava lendo uma avaliação: \"o app é bom, mas meu total tem personalidade própria\"."
             st_mentora "Pelo menos é engraçada. As do banco não eram."
             $ cam25_foco(0.28, 0.34, 1.12, t=3.2)

@@ -313,6 +313,8 @@ testsuite retornos_continuidade:
         elif eval caso[0] == "startup" and caso[1] == 1:
             advance until "Em casa, você larga a mochila"
         elif eval caso[0] == "startup":
+            advance until screen "av_documento_tela"
+            keysym "K_ESCAPE"
             advance until "Em casa, mochila na cadeira"
         elif eval caso[1] == 1:
             advance until "Primeira semana em empresa grande"
@@ -342,6 +344,8 @@ testsuite retornos_continuidade:
         elif eval rota == "startup" and semana == 1:
             advance until "Em casa, você larga a mochila"
         elif eval rota == "startup":
+            advance until screen "av_documento_tela"
+            keysym "K_ESCAPE"
             advance until "Em casa, mochila na cadeira"
         elif eval semana == 1:
             advance until "Primeira semana em empresa grande"

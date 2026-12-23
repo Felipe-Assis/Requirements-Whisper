@@ -265,7 +265,7 @@ label scene_12_especificacao_requisitos:
     $ advance_minutes(18)
     $ time_at_least(18, 0)
     $ energia_gastar(1, _("especificação até a noite"))
-    "{i}Já escureceu quando vocês terminam. O checklist está completo, e o documento, revisado.{/i}"
+    "{i}Já escureceu quando vocês terminam. O checklist está completo, e o documento, revisado.{/i}" id scene_12_especificacao_requisitos_6e357087
     "{i}Colaborar e inspecionar juntos mostrou como cada detalhe faz diferença na Engenharia de Software real.{/i}"
 
     return

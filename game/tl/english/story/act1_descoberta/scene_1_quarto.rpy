@@ -9,8 +9,8 @@ translate english scene_1_quarto_a0100d9f:
 # game/story/act1_descoberta/scene_1_quarto.rpy:17
 translate english scene_1_quarto_7db988bd:
 
-    # "Ainda sonolento, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!"
-    "Ainda sonolento, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!"
+    # "Ainda com sono, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!"
+    "Ainda com sono, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!"
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:24
 translate english scene_1_quarto_a0700ab0:
@@ -75,8 +75,8 @@ translate english scene_1_quarto_586be544:
 # game/story/act1_descoberta/scene_1_quarto.rpy:98
 translate english scene_1_quarto_89391fc9:
 
-    # "Você se levanta, pega o notebook e se senta à escrivaninha para começar a procurar as melhores vagas."
-    "You get up, take the laptop and sit at the desk to start looking for the best openings."
+    # "Você puxa a cadeira para mais perto da escrivaninha e começa a procurar as melhores vagas."
+    "You pull the chair closer to the desk and start looking for the best openings."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:109
 translate english scene_1_quarto_1ace9201:
@@ -99,8 +99,8 @@ translate english scene_1_quarto_391c4e45:
 # game/story/act1_descoberta/scene_1_quarto.rpy:119
 translate english scene_1_quarto_c10a3771:
 
-    # "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com app móvel."
-    "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com app móvel."
+    # "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular."
+    "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:120
 translate english scene_1_quarto_b45dfae4:
@@ -156,17 +156,11 @@ translate english scene_1_quarto_33a1a6a3:
     # "Ah, quase esqueci da minha garrafinha!"
     "Ah, quase esqueci da minha garrafinha!"
 
-# game/story/act1_descoberta/scene_1_quarto.rpy:160
-translate english scene_1_quarto_f0ff787f:
-
-    # "Em seguida, confere no espelho se está apresentável para o dia."
-    "Em seguida, confere no espelho se está apresentável para o dia."
-
 # game/story/act1_descoberta/scene_1_quarto.rpy:161
 translate english scene_1_quarto_dfd7546f:
 
-    # "Troca de roupa, arruma o cabelo e respira fundo. Chegou a hora dessa nova fase!"
-    "You change clothes, fix your hair and take a deep breath. Time for this new chapter!"
+    # "Você troca de roupa, arruma o cabelo e confere no espelho se está apresentável. Chegou a hora."
+    "You change clothes, fix your hair and check in the mirror whether you look presentable. It is time."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:165
 translate english scene_1_quarto_1cfa7337:

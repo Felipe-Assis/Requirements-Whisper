@@ -280,9 +280,9 @@ init python:
     }
 
     # Largura do selo (cabe "NEGOCIAÇÃO") e da coluna do texto da opção, que
-    # fica centralizado nela: botão de 1185 - margens 24 e 110 - espaço 12.
+    # fica centralizado nela: botão de 1320 - margens 24 e 110 - espaço 12.
     CHOICE_SELO_LARGURA = {False: 206, True: 254}
-    CHOICE_TEXTO_LARGURA = {False: 1185 - 24 - 206 - 12 - 110, True: 1185 - 24 - 254 - 12 - 110}
+    CHOICE_TEXTO_LARGURA = {False: 1320 - 24 - 206 - 12 - 110, True: 1320 - 24 - 254 - 12 - 110}
 
     def menu_tipo(item, tipo=None):
         # Tipo do item (argumento do item ou, sem ele, o do menu); None se não houver.
@@ -316,6 +316,7 @@ screen choice(items, tipo=None, questao=None):
 
     $ maior = texto_maior_ativo()
     $ altura_fala = altura_caixa_fala(maior) + 42
+    $ base = config.screen_height - (altura_fala + 10 if renpy.get_screen("say") else 60)
     default orientacao_visivel = False
     default orientacao_menu = None
     # Usa o identificador da instrução, não seu tipo ("menu"/"say").
@@ -333,11 +334,13 @@ screen choice(items, tipo=None, questao=None):
         id "choice_scroll"
         viewport_xfill False
         viewport_yfill False
-        xalign 0.5
-        # Encostada na caixa de fala: no meio da tela, as opções cobriam o rosto de quem pergunta.
-        ypos (config.screen_height - altura_fala - 10)
+        # Com "Ver uma orientação" à direita, a lista recua para o botão não cobrir a última opção.
+        xpos (config.screen_width - 455 if menu_ajudas(items) else config.screen_width // 2)
+        xanchor (1.0 if menu_ajudas(items) else 0.5)
+        # Encostada na caixa de fala, ou no pé da tela quando não há fala: no meio, cobria os rostos.
+        ypos base
         yanchor 1.0
-        ymaximum (config.screen_height - altura_fala - 40)
+        ymaximum (base - 30)
         mousewheel True
         draggable True
         pagekeys True

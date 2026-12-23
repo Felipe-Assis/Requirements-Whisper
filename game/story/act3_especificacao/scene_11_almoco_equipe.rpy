@@ -223,7 +223,7 @@ label scene_11_almoco_equipe:
     if get_friendship_point("developer_requirements") >= 4:
         developer_requirements "Lembrem de passar na sala depois! Se alguém tiver ideias que queira testar, a porta está aberta. Equipe colaborativa é tudo."
     else:
-        developer_requirements "Não esqueçam: depois do almoço a gente fecha a especificação. Quero ouvir as ideias que surgiram aqui."
+        developer_requirements "Não esqueçam: depois do almoço a gente fecha a especificação. Quero ouvir as ideias que surgiram aqui." id scene_11_almoco_equipe_71c0e36c
     show developer_ai thinking at refeitorio_meio
     with dissolve
     developer_ai "Almoço é onde surgem as melhores soluções para bugs, pode apostar!"

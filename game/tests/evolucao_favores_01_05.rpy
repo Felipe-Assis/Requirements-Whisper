@@ -69,6 +69,8 @@ testsuite evolucao_favores_01_05:
         assert eval "nomes ainda estão por confirmar" in rw_ef_cartoes_da_folha()
         click id "favor_opcao_0"
         click id "favor_confirmar"
+        advance until screen "choice"
+        click "Por enquanto, só nesta"
         advance until eval caso[1] in (_last_say_what or "")
         assert eval favor_historia_valor("mostra", "formato") == "mesa"
 
@@ -86,6 +88,8 @@ testsuite evolucao_favores_01_05:
         advance until screen "favor_folha"
         click id ("favor_opcao_%d" % caso[0])
         click id "favor_confirmar"
+        advance until screen "choice"
+        click "Por enquanto, só nesta"
         advance until eval caso[2] in (_last_say_what or "")
         assert eval favor_historia_valor("mostra", "formato") == caso[1]
 
@@ -161,6 +165,8 @@ testsuite evolucao_favores_01_05:
         $ rw_ef_preparar("prova", "continuidade", 7, {"resposta_1": "registro_verificacao", "resposta_2": caso[0]})
         run Jump("rw_ef_chamar")
         advance until eval caso[1] in (_last_say_what or "")
+        advance until screen "choice"
+        click "O cartaz da porta"
         advance until "Você já sabe o caminho"
 
     # ---------------------------------------------------------------- Bonita quando se move (concurso de Joice)
@@ -284,6 +290,8 @@ testsuite evolucao_favores_01_05:
         python:
             favor_emprestar("jantar", "jantar_panela_funda", NOME_NPC_ROOMMATE, 8)
         run Jump("rw_ef_chamar")
+        advance until screen "choice"
+        click "A funda"
         advance until "Antes de outra, precisamos acertar quando a minha volta."
         advance until eval rw_ef_menu_tem("Devolver a panela limpa agora")
         click "Devolver a panela limpa agora"
@@ -295,6 +303,8 @@ testsuite evolucao_favores_01_05:
         python:
             favor_emprestar("jantar", "jantar_panela_funda", NOME_NPC_ROOMMATE, 8)
         run Jump("rw_ef_chamar")
+        advance until screen "choice"
+        click "A funda"
         advance until eval rw_ef_menu_tem("Combinar a devolução depois")
         click "Combinar a devolução depois"
         advance until screen "favor_folha"

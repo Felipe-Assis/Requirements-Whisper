@@ -52,7 +52,7 @@ testsuite colega_jantar:
         $ rw_pv_etapa = "preparar"
         $ colega_custos = (game_hour, game_minute, energia_diaria)
         run Jump("rw_pv_chamar")
-        advance until "Vai comer por aqui?"
+        advance until "Vai comer por aqui"
         assert eval rw_colega_fala_ok()
         screenshot rw_insp.cap("colega_abertura", maior)
         advance until "Como assim sete?"
@@ -137,6 +137,8 @@ testsuite colega_jantar:
         advance until "O pessoal concordou em separar uma prateleira"
         assert eval renpy.get_say_image_tag() == "favor_lia" and rw_colega_com("favor_lia", "favor_guto")
         advance until screen "choice"
+        click "Café"
+        advance until screen "choice"
         click "Prefiro ficar com o encontro de hoje"
         advance until "Fim da cena de teste."
         assert eval rw_pv_retorno is True and not rw_colega_vazou()
@@ -151,6 +153,8 @@ testsuite colega_jantar:
             favor_escolher("jantar", "convite", "aceito")
             favor_escolher("jantar", "panela", "devolvida")
         run Jump("rw_pv_chamar")
+        advance until screen "choice"
+        click "A funda"
         advance until "A minha voltou limpa."
         assert eval rw_colega_fala_ok() and rw_colega_com("favor_lia")
         screenshot rw_insp.cap("colega_continuidade", maior)

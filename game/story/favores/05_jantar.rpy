@@ -193,7 +193,6 @@ label favor_historia_jantar_cena(etapa="preparar"):
         $ cam25_foco(0.62, 0.3, 1.1, t=1.8)
         favor_guto "Dessa vez vou perguntar antes de contar gente."
         call convivencia_trocar_contato("favor_guto")
-        $ cam25_sai()
         if favor_historia_valor("jantar", "panela") == "emprestada":
             show npc_roommate neutral at favor_colega_cozinha
             with dissolve
@@ -214,6 +213,8 @@ label favor_historia_jantar_cena(etapa="preparar"):
                     favor_guto "Voltou limpa! Mais limpa do que foi."
                 "Manter a devolução pendente":
                     npc_roommate "Então vamos acertar isso antes da próxima refeição."
+        else:
+            $ cam25_sai()
         if favor_historia_valor("jantar", "cardapio") == "prato":
             favor_lia "O macarrão ficou para outro dia. Dessa vez eu não perdi a conversa."
         elif favor_historia_valor("jantar", "cardapio") == "turnos":
@@ -264,7 +265,6 @@ label favor_historia_jantar_cena(etapa="preparar"):
             "Duas pequenas":
                 favor_lia "Dois fogos, então. Gostei, sai na metade do tempo."
         call convivencia_trocar_contato("favor_lia")
-        $ cam25_sai()
         if favor_historia_valor("jantar", "panela") == "devolvida":
             show npc_roommate neutral at favor_colega_cozinha
             with dissolve

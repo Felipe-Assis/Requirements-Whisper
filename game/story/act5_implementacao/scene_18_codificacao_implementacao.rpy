@@ -108,7 +108,7 @@ label scene_18_codificacao_implementacao:
         "{i}O tempo voa! Quando percebe, já é fim de tarde, mas ainda dá para fazer uma revisão rápida antes do expediente acabar.{/i}"
         $ finalizou_no_escritorio = True
     else:
-        "{i}A tarde passa, e o módulo ainda não fechou. Falta uma parte, e o expediente está perto do fim.{/i}"
+        "{i}A tarde passa, e o módulo ainda não fechou. Falta uma parte, e o expediente está perto do fim.{/i}" id scene_18_codificacao_implementacao_b5a75190
         $ finalizou_no_escritorio = False
 
     # Feedback dinâmico com developer_coding e developer_test

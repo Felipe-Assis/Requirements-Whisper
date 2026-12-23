@@ -111,8 +111,8 @@ translate english scene_12_especificacao_requisitos_01edfd10:
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:179
 translate english scene_12_especificacao_requisitos_6e357087:
 
-    # "{i}Fim de tarde, sensação de dever cumprido. Com o checklist completo e o documento revisado, você sente que o projeto está cada vez mais sólido.{/i}"
-    "{i}Fim de tarde, sensação de dever cumprido. Com o checklist completo e o documento revisado, você sente que o projeto está cada vez mais sólido.{/i}"
+    # "{i}Já escureceu quando vocês terminam. O checklist está completo, e o documento, revisado.{/i}"
+    "{i}Já escureceu quando vocês terminam. O checklist está completo, e o documento, revisado.{/i}"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:180
 translate english scene_12_especificacao_requisitos_41d423a6:
