@@ -198,11 +198,11 @@ testsuite hud_modal_controlado:
         pause 0.4
         assert eval rw_hm_coluna() is not None
         $ rw_hm_ids_antes = rw_hm_ids()
-        $ cg_mostrar("c1")
+        run Function(cg_mostrar, "c1")
         pause 4.5
         assert eval rw_hm_coluna() is None
         assert eval rw_hm_ids() == rw_hm_ids_antes
-        $ cg_retirar()
+        run Function(cg_retirar)
         pause 0.4
         assert eval rw_hm_coluna() is not None
         pause until eval not hud_fila.itens timeout 15
