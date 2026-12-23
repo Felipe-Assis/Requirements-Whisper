@@ -6,7 +6,7 @@
 label co_05_entrevista:
     $ set_available("co_legado", "co_dev", "co_qualidade")
     $ set_time(9, 20)
-    call cidade_trajeto("republica", "torre_vertice") from _cv_co_quarta
+    call cidade_trajeto("republica", "torre_vertice", hora=(10, 0)) from _cv_co_quarta
     $ set_time(10, 0)
 
     play music music_office_relaxed fadein 1.0

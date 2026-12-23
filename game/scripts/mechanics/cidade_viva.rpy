@@ -125,9 +125,10 @@ label cidade_passagem(tipo, lugar, fala=None, chuva=False):
     return
 
 
-label cidade_trajeto(de, para, fala=None, chegada=None, chuva=False):
+label cidade_trajeto(de, para, fala=None, chegada=None, chuva=False, hora=None):
     # fala e chegada trocam a narração do caminho e a da fachada. Do terceiro
     # trajeto igual em diante, só o caminho ou a fachada aparece, alternando.
+    # hora=(h, m): relógio na chegada, quando a cena marca a saída e a chegada.
     $ renpy.dynamic("cd_meio", "cd_chave", "cd_vezes", "cd_plano", "cd_texto")
     $ cd_meio = im_trajeto_lugares(de, para)[1]
     $ cd_chave = de + ">" + para
@@ -143,6 +144,8 @@ label cidade_trajeto(de, para, fala=None, chegada=None, chuva=False):
             "{i}[cd_texto!ti]{/i}"
         elif fala:
             "{i}[fala!ti]{/i}"
+    if hora:
+        $ set_time(*hora)
     if fala or chegada or cd_vezes < 2 or cd_vezes % 2 == 1:
         $ cd_plano = cidade_mostrar("fachada", para, chuva=chuva)
         with cidade_corte()

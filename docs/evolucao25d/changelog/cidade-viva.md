@@ -72,8 +72,7 @@ e nenhuma nas trocas de sala que o texto já resolve. Chuva só onde a história
   Prompts em `docs/evolucao25d/prompts/cidade-viva.json`, montados por `tools/arte/montar_cidade_viva.py`;
   `tools/cenarios/cidade_viva.py` leva o resultado para o jogo.
 
-Nenhuma cena chama o componente ainda: as chamadas entram na fase 2, pela tabela acima. O que já muda para o jogador é a
-variedade nas telas do mapa.
+As cenas passaram a chamar o componente na fase 2, abaixo.
 
 Arquivos compartilhados alterados: `game/logic/intermissao.rpy` (só `im_preparar_variante`) e
 `tools/build_full_catalog.py` (a pasta `cidade` conta como cenário).
@@ -91,6 +90,47 @@ Arquivos compartilhados alterados: `game/logic/intermissao.rpy` (só `im_prepara
 Não verificado: autopiloto e save antigo de verdade (ficam para a fase 2, quando as cenas mudarem), som ouvido por
 alguém, texto maior com as narrações novas, tradução para o inglês, versão web e revisão independente.
 
+## O que entrou na fase 2
+
+Base: `evolucao-total` em `b994f1ae`. Nenhuma fala, cena ou ilustração antiga saiu ou mudou de texto. "Sem clique" quer
+dizer que só o fundo mudou, por baixo de uma narração que já existia.
+
+| Rota | Onde | Passagem | Cliques a mais |
+|---|---|---|---|
+| Saúde | fim da `scene_5` | praça do campus, depois fachada do Instituto | 0 |
+| Saúde | início da `scene_6` | corredor do Instituto | 1 |
+| Saúde | início da `scene_10` | trajeto de casa ao prédio da equipe | 2 |
+| Saúde | `scene_15`, bolo ou docinhos | campus, e volta à sala com Emily no lugar | 0 |
+| Saúde | `scene_18`, depois de virar a noite | chegada em casa com chuva (a saída já era com chuva) | 1 |
+| Saúde | início da `scene_18_2` | fachada do prédio de manhã | 1 |
+| Saúde | `scene_21` | corredor do Instituto entre a fachada e a sala | 1 |
+| Startup | início da `st_02` | trajeto de casa ao casarão | 2 |
+| Startup | fim da `st_07` | calçada | 0 |
+| Startup | início da `st_11` | fachada do casarão à tarde | 1 |
+| Startup | início da `st_14` | fachada do casarão à noite, com a música vindo de cima | 1 |
+| Startup | `st_18` | Aceleradora, antes do auditório | 1 |
+| Corporativo | início da `co_05` | trajeto de casa à torre | 2 |
+| Corporativo | início da `co_10` | elevador da torre | 1 |
+| Corporativo | início da `co_16b` | entrada do metrô às seis e meia | 1 |
+| Corporativo | início da `co_18` | torre à noite | 1 |
+| Três | cartão que abre a semana | fachada, corredor ou a sala de sempre, em rodízio | 0 |
+| Três | volta ao trabalho no tempo livre | a narração aparece sobre o prédio da equipe | 0 |
+| Três | mapa, casa de Joice na semana 5 | planos de chuva, porque a rotina dela é de chuva | 0 |
+
+Ficou de fora: as voltas para casa das semanas 1 a 3, que hoje só rodam em save antigo ou com o tempo livre pulado; e a
+escada do casarão na `st_14`, porque só há arte dela de dia. A história principal não fala em chuva, então as fachadas e
+calçadas com chuva só aparecem no mapa da semana 5 e na noite virada da `scene_18`.
+
+Componente: entraram `call cidade_passagem(tipo, lugar)` (um plano com a narração pronta), `cidade_mostrar_plano(id)`,
+`cidade_cartao(fundo)` e `cidade_chove_no_mapa(desl)`.
+
+Arquivos compartilhados alterados: `game/logic/intermissao.rpy` (`im_preparar_variante`),
+`game/scripts/mechanics/intermissao_fluxo.rpy` (volta ao trabalho e parâmetro opcional `plano` no cartão), as 16 cenas da
+tabela e os três índices de linhas citadas (`audio_sfx_cues.json`, `audio_voice_cues.json`, `emotes_cenas.json`), só o
+número da linha.
+
+@@VERIF@@
+
 ## Lições
 
 - Figurante de rosto visível bem onde a frase diz "você" passa pelo protagonista. A narração precisa dizer que é outra
@@ -100,3 +140,5 @@ alguém, texto maior com as narrações novas, tradução para o inglês, versã
 - Objeto transparente (guarda-chuva de plástico) sobre magenta sai rosado no recorte.
 - Figuras lado a lado se encostam na projeção das colunas: separar por componentes conectados.
 - O teste de "todo trajeto tem plano em toda hora" achou a falta de um ônibus noturno sem chuva, que as fotos não mostravam.
+- Inserir linha em cena desloca as falas citadas pelos índices de som e emoção, e o lint não avisa. Depois de mexer em
+  cena, rode `python tools/linhas_citadas.py --corrige`.

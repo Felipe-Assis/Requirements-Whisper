@@ -210,11 +210,11 @@ testsuite cidade_viva_cenas:
         parameter caso = [
             ("saude", "scene_5_preparacao_entrevista", (9, 0), [("Vocês atravessam", 1), ("Alguns minutos depois", 2)]),
             ("saude", "scene_6_entrevista_stakeholders", (11, 45), [("ambulatório", 1), ("uma secretária leva", 2)]),
-            ("saude", "scene_10_criacao_casos_uso", (21, 0), [("{i}", 1), ("Na entrada do prédio", 2), ("Quinta-feira da semana 3", 3)]),
+            ("saude", "scene_10_criacao_casos_uso", (21, 0), [("ônibus", 1), ("Na entrada do prédio", 2), ("Quinta-feira da semana 3", 3)]),
             ("saude", "scene_18_2_codificacao_final", (19, 40), [("Na entrada do prédio", 1), ("boa noite de sono", 2)]),
             ("startup", "st_02_reuniao_ciclo", (11, 30), [("{i}", 1), ("portão verde", 2), ("Quarta-feira, dez", 3)]),
             ("startup", "st_07_social", (17, 0), [("sobe a rua até o ponto", 1), ("se constrói no intervalo", 2)]),
-            ("startup", "st_11_inspecao", (21, 0), [("amarelo do casarão", 1), ("Quarta à tarde", 2)]),
+            ("startup", "st_11_inspecao", (21, 0), [("amarela do casarão", 1), ("Quarta à tarde", 2)]),
             ("startup", "st_14_comemoracao", (18, 0), [("Da calçada", 1), ("Às seis, você sobe", 2)]),
             ("corporativo", "co_05_entrevista", (17, 30), [("{i}", 1), ("Na porta da torre", 2), ("Quarta-feira, 10h", 3)]),
             ("corporativo", "co_10_almoco", (11, 0), [("o elevador para", 1), ("Terça-feira, meio-dia", 2)]),
@@ -236,20 +236,23 @@ testsuite cidade_viva_cenas:
         $ persistent.vida_movimento = True
         $ player_name = "Alex"
         $ chosen_job = caso[0]
+        # Os menus antes do ponto escolhem sozinhos.
+        $ config.auto_choice_delay = 0.3
         $ set_time(*caso[2])
         run Jump(caso[1])
         if eval len(caso[3]) > 0:
             advance until eval renpy.get_screen("say") and caso[3][0][0] in renpy.get_screen("say").scope["what"]
-            pause 1.8
+            pause 3.8
             $ ev_foto("%s_%d" % (caso[1], caso[3][0][1]))
         if eval len(caso[3]) > 1:
             advance until eval renpy.get_screen("say") and caso[3][1][0] in renpy.get_screen("say").scope["what"]
-            pause 1.8
+            pause 3.8
             $ ev_foto("%s_%d" % (caso[1], caso[3][1][1]))
         if eval len(caso[3]) > 2:
             advance until eval renpy.get_screen("say") and caso[3][2][0] in renpy.get_screen("say").scope["what"]
-            pause 1.8
+            pause 3.8
             $ ev_foto("%s_%d" % (caso[1], caso[3][2][1]))
+        $ config.auto_choice_delay = None
 
     testcase cartao:
         parameter rota = ["saude", "startup", "corporativo"]
