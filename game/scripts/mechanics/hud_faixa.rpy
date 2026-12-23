@@ -168,7 +168,8 @@ init 10 python:
     # Telas que ocupam a interface por conta própria: os avisos esperam (a fila fica intacta, sem perder, duplicar
     # nem consumir tempo) e voltam ao sair.
     HUD_TELAS_QUE_PAUSAM = ("notebook_registros", "inventory_screen", "contacts_screen", "choice",
-                            "favor_explorar", "interior_explorar", "interior_observar", "quarto_objetos", "im_resumo")
+                            "favor_explorar", "interior_explorar", "interior_observar", "quarto_objetos", "im_resumo",
+                            "co_cartao_confirmacao")
 
     # Modais que abrigam os avisos por projeto (posição própria no mapa e no interior): não os fazem esperar.
     HUD_TELAS_COM_AVISOS = ("im_interior", "im_mapa", "im_deslocamento", "im_transicao",
@@ -368,6 +369,14 @@ init 10 python:
         return {"id": "conq_" + c["id"], "title": c["title"], "desc": c["desc"],
                 "icone": icone, "cor": cor, "origem": c["origem"]}
 
+    def _hud_cartoes_cenas():
+        """Conquistas de cenas da história: lista própria, fora das contagens de Projeto e Tempo livre."""
+        if not notebook_projeto_escolhido():
+            return []
+        icone, cor = HUD_ROTA_MARCA.get(current_route(), (None, "#44505c"))
+        return [{"id": "conq_" + a["id"], "title": a["title"], "desc": a["desc"], "icone": icone, "cor": cor,
+                 "origem": _("Cenas")} for a in conquistas_cenas() if achievement_unlocked(a)]
+
     def conquistas_biblioteca():
         """Seções da tela de conquistas: só o que já foi obtido, sem total nem bloqueadas."""
         secoes = []
@@ -379,6 +388,9 @@ init 10 python:
             secoes.append((_("Projeto") + (" · " + empresa if empresa else ""), do_projeto))
         if do_livre:
             secoes.append((_("Tempo livre"), do_livre))
+        cenas = _hud_cartoes_cenas()
+        if cenas:
+            secoes.append((_("Cenas"), cenas))
         favores = []
         if notebook_projeto_escolhido():
             for fid in store.favores_aceitos:
@@ -396,7 +408,7 @@ init 10 python:
         return secoes
 
     def _hud_conquistas_atuais():
-        cartoes = [_hud_cartao_projeto(c) for c in notebook_conquistas()]
+        cartoes = [_hud_cartao_projeto(c) for c in notebook_conquistas()] + _hud_cartoes_cenas()
         cartoes += [dict(m, icone="images/mapa/voce.png", cor=HUD_COR_MARCO, origem=_("Marco"))
                     for m in marcos_obtidos()]
         return cartoes

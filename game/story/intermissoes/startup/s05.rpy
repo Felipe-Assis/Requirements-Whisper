@@ -55,9 +55,37 @@ label im_startup_s5_conversar_st_techlead:
     st_techlead "Dizer não para medalha é o trabalho mais difícil desta empresa. E o mais barato."
     show st_techlead neutral at planos_posicao(right_zoom)
     st_techlead "Você fez a conta com o que cabe, não com o que a gente queria que coubesse. Isso eu levo para o meu registro de decisões."
+    call im_startup_s5_fatura from _im_startup_s5_fatura
     hide st_techlead
     with dissolve
     $ cam25_sai(1.4)
+    return
+
+
+# "A fatura da madrugada": conversa opcional, sem recompensa e sem efeito em outra cena.
+label im_startup_s5_fatura:
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Na tela dele, um gráfico sobe a noite inteira."
+        "Perguntar o que é aquele gráfico":
+            pass
+        "Deixar o Otávio trabalhar":
+            st_techlead "Vai lá. O gráfico não foge. Infelizmente."
+            return
+    show st_techlead serious at planos_posicao(right_zoom)
+    $ cam25_foco(0.25, 0.36, 1.12, t=1.8)
+    st_techlead "Isso é a fatura da madrugada. Uma função nossa deu erro e tentou de novo. E de novo. A noite toda."
+    "{i}A linha começa quase no chão, à meia-noite, e às seis da manhã está no alto da tela.{/i}"
+    st_techlead "Veja bem: a nuvem não dorme. A conta também não."
+    show st_techlead thinking at planos_posicao(right_zoom)
+    "{i}Você pergunta se foi alguém de fora.{/i}"
+    st_techlead "Foi a primeira coisa que eu olhei. Não foi. Era só a gente mesmo, insistindo no erro."
+    $ cam25_foco(0.25, 0.34, 1.18, t=2.2)
+    st_techlead "Sabe quem avisou? Não foi o cliente, nem o monitor de erros. Foi o limite de gasto que eu pus no começo do projeto."
+    st_techlead "Passou do valor, chega mensagem no meu celular. Ele não conserta nada. Só não deixa a surpresa crescer até o fim do mês."
+    show st_techlead neutral at planos_posicao(right_zoom)
+    st_techlead "Agora a função tenta três vezes, espera cada vez mais entre uma e outra, e depois para e chama alguém."
+    st_techlead "Gente também devia funcionar assim. Anota essa."
     return
 
 

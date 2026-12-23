@@ -380,7 +380,7 @@ init 20 python:
         office = (bg or "").startswith(("bg escritorio_interior", "bg startup_coworking", "bg startup_sala", "bg sala_reunioes", "bg compasso_escritorio", "bg casarao_reuniao", "bg torre_reuniao"))
         if label == "co_14_comemoracao" and bg in ("bg escritorio_interior_festa", "bg compasso_escritorio_festa") and moment == "silencio":
             return None, 0., .8
-        if label in ("st_18_lancamento", "co_18_implantacao_avaliacao") and office and moment == "problema":
+        if label in ("st_18_lancamento", "co_16b_incidente", "co_18_implantacao_avaliacao") and office and moment == "problema":
             return route + "_tensao", .38, 1.2
         if activity and route in ("saude", "startup", "corporativo"):
             return route + "_foco", .4, 1.
@@ -407,7 +407,7 @@ init 20 python:
         technical = {
             "saude": ("scene_5_preparacao_entrevista", "scene_7_avaliacao_requisitos", "scene_10_criacao_casos_uso", "scene_12_especificacao_requisitos", "scene_14_discussao_arquitetura", "scene_16_reuniao_gerenciamento", "scene_17_tarde_estudos_tecnicos", "scene_18_codificacao_implementacao", "scene_18_2_codificacao_final", "scene_19_testes_seguranca", "scene_20_deploy_final", "scene_21_avaliacao_final"),
             "startup": ("st_04_preparacao", "st_06_classificacao", "st_09_historias", "st_11_inspecao", "st_13_arquitetura", "st_15_gestao", "st_16_codificacao", "st_17_testes_seguranca"),
-            "corporativo": ("co_02_ciclo_legado", "co_04_preparacao", "co_06_avaliacao", "co_09_historias", "co_11_inspecao", "co_13_arquitetura", "co_15_gestao", "co_16_codificacao", "co_17_testes_seguranca"),
+            "corporativo": ("co_02_ciclo_legado", "co_04_preparacao", "co_06_avaliacao", "co_09_historias", "co_11_inspecao", "co_13_arquitetura", "co_15_gestao", "co_16_codificacao", "co_16b_incidente", "co_17_testes_seguranca"),
         }
         if office and label in technical.get(route, ()) and not (route == "corporativo" and (bg or "").startswith("bg sala_reunioes")):
             return route + "_foco", .4, 1.5

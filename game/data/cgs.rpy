@@ -25,6 +25,7 @@ init -2 python:
                "artefato": "images/artifacts/co_sgc_legado.png"},
         "c2": {"momento": "co_14_comemoracao"},
         "c3": {"momento": "co_18_implantacao_avaliacao"},
+        "c4": {"momento": "co_16b_incidente"},
         "j1_seco": {"noite": True, "momento": "favor_jardim_joice"},
         "j1_chuva": {"noite": True, "momento": "favor_jardim_joice"},
         "j2_orla": {"noite": True, "momento": "favor_historia_foto_joice"},
@@ -101,6 +102,7 @@ image cg_u2 = cg_cobrir(CGS["u2"]["arquivo"])
 image cg_u5 = cg_cobrir(CGS["u5"]["arquivo"])
 image cg_c2 = cg_cobrir(CGS["c2"]["arquivo"])
 image cg_c3 = cg_cobrir(CGS["c3"]["arquivo"])
+image cg_c4 = cg_cobrir(CGS["c4"]["arquivo"])
 image cg_j1_seco = cg_cobrir(CGS["j1_seco"]["arquivo"])
 image cg_j1_chuva = cg_cobrir(CGS["j1_chuva"]["arquivo"])
 image cg_j2_orla = cg_cobrir(CGS["j2_orla"]["arquivo"])

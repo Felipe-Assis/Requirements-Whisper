@@ -298,7 +298,7 @@
     "text": "Talvez seja por isso que eles vão me entender. Eu sei onde a gente se perde.",
     "reaction": "percepcao",
     "reason": "Liga sua antiga dificuldade de caloura à capacidade de orientar quem chega; descoberta pessoal cautelosa.",
-    "source": "game/story/intermissoes/startup/s05.rpy:190"
+    "source": "game/story/intermissoes/startup/s05.rpy:218"
   },
   {
     "character": "st_mentora",
@@ -1236,7 +1236,7 @@
     "text": "Mano, chegou na hora. Tem uma falha na fila de sincronização que tá me tirando do sério.",
     "reaction": "suspiro",
     "reason": "Falha na fila de sincronização o tirando do sério.",
-    "source": "game/story/intermissoes/startup/s05.rpy:68",
+    "source": "game/story/intermissoes/startup/s05.rpy:96",
     "curation": "e7-20261114"
   },
   {
