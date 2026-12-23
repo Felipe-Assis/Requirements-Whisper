@@ -89,7 +89,7 @@ testsuite g1_planos:
 
     testcase joice_sentada:
         parameter caso = [(2, "joice_cafe", "cafe", "Eu pedi um caf"), (3, "joice_casa", "tapete", "Estou tentando fazer uma pe"),
-                          (5, "joice_casa", "sofa", "Chegou antes da pior"), (6, "joice_casa", "tapete", "Separei o desenho antigo")]
+                          (5, "joice_casa", "sofa", "Chegou antes da pior")]
         $ rw_g1_semana, rw_g1_poi, rw_g1_lugar, rw_g1_fala = caso
         $ rw_g1_label, rw_g1_etapa, rw_g1_hora, rw_g1_favor_id = "joice_encontro", None, 15, None
         run Jump("rw_g1_favor")

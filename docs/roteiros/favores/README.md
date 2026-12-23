@@ -1,6 +1,6 @@
 # Histórias opcionais da cidade
 
-Os 15 favores são histórias implementadas, disponíveis nas três rotas. São opcionais: participar muda encontros, objetos, registros e aparência do mundo; não aprova automaticamente a entrega do estágio. O jardim de Joice é um arco paralelo, documentado junto ao retrato.
+Os 16 favores são histórias implementadas, disponíveis nas três rotas. São opcionais: participar muda encontros, objetos, registros e aparência do mundo; não aprova automaticamente a entrega do estágio. O jardim de Joice é um arco paralelo, documentado junto ao retrato.
 
 | História | ID | Arco |
 |---|---|---|
@@ -19,6 +19,7 @@ Os 15 favores são histórias implementadas, disponíveis nas três rotas. São 
 | [Sábado não tem gente infinita](13-voluntariado.md) | `voluntariado` | 3 etapas principais |
 | [Conhecer antes de levar](14-animais.md) | `animais` | 3 etapas principais |
 | [A tabela também joga](15-campeonato-proposta.md) | `copa_aterro` | 4 etapas principais |
+| [Final, agora vai](17-versoes-joice.md) | `versoes_joice` | 3 etapas principais |
 
 ## Como entrar e acompanhar
 

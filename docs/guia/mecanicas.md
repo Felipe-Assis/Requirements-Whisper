@@ -109,7 +109,7 @@ O **Curso aberto de Computação Aplicada** tem folhas de hierarquia e feedback,
 
 Na revisão da escrita, “Associar critérios e evidências” permite apontar um trecho exato do requisito ou critério. A associação é guardada no próprio exercício, em `escritas[eid]["evidencias"]`. Conferir só localiza o trecho; não interpreta seu significado, marca o checklist ou aprova automaticamente o texto. A revisão do autor e a validação da equipe continuam distintas.
 
-Os 15 favores registrados em [favores.rpy](../../game/data/favores.rpy) usam aceite, etapa e conclusão próprios. A copa tem sistema específico de inscrições, rodadas e avisos; os outros 14 têm etapas em [favores_historias.rpy](../../game/data/favores_historias.rpy). O jardim de Joice é uma sequência adicional, não um 16.º favor nesse registro. Recusar ou adiar não comprova participação. Retornos e acessos dependem das escolhas efetivamente guardadas.
+Os 16 favores registrados em [favores.rpy](../../game/data/favores.rpy) usam aceite, etapa e conclusão próprios. A copa tem sistema específico de inscrições, rodadas e avisos; os outros 15 têm etapas em [favores_historias.rpy](../../game/data/favores_historias.rpy). O jardim de Joice é uma sequência adicional, não um 17.º favor nesse registro. Recusar ou adiar não comprova participação. Retornos e acessos dependem das escolhas efetivamente guardadas.
 
 ## Mapa do estado para autoria
 

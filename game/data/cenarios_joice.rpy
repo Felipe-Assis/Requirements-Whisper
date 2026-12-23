@@ -8,6 +8,8 @@
 image bg laboratorio_monitor = "images/evolucao/campus/planos/laboratorio_monitor.webp"
 image bg joice_escrivaninha = "images/evolucao/joice/planos/escrivaninha.webp"
 image bg joice_escrivaninha_noite = "images/evolucao/joice/planos/escrivaninha_noite.webp"
+# A calçada do café já existia em arquivo e ainda não aparecia em nenhuma cena.
+image bg cafe_esquina_exterior_dia = bg_cobrir("images/bg/cafe_esquina_exterior_dia.png")
 
 image joice notebook_neutral = "images/characters/joice/notebook_neutral.png"
 image joice lab_neutral = "images/characters/joice/lab_neutral.png"
@@ -34,6 +36,9 @@ define JOICE_VERSOES = (
 
 init 8 python:
     G1_PISO["laboratorio"] = (400, 1000)
+    # g1_pe e g1_vem usam o primeiro prefixo que casa: a calçada vem antes do salão do café.
+    G1_PISO = dict([("cafe_esquina_exterior", (500, 1250)), ("cafe_torre_terreo", (330, 1158)),
+                    ("startup_coworking_aberto", CENARIO_PLANOS["startup_coworking_aberto"]["piso"])] + list(G1_PISO.items()))
     # Sem móvel recortado: a mesa está atrás dela, no próprio fundo.
     JOICE_ESCRIVANINHA = (830, 1050, 0.60)
     JOICE_LUGARES["escrivaninha"] = (None, "joice_escrivaninha", "casa") + JOICE_ESCRIVANINHA + ((0.50, 0.34, 1.10),)

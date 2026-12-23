@@ -803,6 +803,8 @@ init 999 python in autopiloto:
             valor = ("voltar",)
         elif renpy.get_screen("joice_caderno"):
             _tela("joice_caderno")
+        elif renpy.get_screen("versoes_comparar"):
+            _tela("versoes_comparar")
         elif renpy.get_screen("joice_previa_projeto"):
             _tela("joice_previa_projeto")
             previa = renpy.get_screen("joice_previa_projeto").scope.get("recorte")

@@ -62,7 +62,7 @@ init 998 python in rw_fh_piloto:
             opcoes = folha.scope.get("opcoes", ())
             valor = opcoes[min(estado.variante, len(opcoes) - 1)][0] if opcoes else False
             renpy.end_interaction(valor)
-        elif renpy.get_screen("cinema_quadro"):
+        elif renpy.get_screen("cinema_quadro") or renpy.get_screen("versoes_comparar"):
             renpy.end_interaction(True)
         elif renpy.get_screen("campus_mesa_montagem"):
             renpy.end_interaction(tuple(renpy.get_screen("campus_mesa_montagem").scope["ordem"]))
@@ -114,8 +114,8 @@ testsuite favores_historias:
             persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._rw_fh_prefs
             del renpy._rw_fh_prefs
 
-    testcase quinze_historias_com_etapas_reais:
-        assert eval len(FAVORES_HISTORIAS) == 15 and "copa_aterro" in FAVORES_HISTORIAS
+    testcase historias_com_etapas_reais:
+        assert eval len(FAVORES_HISTORIAS) == 16 and "copa_aterro" in FAVORES_HISTORIAS
         assert eval all(renpy.has_label(h["label"]) for h in FAVORES_HISTORIAS.values())
         assert eval all(h["conclusao"] != "convite" for h in FAVORES_HISTORIAS.values())
 
@@ -247,7 +247,7 @@ testsuite favores_historias_fluxo:
 
     testcase cenas_todas_etapas:
         parameter rota = ["saude", "startup", "corporativo"]
-        parameter favor = ["mostra", "prova", "concurso_joice", "feira", "jantar", "cineclube", "varal_chuva", "campus_avesso", "foto_joice", "portfolio", "catalogo", "academia", "voluntariado", "animais"]
+        parameter favor = ["mostra", "prova", "concurso_joice", "feira", "jantar", "cineclube", "varal_chuva", "campus_avesso", "foto_joice", "portfolio", "catalogo", "academia", "voluntariado", "animais", "versoes_joice"]
         parameter variante = [0, 1, 2]
         $ chosen_job = rota
         $ rw_fh_id = favor

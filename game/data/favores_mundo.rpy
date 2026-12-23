@@ -82,7 +82,7 @@ init 5 python:
     FAVORES_SEMANA_INICIAL = 3
     FAVORES_BLOCOS = ("principal", "legado")
     FAVORES_ORDEM = list(FAVORES)
-    FAVORES_COM_JOICE = ("concurso_joice", "campus_avesso", "foto_joice")
+    FAVORES_COM_JOICE = ("concurso_joice", "campus_avesso", "foto_joice", "versoes_joice")
     # A continuidade destes dois é uma conversa ("achou um canto para o presente?"), não uma visita
     # reservada: as histórias não oferecem reserva e é ali que o presente vai para o quarto ou a mochila.
     FAVORES_CONTINUIDADE_CONVERSA = ("varal_chuva", "foto_joice")
@@ -148,6 +148,8 @@ init 5 python:
                               "sub": _("mesa grande e mural"), "icone": "reuniao"},
         "favor_pontes_fazer": {"nome": _("Centro Pontes · sala de fazer"), "lugar": "pontes",
                                "sub": _("só na sessão reservada"), "icone": "estudando", "reservada": True},
+        "favor_joice_mesa": {"nome": _("Casa de Joice · escrivaninha"), "lugar": "casa_joice",
+                             "sub": _("só na visita combinada"), "icone": "programando", "reservada": True},
     }
     # Lugar da casa: o quarto só aparece quando há algo seu para deixar ou guardar.
     FAVORES_SALAS["favor_quarto"] = {"nome": _("Seu quarto · mesa, parede e criado-mudo"), "lugar": "republica",
@@ -171,6 +173,7 @@ init 5 python:
         "favor_academia_recepcao": "favor_academia_recepcao_tarde", "favor_academia_estudio": "favor_academia_estudio",
         "favor_pontes_entrada": "favor_pontes_entrada", "favor_pontes_sala": "favor_pontes_sala_plantao",
         "favor_pontes_fazer": "favor_pontes_sala_fazer",
+        "favor_joice_mesa": "joice_escrivaninha",
     }
     for _fv_poi in FAVORES_POIS:
         _fv_poi["bg"] = FAVORES_BG[_fv_poi["id"]]
@@ -201,6 +204,7 @@ init 5 python:
         "academia": {"preparar": "favor_academia_recepcao", "retorno": "favor_academia_recepcao", "continuidade": "favor_academia_estudio"},
         "voluntariado": {"preparar": "favor_pontes_sala", "retorno": "favor_pontes_sala", "continuidade": "favor_pontes_fazer"},
         "animais": {"preparar": "favor_pontes_sala", "retorno": "favor_pontes_sala", "continuidade": "favor_pontes_entrada"},
+        "versoes_joice": {"preparar": "campus_sala", "retorno": "favor_cafe_esquina", "continuidade": "favor_joice_mesa"},
     }
     # Etapas que Astra escreveu mas que não estão na lista de FAVORES_HISTORIAS.
     FAVORES_ETAPAS_EXTRA = {
@@ -240,6 +244,7 @@ init 5 python:
         "foto_joice_moldura": "foto_joice", "foto_joice_bilhete": "foto_joice", "jardim_tigela": "foto_joice",
         "nara_zine": "portfolio", "sergio_folha_catalogo": "catalogo", "academia_cartao": "academia",
         "pontes_chave": "voluntariado", "pontes_caderno": "voluntariado", "bento_caderno_campo": "animais",
+        "versoes_etiqueta": "versoes_joice",
     }
     # Só o que é seu e não tem destino reservado pode sair numa troca.
     FAVORES_ITENS_TROCAVEIS = ("passe_colaborador", "amostra_tecido", "cine_cartao_programa",
@@ -297,6 +302,7 @@ init 5 python:
         "nara_zine": "mesa", "passe_colaborador": "mesa", "amostra_tecido": "mesa",
         "cine_cartao_programa": "mesa", "academia_cartao": "mesa", "campus_suporte_fotos": "parede",
         "bento_caderno_campo": "mesa", "pontes_caderno": "mesa",
+        "versoes_etiqueta": "mesa",
     }
     FAVORES_QUARTO_TAM = {"foto_joice_moldura": (170, 150), "foto_joice_bilhete": (150, 105),
                           "varal_impressao": (140, 95), "campus_suporte_fotos": (140, 95),

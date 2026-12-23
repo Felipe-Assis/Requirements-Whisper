@@ -11,13 +11,17 @@ screen joice_mensagem_abertura():
             spacing 12
             hbox:
                 spacing 18
-                add Transform("images/characters/joice/portrait.png", xysize=(70, 70), fit="contain")
                 vbox:
                     text "[NOME_JOICE]" color "#244750" size 32 bold True
                     text _("Mensagem de voz · transcrição no diálogo") color "#53645f" size 24
-            fixed:
-                xsize 1060 ysize 300
-                add Transform("images/evolucao/joice/caderno_colecao.png", xysize=(1060, 300), fit="contain") align (0.5, 0.5)
+            hbox:
+                spacing 30
+                # A foto que ela mandou: o rosto pisca e fala enquanto o áudio toca.
+                fixed:
+                    xysize (430, 390)
+                    add Transform("images/evolucao/joice/casa_dia.png", xysize=(430, 390), fit="cover", blur=6.0)
+                    add Transform("joice selfie_neutral", crop=(60, 0, 904, 820), xysize=(430, 390))
+                add Transform("images/evolucao/joice/caderno_colecao.png", xysize=(600, 390), fit="contain") yalign 0.5
             text _("Anexo · os rascunhos de hoje") color "#53645f" size 24
 
 screen joice_caderno():
@@ -57,6 +61,8 @@ screen joice_caderno():
                             text _("Você comentou o recorte do ombro quando ela queria destacar a cintura. Essa diferença ficou na conversa de vocês.") style "nb_documento_texto" size tam
                         elif 1 in joice_encontros and joice_encontros[1]["escolha"] == "estudar":
                             text _("Vocês compararam o desenho a uma tela: quando tudo pede atenção ao mesmo tempo, fica difícil saber por onde começar.") style "nb_documento_texto" size tam
+                        if favor_estado("versoes_joice")["concluido"]:
+                            text _("Num canto da página, uma lista a lápis: guardar o original, salvar o pequeno com outro nome, abrir a cópia de vez em quando para ver se ela volta.") style "nb_documento_texto" size tam xmaximum 1324
                         text _("Joice mantém os rascunhos juntos para contar o que quis mudar. São desenhos em estudo; experimentar a roupa é outra etapa do trabalho dela.") style "nb_documento_meta" size tam
             textbutton _("Voltar à conversa · Esc"):
                 style "nb_botao"

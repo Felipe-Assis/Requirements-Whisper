@@ -99,6 +99,10 @@ init -1 python:
             ("preparar", _("Revisar a apresentação de Jujuba"), 4, 7, "pontes", 45, -1),
             ("retorno", _("Ouvir a pergunta que chegou"), 5, 8, "pontes", 15, 0),
             ("continuidade", _("Passeio acompanhado com Pingo"), 6, 8, "pontes", 20, -1)]),
+        "versoes_joice": ("retorno", [
+            ("preparar", _("O arquivo que encolheu"), 4, 7, "predio_projeto", 45, -1),
+            ("retorno", _("A cópia volta quando precisa?"), 5, 8, "cafe_esquina", 30, 0),
+            ("continuidade", _("Um recado para cada versão"), 6, 8, "casa_joice", 30, 0)]),
     }
     FAVORES_HISTORIAS = {}
     for _fh_id, (_fh_conclusao, _fh_etapas) in _FAVOR_ETAPAS_HISTORIAS.items():
@@ -136,6 +140,7 @@ init python:
         "pontes_chave": {"nome": _("Chave da sessão na sala de fazer"), "tipo": "emprestimo", "asset": "pontes_chave_gancho"},
         "pontes_caderno": {"nome": _("Caderno feito no Centro Pontes"), "tipo": "proprio", "asset": "pontes_caderno_amarelo"},
         "bento_caderno_campo": {"nome": _("Caderno de campo do Pátio Animal"), "tipo": "proprio", "asset": "bento_caderno_campo"},
+        "versoes_etiqueta": {"nome": _("Etiqueta bordada por Joice"), "tipo": "proprio", "asset": "versoes_etiqueta"},
     }
 
     FAVOR_CAMPUS_QUADROS = {
@@ -247,4 +252,6 @@ init python:
             return _("Aline contou o que houve no sábado. O mural preserva a manhã realizada e o que ficou para combinar; ouvir o relato não criou uma presença sua na oficina.")
         if favor_id == "animais":
             return _("O cartaz de Jujuba conserva a pergunta ainda aberta. Pingo continua vivendo com Bento; a conversa não virou adoção nem prêmio.")
+        if favor_id == "versoes_joice":
+            return _("Joice guardou o desenho inteiro, o pequeno e o primeiro de todos. A cópia de segurança passou no teste de voltar, e agora ela repete o teste sem esperar um susto.")
         return ""

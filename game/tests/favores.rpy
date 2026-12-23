@@ -66,7 +66,7 @@ testsuite favores:
             del renpy._rw_favores_prefs
 
     testcase catalogo_e_aceite_idempotente:
-        assert eval len(FAVORES) == 15 and "copa_aterro" in FAVORES
+        assert eval len(FAVORES) == 16 and "copa_aterro" in FAVORES
         assert eval all(renpy.loadable(f["icone"]) for f in FAVORES.values())
         assert eval favores_lista_dados() == []
         $ rw_favor_invalido = favor_aceitar("inexistente")
