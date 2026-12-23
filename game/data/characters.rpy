@@ -28,7 +28,7 @@ define doutora_2 = Character(NOME_DOUTORA_2, color="#4CAF50", image="doutora_2")
 # MAPEAMENTO DAS IMAGENS
 # -------------------------------
 
-image npc_roommate neutral = "images/characters/amigo/base.png"
+image npc_roommate neutral = "images/characters/amigo/neutral.png"
 
 # --- doutora ---
 image doutora_1 portrait = "images/characters/doutora_1/portrait.png"

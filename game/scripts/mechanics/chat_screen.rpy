@@ -134,7 +134,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                         fixed:
                             xysize (88, 88)
                             yalign 0.5
-                            add Transform(retrato_atual, xysize=(88, 88), fit="contain") id "chat_retrato"
+                            add Transform(rosto_vivo(retrato_atual), xysize=(88, 88), fit="contain") id "chat_retrato"
                             $ emote_celular = chat_emote(chat_contato_ativo)
                             if emote_celular is not None:
                                 add emote_celular pos (50, -16) id "chat_emote"

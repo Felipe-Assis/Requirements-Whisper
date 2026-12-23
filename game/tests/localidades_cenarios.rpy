@@ -72,7 +72,7 @@ testsuite localidades_cenarios:
     testcase polo_noite_e_coworking_meio_dia:
         $ set_time(19, 0)
         assert eval im_poi_bg("cafe", 5, "saude") == "empresa_cafe_noite"
-        assert eval im_poi_bg("sala_reunioes", 5, "saude") == "sala_reunioes_noite"
+        assert eval im_poi_bg("sala_reunioes", 5, "saude") == "sala_reunioes_mesa_noite"
         $ set_time(12, 0)
         assert eval cenario_cafe_luz("startup_coworking_tarde") == "startup_coworking_manha"
 
