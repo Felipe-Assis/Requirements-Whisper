@@ -200,7 +200,7 @@
     "text": "Estudo as coisas que a gente veste, mas reparo em quase tudo. Inclusive em cadeira bonita que dá dor nas costas.",
     "reaction": "risadinha",
     "reason": "Humor sobre cadeira bonita que dá dor nas costas; direção de riso discreto.",
-    "source": "game/story/joice.rpy:43"
+    "source": "game/story/joice.rpy:48"
   },
   {
     "character": "favor_nara",
@@ -326,7 +326,7 @@
     "text": "Fechado. Prefiro três linhas a nenhuma.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o compromisso de descrição curta e modelos para casos comuns; três linhas são melhores que campo vazio.",
-    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:159"
+    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:173"
   },
   {
     "character": "co_dev",
@@ -473,7 +473,7 @@
     "text": "Começou pelo lugar certo.",
     "reaction": "concordancia",
     "reason": "Aprova o interesse inicial do jogador pelas avaliações dos estudantes.",
-    "source": "game/story/rota_startup/st_01_chegada.rpy:132"
+    "source": "game/story/rota_startup/st_01_chegada.rpy:151"
   },
   {
     "character": "st_qualidade",
@@ -557,7 +557,7 @@
     "text": "Exato. A central trata uns 1.300 chamados por dia, com 140 atendentes. E boa parte das ligações é gente perguntando \"e o meu chamado?\".",
     "reaction": "concordancia",
     "reason": "Confirma a inferência de que a falta de descrição faz a pessoa ligar novamente.",
-    "source": "game/story/rota_corporativo/co_01_chegada.rpy:76"
+    "source": "game/story/rota_corporativo/co_01_chegada.rpy:91"
   },
   {
     "character": "co_qualidade",
@@ -662,21 +662,21 @@
     "text": "Claro. O lápis está aqui justamente para essas horas.",
     "reaction": "concordancia",
     "reason": "Acolhe o jogador ficar com a própria caneta; não cria empréstimo.",
-    "source": "game/story/joice.rpy:125"
+    "source": "game/story/joice.rpy:138"
   },
   {
     "character": "joice",
     "text": "Está bem. Eu guardo os desenhos e fico aqui com você.",
     "reaction": "concordancia_aham",
     "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
-    "source": "game/story/joice.rpy:229"
+    "source": "game/story/joice.rpy:242"
   },
   {
     "character": "joice",
     "text": "Eu também. Até ficar olhando essas folhas fica melhor com você aqui.",
     "reaction": "concordancia",
     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
-    "source": "game/story/joice.rpy:346"
+    "source": "game/story/joice.rpy:359"
   },
   {
     "character": "favor_nina",
@@ -780,7 +780,7 @@
     "text": "Um dia rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!",
     "reaction": "risada_contida",
     "reason": "Conta um perrengue próprio (base errada).",
-    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:51",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:60",
     "curation": "e7-20261114"
   },
   {
@@ -788,7 +788,7 @@
     "text": "O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!",
     "reaction": "risadinha",
     "reason": "Fala explicitamente em rir dos perrengues.",
-    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:53",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:62",
     "curation": "e7-20261114"
   },
   {
@@ -796,7 +796,7 @@
     "text": "Falando em crescer, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!",
     "reaction": "risadinha",
     "reason": "Provocação amistosa sobre o hackathon.",
-    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:84",
+    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:93",
     "curation": "e7-20261114"
   },
   {
@@ -1116,7 +1116,7 @@
     "text": "Oi, [player_name], prazer. Desculpa a cara, tô no meio de uma avaliação de uma estrela.",
     "reaction": "risada_contida",
     "reason": "Pede desculpa pela cara de quem lê avaliação ruim.",
-    "source": "game/story/rota_startup/st_01_chegada.rpy:64",
+    "source": "game/story/rota_startup/st_01_chegada.rpy:82",
     "curation": "e7-20261114"
   },
   {
@@ -1276,7 +1276,7 @@
     "text": "Fala, pessoal! Desculpa o colete. Vim direto de uma subestação em Nova Iguaçu.",
     "reaction": "risadinha",
     "reason": "Pede desculpa pelo colete de campo.",
-    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:29",
+    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:31",
     "curation": "e7-20261114"
   },
   {
@@ -1284,7 +1284,7 @@
     "text": "O Wellington ficou um dia inteiro parado na base, esperando. Um dia de campo perdido.",
     "reaction": "suspiro",
     "reason": "Um dia de campo perdido.",
-    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:67",
+    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:80",
     "curation": "e7-20261114"
   },
   {
@@ -1444,7 +1444,7 @@
     "text": "Antes que eu esqueça: sua caneta. Guardei num bolso só para ela não sumir no meio dos meus recortes. Obrigada.",
     "reaction": "percepcao",
     "reason": "Lembra da caneta emprestada (antes que eu esqueça).",
-    "source": "game/story/joice.rpy:50",
+    "source": "game/story/joice.rpy:54",
     "curation": "e7-20261114"
   },
   {
@@ -1452,7 +1452,7 @@
     "text": "Aquela parece uma bolsa que eu teria vergonha de vender.",
     "reaction": "risadinha",
     "reason": "Bolsa que teria vergonha de vender.",
-    "source": "game/story/joice.rpy:269",
+    "source": "game/story/joice.rpy:282",
     "curation": "e7-20261114"
   },
   {

@@ -106,7 +106,8 @@ label joice_semana_1:
     show expression joice_sprite("laugh") as joice
     "{i}Ela gira uma folha e a segura com a palma para que não deslize.{/i}"
     if im_semana_atual == 1 and im_local == "joice_campus" and joice_roupa() == "campus" and 6 <= game_hour < 18:
-        $ g1_escurece("j6_campus")
+        # Joice está pintada na ilustração: a figura sai antes e volta depois, para não aparecer dobrada.
+        hide joice with dissolve
         $ cg_mostrar("j6_campus")
         window hide
         pause 1.0
@@ -115,8 +116,10 @@ label joice_semana_1:
     $ cam25_foco(0.48, 0.5, z=1.18, t=1.8)
     "{i}Ela encosta o lápis na cintura do desenho, mas olha para você antes de marcar.{/i}"
     joice "Era aqui que eu queria que o olho chegasse. Onde o seu parou?"
-    $ g1_escurece()
     $ cg_retirar()
+    if not renpy.showing("joice"):
+        show expression joice_sprite("laugh") as joice at campus_enquadramento()
+        with dissolve
     menu (tipo="conversa"):
         "Olhar os rascunhos e ouvir o que ela queria destacar":
             $ joice_escolha = "ouvir"

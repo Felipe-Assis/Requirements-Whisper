@@ -12,27 +12,28 @@ label favor_historia_foto_joice(etapa="preparar"):
 
 label favor_historia_foto_joice_cena(etapa="preparar"):
     $ set_available("all")
+    $ g1_tira_gente()
     if etapa == "preparar" and favor_historia_valor("foto_joice", "local") == "cafe":
         show expression ("bg cafe_esquina_chuva_noite" if time_period() == "noite" else "bg cafe_esquina_chuva") as bg
     # O passeio e as CGs J2 usam o vestido de passeio em qualquer semana da etapa preparar;
     # retorno e continuidade seguem a roupa da rotina.
     if etapa == "preparar" and favor_historia_valor("foto_joice", "local") == "cafe":
         show expression "joice passeio_neutral" as joice at g1_pe(800, 0.72)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.5, 0.3, z=1.08, t=2.6)
     elif etapa == "preparar":
         # Ela vem de longe pelo calçadão.
         show expression "joice passeio_neutral" as joice at g1_vem(1230, 0.36, 930, 0.74)
-        with corte_g1
+        with corte_de_plano
     elif etapa == "retorno":
         $ campus_corte("mesa")
         show expression favor_joice_imagem("neutral") as joice at campus_enquadramento()
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.5, 0.35, z=1.06, t=2.4)
     else:
         $ campus_corte("quadro")
         show expression favor_joice_imagem("neutral") as joice at g1_pe(980, 0.70)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.5, 0.2, z=1.12, t=2.8)
     if etapa == "preparar":
         joice "Tenho um monte de foto dos trabalhos e quase nenhuma minha de que gosto. Topa passear e tirar umas, sem transformar isso numa produção?"
@@ -72,9 +73,9 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 $ favor_escolher("foto_joice", "momento", "silencio")
             "Mostrar a prévia antes de continuar":
                 $ foto_joice_lugar("thinking")
-                with None
-                $ g1_celular(CGS[("j2_cafe_noite" if time_period() == "noite" else "j2_cafe") if favor_historia_valor("foto_joice", "local") == "cafe" else "j2_orla"]["arquivo"], 0.72)
-                with dissolve
+                # Plano inteiro: o celular é da sua mão e não segue o zoom.
+                $ cam25_sai(0.8)
+                $ g1_celular(CGS[("j2_cafe_noite" if time_period() == "noite" else "j2_cafe") if favor_historia_valor("foto_joice", "local") == "cafe" else "j2_orla"]["arquivo"], 0.72 if favor_historia_valor("foto_joice", "local") == "cafe" else 0.26)
                 joice "Gosto de onde estou, mas não dessa cara. Tentamos mais uma e paramos?"
                 $ g1_celular()
                 with dissolve
@@ -192,12 +193,13 @@ label favor_jardim_joice_cena(etapa="conhecer"):
     $ renpy.dynamic("fh_nome", "fh_tigela")
     # Jardim do prédio (nublado na semana de chuva, escuro à noite), Joice com a roupa da rotina
     # e o gato pequeno no piso, ao lado do banco. A entrega da tigela não mostra o gato.
+    $ g1_tira_gente()
     show expression ("bg " + favor_bg_jardim()) as bg
     show expression favor_joice_imagem("neutral") as joice at g1_pe(1330, 0.70)
     $ g1_folhas("tufo")
     if etapa != "tigela":
         show favor_animal gato at favor_chao(840, 692, 0.13)
-    with corte_g1
+    with corte_de_plano
     if etapa == "conhecer":
         joice "Pode vir comigo para a área comum. Olha quem está à sombra do vaso. O pessoal do prédio cuida dele."
         # A CG só tem o jardim e o gato: entra depois da fala, para não esconder quem fala.

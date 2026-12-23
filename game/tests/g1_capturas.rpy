@@ -81,8 +81,7 @@ init 998 python in g1cap:
         espera = 6.0 if telas == ("outra",) else 2.4 if ANIMA else cena().get("espera", 0.9)
         if time.time() - g.t0 < (espera + 1.8 if g.foto == 0 else espera):
             return
-        if not ANIMA:
-            _foto()
+        _foto()
         g.dito = None
         valor = True
         if "choice" in telas:

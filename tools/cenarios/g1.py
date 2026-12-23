@@ -144,6 +144,9 @@ def atelie(staging):
     difere = np.abs(np.asarray(perto).astype(int) - np.asarray(limpo).astype(int)).max(axis=2)[572:644, 495:662]
     a[572:644, 495:662, 3] = np.maximum(a[572:644, 495:662, 3], np.clip((difere - 34) * 8, 0, 255))
     tampo = Image.fromarray(a, "RGBA")
+    # Maior e presa embaixo: o tecido precisa aparecer acima da caixa de fala.
+    grande = tampo.resize((2304, 1296), Image.LANCZOS)
+    tampo = grande.crop((192, 216, 2112, 1296))
     destino = IMAGENS / "favores/bg/planos"
     for nome, im, foco in (("atelie_livre", livre, (950, 420, 900, 520)), ("atelie_mesa", limpo, (950, 560, 950, 520)),
                            ("atelie_mesa_tampo", tampo, (950, 560, 950, 520))):
