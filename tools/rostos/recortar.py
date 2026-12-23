@@ -16,7 +16,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).resolve().parents[2]
 JOGO = RAIZ / "game"
@@ -26,6 +26,8 @@ CELULA = 512
 LIMIAR = 34
 # Olhos já fechados no desenho: piscar em cima daria um salto, só a boca mexe.
 SEM_PISCAR = {
+    "images/characters/joice/campus_laugh.png",
+    "images/characters/joice/mesa_laugh.png",
     "images/characters/malu/positive.png",
     "images/characters/malu/retorno_positive.png",
     "images/characters/nara/positive.png",
@@ -45,6 +47,7 @@ SEM_PISCAR = {
 }
 # A boca nova erra o queixo ou a armação por poucos pixels: aqui esses traços ficam os do original.
 MANTER_CONTORNO = {
+    "images/characters/bento/portrait.png",
     "images/characters/copa_danilo/b_copia.png",
     "images/characters/copa_danilo/b_diferencas.png",
     "images/characters/copa_danilo/b_escuta.png",
@@ -60,11 +63,14 @@ MANTER_CONTORNO = {
     "images/evolucao/figurinos/emily_campo_positive.png",
     "images/evolucao/figurinos/joice_praia_positive.png",
 }
-# Bocejo e gargalhada: nem piscar nem falar.
+# Risadas: a peça da boca fica dentro deste contorno (pixels do sprite), senão o queixo sai com emenda.
+CONTORNO_DA_BOCA = {
+    "images/characters/joice/campus_laugh.png": [(455, 240), (517, 221), (521, 234), (514, 259), (499, 280), (483, 284), (469, 277), (464, 267), (455, 255)],
+    "images/characters/joice/mesa_laugh.png": [(496, 277), (565, 254), (567, 271), (557, 299), (543, 318), (527, 317), (511, 301), (498, 289)],
+}
+# Bocejos: nem piscar nem falar.
 PARADOS = {
     "images/characters/amigo/base.png",
-    "images/characters/joice/campus_laugh.png",
-    "images/characters/joice/mesa_laugh.png",
     "images/evolucao/figurinos/npc_roommate_retorno.png",
 }
 
@@ -173,6 +179,18 @@ def peca(base, nova, alfa, regiao, manter_contorno=False):
     return Image.fromarray(rgba, "RGBA"), (int(x0), int(y0)), desvio
 
 
+def dentro_do_contorno(imagem, canto, pontos):
+    """Apaga da peça o que passa do contorno; `canto` é a posição dela no sprite."""
+    x, y = canto
+    escala = 4
+    mascara = Image.new("L", (imagem.width * escala, imagem.height * escala))
+    ImageDraw.Draw(mascara).polygon([((a - x) * escala, (b - y) * escala) for a, b in pontos], fill=255)
+    mascara = mascara.resize(imagem.size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
+    imagem.putalpha(ImageChops.multiply(imagem.getchannel("A"), mascara))
+    caixa = imagem.getchannel("A").point(lambda v: 255 if v > 2 else 0).getbbox()
+    return imagem.crop(caixa), (x + caixa[0], y + caixa[1])
+
+
 def nome_da_peca(pose, qual):
     # Pasta e pose no nome: o Ren'Py declara imagens pelo nome do arquivo.
     partes = Path(pose).with_suffix("").parts[1:]
@@ -216,6 +234,9 @@ def processar(item, folha, ajuste):
             continue
         imagem, (px, py), desvio = peca(base, nova, alfa, regiao,
                                   qual == "boca" and item["pose"] in MANTER_CONTORNO)
+        if qual == "boca" and item["pose"] in CONTORNO_DA_BOCA:
+            imagem, canto = dentro_do_contorno(imagem, (px + x0, py + y0), CONTORNO_DA_BOCA[item["pose"]])
+            px, py = canto[0] - x0, canto[1] - y0
         arquivo = nome_da_peca(item["pose"], qual)
         (JOGO / arquivo).parent.mkdir(parents=True, exist_ok=True)
         imagem.save(JOGO / arquivo, lossless=True, method=6)

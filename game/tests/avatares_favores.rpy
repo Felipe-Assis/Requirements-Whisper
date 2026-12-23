@@ -97,7 +97,7 @@ testsuite avatares_favores:
     testcase narracao_cg_consulta:
         run Jump("rw_avatar_isolamento")
         advance until "Pode olhar. Só o rádio"
-        assert eval retrato_remoto_na_fala().endswith("favor_nair/portrait.png")
+        assert eval retrato_remoto_na_fala().filename.endswith("favor_nair/portrait.png")
         advance until "Um instante de silêncio"
         assert eval retrato_remoto_na_fala() is None
         screenshot rw_insp.cap("avatar_narracao")
