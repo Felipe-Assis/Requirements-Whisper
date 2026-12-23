@@ -269,10 +269,10 @@ screen epilogo_quarto():
             padding (8, 8)
             add epi_foto(epi_mural_cg, 210, 118)
 
-    # Notebook e celular guardados nos mesmos lugares da manhã da abertura.
+    # Notebook na escrivaninha e celular no criado-mudo, no ângulo da noite.
     for oid in ("notebook", "celular"):
-        add Transform(quarto_objeto_imagem(oid), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12)):
-            pos QUARTO_OBJETOS[oid]["pos"]
+        add Transform(quarto_objeto_imagem(oid, objetos=QUARTO_OBJETOS_NOITE), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12)):
+            pos QUARTO_OBJETOS_NOITE[oid]["pos"]
 
     # A lâmpada queimada do varal da festa (st_14), com o número dela.
     if jl_feitos.get("lampada"):

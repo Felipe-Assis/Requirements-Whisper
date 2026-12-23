@@ -4,9 +4,9 @@ init python:
     QUARTO_OBJETOS = {
         "notebook": {
             "nome": _("Notebook"),
-            "arquivo": "images/evolucao/quarto/notebook_fechado_manha.png",
-            "recorte": (80, 190, 2010, 374),
-            "tamanho": (156, 29), "pos": (1262, 449),
+            "arquivo": "images/evolucao/quarto/notebook_fechado_mesa_manha.webp",
+            "recorte": (0, 0, 516, 108),
+            "tamanho": (172, 36), "pos": (1250, 454),
             "dica": _("Na escrivaninha. Primeiro, o currículo."),
         },
         "celular": {
@@ -16,6 +16,14 @@ init python:
             "tamanho": (180, 230), "pos": (153, 420),
             "dica": _("No criado-mudo. Chegaram oportunidades de estágio."),
         },
+    }
+
+    # O quarto da noite (epílogo) é visto de outro ângulo e tem recortes próprios.
+    QUARTO_OBJETOS_NOITE = {
+        "notebook": {"arquivo": "images/evolucao/quarto/notebook_fechado_manha.png",
+                     "recorte": (80, 190, 2010, 374), "tamanho": (210, 39), "pos": (1574, 558)},
+        "celular": {"arquivo": "images/evolucao/quarto/celular_manha.png",
+                    "recorte": (84, 216, 2012, 386), "tamanho": (95, 18), "pos": (225, 652)},
     }
 
     def quarto_mural_progresso():
@@ -33,8 +41,8 @@ init python:
             linhas.append(__("Demonstração · revisão {n}").format(n=entrega["revisao"]))
         return linhas
 
-    def quarto_objeto_imagem(oid, destaque=False):
-        dados = QUARTO_OBJETOS[oid]
+    def quarto_objeto_imagem(oid, destaque=False, objetos=QUARTO_OBJETOS):
+        dados = objetos[oid]
         return Transform(dados["arquivo"], crop=dados["recorte"],
                          xysize=dados["tamanho"],
                          matrixcolor=BrightnessMatrix(0.18) if destaque else None)
@@ -94,7 +102,6 @@ screen quarto_objetos(alvo):
                     hovered SetScreenVariable("foco", oid)
                     unhovered SetScreenVariable("foco", "")
                     alt (_("Pegar {nome}. {dica}").format(nome=dados["nome"], dica=dados["dica"]))
-                    focus_mask True
             else:
                 add quarto_objeto_imagem(oid) pos dados["pos"]
 
