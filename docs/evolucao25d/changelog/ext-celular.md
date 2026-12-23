@@ -1,7 +1,7 @@
 # Changelog de `ext-celular`
 
 Lote 3 do plano de Joice e dos seis colegas: doze contatos dela pelo celular e o registro da arte usada pelos três lotes.
-Base: `evolucao25d-final` em `86569965`, com merges até `cfff7a99`. Um commit não contém o próprio SHA.
+Base: `evolucao25d-final` em `86569965`, com merges até `fb84b92c`. Um commit não contém o próprio SHA.
 
 ## Imagens para os lotes 1 e 2
 
@@ -61,3 +61,26 @@ As falas são as do plano. Entraram a mais duas linhas de narração, para o tel
 - `game/scripts/mechanics/mensagens_recebidas.rpy`: sem som de mensagem durante uma ligação.
 - Uma linha de `call` em cada uma das doze cenas da tabela.
 
+## Conferência
+
+- Lint limpo. `tools/test_joice_celular.py` novo; testes Python de som, emotes, CGs, transições, Joice e favores passam.
+- `game/tests/joice_celular.rpy`: cada contato e cada opção, uma vez só, sem mexer em amizade, registros ou aprendizagem; quem
+  está na sala fora das mensagens; salvar, carregar e desfazer; sem transições, sem movimento e com texto maior.
+- Autopiloto nas três rotas (primeira opção e um sorteio): chega ao epílogo com 8 de 8 registros, sem erro nem arte ausente.
+- Os 12 contatos foram olhados em captura. Joseph saiu do lugar previsto porque o aviso da ligação cobria o queixo dele.
+- As 9 ilustrações e 13 poses respeitam a regra da tela voltada para quem a usa. O celular de Davi (`st_s3`) aparece de costas.
+- Falham também na `evolucao25d-final` em `10ebfbe6`, sem esta branch: 3 casos de `celular_feedback` (aviso de entrada e
+  rollback da amizade) e 5 de `emotes_personagens` (reações das três rotas e troca de pessoa).
+
+## O que ficou sem verificar
+
+- Saves reais de versões antigas no meio das doze cenas. O estado novo é só um `default`, e os ganchos não mudam nome existente.
+- As poses e ilustrações dos lotes 1 e 2 dentro das cenas deles; aqui só se conferiu que carregam.
+- Tradução para o inglês das falas novas.
+- `sa_s6` só aparece para quem deixa o módulo para a manhã seguinte: `scene_18_2` já era só desse caminho.
+
+## Aprendizados
+
+- `parameter` de um `testcase` é avaliado na leitura do arquivo: precisa ser uma lista escrita, não uma variável do jogo.
+- Um retrato remoto em cena aparecia na fala de quem estava na sala. Ao misturar celular e gente presente, olhe a caixa de fala
+  dos dois.
