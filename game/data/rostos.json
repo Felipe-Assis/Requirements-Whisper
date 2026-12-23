@@ -239,6 +239,22 @@
    ]
   }
  },
+ "images/characters/co_legado/chegada.png": {
+  "olhos": {
+   "arquivo": "images/rostos/co_legado__chegada__olhos.webp",
+   "pos": [
+    436,
+    115
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/co_legado__chegada__boca.webp",
+   "pos": [
+    500,
+    207
+   ]
+  }
+ },
  "images/characters/co_legado/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/co_legado__neutral__olhos.webp",
@@ -284,6 +300,22 @@
    "pos": [
     482,
     204
+   ]
+  }
+ },
+ "images/characters/co_mentora/chegada.png": {
+  "olhos": {
+   "arquivo": "images/rostos/co_mentora__chegada__olhos.webp",
+   "pos": [
+    322,
+    140
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/co_mentora__chegada__boca.webp",
+   "pos": [
+    365,
+    205
    ]
   }
  },
@@ -2896,6 +2928,22 @@
    ]
   }
  },
+ "images/characters/st_mentora/chegada.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_mentora__chegada__olhos.webp",
+   "pos": [
+    527,
+    189
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_mentora__chegada__boca.webp",
+   "pos": [
+    570,
+    272
+   ]
+  }
+ },
  "images/characters/st_mentora/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/st_mentora__neutral__olhos.webp",
@@ -2941,6 +2989,22 @@
    "pos": [
     479,
     263
+   ]
+  }
+ },
+ "images/characters/st_mobile/chegada.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_mobile__chegada__olhos.webp",
+   "pos": [
+    477,
+    132
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_mobile__chegada__boca.webp",
+   "pos": [
+    525,
+    219
    ]
   }
  },

@@ -365,18 +365,22 @@ init python:
         return Fixed(fundo, _cena_olhar_desenhar(desenho, (zx, zy), escala, True, tamanho, texto_maior_ativo()),
                      xysize=tamanho)
 
-    def cena_olhar_adereco_dd(st, at, cena):
+    def cena_olhar_adereco_dd(st, at, cena, proximo=False):
         dados = CENA_OLHAR[cena]
-        feito = cena_olhar_feito(cena, dados.get("adereco_gesto", ""))
+        gesto = dados.get("adereco_gesto", "")
+        if not proximo:
+            dados = dados.get("plano_aberto", dados)
+        feito = cena_olhar_feito(cena, gesto)
         lista = dados.get("adereco_feito" if feito else "adereco") or []
-        escala, corte = cena_olhar_escala(cena)
+        escala, corte = dados.get("escala", 1.25), dados.get("corte", (0, 80))
         return _cena_olhar_desenhar(lista, corte, escala, False, (config.screen_width, config.screen_height)), None
 
     def cena_olhar_adereco_mostrar(cena):
         # Fica na camada master: sai com o próximo `scene` e os personagens passam na frente.
         dados = CENA_OLHAR.get(cena, {})
         if dados.get("adereco") or dados.get("adereco_feito"):
-            renpy.show("cena_olhar_adereco", what=DynamicDisplayable(cena_olhar_adereco_dd, cena))
+            renpy.show("cena_olhar_adereco", what=DynamicDisplayable(cena_olhar_adereco_dd, cena, bool(cenario_meio())),
+                       zorder=(NO_MEIO_ZORDER if cenario_meio() else 0))
 
     def cena_olhar_cantos(w, h, forte=False):
         cor = "#ffe9a8" if forte else "#f4eee3d0"

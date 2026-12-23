@@ -63,24 +63,24 @@ init python:
                     + _("\n\nTotal da amostra: ") + st_gastos_dinheiro(sum(l["valor"] for l in configuracao["linhas"])))
         return None
 
-    def coworking_tela_material(etapa):
+    def coworking_tela_material(etapa, largura=1410):
         resumo = coworking_tela_resumo(etapa)
         if resumo is not None:
             titulo = _("1.0 · quarta\n") if etapa == "lancamento" else ""
-            return Composite((1410, 900), (0, 0), Solid("#151827", xysize=(1410, 900)),
-                (40, 35), Text(titulo + resumo, size=42, color="#ffffff", xmaximum=1330))
+            return Composite((largura, 900), (0, 0), Solid("#151827", xysize=(largura, 900)),
+                (40, 35), Text(titulo + resumo, size=42, color="#ffffff", xmaximum=largura - 80))
         arquivos = {"metricas": "st_painel_metricas", "kanban": "st_quadro_kanban",
                     "lancamento": "st_quadro_kanban", "demonstracao": "st_app_gastos"}
         arquivo = "images/artifacts/" + arquivos[etapa] + ".png"
         if not renpy.loadable(arquivo):
             raise Exception("Artefato do coworking ausente: " + arquivo)
-        partes = [(0, 0), Solid("#151827", xysize=(1410, 900)),
-                  (0, 120), Fixed(Transform(arquivo, xysize=(1410, 660), fit="contain", align=(0.5, 0.5)), xysize=(1410, 660))]
+        partes = [(0, 0), Solid("#151827", xysize=(largura, 900)),
+                  (0, 120), Fixed(Transform(arquivo, xysize=(largura, 660), fit="contain", align=(0.5, 0.5)), xysize=(largura, 660))]
         if etapa == "lancamento":
             partes += [(40, 25), Text(_("1.0 · quarta"), size=70, color="#ffffff")]
         elif etapa == "demonstracao":
             partes += [(40, 25), Text(_("Protótipo GranaGo"), size=60, color="#ffffff")]
-        return Composite((1410, 900), *partes)
+        return Composite((largura, 900), *partes)
 
     def localidade_material_projetado(material, quad, tamanho=(1536, 1024)):
         h0, h1, h2 = coworking_projecao(quad, tamanho)
@@ -88,12 +88,18 @@ init python:
             shader="rw.coworking_tela", xysize=(1920, 1080),
             u_rw_project0=h0, u_rw_project1=h1, u_rw_project2=h2)
 
-    def coworking_tela_dinamica(st, at, etapa):
-        return localidade_material_projetado(coworking_tela_material(etapa), COWORKING_TELA_QUAD), None
+    def coworking_tela_dinamica(st, at, etapa, plano=None):
+        # O plano vem de quando a tela foi mostrada: num corte, a imagem que sai fica no lugar.
+        quad, tamanho, largura = CENARIO_PLANOS.get(plano, {}).get("tela", (COWORKING_TELA_QUAD, (1536, 1024), 1410))
+        return localidade_material_projetado(coworking_tela_material(etapa, largura), quad, tamanho), None
 
     def coworking_tela_mostrar(etapa):
-        material = DynamicDisplayable(coworking_tela_dinamica, etapa)
+        material = DynamicDisplayable(coworking_tela_dinamica, etapa, plano_nome())
         # O conteúdo pertence ao notebook: personagens continuam na frente dele.
+        if cenario_meio():
+            # O notebook está sobre a mesa, que fica na frente dos personagens.
+            renpy.show("coworking_conteudo", what=material, zorder=NO_MEIO_ZORDER)
+            return
         atores = [tag for tag in renpy.get_showing_tags("master") if tag not in ("bg", "coworking_conteudo")]
         renpy.show("coworking_conteudo", what=material, behind=atores)
 

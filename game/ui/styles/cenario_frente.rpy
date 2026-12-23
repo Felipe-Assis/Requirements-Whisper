@@ -102,6 +102,8 @@ init python:
                 nome = " ".join(referencia[1:])
         if nome not in CENARIO_FRENTE or getattr(store, "cg_ativa", None):
             return None
+        if CENARIO_FRENTE[nome].get("some_ao_olhar") and renpy.get_screen("cena_olhar"):
+            return None
         for tag in renpy.get_showing_tags("master"):
             if artefato_tela in (renpy.get_at_list(tag, layer="master") or []):
                 return None

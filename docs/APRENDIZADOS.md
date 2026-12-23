@@ -64,3 +64,4 @@ Em 22/12/2026, 14 recortes de boca traziam o queixo (ou a armação) do desenho 
 ## Função sem nome no fundo impede salvar
 
 Com `DynamicDisplayable(lambda ...)` na imagem de um `bg`, salvar o jogo falhou com `PicklingError`: a câmera 2.5D põe o fundo já resolvido na cena, e ele vai para o save. Use uma função com nome em `init python`. O teste `cenario_frente.fundo_por_expressao` salva com esse fundo à mostra.
+

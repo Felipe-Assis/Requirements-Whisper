@@ -72,7 +72,8 @@ init python:
         for t in renpy.get_at_list("bg", layer="master") or []:
             if "camera25d" not in str(getattr(getattr(t, "atl", None), "loc", "")):
                 return
-        for tag in CAM25_NO_FUNDO:
+        # Num plano com móvel, o adereço está pousado nele, e não no fundo.
+        for tag in (("bg",) if cenario_meio() else CAM25_NO_FUNDO):
             # O nome não basta: várias cenas usam what= ou scene expression ... as bg.
             # Tira os transforms e reaproveita o próprio fundo que está na tela.
             fundo = renpy.game.context().scene_lists.get_displayable_by_tag("master", tag)

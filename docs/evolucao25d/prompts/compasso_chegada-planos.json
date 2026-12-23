@@ -1,0 +1,7 @@
+{"nome": "compasso_chegada", "fundo": "co-fundo", "meio": "co-mesa", "folha": "co-perto", "sobe": 70, "estica": 1018, "composto": true,
+ "retoques": [[394, 329, 407, 343, 408, 329]],
+ "piso": [380, 1196],
+ "previa": [["images/characters/co_mentora/chegada.png", 760, 0.82], ["images/characters/co_legado/chegada.png", 1270, 0.78]],
+ "pecas": [
+  {"caixa": [400, 0, 930, 800], "escala": 0.7, "em": [-110, -120], "desfoque": 3.5, "luz": 0.9}
+ ]}

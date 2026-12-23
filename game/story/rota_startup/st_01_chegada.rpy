@@ -11,7 +11,7 @@ label st_01_chegada:
     $ advance_minutes(5)
 
     $ localidades_conteudo_limpar()
-    scene bg startup_coworking_manha
+    scene bg startup_coworking_aberto
     with (fade if im_animacoes_ligadas() else None)
     $ cg_mostrar("u1")
 
@@ -19,9 +19,14 @@ label st_01_chegada:
     "{i}Na porta, uma mulher de cabelo cacheado preso no alto e caderno laranja na mão já sorri antes de você dizer o nome.{/i}"
     $ cg_retirar()
 
-    show st_mentora neutral at center_zoom
+    # Plano aberto: a sala inteira, e a câmera desliza da parede de post-its para a mesa.
+    window hide
+    $ cam25_foco(0.30, 0.55, 1.12, t=0, desfoque=0.8)
+    show st_mentora chegada at planos_posicao(center_zoom)
     with dissolve
-    $ cam25_foco(0.5)
+    $ cam25_foco(0.70, 0.55, 1.12, t=7.0, desfoque=0.8)
+    pause 1.5
+    window auto
     st_mentora "Oi! [player_name], né? Eu sou a Tainá, head de produto. Boas-vindas à GranaGo!"
     $ add_contact("st_mentora")
     $ add_friendship_point("st_mentora", 1)
@@ -32,8 +37,8 @@ label st_01_chegada:
     $ advance_minutes(10)
 
     # Otávio, entre duas reuniões
-    show st_mentora neutral at left_zoom
-    show st_techlead neutral at right_zoom
+    show st_mentora neutral at planos_posicao(left_zoom)
+    show st_techlead neutral at planos_posicao(right_zoom)
     with dissolve
     "{i}Perto da janela, um homem alto, de cardigã cinza e óculos redondos, segura uma caneca esmaltada.{/i}"
     st_mentora "Esse é o Otávio, nosso CTO e cofundador. Aproveita agora, que daqui a dez minutos ele some em outra reunião."
@@ -44,12 +49,20 @@ label st_01_chegada:
     st_techlead "Veja bem: aqui você vai ouvir muita ideia boa. Antes de construir qualquer uma, pergunta que caminho o dado faz. Isso já evita metade dos problemas."
     $ cam25_sai()
     st_techlead "Agora me dão licença. Investidor não espera, e o café esfria."
+    # Tainá sai junto e já aparece à mesa: no corte ela não fica duplicada.
     hide st_techlead
+    hide st_mentora
     with dissolve
 
-    # Davi e os celulares de teste
+    # Davi e os celulares de teste. A conversa se junta em volta da mesa: plano próximo.
+    $ cam25_corta()
+    scene bg startup_coworking_chegada
+    show st_mentora neutral at planos_posicao(left_zoom)
+    $ cam25_foco(0.70, 0.60, 1.08, t=0)
+    with corte_de_plano
+    $ cam25_sai(2.5)
     "{i}Na ponta da mesa, três celulares de teste estão em pé num suporte, cada um de um tamanho. Atrás deles, um rapaz de moletom acena com um quarto celular na mão.{/i}"
-    show st_mobile neutral at right_zoom
+    show st_mobile chegada at planos_posicao(right_zoom)
     with dissolve
     st_mentora "O Davi faz o app. Na prática, é com ele que você vai parear mais."
     st_mobile "Fala, [player_name]! Chegou na hora certa, o build acabou de passar."
@@ -62,7 +75,7 @@ label st_01_chegada:
 
     # Lorena e as avaliações
     "{i}Do outro lado da mesa, uma mulher de óculos verde-água lê alguma coisa no tablet com a testa franzida.{/i}"
-    show st_qualidade thinking at right_zoom
+    show st_qualidade thinking at planos_posicao(right_zoom)
     with dissolve
     st_mentora "E a Lorena cuida da qualidade e da pesquisa com usuários. Ela lê todas as avaliações das lojas. Todas mesmo."
     st_qualidade "Oi, [player_name], prazer. Desculpa a cara, tô no meio de uma avaliação de uma estrela."
@@ -74,7 +87,7 @@ label st_01_chegada:
     $ advance_minutes(15)
 
     # O app no celular
-    show st_mobile thinking at right_zoom
+    show st_mobile thinking at planos_posicao(right_zoom)
     with dissolve
     st_mentora "Davi, mostra o app? Melhor que qualquer apresentação."
     st_mobile "Bora. O GranaGo é simples: você lança um gasto, ele entra na lista do mês e o total sobe."
@@ -89,8 +102,8 @@ label st_01_chegada:
     with dissolve
     $ advance_minutes(20)
 
-    show st_mobile neutral at right_zoom
-    show st_qualidade serious at center_zoom
+    show st_mobile neutral at planos_posicao(right_zoom)
+    show st_qualidade serious at planos_posicao(center_zoom)
     with dissolve
     st_qualidade "Agora a parte menos bonita. Separei duas avaliações reais do beta, de ontem."
     st_qualidade "Primeira, uma estrela: “Meu total está errado. Não sei mais quanto gastei.”"
@@ -103,7 +116,7 @@ label st_01_chegada:
     $ advance_minutes(15)
 
     # O painel de métricas
-    show st_mentora thinking at left_zoom
+    show st_mentora thinking at planos_posicao(left_zoom)
     st_mentora "Me conta: você confiaria num app que erra a sua conta? Pois é. Os números dizem a mesma coisa."
     show expression "images/artifacts/st_painel_metricas.png" as st_painel at artefato_tela
     with dissolve
@@ -118,14 +131,14 @@ label st_01_chegada:
     $ advance_minutes(25)
 
     # O desafio das oito semanas
-    show st_mentora serious at left_zoom
+    show st_mentora serious at planos_posicao(left_zoom)
     st_mentora "Agora o desafio. Daqui a oito semanas começa o semestre. Os calouros chegam, procuram um jeito de controlar a bolsa, e quem estiver nas lojas ganha essa turma."
     st_mentora "A gente precisa publicar a versão 1.0 antes disso. E, na mesma semana, o Vinícius, nosso CEO, apresenta a GranaGo no demo day da Aceleradora Maré, para investidores."
-    show st_mobile neutral at right_zoom
+    show st_mobile neutral at planos_posicao(right_zoom)
     with dissolve
     st_mobile "Oito semanas, sete pessoas e um celular que trava. Tranquilo."
     st_mobile "O app é Go. O celular é que ainda tá no loading."
-    show st_mentora neutral at left_zoom
+    show st_mentora neutral at planos_posicao(left_zoom)
     st_mentora "Ignora o Davi. Ou não, às vezes ele acerta."
     $ advance_minutes(20)
 
@@ -137,13 +150,13 @@ label st_01_chegada:
             st_mentora "Cada avaliação daquelas é uma pessoa que tentou fazer alguma coisa e não conseguiu. Nosso trabalho é descobrir o quê."
         "O app em si. Quero ver como ele é construído.":
             $ add_friendship_point("st_mobile", 1)
-            show st_mobile thinking at right_zoom
+            show st_mobile thinking at planos_posicao(right_zoom)
             st_mobile "Pô, falou minha língua!"
             "{i}Davi já puxa o notebook e abre o projeto: pastas de telas, uma de sincronização, outra de testes com bem menos arquivos do que deveria.{/i}"
             st_mobile "Essa pasta de testes aqui tá pedindo ajuda. Depois a gente olha junto."
         "Como vocês aguentam o ritmo com tão pouca gente?":
             $ add_friendship_point("st_techlead", 1)
-            show st_techlead neutral at center_zoom
+            show st_techlead neutral at planos_posicao(center_zoom)
             with dissolve
             "{i}Otávio, que voltava para encher a caneca entre uma reunião e outra, responde antes da Tainá.{/i}"
             st_techlead "Fazendo menos coisas, mas direito."
@@ -153,7 +166,7 @@ label st_01_chegada:
     $ advance_minutes(15)
 
     # Repositório e beta no celular
-    show st_mobile neutral at right_zoom
+    show st_mobile neutral at planos_posicao(right_zoom)
     st_mobile "Já te mandei o convite do repositório. E instala o beta no seu celular. Melhor teste que existe é usar no dia a dia."
     "{i}Você aceita o convite, baixa o beta e lança seu primeiro gasto no GranaGo: o café da padaria, R$ 5.{/i}"
     "{i}Aparece na lista. O total marca R$ 5,00. Por enquanto, tudo certo.{/i}"
@@ -162,22 +175,23 @@ label st_01_chegada:
     $ advance_minutes(25)
     st_mentora "E dá uma volta antes de sentar. A parede de vidro é o nosso mural de pedidos, e os celulares do Davi não mordem."
 
-    hide st_mentora
-    hide st_mobile
-    with dissolve
-
+    # A volta pela sala é no plano aberto, e a cena termina nele.
     # Olhar é opcional e não muda progresso. O botão "Consultar" do painel volta depois.
+    $ cam25_corta()
+    scene bg startup_coworking_aberto
+    $ localidades_conteudo_mostrar("coworking", "metricas")
     $ renpy.hide_screen("conteudos_localidades")
+    with corte_de_plano
     call cena_olhar("startup_coworking") from _cena_olhar_startup_coworking
     $ localidades_conteudo_mostrar("coworking", "metricas")
     if cena_olhar_feito("startup_coworking", "tocar"):
-        show st_mobile thinking at right_zoom
+        show st_mobile thinking at planos_posicao(right_zoom)
         with dissolve
         st_mobile "Sentiu o atraso no mais velho? Se fica bom nele, fica bom em qualquer um."
         hide st_mobile
         with dissolve
     if cena_olhar_visto("startup_coworking", "parede"):
-        show st_mentora thinking at left_zoom
+        show st_mentora thinking at planos_posicao(left_zoom)
         with dissolve
         st_mentora "Viu a parede, né? Ninguém tem coragem de tirar um post-it dali. Logo, logo a gente vai ter que escolher."
         hide st_mentora
