@@ -1,0 +1,151 @@
+{
+ "retratos": {
+  "taina": {"quem": "st_mentora", "arquivo": "images/characters/st_mentora/portrait.png", "area": [112, 100, 300, 300]},
+  "otavio": {"quem": "st_techlead", "arquivo": "images/characters/st_techlead/portrait.png", "area": [57, 5, 300, 300]},
+  "davi": {"quem": "st_mobile", "arquivo": "images/characters/st_mobile/portrait.png", "area": [109, 33, 300, 300]},
+  "vinicius": {"quem": "st_ceo", "arquivo": "images/characters/st_ceo/portrait.png", "area": [158, 4, 300, 300]},
+  "jorge": {"quem": "co_legado", "arquivo": "images/characters/co_legado/portrait.png", "area": [27, 33, 300, 300]},
+  "kaua": {"quem": "co_dev", "arquivo": "images/characters/co_dev/portrait.png", "area": [95, 37, 300, 300]},
+  "ingrid": {"quem": "co_qualidade", "arquivo": "images/characters/co_qualidade/portrait.png", "area": [32, 20, 300, 300]},
+  "valeria": {"quem": "co_mentora", "arquivo": "images/characters/co_mentora/portrait.png", "area": [98, 26, 300, 300]},
+  "emily": {"quem": "developer_requirements", "arquivo": "images/characters/developer_requirements/portrait.png", "area": [54, 85, 300, 300]},
+  "cesar": {"quem": "developer_test", "arquivo": "images/characters/developer_test/portrait.png", "area": [102, 50, 300, 300]},
+  "lucas": {"quem": "developer_ai", "arquivo": "images/characters/developer_ai/portrait.png", "area": [42, 55, 300, 300]},
+  "joseph": {"quem": "developer_coding", "arquivo": "images/characters/developer_coding/portrait.png", "area": [153, 0, 300, 300]},
+  "jorge_pensa": {"quem": "co_legado", "arquivo": "images/characters/co_legado/thinking.png", "area": [317, 0, 385, 385]},
+  "kaua_anota": {"quem": "co_dev", "arquivo": "images/characters/co_dev/anota.png", "area": [311, 0, 347, 347]},
+  "kaua_pensa": {"quem": "co_dev", "arquivo": "images/characters/co_dev/thinking.png", "area": [294, 58, 317, 317]},
+  "joice": {"quem": "joice", "arquivo": "images/characters/joice/chuva_neutral.png", "area": [306, 91, 319, 319]},
+  "joice_pensa": {"quem": "joice", "arquivo": "images/characters/joice/chuva_thinking.png", "area": [309, 47, 324, 324]},
+  "joice_desenha": {"quem": "joice", "arquivo": "images/characters/joice/desenha_neutral.png", "area": [140, 142, 599, 599]}
+ },
+ "foto": {
+  "startup": {
+   "fundo": "images/planos/demoday_coxia_fundo.webp",
+   "luz": "#ffffff",
+   "gente": [
+    {
+     "quem": "st_techlead",
+     "x": 640,
+     "y": 1030,
+     "z": 0.565,
+     "ok": ["images/characters/st_techlead/neutral.png"],
+     "ritmo": [5, [1, 3]],
+     "fora": [["images/characters/st_techlead/neutral.png", "boca"], ["images/characters/st_techlead/thinking.png"]]
+    },
+    {
+     "quem": "st_mobile",
+     "x": 1130,
+     "y": 1030,
+     "z": 0.565,
+     "ok": ["images/characters/st_mobile/neutral.png"],
+     "ritmo": [4, [0, 1]],
+     "fora": [["images/characters/st_mobile/thinking.png"], ["images/characters/st_mobile/neutral.png", "olhos", "boca"]]
+    },
+    {"quem": "st_qualidade", "x": 400, "y": 1062, "z": 0.592, "ok": ["images/evolucao/harmonizacao/lorena_original_neutral.png"]},
+    {
+     "quem": "st_mentora",
+     "x": 880,
+     "y": 1072,
+     "z": 0.6,
+     "ok": ["images/characters/st_mentora/neutral.png"],
+     "ritmo": [3, [1]],
+     "fora": [["images/characters/st_mentora/neutral.png", "olhos"], ["images/characters/st_mentora/neutral.png", "olhos", "boca"]]
+    },
+    {
+     "quem": "st_ceo",
+     "x": 1410,
+     "y": 1072,
+     "z": 0.6,
+     "ok": ["images/evolucao/figurinos/st_ceo_base_positive.png"],
+     "ritmo": "corre",
+     "fora": [],
+     "corre": "images/characters/st_ceo/corrida.png"
+    }
+   ]
+  },
+  "corporativo": {
+   "fundo": "images/bg/torre_vertice_exterior_noite.png",
+   "luz": "#d9d6ee",
+   "gente": [
+    {"quem": "co_mentora", "x": 560, "y": 1030, "z": 0.565, "ok": ["images/characters/co_mentora/neutral.png"]},
+    {
+     "quem": "co_solicitante",
+     "x": 1240,
+     "y": 1030,
+     "z": 0.565,
+     "ok": ["images/characters/co_solicitante/neutral.png"],
+     "ritmo": [5, [0, 2]],
+     "fora": [["images/characters/co_solicitante/thinking.png"], ["images/evolucao/figurinos/co_solicitante_base_positive.png"]]
+    },
+    {"quem": "co_supervisora", "x": 340, "y": 1062, "z": 0.592, "ok": ["images/evolucao/figurinos/co_supervisora_base_positive.png"]},
+    {
+     "quem": "co_legado",
+     "x": 780,
+     "y": 1072,
+     "z": 0.6,
+     "ok": ["images/characters/co_legado/neutral.png"],
+     "ritmo": [3, [0]],
+     "fora": [["images/characters/co_legado/neutral.png", "olhos"], ["images/characters/co_legado/neutral.png", "olhos", "boca"]]
+    },
+    {
+     "quem": "co_qualidade",
+     "x": 1010,
+     "y": 1072,
+     "z": 0.6,
+     "ok": ["images/characters/co_qualidade/foto.png"],
+     "ritmo": [4, [3, 0]],
+     "fora": [["images/characters/co_qualidade/thinking.png"], ["images/characters/co_qualidade/foto.png", "olhos"]]
+    },
+    {"quem": "co_dev", "x": 1480, "y": 1072, "z": 0.6, "ok": ["images/characters/co_dev/neutral.png"], "ritmo": "corre", "fora": [], "corre": "images/characters/co_dev/corrida.png"}
+   ]
+  },
+  "saude": {
+   "fundo": "images/evolucao/interiores/saude_recepcao_dia.png",
+   "luz": "#ffffff",
+   "gente": [
+    {"quem": "developer_management", "x": 330, "y": 1020, "z": 0.53, "ok": ["images/evolucao/figurinos/developer_management_base_positive.png"]},
+    {"quem": "developer_quality", "x": 620, "y": 1020, "z": 0.53, "ok": ["images/characters/developer_quality/positive.png"]},
+    {"quem": "developer_project", "x": 1010, "y": 1020, "z": 0.53, "ok": ["images/characters/developer_project/confident.png"]},
+    {"quem": "developer_security", "x": 1310, "y": 1020, "z": 0.53, "ok": ["images/evolucao/figurinos/developer_security_base_positive.png"]},
+    {
+     "quem": "developer_ai",
+     "x": 490,
+     "y": 1072,
+     "z": 0.585,
+     "ok": ["images/characters/developer_ai/positive.png"],
+     "ritmo": [4, [1, 2]],
+     "fora": [["images/characters/developer_ai/positive.png", "olhos", "boca"], ["images/characters/developer_ai/thinking.png"]]
+    },
+    {
+     "quem": "developer_requirements",
+     "x": 830,
+     "y": 1072,
+     "z": 0.585,
+     "ok": ["images/characters/developer_requirements/enthusiastic.png"],
+     "ritmo": [3, [2]],
+     "fora": [["images/characters/developer_requirements/enthusiastic.png", "olhos"], ["images/characters/developer_requirements/enthusiastic.png", "olhos", "boca"]]
+    },
+    {
+     "quem": "developer_test",
+     "x": 1170,
+     "y": 1072,
+     "z": 0.585,
+     "ok": ["images/characters/developer_test/confident.png"],
+     "ritmo": [5, [1, 4]],
+     "fora": [["images/characters/developer_test/enthusiastic.png", "olhos"], ["images/characters/developer_test/thinking.png"]]
+    },
+    {
+     "quem": "developer_coding",
+     "x": 1510,
+     "y": 1072,
+     "z": 0.585,
+     "ok": ["images/characters/developer_coding/neutral.png"],
+     "ritmo": "corre",
+     "fora": [],
+     "corre": "images/characters/developer_coding/corrida.png"
+    }
+   ]
+  }
+ }
+}

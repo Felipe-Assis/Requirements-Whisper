@@ -118,17 +118,21 @@ init python:
 
     # ---------- mural ----------
     def epi_fotos_permitidas(rota):
-        return tuple(EPI_CGS_ROTA.get(rota, ())) + ("t1", "quarto")
+        return tuple(EPI_CGS_ROTA.get(rota, ())) + ("t1", "quarto") + tuple(jc_foto_id(rota, i) for i in range(FOTO_N))
 
     def epi_fotos_vistas(rota=None):
         # Só CG da rota que apareceu nesta partida; sem nenhuma, o quarto.
         rota = rota or current_route()
         vistas = getattr(store, "cg_vistas", None) or ()
         fotos = [c for c in tuple(EPI_CGS_ROTA.get(rota, ())) + ("t1",) if c in vistas and cg_disponivel(c)]
+        if jc_feitos.get("foto") is not None and jc_foto and jc_foto["rota"] == rota:
+            fotos.insert(0, jc_foto_id(rota, jc_feitos["foto"]))
         return fotos or ["quarto"]
 
     def epi_foto(cid, largura, altura):
         # Imagem inteira (contain), nunca recortada para caber.
+        if jc_foto_de(cid):
+            return foto_montada(*(jc_foto_de(cid) + (largura,)))
         if cid == "quarto":
             base = EPI_QUARTO
         elif CGS[cid].get("monitor"):
@@ -140,6 +144,8 @@ init python:
     def epi_legenda(cid):
         if cid == "s4" and jl_legenda_festa():
             return __(jl_legenda_festa())
+        if jc_foto_de(cid):
+            return __("Foto da equipe: {titulo}").format(titulo=__(foto_titulo(*jc_foto_de(cid))))
         return __(EPI_LEGENDAS.get(cid, EPI_LEGENDAS["quarto"]))
 
     def epi_prender(cid):
@@ -156,7 +162,7 @@ init python:
         rota, cid = dado.get("rota"), dado.get("cg")
         if rota not in ROUTES or cid not in epi_fotos_permitidas(rota):
             return None
-        if cid != "quarto" and not cg_disponivel(cid):
+        if cid != "quarto" and not jc_foto_de(cid) and not cg_disponivel(cid):
             return None
         return {"rota": rota, "cg": cid}
 

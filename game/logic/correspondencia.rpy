@@ -229,6 +229,7 @@ init python:
         documentos.extend(universidade_documentos(rota))
         documentos.extend(cenarios_documentos(rota))
         documentos.extend(joice_previa_documentos(rota))
+        documentos.extend(jc_documentos(rota))
         documentos.extend(favores_documentos(rota))
         if _notebook_recebimento(rota):
             documentos.extend(projeto_documentos(rota))

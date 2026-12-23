@@ -118,6 +118,8 @@ init python:
         elif documento_id == "sa_doc_oficina_cadastro":
             acoes.append({"id": "notebook_revisitar_bancada", "rotulo": _("Revisitar bancada"),
                           "acao": Show("sa_oficina_cadastro_tela", em_cena=False)})
+        elif documento_id == "jc_doc_desenho":
+            acoes.append({"id": "notebook_ver_desenho", "rotulo": _("Ver o desenho"), "acao": Show("jc_desenho_tela")})
         elif documento_id == "favor_doc_copa_casos":
             acoes.append({"id": "notebook_consultar_copa", "rotulo": _("Consultar site da copa"),
                           "acao": Show("copa_site", etapa="consulta", em_cena=False)})

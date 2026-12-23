@@ -425,6 +425,7 @@ label st_18_lancamento:
         hide st_techlead
         with dissolve
 
+    call st_18_foto from _jc_st_18_foto
     stop music fadeout 1.0
     play music music_home_reflecting fadein 1.5
     $ set_time(22, 0)
@@ -456,4 +457,34 @@ label st_18_lancamento:
 
     $ localidades_conteudo_limpar()
     hide screen informacoes_demoday
+    return
+
+# Convite para a foto da equipe (scripts/mechanics/jogo_foto.rpy).
+label st_18_foto:
+    hide st_mentora
+    hide st_ceo
+    with dissolve
+    show st_mentora neutral at st_lugar("lado")
+    show st_ceo positive at st_lugar("perto")
+    with dissolve
+    $ cam25_sai(1.0)
+    st_ceo "Ninguém vai embora sem foto. Meu celular fica ali na cadeira, disparando sozinho."
+    $ cam25_foco(0.48, 0.36, 1.10, t=1.6)
+    st_mentora "Sozinho, vinte e quatro vezes. Alguém vai ter que escolher uma."
+    $ cam25_sai(1.0)
+    menu (tipo="conversa"):
+        "Escolher a foto da equipe":
+            hide st_ceo
+            hide st_mentora
+            with dissolve
+            show st_ceo corrida at foto_vem(1330, 1072, 0.62)
+            "{i}[NOME_ST_CEO] apoia o celular na cadeira da primeira fila, aperta o botão e corre.{/i}"
+            hide st_ceo
+            with dissolve
+            call jc_foto_jogo("startup") from _jc_st_18_foto_jogo
+        "Deixar que [NOME_ST_MENTORA] escolha":
+            st_mentora "Vou escolher uma em que eu esteja de olho aberto. É critério de aceitação."
+    hide st_mentora
+    hide st_ceo
+    with dissolve
     return

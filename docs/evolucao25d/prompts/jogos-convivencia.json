@@ -1,0 +1,104 @@
+[
+ {
+  "id": "maquina",
+  "refs": [
+   "game/images/bg/copa_torre_tarde.png"
+  ],
+  "prompt": "Estilo da ilustração anexada: contorno escuro com leve textura de lápis, cores suaves, sombra mínima, aparência de desenho feito à mão. Sem texto, sem letras, sem marca d'água. Plano bem próximo e frontal da velha máquina de expresso prateada que está no balcão da copa da referência, formato horizontal 3:2. A máquina ocupa o centro da imagem, quase toda a altura, inteira, com espaço livre de balcão dos dois lados. Desenho simples e legível, com quatro partes bem visíveis e separadas: (1) uma TAMPA de metal larga em cima, com um puxador, levemente torta; (2) o painel LATERAL ESQUERDO, uma chapa saliente com parafusos e pequenos amassados de tanto levar tapa; (3) um único MANÔMETRO redondo e grande no centro da frente, com mostrador branco totalmente VAZIO, sem ponteiro e sem números; (4) um único BICO de café escuro embaixo do manômetro, com uma xícara branca vazia na bandeja logo abaixo. À direita do manômetro, uma única lâmpada indicadora redonda, apagada, cinza. Atrás, a parede e o balcão cinza da copa, simples. Sem pessoas, sem mãos, sem vapor, sem café saindo."
+ },
+ {
+  "id": "miudos",
+  "refs": [
+   "game/images/evolucao/joice/casa_noite.png"
+  ],
+  "prompt": "Estilo da ilustração anexada: contorno escuro com leve textura de lápis, cores suaves, sombra mínima, aparência de desenho feito à mão. Sem texto, sem letras, sem marca d'água. Fundo liso verde puro #00FF00 em toda a folha, sem sombra no chão, sem degradê, sem verde nos objetos. Folha com QUATRO objetos separados, em uma grade de 2 colunas por 2 linhas, cada um centralizado na sua célula com bastante margem, inteiros: em cima à esquerda, uma vela creme grossa APAGADA em um pires de louça azul; em cima à direita, uma caixa de fósforos vermelha entreaberta com fósforos aparecendo, sem letras; embaixo à esquerda, um caderno de desenho de capa rosa fechado com um lápis preso por elástico; embaixo à direita, uma mão aberta de pele morena clara com punho de camisa azul-clara, palma virada para a esquerda, dedos juntos apontando para cima, pronta para dar um tapinha."
+ },
+ {
+  "id": "desenho",
+  "refs": [
+   "img/vela/out.png"
+  ],
+  "prompt": "Página de caderno de desenho creme, horizontal 4:3, vista de frente e ocupando a imagem inteira, com um desenho torto e engraçado feito a lápis preto no escuro por uma estilista: a sala da referência simplificada, com linhas tremidas e que não se encontram, o sofá torto, a mesinha com uma vela acesa pintada com um pouco de lápis amarelo, e a arara de roupas desenhada como se fosse uma visita alta e educada, com a blusa branca de mangas compridas e duas carinhas de pontinho e sorriso, segurando uma xícara. Poucos traços, muito papel vazio, simpático. Sem texto, sem letras, sem assinatura."
+ },
+ {
+  "id": "casa_chuva_noite",
+  "refs": [
+   "game/images/evolucao/joice/casa_noite.png",
+   "game/images/evolucao/joice/casa_chuva.png"
+  ],
+  "prompt": "Edite a PRIMEIRA imagem anexada mantendo TUDO igual (enquadramento, móveis, quadros, arara, cortinas, tapete, luzes acesas da sala, traço e cores), com uma única mudança: do lado de fora da janela agora chove forte à noite. Céu noturno fechado e escuro, riscos de chuva e gotas escorrendo no vidro, morro e casinhas com as janelas ainda acesas, borradas pela chuva. A SEGUNDA imagem mostra a mesma sala com a chuva de dia: use-a só para o jeito de desenhar a chuva. Mesma proporção da original. Sem pessoas. Sem texto."
+ },
+ {
+  "id": "sofa_chuva_noite",
+  "refs": [
+   "game/images/evolucao/joice/planos/sofa_chuva.webp",
+   "game/images/evolucao/joice/casa_noite.png"
+  ],
+  "prompt": "Edite a PRIMEIRA imagem anexada mantendo EXATAMENTE o enquadramento, os móveis, a posição e o tamanho de cada coisa (sofá verde, almofadas, manta, quadros, planta, mesinha, tapete, janela), o traço e o estilo. Mude só a luz: agora é noite. A sala está iluminada por luz elétrica quente, com a mesma cor e o mesmo clima da SEGUNDA imagem, que é a mesma sala à noite em outro enquadramento. Pela janela, noite fechada com chuva forte, gotas no vidro e as casinhas do morro com as janelas acesas. Mesma proporção da original (16:9). Sem pessoas. Sem texto."
+ },
+ {
+  "id": "sofa_vela",
+  "refs": [
+   "game/images/evolucao/joice/planos/sofa_chuva.webp",
+   "img/vela/out.png"
+  ],
+  "prompt": "Edite a PRIMEIRA imagem anexada mantendo EXATAMENTE o enquadramento, os móveis, a posição e o tamanho de cada coisa (sofá verde, almofadas, manta, quadros, planta, mesinha, tapete, janela), o traço e o estilo. Mude só a luz: é noite, faltou luz, e a única iluminação vem de UMA vela creme grossa acesa num pires de louça azul em cima da mesinha de madeira, à direita. Luz dourada e aconchegante no tampo, no sofá e no tapete; cantos e paredes em penumbra azulada, mas ainda legíveis. A SEGUNDA imagem é a mesma sala à luz da mesma vela em outro enquadramento: use a mesma vela, as mesmas cores e o mesmo clima. Pela janela, noite com chuva forte e as casinhas do morro todas apagadas. Mesma proporção da original (16:9). Sem pessoas. Sem texto."
+ },
+ {
+  "id": "sofa-desenha",
+  "refs": [
+   "jogos-convivencia/arte/refs/sofa.png",
+   "jogos-convivencia/arte/refs/chuva.png",
+   "jogos-convivencia/arte/refs/desk.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice sentada num sofá (o sofá não é desenhado). A imagem 2 é a mesma personagem de pé, para conferir rosto e roupa; a imagem 3 mostra só a ideia de escrever num bloco sobre a coxa. Mude SOMENTE isto: a almofada terracota some; sobre os joelhos recolhidos ela apoia um CADERNO DE DESENHO de capa rosa, aberto, com páginas creme viradas para ela, segurado por uma das mãos; a outra mão, que antes apoiava a cabeça, agora desenha nele com um lápis de madeira. Ela NÃO olha para o papel: o rosto está virado para nós, sobrancelha erguida, sorriso fechado de quem está aprontando. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da folha, as pernas, os pés de meias creme, a cabeça, o rosto adulto, os olhos amendoados castanhos com cílios, a massa de cabelo com muitos cachos FINOS e fios de brilho cinza, a jaqueta de chuva verde-azulada, a camiseta creme, o colar, o jeans, a largura dos ombros, do quadril e das coxas (mulher adulta curvilínea, NÃO mais magra nem mais jovem), as unhas e o contorno FINO. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto, sem letras. Imagem vertical 1024x1536, figura inteira da cabeça aos pés, com folga em volta."
+ },
+ {
+  "id": "kaua-corre",
+  "refs": [
+   "jogos-convivencia/arte/refs/kaua.png",
+   "jogos-convivencia/arte/refs/kauaT.png"
+  ],
+  "prompt": "Redesenhe o personagem Kauã da imagem 1 em pose nova; a imagem 2 é o mesmo personagem, para conferir o rosto. POSE: CORRENDO para entrar numa foto de grupo antes de o timer disparar, em três quartos, indo da direita para a esquerda da imagem, tronco inclinado para a frente, uma perna à frente e a outra atrás no ar, braços no ritmo da corrida, sem o notebook, o capuz e o cordão do moletom voando, um fone escorregando do pescoço. Rosto virado para nós, rindo da própria pressa, boca aberta. Roupa EXATA da imagem 1: moletom verde-oliva de capuz e zíper, camiseta preta, fones no pescoço, calça de moletom cinza, tênis brancos. A cabeça tem o MESMO tamanho que na imagem 1. O DESENHO vem da imagem 1, que é o sprite original: copie dali a cabeça e o rosto adulto, os olhos, o cabelo, o tom de pele, as proporções do corpo (altura em cabeças, largura de ombros, cintura e pernas), a textura do tecido, os detalhes da roupa e o contorno FINO e escuro com leve textura de lápis, com uma sombra em cel. NÃO simplifique, não rejuvenesça, não emagreça, não aumente os olhos, não engrosse o contorno, não faça realismo de foto. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto, sem letras. Imagem vertical 1024x1536, figura inteira da cabeça aos pés, com folga em volta."
+ },
+ {
+  "id": "vini-corre",
+  "refs": [
+   "jogos-convivencia/arte/refs/vini.png",
+   "jogos-convivencia/arte/refs/viniT.png"
+  ],
+  "prompt": "Redesenhe o personagem Vinícius da imagem 1 em pose nova; a imagem 2 é o mesmo personagem, para conferir o rosto. POSE: CORRENDO para entrar numa foto de grupo antes de o timer disparar, em três quartos, indo da direita para a esquerda da imagem, tronco inclinado para a frente, uma perna à frente e a outra atrás no ar, braços no ritmo da corrida, um braço esticado para a frente como quem pede \"espera!\", o colete aberto voando para trás. Rosto virado para nós, rindo da própria pressa, boca aberta. Roupa EXATA da imagem 1: camisa branca de mangas dobradas, colete verde-azulado acolchoado aberto, calça cinza-escura, tênis brancos, relógio no pulso. A cabeça tem o MESMO tamanho que na imagem 1. O DESENHO vem da imagem 1, que é o sprite original: copie dali a cabeça e o rosto adulto, os olhos, o cabelo, o tom de pele, as proporções do corpo (altura em cabeças, largura de ombros, cintura e pernas), a textura do tecido, os detalhes da roupa e o contorno FINO e escuro com leve textura de lápis, com uma sombra em cel. NÃO simplifique, não rejuvenesça, não emagreça, não aumente os olhos, não engrosse o contorno, não faça realismo de foto. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto, sem letras. Imagem vertical 1024x1536, figura inteira da cabeça aos pés, com folga em volta."
+ },
+ {
+  "id": "joseph-corre",
+  "refs": [
+   "jogos-convivencia/arte/refs/joseph.png",
+   "jogos-convivencia/arte/refs/josephS.png"
+  ],
+  "prompt": "Redesenhe o personagem Joseph da imagem 1 em pose nova; a imagem 2 é o mesmo personagem, para conferir o rosto. POSE: CORRENDO para entrar numa foto de grupo antes de o timer disparar, em três quartos, indo da direita para a esquerda da imagem, tronco inclinado para a frente, uma perna à frente e a outra atrás no ar, braços no ritmo da corrida, corrida de quem não corre há anos, digna e apressada, uma mão erguida pedindo espera. Rosto virado para nós, rindo da própria pressa, boca aberta. Roupa EXATA da imagem 1: exatamente a roupa, a barba e os acessórios da imagem 1. A cabeça tem o MESMO tamanho que na imagem 1. O DESENHO vem da imagem 1, que é o sprite original: copie dali a cabeça e o rosto adulto, os olhos, o cabelo, o tom de pele, as proporções do corpo (altura em cabeças, largura de ombros, cintura e pernas), a textura do tecido, os detalhes da roupa e o contorno FINO e escuro com leve textura de lápis, com uma sombra em cel. NÃO simplifique, não rejuvenesça, não emagreça, não aumente os olhos, não engrosse o contorno, não faça realismo de foto. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto, sem letras. Imagem vertical 1024x1536, figura inteira da cabeça aos pés, com folga em volta."
+ },
+ {
+  "id": "kaua-anota2",
+  "refs": [
+   "game/images/characters/co_dev/anota.png",
+   "game/images/characters/co_dev/neutral.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, o personagem Kauã; a imagem 2 é o mesmo personagem, para conferir rosto e roupa. Mude SOMENTE isto: o bloquinho de papel que ele segura agora está virado PARA ELE, como quem escreve de verdade. Nós, na frente dele, vemos só as COSTAS do bloquinho: um papelão pardo liso, com a espiral de arame em cima, inclinado como uma bandeja na altura do peito. NENHUMA folha amarela, linha ou escrita aparece para nós, no máximo um fio amarelo da borda de cima. A mão que segura o bloco apoia por baixo, com o polegar escondido do outro lado; a outra mão fica atrás da borda de cima do bloco e segura a caneta azul, com a ponta escondida pelo bloco. MANTENHA IGUAL a imagem 1, traço por traço: a cabeça, o rosto, o sorriso fechado, o cabelo, os fones, o moletom, a calça, os tênis e o lugar da figura na folha. A figura ocupa a mesma área e tem o mesmo tamanho que na imagem 1. O DESENHO vem da imagem 1, que é o sprite original: copie dali a cabeça e o rosto adulto, os olhos, o cabelo, o tom de pele, as proporções do corpo (altura em cabeças, largura de ombros, cintura e pernas), a textura do tecido, os detalhes da roupa e o contorno FINO e escuro com leve textura de lápis, com uma sombra em cel. NÃO simplifique, não rejuvenesça, não emagreça, não aumente os olhos, não engrosse o contorno, não faça realismo de foto. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto, sem letras. Imagem vertical 1024x1536, figura inteira da cabeça aos pés, com folga em volta."
+ },
+ {
+  "id": "ingrid-foto",
+  "refs": [
+   "game/images/characters/co_qualidade/neutral.png",
+   "game/images/characters/co_qualidade/serious.png"
+  ],
+  "prompt": "Redesenhe a personagem Ingrid da imagem 1 em pose nova, para uma foto da equipe. A imagem 2 é a mesma personagem e mostra COMO ela abraça o tablet. POSE: de pé, de frente, o rosto e o sorriso aberto IGUAIS aos da imagem 1, olhando para nós. Com um braço ela abraça o tablet contra o peito, com a TELA VIRADA PARA ELA: nós vemos só as costas pretas e lisas do aparelho, sem tela, sem lista e sem marcas. A outra mão faz um sinal de positivo, com a caneta branca do tablet presa atrás da orelha. Roupa EXATA da imagem 1: camisa xadrez vinho e preta aberta de mangas dobradas, camiseta cinza, crachá no bolso, calça escura, botas marrons; a mesma tatuagem pequena de visto no antebraço. Corpo adulto largo e forte como na imagem 1, NÃO emagreça. A figura ocupa a mesma área e tem o mesmo tamanho que na imagem 1. O DESENHO vem da imagem 1, que é o sprite original: copie dali a cabeça e o rosto adulto, os olhos, o cabelo, o tom de pele, as proporções do corpo (altura em cabeças, largura de ombros, cintura e pernas), a textura do tecido, os detalhes da roupa e o contorno FINO e escuro com leve textura de lápis, com uma sombra em cel. NÃO simplifique, não rejuvenesça, não emagreça, não aumente os olhos, não engrosse o contorno, não faça realismo de foto. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto, sem letras. Imagem vertical 1024x1536, figura inteira da cabeça aos pés, com folga em volta."
+ },
+ {
+  "id": "vela-bolso",
+  "refs": [
+   "recorte de game/images/evolucao/joice/planos/sofa_vela.webp",
+   "game/images/evolucao/convivencia/vela.webp (antes)"
+  ],
+  "prompt": "Um objeto só: a MESMA vela da imagem 1 (vela grossa cor de creme, no mesmo formato e proporção, no mesmo pires escuro e LISO, sem estampa), mas APAGADA, com o pavio preto, sem chama, sem brilho e com pouca cera escorrida. Luz neutra de dia, não alaranjada. O enquadramento, o ângulo de cima e o contorno fino escuro com textura de lápis vêm da imagem 2; o pires florido da imagem 2 NÃO aparece. Objeto inteiro, centralizado, com folga em volta. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta. Sem texto."
+ }
+]

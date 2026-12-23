@@ -104,6 +104,7 @@ label co_07_cafe:
             co_legado "Prudente."
             co_dev "Prudente demais. Mas tudo bem, a gente te convence até o fim do estágio."
 
+    call co_07_tapa from _jc_co_07_tapa
     $ set_time(16, 15)
     $ cam25_corta()
     scene bg copa_torre_tarde
@@ -120,4 +121,38 @@ label co_07_cafe:
     hide co_legado
     with dissolve
 
+    return
+
+# Convite para o jogo "O tapa certo" (scripts/mechanics/jogo_tapa.rpy).
+label co_07_tapa:
+    hide co_legado
+    hide co_dev
+    with dissolve
+    show co_legado thinking at corp_pos(1160, 0.60)
+    show co_dev anota at corp_pos(560, 0.76)
+    with dissolve
+    $ cam25_sai()
+    "{i}[NOME_CO_DEV] aperta o botão do expresso. A máquina não dá nem boa tarde.{/i}"
+    $ corp_foco("co_legado", 1.12)
+    co_legado "Ela só acorda no tapa. Tem o tapa certo, na hora certa. Está tudo aqui na minha mão."
+    $ corp_foco("co_dev", 1.16)
+    co_dev "Na sua mão não ajuda quando você está de férias. Bora escrever isso?"
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Descobrir os tapas da máquina e deixar um bilhete":
+            hide co_dev
+            hide co_legado
+            with dissolve
+            call jc_tapa_jogo from _jc_co_07_tapa_jogo
+            scene bg copa_torre_maquina
+            show co_legado neutral at corp_pos(1160, 0.60)
+            show co_dev anota at corp_pos(560, 0.76)
+            with dissolve
+            $ corp_foco("co_dev", 1.14)
+            co_dev "Colado. Agora ela tem documentação. É mais do que muita rotina do SGC."
+            $ corp_foco("co_legado", 1.14)
+            co_legado "Catorze anos, e cabia num papelzinho."
+            $ cam25_sai()
+        "Deixar os tapas com [NOME_CO_LEGADO]":
+            co_legado "Deixa que eu converso com ela."
     return

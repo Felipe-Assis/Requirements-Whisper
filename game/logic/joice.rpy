@@ -60,7 +60,7 @@ init python:
                                else _("Joice está em outro lugar nesta ocasião"))
         elif poi["id"] == "joice_casa":
             hora = getattr(store, "game_hour", 15)
-            luz = "chuva" if semana == 5 else ("noite" if hora >= 18 or hora < 6 else "dia" if hora < 12 else "tarde")
+            luz = ("chuva_noite" if hora >= 18 or hora < 6 else "chuva") if semana == 5 else ("noite" if hora >= 18 or hora < 6 else "dia" if hora < 12 else "tarde")
             saida["bg"] = "joice_casa_" + luz
         return saida
 

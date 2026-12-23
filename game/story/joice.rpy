@@ -366,6 +366,7 @@ label joice_semana_5:
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     $ joice_janela()
     "{i}Entre uma fala e outra, vocês acompanham a chuva. Ela puxa a cadeira um pouco mais para perto e continua a conversa.{/i}"
+    call joice_semana_5_noite from _jc_joice_semana_5_noite
     return
 
 

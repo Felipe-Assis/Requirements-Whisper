@@ -86,6 +86,11 @@ label co_14_comemoracao:
     co_mentora "Na TI tem um nome feio para isso: fator ônibus. É uma pergunta simples. Se uma pessoa sair, o que vai embora junto com ela?"
     $ corp_foco("co_legado", 1.16, t=2.0)
     co_legado "Eu sei. Está tudo aqui na cabeça, e isso é um risco. Eu mesmo devia ter resolvido antes."
+    if jc_feitos.get("tapa"):
+        $ corp_foco("co_qualidade", 1.14, t=1.8)
+        co_qualidade "Nem tudo. A máquina de café tem bilhete, e já funciona sem você. É o único item da lista com teste de aceitação."
+        $ corp_foco("co_legado", 1.14, t=1.8)
+        co_legado "Então dá para escrever o resto. Só que o resto não cabe num papelzinho."
     # Arco de mentoria (Causos do SGC): só texto, não muda a homenagem nem o final.
     $ cam25_sai()
     if mentoria_passos.get("corporativo", 0) >= 2:

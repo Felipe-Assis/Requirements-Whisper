@@ -324,6 +324,22 @@
    ]
   }
  },
+ "images/characters/co_dev/anota.png": {
+  "olhos": {
+   "arquivo": "images/rostos/co_dev__anota__olhos.webp",
+   "pos": [
+    418,
+    130
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/co_dev__anota__boca.webp",
+   "pos": [
+    460,
+    202
+   ]
+  }
+ },
  "images/characters/co_dev/celular.png": {
   "olhos": {
    "arquivo": "images/rostos/co_dev__celular__olhos.webp",
@@ -337,6 +353,22 @@
    "pos": [
     412,
     233
+   ]
+  }
+ },
+ "images/characters/co_dev/corrida.png": {
+  "olhos": {
+   "arquivo": "images/rostos/co_dev__corrida__olhos.webp",
+   "pos": [
+    245,
+    153
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/co_dev__corrida__boca.webp",
+   "pos": [
+    300,
+    256
    ]
   }
  },
@@ -783,6 +815,22 @@
    "pos": [
     466,
     208
+   ]
+  }
+ },
+ "images/characters/co_qualidade/foto.png": {
+  "olhos": {
+   "arquivo": "images/rostos/co_qualidade__foto__olhos.webp",
+   "pos": [
+    404,
+    113
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/co_qualidade__foto__boca.webp",
+   "pos": [
+    404,
+    207
    ]
   }
  },
@@ -1629,6 +1677,22 @@
    "pos": [
     571,
     337
+   ]
+  }
+ },
+ "images/characters/developer_coding/corrida.png": {
+  "olhos": {
+   "arquivo": "images/rostos/developer_coding__corrida__olhos.webp",
+   "pos": [
+    290,
+    128
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/developer_coding__corrida__boca.webp",
+   "pos": [
+    323,
+    181
    ]
   }
  },
@@ -4129,6 +4193,22 @@
    ]
   }
  },
+ "images/characters/joice/desenha_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__desenha_neutral__olhos.webp",
+   "pos": [
+    312,
+    296
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__desenha_neutral__boca.webp",
+   "pos": [
+    346,
+    448
+   ]
+  }
+ },
  "images/characters/joice/escrivaninha_neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/joice__escrivaninha_neutral__olhos.webp",
@@ -5320,6 +5400,22 @@
    "pos": [
     484,
     219
+   ]
+  }
+ },
+ "images/characters/st_ceo/corrida.png": {
+  "olhos": {
+   "arquivo": "images/rostos/st_ceo__corrida__olhos.webp",
+   "pos": [
+    231,
+    160
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/st_ceo__corrida__boca.webp",
+   "pos": [
+    278,
+    221
    ]
   }
  },
