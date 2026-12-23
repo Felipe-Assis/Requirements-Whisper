@@ -7,7 +7,7 @@ label rw_compat_g1:
     python:
         for cid in AMIGOS_DATA:
             setattr(store, "contato_" + cid, True)
-    $ joice_encontros, joice_entrada_semana = {}, 1
+    $ joice_encontros, joice_entrada_semana, joice_visita_local = {}, 1, ""
     $ set_time(rw_cg1_hora, 0)
     $ im_mostrar_local({"poi": rw_cg1_poi})
     "Antes da cena."

@@ -7,7 +7,7 @@ label rw_g1_favor:
     python:
         for cid in AMIGOS_DATA:
             setattr(store, "contato_" + cid, True)
-    $ joice_encontros, joice_entrada_semana = {}, 1
+    $ joice_encontros, joice_entrada_semana, joice_visita_local = {}, 1, ""
     $ set_time(rw_g1_hora, 0)
     $ im_mostrar_local({"poi": rw_g1_poi})
     $ rw_g1_antes = tuple(renpy.get_attributes("bg") or ())
