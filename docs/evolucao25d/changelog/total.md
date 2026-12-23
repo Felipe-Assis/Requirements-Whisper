@@ -4,6 +4,16 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 | Quando (-03) | SHA | O que mudou |
 |---|---|---|
+| 2026-12-23 | `181fbdac` | Junte as bocas refeitas na segunda conferência dos rostos |
+| 2026-12-23 | `c32a40c9` | Atualize testes que não esperavam o menu, a fala ou o clique |
+| 2026-12-23 | `d36ef76c` | Desligue o recorte de imagens quando o jogo desenha sem placa de vídeo |
+| 2026-12-23 | `f0f53d66` | Ligue as falas reescritas da saúde às traduções que já existiam |
+| 2026-12-23 | `20e30c81` | Calcule uma vez por mapa quem está em cada sala |
+| 2026-12-23 | `e1cad058` | Não grave pintura ao montar o ateliê e tire da conta a cor apagada |
+| 2026-12-23 | `6e4670af` | Deixe sair do jogo da lanterna e esperar a luz no sofá |
+| 2026-12-23 | `c5a1bb3c` | Cobre o laboratório da rede só de quem joga e deixe retomar no mesmo bloco |
+| 2026-12-23 | `03758c78` | Junte o quarto da manhã igual ao da noite, de telas-corrigidas |
+| 2026-12-23 | `2d896a58` | Carregue inteiras as imagens de itens e marcas cujo recorte derrubava o motor |
 | 2026-12-23 | `1b967ba5` | junção de `gerador-imagem` (`5a4a1d02`): prompt literal, candidatas e conferência do PNG |
 | 2026-12-23 | `966efbde` | testes das Preferências e do catálogo de Sérgio |
 | 2026-12-23 | `4798c5c9` | guia e catálogo com o quarto novo; testes do chat esperam o clique |
@@ -69,6 +79,7 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 ## Rostos
 
 - `rostos.json` tem 518 poses, o mesmo total da revisão. A entrega não traz a lista de nomes, então não dá para confirmar pose por pose.
+- Junção de `1f20ea92` em `181fbdac`: 244 bocas refeitas na conferência ampliada.
 - 33 poses entraram depois de `fcbe0cea`. As duas de `para-juncao` foram revistas; as outras 31 estão no relatório da junção.
 
 ## Revisão independente
