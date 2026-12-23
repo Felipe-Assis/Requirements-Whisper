@@ -144,7 +144,8 @@ init 7 python:
         "cafe": ("mesa_cafe", "cafe_esquina_", "casual_preto", 1075, 1010, 0.52, (0.57, 0.36, 1.24)),
         # Afastado: o tapete e as pernas cruzadas ficam acima da caixa de fala, também com texto maior.
         "tapete": (None, "joice_chao_", "casa", 850, 658, 0.40, (0.45, 0.56, 1.0)),
-        "sofa": (None, "joice_sofa_", "chuva", 720, 873, 0.62, (0.40, 0.34, 1.05)),
+        # Quadril e meias em cima da almofada, sem passar da borda da frente; a sombra vai no fundo.
+        "sofa": (None, "joice_sofa_", "chuva", 700, 668, 0.49, (0.38, 0.28, 1.08)),
     }
 
     def joice_sentar(lugar=None):

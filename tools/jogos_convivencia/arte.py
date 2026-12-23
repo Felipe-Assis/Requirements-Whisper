@@ -58,7 +58,8 @@ def assento(im):
     """A sombra de quem senta no sofá, igual à do plano da chuva (tools/cenarios/joice.py)."""
     a = np.asarray(im.convert("RGB")).astype(np.float32)
     yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
-    a *= 1 - .42 * np.exp(-(((xx - 700) / 210) ** 2 + ((yy - 690) / 75) ** 2) ** 2)[..., None]
+    for x, y, rx, ry in ((665, 572, 130, 26), (782, 628, 92, 18)):
+        a *= 1 - .42 * np.exp(-(((xx - x) / rx) ** 2 + ((yy - y) / ry) ** 2) ** 2)[..., None]
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
