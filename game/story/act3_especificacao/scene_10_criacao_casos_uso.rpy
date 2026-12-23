@@ -124,5 +124,6 @@ label scene_10_criacao_casos_uso:
     "{i}Com os principais fluxos definidos, revisados e anotados (Cadastro de Paciente, Registro de Histórico, Comorbidades, Escalas, Acompanhamento e Integração), você sente que está ganhando ritmo no projeto.{/i}"
     "{i}As colaborações estão fluindo cada vez melhor e, a cada etapa, o sistema vai ganhando forma nos detalhes.{/i}"
     $ registrar("saude_reg_casos_uso")
+    call joice_cel_sa_s3 from _jc_gancho_sa_s3
 
     return

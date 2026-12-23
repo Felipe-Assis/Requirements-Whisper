@@ -1,0 +1,242 @@
+# joice_celular.rpy
+# -------------------------------
+# JOICE NO CELULAR: doze contatos curtos durante o expediente, quatro por rota
+# -------------------------------
+# Entram por uma linha de call, em salto de tempo ou fim de cena. Ela conta um problema do
+# ateliê e nunca está na sala; quem reage é quem a cena já deixou por perto. Nada daqui
+# gasta tempo livre ou energia nem muda amizade, registros, aprendizagem ou final.
+# A imagem do retrato fica invisível na cena: a caixa de fala desenha o rosto (retrato_remoto).
+
+default joice_celular = {}
+
+init python:
+    def joice_celular_pode(mid):
+        return bool(store.joice_conhecida) and mid not in store.joice_celular and not renpy.showing("joice")
+
+# -------------------------------
+# SAÚDE
+# -------------------------------
+label joice_cel_sa_s2:
+    if not joice_celular_pode("sa_s2"):
+        return
+    $ joice_celular["sa_s2"] = True
+    call mensagem_recebida_entrada("joice") from _jc_sa_s2
+    show joice portrait at retrato_remoto
+    "{i}[NOME_JOICE] manda a foto de um bilhete de cliente. Está escrito: quero uma saia prática.{/i}"
+    joice "(mensagem) Prática. Você que passa o dia nisso: prática é o quê? Bolso? Não amassar? Vestir com uma mão só?"
+    menu (tipo="conversa"):
+        "Sugerir que ela pergunte quando a última saia atrapalhou":
+            joice "(mensagem) Perguntei. Ela pedala. A outra saia prendeu na corrente. Eu ia pôr quatro bolsos e mandar a mulher para o hospital."
+        "Responder que é o tipo de palavra que vocês circulam em vermelho":
+            joice "(mensagem) Circulei. Ela viu e contou que pedala e que a outra saia prendeu na corrente. Viva a caneta vermelha."
+    hide joice
+    return
+
+label joice_cel_sa_s3:
+    if not joice_celular_pode("sa_s3"):
+        return
+    $ joice_celular["sa_s3"] = True
+    call mensagem_recebida_entrada("joice") from _jc_sa_s3
+    show joice portrait at retrato_remoto
+    joice "(áudio) Oi. Estou escrevendo como se usa a máquina de costura do ateliê. Passo um, passo dois, passo três. Uma beleza."
+    joice "(áudio) Aí a caloura perguntou: e se a linha arrebentar no dois? Eu ia dizer que não arrebenta. Arrebentou enquanto eu falava."
+    "{i}Você responde que passou o dia escrevendo exatamente os ‘e se’.{/i}"
+    joice "(áudio) Então me diz que tem fim. Eu já estou no ‘e se faltar luz’."
+    hide joice
+    return
+
+label joice_cel_sa_s5:
+    if not joice_celular_pode("sa_s5"):
+        return
+    $ joice_celular["sa_s5"] = True
+    call chamada_recebida_entrada("joice") from _jc_sa_s5
+    "{i}O celular vibra em cima da mesa. É [NOME_JOICE].{/i}"
+    show joice portrait at retrato_remoto
+    show screen chamada_recebida_aviso("joice", atendida=True)
+    joice "(no viva-voz) Você está perto de alguém que entende de impressora? A do ateliê se recusa a imprimir o molde. Já desliguei e liguei três vezes. Com raiva crescente."
+    show developer_coding thinking at sa_lugar(left_zoom)
+    with dissolve
+    $ cam25_foco(0.28, 0.34, 1.12, t=2.4)
+    developer_coding "Com raiva não muda o resultado. O que aparece na tela dela?"
+    joice "(no viva-voz) Uma mensagem de erro. Eu fechei."
+    developer_coding "Abre de novo. E desta vez lê para mim. Ela está tentando te contar uma coisa."
+    joice "(no viva-voz) ‘Papel carregado: A4. Papel do arquivo: A3.’ Ah. Ela foi até educada."
+    show developer_coding neutral at sa_lugar(left_zoom)
+    developer_coding "Quase sempre são. A gente é que fecha a janela na cara delas."
+    joice "(no viva-voz) Quem é esse? Gostei. Pergunta se ele sabe consertar jantar também. Ontem eu queimei macarrão."
+    $ cam25_sai()
+    developer_coding "Jantar eu documento. Vou escrever uma receita de risoto e mando por você. Não tem como errar."
+    hide screen chamada_recebida_aviso
+    hide joice
+    hide developer_coding
+    with dissolve
+    return
+
+label joice_cel_sa_s6:
+    if not joice_celular_pode("sa_s6"):
+        return
+    $ joice_celular["sa_s6"] = True
+    call mensagem_recebida_entrada("joice") from _jc_sa_s6
+    show joice portrait at retrato_remoto
+    joice "(enquete) Tecido caro, molde novo. Opção um: cortar logo. Opção dois: testar primeiro no lençol velho."
+    menu (tipo="conversa"):
+        "Votar no lençol velho":
+            joice "(mensagem) Ganhou o lençol. A manga ficou curta. No lençol. Obrigada, democracia."
+        "Votar em cortar logo":
+            joice "(mensagem) Voto registrado e ignorado. A manga ficou curta. No lençol. Você ainda tem a minha amizade."
+    hide joice
+    return
+
+# -------------------------------
+# STARTUP
+# -------------------------------
+label joice_cel_st_s2:
+    if not joice_celular_pode("st_s2"):
+        return
+    $ joice_celular["st_s2"] = True
+    call mensagem_recebida_entrada("joice") from _jc_st_s2
+    show joice portrait at retrato_remoto
+    joice "(mensagem) Perguntei a cinco amigas se elas usariam a minha capa de chuva. Cinco sins. Estou rica?"
+    menu (tipo="conversa"):
+        "Perguntar o que elas vestiram na última chuva":
+            joice "(mensagem) Três correram. Uma usou sacola de mercado. A outra nem saiu de casa. Ninguém citou capa. Que pergunta desagradável. Obrigada."
+        "Responder que amigas dizem sim para tudo":
+            joice "(mensagem) Dizem mesmo. Perguntei então o que elas vestiram na última chuva. Uma usou sacola de mercado. A sacola é a minha concorrente."
+    hide joice
+    return
+
+label joice_cel_st_s3:
+    if not joice_celular_pode("st_s3"):
+        return
+    $ joice_celular["st_s3"] = True
+    call chamada_recebida_entrada("joice") from _jc_st_s3
+    "{i}O celular vibra em cima da mesa. É [NOME_JOICE]. [NOME_ST_MOBILE] volta para pegar o carregador bem na hora em que você atende.{/i}"
+    show joice portrait at retrato_remoto
+    show screen chamada_recebida_aviso("joice", atendida=True)
+    joice "(no viva-voz) Emergência. Como é que se desfaz um corte?"
+    show st_mobile neutral at st_lugar("perto")
+    with dissolve
+    $ cam25_foco(0.72, 0.36, 1.12, t=2.4)
+    st_mobile "Em tecido? Pô, não desfaz. Por isso que eu trabalho com tela."
+    joice "(no viva-voz) Quem falou isso tem toda a razão e nenhum tato."
+    st_mobile "Foi mal! Aqui, antes de apagar, a gente pergunta. E, se a pessoa muda de ideia, volta tudo como estava."
+    joice "(no viva-voz) Então eu preciso de uma tesoura que pergunte ‘tem certeza?’."
+    st_mobile "Alfinete! Prende, olha, e só depois corta. É a janelinha de confirmação de vocês."
+    $ cam25_sai()
+    joice "(no viva-voz) Hum. Eu tenho duzentos alfinetes e nunca pensei neles como uma janelinha. Vou almoçar. O corte vira gola."
+    hide screen chamada_recebida_aviso
+    hide joice
+    hide st_mobile
+    with dissolve
+    return
+
+label joice_cel_st_s4:
+    if not joice_celular_pode("st_s4"):
+        return
+    $ joice_celular["st_s4"] = True
+    $ time_at_least(12, 20)
+    call mensagem_recebida_entrada("joice") from _jc_st_s4
+    show joice portrait at retrato_remoto
+    "{i}Na hora do almoço aparece ‘mensagem apagada’. Depois outra. Na terceira, ela desiste de apagar.{/i}"
+    joice "(mensagem) Dividi um metro de fita em três. Deu 33,3. Cortei 33, 33 e 33. Sobrou um centímetro, e eu estou há dez minutos procurando de quem ele é."
+    show st_techlead neutral at st_lugar("vidro")
+    with dissolve
+    $ cam25_foco(0.40, 0.36, 1.12, t=2.4)
+    st_techlead "Esse centímetro me persegue. Em dinheiro, ele some e ninguém sabe onde. Ela decidiu quem fica com a sobra?"
+    joice "(mensagem) A do meio ficou com 34. Anotei no molde, para ninguém achar que foi erro."
+    $ cam25_sai()
+    st_techlead "Regra escrita e soma de cem. Diz a ela que tem gente do ramo que não faz isso."
+    hide joice
+    hide st_techlead
+    with dissolve
+    return
+
+label joice_cel_st_s5:
+    if not joice_celular_pode("st_s5"):
+        return
+    $ joice_celular["st_s5"] = True
+    call mensagem_recebida_entrada("joice") from _jc_st_s5
+    show joice portrait at retrato_remoto
+    "{i}Uma captura de tela: a foto de uma jaqueta, com 412 curtidas.{/i}"
+    joice "(mensagem) Quatrocentas e doze! Sabe quantas pessoas perguntaram o tamanho? Duas. Uma era a minha tia."
+    menu (tipo="conversa"):
+        "Perguntar qual dos números paga o tecido":
+            joice "(mensagem) O dois. O quatrocentos e doze só aquece. Vou responder à minha tia."
+        "Comemorar as curtidas e as duas perguntas":
+            joice "(mensagem) Comemorei as duas coisas em ordem de tamanho. Depois respondi às perguntas, que é a parte que vira jaqueta."
+    hide joice
+    return
+
+# -------------------------------
+# CORPORATIVO
+# -------------------------------
+label joice_cel_co_s2:
+    if not joice_celular_pode("co_s2"):
+        return
+    $ joice_celular["co_s2"] = True
+    call mensagem_recebida_entrada("joice") from _jc_co_s2
+    show joice portrait at retrato_remoto
+    "{i}A foto mostra um molde amarelado. Na manga, a lápis: tirar 2 cm sempre.{/i}"
+    joice "(mensagem) Molde antigo do ateliê. Todo mundo tira dois centímetros da manga e ninguém sabe por quê. Posso parar?"
+    show co_legado thinking
+    $ corp_foco("co_legado", 1.12, t=2.4)
+    co_legado "Amiga sua? Diz para ela não parar antes de achar quem escreveu. Todo ‘sempre’ desses nasceu num dia ruim."
+    joice "(mensagem) Achei! Foi uma senhora que ainda mora aqui perto. O tecido daquela época esticava. O de hoje não estica. Posso parar."
+    show co_legado neutral
+    co_legado "Agora sim. E ela apaga o recado ou escreve embaixo?"
+    joice "(mensagem) Escrevi embaixo. Com data. Quem é esse senhor? Ele parece um molde que fala."
+    $ cam25_sai()
+    co_legado "Vou aceitar como elogio."
+    hide joice
+    show co_legado serious
+    return
+
+label joice_cel_co_s3:
+    if not joice_celular_pode("co_s3"):
+        return
+    $ joice_celular["co_s3"] = True
+    call mensagem_recebida_entrada("joice") from _jc_co_s3
+    show joice portrait at retrato_remoto
+    "{i}No vídeo, [NOME_JOICE] gira com um vestido de pano cru, cheio de alfinetes.{/i}"
+    joice "(mensagem) Vestido de mentira! Pano barato, só para ver onde puxa. Minha colega achou tão bonito que quer usar na festa de sábado."
+    show co_dev mesa_serious
+    $ corp_foco("co_dev", 1.12, t=2.0)
+    co_dev "Não deixa! Eu conheço essa história. O protótipo sai uma vez e nunca mais volta para casa."
+    joice "(mensagem) Avisei que tem alfinete. Ela disse que toma cuidado ao sentar."
+    co_dev "É assim que começa. ‘Só este fim de semana.’ Quando você vê, tem oito anos e ninguém pode sentar."
+    $ cam25_sai()
+    joice "(mensagem) Vou esconder o vestido. E dizer que um menino do seu trabalho ficou muito nervoso."
+    hide joice
+    return
+
+label joice_cel_co_s4:
+    if not joice_celular_pode("co_s4"):
+        return
+    $ joice_celular["co_s4"] = True
+    call mensagem_recebida_entrada("joice") from _jc_co_s4
+    show joice portrait at retrato_remoto
+    joice "(áudio) Vitória do dia: a calça do meu avô e um cós novo. Um não conversa com o outro. Medida diferente, tecido diferente, temperamento diferente."
+    joice "(áudio) Costurei uma faixa no meio. De um lado ela fala com a calça, do outro fala com o cós. Ninguém precisou mudar de personalidade."
+    "{i}Você olha para o diagrama do dia, com uma caixa estreita entre o SGC e o Compasso, e manda uma foto só da caixa.{/i}"
+    joice "(áudio) Olha aí a minha faixa! Ficou meio quadrada em você, mas é ela."
+    hide joice
+    return
+
+label joice_cel_co_s5:
+    if not joice_celular_pode("co_s5"):
+        return
+    $ joice_celular["co_s5"] = True
+    call mensagem_recebida_entrada("joice") from _jc_co_s5
+    show joice portrait at retrato_remoto
+    joice "(mensagem) Alinhavei a bainha em vez de costurar."
+    joice "(mensagem) A cliente experimentou e mudou de ideia."
+    joice "(mensagem) Puxei a linha. Trinta segundos. Se eu tivesse costurado, estaria descosturando até domingo."
+    show co_legado neutral at corp_pos(900, 0.62)
+    with dissolve
+    $ corp_foco("co_legado", 1.10, t=2.0)
+    co_legado "Li por cima do ombro, desculpa. Trinta segundos para voltar atrás. Eu queria ter essa bainha em 2013."
+    hide joice
+    hide co_legado
+    with dissolve
+    $ cam25_sai()
+    return

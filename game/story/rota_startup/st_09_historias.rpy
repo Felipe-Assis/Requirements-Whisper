@@ -232,5 +232,6 @@ label st_09_historias:
     $ cam25_foco(0.24, 0.45, 1.12, t=3.0)
     "{i}Meio-dia. O cartão coral está sozinho na coluna nova, com dois critérios e uma pergunta aberta embaixo.{/i}"
     $ cam25_sai()
+    call joice_cel_st_s3 from _jc_gancho_st_s3
 
     return

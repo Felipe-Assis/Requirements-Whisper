@@ -171,6 +171,7 @@ label st_13_arquitetura:
 
     "{i}A manhã termina com o quadro cheio de setas e uma pilha de post-its sobre a mesa. Davi já abriu o projeto da fila de sincronização.{/i}"
 
+    call joice_cel_st_s4 from _jc_gancho_st_s4
     # Tarde: o pedido do Vinícius e a negociação.
     $ set_time(14, 30)
     scene bg startup_coworking_tarde

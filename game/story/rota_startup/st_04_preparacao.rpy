@@ -133,6 +133,7 @@ label st_04_preparacao:
     hide st_qualidade
     with dissolve
 
+    call joice_cel_st_s2 from _jc_gancho_st_s2
     "{i}Você guarda a folha do roteiro no notebook. Uma pergunta fica sublinhada duas vezes: \"Me conta a última vez em que isso aconteceu?\"{/i}"
 
     return

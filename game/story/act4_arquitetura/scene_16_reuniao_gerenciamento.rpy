@@ -186,6 +186,7 @@ label scene_16_reuniao_gerenciamento:
     show developer_quality positive at sa_lugar(center_zoom)
     developer_quality "Não esqueçam: registrar tudo no nosso wiki ajuda muito quem entrar depois. Documentação de gestão é qualidade também!"
     hide developer_quality
+    call joice_cel_sa_s5 from _jc_gancho_sa_s5
 
     "{i}Você percebe como o gerenciamento não é só tarefa do gerente, mas uma responsabilidade compartilhada. Comunicação, registro e colaboração: essas são as ferramentas de times de alta performance.{/i}"
 

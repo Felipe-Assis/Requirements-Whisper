@@ -142,6 +142,7 @@ label co_04_preparacao:
     "{i}[NOME_CO_LEGADO] segura a pasta empoeirada, meio sem jeito.{/i}"
 
     $ cam25_sai()
+    call joice_cel_co_s2 from _jc_gancho_co_s2
     menu (tipo="conversa"):
         "O que você faz?"
 

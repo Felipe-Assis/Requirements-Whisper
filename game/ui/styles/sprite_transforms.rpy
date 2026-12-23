@@ -63,6 +63,9 @@ init python:
                     candidatos.append((tag, " ".join((tag,) + atributos)))
         if not candidatos:
             return None
+        # Quem está na sala comenta a mensagem: o retrato de quem escreveu não é o dele.
+        if falante in renpy.get_showing_tags("master") and falante not in [tag for tag, _imagem in candidatos]:
+            return None
         return next((imagem for tag, imagem in candidatos if tag == falante), candidatos[-1][1])
 
 # Pé no piso do plano médio, antes da mesa em primeiro plano.

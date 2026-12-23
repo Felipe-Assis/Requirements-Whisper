@@ -212,6 +212,7 @@ label co_15_gestao:
     $ corp_foco(0.40, 1.08, t=4.0, y=0.4, desfoque=0)
     "{i}Na sexta, às três da tarde, [NOME_CO_QUALIDADE] devolve a RFC com dois comentários pequenos. Nenhum sobre o plano de volta.{/i}"
 
+    call joice_cel_co_s5 from _jc_gancho_co_s5
     # Tempo livre da semana 5 (gancho B): sexta à tarde, antes do cartão.
     $ cam25_sai()
     call im_intermissao(5) from _im_corporativo_s5
