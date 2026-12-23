@@ -67,6 +67,8 @@ As falas são as do plano. Entraram a mais duas linhas de narração, para o tel
 - `game/tests/joice_celular.rpy`: cada contato e cada opção, uma vez só, sem mexer em amizade, registros ou aprendizagem; quem
   está na sala fora das mensagens; salvar, carregar e desfazer; sem transições, sem movimento e com texto maior.
 - Autopiloto nas três rotas (primeira opção e um sorteio): chega ao epílogo com 8 de 8 registros, sem erro nem arte ausente.
+- `sa_s6` é raro: `scene_18_2` já era só de quem escolhe a abordagem "super inovadora" e depois deixa o módulo para a manhã
+  seguinte. Uma partida inteira da Saúde com essas escolhas recebeu a enquete e chegou ao epílogo.
 - Os 12 contatos foram olhados em captura. Joseph saiu do lugar previsto porque o aviso da ligação cobria o queixo dele.
 - As 9 ilustrações e 13 poses respeitam a regra da tela voltada para quem a usa. O celular de Davi (`st_s3`) aparece de costas.
 - Falham também na `evolucao25d-final` em `10ebfbe6`, sem esta branch: 3 casos de `celular_feedback` (aviso de entrada e
@@ -77,7 +79,6 @@ As falas são as do plano. Entraram a mais duas linhas de narração, para o tel
 - Saves reais de versões antigas no meio das doze cenas. O estado novo é só um `default`, e os ganchos não mudam nome existente.
 - As poses e ilustrações dos lotes 1 e 2 dentro das cenas deles; aqui só se conferiu que carregam.
 - Tradução para o inglês das falas novas.
-- `sa_s6` só aparece para quem deixa o módulo para a manhã seguinte: `scene_18_2` já era só desse caminho.
 
 ## Aprendizados
 
