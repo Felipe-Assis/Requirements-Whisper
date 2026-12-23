@@ -609,10 +609,10 @@ init python:
 # Depois de ROUTES[rota]["conquistas_extra"] (data/intermissoes_*.rpy, init 3).
 init 4 python hide:
     ROUTES["saude"]["conquistas_extra"].append(
-        {"id": "jl_conq_shiu", "var": "jl_conq_shiu", "title": _("Shiu!"),
+        {"id": "jl_conq_shiu", "var": "jl_conq_shiu", "cena": True, "title": _("Shiu!"),
          "desc": _("Escondeu a equipe e o bolo para a festa surpresa de Mateus.")})
     ROUTES["startup"]["conquistas_extra"].append(
-        {"id": "jl_conq_lampada", "var": "jl_conq_lampada", "title": _("Metade por vez"),
+        {"id": "jl_conq_lampada", "var": "jl_conq_lampada", "cena": True, "title": _("Metade por vez"),
          "desc": _("Achou a lâmpada queimada e reacendeu o varal da festa.")})
     for rota in ROUTES.values():
         rota["conquistas_extra"].append(

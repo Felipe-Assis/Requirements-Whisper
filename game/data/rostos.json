@@ -8316,5 +8316,37 @@
     203
    ]
   }
+ },
+ "images/characters/co_solicitante/campo.png": {
+  "olhos": {
+   "arquivo": "images/rostos/co_solicitante__campo__olhos.webp",
+   "pos": [
+    409,
+    375
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/co_solicitante__campo__boca.webp",
+   "pos": [
+    447,
+    465
+   ]
+  }
+ },
+ "images/characters/co_solicitante/campo_serio.png": {
+  "olhos": {
+   "arquivo": "images/rostos/co_solicitante__campo_serio__olhos.webp",
+   "pos": [
+    410,
+    375
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/co_solicitante__campo_serio__boca.webp",
+   "pos": [
+    434,
+    484
+   ]
+  }
  }
 }

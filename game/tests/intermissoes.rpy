@@ -98,7 +98,7 @@ testsuite intermissoes:
     testcase dados_validos:
         parameter rota = ["saude", "startup", "corporativo"]
         assert eval im_validar_dados(rota) == []
-        assert eval len([e for e in ROUTES[rota]["extras"] if not e["id"].startswith(("universidade_", "rede_"))]) == 7
+        assert eval len([e for e in ROUTES[rota]["extras"] if not e["id"].startswith(("universidade_", "rede_")) and e["id"] != "co_extra_incidente"]) == 7
         assert eval {e["id"] for e in ROUTES[rota]["extras"] if e["id"].startswith("universidade_")} == {"universidade_%s_%s" % (rota, tema) for tema in UNIVERSIDADE_TEMAS}
         assert eval len(ROUTES[rota]["mentoria"]["passos"]) == 5
         assert eval all(p["lugar"] in MAPA_LUGARES for p in ROUTES[rota]["mapa"]["pois"])

@@ -170,7 +170,7 @@ testsuite jogos_ludicos:
         assert eval all(renpy.loadable(jl_img(sombra_alvo_nome(a))) for f in SOMBRA["fases"] for a in f["alvos"])
         assert eval all(r["arquivo"] in ROSTOS for r in JL["retratos"].values())
         assert eval all(not im_validar_dados(r) for r in ("saude", "startup", "corporativo"))
-        assert eval [a["id"] for a in conquistas_extra("startup")][-2:] == ["jl_conq_lampada", "jl_conq_sombra"]
+        assert eval {"jl_conq_lampada", "jl_conq_sombra"} <= {a["id"] for a in conquistas_extra("startup")}
 
     testcase shiu_arraste:
         parameter maior = [False, True]

@@ -97,7 +97,7 @@ init 999 python in autopiloto:
             "co_04_preparacao", "co_05_entrevista", "co_06_avaliacao", "co_07_cafe",
             "co_08_casa_sem2", "co_09_historias", "co_10_almoco", "co_11_inspecao",
             "co_12_casa_sem3", "co_13_arquitetura", "co_14_comemoracao",
-            "co_15_gestao", "co_16_codificacao", "co_17_testes_seguranca",
+            "co_15_gestao", "co_16_codificacao", "co_16b_incidente", "co_17_testes_seguranca",
             "co_18_implantacao_avaliacao",
         ],
     }
@@ -808,6 +808,20 @@ init 999 python in autopiloto:
         elif renpy.get_screen("co_oficina_farol"):
             _tela("co_oficina_farol")
             valor = "pendente"
+        elif renpy.get_screen("co_porta_tela"):
+            # "ultima" deixa com a equipe; "primeira" joga bem; os sorteios seguem só a ajuda.
+            _tela("co_porta_tela")
+            valor = "equipe"
+            if ap.modo != "ultima":
+                store.co_porta_comecar()
+                if ap.modo == "primeira":
+                    for pos in ({"jorge": "agenda", "kaua": "registro"}, {"kaua": "senhas"}, {"kaua": "senhas", "jorge": "telefone"}):
+                        store.co_porta["pos"] = dict(pos)
+                        store.co_porta_mandar()
+                while not store.co_porta_pronta(store.co_porta):
+                    store.co_porta_ajudar()
+                store.co_porta_concluir()
+                valor = "fim"
         elif renpy.get_screen("co_ensaio_monitor"):
             # Só leitura: o mesmo Return(True) de "Seguir a janela".
             _tela("co_ensaio_monitor")

@@ -455,13 +455,13 @@ init python:
 # Depois das listas de data/intermissoes_*.rpy (init 3).
 init 4 python:
     ROUTES["corporativo"].setdefault("conquistas_extra", []).append(
-        {"id": "jc_conq_tapa", "var": "jc_conq_tapa", "title": _("Tapa documentado"),
+        {"id": "jc_conq_tapa", "var": "jc_conq_tapa", "cena": True, "title": _("Tapa documentado"),
          "desc": _("Deixou escrito o jeito de fazer a máquina de expresso funcionar.")})
     for _jc_rota in ("saude", "startup", "corporativo"):
         ROUTES[_jc_rota].setdefault("conquistas_extra", []).extend([
             {"id": "jc_conq_lanterna", "var": "jc_conq_lanterna", "title": _("Meia hora sem luz"),
              "desc": _("Achou a vela, os fósforos e o caderno de desenho só com a luz do celular.")},
-            {"id": "jc_conq_foto", "var": "jc_conq_foto", "title": _("Foto da equipe"),
+            {"id": "jc_conq_foto", "var": "jc_conq_foto", "cena": True, "title": _("Foto da equipe"),
              "desc": _("Escolheu a foto da equipe na última semana.")},
         ])
     del _jc_rota

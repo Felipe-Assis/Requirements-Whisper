@@ -168,7 +168,8 @@ init 10 python:
     # Telas que ocupam a interface por conta própria: os avisos esperam (a fila fica intacta, sem perder, duplicar
     # nem consumir tempo) e voltam ao sair.
     HUD_TELAS_QUE_PAUSAM = ("notebook_registros", "inventory_screen", "contacts_screen", "choice",
-                            "favor_explorar", "interior_explorar", "interior_observar", "quarto_objetos", "im_resumo")
+                            "favor_explorar", "interior_explorar", "interior_observar", "quarto_objetos", "im_resumo",
+                            "co_cartao_confirmacao")
 
     # Modais que abrigam os avisos por projeto (posição própria no mapa e no interior): não os fazem esperar.
     HUD_TELAS_COM_AVISOS = ("im_interior", "im_mapa", "im_deslocamento", "im_transicao",
@@ -363,7 +364,7 @@ init 10 python:
     def _hud_cartao_projeto(c):
         rota = current_route()
         icone, cor = HUD_ROTA_MARCA.get(rota, (None, "#44505c"))
-        if c["origem"] != _("Projeto"):
+        if c["origem"] == _("Tempo livre"):
             icone, cor = c.get("icone") or "images/mapa/icones/cafe.png", HUD_COR_TEMPO_LIVRE
         return {"id": "conq_" + c["id"], "title": c["title"], "desc": c["desc"],
                 "icone": icone, "cor": cor, "origem": c["origem"]}
@@ -374,11 +375,14 @@ init 10 python:
         projeto = [_hud_cartao_projeto(c) for c in notebook_conquistas()]
         empresa = __(route_data().get("empresa", "")) if notebook_projeto_escolhido() else ""
         do_projeto = [c for c in projeto if c["origem"] == _("Projeto")]
-        do_livre = [c for c in projeto if c["origem"] != _("Projeto")]
+        do_livre = [c for c in projeto if c["origem"] == _("Tempo livre")]
+        cenas = [c for c in projeto if c["origem"] == _("Cenas")]
         if do_projeto:
             secoes.append((_("Projeto") + (" · " + empresa if empresa else ""), do_projeto))
         if do_livre:
             secoes.append((_("Tempo livre"), do_livre))
+        if cenas:
+            secoes.append((_("Cenas"), cenas))
         favores = []
         if notebook_projeto_escolhido():
             for fid in store.favores_aceitos:

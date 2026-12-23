@@ -6,7 +6,8 @@ init python:
         resultado = []
         vistos = set()
         for catalogo, origem in ((route_achievements(), _("Projeto")),
-                                 (conquistas_extra(), _("Tempo livre"))):
+                                 ([a for a in conquistas_extra() if not a.get("cena")], _("Tempo livre")),
+                                 ([a for a in conquistas_extra() if a.get("cena")], _("Cenas"))):
             for conquista in catalogo:
                 if conquista["id"] in vistos or not achievement_unlocked(conquista):
                     continue

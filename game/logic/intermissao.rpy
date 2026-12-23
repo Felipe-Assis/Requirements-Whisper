@@ -38,7 +38,7 @@
 #   ROUTES[rota]["extras"] = [{"id", "title", "text"}]   (7, um por semana 1-7)
 #   ROUTES[rota]["mentoria"] = {"id", "titulo", "mentor", "conquista",
 #       "passos": [{"n", "semana_min", "pista", "resumo"}]}
-#   ROUTES[rota]["conquistas_extra"] = [{"id", "var", "title", "desc"}]
+#   ROUTES[rota]["conquistas_extra"] = [{"id", "var", "title", "desc", "cena"?, "icone"?}]
 #
 # Regras (§0.1): uma intermissão nunca chama registrar(), decisao() nem as
 # atividades pedagógicas; nada aqui muda registros_contagem(), as conquistas
@@ -1112,7 +1112,7 @@ init python:
         return k
 
     def conquistas_extra(rota=None):
-        """Conquistas do tempo livre (fora de route_achievements())."""
+        """Conquistas do tempo livre e das cenas ("cena": True), fora de route_achievements()."""
         return list(route_data(rota).get("conquistas_extra", []))
 
     def conquistas_extra_obtidas(rota=None):
@@ -1167,7 +1167,7 @@ init python:
             "pistas_total": len(pistas_rota),
             "pistas_usadas": len(store.pistas_usadas & pistas_rota),
             "extras": extras_contagem(rota),
-            "conquistas": [__(a["title"]) for a in conquistas_extra_obtidas(rota)],
+            "conquistas": [__(a["title"]) for a in conquistas_extra_obtidas(rota) if not a.get("cena")],
         }
 
     def im_parada_preparar(semana, rota=None):
