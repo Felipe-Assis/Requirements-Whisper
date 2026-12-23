@@ -122,7 +122,7 @@ init python:
 
     def _qc_caixa(x, y, w, h, texto, cor="#22406e", esp=10, destaque=None):
         partes = [(x, y), _qc_contorno(w, h, cor, esp),
-                  (x + 26, y + h // 2 - 34), _qc_texto(texto, 58, cor)]
+                  (x + 26, y + h // 2 - 28), _qc_texto(texto, 46, cor)]
         if destaque:
             partes += [(x - 18, y - 18), _qc_contorno(w + 36, h + 36, "#e07a1f", 8),
                        (x - 34, y - 40), Solid("#e07a1f", xysize=(64, 64)),
@@ -158,7 +158,7 @@ init python:
             partes += [(790, 640), Transform(_qc_postit(360, 200, "#f2d65c", novo=True), rotate=-4)]
         return Composite((1200, 900), *partes)
 
-    def _quadro_cena_dd(st, at, qid, etapa):
+    def _quadro_cena_dd(st, at, qid, etapa, plano=None):
         if qid == "st06":
             tarde = renpy.showing("bg startup_coworking_tarde")
             lavagem = "#7a5a4ee6" if tarde else "#5e8592e6"
@@ -167,7 +167,7 @@ init python:
             for i, quad in enumerate(QUADRO_ST06_QUADS):
                 partes += [(0, 0), localidade_material_projetado(_qc_st06_coluna(i, colunas[i], lavagem), quad)]
             return Composite((1920, 1080), *partes), None
-        perto = QUADRO_S14_QUADS.get(plano_nome())
+        perto = QUADRO_S14_QUADS.get(plano_nome() if plano is None else plano)
         if perto:
             return localidade_material_projetado(_qc_s14_material(etapa), perto, (1920, 1080)), None
         return localidade_material_projetado(_qc_s14_material(etapa), QUADRO_S14_QUAD), None
@@ -177,7 +177,8 @@ init python:
         store.quadro_cena_id = qid
         store.quadro_cena_etapa = etapa
         atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "quadro_cena")]
-        renpy.show("quadro_cena", what=DynamicDisplayable(_quadro_cena_dd, qid, etapa), behind=atores)
+        # O plano vai junto: no dissolve, o quadro que sai continua no lugar dele.
+        renpy.show("quadro_cena", what=DynamicDisplayable(_quadro_cena_dd, qid, etapa, plano_nome() or ""), behind=atores)
 
     def quadro_cena_visivel():
         return (renpy.showing("quadro_cena") and store.quadro_cena_id in ("st06", "s14")
