@@ -23,6 +23,7 @@ label co_05_entrevista:
     co_supervisora "Bom dia. Tenho até meio-dia. Minha equipe está no pico e eu deixei a fila com o Paulo."
     co_mentora "SLA, [player_name], é o prazo combinado de atendimento. Na central, ele manda em tudo."
 
+    hide co_supervisora with dissolve
     show co_supervisora neutral at torre_aberto_meio
     show co_solicitante neutral at torre_aberto_porta
     with dissolve
@@ -31,6 +32,10 @@ label co_05_entrevista:
 
     co_mentora "[player_name] está no estágio do Projeto Compasso e vai conduzir a conversa de hoje. Pode começar, [player_name]."
     # Todos à mesa: o plano fecha e fica aqui até a despedida.
+    hide co_mentora
+    hide co_supervisora
+    hide co_solicitante
+    with dissolve
     scene bg torre_reuniao_mesa
     show co_mentora neutral at torre_mesa_de_pe
     show co_supervisora mesa_neutral at torre_mesa_centro
@@ -202,6 +207,10 @@ label co_05_entrevista:
             co_solicitante "Valeu, pessoal."
 
     # De pé, a caminho da porta.
+    hide co_mentora
+    hide co_supervisora
+    hide co_solicitante
+    with dissolve
     scene bg torre_reuniao_dia
     show co_mentora neutral at torre_aberto_perto
     show co_supervisora neutral at torre_aberto_meio
