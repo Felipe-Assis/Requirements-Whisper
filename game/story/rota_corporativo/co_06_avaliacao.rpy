@@ -15,8 +15,10 @@ label co_06_avaliacao:
     "{i}Quinta-feira à tarde. [NOME_CO_MENTORA] lê no monitor o resumo da entrevista que você escreveu ontem à noite.{/i}"
 
     scene bg compasso_escritorio_telas_tarde
-    show co_mentora mesa_thinking at corp_mesa(760, 215, 0.38)
+    show co_mentora mesa_thinking at corp_mesa(740, 200, 0.46)
+    $ corp_foco(0.68, 1.12, t=0)
     with corte_de_plano
+    $ corp_foco("co_mentora", 1.12, t=3.0)
     co_mentora "Vamos por partes. Quero comentar o que você fez na quarta, não só o que a gente ouviu."
 
     if co_ok_episodio:
@@ -34,7 +36,8 @@ label co_06_avaliacao:
     else:
         co_mentora "No conflito, com apoio, você chegou ao que os dois queriam evitar. Guarde isso: dado que os dois aceitam desarma a briga."
 
-    show co_qualidade mesa_neutral at corp_mesa(1170, 250, 0.33)
+    $ cam25_sai()
+    show co_qualidade mesa_neutral at corp_mesa(1200, 232, 0.44)
     with dissolve
     "{i}[NOME_CO_QUALIDADE] puxa uma cadeira, tablet na mão.{/i}"
     co_qualidade "Se não está registrado, não aconteceu. E se está registrado sem tipo, vai acontecer errado. Vamos separar?"
@@ -42,16 +45,20 @@ label co_06_avaliacao:
     show quadro_corp colunas_0 at corp_tela
     show co_mentora neutral at corp_pos(1480, 0.50)
     show co_qualidade quadro at corp_pos(1010, 0.62)
-    with corte_de_plano
+    with corp_corte
+    $ corp_foco(0.30, 1.16, t=2.0, y=0.42, desfoque=0)
     "{i}Ela desenha quatro colunas no quadro: Funcional, Não funcional, Restrição, Desejo.{/i}"
     co_qualidade "Primeiro exemplo, de graça: \"a consulta mostra estado, atendente e solução\". Isso é o que o sistema faz. Funcional."
+    $ cam25_sai()
 
     show quadro_corp colunas_1 at corp_tela
     $ advance_minutes(30)
     show co_qualidade thinking at corp_pos(1010, 0.62)
     $ rw_audio_direct("foco")
+    $ corp_foco("co_qualidade", 1.14)
     co_qualidade "Agora você. Este aqui veio da [NOME_CO_SUPERVISORA]."
     "\"A consulta do chamado deve responder em até 3 s para 95\% dos acessos, com 1.500 usuários simultâneos no pico das 9h.\""
+    $ cam25_sai()
 
     menu (tipo="trabalho", questao="co_ok_class_nf"):
         "Que tipo de requisito é esse?"
@@ -84,8 +91,10 @@ label co_06_avaliacao:
     with dissolve
     $ advance_minutes(25)
     show co_qualidade thinking at corp_pos(1010, 0.62)
+    $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Próximo. Este é meu, confesso."
     "\"O Compasso não pode alterar tabelas do SGC sem aprovação do CAB; os dados continuam no Oracle.\""
+    $ cam25_sai()
 
     menu (tipo="trabalho", questao="co_ok_class_restricao"):
         "Que tipo de requisito é esse?"
@@ -120,12 +129,15 @@ label co_06_avaliacao:
     co_qualidade "Agora uma joia que apareceu no grupo da equipe: \"tema escuro com mascote\"."
     co_qualidade "Ninguém na entrevista pediu isso. Não resolve ligação nem fila. Coluna quatro: desejo. Fica fora do problema."
     show co_mentora neutral at corp_pos(1480, 0.50)
+    $ corp_foco("co_mentora", 1.14)
     co_mentora "E o aviso pelo WhatsApp do [NOME_CO_SOLICITANTE]? Tem necessidade real por trás, mas ainda não sabemos custo nem regra."
+    $ corp_foco("co_qualidade", 1.14)
     co_qualidade "Desejo também. Registrado, sem data. Desejo não é lixo, é fila de espera."
 
+    $ cam25_sai()
     show quadro_corp colunas_4 at corp_tela
     with dissolve
-    $ cam25_foco(0.36, y=0.35, z=1.12)
+    $ corp_foco(0.30, 1.16, t=2.0, y=0.4, desfoque=0)
     co_qualidade "O motivo das colunas: cada tipo se verifica de um jeito. Funcional, com teste de função. Não funcional, com teste de carga."
     co_qualidade "Restrição, com revisão de arquitetura. Desejo, com conversa com quem pediu."
     $ cam25_sai()
@@ -143,8 +155,10 @@ label co_06_avaliacao:
         "[NOME_CO_MENTORA], você lembra do seu primeiro requisito ruim?":
             $ add_friendship_point("co_mentora", 1)
             show co_mentora thinking at corp_pos(1480, 0.50)
+            $ corp_foco("co_mentora", 1.16, desfoque=4.0)
             co_mentora "Lembro. 2009, meu primeiro mês na TI. Escrevi: \"o sistema deve ser ágil\"."
             co_mentora "O desenvolvedor me perguntou: ágil quanto? Eu não sabia. Guardo esse papel até hoje."
+            $ cam25_sai()
 
         "Classificação parece burocracia.":
             show co_qualidade thinking at corp_pos(1010, 0.62)
@@ -156,7 +170,9 @@ label co_06_avaliacao:
     $ cam25_corta()
     scene bg compasso_escritorio_noite
     with fade
+    $ corp_foco(0.62, 1.12, t=7.0, y=0.36, desfoque=0)
     "{i}Às seis, o quadro está cheio e o documento está organizado. Quatro colunas, cada item com um jeito de ser conferido.{/i}"
     "{i}Lá fora, as luzes da cidade acendem. Pela primeira vez, o pedido de [NOME_CO_SOLICITANTE] e o de [NOME_CO_SUPERVISORA] cabem no mesmo papel.{/i}"
+    $ cam25_sai()
 
     return
