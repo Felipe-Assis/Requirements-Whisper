@@ -21,7 +21,6 @@ label co_14_comemoracao:
     with dissolve
     $ corp_foco("co_dev", 1.12)
     co_dev "Bora! Tenho uma ideia de bolo que vai entrar para a história."
-    $ cam25_sai()
     show co_qualidade neutral at corp_chega(930, 0.50) behind co_mentora, co_dev
     with dissolve
     $ cam25_foco(0.49, y=0.34, z=1.12)
@@ -77,7 +76,6 @@ label co_14_comemoracao:
 
     $ rw_audio_direct("silencio")
     "{i}A sala fica em silêncio. Dá para ouvir o ar-condicionado.{/i}"
-    $ cam25_sai(2.0)
     show co_qualidade thinking at corp_pos(1010, 0.54)
     with dissolve
     $ corp_foco("co_qualidade", 1.14)
@@ -132,12 +130,12 @@ label co_14_comemoracao:
     co_dev "Hora do bolo! E ninguém corta a parte da Solução vazia, que é patrimônio."
     $ advance_minutes(30)
 
-    $ cam25_sai()
     hide co_legado
     hide co_mentora
     hide co_dev
     hide co_qualidade
     with dissolve
+    $ cam25_sai()
 
     # Casa: toda a rota fica disponível para mensagens.
     $ set_available("all")
