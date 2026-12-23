@@ -10,7 +10,7 @@
   "boca": {
    "arquivo": "images/rostos/aline__caderno__boca.webp",
    "pos": [
-    1070,
+    1073,
     291
    ]
   }
@@ -26,8 +26,8 @@
   "boca": {
    "arquivo": "images/rostos/aline__faixa__boca.webp",
    "pos": [
-    520,
-    192
+    497,
+    182
    ]
   }
  },
@@ -42,8 +42,8 @@
   "boca": {
    "arquivo": "images/rostos/aline__neutral__boca.webp",
    "pos": [
-    477,
-    205
+    480,
+    207
    ]
   }
  },
@@ -170,8 +170,8 @@
   "boca": {
    "arquivo": "images/rostos/amigo__neutral__boca.webp",
    "pos": [
-    444,
-    209
+    447,
+    205
    ]
   }
  },
@@ -319,8 +319,8 @@
   "boca": {
    "arquivo": "images/rostos/bento__retorno_thinking__boca.webp",
    "pos": [
-    436,
-    225
+    429,
+    227
    ]
   }
  },
@@ -351,8 +351,8 @@
   "boca": {
    "arquivo": "images/rostos/bento__thinking__boca.webp",
    "pos": [
-    478,
-    235
+    450,
+    237
    ]
   }
  },
@@ -431,8 +431,8 @@
   "boca": {
    "arquivo": "images/rostos/co_dev__mesa_serious__boca.webp",
    "pos": [
-    384,
-    394
+    408,
+    422
    ]
   }
  },
@@ -440,15 +440,15 @@
   "olhos": {
    "arquivo": "images/rostos/co_dev__mesa_thinking__olhos.webp",
    "pos": [
-    311,
-    235
+    297,
+    233
    ]
   },
   "boca": {
    "arquivo": "images/rostos/co_dev__mesa_thinking__boca.webp",
    "pos": [
-    379,
-    394
+    416,
+    374
    ]
   }
  },
@@ -525,8 +525,8 @@
   "boca": {
    "arquivo": "images/rostos/co_dev__thinking__boca.webp",
    "pos": [
-    432,
-    230
+    428,
+    218
    ]
   }
  },
@@ -557,8 +557,8 @@
   "boca": {
    "arquivo": "images/rostos/co_legado__chegada__boca.webp",
    "pos": [
-    475,
-    195
+    477,
+    214
    ]
   }
  },
@@ -589,8 +589,8 @@
   "boca": {
    "arquivo": "images/rostos/co_legado__ilha_serious__boca.webp",
    "pos": [
-    1429,
-    434
+    1456,
+    466
    ]
   }
  },
@@ -605,8 +605,8 @@
   "boca": {
    "arquivo": "images/rostos/co_legado__ilha_thinking__boca.webp",
    "pos": [
-    1429,
-    434
+    1459,
+    466
    ]
   }
  },
@@ -646,15 +646,15 @@
   "olhos": {
    "arquivo": "images/rostos/co_legado__mesa_thinking__olhos.webp",
    "pos": [
-    370,
-    240
+    367,
+    233
    ]
   },
   "boca": {
    "arquivo": "images/rostos/co_legado__mesa_thinking__boca.webp",
    "pos": [
-    422,
-    384
+    475,
+    380
    ]
   }
  },
@@ -733,8 +733,8 @@
   "boca": {
    "arquivo": "images/rostos/co_mentora__chegada__boca.webp",
    "pos": [
-    365,
-    205
+    368,
+    209
    ]
   }
  },
@@ -765,8 +765,8 @@
   "boca": {
    "arquivo": "images/rostos/co_mentora__mesa_serious__boca.webp",
    "pos": [
-    339,
-    365
+    362,
+    395
    ]
   }
  },
@@ -781,8 +781,8 @@
   "boca": {
    "arquivo": "images/rostos/co_mentora__mesa_thinking__boca.webp",
    "pos": [
-    335,
-    365
+    286,
+    340
    ]
   }
  },
@@ -797,8 +797,8 @@
   "boca": {
    "arquivo": "images/rostos/co_mentora__neutral__boca.webp",
    "pos": [
-    493,
-    191
+    496,
+    201
    ]
   }
  },
@@ -829,8 +829,8 @@
   "boca": {
    "arquivo": "images/rostos/co_mentora__serious__boca.webp",
    "pos": [
-    502,
-    239
+    505,
+    244
    ]
   }
  },
@@ -845,8 +845,8 @@
   "boca": {
    "arquivo": "images/rostos/co_mentora__thinking__boca.webp",
    "pos": [
-    466,
-    208
+    469,
+    211
    ]
   }
  },
@@ -893,8 +893,8 @@
   "boca": {
    "arquivo": "images/rostos/co_qualidade__ilha_serious__boca.webp",
    "pos": [
-    380,
-    460
+    405,
+    466
    ]
   }
  },
@@ -909,8 +909,8 @@
   "boca": {
    "arquivo": "images/rostos/co_qualidade__ilha_thinking__boca.webp",
    "pos": [
-    382,
-    450
+    389,
+    464
    ]
   }
  },
@@ -941,8 +941,8 @@
   "boca": {
    "arquivo": "images/rostos/co_qualidade__mesa_serious__boca.webp",
    "pos": [
-    449,
-    391
+    400,
+    419
    ]
   }
  },
@@ -957,8 +957,8 @@
   "boca": {
    "arquivo": "images/rostos/co_qualidade__mesa_thinking__boca.webp",
    "pos": [
-    449,
-    391
+    400,
+    407
    ]
   }
  },
@@ -973,8 +973,8 @@
   "boca": {
    "arquivo": "images/rostos/co_qualidade__neutral__boca.webp",
    "pos": [
-    447,
-    207
+    418,
+    209
    ]
   }
  },
@@ -989,8 +989,8 @@
   "boca": {
    "arquivo": "images/rostos/co_qualidade__portrait__boca.webp",
    "pos": [
-    150,
-    201
+    119,
+    203
    ]
   }
  },
@@ -1021,7 +1021,7 @@
   "boca": {
    "arquivo": "images/rostos/co_qualidade__serious__boca.webp",
    "pos": [
-    502,
+    477,
     227
    ]
   }
@@ -1037,8 +1037,8 @@
   "boca": {
    "arquivo": "images/rostos/co_qualidade__thinking__boca.webp",
    "pos": [
-    514,
-    202
+    522,
+    204
    ]
   }
  },
@@ -1147,8 +1147,8 @@
   "boca": {
    "arquivo": "images/rostos/co_supervisora__mesa_neutral__boca.webp",
    "pos": [
-    293,
-    256
+    287,
+    258
    ]
   }
  },
@@ -1163,7 +1163,7 @@
   "boca": {
    "arquivo": "images/rostos/co_supervisora__mesa_thinking__boca.webp",
    "pos": [
-    333,
+    302,
     281
    ]
   }
@@ -1179,8 +1179,8 @@
   "boca": {
    "arquivo": "images/rostos/co_supervisora__neutral__boca.webp",
    "pos": [
-    512,
-    190
+    496,
+    192
    ]
   }
  },
@@ -1195,8 +1195,8 @@
   "boca": {
    "arquivo": "images/rostos/co_supervisora__portrait__boca.webp",
    "pos": [
-    740,
-    491
+    684,
+    483
    ]
   }
  },
@@ -1211,8 +1211,8 @@
   "boca": {
    "arquivo": "images/rostos/co_supervisora__thinking__boca.webp",
    "pos": [
-    475,
-    223
+    445,
+    209
    ]
   }
  },
@@ -1227,8 +1227,8 @@
   "boca": {
    "arquivo": "images/rostos/colega_optativa__neutral__boca.webp",
    "pos": [
-    371,
-    240
+    374,
+    244
    ]
   }
  },
@@ -1547,8 +1547,8 @@
   "boca": {
    "arquivo": "images/rostos/copa_tomas__a_prancheta__boca.webp",
    "pos": [
-    491,
-    202
+    473,
+    204
    ]
   }
  },
@@ -1796,15 +1796,15 @@
   "olhos": {
    "arquivo": "images/rostos/developer_coding__mesa_positive__olhos.webp",
    "pos": [
-    321,
-    148
+    324,
+    142
    ]
   },
   "boca": {
    "arquivo": "images/rostos/developer_coding__mesa_positive__boca.webp",
    "pos": [
-    338,
-    205
+    315,
+    207
    ]
   }
  },
@@ -1995,8 +1995,8 @@
   "boca": {
    "arquivo": "images/rostos/developer_project__serious__boca.webp",
    "pos": [
-    475,
-    220
+    478,
+    222
    ]
   }
  },
@@ -2011,8 +2011,8 @@
   "boca": {
    "arquivo": "images/rostos/developer_project__thinking__boca.webp",
    "pos": [
-    452,
-    226
+    455,
+    230
    ]
   }
  },
@@ -2050,8 +2050,8 @@
   "boca": {
    "arquivo": "images/rostos/developer_quality__mesa_neutral__boca.webp",
    "pos": [
-    313,
-    261
+    314,
+    262
    ]
   }
  },
@@ -2059,8 +2059,8 @@
   "olhos": {
    "arquivo": "images/rostos/developer_quality__mesa_serious__olhos.webp",
    "pos": [
-    264,
-    164
+    266,
+    167
    ]
   },
   "boca": {
@@ -2281,8 +2281,8 @@
   "olhos": {
    "arquivo": "images/rostos/developer_requirements__mesa_serious__olhos.webp",
    "pos": [
-    335,
-    169
+    333,
+    163
    ]
   },
   "boca": {
@@ -2297,8 +2297,8 @@
   "olhos": {
    "arquivo": "images/rostos/developer_requirements__mesa_thinking__olhos.webp",
    "pos": [
-    335,
-    169
+    333,
+    162
    ]
   },
   "boca": {
@@ -2400,8 +2400,8 @@
   "boca": {
    "arquivo": "images/rostos/developer_security__mesa_neutral__boca.webp",
    "pos": [
-    315,
-    230
+    302,
+    235
    ]
   }
  },
@@ -2654,8 +2654,8 @@
   "boca": {
    "arquivo": "images/rostos/doutora_1__mesa_thinking__boca.webp",
    "pos": [
-    964,
-    446
+    968,
+    449
    ]
   }
  },
@@ -2670,8 +2670,8 @@
   "boca": {
    "arquivo": "images/rostos/doutora_1__neutral__boca.webp",
    "pos": [
-    487,
-    204
+    478,
+    211
    ]
   }
  },
@@ -2702,8 +2702,8 @@
   "boca": {
    "arquivo": "images/rostos/doutora_1__positive__boca.webp",
    "pos": [
-    519,
-    204
+    522,
+    207
    ]
   }
  },
@@ -2887,8 +2887,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_ademar__alternativo_neutral__boca.webp",
    "pos": [
-    518,
-    212
+    519,
+    216
    ]
   }
  },
@@ -2903,8 +2903,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_ademar__alternativo_reacao__boca.webp",
    "pos": [
-    538,
-    205
+    541,
+    206
    ]
   }
  },
@@ -2935,8 +2935,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_ademar__neutral__boca.webp",
    "pos": [
-    514,
-    212
+    522,
+    215
    ]
   }
  },
@@ -2983,8 +2983,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_ademar__reacao__boca.webp",
    "pos": [
-    492,
-    196
+    506,
+    207
    ]
   }
  },
@@ -3015,8 +3015,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_dora__alternativo_neutral__boca.webp",
    "pos": [
-    518,
-    217
+    521,
+    219
    ]
   }
  },
@@ -3031,8 +3031,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_dora__alternativo_reacao__boca.webp",
    "pos": [
-    532,
-    216
+    498,
+    200
    ]
   }
  },
@@ -3047,8 +3047,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_dora__explicando__boca.webp",
    "pos": [
-    603,
-    218
+    570,
+    216
    ]
   }
  },
@@ -3063,8 +3063,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_dora__neutral__boca.webp",
    "pos": [
-    515,
-    219
+    511,
+    221
    ]
   }
  },
@@ -3095,8 +3095,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_dora__reacao__boca.webp",
    "pos": [
-    523,
-    222
+    524,
+    227
    ]
   }
  },
@@ -3127,8 +3127,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_guto__alternativo_neutral__boca.webp",
    "pos": [
-    458,
-    217
+    470,
+    220
    ]
   }
  },
@@ -3278,8 +3278,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_iara__alternativo_explicando__boca.webp",
    "pos": [
-    480,
-    238
+    451,
+    224
    ]
   }
  },
@@ -3310,8 +3310,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_iara__alternativo_reacao__boca.webp",
    "pos": [
-    535,
-    233
+    509,
+    221
    ]
   }
  },
@@ -3326,7 +3326,7 @@
   "boca": {
    "arquivo": "images/rostos/favor_iara__explicando__boca.webp",
    "pos": [
-    489,
+    482,
     239
    ]
   }
@@ -3342,8 +3342,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_iara__neutral__boca.webp",
    "pos": [
-    477,
-    223
+    469,
+    208
    ]
   }
  },
@@ -3374,8 +3374,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_iara__reacao__boca.webp",
    "pos": [
-    449,
-    244
+    450,
+    234
    ]
   }
  },
@@ -3391,7 +3391,7 @@
    "arquivo": "images/rostos/favor_lia__alternativo_explicando__boca.webp",
    "pos": [
     550,
-    230
+    237
    ]
   }
  },
@@ -3423,7 +3423,7 @@
    "arquivo": "images/rostos/favor_lia__alternativo_reacao__boca.webp",
    "pos": [
     478,
-    227
+    214
    ]
   }
  },
@@ -3438,8 +3438,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_lia__explicando__boca.webp",
    "pos": [
-    505,
-    234
+    499,
+    225
    ]
   }
  },
@@ -3454,8 +3454,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_lia__mesa__boca.webp",
    "pos": [
-    598,
-    259
+    566,
+    245
    ]
   }
  },
@@ -3470,8 +3470,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_lia__neutral__boca.webp",
    "pos": [
-    488,
-    240
+    493,
+    247
    ]
   }
  },
@@ -3502,8 +3502,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_lia__reacao__boca.webp",
    "pos": [
-    498,
-    239
+    503,
+    245
    ]
   }
  },
@@ -3534,8 +3534,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_nair__alternativo_neutral__boca.webp",
    "pos": [
-    501,
-    230
+    471,
+    219
    ]
   }
  },
@@ -3550,7 +3550,7 @@
   "boca": {
    "arquivo": "images/rostos/favor_nair__alternativo_reacao__boca.webp",
    "pos": [
-    521,
+    518,
     245
    ]
   }
@@ -3566,8 +3566,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_nair__explicando__boca.webp",
    "pos": [
-    367,
-    228
+    363,
+    232
    ]
   }
  },
@@ -3582,8 +3582,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_nair__neutral__boca.webp",
    "pos": [
-    489,
-    224
+    491,
+    236
    ]
   }
  },
@@ -3598,8 +3598,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_nair__portrait__boca.webp",
    "pos": [
-    589,
-    462
+    614,
+    515
    ]
   },
   "boca_aberta": {
@@ -3638,7 +3638,7 @@
    "arquivo": "images/rostos/favor_nina__alternativo_explicando__boca.webp",
    "pos": [
     524,
-    286
+    287
    ]
   }
  },
@@ -3653,8 +3653,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_nina__alternativo_neutral__boca.webp",
    "pos": [
-    526,
-    278
+    539,
+    284
    ]
   }
  },
@@ -3669,8 +3669,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_nina__alternativo_reacao__boca.webp",
    "pos": [
-    529,
-    278
+    531,
+    273
    ]
   }
  },
@@ -3701,8 +3701,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_nina__explicando__boca.webp",
    "pos": [
-    494,
-    278
+    492,
+    279
    ]
   }
  },
@@ -3749,8 +3749,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_nina__reacao__boca.webp",
    "pos": [
-    447,
-    242
+    449,
+    231
    ]
   }
  },
@@ -3799,8 +3799,8 @@
   "olhos": {
    "arquivo": "images/rostos/helena__caixa_thinking__olhos.webp",
    "pos": [
-    600,
-    212
+    611,
+    208
    ]
   },
   "boca": {
@@ -3822,8 +3822,8 @@
   "boca": {
    "arquivo": "images/rostos/helena__folhas_neutral__boca.webp",
    "pos": [
-    502,
-    527
+    500,
+    525
    ]
   }
  },
@@ -3838,8 +3838,8 @@
   "boca": {
    "arquivo": "images/rostos/helena__folhas_thinking__boca.webp",
    "pos": [
-    536,
-    535
+    543,
+    538
    ]
   }
  },
@@ -3854,8 +3854,8 @@
   "boca": {
    "arquivo": "images/rostos/helena__neutral__boca.webp",
    "pos": [
-    552,
-    224
+    553,
+    225
    ]
   },
   "boca_aberta": {
@@ -3877,8 +3877,8 @@
   "boca": {
    "arquivo": "images/rostos/helena__portrait__boca.webp",
    "pos": [
-    569,
-    536
+    558,
+    526
    ]
   },
   "boca_aberta": {
@@ -3900,8 +3900,8 @@
   "boca": {
    "arquivo": "images/rostos/helena__positive__boca.webp",
    "pos": [
-    542,
-    212
+    552,
+    224
    ]
   }
  },
@@ -3932,8 +3932,8 @@
   "boca": {
    "arquivo": "images/rostos/helena__retorno_neutral__boca.webp",
    "pos": [
-    531,
-    202
+    543,
+    203
    ]
   },
   "boca_aberta": {
@@ -3955,8 +3955,8 @@
   "boca": {
    "arquivo": "images/rostos/helena__retorno_positive__boca.webp",
    "pos": [
-    542,
-    224
+    549,
+    226
    ]
   }
  },
@@ -3971,7 +3971,7 @@
   "boca": {
    "arquivo": "images/rostos/helena__retorno_thinking__boca.webp",
    "pos": [
-    468,
+    441,
     249
    ]
   }
@@ -3987,8 +3987,8 @@
   "boca": {
    "arquivo": "images/rostos/helena__thinking__boca.webp",
    "pos": [
-    523,
-    242
+    520,
+    232
    ]
   }
  },
@@ -4172,15 +4172,15 @@
   "boca": {
    "arquivo": "images/rostos/joice__campus_neutral__boca.webp",
    "pos": [
-    433,
-    221
+    430,
+    227
    ]
   },
   "boca_aberta": {
    "arquivo": "images/rostos/joice__campus_neutral__boca_aberta.webp",
    "pos": [
-    421,
-    210
+    430,
+    228
    ]
   }
  },
@@ -4195,8 +4195,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__campus_positive__boca.webp",
    "pos": [
-    443,
-    218
+    445,
+    222
    ]
   }
  },
@@ -4211,8 +4211,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__campus_thinking__boca.webp",
    "pos": [
-    436,
-    221
+    420,
+    210
    ]
   }
  },
@@ -4556,8 +4556,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__mesa_caring__boca_aberta.webp",
    "pos": [
-    482,
-    234
+    480,
+    258
    ]
   },
   "boca_dentes": {
@@ -4572,7 +4572,7 @@
   "boca": {
    "arquivo": "images/rostos/joice__mesa_laugh__boca.webp",
    "pos": [
-    496,
+    495,
     252
    ]
   }
@@ -4588,8 +4588,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__mesa_neutral__boca.webp",
    "pos": [
-    483,
-    250
+    461,
+    235
    ]
   },
   "boca_aberta": {
@@ -4611,8 +4611,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__mesa_positive__boca.webp",
    "pos": [
-    483,
-    244
+    488,
+    248
    ]
   },
   "boca_aberta": {
@@ -4634,8 +4634,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__mesa_thinking__boca_aberta.webp",
    "pos": [
-    498,
-    233
+    485,
+    264
    ]
   },
   "boca_dentes": {
@@ -4817,8 +4817,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__sofa_thinking__boca.webp",
    "pos": [
-    407,
-    467
+    383,
+    479
    ]
   }
  },
@@ -4922,8 +4922,8 @@
   "olhos": {
    "arquivo": "images/rostos/malu__retorno_neutral__olhos.webp",
    "pos": [
-    438,
-    135
+    439,
+    130
    ]
   },
   "boca": {
@@ -4947,8 +4947,8 @@
   "olhos": {
    "arquivo": "images/rostos/malu__retorno_thinking__olhos.webp",
    "pos": [
-    431,
-    136
+    447,
+    132
    ]
   },
   "boca": {
@@ -4963,8 +4963,8 @@
   "olhos": {
    "arquivo": "images/rostos/malu__thinking__olhos.webp",
    "pos": [
-    436,
-    121
+    453,
+    117
    ]
   },
   "boca": {
@@ -4986,8 +4986,8 @@
   "boca": {
    "arquivo": "images/rostos/nara__mesa__boca.webp",
    "pos": [
-    1322,
-    375
+    1333,
+    376
    ]
   }
  },
@@ -5002,8 +5002,8 @@
   "boca": {
    "arquivo": "images/rostos/nara__neutral__boca.webp",
    "pos": [
-    461,
-    234
+    463,
+    238
    ]
   }
  },
@@ -5018,8 +5018,8 @@
   "boca": {
    "arquivo": "images/rostos/nara__portrait__boca.webp",
    "pos": [
-    484,
-    637
+    477,
+    630
    ]
   }
  },
@@ -5027,8 +5027,8 @@
   "boca": {
    "arquivo": "images/rostos/nara__positive__boca.webp",
    "pos": [
-    458,
-    230
+    450,
+    236
    ]
   }
  },
@@ -5043,8 +5043,8 @@
   "boca": {
    "arquivo": "images/rostos/nara__retorno_neutral__boca.webp",
    "pos": [
-    461,
-    234
+    464,
+    236
    ]
   }
  },
@@ -5052,8 +5052,8 @@
   "boca": {
    "arquivo": "images/rostos/nara__retorno_positive__boca.webp",
    "pos": [
-    461,
-    234
+    455,
+    220
    ]
   }
  },
@@ -5100,8 +5100,8 @@
   "boca": {
    "arquivo": "images/rostos/npc_roommate__mesa_neutral__boca.webp",
    "pos": [
-    550,
-    150
+    563,
+    157
    ]
   }
  },
@@ -5132,8 +5132,8 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_celia__neutral__boca.webp",
    "pos": [
-    480,
-    192
+    483,
+    196
    ]
   }
  },
@@ -5164,8 +5164,8 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_celia__positive__boca.webp",
    "pos": [
-    459,
-    169
+    466,
+    185
    ]
   },
   "boca_aberta": {
@@ -5203,7 +5203,7 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_celia__retorno_positive__boca.webp",
    "pos": [
-    460,
+    468,
     175
    ]
   },
@@ -5226,8 +5226,8 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_celia__retorno_thinking__boca.webp",
    "pos": [
-    480,
-    189
+    456,
+    195
    ]
   }
  },
@@ -5242,8 +5242,8 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_celia__thinking__boca.webp",
    "pos": [
-    487,
-    191
+    490,
+    195
    ]
   }
  },
@@ -5370,8 +5370,8 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_recepcao__neutral__boca.webp",
    "pos": [
-    469,
-    183
+    445,
+    186
    ]
   }
  },
@@ -5386,8 +5386,8 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_recepcao__portrait__boca.webp",
    "pos": [
-    533,
-    549
+    457,
+    541
    ]
   }
  },
@@ -5402,8 +5402,8 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_recepcao__positive__boca.webp",
    "pos": [
-    429,
-    152
+    455,
+    176
    ]
   },
   "boca_aberta": {
@@ -5425,8 +5425,8 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_recepcao__retorno_neutral__boca.webp",
    "pos": [
-    399,
-    171
+    393,
+    159
    ]
   }
  },
@@ -5441,15 +5441,15 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_recepcao__retorno_positive__boca.webp",
    "pos": [
-    458,
-    163
+    460,
+    179
    ]
   },
   "boca_aberta": {
    "arquivo": "images/rostos/saude_npc_recepcao__retorno_positive__boca_aberta.webp",
    "pos": [
-    445,
-    179
+    438,
+    189
    ]
   }
  },
@@ -5464,8 +5464,8 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_recepcao__retorno_thinking__boca.webp",
    "pos": [
-    432,
-    191
+    411,
+    176
    ]
   }
  },
@@ -5480,8 +5480,8 @@
   "boca": {
    "arquivo": "images/rostos/saude_npc_recepcao__thinking__boca.webp",
    "pos": [
-    484,
-    179
+    457,
+    168
    ]
   }
  },
@@ -5615,8 +5615,8 @@
   "boca": {
    "arquivo": "images/rostos/sergio__telefone__boca.webp",
    "pos": [
-    473,
-    249
+    466,
+    237
    ]
   }
  },
@@ -5743,8 +5743,8 @@
   "boca": {
    "arquivo": "images/rostos/st_mentora__chegada__boca.webp",
    "pos": [
-    570,
-    272
+    573,
+    275
    ]
   },
   "boca_aberta": {
@@ -5766,8 +5766,8 @@
   "boca": {
    "arquivo": "images/rostos/st_mentora__neutral__boca.webp",
    "pos": [
-    519,
-    263
+    522,
+    266
    ]
   },
   "boca_aberta": {
@@ -5812,8 +5812,8 @@
   "boca": {
    "arquivo": "images/rostos/st_mentora__quadro__boca.webp",
    "pos": [
-    566,
-    272
+    568,
+    275
    ]
   },
   "boca_aberta": {
@@ -5835,8 +5835,8 @@
   "boca": {
    "arquivo": "images/rostos/st_mentora__sentada__boca.webp",
    "pos": [
-    523,
-    261
+    510,
+    264
    ]
   },
   "boca_aberta": {
@@ -5858,7 +5858,7 @@
   "boca": {
    "arquivo": "images/rostos/st_mentora__serious__boca.webp",
    "pos": [
-    512,
+    510,
     273
    ]
   }
@@ -5874,7 +5874,7 @@
   "boca": {
    "arquivo": "images/rostos/st_mentora__thinking__boca.webp",
    "pos": [
-    479,
+    482,
     263
    ]
   }
@@ -6128,8 +6128,8 @@
   "boca": {
    "arquivo": "images/rostos/st_npc_joana__neutral__boca.webp",
    "pos": [
-    473,
-    162
+    448,
+    149
    ]
   }
  },
@@ -6160,8 +6160,8 @@
   "boca": {
    "arquivo": "images/rostos/st_npc_joana__positive__boca.webp",
    "pos": [
-    477,
-    160
+    505,
+    162
    ]
   }
  },
@@ -6192,8 +6192,8 @@
   "boca": {
    "arquivo": "images/rostos/st_npc_joana__retorno_positive__boca.webp",
    "pos": [
-    500,
-    158
+    503,
+    160
    ]
   }
  },
@@ -6272,8 +6272,8 @@
   "boca": {
    "arquivo": "images/rostos/st_npc_rayane__positive__boca.webp",
    "pos": [
-    452,
-    203
+    489,
+    213
    ]
   }
  },
@@ -6288,8 +6288,8 @@
   "boca": {
    "arquivo": "images/rostos/st_npc_rayane__retorno_neutral__boca.webp",
    "pos": [
-    495,
-    219
+    474,
+    220
    ]
   }
  },
@@ -6304,8 +6304,8 @@
   "boca": {
    "arquivo": "images/rostos/st_npc_rayane__retorno_positive__boca.webp",
    "pos": [
-    487,
-    213
+    468,
+    215
    ]
   }
  },
@@ -6320,8 +6320,8 @@
   "boca": {
    "arquivo": "images/rostos/st_npc_rayane__retorno_thinking__boca.webp",
    "pos": [
-    507,
-    216
+    481,
+    221
    ]
   }
  },
@@ -6336,8 +6336,8 @@
   "boca": {
    "arquivo": "images/rostos/st_npc_rayane__thinking__boca.webp",
    "pos": [
-    509,
-    216
+    511,
+    219
    ]
   }
  },
@@ -6352,8 +6352,8 @@
   "boca": {
    "arquivo": "images/rostos/st_qualidade__postit__boca.webp",
    "pos": [
-    470,
-    303
+    475,
+    306
    ]
   }
  },
@@ -6368,8 +6368,8 @@
   "boca": {
    "arquivo": "images/rostos/st_qualidade__sentada__boca.webp",
    "pos": [
-    494,
-    207
+    480,
+    211
    ]
   }
  },
@@ -6505,8 +6505,8 @@
   "olhos": {
    "arquivo": "images/rostos/figurinos__co_dev_retorno_thinking__olhos.webp",
    "pos": [
-    415,
-    122
+    411,
+    124
    ]
   },
   "boca": {
@@ -6528,8 +6528,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__co_mentora_retorno__boca.webp",
    "pos": [
-    493,
-    191
+    496,
+    202
    ]
   }
  },
@@ -6544,8 +6544,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__co_mentora_retorno_positive__boca.webp",
    "pos": [
-    487,
-    188
+    490,
+    191
    ]
   },
   "boca_aberta": {
@@ -6567,8 +6567,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__co_mentora_retorno_thinking__boca.webp",
    "pos": [
-    506,
-    198
+    499,
+    203
    ]
   }
  },
@@ -6583,8 +6583,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__co_qualidade_retorno__boca.webp",
    "pos": [
-    441,
-    212
+    414,
+    214
    ]
   }
  },
@@ -6599,8 +6599,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__co_qualidade_retorno_positive__boca.webp",
    "pos": [
-    444,
-    212
+    418,
+    214
    ]
   }
  },
@@ -6615,8 +6615,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__co_qualidade_retorno_thinking__boca.webp",
    "pos": [
-    481,
-    239
+    456,
+    243
    ]
   }
  },
@@ -6702,8 +6702,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__co_supervisora_base_positive__boca.webp",
    "pos": [
-    462,
-    173
+    461,
+    166
    ]
   },
   "boca_aberta": {
@@ -6725,8 +6725,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__co_supervisora_retorno__boca.webp",
    "pos": [
-    510,
-    189
+    496,
+    192
    ]
   }
  },
@@ -6741,8 +6741,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__co_supervisora_retorno_positive__boca.webp",
    "pos": [
-    537,
-    175
+    540,
+    164
    ]
   }
  },
@@ -6757,8 +6757,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__co_supervisora_retorno_thinking__boca.webp",
    "pos": [
-    456,
-    200
+    433,
+    191
    ]
   }
  },
@@ -7269,8 +7269,8 @@
   "olhos": {
    "arquivo": "images/rostos/figurinos__emily_campo_thinking__olhos.webp",
    "pos": [
-    363,
-    184
+    366,
+    185
    ]
   },
   "boca": {
@@ -7317,8 +7317,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__joice_casual_preto_positive__boca_fechada.webp",
    "pos": [
-    426,
-    219
+    419,
+    211
    ]
   }
  },
@@ -7365,8 +7365,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__joice_praia_thinking__boca.webp",
    "pos": [
-    448,
-    230
+    431,
+    233
    ]
   }
  },
@@ -7381,8 +7381,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__jorge_arquivo_neutral__boca.webp",
    "pos": [
-    419,
-    211
+    432,
+    215
    ]
   }
  },
@@ -7429,8 +7429,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__lorena_pesquisa_neutral__boca.webp",
    "pos": [
-    500,
-    198
+    511,
+    205
    ]
   }
  },
@@ -7445,8 +7445,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__lorena_pesquisa_positive__boca.webp",
    "pos": [
-    485,
-    195
+    488,
+    197
    ]
   }
  },
@@ -7461,8 +7461,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__lorena_pesquisa_thinking__boca.webp",
    "pos": [
-    477,
-    227
+    504,
+    229
    ]
   }
  },
@@ -7669,8 +7669,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__st_mentora_retorno__boca.webp",
    "pos": [
-    518,
-    263
+    521,
+    266
    ]
   },
   "boca_aberta": {
@@ -7686,7 +7686,7 @@
    "arquivo": "images/rostos/figurinos__st_mentora_retorno_positive__boca.webp",
    "pos": [
     518,
-    263
+    264
    ]
   },
   "boca_aberta": {
@@ -7708,8 +7708,8 @@
   "boca": {
    "arquivo": "images/rostos/figurinos__st_mentora_retorno_thinking__boca.webp",
    "pos": [
-    520,
-    277
+    506,
+    280
    ]
   }
  },
@@ -7827,8 +7827,8 @@
   "boca": {
    "arquivo": "images/rostos/harmonizacao__bia_base_neutral__boca.webp",
    "pos": [
-    439,
-    225
+    425,
+    227
    ]
   }
  },
@@ -7891,8 +7891,8 @@
   "boca": {
    "arquivo": "images/rostos/harmonizacao__bia_retorno_neutral__boca.webp",
    "pos": [
-    439,
-    227
+    444,
+    229
    ]
   }
  },
@@ -7923,7 +7923,7 @@
   "boca": {
    "arquivo": "images/rostos/harmonizacao__bia_retorno_thinking__boca.webp",
    "pos": [
-    456,
+    460,
     241
    ]
   }
@@ -7939,8 +7939,8 @@
   "boca": {
    "arquivo": "images/rostos/harmonizacao__lorena_original_neutral__boca.webp",
    "pos": [
-    500,
-    198
+    514,
+    208
    ]
   }
  },
@@ -7955,15 +7955,15 @@
   "boca": {
    "arquivo": "images/rostos/harmonizacao__lorena_original_positive__boca.webp",
    "pos": [
-    499,
-    197
+    501,
+    199
    ]
   },
   "boca_aberta": {
    "arquivo": "images/rostos/harmonizacao__lorena_original_positive__boca_aberta.webp",
    "pos": [
-    501,
-    199
+    480,
+    185
    ]
   }
  },
@@ -7978,8 +7978,8 @@
   "boca": {
    "arquivo": "images/rostos/harmonizacao__lorena_original_serious__boca.webp",
    "pos": [
-    506,
-    212
+    509,
+    217
    ]
   }
  },
@@ -7994,8 +7994,8 @@
   "boca": {
    "arquivo": "images/rostos/harmonizacao__lorena_original_thinking__boca.webp",
    "pos": [
-    529,
-    201
+    531,
+    205
    ]
   }
  },
@@ -8010,8 +8010,8 @@
   "boca": {
    "arquivo": "images/rostos/harmonizacao__lorena_pesquisa_neutral__boca.webp",
    "pos": [
-    500,
-    198
+    491,
+    200
    ]
   }
  },
@@ -8026,8 +8026,8 @@
   "boca": {
    "arquivo": "images/rostos/harmonizacao__lorena_pesquisa_positive__boca.webp",
    "pos": [
-    500,
-    196
+    503,
+    199
    ]
   }
  },
@@ -8042,8 +8042,8 @@
   "boca": {
    "arquivo": "images/rostos/harmonizacao__lorena_pesquisa_thinking__boca.webp",
    "pos": [
-    526,
-    202
+    529,
+    205
    ]
   }
  },
@@ -8090,8 +8090,8 @@
   "boca": {
    "arquivo": "images/rostos/personagens__celina_preparo_acolher__boca.webp",
    "pos": [
-    474,
-    228
+    468,
+    233
    ]
   }
  },
@@ -8106,8 +8106,8 @@
   "boca": {
    "arquivo": "images/rostos/personagens__celina_preparo_conferir__boca.webp",
    "pos": [
-    477,
-    244
+    480,
+    248
    ]
   }
  },
@@ -8122,8 +8122,8 @@
   "boca": {
    "arquivo": "images/rostos/personagens__celina_preparo_explicar__boca.webp",
    "pos": [
-    475,
-    228
+    476,
+    233
    ]
   }
  },
@@ -8138,8 +8138,8 @@
   "boca": {
    "arquivo": "images/rostos/personagens__celina_sessao_acolher__boca.webp",
    "pos": [
-    454,
-    229
+    450,
+    227
    ]
   }
  },
@@ -8154,8 +8154,8 @@
   "boca": {
    "arquivo": "images/rostos/personagens__celina_sessao_conferir__boca.webp",
    "pos": [
-    477,
-    245
+    479,
+    246
    ]
   }
  },
@@ -8170,8 +8170,8 @@
   "boca": {
    "arquivo": "images/rostos/personagens__celina_sessao_explicar__boca.webp",
    "pos": [
-    474,
-    228
+    475,
+    232
    ]
   }
  },
@@ -8186,8 +8186,8 @@
   "boca": {
    "arquivo": "images/rostos/pessoas__aline_banco__boca.webp",
    "pos": [
-    429,
-    227
+    431,
+    231
    ]
   }
  },

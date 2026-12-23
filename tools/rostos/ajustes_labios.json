@@ -1,0 +1,50 @@
+{
+ "images/characters/co_legado/ilha_serious.png": [
+  1448,
+  458,
+  1491,
+  484
+ ],
+ "images/characters/co_legado/ilha_thinking.png": [
+  1448,
+  456,
+  1492,
+  482
+ ],
+ "images/characters/doutora_1/positive.png": [
+  528,
+  216,
+  596,
+  245
+ ],
+ "images/characters/favor_lia/alternativo_explicando.png": [
+  555,
+  245,
+  601,
+  285
+ ],
+ "images/characters/favor_lia/neutral.png": [
+  498,
+  252,
+  547,
+  277
+ ],
+ "images/characters/favor_lia/reacao.png": [
+  510,
+  250,
+  561,
+  274
+ ],
+ "images/characters/joice/campus_neutral.png": [
+  449,
+  234,
+  516,
+  268
+ ],
+ "images/characters/st_npc_joana/positive.png": [
+  512,
+  172,
+  552,
+  197
+ ]
+}
