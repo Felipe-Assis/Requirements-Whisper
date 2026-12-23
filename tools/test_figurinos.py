@@ -69,9 +69,10 @@ class FigurinosTests(unittest.TestCase):
 
     def test_all_visual_identities_have_a_real_playable_outfit(self):
         identities = set(re.findall(r'^define (\w+) = Character\(.*image=', DECLARATIONS, re.M))
+        # favor_colega é figurante de uma pose só (cenarios_g1.rpy).
         # Joice tem rotina e cinco figurinos conferidos em test_joice_arte. Os seis
         # colegas dos favores falam pelo tag favor_pessoa e têm sprites próprios, conferidos abaixo.
-        self.assertEqual(identities, {c["id"] for c in CASES} | {"joice"} | set(FAVOR_NPCS)
+        self.assertEqual(identities, {c["id"] for c in CASES} | {"joice", "favor_colega"} | set(FAVOR_NPCS)
                          | {"favor_" + pasta for pasta in CORPOS_PASTAS} | set(COPA_POSES))
         for pasta in CORPOS_PASTAS:
             for atributo in CORPOS_ATRIBUTOS:

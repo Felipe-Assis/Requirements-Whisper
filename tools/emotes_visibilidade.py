@@ -16,7 +16,7 @@ SCENE = re.compile(r"^\s*scene\b")
 LABEL = re.compile(r"^label\s+")
 # Helpers de cena que mostram personagens por Python (ex.: config.show / renpy.show).
 PYSHOW = re.compile(r"""renpy\.show\(\s*["'](\w+)""")
-FAVOR_PESSOA = re.compile(r"""favor_historia_pessoa\(\s*["'](\w+)""")
+FAVOR_PESSOA = re.compile(r"""favor_(?:historia_pessoa|pose)\(\s*["'](\w+)""")
 CG_ON = re.compile(r"\bcg_mostrar\(")
 CG_OFF = re.compile(r"\bcg_retirar\(")
 

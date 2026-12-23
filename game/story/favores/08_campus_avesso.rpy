@@ -6,6 +6,7 @@ label favor_historia_campus_avesso(etapa="preparar"):
     $ fh_cena_antes = favor_cena_guardar()
     call favor_historia_campus_avesso_cena(etapa) from _favor_historia_campus_avesso_cena
     $ fh_cena_ok = _return
+    $ cam25_sai(0)
     $ favor_cena_restaurar(fh_cena_antes)
     return fh_cena_ok
 
@@ -13,8 +14,23 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
     $ set_available("all")
     # O segundo passeio acontece ao ar livre: a praça, na luz do horário (a semana pede "outra luz").
     if etapa == "evento":
+        $ favor_cena_limpar()
         show expression ("bg " + favor_bg_externo("favor_praca")) as bg
-    show expression favor_joice_imagem("neutral") as joice at campus_enquadramento()
+        $ campus_folha_no_banco()
+        $ g1_folhas("tufo")
+        show expression campus_joice_pose("celular") as joice at g1_pe(880, 0.70)
+        with corte_g1
+        $ cam25_foco(0.3, 0.5, z=1.14, t=2.6)
+    elif etapa == "preparar":
+        # Ao pé do mural, com o cartaz na mão.
+        $ campus_corte("quadro")
+        show expression campus_joice_pose("mural") as joice at g1_pe(1130, 0.68)
+        with corte_g1
+        $ cam25_foco(0.6, 0.2, z=1.1, t=2.8)
+    elif etapa == "selecionar":
+        $ campus_corte("mesa")
+        show expression campus_joice_mesa("neutral") as joice at campus_enquadramento()
+        with corte_g1
     if etapa == "preparar":
         "{i}[NOME_JOICE] alinha o cartaz com a quina do mural, dá um passo para trás e desiste.{/i}"
         joice "Agora o cartaz está reto e o prédio parece torto. O convite é contar o campus em três imagens. Concurso, mural ou álbum: a gente escolhe depois."
@@ -29,20 +45,33 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             hide joice
             return False
         $ favor_escolher("campus_avesso", "direcao", _return)
+        # Quem passa entra pela porta, do outro lado da sala.
+        show expression favor_joice_imagem("neutral") as joice at g1_pe(1130, 0.68)
+        with None
+        show colega_optativa neutral at g1_pe(470, 0.62)
+        with dissolve
+        $ cam25_foco(0.24, 0.28, z=1.2, t=1.0)
         "Pessoa no corredor" "Oi. Não quero aparecer na foto."
         "{i}Você baixa o celular: ainda não tinha fotografado.{/i}"
         menu (tipo="conversa"):
             "Esperar a pessoa passar":
                 $ favor_escolher("campus_avesso", "terceiro", "esperar")
+                hide colega_optativa
+                with dissolve
+                $ cam25_foco(0.6, 0.25, z=1.14, t=1.2)
                 joice "A sombra mudou enquanto esperava. Podemos ficar com ela assim."
             "Mudar o ângulo antes de fotografar":
                 $ favor_escolher("campus_avesso", "terceiro", "angulo")
+                hide colega_optativa
+                with dissolve
+                $ cam25_foco(0.72, 0.2, z=1.24, t=1.4)
                 joice "Olha esse pedaço da parede. Não aparecia antes."
         "{i}Você confirma o enquadramento livre de terceiros e tira a primeira fotografia. A outra pessoa não fica em nenhuma cópia.{/i}"
         $ favor_escolher("campus_avesso", "primeiro_passeio", True)
         $ favor_retornar("campus_avesso", "preparar")
     elif etapa == "evento":
         "{i}Outra semana, outra luz no mesmo lugar. Uma folha caiu sobre o banco.{/i}"
+        $ cam25_foco(0.4, 0.3, z=1.2, t=1.6)
         joice "Ele recebeu decoração."
         "{i}Você pergunta se a folha também precisa autorizar.{/i}"
         joice "Se começar a falar, a gente para de fotografar e escuta."
@@ -55,6 +84,9 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         else:
             "{i}Vocês fotografam a sombra da palmeira e o reflexo do corredor. Conferem que não há pessoas identificáveis no vidro.{/i}"
             $ favor_escolher("campus_avesso", "quadros", ("janelas", "sombra", "reflexo"))
+        show expression favor_joice_imagem("neutral") as joice at g1_pe(1000, 0.74)
+        with corte_g1
+        $ cam25_foco(0.52, 0.25, z=1.06, t=1.8)
         joice "Gosto de ver a mesma coisa em outra hora. Não precisa virar pôr do sol para valer."
         $ favor_escolher("campus_avesso", "segundo_passeio", True)
         $ favor_retornar("campus_avesso", "evento")
@@ -65,6 +97,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             joice "Ainda falta nosso segundo passeio. Não vou preencher os espaços com fotos que a gente não tirou."
             hide joice
             return False
+        $ g1_escurece("favor_campus_avesso")
         $ cg_mostrar("favor_campus_avesso")
         # Os três quadros feitos vão para a mesa, na ordem em que foram fotografados.
         show screen campus_mesa_quadros(fh_quadros)
@@ -76,16 +109,19 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         # A CG fica durante a montagem; só a ordem confirmada é gravada.
         call screen campus_mesa_montagem(fh_quadros)
         if _return is False:
+            $ g1_escurece()
             $ cg_retirar()
             hide joice
             return False
         $ favor_escolher("campus_avesso", "ordem", _return)
         $ fh_legenda = " → ".join(FAVOR_CAMPUS_QUADROS[q][0] for q in _return)
         # A pose troca antes de a CG sair, para a transição já chegar nela.
-        show expression favor_joice_imagem("positive") as joice at campus_enquadramento()
+        show expression campus_joice_mesa("positive") as joice at campus_enquadramento()
+        $ g1_escurece()
         $ cg_retirar()
         $ renpy.dynamic("fh_abre", "fh_fecha")
         $ fh_abre, fh_fecha = CAMPUS_REACAO[_return[0]][0], CAMPUS_REACAO[_return[-1]][1]
+        $ cam25_foco(0.52, 0.32, z=1.12, t=2.0)
         joice "[fh_abre!t]"
         joice "[fh_fecha!t]"
         menu (tipo="conversa"):
@@ -110,6 +146,9 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ favor_retornar("campus_avesso", "selecionar")
         $ favor_concluir("campus_avesso", "dois_passeios_e_destino")
     elif etapa == "retorno":
+        # Exposta, a série está no mural; privada, no celular; descartada, só na conversa.
+        $ campus_avesso_lugar(favor_historia_valor("campus_avesso", "destino"))
+        with corte_g1
         if favor_historia_valor("campus_avesso", "destino") == "concurso":
             joice "Olhei a lista duas vezes. Nossos nomes continuaram sem aparecer. Eu ainda gosto das fotos. Quer deixar até o fim da mostra?"
         elif favor_historia_valor("campus_avesso", "destino") == "mural" and len(favor_historia_valor("campus_avesso", "ordem", ())) == 3:
@@ -119,10 +158,14 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         elif favor_historia_valor("campus_avesso", "destino") == "mural":
             joice "Vi alguém voltar para olhar a última. Reconheci nossa ordem de longe."
         elif favor_historia_valor("campus_avesso", "destino") == "privado":
+            $ cam25_foco(0.54, 0.34, z=1.12, t=2.0)
             joice "Quer rever no celular? A série ficou só para nós."
         else:
+            $ cam25_foco(0.52, 0.3, z=1.18, t=2.6, desfoque=5.0)
             joice "Passei pelo banco de novo. O remendo continua lá. Não precisamos de uma cópia para lembrar."
         if favor_historia_valor("campus_avesso", "destino") in ("concurso", "mural"):
+            # Da conversa para a série pendurada.
+            $ cam25_foco(0.74, 0.28, z=1.18, t=2.0)
             menu (tipo="conversa"):
                 "Manter a série exposta até o fim da mostra":
                     $ favor_escolher("campus_avesso", "exposta", True)
@@ -130,7 +173,10 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
                 "Retirar e conservar só o álbum privado autorizado":
                     $ favor_escolher("campus_avesso", "exposta", False)
                     $ favor_escolher("campus_avesso", "destino", "privado")
+                    $ renpy.hide("campus_mural")
+                    with dissolve
                     joice "Combinado: sai do mural. A série ficou no álbum privado, só nossa, e eu não deixo cópia solta."
+        $ g1_celular()
         # O suporte de papel só leva o que o destino autorizado permite mostrar.
         $ renpy.dynamic("fh_dest", "fh_titulos", "fh_suporte")
         $ fh_dest = favor_historia_valor("campus_avesso", "destino")
@@ -148,6 +194,9 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ favor_retornar("campus_avesso", "retorno")
     elif etapa == "continuidade":
         $ renpy.dynamic("fh_camera")
+        $ campus_corte("mesa")
+        show expression campus_joice_mesa("neutral") as joice at campus_enquadramento()
+        with corte_g1
         $ fh_camera = favor_emprestar("campus_avesso", "campus_camera", _("Campus"), im_semana_atual)
         if not fh_camera:
             joice "A câmera não foi liberada para esta janela. Vamos manter a visita pendente."
@@ -161,13 +210,20 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             joice "A série segue exposta e hoje ela fica de fora. A cadeira serve."
         else:
             joice "Sem série para consultar, a gente começa do zero. A cadeira serve."
+        # A cadeira da sala é a do exercício: a câmera faz os dois enquadramentos.
+        $ campus_corte("quadro")
+        show expression favor_joice_imagem("neutral") as joice at g1_pe(1080, 0.72)
+        with corte_g1
+        $ cam25_foco(0.42, 0.4, z=1.08, t=2.0)
         joice "Vamos comparar a mesma cadeira com espaço dos dois lados e depois encostada na borda?"
         call screen favor_folha(_("Uma cadeira, dois enquadramentos"), [(_("Com respiro"), _("A cadeira cabe inteira, cercada por espaço.")), (_("Na borda"), _("O encosto chega perto do limite. O lugar parece continuar fora da imagem."))], [("respiro", _("Comparar pelo espaço vazio"), _("Você aponta quanto lugar sobra ao redor da cadeira.")), ("borda", _("Comparar pelo corte"), _("Você aponta o que passa a ficar fora da imagem."))], origem=_("Câmera do campus · uso durante a oficina"))
         if _return is not False:
             $ favor_escolher("campus_avesso", "oficina", _return)
             if _return == "respiro":
+                $ cam25_foco(0.36, 0.42, z=1.16, t=1.6)
                 joice "O espaço vazio também faz parte da imagem."
             else:
+                $ cam25_foco(0.62, 0.42, z=1.3, t=1.6)
                 joice "O corte também fala."
         "{i}Antes de sair, você entrega a câmera à pessoa responsável pela oficina.{/i}"
         $ favor_devolver("campus_avesso", "campus_camera")

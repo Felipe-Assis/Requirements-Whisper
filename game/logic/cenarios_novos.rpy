@@ -48,14 +48,12 @@ init python:
         return recepcao_balcao if store.cenario_local_ativo == "saude_recepcao" else left_zoom
 
     def campus_na_mesa():
-        """True na sala de estudo de dia, a única em quatro planos por enquanto."""
-        return renpy.showing("bg campus_sala_dia")
+        """True na sala de estudo vista da mesa, de dia ou à noite."""
+        return any(renpy.showing("bg campus_sala_" + luz) for luz in ("dia", "noite", "estudo"))
 
     def campus_enquadramento():
         if campus_na_mesa():
             return campus_sentado
-        if renpy.showing("bg campus_sala_noite"):
-            return campus_pessoa
         return center_zoom
 
     def cenarios_poi_estado(poi):

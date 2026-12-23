@@ -114,7 +114,7 @@ init 2 python:
     # A mesma plaquinha na arte do plano aberto.
     _CENA_PLACA_CO_ABERTO = {"tipo": "nota", "rect": (1192, 668, 82, 22), "cor": "#f4f1ea",
                       "texto": _("[player_name]\nestágio · 12º andar"), "giro": -12, "tam": 20}
-    _CENA_MARCADOR_LIVRO = {"tipo": "nota", "rect": (1372, 562, 22, 36), "cor": "#f2d65c", "giro": 4}
+    _CENA_MARCADOR_LIVRO = {"tipo": "nota", "rect": (1068, 583, 15, 26), "cor": "#f2d65c", "giro": 4}
     _CENA_RELOGIO_REFEITORIO = {"tipo": "selo", "rect": (1196, 212, 70, 28), "texto": "12:58", "tam": 40,
                                 "tam_sala": 24, "sala": True, "sala_texto": True}
     _CENA_PUDIM = {"tipo": "nota", "rect": (676, 280, 30, 18), "cor": "#f2d65c", "texto": _("pudim?"), "giro": 8, "tam": 18}
@@ -231,33 +231,33 @@ init 2 python:
                 },
             },
         },
-        # Noite de estudo no campus (agenda_noite), nas três rotas. Arte 1672x941 em cover.
+        # Noite de estudo no campus (agenda_noite), nas três rotas. Fundo e mesa juntos, na escala da tela.
         "campus_noite": {
             "nome": _("Sala de estudo · noite"),
-            "arquivo": "images/evolucao/campus/campus_noite_mesa.png",
-            "escala": 1920 / 1672.0, "corte": (0, 0),
+            "arquivo": "images/evolucao/campus/planos/sala_noite.webp",
+            "escala": 1.0, "corte": (0, 0),
             "ordem": ["quadro_branco", "mural", "postits"],
             "adereco_feito": [_CENA_MARCADOR_LIVRO],
             "adereco_gesto": "marcar",
             "objetos": {
                 "quadro_branco": {
-                    "nome": _("Quadro branco"), "area": (950, 144, 505, 156), "zoom": (930, 25, 545, 300),
-                    "desenho": [{"tipo": "rotulo", "pos": (972, 252), "cor": "#b4b8ba", "tam": 21,
+                    "nome": _("Quadro branco"), "area": (1330, 236, 280, 170), "zoom": (1312, 205, 390, 240),
+                    "desenho": [{"tipo": "rotulo", "pos": (1332, 372), "cor": "#867b78", "tam": 21,
                                  "texto": _("grupo · 19h · traga um caso real (sem nomes)")}],
                     "texto": _("Alguém apagou o quadro com pressa. No canto de baixo sobrou, bem fraco: grupo às 19h, traga um caso real, sem nomes."),
                 },
                 "mural": {
-                    "nome": _("Mural de cortiça"), "area": (1558, 144, 100, 140), "zoom": (1520, 105, 152, 190),
+                    "nome": _("Mural de cortiça"), "area": (1808, 168, 96, 196), "zoom": (1762, 150, 158, 220),
                     "desenho": [
-                        {"tipo": "nota", "rect": (1564, 150, 46, 40), "cor": "#9fd3e6", "texto": _("Monitoria\nter · qui 19h"), "giro": -2, "tam": 16},
-                        {"tipo": "nota", "rect": (1608, 182, 48, 44), "cor": "#f6a6c1", "texto": _("Vende-se\ncalculadora"), "giro": 2, "tam": 16},
-                        {"tipo": "nota", "rect": (1562, 214, 44, 46), "cor": "#f2d65c", "texto": _("Biblioteca\naté 22h"), "giro": 1, "tam": 16},
+                        {"tipo": "nota", "rect": (1810, 172, 46, 66), "cor": "#9fd3e6", "texto": _("Monitoria\nter · qui 19h"), "giro": -2, "tam": 16},
+                        {"tipo": "nota", "rect": (1851, 194, 50, 76), "cor": "#f6a6c1", "texto": _("Vende-se\ncalculadora"), "giro": 2, "tam": 16},
+                        {"tipo": "nota", "rect": (1810, 268, 46, 70), "cor": "#f2d65c", "texto": _("Biblioteca\naté 22h"), "giro": 1, "tam": 16},
                     ],
                     "texto": _("Monitoria às terças e quintas, uma calculadora à venda e o aviso de que a biblioteca fecha às dez. Nada aqui pede inscrição: é só aparecer."),
                 },
                 "postits": {
                     "nome": _("Bloquinho de post-its"), "nome_feito": _("Página marcada"),
-                    "area": (1428, 748, 142, 48), "zoom": (1150, 540, 522, 355),
+                    "area": (1126, 606, 126, 78), "zoom": (762, 545, 520, 330),
                     "desenho": [], "desenho_feito": [_CENA_MARCADOR_LIVRO], "apos": "marcar",
                     "gesto": {"id": "marcar", "botao": _("Marcar a página do livro")},
                     "texto": _("Um bloquinho amarelo e duas tiras coloridas ao lado do livro aberto. A página é a do capítulo que a turma ainda não terminou."),
