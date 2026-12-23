@@ -73,15 +73,14 @@ label evolucao_joseph_risoto:
     "{i}[NOME_DEVELOPER_CODING] abre espaço entre as caixas de pizza e põe na bancada uma panela enrolada num pano de prato.{/i}"
     developer_coding "Risoto. Eu tinha prometido para um dia de deploy. Está escrito em algum lugar que hoje foi um."
     show developer_coding retorno_positive at sa_lugar(center_zoom)
-    if joice_visita_feita("saude"):
-        developer_coding "Fiz pela receita nova. Segui o papel, sem usar a memória. Descobri que eu pulava um passo."
+    developer_coding "Quarenta minutos, uma concha de cada vez. Trouxe pratos. Ninguém come isto num guardanapo."
+    if encontro_feito("saude"):
         call mensagem_recebida_entrada("joice") from _s20_joice_risoto
         show joice portrait at retrato_remoto
         joice "(mensagem) Soube que o sistema foi ao ar. Soube também que tem risoto. Uma dessas notícias me interessa mais."
+        joice "(mensagem) Pergunta ao seu colega se a receita dele diz que o caldo é quente. A da [NOME_SAUDE_NPC_RECEPCAO] agora diz."
         joice "(mensagem) Guarda um pote. E parabéns, de verdade. Você passou oito semanas falando desse povo como quem fala de gente da família."
         hide joice
-    else:
-        developer_coding "Quarenta minutos, uma concha de cada vez. Trouxe pratos. Ninguém come isto num guardanapo."
     show developer_coding retorno_thinking at sa_lugar(center_zoom)
     $ cam25_foco(0.55, 0.36, 1.18, t=2.4)
     if joseph_relato:

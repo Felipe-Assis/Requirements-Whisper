@@ -318,7 +318,7 @@ label co_17_testes_seguranca:
 
     # Tempo livre da semana 7 (gancho B): quinta à tarde, antes do cartão.
     call im_intermissao(7) from _im_corporativo_s7
-    call joice_visita_kaua from _co17_visita_kaua
+    call encontro_kaua from _co17_encontro_kaua
 
     scene black
     with fade

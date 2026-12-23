@@ -64,9 +64,8 @@ init -2 python:
         "favor_camisas_noite": {"momento": "favor_camisas_procurar"},
         "favor_plaquinha": {"momento": "favor_plaquinha_procurar"},
         "favor_plaquinha_noite": {"momento": "favor_plaquinha_procurar"},
-        "joice_visita_joseph": {"momento": "joice_visita_joseph"},
+        "encontro_sonia": {"momento": "encontro_sonia"},
         "st_vinicius_palco": {"momento": "evolucao_vinicius_palco"},
-        "joice_visita_kaua": {"momento": "joice_visita_kaua"},
     })
 
     for _cid, _dados in CGS.items():
@@ -148,6 +147,5 @@ image cg_favor_camisas = cg_cobrir(CGS["favor_camisas"]["arquivo"])
 image cg_favor_camisas_noite = cg_cobrir(CGS["favor_camisas_noite"]["arquivo"])
 image cg_favor_plaquinha = cg_cobrir(CGS["favor_plaquinha"]["arquivo"])
 image cg_favor_plaquinha_noite = cg_cobrir(CGS["favor_plaquinha_noite"]["arquivo"])
-image cg_joice_visita_joseph = cg_cobrir(CGS["joice_visita_joseph"]["arquivo"])
+image cg_encontro_sonia = cg_cobrir(CGS["encontro_sonia"]["arquivo"])
 image cg_st_vinicius_palco = cg_cobrir(CGS["st_vinicius_palco"]["arquivo"])
-image cg_joice_visita_kaua = cg_cobrir(CGS["joice_visita_kaua"]["arquivo"])

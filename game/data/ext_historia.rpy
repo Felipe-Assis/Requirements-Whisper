@@ -1,8 +1,8 @@
 # ext_historia.rpy
 # -------------------------------
-# PLANOS E TELAS DAS EXTENSÕES DE JOSEPH, VINÍCIUS E KAUÃ E DOS ENCONTROS COM JOICE NA SEMANA 7
+# PLANOS E TELAS DAS EXTENSÕES DE JOSEPH, VINÍCIUS E KAUÃ E DOS ENCONTROS DA SEMANA 7
 # -------------------------------
-# Só o que as cenas de evolucao_joseph, evolucao_vinicius, evolucao_kaua e joice_visitas usam.
+# Só o que as cenas de evolucao_joseph, evolucao_vinicius, evolucao_kaua e encontros_semana7 usam.
 # As poses estão em characters.rpy e as ilustrações em cgs.rpy.
 
 # A mesinha do café da torre, vista de quem está sentado do lado de cá.
@@ -64,12 +64,6 @@ transform visita_mesa_espelho(x, topo, z):
     xanchor 0.5 xpos x
     yanchor 0.0 ypos topo
     zoom z xzoom -1.0
-
-transform visita_mesa(x, topo, z):
-    subpixel True
-    xanchor 0.5 xpos x
-    yanchor 0.0 ypos topo
-    zoom z
 
 # -------------------------------
 # O QUE APARECE ESCRITO NAS CENAS

@@ -266,7 +266,7 @@ label scene_19_testes_seguranca:
         $ inventario.append("conquista_guardiao_privacidade")
         play sound "audio/effects/recompensa.ogg"
 
-    call joice_visita_joseph from _s19_visita_joseph
+    call encontro_sonia from _s19_encontro_sonia
 
     scene bg quarto_noite
     with fade

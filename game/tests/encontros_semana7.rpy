@@ -1,4 +1,4 @@
-# Extensões de Joseph, Vinícius e Kauã e os encontros com Joice na semana 7.
+# Extensões de Joseph, Vinícius e Kauã e os encontros da semana 7.
 default rw_jv = {}
 
 init python:
@@ -14,7 +14,7 @@ init python:
 
 label rw_jv_cena:
     $ player_name, chosen_job, joice_conhecida = "Ana", rw_jv["rota"], rw_jv.get("joice", True)
-    $ im_semana_atual, joice_visitas = rw_jv.get("semana", 7), dict(rw_jv.get("visitas", {}))
+    $ im_semana_atual, encontros_semana7 = rw_jv.get("semana", 7), dict(rw_jv.get("visitas", {}))
     $ set_time(*rw_jv.get("hora", (18, 0)))
     $ renpy.show("bg " + rw_jv.get("bg", "quarto_noite"))
     $ rw_contatos_trocados()
@@ -30,7 +30,7 @@ label rw_jv_cena:
     "Depois da cena."
     return
 
-testsuite joice_visitas:
+testsuite encontros_semana7:
     setup:
         if not screen "main_menu":
             run MainMenu(confirm=False)
@@ -54,29 +54,30 @@ testsuite joice_visitas:
             persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento = renpy._rw_jv_prefs
 
     testcase encontro_cada_escolha:
-        parameter caso = [("saude", "Passar lá", "segue a receita de novo", "Antes de começar", "observar", "saude_linha", "antes", 60),
-                          ("saude", "Passar lá", "cozinha desta vez", "Testada por", "ele_faz", "saude_linha", "testada", 60),
-                          ("saude", "Passar lá", "Pôr mais caldo", "Antes de começar", "remendo", "saude_linha", "antes", 60),
-                          ("startup", "Descer para abrir", "Dizer o que a pessoa faz", "Pedir que ele diga", "acao", "startup_fim", "gravar", 60),
-                          ("startup", "Descer para abrir", "Prometer o resultado", "Perguntar quem mais", "promessa", "startup_fim", "leitor", 60),
-                          ("startup", "Descer para abrir", "Listar tudo", "Pedir que ele diga", "lista", "startup_fim", "gravar", 60),
-                          ("corporativo", "Descer para o café", "Descobrir por que", "Perguntar quando", "perguntar", "corporativo_fim", "mostrar", 30),
-                          ("corporativo", "Descer para o café", "Rodar o script", "Perguntar o que ele", "limpar", "corporativo_fim", "garoto", 30),
-                          ("corporativo", "Descer para o café", "Deixar como está", "Perguntar quando", "deixar", "corporativo_fim", "mostrar", 30)]
-        $ rw_jv_rota, rw_jv_a, rw_jv_b, rw_jv_c, rw_jv_v1, rw_jv_k2, rw_jv_v2, rw_jv_min = caso
-        $ rw_jv_quem = {"saude": "developer_coding", "startup": "st_ceo", "corporativo": "co_dev"}[rw_jv_rota]
-        $ rw_jv = {"rota": rw_jv_rota, "label": "joice_visita_" + {"saude": "joseph", "startup": "vinicius", "corporativo": "kaua"}[rw_jv_rota]}
+        parameter caso = [("saude", "Dizer que pode", "segue a receita de novo", "Antes de começar", "observar", 60),
+                          ("saude", "Dizer que pode", "cozinha desta vez", "Testada por", "ela_faz", 60),
+                          ("saude", "Dizer que pode", "Pôr mais caldo", "Antes de começar", "remendo", 60),
+                          ("startup", "Voltar e ver", "Dizer o que a pessoa faz", "Pedir que ele diga", "acao", 60),
+                          ("startup", "Voltar e ver", "Prometer o resultado", "Perguntar quem mais", "promessa", 60),
+                          ("startup", "Voltar e ver", "Listar tudo", "Pedir que ele diga", "lista", 60),
+                          ("corporativo", "Descer para o café", "Descobrir por que", "Perguntar quando", "perguntar", 30),
+                          ("corporativo", "Descer para o café", "Rodar o script", "Perguntar o que ele", "limpar", 30),
+                          ("corporativo", "Descer para o café", "Deixar como está", "Perguntar quando", "deixar", 30)]
+        $ rw_jv_rota, rw_jv_a, rw_jv_b, rw_jv_c, rw_jv_valor, rw_jv_min = caso
+        $ rw_jv_quem = {"saude": "saude_npc_recepcao", "startup": "st_ceo", "corporativo": "co_dev"}[rw_jv_rota]
+        $ rw_jv = {"rota": rw_jv_rota, "label": "encontro_" + {"saude": "sonia", "startup": "vinicius", "corporativo": "kaua"}[rw_jv_rota]}
         run Jump("rw_jv_cena")
         advance until screen "choice"
         click expression rw_jv_a
-        advance until eval renpy.showing("joice") and renpy.showing(rw_jv_quem)
-        assert eval not disponivel_joice and not getattr(store, "disponivel_" + rw_jv_quem)
+        advance until eval renpy.showing(rw_jv_quem) and not getattr(store, "disponivel_" + rw_jv_quem)
+        # Joice só está na cozinha; na startup e no corporativo quem conversa é o jogador.
+        assert eval renpy.showing("joice") == (rw_jv_rota == "saude") and disponivel_joice == (rw_jv_rota != "saude")
         advance until screen "choice"
         click expression rw_jv_b
         advance until screen "choice"
         click expression rw_jv_c
         advance until "Depois da cena."
-        assert eval joice_visitas == {rw_jv_rota: rw_jv_v1, rw_jv_k2: rw_jv_v2}
+        assert eval encontros_semana7 == {rw_jv_rota: rw_jv_valor}
         assert eval rw_jv_avaliacao() == rw_jv["antes"] and rw_jv_disponiveis() == rw_jv["disp"]
         # 18h na saída; startup espera até 18h30 e gasta meia hora.
         assert eval game_hour * 60 + game_minute == rw_jv["dia"] + rw_jv_min
@@ -84,36 +85,32 @@ testsuite joice_visitas:
         assert eval not any(renpy.get_screen(t) for t in ("loja_frase", "salao_clientes", "salao_antigo"))
 
     testcase recusar_nao_guarda_nada:
-        parameter caso = [("saude", "joseph", "Rir e deixar"), ("startup", "vinicius", "Dizer que hoje"), ("corporativo", "kaua", "Mandar um abraço")]
-        $ rw_jv = {"rota": caso[0], "label": "joice_visita_" + caso[1]}
+        parameter caso = [("saude", "sonia", "Dizer que hoje"), ("startup", "vinicius", "Dizer que hoje"), ("corporativo", "kaua", "Mandar um abraço")]
+        $ rw_jv = {"rota": caso[0], "label": "encontro_" + caso[1]}
         $ rw_jv_a = caso[2]
         run Jump("rw_jv_cena")
         advance until screen "choice"
         click expression rw_jv_a
         advance until "Depois da cena."
-        assert eval not joice_visitas and rw_jv_avaliacao() == rw_jv["antes"] and rw_jv_disponiveis() == rw_jv["disp"]
-        assert eval not renpy.showing("joice")
+        assert eval not encontros_semana7 and rw_jv_avaliacao() == rw_jv["antes"] and rw_jv_disponiveis() == rw_jv["disp"]
+        assert eval not any(renpy.showing(t) for t in ("joice", "st_ceo", "co_dev"))
 
-    testcase so_com_joice_conhecida_e_uma_vez:
-        parameter caso = [("saude", "joseph"), ("startup", "vinicius"), ("corporativo", "kaua")]
-        $ rw_jv = {"rota": caso[0], "label": "joice_visita_" + caso[1], "joice": False}
+    # Só a cozinha depende de conhecer Joice; os outros dois aparecem para todo mundo.
+    testcase sem_conhecer_joice:
+        parameter caso = [("saude", "sonia", False), ("startup", "vinicius", True), ("corporativo", "kaua", True)]
+        $ rw_jv, rw_jv_aparece = {"rota": caso[0], "label": "encontro_" + caso[1], "joice": False}, caso[2]
         run Jump("rw_jv_cena")
         advance until "Antes da cena."
-        advance
-        pause until screen "say"
-        assert eval _last_say_what == "Depois da cena." and not joice_visitas
-        $ joice_conhecida = True
-        assert eval joice_visita_pode(chosen_job)
-        $ joice_visitas[chosen_job] = "x"
-        assert eval not joice_visita_pode(chosen_job)
+        advance until eval renpy.get_screen("choice") or _last_say_what == "Depois da cena."
+        assert eval bool(renpy.get_screen("choice")) == rw_jv_aparece and not encontros_semana7
 
     testcase startup_tarde_da_noite_tem_ligacao:
-        $ rw_jv = {"rota": "startup", "label": "joice_visita_vinicius", "hora": (20, 0)}
+        $ rw_jv = {"rota": "startup", "label": "encontro_vinicius", "hora": (20, 0)}
         run Jump("rw_jv_cena")
         advance until eval "escada do casarão" in (_last_say_what or "")
         assert eval game_hour == 20
         advance until screen "choice"
-        click "Descer para abrir"
+        click "Voltar e ver"
         advance until eval plano_nome() == "startup_coworking_noite"
         assert eval game_hour == 20
 
@@ -148,7 +145,7 @@ testsuite joice_visitas:
 
     # Cada desfecho com e sem a decisão anterior: vazio é save feito antes destas cenas.
     testcase desfechos_com_e_sem_memoria:
-        parameter caso = [("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {"joseph_relato": "passos"}, {"saude": "observar"}, "Obrigado por explicar", "receita nova"),
+        parameter caso = [("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {"joseph_relato": "passos"}, {"saude": "observar"}, "Obrigado por explicar", "agora diz"),
                           ("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {}, {}, "todo mundo respondeu", "Quarenta minutos, uma concha"),
                           ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"st_pitch_corte": "essencial", "amizade_st_ceo": 8}, {}, "voltar para visitar", "Meu caderno"),
                           ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"amizade_st_ceo": 2}, {}, "tinha um lápis no meio", "loja de aplicativos"),
@@ -170,10 +167,10 @@ testsuite joice_visitas:
         assert eval not cg_ativa and plano_nome() == "demo_day_coxia"
 
     testcase salvar_carregar_e_desfazer:
-        parameter caso = [("saude", "joseph", "Passar lá", "segue a receita", "Este aqui, do pote", "favor_republica_cozinha_noite", "developer_coding"),
-                          ("startup", "vinicius", "Descer para abrir", "Prometer", "isso é enorme", "startup_mesa_visita_noite", "st_ceo"),
+        parameter caso = [("saude", "sonia", "Dizer que pode", "segue a receita", "Este aqui, do pote", "favor_republica_cozinha_noite", "saude_npc_recepcao"),
+                          ("startup", "vinicius", "Voltar e ver", "Prometer", "isso é enorme", "startup_mesa_visita_noite", "st_ceo"),
                           ("corporativo", "kaua", "Descer para", "Descobrir", "um campo de cuidado", "cafe_torre_mesa_noite", "co_dev")]
-        $ rw_jv = {"rota": caso[0], "label": "joice_visita_" + caso[1]}
+        $ rw_jv = {"rota": caso[0], "label": "encontro_" + caso[1]}
         $ rw_jv_a, rw_jv_b, rw_jv_fala, rw_jv_bg, rw_jv_quem = caso[2:]
         run Jump("rw_jv_cena")
         advance until screen "choice"
@@ -181,21 +178,21 @@ testsuite joice_visitas:
         advance until screen "choice"
         click expression rw_jv_b
         advance until eval rw_jv_fala in (_last_say_what or "")
-        assert eval plano_nome() == rw_jv_bg and renpy.showing("joice") and renpy.showing(rw_jv_quem)
+        assert eval plano_nome() == rw_jv_bg and renpy.showing(rw_jv_quem)
         run FileSave("rw_jv", confirm=False)
         advance
         run FileLoad("rw_jv", confirm=False)
         pause until eval rw_jv_fala in (_last_say_what or "")
-        assert eval plano_nome() == rw_jv_bg and renpy.showing("joice") and renpy.showing(rw_jv_quem)
+        assert eval plano_nome() == rw_jv_bg and renpy.showing(rw_jv_quem)
         run Rollback()
         pause until eval rw_jv_fala not in (_last_say_what or "")
         advance until eval rw_jv_fala in (_last_say_what or "")
-        assert eval plano_nome() == rw_jv_bg and rw_jv["rota"] in joice_visitas
+        assert eval plano_nome() == rw_jv_bg and rw_jv["rota"] in encontros_semana7
 
     testcase sem_transicoes_e_texto_maior:
-        parameter caso = [("saude", "joseph", ("Passar lá", "Pôr mais caldo", "Testada por")), ("startup", "vinicius", ("Descer para abrir", "Listar tudo", "Pedir que")), ("corporativo", "kaua", ("Descer para", "Rodar o script", "Perguntar quando"))]
+        parameter caso = [("saude", "sonia", ("Dizer que pode", "Pôr mais caldo", "Testada por")), ("startup", "vinicius", ("Voltar e ver", "Listar tudo", "Pedir que")), ("corporativo", "kaua", ("Descer para", "Rodar o script", "Perguntar quando"))]
         $ persistent.texto_maior, _preferences.transitions, persistent.vida_movimento = True, 0, False
-        $ rw_jv = {"rota": caso[0], "label": "joice_visita_" + caso[1]}
+        $ rw_jv = {"rota": caso[0], "label": "encontro_" + caso[1]}
         $ rw_jv_a, rw_jv_b, rw_jv_c = caso[2]
         run Jump("rw_jv_cena")
         advance until screen "choice"
@@ -205,5 +202,5 @@ testsuite joice_visitas:
         advance until screen "choice"
         click expression rw_jv_c
         advance until "Depois da cena."
-        assert eval rw_jv["rota"] in joice_visitas and not cam_ativo
+        assert eval rw_jv["rota"] in encontros_semana7 and not cam_ativo
         $ persistent.texto_maior, _preferences.transitions, persistent.vida_movimento = renpy._rw_jv_prefs[0], renpy._rw_jv_prefs[2], renpy._rw_jv_prefs[3]
