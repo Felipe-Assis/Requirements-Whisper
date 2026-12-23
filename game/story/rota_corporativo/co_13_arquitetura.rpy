@@ -34,7 +34,6 @@ label co_13_arquitetura:
     co_legado "E tem a integração com o RH, que bloqueia o acesso de quem sai da empresa. Essa ninguém lembra até o dia em que ela para."
     $ advance_minutes(20)
 
-    $ cam25_sai()
     show co_mentora neutral at corp_ponta(1030)
     with dissolve
     $ corp_foco("co_mentora", 1.12)
@@ -130,10 +129,10 @@ label co_13_arquitetura:
     co_qualidade "A rotina das 72 h também grava ali, com o usuário \"sistema\". Do jeito que a [NOME_CO_SUPERVISORA] decidiu na inspeção."
     $ advance_minutes(40)
 
-    $ cam25_sai()
     hide co_qualidade
     hide co_legado
     with dissolve
+    $ cam25_sai()
     "{i}A reunião termina. Todo mundo recolhe as canecas, menos [NOME_CO_DEV], que fica olhando o slide dos microsserviços.{/i}"
     show co_dev serious at corp_pos(820, 0.64)
     show co_legado neutral at corp_pos(430, 0.52)
@@ -158,10 +157,10 @@ label co_13_arquitetura:
         "Deixar o assunto morrer e voltar para a mesa.":
             co_dev "Tá. Bora almoçar, que eu tô com fome de microsserviço."
 
-    $ cam25_sai()
     hide co_dev
     hide co_legado
     with dissolve
+    $ cam25_sai()
 
     # Tarde: Edson e Kauã com o jogador; o resto da equipe fora.
     $ set_available("co_mentora", "co_legado", "co_qualidade", "co_supervisora")
