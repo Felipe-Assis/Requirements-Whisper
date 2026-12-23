@@ -4,13 +4,12 @@ init python:
             return interior_objeto_imagem(INTERIOR_SALAS[sala]["fonte"], foco)
         dado = INTERIOR_EXPLORACAO_SPRITES[objeto]
         luz = (-0.12 if time_period() == "noite" else 0.0) + (0.16 if foco else 0.0)
-        zoom = INTERIOR_EXPLORACAO_DIA[sala][objeto][2] if interior_exploracao_dia(sala) else 1.0
+        lugar = (INTERIOR_EXPLORACAO_DIA if interior_exploracao_dia(sala) else INTERIOR_EXPLORACAO_POS).get(sala, {}).get(objeto, ())
+        zoom = lugar[2] if len(lugar) > 2 else 1.0
         return Transform(dado["arquivo"], crop=dado["recorte"], xysize=tuple(int(n * zoom) for n in dado["tamanho"]),
                          matrixcolor=BrightnessMatrix(luz))
 
     def interior_exploracao_dia(sala):
-        if sala == "quarto":
-            return interior_exploracao_fundo(sala) == "bg quarto_manha"
         return sala in INTERIOR_EXPLORACAO_DIA and im_poi_bg(sala, store.im_semana_atual) == sala + "_dia"
 
     def interior_exploracao_pos(sala, objeto):
@@ -18,7 +17,7 @@ init python:
             return INTERIOR_EXPLORACAO_DIA[sala][objeto][:2]
         if objeto == "fonte":
             return INTERIOR_OBJETOS[INTERIOR_SALAS[sala]["fonte"]]["pos"]
-        return INTERIOR_EXPLORACAO_POS[sala][objeto]
+        return INTERIOR_EXPLORACAO_POS[sala][objeto][:2]
 
     def interior_exploracao_fundo(sala):
         if sala == "quarto":

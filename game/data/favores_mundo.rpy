@@ -314,19 +314,12 @@ init 5 python:
     FAVORES_QUARTO_TAM = {"foto_joice_moldura": (170, 150), "foto_joice_bilhete": (150, 105),
                           "varal_impressao": (140, 95), "campus_suporte_fotos": (140, 95),
                           "cine_cartao_programa": (240, 110)}
-    # (x do centro, y do pé) sobre a imagem do quarto em 1920x1080.
+    # (x do centro, y do pé, escala) sobre a imagem do quarto em 1920x1080, manhã e noite.
+    # Mesa: canto da escrivaninha, criado-mudo e sobre a colcha. A direita da escrivaninha é do notebook.
     FAVORES_QUARTO_SLOTS = {
-        "mesa": [(1320, 600), (1720, 598), (1810, 598)],
-        "parede": [(225, 355), (405, 355), (1650, 260), (1630, 430)],
+        "mesa": [(1378, 568, 0.6), (372, 668, 0.6), (1010, 660, 0.65)],
+        "parede": [(225, 355, 1.0), (405, 355, 1.0), (1650, 260, 1.0), (1630, 430, 1.0)],
     }
-    # O quarto da manhã tem outro ângulo (data/cenario_casa_rua.rpy): criado-mudo
-    # perto da câmera, escrivaninha ao fundo e o mural na parede da esquerda.
-    # (x do centro, y do pé, escala pela distância).
-    QUARTO_MANHA_SLOTS = {
-        "mesa": [(292, 640, 0.85), (1185, 482, 0.6), (1445, 482, 0.6)],
-        "parede": [(590, 350, 1.0), (760, 350, 0.95), (890, 560, 0.8), (1600, 380, 0.55)],
-    }
-
     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.
     # Somente pessoas com retrato produzido; as demais falam sem aparecer.
     FAVORES_PESSOAS = {

@@ -61,20 +61,19 @@ init 2 python:
         "joice_caderno": {"arquivo": "images/evolucao/joice/caderno_colecao.png", "recorte": (0, 0, 1536, 1024), "tamanho": (230, 65)},
         "referencias_cores": {"arquivo": "images/evolucao/joice/amostras_tecido.png", "recorte": (170, 120, 675, 1290), "tamanho": (45, 85)},
     }
-    # Pontos de apoio nos móveis das bases já usadas pelo jogo.
+    # Pontos de apoio nos móveis das bases já usadas pelo jogo. O terceiro valor, opcional, é a ampliação.
     INTERIOR_EXPLORACAO_POS = {
         "ambulatorio": {"bloco": (780, 735), "garrafa": (940, 675)},
         "sala_vidro": {"bloco": (730, 685), "caneta": (700, 775)},
         "central": {"bloco": (315, 740), "garrafa": (540, 650)},
-        "quarto": {"bloco": (1580, 550), "garrafa": (1740, 475)},
+        "quarto": {"bloco": (1614, 545, 0.55), "garrafa": (1712, 462)},
         "campus_sala": {"mural": (770, 300), "bloco": (700, 820), "garrafa": (1040, 700)},
         "cafe": {"bloco": (690, 640), "garrafa": (1020, 540), "caneta": (550, 660)},
         "joice_casa": {"joice_caderno": (800, 635), "referencias_cores": (1060, 610), "garrafa": (710, 580)},
     }
 
-    # Quarto e sala do campus de dia: outro enquadramento. (x, y, ampliação) na escala da mesa.
+    # Sala do campus de dia: outro enquadramento. (x, y, ampliação) na escala da mesa.
     INTERIOR_EXPLORACAO_DIA = {
-        "quarto": {"bloco": (1170, 422, 0.65), "garrafa": (1405, 394, 0.65)},
         "campus_sala": {"mural": (930, 850, 1.6), "bloco": (395, 790, 1.7), "garrafa": (480, 600, 1.6)},
     }
 

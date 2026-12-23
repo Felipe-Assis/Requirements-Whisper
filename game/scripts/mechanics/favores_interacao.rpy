@@ -110,7 +110,7 @@ screen favores_quarto_ambiente():
         $ mural = quarto_mural_progresso()
         if mural:
             frame:
-                pos (QUARTO_MURAL_LISTA if quarto_de_manha() else (146, 177))
+                pos QUARTO_MURAL_LISTA
                 xsize 324
                 padding (10, 8)
                 background Solid("#eee4c9" if time_period() != "noite" else "#c7b695")
