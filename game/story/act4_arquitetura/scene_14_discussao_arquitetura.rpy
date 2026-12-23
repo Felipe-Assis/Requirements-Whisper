@@ -176,7 +176,7 @@ label scene_14_discussao_arquitetura:
                 $ decisao("saude_negociacao_escopo", False)
                 show developer_coding serious
                 developer_coding "Para caber no prazo, eu teria que cortar os testes do autosave. Não dá para prometer as duas coisas com segurança."
-                show doutora_1 telao serious
+                show doutora_1 telao serious at telao_lugar
                 doutora_1 "Então eu ganharia um recurso novo e continuaria perdendo histórico no meio do plantão? Assim não serve."
                 "{i}Prometer tudo sem olhar a capacidade só empurra o problema para a véspera da entrega. Vale pensar de novo.{/i}"
             "Recusar, porque a integração não estava na especificação.":

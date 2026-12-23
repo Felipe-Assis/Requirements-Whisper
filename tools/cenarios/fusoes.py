@@ -16,7 +16,7 @@ PESSOA = re.compile(r"(developer_|doutora_|co_|st_|joice\b|celina\b|favor_)")
 MOSTRA = re.compile(r"show (\w+)((?: (?!at\b|with\b|as\b|behind\b|zorder\b)\w+)*)(?: at (.+?))?(?: with (.+?))?:?$")
 EXPRESSAO = re.compile(r"show expression (.+?) as (\w+)(?: at (.+?))?(?: with (.+?))?:?$")
 CAMERA = re.compile(r"\$ cam(?:25)?_(foco|sai|corta|reset)\(")
-SEM_FUSAO = re.compile(r"None\b|fade\b|Fade\(")
+SEM_FUSAO = re.compile(r"None\b|fade\b|Fade\(|corte_com_gente\b")
 
 
 def fusoes(texto):

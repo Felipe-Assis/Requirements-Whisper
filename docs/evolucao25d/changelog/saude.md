@@ -5,7 +5,9 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 02:57 -03 | este commit | 2 e 8 | cenas 2 e 8: iguais às da ponta `6b80c6bc`, sem os meus cortes, para a junção não ter conflito | somar `corte_com_gente` a `SEM_FUSAO` em `tools/cenarios/fusoes.py` na junção
+2026-12-23 04:56 -03 | este commit | 3, 6, 7, 10, 12, 14, 15, 16, 18, 18.2, 19 e 20 com save antigo; merge da main (`18c480a2`) | `tools/cenarios/fusoes.py`: reconhece `corte_com_gente` como corte. Novos: `game/logic/planos_save_antigo_saude.rpy`, `game/tests/compatibilidade_planos_saude.rpy` | suítes e autopiloto em andamento
+
+2026-12-23 02:57 -03 | `65f80d45` | 2 e 8 | cenas 2 e 8: iguais às da ponta `6b80c6bc`, sem os meus cortes, para a junção não ter conflito | somar `corte_com_gente` a `SEM_FUSAO` em `tools/cenarios/fusoes.py` na junção
 
 2026-12-23 02:56 -03 | `f003b649` | testes | `game/tests/rostos_vivos.rpy`: o rosto da entrevista, sentado e em quadro inteiro, pode ir até 54% da altura; `game/tests/direcao_cena.rpy`: a volta da cena 21 é no ônibus; `game/tests/seis_pontos_espaciais.rpy`: pontos de parada das cenas 3 e 6 | suítes e autopiloto no fim do lote
 
@@ -137,3 +139,9 @@ data | contexto | o que aconteceu | regra prática
 2026-12-23 | câmera 2.5D | `cam25_foco(..., t=0)` seguido de `cam25_sai(...)` sem nada entre os dois apagou o fundo (quadriculado): a volta parte de uma câmera que ainda não foi desenhada | entre abrir perto e recuar, pôr uma fala, um `with` ou uma pausa, como em `co_01` e `st_01`
 
 2026-12-23 | câmera e dissolve | nas cenas 10 e 21, a câmera voltava junto com a entrada de alguém e quem já estava em cena aparecia dobrado | mostrar com `with dissolve` primeiro e mover a câmera na linha seguinte; `tools/cenarios/fusoes.py` (integração) aponta os casos. Nela, `corte_com_gente` precisa entrar em `SEM_FUSAO`: é um `Fade`, não mistura os quadros
+
+2026-12-23 | save antigo nas cenas da Saúde | 19 saves da versão `26e1753e`, abertos nesta: no consultório uma médica sentada, enorme, dividia a tela com as outras em pé; na 14 o telão saía cortado sobre a sala aberta; no escritório havia gente em duas escalas | `game/logic/planos_save_antigo_saude.rpy` leva a cena para o plano da pose; conferir com `game/tests/compatibilidade_planos_saude.rpy`
+
+2026-12-23 | ler a posição de alguém logo depois de carregar | o transform do save ainda não rodou: `state.xpos` vem vazio, e ele não é o mesmo objeto que `left_zoom` | chamar `get_placement()` antes e comparar os valores, não o objeto; `xpos` vem como `position`, e a fração da tela está em `.relative`
+
+2026-12-23 | `python hide` em teste do Ren'Py | o bloco não enxerga o `parameter` do caso, e a lista do `parameter` é lida antes de qualquer `init` | passar o valor numa linha `$` e escrever a lista no próprio `parameter`
