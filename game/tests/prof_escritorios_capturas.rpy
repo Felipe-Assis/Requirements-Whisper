@@ -95,7 +95,7 @@ testsuite prof_escritorios_capturas:
         $ chosen_job = "corporativo"
         run Jump("co_01_chegada")
         if eval bool(_ev_os.environ.get("RW_EV_ANIMA")):
-            advance until "Se não está registrado"
+            advance until "Sem o registro, como eu vou conferir"
             pause 1.2
             $ renpy._cam25_gravador.inicia(_ev_os.environ["RW_EV_DIR"], "corporativo")
             $ renpy._cam25_gravador.fala(90)
@@ -121,7 +121,7 @@ testsuite prof_escritorios_capturas:
             advance until "Qualidade, testes e gestão"
             pause 1.2
             $ ev_foto("co-05-aberto-ingrid")
-            advance until "Se não está registrado"
+            advance until "Sem o registro, como eu vou conferir"
             pause 1.2
             $ ev_foto("co-06-aberto-antes-do-corte")
             advance until "puxa uma cadeira"

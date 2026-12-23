@@ -70,7 +70,7 @@ label scene_2_escritorio:
         show developer_project serious at chegada_a(960, 0.46)
         developer_requirements "Aqui, [NOME_DEVELOPER_PROJECT], responsável pela arquitetura do sistema e banco de dados."
         $ add_contact("developer_project")
-        developer_project "Sou direto: se precisar de algo sobre modelagem ou banco, é só chamar. Estamos desenhando uma arquitetura robusta pro ByeByeFumo."
+        developer_project "Se tiver dúvida de modelagem ou banco, me chama. Estou ajudando a desenhar a arquitetura do ByeByeFumo."
         $ add_friendship_point("developer_project")
         pause 0.3
         hide developer_project with dissolve
@@ -90,7 +90,7 @@ label scene_2_escritorio:
         developer_requirements "Já [NOME_DEVELOPER_AI] é nosso entusiasta de IA e inovação."
         $ add_contact("developer_ai")
         $ cam25_foco(0.65, 0.5)
-        developer_ai "E aí! Sou fissurado em IA, machine learning e inovação. Se tiver uma ideia maluca, me chama. Bora revolucionar esse sistema juntos, do requisito ao deploy!"
+        developer_ai "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama. Quero ver se dá pra testar aqui!"
         $ add_friendship_point("developer_ai")
         $ cam25_sai()
         pause 0.3
@@ -100,7 +100,7 @@ label scene_2_escritorio:
         show developer_security serious at chegada_a(1090, 0.44)
         developer_requirements "E fechando o time, [NOME_DEVELOPER_SECURITY], segurança total!"
         $ add_contact("developer_security")
-        developer_security "Oi, sou o responsável por garantir que tudo esteja seguro. Checklist, logs, criptografia... Pode confiar, seus dados (e os dos pacientes) estarão protegidos."
+        developer_security "Oi, eu cuido da segurança. A gente usa checklist, logs e criptografia pra proteger os seus dados e os dos pacientes."
         $ add_friendship_point("developer_security")
         pause 0.3
         hide developer_security with dissolve

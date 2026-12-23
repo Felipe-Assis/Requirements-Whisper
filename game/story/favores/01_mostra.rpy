@@ -20,7 +20,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
         $ cam25_foco(0.42, 0.35, z=1.08, t=2.6)
         "{i}Na sala de estudo do campus, [NOME_FAVOR_HELENA], professora da sua optativa de Projeto e Sociedade, tenta guardar uma caixa de bases de papelão embaixo da mesa.{/i}"
         "{i}Não cabe. Ela tenta mais uma vez, depois aceita que vai ter de sentar de lado.{/i}"
-        favor_helena "[player_name], que bom que você passou. Eu anunciei uma atividade pequena. A caixa está tentando me desmentir."
+        favor_helena "[player_name], que bom que você passou. Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe."
         call convivencia_trocar_contato("favor_helena")
         favor_helena "Semana que vem, na Aceleradora Maré: três minutos para mostrar uma tentativa. Pode falar ou ajudar na montagem. Hoje são trinta minutos; o evento leva uma hora, além da viagem."
         call favor_historia_convite("mostra")

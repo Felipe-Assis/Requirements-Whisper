@@ -236,7 +236,7 @@ label joice_projeto_corporativo:
         "Descer para um café":
             "{i}Você arruma a mochila e desce até o térreo.{/i}"
         "Deixar para outro dia":
-            joice "(mensagem) Tranquilo. O botão me faz companhia até o ônibus."
+            joice "(mensagem) Tranquilo, vou esperar o ônibus por aqui mesmo"
             return
 
     $ joice_projeto_ausentes("co_solicitante")

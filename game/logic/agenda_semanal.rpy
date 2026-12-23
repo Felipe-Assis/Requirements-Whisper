@@ -67,7 +67,7 @@ init python:
             "retirado": _("Tudo bem, fica como estava."),
             "grupo_quinta": _("Então a quinta fica com o grupo. Aproveita a turma!"),
             "aula": _("Aula na quinta, então. Depois me conta como foi?"),
-            "liberou": _("Tudo bem, tiro essa noite da agenda. Descansar também é plano."),
+            "liberou": _("Tudo bem, vou liberar essa noite na agenda. Aproveita pra descansar."),
             "mantida": _("Combinado. Deixei anotado aqui."),
             "depois": _("Sem pressa. Até a gente conversar, vale o que já estava combinado."),
             "falta": _("Vi que a noite reservada ficou vazia. Sem problema nenhum. Se quiser, tem janela de novo nesta semana.")},
@@ -77,12 +77,12 @@ init python:
             "retirado": _("De boa, segue o que estava."),
             "grupo_quinta": _("Fechado, quinta é da turma."),
             "aula": _("Aula na quinta? Boa! Depois me mostra o que rolou."),
-            "liberou": _("Beleza, noite livre. Cabeça descansada também entrega."),
+            "liberou": _("Beleza, noite livre. Descansa um pouco, tá?"),
             "mantida": _("Fechou, tá no calendário."),
             "depois": _("Tranquilo. Enquanto isso, vale o combinado de antes."),
             "falta": _("A noite que você marcou passou batido, né? Relaxa. Dá pra marcar de novo nesta semana.")},
         "corporativo": {
-            "pedido": _("Recebi seu pedido para a quinta. Quer deixar o grupo como opção na quinta?"),
+            "pedido": _("Recebi seu pedido. Quer que eu inclua o grupo de estudos nas opções de quinta?"),
             "aceito": _("Pode escolher o grupo na agenda. Se a aula estiver reservada, libere a noite antes."),
             "retirado": _("Certo. Mantenho o que estava registrado."),
             "grupo_quinta": _("Certo. A quinta fica para o grupo de estudos."),
@@ -90,7 +90,7 @@ init python:
             "liberou": _("Certo. Vou deixar essa noite livre aqui também."),
             "mantida": _("Registrado. Se mudar, me avise antes."),
             "depois": _("Combinado. Até lá, vale o acordo anterior."),
-            "falta": _("A reserva da semana passada ficou sem presença. Isso não muda nada no estágio. Se quiser, há janela nesta semana.")},
+            "falta": _("Vi que você não foi na semana passada. Isso não afeta o estágio. Se quiser, ainda há horário nesta semana.")},
     }
     # Motivo concreto para voltar ao grupo, pela chave de campus_novidade.
     AGENDA_GRUPO_ASSUNTOS = {"bancada": _("Levar a anotação do lembrete que sumiu"),

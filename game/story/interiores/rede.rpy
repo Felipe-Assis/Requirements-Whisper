@@ -58,8 +58,8 @@ label rede_convite_semana7:
             "{i}[NOME_NPC_ROOMMATE] volta perto da meia-noite, com o celular na mão.{/i}"
             show npc_roommate preocupado at rede_lugar(960, 214, 0.72)
             with dissolve
-            npc_roommate "Conseguiram fechar. Primeiro: nenhuma proteção segura tudo. A senha barrou um, o código barrou outros. Só a chave de acesso parou a página falsa."
-            npc_roommate "Segundo: alguém já estava lá dentro. O que salvou foi cada conta abrir pouco, encerrar as sessões e ter um alerta."
+            npc_roommate "Conseguiram fechar. Nenhuma proteção deu conta de tudo. A senha barrou um, o código barrou outros. Só a chave de acesso parou a página falsa."
+            npc_roommate "E já tinha alguém lá dentro. Ainda bem que cada conta dava acesso a pouca coisa, o alerta veio e encerraram as sessões."
             npc_roommate "E o que saiu não volta. Amanhã a universidade avisa todo mundo. Eu já troquei minha senha."
             $ im_registrar_extra(rede_registro_id())
             npc_roommate "Se quiser ver com os próprios olhos, o painel ficou no laboratório didático."

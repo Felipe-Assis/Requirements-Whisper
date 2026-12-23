@@ -51,7 +51,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             "{i}Vocês escolhem cadeira e reflexo no vidro, sem clientes identificáveis ao fundo.{/i}"
         else:
             show expression "joice passeio_thinking" as joice
-            joice "Achei que sem desenho para segurar seria fácil. Agora tenho duas mãos completamente desempregadas."
+            joice "Achei que ia ser fácil sem o desenho. Agora não sei o que fazer com as mãos."
             $ g1_escurece("j2_orla")
             $ cg_mostrar("j2_orla")
             "{i}Vocês escolhem um banco. Ela apoia o cotovelo no encosto e então recolhe o braço.{/i}"

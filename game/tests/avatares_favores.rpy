@@ -1,6 +1,6 @@
 label rw_avatar_isolamento:
     scene bg favor_praca_feira
-    favor_nair "Pode olhar. Só o rádio que está aqui de teimoso. Funciona, mas escolhe a estação."
+    favor_nair "Pode olhar. Só tem um detalhe com o rádio. Ele funciona, mas nem sempre pega a estação que a gente quer."
     "Um instante de silêncio na praça."
     $ cg_mostrar("favor_feira")
     favor_nair "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar."
@@ -49,7 +49,7 @@ testsuite avatares_favores:
                 "iara": ("varal_chuva", "favor_aterro", "E o meu trabalho"),
                 "lia": ("jantar", "favor_republica_cozinha", "Como assim sete?"),
                 "guto": ("jantar", "favor_republica_cozinha", "Pequena com sete pessoas."),
-                "nair": ("feira", "favor_praca", "Pode olhar. Só o rádio"),
+                "nair": ("feira", "favor_praca", "Pode olhar. Só tem um detalhe"),
                 "ademar": ("cineclube", "favor_cine_sala", "Conferi o programa antes de sair."),
                 "nina": ("concurso_joice", "favor_mercado_atelie", "Posso sentar antes"),
             }
@@ -96,7 +96,7 @@ testsuite avatares_favores:
 
     testcase narracao_cg_consulta:
         run Jump("rw_avatar_isolamento")
-        advance until "Pode olhar. Só o rádio"
+        advance until "Pode olhar. Só tem um detalhe"
         assert eval retrato_remoto_na_fala().filename.endswith("favor_nair/portrait.png")
         advance until "Um instante de silêncio"
         assert eval retrato_remoto_na_fala() is None

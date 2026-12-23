@@ -178,7 +178,7 @@ label im_saude_s7_conversar_developer_security:
 label im_saude_s7_ensaio:
     show developer_security serious at sa_lugar(center_zoom)
     with dissolve
-    developer_security "Vou ao Instituto agora. Marquei com a Sônia, da recepção, uma hora sem sistema. De mentira. Quer ver o começo?"
+    developer_security "Vou ao Instituto agora. Combinei com a Sônia, da recepção, de simular uma hora sem sistema. Quer ver o começo?"
     menu (tipo="conversa"):
         "O que você responde?"
         "Ir com ele até a recepção":

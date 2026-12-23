@@ -95,7 +95,7 @@ testsuite profundidade_capturas:
             advance until "Oi! Testes, documentação"
             pause 1.2
             $ ev_foto("escritorio-06-daiana")
-            advance until "E aí! Sou fissurado"
+            advance until "E aí! Eu trabalho com IA"
             pause 2.0
             $ ev_foto("escritorio-07-lucas")
             advance until "O time todo está animado"

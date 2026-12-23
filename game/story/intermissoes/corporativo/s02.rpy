@@ -231,7 +231,7 @@ label im_corporativo_s2_conversar_co_legado:
     show co_legado neutral at corp_pos(900, 0.50)
     co_legado "Por isso hoje eu fico feliz quando alguém pergunta antes de apagar. Como vocês fizeram com a rotina das 72 h."
     $ corp_foco("co_legado", 1.24, t=1.8)
-    co_legado "Regra estranha quase sempre foi um incêndio. Pergunta antes de apagar o fogo velho."
+    co_legado "Se a regra parece esquisita, pergunta o que aconteceu na época antes de tirar."
     hide co_legado
     with dissolve
     $ cam25_sai()

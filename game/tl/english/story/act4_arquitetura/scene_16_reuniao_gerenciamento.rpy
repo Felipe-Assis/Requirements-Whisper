@@ -105,8 +105,8 @@ translate english scene_16_reuniao_gerenciamento_53c428d2:
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:69
 translate english scene_16_reuniao_gerenciamento_dfb9f2e5:
 
-    # developer_coding "Só não esqueçam de reservar tempo para code review! Melhor ajustar agora do que apagar incêndio depois."
-    developer_coding "Só não esqueçam de reservar tempo para code review! Melhor ajustar agora do que apagar incêndio depois."
+    # developer_coding "Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora."
+    developer_coding "Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:70
 translate english scene_16_reuniao_gerenciamento_9c2929bb:
@@ -201,8 +201,8 @@ translate english scene_16_reuniao_gerenciamento_22bed633:
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:132
 translate english scene_16_reuniao_gerenciamento_494b6416:
 
-    # developer_management "Agora é garantir o foco e manter o ritmo. Se precisar de apoio, estou sempre por aqui para alinhar ou destravar qualquer pendência."
-    developer_management "Agora é garantir o foco e manter o ritmo. Se precisar de apoio, estou sempre por aqui para alinhar ou destravar qualquer pendência."
+    # developer_management "Agora vamos ao concreto. Para a primeira entrega, a equipe tem capacidade para dois itens. Só dois."
+    developer_management "Agora vamos ao concreto. Para a primeira entrega, a equipe tem capacidade para dois itens. Só dois."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:138
 translate english scene_16_reuniao_gerenciamento_62af1165:

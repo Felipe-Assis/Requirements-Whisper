@@ -128,7 +128,7 @@ init python:
         "normal": _("“No modo normal, a cor de cima cobre a de baixo.”"),
         "multiplicar": _("“O multiplicar escurece. Eu uso pra fazer sombra.”"),
         "tela": _("“O modo tela clareia. Serve pra fazer luz.”"),
-        "sobrepor": _("“O sobrepor deixa o claro mais claro e o escuro mais escuro.”"),
+        "sobrepor": _("“Olha o modo sobrepor. O claro ficou mais claro e o escuro, mais escuro.”"),
     }
     ATELIE_FALAS_FILTRO = {
         "nada": _("“Pronto, tirei o filtro.”"),

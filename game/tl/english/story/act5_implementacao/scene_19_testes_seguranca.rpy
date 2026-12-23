@@ -69,8 +69,8 @@ translate english scene_19_testes_seguranca_03f07b77:
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:92
 translate english scene_19_testes_seguranca_ea57c31b:
 
-    # developer_test "Testou o backup? Simular restauração é obrigatório! Melhor prevenir do que remediar."
-    developer_test "Testou o backup? Simular restauração é obrigatório! Melhor prevenir do que remediar."
+    # developer_test "E a restauração, testou também? Tem que simular pra saber se o backup funciona."
+    developer_test "E a restauração, testou também? Tem que simular pra saber se o backup funciona."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:97
 translate english scene_19_testes_seguranca_d606a842:

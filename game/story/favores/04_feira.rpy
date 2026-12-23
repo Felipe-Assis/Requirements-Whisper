@@ -21,7 +21,7 @@ label favor_historia_feira_cena(etapa="preparar"):
         show favor_nair neutral at favor_corpo_feira
         with g2_entra
         $ cam25_foco(0.66, 0.40, 1.05, t=3.2)
-        favor_nair "Pode olhar. Só o rádio que está aqui de teimoso. Funciona, mas escolhe a estação."
+        favor_nair "Pode olhar. Só tem um detalhe com o rádio. Ele funciona, mas nem sempre pega a estação que a gente quer."
         call convivencia_trocar_contato("favor_nair")
         show favor_nair explicando at favor_corpo_feira
         $ cam25_foco(0.78, 0.34, 1.09, t=1.8)

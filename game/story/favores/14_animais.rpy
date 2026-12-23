@@ -61,7 +61,7 @@ label favor_historia_animais_cena(etapa="preparar"):
             return False
         $ favor_escolher("animais", "formato", _return)
         if _return == "rotina":
-            favor_bento "Ela está fazendo alguma coisa, não esperando alguém decidir a vida inteira pela foto. Não vamos demitir o focinho, só mudar de lugar."
+            favor_bento "Nessa foto dá pra ver o que ela está fazendo. Vamos usar essa primeiro? A do focinho pode vir depois."
         else:
             favor_bento "A pessoa sabe que pode chegar com dúvida. A primeira conversa já é uma coisa inteira."
         menu (tipo="conversa"):
@@ -161,7 +161,7 @@ label favor_historia_animais_cena(etapa="preparar"):
             $ g2_bento_pose("bento_passeio", g2_passeio_perto)
             with g2_entra
             $ cam25_foco(0.60, 0.40, 1.04, t=2.4)
-            favor_bento "Acho que o passeio dele tem capítulos. Sempre relê esse canto."
+            favor_bento "Toda vez que a gente passa por aqui, ele para pra cheirar esse mesmo canto."
             $ cam25_foco(0.48, 0.52, 1.14, t=2.6)
             favor_bento "Ele volta pra casa comigo, claro. Hoje você só veio de acompanhante."
             if favor_historia_valor("animais", "presente_bento_caderno_campo"):

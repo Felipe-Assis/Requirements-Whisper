@@ -106,7 +106,7 @@ label im_corporativo_s6_conversar_co_mentora:
     $ corp_foco("co_mentora", 1.20, t=2.4, desfoque=4.0)
     co_mentora "Nome de teste é carta para alguém que você nunca vai conhecer. Ele sabe disso melhor que ninguém."
     co_mentora "Semana que vem a [NOME_CO_QUALIDADE] traz o plano de testes. Não vou dizer o que tem nele."
-    co_mentora "Só uma dica: leva perguntas. Quem chega com pergunta sai com metade do trabalho feito."
+    co_mentora "Leva as perguntas que você já tem. Aí dá pra começar por elas."
     show co_mentora neutral at corp_pos(1010, 0.62)
     co_mentora "Revisão boa é a que você agradece e corrige. Vale para quem recebe e para quem faz."
     $ cam25_corta()
@@ -161,7 +161,7 @@ label im_corporativo_s6_observar_central:
     "{i}Ela digita rápido. No campo de descrição, cola a lista de chamados e escreve: \"VPN cai às sextas à tarde. Onze casos. Mesmo sintoma.\"{/i}"
     show co_supervisora neutral at corp_pos(1070, 0.60) behind co_paulo
     $ corp_foco("co_supervisora", 1.16, t=2.0)
-    co_supervisora "Hoje é dia de apagar incêndio. Segunda alguém descobre quem acendeu."
+    co_supervisora "Hoje a gente resolve o que está dando problema. Segunda a gente vê como começou."
     hide co_supervisora
     with dissolve
     $ cam25_sai()
@@ -221,9 +221,9 @@ label im_corporativo_s6_conversar_co_legado:
             co_legado "Faz. Teste com nome de número é bilhete sem remetente."
             co_legado "Segunda eu pergunto de novo. Sou velho, mas não esqueço."
     if "co_p_norte" in pistas_usadas:
-        co_legado "Registro de problema aberto, teste fotografando o defeito e a reclamação de 2015 junto. Agora o fuso do Norte tem história e tem dono."
+        co_legado "Abri o registro do problema e anexei o teste que mostra o erro e a reclamação de 2015. Agora dá pra ver desde quando o fuso do Norte dá problema e quem cuida disso."
     else:
-        co_legado "Registro de problema aberto e teste fotografando o defeito. Vou anexar esta folha de 2015 no registro. Aí o fuso do Norte tem história e tem dono."
+        co_legado "Abri o registro do problema com o teste que mostra o erro. Vou anexar esta folha de 2015. Assim dá pra ver o histórico do fuso do Norte e quem cuida disso."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano

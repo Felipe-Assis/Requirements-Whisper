@@ -159,7 +159,7 @@ label im_startup_s1_conversar_st_techlead:
     "{i}Ele puxa um guardanapo do pote e desenha três caixas: celular, nuvem, banco. Duas setas entre elas.{/i}"
     st_techlead "O gasto nasce aqui, no celular. Vai para a nuvem quando tem sinal. Mora no banco."
     st_techlead "Quando alguma coisa dá errado, a pergunta é sempre a mesma: em qual seta ele se perdeu?"
-    st_techlead "Veja bem: se não cabe num guardanapo, você ainda não entendeu o sistema."
+    st_techlead "Tenta desenhar num guardanapo. Se não couber, vê o que ainda está confuso."
     "{i}Ele empurra o guardanapo para o seu lado. Você guarda no caderno.{/i}"
     hide st_techlead
     with dissolve
@@ -218,7 +218,7 @@ label im_startup_s1_conversar_st_qualidade:
     st_qualidade "Eu guardo as mais estranhas nesse caderninho. Já são vinte e três."
     show st_qualidade thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.36, 1.07, t=5.0)
-    st_qualidade "Mas não é só coleção, viu? Tem um jogo. Toda queixa esconde um verbo: uma coisa que a pessoa queria fazer e não conseguiu."
+    st_qualidade "Mas tem um jogo aí, viu? Em cada queixa, tenta achar o verbo. O que a pessoa queria fazer e não conseguiu?"
     st_qualidade "Primeiro, ache o verbo. \"Meu total está errado\" esconde \"conferir\". Ela queria conferir o mês e não conseguiu."
     st_qualidade "Segundo, pergunte quando foi. Queixa sem dia é nuvem. Queixa com dia vira caso."
     "{i}Ela passa o celular para você. A próxima avaliação: \"lancei e sumiu, app inútil\".{/i}"

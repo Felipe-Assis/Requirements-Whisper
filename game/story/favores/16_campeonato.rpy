@@ -48,7 +48,7 @@ label copa_encontro_combinar:
     show copa_tomas a_prancheta at planos_pessoa(1765, 1285, 0.80) zorder 42
     with g2_entra
     $ cam25_foco(0.40, 0.42, 1.03, t=1.8)
-    copa_renato "Antes disso, escolhe qual dos dois sábados você reservou. O cartaz e a página não se falam."
+    copa_renato "Antes disso, qual dos dois sábados você reservou? A data do cartaz é diferente da que está na página."
     call convivencia_trocar_contato("copa_renato")
     copa_tomas "Era o cartaz de ensaio."
     $ cam25_foco(0.72, 0.36, 1.08, t=1.8)

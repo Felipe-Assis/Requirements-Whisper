@@ -15,7 +15,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         "{i}Pela janela da sala comunitária do Centro Pontes, o começo da ladeira e um varal de casa. Uma pessoa devolve lápis, agradece e segue.{/i}"
         "{i}Aline, que organiza as oficinas, prende uma faixa com o cotovelo.{/i}"
         $ cam25_foco(0.52, 0.35, 1.12, t=2.2)
-        favor_aline "Minha terceira mão desapareceu. Deve estar na gaveta de barbante. Alcança a fita?"
+        favor_aline "Me alcança a fita, por favor? Estou com as duas mãos ocupadas aqui."
         call convivencia_trocar_contato("favor_aline")
         $ cam25_sai(0)
         $ favor_historia_pessoa("aline", "neutral", lugar=ALINE_PERTO)
@@ -30,7 +30,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         $ localidades_conteudo_mostrar("pontes", "preparar")
         call screen favor_folha(_("Quem cabe no papel"), [(_("Aline · confirmado"), _("Manhã, oficina de cadernos e organização. Precisa sair às 12h.")), (_("Rosa · confirmado"), _("10h–12h, apoio de montagem e recolhimento. Não ofereceu dar uma oficina.")), (_("Davi · aguardando resposta"), _("Chega às 14h; ainda não confirmou se fica até 16h.")), (_("Pessoa extra"), _("Cartão vazio. Não representa alguém confirmado."))], origem=_("Disponibilidades fictícias · Janela Aberta"), imagem=favor_historia_asset("pontes_cartoes_disponibilidade", "artefatos"))
         $ favor_historia_pessoa("aline", "thinking", lugar=ALINE_PERTO)
-        favor_aline "Li ‘ajudar’ e completei o resto sozinha. Já distribuí carimbo para uma versão imaginária de uma pessoa."
+        favor_aline "Li ‘ajudar’ e já fui separando o carimbo. Nem perguntei se a pessoa queria fazer isso."
         $ renpy.hide("favor_pessoa")
         with None
         $ cg_mostrar("favor_voluntariado")
@@ -48,7 +48,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         favor_aline "Vou confirmar a função de Rosa com as palavras que ela usou."
         "{i}No celular de Aline chega a resposta de Rosa: apoio de montagem e recolhimento, como combinado.{/i}"
         $ cam25_foco(0.68, 0.35, 1.16, t=1.8, desfoque=4)
-        favor_aline "Agora o quadradinho tem uma conversa dentro."
+        favor_aline "Marcou o quadradinho? Agora eu sei o que perguntar."
         $ cam25_sai()
         menu (tipo="conversa"):
             "Uma mesa comprida, ferramentas no centro":
@@ -91,7 +91,7 @@ label favor_historia_voluntariado(etapa="preparar"):
             call screen favor_folha(_("Mural do sábado"), [(_("Manhã · realizada"), _("Cadernos, 10h–12h, com Aline e Rosa. A mesa foi guardada às 12h.")), (_("Tarde · sem data"), _("Os carimbos ficaram na caixa. A próxima data ainda está por combinar.")), (_("Você"), _("Ouviu o relato de Aline. Não esteve na oficina, e o mural não diz que esteve."))], origem=_("Aviso afixado depois do sábado"))
         $ favor_historia_pessoa("aline", "retorno_thinking", lugar=ALINE_MURAL)
         if favor_historia_valor("voluntariado", "mesa") == "comprida":
-            favor_aline "Três pessoas procuraram a mesma tesoura. A solução foi pedir. Revolucionário."
+            favor_aline "Nós três atrás da mesma tesoura. Era só um ter pedido pro outro, né?"
         else:
             favor_aline "Faltou cola de um lado. Alternamos os potes. Na próxima já sei o que separar."
         $ favor_historia_pessoa("aline", "retorno_positive", lugar=ALINE_MURAL)

@@ -106,7 +106,7 @@ label encontro_sonia:
             pass
         "Dizer que hoje não dá":
             show joice portrait at retrato_remoto
-            joice "(mensagem) Tranquilo. Vou jantar pão e tentar um acordo com o fogão."
+            joice "(mensagem) Tranquilo, vou de pão hoje. Amanhã eu resolvo o fogão"
             hide joice
             return
 
@@ -281,7 +281,7 @@ label encontro_vinicius:
     $ cam25_sai(1.6)
     menu (tipo="conversa"):
         "Pedir que ele diga de novo, para gravar":
-            st_ceo "‘Um total que está certo.’ Não cabe na loja. Mas cabe em mim. Manda para mim depois?"
+            st_ceo "‘Um total que está certo.’ Não cabe na loja, mas gostei de dizer isso. Me manda a gravação depois?"
         "Perguntar quem mais podia ler antes de publicar":
             st_ceo "Minha mãe. Se ela perguntar ‘e para que serve?’, eu reescrevo. Ela não tem dó. É a melhor revisora que existe."
     st_ceo "A Tainá ainda lê antes de ir para a loja, eu não publico texto sozinho. Aprendi. Na segunda vez, mas aprendi."

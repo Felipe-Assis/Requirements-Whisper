@@ -146,7 +146,7 @@ label scene_7_avaliacao_requisitos:
     developer_requirements "Separar assim ajuda a decidir o que entra primeiro e como cada item vai ser testado."
     $ registrar("saude_reg_classificacao")
     $ rw_audio_direct("social")
-    developer_quality "E se pintar dúvida, não hesite em voltar aos stakeholders, mesmo que seja por mensagem. Um bom documento de requisitos acompanha a realidade do projeto!"
+    developer_quality "Ficou alguma dúvida? Pergunta de novo aos stakeholders, nem que seja por mensagem. Se alguma coisa mudou no projeto, atualiza o documento de requisitos também."
     $ advance_minutes(2)
 
     "{i}Vocês riem juntos ao perceber que a lista de requisitos só cresce, mas a equipe está animada com o progresso.{/i}"

@@ -3,13 +3,13 @@
 # g2_carregado com o mesmo --savedir exclusivo. Com RW_EV_DIR definida, cada caso grava duas fotos.
 init python:
     CG2_FAVORES = {
-        "feira_preparar": ("feira", "preparar", 7, "Pode olhar. Só o rádio"),
+        "feira_preparar": ("feira", "preparar", 7, "Pode olhar. Só tem um detalhe"),
         "feira_retorno": ("feira", "retorno", 8, "Chegou. Hoje deixei"),
         "varal_preparar": ("varal_chuva", "preparar", 4, "As molhadas vão para secagem"),
         "varal_retorno": ("varal_chuva", "retorno", 6, "Trouxe as cópias"),
         "animais_preparar": ("animais", "preparar", 5, "Na foto é Jujuba"),
         "animais_retorno": ("animais", "retorno", 6, "A pergunta sobre outros"),
-        "animais_passeio": ("animais", "continuidade", 7, "Acho que o passeio dele"),
+        "animais_passeio": ("animais", "continuidade", 7, "Toda vez que a gente passa por aqui"),
         "copa_combinar": ("copa_aterro", "combinar", 3, "Tem gente que ensaiou"),
         "copa_conferir": ("copa_aterro", "conferir", 4, "Eu chamaria de teste"),
         "copa_remarcar": ("copa_aterro", "remarcar", 6, "E o time que não respondeu"),

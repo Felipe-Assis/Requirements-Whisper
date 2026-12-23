@@ -74,7 +74,7 @@ label im_corporativo_s5_conversar_co_supervisora:
     "{i}A Neusa risca a linha. Você lê de novo. Dezenove segundos.{/i}"
     show co_supervisora base_positive at corp_pos(1070, 0.60) behind co_neusa
     $ corp_foco("co_supervisora", 1.16, t=2.0)
-    co_supervisora "Agora sim. Modelo bom cabe numa respiração. O resto é romance."
+    co_supervisora "Agora sim, Neusa. Dá pra ler de uma vez, mesmo com a fila cheia."
     call im_corporativo_s5_robo_da_fila from _im_corporativo_s5_robo_da_fila
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})

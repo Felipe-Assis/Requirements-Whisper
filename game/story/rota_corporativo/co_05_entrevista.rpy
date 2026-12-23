@@ -97,7 +97,7 @@ label co_05_entrevista:
         "Troco por \"intuitivo e moderno\".":
             $ co_erro("co_ok_ambiguidade")
             show co_mentora thinking at torre_mesa_de_pe
-            co_mentora "Trocamos um adjetivo por dois. O resultado que ele espera continua sem nome."
+            co_mentora "Se o Edson ligar de novo, o que ele queria ter descoberto sozinho sobre o chamado?"
 
         "Pergunto o que ele precisa conseguir fazer nessa situação." (ajuda=True, orientacao=_("Perguntar o que precisava acontecer esclarece o resultado esperado. Assim uma expressão vaga vira uma tarefa que o solicitante e a equipe conseguem conferir do mesmo modo.")):
             $ co_acerto("co_ok_ambiguidade")

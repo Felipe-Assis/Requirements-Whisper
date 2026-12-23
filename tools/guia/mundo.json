@@ -5309,11 +5309,11 @@
    "offline": [
     "Oi! Tô no meio de uma call, mas me conta: qual foi a última dúvida que apareceu?",
     "Quando alguém disser 'fácil', pergunta: fácil pra fazer o quê?",
-    "Lembra: um exemplo com número vale mais que três adjetivos.",
+    "Me dá um exemplo com números? Fica mais claro do que só usar adjetivos.",
     "Hoje vi a Bia lançando gasto no bandejão. Observar ensina coisa que entrevista não pega.",
     "Se o Vinícius pedir algo novo, não diga sim nem não ainda. Pergunta o que muda no prazo.",
     "Tá cansado? Descansar também está no planejamento, viu.",
-    "Critério bom tem dado inicial, ação e resultado. O resto é desejo.",
+    "No critério, põe o dado inicial, a ação e o resultado. Sem isso, como a gente confere?",
     "Valeu por hoje! Amanhã a gente continua, com café."
    ]
   },
@@ -5323,8 +5323,8 @@
    "desc": "CTO e cofundador. Arquitetura, dados e segurança.",
    "offline": [
     "Veja bem: antes de escolher a ferramenta, desenha o caminho do dado.",
-    "Se der para repetir a mesma requisição sem estragar nada, você dormiu tranquilo.",
-    "Dinheiro em float é como medir farinha com régua. Centavo é inteiro.",
+    "Se a mesma requisição chegar de novo, dá pra repetir sem estragar nada? Aí sim eu durmo tranquilo.",
+    "Pra dinheiro, eu guardo os centavos como números inteiros. Evito usar float.",
     "Log não é diário. Não escreva nele o que você não mostraria para a Bia.",
     "Estou revisando um PR. Respondo com calma daqui a pouco.",
     "Em 2009 derrubei um banco de dados numa sexta. Desde então, não publico na sexta.",
@@ -5338,7 +5338,7 @@
    "desc": "Dev mobile. Topa um pair programming a qualquer hora.",
    "offline": [
     "Fala! Tô esperando o build terminar, pode mandar kkk",
-    "PR pequeno é PR revisado. PR gigante é PR aprovado sem ler.",
+    "Manda um PR menor? Quando vem um enorme, tem gente que aprova sem ler.",
     "Testei no celular mais barato da loja. Se roda nele, roda em qualquer um.",
     "Mano, deploy de app não é site. Não dá pra dar F5 no celular de 800 pessoas.",
     "Escreve o teste do cancelamento antes, confia.",
@@ -5353,7 +5353,7 @@
    "desc": "Qualidade e pesquisa com usuários. Lê todas as avaliações da loja.",
    "offline": [
     "Oi! Tô lendo avaliação da loja. Hoje tem 3 novas, uma falando de total errado.",
-    "Primeiro: o que a pessoa tentou fazer. Segundo: o que aconteceu. Terceiro: o que esperava.",
+    "Me conta o que a pessoa tentou fazer, o que aconteceu e o que ela esperava.",
     "Oxe, 'confuso' não é defeito. Confuso onde, em qual passo?",
     "Teste o caminho de cancelar também. Usuário desiste o tempo todo.",
     "O botão de excluir precisa ter nome para o leitor de tela, não só um ícone.",
@@ -5370,7 +5370,7 @@
     "Fala! Saindo de uma reunião com fundo agora. O que manda?",
     "Investidor não quer só número grande. Quer ver gente voltando a usar.",
     "Open Finance vai ser nosso diferencial. Mas só quando estiver redondo, prometo.",
-    "Se eu estiver pedindo coisa demais, me fala com o impacto. Eu escuto.",
+    "Se eu estiver pedindo demais, me diz o que vai atrasar. Prometo ouvir.",
     "Demo day chegando! Tô ensaiando o pitch no espelho.",
     "Mil estudantes cadastrados! Mas a Lorena me lembrou da retenção...",
     "Eu era bolsista. Esse app é o que eu queria ter tido.",
@@ -5402,7 +5402,7 @@
     "Se a palavra é \"fácil\", \"rápido\" ou \"intuitivo\", ainda não é requisito. Pergunta o que a pessoa precisa conseguir fazer.",
     "Critério de aceitação bom tem situação inicial, ação e um resultado que alguém consegue conferir.",
     "A Rosângela parece dura, mas ela protege a equipe dela. Entender isso ajuda na conversa.",
-    "Descansa também. Estágio é maratona de oito semanas, não tiro de cem metros.",
+    "Descansa também. São oito semanas de estágio, você não precisa resolver tudo hoje.",
     "Mudança em produção sem RFC, nem pensar. A Ingrid tem razão em insistir nisso.",
     "Anotou no notebook? O que não foi registrado a gente esquece até segunda."
    ]
@@ -5414,7 +5414,7 @@
    "offline": [
     "Isso aí tem história. Em 2008 o SGC rodava num servidor que a gente chamava de Tia Neide. Não pergunte.",
     "Manual de 2011? Lê como curiosidade. Quem manda é o que está rodando no banco.",
-    "Antes de apagar uma regra estranha, descobre por que ela nasceu. Quase sempre foi um incêndio.",
+    "Antes de apagar uma regra estranha, pergunta que problema ela resolveu na época.",
     "Trigger é aquele código que ninguém lembra que existe até aparecer num relatório.",
     "Tô tomando café na caneca de 2008. Ela já sobreviveu a três reestruturações.",
     "Teste de regressão é o jeito educado de dizer \"não confio na minha memória\". E faz bem.",
@@ -5442,7 +5442,7 @@
    "portrait": "images/characters/co_qualidade/portrait.png",
    "desc": "Qualidade, testes e gestão de mudanças. Se não está registrado, não aconteceu.",
    "offline": [
-    "Se não está registrado, não aconteceu. Vale para requisito, teste e mudança.",
+    "Registra o requisito, o teste e a mudança. Depois eu preciso conferir os três.",
     "RFC sem plano de rollback eu devolvo antes do CAB. Nada pessoal.",
     "Perfil se testa pelo lado do \"não\": o atendente tenta abrir a auditoria e tem que dar acesso negado.",
     "Toda vez que acho senha em arquivo de configuração eu respiro fundo. Registra, troca, sem caça às bruxas.",

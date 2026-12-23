@@ -33,50 +33,50 @@ translate english scene_3_reuniao_inicial_dce4fcbd:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:22
 translate english scene_3_reuniao_inicial_94edb7e6:
 
-    # developer_requirements "Vou detalhar as principais etapas para vocês:"
-    developer_requirements "Vou detalhar as principais etapas para vocês:"
+    # developer_requirements "Adoro pessoas organizadas! No início, anotar tudo faz diferença."
+    developer_requirements "Adoro pessoas organizadas! No início, anotar tudo faz diferença."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:23
 translate english scene_3_reuniao_inicial_9e625177:
 
-    # developer_requirements "{b}1. Elicitação de requisitos{/b}: entender as necessidades reais dos usuários e stakeholders."
-    developer_requirements "{b}1. Elicitação de requisitos{/b}: entender as necessidades reais dos usuários e stakeholders."
+    # developer_requirements "{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders. Do que eles precisam?"
+    developer_requirements "{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders. Do que eles precisam?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:24
 translate english scene_3_reuniao_inicial_f15a2d92:
 
-    # developer_requirements "{b}2. Especificação e documentação{/b}: transformar tudo isso em algo claro para todos."
-    developer_requirements "{b}2. Especificação e documentação{/b}: transformar tudo isso em algo claro para todos."
+    # developer_requirements "{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todos entendam."
+    developer_requirements "{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todos entendam."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:25
 translate english scene_3_reuniao_inicial_ef183a0f:
 
-    # developer_requirements "{b}3. Design e arquitetura{/b}: planejar como o sistema será construído."
-    developer_requirements "{b}3. Design e arquitetura{/b}: planejar como o sistema será construído."
+    # developer_requirements "{b}3. Design e arquitetura{/b}: aqui a gente decide como vai construir o sistema."
+    developer_requirements "{b}3. Design e arquitetura{/b}: aqui a gente decide como vai construir o sistema."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:26
 translate english scene_3_reuniao_inicial_272648d5:
 
-    # developer_requirements "{b}4. Codificação{/b}: escrever o código em si, colocando tudo em prática."
-    developer_requirements "{b}4. Codificação{/b}: escrever o código em si, colocando tudo em prática."
+    # developer_requirements "{b}4. Codificação{/b}: aí a equipe escreve o código que faz isso funcionar."
+    developer_requirements "{b}4. Codificação{/b}: aí a equipe escreve o código que faz isso funcionar."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:27
 translate english scene_3_reuniao_inicial_4282e55c:
 
-    # developer_requirements "{b}5. Testes e validação{/b}: garantir que tudo funciona e é seguro."
-    developer_requirements "{b}5. Testes e validação{/b}: garantir que tudo funciona e é seguro."
+    # developer_requirements "{b}5. Testes e validação{/b}: a gente confere se tudo funciona e se é seguro."
+    developer_requirements "{b}5. Testes e validação{/b}: a gente confere se tudo funciona e se é seguro."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:28
 translate english scene_3_reuniao_inicial_cba6863a:
 
-    # developer_requirements "{b}6. Implantação{/b}: colocar o sistema para rodar e monitorar o uso."
-    developer_requirements "{b}6. Implantação{/b}: colocar o sistema para rodar e monitorar o uso."
+    # developer_requirements "{b}6. Implantação{/b}: a gente põe o sistema no ar e acompanha o uso."
+    developer_requirements "{b}6. Implantação{/b}: a gente põe o sistema no ar e acompanha o uso."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:30
 translate english scene_3_reuniao_inicial_e70031a8:
 
-    # developer_quality "Isso mesmo! Qualidade nasce com bons requisitos e especificações. Sem isso, fica impossível testar direito."
-    developer_quality "Isso mesmo! Qualidade nasce com bons requisitos e especificações. Sem isso, fica impossível testar direito."
+    # developer_quality "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?"
+    developer_quality "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:40
 translate english scene_3_reuniao_inicial_3e91d59b:
@@ -87,8 +87,8 @@ translate english scene_3_reuniao_inicial_3e91d59b:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:42
 translate english scene_3_reuniao_inicial_43090c33:
 
-    # developer_quality "Exatamente. E sempre envolva a equipe em todas etapas! Por exemplo, na elicitação, a gente consulta o roteiro de entrevistas e o formulário dos stakeholders para evitar lacunas."
-    developer_quality "Exatamente. E sempre envolva a equipe em todas etapas! Por exemplo, na elicitação, a gente consulta o roteiro de entrevistas e o formulário dos stakeholders para evitar lacunas."
+    # developer_quality "Isso. A equipe participa de todas as etapas. Na elicitação, por exemplo, a gente confere o roteiro de entrevistas e o formulário dos stakeholders pra ver se faltou alguma coisa."
+    developer_quality "Isso. A equipe participa de todas as etapas. Na elicitação, por exemplo, a gente confere o roteiro de entrevistas e o formulário dos stakeholders pra ver se faltou alguma coisa."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:47
 translate english scene_3_reuniao_inicial_d2fc8840:

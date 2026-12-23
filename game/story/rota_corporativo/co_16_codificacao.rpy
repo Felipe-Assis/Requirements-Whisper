@@ -102,7 +102,7 @@ label co_16_codificacao:
                 show co_legado neutral at corp_pos(620, 0.58)
                 with dissolve
                 co_legado "A hora do Norte. Em 2015 a gente riu, prometeu olhar e não registrou nada."
-                co_legado "Desta vez registra com o causo junto: desde quando, quem reclamou, qual relatório. Aí o problema tem história e tem dono."
+                co_legado "Desta vez anota o causo junto. Desde quando acontece, quem reclamou, qual relatório e com quem ficou o problema."
                 $ add_friendship_point("co_legado", 0.5)
                 hide co_legado
                 with dissolve

@@ -56,7 +56,7 @@ label favor_historia_catalogo(etapa="preparar"):
                 favor_sergio "Saiu a peça, mudo o cartão. Antes de achar o troco."
         $ favor_historia_pessoa("sergio", "positive", lugar=SERGIO_BALCAO)
         $ cam25_foco(0.42, 0.2, 1.18, t=1.8)
-        favor_sergio "Esse consigo manter. Se precisar de você para trocar uma palavra, a página envelhece no balcão."
+        favor_sergio "Esse eu consigo manter. Se tiver que te chamar pra trocar uma palavra, a página vai ficar desatualizada."
         $ cam25_sai()
         menu (tipo="conversa"):
             "Conferir estados e entregar a revisão a Sérgio":

@@ -174,7 +174,7 @@ label co_16b_chamado:
     co_dev "Justo. E o provedor da nuvem, não viu milhares de nomes saindo?"
     show co_qualidade ilha_neutral at corp_tela
     $ corp_foco("co_qualidade", 1.14)
-    co_qualidade "O provedor cuida do prédio. Quem entra com a nossa chave é problema nosso."
+    co_qualidade "O provedor cuida da infraestrutura. A gente controla quem usa as nossas credenciais."
     $ cam25_sai()
     return
 

@@ -63,8 +63,8 @@ translate english scene_2_escritorio_cc8efd37:
 # game/story/act1_descoberta/scene_2_escritorio.rpy:65
 translate english scene_2_escritorio_0062e3f4:
 
-    # developer_project "Sou direto: se precisar de algo sobre modelagem ou banco, é só chamar. Estamos desenhando uma arquitetura robusta pro ByeByeFumo."
-    developer_project "Sou direto: se precisar de algo sobre modelagem ou banco, é só chamar. Estamos desenhando uma arquitetura robusta pro ByeByeFumo."
+    # developer_project "Se tiver dúvida de modelagem ou banco, me chama. Estou ajudando a desenhar a arquitetura do ByeByeFumo."
+    developer_project "Se tiver dúvida de modelagem ou banco, me chama. Estou ajudando a desenhar a arquitetura do ByeByeFumo."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:73
 translate english scene_2_escritorio_07531bbe:
@@ -87,8 +87,8 @@ translate english scene_2_escritorio_b85610d0:
 # game/story/act1_descoberta/scene_2_escritorio.rpy:84
 translate english scene_2_escritorio_aa2c011e:
 
-    # developer_ai "E aí! Sou fissurado em IA, machine learning e inovação. Se tiver uma ideia maluca, me chama. Bora revolucionar esse sistema juntos, do requisito ao deploy!"
-    developer_ai "E aí! Sou fissurado em IA, machine learning e inovação. Se tiver uma ideia maluca, me chama. Bora revolucionar esse sistema juntos, do requisito ao deploy!"
+    # developer_ai "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama. Quero ver se dá pra testar aqui!"
+    developer_ai "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama. Quero ver se dá pra testar aqui!"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:91
 translate english scene_2_escritorio_c09a81d5:
@@ -99,8 +99,8 @@ translate english scene_2_escritorio_c09a81d5:
 # game/story/act1_descoberta/scene_2_escritorio.rpy:93
 translate english scene_2_escritorio_a933aa93:
 
-    # developer_security "Oi, sou o responsável por garantir que tudo esteja seguro. Checklist, logs, criptografia... Pode confiar, seus dados (e os dos pacientes) estarão protegidos."
-    developer_security "Oi, sou o responsável por garantir que tudo esteja seguro. Checklist, logs, criptografia... Pode confiar, seus dados (e os dos pacientes) estarão protegidos."
+    # developer_security "Oi, eu cuido da segurança. A gente usa checklist, logs e criptografia pra proteger os seus dados e os dos pacientes."
+    developer_security "Oi, eu cuido da segurança. A gente usa checklist, logs e criptografia pra proteger os seus dados e os dos pacientes."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:100
 translate english scene_2_escritorio_5bb61226:

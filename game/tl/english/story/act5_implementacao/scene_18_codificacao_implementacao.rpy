@@ -129,14 +129,14 @@ translate english scene_18_codificacao_implementacao_8afc532b:
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:106
 translate english scene_18_codificacao_implementacao_64b18b31:
 
-    # developer_quality "Ótimo trabalho, [player_name]! Código limpo e bem testado é sinal de equipe madura."
-    developer_quality "Ótimo trabalho, [player_name]! Código limpo e bem testado é sinal de equipe madura."
+    # developer_quality "Gostei do seu código, [player_name]. Ficou limpo e bem testado. Eu escrevi um teste diferente pra esse caso. Quer comparar?"
+    developer_quality "Gostei do seu código, [player_name]. Ficou limpo e bem testado. Eu escrevi um teste diferente pra esse caso. Quer comparar?"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:136
 translate english scene_18_codificacao_implementacao_586fc5c5:
 
-    # developer_ai "Se quiser automatizar build e deploy, me chama! Podemos otimizar o processo juntos."
-    developer_ai "Se quiser automatizar build e deploy, me chama! Podemos otimizar o processo juntos."
+    # developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
+    developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:139
 translate english scene_18_codificacao_implementacao_9bbd94e9:

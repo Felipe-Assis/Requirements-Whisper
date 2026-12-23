@@ -469,7 +469,7 @@ label im_saude_fio_developer_project_2:
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     developer_project "Prontuário não se sobrescreve. Cada mudança vira uma versão nova. A antiga continua lá."
     developer_project "Se alguém perguntar daqui a um ano 'o que a médica sabia naquele dia?', a resposta tem que existir."
-    developer_project "Em prontuário, apagar é mentir sobre o passado."
+    developer_project "Se apagar do prontuário, depois ninguém sabe o que aconteceu."
     $ cam25_sai()
     "{i}Ele volta para a tela. Para [NOME_DEVELOPER_PROJECT], foi uma conversa longa.{/i}"
     hide developer_project

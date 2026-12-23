@@ -202,7 +202,7 @@ label st_14_lampada:
             with dissolve
             $ cam25_foco(0.80, 0.34, 1.08, t=1.6)
             "{i}Davi vai guardar a escada, e Vinícius volta para perto da mesa.{/i}"
-            st_ceo "Luz de novo! Essa vai para o próximo pitch: a gente acha o problema antes de a pizza chegar."
+            st_ceo "Voltou! Vou contar essa no próximo pitch. A gente resolveu antes de a pizza chegar!"
             $ cam25_foco(0.50, 0.36, 1.10, t=1.6)
             st_techlead "Procurar defeito em programa é igual. A versão de segunda funciona, a de sexta não. Testa a de quarta."
             st_techlead "Leva a queimada, se quiser. Eu guardo a minha primeira até hoje."

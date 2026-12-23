@@ -13,7 +13,7 @@ label favor_historia_portfolio(etapa="preparar"):
         "{i}No corredor da Galeria Estação, o ventilador faz a ponta do cartaz bater no expositor.{/i}"
         "{i}[NOME_FAVOR_NARA], ilustradora, está meio escondida atrás da própria banca, com um caderno dobrado na mão e tinta violeta na unha.{/i}"
         $ favor_historia_pessoa("nara", "positive", lugar=NARA_BANCA)
-        favor_nara "Essa arara é muito sociável. Fez amizade com todo mundo que passa. Só que agora acham que só faço bicho para estampa."
+        favor_nara "Quem passa aqui sempre para pra ver essa arara. O problema é que agora acham que eu só desenho bicho pra estampa."
         call convivencia_trocar_contato("favor_nara")
         $ favor_historia_pessoa("nara", "neutral", lugar=NARA_BANCA)
         # Ela só sai de trás da arara quando mostra a página: a câmera chega perto junto.
@@ -32,7 +32,7 @@ label favor_historia_portfolio(etapa="preparar"):
         $ renpy.hide("favor_pessoa")
         with None
         $ cg_mostrar("favor_portfolio")
-        favor_nara "Gosto da arara. Só não quero morar dentro do bico pelo resto da vida."
+        favor_nara "Eu gosto da arara. Só queria que vissem os outros desenhos também."
         $ cg_retirar(animar=False)
         $ favor_historia_pessoa("nara", "neutral", lugar=NARA_BANCA)
         with g3_passagem
@@ -44,7 +44,7 @@ label favor_historia_portfolio(etapa="preparar"):
         $ favor_escolher("portfolio", "abertura", _return)
         $ cam25_foco(0.58, 0.2, 1.14, t=1.8)
         if _return == "tema":
-            favor_nara "Agora parece minha voz quando esqueço de ficar com vergonha. A arara continua empregada, com expediente menor."
+            favor_nara "Agora parece que sou eu falando, sem aquela vergonha toda. E a arara ainda aparece, só que menos."
         else:
             favor_nara "Vão ver o erro primeiro. Está bem. Só escreve ‘duas tentativas’. Eu ainda gosto das duas."
         menu (tipo="conversa"):

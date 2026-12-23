@@ -23,10 +23,10 @@ label joice_cel_sa_s2:
     call mensagem_recebida_entrada("joice") from _jc_sa_s2
     show joice portrait at retrato_remoto
     "{i}[NOME_JOICE] manda a foto de um bilhete de cliente. Está escrito: quero uma saia prática.{/i}"
-    joice "(mensagem) Prática. Você que passa o dia nisso: prática é o quê? Bolso? Não amassar? Vestir com uma mão só?"
+    joice "(mensagem) Vc que passa o dia nisso, me ajuda. Saia prática é o quê? Ter bolso? Não amassar? Dar pra vestir com uma mão só?"
     menu (tipo="conversa"):
         "Sugerir que ela pergunte quando a última saia atrapalhou":
-            joice "(mensagem) Perguntei. Ela pedala. A outra saia prendeu na corrente. Eu ia pôr quatro bolsos e mandar a mulher para o hospital."
+            joice "(mensagem) Perguntei. Ela pedala e a outra saia prendeu na corrente. E eu aqui pensando em botar quatro bolsos 😅"
         "Responder que é o tipo de palavra que vocês circulam em vermelho":
             joice "(mensagem) Circulei. Ela viu e contou que pedala e que a outra saia prendeu na corrente. Viva a caneta vermelha."
     hide joice
@@ -95,9 +95,9 @@ label joice_cel_sa_s6:
     joice "(enquete) Tecido caro, molde novo. Opção um: cortar logo. Opção dois: testar primeiro no lençol velho."
     menu (tipo="conversa"):
         "Votar no lençol velho":
-            joice "(mensagem) Ganhou o lençol. A manga ficou curta. No lençol. Obrigada, democracia."
+            joice "(mensagem) Ganhou o lençol. Ainda bem, pq a manga ficou curta 😅"
         "Votar em cortar logo":
-            joice "(mensagem) Voto registrado e ignorado. A manga ficou curta. No lençol. Você ainda tem a minha amizade."
+            joice "(mensagem) Desculpa, ignorei seu voto 😅 Testei no lençol e a manga ficou curta. A amizade continua, né?"
     hide joice
     return
 
@@ -110,10 +110,10 @@ label joice_cel_st_s2:
     $ joice_celular["st_s2"] = True
     call mensagem_recebida_entrada("joice") from _jc_st_s2
     show joice portrait at retrato_remoto
-    joice "(mensagem) Perguntei a cinco amigas se elas usariam a minha capa de chuva. Cinco sins. Estou rica?"
+    joice "(mensagem) Perguntei pra cinco amigas se usariam minha capa de chuva. As cinco disseram que sim. Já tô rica? 😅"
     menu (tipo="conversa"):
         "Perguntar o que elas vestiram na última chuva":
-            joice "(mensagem) Três correram. Uma usou sacola de mercado. A outra nem saiu de casa. Ninguém citou capa. Que pergunta desagradável. Obrigada."
+            joice "(mensagem) Três correram, uma usou sacola de mercado e a outra nem saiu. Ninguém falou em capa. Não gostei da resposta, mas valeu por perguntar 😅"
         "Responder que amigas dizem sim para tudo":
             joice "(mensagem) Dizem mesmo. Perguntei então o que elas vestiram na última chuva. Uma usou sacola de mercado. A sacola é a minha concorrente."
     hide joice
@@ -161,7 +161,7 @@ label joice_cel_st_s4:
     call mensagem_recebida_entrada("joice") from _jc_st_s4
     show joice portrait at retrato_remoto
     "{i}Na hora do almoço aparece ‘mensagem apagada’. Depois outra. Na terceira, ela desiste de apagar.{/i}"
-    joice "(mensagem) Dividi um metro de fita em três. Deu 33,3. Cortei 33, 33 e 33. Sobrou um centímetro, e eu estou há dez minutos procurando de quem ele é."
+    joice "(mensagem) Dividi um metro de fita em três. Deu 33,3. Cortei 33, 33 e 33. Faz dez minutos que tô tentando decidir qual das três vai levar o centímetro que sobrou"
     menu (tipo="conversa"):
         "É de um dos três, e você anota de qual":
             joice "(mensagem) Tá. Vou escolher um antes que eles briguem 😅"
@@ -189,9 +189,9 @@ label joice_cel_st_s5:
     joice "(mensagem) Quatrocentas e doze! Sabe quantas pessoas perguntaram o tamanho? Duas. Uma era a minha tia."
     menu (tipo="conversa"):
         "Perguntar qual dos números paga o tecido":
-            joice "(mensagem) O dois. O quatrocentos e doze só aquece. Vou responder à minha tia."
+            joice "(mensagem) As duas perguntas. Adorei as 412 curtidas, mas vou responder à minha tia"
         "Comemorar as curtidas e as duas perguntas":
-            joice "(mensagem) Comemorei as duas coisas em ordem de tamanho. Depois respondi às perguntas, que é a parte que vira jaqueta."
+            joice "(mensagem) Comemorei as 412 curtidas e as duas perguntas tb. Aí fui responder. Vai que alguém encomenda a jaqueta"
     hide joice
     return
 
@@ -217,7 +217,7 @@ label joice_cel_co_s2:
     joice "(mensagem) Achei! Foi uma senhora que ainda mora aqui perto. O tecido daquela época esticava. O de hoje não estica. Posso parar."
     show co_legado neutral
     co_legado "Agora sim. E ela apaga o recado ou escreve embaixo?"
-    joice "(mensagem) Escrevi embaixo. Com data. Quem é esse senhor? Ele parece um molde que fala."
+    joice "(mensagem) Anotei embaixo, com data. Quem é esse senhor? Parece que conhece o molde melhor que eu 😅"
     $ cam25_sai()
     co_legado "Vou aceitar como elogio."
     hide joice
@@ -243,7 +243,7 @@ label joice_cel_co_s3:
         "É só uma festa":
             joice "(mensagem) Foi o que ela disse! Com essas palavras."
             co_dev "Até você, [player_name]?"
-    co_dev "É assim que começa. ‘Só este fim de semana.’ Quando você vê, tem oito anos e ninguém pode sentar."
+    co_dev "É assim que começa. ‘Só este fim de semana.’ Quando você vê, já estão usando o protótipo há oito anos."
     $ cam25_sai()
     joice "(mensagem) Vou esconder o vestido. E dizer que um menino do seu trabalho ficou muito nervoso."
     hide joice

@@ -61,7 +61,7 @@ label convivencia_nina_cafe:
         favor_nina "Aliás, combinei de repetir o braço uma vez só, devagar, e foi só uma. Hoje o único movimento dele é alcançar a vitrine."
     elif cv_lembranca == "relato":
         favor_nina "Aliás, gostei de só poder contar onde a roupa puxava, sem levantar o braço de novo. Hoje ele só vai até a vitrine."
-    favor_nina "E você? Conseguiu ter algum pedaço da semana que não virou tarefa? Não precisa trazer nada pronto para sentar aqui."
+    favor_nina "E você, conseguiu descansar um pouco essa semana? Pode sentar aqui mesmo sem ter terminado nada."
     "{i}Você conta uma coisa pequena do seu dia. Ela ouve antes de voltar à disputa da vitrine.{/i}"
     return
 
@@ -527,7 +527,7 @@ label convivencia_joana_cafe:
 
 label convivencia_rayane_orla:
     "{i}[NOME_ST_NPC_RAYANE] está sentada na mureta da orla, com a bicicleta encostada ao lado.{/i}"
-    st_npc_rayane "A bicicleta está descansando e eu estou acompanhando. Hoje não tem entrega me esperando no fim desse caminho."
+    st_npc_rayane "Hoje eu deixei a bicicleta de lado e vim descansar um pouco. Não tenho entrega pra fazer."
     $ g2_passeio_camera("rayane_orla", 1)
     menu (tipo="conversa"):
         "Você ainda gosta de pedalar por passeio?":
@@ -541,11 +541,12 @@ label convivencia_rayane_orla:
 
 label convivencia_italo_cafe:
     "{i}[NOME_ST_NPC_ITALO] está na fila do café, ainda com a mochila da aula, e guarda um lugar para você.{/i}"
-    st_npc_italo "Acabou a aula e eu ainda estava pensando na última discussão. Resolvi alimentar o cérebro antes de continuar debatendo sozinho."
+    st_npc_italo "Saí da aula e continuei pensando na discussão. Aí bateu a fome. Vou comer antes de voltar a discutir sozinho."
     $ g2_passeio_camera("italo_cafe", 1)
     menu (tipo="conversa"):
         "Conseguiu chegar a alguma conclusão?":
             st_npc_italo "Que eu devia ter feito uma pergunta em vez de ensaiar cinco respostas na cabeça. Semana que vem eu tento de novo."
+            st_npc_italo "Posso pensar um pouco e te responder depois? Se eu tentar falar agora, vou esquecer a pergunta que eu queria fazer."
         "Escolheu um lanche ou continua discutindo as opções?":
             st_npc_italo "Fui descoberto. Vou pegar o primeiro que eu estava com vontade de comer, antes de inventar outra reunião."
     $ g2_passeio_camera("italo_cafe", 2)

@@ -722,7 +722,7 @@ class ConvivenciaTests(unittest.TestCase):
     def test_despedidas_novas_conservam_abertura_e_fala_neutra(self):
         texto = (ROOT / "game/story/intermissoes/convivencia.rpy").read_text(encoding="utf-8-sig")
         esperado = {
-            "nina_cafe": ("compara dois salgados na vitrine", "E você? Conseguiu ter algum pedaço da semana"),
+            "nina_cafe": ("compara dois salgados na vitrine", "E você, conseguiu descansar um pouco essa semana?"),
             "nina_cine": ("Hoje escolho pelo filme.", "Ter vontade de ir e ter ingresso são duas etapas diferentes."),
             "guto_praca": ("Eu vinha só ler um capítulo.", "Se conhecer um livro curto, me indica depois."),
             "guto_cine": ("Hoje eu escolhi a sessão.", "Mandar um áudio para o grupo errado"),

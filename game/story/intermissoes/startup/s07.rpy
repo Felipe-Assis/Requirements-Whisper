@@ -259,6 +259,7 @@ label im_startup_s7_conversar_st_ceo:
     st_ceo "E já avisou o grupo da família inteira. Tem tia que vai assistir pela transmissão e comentar em tempo real!"
     show st_ceo neutral
     st_ceo "Quando eu quase larguei a faculdade, foi ela que fez a conta do que faltava no mês. Num caderno, à mão."
+    st_ceo "Eu nasci em Campinas. Quando volto lá, ela ainda me mostra o caderno onde fazia as contas da minha bolsa."
     st_ceo "No fundo, o GranaGo é aquele caderno. Só que não perde a página!"
     hide st_ceo
     with dissolve

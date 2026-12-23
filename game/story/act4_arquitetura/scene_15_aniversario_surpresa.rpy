@@ -192,7 +192,7 @@ label scene_15_shiu:
     developer_coding "Eu seguro ele no corredor. Vou perguntar do teclado novo: rende dez minutos, fácil."
     hide developer_coding
     with dissolve
-    developer_quality "Me ajuda a esconder todo mundo? Depois a gente confere com os olhos dele: da porta e do bebedouro."
+    developer_quality "Me ajuda a esconder todo mundo? Depois a gente olha da porta e do bebedouro pra ver se ele vai enxergar alguém."
     menu (tipo="conversa"):
         "Esconder a equipe com [NOME_DEVELOPER_QUALITY].":
             hide developer_quality

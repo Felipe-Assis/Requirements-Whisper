@@ -10,8 +10,8 @@ label joice_apresentacao:
         "Ouvir a mensagem de [NOME_JOICE]":
             show screen joice_mensagem_abertura
             with dissolve
-            joice "(mensagem) Hoje é o dia das candidaturas, né? Estou torcendo por você. Escolhe uma coisa que dê vontade de conhecer, não só um título bonito."
-            joice "(mensagem) Eu vou passar a semana montando uns estudos de roupa. Se os dois sobreviverem aos próprios rascunhos, a gente toma um café."
+            joice "(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Escolhe pelo que vc quer conhecer, não só pelo nome bonito da vaga."
+            joice "(mensagem) Vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?"
             "{i}Você responde com um coração e um 'depois te conto'. Não é promessa de acertar tudo. É ter para quem contar.{/i}"
             hide screen joice_mensagem_abertura
             with dissolve

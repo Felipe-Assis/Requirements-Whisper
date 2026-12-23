@@ -82,7 +82,7 @@ label scene_16_reuniao_gerenciamento:
     show developer_ai positive at sa_lugar(right_zoom)
     with corte_com_gente
     $ cam25_foco(0.33, 0.34, 1.18, t=4.0)
-    developer_coding "Só não esqueçam de reservar tempo para code review! Melhor ajustar agora do que apagar incêndio depois."
+    developer_coding "Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora."
     $ cam25_sai()
     developer_ai "Se quiserem, posso automatizar parte do acompanhamento do progresso com scripts e alertas."
     hide developer_coding
@@ -183,7 +183,7 @@ label scene_16_reuniao_gerenciamento:
     show developer_management thinking at sa_lugar(right_zoom)
     $ cam25_foco(0.5, 0.36, 1.12, t=6.0)
     developer_requirements "Gostei das ideias de hoje. Cronograma atualizado, riscos mapeados e time motivado."
-    developer_management "Agora é garantir o foco e manter o ritmo. Se precisar de apoio, estou sempre por aqui para alinhar ou destravar qualquer pendência."
+    developer_management "Vamos manter esse ritmo. Se alguma coisa travar, me chama que eu vejo com quem a gente pode resolver."
     hide developer_management
     hide developer_requirements
     show developer_quality positive at sa_lugar(center_zoom)

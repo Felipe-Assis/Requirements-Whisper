@@ -120,7 +120,7 @@ label st_05_entrevista:
         "Troco por \"moderno e intuitivo\", que soa mais profissional.":
             $ st_decidir("st_d05_ambiguidade", False)
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "(baixinho) Trocou um adjetivo por dois. O resultado esperado continua sem nome."
+            st_mentora "(baixinho) Tá, e o que a Bia tem que conseguir fazer no aplicativo pra gente dizer que ficou fácil?"
             menu (tipo="trabalho", questao="st_d05_ambiguidade"):
                 "Como você pergunta de novo?"
                 "O que precisa acontecer para o problema que você contou não se repetir?" (ajuda=True, orientacao=_("Perguntar qual tarefa precisa ser possível transforma a palavra fácil em um resultado observável. A equipe pode então propor e testar uma solução ligada ao problema relatado.")):

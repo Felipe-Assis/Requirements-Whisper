@@ -9,8 +9,8 @@ translate english scene_20_deploy_final_4cc5659b:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:14
 translate english scene_20_deploy_final_ed5d3359:
 
-    # developer_management "Atenção, equipe! Chegou o grande momento. Vamos garantir que tudo esteja em ordem antes de ir para produção."
-    developer_management "Atenção, equipe! Chegou o grande momento. Vamos garantir que tudo esteja em ordem antes de ir para produção."
+    # developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
+    developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:17
 translate english scene_20_deploy_final_8869f259:
@@ -75,8 +75,8 @@ translate english scene_20_deploy_final_1365706c:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:61
 translate english scene_20_deploy_final_a9c47287:
 
-    # developer_project "Responsabilidade é tudo! Melhor prevenir do que perder dados. Tenha rotina de restore testado."
-    developer_project "Responsabilidade é tudo! Melhor prevenir do que perder dados. Tenha rotina de restore testado."
+    # developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software."
+    developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:65
 translate english scene_20_deploy_final_4c7acfa0:
@@ -183,8 +183,8 @@ translate english scene_20_deploy_final_a13ada31:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:151
 translate english scene_20_deploy_final_a7d41de1:
 
-    # developer_quality "Ótima decisão! Mais vale um sistema seguro do que um deploy apressado. Avise os stakeholders da nova previsão de entrega."
-    developer_quality "Ótima decisão! Mais vale um sistema seguro do que um deploy apressado. Avise os stakeholders da nova previsão de entrega."
+    # developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão de entrega."
+    developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão de entrega."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:154
 translate english scene_20_deploy_final_9fcc3b35:
@@ -201,8 +201,8 @@ translate english scene_20_deploy_final_cc2cd9f5:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:164
 translate english scene_20_deploy_final_47662cc5:
 
-    # developer_quality "Qualidade até o fim! Vocês mostraram o que é Engenharia de Software na prática."
-    developer_quality "Qualidade até o fim! Vocês mostraram o que é Engenharia de Software na prática."
+    # developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software."
+    developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:165
 translate english scene_20_deploy_final_4ac0fcac:

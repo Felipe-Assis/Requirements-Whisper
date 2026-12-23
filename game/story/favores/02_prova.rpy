@@ -42,9 +42,9 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ favor_escolher("prova", "estudo", _return)
         $ cam25_foco(0.42, 0.28, z=1.16, t=1.6, desfoque=4.0)
         if _return == "descanso":
-            favor_colega "Hoje eu também já estou discutindo com a minha letra. Vamos fechar."
+            favor_colega "Hoje nem eu estou entendendo a minha letra. Vamos fechar?"
         else:
-            favor_colega "Agora tenho uma pergunta para procurar, em vez de seis confirmações iguais."
+            favor_colega "Agora eu sei o que perguntar. Antes eu só lia ‘confirmar com a pessoa’ seis vezes."
         $ favor_retornar("prova", "preparar")
     elif etapa == "evento":
         # Do outro lado da mesa, de pé: é ela quem recolhe a folha.

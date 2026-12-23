@@ -73,10 +73,10 @@ testsuite evolucao25d_capturas:
         advance until "Olá! Pode contar comigo"
         pause 0.6
         $ ev_foto("5-robert")
-        advance until "E aí! Sou fissurado"
+        advance until "E aí! Eu trabalho com IA"
         pause 2.0
         $ ev_foto("6-lucas")
-        advance until "Oi, sou o responsável por garantir"
+        advance until "Oi, eu cuido da segurança"
         pause 1.2
         $ ev_foto("7-seguranca")
         advance until "Logo você vai participar"

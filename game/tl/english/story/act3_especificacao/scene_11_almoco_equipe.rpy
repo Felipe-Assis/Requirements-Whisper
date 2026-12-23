@@ -207,8 +207,8 @@ translate english scene_11_almoco_equipe_5d1cb5d4:
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:182
 translate english scene_11_almoco_equipe_7d198a04:
 
-    # developer_quality "Todo mundo já viu algum perrengue. Aprendizado de campo é valioso demais!"
-    developer_quality "Todo mundo já viu algum perrengue. Aprendizado de campo é valioso demais!"
+    # developer_quality "Quem aqui nunca passou um perrengue desses? Eu aprendi bastante assim."
+    developer_quality "Quem aqui nunca passou um perrengue desses? Eu aprendi bastante assim."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:185
 translate english scene_11_almoco_equipe_7836dc50:

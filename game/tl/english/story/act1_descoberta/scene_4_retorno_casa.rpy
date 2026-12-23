@@ -33,8 +33,8 @@ translate english scene_4_retorno_casa_39927bd5:
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:39
 translate english scene_4_retorno_casa_d61f65c7:
 
-    # developer_requirements "(mensagem pelo app) Olá, [player_name]! Parabéns pelo seu primeiro dia! Se precisar de qualquer coisa, pode contar comigo. Amanhã começamos a preparar as entrevistas com os stakeholders. Inclusive, não esquece de revisar o questionário clínico que está no drive da equipe!"
-    developer_requirements "(mensagem pelo app) Olá, [player_name]! Parabéns pelo seu primeiro dia! Se precisar de qualquer coisa, pode contar comigo. Amanhã começamos a preparar as entrevistas com os stakeholders. Inclusive, não esquece de revisar o questionário clínico que está no drive da equipe!"
+    # developer_requirements "(mensagem pelo app) Oi, [player_name]! Parabéns pelo primeiro dia 🙂 Se precisar, me chama. Amanhã a gente começa a preparar as entrevistas com os stakeholders. Dá uma revisada no questionário clínico que está no drive da equipe?"
+    developer_requirements "(mensagem pelo app) Oi, [player_name]! Parabéns pelo primeiro dia 🙂 Se precisar, me chama. Amanhã a gente começa a preparar as entrevistas com os stakeholders. Dá uma revisada no questionário clínico que está no drive da equipe?"
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:40
 translate english scene_4_retorno_casa_f89e8a78:

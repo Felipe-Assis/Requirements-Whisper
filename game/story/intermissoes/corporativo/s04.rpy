@@ -128,7 +128,7 @@ label im_corporativo_s4_conversar_co_mentora:
     co_mentora "Um dia um analista levou uma folha: para caber o nosso pedido, saía isso e isso. Pela primeira vez, a central aceitou esperar."
     show co_mentora neutral at corp_pos(1060, 0.56)
     $ corp_foco("co_mentora", 1.18, t=1.8)
-    co_mentora "Quem diz só \"não cabe\" perde a conversa. Quem mostra o que sai para caber, ganha um acordo."
+    co_mentora "Se a gente só disser que não cabe, a conversa para aí. Mostra o que teria que sair e vê se eles concordam."
     hide co_mentora
     with dissolve
     $ cam25_sai()

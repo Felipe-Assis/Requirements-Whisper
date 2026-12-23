@@ -238,7 +238,7 @@
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "constrangimento",
-   "text": "[player_name], que bom que você passou. Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.",
+   "text": "[player_name], que bom que você passou. Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe.",
    "reason": "A caixa da atividade 'desmente' o anúncio pequeno que ela fez."
   },
   {
@@ -262,7 +262,7 @@
    "speaker": "favor_nara",
    "character": "favor_nara",
    "emote": "alegria",
-   "text": "Agora parece minha voz quando esqueço de ficar com vergonha. A arara continua empregada, com expediente menor.",
+   "text": "Agora parece que sou eu falando, sem aquela vergonha toda. E a arara ainda aparece, só que menos.",
    "reason": "Reconhece a própria voz no texto revisado."
   },
   {

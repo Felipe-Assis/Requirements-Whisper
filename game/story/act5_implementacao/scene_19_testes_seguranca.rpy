@@ -123,7 +123,7 @@ label scene_19_testes_seguranca:
                     $ checklist_opcoes.remove("backup")
                     show developer_test positive at sa_lugar(right_zoom2)
                     with dissolve
-                    developer_test "Testou o backup? Simular restauração é obrigatório! Melhor prevenir do que remediar."
+                    developer_test "E a restauração, testou também? Tem que simular pra saber se o backup funciona."
                     if not pista_tem("saude_p_backup"):
                         "{i}A cópia abre no ambiente de teste com todas as fichas.{/i}"
                     hide developer_test with dissolve

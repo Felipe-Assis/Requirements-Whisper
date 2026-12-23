@@ -26,7 +26,7 @@ label co_17_testes_seguranca:
     with dissolve
     $ corp_foco(0.30, 1.18, t=2.0, y=0.42, desfoque=0)
     co_qualidade "Cinco: carga do pico das nove, com 1.500 usuários. Seis: regressão."
-    co_qualidade "Cada bloco tem dono, data e evidência. Se não está registrado, não aconteceu."
+    co_qualidade "Cada bloco tem responsável, data e evidência. Sem o registro, como eu vou conferir?"
     $ cam25_sai()
     show co_qualidade neutral at corp_pos(1010, 0.64)
     $ corp_foco("co_dev", 1.14)

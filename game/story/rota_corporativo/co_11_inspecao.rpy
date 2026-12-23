@@ -139,7 +139,7 @@ label co_11_inspecao:
     show co_qualidade neutral at corp_pos(1480, 0.62)
     with dissolve
     $ corp_foco("co_qualidade", 1.12)
-    co_qualidade "Registrado. RF-03 ganha uma exceção com dona, motivo e data. Agora as duas regras falam a mesma língua."
+    co_qualidade "Registrei a exceção da RF-03, com responsável, motivo e data. Agora uma regra não contradiz a outra."
     $ cam25_sai()
     call vn_reacao_corporativo from _vn_corporativo_regra
 

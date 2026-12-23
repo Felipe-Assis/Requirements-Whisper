@@ -162,21 +162,21 @@
   },
   {
     "character": "favor_nara",
-    "text": "Gosto da arara. Só não quero morar dentro do bico pelo resto da vida.",
+    "text": "Eu gosto da arara. Só queria que vissem os outros desenhos também.",
     "reaction": "risadinha",
     "reason": "Direção: humor sobre morar no bico da arara.",
     "source": "game/story/favores/10_portfolio.rpy:35"
   },
   {
     "character": "favor_nara",
-    "text": "Agora parece minha voz quando esqueço de ficar com vergonha. A arara continua empregada, com expediente menor.",
+    "text": "Agora parece que sou eu falando, sem aquela vergonha toda. E a arara ainda aparece, só que menos.",
     "reaction": "risada_curta",
     "reason": "Direção: humor da arara empregada com expediente menor.",
     "source": "game/story/favores/10_portfolio.rpy:47"
   },
   {
     "character": "favor_helena",
-    "text": "[player_name], que bom que você passou. Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.",
+    "text": "[player_name], que bom que você passou. Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe.",
     "reaction": "risadinha",
     "reason": "Direção: caixa desmente o tamanho pequeno da atividade.",
     "source": "game/story/favores/01_mostra.rpy:23"
@@ -190,7 +190,7 @@
   },
   {
     "character": "favor_bento",
-    "text": "Ela está fazendo alguma coisa, não esperando alguém decidir a vida inteira pela foto. Não vamos demitir o focinho, só mudar de lugar.",
+    "text": "Nessa foto dá pra ver o que ela está fazendo. Vamos usar essa primeiro? A do focinho pode vir depois.",
     "reaction": "risada_curta",
     "reason": "Direção: brincadeira de não demitir o focinho.",
     "source": "game/story/favores/14_animais.rpy:64"
@@ -204,14 +204,14 @@
   },
   {
     "character": "favor_nara",
-    "text": "Essa arara é muito sociável. Fez amizade com todo mundo que passa. Só que agora acham que só faço bicho para estampa.",
+    "text": "Quem passa aqui sempre para pra ver essa arara. O problema é que agora acham que eu só desenho bicho pra estampa.",
     "reaction": "risadinha",
     "reason": "Direção: humor sobre a arara sociável que fez amizade com todos os visitantes.",
     "source": "game/story/favores/10_portfolio.rpy:16"
   },
   {
     "character": "developer_quality",
-    "text": "Isso mesmo! Qualidade nasce com bons requisitos e especificações. Sem isso, fica impossível testar direito.",
+    "text": "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?",
     "reaction": "concordancia",
     "reason": "Confirma a explicação da colega sobre as fases e a relação com a qualidade.",
     "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:44"
@@ -715,7 +715,7 @@
   },
   {
     "character": "favor_sergio",
-    "text": "Esse consigo manter. Se precisar de você para trocar uma palavra, a página envelhece no balcão.",
+    "text": "Esse eu consigo manter. Se tiver que te chamar pra trocar uma palavra, a página vai ficar desatualizada.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a rotina de manutenção escolhida; não implica loja ou compra publicadas.",
     "source": "game/story/favores/11_catalogo.rpy:59"
@@ -1508,7 +1508,7 @@
     "text": "Senta um pouco? Prometo uma conversa que não vale nota.",
     "reaction": "risadinha",
     "reason": "Prometo uma conversa que não vale nota.",
-    "source": "game/story/intermissoes/convivencia.rpy:552",
+    "source": "game/story/intermissoes/convivencia.rpy:553",
     "curation": "e7-20261114"
   },
   {

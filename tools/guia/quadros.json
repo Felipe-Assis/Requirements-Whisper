@@ -2032,7 +2032,7 @@
   "linha": 37,
   "hora": "12:30",
   "quem": "Nina",
-  "fala": "Aqui puxa quando levanto o braço. Parada, gosto. Sentada, fico tentando fazer a roupa parar de reclamar.",
+  "fala": "Aqui puxa quando levanto o braço. Em pé, parada, eu gosto. Quando sento, tenho que ficar ajeitando a roupa.",
   "cena": {
    "joice": "",
    "favor_nina": "explicando",
@@ -2612,7 +2612,7 @@
   "linha": 20,
   "hora": "15:20",
   "quem": "Nara",
-  "fala": "Gosto da arara. Só não quero morar dentro do bico pelo resto da vida.",
+  "fala": "Eu gosto da arara. Só queria que vissem os outros desenhos também.",
   "cena": {
    "servico_local": "",
    "bg": "favor_galeria_corredor",
@@ -3172,7 +3172,7 @@
   "linha": 83,
   "hora": "13:50",
   "quem": "Lucas",
-  "fala": "E aí! Sou fissurado em IA, machine learning e inovação. Se tiver uma ideia maluca, me chama. Bora revolucionar esse sistema juntos, do requisito ao deploy!",
+  "fala": "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama. Quero ver se dá pra testar aqui!",
   "cena": {
    "developer_ai": "positive",
    "cena_olhar_adereco": "",
@@ -4435,7 +4435,7 @@
   "linha": 156,
   "hora": "19:25",
   "quem": "Lucas",
-  "fala": "Se quiser automatizar build e deploy, me chama! Podemos otimizar o processo juntos.",
+  "fala": "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem.",
   "cena": {
    "developer_ai": "positive",
    "bg": "escritorio_interior_noite"

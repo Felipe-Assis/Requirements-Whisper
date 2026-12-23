@@ -30,18 +30,18 @@ label scene_3_reuniao_inicial:
     show developer_quality mesa positive at reuniao_perto
     with dissolve
     $ cam25_foco(0.33, 0.32, 1.16)
-    developer_requirements "Vou detalhar as principais etapas para vocês:"
-    developer_requirements "{b}1. Elicitação de requisitos{/b}: entender as necessidades reais dos usuários e stakeholders."
-    developer_requirements "{b}2. Especificação e documentação{/b}: transformar tudo isso em algo claro para todos."
-    developer_requirements "{b}3. Design e arquitetura{/b}: planejar como o sistema será construído."
-    developer_requirements "{b}4. Codificação{/b}: escrever o código em si, colocando tudo em prática."
+    developer_requirements "Quer ver como a gente organiza o trabalho aqui?"
+    developer_requirements "{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders. Do que eles precisam?"
+    developer_requirements "{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todos entendam."
+    developer_requirements "{b}3. Design e arquitetura{/b}: aqui a gente decide como vai construir o sistema."
+    developer_requirements "{b}4. Codificação{/b}: aí a equipe escreve o código que faz isso funcionar."
     $ cam25_foco(0.78, 0.32, 1.16, t=2.5)
-    developer_requirements "{b}5. Testes e validação{/b}: garantir que tudo funciona e é seguro."
-    developer_requirements "{b}6. Implantação{/b}: colocar o sistema para rodar e monitorar o uso."
+    developer_requirements "{b}5. Testes e validação{/b}: a gente confere se tudo funciona e se é seguro."
+    developer_requirements "{b}6. Implantação{/b}: a gente põe o sistema no ar e acompanha o uso."
     $ registrar("saude_reg_ciclo")
     $ cam25_sai()
     $ advance_minutes(6)
-    developer_quality "Isso mesmo! Qualidade nasce com bons requisitos e especificações. Sem isso, fica impossível testar direito."
+    developer_quality "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?"
     $ advance_minutes(2)
 
     # --- Pergunta interativa do jogador ---
@@ -55,7 +55,7 @@ label scene_3_reuniao_inicial:
             developer_requirements "Ótima pergunta! Cada fase tem seu papel para evitar erros e retrabalhos. Quanto mais clareza no início, menos dor de cabeça depois."
             show developer_quality mesa positive at reuniao_meio
             with dissolve
-            developer_quality "Exatamente. E sempre envolva a equipe em todas etapas! Por exemplo, na elicitação, a gente consulta o roteiro de entrevistas e o formulário dos stakeholders para evitar lacunas."
+            developer_quality "Isso. A equipe participa de todas as etapas. Na elicitação, por exemplo, a gente confere o roteiro de entrevistas e o formulário dos stakeholders pra ver se faltou alguma coisa."
             hide developer_quality
         "E se uma etapa não for bem feita, o que pode acontecer?":
             $ add_friendship_point("developer_quality", 1)
