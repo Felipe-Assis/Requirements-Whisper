@@ -4,6 +4,7 @@ Mais novo no topo: data e hora | SHA | o que mudou | arquivos compartilhados toc
 
 | Quando (-03) | SHA | O que mudou | Compartilhados |
 |---|---|---|---|
+| 2026-12-23 17:13 | e193e9cc | Almoço da semana 5 em que Sônia escreve o risoto para o jogador, a receita que Joice cita na semana 7 | `scene_16`, `tests/autopiloto.rpy` (cena obrigatória da Saúde) |
 | 2026-12-23 14:22 | 38ff3757 | Conferência de quem está em cena no teste dos encontros | nenhum |
 | 2026-12-23 14:18 | 15e5a1ae | Ilustração de Sônia e Joice em 16:9, com as cabeças dentro da tela | nenhum |
 | 2026-12-23 14:10 | 9e1ef49c | Decisão do dono: Sônia no lugar de Joseph na cozinha, com Joice; Vinícius e Kauã passam a conversar com o jogador, sem Joice. Ilustração nova `encontro_sonia`; saem `joice_visita_joseph` e `joice_visita_kaua`. `joice_visitas.rpy` vira `encontros_semana7.rpy` | `cgs.rpy`, `scene_19`, `st_17`, `co_17` |
@@ -15,6 +16,7 @@ Mais novo no topo: data e hora | SHA | o que mudou | arquivos compartilhados toc
 | Cena | Semana | Gancho | Plano |
 |---|---|---|---|
 | Joseph e o defeito na biblioteca do Renan | 4 | `scene_14`, depois da reunião | `escritorio_tarde_quadro`, com o relato aparecendo no quadro |
+| Almoço com Sônia, no caminho de toda partida | 5 | `scene_16`, entre a reunião da manhã e o café da tarde | refeitório aberto e mesa com bandejas (`refeitorio_almoco_sonia`) |
 | Risoto do deploy | 8 | `scene_20`, na celebração | `escritorio_noite_bancada` |
 | Joice e a receita de Sônia (opcional, para quem conhece Joice) | 7 | `scene_19`, antes do quarto | cozinha da república, ilustração nova e mesa com risoto (`cozinha_risoto_noite`) |
 | Vinícius e a lata | 4 | `st_14`, antes das 20h40 | terraço à noite |
@@ -45,7 +47,8 @@ de antes destas cenas, e cada desfecho tem uma fala para esse caso.
 
 - Lint limpo. Autopiloto: 6 partidas (três rotas, primeira e última escolha) até o epílogo, 8 de 8 registros e nenhum erro.
 - Saves reais gravados na base (`92fc9a8f`) em seis pontos: todos abrem e seguem pelas cenas novas.
-- Suítes: `encontros_semana7` (nova, 41 casos), `cgs`, `cenario_frente`, `quadros_cena`, `evolucao_saude`, `evolucao_corporativo`, `camera25d`, `escritorios_profundidade`, `evolucao25d_g3` e `ponta_a_ponta` passam. `joice_projetos`, `rostos_vivos` e `evolucao25d_corp` passaram antes da troca por Sônia e não foram repetidas.
+- Suítes: `encontros_semana7` (nova, 44 casos), `cgs`, `cenario_frente`, `quadros_cena`, `evolucao_saude`, `evolucao_corporativo`, `camera25d`, `escritorios_profundidade`, `evolucao25d_g3` e `ponta_a_ponta` passam. `joice_projetos`, `rostos_vivos` e `evolucao25d_corp` passaram antes da troca por Sônia e não foram repetidas.
+- Depois do almoço com Sônia, foram repetidos lint, autopiloto, `encontros_semana7`, `evolucao_saude`, `cenario_frente`, `camera25d` e `ponta_a_ponta`. As outras suítes e os saves antigos não foram repetidos.
 - Todas as cenas foram vistas em captura, em 1920x1080.
 
 ## Falhas que não são desta branch
@@ -59,6 +62,7 @@ de antes destas cenas, e cada desfecho tem uma fala para esse caso.
 - Texto maior: a cozinha foi vista em captura e cabe; Vinícius e Kauã foram testados sem travar, mas sem captura olhada.
 - Som ouvido por uma pessoa e revisão independente do código.
 - Junção com a versão mais nova de `ext-celular`.
+- Save feito entre o almoço da semana 5 e a semana 7, antes desta mudança: segue sem o almoço, e a cozinha explica a receita na narração.
 
 ## Aprendizados
 
