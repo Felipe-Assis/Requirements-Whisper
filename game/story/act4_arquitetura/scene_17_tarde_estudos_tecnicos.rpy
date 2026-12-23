@@ -75,8 +75,8 @@ label scene_17_tarde_estudos_tecnicos:
             "Você acerta [acertos_extra] de 2 perguntas no quiz extra."
             "{i}O tempo voa enquanto você revisa conceitos e testa seus conhecimentos.{/i}" id scene_17_tarde_estudos_tecnicos_cb308762
 
-            # Padding de estudo — transição para noite
-            scene bg escritorio_interior_noite
+            # Meia hora depois: ainda é tarde, e o tempo livre da semana vem em seguida.
+            scene bg escritorio_interior_tarde_ocupado
             with fade
             $ advance_minutes(32)
         "Prefiro avançar para as próximas tarefas.":
@@ -121,11 +121,7 @@ label scene_17_tarde_estudos_tecnicos:
         "Vou pesquisar por conta própria por enquanto.":
             "{i}Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe.{/i}" id scene_17_tarde_estudos_tecnicos_4baa9303
 
-    # Na bancada, com a luz da hora em que os estudos terminaram.
-    if acertos_extra is None:
-        scene bg escritorio_tarde_bancada
-    else:
-        scene bg escritorio_noite_bancada
+    scene bg escritorio_tarde_bancada
     show developer_test mesa enthusiastic at sa_lugar(left_zoom)
     with corte_de_plano
     $ cam25_foco(0.33, 0.34, 1.18)

@@ -89,6 +89,7 @@ label scene_20_deploy_final:
     play sound "audio/effects/xicara_cafe.ogg"
     scene bg empresa_cafe_tarde_balcao
     with dissolve
+    $ time_at_least(12, 50)
 
     show developer_ai cafe positive at cafe_lugar
     developer_ai "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
@@ -235,6 +236,7 @@ label scene_20_deploy_final:
     scene bg escritorio_noite_bancada
     with fade
     $ advance_minutes(29)
+    $ time_at_least(18, 30)
     $ energia_gastar(2, _("dia de deploy"))
     "{i}Ao cair da noite, a equipe celebra. Você sente orgulho do caminho, das amizades e da carreira que começa a construir.{/i}"
     "{i}Relembra cada desafio, cada sprint, cada conceito, cada apoio dos colegas e até os bugs superados com bom humor.{/i}"

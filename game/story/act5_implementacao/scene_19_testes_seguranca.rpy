@@ -197,6 +197,7 @@ label scene_19_testes_seguranca:
     # Padding: Revisão coletiva e resolução colaborativa de bugs/vulns
     scene bg escritorio_interior_tarde_ocupado
     with dissolve
+    $ time_at_least(14, 0)
     play sound "audio/effects/ambiente_reuniao.ogg"
     "{i}À tarde, o time se reúne para debater as vulnerabilidades e bugs encontrados, documentando as correções e discutindo oportunidades de melhoria contínua.{/i}"
 
