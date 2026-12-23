@@ -7,7 +7,7 @@ label scene_18_codificacao_implementacao:
     $ set_time(9, 0)
     $ advance_minutes(14)
     play sound "audio/effects/teclado.ogg"
-    "{i}Terça-feira de manhã. A equipe já está focada: hoje é o grande dia da codificação.{/i}"
+    "{i}Terça-feira de manhã. A equipe já está focada: hoje é o grande dia da codificação.{/i}" id scene_18_codificacao_implementacao_d93e15c4
     "{i}Você se senta ao lado de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_TEST]. Ambos já estão imersos no projeto.{/i}"
     if s14_acordo_escopo == "investigar_agora":
         show developer_management serious at sa_lugar(left_zoom)
@@ -171,11 +171,11 @@ label scene_18_codificacao_implementacao:
     if finalizou_no_escritorio:
         show developer_quality positive at sa_lugar(right_zoom2)
         $ cam25_foco(0.88, 0.34, 1.18)
-        developer_quality "Gostei do seu código, [player_name]. Ficou limpo e bem testado. Eu escrevi um teste diferente pra esse caso. Quer comparar?"
+        developer_quality "Gostei do seu código, [player_name]. Ficou limpo e bem testado. Eu escrevi um teste diferente pra esse caso. Quer comparar?" id scene_18_codificacao_implementacao_64b18b31
         hide developer_quality
         show developer_ai positive at sa_lugar(center_zoom)
         $ cam25_foco(0.5, 0.34, 1.12)
-        developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
+        developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem." id scene_18_codificacao_implementacao_586fc5c5
         $ cam25_sai()
         hide developer_ai
 

@@ -55,7 +55,7 @@ label scene_4_retorno_casa:
     hide screen memoria_do_dia
     call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_4_retorno_casa_52
     show developer_requirements portrait at retrato_remoto
-    developer_requirements "(mensagem pelo app) Oi, [player_name]! Parabéns pelo primeiro dia 🙂 Se precisar, me chama. Amanhã a gente começa a preparar as entrevistas com os stakeholders. Dá uma revisada no questionário clínico que está no drive da equipe?"
+    developer_requirements "(mensagem pelo app) Oi, [player_name]! Parabéns pelo primeiro dia 🙂 Se precisar, me chama. Amanhã a gente começa a preparar as entrevistas com os stakeholders. Dá uma revisada no questionário clínico que está no drive da equipe?" id scene_4_retorno_casa_d61f65c7
     "{i}Você sorri. É um alívio sentir que a equipe te acolheu bem.{/i}"
     hide developer_requirements
     $ add_friendship_point("developer_requirements", 1)

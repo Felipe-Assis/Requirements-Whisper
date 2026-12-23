@@ -82,7 +82,7 @@ label scene_16_reuniao_gerenciamento:
     show developer_ai positive at sa_lugar(right_zoom)
     with corte_com_gente
     $ cam25_foco(0.33, 0.34, 1.18, t=4.0)
-    developer_coding "Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora."
+    developer_coding "Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora." id scene_16_reuniao_gerenciamento_dfb9f2e5
     $ cam25_sai()
     developer_ai "Se quiserem, posso automatizar parte do acompanhamento do progresso com scripts e alertas."
     hide developer_coding
@@ -113,7 +113,7 @@ label scene_16_reuniao_gerenciamento:
     show developer_management serious at sa_lugar(right_zoom)
     show developer_requirements mesa thinking at sa_lugar(left_zoom)
     $ cam25_foco(0.72, 0.34, 1.16)
-    developer_management "Agora vamos ao concreto. Para a primeira entrega, a equipe tem capacidade para dois itens. Só dois."
+    developer_management "Agora vamos ao concreto. Para a primeira entrega, a equipe tem capacidade para dois itens. Só dois." id scene_16_reuniao_gerenciamento_494b6416
     $ cam25_foco(0.3, 0.34, 1.16)
     developer_requirements "As doutoras confirmaram duas dores na entrevista: perder o histórico quando o sistema trava e calcular a escala HAD na mão."
     $ cam25_sai()

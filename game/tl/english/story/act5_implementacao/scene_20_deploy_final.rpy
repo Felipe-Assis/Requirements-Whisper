@@ -75,8 +75,8 @@ translate english scene_20_deploy_final_1365706c:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:61
 translate english scene_20_deploy_final_a9c47287:
 
-    # developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software."
-    developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software."
+    # developer_project "Ótimo. Agora testa se consegue restaurar os dados. E repete esse teste de tempos em tempos."
+    developer_project "Ótimo. Agora testa se consegue restaurar os dados. E repete esse teste de tempos em tempos."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:65
 translate english scene_20_deploy_final_4c7acfa0:
