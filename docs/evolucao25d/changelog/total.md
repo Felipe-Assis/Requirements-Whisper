@@ -4,6 +4,9 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 | Quando (-03) | SHA | O que mudou |
 |---|---|---|
+| 2026-12-23 | `1b967ba5` | junção de `gerador-imagem` (`5a4a1d02`): prompt literal, candidatas e conferência do PNG |
+| 2026-12-23 | `966efbde` | testes das Preferências e do catálogo de Sérgio |
+| 2026-12-23 | `4798c5c9` | guia e catálogo com o quarto novo; testes do chat esperam o clique |
 | 2026-12-23 | `5bd1c771` | bocas revistas de Danilo com a prancheta e de Bia com a foto |
 | 2026-12-23 | `e7037cd2` | junção de `rostos-revisao` (`0daacd5b` e `252bba58`) |
 | 2026-12-23 | `15beaacf` | lâmpada da `st_14` no canto livre da escrivaninha, no epílogo; testes passam pelos menus novos da copa e de Joice |
