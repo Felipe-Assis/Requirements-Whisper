@@ -231,7 +231,8 @@ init 7 python:
     def campus_joice_mesa(estado):
         """Joice sentada à mesa, se veste a roupa do campus; senão, a pose da roupa da semana."""
         if favor_joice_roupa() == "campus" and renpy.has_image("joice mesa_" + estado, exact=True):
-            return "joice mesa_" + estado
+            FAVORES_DIAG.joice = "joice mesa_" + estado
+            return FAVORES_DIAG.joice
         return favor_joice_imagem(estado)
 
     def g1_pe(x, zoom):

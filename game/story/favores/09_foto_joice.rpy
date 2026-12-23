@@ -123,7 +123,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
         if favor_historia_valor("foto_joice", "versao") == "descartada":
             joice "Deixei a moldura vazia por enquanto. Gostei mais do passeio que das fotos. A parte do passeio a gente conseguiu."
         else:
-            $ cam25_foco(0.62, 0.5, z=1.18, t=2.2)
+            $ cam25_foco(0.62, 0.36, z=1.12, t=2.2)
             joice "Pus perto do copo de lápis. Ele escondia metade; mudei o copo. A foto ganhou espaço."
             if favor_historia_valor("foto_joice", "versao") == "riso" and favor_historia_valor("foto_joice", "momento") == "pao":
                 joice "Ainda me preocupo com aquele pão."
@@ -154,7 +154,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
         # Sem retrato guardado, o convite seguinte é para sair sem câmera.
         if favor_historia_valor("foto_joice", "versao") == "descartada":
             joice "Eu faria aquele passeio de novo. Da próxima vez a câmera pode ficar em casa."
-        $ cam25_foco(0.52, 0.24, z=1.22, t=2.0, desfoque=4.0)
+        $ cam25_foco(0.52, 0.2, z=1.14, t=2.0, desfoque=4.0)
         if favor_historia_valor("foto_joice", "presente"):
             if favor_historia_valor("foto_joice", "presente") == "moldura":
                 joice "A moldura achou um canto ou ficou disputando espaço com os cabos?"
