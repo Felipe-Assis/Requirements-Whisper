@@ -210,7 +210,7 @@ screen portal_vagas():
                             action [SetScreenVariable("escolhida", v["id"]), SetScreenVariable("vista", "detalhe")]
                             vbox:
                                 spacing 12
-                                add Transform(v["marca"], xysize=(120, 120), fit="contain")
+                                add Transform(Image(v["marca"], optimize_bounds=False), xysize=(120, 120), fit="contain")
                                 text __(v["nome_curto"]) style "nb_secao" size (tam - 2)
                                 text __(v["titulo"]) style "pv_card_text" size tam
                                 text _("Ver detalhes") style "nb_dica" size (tam - 4) underline True
@@ -244,7 +244,7 @@ screen portal_vagas():
                                 vbox:
                                     xsize 440
                                     spacing 8
-                                    add Transform(v["marca"], xysize=(72, 72), fit="contain")
+                                    add Transform(Image(v["marca"], optimize_bounds=False), xysize=(72, 72), fit="contain")
                                     text __(v["nome_curto"]) style "nb_secao" size tam xmaximum 440
                                     textbutton _("Ver detalhes"):
                                         style "nb_botao"
@@ -292,7 +292,7 @@ screen portal_vagas():
             else:
                 hbox:
                     spacing 28
-                    add Transform(vaga["marca"], xysize=(120, 120), fit="contain") yalign 0.5
+                    add Transform(Image(vaga["marca"], optimize_bounds=False), xysize=(120, 120), fit="contain") yalign 0.5
                     vbox:
                         yalign 0.5
                         spacing 4
@@ -402,7 +402,7 @@ screen convite_resposta(rota):
             spacing 18
             hbox:
                 spacing 24
-                add Transform(vaga["marca"], xysize=(84, 84), fit="contain") yalign 0.5
+                add Transform(Image(vaga["marca"], optimize_bounds=False), xysize=(84, 84), fit="contain") yalign 0.5
                 vbox:
                     yalign 0.5
                     text portal_empresa(rota) style "nb_secao" size tam
