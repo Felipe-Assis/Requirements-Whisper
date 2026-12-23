@@ -46,3 +46,23 @@ A regra é só acrescentar. Estas mudaram porque a revisão apontou contradiçã
 - `audio_voice_cues.json`, `audio_sfx_cues.json`, `emotes_cenas.json`: números de linha, por `tools/linhas_citadas.py --corrige`.
 - `game/story/rota_corporativo/co_04_preparacao.rpy`: a posição de um `call`.
 - Testes: `joice_projetos`, `joice_celular`, `evolucao_favores_01_05`, `preparacao_visual_cgs`, `cgs_favores_reuso`, `g1_planos`.
+
+## Conferência
+
+- Cenas e textos em `3841f548`. Lint limpo e 734 testes Python.
+- No jogo: `joice`, `joice_projetos`, `joice_celular`, `joice_percurso`, `evolucao_favores_01_05`, `favores`, `favores_historias` e `_fluxo`,
+  `g1_planos`, `preparacao_visual_cgs`, `cgs`.
+- Autopiloto nas três rotas (primeira opção e sorteio 2): epílogo, 8 de 8 registros, sem erro nem arte ausente. O sorteio do
+  Corporativo caiu uma vez com violação de acesso do processo (-1073741819), sem relatório; repetido com a mesma semente, passou.
+- Capturas olhadas: visitas da Saúde e do Corporativo, favor da peça, semanas 1, 2, 4, 5 e 6, e os contatos do celular.
+
+## O que ficou sem verificar
+
+- Saves antigos gravados no meio destas cenas.
+- Leitura visual das escolhas novas com texto maior; a suíte só confirma que funcionam.
+- Tradução para o inglês das falas novas.
+
+## Aprendizados
+
+- A janela de uma ilustração aceita no máximo 4 falas (`tools/test_cgs.py`): ponha a escolha antes de `cg_mostrar`.
+- Compare a proposta de texto com o desenho. A revisão, feita só pelo roteiro, dizia que Nina vestia a peça amarela.
