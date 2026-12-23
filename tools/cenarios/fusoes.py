@@ -33,6 +33,10 @@ def fusoes(texto):
         if s.startswith("label "):
             agora.clear()
             assenta()
+        elif s.startswith(("$ g2_corte(", "$ g2_cg(")):
+            # Tiram todo mundo e fazem a própria transição (data/planos_g2.rpy).
+            agora.clear()
+            assenta()
         elif s.startswith("scene"):
             agora.clear()
             motivos.add("plano")
