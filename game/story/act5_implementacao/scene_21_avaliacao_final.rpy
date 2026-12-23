@@ -148,16 +148,16 @@ label scene_21_avaliacao_final:
     $ cam25_foco(0.25, 0.4, 1.10)
     developer_requirements "[_sa_evid]"
 
-    $ cam25_sai()
+    # A câmera só anda depois do dissolve: juntos, eles mostrariam as pessoas dobradas.
     show developer_requirements entrevista positive
     with None
     show developer_coding positive at consulta_atras(700) behind developer_requirements, doutora_1, doutora_2
     with dissolve
     $ cam25_foco(0.38, 0.34, 1.12)
     developer_coding "Ainda temos trabalho pela frente. [_sa_pend]"
-    $ cam25_sai()
     show developer_test positive at consulta_atras(1250) behind doutora_1, doutora_2
     with dissolve
+    $ cam25_sai()
     developer_test "Já deixei o próximo passo anotado. [_sa_prox]"
     if projeto_relacoes("saude")["proxima"]:
         developer_test "Gostei de trabalhar com você. Podemos continuar essa conversa depois da apresentação."

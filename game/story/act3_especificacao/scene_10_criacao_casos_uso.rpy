@@ -70,13 +70,13 @@ label scene_10_criacao_casos_uso:
     show developer_requirements mesa enthusiastic
     $ cam25_foco(0.33, 0.34, 1.14)
     developer_requirements "Seria incrível! Por enquanto, o foco é garantir que o fluxo básico funcione, mas vamos deixar isso anotado como caso de uso desejável, como a integração com o app móvel do ByeByeFumo e a geração automática de indicadores."
-    $ cam25_sai()
     hide developer_ai
     $ advance_minutes(2)
 
     # Entrada de developer_test, animando o clima
     show developer_test enthusiastic at sa_lugar(right_zoom2)
     with dissolve
+    $ cam25_sai()
     developer_test "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes."
     show developer_requirements mesa thinking
     developer_requirements "Colaboração fundamental, [NOME_DEVELOPER_TEST]. Documentar fluxos alternativos e exceções evita falhas depois. Já vou separar para você revisar!"
