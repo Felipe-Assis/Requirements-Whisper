@@ -18,13 +18,13 @@ Data e hora | SHA | o que entrou | arquivos compartilhados tocados | pendências
 
 ## Desempenho no desktop
 
-Janela de 1920x1080 lógicos, RTX 5070 Ti, gl2, com outras duas partidas de teste abertas na mesma máquina. Três
+Janela de 1920x1080 lógicos, RTX 5070 Ti, gl2, com outras duas partidas de teste abertas na mesma máquina. Quatro
 rodadas de 6 s por situação (`test rede_capturas`).
 
 Situação | quadros por segundo | intervalo p95 | maior intervalo | desenho médio
 ---|---|---|---|---
 sala 1, uso normal | 80 a 96 | 14 a 18 ms | 40 a 85 ms | 3,3 a 3,9 ms
-17 ou 18 invasores (o jogo usa no máximo 5) | 56 a 100 | 14 a 34 ms | 63 a 94 ms | 3,3 a 4,9 ms
+17 ou 18 invasores (o jogo usa no máximo 5) | 56 a 100 | 14 a 34 ms | 63 a 112 ms | 3,3 a 4,9 ms
 
 O tempo da arena não depende do quadro: um intervalo longo vale no máximo 40 ms de jogo. As peças são imagens
 prontas (`tools/rede/sprites.py`), nada é desenhado com Canvas.
