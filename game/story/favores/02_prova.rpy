@@ -15,7 +15,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ campus_corte("quadro")
         $ campus_quadro_prova(inteiro=False)
         $ favor_pose("helena", "quadro_neutral", 1010, 0.62)
-        with corte_g1
+        with corte_de_plano
         "{i}A caneta falha em ‘COM CONSULTA’. [NOME_FAVOR_HELENA] termina a palavra com outra cor.{/i}"
         $ campus_quadro_prova()
         $ cam25_foco(0.5, 0.2, z=1.22, t=2.2)
@@ -28,7 +28,7 @@ label favor_historia_prova_cena(etapa="preparar"):
             return False
         $ campus_corte("estudo")
         show colega_optativa neutral at g1_pe(800, 0.72)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.4, 0.3, z=1.12, t=2.6)
         "{i}Na mesa de revisão, um colega chega com a mochila ainda no ombro.{/i}"
         favor_colega "Não consegui vir na explicação. Podemos voltar ao começo?"
@@ -49,7 +49,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         # Do outro lado da mesa, de pé: é ela quem recolhe a folha.
         $ campus_corte("estudo")
         $ favor_pose("helena", "positive", 1180, 0.74)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.62, 0.25, z=1.1, t=2.4)
         favor_helena "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês."
         call convivencia_trocar_contato("favor_helena")
@@ -103,7 +103,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         # Sentada, com as folhas na mão; sobra lugar à esquerda para a folha devolvida.
         $ campus_corte("estudo")
         $ favor_pose("helena", "folhas_neutral", 1500, 0.5, 765)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.7, 0.4, z=1.12, t=2.6)
         if biblioteca_nota:
             favor_helena "Sua nota da biblioteca separa fonte, interpretação e pergunta. Pode ajudar a reler meus comentários; a nota da prova continua dependendo das respostas que você entregou."
@@ -151,7 +151,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         # As duas pessoas debruçadas sobre o mesmo caso: o plano mais próximo da mesa.
         $ campus_corte("estudo")
         $ favor_pose("helena", "folhas_neutral", 1090, 0.56, 780)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.57, 0.35, z=1.08, t=3.0)
         if favor_historia_valor("prova", "resposta_2") == "regra":
             favor_helena "Trouxe o exemplo para conferir de onde veio aquele horário?"

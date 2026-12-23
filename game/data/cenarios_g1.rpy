@@ -6,7 +6,7 @@
 # da frente, o móvel e o piso saem do nome e acompanham save e rollback. Troca de plano:
 #     $ campus_corte("quadro")
 #     $ favor_pose("helena", "quadro_neutral", 1010, 0.62)
-#     with corte_g1
+#     with corte_de_plano
 # Arte e medidas: docs/evolucao25d/g1.md. Recorte: tools/cenarios/g1.py.
 
 image bg campus_sala_estudo = "images/evolucao/campus/planos/sala_dia_fundo.webp"
@@ -29,6 +29,7 @@ init python:
             quadro.visit_all(lambda d: achou.append(d) if isinstance(d, RostoVivo) else None)
         return bool(achou)
 
+    # corte_g1 e surge_g1 só servem aos encontros de story/joice.rpy.
     def corte_g1(old_widget=None, new_widget=None):
         """Troca de plano. Com gente nos dois quadros, passa por um escuro curto:
         um dissolve direto fundiria as duas poses e mostraria mãos em dobro."""
@@ -190,15 +191,23 @@ init 7 python:
                      "estudo": ("campus_sala_estudo", "campus_sala_noite"),
                      "mesa": ("campus_sala_dia", "campus_sala_noite")}
 
+    def g1_tira_gente():
+        """Quem está em cena sai antes de o plano mudar: no meio do dissolve, a mesma pessoa
+        apareceria em duas poses. Os sprites de quem chamou o favor ficam."""
+        havia = any(renpy.showing(tag) for tag in FAVORES_TAGS_CENA)
+        favor_cena_limpar()
+        if havia:
+            renpy.with_statement(Dissolve(0.3))
+
     def campus_corte(plano):
         """Corta para outro plano da sala, na luz da hora. A cena mostra quem está nele."""
+        g1_tira_gente()
         cam25_sai(0)
-        favor_cena_limpar()
         renpy.show(("bg", CAMPUS_PLANOS[plano][time_period() == "noite"]))
 
     def atelie_corte(plano):
+        g1_tira_gente()
         cam25_sai(0)
-        favor_cena_limpar()
         renpy.show(("bg", "atelie_" + plano + ("_noite" if time_period() == "noite" else "")))
 
     def concurso_objeto(nome=None, x=0, y=0, zoom=1.0):

@@ -16,7 +16,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
         # Sentada de lado, com a caixa no colo, porque embaixo da mesa ela não coube.
         $ campus_corte("quadro")
         $ favor_pose("helena", "caixa_neutral", 850, 0.66, 1180)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.42, 0.35, z=1.08, t=2.6)
         "{i}Uma caixa de bases de papelão não cabe embaixo da mesa. [NOME_FAVOR_HELENA] tenta mais uma vez, depois aceita que vai ter de sentar de lado.{/i}"
         favor_helena "Eu anunciei uma atividade pequena. A caixa está tentando me desmentir."
@@ -59,18 +59,20 @@ label favor_historia_mostra_cena(etapa="preparar"):
         $ favor_retornar("mostra", "preparar")
     elif etapa == "evento":
         # Primeiro o auditório inteiro, com Helena no palco; a conversa acontece da primeira fila.
+        $ g1_tira_gente()
         scene bg mostra_auditorio
         $ favor_pose("helena", "neutral", 790, 0.17, 660)
         $ mostra_cartoes_mostrar(corrigido=False)
-        with corte_g1
+        with corte_de_plano
         "{i}A persiana emperra. Na projeção, a seta fina parece uma marca da parede. Os cartões continuam legíveis na mesa.{/i}"
         $ cam25_foco(0.66, 0.42, z=1.2, t=1.8, desfoque=0.0)
         "Pessoa no fundo" "Isso é uma seta ou sujeira?"
+        $ g1_tira_gente()
         $ cam25_sai(0)
         scene bg mostra_palco
         $ favor_pose("helena", "neutral", 610, 0.74)
         $ mostra_cartoes_mostrar(corrigido=False)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.34, 0.28, z=1.14, t=2.4, desfoque=3.0)
         favor_helena "Ainda temos os cartões. Não vamos gastar seus três minutos discutindo com a persiana."
         call convivencia_trocar_contato("favor_helena")
@@ -125,7 +127,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
         $ campus_corte("quadro")
         $ campus_mural_mostra()
         $ favor_pose("helena", "retorno_thinking", 960, 0.68)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.78, 0.3, z=1.26, t=0, desfoque=0.0)
         pause 0.01
         $ cam25_foco(0.54, 0.2, z=1.1, t=3.0)
@@ -159,21 +161,23 @@ label favor_historia_mostra_cena(etapa="preparar"):
         $ favor_retornar("mostra", "retorno")
     elif etapa == "continuidade":
         # Da porta do público: Helena está ao nosso lado e o palco, longe.
+        $ g1_tira_gente()
         scene bg mostra_auditorio
         $ favor_pose("helena", "retorno_neutral", 400, 0.84, 1330)
         $ mostra_cartoes_mostrar()
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.3, 0.25, z=1.06, t=2.0, desfoque=4.0)
         favor_helena "Trouxe os três cartões? Hoje vamos olhar pela porta por onde o público entra."
         call convivencia_trocar_contato("favor_helena")
         "{i}Helena confirma a mesa reservada. Vocês reaproveitam a ordem escolhida, sem mudar a pergunta em aberto por um resultado inventado.{/i}"
         menu (tipo="conversa"):
             "Ajudar a posicionar os cartões":
+                $ g1_tira_gente()
                 $ cam25_sai(0)
                 scene bg mostra_palco
                 $ favor_pose("helena", "retorno_thinking", 610, 0.74)
                 $ mostra_cartoes_mostrar()
-                with corte_g1
+                with corte_de_plano
                 "{i}Você desloca a base até o primeiro cartão deixar de esconder o segundo.{/i}"
             "Observar a leitura da entrada":
                 "{i}Você fica na porta e conta o que consegue ler. Helena ajusta a base.{/i}"

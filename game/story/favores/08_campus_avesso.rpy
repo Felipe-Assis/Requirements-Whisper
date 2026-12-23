@@ -14,23 +14,23 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
     $ set_available("all")
     # O segundo passeio acontece ao ar livre: a praça, na luz do horário (a semana pede "outra luz").
     if etapa == "evento":
-        $ favor_cena_limpar()
+        $ g1_tira_gente()
         show expression ("bg " + favor_bg_externo("favor_praca")) as bg
         $ campus_folha_no_banco()
         $ g1_folhas("tufo")
         show expression campus_joice_pose("celular") as joice at g1_pe(880, 0.70)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.3, 0.5, z=1.14, t=2.6)
     elif etapa == "preparar":
         # Ao pé do mural, com o cartaz na mão.
         $ campus_corte("quadro")
         show expression campus_joice_pose("mural") as joice at g1_pe(1130, 0.68)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.6, 0.2, z=1.1, t=2.8)
     elif etapa == "selecionar":
         $ campus_corte("mesa")
         show expression campus_joice_mesa("neutral") as joice at campus_enquadramento()
-        with corte_g1
+        with corte_de_plano
     if etapa == "preparar":
         "{i}[NOME_JOICE] alinha o cartaz com a quina do mural, dá um passo para trás e desiste.{/i}"
         joice "Agora o cartaz está reto e o prédio parece torto. O convite é contar o campus em três imagens. Concurso, mural ou álbum: a gente escolhe depois."
@@ -84,8 +84,9 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         else:
             "{i}Vocês fotografam a sombra da palmeira e o reflexo do corredor. Conferem que não há pessoas identificáveis no vidro.{/i}"
             $ favor_escolher("campus_avesso", "quadros", ("janelas", "sombra", "reflexo"))
+        hide joice with Dissolve(0.3)
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1000, 0.74)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.52, 0.25, z=1.06, t=1.8)
         joice "Gosto de ver a mesma coisa em outra hora. Não precisa virar pôr do sol para valer."
         $ favor_escolher("campus_avesso", "segundo_passeio", True)
@@ -148,7 +149,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
     elif etapa == "retorno":
         # Exposta, a série está no mural; privada, no celular; descartada, só na conversa.
         $ campus_avesso_lugar(favor_historia_valor("campus_avesso", "destino"))
-        with corte_g1
+        with corte_de_plano
         if favor_historia_valor("campus_avesso", "destino") == "concurso":
             joice "Olhei a lista duas vezes. Nossos nomes continuaram sem aparecer. Eu ainda gosto das fotos. Quer deixar até o fim da mostra?"
         elif favor_historia_valor("campus_avesso", "destino") == "mural" and len(favor_historia_valor("campus_avesso", "ordem", ())) == 3:
@@ -196,7 +197,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ renpy.dynamic("fh_camera")
         $ campus_corte("mesa")
         show expression campus_joice_mesa("neutral") as joice at campus_enquadramento()
-        with corte_g1
+        with corte_de_plano
         $ fh_camera = favor_emprestar("campus_avesso", "campus_camera", _("Campus"), im_semana_atual)
         if not fh_camera:
             joice "A câmera não foi liberada para esta janela. Vamos manter a visita pendente."
@@ -213,7 +214,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         # A cadeira da sala é a do exercício: a câmera faz os dois enquadramentos.
         $ campus_corte("quadro")
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1080, 0.72)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.42, 0.4, z=1.08, t=2.0)
         joice "Vamos comparar a mesma cadeira com espaço dos dois lados e depois encostada na borda?"
         call screen favor_folha(_("Uma cadeira, dois enquadramentos"), [(_("Com respiro"), _("A cadeira cabe inteira, cercada por espaço.")), (_("Na borda"), _("O encosto chega perto do limite. O lugar parece continuar fora da imagem."))], [("respiro", _("Comparar pelo espaço vazio"), _("Você aponta quanto lugar sobra ao redor da cadeira.")), ("borda", _("Comparar pelo corte"), _("Você aponta o que passa a ficar fora da imagem."))], origem=_("Câmera do campus · uso durante a oficina"))

@@ -19,7 +19,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         $ atelie_corte("livre")
         $ concurso_objeto("peca_cadeira_original", 660, 940, 0.45)
         show expression favor_joice_imagem("thinking") as joice at g1_pe(1260, 0.74)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.6, 0.35, z=1.06, t=3.0)
         joice "Tem um concurso no Mercado das Oficinas. Passei duas vezes pelo cartaz fingindo que olhava a loja do lado. Na terceira, peguei o regulamento."
         joice "Quero levar aquela peça que venho estudando. Quarenta e cinco minutos no ateliê: você anota enquanto eu observo?"
@@ -35,16 +35,16 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         $ concurso_objeto("peca_cadeira_original", 1010, 850, 0.38)
         show favor_nina neutral at g1_pe(560, 0.72)
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1440, 0.62)
-        with corte_g1
+        with corte_de_plano
         favor_nina "Posso sentar antes de vocês me olharem com cara de pesquisa?"
         call convivencia_trocar_contato("favor_nina")
         $ cam25_foco(0.76, 0.3, z=1.2, t=1.0)
         joice "Por favor. Essa é justamente uma das coisas."
+        $ g1_tira_gente()
         $ cam25_sai(0)
-        $ concurso_objeto()
         show favor_nina cadeira_neutral at planos_pessoa(720, 1180, 0.66)
         show expression favor_joice_imagem("thinking") as joice at g1_pe(1440, 0.62)
-        with corte_g1
+        with corte_de_plano
         "{i}Ela senta, ajeita a barra e levanta, sem que ninguém toque na roupa que está vestindo.{/i}"
         show favor_nina explicando at g1_pe(700, 0.74)
         $ cam25_foco(0.38, 0.28, z=1.14, t=1.6)
@@ -78,7 +78,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
     elif etapa == "confirmar":
         $ campus_corte("mesa")
         show expression campus_joice_mesa("thinking") as joice at campus_enquadramento()
-        with corte_g1
+        with corte_de_plano
         joice "A linha saiu. Testei, desmanchei e precisei dormir antes de aceitar. Agora quero escolher como mostrar a versão simplificada."
         $ localidades_conteudo_mostrar("atelie", "confirmar")
         call screen favor_folha(_("Ficha do Mercado das Oficinas"), [(_("Peça autoral em estudo"), _("Protótipos aceitos com limites declarados. A inscrição não exige uma coleção pronta.")), (_("Depois da revisão"), _("O recorte removido não volta para nenhuma modalidade. Evento na semana 7; escolha confirmada com Joice."))], [("acabada", _("Sugerir uma versão menor e acabada"), _("Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento.")), ("prototipo", _("Sugerir o protótipo com limites declarados"), _("Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação.")), ("aberta", _("Sugerir a mostra sem julgamento"), _("Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa."))], origem=_("Autoria e decisão final de Joice"), imagem=favor_historia_asset("ficha_regulamento", "artefatos"))
@@ -143,7 +143,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         # Só o relato: nada do salão aparece para quem não foi.
         $ campus_corte("quadro")
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1000, 0.68)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.55, 0.2, z=1.12, t=2.8)
         joice "Senti falta da sua companhia, mas consegui apresentar. Levei os dois desenhos e a peça no manequim. Depois quero te mostrar o comentário que recebi."
         $ cam25_foco(0.52, 0.24, z=1.22, t=1.8, desfoque=4.0)
@@ -162,7 +162,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
     elif etapa == "retorno":
         $ campus_corte("mesa")
         show expression campus_joice_mesa("thinking") as joice at campus_enquadramento()
-        with corte_g1
+        with corte_de_plano
         joice "Queria gostar de tudo ao mesmo tempo. Da peça, do resultado, de como falei. Por enquanto gostei de partes."
         if favor_historia_valor("concurso_joice", "modalidade") == "aberta":
             joice "Ainda fiquei curiosa com o concurso. Posso ficar curiosa e ter gostado de ir assim."
@@ -181,7 +181,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         $ atelie_corte("mesa")
         show favor_nina alternativo_neutral at g1_pe(300, 0.74)
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1230, 0.78)
-        with corte_g1
+        with corte_de_plano
         favor_nina "Hoje vim só olhar o retalho."
         call convivencia_trocar_contato("favor_nina")
         $ cam25_foco(0.62, 0.42, z=1.14, t=2.0)

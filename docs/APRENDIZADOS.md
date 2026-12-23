@@ -65,3 +65,23 @@ Em 22/12/2026, 14 recortes de boca traziam o queixo (ou a armação) do desenho 
 ## Função sem nome no fundo impede salvar
 
 Com `DynamicDisplayable(lambda ...)` na imagem de um `bg`, salvar o jogo falhou com `PicklingError`: a câmera 2.5D põe o fundo já resolvido na cena, e ele vai para o save. Use uma função com nome em `init python`. O teste `cenario_frente.fundo_por_expressao` salva com esse fundo à mostra.
+
+## Teste que grava fora da própria pasta
+
+Em 22/12/2026, uma suíte rodada direto criou 26 arquivos na pasta de capturas de outro trabalho: várias têm destino fixo em `X:/dev-tmp/`, e `--savedir` não muda isso. Antes de rodar, procure `X:/dev-tmp` em `game/tests` e defina `RW_INSPECAO_DIR`; para a rodada completa, use uma cópia do jogo com os destinos trocados.
+
+## Trocar um fundo desloca os objetos soltos
+
+Em 22/12/2026, o quarto de dia ganhou outra escrivaninha, e bloco e garrafa da exploração ficariam no ar: a posição deles é medida na arte antiga. Ao trocar um fundo, procure também `INTERIOR_EXPLORACAO_POS`, `INTERIOR_EXPLORACAO_DIA` e as âncoras do notebook. O teste `abertura_joice.luz_do_quarto_acompanha_relogio` cobre o quarto.
+
+## Figurante pintado no fundo segue o traço do elenco
+
+Em 22/12/2026, o dono apontou que o atendente do café destoava: os fundos traziam pessoas realistas ao lado de personagens em cel. No pedido de cenário com gente, inclua a referência do elenco. Para corrigir um lugar pronto, `tools/cenarios/figurantes.py` troca só a pessoa em todos os horários.
+
+## Mudança de estado no teste não redesenha a tela
+
+Em 23/12/2026, o teste dos avisos falhou porque `$ cg_mostrar(...)` não reinicia a interação: a tela seguia com o estado anterior. No jogo, a fala seguinte faz isso. No teste, use `run Function(cg_mostrar, "c1")`. Além disso, a partida começa dentro de uma CG; retire-a no preparo quando ela interferir.
+
+## Dissolve com a mesma pessoa nos dois quadros mostra quatro mãos
+
+Em 23/12/2026, o dono viu Valéria com mãos duplicadas por um instante. A arte estava certa: o dissolve mistura o quadro de antes com o de depois, e ela mudava de lugar entre os dois porque a câmera voltava junto. O mesmo acontece ao trocar pose, posição ou plano, e quando a pessoa também está pintada na ilustração. Tire a pessoa antes (`hide ... with dissolve`) ou troque a pose de uma vez, e mova a câmera depois. `tools/cenarios/fusoes.py` aponta os casos; quadro parado não mostra o defeito.
