@@ -57,12 +57,14 @@ init python:
         return center_zoom
 
     def cenarios_poi_estado(poi):
+        if poi["id"] == "laboratorio" and rede_aberta():
+            poi["acoes"] = poi["acoes"] + ["laboratorio_rede"]
         if poi["id"] not in ("praia_areia", "biblioteca", "laboratorio") or poi["estado"] != "aberto":
             return poi
         h = store.game_hour
         if poi["id"] == "praia_areia" and not 6 <= h < 20:
             poi.update(estado="fechado", motivo=_("Acesso à areia entre 6 h e 20 h"))
-        elif poi["id"] == "laboratorio" and not 6 <= h < 18:
+        elif poi["id"] == "laboratorio" and not 6 <= h < (22 if rede_aberta() else 18):
             poi.update(estado="fechado", motivo=_("À noite, acesso pela aula reservada"))
         elif poi["id"] == "biblioteca" and not 6 <= h < 20:
             poi.update(estado="fechado", motivo=_("Biblioteca fechada após 20 h"))

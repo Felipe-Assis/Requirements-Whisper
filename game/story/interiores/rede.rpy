@@ -1,0 +1,142 @@
+# rede.rpy
+# -------------------------------
+# "FECHE A SAÍDA": convite do fim da semana 7, conversa e retorno pelo laboratório
+# -------------------------------
+# Convite comum às três rotas, chamado por im_ponto_parada(7). Jogar é opcional:
+# quem prefere só ouvir recebe as três ideias e o mesmo registro no notebook.
+
+transform rede_lugar(x, topo, z):
+    # Em pé no piso livre: os pés ficam fora do quadro.
+    xanchor .5
+    xpos x
+    yanchor 0.0
+    ypos topo
+    zoom z
+
+image npc_roommate preocupado = "images/characters/npc_roommate/preocupado.png"
+
+label rede_convite_semana7:
+    $ rede_convite = "depois"
+    $ time_at_least(21, 20)
+    scene bg quarto_noite
+    show npc_roommate preocupado at rede_lugar(1130, 214, 0.72)
+    with fade
+    $ cam25_foco(0.58, 0.32, 1.10, t=2.4)
+    npc_roommate "Você ainda está de pé? Preciso de ajuda. Sabe o cartaz da matrícula, com um código para ler no celular?"
+    npc_roommate "Era falso. Eu entrei nele e digitei minha senha."
+    npc_roommate "A professora [NOME_FAVOR_HELENA] está no laboratório com a equipe da rede no telefone. Ela pediu gente para ajudar."
+    menu:
+        "Vou agora":
+            $ rede_convite = "aceito"
+            npc_roommate "Valeu. Vou assim mesmo, de chinelo."
+            $ cam25_sai(0)
+            hide npc_roommate
+            scene black
+            with fade
+            call rede_abertura from _rede_abertura_convite
+            call rede_jogar from _rede_jogar_convite
+            call rede_despedida from _rede_despedida_convite
+        "Mais tarde":
+            npc_roommate "Tranquilo. O painel fica no laboratório didático, quando você quiser passar lá."
+            $ cam25_sai()
+        "Só me conta como foi":
+            $ rede_convite = "contado"
+            npc_roommate "Beleza. Na volta eu conto."
+            $ cam25_sai(0)
+            hide npc_roommate
+            with dissolve
+            "{i}Rafa volta perto da meia-noite, com o celular na mão.{/i}"
+            show npc_roommate preocupado at rede_lugar(960, 214, 0.72)
+            with dissolve
+            npc_roommate "Conseguiram fechar. Primeiro: nenhuma proteção segura tudo. A senha barrou um, o código barrou outros. Só a chave de acesso parou a página falsa."
+            npc_roommate "Segundo: alguém já estava lá dentro. O que salvou foi cada conta abrir pouco, encerrar as sessões e ter um alerta."
+            npc_roommate "E o que saiu não volta. Amanhã a universidade avisa todo mundo. Eu já troquei minha senha."
+            $ im_registrar_extra(rede_registro_id())
+            npc_roommate "Se quiser ver com os próprios olhos, o painel ficou no laboratório didático."
+    hide npc_roommate
+    scene black
+    with fade
+    return
+
+label rede_abertura:
+    scene bg laboratorio_noite_ativo
+    $ favor_historia_pessoa("helena", "thinking", rede_lugar(690, 196, 0.76))
+    show npc_roommate preocupado at rede_lugar(1190, 190, 0.76)
+    with fade
+    if current_route() == "corporativo":
+        "{i}Laboratório didático, quinta, 21h20.{/i}"
+    else:
+        "{i}Laboratório didático, sexta, 21h20.{/i}"
+    $ cam25_foco(0.62, 0.32, 1.10, t=2.0)
+    npc_roommate "Cheguei com reforço. É aquele cartaz da matrícula, o do código. Digitei minha senha."
+    $ cam25_foco(0.36, 0.32, 1.12, t=2.0)
+    favor_helena "Você e mais 41 pessoas. Agora alguém de fora usa essas senhas no Portal do Aluno. Está levando fichas de matrícula: {b}nome, telefone, CPF e foto{/b}."
+    $ cam25_foco(0.62, 0.32, 1.12, t=1.6)
+    npc_roommate "Agora? Tipo, agora agora?"
+    $ cam25_sai(0)
+    $ favor_historia_pessoa("helena", "neutral", rede_lugar(690, 196, 0.76))
+    $ cam25_foco(0.40, 0.32, 1.08, t=2.0)
+    favor_helena "Agora. A equipe da rede está no telefone comigo. Este painel desenha o que acontece lá dentro. {b}Você é a seta.{/b} As camadas que ficarem ligadas no fim passam a valer no portal."
+    favor_helena "Seu tiro de luz afasta o invasor por um momento. Quem segura são as camadas. {b}Feche a saída.{/b}"
+    $ cam25_sai(0)
+    return
+
+label rede_despedida:
+    # A tela do jogo acabou de sair de cima do laboratório.
+    if rede_concluida:
+        $ favor_historia_pessoa("helena", "positive", rede_lugar(690, 196, 0.76))
+        favor_helena "O portal fica com as camadas que vocês ligaram. Agora vão dormir."
+    else:
+        favor_helena "Sem problema. A equipe da rede segura o resto por hoje. O painel fica aqui no laboratório, quando você quiser voltar."
+    $ renpy.hide("favor_pessoa")
+    hide npc_roommate
+    return
+
+# Laboratório didático, no mapa do campus, depois do convite.
+label cenario_laboratorio_rede:
+    $ cenario_exibir("laboratorio")
+    $ favor_historia_pessoa("helena", "neutral", rede_lugar(690, 196, 0.76))
+    with dissolve
+    if rede_convite is None:
+        $ rede_convite = "aceito"
+    if rede_concluida:
+        favor_helena "O painel continua ligado com o que aconteceu naquela noite. Pode refazer do seu jeito."
+    else:
+        $ cam25_foco(0.36, 0.32, 1.08, t=2.0)
+        favor_helena "Guardei no painel aquela noite. Alguém de fora usou a senha de Rafa e de mais 41 pessoas para levar fichas do Portal do Aluno."
+        favor_helena "{b}Você é a seta.{/b} Seu tiro de luz afasta o invasor por um momento. Quem segura são as camadas. {b}Feche a saída.{/b}"
+        $ cam25_sai(0)
+    call rede_jogar from _rede_jogar_laboratorio
+    $ renpy.hide("favor_pessoa")
+    $ cenario_voltar_campus()
+    return
+
+# Laço do jogo: cada volta é um ponto de save e de rollback.
+label rede_jogar:
+    $ renpy.dynamic("rw_audio_activity")
+    $ rw_audio_activity = "servidores"
+    window hide
+    call screen rede_escolha
+    if _return == "sair":
+        return
+    if _return == "continuar":
+        $ rede_entra_sala()
+        $ rede_confere()
+    else:
+        $ rede_comeca(_return)
+
+label rede_laco:
+    call screen rede_tela
+    if isinstance(_return, tuple) and _return[0] == "sair":
+        jump rede_sair
+    $ rede_responde(_return)
+    if rede["fim"] and not rede_concluida:
+        $ rede_concluida = True
+        $ im_registrar_extra(rede_registro_id())
+    jump rede_laco
+
+label rede_sair:
+    $ RedeTeclas.solta()
+    if rede["fase"] == "fim":
+        $ rede = None
+    return

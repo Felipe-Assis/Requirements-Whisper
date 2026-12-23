@@ -747,6 +747,13 @@ init 999 python in autopiloto:
             item = itens[n]
             ap.escolhas.append((_label_atual(), str(item.caption)))
             valor = item.action()
+        elif renpy.get_screen("rede_escolha"):
+            # O tempo real tem suíte própria: o piloto joga no passo a passo ou recusa.
+            _tela("rede_escolha")
+            valor = "sair" if ap.modo == "ultima" else "passo"
+        elif renpy.get_screen("rede_tela"):
+            _tela("rede_tela")
+            valor = store.rw_rede_passo()
         elif renpy.get_screen("quarto_objetos"):
             _tela("quarto_objetos")
             valor = renpy.get_screen("quarto_objetos").scope["alvo"]

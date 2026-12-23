@@ -98,7 +98,7 @@ testsuite intermissoes:
     testcase dados_validos:
         parameter rota = ["saude", "startup", "corporativo"]
         assert eval im_validar_dados(rota) == []
-        assert eval len([e for e in ROUTES[rota]["extras"] if not e["id"].startswith("universidade_")]) == 7
+        assert eval len([e for e in ROUTES[rota]["extras"] if not e["id"].startswith(("universidade_", "rede_"))]) == 7
         assert eval {e["id"] for e in ROUTES[rota]["extras"] if e["id"].startswith("universidade_")} == {"universidade_%s_%s" % (rota, tema) for tema in UNIVERSIDADE_TEMAS}
         assert eval len(ROUTES[rota]["mentoria"]["passos"]) == 5
         assert eval all(p["lugar"] in MAPA_LUGARES for p in ROUTES[rota]["mapa"]["pois"])
@@ -456,6 +456,8 @@ testsuite intermissoes:
         $ persistent.im_pular = False
         $ chosen_job = caso[0]
         $ set_time(*hora_anterior)
+        # O convite da semana 7 tem suíte própria (rede.rpy).
+        $ rede_convite = "depois"
         run Call("im_ponto_parada", caso[1])
         pause until screen "agenda_virada"
         click id "agenda_virada_comecar"

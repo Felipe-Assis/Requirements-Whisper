@@ -189,6 +189,9 @@ label im_trajeto_telas(desl):
 label im_ponto_parada(semana):
     # Fim de cada semana (1 a 7): autosave, nome do save e a tela com o
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
+    if semana == 7 and rede_convite is None:
+        # Antes do resumo, para o registro novo aparecer nele.
+        call rede_convite_semana7 from _rede_convite_semana7
     call agenda_planejar_proxima(semana + 1) from _agenda_proxima_semana
     $ renpy.dynamic("im_parada_novos")
     $ im_parada_novos = im_parada_preparar(semana)

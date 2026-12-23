@@ -4808,6 +4808,22 @@
    ]
   }
  },
+ "images/characters/npc_roommate/preocupado.png": {
+  "olhos": {
+   "arquivo": "images/rostos/npc_roommate__preocupado__olhos.webp",
+   "pos": [
+    429,
+    126
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/npc_roommate__preocupado__boca.webp",
+   "pos": [
+    437,
+    196
+   ]
+  }
+ },
  "images/characters/saude_npc_celia/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/saude_npc_celia__neutral__olhos.webp",

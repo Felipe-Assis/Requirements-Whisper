@@ -16,6 +16,7 @@ init 5 python:
         "praia_curta": {"min": 15, "energia": 0, "nome": _("Ficar na areia · 15 min"), "recompensa": _("Pausa sem tarefa")},
         "praia_descanso": {"min": 30, "energia": 1, "nome": _("Descansar na areia · 30 min"), "recompensa": _("Um descanso por bloco")},
         "laboratorio_rever": {"min": 15, "energia": 0, "nome": _("Rever a amostra da bancada"), "recompensa": _("Sem presença ou nota de aula")},
+        "laboratorio_rede": {"min": 30, "energia": 0, "nome": _("Painel da rede: feche a saída"), "recompensa": _("Minijogo opcional de segurança")},
     }
     IM_ACOES.update(CENARIOS_ACOES)
     IM_ORDEM_ACOES.extend(CENARIOS_ACOES)
