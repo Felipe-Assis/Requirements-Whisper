@@ -39,20 +39,20 @@ init python:
         return camisas_troca(atual, "A8", nome="Caíque"), (7,), _("A8 · antes: Téo, saiu na sexta, sinal de 40 a devolver · agora: Caíque")
 
 screen lista_camisas(estado, lado="esquerda"):
-    zorder 5
+    zorder -1
     $ t = 28 if texto_maior_ativo() else 23
     $ _linhas, _marcadas, _recado = camisas_lista(estado)
     $ _codigo = bool(_linhas[0][0])
-    use trio_folha(_("Uniformes das Amendoeiras"), lado, 600, "#6d2438"):
+    use trio_folha(_("Uniformes das Amendoeiras"), lado, 540, "#6d2438"):
         vbox:
             spacing 3
             hbox:
                 xoffset 10
                 if _codigo:
-                    text (_("Nº") if estado == "numero" else _("Cód.")) style "trio_texto" size t bold True xsize 90
-                text _("Nome") style "trio_texto" size t bold True xsize 220
+                    text (_("Nº") if estado == "numero" else _("Cód.")) style "trio_texto" size t bold True min_width 85
+                text _("Nome") style "trio_texto" size t bold True min_width 200
                 if estado != "numero":
-                    text _("Nº") style "trio_texto" size t bold True xsize 90
+                    text _("Nº") style "trio_texto" size t bold True min_width 85
                     text _("Tam.") style "trio_texto" size t bold True
             for _i, (_c, _n, _num, _tam) in enumerate(_linhas):
                 frame:
@@ -61,14 +61,14 @@ screen lista_camisas(estado, lado="esquerda"):
                     xfill True
                     hbox:
                         if _codigo:
-                            text _c style "trio_texto" size t bold True xsize 90
-                        text _n style "trio_texto" size t bold (_i in _marcadas) xsize 220 substitute False
-                        text _num style "trio_texto" size t bold (_i in _marcadas) xsize 90
+                            text _c style "trio_texto" size t bold True min_width 85
+                        text _n style "trio_texto" size t bold (_i in _marcadas) min_width 200 substitute False
+                        text _num style "trio_texto" size t bold (_i in _marcadas) min_width 85
                         text _tam style "trio_texto" size t
                         if _i in _marcadas:
                             text "  ◄" style "trio_texto" size t alt ""
             null height 4
-            text _recado style "trio_nota" size t xmaximum 548
+            text _recado style "trio_nota" size t xmaximum 490
 
 
 label favor_historia_camisas(etapa="preparar"):
@@ -181,7 +181,7 @@ label favor_camisas_procurar:
     $ atelie_corte("livre_camisas")
     show joice fita_neutral at g1_pe(1330, 0.60)
     show copa_danilo camisa_maos at g1_pe(640, 0.74)
-    with g3_passagem
+    with corte_g1
     $ cam25_foco(0.36, 0.26, z=1.10, t=2.6)
     menu (tipo="conversa"):
         "Sugerir que ele diga ao time que também quer a 10":
@@ -201,10 +201,10 @@ label favor_camisas_procurar:
 label favor_camisas_conferir:
     $ trio_objeto("images/planos_g2/pessoas/banco_vazio.webp", 1645, 1040, 460, tag="trio_objeto_b")
     $ trio_objeto("sacola_camisas.webp", 1600, 748, 290)
-    show joice campus_neutral at g1_pe(1230, 0.60)
-    show copa_danilo a_escuta at g1_pe(760, 0.80)
+    show joice campus_neutral at g1_pe(1080, 0.60)
+    show copa_danilo a_escuta at g1_pe(660, 0.71)
     with corte_de_plano
-    $ cam25_foco(0.78, 0.50, z=1.18, t=0, desfoque=0.0)
+    $ cam25_foco(0.78, 0.36, z=1.12, t=0, desfoque=0.0)
     "{i}No abrigo do Aterro, a sacola de [NOME_JOICE] ocupa meio banco. As nove camisas saem dobradas, com o código virado para dentro.{/i}"
     $ cam25_foco(0.42, 0.24, z=1.08, t=2.8)
     copa_danilo "O sorteio foi ontem. O Bruno segurou o boné. Eu fiquei do outro lado do campo, por precaução."
@@ -217,14 +217,14 @@ label favor_camisas_conferir:
     $ cam25_foco(0.40, 0.22, z=1.16, t=2.4, desfoque=4.0)
     copa_danilo "Fiquei com a 23. Meu irmão respondeu que dois mais três dá cinco, que é metade de dez. Ele nunca foi bom com consolo."
     $ trio_tela("lista_camisas", "trocou", "direita")
-    show copa_danilo a_papel at g1_pe(620, 0.80)
-    show joice campus_neutral at g1_pe(1050, 0.60)
+    show copa_danilo a_papel at g1_pe(660, 0.71)
+    show joice campus_neutral at g1_pe(1080, 0.60)
     $ cam25_foco(0.48, 0.28, z=1.05, t=2.2)
     joice "Na lista foi rápido. A camisa A6 trocou de número. A camisa continua a mesma, com o mesmo tamanho e o mesmo sinal pago."
     copa_danilo "Se a lista fosse por número, eu teria virado outra pessoa ontem à noite. Dormi bem, mas não tanto."
-    show copa_danilo a_pendencia at g1_pe(620, 0.80)
+    show copa_danilo a_pendencia at g1_pe(660, 0.71)
     copa_danilo "Agora o caso difícil. O Téo saiu do time. Vai trabalhar aos sábados. E entrou o Caíque, que é do mesmo tamanho."
-    show joice campus_thinking at g1_pe(1050, 0.60)
+    show joice campus_thinking at g1_pe(1080, 0.60)
     joice "A camisa do Téo é a A8. Está pronta, sem uso. O Téo pagou quarenta de sinal."
     menu (tipo="conversa"):
         "Como isso fica na lista?"
@@ -246,28 +246,30 @@ label favor_camisas_conferir:
             copa_danilo "E o sinal do Téo foi embora com a linha. Já vi time sumir de tabela por muito menos."
             $ trio_tela("lista_camisas", "historico", "direita")
             "{i}Vocês trazem a linha de volta. Téo fica registrado com a data em que saiu, e a mesma camisa passa para Caíque.{/i}"
-    show joice campus_neutral at g1_pe(1050, 0.60)
-    show copa_danilo a_papel at g1_pe(620, 0.80)
+    show joice campus_neutral at g1_pe(1080, 0.60)
+    show copa_danilo a_papel at g1_pe(660, 0.71)
     copa_danilo "Devolvo os quarenta do Téo hoje. Com comprovante. Ele vai dizer que não precisava, e eu vou mandar mesmo assim."
     $ trio_tela()
     $ cam25_foco(0.60, 0.30, z=1.04, t=2.0)
     call favor_camisas_chamar from _favor_camisas_chamar
     copa_danilo "Aquele é o João que se atrasa. A3. Pode entregar sem perguntar o nome."
-    show joice campus_laugh at g1_pe(1050, 0.60)
+    show joice campus_laugh at g1_pe(1080, 0.60)
     joice "A3, grande, número 17. Serviu! Olha só. Uma pessoa inteira dentro de uma linha."
 
     # Danilo volta vestido com a 23.
-    $ g2_some()
+    hide joao_atrasado
+    hide copa_danilo
+    hide joice
     $ cam25_sai(0)
     with g2_entra
     show joice campus_neutral at g1_pe(1290, 0.66)
-    show copa_danilo camisa23_neutral at g1_pe(780, 0.78)
+    show copa_danilo camisa23_neutral at g1_pe(780, 0.71)
     with corte_de_plano
     $ cam25_foco(0.42, 0.24, z=1.12, t=2.6)
     copa_danilo "Está justa no ombro. Vou dizer que é a camisa. A camisa vai dizer que é o ombro."
     $ cam25_foco(0.56, 0.24, z=1.08, t=2.0)
     joice "É o ombro. Me dá aqui, eu solto um ponto."
-    show copa_danilo camisa23_positive at g1_pe(780, 0.78)
+    show copa_danilo camisa23_positive at g1_pe(780, 0.71)
     $ favor_retornar("camisas", "retorno")
     $ favor_concluir("camisas", "nove_camisas")
     call favor_historia_presente("camisas", "danilo_etiqueta_a0", _("Danilo entrega uma etiqueta de pano bordada com A0. Diz que não é vaga no time nem cargo. É só para constar quem ajudou a fechar a lista.")) from _favor_camisas_presente
@@ -285,10 +287,10 @@ label favor_camisas_chamar:
             show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)
             show joao_goleiro verde at trio_corre(860, 0.20, 270, 0.50)
             "{i}Você chama. No gramado, duas cabeças se viram ao mesmo tempo.{/i}"
-            show joice campus_laugh at g1_pe(1050, 0.60)
+            show joice campus_laugh at g1_pe(1080, 0.60)
             joice "Dois! Na lista eu já sabia. Ao vivo é muito melhor."
             copa_danilo "E os dois vieram correndo. Para mim eles pedem três mensagens."
-            show joice campus_neutral at g1_pe(1050, 0.60)
+            show joice campus_neutral at g1_pe(1080, 0.60)
             menu (tipo="conversa"):
                 "Entregar a camisa do goleiro e chamar ‘João!’ outra vez":
                     $ favor_escolher("camisas", "chamou", "camisa_nova")
@@ -298,9 +300,9 @@ label favor_camisas_chamar:
                     show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)
                     show joao_goleiro vinho at trio_corre(860, 0.20, 270, 0.50)
                     "{i}O goleiro veste a dele e volta para o gramado. Você chama de novo. Vêm os dois.{/i}"
-                    show joice campus_laugh at g1_pe(1050, 0.60)
+                    show joice campus_laugh at g1_pe(1080, 0.60)
                     joice "Mudou a camisa e não mudou nada. O nome continua chamando dois."
-                    show joice campus_neutral at g1_pe(1050, 0.60)
+                    show joice campus_neutral at g1_pe(1080, 0.60)
                 "Chamar pelo código":
                     pass
             copa_danilo "A3!"

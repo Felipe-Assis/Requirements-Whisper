@@ -64,17 +64,17 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_conta_sopa_procurar` · linha 313 | Escolher um mês e fazer a conta no papel, para comparar | `favor_escolher("conta_sopa", "comeco", "papel")`; `sopa_mesa_pose("mesa_positive", None)` |
-| `favor_conta_sopa_procurar` · linha 317 | Escrever o valor certo por cima do resultado | `favor_escolher("conta_sopa", "comeco", "por_cima")`; `trio_tela("planilha_sopa", "por_cima")`; `sopa_mesa_pose("mesa_thinking", None)`; `trio_tela("planilha_sopa", "erro")` |
-| `favor_conta_sopa_procurar` · linha 325 | Apagar tudo e montar uma planilha nova | `favor_escolher("conta_sopa", "comeco", "nova")`; `trio_tela("planilha_sopa", "nova")`; `sopa_mesa_pose("mesa", None)`; `trio_tela("planilha_sopa", "erro")` |
-| `favor_conta_sopa_procurar` · linha 364 | Dizer que os sete precisam saber, com o número | `favor_escolher("conta_sopa", "acerto", "grupo")` |
-| `favor_conta_sopa_procurar` · linha 367 | Oferecer ajuda para escrever a mensagem ao grupo | `favor_escolher("conta_sopa", "acerto", "mensagem")` |
-| `favor_conta_sopa_conferir` · linha 408 | Aceitar só número na coluna e mostrar quantas contas entraram na soma | `favor_escolher("conta_sopa", "trava", "validar")`; `trio_tela("planilha_sopa", "trava")`; `sopa_mesa_pose("mesa_positive", None)` |
-| `favor_conta_sopa_conferir` · linha 413 | Pedir no grupo que todo mundo digite com cuidado | `favor_escolher("conta_sopa", "trava", "aviso")`; `trio_tela("planilha_sopa", "celular")`; `trio_tela("planilha_sopa", "trava")` |
-| `favor_conta_sopa_conferir` · linha 421 | Deixar só o Guto mexer na planilha | `favor_escolher("conta_sopa", "trava", "so_guto")`; `sopa_mesa_pose(None, "mesa_thinking")`; `sopa_mesa_pose("mesa_thinking", None)`; `trio_tela("planilha_sopa", "trava")` |
-| `favor_conta_sopa_regras` · linha 472 | A regra numa frase, com um exemplo de conta | `favor_escolher("conta_sopa", "regra", "exemplo")`; `trio_tela("planilha_sopa", "exemplo", "direita")`; `cam25_foco(0.52, 0.26, z=1.06, t=1.8)` |
-| `favor_conta_sopa_regras` · linha 477 | A fórmula explicada, célula por célula | `favor_escolher("conta_sopa", "regra", "formula")`; `trio_tela("planilha_sopa", "formula_regra", "direita")`; `cam25_foco(0.44, 0.24, z=1.08, t=1.8)`; `trio_tela("planilha_sopa", "exemplo", "direita")` |
-| `favor_conta_sopa_regras` · linha 485 | ‘Em caso de dúvida, falar com o Guto’ | `favor_escolher("conta_sopa", "regra", "perguntar")`; `trio_tela("planilha_sopa", "perguntar", "direita")`; `cam25_foco(0.56, 0.26, z=1.08, t=1.8)`; `trio_tela("planilha_sopa", "exemplo", "direita")` |
+| `favor_conta_sopa_procurar` · linha 328 | Escolher um mês e fazer a conta no papel, para comparar | `favor_escolher("conta_sopa", "comeco", "papel")`; `sopa_mesa_pose("mesa_positive", None)` |
+| `favor_conta_sopa_procurar` · linha 332 | Escrever o valor certo por cima do resultado | `favor_escolher("conta_sopa", "comeco", "por_cima")`; `trio_tela("planilha_sopa", "por_cima")`; `sopa_mesa_pose("mesa_thinking", None)`; `trio_tela("planilha_sopa", "erro")` |
+| `favor_conta_sopa_procurar` · linha 340 | Apagar tudo e montar uma planilha nova | `favor_escolher("conta_sopa", "comeco", "nova")`; `trio_tela("planilha_sopa", "nova")`; `sopa_mesa_pose("mesa", None)`; `trio_tela("planilha_sopa", "erro")` |
+| `favor_conta_sopa_procurar` · linha 379 | Dizer que os sete precisam saber, com o número | `favor_escolher("conta_sopa", "acerto", "grupo")` |
+| `favor_conta_sopa_procurar` · linha 382 | Oferecer ajuda para escrever a mensagem ao grupo | `favor_escolher("conta_sopa", "acerto", "mensagem")` |
+| `favor_conta_sopa_conferir` · linha 423 | Aceitar só número na coluna e mostrar quantas contas entraram na soma | `favor_escolher("conta_sopa", "trava", "validar")`; `trio_tela("planilha_sopa", "trava")`; `sopa_mesa_pose("mesa_positive", None)` |
+| `favor_conta_sopa_conferir` · linha 428 | Pedir no grupo que todo mundo digite com cuidado | `favor_escolher("conta_sopa", "trava", "aviso")`; `trio_tela("planilha_sopa", "celular")`; `trio_tela("planilha_sopa", "trava")` |
+| `favor_conta_sopa_conferir` · linha 436 | Deixar só o Guto mexer na planilha | `favor_escolher("conta_sopa", "trava", "so_guto")`; `sopa_mesa_pose(None, "mesa_thinking")`; `sopa_mesa_pose("mesa_thinking", None)`; `trio_tela("planilha_sopa", "trava")` |
+| `favor_conta_sopa_regras` · linha 487 | A regra numa frase, com um exemplo de conta | `favor_escolher("conta_sopa", "regra", "exemplo")`; `trio_tela("planilha_sopa", "exemplo")`; `cam25_foco(0.52, 0.26, z=1.06, t=1.8)` |
+| `favor_conta_sopa_regras` · linha 492 | A fórmula explicada, célula por célula | `favor_escolher("conta_sopa", "regra", "formula")`; `trio_tela("planilha_sopa", "formula_regra")`; `cam25_foco(0.44, 0.24, z=1.08, t=1.8)`; `trio_tela("planilha_sopa", "exemplo")` |
+| `favor_conta_sopa_regras` · linha 500 | ‘Em caso de dúvida, falar com o Guto’ | `favor_escolher("conta_sopa", "regra", "perguntar")`; `trio_tela("planilha_sopa", "perguntar")`; `cam25_foco(0.56, 0.26, z=1.08, t=1.8)`; `trio_tela("planilha_sopa", "exemplo")` |
 
 </details>
 
@@ -86,29 +86,30 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 46 | `` | `if escopo["na_mao"]` |
-| 55 | `` | `if escopo["sobre"] and escopo["sobre"] not in escopo["testadas"]` |
-| 74 | `` | `if rafa` |
-| 80 | `` | `if joice` |
-| 82 | `` | `if guto` |
-| 94 | `` | `if dentro is not None` |
-| 101 | `` | `if estado in SOPA_REGRAS` |
-| 103 | `` | `else` |
-| 107 | `` | `for _i, _nome in enumerate(SOPA_CONTAS)` |
-| 110 | `` | `if _ate == 5` |
-| 114 | `` | `if _recado` |
-| 178 | `` | `if ultima` |
-| 192 | `` | `for _pid, _escrito, _r, _q, _c, _k in SOPA_PECAS` |
-| 215 | `` | `for _cid, _texto in SOPA_CRITERIOS` |
-| 220 | `` | `if ajuda and not acabou` |
-| 224 | `` | `if acabou` |
-| 234 | `` | `else` |
-| 247 | `` | `if na_mao and arrastando` |
-| 261 | `favor_historia_conta_sopa_cena` | `if etapa == "preparar"` |
-| 263 | `favor_historia_conta_sopa_cena` | `elif etapa == "retorno"` |
-| 265 | `favor_historia_conta_sopa_cena` | `else` |
-| 296 | `favor_conta_sopa_procurar` | `if not _return` |
-| 438 | `favor_conta_sopa_conferir` | `if not _return` |
+| 47 | `` | `if evento is not None and evento.type == pygame.KEYDOWN` |
+| 59 | `` | `if escopo["na_mao"]` |
+| 70 | `` | `if escopo["sobre"] and escopo["sobre"] not in escopo["testadas"]` |
+| 89 | `` | `if rafa` |
+| 95 | `` | `if joice` |
+| 97 | `` | `if guto` |
+| 109 | `` | `if dentro is not None` |
+| 116 | `` | `if estado in SOPA_REGRAS` |
+| 118 | `` | `else` |
+| 122 | `` | `for _i, _nome in enumerate(SOPA_CONTAS)` |
+| 125 | `` | `if _ate == 5` |
+| 129 | `` | `if _recado` |
+| 193 | `` | `if ultima` |
+| 207 | `` | `for _pid, _escrito, _r, _q, _c, _k in SOPA_PECAS` |
+| 230 | `` | `for _cid, _texto in SOPA_CRITERIOS` |
+| 235 | `` | `if ajuda and not acabou` |
+| 239 | `` | `if acabou` |
+| 249 | `` | `else` |
+| 262 | `` | `if na_mao and arrastando` |
+| 276 | `favor_historia_conta_sopa_cena` | `if etapa == "preparar"` |
+| 278 | `favor_historia_conta_sopa_cena` | `elif etapa == "retorno"` |
+| 280 | `favor_historia_conta_sopa_cena` | `else` |
+| 311 | `favor_conta_sopa_procurar` | `if not _return` |
+| 453 | `favor_conta_sopa_conferir` | `if not _return` |
 
 </details>
 
@@ -120,26 +121,26 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 272 | `show favor_guto neutral at g1_pe(1330, 0.80)` |
-| 279 | `show favor_guto explicando at g1_pe(1330, 0.80)` |
-| 281 | `show favor_guto neutral at g1_pe(1330, 0.80)` |
-| 284 | `show favor_guto reacao at g1_pe(1330, 0.80)` |
-| 287 | `show joice campus_neutral at g1_vem(1010, 0.44, 880, 0.57)` |
-| 291 | `show favor_guto neutral at g1_pe(1330, 0.80)` |
-| 293 | `show joice campus_thinking at g1_pe(880, 0.57)` |
-| 383 | `show favor_guto explicando at g1_pe(620, 0.80)` |
-| 384 | `show npc_roommate neutral at g1_pe(1120, 0.57)` |
-| 388 | `show favor_guto reacao at g1_pe(620, 0.80)` |
-| 463 | `show favor_guto alternativo_neutral at g1_pe(1290, 0.62)` |
-| 464 | `show joice campus_neutral at g1_pe(800, 0.74)` |
-| 468 | `show favor_guto alternativo_explicando at g1_pe(1290, 0.62)` |
-| 480 | `show joice campus_thinking at g1_pe(800, 0.74)` |
-| 488 | `show favor_guto alternativo_reacao at g1_pe(1290, 0.62)` |
-| 494 | `show favor_guto alternativo_neutral at g1_pe(1290, 0.62)` |
-| 495 | `show joice campus_neutral at g1_pe(800, 0.74)` |
-| 499 | `show favor_guto alternativo_explicando at g1_pe(1290, 0.62)` |
-| 501 | `show favor_guto alternativo_neutral at g1_pe(1290, 0.62)` |
-| 504 | `show joice campus_caring at g1_pe(800, 0.74)` |
+| 287 | `show favor_guto neutral at g1_pe(1330, 0.80)` |
+| 294 | `show favor_guto explicando at g1_pe(1330, 0.80)` |
+| 296 | `show favor_guto neutral at g1_pe(1330, 0.80)` |
+| 299 | `show favor_guto reacao at g1_pe(1330, 0.80)` |
+| 302 | `show joice campus_neutral at g1_vem(1010, 0.44, 880, 0.57)` |
+| 306 | `show favor_guto neutral at g1_pe(1330, 0.80)` |
+| 308 | `show joice campus_thinking at g1_pe(880, 0.57)` |
+| 398 | `show favor_guto explicando at g1_pe(620, 0.80)` |
+| 399 | `show npc_roommate neutral at g1_pe(1120, 0.57)` |
+| 403 | `show favor_guto reacao at g1_pe(620, 0.80)` |
+| 478 | `show favor_guto alternativo_neutral at g1_pe(1360, 0.62)` |
+| 479 | `show joice campus_neutral at g1_pe(890, 0.74)` |
+| 483 | `show favor_guto alternativo_explicando at g1_pe(1360, 0.62)` |
+| 495 | `show joice campus_thinking at g1_pe(890, 0.74)` |
+| 503 | `show favor_guto alternativo_reacao at g1_pe(1360, 0.62)` |
+| 509 | `show favor_guto alternativo_neutral at g1_pe(1360, 0.62)` |
+| 510 | `show joice campus_neutral at g1_pe(890, 0.74)` |
+| 514 | `show favor_guto alternativo_explicando at g1_pe(1360, 0.62)` |
+| 516 | `show favor_guto alternativo_neutral at g1_pe(1360, 0.62)` |
+| 519 | `show joice campus_caring at g1_pe(890, 0.74)` |
 
 </details>
 
@@ -151,15 +152,15 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 254 | `favor_historia_conta_sopa` | `call favor_historia_conta_sopa_cena(etapa) from _favor_historia_conta_sopa_cena` |
-| 262 | `favor_historia_conta_sopa_cena` | `call favor_conta_sopa_procurar from _favor_conta_sopa_procurar` |
-| 264 | `favor_historia_conta_sopa_cena` | `call favor_conta_sopa_conferir from _favor_conta_sopa_conferir` |
-| 266 | `favor_historia_conta_sopa_cena` | `call favor_conta_sopa_regras from _favor_conta_sopa_regras` |
-| 278 | `favor_conta_sopa_procurar` | `call convivencia_trocar_contato("favor_guto") from _favor_conta_sopa_contato` |
-| 295 | `favor_conta_sopa_procurar` | `call favor_historia_convite("conta_sopa") from _favor_conta_sopa_convite` |
-| 434 | `favor_conta_sopa_conferir` | `call screen sopa_quebrar(_("Quebrar a planilha"), opcoes=[(True, _("Testar os três jeitos"), "")])` |
-| 454 | `favor_conta_sopa_conferir` | `call favor_historia_presente("conta_sopa", "guto_conta_lapis", _("Guto entrega uma cópia da conta feita a lápis, com o 60 sublinhado duas vezes. No canto há uma mancha de sopa. Atrás, escreveu: prova de que não era o queijo.")) from _favor_conta_sopa_presente` |
-| 455 | `favor_conta_sopa_conferir` | `call favor_historia_acesso("conta_sopa", _("Ele quer escrever a regra de quem falta e pergunta se você passaria na cozinha outro dia. A conta já fecha sem isso.")) from _favor_conta_sopa_acesso` |
+| 269 | `favor_historia_conta_sopa` | `call favor_historia_conta_sopa_cena(etapa) from _favor_historia_conta_sopa_cena` |
+| 277 | `favor_historia_conta_sopa_cena` | `call favor_conta_sopa_procurar from _favor_conta_sopa_procurar` |
+| 279 | `favor_historia_conta_sopa_cena` | `call favor_conta_sopa_conferir from _favor_conta_sopa_conferir` |
+| 281 | `favor_historia_conta_sopa_cena` | `call favor_conta_sopa_regras from _favor_conta_sopa_regras` |
+| 293 | `favor_conta_sopa_procurar` | `call convivencia_trocar_contato("favor_guto") from _favor_conta_sopa_contato` |
+| 310 | `favor_conta_sopa_procurar` | `call favor_historia_convite("conta_sopa") from _favor_conta_sopa_convite` |
+| 449 | `favor_conta_sopa_conferir` | `call screen sopa_quebrar(_("Quebrar a planilha"), opcoes=[(True, _("Testar os três jeitos"), "")])` |
+| 469 | `favor_conta_sopa_conferir` | `call favor_historia_presente("conta_sopa", "guto_conta_lapis", _("Guto entrega uma cópia da conta feita a lápis, com o 60 sublinhado duas vezes. No canto há uma mancha de sopa. Atrás, escreveu: prova de que não era o queijo.")) from _favor_conta_sopa_presente` |
+| 470 | `favor_conta_sopa_conferir` | `call favor_historia_acesso("conta_sopa", _("Ele quer escrever a regra de quem falta e pergunta se você passaria na cozinha outro dia. A conta já fecha sem isso.")) from _favor_conta_sopa_acesso` |
 
 </details>
 

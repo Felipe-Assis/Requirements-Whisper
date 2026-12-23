@@ -23,6 +23,9 @@ image bg atelie_livre_camisas = "images/favores/bg/planos/atelie_livre_camisas.w
 image bg atelie_livre_camisas_noite = "images/favores/bg/planos/atelie_livre_camisas_noite.webp"
 image bg atelie_mesa_camisas = "images/favores/bg/planos/atelie_mesa_camisas.webp"
 image bg atelie_mesa_camisas_noite = "images/favores/bg/planos/atelie_mesa_camisas_noite.webp"
+# A calçada do Centro Pontes de perto, com o portão ao fundo.
+image bg pontes_calcada = "images/planos_g2/pontes_calcada_fundo.webp"
+image bg pontes_calcada_noite = "images/planos_g2/pontes_calcada_fundo_noite.webp"
 
 init -1 python:
     for _tr_cid, _tr_momento in (("favor_conta_sopa", "favor_conta_sopa_procurar"), ("favor_camisas", "favor_camisas_procurar"),
@@ -43,6 +46,7 @@ init 9 python:
     for _tr_luz in ("", "_noite"):
         for _tr_plano in ("atelie_livre", "atelie_mesa"):
             CENARIO_PLANOS[_tr_plano + "_camisas" + _tr_luz] = CENARIO_PLANOS[_tr_plano + _tr_luz]
+        CENARIO_PLANOS["pontes_calcada" + _tr_luz] = {"piso": (-144, 1480), "pos": {}}
     # A cozinha de pé, nas distâncias que o jantar já usava.
     G1_PISO["favor_republica_cozinha"] = (112, 1391)
     FAVORES_TAGS_CENA = FAVORES_TAGS_CENA + ("joao_atrasado", "joao_goleiro", "trio_objeto", "trio_objeto_b")
@@ -72,13 +76,16 @@ init 9 python:
         """Objeto apoiado no cenário: centro em x, base em y."""
         caminho = arquivo if "/" in arquivo else "images/favores/objetos/" + arquivo
         noite = TintMatrix("#b9b2d6") * BrightnessMatrix(-0.06) if time_period() == "noite" else None
-        renpy.show(tag, what=Transform(caminho, matrixcolor=noite),
-                   at_list=[planos_objeto(x, y, float(largura) / renpy.image_size(caminho)[0])], zorder=zorder)
+        l, a = renpy.image_size(caminho)
+        altura = int(a * largura / float(l))
+        # Do tamanho da tela: é assim que a câmera recua o objeto junto com o fundo (CAM25_NO_FUNDO).
+        renpy.show(tag, what=Composite((config.screen_width, config.screen_height), (int(x - largura / 2), int(y - altura)),
+                                       Transform(caminho, xysize=(largura, altura), matrixcolor=noite)), zorder=zorder)
 
     def trio_corre(x0, zoom0, x, zoom, t=1.7):
         """Vem correndo do gramado, na perspectiva do piso; sem movimento, já chegou. O recorte dos
         Joões tem dois terços da altura dos outros."""
-        horizonte, por_zoom = cenario_plano()["piso"]
+        horizonte, por_zoom = cenario_plano().get("piso", (380, 1056))
         fim = (x, int(horizonte + por_zoom * zoom), zoom * 1.5)
         if not gestos_movimento():
             return planos_pessoa(*fim)
@@ -101,12 +108,6 @@ transform trio_corrida(x0, y0, z0, x, y, z, t=1.7):
             linear 0.13 yoffset -14
             linear 0.13 yoffset 0
             repeat 6
-
-# Depois do manifesto de áudio (init 20): a arara não muda o som do ateliê.
-init 22 python:
-    for _tr_luz in ("", "_noite"):
-        for _tr_plano in ("atelie_livre", "atelie_mesa"):
-            RW_AUDIO["bindings"]["bg " + _tr_plano + "_camisas" + _tr_luz] = RW_AUDIO["bindings"]["bg " + _tr_plano + _tr_luz]
 
 # ---------------------------------------------------------------- material da conversa
 # Papel claro e texto do jogo: traduz, cresce com o texto maior e é lido em voz alta.

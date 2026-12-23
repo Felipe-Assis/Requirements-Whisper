@@ -193,7 +193,8 @@ testsuite favores_joice_trio:
         advance until screen "choice"
         click "Aceitar só número"
         advance until screen "sopa_quebrar"
-        # O primeiro papel já vem com o foco: Enter pega, a célula recebe o foco, Enter solta.
+        # Enter pega o papel, a célula recebe o foco sozinha e Enter solta.
+        run Function(renpy.set_focus, "sopa_quebrar", "sopa_peca_sessenta")
         keysym "K_RETURN"
         pause until eval rw_tr_gesto("na_mao")
         pause 0.2
@@ -226,7 +227,7 @@ testsuite favores_joice_trio:
             advance until screen "choice"
             if eval rw_tr_modo == "camisa_nova":
                 click "Entregar a camisa do goleiro"
-                pause until eval renpy.showing("joao_goleiro", ("vinho",)) and renpy.showing("joao_atrasado")
+                pause until eval renpy.showing("joao_goleiro vinho") and renpy.showing("joao_atrasado")
             else:
                 click "Chamar pelo código"
         else:
@@ -239,16 +240,19 @@ testsuite favores_joice_trio:
     # Cada caso: favor, etapa, semana, hora, trecho da fala, fundo, o que está em cena e a tela aberta.
     testcase salvar_carregar_e_desfazer:
         parameter caso = [
-            ("conta_sopa", "preparar", 4, 15, "Eu trouxe pão velho", None, (), None),
-            ("conta_sopa", "retorno", 5, 19, "Para você, é um valor", "favor_cozinha_mesa_g3", ("favor_guto", "joice", "npc_roommate"), "planilha_sopa"),
+            ("conta_sopa", "preparar", 4, 15, "Achei que quem faz panelinha", "favor_cozinha_mesa_g3", ("favor_guto", "joice"), "planilha_sopa"),
+            ("conta_sopa", "retorno", 5, 19, "Para você, é um valor", "favor_cozinha_mesa_g3_noite", ("favor_guto", "joice", "npc_roommate"), "planilha_sopa"),
             ("camisas", "preparar", 4, 19, "Eu mandei o tamanho", "atelie_mesa_camisas_noite", ("copa_danilo", "joice"), "lista_camisas"),
-            ("camisas", "continuidade", 6, 15, "Primeiro item", "atelie_livre", ("copa_danilo", "joice"), None),
+            ("camisas", "continuidade", 6, 15, "É também economia", "atelie_livre", ("copa_danilo", "joice"), None),
             ("plaquinha", "preparar", 4, 15, "Isso não é uma plaquinha", None, ("joice", "favor_pessoa", "favor_animal"), "placa_pingo"),
             ("plaquinha", "retorno", 5, 19, "Mas ontem abria", None, ("joice", "favor_pessoa", "favor_animal"), "placa_pingo"),
         ]
         $ rw_tr_fala, rw_tr_bg, rw_tr_tags, rw_tr_tela = caso[4:]
         $ rw_tr_montar(*caso[:4])
         run Jump("rw_trio")
+        if eval caso[1] == "preparar":
+            advance until screen "choice"
+            click "Aceitar este favor"
         advance until eval rw_tr_fala in (_last_say_what or "")
         assert eval rw_tr_ok()
         run FileSave("rw_tr", confirm=False)

@@ -40,6 +40,19 @@ init python:
     def sopa_peca(pid):
         return next((p for p in SOPA_PECAS if p[0] == pid), None)
 
+    def sopa_foco(alvo):
+        """Pelo teclado, o foco segue o gesto: do papel para a célula e da célula para o próximo papel."""
+        import pygame
+        evento = renpy.display.interface.last_event
+        if evento is not None and evento.type == pygame.KEYDOWN:
+            renpy.set_focus("sopa_quebrar", alvo)
+
+    def sopa_pega(pid):
+        escopo = renpy.get_screen("sopa_quebrar").scope
+        escopo["na_mao"], escopo["arrastando"] = pid, False
+        sopa_foco("sopa_celula")
+        renpy.restart_interaction()
+
     def sopa_solta():
         """Solta na célula do pão a peça que está na mão."""
         escopo = renpy.get_screen("sopa_quebrar").scope
@@ -47,6 +60,8 @@ init python:
             escopo["ultima"] = escopo["na_mao"]
             escopo["testadas"] = escopo["testadas"] | {escopo["na_mao"]}
         escopo["na_mao"], escopo["arrastando"] = None, False
+        acabou = len(sopa_cumpridos(escopo["testadas"])) == len(SOPA_CRITERIOS)
+        sopa_foco("sopa_continuar" if acabou else "sopa_peca_" + next(p[0] for p in SOPA_PECAS if p[0] not in escopo["testadas"]))
         renpy.restart_interaction()
 
     def sopa_pega_arrastando():
@@ -64,15 +79,15 @@ init python:
         etiqueta = Fixed(Solid("#fff6cf"), Text(texto, size=tam, color="#26343c", align=(0.5, 0.5)), xysize=(290, 64))
         return Transform(etiqueta, pos=(x + 14, y + 10)), 0
 
-    SOPA_GUTO, SOPA_JOICE = (912, 1646, 1.0), (1492, 1240, 0.80)
+    SOPA_GUTO, SOPA_JOICE = (912, 1646, 1.0), (1540, 1240, 0.80)
 
     def sopa_mesa(guto, joice, rafa=False):
-        """Corta para a mesa. A transição é g3_passagem: as mesmas pessoas mudam de pose."""
+        """Corta para a mesa. A transição é corte_g1: as mesmas pessoas mudam de pose."""
         trio_tela()
         g2_some()
         g3_plano("favor_cozinha_mesa_g3")
         if rafa:
-            renpy.show("npc_roommate neutral", at_list=[planos_pessoa(1215, 1120, 0.62)])
+            renpy.show("npc_roommate neutral", at_list=[planos_pessoa(1150, 1120, 0.62)])
         sopa_mesa_pose(guto, joice)
 
     def sopa_mesa_pose(guto=None, joice=None):
@@ -89,17 +104,17 @@ screen sopa_linha(nome, valor, t, fundo="#fffdf6", alerta=False, dentro=None):
         padding (12, 5)
         xfill True
         hbox:
-            text nome style "trio_texto" size t xsize 220
+            text nome style "trio_texto" size t min_width 230
             text (valor or "—") style "trio_texto" size t bold alerta
             if dentro is not None:
                 text (_("  na soma") if dentro else _("  fora da soma")) style "trio_nota" size (t - 5) yalign 0.5
 
 screen planilha_sopa(estado, lado="esquerda"):
-    zorder 5
+    zorder -1
     $ t = 31 if texto_maior_ativo() else 25
-    use trio_folha(_("Leia antes") if estado in SOPA_REGRAS else _("Sopa de quinta"), lado, 620, "#8a4b1f" if estado != "nova" else "#3f6f62"):
+    use trio_folha(_("Leia antes") if estado in SOPA_REGRAS else _("Sopa de quinta"), lado, 540, "#8a4b1f" if estado != "nova" else "#3f6f62"):
         if estado in SOPA_REGRAS:
-            text SOPA_REGRAS[estado] style "trio_texto" size (t + 2) xmaximum 560
+            text SOPA_REGRAS[estado] style "trio_texto" size (t + 2) xmaximum 490
         else:
             $ _valores, _total, _cada, _ate, _recado = SOPA_PLANILHA[estado]
             vbox:
@@ -110,10 +125,10 @@ screen planilha_sopa(estado, lado="esquerda"):
                 if _ate == 5:
                     use sopa_linha(_("(linha vazia)"), "", t - 3, "#efe7d3")
                 use sopa_linha(_("Total"), _total, t, "#e6dcc8")
-                use sopa_linha(_("Para cada um dos 8"), _cada, t, "#e6dcc8", alerta=(estado == "por_cima"))
+                use sopa_linha(_("Cada um (8)"), _cada, t, "#e6dcc8", alerta=(estado == "por_cima"))
                 if _recado:
                     null height 4
-                    text _recado style "trio_nota" size t xmaximum 570
+                    text _recado style "trio_nota" size t xmaximum 490
 
 # Joice tenta quebrar a planilha. Tem a tag e os parâmetros de favor_folha para os pilotos dos
 # testes responderem por ela. Devolve True quando a planilha reclamou dos três jeitos; sair antes
@@ -156,7 +171,7 @@ screen sopa_quebrar(titulo, cartoes=(), opcoes=(), origem=""):
                         use sopa_linha(_("Feira"), "80", t + 2)
                         hbox:
                             spacing 10
-                            text _("Pão") style "trio_texto" size (t + 2) xsize 222 yalign 0.5 xoffset 12
+                            text _("Pão") style "trio_texto" size (t + 2) min_width 230 yalign 0.5 xoffset 12
                             button:
                                 id "sopa_celula"
                                 background Solid("#ffe9a8" if na_mao else "#ffffff")
@@ -174,7 +189,7 @@ screen sopa_quebrar(titulo, cartoes=(), opcoes=(), origem=""):
                                     yalign 0.5
                         use sopa_linha(_("Gás"), "" if gas_mudou else "80", t + 2, alerta=gas_mudou)
                         use sopa_linha(_("Total"), "420" if gas_mudou else "480", t + 2, "#e6dcc8")
-                        use sopa_linha(_("Contas somadas"), _("3 de 4 · falta: gás") if gas_mudou else _("4 de 4"), t + 2, "#e6dcc8", alerta=gas_mudou)
+                        use sopa_linha(_("Somadas"), _("3 de 4 · falta: gás") if gas_mudou else _("4 de 4"), t + 2, "#e6dcc8", alerta=gas_mudou)
                         if ultima:
                             $ _peca = sopa_peca(ultima)
                             frame:
@@ -204,7 +219,7 @@ screen sopa_quebrar(titulo, cartoes=(), opcoes=(), origem=""):
                                 hovered SetScreenVariable("sobre", _pid)
                                 unhovered SetScreenVariable("sobre", None)
                                 alt (__(_escrito) + (__(". Na sua mão.") if na_mao == _pid else __(". Já testado.") if _pid in testadas else __(". Pegar.")))
-                                action [SetScreenVariable("na_mao", _pid), SetScreenVariable("arrastando", False)]
+                                action Function(sopa_pega, _pid)
                                 text ((__("na mão: ") if na_mao == _pid else __("testado: ") if _pid in testadas else "") + __(_escrito)):
                                     style "trio_texto"
                                     size t
@@ -268,7 +283,7 @@ label favor_historia_conta_sopa_cena(etapa="preparar"):
 
 
 label favor_conta_sopa_procurar:
-    $ trio_objeto("panela_secando.webp", 268, 628, 190)
+    $ trio_objeto("panela_secando.webp", 130, 668, 200)
     show favor_guto neutral at g1_pe(1330, 0.80)
     with corte_de_plano
     $ cam25_foco(0.22, 0.46, z=1.12, t=0, desfoque=0.0)
@@ -283,7 +298,7 @@ label favor_conta_sopa_procurar:
     "{i}Você pergunta há quanto tempo.{/i}"
     show favor_guto reacao at g1_pe(1330, 0.80)
     favor_guto "Três meses. No primeiro, achei que eu tinha exagerado no queijo. No segundo, cortei o queijo. No terceiro, comecei a desconfiar dela."
-    $ trio_objeto("jardim_tigela.png", 385, 640, 110, tag="trio_objeto_b")
+    $ trio_objeto("jardim_tigela.png", 285, 662, 95, tag="trio_objeto_b")
     show joice campus_neutral at g1_vem(1010, 0.44, 880, 0.57)
     with surge_g1
     $ cam25_foco(0.52, 0.28, z=1.06, t=2.2)
@@ -299,7 +314,7 @@ label favor_conta_sopa_procurar:
 
     # Corta para a mesa. A cadeira da esquerda fica vazia: é o lugar da planilha.
     $ sopa_mesa("mesa_thinking", "mesa_neutral")
-    with g3_passagem
+    with corte_g1
     $ trio_tela("planilha_sopa", "erro")
     $ cam25_foco(0.62, 0.34, z=1.06, t=2.6)
     favor_guto "Olha. Mercado, feira, pão e gás. Ela soma tudo, divide por oito e manda cobrar 50."
@@ -357,7 +372,7 @@ label favor_conta_sopa_procurar:
     favor_guto "Copiei a fórmula. Essa foi boa. Doeu, mas foi boa."
     $ cg_retirar(animar=False)
     $ sopa_mesa("mesa", "mesa_caring")
-    with g3_passagem
+    with corte_g1
     $ cam25_foco(0.50, 0.32, z=1.14, t=2.4)
 
     menu (tipo="conversa"):
@@ -391,7 +406,7 @@ label favor_conta_sopa_conferir:
 
     # Rafa fica de pé, atrás das cadeiras, com cara de inocente.
     $ sopa_mesa("mesa_thinking", "mesa_neutral", rafa=True)
-    with g3_passagem
+    with corte_g1
     $ trio_tela("planilha_sopa", "texto")
     $ cam25_foco(0.52, 0.34, z=1.05, t=2.4)
     favor_guto "O total deu 52,50. Eu fiz no papel antes, como a gente combinou. É 60. Percebi sem ajuda, pode anotar."
@@ -459,49 +474,49 @@ label favor_conta_sopa_conferir:
 
 label favor_conta_sopa_regras:
     # De pé, no meio da arrumação: a panela seca outra vez, e Guto perto da pia.
-    $ trio_objeto("panela_secando.webp", 268, 628, 190)
-    show favor_guto alternativo_neutral at g1_pe(1290, 0.62)
-    show joice campus_neutral at g1_pe(800, 0.74)
+    $ trio_objeto("panela_secando.webp", 130, 668, 200)
+    show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
+    show joice campus_neutral at g1_pe(890, 0.74)
     with corte_de_plano
     $ cam25_foco(0.62, 0.26, z=1.08, t=2.6)
     favor_guto "Caso novo. Duas pessoas não vêm este mês. Uma avisou no domingo. A outra avisou na quinta, com a sopa no prato."
-    show favor_guto alternativo_explicando at g1_pe(1290, 0.62)
+    show favor_guto alternativo_explicando at g1_pe(1360, 0.62)
     favor_guto "Combinamos entre todos: quem avisa até terça não paga aquele mês. Agora falta escrever, antes que cada um lembre de um jeito."
     menu (tipo="conversa"):
         "O que entra na aba ‘Leia antes’?"
         "A regra numa frase, com um exemplo de conta":
             $ favor_escolher("conta_sopa", "regra", "exemplo")
-            $ trio_tela("planilha_sopa", "exemplo", "direita")
+            $ trio_tela("planilha_sopa", "exemplo")
             $ cam25_foco(0.52, 0.26, z=1.06, t=1.8)
             favor_guto "Avisou até terça, não paga. Total de 480 com seis pessoas, 80 cada. Pronto. Minha avó entenderia."
         "A fórmula explicada, célula por célula":
             $ favor_escolher("conta_sopa", "regra", "formula")
-            $ trio_tela("planilha_sopa", "formula_regra", "direita")
-            show joice campus_thinking at g1_pe(800, 0.74)
+            $ trio_tela("planilha_sopa", "formula_regra")
+            show joice campus_thinking at g1_pe(890, 0.74)
             $ cam25_foco(0.44, 0.24, z=1.08, t=1.8)
             joice "Li tudo. Agora sei usar o sinal de igual e continuo sem saber se eu pago."
-            $ trio_tela("planilha_sopa", "exemplo", "direita")
+            $ trio_tela("planilha_sopa", "exemplo")
             "{i}Vocês trocam a explicação por uma frase com a regra e um exemplo: total de 480 com seis pessoas, 80 cada.{/i}"
         "‘Em caso de dúvida, falar com o Guto’":
             $ favor_escolher("conta_sopa", "regra", "perguntar")
-            $ trio_tela("planilha_sopa", "perguntar", "direita")
-            show favor_guto alternativo_reacao at g1_pe(1290, 0.62)
+            $ trio_tela("planilha_sopa", "perguntar")
+            show favor_guto alternativo_reacao at g1_pe(1360, 0.62)
             $ cam25_foco(0.56, 0.26, z=1.08, t=1.8)
             favor_guto "Meu telefone tocou onze vezes no jantar de um prato só. Eu atendi todas. Queimei o alho."
-            $ trio_tela("planilha_sopa", "exemplo", "direita")
+            $ trio_tela("planilha_sopa", "exemplo")
             "{i}Vocês trocam o recado por uma frase com a regra e um exemplo: total de 480 com seis pessoas, 80 cada.{/i}"
     $ trio_tela()
-    show favor_guto alternativo_neutral at g1_pe(1290, 0.62)
-    show joice campus_neutral at g1_pe(800, 0.74)
+    show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
+    show joice campus_neutral at g1_pe(890, 0.74)
     $ cam25_foco(0.60, 0.26, z=1.06, t=1.8)
     favor_guto "No seu estágio isso tem nome?"
     "{i}Você conta que chamam de critério de aceitação: a regra vem com um exemplo que qualquer pessoa consegue conferir.{/i}"
-    show favor_guto alternativo_explicando at g1_pe(1290, 0.62)
+    show favor_guto alternativo_explicando at g1_pe(1360, 0.62)
     favor_guto "Critério de aceitação. Vou usar quando alguém disser que lavou a panela."
-    show favor_guto alternativo_neutral at g1_pe(1290, 0.62)
+    show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
     $ cam25_foco(0.68, 0.24, z=1.16, t=2.8, desfoque=4.0)
     favor_guto "Fiz uma coisa ontem. Liguei para a minha avó e perguntei se ela jantou. Não se deu. Se ela jantou."
-    show joice campus_caring at g1_pe(800, 0.74)
+    show joice campus_caring at g1_pe(890, 0.74)
     joice "E?"
     favor_guto "Ela riu e disse que sim. Aí eu perguntei o quê. Ela demorou para responder."
     $ cam25_sai(2.4)

@@ -2562,6 +2562,42 @@
       "ambience": "audio/local/ambience/startup.ogg",
       "route_music": {},
       "layers": []
+    },
+    "bg atelie_livre_camisas": {
+      "music": "audio/local/music/joice.ogg",
+      "ambience": "audio/local/ambience/mercado_atelie.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg atelie_mesa_camisas": {
+      "music": "audio/local/music/joice.ogg",
+      "ambience": "audio/local/ambience/mercado_atelie.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg atelie_livre_camisas_noite": {
+      "music": "audio/local/music/joice_noite.ogg",
+      "ambience": "audio/local/ambience/mercado_atelie.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg atelie_mesa_camisas_noite": {
+      "music": "audio/local/music/joice_noite.ogg",
+      "ambience": "audio/local/ambience/mercado_atelie.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg pontes_calcada": {
+      "music": "audio/local/music/pontes.ogg",
+      "ambience": "audio/local/ambience/pontes.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg pontes_calcada_noite": {
+      "music": "audio/local/music/pontes.ogg",
+      "ambience": "audio/local/ambience/pontes_noite.ogg",
+      "route_music": {},
+      "layers": []
     }
   },
   "legacy_sfx": {

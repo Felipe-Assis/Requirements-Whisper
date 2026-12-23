@@ -61,16 +61,16 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_plaquinha_procurar` · linha 133 | Pingo, um telefone e ‘tenho medo de guarda-chuva’. O resto só para quem ligar | `favor_escolher("plaquinha", "gravar", "minimo")`; `trio_tela("placa_pingo", "minimo", "direita")`; `g2_bento("positive", 1130, 1210, 0.70)` |
-| `favor_plaquinha_procurar` · linha 138 | Tudo o que está na lista, em letra pequena | `favor_escolher("plaquinha", "gravar", "tudo")`; `trio_tela("placa_pingo", "tudo", "direita")`; `trio_tela("placa_pingo", "minimo", "direita")` |
-| `favor_plaquinha_procurar` · linha 145 | Só um código QR, que abre uma página com tudo | `favor_escolher("plaquinha", "gravar", "qr")`; `trio_tela("placa_pingo", "qr", "direita")`; `trio_tela("placa_pingo", "minimo", "direita")` |
-| `favor_plaquinha_procurar` · linha 172 | Perguntar quem ele quer avisar da próxima vez | `favor_escolher("plaquinha", "avisar", "quem")`; `g2_bento("neutral", 1130, 1210, 0.70)` |
-| `favor_plaquinha_procurar` · linha 176 | Ficar um pouco ali, sem dizer nada | `favor_escolher("plaquinha", "avisar", "ficar")`; `g2_cam25_animal(0.28, 0.56, 1.16, t=2.8)`; `g2_cam25_animal(0.58, 0.32, 1.08, t=2.4)` |
-| `favor_plaquinha_conferir` · linha 225 | Fixar um endereço que nunca muda, e deixar que ele leve à página da vez | `favor_escolher("plaquinha", "endereco", "fixo")`; `trio_tela("placa_pingo", "fixo", "direita")` |
-| `favor_plaquinha_conferir` · linha 229 | Gravar outra plaquinha com o endereço novo | `favor_escolher("plaquinha", "endereco", "regravar")`; `trio_tela("placa_pingo", "fixo", "direita")` |
-| `favor_plaquinha_conferir` · linha 235 | Combinar que ninguém mais muda a página | `favor_escolher("plaquinha", "endereco", "congelar")`; `trio_tela("placa_pingo", "fixo", "direita")` |
-| `favor_plaquinha_folheto` · linha 295 | ‘Escolha hoje três pessoas para avisar’ | `favor_escolher("plaquinha", "folheto", "tres")` |
-| `favor_plaquinha_folheto` · linha 298 | ‘Peça a alguém para testar a plaquinha com você’ | `favor_escolher("plaquinha", "folheto", "testar")` |
+| `favor_plaquinha_procurar` · linha 142 | Pingo, um telefone e ‘tenho medo de guarda-chuva’. O resto só para quem ligar | `favor_escolher("plaquinha", "gravar", "minimo")`; `trio_tela("placa_pingo", "minimo", "direita")`; `g2_bento("positive", 1150, 1202, 0.70)` |
+| `favor_plaquinha_procurar` · linha 147 | Tudo o que está na lista, em letra pequena | `favor_escolher("plaquinha", "gravar", "tudo")`; `trio_tela("placa_pingo", "tudo", "direita")`; `trio_tela("placa_pingo", "minimo", "direita")` |
+| `favor_plaquinha_procurar` · linha 154 | Só um código QR, que abre uma página com tudo | `favor_escolher("plaquinha", "gravar", "qr")`; `trio_tela("placa_pingo", "qr", "direita")`; `trio_tela("placa_pingo", "minimo", "direita")` |
+| `favor_plaquinha_procurar` · linha 181 | Perguntar quem ele quer avisar da próxima vez | `favor_escolher("plaquinha", "avisar", "quem")`; `g2_bento("neutral", 1150, 1202, 0.70)` |
+| `favor_plaquinha_procurar` · linha 185 | Ficar um pouco ali, sem dizer nada | `favor_escolher("plaquinha", "avisar", "ficar")`; `g2_cam25_animal(0.28, 0.56, 1.16, t=2.8)`; `g2_cam25_animal(0.58, 0.32, 1.08, t=2.4)` |
+| `favor_plaquinha_conferir` · linha 244 | Fixar um endereço que nunca muda, e deixar que ele leve à página da vez | `favor_escolher("plaquinha", "endereco", "fixo")`; `trio_tela("placa_pingo", "fixo", "direita")` |
+| `favor_plaquinha_conferir` · linha 248 | Gravar outra plaquinha com o endereço novo | `favor_escolher("plaquinha", "endereco", "regravar")`; `trio_tela("placa_pingo", "fixo", "direita")` |
+| `favor_plaquinha_conferir` · linha 254 | Combinar que ninguém mais muda a página | `favor_escolher("plaquinha", "endereco", "congelar")`; `trio_tela("placa_pingo", "fixo", "direita")` |
+| `favor_plaquinha_folheto` · linha 317 | ‘Escolha hoje três pessoas para avisar’ | `favor_escolher("plaquinha", "folheto", "tres")` |
+| `favor_plaquinha_folheto` · linha 320 | ‘Peça a alguém para testar a plaquinha com você’ | `favor_escolher("plaquinha", "folheto", "testar")` |
 
 </details>
 
@@ -82,12 +82,12 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 29 | `` | `if estado == "tudo"` |
-| 37 | `` | `elif estado in ("minimo", "molhada")` |
-| 79 | `favor_historia_plaquinha_cena` | `if etapa == "preparar"` |
-| 81 | `favor_historia_plaquinha_cena` | `elif etapa == "retorno"` |
-| 83 | `favor_historia_plaquinha_cena` | `else` |
-| 113 | `favor_plaquinha_procurar` | `if not _return` |
+| 38 | `` | `if estado == "tudo"` |
+| 46 | `` | `elif estado in ("minimo", "molhada")` |
+| 88 | `favor_historia_plaquinha_cena` | `if etapa == "preparar"` |
+| 90 | `favor_historia_plaquinha_cena` | `elif etapa == "retorno"` |
+| 92 | `favor_historia_plaquinha_cena` | `else` |
+| 122 | `favor_plaquinha_procurar` | `if not _return` |
 
 </details>
 
@@ -99,16 +99,17 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 105 | `show joice fita_neutral at g1_pe(1040, 0.60)` |
-| 120 | `show joice fita_neutral at g1_pe(700, 0.74)` |
-| 168 | `show joice fita_neutral at g1_pe(1500, 0.60)` |
-| 195 | `show joice campus_neutral at g1_pe(1420, 0.47)` |
-| 205 | `show joice campus_neutral at g1_pe(1370, 0.47)` |
-| 220 | `show joice campus_thinking at g1_pe(1370, 0.47)` |
-| 242 | `show joice campus_neutral at g1_pe(1370, 0.47)` |
-| 262 | `show joice campus_caring at g1_pe(1370, 0.47)` |
-| 281 | `show joice campus_neutral at g1_pe(1060, 0.62)` |
-| 301 | `show joice campus_positive at g1_pe(1060, 0.62)` |
+| 114 | `show joice fita_neutral at g1_pe(1040, 0.60)` |
+| 129 | `show joice fita_neutral at g1_pe(810, 0.72)` |
+| 177 | `show joice fita_neutral at g1_pe(1560, 0.60)` |
+| 208 | `show joice campus_neutral at g1_pe(1400, 0.58)` |
+| 217 | `show joice campus_neutral at g1_pe(1130, 0.58)` |
+| 234 | `show joice campus_neutral at g1_pe(1130, 0.58)` |
+| 239 | `show joice campus_thinking at g1_pe(1130, 0.58)` |
+| 261 | `show joice campus_neutral at g1_pe(1130, 0.58)` |
+| 284 | `show joice campus_caring at g1_pe(1130, 0.58)` |
+| 303 | `show joice campus_neutral at g1_pe(1060, 0.62)` |
+| 323 | `show joice campus_positive at g1_pe(1060, 0.62)` |
 
 </details>
 
@@ -120,14 +121,14 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 72 | `favor_historia_plaquinha` | `call favor_historia_plaquinha_cena(etapa) from _favor_historia_plaquinha_cena` |
-| 80 | `favor_historia_plaquinha_cena` | `call favor_plaquinha_procurar from _favor_plaquinha_procurar` |
-| 82 | `favor_historia_plaquinha_cena` | `call favor_plaquinha_conferir from _favor_plaquinha_conferir` |
-| 84 | `favor_historia_plaquinha_cena` | `call favor_plaquinha_folheto from _favor_plaquinha_folheto` |
-| 98 | `favor_plaquinha_procurar` | `call convivencia_trocar_contato("favor_bento") from _favor_plaquinha_contato` |
-| 112 | `favor_plaquinha_procurar` | `call favor_historia_convite("plaquinha") from _favor_plaquinha_convite` |
-| 271 | `favor_plaquinha_conferir` | `call favor_historia_presente("plaquinha", "bento_plaquinha_teste", _("Bento entrega a primeira plaquinha, a que virava para dentro. Fez dela um chaveiro. No verso, o código continua levando a lugar nenhum. ‘Para lembrar de testar’, ele explica.")) from _favor_plaquinha_presente` |
-| 272 | `favor_plaquinha_conferir` | `call favor_historia_acesso("plaquinha", _("Bento quer refazer o folheto do plantão com o que aprendeu e pergunta se você passaria na sala outro dia. A plaquinha do Pingo já está pronta.")) from _favor_plaquinha_acesso` |
+| 81 | `favor_historia_plaquinha` | `call favor_historia_plaquinha_cena(etapa) from _favor_historia_plaquinha_cena` |
+| 89 | `favor_historia_plaquinha_cena` | `call favor_plaquinha_procurar from _favor_plaquinha_procurar` |
+| 91 | `favor_historia_plaquinha_cena` | `call favor_plaquinha_conferir from _favor_plaquinha_conferir` |
+| 93 | `favor_historia_plaquinha_cena` | `call favor_plaquinha_folheto from _favor_plaquinha_folheto` |
+| 107 | `favor_plaquinha_procurar` | `call convivencia_trocar_contato("favor_bento") from _favor_plaquinha_contato` |
+| 121 | `favor_plaquinha_procurar` | `call favor_historia_convite("plaquinha") from _favor_plaquinha_convite` |
+| 293 | `favor_plaquinha_conferir` | `call favor_historia_presente("plaquinha", "bento_plaquinha_teste", _("Bento entrega a primeira plaquinha, a que virava para dentro. Fez dela um chaveiro. No verso, o código continua levando a lugar nenhum. ‘Para lembrar de testar’, ele explica.")) from _favor_plaquinha_presente` |
+| 294 | `favor_plaquinha_conferir` | `call favor_historia_acesso("plaquinha", _("Bento quer refazer o folheto do plantão com o que aprendeu e pergunta se você passaria na sala outro dia. A plaquinha do Pingo já está pronta.")) from _favor_plaquinha_acesso` |
 
 </details>
 

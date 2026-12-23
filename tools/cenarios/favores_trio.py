@@ -4,7 +4,7 @@
 
 Grava em game/images/favores/objetos: a panela seca de boca para baixo, a plaquinha sem
 gravação (o texto é escrito pelo jogo) e o verso com o código. Em game/images/favores/animais:
-Pingo deitado com o cadarço azul no lugar da coleira.
+Pingo deitado com o cadarço azul no lugar da coleira. Em game/images/planos_g2: a calçada de perto.
 """
 
 import sys
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).resolve().parents[2]
 OBJETOS = RAIZ / "game/images/favores/objetos"
@@ -146,7 +146,17 @@ def cadarco():
     salvar(Image.fromarray(a), "pingo_cadarco.webp", ANIMAIS)
 
 
+def calcada():
+    """Plano baixo da calçada do Centro Pontes, recortado da rua: Pingo perto, o portão ao fundo."""
+    planos = RAIZ / "game/images/planos_g2"
+    for luz in ("", "_noite"):
+        im = Image.open(planos / f"pontes_rua_fundo{luz}.webp").convert("RGB").crop((500, 440, 1500, 1002))
+        im = im.resize((1920, 1080), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.6))
+        salvar(im, f"pontes_calcada_fundo{luz}.webp", planos)
+
+
 if __name__ == "__main__":
+    calcada()
     panela()
     placa()
     cadarco()
