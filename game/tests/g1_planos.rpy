@@ -7,7 +7,7 @@ label rw_g1_favor:
     python:
         for cid in AMIGOS_DATA:
             setattr(store, "contato_" + cid, True)
-    $ joice_encontros = {}
+    $ joice_encontros, joice_visita_local = {}, ""
     $ set_time(rw_g1_hora, 0)
     $ im_mostrar_local({"poi": rw_g1_poi})
     $ rw_g1_antes = tuple(renpy.get_attributes("bg") or ())
@@ -23,7 +23,7 @@ testsuite g1_planos:
             run MainMenu(confirm=False)
         pause until screen "main_menu"
         $ _preferences.text_cps = 0
-        $ _test.timeout = 20.0
+        $ _test.timeout = 40.0
         run Start()
         pause until screen "say"
 

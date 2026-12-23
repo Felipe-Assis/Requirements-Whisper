@@ -186,6 +186,8 @@ testsuite versoes_joice:
         run FileLoad("rw_vj", confirm=False)
         pause until eval "Joice alisa" in (_last_say_what or "")
         assert eval joice_lugar == "escrivaninha" and renpy.showing("joice")
+        advance until screen "choice"
+        click "Guardar as duas"
         advance until "Quer escolher uma"
         assert eval plano_nome().startswith("joice_casa_") and joice_lugar == ""
         advance until "Depois da cena."
