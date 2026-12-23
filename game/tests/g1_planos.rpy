@@ -96,9 +96,10 @@ testsuite g1_planos:
         $ rw_g1_label, rw_g1_etapa, rw_g1_hora, rw_g1_favor_id = "joice_encontro", None, 15, None
         run Jump("rw_g1_favor")
         advance until eval rw_g1_fala in (_last_say_what or "")
-        assert eval joice_lugar == rw_g1_lugar and renpy.showing("joice_movel") and renpy.showing("joice")
+        # Só a mesa do café passa na frente dela; tapete e sofá têm plano próprio.
+        assert eval joice_lugar == rw_g1_lugar and bool(renpy.showing("joice_movel")) == (rw_g1_lugar == "cafe") and renpy.showing("joice")
         run FileSave("rw_g1", confirm=False)
         $ joice_sentar()
         run FileLoad("rw_g1", confirm=False)
         pause until eval rw_g1_fala in (_last_say_what or "")
-        assert eval joice_lugar == rw_g1_lugar and renpy.showing("joice_movel")
+        assert eval joice_lugar == rw_g1_lugar and bool(renpy.showing("joice_movel")) == (rw_g1_lugar == "cafe")

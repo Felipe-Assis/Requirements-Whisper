@@ -10,7 +10,12 @@ image bg laboratorio_monitor = "images/evolucao/campus/planos/laboratorio_monito
 image bg laboratorio_visita_dia = bg_cobrir("images/evolucao/campus/laboratorio_dia_ativo.png")
 image bg laboratorio_visita_noite = bg_cobrir("images/evolucao/campus/laboratorio_noite_ativo.png")
 image bg joice_escrivaninha = "images/evolucao/joice/planos/escrivaninha.webp"
+image bg joice_escrivaninha_tarde = "images/evolucao/joice/planos/escrivaninha_tarde.webp"
 image bg joice_escrivaninha_noite = "images/evolucao/joice/planos/escrivaninha_noite.webp"
+image bg joice_tapete_dia = "images/evolucao/joice/planos/tapete_dia.webp"
+image bg joice_tapete_tarde = "images/evolucao/joice/planos/tapete_tarde.webp"
+image bg joice_tapete_noite = "images/evolucao/joice/planos/tapete_noite.webp"
+image bg joice_sofa_chuva = "images/evolucao/joice/planos/sofa_chuva.webp"
 # A calçada do café já existia em arquivo e ainda não aparecia em nenhuma cena.
 image bg cafe_esquina_exterior_dia = bg_cobrir("images/bg/cafe_esquina_exterior_dia.png")
 
@@ -43,8 +48,8 @@ init 8 python:
     G1_PISO = dict([("cafe_esquina_exterior", (500, 1250)), ("cafe_torre_terreo", (330, 1158)),
                     ("startup_coworking_aberto", CENARIO_PLANOS["startup_coworking_aberto"]["piso"])] + list(G1_PISO.items()))
     # Sem móvel recortado: a mesa está atrás dela, no próprio fundo.
-    JOICE_ESCRIVANINHA = (830, 1050, 0.60)
-    JOICE_LUGARES["escrivaninha"] = (None, "joice_escrivaninha", "casa") + JOICE_ESCRIVANINHA + ((0.50, 0.34, 1.10),)
+    JOICE_ESCRIVANINHA = (740, 1290, 0.86)
+    JOICE_LUGARES["escrivaninha"] = (None, "joice_escrivaninha", "casa") + JOICE_ESCRIVANINHA + ((0.44, 0.30, 1.04),)
     FAVORES_TAGS_CENA = FAVORES_TAGS_CENA + ("versoes_tela",)
     CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("versoes_tela",)
     # Cantos da tela em cada plano, em 1920x1080, e o tamanho do material.
@@ -90,7 +95,7 @@ init 8 python:
 
     def versoes_mostrar(estado=None):
         """Põe um estado na tela do plano atual. Sem estado, apaga."""
-        nome = (plano_nome() or "").replace("_noite", "")
+        nome = (plano_nome() or "").replace("_noite", "").replace("_tarde", "")
         if not estado or nome not in VERSOES_TELAS:
             renpy.hide("versoes_tela")
             return
@@ -110,8 +115,10 @@ init 8 python:
             nome = "joice_casa_" + ("noite" if noite else "dia" if game_hour < 12 else "tarde")
         elif nome == "cafe":
             nome = "cafe_esquina_" + time_period()
-        elif noite and renpy.has_image("bg %s_noite" % nome, exact=True):
-            nome += "_noite"
+        else:
+            luz = "_noite" if noite else "_tarde" if game_hour >= 12 else ""
+            if luz and renpy.has_image("bg " + nome + luz, exact=True):
+                nome += luz
         renpy.show(("bg", nome))
 
     def joice_cafe_mesa():
@@ -123,7 +130,10 @@ init 8 python:
 # Os planos novos soam como o lugar a que pertencem. RW_AUDIO é lido em init 20.
 init 21 python:
     for _j_bg, _j_base in (("laboratorio_monitor", "laboratorio_dia_ativo"), ("laboratorio_visita_dia", "laboratorio_dia_ativo"),
-                           ("laboratorio_visita_noite", "laboratorio_noite_ativo"), ("joice_escrivaninha", "joice_casa_tarde"),
+                           ("laboratorio_visita_noite", "laboratorio_noite_ativo"), ("joice_escrivaninha", "joice_casa_dia"),
+                           ("joice_escrivaninha_tarde", "joice_casa_tarde"), ("joice_tapete_dia", "joice_casa_dia"),
+                           ("joice_tapete_tarde", "joice_casa_tarde"), ("joice_tapete_noite", "joice_casa_noite"),
+                           ("joice_sofa_chuva", "joice_casa_chuva"),
                            ("joice_escrivaninha_noite", "joice_casa_noite")):
         RW_AUDIO["bindings"]["bg " + _j_bg] = RW_AUDIO["bindings"]["bg " + _j_base]
 

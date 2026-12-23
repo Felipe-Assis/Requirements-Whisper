@@ -142,8 +142,8 @@ init 7 python:
     # Lugar: móvel que passa na frente, fundo, roupa da pose, x, y do pé, zoom e câmera.
     JOICE_LUGARES = {
         "cafe": ("mesa_cafe", "cafe_esquina_", "casual_preto", 1075, 1010, 0.52, (0.57, 0.36, 1.24)),
-        "tapete": ("mesinha", "joice_casa_", "casa", 915, 850, 0.54, (0.48, 0.3, 1.14)),
-        "sofa": ("braco_sofa", "joice_casa_", "chuva", 540, 745, 0.45, (0.3, 0.4, 1.34)),
+        "tapete": (None, "joice_tapete_", "casa", 700, 1055, 0.62, (0.42, 0.36, 1.05)),
+        "sofa": (None, "joice_sofa_", "chuva", 720, 873, 0.62, (0.40, 0.34, 1.05)),
     }
 
     def joice_sentar(lugar=None):
@@ -154,6 +154,13 @@ init 7 python:
             return
         movel, fundo, roupa = JOICE_LUGARES[lugar][:3]
         nome = plano_nome() or ""
+        if not movel:
+            # O lugar tem plano próprio, desenhado na escala dela: troca o fundo pela mesma hora.
+            plano = fundo + nome[len("joice_casa_"):]
+            if nome.startswith("joice_casa_") and joice_roupa() == roupa and renpy.has_image(("bg", plano), exact=True):
+                store.joice_lugar = lugar
+                renpy.show(("bg", plano))
+            return
         arquivo = "images/evolucao/joice/planos/%s_%s.webp" % (movel, nome[len(fundo):])
         if nome.startswith(fundo) and joice_roupa() == roupa and renpy.loadable(arquivo):
             store.joice_lugar = lugar
@@ -161,6 +168,9 @@ init 7 python:
 
     def joice_enquadramento():
         """O lugar de Joice na cena. Toda pose repete este `at`: um save antigo voltaria com ela solta."""
+        if store.joice_lugar in ("tapete", "sofa") and (plano_nome() or "").startswith("joice_casa_"):
+            # Save feito quando ela ainda se sentava no quadro da sala inteira.
+            joice_sentar(store.joice_lugar)
         if store.joice_lugar:
             return planos_pessoa(*JOICE_LUGARES[store.joice_lugar][3:6])
         if store.im_local == "joice_casa":
@@ -179,7 +189,9 @@ init 7 python:
 
     def joice_janela():
         """Dela para a janela, onde a chuva cai."""
-        if store.im_local == "joice_casa":
+        if store.joice_lugar == "sofa":
+            cam25_foco(0.68, 0.16, z=1.14, t=2.6, desfoque=0.0)
+        elif store.im_local == "joice_casa":
             cam25_foco(0.42, 0.3, z=1.18, t=2.6, desfoque=0.0)
         else:
             cam25_foco(0.3, 0.3, z=1.12, t=2.6, desfoque=0.0)

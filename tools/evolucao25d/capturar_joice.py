@@ -30,8 +30,7 @@ semana4 = next(c for c in base.CENAS if c["id"] == "joice-4")
 base.CENAS += novas + [
     dict(semana4, id="abraco", escolhas=["Admitir que hoje", "Aceitar um abraço"]),
     dict(semana4, id="abraco-dia", hora=15, escolhas=["Admitir que hoje", "Aceitar um abraço"]),
-    dict(next(c for c in base.CENAS if c["id"] == "joice-6"), id="escrivaninha", hora=15),
-]
+] + [dict(next(c for c in base.CENAS if c["id"] == "joice-6"), id="escrivaninha-%d" % h, hora=h) for h in (9, 15, 19)]
 
 if __name__ == "__main__":
     base.main()

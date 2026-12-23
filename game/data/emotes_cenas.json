@@ -218,7 +218,7 @@
    "reason": "Lembra da caneta que o protagonista emprestou antes de devolvê-la."
   },
   {
-   "source": "game/story/joice.rpy:241",
+   "source": "game/story/joice.rpy:243",
    "speaker": "joice",
    "character": "joice",
    "emote": "afeto",
@@ -226,7 +226,7 @@
    "reason": "Agradece por levarem o trabalho dela a sério."
   },
   {
-   "source": "game/story/joice.rpy:418",
+   "source": "game/story/joice.rpy:411",
    "speaker": "joice",
    "character": "joice",
    "emote": "constrangimento",
@@ -326,7 +326,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/joice.rpy:380",
+   "source": "game/story/joice.rpy:379",
    "speaker": "joice",
    "character": "joice",
    "emote": "ideia",

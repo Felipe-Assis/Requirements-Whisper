@@ -87,5 +87,181 @@
    "folha de tools/rostos/folha.py: lab, lab, hd, hd, escrivaninha, escrivaninha"
   ],
   "prompt": "Edite a imagem anexada: uma folha 1024x1536 com seis cabeças da mesma personagem de visual novel numa grade de 2 colunas por 3 linhas, uma por célula de 512x512. Em CADA cabeça mude SOMENTE a expressão do rosto: sobrancelhas, olhos e boca, no mesmo traço e nas mesmas cores. Célula 1 (linha 1, esquerda): preocupada e pensativa, sobrancelhas inclinadas para cima no meio, olhar para o lado direito da imagem, boca fechada torta. Célula 2 (linha 1, direita): aliviada e contente, sobrancelhas erguidas e relaxadas, olhos abertos, sorriso aberto pequeno mostrando os dentes de cima. Célula 3 (linha 2, esquerda): desconfiada, uma sobrancelha erguida e a outra baixa, olhar de lado para o objeto que ela segura, boca fechada e apertada, sem sorriso. Célula 4 (linha 2, direita): satisfeita, sobrancelhas relaxadas, olhos abertos, sorriso aberto pequeno mostrando os dentes de cima. Célula 5 (linha 3, esquerda): pensativa, sobrancelhas levemente franzidas, olhar para baixo e para o lado, boca fechada sem sorriso. Célula 6 (linha 3, direita): carinhosa e orgulhosa, sobrancelhas relaxadas, olhos abertos, sorriso aberto pequeno mostrando os dentes de cima. Posição da cabeça, contorno do rosto, nariz, cabelo, orelhas, brincos, mãos, objetos, roupa, fundo cinza liso e linhas da grade idênticos, na mesma posição e no mesmo tamanho. Não recentre, não redimensione, não acrescente halo, sombra ou texto. Saída em 1024x1536."
+ },
+ {
+  "id": "abraco",
+  "refs": [
+   "game/images/characters/joice/campus_caring.png (sobre magenta)",
+   "game/images/characters/joice/campus_neutral.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é o sprite original da personagem Joice. A imagem 2 é a mesma personagem, para conferir o corpo e a manga do braço esquerdo da imagem. Mude SOMENTE os braços e tire o caderno verde: ela convida para um abraço. Os dois cotovelos ficam perto da cintura e os dois antebraços se abrem para os lados e um pouco para a frente, com as palmas das mãos viradas para nós, dedos relaxados, na altura da cintura. Com os braços abertos, a jaqueta continua curta e aberta e a blusa marrom canelada aparece inteira, com o busto e as dobras como na imagem 2. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a textura do tecido da jaqueta e do jeans, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos aos tênis."
+ },
+ {
+  "id": "notebook",
+  "refs": [
+   "game/images/characters/joice/campus_thinking.png (sobre magenta)",
+   "game/images/characters/joice/campus_neutral.png (sobre magenta)",
+   "game/images/characters/joice/notebook_neutral.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é o sprite original da personagem Joice. A imagem 2 é a mesma personagem, para conferir o corpo. Da imagem 3 aproveite SÓ a ideia dos objetos, nunca o desenho do corpo ou do rosto. Mude SOMENTE os braços e os objetos: tire o caderno verde. O antebraço do lado ESQUERDO da imagem, dobrado na horizontal na altura da cintura, sustenta por baixo um NOTEBOOK cinza ABERTO, com a tela virada para ela, de modo que vemos a tampa lisa em três quartos; a outra mão aponta para a tela com o indicador, sem tocar. Uma bolsa de lona verde-oliva pende do ombro do lado DIREITO da imagem. O rosto fica visível por inteiro, sem mão na frente, com a mesma expressão de dúvida. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a textura do tecido da jaqueta e do jeans, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos aos tênis."
+ },
+ {
+  "id": "tapete-tarde",
+  "refs": [
+   "game/images/evolucao/joice/casa_tarde.png (recorte ampliado do tapete)",
+   "game/images/evolucao/joice/casa_tarde.png"
+  ],
+  "prompt": "CENÁRIO de visual novel, SEM PESSOAS. A imagem 1 é uma guia montada às pressas do enquadramento; a imagem 2 é a sala original inteira. Desenhe o plano próximo da guia, limpo e bem acabado, no MESMO enquadramento, com cada móvel exatamente na posição e no TAMANHO em que está na guia: a ponta do sofá verde com a almofada à esquerda; o vaso de planta no banquinho; a janela com o peitoril a 30% da altura e a vista do morro com as casinhas; a cortina rosada; a arara dourada com a blusa creme e o vestido vermelho; a ponta da escrivaninha à direita; e, em primeiro plano à DIREITA, a mesinha baixa de madeira, com o canto do tampo a 62% da largura e a 77% da altura, saindo pela direita. RETIRE a moça: no lugar dela fica o tapete claro felpudo, contínuo, que cobre o chão do centro e passa por baixo da mesinha, com a borda de trás a 60% da altura. Sobre o tampo da mesinha, DUAS folhas de papel com um croqui simples de vestido mostarda cada, lado a lado, e um lápis. Olhos a 0,70 m do chão, como quem está sentado no tapete com ela. Contorno escuro com leve textura de lápis, cores suaves, sem realismo de foto, sem desfoque. Sem texto. Imagem 16:9 horizontal, 1672x941. Luz de fim de tarde, igual à da imagem 2, com faixas de sol suaves no tapete."
+ },
+ {
+  "id": "tapete-pose",
+  "refs": [
+   "game/images/characters/joice/tapete_neutral.png (sobre magenta)",
+   "game/images/characters/joice/casa_neutral.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é um sprite da personagem Joice sentada de pernas cruzadas. Mude SOMENTE o braço do lado ESQUERDO da imagem: hoje a mão está no ar, na horizontal, como sobre uma mesa. O antebraço desce relaxado e a mão pousa aberta sobre a perna cruzada, perto do joelho da ESQUERDA da imagem. Atrás do braço aparecem a barra do cardigã e a cintura da calça terracota, contínuas. A imagem 2 é o sprite original, para conferir o traço e as cores: cabelo preto neutro, sem roxo, com brilho cinza fino, íris castanha. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a trança do tricô, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos aos chinelos, na mesma posição da imagem 1, com o desenho do vestido na outra mão."
+ },
+ {
+  "id": "cafe",
+  "refs": [
+   "game/images/evolucao/figurinos/joice_casual_preto_neutral.png (sobre magenta)",
+   "game/images/characters/joice/cafe_neutral.png (sobre magenta)"
+  ],
+  "prompt": "Redesenhe a personagem Joice da imagem 1 na pose da imagem 2, ocupando a MESMA área da folha que na imagem 2. SENTADA de pernas cruzadas (sem desenhar cadeira nem mesa), roupa preta da imagem 1: blusa de um ombro só, gargantilha, saia pregueada, sandálias. Um antebraço na horizontal, a mão pousada sobre um celular preto deitado; a outra mão perto do rosto, sem encobri-lo. Expressão sincera, sobrancelhas levemente erguidas no meio, boca fechada em meio sorriso. O DESENHO vem da imagem 1, que é o sprite original dela: copie dali a cabeça com o rosto adulto, os olhos amendoados com íris CASTANHA e brilho, os cílios, a boca, a massa de cabelo com muitos cachos FINOS, preto neutro, com fios de brilho cinza; a largura de ombros, busto, cintura, quadril e coxas (mulher adulta curvilínea, NÃO mais magra nem mais jovem); a textura do tecido, as unhas vinho e o contorno FINO. A imagem 2 dá SÓ a pose e o lugar da figura na folha: o desenho dela está simplificado demais, com olhos grandes, cabelo em faixas largas e contorno grosso; NÃO repita isso. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira."
+ },
+ {
+  "id": "mural",
+  "refs": [
+   "game/images/characters/joice/campus_neutral.png (sobre magenta)",
+   "game/images/characters/joice/mural_neutral.png (sobre magenta)"
+  ],
+  "prompt": "Redesenhe a personagem Joice da imagem 1 na pose da imagem 2, ocupando a MESMA área da folha que na imagem 2. EM PÉ, corpo em três quartos virado para a direita, prendendo com as duas mãos um cartaz claro com três retângulos de papel (verde, mostarda e azul), sem nada escrito. O rosto se volta para nós em três quartos, sorriso fechado de canto. SEM o caderno verde. O DESENHO vem da imagem 1, que é o sprite original dela: copie dali a cabeça com o rosto adulto, os olhos amendoados com íris CASTANHA e brilho, os cílios, a boca, a massa de cabelo com muitos cachos FINOS, preto neutro, com fios de brilho cinza; a largura de ombros, busto, cintura, quadril e coxas (mulher adulta curvilínea, NÃO mais magra nem mais jovem); a textura do tecido, as unhas vinho e o contorno FINO. A imagem 2 dá SÓ a pose e o lugar da figura na folha: o desenho dela está simplificado demais, com olhos grandes, cabelo em faixas largas e contorno grosso; NÃO repita isso. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira."
+ },
+ {
+  "id": "celular",
+  "refs": [
+   "game/images/characters/joice/campus_positive.png (sobre magenta)",
+   "game/images/characters/joice/celular_neutral.png (sobre magenta)"
+  ],
+  "prompt": "Redesenhe a personagem Joice da imagem 1 na pose da imagem 2, ocupando a MESMA área da folha que na imagem 2. Joelhos dobrados e tronco inclinado, segurando um celular na horizontal com as duas mãos, como quem procura o melhor ângulo de uma foto. O rosto se volta para nós, animada, boca aberta num sorriso. SEM o caderno verde. O DESENHO vem da imagem 1, que é o sprite original dela: copie dali a cabeça com o rosto adulto, os olhos amendoados com íris CASTANHA e brilho, os cílios, a boca, a massa de cabelo com muitos cachos FINOS, preto neutro, com fios de brilho cinza; a largura de ombros, busto, cintura, quadril e coxas (mulher adulta curvilínea, NÃO mais magra nem mais jovem); a textura do tecido, as unhas vinho e o contorno FINO. A imagem 2 dá SÓ a pose e o lugar da figura na folha: o desenho dela está simplificado demais, com olhos grandes, cabelo em faixas largas e contorno grosso; NÃO repita isso. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira."
+ },
+ {
+  "id": "cafe-positive",
+  "depends": "cafe",
+  "refs": [
+   "game/images/evolucao/figurinos/joice_casual_preto_neutral.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice. A imagem 2 é a mesma personagem, só para conferir o rosto. Mude SOMENTE a expressão: sobrancelhas relaxadas e um sorriso aberto, com os dentes de cima, olhos abertos e contentes. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a gargantilha, a blusa e a saia pretas, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos às sandálias."
+ },
+ {
+  "id": "hd",
+  "depends": "cafe",
+  "refs": [
+   "game/images/characters/joice/hd_neutral.png (sobre magenta)",
+   "game/images/evolucao/figurinos/joice_casual_preto_neutral.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice. A imagem 2 mostra só a ideia do gesto; a imagem 3 é a mesma personagem, para conferir o rosto. Mude SOMENTE isto: a mão que estava perto do rosto agora se ergue ao lado dele, sem encobri-lo, e segura entre o polegar e o indicador um HD EXTERNO de bolso, retangular, azul-petróleo, com um cabo curto pendurado; o celular preto some e a outra mão pousa aberta, na horizontal. Expressão: sobrancelha erguida, sorriso fechado, orgulhosa. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a gargantilha, a blusa e a saia pretas, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos às sandálias."
+ },
+ {
+  "id": "tapete",
+  "refs": [
+   "game/images/characters/joice/casa_neutral.png (sobre magenta)",
+   "<staging>/tapete-pose/out.png"
+  ],
+  "prompt": "Redesenhe a personagem Joice da imagem 1 na pose da imagem 2, ocupando a MESMA área da folha que na imagem 2. SENTADA no chão de pernas cruzadas, sem móvel nenhum; a mão da esquerda da imagem pousa no joelho; a outra mostra a folha de papel com o croqui do vestido mostarda, igual ao da imagem 2. Roupa da imagem 1: cardigã verde de tricô, camiseta creme, calça terracota, chinelos creme. Coque alto meio solto da imagem 1. Rosto contente, boca entreaberta num sorriso. O DESENHO vem da imagem 1, que é o sprite original dela: copie dali a cabeça com o rosto adulto, os olhos amendoados com íris CASTANHA e brilho, os cílios, a boca, a massa de cabelo com muitos cachos FINOS, preto neutro, com fios de brilho cinza; a largura de ombros, busto, cintura, quadril e coxas (mulher adulta curvilínea, NÃO mais magra nem mais jovem); a textura do tecido, as unhas vinho e o contorno FINO. A imagem 2 dá SÓ a pose e o lugar da figura na folha: o desenho dela está simplificado demais, com olhos grandes, cabelo em faixas largas e contorno grosso; NÃO repita isso. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira."
+ },
+ {
+  "id": "tapete-thinking",
+  "depends": "tapete",
+  "refs": [
+   "game/images/characters/joice/casa_thinking.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice. A imagem 2 é a mesma personagem, só para conferir a expressão. Mude SOMENTE o rosto: expressão pensativa da imagem 2, sobrancelhas franzidas de leve, olhar para o lado, boca fechada. As mãos e a folha de papel ficam como estão. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a trança do tricô, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos aos chinelos."
+ },
+ {
+  "id": "tapete-noite",
+  "refs": [
+   "<staging>/tapete-tarde/out.png",
+   "game/images/evolucao/joice/casa_noite.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, um cenário de visual novel sem pessoas. Mantenha IGUAIS o enquadramento, cada móvel, objeto, folha de papel, contorno e posição. Mude SOMENTE a luz e a vista da janela para NOITE: céu escuro com as luzinhas das casas do morro, e a sala iluminada por luz quente de abajur, sem faixas de sol no tapete, como na imagem 2, que é a mesma sala nessa hora. Sem texto. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "tapete-dia",
+  "refs": [
+   "<staging>/tapete-tarde/out.png",
+   "game/images/evolucao/joice/casa_dia.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, um cenário de visual novel sem pessoas. Mantenha IGUAIS o enquadramento, cada móvel, objeto, folha de papel, contorno e posição. Mude SOMENTE a luz e a vista da janela para MANHÃ de céu azul: luz clara e neutra, paredes rosadas mais claras e faixas de sol pálidas no tapete, como na imagem 2, que é a mesma sala nessa hora. Sem texto. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "sofa-chuva",
+  "refs": [
+   "game/images/evolucao/joice/casa_chuva.png (recorte ampliado do sofá)",
+   "game/images/evolucao/joice/casa_chuva.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, um cenário de visual novel sem pessoas, ampliado da sala da imagem 2 e por isso borrado. Redesenhe com acabamento nítido o MESMO enquadramento, com cada móvel, almofada, manta, planta, quadro, janela e mesinha exatamente na mesma posição, tamanho, cor e forma. Mesma hora: tarde de chuva, luz fria na janela com gotas no vidro e luz suave dentro. Contorno escuro com leve textura de lápis, cores suaves, sem realismo de foto, sem desfoque. Não acrescente pessoa nem objeto. Sem texto. Imagem 16:9 horizontal, 1672x941."
+ },
+ {
+  "id": "lab",
+  "refs": [
+   "game/images/characters/joice/campus_neutral.png (sobre magenta)",
+   "game/images/characters/joice/lab_neutral.png (sobre magenta)"
+  ],
+  "prompt": "Redesenhe a personagem Joice da imagem 1 na pose da imagem 2, ocupando a MESMA área da folha que na imagem 2. SENTADA de lado na cadeira azul de rodinha da imagem 2, desenhada junto e igual. Um braço esticado para a direita com a mão pousada na horizontal, como sobre um mouse (sem desenhar mouse nem mesa); o outro cotovelo no encosto. O rosto se volta para nós em três quartos, atenta, boca fechada, sorriso de canto. Roupa da imagem 1. SEM o caderno verde. O DESENHO vem da imagem 1, que é o sprite original dela: copie dali a cabeça com o rosto adulto, os olhos amendoados com íris CASTANHA e brilho, os cílios, a boca, a massa de cabelo com muitos cachos FINOS, preto neutro, com fios de brilho cinza; a largura de ombros, busto, cintura, quadril e coxas (mulher adulta curvilínea, NÃO mais magra nem mais jovem); a textura do tecido, as unhas vinho e o contorno FINO. A imagem 2 dá SÓ a pose e o lugar da figura na folha: o desenho dela está simplificado demais, com olhos grandes, cabelo em faixas largas e contorno grosso; NÃO repita isso. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira."
+ },
+ {
+  "id": "escrivaninha",
+  "refs": [
+   "game/images/characters/joice/casa_neutral.png (sobre magenta)",
+   "game/images/characters/joice/escrivaninha_neutral.png (sobre magenta)"
+  ],
+  "prompt": "Redesenhe a personagem Joice da imagem 1 na pose da imagem 2, ocupando a MESMA área da folha que na imagem 2. SENTADA de lado na cadeira de madeira com encosto estofado da imagem 2, desenhada junto e igual, o braço apoiado no encosto; a outra mão escreve com o lápis no bloco sobre a coxa. Roupa e coque da imagem 1. Rosto para nós, sorriso fechado. O DESENHO vem da imagem 1, que é o sprite original dela: copie dali a cabeça com o rosto adulto, os olhos amendoados com íris CASTANHA e brilho, os cílios, a boca, a massa de cabelo com muitos cachos FINOS, preto neutro, com fios de brilho cinza; a largura de ombros, busto, cintura, quadril e coxas (mulher adulta curvilínea, NÃO mais magra nem mais jovem); a textura do tecido, as unhas vinho e o contorno FINO. A imagem 2 dá SÓ a pose e o lugar da figura na folha: o desenho dela está simplificado demais, com olhos grandes, cabelo em faixas largas e contorno grosso; NÃO repita isso. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira."
+ },
+ {
+  "id": "lab-thinking",
+  "depends": "lab",
+  "refs": [
+   "game/images/characters/joice/campus_thinking.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice. A imagem 2 é a mesma personagem, só para conferir a expressão. Mude SOMENTE o rosto: preocupada, sobrancelhas franzidas no meio, olhar para a direita da imagem, boca fechada e apertada. O resto, com a cadeira e os objetos, fica como está. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a textura do tecido da jaqueta e do jeans, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira com a cadeira."
+ },
+ {
+  "id": "lab-positive",
+  "depends": "lab",
+  "refs": [
+   "game/images/characters/joice/campus_positive.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice. A imagem 2 é a mesma personagem, só para conferir a expressão. Mude SOMENTE o rosto: sobrancelhas erguidas, sorriso aberto com os dentes de cima, olhos abertos e contentes. O resto, com a cadeira e os objetos, fica como está. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a textura do tecido da jaqueta e do jeans, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira com a cadeira."
+ },
+ {
+  "id": "escrivaninha-thinking",
+  "depends": "escrivaninha",
+  "refs": [
+   "game/images/characters/joice/casa_thinking.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice. A imagem 2 é a mesma personagem, só para conferir a expressão. Mude SOMENTE o rosto: pensativa, sobrancelhas franzidas de leve, olhar para o lado, boca fechada. O resto, com a cadeira e os objetos, fica como está. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a trança do tricô, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos aos chinelos, com a cadeira."
+ },
+ {
+  "id": "escrivaninha-positive",
+  "depends": "escrivaninha",
+  "refs": [
+   "game/images/characters/joice/casa_neutral.png (sobre magenta)"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice. A imagem 2 é a mesma personagem, só para conferir a expressão. Mude SOMENTE o rosto: contente, sorriso aberto com os dentes de cima, olhos abertos. O resto, com a cadeira e os objetos, fica como está. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a trança do tricô, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos aos chinelos, com a cadeira."
+ },
+ {
+  "id": "hd-thinking",
+  "refs": [
+   "<staging>/hd/out.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice sentada com um HD externo azul na mão. Mude SOMENTE o rosto: preocupada, sobrancelhas franzidas no meio, olhar para o HD, boca fechada e apertada. O HD, as mãos e o resto ficam como estão. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a textura do tecido do vestido, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos às sandálias."
+ },
+ {
+  "id": "hd-positive",
+  "refs": [
+   "<staging>/hd/out.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, que é a personagem Joice sentada com um HD externo azul na mão. Mude SOMENTE o rosto: contente e aliviada, sobrancelhas erguidas, sorriso aberto com os dentes de cima, olhos abertos. O HD, as mãos e o resto ficam como estão. MANTENHA IGUAL a imagem 1, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da imagem, a cabeça, o rosto, os olhos amendoados com íris CASTANHA visível e cílios, a boca com brilho, o penteado com cada cacho fino e os fios de brilho cinza, a largura dos ombros, do busto, da cintura, do quadril e das coxas (é uma mulher adulta curvilínea, NÃO a deixe mais magra nem mais jovem), a textura do tecido do vestido, as costuras, os botões, as unhas vinho e o contorno FINO. NÃO simplifique, não aumente os olhos, não engrosse o contorno, não troque por cores chapadas. Duas mãos, cinco dedos em cada, sem membro repetido. Fundo inteiro magenta puro e liso #FF00FF, sem sombra no chão, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536, figura inteira dos cabelos às sandálias."
  }
 ]

@@ -483,7 +483,7 @@ init 20 python:
         if bg.startswith("bg favor_cine_sala_") and (projection is True or (projection is None and cinema != "roda" and label.startswith("favor_historia_cineclube") and stage == "evento" and moment == "projecao")):
             detail = RW_AUDIO_ASSETS["ambience"]["projector_loop"]
             music = None
-        if bg in ("bg joice_casa_chuva", "bg cafe_esquina_chuva", "bg cafe_esquina_chuva_noite"):
+        if bg in ("bg joice_casa_chuva", "bg joice_sofa_chuva", "bg cafe_esquina_chuva", "bg cafe_esquina_chuva_noite"):
             detail = RW_AUDIO_ASSETS["ambience"]["chuva_janela"]
         # Jardim nublado e abrigo depois da chuva não recebem temporal por cor.
         return music, ambience, detail

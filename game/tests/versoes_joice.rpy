@@ -124,7 +124,7 @@ testsuite versoes_joice:
             ("preparar", 4, "campus_sala", 15, "Não me deixa fechar", "campus_sala_quadro", ("joice",)),
             ("preparar", 4, "campus_sala", 19, "Olha isso. Mil", "laboratorio_monitor", ("joice", "versoes_tela")),
             ("retorno", 5, "favor_cafe_esquina", 19, "Só que o programa disse", "cafe_esquina_noite", ("joice", "joice_movel")),
-            ("continuidade", 6, "favor_joice_mesa", 15, "Agora dá para voltar", "joice_escrivaninha", ("joice", "versoes_tela")),
+            ("continuidade", 6, "favor_joice_mesa", 15, "Agora dá para voltar", "joice_escrivaninha_tarde", ("joice", "versoes_tela")),
             ("continuidade", 6, "favor_joice_mesa", 19, "Agora dá para voltar", "joice_escrivaninha_noite", ("joice", "versoes_tela")),
         ]
         $ rw_vj_etapa, rw_vj_semana, rw_vj_poi, rw_vj_hora, rw_vj_fala, rw_vj_bg, rw_vj_tags = caso
@@ -174,11 +174,12 @@ testsuite versoes_joice:
         $ rw_vj = {"rota": "saude", "semana": 6, "poi": "joice_casa", "hora": hora, "etapa": None}
         run Jump("rw_versoes_joice")
         advance until "Separei o desenho antigo"
-        assert eval plano_nome().startswith("joice_casa_") and joice_lugar == "tapete"
+        assert eval plano_nome() == ("joice_tapete_noite" if game_hour >= 18 else "joice_tapete_tarde") and joice_lugar == "tapete"
         advance until screen "choice"
         click "Continuar a conversa"
         advance until screen "choice"
-        assert eval plano_nome().startswith("joice_escrivaninha") and joice_lugar == "escrivaninha"
+        # A mesma hora nos dois planos.
+        assert eval plano_nome() == ("joice_escrivaninha_noite" if game_hour >= 18 else "joice_escrivaninha_tarde") and joice_lugar == "escrivaninha"
         click "Pedir que ela conte"
         advance until "Joice alisa"
         run FileSave("rw_vj", confirm=False)
@@ -189,7 +190,7 @@ testsuite versoes_joice:
         advance until screen "choice"
         click "Guardar as duas"
         advance until "Quer escolher uma"
-        assert eval plano_nome().startswith("joice_casa_") and joice_lugar == ""
+        assert eval joice_lugar == "escrivaninha"
         advance until "Depois da cena."
         assert eval tuple(renpy.get_attributes("bg") or ()) == rw_vj["antes"]
 
@@ -201,9 +202,13 @@ testsuite versoes_joice:
         advance until screen "choice"
         click "Admitir que hoje"
         advance until "Quer um abra"
-        assert eval plano_nome() == "campus_sala_quadro"
+        # Sentada à mesa no convite; de pé só no abraço.
+        assert eval campus_na_mesa()
         advance until screen "choice"
         click expression rw_vj_resposta
+        if eval resposta[1] == "abraco":
+            advance until "abraçam por um instante"
+            assert eval plano_nome() == "campus_sala_quadro"
         advance until "Semana que vem posso"
         assert eval campus_na_mesa()
         advance until "Depois da cena."
