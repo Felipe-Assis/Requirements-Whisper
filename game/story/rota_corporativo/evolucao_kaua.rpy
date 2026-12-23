@@ -1,0 +1,81 @@
+# evolucao_kaua.rpy
+# -------------------------------
+# KAUÃ: a agenda do salão da madrinha, o sistema antigo que ele mesmo escreveu (semanas 5 e 8)
+# -------------------------------
+# Como ele começou a mexer na agenda. Vazio = save de antes desta cena.
+default co_kaua_agenda = ""
+
+label evolucao_kaua_salao:
+    # O celular só aparece virado para nós quando ele mostra o código.
+    show co_dev serious at corp_pos(700, 0.72)
+    with dissolve
+    "{i}No meio da RFC, o celular de [NOME_CO_DEV] vibra três vezes. Ele lê, faz uma careta e vira a tela para baixo.{/i}"
+    co_dev "Suporte. Não daqui. É a minha madrinha. Ela tem um salão, e a agenda parou de abrir no sábado."
+    show co_dev thinking at corp_pos(700, 0.72)
+    co_dev "Fui eu que fiz. Tinha dezesseis anos e duas noites livres. Era para durar até ela comprar uma de verdade. Já são oito anos."
+    $ corp_foco("co_dev", 1.14)
+    co_dev "Abri o código no almoço. Olha a terceira linha."
+    show co_dev celular at corp_pos(700, 0.72)
+    "{i}Ele vira o celular para você.{/i}"
+    show screen salao_antigo("codigo")
+    "{i}Na tela, em letras maiúsculas: NAO MEXER. SE MEXER A TERCA SOME.{/i}"
+    co_dev "Eu escrevi isso. Eu! E não faço ideia de por que a terça some."
+    "{i}Você lembra do comentário de 2010, do [NOME_CO_LEGADO], que ele quis tombar como patrimônio.{/i}"
+    co_dev "Não fala. Já ouvi a voz dele na minha cabeça dizendo ‘isso aí tem história’."
+    hide screen salao_antigo
+    show co_dev thinking at corp_pos(700, 0.72)
+    $ cam25_sai(1.2)
+    menu (tipo="conversa"):
+        "O que ele faz primeiro com a agenda?"
+        "Guarda uma cópia, testa como ela funciona hoje e muda só o que quebrou":
+            $ co_kaua_agenda = "cuidado"
+            co_dev "Uma cópia, um teste da terça e uma mudança. É o que a gente faz aqui com o SGC. Eu só não tinha visto que valia para mim."
+        "Reescreve tudo no fim de semana, agora que sabe programar melhor":
+            $ co_kaua_agenda = "reescrever"
+            co_dev "Bora! Eu faria isso em... Espera. Sábado ela tem quatorze clientes marcados. Dentro do que eu ia jogar fora."
+            "{i}Ele fica olhando para a tela. A agenda feia é também a única cópia da semana dela.{/i}"
+            co_dev "Tá. Primeiro uma cópia. Depois um teste da terça. A reescrita que espere, como a outra."
+        "Apaga o aviso e vê o que acontece":
+            $ co_kaua_agenda = "apagar"
+            show co_dev celular at corp_pos(700, 0.72)
+            show screen salao_antigo("sem_terca")
+            "{i}Ele testa numa cópia. Sem aquela linha, a agenda abre mais rápido. A terça some.{/i}"
+            co_dev "O garoto de dezesseis anos avisou. Que falta de confiança a minha."
+            "{i}Pelo menos era uma cópia. Vocês trazem a linha de volta e escrevem um teste que falha quando a terça some.{/i}"
+    show co_dev celular at corp_pos(700, 0.72)
+    show screen salao_antigo("semana")
+    co_dev "Achei. O salão fecha às segundas, e eu escondi a segunda tirando um dia da conta. Quem mexe na conta perde a terça."
+    hide screen salao_antigo
+    show co_dev serious at corp_pos(700, 0.72)
+    $ corp_foco("co_dev", 1.18, t=2.4, desfoque=4.0)
+    co_dev "Sabe o que pega? Eu cheguei aqui rindo do SGC. E tem uma mulher de sessenta anos abrindo o meu SGC toda manhã."
+    co_dev "Vou trocar o comentário. ‘Não mexer’ não ajuda ninguém. Vou escrever o porquê."
+    show co_dev neutral at corp_pos(700, 0.72)
+    $ cam25_sai(1.6)
+    co_dev "E não conta para o [NOME_CO_LEGADO]. Ele ia ficar tão feliz que eu não ia aguentar."
+    $ add_friendship_point("co_dev", 1)
+    hide co_dev
+    with dissolve
+    return
+
+
+label evolucao_kaua_saida:
+    show co_dev neutral at corp_pos(900, 0.62)
+    with dissolve
+    $ corp_foco("co_dev", 1.10, t=2.0)
+    if co_kaua_agenda:
+        co_dev "O salão está de pé. A terça também. Troquei o ‘não mexer’ por quatro linhas explicando a segunda-feira."
+        co_dev "E contei para o [NOME_CO_LEGADO]. Ele não riu. Perguntou se eu tinha deixado alguém para quem ligar."
+        show co_legado neutral at corp_pos(1320, 0.50)
+        with dissolve
+        $ corp_foco(0.60, 1.08, t=1.8)
+        co_legado "Deixou o próprio telefone. Eu fiz igual em 2010. Toca até hoje."
+        hide co_legado
+        with dissolve
+    else:
+        co_dev "Descobri uma coisa nestas semanas. Todo sistema novo que eu escrever vai ser o legado de alguém. Espero que a pessoa seja paciente."
+    $ cam25_sai(2.0)
+    co_dev "Guardei o desenho da reescrita na gaveta. No verso escrevi o nome de seis pessoas para perguntar antes. O seu está lá, caso você volte."
+    hide co_dev
+    with dissolve
+    return

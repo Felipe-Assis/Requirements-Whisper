@@ -1,0 +1,16 @@
+[
+ {
+  "id": "cafe_torre_mesa",
+  "prompt": "Referência 1: ilustração do jogo (visual novel, cel shading, contorno escuro limpo, cores chapadas com uma sombra). Desenhe SOMENTE o primeiro plano: o tampo da mesa de café de madeira da referência, visto de quem está sentado do lado de cá, olhando por cima dele. O tampo ocupa toda a largura da imagem e desce até a borda de baixo, sem pernas, sem chão. A borda de trás do tampo é uma curva suave, a 58% da altura da imagem no centro, e um pouco mais baixa nas laterais. Em cima do tampo, da esquerda para a direita: uma xícara branca com pires cheia de café a 22% da largura; o notebook prateado aberto visto por trás (a tampa com os adesivos da referência virada para nós) entre 36% e 56% da largura, com o topo da tampa a no máximo 42% da altura; um pato de borracha amarelo a 64%; outra xícara branca com pires a 78%. Objetos em escala real entre si e apoiados no tampo, com sombra de contato. Nada de pessoas, mãos, cadeiras, texto ou fundo. Todo o resto da imagem, acima da mesa, é magenta puro chapado #FF00FF, sem gradiente, sem sombra no magenta. Mesma madeira, mesma luz quente e mesmo traço da referência. Formato paisagem 16:9.",
+  "refs": [
+   "game/images/cgs/joice_visita_kaua.png"
+  ]
+ },
+ {
+  "id": "risoto_porcao",
+  "prompt": "Referência 1: ilustração do jogo (visual novel, cel shading, contorno escuro limpo, cores chapadas com uma sombra). Desenhe SOMENTE uma porção de risoto cremoso, como o da panela da referência: um montinho baixo e oval de arroz arbóreo amarelo-claro, com alguns grãos marcados no contorno, um pouco de salsinha picada e lascas de queijo. Visto de lado, quase na altura da mesa, com perspectiva rasa: a porção é bem mais larga que alta, proporção 4 para 1. Mesma luz quente da referência. Sem prato, sem talher, sem mesa, sem vapor, sem texto, sem sombra no chão. Porção centralizada, ocupando 80% da largura da imagem. Todo o fundo é magenta puro chapado #FF00FF.",
+  "refs": [
+   "game/images/cgs/joice_visita_joseph.png"
+  ]
+ }
+]

@@ -325,6 +325,8 @@ label co_18_implantacao_avaliacao:
         hide co_legado
         with dissolve
 
+    call evolucao_kaua_saida from _co18_kaua_saida
+
     if co_amizade_total >= 28:
         show co_mentora neutral at corp_pos(560, 0.66)
         show co_dev neutral at corp_pos(960, 0.50)

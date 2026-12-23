@@ -241,6 +241,7 @@ label st_18_lancamento:
     hide st_estudante
     with dissolve
 
+    call evolucao_vinicius_caderno from _st18_vinicius_caderno
     $ advance_minutes(25)
     show bg demo_day_coxia at demoday_luz(0.62)
     with (Dissolve(0.6) if im_animacoes_ligadas() else None)
@@ -252,6 +253,7 @@ label st_18_lancamento:
     $ cam25_foco(0.60, 0.40, 1.10, t=2.4)
 
     st_ceo "Boa tarde! Eu quase larguei a faculdade por falta de dinheiro. A GranaGo é o app que eu queria ter tido."
+    call evolucao_vinicius_palco from _st18_vinicius_palco
     st_ceo "Poderia mostrar cadastros. Hoje são mais de três mil, depois de ontem. Mas número de cadastro sobe com festa e com anúncio."
     # Os números, vistos da plateia. O telão fica à direita: quem apresenta ocupa o lado do púlpito.
     hide st_ceo
@@ -409,6 +411,8 @@ label st_18_lancamento:
         st_qualidade "Gostei de trabalhar com você. Quando voltar, aparece para um suco e me conta como estão as coisas."
         hide st_qualidade
         with dissolve
+
+    call evolucao_vinicius_despedida from _st18_vinicius_despedida
 
     if st_conq_equipe:
         show st_mentora neutral at st_lugar("perto")

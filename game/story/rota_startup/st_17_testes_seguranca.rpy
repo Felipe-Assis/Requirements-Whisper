@@ -269,6 +269,8 @@ label st_17_testes_seguranca:
             "{i}Às 18h, o bug está corrigido e o relatório de falhas passa a mandar só o tipo do erro e a versão do app.{/i}"
             $ set_time(18, 30)
 
+    call joice_visita_vinicius from _st17_visita_vinicius
+
     stop music fadeout 1.0
     play music music_home_reflecting fadein 1.5
     scene bg quarto_noite

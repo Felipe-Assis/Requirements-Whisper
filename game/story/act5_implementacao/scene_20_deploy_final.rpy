@@ -241,6 +241,7 @@ label scene_20_deploy_final:
     "{i}Ao cair da noite, a equipe celebra. Você sente orgulho do caminho, das amizades e da carreira que começa a construir.{/i}"
     "{i}Relembra cada desafio, cada sprint, cada conceito, cada apoio dos colegas e até os bugs superados com bom humor.{/i}"
     "{i}O projeto está online, mas a avaliação final ainda está por vir...{/i}"
+    call evolucao_joseph_risoto from _s20_joseph_risoto
 
     window hide
     pause 1.2
