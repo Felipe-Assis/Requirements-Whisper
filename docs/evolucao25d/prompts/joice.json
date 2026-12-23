@@ -80,5 +80,12 @@
    "game/images/favores/objetos/feira_caixa_costura.png"
   ],
   "prompt": "Desenhe UM objeto de visual novel, no traço das imagens anexadas (só referência de traço e cor): uma ETIQUETA DE ROUPA de algodão cru, retangular, dobrada na ponta, com um ilhós e um laço de linha coral, bordada à mão em linha verde-petróleo com as palavras \"agora vai\", em letra cursiva simples e legível, e uma linha solta sobrando no fim do bordado. Vista de frente, levemente inclinada, ocupando 70% da imagem. Traço do projeto (estilo C, igual ao da Emily): contorno escuro com leve textura de lápis e uma sombra em cel. Todo o resto da imagem é magenta puro e liso #FF00FF, sem sombra. Nenhum outro texto. Imagem quadrada 1024x1024."
+ },
+ {
+  "id": "expr-folha01",
+  "refs": [
+   "folha de tools/rostos/folha.py: lab, lab, hd, hd, escrivaninha, escrivaninha"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com seis cabeças da mesma personagem de visual novel numa grade de 2 colunas por 3 linhas, uma por célula de 512x512. Em CADA cabeça mude SOMENTE a expressão do rosto: sobrancelhas, olhos e boca, no mesmo traço e nas mesmas cores. Célula 1 (linha 1, esquerda): preocupada e pensativa, sobrancelhas inclinadas para cima no meio, olhar para o lado direito da imagem, boca fechada torta. Célula 2 (linha 1, direita): aliviada e contente, sobrancelhas erguidas e relaxadas, olhos abertos, sorriso aberto pequeno mostrando os dentes de cima. Célula 3 (linha 2, esquerda): desconfiada, uma sobrancelha erguida e a outra baixa, olhar de lado para o objeto que ela segura, boca fechada e apertada, sem sorriso. Célula 4 (linha 2, direita): satisfeita, sobrancelhas relaxadas, olhos abertos, sorriso aberto pequeno mostrando os dentes de cima. Célula 5 (linha 3, esquerda): pensativa, sobrancelhas levemente franzidas, olhar para baixo e para o lado, boca fechada sem sorriso. Célula 6 (linha 3, direita): carinhosa e orgulhosa, sobrancelhas relaxadas, olhos abertos, sorriso aberto pequeno mostrando os dentes de cima. Posição da cabeça, contorno do rosto, nariz, cabelo, orelhas, brincos, mãos, objetos, roupa, fundo cinza liso e linhas da grade idênticos, na mesma posição e no mesmo tamanho. Não recentre, não redimensione, não acrescente halo, sombra ou texto. Saída em 1024x1536."
  }
 ]
