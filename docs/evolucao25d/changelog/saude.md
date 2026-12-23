@@ -5,10 +5,80 @@ entrada nasce como "este commit" e recebe o SHA no commit seguinte.
 
 data e hora | SHA | cenas | arquivos compartilhados tocados | pendências
 
-2026-12-23 01:18 -03 | este commit | 3 (reunião inicial), mais a arte e os planos usados pelas próximas | `game/logic/audio_local.rpy`: o som do ambiente reconhece os planos próximos (`RW_AUDIO_PLANOS`); `game/data/rostos.json` e `game/data/emotes_cabecas.json`: gerados, com as poses novas; `game/scripts/mechanics/quadros_cena.rpy`: quadro branco com área própria nos planos próximos; `game/tests/cenario_frente.rpy`: aceita as frentes da Saúde (`FRENTES_SAUDE`) | cenas 4 em diante
+2026-12-23 02:05 -03 | este commit | 2 (só os dois cortes) | cena 2, já aprovada: dois `Dissolve(0.3)` viraram `corte_com_gente`; `game/tests/saude_capturas.rpy` e `tools/evolucao25d/filme_saude.py` são do grupo | suítes e autopiloto no fim do lote
+
+2026-12-23 01:18 -03 | `fdd7af0d` | 3 (reunião inicial), mais a arte e os planos usados pelas próximas | `game/logic/audio_local.rpy`: o som do ambiente reconhece os planos próximos (`RW_AUDIO_PLANOS`); `game/data/rostos.json` e `game/data/emotes_cabecas.json`: gerados, com as poses novas; `game/scripts/mechanics/quadros_cena.rpy`: quadro branco com área própria nos planos próximos; `game/tests/cenario_frente.rpy`: aceita as frentes da Saúde (`FRENTES_SAUDE`) | cenas 4 em diante
 
 2026-12-23 00:40 -03 | `2d1609fd` | nenhuma; levantamento e brainstorming | nenhum | produção das cenas
+
+## Rostos e movimento por cena
+
+Rosto "sim": toda pose usada na cena tem olhos e boca em `game/data/rostos.json`. "Escurece e abre" é o corte
+`corte_com_gente`, usado quando a mesma pessoa está nos dois planos (o dissolve mostrava as duas poses juntas).
+
+| Cena | Rostos | Movimento | Se não, por quê |
+|---|---|---|---|
+| 1 quarto | sem pessoas | aproximação lenta da janela (aprovada antes) | |
+| 2 chegada | sim | percurso lateral, corte para o notebook, deslize (aprovada antes; só os dois cortes mudaram) | |
+| 3 reunião inicial | sim | aberto, porta, mesa; foco em Daiana, Emily e Mateus | |
+| 4 volta para casa | sim | aproximação lenta da mesa, corte para a cozinha, foco em Rafa jantando | |
+| 5 preparação | sim | ônibus cresce no fundo e para no ponto; corte para a bancada; foco em Emily | |
+| 6 entrevista | sim | corte para a mesa; foco passa da Dra. Nathalia para a Dra. Michelle no relato da perda | |
+| 7 classificação | sim | foco Emily, depois Daiana, diante do quadro; aproximação lenta na bancada | |
+| 8 café informal | sim | aprovada antes; só o corte para o balcão mudou | |
+| 9 volta para casa | sem pessoas | cidade corre no vidro do ônibus; abre no notebook e recua; aproximação do celular | |
+| 10 casos de uso | sim | foco em Emily, Lucas entra e puxa o foco, volta para ela; aproximação no fecho | |
+| 11 almoço | sim | aprovada antes | |
+| 12 inspeção | sim | câmera vai ao quadro; Daiana puxa o foco e Emily responde; aproximação no fecho | |
+| 13 volta para casa | sem pessoas | ônibus; deslize pela escrivaninha; aproximação na frase da disciplina | |
+| 14 arquitetura | sim | foco no quadro; telão da Dra. Michelle, depois Joseph | |
+| 15 aniversário | sim | porta em foco atrás do bolo, Mateus caminha e a câmera recua; aproximação no agradecimento | |
+| 16 gerenciamento | sim | Robert, Emily e recuo no projetor; bancada com troca de foco; aproximação lenta à tarde | |
+| 17 estudos | sim | foco em César, deslize para o notebook; aproximação da escrivaninha em casa | |
+| 18 codificação | sim | foco Joseph e César; aproximação na avaliação; Daiana e Lucas à noite | |
+| 18.2 codificação final | sim | aproximação de Joseph e recuo lento; Emily chega pela direita; foco Daiana e Lucas | |
+| 19 testes | sim | abre em Daiana e desliza até Mateus; aproximação lenta; corte rápido no resultado | |
+| 20 deploy | sim | foco em Robert; três opiniões, três focos; recuo que revela a equipe em V | |
+| 21 avaliação | sim | ônibus; deslize pela mesa do consultório; aproximação na despedida; foco em Emily e na equipe | |
+| Epílogo | sem pessoas | não mudou | a tela é de conquistas e o quarto final é interativo; a câmera moveria os alvos de clique |
+| Tempo livre (63 conversas) | sim | quatro usos alternados: aproximação lenta, deslize, aproximação no fecho, abre perto e recua | |
+| Aberturas de semana, descanso no café e na praça | sem pessoas | corte do mapa para o lugar | uma ou duas linhas de narração antes do mapa |
+| Casa nas outras rotas (co_03, co_08, co_12, st_03, st_12, st_15) | sim | notebook e recuo, deslize ou aproximação, um por cena; foco em Rafa na cozinha | |
+
+## Cenários originais
+
+Escolha por cena. "Aberto" é o cenário original:
+
+| Cenas | Planos | Por quê |
+|---|---|---|
+| 1, epílogo | só o original | cena curta de interação ou tela de conquistas |
+| 2, 8, 11 | aberto e próximo | aprovadas antes |
+| 3, 6, 10, 18.2 | aberto e um ou dois próximos | o aberto situa a sala, o próximo fica com a conversa |
+| 7, 12, 14, 16, 20 | aberto, quadro e bancada | cenas longas: o plano muda junto com o assunto (quadro, código, decisão) |
+| 15 | dois abertos (antes e durante a festa) e o bolo de perto | a surpresa pede a porta e o bolo no mesmo quadro |
+| 17, 18, 19 | aberto e bancada, em mais de um horário | trabalho à mesa; o aberto volta na passagem do dia |
+| 5, 21 | aberto do trajeto, ônibus ou ponto e mesa | o caminho faz parte do texto |
+| 4, 9, 13 e a casa nas rotas (co_03, co_08, co_12, st_03, st_12, st_15) | quarto aberto e escrivaninha; cozinha aberta e mesa quando há jantar | cenas curtas, uma troca por ambiente |
+| Tempo livre | cada conversa em um plano, o original ou o próximo | poucas falas: o plano varia entre visitas |
+
+Nenhum arquivo de arte foi apagado. Nas cenas, os planos novos entram ao lado do plano aberto original. As exceções,
+feitas antes do pedido do dono de manter os originais (ele dispensou reverter):
+
+| Onde | Saiu da cena | Entrou | Motivo |
+|---|---|---|---|
+| 12, 14, 15, 16, 18 (dois pontos) e 20, fecho à noite | `escritorio_interior_noite` | `escritorio_noite_bancada` | variar o ângulo no fecho; não havia defeito. O aberto da noite continua no jogo vazio na cena 17 e com gente na 19 |
+| 21, volta para casa | `transito_tarde` | `onibus_tarde` | o texto diz "No ônibus, a cidade passa pela janela"; a rua continua na ida |
 
 ## Aprendizados
 
 data | contexto | o que aconteceu | regra prática
+
+2026-12-23 | poses novas da Saúde | `show X positive` trocava a pose sentada pela de pé quando existia uma imagem com esse nome exato: pernas enormes na frente da mesa | em pose com prefixo (`mesa`, `entrevista`, `telao`), escrever a pose inteira em todo `show`
+
+2026-12-23 | planos próximos | sem entrada em `CENARIO_PLANOS`, a pessoa ficou na posição padrão e pareceu flutuar (escritório à noite) | registrar o plano no mesmo commit da imagem e olhar cada horário
+
+2026-12-23 | corte entre planos | `Dissolve` com a mesma pessoa em duas poses mostrou mãos e rostos duplicados por um instante | dissolve só quando ninguém se repete dos dois lados; senão, `corte_com_gente`. A troca de expressão entra sem transição
+
+2026-12-23 | fotos para revisão | as capturas paradas saíam com as transições desligadas e escondiam o movimento e o defeito do dissolve | conferir também o filme (`RW_SA_FILME=1` e `tools/evolucao25d/filme_saude.py`)
+
+2026-12-23 | suíte de capturas | a lista de cenas vinha da compilação anterior e a cena seguia para a próxima | apagar o `.rpyc` da suíte antes de rodar e limpar a pilha de retorno

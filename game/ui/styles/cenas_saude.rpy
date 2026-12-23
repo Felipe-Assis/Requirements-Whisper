@@ -68,6 +68,10 @@ image npc_roommate mesa = "images/characters/npc_roommate/mesa_neutral.png"
 image doutora_1 telao neutral = telao_chamada("doutora_1 neutral")
 image doutora_1 telao serious = telao_chamada("doutora_1 serious")
 
+# Corte de plano com gente dos dois lados: escurece e abre no plano novo. O dissolve
+# misturava duas poses da mesma pessoa e, por um instante, apareciam quatro mãos.
+define corte_com_gente = Fade(0.16, 0.02, 0.34, color="#12191d")
+
 init python:
     TELAO = (800, 450)
 
@@ -194,7 +198,7 @@ init 1 python:
         "esquerda": (760, 0.76), "esquerda2": (980, 0.56), "centro": (1060, 0.54), "direita2": (1610, 0.60), "direita": (1290, 0.70)}}
     # Consultório aberto: quem está à esquerda fica na frente da mesa, perto da câmera.
     CENARIO_PLANOS["escritorio_medica"] = {"piso": (290, 1500), "pos": {
-        "esquerda": (300, 0.84), "esquerda2": (640, 0.78), "centro": (960, 0.74), "direita2": (1300, 0.62), "direita": (1660, 0.70)}}
+        "esquerda": (590, 0.84), "esquerda2": (740, 0.78), "centro": (960, 0.74), "direita2": (1300, 0.62), "direita": (1660, 0.70)}}
     # Cozinha: de pé no piso, entre a porta e o fogão.
     CENARIO_PLANOS["cozinha_noite_mesa"] = {"piso": (300, 1250), "pos": {
         "esquerda": (620, 0.62), "esquerda2": (740, 0.50), "centro": (960, 0.60), "direita2": (1240, 0.50), "direita": (1130, 0.62)}}
@@ -207,6 +211,7 @@ init 1 python:
         "escritorio_interior_vazio": _aberto, "escritorio_interior_festa": _aberto,
         "escritorio_manha_quadro": _quadro, "escritorio_tarde_quadro": _quadro,
         "escritorio_manha_bancada": _bancada, "escritorio_tarde_bancada": _bancada,
+        "escritorio_noite_bancada": _bancada,
     })
     del _aberto, _quadro, _bancada
 

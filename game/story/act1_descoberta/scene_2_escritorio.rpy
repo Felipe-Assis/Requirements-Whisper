@@ -108,7 +108,7 @@ label scene_2_escritorio:
         show developer_quality positive at chegada_a(1560, 0.84)
         show developer_requirements recepcao at chegada_recepcao
         $ cam25_foco(0.2, 0.5, z=1.08, t=0)
-        with Dissolve(0.3)
+        with corte_com_gente
         $ cam25_foco(0.8, 0.5, z=1.08, t=6.0, desfoque=3.0)
         developer_requirements "O time todo está animado com o projeto! Vamos desenvolver um sistema inovador para acompanhamento de pacientes, baseado nos formulários do NETT e focado em saúde pulmonar."
         developer_requirements "Logo você vai participar de reuniões e poderá dar sugestões. O segredo aqui é colaboração, curiosidade e organização!"
@@ -118,7 +118,7 @@ label scene_2_escritorio:
         scene bg escritorio_interior_tarde
         $ cena_olhar_adereco_mostrar("saude_escritorio")
         show developer_requirements enthusiastic at chegada_a(900, 0.62)
-        with Dissolve(0.3)
+        with corte_com_gente
         developer_requirements "Fica à vontade para olhar a sala. O quadro da sprint é aquele ali, e as cópias do NETT estão na estante."
         hide developer_requirements
 
