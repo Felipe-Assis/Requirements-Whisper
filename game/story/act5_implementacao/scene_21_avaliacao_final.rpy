@@ -173,6 +173,7 @@ label scene_21_avaliacao_final:
     play sound "audio/effects/aplausos.ogg"
     "{i}A reunião termina com os resultados e os próximos passos registrados. O semestre foi cheio de encontros, tentativas e revisões.{/i}"
 
+    call scene_21_foto from _jc_scene_21_foto
     # Reflexão e aprendizado final
     scene bg onibus_tarde
     with (dissolve if im_animacoes_ligadas() else None)
@@ -190,4 +191,35 @@ label scene_21_avaliacao_final:
     "{i}Você percebeu que a prática consolidou tudo que aprendeu na universidade, e que agora tem base para encarar os próximos desafios.{/i}"
     "{i}Lembre-se: na Engenharia de Software, aprender com o time, ouvir o usuário e revisar cada detalhe são diferenciais para qualquer projeto de sucesso.{/i}"
 
+    return
+
+# Convite para a foto da equipe (scripts/mechanics/jogo_foto.rpy).
+label scene_21_foto:
+    $ cam25_corta()
+    scene
+    $ renpy.show("bg saude_recepcao_dia", what=cenario_cobrir("images/evolucao/interiores/saude_recepcao_dia.png"))
+    with dissolve
+    show developer_requirements enthusiastic at planos_pessoa(830, 1072, 0.585)
+    show developer_coding neutral at planos_pessoa(1330, 1072, 0.585)
+    with dissolve
+    $ cam25_foco(0.44, 0.40, 1.10, t=1.6)
+    developer_requirements "Espera! A equipe inteira na recepção, no mesmo horário. Isso nunca aconteceu. Foto!"
+    $ cam25_foco(0.70, 0.40, 1.10, t=1.6)
+    developer_coding "Deixo o celular no balcão, disparando sozinho. Vinte e quatro vezes. Programar timer eu sei."
+    $ cam25_sai(1.0)
+    menu (tipo="conversa"):
+        "Escolher a foto da equipe":
+            hide developer_requirements
+            hide developer_coding
+            with dissolve
+            show developer_coding corrida at foto_vem(1330, 1072, 0.585)
+            "{i}[NOME_DEVELOPER_CODING] apoia o celular, aperta o botão e corre. Ninguém ali tinha visto [NOME_DEVELOPER_CODING] correr.{/i}"
+            hide developer_coding
+            with dissolve
+            call jc_foto_jogo("saude") from _jc_scene_21_foto_jogo
+        "Deixar que [NOME_DEVELOPER_REQUIREMENTS] escolha":
+            developer_requirements "Deixa comigo. Levo as vinte e quatro para casa e volto com uma."
+    hide developer_requirements
+    hide developer_coding
+    with dissolve
     return

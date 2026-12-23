@@ -178,7 +178,7 @@
    "reason": "Relaxa os ombros ao saber de quem é a decisão."
   },
   {
-   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:116",
+   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:121",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "afeto",
@@ -226,7 +226,7 @@
    "reason": "Agradece por levarem o trabalho dela a sério."
   },
   {
-   "source": "game/story/joice.rpy:448",
+   "source": "game/story/joice.rpy:449",
    "speaker": "joice",
    "character": "joice",
    "emote": "constrangimento",
@@ -326,7 +326,7 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/joice.rpy:416",
+   "source": "game/story/joice.rpy:417",
    "speaker": "joice",
    "character": "joice",
    "emote": "ideia",

@@ -322,7 +322,7 @@ class InteriorBackgroundTests(unittest.TestCase):
         self.store.im_semana_atual = 5
         for hour in (10, 19):
             self.ns['set_time'](hour, 0)
-            self.assertEqual('joice_casa_chuva', self.ns['im_poi_bg']('joice_casa', 5))
+            self.assertEqual('joice_casa_chuva' + ('_noite' if hour == 19 else ''), self.ns['im_poi_bg']('joice_casa', 5))
             self.assertEqual('campus_sala_' + ('noite' if hour == 19 else 'dia'), self.ns['im_poi_bg']('campus_sala', 5))
 
     def test_map_list_preserves_content_without_loading_sprite_geometry(self):

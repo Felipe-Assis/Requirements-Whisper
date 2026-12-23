@@ -188,6 +188,9 @@ sfx;water_drink;game/audio/local/sfx/water_drink.wav;True
 sfx;water_fill;game/audio/local/sfx/water_fill.wav;True
 sfx;zine_open;game/audio/local/sfx/zine_open.wav;True
 sfx;zipper;game/audio/local/sfx/zipper.wav;True
+sfx;tapa_lata;game/audio/local/sfx/tapa_lata.wav;True
+sfx;chiado_vapor;game/audio/local/sfx/chiado_vapor.wav;True
+sfx;fosforo_risca;game/audio/local/sfx/fosforo_risca.wav;True
 ui;achievement_unlocked;game/audio/local/ui/achievement_unlocked.wav;True
 ui;choice_commit;game/audio/local/ui/choice_commit.wav;True
 ui;clock_commit;game/audio/local/ui/clock_commit.wav;True

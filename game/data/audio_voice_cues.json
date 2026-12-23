@@ -123,7 +123,7 @@
     "text": "A sala cai na risada. [NOME_CO_LEGADO] ri mais alto que todo mundo.",
     "reaction": "risada_aberta",
     "reason": "Texto diz que ri mais alto que a sala.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:121"
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:126"
   },
   {
     "character": "joice",
@@ -676,7 +676,7 @@
     "text": "Eu também. Até ficar olhando essas folhas fica melhor com você aqui.",
     "reaction": "concordancia",
     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
-    "source": "game/story/joice.rpy:457"
+    "source": "game/story/joice.rpy:458"
   },
   {
     "character": "favor_nina",
@@ -1324,7 +1324,7 @@
     "text": "Obrigado, pessoal. E até março eu prometo responder qualquer pergunta. Até as bobas.",
     "reaction": "risadinha",
     "reason": "Promete responder até as perguntas bobas.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:116",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:121",
     "curation": "e7-20261114"
   },
   {
@@ -1332,7 +1332,7 @@
     "text": "Ri, mas a pergunta é séria. Precisamos guardar o que vocês dois sabem.",
     "reaction": "risadinha",
     "reason": "Ri, mas a pergunta é séria.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:124",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:129",
     "curation": "e7-20261114"
   },
   {

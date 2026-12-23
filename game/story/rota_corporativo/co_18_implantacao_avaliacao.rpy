@@ -342,6 +342,7 @@ label co_18_implantacao_avaliacao:
         with dissolve
         $ cam25_sai()
 
+    call co_18_foto from _jc_co_18_foto
     "{i}No caminho para o ônibus, você pensa no chamado 48213. Oito semanas atrás, era só uma linha com a solução vazia.{/i}"
     "{i}Agora ele tem história, trilha e alguém do outro lado que sabe o que foi feito. E o ciclo não termina aqui: ele volta a ouvir quem usa.{/i}"
 
@@ -353,4 +354,35 @@ label co_18_implantacao_avaliacao:
 
     "Fim da Semana 8\n\nAprendizado: num sistema legado, a implantação não encerra o ciclo. Ela abre a próxima conversa."
 
+    return
+
+# Convite para a foto da equipe (scripts/mechanics/jogo_foto.rpy).
+label co_18_foto:
+    hide co_mentora
+    hide co_dev
+    with dissolve
+    show co_mentora neutral at corp_pos(620, 0.62)
+    show co_dev neutral at corp_pos(1250, 0.60)
+    with dissolve
+    $ cam25_sai()
+    $ corp_foco("co_dev", 1.10)
+    co_dev "Antes de cada um pegar um ônibus: foto na calçada. Meu celular fica no canteiro, disparando sozinho."
+    $ corp_foco("co_mentora", 1.10)
+    co_mentora "[NOME_CO_SUPERVISORA] e [NOME_CO_SOLICITANTE] já estão descendo. O Compasso é deles também."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Escolher a foto da equipe":
+            hide co_mentora
+            hide co_dev
+            with dissolve
+            show co_dev corrida at foto_vem(1330, 1072, 0.60)
+            "{i}[NOME_CO_DEV] apoia o celular no canteiro, aciona o disparo e corre. O capuz chega um pouco depois dele.{/i}"
+            hide co_dev
+            with dissolve
+            call jc_foto_jogo("corporativo") from _jc_co_18_foto_jogo
+        "Deixar que [NOME_CO_MENTORA] escolha":
+            co_mentora "Escolho uma e mando no grupo. Sem ata."
+    hide co_mentora
+    hide co_dev
+    with dissolve
     return

@@ -193,7 +193,10 @@
       "water_drink": "audio/local/sfx/water_drink.wav",
       "water_fill": "audio/local/sfx/water_fill.wav",
       "zine_open": "audio/local/sfx/zine_open.wav",
-      "zipper": "audio/local/sfx/zipper.wav"
+      "zipper": "audio/local/sfx/zipper.wav",
+      "tapa_lata": "audio/local/sfx/tapa_lata.wav",
+      "chiado_vapor": "audio/local/sfx/chiado_vapor.wav",
+      "fosforo_risca": "audio/local/sfx/fosforo_risca.wav"
     },
     "ui": {
       "achievement_unlocked": "audio/local/ui/achievement_unlocked.wav",
@@ -2562,6 +2565,61 @@
       "ambience": "audio/local/ambience/startup.ogg",
       "route_music": {},
       "layers": []
+    },
+    "bg joice_casa_chuva_noite": {
+      "music": "audio/local/music/joice_chuva.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": [
+        {
+          "path": "audio/local/ambience/chuva_janela.ogg",
+          "condition": "chuva presente na cena"
+        }
+      ]
+    },
+    "bg joice_casa_vela": {
+      "music": "audio/local/music/joice_chuva.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": [
+        {
+          "path": "audio/local/ambience/chuva_janela.ogg",
+          "condition": "chuva presente na cena"
+        }
+      ]
+    },
+    "bg joice_sofa_chuva_noite": {
+      "music": "audio/local/music/joice_chuva.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": [
+        {
+          "path": "audio/local/ambience/chuva_janela.ogg",
+          "condition": "chuva presente na cena"
+        }
+      ]
+    },
+    "bg joice_sofa_apagao": {
+      "music": "audio/local/music/joice_chuva.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": [
+        {
+          "path": "audio/local/ambience/chuva_janela.ogg",
+          "condition": "chuva presente na cena"
+        }
+      ]
+    },
+    "bg joice_sofa_vela": {
+      "music": "audio/local/music/joice_chuva.ogg",
+      "ambience": "audio/local/ambience/joice.ogg",
+      "route_music": {},
+      "layers": [
+        {
+          "path": "audio/local/ambience/chuva_janela.ogg",
+          "condition": "chuva presente na cena"
+        }
+      ]
     }
   },
   "legacy_sfx": {
@@ -9243,6 +9301,24 @@
       "sha256": "3a82ba519b0e9911a21ac30f088efd0cba22c5ffd11b5c77bc0a5248ed7f331b",
       "source_id": "voice_base__st_qualidade__concordancia__01",
       "reference_sha256": "ed99b695e21662bb0e227a4c060ffbb506a4060b78e7cefe53b91346ed310bb4"
+    },
+    {
+      "path": "audio/local/sfx/tapa_lata.wav",
+      "sha256": "28485925e344793cc1d292652d10712109a3139029d983fe5d0b3d0c13b19047",
+      "source_id": "sfx__tapa_lata__01",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/sfx/chiado_vapor.wav",
+      "sha256": "bfdd8dc54d97a5ab8ae2b3f151f5cb91feb2d0cffea4b739fdb1318d520875de",
+      "source_id": "sfx__chiado_vapor__01",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/sfx/fosforo_risca.wav",
+      "sha256": "a677e66c1b9738fd290eeddb2f79b71f1fcc2877ef3b5f9018c026655b3c25c4",
+      "source_id": "sfx__fosforo_risca__01",
+      "reference_sha256": null
     }
   ],
   "voice_variants": {

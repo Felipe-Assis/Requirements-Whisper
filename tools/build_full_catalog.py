@@ -170,7 +170,7 @@ def category(path):
     if ("/bg/" in path or "/interiores/" in path or re.search(r"/quarto/.*_base\.", path)
             or re.search(r"/evolucao/joice/casa_(dia|tarde|noite|chuva)\.", path)):
         return "background"
-    if ("/items/" in path or "/objetos/" in path or "/artefatos/" in path or "/artifacts/" in path or "/quarto/" in path
+    if ("/items/" in path or "/objetos/" in path or "/artefatos/" in path or "/convivencia/" in path or "/artifacts/" in path or "/quarto/" in path
             or path.endswith(("/joice/caderno_colecao.png", "/joice/amostras_tecido.png"))):
         return "object"
     if "/gui/" in path or "/ui/" in path or "/produtos/" in path or path == "icon.ico":
