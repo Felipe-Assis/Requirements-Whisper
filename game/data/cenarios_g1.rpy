@@ -6,12 +6,81 @@
 # da frente, o móvel e o piso saem do nome e acompanham save e rollback. Troca de plano:
 #     $ campus_corte("quadro")
 #     $ favor_pose("helena", "quadro_neutral", 1010, 0.62)
-#     with corte_de_plano
+#     with corte_g1
 # Arte e medidas: docs/evolucao25d/g1.md. Recorte: tools/cenarios/g1.py.
 
 image bg campus_sala_estudo = "images/evolucao/campus/planos/sala_dia_fundo.webp"
 image bg campus_sala_quadro = "images/evolucao/campus/planos/sala_quadro.webp"
 image bg campus_sala_quadro_noite = "images/evolucao/campus/planos/sala_quadro_noite.webp"
+
+image bg mostra_palco = "images/bg/planos/mostra_palco.webp"
+
+image bg atelie_livre = "images/favores/bg/planos/atelie_livre.webp"
+image bg atelie_livre_noite = "images/favores/bg/planos/atelie_livre_noite.webp"
+image bg atelie_mesa = "images/favores/bg/planos/atelie_mesa.webp"
+image bg atelie_mesa_noite = "images/favores/bg/planos/atelie_mesa_noite.webp"
+
+image g1_escuro = Solid("#1c1511")
+
+init python:
+    def _g1_gente(quadro):
+        achou = []
+        if quadro is not None:
+            quadro.visit_all(lambda d: achou.append(d) if isinstance(d, RostoVivo) else None)
+        return bool(achou)
+
+    def corte_g1(old_widget=None, new_widget=None):
+        """Troca de plano. Com gente nos dois quadros, passa por um escuro curto:
+        um dissolve direto fundiria as duas poses e mostraria mãos em dobro."""
+        if _g1_gente(old_widget) and _g1_gente(new_widget):
+            return Fade(0.18, 0.0, 0.34, color="#1c1511")(old_widget=old_widget, new_widget=new_widget)
+        return Dissolve(0.8)(old_widget=old_widget, new_widget=new_widget)
+
+    def surge_g1(old_widget=None, new_widget=None):
+        """Chegada de alguém. Quem já estava em cena troca de pose de uma vez."""
+        if _g1_gente(old_widget) and _g1_gente(new_widget):
+            return Dissolve(0.0)(old_widget=old_widget, new_widget=new_widget)
+        return Dissolve(0.5)(old_widget=old_widget, new_widget=new_widget)
+
+    def g1_escurece(cid=None):
+        """Antes de cg_mostrar(cid) ou cg_retirar(): um escuro curto, para a CG não se
+        fundir com o sprite da mesma pessoa. cg_retirar limpa a camada."""
+        if store.cg_ativa == cid or (cid and not cg_disponivel(cid)) or not cg_transicao():
+            return
+        renpy.show("g1_escuro", layer="cg", zorder=10 if store.cg_ativa else -1)
+        renpy.with_statement(Dissolve(0.18))
+
+image favor_nina cadeira_neutral = "images/characters/favor_nina/cadeira_neutral.png"
+# Quem visita a mostra está de costas, perto da câmera e um pouco fora de foco.
+image concurso_visitante = Transform("images/favores/objetos/visitante_costas.webp", blur=2.0, matrixcolor=BrightnessMatrix(-0.12))
+
+transform concurso_visita:
+    subpixel True
+    xanchor 0.5 yanchor 0.0 ypos 400 zoom 0.92
+    xpos 60 alpha 0.0
+    ease 1.1 xpos 250 alpha 1.0
+
+image joice mural_neutral = "images/characters/joice/mural_neutral.png"
+image joice celular_neutral = "images/characters/joice/celular_neutral.png"
+image joice banco_neutral = "images/characters/joice/banco_neutral.png"
+image joice banco_thinking = "images/characters/joice/banco_thinking.png"
+
+image joice cafe_neutral = "images/characters/joice/cafe_neutral.png"
+image joice cafe_positive = "images/characters/joice/cafe_positive.png"
+image joice tapete_neutral = "images/characters/joice/tapete_neutral.png"
+image joice tapete_thinking = "images/characters/joice/tapete_thinking.png"
+image joice sofa_neutral = "images/characters/joice/sofa_neutral.png"
+image joice sofa_thinking = "images/characters/joice/sofa_thinking.png"
+
+# Onde Joice está sentada no encontro da semana ("" quando está de pé ou na mesa do campus).
+default joice_lugar = ""
+
+# Quem chega andando: do fundo até o lugar da conversa.
+transform g1_chega(x0, y0, z0, x, y, z, t=2.4):
+    subpixel True
+    xanchor 0.5 yanchor 1.0
+    xpos x0 ypos y0 zoom z0
+    ease t xpos x ypos y zoom z
 
 define favor_colega = Character(_("Colega da optativa"), color="#A9C7E8", image="colega_optativa")
 image colega_optativa neutral = "images/characters/colega_optativa/neutral.png"
@@ -31,24 +100,193 @@ init 7 python:
         CENARIO_PLANOS[_g1_bg] = {"piso": (470, 835),
             "pos": {"esquerda": (560, 0.62), "centro": (1010, 0.62), "direita": (1420, 0.66)}}
 
-    # O que está escrito ou preso na parede recua com ela.
-    CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("campus_quadro_texto",)
+    # O palco visto da primeira fila. A câmera fica parada (os cartões são pintados no
+    # fundo): quem se move é a plateia, que se acomoda quando o plano abre.
+    CENARIO_FRENTE["mostra_palco"] = {"arquivo": "images/bg/planos/mostra_palco_frente.webp",
+        "perto": 420.0, "desfoque": 0.0, "chega": (0, 90, 1.06)}
+    CENARIO_PLANOS["mostra_palco"] = {"piso": (432, 1143),
+        "pos": {"esquerda": (610, 0.74), "centro": (760, 0.70), "direita": (1300, 0.66)}}
+    MOSTRA_PLANOS["mostra_palco"] = (
+        (((980, 535), (1146, 533), (1113, 688), (940, 682)),
+         ((1212, 532), (1385, 531), (1355, 697), (1180, 690)),
+         ((1451, 531), (1640, 529), (1611, 707), (1418, 698))),
+        ((880, 176), (1850, 12), (1850, 478), (880, 500)), (1920, 1080))
 
-    FAVORES_TAGS_CENA = FAVORES_TAGS_CENA + ("colega_optativa", "campus_quadro_texto", "prova_folha")
+    for _g1_luz in ("", "_noite"):
+        CENARIO_PLANOS["atelie_livre" + _g1_luz] = {"piso": (390, 1006),
+            "pos": {"esquerda": (560, 0.72), "centro": (960, 0.66), "direita": (1440, 0.62)}}
+        CENARIO_PLANOS["atelie_mesa" + _g1_luz] = {"piso": (390, 1000),
+            "meio": "images/favores/bg/planos/atelie_mesa_tampo%s.webp" % _g1_luz,
+            "pos": {"esquerda": (300, 0.74), "centro": (900, 0.76), "direita": (1230, 0.78)}}
+        CENARIO_PLANOS["favor_mercado_salao" + _g1_luz] = {"piso": (458, 891),
+            "pos": {"esquerda": (560, 0.72), "centro": (1010, 0.74), "direita": (1420, 0.68)}}
+
+    # O que está escrito ou preso na parede recua com ela.
+    CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("campus_quadro_texto", "campus_mural", "campus_folha", "joice_movel", "mostra_cartoes")
+
+    FAVORES_TAGS_CENA = FAVORES_TAGS_CENA + ("colega_optativa", "campus_quadro_texto", "campus_mural", "prova_folha", "mostra_cartoes", "concurso_objeto", "concurso_visitante",
+        "g1_folhas", "g1_celular", "campus_folha", "joice_movel")
+
+    # Piso (horizonte, altura por zoom) dos fundos que outros grupos também usam. Fica aqui,
+    # e não em CENARIO_PLANOS, para não mudar a posição de quem aparece neles em outras cenas.
+    G1_PISO = {"favor_praca": (480, 1130), "favor_orla": (500, 934), "favor_jardim_joice": (440, 1040),
+               "cafe_esquina": (400, 1040), "joice_casa": (400, 1071)}
+
+    # Lugar: móvel que passa na frente, fundo, roupa da pose, x, y do pé, zoom e câmera.
+    JOICE_LUGARES = {
+        "cafe": ("mesa_cafe", "cafe_esquina_", "casual_preto", 1075, 1010, 0.52, (0.57, 0.36, 1.24)),
+        "tapete": ("mesinha", "joice_casa_", "casa", 915, 850, 0.54, (0.48, 0.3, 1.14)),
+        "sofa": ("braco_sofa", "joice_casa_", "chuva", 540, 745, 0.45, (0.3, 0.4, 1.34)),
+    }
+
+    def joice_sentar(lugar=None):
+        """Senta Joice, se o fundo e a roupa da semana são os da pose. Sem lugar, desfaz."""
+        store.joice_lugar = ""
+        renpy.hide("joice_movel")
+        if not lugar:
+            return
+        movel, fundo, roupa = JOICE_LUGARES[lugar][:3]
+        nome = plano_nome() or ""
+        arquivo = "images/evolucao/joice/planos/%s_%s.webp" % (movel, nome[len(fundo):])
+        if nome.startswith(fundo) and joice_roupa() == roupa and renpy.loadable(arquivo):
+            store.joice_lugar = lugar
+            renpy.show("joice_movel", what=renpy.displayable(arquivo), zorder=2)
+
+    def joice_enquadramento():
+        if store.joice_lugar:
+            return planos_pessoa(*JOICE_LUGARES[store.joice_lugar][3:6])
+        if store.im_local == "joice_casa":
+            return g1_pe(1330, 0.66)
+        return campus_enquadramento()
+
+    def joice_aproxima():
+        """O momento em que a conversa pesa: mais perto, com o fundo fora de foco."""
+        if store.joice_lugar:
+            x, y, z = JOICE_LUGARES[store.joice_lugar][6]
+            cam25_foco(x, y - 0.06, z=z + 0.12, t=2.0, desfoque=5.0)
+        else:
+            cam25_foco({"joice_casa": 0.66, "joice_passeio": 0.53}.get(store.im_local, 0.55), 0.28, z=1.2, t=2.0, desfoque=5.0)
+
+    def joice_janela():
+        """Dela para a janela, onde a chuva cai."""
+        if store.im_local == "joice_casa":
+            cam25_foco(0.42, 0.3, z=1.18, t=2.6, desfoque=0.0)
+        else:
+            cam25_foco(0.3, 0.3, z=1.12, t=2.6, desfoque=0.0)
+
+    def joice_camera():
+        """A câmera do lugar, depois da chegada."""
+        if store.joice_lugar:
+            x, y, z = JOICE_LUGARES[store.joice_lugar][6]
+            cam25_foco(x, y, z=z, t=2.4)
+        elif store.im_local == "joice_casa":
+            cam25_foco(0.62, 0.25, z=1.12, t=2.4)
+        elif store.im_local == "joice_passeio":
+            cam25_foco(0.54, 0.28, z=1.08, t=3.0)
+        else:
+            cam25_sai()
 
     CAMPUS_PLANOS = {"quadro": ("campus_sala_quadro", "campus_sala_quadro_noite"),
-                     "estudo": ("campus_sala_estudo", "campus_sala_noite")}
+                     "estudo": ("campus_sala_estudo", "campus_sala_noite"),
+                     "mesa": ("campus_sala_dia", "campus_sala_noite")}
 
     def campus_corte(plano):
         """Corta para outro plano da sala, na luz da hora. A cena mostra quem está nele."""
         cam25_sai(0)
-        renpy.scene()
+        favor_cena_limpar()
         renpy.show(("bg", CAMPUS_PLANOS[plano][time_period() == "noite"]))
+
+    def atelie_corte(plano):
+        cam25_sai(0)
+        favor_cena_limpar()
+        renpy.show(("bg", "atelie_" + plano + ("_noite" if time_period() == "noite" else "")))
+
+    def concurso_objeto(nome=None, x=0, y=0, zoom=1.0):
+        """Peça na cadeira ou manequim, no piso da cena. Sem nome, tira o que estiver."""
+        if not nome:
+            renpy.hide("concurso_objeto")
+            return
+        ext = "webp" if nome == "manequim_joice" else "png"
+        renpy.show("concurso_objeto", what=renpy.displayable("images/favores/objetos/%s.%s" % (nome, ext)),
+                   at_list=[planos_pessoa(x, y, zoom)])
+
+    def campus_joice_mesa(estado):
+        """Joice sentada à mesa, se veste a roupa do campus; senão, a pose da roupa da semana."""
+        if favor_joice_roupa() == "campus" and renpy.has_image("joice mesa_" + estado, exact=True):
+            return "joice mesa_" + estado
+        return favor_joice_imagem(estado)
 
     def g1_pe(x, zoom):
         """Posição de quem está de pé no plano atual, na perspectiva do piso."""
-        horizonte, por_zoom = cenario_plano().get("piso", (380, 1056))
+        nome = plano_nome() or ""
+        base = next((p for n, p in G1_PISO.items() if nome.startswith(n)), (380, 1056))
+        horizonte, por_zoom = cenario_plano().get("piso", base)
         return planos_pessoa(x, int(horizonte + por_zoom * zoom), zoom)
+
+    def g1_vem(x0, zoom0, x, zoom):
+        """Chega andando do fundo; sem movimento, já está no lugar."""
+        if not persistent.vida_movimento:
+            return g1_pe(x, zoom)
+        horizonte, por_zoom = next((p for n, p in G1_PISO.items() if (plano_nome() or "").startswith(n)), (380, 1056))
+        return g1_chega(x0, int(horizonte + por_zoom * zoom0), zoom0, x, int(horizonte + por_zoom * zoom), zoom)
+
+    def g1_folhas(nome=None):
+        """Folhagem perto da câmera ("tufo" embaixo, "galho" em cima), nas cenas ao ar livre."""
+        renpy.hide("g1_folhas")
+        if nome:
+            luz = "_noite" if time_period() == "noite" else ""
+            renpy.show("g1_folhas", what=renpy.displayable("images/favores/bg/planos/folhas_%s%s.webp" % (nome, luz)), zorder=60)
+
+    def g1_celular(arquivo=None, lado=0.5):
+        """O celular na sua mão com a foto na tela. Sem arquivo, guarda. lado: o que a tela em pé mostra da foto."""
+        if not arquivo:
+            renpy.hide("g1_celular")
+            return
+        # A tela em pé recorta uma foto deitada: "lado" escolhe a parte que interessa.
+        largura = 1131 if arquivo.startswith("images/cgs/") else 954
+        foto = Transform(arquivo, xysize=(largura, 636), fit="cover", crop=(int((largura - 326) * lado), 0, 326, 636), crop_relative=False)
+        renpy.show("g1_celular", what=Composite((1920, 1080), (137, 132), foto, (-60, 0), "images/favores/objetos/mao_celular.webp"), zorder=61)
+
+    def campus_joice_pose(pose):
+        """Pose própria da cena, desenhada com a roupa do campus; nas outras semanas, a pose da roupa."""
+        return "joice %s_neutral" % pose if favor_joice_roupa() == "campus" else favor_joice_imagem("neutral")
+
+    def campus_folha_no_banco():
+        renpy.show("campus_folha", what=Fixed(
+            Transform("images/favores/objetos/folha_caida.webp", pos=(318, 668), zoom=0.62, rotate=-38, subpixel=True),
+            xysize=(config.screen_width, config.screen_height)))
+
+    def campus_mural_serie(ordem):
+        """As três fotos na ordem escolhida, com o título embaixo."""
+        partes = []
+        for i, q in enumerate(ordem[:3]):
+            partes += [(20 + i * 325, 170), Solid("#fbf7ee", xysize=(310, 330)),
+                       (32 + i * 325, 182), Transform(CAMPUS_FOTO_QUADRO[q], xysize=(286, 230), fit="cover"),
+                       (20 + i * 325, 420), Fixed(Text(FAVOR_CAMPUS_QUADROS[q][0], size=30, color="#28322f", text_align=0.5, xalign=0.5, yalign=0.5),
+                                                  xysize=(310, 76))]
+        campus_mural(Composite((1000, 740), *partes))
+
+    def campus_avesso_lugar(destino):
+        """Onde vocês reveem a série, pelo destino que ela teve."""
+        ordem = favor_historia_valor("campus_avesso", "ordem", ()) or ()
+        if destino in ("concurso", "mural"):
+            campus_corte("quadro")
+            if len(ordem) == 3:
+                campus_mural_serie(ordem)
+            renpy.show(favor_joice_imagem("neutral"), at_list=[g1_pe(980, 0.70)])
+            cam25_foco(0.6, 0.2, z=1.12, t=2.8)
+            return
+        campus_corte("mesa")
+        renpy.show(campus_joice_mesa("neutral"), at_list=[campus_enquadramento()])
+        if destino == "privado" and ordem:
+            g1_celular(CAMPUS_FOTO_QUADRO[ordem[0]])
+
+    def foto_joice_lugar(estado):
+        """Depois da foto: sentada no banco da orla, ou de pé junto à janela do café."""
+        if favor_historia_valor("foto_joice", "local") == "cafe":
+            renpy.show("joice passeio_" + estado, at_list=[g1_pe(800, 0.72)])
+        else:
+            renpy.show("joice banco_thinking" if estado == "thinking" else "joice banco_neutral", at_list=[planos_pessoa(1130, 1060, 0.82)])
 
     def favor_pose(nome, pose, x, zoom, y=None):
         """favor_historia_pessoa com lugar próprio; y só para quem está sentado."""
@@ -65,8 +303,29 @@ init 7 python:
             localidade_material_projetado(Fixed(letreiro, xysize=(1100, 220)), ((318, 262), (776, 168), (776, 262), (318, 324)), (1920, 1080)),
             xysize=(config.screen_width, config.screen_height)))
 
+    def campus_mural(material):
+        """Prende um material de 1000x740 no mural do plano do quadro."""
+        renpy.show("campus_mural", what=Fixed(
+            localidade_material_projetado(material, ((1290, 195), (1715, 125), (1715, 485), (1290, 480)), (1920, 1080)),
+            xysize=(config.screen_width, config.screen_height)))
+
+    def campus_mural_mostra():
+        # A foto pronta mostra os dois lugares de fala; nos outros formatos ficam os cartões.
+        if favor_historia_valor("mostra", "formato") == "dupla":
+            foto = [(50, 40), Solid("#fbf7ee", xysize=(900, 520)),
+                    (70, 58), Transform(CGS["favor_mostra"]["arquivo"], xysize=(860, 484), fit="cover")]
+        else:
+            foto = []
+            for i, cor in enumerate(("petroleo", "amarelo", "branco")):
+                foto += [(-55 + i * 320, 40), Transform("images/favores/objetos/cartoes_mostra_%s.png" % cor, xysize=(470, 470), fit="contain")]
+        legenda = Text(_("Mostra dos três minutos\ngrupo da optativa"), size=46, color="#28322f", text_align=0.5, xalign=0.5, yalign=0.5)
+        campus_mural(Composite((1000, 740), *foto,
+            (190, 585), Fixed(Solid("#f2e2a8"), legenda, xysize=(620, 145))))
+
 # Os planos novos soam como a sala. RW_AUDIO é lido em init 20.
 init 21 python:
     for _g1_bg, _g1_base in (("campus_sala_estudo", "campus_sala_dia"), ("campus_sala_quadro", "campus_sala_dia"),
-                             ("campus_sala_quadro_noite", "campus_sala_noite")):
+                             ("campus_sala_quadro_noite", "campus_sala_noite"), ("mostra_palco", "mostra_auditorio"),
+                             ("atelie_livre", "favor_mercado_atelie"), ("atelie_mesa", "favor_mercado_atelie"),
+                             ("atelie_livre_noite", "favor_mercado_atelie_noite"), ("atelie_mesa_noite", "favor_mercado_atelie_noite")):
         RW_AUDIO["bindings"]["bg " + _g1_bg] = RW_AUDIO["bindings"]["bg " + _g1_base]
