@@ -18,7 +18,7 @@
     "text": "Só não derruba no notebook, hein! (risos)",
     "reaction": "risadinha",
     "reason": "Rubrica `(risos)` ao brincar sobre o notebook.",
-    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:98"
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:99"
   },
   {
     "character": "developer_requirements",
@@ -466,7 +466,7 @@
     "text": "Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a opção de infraestrutura em nuvem, mantendo as condições sobre custo e região.",
-    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:134"
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:135"
   },
   {
     "character": "st_mentora",
@@ -1060,7 +1060,7 @@
     "text": "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
     "reaction": "risadinha",
     "reason": "Promete só falar de IA na pausa.",
-    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:94",
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:95",
     "curation": "e7-20261114"
   },
   {

@@ -342,7 +342,7 @@
    "reason": "Agradece a bebida oferecida."
   },
   {
-   "source": "game/story/rota_startup/st_07_social.rpy:116",
+   "source": "game/story/rota_startup/st_07_social.rpy:121",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "afeto",

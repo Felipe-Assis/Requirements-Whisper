@@ -4,7 +4,7 @@
 
 Lê a primeira versão de cada arquivo no commit ORIGEM, então rodar de novo dá o mesmo resultado.
 "sol": contornos (piso, tampo, parede) onde as manchas claras somem; "poupa": o que está em cima e fica como é.
-"apaga": (contorno, cor), janela ou rua que ainda parece de dia. "luz": (x, y, rx, ry, força), poça de luminária.
+"apaga": (contorno, cor), janela ou rua que ainda parece de dia. "mantem": o que está na frente dela. "luz": (x, y, rx, ry, força), poça de luminária.
 "tom": multiplica a camada inteira. Medidas em 1920x1080.
 """
 import io
@@ -52,6 +52,16 @@ RECEITAS = {
         "poupa": [[(420, 500), (740, 500), (740, 760), (420, 760)], [(970, 510), (1290, 510), (1290, 716), (970, 716)], [(1360, 530), (1710, 530), (1710, 676), (1360, 676)]], "luz": [(1100, 760, 760, 260, .35)]},
     STARTUP + "janela_noite_meio": {"sol": [[(0, 590), (1660, 650), (1920, 1080), (0, 1080)]],
         "poupa": [[(20, 340), (380, 340), (380, 670), (20, 670)], [(400, 540), (780, 540), (780, 670), (400, 670)], [(1170, 530), (1620, 440), (1620, 700), (1170, 690)]], "luz": [(1150, 760, 760, 260, .35)]},
+    # O café fecha a tarde com os postes acesos: a mesinha da janela, já de noite.
+    "planos/cafe_mesinha_noite_fundo": {"de": "planos/cafe_mesinha_fundo",
+        "sol": [[(188, 900), (645, 780), (930, 699), (960, 717), (450, 885), (0, 1035), (0, 975)], [(780, 1080), (1350, 660), (1920, 660), (1920, 1080)], [(1330, 248), (1478, 248), (1478, 480), (1330, 480)], [(1782, 390), (1920, 390), (1920, 488), (1782, 488)]],
+        "poupa": [[(1290, 390), (1770, 390), (1770, 682), (1290, 682)]],
+        "mantem": [[(177, 678), (154, 570), (162, 480), (200, 424), (300, 394), (480, 394), (580, 424), (621, 480), (628, 615), (582, 618), (576, 502), (546, 460), (480, 435), (308, 438), (234, 460), (206, 502), (201, 570), (224, 675)], [(270, 660), (249, 570), (252, 495), (290, 448), (345, 432), (450, 432), (506, 454), (532, 502), (532, 621), (504, 621), (500, 510), (476, 471), (435, 458), (352, 460), (309, 480), (284, 518), (280, 578), (296, 654)]],
+        "apaga": [(TUDO, (.80, .72, .68)), ([(188, -105), (795, -105), (790, 675), (188, 822)], (.24, .28, .48)), ([(1204, 45), (1252, 45), (1284, 135), (1287, 558), (1204, 585)], (.24, .28, .48)), ([(1659, 322), (1719, 322), (1719, 420), (1659, 420)], (.24, .28, .48))],
+        "luz": [(700, 470, 110, 130, 2.2), (1680, 40, 700, 420, .45)]},
+    "planos/cafe_mesinha_noite_meio": {"de": "planos/cafe_mesinha_meio", "tom": (.86, .80, .78),
+        "sol": [[(0, 720), (450, 615), (1500, 615), (1920, 720), (1920, 1080), (0, 1080)]],
+        "poupa": [[(420, 608), (690, 608), (690, 802), (420, 802)], [(720, 450), (1185, 450), (1185, 765), (720, 765)], [(600, 768), (885, 768), (885, 1020), (600, 1020)], [(1208, 615), (1478, 615), (1478, 802), (1208, 802)]]},
     # A sala fica acesa à noite: a mesa é a do dia, um pouco mais baixa e quente.
     "frente/sala_reunioes_mesa_noite": {"de": "frente/sala_reunioes_mesa_tarde", "tom": (.80, .74, .70), "sol": [[(0, 690), (1920, 700), (1920, 1080), (0, 1080)]],
         "poupa": [[(120, 460), (610, 460), (610, 700), (120, 690)], [(670, 500), (1150, 500), (1150, 700), (670, 700)], [(1190, 630), (1830, 660), (1830, 750), (1560, 780), (1190, 765)]]},
@@ -91,6 +101,9 @@ def sem_sol(cor, alfa, onde):
 def acerta(nome, r):
     a = le(r.get("de", nome))
     cor, alfa = a[..., :3].copy(), a[..., 3]
+    # O contorno do que se mantém é folgado: dentro dele, só o que tem cor de madeira.
+    quente = (cor[..., 0] - cor[..., 2] > 62) & (cor[..., 0] > cor[..., 1] * 1.32) | (cor.max(axis=2) < 60)
+    madeira = cv2.GaussianBlur(cv2.morphologyEx(quente.astype(np.float32), cv2.MORPH_CLOSE, np.ones((5, 5))), (0, 0), .8)[..., None]
     if "sol" in r:
         onde = mascara(r["sol"], 5)
         if "poupa" in r:
@@ -98,6 +111,8 @@ def acerta(nome, r):
         cor = sem_sol(cor, alfa, onde)
     for contorno, tom in r.get("apaga", ()):
         m = mascara([contorno], 2)
+        if "mantem" in r and contorno is not TUDO:
+            m = m * (1 - mascara(r["mantem"], 1) * madeira)
         cor = cor * (1 - m + m * np.float32(tom))
     y, x = np.mgrid[:1080, :1920].astype(np.float32)
     for lx, ly, rx, ry, forca in r.get("luz", ()):

@@ -129,6 +129,12 @@ define PLANOS_STARTUP = {
         "lugares": {"esquerda": (520, 0.86, 70), "direita": (1420, 0.86, 70), "balcao": (1500, 0.52)},
         "pos": {"esquerda": (520, 0.84), "centro": (960, 0.7), "direita": (1420, 0.84)},
     },
+    "cafe_casarao_mesinha_noite": {
+        "fundo": "images/planos/cafe_mesinha_noite_fundo.webp", "meio": "images/planos/cafe_mesinha_noite_meio.webp",
+        "piso": (500, 1080),
+        "lugares": {"esquerda": (520, 0.86, 70), "direita": (1420, 0.86, 70), "balcao": (1500, 0.52)},
+        "pos": {"esquerda": (520, 0.84), "centro": (960, 0.7), "direita": (1420, 0.84)},
+    },
     # Copa na hora do almoço: a mesa pintada fica na frente de quem está do outro lado.
     "copa_casarao_almoco": {
         "fundo": "images/bg/copa_casarao_almoco.png", "meio": "images/planos/copa_almoco_meio.webp",
@@ -169,6 +175,7 @@ image bg startup_coworking_janela = "images/planos/startup_janela_fundo.webp"
 image bg startup_coworking_janela_tarde = "images/planos/startup_janela_tarde_fundo.webp"
 image bg startup_coworking_janela_noite = "images/planos/startup_janela_noite_fundo.webp"
 image bg cafe_casarao_mesinha = "images/planos/cafe_mesinha_fundo.webp"
+image bg cafe_casarao_mesinha_noite = "images/planos/cafe_mesinha_noite_fundo.webp"
 image bg copa_casarao_mesa = "images/planos/copa_mesa_fundo.webp"
 image bg startup_terraco_mureta = "images/planos/terraco_mureta_fundo.webp"
 image bg demo_day_coxia = "images/planos/demoday_coxia_fundo.webp"
@@ -317,5 +324,6 @@ init 25 python:
         "startup_coworking_janela": "startup_coworking_manha", "startup_coworking_janela_tarde": "startup_coworking_tarde",
         "startup_coworking_janela_noite": "startup_coworking_noite", "startup_coworking_mesa_tarde": "startup_coworking_tarde",
         "startup_coworking_mesa_noite": "startup_coworking_noite", "cafe_casarao_mesinha": "cafe_casarao_tarde",
+        "cafe_casarao_mesinha_noite": "cafe_casarao_noite",
         "copa_casarao_mesa": "copa_casarao_almoco", "startup_terraco_mureta": "startup_terraco_noite",
         "demo_day_coxia": "demo_day_auditorio"}.items()})

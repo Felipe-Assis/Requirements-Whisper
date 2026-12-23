@@ -109,6 +109,11 @@ label st_07_social:
             st_qualidade "Melhor resposta da mesa, inclusive."
 
     $ advance_minutes(25)
+    $ cam25_sai(0)
+    scene bg cafe_casarao_mesinha_noite
+    show st_mobile sentado at st_lugar("esquerda")
+    show st_qualidade sentada at st_lugar("direita")
+    with corte_com_gente
     $ cam25_foco(0.50, 0.58, 1.14, t=4.0, desfoque=0.8)
     "{i}A cesta esvazia. Lá fora, os postes de Botafogo acendem um por um.{/i}"
     $ cam25_sai(1.4)

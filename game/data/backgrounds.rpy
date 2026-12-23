@@ -18,7 +18,9 @@ init -1 python:
 image bg tela_conquistas = bg_cobrir("images/bg/tela_conquistas.png")
 image bg creditos = bg_cobrir("images/bg/tela_conquistas.png")
 
+image bg fachada_instituto_manha = bg_cobrir("images/bg/fachada_instituto_manha.png")
 image bg fachada_instituto_tarde = bg_cobrir("images/bg/fachada_instituto_tarde.png")
+image bg fachada_instituto_noite = bg_cobrir("images/bg/fachada_instituto_noite.png")
 
 image bg escritorio_medica = bg_cobrir("images/evolucao/interiores/saude_consultorio_dia.png", largura=1672, altura=941)
 image bg saude_consultorio_noite = bg_cobrir("images/evolucao/interiores/saude_consultorio_noite.png", largura=1672, altura=941)
