@@ -5,6 +5,7 @@ commit não contém o próprio SHA.
 
 Data e hora | SHA | o que entrou | arquivos compartilhados tocados | pendências
 ---|---|---|---|---
+2026-12-23 15:30 -03 | `672481ae` | "Sombra na tela": o canto direito do balcão aceita o rolo ou o chapéu, cada um com fala ao encaixar e no fim da imagem | nenhum | as personas não viram esta parte
 2026-12-23 14:52 -03 | `12b38ee4` | correção em `st_14` (a fala da lâmpada em casa dava erro) e posição da lâmpada no quarto final | `epilogo_vivo.rpy` | ver "Sem verificar"
 2026-12-23 14:10 -03 | `a700131a` | os três jogos, convites, conquistas, lembranças, arte e testes | ver "Arquivos compartilhados" | corrigido na linha acima
 
@@ -45,7 +46,7 @@ Lúcia | sem nota | clareza 3 | clareza 3
 - Depois da 1ª: a sombra cresce enquanto o objeto é arrastado, a etiqueta saiu de cima da sombra, o guarda-chuva diz
   "está fechado", o painel diz o que está na mão e o contorno escolhido ganhou moldura.
 - Depois da 2ª: uma linha liga cada etiqueta ao contorno, e as falas de abertura deixaram de listar os objetos.
-- Não feito: imagem livre ou contorno com duas soluções, pedidos por Hugo. A diversão não subiu para ele.
+- O contorno com duas soluções, pedido por Hugo, entrou depois, na banca de frutas. Imagem livre não foi feita.
 - As personas não viram as mudanças feitas depois da 2ª rodada.
 
 ## Sem verificar
