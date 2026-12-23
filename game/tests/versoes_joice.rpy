@@ -174,13 +174,17 @@ testsuite versoes_joice:
         $ rw_vj = {"rota": "saude", "semana": 6, "poi": "joice_casa", "hora": hora, "etapa": None}
         run Jump("rw_versoes_joice")
         advance until "Separei o desenho antigo"
-        assert eval plano_nome().startswith("joice_casa_") and joice_lugar == ""
-        advance until "No desenho novo"
+        assert eval plano_nome().startswith("joice_casa_") and joice_lugar == "tapete"
+        advance until screen "choice"
+        click "Continuar a conversa"
+        advance until screen "choice"
         assert eval plano_nome().startswith("joice_escrivaninha") and joice_lugar == "escrivaninha"
+        click "Pedir que ela conte"
+        advance until "Joice alisa"
         run FileSave("rw_vj", confirm=False)
         advance
         run FileLoad("rw_vj", confirm=False)
-        pause until eval "No desenho novo" in (_last_say_what or "")
+        pause until eval "Joice alisa" in (_last_say_what or "")
         assert eval joice_lugar == "escrivaninha" and renpy.showing("joice")
         advance until "Quer escolher uma"
         assert eval plano_nome().startswith("joice_casa_") and joice_lugar == ""

@@ -41,7 +41,7 @@ label joice_encontro:
         $ cam25_foco(1.0, 0.5, t=0)
         pause 0.01
         $ cam25_foco(0.46, 0.5, t=3.5)
-    $ joice_sentar({2: "cafe", 5: "sofa"}.get(im_semana_atual))
+    $ joice_sentar({2: "cafe", 5: "sofa", 6: "tapete"}.get(im_semana_atual))
     if not joice_conhecida:
         show expression joice_sprite("neutral") as joice at joice_enquadramento()
         with surge_g1
@@ -345,19 +345,19 @@ label joice_semana_6:
         joice "Pode entrar. Separei o desenho antigo e o novo aqui na mesa. Quero te mostrar uma coisa."
     else:
         joice "Trouxe o desenho antigo e o novo na pasta. Olha o que mudou."
+    show expression joice_sprite("thinking") as joice
+    "{i}No desenho novo, a peça tem menos recortes. Ao lado, uma anotação sobre movimento e conforto. Ela aponta uma costura que deixou de existir.{/i}"
+    $ joice_aproxima()
+    joice "Eu tinha medo de simplificar e parecer que tinha trabalhado menos. Mas foi justamente o trabalho que me deixou tirar isso."
+    call joice_olhar_caderno from _joice_caderno_s6
     if im_local == "joice_casa" and joice_roupa() == "casa":
-        # Da porta para a mesa dela; a sala volta no fim, com a escolha da música.
+        # Do tapete, com o desenho na mão, para a mesa dela; a sala volta no fim, com a escolha da música.
         $ joice_plano("joice_escrivaninha")
         $ joice_lugar = "escrivaninha"
         show expression joice_sprite("thinking") as joice at joice_enquadramento()
         with corte_g1
         $ joice_camera()
         pause 0.4
-    show expression joice_sprite("thinking") as joice
-    "{i}No desenho novo, a peça tem menos recortes. Ao lado, uma anotação sobre movimento e conforto. Ela aponta uma costura que deixou de existir.{/i}"
-    $ joice_aproxima()
-    joice "Eu tinha medo de simplificar e parecer que tinha trabalhado menos. Mas foi justamente o trabalho que me deixou tirar isso."
-    call joice_olhar_caderno from _joice_caderno_s6
     menu (tipo="conversa"):
         "Pedir que ela conte a decisão que deu mais trabalho":
             $ joice_escolha = "ouvir"

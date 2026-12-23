@@ -24,7 +24,7 @@ O cenário original fica; o novo entra como mais um plano. Nenhum arquivo de art
 | Favor, `retorno` | café (original), com a câmera chegando à mesa | cena de uma mesa só; um segundo cenário não acrescentava |
 | Favor, `continuidade` | sala da casa (original), escrivaninha (nova) | a sala situa, a mesa aproxima |
 | Semana 4 | mesa (original), mural no abraço, mesa de novo | o abraço pede gente em pé |
-| Semana 6 em casa | sala (original), escrivaninha (nova), sala | **substituição:** a escrivaninha entrou no lugar do tapete, porque a fala diz "aqui na mesa". O tapete segue na semana 3 |
+| Semana 6 em casa | tapete com o desenho na mão (original), escrivaninha a partir da escolha (nova), sala no fim | soma: o desenho na mão combina com "ela aponta uma costura", e a mesa, com guardar as versões |
 | Abertura | caderno (original) e a selfie viva ao lado | **substituição:** a selfie entrou no lugar do retrato pequeno; os dois mostravam a mesma pessoa |
 | Projeto Startup | coworking aberto e plano à mesa (originais) | cena longa: alterna |
 | Projeto Saúde | calçada do café (arte que existia sem uso) | cena curta: um plano, com a câmera |

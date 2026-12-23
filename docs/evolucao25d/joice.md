@@ -69,7 +69,7 @@ pode ficar num só. O laboratório didático já existia e quase não era visto:
 | `continuidade` | sala da casa (original), escrivaninha de lado (novo) | começa de pé, no plano aberto; corte para a escrivaninha; a câmera sobe até o mural |
 | Abertura | quarto, com a mensagem de Joice viva: pisca e fala | sem câmera |
 | Semana 4 | mural primeiro, mesa depois | abraço com pose própria |
-| Semana 6 | escrivaninha de lado (novo) no lugar do tapete, que fica com a semana 3 | foco do desenho ao rosto |
+| Semana 6 | tapete com o desenho na mão (original), escrivaninha de lado a partir da escolha (novo), sala no fim | foco do desenho ao rosto |
 | Semana 8 | igual, com uma lembrança do favor se ele aconteceu | |
 
 ## Arte gerada
