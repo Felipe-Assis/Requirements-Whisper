@@ -77,7 +77,7 @@ testsuite chat_contextual:
         assert screen "chat_with_backend"
         assert eval chat_roteiro_opcoes("st_mentora")
         click id "chat_escolha_continuar"
-        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
+        pause until eval len(chat_history) == 4 and not chat_roteiro_pendente(chat_contato_ativo)
         assert eval len(chat_history) == 4
         assert eval not chat_roteiro_escolher("st_mentora", "apresentacao", "continuar")
         keysym "K_ESCAPE"

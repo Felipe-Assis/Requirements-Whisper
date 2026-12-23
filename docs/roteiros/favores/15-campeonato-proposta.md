@@ -130,9 +130,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `copa_encontro_combinar` · linha 107 | Prefiro que vocês revisem esse trecho. | `copa_ajuda("Danilo · redação")` |
 | `copa_encontro_conferir` · linha 155 | A narração fica. | Resposta: copa_renato "Contrato verbal, testemunhas presentes." |
 | `copa_encontro_conferir` · linha 157 | Eu fico com a sombra do banco. | Resposta: copa_renato "Ótimo lugar para notar o que a gente não viu." |
-| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente"` · linha 258 | O Renato, que cuida dos avisos | Resposta: copa_renato "Eu ligo. Já tenho o número." |
-| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente"` · linha 260 | O Danilo, que conhece o goleiro | Resposta: copa_danilo "Conheço. Ele responde de madrugada, mas responde. Para hoje, melhor o Renato ligar para a responsável." |
-| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente"` · linha 262 | Eu falo | Resposta: copa_renato "Deixa que eu ligo, eles já têm meu número. Você confere o aviso comigo." |
+| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]` · linha 258 | O Renato, que cuida dos avisos | Resposta: copa_renato "Eu ligo. Já tenho o número." |
+| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]` · linha 260 | O Danilo, que conhece o goleiro | Resposta: copa_danilo "Conheço. Ele responde de madrugada, mas responde. Para hoje, melhor o Renato ligar para a responsável." |
+| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]` · linha 262 | Eu falo | Resposta: copa_renato "Deixa que eu ligo, eles já têm meu número. Você confere o aviso comigo." |
 | `copa_encontro_retorno` · linha 363 | Pode usar meu nome escolhido. | `copa_alterar("credito", player_name)` |
 | `copa_encontro_retorno` · linha 365 | Prefiro revisão em conjunto. | `copa_alterar("credito", "revisão em conjunto")` |
 | `copa_encontro_retorno` · linha 376 | Aceitar o cartão. | `favor_entregar("copa_aterro", "copa_cartao")`; `favor_escolher("copa_aterro", "presente_copa_cartao", True)`; `favor_item_destino("copa_cartao", "mochila")`; `favor_item_destino("copa_cartao", "quarto")` |
@@ -184,7 +184,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 246 | `copa_encontro_remarcar` | `else` |
 | 248 | `copa_encontro_remarcar` | `if copa_estado()["ajudas"]` |
 | 250 | `copa_encontro_remarcar` | `else` |
-| 255 | `copa_encontro_remarcar` | `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente"` |
+| 255 | `copa_encontro_remarcar` | `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]` |
 | 269 | `copa_encontro_remarcar` | `if copa_estado()["esperando"]` |
 | 273 | `copa_encontro_remarcar` | `while copa_estado()["publica"] < 2` |
 | 276 | `copa_encontro_remarcar` | `if _copa_acao in ("guardar", "aguardar")` |

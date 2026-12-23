@@ -988,10 +988,10 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/joice/planos/tapete_tarde.webp | objeto / casa_joice, galeria, orla, praca_campus | bg joice_tapete_tarde | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/objetos/bloco_de_notas.png | objeto / torre_vertice | bloco_de_notas, item bloco_de_notas, item bloco_de_notas_hover, item bloco_de_notas_idle, item bloco_de_notas_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/caneta.png | objeto / cafe_esquina, casarao, predio_projeto, torre_vertice | caneta, item caneta, item caneta_hover, item caneta_idle, item caneta_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/objetos/celular.png | objeto / aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, instituto, mercado, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | celular, item celular, item celular_hover, item celular_idle, item celular_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/objetos/celular.png | objeto / torre_vertice | celular, item celular, item celular_hover, item celular_idle, item celular_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/garrafinha.png | objeto / torre_vertice | garrafinha, item garrafinha, item garrafinha_hover, item garrafinha_idle, item garrafinha_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/garrafinha_vazia.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/objetos/notebook.png | objeto / aterro, casarao, instituto, pontes, predio_projeto, republica, subestacao, torre_vertice | item notebook, item notebook_aberto, item notebook_aberto_hover, item notebook_aberto_idle, item notebook_aberto_small, item notebook_fechado, item notebook_fechado_hover, item notebook_fechado_idle, item notebook_fechado_small, item notebook_hover, item notebook_idle, notebook | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/objetos/notebook.png | objeto / torre_vertice | item notebook, item notebook_aberto, item notebook_aberto_hover, item notebook_aberto_idle, item notebook_aberto_small, item notebook_fechado, item notebook_fechado_hover, item notebook_fechado_idle, item notebook_fechado_small, item notebook_hover, item notebook_idle, notebook | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/atelie/acrilica.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/atelie/bruxa_lua_agua.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/portfolio/atelie/bruxa_lua_areas.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1053,8 +1053,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/portfolio/obras/tulipas_processo.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/sombra.webp | objeto / cineclube |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/quarto/celular_em_pe_manha.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/quarto/celular_manha.png | objeto /  | celular_manha | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/quarto/celular_manha.png | objeto / torre_vertice | celular_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/quarto/notebook_fechado_manha.png | objeto / torre_vertice | notebook_fechado_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/quarto/notebook_fechado_mesa_manha.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/quarto/quarto_manha_base.png | cenário / republica | bg quarto_manha, quarto_manha_base | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/quarto/quarto_noite_base.png | cenário / republica | bg quarto_noite, quarto_noite_base | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/rede/anel@2.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1355,7 +1356,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/items/armario.png | objeto /  | armario, item armario, item armario_hover, item armario_idle, item armario_small | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/items/bloco_de_notas.png | objeto / republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/caneta.png | objeto / cafe_esquina, casarao, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/items/celular.png | objeto / casarao, pontes, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/items/celular.png | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/clock.png | objeto /  | clock | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/garrafinha.png | objeto / republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/mochila.png | objeto / aceleradora, aterro, cafe_esquina, casa_joice, casarao, cineclube, mercado, praca_campus, predio_projeto, republica, torre_vertice | item mochila, item mochila_hover, item mochila_idle, item mochila_small, mochila | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -1368,7 +1369,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/mapa/cidade_noite.png | mapa /  | cidade_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/mapa/cidade_tarde.png | mapa /  | cidade_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/mapa/icones/cafe.png | mapa / bandejao, cafe_esquina, casarao, predio_projeto, torre_vertice | cafe | seletor dinâmico identificado |  |
-| game/images/mapa/icones/celular.png | mapa / casarao, pontes, republica, torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/mapa/icones/celular.png | mapa / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/mapa/icones/conversando.png | mapa / aterro, casarao, cineclube, mercado, praca_campus, republica, torre_vertice | conversando | seletor dinâmico identificado |  |
 | game/images/mapa/icones/descansando.png | mapa / cafe_esquina, predio_projeto, torre_vertice | descansando | seletor dinâmico identificado |  |
 | game/images/mapa/icones/estudando.png | mapa / bandejao, mercado, praca_campus, predio_projeto, republica | estudando | seletor dinâmico identificado |  |

@@ -4,6 +4,11 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 | Quando (-03) | SHA | O que mudou |
 |---|---|---|
+| 2026-12-23 | `5bd1c771` | bocas revistas de Danilo com a prancheta e de Bia com a foto |
+| 2026-12-23 | `e7037cd2` | junção de `rostos-revisao` (`0daacd5b` e `252bba58`) |
+| 2026-12-23 | `15beaacf` | lâmpada da `st_14` no canto livre da escrivaninha, no epílogo; testes passam pelos menus novos da copa e de Joice |
+| 2026-12-23 | `e04a5c7b` | junção da correção do quarto, de `telas-corrigidas` (`f7815556`) |
+| 2026-12-23 | `61dae300` | 7 achados de mapa, presença e horários |
 | 2026-12-23 | `537ceadc` | suíte de retornos considera visto o momento da semana 2 |
 | 2026-12-23 | `d2c4b8ef` | documentos das cenas novas, guia e catálogo refeitos |
 | 2026-12-23 | `dc1cdcd9` | conquistas Fita e fio e Passa o celular na lista de cenas |
@@ -58,7 +63,19 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - As cenas seguintes usam a hora como piso, para o relógio não recuar.
 - Startup, semana 2: as anotações da entrevista não abriam para quem voltava para casa pelo mapa. Agora abrem.
 
+## Rostos
+
+- `rostos.json` tem 518 poses, o mesmo total da revisão. A entrega não traz a lista de nomes, então não dá para confirmar pose por pose.
+- 33 poses entraram depois de `fcbe0cea`. As duas de `para-juncao` foram revistas; as outras 31 estão no relatório da junção.
+
+## Violação de acesso do motor
+
+- Quedas com 0xc0000005 em 23/12: 17h11, Startup `aleatorio:7` às 18h34 (aos 10 s de partida) e `campeonato` às 18h47, esta com o `faulthandler` ligado.
+- As duas primeiras caem no mesmo endereço de `librenpython.dll` (`0x59b834`). É dentro do SDK; a causa não foi encontrada.
+
 ## Aprendizados
+
+- Depois de um `click`, esperar o resultado (`pause until eval len(chat_history) == 4`). "Nada pendente" já é verdade antes de o clique valer.
 
 - `click` seguido de `advance until screen "choice"` pode encontrar o menu que ainda está saindo. Esperar antes uma fala da cena seguinte.
 

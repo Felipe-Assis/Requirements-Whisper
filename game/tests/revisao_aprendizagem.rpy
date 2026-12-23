@@ -157,10 +157,13 @@ testsuite revisao_aprendizagem:
         else:
             assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True) is None
         click id "pref_texto_maior"
-        assert eval persistent.texto_maior != maior
+        pause until eval persistent.texto_maior != maior
         click id "pref_texto_maior"
+        pause until eval persistent.texto_maior == maior
         click id "pref_sem_transicoes"
+        pause 0.2
         click id "pref_sem_transicoes"
+        pause 0.2
         assert eval renpy._rw_review_preferencias == (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
         keysym "K_ESCAPE"
         if eval menu_inicial:

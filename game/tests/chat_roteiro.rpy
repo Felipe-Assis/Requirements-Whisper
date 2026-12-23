@@ -59,18 +59,17 @@ testsuite chat_roteiro:
         run Function(renpy.set_focus, "chat_with_backend", "chat_assunto_apresentacao")
         pause 0.1
         keysym "K_RETURN"
-        pause until eval not chat_roteiro_pendente(amigo_selecionado)
-        pause 0.2
+        pause until eval len(chat_history) == 2 and not chat_roteiro_pendente(amigo_selecionado)
         assert eval len(chat_history) == 2 and chat_roteiro_opcoes(amigo_selecionado)
         click id "chat_escolha_continuar"
-        pause until eval not chat_roteiro_pendente(amigo_selecionado)
+        pause until eval len(chat_history) == 4 and not chat_roteiro_pendente(amigo_selecionado)
         assert eval len(chat_history) == 4
         assert eval get_friendship_point(amigo_selecionado) == min(10, rw_chat_afinidade + 1)
         assert eval not chat_roteiro_escolher(amigo_selecionado, "apresentacao", "continuar")
         click id "chat_assunto_semana_1"
-        pause until eval not chat_roteiro_pendente(amigo_selecionado)
+        pause until eval len(chat_history) == 6 and not chat_roteiro_pendente(amigo_selecionado)
         click id "chat_escolha_continuar"
-        pause until eval not chat_roteiro_pendente(amigo_selecionado)
+        pause until eval len(chat_history) == 8 and not chat_roteiro_pendente(amigo_selecionado)
         assert eval len(chat_history) == 8
         assert eval get_friendship_point(amigo_selecionado) == min(10, rw_chat_afinidade + 1)
         keysym "K_ESCAPE"
@@ -136,7 +135,7 @@ testsuite chat_roteiro:
         click id "chat_assunto_apresentacao"
         pause until eval not chat_roteiro_pendente(amigo_selecionado)
         click id "chat_escolha_continuar"
-        pause until eval not chat_roteiro_pendente(amigo_selecionado)
+        pause until eval len(chat_history) == 4 and not chat_roteiro_pendente(amigo_selecionado)
         assert eval len(chat_history) == 4
         assert eval "apresentacao" in chat_roteiro_progresso["st_mentora"]["concluidos"]
         assert eval get_friendship_point("st_mentora") == min(10, renpy._rw_chat_afinidade_antes_do_rollback + 1)
@@ -150,7 +149,7 @@ testsuite chat_roteiro:
         click id "chat_assunto_apresentacao"
         pause until eval not chat_roteiro_pendente(amigo_selecionado)
         click id "chat_escolha_continuar"
-        pause until eval not chat_roteiro_pendente(amigo_selecionado)
+        pause until eval len(chat_history) == 4 and not chat_roteiro_pendente(amigo_selecionado)
         assert eval len(chat_history) == 4
         assert eval get_friendship_point("st_mentora") == min(10, renpy._rw_chat_afinidade_antes_do_rollback + 1)
         keysym "K_ESCAPE"

@@ -8084,9 +8084,9 @@
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 669,
-          "scope": "def favor_locais(semana)",
-          "text": "if a[\"favor\"] == \"copa_aterro\":",
+          "line": 658,
+          "scope": "def _favor_montar_alvos_pessoas()",
+          "text": "if pessoas and not a[\"jardim\"] and a[\"favor\"] != \"copa_aterro\":",
           "declaration": false
         },
         {
@@ -8303,8 +8303,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 669,
-          "scene": "def favor_locais(semana)",
+          "line": 658,
+          "scene": "def _favor_montar_alvos_pessoas()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -34109,7 +34109,7 @@
     },
     {
       "path": "game/images/bg/planos/quarto_manha.webp",
-      "sha256": "bd56e96efb36ff80ed6e6078ee8f0a48d476254be3c64a40b6782aa1e5f65b92",
+      "sha256": "6d3a706d73decd8ada0ace61b991f2f0eadd81b809d8d7419cfd90bece357632",
       "family": "",
       "aliases": [
         "bg quarto_manha"
@@ -49096,14 +49096,14 @@
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 765,
+          "line": 772,
           "scope": "def favor_joice_imagem(estado=\"neutral\")",
           "text": "def favor_joice_imagem(estado=\"neutral\"):",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 768,
+          "line": 775,
           "scope": "def favor_joice_imagem(estado=\"neutral\")",
           "text": "for candidato in (estado, \"neutral\"):",
           "declaration": false
@@ -54944,7 +54944,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 765,
+          "line": 772,
           "scene": "def favor_joice_imagem(estado=\"neutral\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -54956,7 +54956,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 768,
+          "line": 775,
           "scene": "def favor_joice_imagem(estado=\"neutral\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -81330,28 +81330,28 @@
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 776,
+          "line": 783,
           "scope": "def favor_bg_externo(base)",
           "text": "def favor_bg_externo(base):",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 778,
+          "line": 785,
           "scope": "def favor_bg_externo(base)",
           "text": "for candidato in (\"%s_%s\" % (base, time_period()), base + \"_tarde\"):",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 782,
+          "line": 789,
           "scope": "def favor_bg_externo(base)",
           "text": "FAVORES_DIAG.bg = base + \"_tarde\"",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 783,
+          "line": 790,
           "scope": "def favor_bg_externo(base)",
           "text": "return base + \"_tarde\"",
           "declaration": false
@@ -82218,43 +82218,43 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 776,
-          "scene": "def favor_bg_externo(base)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/logic/favores_mundo.rpy",
-          "line": 778,
-          "scene": "def favor_bg_externo(base)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/logic/favores_mundo.rpy",
-          "line": 782,
-          "scene": "def favor_bg_externo(base)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/logic/favores_mundo.rpy",
           "line": 783,
+          "scene": "def favor_bg_externo(base)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/favores_mundo.rpy",
+          "line": 785,
+          "scene": "def favor_bg_externo(base)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/favores_mundo.rpy",
+          "line": 789,
+          "scene": "def favor_bg_externo(base)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/favores_mundo.rpy",
+          "line": 790,
           "scene": "def favor_bg_externo(base)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -135587,14 +135587,14 @@
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 773,
+          "line": 780,
           "scope": "def favor_joice_imagem(estado=\"neutral\")",
           "text": "FAVORES_DIAG.joice = \"joice campus_neutral\"",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 774,
+          "line": 781,
           "scope": "def favor_joice_imagem(estado=\"neutral\")",
           "text": "return \"joice campus_neutral\"",
           "declaration": false
@@ -135776,7 +135776,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 773,
+          "line": 780,
           "scene": "def favor_joice_imagem(estado=\"neutral\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -135788,7 +135788,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 774,
+          "line": 781,
           "scene": "def favor_joice_imagem(estado=\"neutral\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -172641,7 +172641,7 @@
           "path": "game/scripts/mechanics/epilogo_vivo.rpy",
           "line": 279,
           "scope": "screen epilogo_quarto()",
-          "text": "add Transform(jl_img(\"lampada_queimada\"), matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12), rotate=78, ysize=70, fit=\"contain\") pos (1745, 572) anchor (0.5, 0.5)",
+          "text": "add Transform(jl_img(\"lampada_queimada\"), matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12), rotate=78, ysize=70, fit=\"contain\") pos (1352, 566) anchor (0.5, 0.5)",
           "declaration": false
         }
       ],
@@ -176452,20 +176452,6 @@
         "item celular_small"
       ],
       "localities": [
-        "aceleradora",
-        "aterro",
-        "bandejao",
-        "cafe_esquina",
-        "casa_joice",
-        "casarao",
-        "cineclube",
-        "instituto",
-        "mercado",
-        "pontes",
-        "praca_campus",
-        "predio_projeto",
-        "republica",
-        "subestacao",
         "torre_vertice"
       ],
       "kind": "objeto",
@@ -177254,6 +177240,13 @@
           "line": 12,
           "scope": "",
           "text": "\"celular\": {",
+          "declaration": false
+        },
+        {
+          "path": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 25,
+          "scope": "",
+          "text": "\"celular\": {\"arquivo\": \"images/evolucao/quarto/celular_manha.png\",",
           "declaration": false
         },
         {
@@ -179932,6 +179925,18 @@
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/quarto_objetos.rpy",
           "line": 12,
+          "scene": "Escopo não resolvido",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 25,
           "scene": "Escopo não resolvido",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -183524,13 +183529,6 @@
         "notebook"
       ],
       "localities": [
-        "aterro",
-        "casarao",
-        "instituto",
-        "pontes",
-        "predio_projeto",
-        "republica",
-        "subestacao",
         "torre_vertice"
       ],
       "kind": "objeto",
@@ -183927,6 +183925,13 @@
           "line": 5,
           "scope": "",
           "text": "\"notebook\": {",
+          "declaration": false
+        },
+        {
+          "path": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 23,
+          "scope": "",
+          "text": "\"notebook\": {\"arquivo\": \"images/evolucao/quarto/notebook_fechado_manha.png\",",
           "declaration": false
         },
         {
@@ -185621,6 +185626,18 @@
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/quarto_objetos.rpy",
           "line": 5,
+          "scene": "Escopo não resolvido",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 23,
           "scene": "Escopo não resolvido",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -190511,18 +190528,41 @@
       "aliases": [
         "celular_manha"
       ],
-      "localities": [],
+      "localities": [
+        "torre_vertice"
+      ],
       "kind": "objeto",
       "archived": false,
-      "use_status": "alias apenas declarado",
-      "references": [],
+      "use_status": "referência de runtime; conferir chamada",
+      "references": [
+        {
+          "path": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 25,
+          "scope": "",
+          "text": "\"celular\": {\"arquivo\": \"images/evolucao/quarto/celular_manha.png\",",
+          "declaration": false
+        }
+      ],
       "dynamic": [],
       "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
-      "reach": "declaração/reserva; confirmar alcance",
-      "pending": "Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso.",
-      "decision": "Preservar como reserva sem uso demonstrado; não acrescentar objeto, gesto ou ação apenas para consumir o arquivo.",
-      "occurrences": [],
-      "occurrence_status": "reserva",
+      "reach": "consumidor estático identificado; condições preservadas nas ocorrências",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 25,
+          "scene": "Escopo não resolvido",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
       "occupancy": {
         "state": "nao_aplicavel",
         "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
@@ -190544,9 +190584,54 @@
       "references": [
         {
           "path": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 23,
+          "scope": "",
+          "text": "\"notebook\": {\"arquivo\": \"images/evolucao/quarto/notebook_fechado_manha.png\",",
+          "declaration": false
+        }
+      ],
+      "dynamic": [],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "consumidor estático identificado; condições preservadas nas ocorrências",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 23,
+          "scene": "Escopo não resolvido",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/evolucao/quarto/notebook_fechado_mesa_manha.webp",
+      "sha256": "3ff5e5ae2b007aad764c9379d4e967d4202f80bee864044012390853efd6f5af",
+      "family": "",
+      "aliases": [],
+      "localities": [
+        "torre_vertice"
+      ],
+      "kind": "objeto",
+      "archived": false,
+      "use_status": "referência de runtime; conferir chamada",
+      "references": [
+        {
+          "path": "game/scripts/mechanics/quarto_objetos.rpy",
           "line": 7,
           "scope": "",
-          "text": "\"arquivo\": \"images/evolucao/quarto/notebook_fechado_manha.png\",",
+          "text": "\"arquivo\": \"images/evolucao/quarto/notebook_fechado_mesa_manha.webp\",",
           "declaration": false
         }
       ],
@@ -200793,14 +200878,14 @@
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 788,
+          "line": 795,
           "scope": "def favor_bg_jardim()",
           "text": "FAVORES_DIAG.bg = \"favor_jardim_joice_chuva\"",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 790,
+          "line": 797,
           "scope": "def favor_bg_jardim()",
           "text": "FAVORES_DIAG.bg = \"favor_jardim_joice_noite\" if time_period() == \"noite\" else \"favor_jardim_joice\"",
           "declaration": false
@@ -200878,7 +200963,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 788,
+          "line": 795,
           "scene": "def favor_bg_jardim()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -200890,7 +200975,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 790,
+          "line": 797,
           "scene": "def favor_bg_jardim()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -211372,7 +211457,7 @@
     },
     {
       "path": "game/images/frente/quarto_manha_meio.webp",
-      "sha256": "b0ee74473afe1e18437f6770e2391d0b428ca06b73309c20a4699f46e9507609",
+      "sha256": "a9963a41a55ed4bf3789cd2dc9082e68288d5441f47b1a4ee8cfbdb814a2a32e",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -212683,9 +212768,6 @@
       "family": "",
       "aliases": [],
       "localities": [
-        "casarao",
-        "pontes",
-        "republica",
         "torre_vertice"
       ],
       "kind": "objeto",
@@ -212935,6 +213017,13 @@
           "line": 12,
           "scope": "",
           "text": "\"celular\": {",
+          "declaration": false
+        },
+        {
+          "path": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 25,
+          "scope": "",
+          "text": "\"celular\": {\"arquivo\": \"images/evolucao/quarto/celular_manha.png\",",
           "declaration": false
         },
         {
@@ -213294,6 +213383,18 @@
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/quarto_objetos.rpy",
           "line": 12,
+          "scene": "Escopo não resolvido",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 25,
           "scene": "Escopo não resolvido",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -217376,9 +217477,6 @@
       "family": "",
       "aliases": [],
       "localities": [
-        "casarao",
-        "pontes",
-        "republica",
         "torre_vertice"
       ],
       "kind": "mapa",
@@ -217628,6 +217726,13 @@
           "line": 12,
           "scope": "",
           "text": "\"celular\": {",
+          "declaration": false
+        },
+        {
+          "path": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 25,
+          "scope": "",
+          "text": "\"celular\": {\"arquivo\": \"images/evolucao/quarto/celular_manha.png\",",
           "declaration": false
         },
         {
@@ -218003,6 +218108,18 @@
         },
         {
           "status": "referencia_estatica",
+          "source": "game/scripts/mechanics/quarto_objetos.rpy",
+          "line": 25,
+          "scene": "Escopo não resolvido",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
           "source": "game/scripts/mechanics/rede_arena.rpy",
           "line": 289,
           "scene": "def _sala1(self, dt)",
@@ -218308,21 +218425,21 @@
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 711,
+          "line": 718,
           "scope": "def favor_atividade(cid, poi_id, semana)",
           "text": "return (\"conversando\", __(encontro[\"atividade\"]))",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 716,
+          "line": 723,
           "scope": "def favor_atividade(cid, poi_id, semana)",
           "text": "return (FAVORES_SALAS.get(poi_id, {}).get(\"icone\", \"conversando\"), __(favor_etapa_info(a)[\"titulo\"]))",
           "declaration": false
         },
         {
           "path": "game/logic/favores_mundo.rpy",
-          "line": 717,
+          "line": 724,
           "scope": "def favor_atividade(cid, poi_id, semana)",
           "text": "return (\"conversando\", None)",
           "declaration": false
@@ -218406,7 +218523,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 711,
+          "line": 718,
           "scene": "def favor_atividade(cid, poi_id, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -218418,7 +218535,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 716,
+          "line": 723,
           "scene": "def favor_atividade(cid, poi_id, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -218430,7 +218547,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/favores_mundo.rpy",
-          "line": 717,
+          "line": 724,
           "scene": "def favor_atividade(cid, poi_id, semana)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -234910,7 +235027,7 @@
     },
     {
       "path": "game/images/rostos/aline__caderno__boca.webp",
-      "sha256": "049b5cf47cd364161dec9df0706cada93affbdd4b65583537577e3c60b7e5fe3",
+      "sha256": "6ce0b337a50f8bbaef08c21e0552c864ec89e5bcb59ba508f1d9d50c2cf3d843",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -234954,7 +235071,7 @@
     },
     {
       "path": "game/images/rostos/aline__faixa__boca.webp",
-      "sha256": "2a6a8836d12da298a31cdd4958577e8eb6b9315371f0b7f0f527776d631f9d2a",
+      "sha256": "fa628b5638cd3c0c6ad1d4db09ce75993651eaec5352c13c0505ff5f256d41de",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -234998,7 +235115,7 @@
     },
     {
       "path": "game/images/rostos/aline__neutral__boca.webp",
-      "sha256": "4e722f4b0b464cd0ef0f86f7386a8934f8e7f2181b4609677137065cfd368d05",
+      "sha256": "913a5f72c284b9b61be8e87d0913f7f9a2bd57ef1fc112eb4c14548f1aee991a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -235394,7 +235511,7 @@
     },
     {
       "path": "game/images/rostos/amigo__neutral__boca.webp",
-      "sha256": "fbf0369bb32c8f06a43a8913241b16f62f27f2fa8b045c06d13054e033d8e0d1",
+      "sha256": "9230cbb20bdfb89e6c5397f691db42b4f6abe5093d520c0a1e981a3056cf2b21",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -235812,7 +235929,7 @@
     },
     {
       "path": "game/images/rostos/bento__retorno_thinking__boca.webp",
-      "sha256": "665cc03e6c15e40f88a3bfb64345f622ed5761cf3ae873a59767cf592a3a4469",
+      "sha256": "e2288639e5b9e039a74654f5c9576642c12aaafcd3f5e65c349a2a31e2a7979d",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -235900,7 +236017,7 @@
     },
     {
       "path": "game/images/rostos/bento__thinking__boca.webp",
-      "sha256": "d61811c3c5bce90f37c583a52942037ac460167c9f1a4fbc5d9a6146d234a2c3",
+      "sha256": "b0bda5eabe2dc8618cb5962177b6728baa9d16a03c4f0e0bed21a3c4d3d27491",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -235944,7 +236061,7 @@
     },
     {
       "path": "game/images/rostos/co_dev__anota__boca.webp",
-      "sha256": "c735b4146ed0dc1debaabb034de22a8d02f6c2725761083bed2449be5f74d9bd",
+      "sha256": "376166574a38d7201cfd9bd435607a97460820c46918d7ad3d7edc730ec2c187",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -236120,7 +236237,7 @@
     },
     {
       "path": "game/images/rostos/co_dev__mesa_serious__boca.webp",
-      "sha256": "57c0fa99eef4d92e01c79a1f60f520f4c0eecef540b9062422772b9970e46a10",
+      "sha256": "f209e6ac1a67c113bf98f1b2ab5fe297844392ca413b29a5456af220cf80e9f6",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -236164,7 +236281,7 @@
     },
     {
       "path": "game/images/rostos/co_dev__mesa_thinking__boca.webp",
-      "sha256": "e66a7b31716c36e9700708772da28b22a7f94e27349e2c2581d50495b2dd93c4",
+      "sha256": "9743ad53779fc8e17b710a4fa15fc3d3aee0e18c720b83c34baab9b8d5633db8",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -236186,7 +236303,7 @@
     },
     {
       "path": "game/images/rostos/co_dev__mesa_thinking__olhos.webp",
-      "sha256": "e897b9b995d830506716313d9b366c0dc831ef5a043431c2d13e8253e10389ba",
+      "sha256": "aeb76a51dc21ff18afc1e8bcef95751021da3f028bd76c8b75579f604349426c",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -236384,7 +236501,7 @@
     },
     {
       "path": "game/images/rostos/co_dev__thinking__boca.webp",
-      "sha256": "05a40ba8091ca738f1dcebbead301861bcf2c876c2117e3542d0254287b15bec",
+      "sha256": "9f01b99766906ce7ad604644a207a4f67e684d2db8f59a58dfe7f41115a43eb4",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -236472,7 +236589,7 @@
     },
     {
       "path": "game/images/rostos/co_legado__chegada__boca.webp",
-      "sha256": "ca6d429fec363daae1fa6466f29bf45e1689f34cad3365eaf5bfbd001ae05c2a",
+      "sha256": "88b66f13fdd8d411a57e608ec9ef8a6cd9f4feab2bf0df50906bc80a65d656a1",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -236560,7 +236677,7 @@
     },
     {
       "path": "game/images/rostos/co_legado__ilha_serious__boca.webp",
-      "sha256": "259038267bd0730aa0f1a81b2a7fa7fb67bc713b31f1a1de79900e647cd29ca6",
+      "sha256": "bac2732bb20b0eb6705b118e3ff76d5b201f7144ba1fae4cc29ddbe25557ab16",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -236604,7 +236721,7 @@
     },
     {
       "path": "game/images/rostos/co_legado__ilha_thinking__boca.webp",
-      "sha256": "ba477b9f573a4a21d3d6aaeadbb464cb143a1c5a9cb0a0e1b8c8cceb2596c179",
+      "sha256": "137a20af9bb38ee0712f909d9ab470ef4d19e4eda39c299858553c5ee74e6eda",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -236736,7 +236853,7 @@
     },
     {
       "path": "game/images/rostos/co_legado__mesa_thinking__boca.webp",
-      "sha256": "c8a25da24417edf51ae9440863bfb7f540aad60161b4a58e6e38db7f8562f11e",
+      "sha256": "6e910263f048385cb8edb14c7e2ce32aa5af2e134a7e52d2af4f043b11e6379f",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -236758,7 +236875,7 @@
     },
     {
       "path": "game/images/rostos/co_legado__mesa_thinking__olhos.webp",
-      "sha256": "59dfd366fa34e7acd80f4c9656d8f2e743735828f3f8784a42f64d5097e87676",
+      "sha256": "246b87a6407a9dfcc557d3278048ff9c2f20bd085400e6cae43b395d9979316a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -236956,7 +237073,7 @@
     },
     {
       "path": "game/images/rostos/co_mentora__chegada__boca.webp",
-      "sha256": "b57a42e1b9feaf740f2d8da9372d512ea9e20f017799bdbb33a3a4c69c3a0619",
+      "sha256": "1d1d2223314416a1d0ad6cff069f5677dd783e26219f43d9bc2b76c649966699",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237044,7 +237161,7 @@
     },
     {
       "path": "game/images/rostos/co_mentora__mesa_serious__boca.webp",
-      "sha256": "8680ae0bac2a6a7b40089e6a97594dd8c201b340e44d72344411d59844a5115d",
+      "sha256": "48b29e89494b9734fdf488cc40af2180845b73a2008ae71e116db80d062b4879",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237088,7 +237205,7 @@
     },
     {
       "path": "game/images/rostos/co_mentora__mesa_thinking__boca.webp",
-      "sha256": "61016c297550111418690c816dbd0704ecaca8896430a203a2d75104ad723035",
+      "sha256": "051ced2ddc40dc64c5d89be90710c37cfc5da585cb0da2941a2ba59c55d0779a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237132,7 +237249,7 @@
     },
     {
       "path": "game/images/rostos/co_mentora__neutral__boca.webp",
-      "sha256": "363b22fe207595916b6208e22fe176719dbe7e46b666ef44e763dbed1155e5f7",
+      "sha256": "d84c173f0fe1896eee4061b7d254db8375f67c6bfeb6500986087273c93e56f9",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237220,7 +237337,7 @@
     },
     {
       "path": "game/images/rostos/co_mentora__serious__boca.webp",
-      "sha256": "22012fcee31697e654551e1c46ffb862b6a79fd45b4fbdb76e008241cf8eb58a",
+      "sha256": "dc6307e0d4a95d00254cb060df2ab7b0e3a82fd3593cae0d5f5ba62bf0d3ae4a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237264,7 +237381,7 @@
     },
     {
       "path": "game/images/rostos/co_mentora__thinking__boca.webp",
-      "sha256": "f5ec99717f60f6b43690e57d58516043b439316d02ead1745270258085705f45",
+      "sha256": "e75aef77bda1e2a9b6ddc20c496ecf55f78738b6ac9fe4f8a442609a2a7fb3b5",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237308,7 +237425,7 @@
     },
     {
       "path": "game/images/rostos/co_qualidade__foto__boca.webp",
-      "sha256": "00b692913b05a8fbf05cfb4907e960e944e48f11596bec43e28db381f9747fde",
+      "sha256": "4d22ac69edb1cb0a670c72d0961df7d22a8a62102ce5540fb13924aa4fb33c81",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237396,7 +237513,7 @@
     },
     {
       "path": "game/images/rostos/co_qualidade__ilha_serious__boca.webp",
-      "sha256": "8ff196c0b9ccfb2c04ec96c2e2e0f8cfc3d8fcd83397f81f647b53204ce1af5d",
+      "sha256": "acdd6974cb78be1ca25751e2edffc5958ff71004aac9250526a3511e832b22df",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237440,7 +237557,7 @@
     },
     {
       "path": "game/images/rostos/co_qualidade__ilha_thinking__boca.webp",
-      "sha256": "f0fb8b5ce77627d96be8905b9b3a8b09a40aaeea33accbc0c3197e333398670f",
+      "sha256": "eebb07224837fc800f26bbf1cbcbe89336b272a6135c8215ad18bc8bf9773ab4",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237528,7 +237645,7 @@
     },
     {
       "path": "game/images/rostos/co_qualidade__mesa_serious__boca.webp",
-      "sha256": "26a7a1eeeb5119fb781652d63c59998a6cd869d2ab3ae844bdcea37071bd10ce",
+      "sha256": "c6e79399a2e9ff4b0ea0a4887d0fead4dfe02cccbff48f327c7cb6643e722415",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237572,7 +237689,7 @@
     },
     {
       "path": "game/images/rostos/co_qualidade__mesa_thinking__boca.webp",
-      "sha256": "111cd93ca98f1a6fe6388057cb0257ccb3f80a27964c0f8686d0312301841ae1",
+      "sha256": "612ca02e75076ab83f476ef5d75354fa5c3eb96e93adb87df12d1510f1922680",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237616,7 +237733,7 @@
     },
     {
       "path": "game/images/rostos/co_qualidade__neutral__boca.webp",
-      "sha256": "53bdd150f2a61ac0998611f5fc8bda74f9ee841df0f8295c46a200cc2d3a64f4",
+      "sha256": "e7c8810002142fa137d198f65f55584617ece52d4249d6f8ccb5d1fa1e756c21",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237660,7 +237777,7 @@
     },
     {
       "path": "game/images/rostos/co_qualidade__portrait__boca.webp",
-      "sha256": "2d007fd4af1230ee043525bdd7d33ae54b8cac605289b15da388a3d0fce1e68c",
+      "sha256": "55a82114a7642f0c5338041eef33c79d00f6e4ee9fd3913ff82c57aa66afe177",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237748,7 +237865,7 @@
     },
     {
       "path": "game/images/rostos/co_qualidade__serious__boca.webp",
-      "sha256": "a90458792dc500f087811a14efe256fa0934a79b6afcc15bce6700703c76f495",
+      "sha256": "0d5383f395ed72bc02c9f04bd53511f9257ca8df23db89f83a01f132e8696035",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -237792,7 +237909,7 @@
     },
     {
       "path": "game/images/rostos/co_qualidade__thinking__boca.webp",
-      "sha256": "44f55ffff38560d5657b342898bf522522f888e4493c1f2ea00507530b793a87",
+      "sha256": "917ef2040f86c23e7ba94c7fd3ebfd4f52c53e8410c9c5a771a3e83293596a6f",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -238188,7 +238305,7 @@
     },
     {
       "path": "game/images/rostos/co_supervisora__mesa_neutral__boca.webp",
-      "sha256": "7f8d5f151d80d6eb19d6b11c392fc2f977093829b5cac466f2614146b803f41e",
+      "sha256": "fe46e0c23def631e8feff23ba661d41fa05d41daeb7446698145272065ae4951",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -238232,7 +238349,7 @@
     },
     {
       "path": "game/images/rostos/co_supervisora__mesa_thinking__boca.webp",
-      "sha256": "61d3d3ebe0953a957a5f3cf5f2b94512215dd0adb40ebc8a58bae375d7287fe5",
+      "sha256": "ec19ef7a7c00c919828b57a1208c6947b3bf14a7a5ed8682a155df14015a65e3",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -238276,7 +238393,7 @@
     },
     {
       "path": "game/images/rostos/co_supervisora__neutral__boca.webp",
-      "sha256": "24e0314219e1be2394ac06c6496d467d6cdacd2289c9686ebc995ec7596c552e",
+      "sha256": "4a18dcbbfabb6ae7ba7a00a8603200e9a4154ffe01cbd32b71b0223b673bb5b3",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -238320,7 +238437,7 @@
     },
     {
       "path": "game/images/rostos/co_supervisora__portrait__boca.webp",
-      "sha256": "b080515258a6265038ac3ae4c24ee63ea8926f0b46e153e462bccecc432f7ca5",
+      "sha256": "5bacf3f211384c7997ce3085e3afbfa96d58cc60b499f7a6abfbdb8d20c3792b",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -238364,7 +238481,7 @@
     },
     {
       "path": "game/images/rostos/co_supervisora__thinking__boca.webp",
-      "sha256": "a48a5d65c81c2ba8dbc2c2009215ba7876579cada92d891cde7e40345d440abd",
+      "sha256": "386847907eb81135f437ba52ca8efbd54c3d2d3145e3c34b6b89d5a5430b211f",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -238408,7 +238525,7 @@
     },
     {
       "path": "game/images/rostos/colega_optativa__neutral__boca.webp",
-      "sha256": "fadb6fdf6cb4afde8152161850b7bc6db684a82bc8dd5c2e59205c486c2de5e7",
+      "sha256": "7737a230a93300076d38134b1c33d7e40fe0a6257f5805a5a4b466f4df80a5d3",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -239288,7 +239405,7 @@
     },
     {
       "path": "game/images/rostos/copa_tomas__a_prancheta__boca.webp",
-      "sha256": "bb66e26d2daf3c836561205fdad2404d7e79e0d5e294fd6d6e8a5d2522def81a",
+      "sha256": "29fded4447857dbbe0329521cafe4854d1ffbddad75ffbe68e82f601879c2521",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -240124,7 +240241,7 @@
     },
     {
       "path": "game/images/rostos/developer_coding__mesa_positive__boca.webp",
-      "sha256": "1f99c335d1f507ebe9e1362f974c0ca0eed90fe7b0a1cd0a5dabd132b5209760",
+      "sha256": "458ffcbe184662ca9d3789c0d0b05c5073000df27e19f4338c2b8f9fb7bc0388",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -240146,7 +240263,7 @@
     },
     {
       "path": "game/images/rostos/developer_coding__mesa_positive__olhos.webp",
-      "sha256": "ee88a3b3e450e5bf12cb9619b4256c71296752f3acb38824bcb079a2954489c4",
+      "sha256": "4b1e2f4de0410d08183748c21fe161b0182d92478fbf8143cb2d640c7a5e4ca9",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -240696,7 +240813,7 @@
     },
     {
       "path": "game/images/rostos/developer_project__serious__boca.webp",
-      "sha256": "66b948dd4b0815d52410f27db2a42bbaa71f2d47dbfb0989810b1e34bb441614",
+      "sha256": "f5e33e649df60421af7ab3749a873d9361520c5f486f36090f77799ae0d77481",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -240740,7 +240857,7 @@
     },
     {
       "path": "game/images/rostos/developer_project__thinking__boca.webp",
-      "sha256": "0b6e017f4706d741bf82c2ac387bf9b4c5568227cf2356db1878b8055a3ef9db",
+      "sha256": "f3e3bbf4c64766d5e0d65e5167913be158e6925ac19c4454eca3d78fea66947f",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -240850,7 +240967,7 @@
     },
     {
       "path": "game/images/rostos/developer_quality__mesa_neutral__boca.webp",
-      "sha256": "583b79d6d839d18f1cff76ab150b2a17ae3dc7d78bd7e6b538046d5fe95a0311",
+      "sha256": "8f4868fa977af296bde43e585430f1855c453a6e130b0ca39908e034ce4b375b",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -240916,7 +241033,7 @@
     },
     {
       "path": "game/images/rostos/developer_quality__mesa_serious__olhos.webp",
-      "sha256": "60b4c53ef0d2d4c7ff4c2b37960bab050c2bfd5c36d47ef4454c4b2196c296d0",
+      "sha256": "1e9bdd6a2ce615b220f40aa2bac807162915ff6cefc19f122b07e5aa5073a8ec",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -241532,7 +241649,7 @@
     },
     {
       "path": "game/images/rostos/developer_requirements__mesa_serious__olhos.webp",
-      "sha256": "9570a47da2f30751f213029e6bf065b937a4d591e46132c3917a70b27281ac68",
+      "sha256": "0928f41d85b79cc1c7f6ad3e5c1cbf6ee80f3c9715220ec0c1ab5a0fc9a93e33",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -241576,7 +241693,7 @@
     },
     {
       "path": "game/images/rostos/developer_requirements__mesa_thinking__olhos.webp",
-      "sha256": "95f0b71a93763a4d8cb188069c2d957531e808848f3c3fca9b467822148c5201",
+      "sha256": "f94d74881995fbfb1ec4f7daacca039da2186a5922e03252a549aaa4f1940695",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -241818,7 +241935,7 @@
     },
     {
       "path": "game/images/rostos/developer_security__mesa_neutral__boca.webp",
-      "sha256": "dca63753a3c8a186902476c71039d59db8ca1381d2d6b2196f0de08813fc29e1",
+      "sha256": "e648a7b7a237b54973df1438c965b25717cbc1ee245774d2106e1b25c3644c45",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -242522,7 +242639,7 @@
     },
     {
       "path": "game/images/rostos/doutora_1__mesa_thinking__boca.webp",
-      "sha256": "e7a8323c6dd17eb9b44d967ca55e51fe5baff97b3dcc3f258a2146f1bd1ab6e1",
+      "sha256": "075d5dc83e8ecf5ec897022ac64efbd7e0ed8b65bb9a87f9aa95e4e3700cea56",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -242566,7 +242683,7 @@
     },
     {
       "path": "game/images/rostos/doutora_1__neutral__boca.webp",
-      "sha256": "def18ed9798893c94118093579f846dc1922f0c68aff43eaae3fefe7d0c6eaaa",
+      "sha256": "847b4c688cf85eef3865256375dd9147a68240fd57f9a0f931d78b258bd67ca1",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -242654,7 +242771,7 @@
     },
     {
       "path": "game/images/rostos/doutora_1__positive__boca.webp",
-      "sha256": "3bd746da9ef75b37489153dd805267c30f40ea66c31f1a1572e6678822f01577",
+      "sha256": "f03ccd2754405ed05652e92967f53ce01361b8a18690cc940d0407e64a46a939",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -243160,7 +243277,7 @@
     },
     {
       "path": "game/images/rostos/favor_ademar__alternativo_neutral__boca.webp",
-      "sha256": "b9bec13f0a1c45568ce1160000ab79694485f6b4c4ac8149f854b10b57d537cd",
+      "sha256": "092fe6aca6f418c969997c53644f48daac21a4fbf7ba9e9ce8ee2fcd288a84b4",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -243204,7 +243321,7 @@
     },
     {
       "path": "game/images/rostos/favor_ademar__alternativo_reacao__boca.webp",
-      "sha256": "a0eaf732abe6cda2a47be7ded3da9d697162456ed626b145b3fbeb23c7599c52",
+      "sha256": "4955c87dc6878c7922b459fcbf9d9cd401490d8806ea11816e03f485cef765d3",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -243292,7 +243409,7 @@
     },
     {
       "path": "game/images/rostos/favor_ademar__neutral__boca.webp",
-      "sha256": "7a47c7c939a753d0b3d7fe774b727304062fdc327b8fbe8e13522adad42a8388",
+      "sha256": "8f2c89adc4f9a730f079711430b4bd1dc3741bfbd5deb6ec21574f22c6fa8651",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -243424,7 +243541,7 @@
     },
     {
       "path": "game/images/rostos/favor_ademar__reacao__boca.webp",
-      "sha256": "f4cd8ae55e9e813f11ae268fa866e0242fcdeb4d0e7c31c94cca313291cf1e99",
+      "sha256": "e17f54043954c7629ac4561733243e02926bc4f56a6841d9acf7ff94b8f9d799",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -243512,7 +243629,7 @@
     },
     {
       "path": "game/images/rostos/favor_dora__alternativo_neutral__boca.webp",
-      "sha256": "e4dae681ce915102062eb6174027db6103eb76d185a5a159a687d6b16db839bc",
+      "sha256": "98d25c5b45ff0fc0a24bea0150e44730aeef67f4ff0897e4c8edb6a37b214e3e",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -243556,7 +243673,7 @@
     },
     {
       "path": "game/images/rostos/favor_dora__alternativo_reacao__boca.webp",
-      "sha256": "beaa39a82626e5aa0091ac8dfcc1a96f69acce489b127b8f5154d94a9913fabf",
+      "sha256": "b9ce76bd58d18d7e0dd9ed9af6a25e3c8ee6a74de61c767413504b2506df911b",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -243600,7 +243717,7 @@
     },
     {
       "path": "game/images/rostos/favor_dora__explicando__boca.webp",
-      "sha256": "31eb4f04790cfb26914c88d65e8bbd4d459c0c7a67514579db727960c8994801",
+      "sha256": "8d12312a825f0380aee5796a88a2144b0ad3866f4020a8cfe5ac1a2a223f1499",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -243644,7 +243761,7 @@
     },
     {
       "path": "game/images/rostos/favor_dora__neutral__boca.webp",
-      "sha256": "9b14c6eb42073b8634a112ed80e1872a34e3288b2afc1f8f0c10777c5ec144b7",
+      "sha256": "1d0545d09d7893edd5aaf12d8b24fce640a4381d4cdcf620224feac41679ea9f",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -243732,7 +243849,7 @@
     },
     {
       "path": "game/images/rostos/favor_dora__reacao__boca.webp",
-      "sha256": "7e22eb43d2d25c156f6e1d64d7638e88467d6a743a6661abc3295093e63b0abb",
+      "sha256": "068aa239738b5129924900da473c0291d04b34a77d5835617404281c2a4de59a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -243820,7 +243937,7 @@
     },
     {
       "path": "game/images/rostos/favor_guto__alternativo_neutral__boca.webp",
-      "sha256": "056af93fe9ec822a778df0f2f12e360961f2c78ac629706508e9dfc8ad6475ee",
+      "sha256": "93268d98f74410b047eb4a725891ae0194b883e7ce30fc8afabc1e0d35664eac",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244238,7 +244355,7 @@
     },
     {
       "path": "game/images/rostos/favor_iara__alternativo_explicando__boca.webp",
-      "sha256": "206b53aab40865cdfbd1f5422ed516a994e78a7565abb062e97da2f82e56bf63",
+      "sha256": "4b9782509162e844ecdb6360f2511b321ed64173d2e470f32e318828ae9f4ff4",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244326,7 +244443,7 @@
     },
     {
       "path": "game/images/rostos/favor_iara__alternativo_reacao__boca.webp",
-      "sha256": "b802598277e62edec9943588b9aadbf444bc4235cd9323de0eee0955f990e44d",
+      "sha256": "a8a4363251ce41343622703a7ea12394a0dc2744fb3923ca084aa38178c20365",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244370,7 +244487,7 @@
     },
     {
       "path": "game/images/rostos/favor_iara__explicando__boca.webp",
-      "sha256": "55eea9bd093581efd716f866a5a540a6dc033771911a4c80ebf2108047dfe064",
+      "sha256": "d558cf33782c2dfb971c1d0e454743c2302179ec6d05ecbe63ca91cdbdec9541",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244414,7 +244531,7 @@
     },
     {
       "path": "game/images/rostos/favor_iara__neutral__boca.webp",
-      "sha256": "2da6517d2ad3d8053b629e42b0183b9d178b3723534e3984aa512a6ba63669a9",
+      "sha256": "64b4fbd17fcfb2bd47a590db757ef66f004e2ef65f4aa71b2dcc2bbb08f3f0f0",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244502,7 +244619,7 @@
     },
     {
       "path": "game/images/rostos/favor_iara__reacao__boca.webp",
-      "sha256": "2f291a6bd6351c4a742b02b4654afaedda264ef66e0d87e823e4bf143acd6979",
+      "sha256": "02c2e744bccfbc86548e8adf1de9b6de5e76b7b5ce38a5200b8f4d1fe3b83721",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244546,7 +244663,7 @@
     },
     {
       "path": "game/images/rostos/favor_lia__alternativo_explicando__boca.webp",
-      "sha256": "abeb4df484b6bbf9cc3f31570286721dbfcd81c18c67f07acc0554dcb25d1b1b",
+      "sha256": "81d2bb872efec17a77ab4928ef6e4608c1a6f8144fdba4c1a6ed0cdb6b82f0e7",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244634,7 +244751,7 @@
     },
     {
       "path": "game/images/rostos/favor_lia__alternativo_reacao__boca.webp",
-      "sha256": "f43b19df231b5203f0548c6451d9a032e9dae1916ef4e740a5e0dcd03b06f3dd",
+      "sha256": "d47267aaa8344012592fe0ced01f6fb3d60c6de390b5f23cf5f94c28f3a03e6b",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244678,7 +244795,7 @@
     },
     {
       "path": "game/images/rostos/favor_lia__explicando__boca.webp",
-      "sha256": "365bc88d9c0a4cccc178f0f0e188ecd21ca9e94acbd4b7bee00e490021fe8f1b",
+      "sha256": "e9275032e274fdee989e43ab4cb545e777c411a4898b67311447d2eaf36037e1",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244722,7 +244839,7 @@
     },
     {
       "path": "game/images/rostos/favor_lia__mesa__boca.webp",
-      "sha256": "b21d51274aa36ad29eb69741fc49d733c20e32e1ccb2f9942cdaf07966dde42e",
+      "sha256": "189bc2d04092860d964fbc099512f53b126bff79ec0a12f52d0ae3ec8ccfb01e",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244766,7 +244883,7 @@
     },
     {
       "path": "game/images/rostos/favor_lia__neutral__boca.webp",
-      "sha256": "1af548297d381c048ce61855d77917dc804fa150812d5204ee5b6b72f96cbaa2",
+      "sha256": "9b7ba97988980c3c9d243f05d4661ab12e6b9411544674435686d0c44b5157c2",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244854,7 +244971,7 @@
     },
     {
       "path": "game/images/rostos/favor_lia__reacao__boca.webp",
-      "sha256": "9908a71271f3d29f623e6cf07914339d6a8f391d974ff14758893962a9f0c4a4",
+      "sha256": "f1b7f007739f5850a745c94ac52a20ec202183c9ec03718da37af8a956b4324f",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244942,7 +245059,7 @@
     },
     {
       "path": "game/images/rostos/favor_nair__alternativo_neutral__boca.webp",
-      "sha256": "fbe943c1c29eb7228092948121fe5786fd523b55703015f6a2e20a3af7e778cb",
+      "sha256": "9938332a4b124861192ae868456e037d1b8f7b7c5b695c1f44001722c746d8c4",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -244986,7 +245103,7 @@
     },
     {
       "path": "game/images/rostos/favor_nair__alternativo_reacao__boca.webp",
-      "sha256": "cd8054c0d0c040adce952add0c646160a53e6ca42726e17d86159da815c1277d",
+      "sha256": "774e96f46d6511bc8c06e12c0a6f8a1a5958af4797421a527d8936a6b275e822",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245030,7 +245147,7 @@
     },
     {
       "path": "game/images/rostos/favor_nair__explicando__boca.webp",
-      "sha256": "e418ca653425768ee12f2f5f61c744eb4c07b43e07dbf302a77b9c9678a15ad9",
+      "sha256": "6a56aa35b51c7e016d20b11a5e2ed0b87f31fb8fcc9c830a2ff4a6d8c98934f1",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245074,7 +245191,7 @@
     },
     {
       "path": "game/images/rostos/favor_nair__neutral__boca.webp",
-      "sha256": "394bbf28bf55a0cb00c0f1379e167075550980d2831eed1b24c87646bc85c6d2",
+      "sha256": "1603b1b5d7382a1c1b25ad97e13a4872295427ef683c8728d82e6ea7e60f22c3",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245118,7 +245235,7 @@
     },
     {
       "path": "game/images/rostos/favor_nair__portrait__boca.webp",
-      "sha256": "6c50b337a9400e7ddc3d9f55217432eba38d44fe18afa1efed8ef8853119980a",
+      "sha256": "308cf9a56f1bda6d79aee9edcd9fc5358ca81687552ac2e3da9e70dbf6253ef6",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245228,7 +245345,7 @@
     },
     {
       "path": "game/images/rostos/favor_nina__alternativo_explicando__boca.webp",
-      "sha256": "dc3d2dcd074853976ca82d4556987f245cff60d7a11e7aa251443de8523ef103",
+      "sha256": "bcfbf08fc2a52951617699fe69014beec76f778be4fa3c542e03b309ec6a6e33",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245272,7 +245389,7 @@
     },
     {
       "path": "game/images/rostos/favor_nina__alternativo_neutral__boca.webp",
-      "sha256": "78f4f8aa4fef26a829cc48a57f5deb9e877116216897791da4d2ec9ea6e92b66",
+      "sha256": "a9888ecc75b3ea2835ad1d9fd1a465dd5edc97196b02cb69a8995579b50ad890",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245316,7 +245433,7 @@
     },
     {
       "path": "game/images/rostos/favor_nina__alternativo_reacao__boca.webp",
-      "sha256": "2631e76f128ba7e6f6060f09407ed8e07854b117f0d6095bf4e35f946791bcff",
+      "sha256": "530bc33cbca46642eceea91f0271944e8445347e815a3238616e4e498f8a4d9a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245404,7 +245521,7 @@
     },
     {
       "path": "game/images/rostos/favor_nina__explicando__boca.webp",
-      "sha256": "ef9fcdbce227e26aeae6098adace7e1d873902e879b1f690374f0f27f766369d",
+      "sha256": "daea539d787eb8127dc3e269ac81e1fe230a31ea5942c9bcbc3c08aa311535fa",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245536,7 +245653,7 @@
     },
     {
       "path": "game/images/rostos/favor_nina__reacao__boca.webp",
-      "sha256": "dfe29c3f2799078703d925b72e57897e136ea63c434a7b6cbcbf5fe7aed9a593",
+      "sha256": "34b0b2088af61593c33c1be4d313ad93fdad9b4c68d322982065878ab5322930",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245756,7 +245873,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_dev_retorno_thinking__olhos.webp",
-      "sha256": "48868ef62a34a9c3983a2c3240e8fc5b711a8d6940a11aed840db8f4f99730eb",
+      "sha256": "0dccfc4ca0af06fb8a0f7bfa4dd4cf63673e329cedf2da1155f321f34928c99d",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245778,7 +245895,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_mentora_retorno__boca.webp",
-      "sha256": "bab911665ceb83dda0723ac2cfa373b061fb3e8fac92815f9543bb0380fe3f2d",
+      "sha256": "c0bd9eb50c5e735ffd557f9d30e23c4d39f3ab620bb46a5bef0f157faa7c0f1c",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245822,7 +245939,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_mentora_retorno_positive__boca.webp",
-      "sha256": "46db3dfd2548fe7d1f33f121b8628eb2fd6a5de455c18522d37c5af823169b31",
+      "sha256": "a4467b61832093f3c6f009ea1dad499519031dbbb06261221266ddcaadae303b",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245888,7 +246005,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_mentora_retorno_thinking__boca.webp",
-      "sha256": "205dd1897158dc8ca528b993afd46aad518393e6ee21316c330ed4cdbb198910",
+      "sha256": "d71afba51ba600d1a92fe6ba0cd982c37b7d2f13bee50104d1b2707f45b222fd",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245932,7 +246049,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_qualidade_retorno__boca.webp",
-      "sha256": "c4277850876e9153a405e20076ecc387a3a76c4ef99e0d89b438c4f00e6d0ab5",
+      "sha256": "619968d0e38beb94273510742e07e9bf43aa1a770ab728496ce978e3471ada7f",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -245976,7 +246093,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_qualidade_retorno_positive__boca.webp",
-      "sha256": "83997dca84dab14a4c25b85223fe0862ebcc54646308e6dbd47e5db4bd3fb707",
+      "sha256": "8c63318af158f81eb962d2e3cc2f99a66531518efbc4593f7f513d5ccd3ff816",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -246020,7 +246137,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_qualidade_retorno_thinking__boca.webp",
-      "sha256": "10dd6b8d489282ffd4af731bec070fdc3460793b647f2b09733d7a01476e74b6",
+      "sha256": "daca7875078eb926b1ba95979ad6620da17793c85c953de2fc1c4d18d73bd17f",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -246262,7 +246379,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_supervisora_base_positive__boca.webp",
-      "sha256": "3e8af3a4abde5109d43c60ee232bd2ab71c8520205e6e7b1108c847c8df01396",
+      "sha256": "042455ca23a0e6a5c1f89453f58dfe3b64b7bfa31a32ff32ba2ae8dfc1d6fc66",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -246328,7 +246445,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_supervisora_retorno__boca.webp",
-      "sha256": "34e1a38362ac0089f8c3cec979c13f2983f1e7049e0c9db1a2466c93920fcc5b",
+      "sha256": "1bd41056e5d6261997a872e0839ed44624cc6ce150e732d0b8253c0e0b6c4ce5",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -246372,7 +246489,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_supervisora_retorno_positive__boca.webp",
-      "sha256": "dc0b409b932454f66242465644b02be10f812de22f15f0c8c629608ca56bdfde",
+      "sha256": "c9cf0b1dbe0db33d86c9ce5e3e4f3884af82f1079c5de4f89019cfc2f1464b47",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -246416,7 +246533,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__co_supervisora_retorno_thinking__boca.webp",
-      "sha256": "2434b9ef09a6db032d4b838baa9fa82d72457cc9b2398e5f3791212a0c0257f0",
+      "sha256": "1082f3da6e4be008b68ab9f7af7a70b1a36bd88070cfc1df0244b0823bb4a5e9",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -247868,7 +247985,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__emily_campo_thinking__olhos.webp",
-      "sha256": "7ce90ab5a02c5f7b98e01ac237d8050742b0ef456abd58992d8efec3dab4e4fd",
+      "sha256": "32c3c0f1d08130dbdf1fe9ad12bf400000a15f6ac7bf6866203465e4ee611f94",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -247998,7 +248115,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__joice_casual_preto_positive__boca_fechada.webp",
-      "sha256": "1437ebafc659b3313b6337cd15814a8f98fcd04ab7e1a76a6806aa0f2bab93aa",
+      "sha256": "93b6974b9900239630d0bc7ac6864b84f7523499de28bb5f5a2ff2988d2939b8",
       "family": "",
       "aliases": [],
       "localities": [
@@ -248133,7 +248250,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__joice_praia_thinking__boca.webp",
-      "sha256": "d1568df2394dc3091099cbaa7d19d56e406960f5ecbd14622fc8a0f00c4529f7",
+      "sha256": "4fe57b8f757e1905507f1d1d4edcefb6b32b98e28316e9b16d9af310b8c28df7",
       "family": "",
       "aliases": [],
       "localities": [
@@ -248187,7 +248304,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__jorge_arquivo_neutral__boca.webp",
-      "sha256": "afac7fcef0b2dbdf7083e3d82bec22d32ce0a33f0638ee7b8f34cf61c419e3d8",
+      "sha256": "435e795c5b4feac5ce93b43901d12efb95ef64f5c7e3b98af8e0d3e0dec26c70",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -248319,7 +248436,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__lorena_pesquisa_neutral__boca.webp",
-      "sha256": "f8a4206e20e9e037e417aed64c05dc03701c8845bc19d2bf654307ef543cd5fa",
+      "sha256": "5a40423a242cd41906aba62c7992f712de0995378a1dc46b21e1b8a705b87d08",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -248363,7 +248480,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__lorena_pesquisa_positive__boca.webp",
-      "sha256": "e118c9360e997b1b34960dcb3ec5d9f09571ff2dc088bd22c1d742d498aa1ee0",
+      "sha256": "b306bdb7d6dcf8702f844e14b53771cd4619c5e6aefce2f4ed9cbed44d883f0a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -248407,7 +248524,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__lorena_pesquisa_thinking__boca.webp",
-      "sha256": "f7483d634d8b4be7afd5c542e29e535c985f4f7dacca85308cdb3c3554be3503",
+      "sha256": "187bc1ec891d7b5f055ea247b6b0427bcbb78479cadd2160df18e9c0cc5db9fd",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -248979,7 +249096,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__st_mentora_retorno__boca.webp",
-      "sha256": "fa522f427ac728b2e76772fd6148690be11c4029ee9b7454a7564e295de004fc",
+      "sha256": "f0c0a9e1592a7c6adf964e34c2afbf0e264d6fce75abc67838b25da3b6ccccd2",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249045,7 +249162,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__st_mentora_retorno_positive__boca.webp",
-      "sha256": "e5f0800b0128aa4c983bb46de0003a90bf4a8e875713942c4affa22c4b0cf8de",
+      "sha256": "281d7e83e7414cd9cd06e20e6be31370edd5958c63a302a91ddd4a4c5a04ae09",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249089,7 +249206,7 @@
     },
     {
       "path": "game/images/rostos/figurinos__st_mentora_retorno_thinking__boca.webp",
-      "sha256": "a1d4e0d58e91867fc6db4772814252cef0261aaac5ee5701b736a8abfa43d71a",
+      "sha256": "9a17f68649f82cd9cd6586f0d7417f65a3d9a4ce1d777c8ed0967a8586da91cd",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249419,7 +249536,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__bia_base_neutral__boca.webp",
-      "sha256": "32e5259416d6cbe49db6c55e927d331316e6d5cedc828edbdf0a8a711805f3f5",
+      "sha256": "a12b0ccf7b68df550da84371f494d709f872828c268a2c185c371418b017f8c1",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249595,7 +249712,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__bia_retorno_neutral__boca.webp",
-      "sha256": "c07d8a2b7fc32dcc6724185b88ce2eff8df73502b964013183b2d7680d6ff077",
+      "sha256": "4ae6928ba6fe1e29cc24b86acd3b89c8c3fd754c384604090f34c788b0c55091",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249683,7 +249800,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__bia_retorno_thinking__boca.webp",
-      "sha256": "4208ecbb3e91b71c0d2138dd661927c183cdb99ed307df241e6afb95a2c66f11",
+      "sha256": "7a186738ad53d3d64eb36883ad4771882e664959a6089a2cec80f428eabebb21",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249727,7 +249844,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__lorena_original_neutral__boca.webp",
-      "sha256": "08540cfce6d1255e5bee40bc7265ed5605a65ec13ab68d710575c2212ad1c169",
+      "sha256": "def23e5a709c415edb3b228a1e367a259ccc16ec0fddbd1b327e1cd1fc12020d",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249771,7 +249888,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__lorena_original_positive__boca.webp",
-      "sha256": "458f427ed6336551907a80606045044dd1790799b0d12108b4187390f30e8211",
+      "sha256": "1acc8ce6fd159c10a7bac0bd7d06017c343b59676aec84d45729b7e0ae8098d2",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249793,7 +249910,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__lorena_original_positive__boca_aberta.webp",
-      "sha256": "6565149ea5c6784f8fd05c54203e453ca19f8ddcdc863e439309f2017687283c",
+      "sha256": "555b21beb9cc3fe95721147c536671760ec1356b714ccbdbd31fdf76e49d0f58",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249837,7 +249954,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__lorena_original_serious__boca.webp",
-      "sha256": "cc0c723b96e2b3f311e96bd245b481832f40c8bf0079a220ad25cb7965b11dc4",
+      "sha256": "6ee05c1fb6901d1d7fa70c42f5965798dad1956eb548638361fd7b39abd4aa2c",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249881,7 +249998,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__lorena_original_thinking__boca.webp",
-      "sha256": "2ef74c646ece898d910503a9e19d19d0ac363c0c63a71de21e9392f640dc2c2e",
+      "sha256": "03bcaa79269b14ef87f57a662e3a0cd5658b3f797e2defa337af2042c0462960",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249925,7 +250042,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__lorena_pesquisa_neutral__boca.webp",
-      "sha256": "239db21efea0cba499940f0c7e3f12f4654c56fb8aa6552e9875fb0f246b442e",
+      "sha256": "eb5d58f53e5ee34b814c11e7720ab66e7a4457e0bcf9815976e8875b6918daca",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -249969,7 +250086,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__lorena_pesquisa_positive__boca.webp",
-      "sha256": "5486498ac5ee19e7c1c826af1018a1bca9fe310efc49457f1e859204c34715b4",
+      "sha256": "cf2df5c42785e5668b6e796d953559c85c4fbec58c89c5caebce338d300aa94a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250013,7 +250130,7 @@
     },
     {
       "path": "game/images/rostos/harmonizacao__lorena_pesquisa_thinking__boca.webp",
-      "sha256": "82f90dd50b1011ef6886731daa1bebff55debdf9d469b3b4fd8423f7640629dd",
+      "sha256": "f3bbe6e94cdcaeff383e90d8317e8846d922566f8c123bcc679ebae86c23793b",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250167,7 +250284,7 @@
     },
     {
       "path": "game/images/rostos/helena__caixa_thinking__olhos.webp",
-      "sha256": "739b7a234999f05b9cf434975758e1b46a8bc0e2b74054d7b25eeb5ce977f475",
+      "sha256": "171b6d9bd7471e520025ed0f7da8365d1d0f600676157720fa86dd06b8d95247",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250189,7 +250306,7 @@
     },
     {
       "path": "game/images/rostos/helena__folhas_neutral__boca.webp",
-      "sha256": "2a2bc3c0eeb0ad8933a1fc7dec143fc3aca9b214b9425dca09a4f7da2fa7b9ac",
+      "sha256": "a70c21c9ccaa3cab3acb4ffcd6391810dbf666662425843f96701deb42158735",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250233,7 +250350,7 @@
     },
     {
       "path": "game/images/rostos/helena__folhas_thinking__boca.webp",
-      "sha256": "61f90a58a0550464d54aa47213cc932c5d8d3922380a25cf1f924d75b10be4ca",
+      "sha256": "2950a89e5f36341be293b39dcafdd6f6b983fb51bde976c8e0ccd2d8883d4ce5",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250277,7 +250394,7 @@
     },
     {
       "path": "game/images/rostos/helena__neutral__boca.webp",
-      "sha256": "880f5e1332263f4e8715fabccb17348f1fb32e846dc17ec49085e418cc5417ec",
+      "sha256": "0b2ee2fd19c43e4a90976cd45dc9ebeaa8bfaddd3ca3604b3c409320f59ea6a7",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250343,7 +250460,7 @@
     },
     {
       "path": "game/images/rostos/helena__portrait__boca.webp",
-      "sha256": "55938a9f4379ab22018454310e24310d1b91e877b3e4bb8b05e19999bd0ef169",
+      "sha256": "d8a9d7728370ec6b9974db4ad1ec1e3b3dd74915dee7dc6ef10e4399b7a2af52",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250409,7 +250526,7 @@
     },
     {
       "path": "game/images/rostos/helena__positive__boca.webp",
-      "sha256": "67079254f3ad3dbd42e5fed02e4342f6095191501864cf792fcce183a510ff52",
+      "sha256": "1a495d5807c0e9e2fdc95c5a5730684341e2553026e0674f4fced964f5b006d5",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250497,7 +250614,7 @@
     },
     {
       "path": "game/images/rostos/helena__retorno_neutral__boca.webp",
-      "sha256": "dc26474030d9fb26ae1e52f4546c53ce012c9dab2533e9f16b66ba3401a08120",
+      "sha256": "cc9f94514e3b5170cc9cd7da8c756cf9034424a327d102a576f28761e6e9e59a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250563,7 +250680,7 @@
     },
     {
       "path": "game/images/rostos/helena__retorno_positive__boca.webp",
-      "sha256": "7cf87ba90c4301df9ee4c0c968c2f290108ad94c2f0aa37e96fbb5ced06fa6ca",
+      "sha256": "3f30e5c6a55a71447faae8e214be2ee3276f986735c4ee2f2f831b8ed7a87136",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250607,7 +250724,7 @@
     },
     {
       "path": "game/images/rostos/helena__retorno_thinking__boca.webp",
-      "sha256": "ef2ecc2862a665fdeb1d770187a3d3b047054f6946456defad3634aa1cc62194",
+      "sha256": "7e735cf60fcd596a0666f5efa32ef5e42a9f160a4e5c3f459cb29face85a1997",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -250651,7 +250768,7 @@
     },
     {
       "path": "game/images/rostos/helena__thinking__boca.webp",
-      "sha256": "1a4a02bc3008d272c30a7e799cad1c87b1ec97f885798bb4d26e54a35862528b",
+      "sha256": "328ee1bbbc0e82e574e6e9acd520c8d4ac191f86ad94c530f8e721c8e334bdd7",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -251161,7 +251278,7 @@
     },
     {
       "path": "game/images/rostos/joice__campus_laugh__boca.webp",
-      "sha256": "9f6a58d38373a8a3de880bc80d74cce27c0c56cf360320dfdcc31f89a731c2c4",
+      "sha256": "ccbd3f7467634efafdcfae02ee356b54016cbf457c6e7999d7e68376a6f7f0fd",
       "family": "",
       "aliases": [],
       "localities": [
@@ -251188,7 +251305,7 @@
     },
     {
       "path": "game/images/rostos/joice__campus_neutral__boca.webp",
-      "sha256": "41f4c0c5d6a0207b0980aaa38151e62c3f69df728e72024566ccf9b44bccec53",
+      "sha256": "bb21769444456f55ff52bbaf24f4eecd8309d7d43e514bb78800aed26d49cfe1",
       "family": "",
       "aliases": [],
       "localities": [
@@ -251215,7 +251332,7 @@
     },
     {
       "path": "game/images/rostos/joice__campus_neutral__boca_aberta.webp",
-      "sha256": "0d3872e76fccf7aef6bac612cf0b51ea8b22b0218369a441e444491bbb141f4d",
+      "sha256": "264bf69e6f6471fd79d5b9c5304792b5713815fcecc5e28a2ba8588edc6f5ffc",
       "family": "",
       "aliases": [],
       "localities": [
@@ -251269,7 +251386,7 @@
     },
     {
       "path": "game/images/rostos/joice__campus_positive__boca.webp",
-      "sha256": "75ff6e25d17ef7a7dba2d40d50a21e82aaab897bbb2c0ee1bada39d30c03abdc",
+      "sha256": "a74e20052b768597cfb49c73085bf489aac8df45677f8073a6e7656f2f8c75fc",
       "family": "",
       "aliases": [],
       "localities": [
@@ -251323,7 +251440,7 @@
     },
     {
       "path": "game/images/rostos/joice__campus_thinking__boca.webp",
-      "sha256": "70f362d847cd6297a4e95054c37bca376a06269a15f2f3e7b05a59ff117f91f3",
+      "sha256": "4c91445459fc7c1dd3db5691fa8f33dc16530a9fa4ac8ae5c75f875d38fa9f8d",
       "family": "",
       "aliases": [],
       "localities": [
@@ -252565,7 +252682,7 @@
     },
     {
       "path": "game/images/rostos/joice__mesa_caring__boca_aberta.webp",
-      "sha256": "6fd540c8864793a6ebe01210f4e22229444245b0fa718d65e82ae361927ce2eb",
+      "sha256": "c6c81adf54a53ae4563ac03e375c3717fd2ea22fbf63d36c8ce9a684fefa186b",
       "family": "",
       "aliases": [],
       "localities": [
@@ -252619,7 +252736,7 @@
     },
     {
       "path": "game/images/rostos/joice__mesa_laugh__boca.webp",
-      "sha256": "98d9c9646bf81472f337e1175a1464abe278a6e11c8991471ed3162bec22c646",
+      "sha256": "4850dfa3eef2b8dc796ad60a6467f5d30c0c6108e8dfec1a9abbe7198600df5e",
       "family": "",
       "aliases": [],
       "localities": [
@@ -252646,7 +252763,7 @@
     },
     {
       "path": "game/images/rostos/joice__mesa_neutral__boca.webp",
-      "sha256": "7f99ac96cf2125f41cc6539d489fb5b7794d563382de88cdabaa7e81306d6835",
+      "sha256": "a6b3ecd599e2184022c47a295b7a43cec8bba8c967f10f12b8f2bf806bfdafea",
       "family": "",
       "aliases": [],
       "localities": [
@@ -252727,7 +252844,7 @@
     },
     {
       "path": "game/images/rostos/joice__mesa_positive__boca.webp",
-      "sha256": "4f7c066a870c7e74a828003892c25663a3a955fd30042f6c8627e9b264b8adb3",
+      "sha256": "95b249b8889aca4f00b421a66a534863741c690c46392dfc885da93ab0bf0258",
       "family": "",
       "aliases": [],
       "localities": [
@@ -252835,7 +252952,7 @@
     },
     {
       "path": "game/images/rostos/joice__mesa_thinking__boca_aberta.webp",
-      "sha256": "d1c7c91f5bccf10e379f85f4865f597bc715261a4e4904a68e3f5659a12268e8",
+      "sha256": "1c5776172c6b33128c8484452c012571aee4e7927fe50169704f9c053368a27b",
       "family": "",
       "aliases": [],
       "localities": [
@@ -253429,7 +253546,7 @@
     },
     {
       "path": "game/images/rostos/joice__sofa_thinking__boca.webp",
-      "sha256": "f52a237151b7ac59d56a52a852f8430e5eb28c109c4205b9721696623c2be012",
+      "sha256": "3d8578e666f02af09460e0bbb34ecd3e35a7f79ae9f9c9d252c8fd6be6e71788",
       "family": "",
       "aliases": [],
       "localities": [
@@ -253794,7 +253911,7 @@
     },
     {
       "path": "game/images/rostos/malu__retorno_neutral__olhos.webp",
-      "sha256": "618da850832d741e55e343cbc06c1d470247e883bdfe1878723559dad3d70ce4",
+      "sha256": "56df710a7db0f0d3f6b796de9b3270c73f8857c202cf6265aafa7a6298942a10",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -253860,7 +253977,7 @@
     },
     {
       "path": "game/images/rostos/malu__retorno_thinking__olhos.webp",
-      "sha256": "2bc4a8303df01814a43e1b3a69ab8a79175110c1d951308ab8b8982de0f26eb3",
+      "sha256": "6d67e1e8cafd114a93efc7b0f4e71e4eb46807688e615160f87d7d5f7f73e833",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -253904,7 +254021,7 @@
     },
     {
       "path": "game/images/rostos/malu__thinking__olhos.webp",
-      "sha256": "6f0f1a4e41238f28de7c1bd7e73b20380656a34cdf7816aa8c929a7a770a1c5e",
+      "sha256": "978d99951958ec10d4db22658e5b49ecbfb0e5ec2a48f31f9ba5653ab3907b95",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -253926,7 +254043,7 @@
     },
     {
       "path": "game/images/rostos/nara__mesa__boca.webp",
-      "sha256": "40ffa8a6b1b6197e928f958f3eb7ac3dd5832f9a3548fbe1993413df256f02ca",
+      "sha256": "7ba73aa2cd60b0dc98e465715b49b811ec1b5714e351a1d21fdf8a2d43d9bfb3",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -253970,7 +254087,7 @@
     },
     {
       "path": "game/images/rostos/nara__neutral__boca.webp",
-      "sha256": "8f4e5638428130445bfe7c32ba33d07cdaa7be32c89613dfb0beca35e1edced6",
+      "sha256": "288b9b6162f2aaafa9def97b1817571c9081a6534d111f7634222565215c66be",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254014,7 +254131,7 @@
     },
     {
       "path": "game/images/rostos/nara__portrait__boca.webp",
-      "sha256": "0cfa96e2cccdbc27ffda2a303a34f05d1f42bc94d927a07623d7d97d565a6b41",
+      "sha256": "9a2c5fb5a0fb2942206f5b508c4bf1a79f5e2f5467f8e32652dfc8edd779586a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254058,7 +254175,7 @@
     },
     {
       "path": "game/images/rostos/nara__positive__boca.webp",
-      "sha256": "b99b41242c9a74e1efc31a71c650ea13c668e29325b7d4456b36e1d28decd4ff",
+      "sha256": "044eefcdbbbb692f56b38427f8c8f9281b2dacd39ab8118dc1ffebcff008afa7",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254080,7 +254197,7 @@
     },
     {
       "path": "game/images/rostos/nara__retorno_neutral__boca.webp",
-      "sha256": "e1d9564c6a03d16ec78f3578ce378b5020301c5f69c5744d58f6ce7b350f072d",
+      "sha256": "7339f611f11cfbb285c3f9e5a55e39380f38c8f161535cbb41b252713ef0ebed",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254124,7 +254241,7 @@
     },
     {
       "path": "game/images/rostos/nara__retorno_positive__boca.webp",
-      "sha256": "f2c167fcd29c312c6163ebc444c84f1ba4052c05995bafe69fe46f754e66e595",
+      "sha256": "6ca01585d27b27c98f46b3532fc09c585cf70526efd39b87d2579ffdb2a53d58",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254234,7 +254351,7 @@
     },
     {
       "path": "game/images/rostos/npc_roommate__mesa_neutral__boca.webp",
-      "sha256": "6de38792386f7a61ac8b4de4acfbfd1d2af25ffb5eefeab06f62c5ddade55e8b",
+      "sha256": "328c3ef606db80ed1b4d21306455ebc52c0468e10bcbc49c8b9a6222d454da6b",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254366,7 +254483,7 @@
     },
     {
       "path": "game/images/rostos/personagens__celina_preparo_acolher__boca.webp",
-      "sha256": "002cec72938dc472d062db13616fa3c9f1e5e54f0e0b2712356b6882ddcd4d29",
+      "sha256": "c53de41943fc5bc7268f4d61111ebace8635de05d8f8b77f2f101f14902f96bc",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254410,7 +254527,7 @@
     },
     {
       "path": "game/images/rostos/personagens__celina_preparo_conferir__boca.webp",
-      "sha256": "548869fa6fccb1295a4fd99f35ca173f6c97f6be3586b2a1220583697ee23302",
+      "sha256": "d4a01d333e9995f4cf4ea6e8f503bdb6a14ebb8130a18bbe86d5a24970e6dd0a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254454,7 +254571,7 @@
     },
     {
       "path": "game/images/rostos/personagens__celina_preparo_explicar__boca.webp",
-      "sha256": "9421b50419a50ecf1f90f20e2ce7a451abe423cac9afa3b553173ead7b3f8e2b",
+      "sha256": "a93add6962a52bcf458bee2eb5dfa37e0adcffd22aeb1e428f1fadcff58842df",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254498,7 +254615,7 @@
     },
     {
       "path": "game/images/rostos/personagens__celina_sessao_acolher__boca.webp",
-      "sha256": "f9c10bf9250e67d966addf5b60eae7886dba9d14884079c7f23401d07fb89370",
+      "sha256": "d9b49e284a1daa293075949850d96758e2dc08583f58a95cd87281fde079fa70",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254542,7 +254659,7 @@
     },
     {
       "path": "game/images/rostos/personagens__celina_sessao_conferir__boca.webp",
-      "sha256": "9586e5e75d44907d2524ce6af6bd7c633da70b98823b03b3024f22af93155d83",
+      "sha256": "c2a8e7b1da97acd23aef4e55b2fe408ed4ebd62f076fb79a5c4312e07fdc235a",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254586,7 +254703,7 @@
     },
     {
       "path": "game/images/rostos/personagens__celina_sessao_explicar__boca.webp",
-      "sha256": "329c7cabcd4d4ac5a35cd2bf92ff09fc0257e9d8b869f30cda2e523df83306ab",
+      "sha256": "09304dd5cc84db94d28f0da33b4343e0f83a295c8a3b0fc8824a659c511c0619",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -254630,7 +254747,7 @@
     },
     {
       "path": "game/images/rostos/pessoas__aline_banco__boca.webp",
-      "sha256": "cf0d8fbe6f7b6a896b54c6e3f619dc35212acaf1bd963b2e08c3bd096c8b7745",
+      "sha256": "4fea5e78d91e3bbf189deda0fe876081000fc982a4d9a3c7e05b5580cd288cd6",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255048,7 +255165,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_celia__neutral__boca.webp",
-      "sha256": "5bb2ded80b7f079a43e98941e06ed0d75a0b72b689ca85606611a58c8b620caa",
+      "sha256": "024d6faf50a1387bf7ab98104264ed44b4a93aed98ed9380abaf029e67601564",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255136,7 +255253,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_celia__positive__boca.webp",
-      "sha256": "9fe9940c3b41911f4b6c3d1d2b3b091227fa9fc8a042a387f4cb0fc053633b0b",
+      "sha256": "b4909a564acaa40b06ee10657acc725762d6e97b6391f1af4e10d6e7f3b0ad6b",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255246,7 +255363,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_celia__retorno_positive__boca.webp",
-      "sha256": "17032d5cefec616034bea90ff7dbc98163e46406e2057c32d4ccc642c0a7c0f9",
+      "sha256": "ae71a763b3cfae64c2b935a153e9aae8b74c0fc900255096c3a588ac06abe71c",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255312,7 +255429,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_celia__retorno_thinking__boca.webp",
-      "sha256": "4e78e05b8fb105db71eb395826787444ee99985995fc62252e3c4dd6ac5bb922",
+      "sha256": "1cce6a1324670faaace23e12ac151b2fb5e045cfabcd0fb06e66865ee09fb1ea",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255356,7 +255473,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_celia__thinking__boca.webp",
-      "sha256": "0e990ac19619e6ece5034c1cda327ffd8dd42872e2a1ed3fbb540d0a81f48f49",
+      "sha256": "6a49b468e019881e7d9c30f9ac0dd9ca6ed470cf40e7d372c2ed9a53a12f0f24",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255708,7 +255825,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_recepcao__neutral__boca.webp",
-      "sha256": "328a550f6693e7c4d468f8a7002bd1b72af8e80ee1b473522e7e575b2f5fd831",
+      "sha256": "47b1c3fe7673f828256eefa5a44911ff4b3a032645a89681daae06559d795cfc",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255752,7 +255869,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_recepcao__portrait__boca.webp",
-      "sha256": "b72499d85e26168576050a6fabf2ea1c1d6ec24c8d858f794ea5f591027a0c0c",
+      "sha256": "a7180ae88a11a9397d80d73cf41246e00795ccb4ec2a0971501418c428918e61",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255796,7 +255913,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_recepcao__positive__boca.webp",
-      "sha256": "e7e4c689870c4fbdc9bdfaa34cd881a7f12d8a6eb2bc01cc912e374a250e5773",
+      "sha256": "9fb136801cffa10a21d7471c473eda298bbb45771bb90eee9b5e4724d9f22abd",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255862,7 +255979,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_recepcao__retorno_neutral__boca.webp",
-      "sha256": "1a556f0704ef1ecd30e93b57218db1d54245012978b28432ccc940a5ebb76660",
+      "sha256": "7f4f194ab9cfc2355a23790324843393a2b4bafad91f048ecfeb5155e2ccbb70",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255906,7 +256023,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_recepcao__retorno_positive__boca.webp",
-      "sha256": "aba68a07b49c7a56cf0a87357168069a94367b280b2ad71c3011f5707b39cb40",
+      "sha256": "39e2a6349f17a0bca7d4a302eba3c2df910b0a9608bfe8ca59f89ac1393e2743",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255928,7 +256045,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_recepcao__retorno_positive__boca_aberta.webp",
-      "sha256": "bee82092b4ebaae4a2327ff7949bfa54dda431116eb9ad2ca0291b99f08fce2d",
+      "sha256": "6a518f24c23431b449030055caf9361c4a45769d59b904b7034278c6ec554bdb",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -255972,7 +256089,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_recepcao__retorno_thinking__boca.webp",
-      "sha256": "059982ab1469d4a7264aa2a9053ae47fdea3a0ab1c678cb1abc17d8ee35c7a28",
+      "sha256": "e0c9fe8745b7eaea59d28152c82eb918d4097c450ab24ba849ca86982f3d5b77",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -256016,7 +256133,7 @@
     },
     {
       "path": "game/images/rostos/saude_npc_recepcao__thinking__boca.webp",
-      "sha256": "f5721e6a7df915bef90bf775c7e5f7c401d5bb54f815894c098d529d55a83166",
+      "sha256": "2be6ef38d23ed829811a456a70a6c8123b8ef300959dcb7444cca62176890d90",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -256390,7 +256507,7 @@
     },
     {
       "path": "game/images/rostos/sergio__telefone__boca.webp",
-      "sha256": "aefaf47626d248ac4292bbfa242f9e869028802e5acbe5213b4acb4e7462e046",
+      "sha256": "e4ae998827ff7a2350a48a84f8ca979cc80d0b35c060f3810175f3f7b71c1f60",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -256918,7 +257035,7 @@
     },
     {
       "path": "game/images/rostos/st_mentora__chegada__boca.webp",
-      "sha256": "3618d13c19f979d6cce94c864006620c50cca71eb8ac7f5cd91c1cc1acb80941",
+      "sha256": "d39f26780b5d5a6e542966b17c1f46c12a690993788c4a9494c9289c7f33c6ae",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -256984,7 +257101,7 @@
     },
     {
       "path": "game/images/rostos/st_mentora__neutral__boca.webp",
-      "sha256": "1277bb662a636aa95d384a102ba3b0c12a9b5646a71d28649c16e61b37b667e8",
+      "sha256": "10062be6f18bc6fff61eeb9033fc428bb215ae3d8498b05329a0f0a3012a8b0f",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -257116,7 +257233,7 @@
     },
     {
       "path": "game/images/rostos/st_mentora__quadro__boca.webp",
-      "sha256": "ccb3f8427805f6f39445e269248e7eca8420aa5f9f476aa0caaa2519febed6c1",
+      "sha256": "777d8dcbb1ea0131eca90ce3d1665af8a4ec6b7f5e9f91b6fb8b57a8b647e967",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -257182,7 +257299,7 @@
     },
     {
       "path": "game/images/rostos/st_mentora__sentada__boca.webp",
-      "sha256": "535b7e91bc887793fd7c7374377fd29b69b6375ce270bdea3365f614af290be2",
+      "sha256": "652c6053b3ad9a3780a57c8fc44a2c18d01cf6777782e3c21b8c7e3c11437564",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -257248,7 +257365,7 @@
     },
     {
       "path": "game/images/rostos/st_mentora__serious__boca.webp",
-      "sha256": "3e1236c690534eae41cbccf62fb1a5705ccb5de9a64c469abc53f6be2c0bb90f",
+      "sha256": "9e76c3f7e2dcab3f27407405df9413bb1a7b78b543f485e3f34c3591abd50ed6",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -257292,7 +257409,7 @@
     },
     {
       "path": "game/images/rostos/st_mentora__thinking__boca.webp",
-      "sha256": "862fc617ade0ba6c885dbe9a13b932a08a6e747bb7a7cce197218c717b67f64f",
+      "sha256": "b82d1bff68548f82fe6f04ece6dd4813f21900c1f997430e226a8911b981c511",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -257996,7 +258113,7 @@
     },
     {
       "path": "game/images/rostos/st_npc_joana__neutral__boca.webp",
-      "sha256": "a6af58ef35dd38d62ae61c5792c4fbec08b000561402f80185496e72a699704e",
+      "sha256": "296fcbadd9d5738997fe074a7d3296bd6bea0de69a83e387487cc147e7d0140f",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -258084,7 +258201,7 @@
     },
     {
       "path": "game/images/rostos/st_npc_joana__positive__boca.webp",
-      "sha256": "bb5631d495eb5cd488a42f51d15898c437fdffea2f954eeb660dcfe538b62142",
+      "sha256": "5a9621c3495b29bd0c59f3f29741311527dd1afddb74ac1d73bb222c46157197",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -258172,7 +258289,7 @@
     },
     {
       "path": "game/images/rostos/st_npc_joana__retorno_positive__boca.webp",
-      "sha256": "ab13e10d619e57adcc276572903a19dca1a334c357fa3d4d66d9e5b6b3834dee",
+      "sha256": "e7f89a00c0bb0e1c3f97b310c2385b08eb6cc8581d61f7c55e7fafb838ed1284",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -258392,7 +258509,7 @@
     },
     {
       "path": "game/images/rostos/st_npc_rayane__positive__boca.webp",
-      "sha256": "5d1df6a2eb86cecbad533df29f5bf25d26b4373839299ec63824dc9b91932329",
+      "sha256": "64f20f470475612987b8c79d11da05ff70bbb8ecdef72c8709dce6c39e5c3239",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -258436,7 +258553,7 @@
     },
     {
       "path": "game/images/rostos/st_npc_rayane__retorno_neutral__boca.webp",
-      "sha256": "476270cded72e618947b14de3aef481be94c8d6b3eff0c9e573ba6dabed5d2f3",
+      "sha256": "285a1c8050c843ef11e679c804e4ec4f4046fbc552596085624d025c27a082b1",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -258480,7 +258597,7 @@
     },
     {
       "path": "game/images/rostos/st_npc_rayane__retorno_positive__boca.webp",
-      "sha256": "db5de04f23b3e568d25e5818a460e21d8aa49a9dd0e49a5555d05c2d78c33d5b",
+      "sha256": "543d38f1674964b69b49fadaded57038dbd37ab952ecb96999c88097e8062612",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -258524,7 +258641,7 @@
     },
     {
       "path": "game/images/rostos/st_npc_rayane__retorno_thinking__boca.webp",
-      "sha256": "f708c760df7d4d17a6c2d7618b8464bdedc5e38132fd0adf614150ffcdc8b1d4",
+      "sha256": "e14e1bbb3cb787a15967c76348ec2b55265dea3f3280f4f039f5238dcef18b7d",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -258568,7 +258685,7 @@
     },
     {
       "path": "game/images/rostos/st_npc_rayane__thinking__boca.webp",
-      "sha256": "61921fc3be8e30e1d4d8a5a8476f7958ce53bb47a9c61e65cdf57faa38b61b3b",
+      "sha256": "53eb9b47aef8822b9897d68de8de4e4154caef0f2b4a62166acf863db62760ed",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -258612,7 +258729,7 @@
     },
     {
       "path": "game/images/rostos/st_qualidade__postit__boca.webp",
-      "sha256": "7bee5cd63adb568b354a5dd307c044bc7f2a53eccfcc4939f2bcafd6a0df632d",
+      "sha256": "09712b420ffb247181653e1769619a673edc511ae9d187d37e89198b452c0f30",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -258656,7 +258773,7 @@
     },
     {
       "path": "game/images/rostos/st_qualidade__sentada__boca.webp",
-      "sha256": "893d5ac2e9457278ec0db39dc3f2f65388f3cc8f1c55db424a8bcd57b08b7182",
+      "sha256": "db6d21b1b63c33ca444584dcc43ec71aba27934ce2062313ebded1bf128b9dc6",
       "family": "",
       "aliases": [],
       "localities": [],
@@ -260316,13 +260433,13 @@
     }
   ],
   "occurrence_counts": {
-    "referencia_estatica": 1077,
-    "reserva": 1512,
+    "referencia_estatica": 1079,
+    "reserva": 1511,
     "arquivada": 7
   },
   "counts": {
-    "files": 2596,
+    "files": 2597,
     "archived": 7,
-    "pending": 1512
+    "pending": 1511
   }
 }
