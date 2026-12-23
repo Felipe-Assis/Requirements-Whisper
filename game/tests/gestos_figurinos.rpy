@@ -290,7 +290,7 @@ testsuite gestos_figurinos:
 
     # Falas-chave no começo das histórias, antes de qualquer menu: expressão aparece e volta à neutral.
     testcase fala_chave_visivel:
-        parameter caso = [("mostra", "favor_historia_mostra", "helena", "positive"), ("portfolio", "favor_historia_portfolio", "nara", "positive"), ("portfolio", "favor_historia_portfolio", "nara", "thinking"), ("catalogo", "favor_historia_catalogo", "sergio", "positive"), ("catalogo", "favor_historia_catalogo", "sergio", "thinking"), ("academia", "favor_historia_academia", "malu", "positive"), ("voluntariado", "favor_historia_voluntariado", "aline", "positive")]
+        parameter caso = [("mostra", "favor_historia_mostra", "helena", "positive"), ("portfolio", "favor_historia_portfolio", "nara", "positive"), ("portfolio", "favor_historia_portfolio", "nara", "thinking"), ("catalogo", "favor_historia_catalogo", "sergio", "telefone"), ("catalogo", "favor_historia_catalogo", "sergio", "thinking"), ("academia", "favor_historia_academia", "malu", "positive"), ("voluntariado", "favor_historia_voluntariado", "aline", "faixa")]
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ persistent.vida_movimento = not maior

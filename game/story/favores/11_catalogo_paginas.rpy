@@ -52,7 +52,7 @@ init python:
         caminho = catalogo_expositor_imagem(favor_historia_valor("catalogo", "formato"))
         if caminho:
             renpy.show("catalogo_expositor", what=Transform(caminho, xysize=(440, 300), fit="contain"),
-                       at_list=[store.catalogo_expositor_retorno])
+                       at_list=[store.catalogo_expositor_retorno], zorder=NO_MEIO_ZORDER)
 
 transform catalogo_pisca:
     alpha 1.0
@@ -69,10 +69,10 @@ transform catalogo_miniatura_viva:
         ease .12 zoom 1.03
 
 transform catalogo_expositor_retorno:
-    # Em cima do balcão, entre a folha e Sérgio; acima da caixa de fala.
-    xpos 1000
+    # Em cima do balcão, ao lado de Sérgio; acima da caixa de fala.
+    xpos 480
     xanchor 0.5
-    ypos 750
+    ypos 700
     yanchor 1.0
 
 # Contorno de 4 px e texto: a cor nunca é o único sinal de onde está a resposta.
