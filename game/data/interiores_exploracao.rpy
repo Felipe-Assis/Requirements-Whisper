@@ -72,8 +72,9 @@ init 2 python:
         "joice_casa": {"joice_caderno": (800, 635), "referencias_cores": (1060, 610), "garrafa": (710, 580)},
     }
 
-    # Sala do campus de dia: outro enquadramento. (x, y, ampliação) na escala da mesa.
+    # Quarto e sala do campus de dia: outro enquadramento. (x, y, ampliação) na escala da mesa.
     INTERIOR_EXPLORACAO_DIA = {
+        "quarto": {"bloco": (1170, 422, 0.65), "garrafa": (1405, 394, 0.65)},
         "campus_sala": {"mural": (930, 850, 1.6), "bloco": (395, 790, 1.7), "garrafa": (480, 600, 1.6)},
     }
 

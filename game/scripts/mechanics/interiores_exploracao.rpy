@@ -9,6 +9,8 @@ init python:
                          matrixcolor=BrightnessMatrix(luz))
 
     def interior_exploracao_dia(sala):
+        if sala == "quarto":
+            return interior_exploracao_fundo(sala) == "bg quarto_manha"
         return sala in INTERIOR_EXPLORACAO_DIA and im_poi_bg(sala, store.im_semana_atual) == sala + "_dia"
 
     def interior_exploracao_pos(sala, objeto):

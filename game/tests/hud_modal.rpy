@@ -131,6 +131,8 @@ testsuite hud_modal_controlado:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
+        # A partida abre numa CG, e a CG segura os avisos.
+        $ cg_retirar(animar=False, restaurar=False)
         run Hide("quarto_ambiente")
         run Function(hud_avisos_limpar)
 
