@@ -13,7 +13,7 @@ init 999 python in corp_fotos:
     from store import renpy, config
 
     ligado, avisou, marca, desde, n, cena = False, False, None, 0.0, 0, ""
-    filme, inicio, ultimo = os.environ.get("RW_CORP_FILME", ""), 0.0, 0.0
+    filme, inicio, ultimo, com_fala = os.environ.get("RW_CORP_FILME", ""), 0.0, 0.0, 0.0
 
     def quadro():
         global ultimo
@@ -39,7 +39,7 @@ init 999 python in corp_fotos:
         return (tuple(lugares), store.cam25_camera, bool(getattr(store, "cg_ativa", None)))
 
     def tique():
-        global marca, desde, n, avisou
+        global marca, desde, n, avisou, com_fala
         ap = store.autopiloto.ap
         if not ligado or not ap.ativo:
             return
@@ -51,9 +51,11 @@ init 999 python in corp_fotos:
             with open("%s/piloto-parou.txt" % os.environ["RW_EV_DIR"], "w", encoding="utf-8") as f:
                 f.write("%s\n%r\n%r" % (cena, ap.relatorio, ap.erros))
         if not (renpy.get_screen("say") or renpy.get_screen("choice")):
-            # Uma tela de atividade depois da última fala não tem foto: solta o piloto.
-            ap.pausado = False
+            # Uma tela de atividade não tem foto: solta o piloto.
+            if ap.pausado and time.time() - com_fala > 3.0:
+                ap.pausado = False
             return
+        com_fala = time.time()
         agora = encenacao()
         if agora != marca:
             marca, desde = agora, time.time()

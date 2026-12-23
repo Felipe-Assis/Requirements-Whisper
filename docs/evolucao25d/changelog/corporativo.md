@@ -8,7 +8,8 @@
 
 | Data e hora (-03) | SHA | Cenas | Arquivos compartilhados tocados e o quê | Pendências |
 |---|---|---|---|---|
-| 2026-12-23 09:12 | este commit | co_18 | nenhum | nenhuma; fotos olhadas |
+| 2026-12-23 09:25 | este commit | tempo livre (s1 a s8 e mentoria) | nenhum | nenhuma; 61 conversas gravadas e olhadas em foto |
+| 2026-12-23 09:12 | `8ed67039` | co_18 | nenhum | nenhuma; fotos olhadas |
 | 2026-12-23 09:12 | `3fa0f4db` | co_11 | nenhum | nenhuma; fotos olhadas |
 | 2026-12-23 09:12 | `8c37c3b8` | co_09 | nenhum | nenhuma; fotos olhadas |
 | 2026-12-23 09:12 | `bf14e6db` | apoio de todas: saves antigos, título menor no quadro e testes | game/ui/styles/camera25d.rpy (1 linha em cam25_corta: zera cam_ativo); game/tests/rostos_vivos.rpy (limites para ilha_*, Neusa e Paulo) | nenhuma; save antigo conferido em 3 cenas |
@@ -104,3 +105,4 @@ Só o que foi confirmado; o coordenador consolida em `docs/APRENDIZADOS.md`.
 | 2026-12-23 | cartões de documento em cena (`co_cartao_chamado`, `co_cartao_auditoria`, `co_consulta_solicitante`, `vn_folha`) | cobriam o rosto de quem estava no plano, até de quem falava (co_09) | antes de mostrar um cartão, corte para um plano sem gente, tire as pessoas ou ponha quem fala fora dele: os cartões do Compasso ocupam x de 210 a 1710 até perto de y=450, e a folha, x de 630 a 1290 |
 | 2026-12-23 | save antigo com plano novo | quando a linha do save muda de identidade, o Ren'Py volta à última fala que reconhece; e a pose `mesa_*` podia aparecer no fundo aberto, com o corte à mostra | `corp_save_antigo` (cenarios_corp.rpy) põe de pé quem tem pose sentada e está num fundo sem móvel; confira com `game/tests/compatibilidade_corp.rpy`, usando o autopiloto para o save ter histórico |
 | 2026-12-23 | cópia do projeto só para comparar com a `main` | rodada sem `RW_INSPECAO_DIR`, a suíte comparou com as capturas de outra versão em `integracao-rotas/capturas/atual`, acusou 38 falhas falsas e deixou lá 70 arquivos `.new.png` e `.diff.png` (apagados); `audio_cenarios` tem o caminho fixo no teste e faz o mesmo em `audio-contextos` | defina `RW_INSPECAO_DIR` em todo comando que rode suítes e, para `audio_cenarios`, troque o caminho numa cópia; falha de `RenpyTestScreenshotError` fala da imagem guardada, não do jogo |
+| 2026-12-23 | cena gravada isolada (co_16) | parou com `ui.interact called with non-empty widget/layer stack`; a causa estava antes no log: `TypeError` em `av_documento_tela`, porque o documento de arquitetura só existe depois da co_13. Na rota inteira não acontece | leia a primeira exceção do log, não a última do `traceback.txt`; ao pular para uma cena, rode antes a que entrega o que ela usa (`RW_CORP_CENAS=co_13_arquitetura,co_16_codificacao`) |
