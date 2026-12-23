@@ -94,12 +94,14 @@ define PLANOS_STARTUP = {
     "startup_coworking_mesa_tarde": {
         "fundo": "images/planos/startup_mesa_tarde_fundo.webp", "meio": "images/planos/startup_mesa_tarde_meio.webp",
         "piso": (460, 1105), "tela": (((1077, 534), (1280, 534), (1265, 656), (1061, 656)), (1920, 1080), 1410),
+        "aberto": "images/planos/startup_mesa_tarde_notebook_aberto.webp",
         "lugares": {"sentada": (980, 0.84, 70), "lado": (600, 0.92, 70), "atras": (1300, 0.7), "entre": (1060, 0.68), "longe": (480, 0.56), "ponta": (1500, 0.84), "apoio": (1500, 0.88, 70), "ponta_sentada": (1450, 0.72, 70)},
         "pos": {"esquerda": (610, 0.84), "centro": (980, 0.8), "direita": (1440, 0.74)},
     },
     "startup_coworking_mesa_noite": {
         "fundo": "images/planos/startup_mesa_noite_fundo.webp", "meio": "images/planos/startup_mesa_noite_meio.webp",
         "piso": (460, 1105), "tela": (((1077, 534), (1280, 534), (1265, 656), (1061, 656)), (1920, 1080), 1410),
+        "aberto": "images/planos/startup_mesa_noite_notebook_aberto.webp",
         "lugares": {"sentada": (980, 0.84, 70), "lado": (600, 0.92, 70), "atras": (1300, 0.7), "entre": (1060, 0.68), "longe": (480, 0.56), "ponta": (1500, 0.84), "apoio": (1500, 0.88, 70), "ponta_sentada": (1450, 0.72, 70)},
         "pos": {"esquerda": (610, 0.84), "centro": (980, 0.8), "direita": (1440, 0.74)},
     },
