@@ -22,9 +22,11 @@ label .retorno_legado:
         $ advance_minutes(10)
     "{i}Você abre o GranaGo, toca no mais, digita 7,00, escolhe Lanche e toca em Salvar.{/i}"
     play sound "audio/effects/bus.ogg"
+    $ cam25_foco(0.62, 0.42, 1.12, t=2.6)
     "{i}O ônibus entra no túnel. A tela congela, com a rodinha girando.{/i}"
     "{i}Cinco segundos. Dez. Nada. Você toca em Salvar de novo.{/i}"
     stop sound fadeout 1.0
+    $ cam25_sai(1.6)
     "{i}Na saída do túnel, o sinal volta e a lista se atualiza.{/i}"
     "{i}Lanche, R$ 7,00. Logo abaixo, de novo: Lanche, R$ 7,00. O total do mês subiu R$ 14.{/i}"
     "{i}Você tenta apagar o segundo. Arrasta para o lado, segura o dedo em cima, abre o item. Não existe opção de excluir.{/i}"
@@ -80,6 +82,7 @@ label .chegou:
     show npc_roommate retorno at sa_lugar(right_zoom)
     with corte_de_plano
     "{i}Seu colega está de moletom verde e calça de malha, com a caneca na mão. Os fones descansam no pescoço.{/i}"
+    show npc_roommate retorno_positive
     npc_roommate "E aí, [player_name]! Sobreviveu à primeira semana na startup?"
     call convivencia_trocar_contato("npc_roommate")
     show npc_roommate retorno_thinking
@@ -144,7 +147,9 @@ label st_03_casa_sem1.sabado:
     jump st_03_casa_sem1.chegou
 
 label st_incidente_onibus:
+    $ cam25_foco(0.62, 0.42, 1.10, t=5.0)
     "{i}No ônibus, você abre o GranaGo para lançar o pacote de biscoito de R$ 7 que comprou nessa saída pessoal.{/i}"
+    $ cam25_sai(0.8)
     # Quem joga dá os dois toques. No avanço rápido a cena continua narrada.
     if renpy.is_skipping():
         "{i}Você toca no mais, digita 7,00, escolhe Lanche e toca em Salvar. No túnel, a tela congela; depois de esperar, você toca em Salvar outra vez.{/i}"

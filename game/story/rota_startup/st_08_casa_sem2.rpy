@@ -20,8 +20,10 @@ label st_08_casa_sem2:
         window hide
         call screen av_documento_tela(anotacoes_documento("st_doc_anotacoes_sem2"))
         window show
+        $ cam25_foco(0.36, 0.42, 1.10, t=4.0)
         "{i}Quando o ônibus entra no túnel, você olha o celular por reflexo. O app está quieto. Desta vez, nada para lançar.{/i}"
 
+        $ cam25_sai(1.0)
         if not im_retorno_apresentado(2):
             $ advance_minutes(50)
             call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada
@@ -39,8 +41,10 @@ label st_08_casa_sem2:
     st_estudante "(mensagem) É aqui que eu confiro quando o app erra. Toda noite. Minha colega de república faz igual."
     hide st_estudante
     with dissolve
+    $ cam25_foco(0.64, 0.46, 1.10, t=4.0)
     "{i}Um caderno paralelo para conferir o app. É a solução de contorno que a pessoa inventa quando o sistema não dá conta. E é a prova mais forte de que a necessidade é real.{/i}"
 
+    $ cam25_sai(1.0)
     $ advance_minutes(15)
     call mensagem_recebida_entrada("st_techlead") from _feedback_st_08_casa_sem2_46
     show st_techlead portrait at retrato_remoto

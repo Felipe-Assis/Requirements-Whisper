@@ -1,7 +1,7 @@
 label im_startup_retorno_italo:
     if not npc_retorno_disponivel("st_npc_italo"):
         return
-    show st_npc_italo retorno_neutral at center_zoom
+    show st_npc_italo retorno_neutral at planos_posicao(center_zoom)
     with dissolve
     "{i}Numa semana depois do primeiro teste, [NOME_ST_NPC_ITALO] chega à mesa do clube com outra camiseta e o mesmo caderno. Desta vez ele reconhece você antes de procurar a prima.{/i}"
     st_npc_italo "Voltei. A [NOME_ST_NPC_RAYANE] disse que aqui pode errar de propósito. Na Engenharia ainda não me deram essa opção."
@@ -10,7 +10,9 @@ label im_startup_retorno_italo:
     st_npc_italo "Lançar um almoço e dizer quanto eu gastei no mês, igual da outra vez?"
     "{i}Você confirma. Ele procura o controle de adicionar e para com o dedo sobre a tela.{/i}"
     show st_npc_italo retorno_thinking
+    $ cam25_foco(0.50, 0.36, 1.07, t=5.0)
     st_npc_italo "Eu lembro que o mais era gasto, não depósito. Mas lembro porque a gente conversou. Um calouro que chegar hoje vai pensar o quê?"
+    $ cam25_sai(1.2)
     menu (tipo="conversa"):
         "Anotar a diferença entre lembrar e entender na primeira vez":
             st_npc_italo "Então não coloca que todo mundo entende só porque eu consegui agora. Eu treinei."

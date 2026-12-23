@@ -159,15 +159,23 @@ init python:
         return Composite((1200, 900), *partes)
 
     def _quadro_cena_dd(st, at, qid, etapa, plano=None):
+        # Um save antigo guardou o quadro sem o plano.
+        if plano is None:
+            plano = plano_nome() or ""
         if qid == "st06":
-            tarde = renpy.showing("bg startup_coworking_tarde")
-            lavagem = "#7a5a4ee6" if tarde else "#5e8592e6"
+            # O plano vem de quando o quadro foi mostrado. Visto de perto, o vidro já está limpo.
+            quads, tamanho, lavagem = QUADRO_ST06_QUADS, (1536, 1024), "#7a5a4ee6" if plano.endswith("_tarde") else "#5e8592e6"
+            if plano in ST_VIDRO_PLANOS:
+                quads, tamanho, lavagem = ST_VIDRO_COLUNAS, (1920, 1080), "#0000"
             colunas = quadro_st06_cartoes(etapa)
             partes = []
-            for i, quad in enumerate(QUADRO_ST06_QUADS):
-                partes += [(0, 0), localidade_material_projetado(_qc_st06_coluna(i, colunas[i], lavagem), quad)]
+            for i, quad in enumerate(quads):
+                coluna = _qc_st06_coluna(i, colunas[i], lavagem)
+                if plano in ST_VIDRO_PLANOS:
+                    coluna = st_vidro_coluna(i, coluna)
+                partes += [(0, 0), localidade_material_projetado(coluna, quad, tamanho)]
             return Composite((1920, 1080), *partes), None
-        perto = QUADRO_S14_QUADS.get(plano_nome() if plano is None else plano)
+        perto = QUADRO_S14_QUADS.get(plano)
         if perto:
             return localidade_material_projetado(_qc_s14_material(etapa), perto, (1920, 1080)), None
         return localidade_material_projetado(_qc_s14_material(etapa), QUADRO_S14_QUAD), None
