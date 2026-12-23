@@ -189,6 +189,8 @@ label im_trajeto_telas(desl):
 label im_ponto_parada(semana):
     # Fim de cada semana (1 a 7): autosave, nome do save e a tela com o
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
+    # Antes do autosave, o momento curto da semana (story/momentos_curtos.rpy).
+    call momentos_da_semana(semana) from _im_parada_momento
     call agenda_planejar_proxima(semana + 1) from _agenda_proxima_semana
     $ renpy.dynamic("im_parada_novos")
     $ im_parada_novos = im_parada_preparar(semana)

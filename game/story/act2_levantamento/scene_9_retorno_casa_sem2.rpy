@@ -54,6 +54,7 @@ label scene_9_retorno_casa_sem2:
 
     scene bg quarto_noite
     with corte_de_plano
+    call momento_mudei_de_numero from _momento_numero_saude
     call presenca_elenco_conversa(2) from _presenca_saude_s2
     call screen contacts_screen
 

@@ -59,6 +59,8 @@ screen cenario_endereco(lugar, nome):
     key "K_ESCAPE" action Return()
 
 label cenario_biblioteca_ler:
+    if im_semana_atual == 3 and not livro_inexistente_visto:
+        call biblioteca_livro_que_nao_existe from _biblioteca_livro_que_nao_existe
     "{i}Você escolhe um livro e lê sem precisar entregar nada. Quinze minutos só para acompanhar uma história.{/i}"
     "{i}Ao fechar o livro, você volta ao corredor da sala de estudo. Pode continuar no campus ou escolher a saída.{/i}"
     $ cenario_voltar_campus()

@@ -155,6 +155,7 @@ label im_startup_s7_conversar_st_estudante:
     "{i}Ela chega ao caixa, paga e lança na hora.{/i}"
     st_estudante "Bandejão, R$ 4,50. Lançado. Uma vez só."
     st_estudante "Semana que vem chegam os calouros. Tô até ensaiando o que dizer quando me perguntarem que app usar."
+    call im_startup_s7_conselho from _im_startup_s7_conselho
     hide st_estudante
     with dissolve
     $ cam25_sai(1.0)

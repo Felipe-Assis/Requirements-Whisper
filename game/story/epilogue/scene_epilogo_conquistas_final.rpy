@@ -77,6 +77,9 @@ label scene_epilogo_conquistas_final:
 #     developer_security "Você nunca esqueceu da segurança. O mundo precisa de devs assim. Parabéns!"
 #     hide developer_security
 
+    if "numero" in momentos_vistos:
+        "Na cozinha, [NOME_NPC_ROOMMATE] está ao telefone com a avó. Desde o susto com o número novo, ele liga de volta para todo mundo, até para ela."
+
     # O quarto à noite: objetos opcionais e "Apagar a luz" (scripts/mechanics/epilogo_vivo.rpy).
     call epilogo_quarto from _epilogo_quarto
 
@@ -109,6 +112,7 @@ label creditos_finais:
     with fade
     "Projeto desenvolvido como Visual Novel Educacional em Engenharia de Software."
     "Roteiro: Felipe Assis| Arte: IA | Programação: Felipe Assis | Personagens e história inspirados em vivências reais."
+    "As imagens deste jogo (personagens, cenários e ilustrações) foram geradas com ferramentas de inteligência artificial, a partir de descrições e referências escolhidas para o projeto."
     "Agradecimentos especiais aos colegas, professores e todos que colaboraram direta ou indiretamente."
     "Obrigado por jogar!"
     return

@@ -63,6 +63,7 @@ label st_08_casa_sem2:
     $ advance_minutes(20)
     "{i}Você abre os slides da disciplina de Engenharia de Software. Na aula de elicitação, a lista de técnicas parecia simples: entrevista, questionário, observação, análise de documentos.{/i}"
     "{i}Na prática, elas se misturaram na mesma semana. As 37 avaliações apontaram onde cavar. A entrevista explicou por quê. E o caderno da [NOME_ST_ESTUDANTE] mostrou o que ela faz quando ninguém está olhando.{/i}"
+    call momento_mudei_de_numero from _momento_numero_startup
     "Quem será que ainda está online?"
 
     call screen contacts_screen

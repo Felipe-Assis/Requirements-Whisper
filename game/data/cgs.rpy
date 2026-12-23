@@ -21,6 +21,8 @@ init -2 python:
         "u1": {"momento": "st_01_chegada"},
         "u2": {"momento": "st_05_entrevista"},
         "u5": {"momento": "st_18_lancamento"},
+        "u6": {"momento": "st_16b_duas_noites"},
+        "j11": {"momento": "cartaz_sopa"},
         "c1": {"momento": "co_01_chegada", "monitor": (960, 176, 540, 360, 1672, 941),
                "artefato": "images/artifacts/co_sgc_legado.png"},
         "c2": {"momento": "co_14_comemoracao"},
@@ -103,6 +105,8 @@ image cg_u5 = cg_cobrir(CGS["u5"]["arquivo"])
 image cg_c2 = cg_cobrir(CGS["c2"]["arquivo"])
 image cg_c3 = cg_cobrir(CGS["c3"]["arquivo"])
 image cg_c4 = cg_cobrir(CGS["c4"]["arquivo"])
+image cg_u6 = cg_cobrir(CGS["u6"]["arquivo"])
+image cg_j11 = cg_cobrir(CGS["j11"]["arquivo"])
 image cg_j1_seco = cg_cobrir(CGS["j1_seco"]["arquivo"])
 image cg_j1_chuva = cg_cobrir(CGS["j1_chuva"]["arquivo"])
 image cg_j2_orla = cg_cobrir(CGS["j2_orla"]["arquivo"])

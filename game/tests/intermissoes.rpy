@@ -98,7 +98,7 @@ testsuite intermissoes:
     testcase dados_validos:
         parameter rota = ["saude", "startup", "corporativo"]
         assert eval im_validar_dados(rota) == []
-        assert eval len([e for e in ROUTES[rota]["extras"] if not e["id"].startswith("universidade_") and e["id"] != "co_extra_incidente"]) == 7
+        assert eval len([e for e in ROUTES[rota]["extras"] if not e["id"].startswith("universidade_") and e["id"] not in ("co_extra_incidente", "saude_extra_fonte", "st_extra_prototipo")]) == 7
         assert eval {e["id"] for e in ROUTES[rota]["extras"] if e["id"].startswith("universidade_")} == {"universidade_%s_%s" % (rota, tema) for tema in UNIVERSIDADE_TEMAS}
         assert eval len(ROUTES[rota]["mentoria"]["passos"]) == 5
         assert eval all(p["lugar"] in MAPA_LUGARES for p in ROUTES[rota]["mapa"]["pois"])
@@ -456,6 +456,8 @@ testsuite intermissoes:
         $ persistent.im_pular = False
         $ chosen_job = caso[0]
         $ set_time(*hora_anterior)
+        # Os momentos curtos têm suíte própria (temas_restantes).
+        $ momentos_vistos = ["mangas", "numero", "pudim", "formula", "aviso"]
         run Call("im_ponto_parada", caso[1])
         pause until screen "agenda_virada"
         click id "agenda_virada_comecar"
@@ -516,7 +518,7 @@ testsuite intermissoes:
         # Isolamento: nada do caminho principal muda.
         assert eval registros_contagem()[0] == 0 and aprendizagem == {}
         assert eval 0 <= energia_semana <= 10
-        assert eval mentoria_passos[rota] == 5 and all(achievement_unlocked(a) for a in conquistas_extra())
+        assert eval mentoria_passos[rota] == 5 and all(achievement_unlocked(a) for a in conquistas_extra() if a["id"] != "conq_dois_nomes")
         assert eval not any(a["id"].startswith("mentoria_conq") for a in route_achievements())
         assert eval len(pistas) > 0
         assert eval tempo_livre_resumo()["intermissoes"] == 8 and tempo_livre_resumo()["mentoria"] == (5, 5)
