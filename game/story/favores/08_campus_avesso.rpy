@@ -18,7 +18,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         show expression ("bg " + favor_bg_externo("favor_praca")) as bg
         $ campus_folha_no_banco()
         # Primeiro só o banco e a folha, de perto. Com prof baixo o fundo amplia junto com a câmera.
-        $ cam25_foco(0.1, 0.85, z=1.5, t=0, prof=1.0, desfoque=0.0)
+        $ cam25_foco(0.1, 0.85, z=1.7, t=0, prof=1.0, desfoque=0.0)
         with corte_de_plano
     elif etapa == "preparar":
         # Ao pé do mural, com o cartaz na mão.

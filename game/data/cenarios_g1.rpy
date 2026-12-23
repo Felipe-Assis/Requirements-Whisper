@@ -275,7 +275,7 @@ init 7 python:
         fundo = renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")
         while isinstance(fundo, renpy.display.motion.Transform):
             fundo = fundo.child
-        folha = Transform("images/favores/objetos/folha_caida.webp", pos=(318, 668), zoom=0.62, rotate=-38, subpixel=True)
+        folha = Transform("images/favores/objetos/folha_caida.webp", pos=(308, 797), anchor=(0.5, 0.5), zoom=0.72, rotate=75, subpixel=True)
         renpy.show(("bg",) + (renpy.get_attributes("bg", layer="master") or ()),
                    what=Fixed(fundo, folha, xysize=(config.screen_width, config.screen_height)))
 
