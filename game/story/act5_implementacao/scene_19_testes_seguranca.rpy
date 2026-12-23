@@ -13,11 +13,16 @@ label scene_19_testes_seguranca:
     $ advance_minutes(10)
     "{i}Novo dia. O clima no escritório é diferente: hoje o foco é testar o sistema, validar requisitos e reforçar a segurança da informação.{/i}"
 
-    show developer_quality serious at left_zoom
-    show developer_security serious at right_zoom
+    scene bg escritorio_manha_bancada
+    show developer_quality mesa serious at sa_lugar(left_zoom)
+    show developer_security serious at sa_lugar(right_zoom)
+    $ cam25_foco(0.3, 0.34, 1.16, t=0)
+    with corte_de_plano
 
     developer_quality "Vamos começar pelo checklist de qualidade. Lembre-se: um sistema pode funcionar, mas só é confiável se passar nos testes."
+    $ cam25_foco(0.78, 0.34, 1.16, t=3.0)
     developer_security "E qualquer brecha de segurança pode virar dor de cabeça. Atenção máxima aos detalhes!"
+    $ cam25_sai()
     if "saude_reg_inspecao" in registros:
         call screen av_documento_tela(notebook_documento("sa_doc_fagerstrom"))
         developer_quality "Os pares 2 e 3, 4 e 5, 7 e 8 e a recusa de 11 vieram da inspeção. Vamos usar a ficha como especificação, sem marcar caso como aprovado só porque está escrito."
@@ -25,7 +30,7 @@ label scene_19_testes_seguranca:
         developer_quality "Vamos devagar no checklist hoje. Teste feito com sono vira teste pulado."
 
     if sa_cadastro_aberta:
-        show developer_test thinking at right_zoom2
+        show developer_test thinking at sa_lugar(right_zoom2)
         $ sa_retorno_caso = next((caso for caso, resultado in sa_cadastro_resultados.items() if sa_cadastro_evidencia_atual(resultado) and resultado["indevida"]), None)
         if sa_retorno_caso is None:
             $ sa_retorno_caso = next((caso for caso in SA_CADASTRO_CASOS if caso not in sa_cadastro_resultados or not sa_cadastro_evidencia_atual(sa_cadastro_resultados[caso])), "duplicata")
@@ -58,20 +63,20 @@ label scene_19_testes_seguranca:
             "Testes de unidade" if "unidade" in checklist_opcoes:
                 $ testes_realizados.append("unidade")
                 $ checklist_opcoes.remove("unidade")
-                show developer_test enthusiastic at right_zoom2
+                show developer_test enthusiastic at sa_lugar(right_zoom2)
                 developer_test "Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!"
                 $ bugs_encontrados += 1
                 hide developer_test
             "Testes de integração" if "integracao" in checklist_opcoes:
                 $ testes_realizados.append("integracao")
                 $ checklist_opcoes.remove("integracao")
-                show developer_quality positive at left_zoom
+                show developer_quality mesa positive at sa_lugar(left_zoom)
                 developer_quality "Testes de integração pegam erros na comunicação entre módulos, como falhas na exportação de relatórios ou notificações não entregues. Boa escolha!"
                 hide developer_quality
             "Validação de permissões" if "permissoes" in checklist_opcoes:
                 $ testes_realizados.append("permissoes")
                 $ checklist_opcoes.remove("permissoes")
-                show developer_security thinking at right_zoom
+                show developer_security thinking at sa_lugar(right_zoom)
                 if rast_lacuna_achada("saude_rast_acesso"):
                     developer_security "Ótimo! A recepção abrindo o histórico, o teste do quadro já tinha pegado. Sobrou outro: o perfil administrativo vê relatório clínico sem precisar. Corrija isso logo!"
                 else:
@@ -81,33 +86,33 @@ label scene_19_testes_seguranca:
             "Testes de injeção" if "injeção" in checklist_opcoes:
                 $ testes_realizados.append("injeção")
                 $ checklist_opcoes.remove("injeção")
-                show developer_security enthusiastic at right_zoom
+                show developer_security enthusiastic at sa_lugar(right_zoom)
                 developer_security "Essencial! Encontrou campo vulnerável a SQL Injection. Anote para mitigar imediatamente!"
                 $ vulnerabilidades += 1
                 hide developer_security
             "Cobertura de código" if "cobertura" in checklist_opcoes:
                 $ testes_realizados.append("cobertura")
                 $ checklist_opcoes.remove("cobertura")
-                show developer_quality serious at left_zoom
+                show developer_quality mesa serious at sa_lugar(left_zoom)
                 developer_quality "Cobertura acima de 80\% é o ideal. Me chama se precisar gerar relatório."
                 hide developer_quality
             "Testes de autenticação" if "autenticacao" in checklist_opcoes:
                 $ testes_realizados.append("autenticacao")
                 $ checklist_opcoes.remove("autenticacao")
-                show developer_security serious at right_zoom
+                show developer_security serious at sa_lugar(right_zoom)
                 developer_security "Valide que links de recuperação de senha expiram corretamente e que login inválido bloqueia após tentativas erradas."
                 hide developer_security
             "Verificação de logs e backups" if "logs" in checklist_opcoes or "backup" in checklist_opcoes:
                 if "logs" in checklist_opcoes:
                     $ testes_realizados.append("logs")
                     $ checklist_opcoes.remove("logs")
-                    show developer_ai positive at left_zoom
+                    show developer_ai mesa positive at sa_lugar(left_zoom)
                     developer_ai "Logs bem feitos facilitam análise de incidentes e rastreamento de bugs. Automatize o envio para SIEM, se puder!"
                     hide developer_ai
                 if "backup" in checklist_opcoes:
                     $ testes_realizados.append("backup")
                     $ checklist_opcoes.remove("backup")
-                    show developer_test positive at right_zoom2
+                    show developer_test positive at sa_lugar(right_zoom2)
                     developer_test "Testou o backup? Simular restauração é obrigatório! Melhor prevenir do que remediar."
                     hide developer_test
         $ revisoes += 1
@@ -117,10 +122,12 @@ label scene_19_testes_seguranca:
     # Inclusão da avaliação de conformidade (questionário de maturidade)
     "{i}Antes da reunião de fechamento, [NOME_DEVELOPER_SECURITY] sugere uma autoavaliação rápida usando o modelo de maturidade de privacidade e segurança.{/i}"
 
-    show developer_security serious at right_zoom
+    show developer_security serious at sa_lugar(right_zoom)
     with dissolve
+    $ cam25_foco(0.72, 0.32, 1.14, t=6.0)
     developer_security "Funciona assim: cada teste de segurança que fizemos hoje conta ponto. Depois, três perguntas sobre como o time trabalha."
     developer_security "Prática adequada vale 2 pontos, meia solução vale 1, e o resto vale 0. Sem chutar para cima, combinado?"
+    $ cam25_sai()
 
     # Testes de segurança feitos hoje: 2 pontos cada, até 3 testes.
     $ s19_pontos_maturidade = 2 * min(3, len([t for t in ("permissoes", "injeção", "autenticacao", "logs") if t in testes_realizados]))
@@ -174,15 +181,16 @@ label scene_19_testes_seguranca:
     else:
         $ nivel_maturidade = "Inexistente"
 
-    show developer_quality positive at left_zoom
-    with dissolve
+    show developer_quality mesa positive at sa_lugar(left_zoom)
+    $ cam25_foco(0.34, 0.3, 1.22)
     developer_quality "Nossa avaliação ficou em [maturidade_percentual]\% — Nível [nivel_maturidade]. Isso mostra como evoluímos desde o início!"
     if maturidade_percentual < 91:
-        show developer_quality thinking at left_zoom
+        show developer_quality mesa thinking at sa_lugar(left_zoom)
         developer_quality "Para chegar ao Excelente, falta cobrir mais testes de segurança ou fechar as práticas que ficaram pela metade."
+    $ cam25_sai()
     hide developer_quality
 
-    show developer_security thinking at right_zoom
+    show developer_security thinking at sa_lugar(right_zoom)
     developer_security "Privacidade, segurança e testes: quanto mais investirmos, menos riscos teremos no futuro. Mantenham o checklist sempre atualizado!"
     hide developer_security
 
@@ -195,14 +203,17 @@ label scene_19_testes_seguranca:
     # O critério C3 do quadro de rastreabilidade (scene_17): com o teste
     # escrito, a falha nem chegou; sem ele, aparece agora.
     if rast_lacuna_achada("saude_rast_acesso"):
-        show developer_test confident at right_zoom2
+        show developer_test confident at sa_lugar(right_zoom2)
         developer_test "Uma boa notícia no meio dos bugs: a recepção abrindo o histórico de saúde nem chegou até hoje. O teste do quadro falhou na pipeline semana passada e o [NOME_DEVELOPER_CODING] corrigiu no mesmo dia."
         hide developer_test
     else:
-        show developer_security serious at right_zoom
-        show developer_test thinking at right_zoom2
+        show developer_security serious at sa_lugar(right_zoom)
+        show developer_test thinking at sa_lugar(right_zoom2)
+        $ cam25_foco(0.68, 0.36, 1.18)
         developer_security "Rodei a revisão de papéis antes do almoço. A falha mais séria: o perfil recepção abre o histórico de saúde inteiro. Diagnóstico, escalas, tudo."
+        $ cam25_foco(0.48, 0.36, 1.18)
         developer_test "Voltei ao quadro de rastreabilidade que a gente montou duas semanas atrás. O critério estava lá, C3: recepção abre o histórico, acesso negado. Mas nenhum teste cobria. Foi esse o elo que faltou."
+        $ cam25_sai()
         developer_test "Já escrevi o teste que faltava. Agora ele roda em todo commit, e a correção só entra com ele passando."
         hide developer_security
         hide developer_test
@@ -211,18 +222,18 @@ label scene_19_testes_seguranca:
     menu (tipo="trabalho"):
         "Enfrenta dificuldade para corrigir uma falha crítica. O que faz?"
         "Chama [NOME_DEVELOPER_CODING] para revisar código seguro.":
-            show developer_coding serious at right_zoom2
+            show developer_coding serious at sa_lugar(right_zoom2)
             developer_coding "Vamos revisar juntos linha a linha. Segurança se constrói em equipe!"
             hide developer_coding
         "Solicita apoio de [NOME_DEVELOPER_AI] para automatizar testes de segurança.":
-            show developer_ai thinking at left_zoom
+            show developer_ai thinking at sa_lugar(left_zoom)
             developer_ai "Tenho um script de fuzzing que pode acelerar a detecção de falhas. Vou compartilhar contigo."
             hide developer_ai
         "Procura documentação e fóruns especializados.":
             "{i}Você encontra boas práticas, mas percebe que colaboração interna acelera ainda mais a solução.{/i}"
         "Lembrar ao [NOME_DEVELOPER_SECURITY] da senha emprestada: a recepção entra com a senha da médica" (tipo="pista") if pista_tem("saude_p_papeis"):
             $ pista_usar("saude_p_papeis")
-            show developer_security thinking at right_zoom
+            show developer_security thinking at sa_lugar(right_zoom)
             if rast_lacuna_achada("saude_rast_acesso"):
                 developer_security "A senha emprestada. O teste garante que o perfil recepção não abre o histórico. Mas, se a recepção entra com a senha da doutora, o teste passa e o problema continua."
             else:
