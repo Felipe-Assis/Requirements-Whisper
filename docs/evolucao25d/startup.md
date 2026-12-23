@@ -73,7 +73,7 @@ em close. Escolhida: b.
 
 **Tempo livre (s01 a s08 e mentoria).** As conversas usam a escala do lugar onde acontecem, sem plano novo. Os rótulos
 continuam dizendo esquerda, centro e direita; `planos_posicao` troca isso pelos pontos de cada lugar. Na sala de vidro,
-a mesa pintada foi recortada para a pessoa ficar atrás dela; no auditório, as duas fileiras da frente.
+na copa e no auditório, a mesa ou as cadeiras pintadas foram recortadas, para a pessoa ficar atrás delas.
 
 O pitch da `st_18` ficou na coxia, com o palco escuro, e volta à plateia só quando os números aparecem no telão. O
 enquadramento que já existia para esse momento foi mantido.
@@ -95,6 +95,11 @@ with corte_de_plano
 - Quem fala não usa lugar com escala menor que 0,48: o rosto ficaria com menos de 110 px.
 - As poses sentadas acabam na coxa e só servem atrás de uma mesa. Numa cena à mesa a pose não troca a cada fala;
   a boca e os olhos continuam vivos.
+
+- A ordem é `show`, `with`, `cam25_foco` ou `cam25_sai`. Câmera que anda durante um `dissolve` mostra a pessoa duas
+  vezes. Mudou a pose de quem já está na tela: `with None`, e o `dissolve` fica para quem entra, para o fundo e o plano.
+
+Para gravar as transições de uma cena, `game/tests/fotos_startup.rpy` com `RW_FOTOS_ANIMA=1`.
 
 Para ver um plano com pessoas sem abrir o jogo:
 

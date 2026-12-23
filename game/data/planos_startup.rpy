@@ -209,6 +209,8 @@ init 2 python:
         return st_passo(a["x"], a["y"], a["z"], b["x"], b["y"], b["z"], t if im_animacoes_ligadas() else 0)
 
     # Telão visto da coxia (demoday_telao, informacoes_cenarios.rpy).
+    # Visto pela câmera 2.5D, ele recua com a parede.
+    CAM25_NO_FUNDO = CAM25_NO_FUNDO + ("demoday_slide",)
     ST_COXIA_TELAO = ((1412, 258), (1823, -156), (1823, 666), (1412, 532))
 
     def st_demoday_luz(luz):
@@ -290,7 +292,7 @@ init 2 python:
             if i < 3:
                 partes += [(430, y + 205), _qc_texto("↓", 130, azul)]
         store.quadro_cena_id = ""
-        renpy.show("quadro_cena", what=localidade_material_projetado(Composite((1000, 1500), *partes), st_vidro_quad(0, 0.12, 0.94, -0.12, 0.60), (1920, 1080)),
+        renpy.show("quadro_cena", what=localidade_material_projetado(Composite((1000, 1500), *partes), st_vidro_quad(0, 0.12, 0.94, -0.21, 0.30), (1920, 1080)),
                    behind=[t for t in renpy.get_showing_tags("master") if t not in ("bg", "quadro_cena")])
 
 transform st_passo(x0, y0, z0, x1, y1, z1, t):
