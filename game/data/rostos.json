@@ -202,8 +202,8 @@
   "boca": {
    "arquivo": "images/rostos/bento__guia_neutral__boca.webp",
    "pos": [
-    479,
-    223
+    453,
+    225
    ]
   }
  },
@@ -1339,8 +1339,8 @@
   "boca": {
    "arquivo": "images/rostos/copa_danilo__camisa23_neutral__boca.webp",
    "pos": [
-    446,
-    213
+    456,
+    210
    ]
   }
  },
@@ -1371,8 +1371,8 @@
   "boca": {
    "arquivo": "images/rostos/copa_danilo__camisa_maos__boca.webp",
    "pos": [
-    465,
-    232
+    462,
+    233
    ]
   }
  },
@@ -3207,8 +3207,8 @@
   "boca": {
    "arquivo": "images/rostos/favor_guto__mesa_thinking__boca.webp",
    "pos": [
-    388,
-    201
+    393,
+    211
    ]
   }
  },
@@ -4033,7 +4033,7 @@
    ]
   },
   "boca": {
-   "arquivo": "images/rostos/joaos__goleiro__boca.webp",
+   "arquivo": "images/rostos/joaos__goleiro_vinho__boca.webp",
    "pos": [
     174,
     175
@@ -4051,8 +4051,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__abraco_neutral__boca.webp",
    "pos": [
-    441,
-    220
+    444,
+    226
    ]
   }
  },
@@ -4108,8 +4108,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__cafe_olhos__boca.webp",
    "pos": [
-    409,
-    230
+    375,
+    243
    ]
   }
  },
@@ -4753,7 +4753,7 @@
   "boca": {
    "arquivo": "images/rostos/joice__quadro_neutral__boca.webp",
    "pos": [
-    458,
+    450,
     229
    ]
   }
@@ -4769,8 +4769,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__quadro_positive__boca.webp",
    "pos": [
-    457,
-    215
+    449,
+    216
    ]
   }
  },
@@ -5116,8 +5116,8 @@
   "boca": {
    "arquivo": "images/rostos/npc_roommate__preocupado__boca.webp",
    "pos": [
-    437,
-    196
+    436,
+    186
    ]
   }
  },
@@ -8337,8 +8337,8 @@
   "boca": {
    "arquivo": "images/rostos/developer_coding__bracos_cruzados__boca.webp",
    "pos": [
-    579,
-    163
+    553,
+    165
    ]
   }
  },
@@ -8353,8 +8353,8 @@
   "boca": {
    "arquivo": "images/rostos/developer_coding__panela__boca.webp",
    "pos": [
-    550,
-    163
+    528,
+    167
    ]
   }
  },
@@ -8369,8 +8369,8 @@
   "boca": {
    "arquivo": "images/rostos/joice__colher_thinking__boca.webp",
    "pos": [
-    475,
-    238
+    462,
+    241
    ]
   }
  },
@@ -8385,8 +8385,8 @@
   "boca": {
    "arquivo": "images/rostos/st_ceo__caderno_neutral__boca.webp",
    "pos": [
-    466,
-    177
+    446,
+    182
    ]
   }
  },
@@ -8401,8 +8401,8 @@
   "boca": {
    "arquivo": "images/rostos/st_ceo__caderno_thinking__boca.webp",
    "pos": [
-    459,
-    203
+    454,
+    197
    ]
   }
  },
@@ -8417,8 +8417,8 @@
   "boca": {
    "arquivo": "images/rostos/co_solicitante__campo__boca.webp",
    "pos": [
-    447,
-    465
+    443,
+    467
    ]
   }
  },
@@ -8433,8 +8433,8 @@
   "boca": {
    "arquivo": "images/rostos/co_solicitante__campo_serio__boca.webp",
    "pos": [
-    434,
-    484
+    442,
+    479
    ]
   }
  },
@@ -8449,8 +8449,8 @@
   "boca": {
    "arquivo": "images/rostos/amigo__celular__boca.webp",
    "pos": [
-    395,
-    212
+    398,
+    215
    ]
   }
  },
@@ -8465,8 +8465,8 @@
   "boca": {
    "arquivo": "images/rostos/developer_ai__mesa_serious__boca.webp",
    "pos": [
-    305,
-    252
+    308,
+    254
    ]
   }
  },
@@ -8481,8 +8481,8 @@
   "boca": {
    "arquivo": "images/rostos/developer_ai__serious__boca.webp",
    "pos": [
-    481,
-    234
+    483,
+    235
    ]
   }
  },
@@ -8513,8 +8513,8 @@
   "boca": {
    "arquivo": "images/rostos/st_ceo__notebook_serio__boca.webp",
    "pos": [
-    444,
-    194
+    420,
+    197
    ]
   }
  }

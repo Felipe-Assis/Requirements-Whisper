@@ -6,13 +6,18 @@
 | Data (-03) | SHA | O quê | Arquivos compartilhados |
 |---|---|---|---|
 | 2026-12-23 | `0daacd5b` | 179 peças de rosto refeitas (167 bocas e 12 piscadas): os lábios e o batom continuam ao falar | `game/data/rostos.json`, `game/images/rostos/`, `tools/rostos/bocas.py` |
+| 2026-12-23 | (commit seguinte ao `b994f1ae`) | 21 bocas refeitas na segunda conferência, de 33 poses pedidas pela junção | `game/data/rostos.json`, `game/images/rostos/` |
 
 - Conferidas 518 poses e 1.069 peças (a base e as branches que entram na junção). Os sprites não mudaram e nenhuma peça foi removida.
 - Os nomes dos arquivos são os mesmos: saves antigos abrem com as peças novas.
 - Duas peças de poses que só existem em `jogos-convivencia` (`co_dev/anota` e `co_qualidade/foto`) não entram nesta branch: copiar de `rostos/entrega/para-juncao/` depois da junção e trocar a "boca" das duas em `rostos.json` pelo trecho que está lá.
 - Prompts: constantes `BOCAS` e `PROMPT_OLHOS` em `tools/rostos/bocas.py` (tipos `aberta_labios`, `aberta_lisa`, `fechada_labios` e `olhos`). Imagens geradas no Codex com `tools/arte/gerar_codex.py`.
 
+- Segunda conferência, sobre `b994f1ae`: as 33 poses já tinham sido vistas na primeira, mas 21 passaram com defeito. Em 19 a boca aberta era um buraco escuro, em `joice/quadro_positive` o batom afinava e em `joaos/goleiro_vinho` sobrava o verde da outra camisa na gola (agora tem peça própria).
+
 ## Sem verificar
+
+- Na segunda conferência, uma busca automática por interior escuro apontou outras 178 poses fora da lista. Só 84 foram olhadas, em miniatura, e nada foi mudado nelas.
 
 - Só a Joice no ateliê, a Valéria séria e o Jorge na chegada foram vistos dentro do jogo. As outras peças foram conferidas ampliadas, compostas sobre o sprite.
 - Só a suíte `rostos_vivos` rodou no motor; a suíte completa fica para a junção.
