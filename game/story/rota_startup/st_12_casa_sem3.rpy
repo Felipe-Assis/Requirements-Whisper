@@ -11,8 +11,10 @@ label st_12_casa_sem3:
     with (fade if im_animacoes_ligadas() else None)
 
     "{i}Sexta à noite. O ônibus anda devagar pela praia de Botafogo, e as luzes dos prédios tremem no vidro.{/i}"
+    $ cam25_foco(0.30, 0.40, 1.08, t=8.0, desfoque=0.8)
     "{i}Uma frase da Lorena não sai da cabeça: \"dá para testar e passar com o total errado\".{/i}"
     "{i}Um requisito pode parecer certo, passar no teste e ainda assim deixar a Bia achando que perdeu dinheiro. Tudo depende do que está escrito.{/i}"
+    $ cam25_sai(1.4)
     "{i}Quando o ônibus entra no túnel, você nem tenta lançar a passagem. Melhor esperar o sinal voltar. A Bia faz isso há meses.{/i}"
     $ advance_minutes(40)
 
@@ -23,8 +25,10 @@ label st_12_casa_sem3:
 
     "{i}Em casa, você larga a mochila na cadeira e abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}"
     "{i}Na disciplina, inspeção parecia burocracia: uma lista de defeitos para decorar antes da prova.{/i}"
+    $ cam25_foco(0.60, 0.46, 1.12, t=3.0)
     "{i}Na GranaGo, cada defeito tinha um rosto. O \"muito\" do alerta era a bolsa da Bia. O RF05 incompleto era o almoço que sumia sem confirmar.{/i}"
 
+    $ cam25_sai(1.0)
     if st_escrita_concluida:
         "{i}No fim do documento está o seu rascunho, do jeito que ficou na quarta. Você relê devagar.{/i}"
         "Seu requisito:"
