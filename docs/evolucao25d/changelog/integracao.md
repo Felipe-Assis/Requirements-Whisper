@@ -44,7 +44,7 @@ A lista de lugares com camada é a do teste `cenario_frente.sem_barreira_no_rest
 
 ## Depois da base das branches (`26e1753e`)
 
-Nenhum commit de código ou arte até agora.
+- Só teste, sem mudar o jogo: `tools/test_hud_resumo.py` passa a conhecer a ilustração ativa.
 
 ## Pendências
 
