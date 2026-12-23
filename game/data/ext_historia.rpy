@@ -9,6 +9,8 @@
 image bg cafe_torre_mesa_noite = "images/planos/cafe_torre_mesa_fundo.webp"
 # A mesa da cozinha da república com o risoto servido.
 image bg cozinha_risoto_noite = "images/planos/g3/cozinha_mesa_fundo_noite.webp"
+# A mesa do coworking com o notebook virado para quem o usa, do lado de lá.
+image bg startup_mesa_visita_noite = "images/planos/startup_mesa_noite_fundo.webp"
 
 init 2 python:
     CENARIO_PLANOS["cafe_torre_mesa_noite"] = {
@@ -29,7 +31,15 @@ init 2 python:
         """Quem está perto da câmera e não é o assunto da vez."""
         return visita_foco(x, int(303 + 1270 * z), z, 5.0)
 
+# Depois de planos_startup.rpy. "tela" sai porque nada é projetado no notebook de costas.
+init 3 python:
+    CENARIO_PLANOS["startup_mesa_visita_noite"] = dict(
+        {k: v for k, v in CENARIO_PLANOS["startup_coworking_mesa_noite"].items() if k != "tela"},
+        meio="images/planos/startup_mesa_visita_meio_noite.webp")
+    CENARIO_FRENTE["startup_mesa_visita_noite"] = CENARIO_FRENTE["startup_coworking_mesa_noite"]
+
 init 21 python:
+    RW_AUDIO["bindings"]["bg startup_mesa_visita_noite"] = RW_AUDIO["bindings"]["bg startup_coworking_noite"]
     RW_AUDIO["bindings"]["bg cafe_torre_mesa_noite"] = RW_AUDIO["bindings"]["bg cafe_torre_terreo_noite"]
     RW_AUDIO["bindings"]["bg cozinha_risoto_noite"] = RW_AUDIO["bindings"]["bg favor_republica_cozinha_noite"]
 

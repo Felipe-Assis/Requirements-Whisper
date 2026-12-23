@@ -1,16 +1,17 @@
-"""Monta os planos de mesa dos encontros da semana 7: o café da torre (Kauã) e a cozinha (Joseph).
+"""Monta os planos de mesa dos encontros da semana 7: café da torre (Kauã), cozinha (Joseph) e coworking (Vinícius).
 
   python tools/cenarios/ext_historia.py <staging>
 
 Café: o fundo é um recorte do que o jogo já usa, fora de foco; a mesa vem de <staging>/cafe_torre_mesa.
 Cozinha: a mesa do favor do jantar, com o risoto de <staging>/risoto_porcao nos pratos.
+Coworking: a mesa do plano da startup com o notebook de costas para nós, porque Vinícius o usa do lado de lá.
 Prompts em docs/evolucao25d/prompts/ext-historia.json.
 """
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from planos import JOGO, TELA, sem_magenta  # noqa: E402
@@ -57,6 +58,31 @@ def cozinha(staging):
     mesa.save(JOGO / "images/planos/cozinha_risoto_meio_noite.webp", quality=92, method=6)
 
 
+def coworking():
+    mesa = Image.open(JOGO / "images/planos/startup_mesa_noite_meio.webp").convert("RGBA")
+    # A tampa cobre a tela e o teclado do notebook original. Desenhada em 4x para a borda sair lisa.
+    x0, y0, x1, y1 = 976, 508, 1302, 730
+    e = 4
+    larg, alt = (x1 - x0) * e, (y1 - y0) * e
+    topo, base = np.array((132, 122, 148)), np.array((92, 82, 108))
+    t = np.linspace(0, 1, alt)[:, None, None]
+    cor = np.broadcast_to(topo * (1 - t) + base * t, (alt, larg, 3)).astype("uint8")
+    tampa = Image.fromarray(cor).convert("RGBA")
+    forma = Image.new("L", (larg, alt))
+    ImageDraw.Draw(forma).rounded_rectangle((8, 8, larg - 9, alt - 9), 44, fill=255)
+    tampa.putalpha(forma)
+    d = ImageDraw.Draw(tampa)
+    d.line((52, 30, larg - 53, 30), fill=(182, 172, 196, 255), width=10)
+    d.rectangle((150, alt - 40, larg - 151, alt - 12), fill=(58, 50, 72, 255))
+    d.ellipse((larg // 2 - 46, alt // 2 - 66, larg // 2 + 46, alt // 2 + 26), fill=(168, 158, 184, 255))
+    d.rounded_rectangle((8, 8, larg - 9, alt - 9), 44, outline=(22, 16, 28, 255), width=14)
+    # Leve inclinação, como a do original: a base um pouco mais à esquerda que o topo.
+    tampa = tampa.transform((larg, alt), Image.AFFINE, (1, 0.05, -0.05 * alt / 2, 0, 1, 0), Image.BICUBIC)
+    mesa.alpha_composite(tampa.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0))
+    mesa.save(JOGO / "images/planos/startup_mesa_visita_meio_noite.webp", quality=92, method=6)
+
+
 if __name__ == "__main__":
+    coworking()
     cafe(Path(sys.argv[1]))
     cozinha(Path(sys.argv[1]))

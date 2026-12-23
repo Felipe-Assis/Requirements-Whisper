@@ -196,7 +196,7 @@ label joice_visita_vinicius:
     st_ceo "Você caiu do céu. Quem nunca viu é exatamente quem eu preciso. Senta! Quer água? Só tem água."
     hide screen loja_frase
     $ cam25_sai(0)
-    scene bg startup_coworking_mesa_noite
+    scene bg startup_mesa_visita_noite
     show joice campus_neutral at st_lugar("lado")
     show st_ceo mesa at st_lugar("sentada")
     with corte_com_gente

@@ -171,7 +171,7 @@ testsuite joice_visitas:
 
     testcase salvar_carregar_e_desfazer:
         parameter caso = [("saude", "joseph", "Passar lá", "segue a receita", "Este aqui, do pote", "favor_republica_cozinha_noite", "developer_coding"),
-                          ("startup", "vinicius", "Descer para abrir", "Prometer", "isso é enorme", "startup_coworking_mesa_noite", "st_ceo"),
+                          ("startup", "vinicius", "Descer para abrir", "Prometer", "isso é enorme", "startup_mesa_visita_noite", "st_ceo"),
                           ("corporativo", "kaua", "Descer para", "Descobrir", "um campo de cuidado", "cafe_torre_mesa_noite", "co_dev")]
         $ rw_jv = {"rota": caso[0], "label": "joice_visita_" + caso[1]}
         $ rw_jv_a, rw_jv_b, rw_jv_fala, rw_jv_bg, rw_jv_quem = caso[2:]
