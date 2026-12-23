@@ -71,10 +71,19 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - `rostos.json` tem 518 poses, o mesmo total da revisão. A entrega não traz a lista de nomes, então não dá para confirmar pose por pose.
 - 33 poses entraram depois de `fcbe0cea`. As duas de `para-juncao` foram revistas; as outras 31 estão no relatório da junção.
 
+## Revisão independente
+
+- Laboratório da rede: "Agora não" não cobra nem gasta a entrada. Sair no meio cobra os 30 minutos uma vez e deixa retomar no mesmo bloco. Terminar registra a atividade.
+- Só a lanterna: "Esperar a luz" sai do jogo e leva à espera no sofá, sem conquista.
+- Ateliê: montar a tela não cria mais uma pintura no save. A cor apagada inteira pela borracha sai da conta e do pedido do cliente.
+- Mapa: quem está em cada sala é calculado uma vez por desenho da tela.
+- 25 falas reescritas voltaram a apontar para os seus blocos em inglês.
+
 ## Violação de acesso do motor
 
 - Três quedas com 0xc0000005 em 23/12, às 14h04, 17h11 e 18h34 (Startup `aleatorio:7`, aos 10 s de partida).
-- As três caem no mesmo endereço de `librenpython.dll` (`0x59b834`), dentro do SDK. A causa não foi encontrada.
+- As três caem no mesmo endereço de `librenpython.dll` (`0x59b834`). Causa: no desenho por software, o motor lê fora da imagem ao reduzir um PNG que ele recortou.
+- O notebook, o alarme, a mochila e as marcas passam a ser carregados inteiros, e o recorte fica desligado quando não há placa de vídeo. Em um projeto mínimo: 4 quedas em 4 antes, nenhuma em 4 depois.
 - `campeonato` também saiu com esse código às 18h47, mas com o `faulthandler` ligado e sem registro no Windows; não conta como repetição.
 
 ## Aprendizados
