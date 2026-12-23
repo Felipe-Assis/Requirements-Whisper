@@ -17,6 +17,9 @@ label scene_8_cafe_informal:
     developer_test "E quem sabe a gente não aproveita para falar de bugs e de memes também?"
 
     # Aceitou o convite: o plano fecha no balcão.
+    hide developer_coding
+    hide developer_test
+    with dissolve
     scene bg empresa_cafe_tarde_balcao
     show developer_coding cafe neutral at cafe_lugar
     show developer_test cafe enthusiastic at cafe_lugar

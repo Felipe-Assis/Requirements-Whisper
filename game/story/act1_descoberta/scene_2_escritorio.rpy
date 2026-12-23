@@ -24,6 +24,8 @@ label scene_2_escritorio:
 
         developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software responsável pela parte de requisitos desse projeto."
         $ add_friendship_point("developer_requirements")
+        # Emily está pintada na ilustração: a figura sai antes e volta depois, para não aparecer dobrada.
+        hide developer_requirements with Dissolve(0.3)
         $ cam25_sai()
         $ cg_mostrar("s1")
         developer_requirements "Hoje vou te apresentar à equipe. Vamos conhecer quem vai te acompanhar nessa jornada?"
@@ -32,8 +34,9 @@ label scene_2_escritorio:
         "{i}Ela te conduz por um corredor até uma sala de trabalho ampla e iluminada, com computadores, quadros brancos e post-its por toda parte.{/i}"
         $ advance_minutes(2)
         # Emily fica perto; cada colega aparece onde estava trabalhando na sala.
-        show developer_requirements enthusiastic at chegada_a(620, 0.78)
         $ cg_retirar()
+        show developer_requirements enthusiastic at chegada_a(620, 0.78)
+        with Dissolve(0.3)
 
         # developer_test - animado/eficiente
         show developer_test enthusiastic at chegada_a(1120, 0.52)
@@ -104,6 +107,7 @@ label scene_2_escritorio:
 
         # developer_requirements retoma a apresentação
         # Plano próximo: a conversa se junta em volta do notebook, com a estante do NETT atrás.
+        hide developer_requirements with Dissolve(0.3)
         scene bg escritorio_chegada_perto
         show developer_quality positive at chegada_a(1560, 0.84)
         show developer_requirements recepcao at chegada_recepcao
@@ -114,6 +118,9 @@ label scene_2_escritorio:
         developer_requirements "Logo você vai participar de reuniões e poderá dar sugestões. O segredo aqui é colaboração, curiosidade e organização!"
         $ advance_minutes(4)
         # De volta ao plano aberto: ela aponta o quadro e a estante.
+        hide developer_quality
+        hide developer_requirements
+        with Dissolve(0.3)
         $ cam25_sai(0)
         scene bg escritorio_interior_tarde
         $ cena_olhar_adereco_mostrar("saude_escritorio")
