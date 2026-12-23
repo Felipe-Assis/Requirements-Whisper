@@ -59,6 +59,8 @@ testsuite retornos_continuidade:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
+        # O momento da semana 2 tem suíte própria (temas_restantes).
+        $ momentos_vistos = ["numero"]
         $ persistent.texto_maior = False
         $ _preferences.text_cps = 0
 
