@@ -190,6 +190,21 @@ testsuite hud_modal_controlado:
         assert eval rw_hm_coluna() is not None
         pause until eval not hud_fila.itens timeout 15
 
+    # No corte corporativo, os avisos das apresentações ainda na fila cobriam o rosto da mentora na CG.
+    testcase avisos_esperam_a_cg:
+        $ rw_hm_avisos(1)
+        pause 0.4
+        assert eval rw_hm_coluna() is not None
+        $ rw_hm_ids_antes = rw_hm_ids()
+        $ cg_mostrar("c1")
+        pause 4.5
+        assert eval rw_hm_coluna() is None
+        assert eval rw_hm_ids() == rw_hm_ids_antes
+        $ cg_retirar()
+        pause 0.4
+        assert eval rw_hm_coluna() is not None
+        pause until eval not hud_fila.itens timeout 15
+
     # Voos em sequência longa: o escalonamento de 0,4 s vale só entre os cartões que aparecem juntos (no
     # máximo HUD_VISIVEIS); um aviso mais atrás na fila não espera mais por causa do tamanho da fila.
     testcase voos_em_sequencia_longa_nao_acumulam_atraso:

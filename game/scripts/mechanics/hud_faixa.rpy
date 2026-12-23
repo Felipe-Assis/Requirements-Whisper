@@ -177,7 +177,8 @@ init 10 python:
     def hud_avisos_esperam():
         # Qualquer outra tela modal (currículo, portal, convite, guia, documentos...) também os faz esperar;
         # sem isso os avisos (zorder 150) cobririam os campos e o texto delas.
-        return (any(renpy.get_screen(nome) for nome in HUD_TELAS_QUE_PAUSAM)
+        # Numa CG o rosto de quem fala pode estar bem onde fica a coluna: também esperam.
+        return (bool(store.cg_ativa) or any(renpy.get_screen(nome) for nome in HUD_TELAS_QUE_PAUSAM)
                 or sala_modal_por_cima(HUD_TELAS_COM_AVISOS))
 
     # "Objetos desta sala" (favor_objetos_entrada em favores_interacao.rpy e interior_exploracao_entrada em
