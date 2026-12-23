@@ -6,6 +6,9 @@
 # aberto. Usa os ajudantes de cenarios_g1.rpy. Arte: tools/cenarios/joice.py.
 
 image bg laboratorio_monitor = "images/evolucao/campus/planos/laboratorio_monitor.webp"
+# A mesma arte de laboratorio_*_ativo. O nome próprio deixa de fora o painel da aula de testes.
+image bg laboratorio_visita_dia = bg_cobrir("images/evolucao/campus/laboratorio_dia_ativo.png")
+image bg laboratorio_visita_noite = bg_cobrir("images/evolucao/campus/laboratorio_noite_ativo.png")
 image bg joice_escrivaninha = "images/evolucao/joice/planos/escrivaninha.webp"
 image bg joice_escrivaninha_noite = "images/evolucao/joice/planos/escrivaninha_noite.webp"
 # A calçada do café já existia em arquivo e ainda não aparecia em nenhuma cena.
@@ -102,7 +105,7 @@ init 8 python:
         favor_cena_limpar()
         noite = time_period() == "noite"
         if nome == "laboratorio":
-            nome = "laboratorio_noite_ativo" if noite else "laboratorio_dia_ativo"
+            nome = "laboratorio_visita_" + ("noite" if noite else "dia")
         elif nome == "casa":
             nome = "joice_casa_" + ("noite" if noite else "dia" if game_hour < 12 else "tarde")
         elif nome == "cafe":
@@ -119,7 +122,8 @@ init 8 python:
 
 # Os planos novos soam como o lugar a que pertencem. RW_AUDIO é lido em init 20.
 init 21 python:
-    for _j_bg, _j_base in (("laboratorio_monitor", "laboratorio_dia_ativo"), ("joice_escrivaninha", "joice_casa_tarde"),
+    for _j_bg, _j_base in (("laboratorio_monitor", "laboratorio_dia_ativo"), ("laboratorio_visita_dia", "laboratorio_dia_ativo"),
+                           ("laboratorio_visita_noite", "laboratorio_noite_ativo"), ("joice_escrivaninha", "joice_casa_tarde"),
                            ("joice_escrivaninha_noite", "joice_casa_noite")):
         RW_AUDIO["bindings"]["bg " + _j_bg] = RW_AUDIO["bindings"]["bg " + _j_base]
 
@@ -160,8 +164,11 @@ screen versoes_comparar():
                     xysize (1000, 720)
                     vbox:
                         spacing 14
-                        add Transform("images/favores/artefatos/%s.webp" % _varquivo, xysize=(930, 430), fit="cover"):
-                            alt _vtexto
+                        fixed:
+                            xysize (930, 430)
+                            clipping True
+                            add Transform("images/favores/artefatos/%s.webp" % _varquivo, xsize=930, fit="contain"):
+                                alt _vtexto
                         text _vmedida style "nb_documento_titulo" size (tam + 4)
                         text _vtexto style "nb_documento_texto" size tam xmaximum 930
             textbutton _("Voltar à conversa · Esc"):

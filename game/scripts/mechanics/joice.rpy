@@ -4,8 +4,8 @@ screen joice_mensagem_abertura():
     zorder 8
     frame:
         background Solid("#f9f4e9f8")
-        padding (30, 22)
-        xalign 0.5 ypos 225
+        padding (30, 18)
+        xalign 0.5 ypos 170
         xsize 1120
         vbox:
             spacing 12
@@ -19,6 +19,7 @@ screen joice_mensagem_abertura():
                 # A foto que ela mandou: o rosto pisca e fala enquanto o áudio toca.
                 fixed:
                     xysize (430, 390)
+                    clipping True
                     add Transform("images/evolucao/joice/casa_dia.png", xysize=(430, 390), fit="cover", blur=6.0)
                     add Transform("joice selfie_neutral", crop=(60, 0, 904, 820), xysize=(430, 390))
                 add Transform("images/evolucao/joice/caderno_colecao.png", xysize=(600, 390), fit="contain") yalign 0.5

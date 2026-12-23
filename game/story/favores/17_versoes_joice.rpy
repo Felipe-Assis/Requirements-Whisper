@@ -62,7 +62,7 @@ label favor_versoes_joice_recuperar:
         "Aumentar a imagem até o tamanho que a gráfica pediu":
             $ favor_escolher("versoes_joice", "recuperar", "ampliar")
             $ versoes_mostrar("ampliada")
-            $ cam25_foco(0.86, 0.26, z=1.22, t=1.8, desfoque=0.0)
+            $ cam25_foco(0.70, 0.26, z=1.12, t=1.8, desfoque=0.0)
             "{i}Numa cópia de teste, vocês pedem 7016 pontos de largura. O número sobe na hora. O laço continua borrado, só que agora enorme.{/i}"
             joice "O programa inventou o que faltava. E inventou com preguiça."
             "{i}Ampliar só mistura os pontos que sobraram. O detalhe que a redução jogou fora não está mais neles.{/i}"
@@ -72,7 +72,7 @@ label favor_versoes_joice_recuperar:
         "Copiar a pasta do pen drive por cima e trocar tudo de uma vez":
             $ favor_escolher("versoes_joice", "recuperar", "pendrive")
             $ versoes_mostrar("pendrive")
-            $ cam25_foco(0.86, 0.26, z=1.22, t=1.8, desfoque=0.0)
+            $ cam25_foco(0.70, 0.26, z=1.12, t=1.8, desfoque=0.0)
             "{i}Antes de colar, aparece um aviso: 14 arquivos têm o mesmo nome, e 9 deles são mais novos na pasta do que no pen drive.{/i}"
             $ cam25_foco(0.40, 0.28, z=1.12, t=1.8)
             joice "Nove. São os moldes desta semana. Eu ia salvar um desenho e perder o resto."
@@ -90,6 +90,8 @@ label favor_versoes_joice_recuperar:
     joice "E a nuvem, então? Conta ou não conta como cópia?"
     "{i}Você explica que a sincronização leva tudo, inclusive o engano e o arquivo apagado. O histórico ajuda, mas costuma ter prazo. Por isso muita gente guarda três cópias, em dois tipos de aparelho, com uma delas longe de casa.{/i}"
     joice "Notebook, nuvem e um HD que não more na mesma mochila que o notebook. Dá para fazer. Agora preciso lembrar de copiar."
+    # Ela vai para o canto do quadro: o menu não cobre o rosto.
+    $ cam25_foco(0.66, 0.30, z=1.14, t=1.6)
     menu (tipo="conversa"):
         "Combinar um dia fixo, com lembrete no celular":
             $ favor_escolher("versoes_joice", "rotina", "dia")
@@ -187,7 +189,7 @@ label favor_versoes_joice_recados:
     $ cam25_foco(0.80, 0.42, z=1.16, t=2.2, desfoque=0.0)
     "{i}Ela passa o recado do bloco para a tela e confere em voz baixa.{/i}"
     show joice escrivaninha_neutral
-    $ cam25_foco(0.46, 0.32, z=1.14, t=2.2)
+    $ cam25_foco(0.60, 0.32, z=1.10, t=2.2)
     joice "No seu estágio vocês fazem isso também?"
     if current_route() == "saude":
         "{i}Você conta que cada mudança no sistema da clínica leva um recado desses, a mensagem de commit. Quando uma pergunta do cadastro muda, quem chega depois lê o motivo antes de mexer.{/i}"
