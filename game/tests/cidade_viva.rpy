@@ -112,6 +112,52 @@ testsuite cidade_viva:
         assert eval renpy.showing("bg aceleradora_exterior_noite")
         assert eval cidade_mostrar("interno", "casarao") is None
 
+    testcase cartao_da_semana_reveza_o_fundo:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ chosen_job = rota
+        $ set_time(9, 0)
+        python:
+            rw_cv_fundo = im_cena_semana_seguinte(rota, 3)[2]
+            rw_cv_quatro = [cidade_cartao(rw_cv_fundo) for _i in range(4)]
+            assert None in rw_cv_quatro[:3] and len(set(rw_cv_quatro[:3])) == 3 and rw_cv_quatro[3] == rw_cv_quatro[0], rw_cv_quatro
+            assert all([CIDADE_PLANOS[p]["lugar"] == CIDADE_TRABALHO[rota] for p in rw_cv_quatro if p])
+            assert cidade_cartao("quarto_manha") is None
+
+    testcase chuva_do_mapa_so_na_semana_de_joice:
+        python:
+            for rw_cv_s, rw_cv_para, rw_cv_chove in ((5, "casa_joice", True), (4, "casa_joice", False), (5, "casarao", False)):
+                store.im_semana_atual = rw_cv_s
+                assert cidade_chove_no_mapa({"de": "torre_vertice", "para": rw_cv_para}) == rw_cv_chove, (rw_cv_s, rw_cv_para, store.im_semana_atual)
+                assert cidade_do_mapa("metro", "tarde", chuva=True), cidade_opcoes("metro", luz="tarde", chuva=True)
+                rw_cv_m = im_trajeto_lugares("torre_vertice", rw_cv_para)[1]
+                rw_cv_d = {"meio": rw_cv_m, "hora_fim": 15 * 60, "de": "torre_vertice", "para": rw_cv_para, "imagem": None}
+                rw_cv_v = [im_preparar_variante(dict(rw_cv_d)) for _i in range(4)]
+                assert all(["chuva" in v for v in rw_cv_v]) == rw_cv_chove and any(["chuva" in v for v in rw_cv_v]) == rw_cv_chove, (rw_cv_s, rw_cv_para, rw_cv_v)
+            store.im_semana_atual = 0
+
+    # Cada passagem posta na história: a figura certa, e a cena seguinte sem sobra dela.
+    testcase passagens_da_historia:
+        parameter caso = [
+            ("saude", "scene_6_entrevista_stakeholders", (11, 45), ["instituto_corredor"], "No Instituto, uma secretária"),
+            ("saude", "scene_10_criacao_casos_uso", (21, 0), ["predio_manha_gente"], "Quinta-feira da semana 3"),
+            ("saude", "scene_18_2_codificacao_final", (19, 40), ["predio_manha_gente"], "Depois de uma boa noite"),
+            ("startup", "st_02_reuniao_ciclo", (11, 30), ["casarao_manha_gente"], "Quarta-feira, dez da manhã"),
+            ("startup", "st_11_inspecao", (21, 0), ["casarao_tarde_gente"], "Quarta à tarde"),
+            ("startup", "st_14_comemoracao", (18, 0), ["casarao_noite_gente"], "Às seis, você sobe"),
+            ("corporativo", "co_05_entrevista", (17, 30), ["torre_manha_gente"], "Quarta-feira, 10h"),
+            ("corporativo", "co_10_almoco", (11, 0), ["torre_elevador"], "Terça-feira, meio-dia e meia"),
+            ("corporativo", "co_16b_incidente", (17, 0), ["metro_entrada_manha"], "Quinta-feira, sete e dez"),
+            ("corporativo", "co_18_implantacao_avaliacao", (22, 50), ["torre_noite_gente"], "Semana 8. Sexta-feira, 23h30")]
+        parameter movimento = [True, False]
+        $ persistent.vida_movimento = movimento
+        $ _preferences.transitions = 2 if movimento else 0
+        $ chosen_job = caso[0]
+        $ set_time(*caso[2])
+        run Jump(caso[1])
+        advance until expression caso[4]
+        assert eval cidade_vistos and cidade_vistos[-1] in caso[3] and len(cidade_vistos) <= 2
+        assert eval not (renpy.get_attributes("bg") or ("",))[0].startswith("cidade_")
+
 # Fotos para olhar: RW_EV_DIR recebe os PNG; RW_CV_IDS escolhe os planos e
 # RW_CV_TEMPOS, os segundos de cada quadro (padrão: um quadro a 1,6 s, com a narração).
 label rw_cv_fotos:
@@ -151,3 +197,78 @@ testsuite cidade_viva_fotos:
         $ persistent.vida_movimento = True
         run Jump("rw_cv_fotos")
         pause until "Fim das fotos." timeout 900
+
+# Antes e depois nas cenas: cada caso fotografa a passagem e a abertura que antes vinha direto.
+label rw_cv_cartao(semana):
+    scene bg quarto_noite
+    call im_ponto_parada(semana)
+    return
+
+testsuite cidade_viva_cenas:
+    enabled False
+    testcase cena:
+        parameter caso = [
+            ("saude", "scene_5_preparacao_entrevista", (9, 0), [("Vocês atravessam", 1), ("Alguns minutos depois", 2)]),
+            ("saude", "scene_6_entrevista_stakeholders", (11, 45), [("ambulatório", 1), ("uma secretária leva", 2)]),
+            ("saude", "scene_10_criacao_casos_uso", (21, 0), [("{i}", 1), ("Na entrada do prédio", 2), ("Quinta-feira da semana 3", 3)]),
+            ("saude", "scene_18_2_codificacao_final", (19, 40), [("Na entrada do prédio", 1), ("boa noite de sono", 2)]),
+            ("startup", "st_02_reuniao_ciclo", (11, 30), [("{i}", 1), ("portão verde", 2), ("Quarta-feira, dez", 3)]),
+            ("startup", "st_07_social", (17, 0), [("sobe a rua até o ponto", 1), ("se constrói no intervalo", 2)]),
+            ("startup", "st_11_inspecao", (21, 0), [("amarelo do casarão", 1), ("Quarta à tarde", 2)]),
+            ("startup", "st_14_comemoracao", (18, 0), [("Da calçada", 1), ("Às seis, você sobe", 2)]),
+            ("corporativo", "co_05_entrevista", (17, 30), [("{i}", 1), ("Na porta da torre", 2), ("Quarta-feira, 10h", 3)]),
+            ("corporativo", "co_10_almoco", (11, 0), [("o elevador para", 1), ("Terça-feira, meio-dia", 2)]),
+            ("corporativo", "co_16b_incidente", (17, 0), [("Seis e meia", 1), ("sete e dez", 2)]),
+            ("corporativo", "co_18_implantacao_avaliacao", (22, 50), [("a torre parece dormir", 1), ("Semana 8. Sexta", 2)])]
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 120
+            renpy.set_physical_size((1920, 1080))
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ cg_retirar(animar=False)
+        run Hide("quarto_ambiente")
+        $ _preferences.text_cps = 0
+        $ _preferences.transitions = 2
+        $ persistent.vida_movimento = True
+        $ player_name = "Alex"
+        $ chosen_job = caso[0]
+        $ set_time(*caso[2])
+        run Jump(caso[1])
+        if eval len(caso[3]) > 0:
+            advance until eval renpy.get_screen("say") and caso[3][0][0] in renpy.get_screen("say").scope["what"]
+            pause 1.8
+            $ ev_foto("%s_%d" % (caso[1], caso[3][0][1]))
+        if eval len(caso[3]) > 1:
+            advance until eval renpy.get_screen("say") and caso[3][1][0] in renpy.get_screen("say").scope["what"]
+            pause 1.8
+            $ ev_foto("%s_%d" % (caso[1], caso[3][1][1]))
+        if eval len(caso[3]) > 2:
+            advance until eval renpy.get_screen("say") and caso[3][2][0] in renpy.get_screen("say").scope["what"]
+            pause 1.8
+            $ ev_foto("%s_%d" % (caso[1], caso[3][2][1]))
+
+    testcase cartao:
+        parameter rota = ["saude", "startup", "corporativo"]
+        python hide:
+            renpy.set_physical_size((1920, 1080))
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ cg_retirar(animar=False)
+        run Hide("quarto_ambiente")
+        $ _preferences.transitions = 2
+        $ persistent.vida_movimento = True
+        $ chosen_job = rota
+        $ set_time(9, 0)
+        run Call("im_indicador_dia", "segunda", 4, im_cena_semana_seguinte(rota, 3)[2], "Escritório")
+        pause until screen "im_indicador_dia"
+        pause 1.5
+        $ ev_foto("cartao_" + rota)
+        keysym "K_RETURN"
+        pause until not screen "im_indicador_dia"

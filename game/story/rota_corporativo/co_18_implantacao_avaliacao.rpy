@@ -11,6 +11,9 @@ label co_18_implantacao_avaliacao:
     $ set_time(23, 30)
 
     play music music_office_concentrated_2 fadein 1.0
+    $ cidade_mostrar("fachada", "torre_vertice")
+    with cidade_corte()
+    "{i}Por fora, a torre parece dormir. O vigia acha seu nome na lista da janela de mudança e libera a entrada.{/i}"
     scene bg compasso_escritorio_noite_ocupado
     with fade
     $ cg_mostrar("c3")

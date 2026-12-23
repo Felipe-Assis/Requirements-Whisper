@@ -553,8 +553,13 @@ init python:
         periodo = cenario_periodo(desl["hora_fim"])
         nomes = {("onibus", False): "onibus_dia_azul", ("onibus", True): "onibus_noite_vermelho",
                  ("metro", False): "metro_dia_plataforma", ("metro", True): "metro_noite_vagao"}
-        candidatas = [desl.get("imagem")] + cidade_do_mapa(meio, periodo, desl.get("de"), desl.get("para"))
-        if (meio, False) in nomes:
+        de, para = desl.get("de"), desl.get("para")
+        # Com chuva entram só os planos de chuva; sem nenhum para a hora, valem os de sempre.
+        candidatas = cidade_do_mapa(meio, periodo, de, para, chuva=True) if cidade_chove_no_mapa(desl) else []
+        chove = bool(candidatas)
+        if not chove:
+            candidatas = [desl.get("imagem")] + cidade_do_mapa(meio, periodo, de, para)
+        if (meio, False) in nomes and not chove:
             candidatas.insert(0, "images/evolucao/jogabilidade/transicoes/" + nomes[(meio, periodo == "noite")] + ".png")
         candidatas = [p for p in candidatas if p and disponivel(p)]
         if candidatas:

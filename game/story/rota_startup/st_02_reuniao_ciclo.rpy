@@ -1,6 +1,8 @@
 label st_02_reuniao_ciclo:
     # Equipe inteira na sala; stakeholders ainda não são contatos.
     $ set_available()
+    $ set_time(9, 30)
+    call cidade_trajeto("republica", "casarao") from _cv_st_quarta
     $ set_time(10, 0)
 
     play music music_office_concentrated_1 fadein 1.0

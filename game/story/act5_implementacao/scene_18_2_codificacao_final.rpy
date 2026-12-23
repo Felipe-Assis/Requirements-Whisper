@@ -1,5 +1,7 @@
 label scene_18_2_codificacao_final:
     play music music_office_concentrated_2 fadein 1.0
+    $ set_time(7, 50)
+    call cidade_passagem("fachada", "predio_projeto") from _cv_sa_manha_seguinte
     scene bg escritorio_interior_manha_ocupado
     with dissolve
 

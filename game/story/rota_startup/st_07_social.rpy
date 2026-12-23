@@ -132,6 +132,8 @@ label st_07_social:
     scene expression cenario_cobrir(cenario_fachada("casarao")) as bg
     with fade
     "{i}Você sobe a rua até o ponto de ônibus. A semana foi de post-its, entrevista e números, mas o que fica na cabeça é a risada dos dois na mesinha da janela.{/i}"
+    $ cidade_mostrar("calcada", de="casarao", para="casarao")
+    with cidade_corte()
     "{i}Na GranaGo, pelo jeito, a equipe também se constrói no intervalo.{/i}"
 
     return

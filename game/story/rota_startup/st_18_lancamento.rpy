@@ -169,6 +169,7 @@ label st_18_lancamento:
 
     $ localidades_conteudo_limpar()
     $ set_time(15, 0)
+    call cidade_passagem("fachada", "aceleradora") from _cv_st_aceleradora
     scene bg demo_day_auditorio
     $ demoday_telao("marca")
     with (fade if im_animacoes_ligadas() else None)

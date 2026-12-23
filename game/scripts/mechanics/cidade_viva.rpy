@@ -8,8 +8,8 @@
 #     $ cidade_mostrar("fachada", "casarao")
 #     with cidade_corte()
 #     "{i}Às nove, você empurra o portão do casarão.{/i}"
-# Corredor, escada ou elevador, entre a rua e a sala:
-#     $ cidade_mostrar("interno", "torre_vertice")
+# Um plano só, com a narração pronta (corredor, escada, elevador ou fachada):
+#     call cidade_passagem("interno", "torre_vertice") from _cv_co_10
 #
 # Nada aqui mexe no relógio, na energia nem no tempo livre. O plano sai do horário
 # do jogo; entre os que servem, entra o visto há mais tempo. "chuva" é da cena:
@@ -53,11 +53,11 @@ init python:
         nome = _cidade_nome(plano)
         store.cidade_vistos = [v for v in store.cidade_vistos if v != nome] + [nome]
 
-    def cidade_do_mapa(meio, luz, de=None, para=None):
+    def cidade_do_mapa(meio, luz, de=None, para=None, chuva=False):
         """Artes para a tela de deslocamento do tempo livre (im_preparar_variante)."""
         if meio in ("elevador", "escada"):
             return [cidade_arquivo(p) for p in cidade_opcoes("interno", para, luz=luz)] if para else []
-        return [cidade_arquivo(p) for p in cidade_opcoes(meio, luz=luz, de=de, para=para)]
+        return [cidade_arquivo(p) for p in cidade_opcoes(meio, luz=luz, de=de, para=para, chuva=chuva)]
 
     def cidade_mostrar(tipo, lugar=None, chuva=False, luz=None, de=None, para=None):
         """Põe o plano na tela como fundo e devolve o id. Sem plano para a hora, usa a fachada de sempre."""
@@ -65,14 +65,38 @@ init python:
         fachada = cenario_fachada(lugar) if pid is None and tipo == "fachada" else None
         if pid is None and not fachada:
             return None
-        cam25_sai(0)
-        renpy.scene()
         if fachada:
+            cam25_sai(0)
+            renpy.scene()
             renpy.show("bg " + fachada.rsplit("/", 1)[-1][:-4], what=cenario_cobrir(fachada))
             return None
+        return cidade_mostrar_plano(pid)
+
+    def cidade_mostrar_plano(pid):
+        """Um plano escolhido pela cena, pelo id."""
+        cam25_sai(0)
+        renpy.scene()
         renpy.show("bg cidade_" + pid)
         cidade_viu(pid)
         return pid
+
+    CIDADE_TRABALHO = {"saude": "predio_projeto", "startup": "casarao", "corporativo": "torre_vertice"}
+
+    def cidade_cartao(fundo):
+        """Plano do cartão que abre a semana: fachada, corredor ou None (a sala de sempre), em rodízio."""
+        if fundo.startswith("campus_"):
+            return cidade_escolher("campus")
+        if not fundo.startswith(("escritorio_", "startup_", "casarao_", "torre_", "compasso_")):
+            return None
+        lugar = CIDADE_TRABALHO[current_route()]
+        pid = cidade_mais_antiga(cidade_opcoes("fachada", lugar) + cidade_opcoes("interno", lugar) + [fundo])
+        cidade_viu(pid)
+        return pid if pid != fundo else None
+
+    def cidade_chove_no_mapa(desl):
+        """Na semana de chuva da rotina de Joice, chove no caminho da casa dela."""
+        return ("casa_joice" in (desl.get("de"), desl.get("para"))
+                and JOICE_ROTINA.get(store.im_semana_atual, {}).get("roupa") == "chuva")
 
     def cidade_corte():
         return fade if im_transicoes_ligadas() else None
@@ -87,6 +111,18 @@ init python:
 
     CIDADE_SOM_SAIDA = {"metro": "audio/local/sfx/metro_door.wav", "onibus": "audio/local/sfx/bus_door.wav",
                         "calcada": "audio/local/sfx/walk_sidewalk.wav", "campus": "audio/local/sfx/walk_campus.wav"}
+
+
+label cidade_passagem(tipo, lugar, fala=None, chuva=False):
+    $ renpy.dynamic("cd_plano", "cd_texto")
+    $ cd_plano = cidade_mostrar(tipo, lugar, chuva=chuva)
+    if cd_plano or fala:
+        with cidade_corte()
+        $ cd_texto = fala or cidade_fala(cd_plano)
+        if cd_plano:
+            $ cidade_contar(cd_plano)
+        "{i}[cd_texto!ti]{/i}"
+    return
 
 
 label cidade_trajeto(de, para, fala=None, chegada=None, chuva=False):
