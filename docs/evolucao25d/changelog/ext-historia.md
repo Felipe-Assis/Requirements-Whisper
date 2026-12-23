@@ -56,7 +56,7 @@ de antes destas cenas, e cada desfecho tem uma fala para esse caso.
 
 ## Não verificado
 
-- Texto maior: testado sem travar nos três encontros, mas sem captura olhada.
+- Texto maior: a cozinha foi vista em captura e cabe; Vinícius e Kauã foram testados sem travar, mas sem captura olhada.
 - Som ouvido por uma pessoa e revisão independente do código.
 - Junção com a versão mais nova de `ext-celular`.
 
