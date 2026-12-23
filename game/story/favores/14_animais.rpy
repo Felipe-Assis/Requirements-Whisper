@@ -6,36 +6,55 @@ label favor_historia_animais(etapa="preparar"):
     $ fh_cena_antes = favor_cena_guardar()
     call favor_historia_animais_cena(etapa) from _favor_historia_animais_cena
     $ fh_cena_ok = _return
+    $ cam25_corta()
     $ favor_cena_restaurar(fh_cena_antes)
     return fh_cena_ok
 
 label favor_historia_animais_cena(etapa="preparar"):
     $ set_available("all")
-    $ favor_historia_pessoa("bento", "retorno_neutral" if etapa in ("retorno", "continuidade") else "neutral")
-    # Pingo no chão, à esquerda de Bento, na pose da ação real e em escala de cão ao lado de uma pessoa.
     if etapa in ("preparar", "retorno"):
-        show favor_animal pingo_deitado at favor_chao(480, 700, 0.20)
+        # A sala vista de cima: Pingo na almofada, fora da passagem, e a mesa dos folhetos.
+        # No retorno a câmera abre em quem dorme e só depois chega em quem fala.
+        $ g2_corte("animais_sala", foco=(0.28, 0.54, 1.16) if etapa == "retorno" else None)
+        $ g2_animal("pingo_deitado", 520, 736, 0.22)
+        if etapa == "preparar":
+            $ g2_bento("neutral")
+        else:
+            $ g2_bento("retorno_neutral", 1330, 1110, 0.63, zorder=42)
+            $ g2_cam25_animal(0.28, 0.54, 1.16, t=0)
+        with g2_entra
+        if etapa == "retorno":
+            $ g2_cam25_animal(0.62, 0.36, 1.05, t=3.4)
     elif etapa == "continuidade":
-        show favor_animal pingo_sentado at favor_chao(790, 688, 0.12)
+        $ favor_historia_pessoa("bento", "retorno_neutral")
+        # Pingo espera na porta, no chão do patamar, menor por estar longe.
+        $ g2_animal("pingo_sentado", 790, 688, 0.12)
+        $ g2_cam25_animal(0.42, 0.42, 1.06, t=3.0)
     if etapa == "preparar":
+        $ g2_cam25_animal(0.36, 0.46, 1.08, t=4.0)
         "{i}No plantão do Pátio Animal, Bento endireita os folhetos. Pingo, seu cão caramelo, dorme fora da passagem. Uma orelha se mexe quando a cadeira range.{/i}"
-        $ favor_historia_pessoa("bento", "positive")
+        $ g2_bento("positive")
+        $ g2_cam25_animal(0.66, 0.36, 1.08, t=1.8)
         favor_bento "Trabalha meio período. Uma orelha por vez. Não é ele na página: esse já mora comigo e acha que o sofá também."
         call convivencia_trocar_contato("favor_bento")
-        $ favor_historia_pessoa("bento", "neutral")
-        $ favor_historia_pessoa("bento", "thinking")
+        $ g2_bento("thinking")
+        $ g2_cam25_animal(0.92, 0.62, 1.16, t=2.0)
         favor_bento "Na foto é Jujuba, acolhida por alguém da equipe enquanto procuram um próximo lar. A foto parece lamber a tela; meu texto parece dar bronca."
-        $ favor_historia_pessoa("bento", "neutral")
+        $ g2_bento("neutral")
+        $ g2_cam25_animal(0.72, 0.32, 1.12, t=1.8)
         favor_bento "Me ajuda quarenta e cinco minutos? Queria dar vontade de conhecer e de perguntar."
         call favor_historia_convite("animais")
         if not _return:
             favor_bento "Tudo bem. Quando voltar, a gente confere o que continua atual nas notas."
             return False
         call screen favor_folha(_("Jujuba fora da pose"), [(_("Uma observação"), _("Gosta de buscar a bola em alguns momentos com pessoas conhecidas.")), (_("Aproximação"), _("Demora a se aproximar de pessoas novas. A foto foi feita por alguém que ela já conhece.")), (_("Pergunta aberta"), _("Convivência com outros animais ainda precisa ser conversada e avaliada pela equipe.")), (_("Como conhecer"), _("Conversar com Bento no plantão e combinar um encontro acompanhado. Endereço de acolhimento e dados de interessados não aparecem."))], origem=_("Notas revisadas pela equipe · não são garantia para qualquer casa"), imagem=favor_historia_asset("jujuba_fotos", "artefatos"))
-        $ cg_mostrar("favor_animais")
+        $ g2_cg("favor_animais")
         "{i}Pingo estica a pata. Bento recua a cadeira para deixar espaço e só então continua.{/i}"
         favor_bento "Algumas pessoas chegam querendo escolher no minuto. Outras acham que precisam saber tudo antes de perguntar. Queria um meio do caminho."
         $ cg_retirar()
+        $ g2_animal("pingo_deitado", 520, 736, 0.22)
+        $ g2_bento("neutral")
+        with g2_entra
         call screen favor_folha(_("Apresentar sem apertar o passo"), [(_("Informações que permanecem visíveis"), _("Aproximação gradual; convivência ainda a conversar; primeiro encontro acompanhado."))], [("rotina", _("Começar por um pouco do dia de Jujuba"), _("Foto junto da bola → observações → pergunta aberta → combinar conversa com a equipe. O retrato de focinho fica depois.")), ("encontro", _("Começar pelo convite a um encontro acompanhado"), _("Venha conversar sobre conhecer Jujuba → rotina → aproximação gradual → pergunta sobre outros animais."))], origem=_("Página local · sem envio, cobrança ou adoção"), imagem=favor_historia_asset("bento_folhetos", "artefatos"))
         if _return is False:
             return False
@@ -53,7 +72,11 @@ label favor_historia_animais_cena(etapa="preparar"):
         if _return is False:
             return False
         $ favor_escolher("animais", "apresentacao_revisada", True)
+        $ g2_bento("positive")
+        $ g2_cam25_animal(0.74, 0.32, 1.10, t=1.6)
         favor_bento "Agora reconheço a Jujuba e reconheço a conversa."
+        $ g2_bento("neutral")
+        $ g2_cam25_animal(0.42, 0.46, 1.08, t=2.2)
         menu (tipo="conversa"):
             "Deixar Pingo descansar":
                 $ favor_escolher("animais", "pingo", "descanso")
@@ -75,18 +98,26 @@ label favor_historia_animais_cena(etapa="preparar"):
             call convivencia_trocar_contato("favor_bento")
         else:
             favor_bento "Alguém perguntou como funciona conhecer a Jujuba. Ainda pensa no horário. Combinamos conversar de novo, não uma chegada surpresa."
-        $ favor_historia_pessoa("bento", "retorno_thinking")
+        $ g2_bento("retorno_thinking", 1330, 1110, 0.63, zorder=42)
+        $ g2_cam25_animal(0.62, 0.34, 1.07, t=2.4)
         favor_bento "A pergunta sobre outros animais continua. Não vou preencher só para o cartaz parecer pronto."
         favor_bento "E ela segue no lar temporário, com a equipe. Hoje ninguém levou bicho nenhum, só ideia."
-        $ favor_historia_pessoa("bento", "retorno_neutral")
+        $ g2_bento("retorno_neutral", 1330, 1110, 0.63, zorder=42)
         if favor_historia_valor("animais", "pingo") == "foto_autorizada":
+            $ g2_cam25_animal(0.28, 0.54, 1.16, t=2.4)
             favor_bento "A foto ficou a cara da despedida. Ele dormiu até eu guardar os folhetos."
         else:
+            $ g2_cam25_animal(0.28, 0.54, 1.16, t=2.4)
             favor_bento "Pingo dormiu enquanto guardava tudo. A pausa venceu."
+        # A cadeira vai para perto da almofada, longe dos folhetos.
+        $ g2_corte()
+        $ g2_animal("pingo_deitado", 520, 736, 0.22)
+        $ g2_bento_pose("bento_sentado", g2_bento_cadeira, zorder=42)
+        $ g2_cam25_animal(0.38, 0.46, 1.10, t=2.4)
+        with g2_entra
         "{i}Bento deixa os papéis que insistem em abrir e puxa uma cadeira.{/i}"
-        $ favor_historia_pessoa("bento", "retorno_positive")
+        $ g2_cam25_animal(0.14, 0.44, 1.18, t=2.6)
         favor_bento "Hoje quem precisava aprender a sentar um pouco era eu."
-        $ favor_historia_pessoa("bento", "retorno_neutral")
         $ favor_retornar("animais", "retorno")
         $ favor_concluir("animais", "apresentacao_e_devolutiva")
         call favor_historia_presente("animais", "bento_caderno_campo", _("Bento oferece um caderno de campo com orientações de primeiro contato e folhas em branco. Não contém dados privados nem fotos recusadas."))
@@ -94,25 +125,32 @@ label favor_historia_animais_cena(etapa="preparar"):
     elif etapa == "continuidade":
         favor_bento "O horário está combinado. Agora falta perguntar para o único que não usa agenda."
         call convivencia_trocar_contato("favor_bento")
+        $ g2_cam25_animal(0.42, 0.50, 1.11, t=2.4)
         "{i}Pingo levanta ao ver Bento com a guia e caminha até a porta. O passeio começa na rua de acesso do centro.{/i}"
         menu (tipo="conversa"):
             "Caminhar junto, deixando Bento segurar a guia":
+                call g2_passeio_na_rua from _g2_passeio_na_rua
                 "{i}Pingo para no mesmo canto duas vezes. Bento espera antes de seguir.{/i}"
                 $ favor_escolher("animais", "passeio", "caminhar")
             "Observar um pequeno trecho e voltar mais cedo":
+                call g2_passeio_na_rua from _g2_passeio_na_rua_1
                 "{i}Você acompanha o primeiro trecho e combina a volta. Bento mantém a guia e o ritmo de Pingo.{/i}"
                 $ favor_escolher("animais", "passeio", "curto")
             "Preferir conversar no banco":
                 favor_bento "Também cabe. A volta com ele faço depois; não vou registrar passeio seu por ter vindo conversar."
                 $ favor_escolher("animais", "passeio", "banco")
-        # O passeio só aparece se aconteceu: ao escolher o banco, Pingo fica descansando. Na entrada ele fica no
-        # patamar diante da porta, onde o chão é real (nunca sobre o gradil, a mureta ou o portão), menor por estar mais longe.
-        if favor_historia_valor("animais", "passeio") != "banco":
-            show favor_animal pingo_guia at favor_chao(790, 688, 0.15)
+        # O passeio só aparece se aconteceu: ao escolher o banco, Pingo fica descansando na porta.
+        if favor_historia_valor("animais", "passeio") == "banco":
+            $ g2_animal("pingo_deitado", 790, 688, 0.13)
+            $ g2_cam25_animal(0.70, 0.40, 1.06, t=2.4)
         else:
-            show favor_animal pingo_deitado at favor_chao(790, 688, 0.13)
-        if favor_historia_valor("animais", "passeio") != "banco":
+            # Um save antigo pode voltar aqui ainda com o fundo da porta.
+            $ g2_corte(None if plano_nome().startswith("pontes_rua") else "pontes_rua")
+            $ g2_bento_pose("bento_passeio", g2_passeio_perto)
+            $ cam25_foco(0.60, 0.40, 1.04, t=2.4)
+            with g2_entra
             favor_bento "Acho que o passeio dele tem capítulos. Sempre relê esse canto."
+            $ cam25_foco(0.48, 0.52, 1.14, t=2.6)
             favor_bento "Ele volta pra casa comigo, claro. Hoje você só veio de acompanhante."
             if favor_historia_valor("animais", "presente_bento_caderno_campo"):
                 menu (tipo="conversa"):
@@ -124,3 +162,11 @@ label favor_historia_animais_cena(etapa="preparar"):
     $ renpy.hide("favor_pessoa")
     $ renpy.hide("favor_banco")
     return True
+
+# A calçada de acesso: Bento e Pingo inteiros, ligados pela guia.
+label g2_passeio_na_rua:
+    $ g2_corte("pontes_rua")
+    $ g2_bento_pose("bento_passeio", g2_passeio_longe)
+    $ cam25_foco(0.52, 0.46, 1.06, t=3.0)
+    with g2_entra
+    return
