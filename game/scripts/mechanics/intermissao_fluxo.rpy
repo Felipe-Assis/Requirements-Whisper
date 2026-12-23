@@ -101,19 +101,24 @@ label im_executar(semana, valor):
         call favor_executar(im_op) from _im_executar_favor
         return
     call im_deslocar(im_op) from _im_deslocar_acao
-    $ im_pagar_acao(im_op)
+    # O painel da rede só cobra se a pessoa jogar (ver rede_acertar_conta).
+    if im_op["acao"] != "laboratorio_rede":
+        $ im_pagar_acao(im_op)
     $ im_mostrar_local(im_op)
     $ renpy.dynamic("im_cenario_clinico")
     $ im_cenario_clinico = cenario_clinico(im_op)
     if im_cenario_clinico:
         $ cenario_exibir(im_cenario_clinico)
     call expression im_label_conteudo(im_op) from _im_conteudo_acao
+    $ renpy.dynamic("im_valeu")
+    $ im_valeu = im_op["acao"] != "laboratorio_rede" or rede_acertar_conta(im_op, _return)
     if im_cenario_clinico:
         $ im_mostrar_local(im_op)
     call npc_retornos_oferecer(im_op) from _im_retornos_pessoas
     call interior_retornos_oferecer(im_op) from _im_retornos_exploracao
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, semana))
-    $ im_aplicar_recompensa(im_op)
+    if im_valeu:
+        $ im_aplicar_recompensa(im_op)
     if im_op["acao"] in ("conversar", "mentoria") and im_op["alvo"] == AGENDA_MENTORES[current_route()]:
         call agenda_conversa(agenda_semana_visivel()) from _agenda_conversa_mentor
     return

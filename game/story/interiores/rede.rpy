@@ -121,18 +121,21 @@ label cenario_laboratorio_rede:
         favor_helena "{b}Você é a seta.{/b} Seu tiro de luz afasta o invasor por um momento. Quem segura são as camadas. {b}Feche a saída.{/b}"
         $ cam25_sai(0)
     call rede_jogar from _rede_jogar_laboratorio
+    $ renpy.dynamic("rede_saida")
+    $ rede_saida = _return
     $ renpy.hide("favor_pessoa")
     $ cenario_voltar_campus()
-    return
+    return rede_saida
 
 # Laço do jogo: cada volta é um ponto de save e de rollback.
+# Devolve "nao" (recusou), "parou" (saiu no meio) ou "fim".
 label rede_jogar:
     $ renpy.dynamic("rw_audio_activity")
     $ rw_audio_activity = "servidores"
     window hide
     call screen rede_escolha
     if _return == "sair":
-        return
+        return "nao"
     if _return == "continuar":
         $ rede_entra_sala()
         $ rede_confere()
@@ -153,4 +156,5 @@ label rede_sair:
     $ RedeTeclas.solta()
     if rede["fase"] == "fim":
         $ rede = None
-    return
+        return "fim"
+    return "parou"

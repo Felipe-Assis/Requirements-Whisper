@@ -732,6 +732,8 @@ init python:
 
     def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco):
         base = favor_base(alvo) if acao == "favor" else IM_ACOES[acao]
+        if acao == "laboratorio_rede" and im_acao_paga(["acao", poi, acao, alvo], semana, rota):
+            base = dict(base, min=0)
         desl = im_trajeto(store.im_local, poi, rota)
         minutos = base["min"] + desl["minutos"]
         e = base["energia"]
@@ -850,6 +852,9 @@ init python:
                 return o
         renpy.log("im_preparar: opção indisponível %r" % (valor,))
         return None
+
+    def im_acao_paga(valor, semana=None, rota=None):
+        return list(valor) in (im_registro_bloco(semana, rota, criar=False) or {}).get("pagas", [])
 
     def im_pagar_acao(op):
         """O mesmo registro protege custo e recompensa contra repetição."""

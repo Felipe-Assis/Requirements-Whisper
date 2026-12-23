@@ -721,6 +721,17 @@ init python:
         """Fica no laboratório depois do convite. Save da semana 8 sem convite também entra."""
         return store.rede_convite is not None or store.im_semana_atual >= 8
 
+    def rede_acertar_conta(op, saida):
+        """No mapa: recusar não custa nada; parar no meio cobra uma vez e deixa retomar no mesmo bloco.
+        Devolve True quando o jogo terminou e a atividade pode ser registrada."""
+        if saida == "nao":
+            return False
+        nova = not im_acao_paga(op["valor"])
+        im_pagar_acao(op)
+        if saida != "fim" and nova:
+            advance_minutes(op["min_acao"])
+        return saida == "fim"
+
 # Registro e conquista extras, iguais nas três rotas. Os oito registros e o final não mudam.
 init 6 python:
     for _rede_rota in ("saude", "startup", "corporativo"):

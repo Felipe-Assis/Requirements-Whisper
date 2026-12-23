@@ -750,7 +750,9 @@ init 999 python in autopiloto:
         elif renpy.get_screen("rede_escolha"):
             # O tempo real tem suíte própria: o piloto joga no passo a passo ou recusa.
             _tela("rede_escolha")
-            valor = "sair" if ap.modo == "ultima" else "passo"
+            # Recusar não gasta a entrada: na segunda vez ele joga, para o mapa não voltar aqui sem fim.
+            valor = "sair" if ap.modo == "ultima" and not getattr(ap, "rede_recusada", False) else "passo"
+            ap.rede_recusada = True
         elif renpy.get_screen("rede_tela"):
             _tela("rede_tela")
             valor = store.rw_rede_passo()
