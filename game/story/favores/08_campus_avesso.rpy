@@ -15,7 +15,8 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
     # O segundo passeio acontece ao ar livre: a praça, na luz do horário (a semana pede "outra luz").
     if etapa == "evento":
         $ g1_tira_gente()
-        show expression ("bg " + favor_bg_externo("favor_praca")) as bg
+        # Pelo nome: com "show expression ... as bg" o fundo fica sem nome e o piso da praça não vale.
+        $ renpy.show(("bg", favor_bg_externo("favor_praca")))
         $ campus_folha_no_banco()
         # Primeiro só o banco e a folha, de perto. Com prof baixo o fundo amplia junto com a câmera.
         $ cam25_foco(0.1, 0.85, z=1.7, t=0, prof=1.0, desfoque=0.0)

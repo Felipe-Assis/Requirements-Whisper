@@ -71,7 +71,9 @@ testsuite g1_planos:
         advance until eval rw_g1_fala in (_last_say_what or "")
         assert eval plano_nome() == rw_g1_bg and all(renpy.showing(t) for t in rw_g1_tags)
         run FileSave("rw_g1", confirm=False)
-        advance
+        # Volta ao cenário de partida: o save precisa trazer o plano, e não encontrá-lo na tela.
+        run Jump("rw_g1_favor")
+        pause until "Antes da cena."
         run FileLoad("rw_g1", confirm=False)
         pause until eval rw_g1_fala in (_last_say_what or "")
         assert eval plano_nome() == rw_g1_bg and all(renpy.showing(t) for t in rw_g1_tags)
