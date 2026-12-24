@@ -172,4 +172,4 @@ Em 24/12/2026, os fundos do ponto de ônibus entraram sem ligação em `game/dat
 
 ## O controle ligado ao PC também mexe nas janelas de teste
 
-Em 24/12/2026, sete suítes falharam enquanto outro jogo era jogado na mesma máquina: umas pararam na tela de carregar, outras no modo que esconde a janela. O Ren'Py inicia todo controle conectado, e o botão apertado no outro jogo chegava aos testes. `game/tests/global.rpy` agora bloqueia os controles com o comando `test` e no autopiloto. Quando a falha citar `screen_load_save.rpym` ou `00keymap.rpy` sem o teste ter aberto essas telas, procure `controller:` no `log.txt` antes de culpar a cena.
+Em 24/12/2026, quatro suítes falharam enquanto outro jogo era jogado na mesma máquina: umas pararam na tela de carregar, outras no modo que esconde a janela. O Ren'Py inicia todo controle conectado, e o botão apertado no outro jogo chegava aos testes. `game/tests/global.rpy` agora bloqueia os controles com o comando `test` e no autopiloto. Quando a falha citar `screen_load_save.rpym` ou `00keymap.rpy` sem o teste ter aberto essas telas, procure `controller:` no `log.txt` antes de culpar a cena.
