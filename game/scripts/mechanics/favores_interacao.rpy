@@ -62,7 +62,30 @@ init python:
         return bool(sala and favor_sala_com_objetos(sala))
 
     def favor_objeto_imagem(objeto, foco=False):
-        return favor_peca_imagem(objeto["caminho"], objeto["tam"], 0.16 if foco else 0.0)
+        brilho = 0.16 if foco else 0.0
+        if objeto["pos"] and objeto.get("mover"):
+            return favor_quarto_peca(objeto["caminho"], objeto["pos"], objeto["tam"], brilho)
+        if objeto["pos"] and objeto["caminho"] in OBJETOS_APOIO:
+            return objeto_apoiado(objeto["caminho"], *objeto["tam"], brilho=brilho)
+        return favor_peca_imagem(objeto["caminho"], objeto["tam"], brilho)
+
+    def favor_quarto_peca(caminho, pos, tam, brilho=0.0):
+        """O que fica sobre um móvel do quarto aparece deitado, com sombra; o do mural fica como está."""
+        if pos not in [s[:2] for s in FAVORES_QUARTO_SLOTS["mesa"]]:
+            return favor_peca_imagem(caminho, tam, brilho - (0.12 if time_period() == "noite" else 0.0))
+        pecas = caminho if isinstance(caminho, (tuple, list)) else (caminho,)
+        largura = int(tam[0] / len(pecas))
+        cor = BrightnessMatrix(brilho)
+        if quarto_tom():
+            cor = quarto_tom() * cor
+        saida = []
+        for c in pecas:
+            if c in OBJETOS_APOIO:
+                saida.append(objeto_apoiado(c, largura, tam[1], brilho, tom=quarto_tom()))
+            else:  # Cartão desenhado e página do ateliê ocupam o arquivo inteiro.
+                sombra = Transform(Solid("#000000"), xysize=(largura, tam[1]), alpha=0.35, pos=(2, 2))
+                saida.append(Fixed(sombra, Transform(c, xysize=(largura, tam[1]), matrixcolor=cor), xysize=(largura, tam[1])))
+        return HBox(*saida)
 
     def favor_peca_imagem(caminho, tam, brilho=0.0):
         """Uma peça ou várias lado a lado (tupla), no tamanho pedido."""
@@ -119,7 +142,7 @@ screen favores_quarto_ambiente():
                     for linha in mural:
                         text linha size 19 color "#253e43" substitute False
         for imagem, posicao, tamanho in favor_quarto_desenho():
-            add favor_peca_imagem(imagem, tamanho, (-0.12 if time_period() == "noite" else 0.0)):
+            add favor_quarto_peca(imagem, posicao, tamanho):
                 pos posicao
                 anchor (0.5, 1.0)
 

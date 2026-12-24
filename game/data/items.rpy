@@ -87,6 +87,8 @@ image item notebook_fechado_hover = Transform(Image("images/evolucao/objetos/not
 # Notebook aberto sobre a mesa do quarto: luz de manhã ou à noite (18h às 6h,
 # a mesma regra de time_period). Usado só pelo transform notebook_na_mesa.
 image item notebook_mesa = ConditionSwitch(
+    # Cozinha acesa: a versão de noite é azulada, da penumbra do quarto.
+    "renpy.showing('bg cozinha_noite')", Transform("images/evolucao/jogabilidade/notebook_mesa_manha.png", matrixcolor=TintMatrix("#e2cec4")),
     "time_period() == 'noite'", "images/evolucao/jogabilidade/notebook_mesa_noite.png",
     "True", "images/evolucao/jogabilidade/notebook_mesa_manha.png")
 

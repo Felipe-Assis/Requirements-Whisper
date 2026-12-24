@@ -264,7 +264,8 @@ init 7 python:
             renpy.hide("concurso_objeto")
             return
         ext = "webp" if nome == "manequim_joice" else "png"
-        renpy.show("concurso_objeto", what=renpy.displayable("images/favores/objetos/%s.%s" % (nome, ext)),
+        caminho = "images/favores/objetos/%s.%s" % (nome, ext)
+        renpy.show("concurso_objeto", what=objeto_apoiado(caminho, OBJETOS_APOIO[caminho][0][2]),
                    at_list=[planos_pessoa(x, y, zoom)])
 
     def campus_joice_mesa(estado):

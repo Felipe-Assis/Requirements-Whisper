@@ -328,21 +328,21 @@ init 2 python:
 
 # ---------------- feira: o que está em cima da mesa ----------------
 init 2 python:
-    # objeto: (x do centro, y do apoio, altura) na mesa, de trás para a frente.
+    # objeto: (x, y) do canto de cima do recorte, de trás para a frente. Foram pintados na perspectiva
+    # desta mesa, cada um no seu arquivo e já com a sombra (images/planos_g2/feira).
     G2_FEIRA_COISAS = (
-        ("feira_porta_retrato", 1385, 628, 150),
-        ("feira_luminaria", 1235, 650, 232),
-        ("feira_radio", 1010, 662, 168),
-        ("feira_caixa_costura", 1815, 672, 138),
-        ("feira_caderno_receitas", 1190, 718, 84),
-        ("feira_camera", 1515, 716, 104),
+        ("feira_porta_retrato", 1357, 413),
+        ("feira_luminaria", 1153, 361),
+        ("feira_radio", 853, 421),
+        ("feira_caixa_costura", 1623, 415),
+        ("feira_caderno_receitas", 903, 656),
+        ("feira_camera", 1419, 627),
     )
-
-    # As fotos dos objetos têm margem: (x, y, largura, altura) do que aparece.
-    G2_FEIRA_RECORTE = {
-        "feira_porta_retrato": (319, 42, 923, 927), "feira_luminaria": (446, 34, 660, 953),
-        "feira_radio": (245, 52, 1010, 932), "feira_caixa_costura": (249, 69, 1036, 903),
-        "feira_caderno_receitas": (150, 77, 1249, 864), "feira_camera": (242, 59, 1052, 923),
+    # Onde a base do que ficou em troca assenta, e o tamanho: papel e tecido ficam deitados no tampo.
+    G2_FEIRA_VAGAS = {"feira_porta_retrato": (1356, 652), "feira_caixa_costura": (1745, 640)}
+    G2_FEIRA_TROCAS = {
+        "passe_colaborador": (144, 42), "amostra_tecido": (146, 40), "nara_zine": (112, 42),
+        "campus_suporte_fotos": (150, 98),
     }
 
     def g2_feira_na_mesa():
@@ -357,15 +357,16 @@ init 2 python:
 
     def g2_feira_desenho(coisas, escuro):
         pecas = []
-        for nome, x, y, alto in coisas:
-            arte = favor_historia_asset(nome)
-            if not isinstance(arte, str):
+        vagas = dict((c[1:], c[0]) for c in G2_FEIRA_COISAS)
+        for nome, x, y in coisas:
+            if vagas[x, y] == nome:
+                pecas.append(Transform("images/planos_g2/feira/%s%s.webp" % (nome, "_noite" if escuro else ""), pos=(x, y)))
                 continue
-            pecas.append(Transform("images/planos/sombra.webp", xysize=(int(alto * 1.5), int(alto * 0.34)),
-                                   anchor=(0.5, 0.55), pos=(x + 6, y - 4), alpha=0.8))
-            pecas.append(Transform(arte, crop=G2_FEIRA_RECORTE.get(nome, (0, 0, 1.0, 1.0)), ysize=alto, fit="contain",
-                                   anchor=(0.5, 1.0), pos=(x, y),
-                                   matrixcolor=TintMatrix("#8f8fa8") if escuro else None))
+            arte = favor_historia_asset(nome)
+            if nome in G2_FEIRA_TROCAS and isinstance(arte, str):
+                cx, base = G2_FEIRA_VAGAS[vagas[x, y]]
+                largura, altura = G2_FEIRA_TROCAS[nome]
+                pecas.append(Transform(objeto_apoiado(arte, largura, altura), pos=(int(cx - largura / 2), base - altura)))
         return Fixed(*pecas, xysize=(config.screen_width, config.screen_height))
 
     def g2_feira_sincroniza():

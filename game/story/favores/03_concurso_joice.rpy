@@ -17,7 +17,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
     if etapa == "preparar":
         # A peça na cadeira fica no meio do ateliê e é por ela que a conversa passa.
         $ atelie_corte("livre")
-        $ concurso_objeto("peca_cadeira_original", 660, 940, 0.45)
+        $ concurso_objeto("peca_cadeira_original", 660, 911, 0.45)
         show expression favor_joice_imagem("thinking") as joice at g1_pe(1260, 0.74)
         with corte_de_plano
         $ cam25_foco(0.6, 0.35, z=1.06, t=3.0)
@@ -32,7 +32,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         "{i}No encontro combinado, [NOME_FAVOR_NINA], amiga de [NOME_JOICE], chega ao ateliê para a prova. A peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] já está com a versão de teste, costurada num retalho estampado. Ela prende o cabelo e olha para a prancheta na sua mão.{/i}"
         # Três distâncias: Nina perto, a peça no meio e Joice mais ao fundo.
         $ atelie_corte("livre")
-        $ concurso_objeto("peca_cadeira_original", 1010, 850, 0.38)
+        $ concurso_objeto("peca_cadeira_original", 1010, 825, 0.38)
         show favor_nina neutral at g1_pe(560, 0.72)
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1440, 0.62)
         with corte_de_plano

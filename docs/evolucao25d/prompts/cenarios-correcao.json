@@ -1,0 +1,373 @@
+[
+ {
+  "id": "orla",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. É a orla de Botafogo: a baía escura com reflexos das luzes da cidade, o morro em silhueta azul, janelinhas acesas nos prédios da outra margem, a vitrine da direita acesa por dentro com luz quente caindo no calçadão, e luz de poste vindo de fora do quadro. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/orla.png"
+  ]
+ },
+ {
+  "id": "praca",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Praça do campus: janelas dos prédios acesas com luz quente, luz quente no corredor coberto do fundo, luz suave de poste vinda de fora do quadro sobre a alameda. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/praca.png"
+  ]
+ },
+ {
+  "id": "praca_feira",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Praça do campus com as mesas da feira de toalha: janelas dos prédios acesas, luz quente no corredor do fundo, luz de poste vinda de fora do quadro sobre a alameda e as toalhas. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/praca_feira.png"
+  ]
+ },
+ {
+  "id": "jardim_joice",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Fachada e jardim da casa: a luminária da parede acesa, a janela com cortina acesa por dentro com luz quente, casas do morro ao fundo em silhueta com janelinhas acesas. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/jardim_joice.png"
+  ]
+ },
+ {
+  "id": "pontes_exterior",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Fachada do centro comunitário: janelas e porta acesas por dentro, luminárias da fachada acesas se existirem, rua escura ao fundo. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/pontes_exterior.png"
+  ]
+ },
+ {
+  "id": "republica_porta",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Entrada da república: luminária da porta acesa se existir, janelas com luz quente por dentro, rua noturna. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/republica_porta.png"
+  ]
+ },
+ {
+  "id": "mercado_salao",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Salão da mostra no mercado: luminárias pendentes acesas com luz quente, céu noturno visto pelas janelas e pela estrutura de ferro, painéis brancos limpos, sem faixa de sol. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/mercado_salao.png"
+  ]
+ },
+ {
+  "id": "academia_estudio",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Estúdio da academia: luminárias do teto acesas com luz quente, pelas janelas o céu noturno e as casas do morro com janelinhas acesas; no piso de madeira só reflexo suave das lâmpadas. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/academia_estudio.png"
+  ]
+ },
+ {
+  "id": "academia_recepcao",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Recepção da academia: luminárias azuis acesas com luz quente, também as do estúdio ao fundo; pelas janelas, céu noturno e casas do morro com janelinhas acesas. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/academia_recepcao.png"
+  ]
+ },
+ {
+  "id": "galeria_balcao",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Loja da galeria: luz interna quente de lâmpadas no teto, estantes bem visíveis, vão para a rua escuro. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/galeria_balcao.png"
+  ]
+ },
+ {
+  "id": "galeria_balcao_g3",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Loja da galeria vista de perto: luz interna quente de lâmpadas no teto, estantes bem visíveis, vão para a rua escuro. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/galeria_balcao_g3.png"
+  ]
+ },
+ {
+  "id": "galeria_bancada",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Oficina de reparos nos fundos da galeria: luminárias acesas com luz quente sobre a bancada, janelas com noite do lado de fora. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/galeria_bancada.png"
+  ]
+ },
+ {
+  "id": "galeria_oficina",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Oficina de reparos vista de perto: luminárias acesas com luz quente sobre a bancada, janelas com noite do lado de fora. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/galeria_oficina.png"
+  ]
+ },
+ {
+  "id": "galeria_corredor",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Corredor da galeria: luz quente de lâmpadas no teto, a rua do fundo à noite com poste e janelas acesas. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/galeria_corredor.png"
+  ]
+ },
+ {
+  "id": "galeria_artistas",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Mesa de artistas no corredor da galeria: luz quente de lâmpadas no teto, a rua do fundo à noite com janelas acesas. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/galeria_artistas.png"
+  ]
+ },
+ {
+  "id": "atelie_livre",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Ateliê no mercado: a luminária pendente acesa com luz quente, céu noturno além da estrutura de ferro. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/atelie_livre.png"
+  ]
+ },
+ {
+  "id": "atelie_mesa",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Ateliê no mercado, visto da mesa: a luminária pendente acesa com luz quente, céu noturno além da estrutura de ferro, o espelho sem reflexo de sol. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/atelie_mesa.png"
+  ]
+ },
+ {
+  "id": "animais_sala",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Sala do centro comunitário: arandelas e pendentes acesos com luz quente, a rua vista pela porta e pelas janelas é noite. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/animais_sala.png"
+  ]
+ },
+ {
+  "id": "pontes_calcada",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Calçada diante do centro comunitário, sob a luz de um poste fora do quadro: pedras com o desenho visível e sem mancha de folhas. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/pontes_calcada.png"
+  ]
+ },
+ {
+  "id": "pontes_rua",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Rua diante do centro comunitário, à noite, com postes e janelas acesos; calçada sem sombras de folhas. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/pontes_rua.png"
+  ]
+ },
+ {
+  "id": "varal_corda",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Abrigo de concreto do parque: as luminárias redondas do teto acesas, com o centro branco-quente (nunca azul); além do abrigo, o parque e o céu noturnos, com a copa das árvores recortada de forma natural contra o céu; pilares e piso sem sol. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/varal_corda.png"
+  ]
+ },
+ {
+  "id": "copa_mesa",
+  "prompt": "A imagem 1 é um cenário pronto do jogo, de dia. Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h. É uma troca de luz, não um cenário novo: mesma câmera, mesmo enquadramento, mesmo recorte nas bordas, cada parede, janela, móvel, planta, objeto e linha do piso no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Não acrescente nem retire móveis, objetos, placas ou pessoas. Mesa no abrigo ao lado do campo: as luminárias redondas do teto acesas, com o centro branco-quente (nunca azul); campo e céu noturnos com luz de refletor suave; o tampo de madeira e o piso sem manchas de sol. O MAIS IMPORTANTE: não pode sobrar luz de sol. Apague todas as manchas e faixas claras de sol e as sombras de folhas projetadas no piso, nas paredes, nos troncos e nos móveis; o piso fica com o material limpo, iluminado só pelas lâmpadas, com poças suaves de luz sob elas. Nada de céu azul claro nem nuvens brancas: céu azul-marinho escuro, poucas estrelas discretas. A cena continua legível, com cores ricas, não um filtro escuro por cima. Imagem horizontal 3:2, 1536x1024. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água.",
+  "refs": [
+   "ref/copa_mesa.png"
+  ]
+ },
+ {
+  "id": "feira_cheia",
+  "refs": [
+   "ref/feira_mesa_mag.png",
+   "ref/feira_itens.png"
+  ],
+  "prompt": "A imagem 1 é a mesa de feira de um jogo, com toalha creme, sobre fundo magenta liso (#FF00FF). A imagem 2 mostra seis objetos: rádio antigo, luminária verde articulada, porta-retrato vazio, caderno de espiral, câmera fotográfica e caixinha de costura. Refaça a imagem 1 mantendo a mesa, a toalha, as dobras, os livros e a xícara no mesmo lugar e tamanho, mesma câmera, e PINTE os seis objetos realmente apoiados no tampo, vistos do mesmo ponto de vista da mesa (câmera um pouco acima do tampo, que recua para o fundo e para a direita). Todas as bases assentam inteiras na toalha, com as linhas de cada base seguindo a perspectiva do tampo, sombra escura e fina de contato colada embaixo e uma sombra projetada curta para a direita, como a que os livros e a xícara já fazem. O caderno está DEITADO, aberto, bem achatado pela perspectiva, com a espiral recuando para o fundo. Posições, da esquerda para a direita, com espaço livre entre eles para nenhum encostar ou cobrir outro: rádio logo à direita da xícara (centro a 50% da largura), luminária (62%), porta-retrato em pé no seu apoio (73%), caixa de costura (93%); na frente, mais perto da câmera mas ainda na metade de cima do tampo: caderno (57%) e câmera (81%). Tamanhos naturais em relação à xícara e aos livros: rádio um pouco maior que a pilha de livros, câmera do tamanho da xícara com pires. Nada na metade de baixo do tampo. O fundo atrás da mesa continua magenta liso puro, sem sombra nem reflexo magenta nos objetos; dentro do porta-retrato vazio aparece o que está atrás dele. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto legível novo, sem marca d'água."
+ },
+ {
+  "id": "feira_vazia",
+  "depends": "feira_cheia",
+  "refs": [],
+  "prompt": "Refaça EXATAMENTE a imagem 1, retirando somente estes seis objetos e as sombras deles: rádio, luminária, porta-retrato, caderno, câmera e caixa de costura. A pilha de livros e a xícara com pires ficam. A toalha continua por baixo com as mesmas manchas de luz e as mesmas dobras; a mesa, a borda e o fundo magenta liso (#FF00FF) ficam no mesmo lugar, sobrepondo com a original. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto legível novo, sem marca d'água."
+ },
+ {
+  "id": "feira_cheia_noite",
+  "depends": "feira_cheia",
+  "refs": [],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h: mesma câmera, mesmo enquadramento, cada objeto e linha no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Só a luz muda. Apague todas as manchas claras de sol e sombras de folhas: a luz vem de um cordão de lâmpadas quentes fora do quadro, acima e à esquerda. Cores ricas e legíveis, não um filtro escuro. O fundo magenta liso (#FF00FF) continua magenta puro, sem escurecer. As sombras de contato dos objetos continuam coladas nas bases, com projeção curta para a direita. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto legível novo, sem marca d'água."
+ },
+ {
+  "id": "feira_vazia_noite",
+  "depends": "feira_cheia_noite",
+  "refs": [],
+  "prompt": "Refaça EXATAMENTE a imagem 1, retirando somente estes seis objetos e as sombras deles: rádio, luminária, porta-retrato, caderno, câmera e caixa de costura. A pilha de livros e a xícara com pires ficam. A toalha continua por baixo com a mesma luz e as mesmas dobras; a mesa, a borda e o fundo magenta liso (#FF00FF) ficam no mesmo lugar, sobrepondo com a original. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto legível novo, sem marca d'água."
+ },
+ {
+  "id": "feira_fundo",
+  "refs": [
+   "ref/feira_fundo_borrado.png"
+  ],
+  "prompt": "A imagem 1 é o fundo de uma praça num jogo; a parte de baixo ficou borrada porque uma mesa foi retirada. Refaça a MESMA imagem, com tudo o que está nítido no mesmo lugar e tamanho, e desenhe direito a parte borrada: as mesas verdes do meio terminam com a toalha e os pés no gramado, os troncos das palmeiras descem até o chão com a base no gramado, o gramado com manchas de sol, a guia de pedra e o piso de lajotas da alameda seguem a mesma perspectiva até a borda de baixo. Nada de borrão, nada de mesa ou objeto novo em primeiro plano. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto legível novo, sem marca d'água."
+ },
+ {
+  "id": "feira_fundo_noite",
+  "depends": "feira_fundo",
+  "refs": [],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h: mesma câmera, mesmo enquadramento, cada objeto e linha no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Só a luz muda. Apague todas as manchas claras de sol e sombras de folhas: a luz vem de um cordão de lâmpadas quentes fora do quadro, acima e à esquerda. Cores ricas e legíveis, não um filtro escuro. É a praça à noite: céu azul-marinho, janelas do prédio com luz quente acesa, cordões de lâmpadas acesos sobre as mesas do fundo, sem sol nenhum. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto legível novo, sem marca d'água."
+ },
+ {
+  "id": "bolo_cheio",
+  "refs": [
+   "ref/festa_bolo.png"
+  ],
+  "prompt": "A imagem 1 é um escritório de um jogo no fim de tarde. O carrinho do bolo está errado: flutua torto por cima da mesa. Refaça a mesma imagem, com o mesmo enquadramento, teto, bandeirinhas, janelas, sala de vidro e mesas do fundo no mesmo lugar, com UMA mudança: retire a mesa, o monitor grande, a planta e a cadeira de primeiro plano do canto inferior direito, deixando o carpete livre, e ponha ali o carrinho em pé no carpete, nivelado, com as quatro rodinhas apoiadas no chão e a perspectiva do piso. O carrinho é o mesmo: metal claro, bolo branco retangular com cobertura de planilha e velas na prateleira de cima, pratos, garfos e copos, refrigerantes e guardanapos na de baixo. Prateleiras horizontais, colunas verticais. Ele ocupa a faixa de 60% a 86% da largura, com as rodas da frente a 95% da altura e o topo do bolo a cerca de 55% da altura; inteiro dentro do quadro. Sombra de contato em cada rodinha e sombra suave do carrinho no carpete, para a esquerda, pois a luz vem das janelas à direita. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto legível novo, sem marca d'água."
+ },
+ {
+  "id": "bolo_fundo",
+  "depends": "bolo_cheio",
+  "refs": [],
+  "prompt": "Refaça EXATAMENTE a imagem 1 retirando somente o carrinho do bolo e a sombra dele. O carpete e as mesas continuam por trás, com o mesmo traço. Todo o resto no mesmo lugar, sobrepondo com a original. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto legível novo, sem marca d'água."
+ },
+ {
+  "id": "bolo_mag",
+  "depends": "bolo_cheio",
+  "refs": [],
+  "prompt": "Refaça a imagem 1 mantendo somente o carrinho do bolo com tudo o que está nele, exatamente no mesmo lugar, tamanho e cores, e troque TODO o resto (inclusive o que se vê entre as colunas do carrinho, e a sombra no chão) por magenta liso puro #FF00FF. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto legível novo, sem marca d'água."
+ },
+ {
+  "id": "feira_itens",
+  "refs": [
+   "gen/feira_cheia/out.png"
+  ],
+  "prompt": "Refaça a imagem 1 mantendo SOMENTE estes seis objetos, exatamente no mesmo lugar, tamanho, forma e cores: rádio, luminária, porta-retrato, caderno aberto, câmera com alça e etiqueta, caixa de costura. TODO o resto (mesa, toalha, livros, xícara, todas as sombras no tampo e o vão de dentro do porta-retrato) vira magenta liso puro #FF00FF. Sem sombras, sem reflexo magenta nos objetos. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "atelie_livre_camisas",
+  "refs": [
+   "gen/atelie_livre/out.png",
+   "ref/atelie_livre_camisas_dia.png"
+  ],
+  "prompt": "A imagem 1 é um ateliê à noite num jogo. A imagem 2 é o mesmo ateliê de dia, mas com camisas de futebol vinho na arara da esquerda no lugar dos tecidos. Refaça EXATAMENTE a imagem 1, com a mesma luz de noite e tudo no mesmo lugar, trocando só os tecidos da arara da esquerda pelas camisas vinho da imagem 2, na mesma posição e tamanho que elas têm lá, iluminadas pela lâmpada. Mesma proporção da imagem 1 (3:2, 1536x1024). Traço do jogo: contorno escuro com leve textura de lápis, cores suaves. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "atelie_mesa_camisas",
+  "refs": [
+   "gen/atelie_mesa/out.png",
+   "ref/atelie_mesa_camisas_dia.png"
+  ],
+  "prompt": "A imagem 1 é um ateliê à noite num jogo. A imagem 2 é o mesmo ateliê de dia, mas com camisas de futebol vinho na arara da esquerda no lugar dos tecidos. Refaça EXATAMENTE a imagem 1, com a mesma luz de noite e tudo no mesmo lugar, trocando só os tecidos da arara da esquerda pelas camisas vinho da imagem 2, na mesma posição e tamanho que elas têm lá, iluminadas pela lâmpada. Mesma proporção da imagem 1 (3:2, 1536x1024). Traço do jogo: contorno escuro com leve textura de lápis, cores suaves. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "mesinha_meio",
+  "refs": [
+   "ref/mesinha_meio.png"
+  ],
+  "prompt": "A imagem 1 é uma mesa redonda de café de um jogo, sobre magenta liso. Refaça a MESMA imagem, com a mesa, as xícaras, a cesta e as manchas de sol no mesmo lugar e tamanho, corrigindo duas coisas: o celular está torto, como se fosse derretido; desenhe-o como um celular de verdade, fino, retangular, de cantos arredondados, deitado reto no tampo com a capa ilustrada para cima (flor, coração e gatinho), na perspectiva da mesa, no mesmo lugar, com sombra fina colada na borda; e a borda de trás do tampo deve ser uma curva limpa e contínua, sem restos. O fundo atrás do móvel continua magenta liso puro (#FF00FF), sem tingir as bordas. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "mesinha_meio_noite",
+  "depends": "mesinha_meio",
+  "refs": [],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h: mesma câmera, mesmo enquadramento, cada objeto e linha no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Só a luz muda: sai todo o sol (nenhuma mancha clara nem sombra de folha) e fica a luz quente das lâmpadas de dentro. Cores ricas e legíveis, não um filtro escuro.  O fundo atrás do móvel continua magenta liso puro (#FF00FF), sem tingir as bordas. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "mesinha_fundo",
+  "refs": [
+   "ref/mesinha_fundo.png"
+  ],
+  "prompt": "A imagem 1 é o salão de um café num jogo; as duas cadeiras de madeira curvada estão incompletas, só com o arco do encosto no ar. Refaça a MESMA imagem, tudo no mesmo lugar, completando as duas cadeiras: os arcos ficam onde estão e descem até o assento redondo e as pernas apoiadas no piso. Nada de mesa. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "mesinha_fundo_noite",
+  "depends": "mesinha_fundo",
+  "refs": [],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h: mesma câmera, mesmo enquadramento, cada objeto e linha no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Só a luz muda: sai todo o sol (nenhuma mancha clara nem sombra de folha) e fica a luz quente das lâmpadas de dentro. Cores ricas e legíveis, não um filtro escuro. Lá fora, céu azul-marinho escuro e a rua com poste aceso; a luminária do teto está acesa. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "cozinha_meio",
+  "refs": [
+   "ref/cozinha_meio.png"
+  ],
+  "prompt": "A imagem 1 é uma mesa posta de um jogo, sobre magenta liso. Refaça a MESMA imagem, com a mesa, os pratos, os talheres, a saladeira, os copos e as faixas de sol no mesmo lugar e tamanho, corrigindo: a borda de trás e dos lados do tampo está serrilhada e irregular; desenhe-a em linhas retas e limpas, com um contorno só; retire riscos e farpas soltos em volta dos copos e do tampo. Os copos são de vidro com água, em cinza-azulado bem claro e neutro, com brilho discreto, sem azul forte. O fundo atrás do móvel continua magenta liso puro (#FF00FF), sem tingir as bordas. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "cozinha_meio_noite",
+  "depends": "cozinha_meio",
+  "refs": [],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h: mesma câmera, mesmo enquadramento, cada objeto e linha no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Só a luz muda: sai todo o sol (nenhuma mancha clara nem sombra de folha) e fica a luz quente das lâmpadas de dentro. Cores ricas e legíveis, não um filtro escuro.  O fundo atrás do móvel continua magenta liso puro (#FF00FF), sem tingir as bordas. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "risoto_meio_noite",
+  "depends": "cozinha_meio_noite",
+  "refs": [
+   "ref/risoto_meio.png"
+  ],
+  "prompt": "Refaça EXATAMENTE a imagem 1, sem mudar nada de lugar, com uma única diferença: cada um dos três pratos tem uma porção de risoto claro, como na imagem 2. O fundo atrás do móvel continua magenta liso puro (#FF00FF), sem tingir as bordas. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "cv_casarao_noite_gente",
+  "refs": [
+   "ref/cv1.png"
+  ],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM, com as mesmas pessoas, prédios, árvores e veículos no mesmo lugar e tamanho, mudando só a iluminação: é noite, então apague a sombra de folhas recortada projetada na parede da esquerda e na calçada e as manchas claras no tronco. A parede e a calçada ficam lisas, com luz quente suave vindo da lanterna, das janelas e do portão. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "cv_onibus_ponto_noite",
+  "refs": [
+   "ref/cv2.png"
+  ],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM, com as mesmas pessoas, prédios, árvores e veículos no mesmo lugar e tamanho, mudando só a iluminação: é noite, então apague as manchas claras de sol filtrado por folhas na calçada, no tronco e no canteiro. A calçada portuguesa fica uniforme, com poças suaves de luz dos postes. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "cv_republica_chuva",
+  "refs": [
+   "ref/cv3.png"
+  ],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM, com as mesmas pessoas, prédios, árvores e veículos no mesmo lugar e tamanho, mudando só a iluminação: chove à noite, então apague manchas claras de sol e sombras de folhas na parede, no muro, no tronco e na calçada. Ficam só o piso molhado com reflexos do poste, das janelas e da porta. A chuva continua. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "cv_casarao_chuva",
+  "refs": [
+   "ref/cv4.png"
+  ],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM, com as mesmas pessoas, prédios, árvores e veículos no mesmo lugar e tamanho, mudando só a iluminação: chove de dia com céu fechado, então a luz é difusa e fria: apague as manchas claras de sol no tronco e as sombras de folhas na parede. Além disso, a abertura onde estão a mulher e o homem à esquerda é uma JANELA: reponha o peitoril de pedra e a parede embaixo dela, como nas outras janelas; o homem fica do lado de dentro, visto da cintura para cima, e a mulher fica do lado de fora, em pé na calçada, abrigada junto à parede. A chuva continua. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "cv_torre_noite_gente",
+  "refs": [
+   "ref/cv5.png"
+  ],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM, com as mesmas pessoas, prédios, árvores e veículos no mesmo lugar e tamanho, mudando só a iluminação: é noite, então apague as sombras de folhas e galhos projetadas no piso da calçada. O piso fica liso, com a luz quente do saguão se espalhando a partir da porta. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "cv_predio_noite_gente",
+  "refs": [
+   "ref/cv6.png"
+  ],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM, com as mesmas pessoas, prédios, árvores e veículos no mesmo lugar e tamanho, mudando só a iluminação: é noite, então apague as sombras de folhas projetadas no piso e as manchas claras nos troncos das palmeiras. O piso fica liso, com a luz do saguão e o facho da lanterna do vigia. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "copa_f",
+  "refs": [
+   "ref/copa_mesa_f.png"
+  ],
+  "prompt": "A imagem 1 é o fundo de um cenário de jogo; uma parte ficou borrada porque uma mesa foi retirada. Refaça a MESMA imagem, tudo o que está nítido no mesmo lugar e tamanho, e desenhe direito as partes borradas: o gramado continua até a beira do piso de concreto, com borda limpa, e o piso segue com as mesmas juntas e perspectiva até embaixo. Nada de borrão, nada de mesa ou objeto novo. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "copa_f_noite",
+  "depends": "copa_f",
+  "refs": [],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h: mesma câmera, mesmo enquadramento, cada objeto e linha no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Só a luz muda: sai todo o sol e as sombras de folha; a luz vem de lâmpadas acesas no teto, quente. Cores ricas e legíveis, não um filtro escuro. O céu é azul-marinho e a cidade ao fundo tem janelas acesas. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "copa_m_noite",
+  "refs": [
+   "ref/copa_mesa_m.png"
+  ],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h: mesma câmera, mesmo enquadramento, cada objeto e linha no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Só a luz muda: sai todo o sol e as sombras de folha; a luz vem de lâmpadas acesas no teto, quente. Cores ricas e legíveis, não um filtro escuro.  O fundo atrás do móvel continua magenta liso puro (#FF00FF), sem tingir as bordas. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "animais_m_noite",
+  "refs": [
+   "ref/animais_sala_m.png"
+  ],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h: mesma câmera, mesmo enquadramento, cada objeto e linha no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Só a luz muda: sai todo o sol e as sombras de folha; a luz vem de lâmpadas acesas no teto, quente. Cores ricas e legíveis, não um filtro escuro.  O fundo atrás do móvel continua magenta liso puro (#FF00FF), sem tingir as bordas. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "animais_f",
+  "refs": [
+   "ref/animais_sala_f.png"
+  ],
+  "prompt": "A imagem 1 é uma sala num jogo; o piso do lado direito ficou liso e borrado porque uma mesa foi retirada. Refaça a MESMA imagem, tudo no mesmo lugar e tamanho, continuando ali as lajotas do piso com as mesmas juntas, perspectiva e reflexos suaves até as bordas de baixo e da direita, e os pés da mesa e das cadeiras do fundo inteiros. Nada de borrão, nada de mesa ou objeto novo. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "mesinha2",
+  "refs": [
+   "gen/mesinha_meio/out.png"
+  ],
+  "prompt": "Refaça EXATAMENTE a imagem 1 (mesa redonda sobre magenta liso #FF00FF), sem mudar nada de lugar, trocando só o celular: retire o celular torto e desenhe no mesmo ponto um celular fino deitado na mesa, visto em perspectiva como um cartão: contorno de quatro lados RETOS (um quadrilátero, lados opostos convergindo de leve para o fundo), cantos pouco arredondados, espessura uniforme e fina de uns 8 pixels na borda da frente, capa creme com flor, coração e gatinho, e câmera pequena no canto. Nenhuma borda curva ou ondulada. Sombra fina colada. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ },
+ {
+  "id": "mesinha2_noite",
+  "depends": "mesinha2",
+  "refs": [],
+  "prompt": "Refaça EXATAMENTE A MESMA IMAGEM à noite, por volta das 20h: mesma câmera, mesmo enquadramento, cada objeto e linha no mesmo lugar e do mesmo tamanho, sobrepondo com a original. Só a luz muda: sai todo o sol (nenhuma mancha clara nem sombra de folha) e fica a luz quente das lâmpadas de dentro. Cores ricas e legíveis, não um filtro escuro.  O fundo atrás do móvel continua magenta liso puro (#FF00FF), sem tingir as bordas. Imagem horizontal 16:9. Traço do jogo: contorno escuro com leve textura de lápis, cores suaves, sombra de um tom, textura de papel discreta. Sem texto novo, sem marca d'água."
+ }
+]

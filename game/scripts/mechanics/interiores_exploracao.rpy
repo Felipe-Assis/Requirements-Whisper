@@ -3,21 +3,25 @@ init python:
         if objeto == "fonte":
             return interior_objeto_imagem(INTERIOR_SALAS[sala]["fonte"], foco)
         dado = INTERIOR_EXPLORACAO_SPRITES[objeto]
-        luz = (-0.12 if time_period() == "noite" else 0.0) + (0.16 if foco else 0.0)
-        lugar = (INTERIOR_EXPLORACAO_DIA if interior_exploracao_dia(sala) else INTERIOR_EXPLORACAO_POS).get(sala, {}).get(objeto, ())
-        zoom = lugar[2] if len(lugar) > 2 else 1.0
-        return Transform(dado["arquivo"], crop=dado["recorte"], xysize=tuple(int(n * zoom) for n in dado["tamanho"]),
-                         matrixcolor=BrightnessMatrix(luz))
+        apoio = interior_exploracao_apoio(sala)
+        if apoio:
+            return objeto_apoiado(dado["arquivo"], apoio[objeto][2], apoio[objeto][3], 0.16 if foco else 0.0, apoio["lado"],
+                                  quarto_tom() if sala == "quarto" else None)
+        return Transform(dado["arquivo"], crop=dado["recorte"], xysize=dado["tamanho"],
+                         matrixcolor=BrightnessMatrix((-0.12 if time_period() == "noite" else 0.0) + (0.16 if foco else 0.0)))
 
-    def interior_exploracao_dia(sala):
-        return sala in INTERIOR_EXPLORACAO_DIA and im_poi_bg(sala, store.im_semana_atual) == sala + "_dia"
+    def interior_exploracao_apoio(sala):
+        """Apoios medidos no fundo que a sala mostra agora. O quarto é igual de manhã e à noite."""
+        if sala == "quarto":
+            return INTERIOR_EXPLORACAO_APOIO["quarto"]
+        fundo = im_poi_bg(sala, store.im_semana_atual) or ""
+        return next((dados for nome, dados in INTERIOR_EXPLORACAO_APOIO.items() if fundo.startswith(nome)), None)
 
     def interior_exploracao_pos(sala, objeto):
-        if interior_exploracao_dia(sala):
-            return INTERIOR_EXPLORACAO_DIA[sala][objeto][:2]
         if objeto == "fonte":
             return INTERIOR_OBJETOS[INTERIOR_SALAS[sala]["fonte"]]["pos"]
-        return INTERIOR_EXPLORACAO_POS[sala][objeto][:2]
+        x, base, largura, altura = interior_exploracao_apoio(sala)[objeto]
+        return (int(x - largura / 2.0), base - altura)
 
     def interior_exploracao_fundo(sala):
         if sala == "quarto":
@@ -143,7 +147,7 @@ screen interior_explorar(sala, em_cena=False):
     default folha = False
     $ tam = 32 if texto_maior_ativo() else 27
     $ dado = INTERIOR_SALAS[sala]
-    $ painel_x = 40 if sala == "quarto" else 1260
+    $ painel_x = (interior_exploracao_apoio(sala) or {}).get("painel", 1260)
     $ fechar = Return() if em_cena else Hide("interior_explorar")
     key "game_menu" action (SetScreenVariable("folha", False) if folha else fechar)
     key "K_BACKSPACE" action (SetScreenVariable("folha", False) if folha else fechar)

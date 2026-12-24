@@ -283,7 +283,7 @@ label favor_historia_conta_sopa_cena(etapa="preparar"):
 
 
 label favor_conta_sopa_procurar:
-    $ trio_objeto("panela_secando.webp", 130, 668, 200)
+    $ trio_objeto("panela_secando.webp", 216, 630, 96)
     show favor_guto neutral at g1_pe(1330, 0.80)
     with corte_de_plano
     $ cam25_foco(0.22, 0.46, z=1.12, t=0, desfoque=0.0)
@@ -562,7 +562,7 @@ label favor_conta_sopa_conferir:
 
 label favor_conta_sopa_regras:
     # De pé, no meio da arrumação: a panela seca outra vez, e Guto perto da pia.
-    $ trio_objeto("panela_secando.webp", 130, 668, 200)
+    $ trio_objeto("panela_secando.webp", 216, 630, 96)
     show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
     show joice campus_neutral at g1_pe(890, 0.74)
     with corte_de_plano

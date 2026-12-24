@@ -6,7 +6,8 @@ Cada entrada do JSON tem "arte" (id no staging), "movel" (contorno do móvel, em
 arte), "furos" (contornos a tirar) e "noite". O contorno é traçado à mão com folga de poucos
 pixels e o GrabCut acerta a borda. Atrás do móvel o fundo é refeito só num anel estreito: é
 o que a paralaxe da câmera chega a mostrar. A noite sai da mesma arte, por cor.
-Saída: <nome>_fundo.webp, <nome>_meio.webp e as versões _noite.
+Saída: <nome>_fundo.webp, <nome>_meio.webp e as versões _noite. As de hoje foram repintadas
+(docs/evolucao25d/prompts/cenarios-correcao.json): rodar de novo com --prova, para não perdê-las.
 """
 
 import json

@@ -987,7 +987,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/joice/planos/tapete_noite.webp | objeto / casa_joice, galeria, orla, praca_campus | bg joice_tapete_noite | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/joice/planos/tapete_tarde.webp | objeto / casa_joice, galeria, orla, praca_campus | bg joice_tapete_tarde | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/objetos/bloco_de_notas.png | objeto / torre_vertice | bloco_de_notas, item bloco_de_notas, item bloco_de_notas_hover, item bloco_de_notas_idle, item bloco_de_notas_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/objetos/caneta.png | objeto / cafe_esquina, casarao, predio_projeto, torre_vertice | caneta, item caneta, item caneta_hover, item caneta_idle, item caneta_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/objetos/caneta.png | objeto / torre_vertice | caneta, item caneta, item caneta_hover, item caneta_idle, item caneta_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/celular.png | objeto / torre_vertice | celular, item celular, item celular_hover, item celular_idle, item celular_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/garrafinha.png | objeto / torre_vertice | garrafinha, item garrafinha, item garrafinha_hover, item garrafinha_idle, item garrafinha_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/garrafinha_vazia.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1192,7 +1192,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/artefatos/versoes_inteira.webp | objeto /  |  | seletor dinâmico identificado |  |
 | game/images/favores/artefatos/versoes_reduzida.webp | objeto /  |  | seletor dinâmico identificado |  |
 | game/images/favores/bg/academia_estudio.png | cenário / academia | academia_estudio, bg favor_academia_estudio, bg favor_academia_estudio_noite | seletor dinâmico identificado |  |
+| game/images/favores/bg/academia_estudio_noite.png | objeto /  | bg favor_academia_estudio_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/academia_recepcao_manha.png | cenário / academia | academia_recepcao_manha, bg favor_academia_recepcao_manha | seletor dinâmico identificado |  |
+| game/images/favores/bg/academia_recepcao_noite.png | objeto /  | bg favor_academia_recepcao_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/academia_recepcao_tarde.png | cenário / academia | academia_recepcao_tarde, bg favor_academia_recepcao_noite, bg favor_academia_recepcao_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/aterro_abrigo.png | cenário / aterro | aterro_abrigo, bg favor_aterro_abrigo, bg favor_aterro_abrigo_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/aterro_abrigo_exposicao.png | cenário / aterro | aterro_abrigo_exposicao, bg favor_aterro_abrigo_exposicao | seletor dinâmico identificado |  |
@@ -1207,14 +1209,20 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/bg/cine_sala_projecao_publico.png | cenário / cineclube | bg favor_cine_sala_projecao_publico, cine_sala_projecao_publico | seletor dinâmico identificado |  |
 | game/images/favores/bg/copa_aterro_dia.png | cenário / aterro | bg copa_aterro_dia | seletor dinâmico identificado |  |
 | game/images/favores/bg/copa_aterro_noite.png | cenário / aterro | bg copa_aterro_noite | seletor dinâmico identificado |  |
+| game/images/favores/bg/galeria_balcao_noite.png | objeto /  | bg favor_galeria_balcao_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/galeria_balcao_tarde.png | cenário / galeria | bg favor_galeria_balcao, bg favor_galeria_balcao_noite, galeria_balcao_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/galeria_bancada.png | cenário / galeria | bg favor_galeria_bancada, bg favor_galeria_bancada_noite, galeria_bancada | seletor dinâmico identificado |  |
+| game/images/favores/bg/galeria_bancada_noite.png | objeto /  | bg favor_galeria_bancada_noite | seletor dinâmico identificado |  |
+| game/images/favores/bg/galeria_corredor_noite.png | objeto /  | bg favor_galeria_corredor_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/galeria_corredor_tarde.png | cenário / galeria | bg favor_galeria_corredor, bg favor_galeria_corredor_noite, galeria_corredor_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/jardim_joice.png | cenário / casa_joice | bg favor_jardim_joice, bg favor_jardim_joice_chuva, bg favor_jardim_joice_noite, jardim_joice | seletor dinâmico identificado |  |
+| game/images/favores/bg/jardim_joice_noite.png | objeto / casa_joice, galeria, orla, praca_campus | bg favor_jardim_joice_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/mercado_atelie_noite.png | cenário / mercado | bg favor_mercado_atelie_noite, mercado_atelie_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/mercado_atelie_tarde.png | cenário / mercado | bg favor_mercado_atelie, mercado_atelie_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/mercado_salao.png | cenário / galeria | bg favor_mercado_salao, bg favor_mercado_salao_noite, mercado_salao | seletor dinâmico identificado |  |
+| game/images/favores/bg/mercado_salao_noite.png | objeto /  | bg favor_mercado_salao_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/orla_manha.png | cenário / orla | bg favor_orla_manha, orla_manha | seletor dinâmico identificado |  |
+| game/images/favores/bg/orla_noite.png | objeto /  | bg favor_orla_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/orla_tarde.png | cenário / orla | bg favor_orla_noite, bg favor_orla_tarde, orla_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/planos/atelie_livre.webp | objeto /  | bg atelie_livre | seletor dinâmico identificado |  |
 | game/images/favores/bg/planos/atelie_livre_camisas.webp | objeto /  | bg atelie_livre_camisas | seletor dinâmico identificado |  |
@@ -1231,6 +1239,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/bg/planos/folhas_tufo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/favores/bg/planos/folhas_tufo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/favores/bg/pontes_exterior.png | fachada / pontes | bg favor_pontes_entrada, bg favor_pontes_entrada_noite, pontes_exterior | seletor dinâmico identificado |  |
+| game/images/favores/bg/pontes_exterior_noite.png | objeto /  | bg favor_pontes_entrada_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/pontes_sala_fazer.png | cenário / pontes | bg favor_pontes_sala_fazer, pontes_sala_fazer | seletor dinâmico identificado |  |
 | game/images/favores/bg/pontes_sala_fazer_noite.png | cenário / pontes | bg favor_pontes_sala_fazer_noite, pontes_sala_fazer_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/pontes_sala_manha.png | cenário / pontes | bg favor_pontes_sala_janela, pontes_sala_manha | seletor dinâmico identificado |  |
@@ -1238,13 +1247,16 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/bg/pontes_sala_tarde.png | cenário / pontes | bg favor_pontes_sala_plantao, pontes_sala_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/pontes_sala_tarde_noite.png | cenário / pontes | bg favor_pontes_sala_plantao_noite, pontes_sala_tarde_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_feira.png | cenário / praca_campus | bg favor_praca_feira, bg favor_praca_feira_noite, praca_feira | seletor dinâmico identificado |  |
+| game/images/favores/bg/praca_feira_noite.png | objeto /  | bg favor_praca_feira_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_feira_ocupada.png | cenário / praca_campus | bg favor_praca_feira_ocupada, praca_feira_ocupada | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_feira_ocupada_noite.png | cenário / praca_campus | bg favor_praca_feira_ocupada_noite, praca_feira_ocupada_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_manha.png | cenário / praca_campus | bg favor_praca_manha, praca_manha | seletor dinâmico identificado |  |
+| game/images/favores/bg/praca_noite.png | objeto /  | bg favor_praca_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_tarde.png | cenário / praca_campus | bg favor_praca_noite, bg favor_praca_tarde, praca_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/republica_cozinha_noite.png | cenário / republica | bg favor_republica_cozinha_noite, republica_cozinha_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/republica_cozinha_tarde.png | cenário / republica | bg favor_republica_cozinha, republica_cozinha_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/republica_porta.png | cenário / republica | bg favor_republica_porta, bg favor_republica_porta_noite, republica_porta | seletor dinâmico identificado |  |
+| game/images/favores/bg/republica_porta_noite.png | objeto /  | bg favor_republica_porta_noite | seletor dinâmico identificado |  |
 | game/images/favores/cinema/cidade_orbital_01.png | objeto / cineclube | cidade_orbital_01 | seletor dinâmico identificado |  |
 | game/images/favores/cinema/cidade_orbital_02.png | objeto / cineclube | cidade_orbital_02 | seletor dinâmico identificado |  |
 | game/images/favores/cinema/cidade_orbital_03.png | objeto / cineclube | cidade_orbital_03 | seletor dinâmico identificado |  |
@@ -1297,13 +1309,13 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/objetos/manequim_peca.png | objeto /  | manequim_peca | seletor dinâmico identificado |  |
 | game/images/favores/objetos/mao_celular.webp | objeto /  |  | seletor dinâmico identificado |  |
 | game/images/favores/objetos/nara_banca.png | objeto /  |  | seletor dinâmico identificado |  |
-| game/images/favores/objetos/nara_expositor.png | objeto /  | nara_expositor | seletor dinâmico identificado |  |
+| game/images/favores/objetos/nara_expositor.png | objeto /  | nara_expositor | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/favores/objetos/nara_folha_processo.png | objeto /  |  | seletor dinâmico identificado |  |
 | game/images/favores/objetos/nara_folha_tema.png | objeto /  |  | seletor dinâmico identificado |  |
 | game/images/favores/objetos/nara_placa_processo.png | objeto /  | nara_placa_processo | seletor dinâmico identificado |  |
 | game/images/favores/objetos/nara_placa_tema.png | objeto /  | nara_placa_tema | seletor dinâmico identificado |  |
 | game/images/favores/objetos/nara_zine.png | objeto / casarao, predio_projeto | nara_zine | seletor dinâmico identificado |  |
-| game/images/favores/objetos/panela_secando.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/favores/objetos/panela_secando.webp | objeto /  |  | seletor dinâmico identificado |  |
 | game/images/favores/objetos/passe_colaborador.png | objeto / casarao, predio_projeto | passe_colaborador | seletor dinâmico identificado |  |
 | game/images/favores/objetos/peca_cadeira_original.png | objeto / mercado | peca_cadeira_original | seletor dinâmico identificado |  |
 | game/images/favores/objetos/peca_cadeira_simplificada.png | objeto /  | peca_cadeira_simplificada | seletor dinâmico identificado |  |
@@ -1316,7 +1328,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/objetos/pontes_faixa_estendida.png | objeto /  | pontes_faixa_estendida | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/favores/objetos/pontes_gancho_com_chave.png | objeto /  | pontes_gancho_com_chave | seletor dinâmico identificado |  |
 | game/images/favores/objetos/pontes_gancho_vazio.png | objeto /  | pontes_gancho_vazio | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/favores/objetos/sacola_camisas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/favores/objetos/sacola_camisas.webp | objeto /  |  | seletor dinâmico identificado |  |
 | game/images/favores/objetos/sergio_caixa.png | objeto /  | sergio_caixa | seletor dinâmico identificado |  |
 | game/images/favores/objetos/sergio_expositor_catalogo.png | objeto /  | sergio_expositor_catalogo | seletor dinâmico identificado |  |
 | game/images/favores/objetos/sergio_expositor_vitrine.png | objeto /  | sergio_expositor_vitrine | seletor dinâmico identificado |  |
@@ -1355,7 +1367,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/items/alarme.png | objeto / predio_projeto, republica, torre_vertice | alarme, item alarme, item alarme_hover, item alarme_idle, item alarme_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/armario.png | objeto /  | armario, item armario, item armario_hover, item armario_idle, item armario_small | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/items/bloco_de_notas.png | objeto / republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/items/caneta.png | objeto / cafe_esquina, casarao, predio_projeto, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/items/caneta.png | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/celular.png | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/clock.png | objeto /  | clock | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/garrafinha.png | objeto / republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -1459,10 +1471,13 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos/g3/cozinha_mesa_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/cozinha_mesa_meio_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/galeria_artistas_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/g3/galeria_artistas_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/galeria_balcao_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/g3/galeria_balcao_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/galeria_balcao_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/galeria_balcao_meio_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/galeria_oficina_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos/g3/galeria_oficina_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/pontes_fazer_frente.webp | objeto / torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/pontes_fazer_frente_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos/g3/pontes_fazer_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1509,6 +1524,18 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/planos_g2/copa_mesa_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/copa_mesa_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/copa_mesa_meio_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/feira/feira_caderno_receitas.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/feira/feira_caderno_receitas_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/feira/feira_caixa_costura.webp | objeto / praca_campus |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/feira/feira_caixa_costura_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/feira/feira_camera.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/feira/feira_camera_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/feira/feira_luminaria.webp | objeto / praca_campus |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/feira/feira_luminaria_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/feira/feira_porta_retrato.webp | objeto / praca_campus |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/feira/feira_porta_retrato_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/planos_g2/feira/feira_radio.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/planos_g2/feira/feira_radio_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/feira_mesa_fundo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/feira_mesa_fundo_noite.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/planos_g2/feira_mesa_meio.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |

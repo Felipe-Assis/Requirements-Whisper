@@ -260,8 +260,8 @@ label favor_camisas_quem_costura:
 
 
 label favor_camisas_conferir:
-    $ trio_objeto("images/planos_g2/pessoas/banco_vazio.webp", 1645, 1040, 460, tag="trio_objeto_b")
-    $ trio_objeto("sacola_camisas.webp", 1600, 748, 290)
+    $ trio_objeto("images/planos_g2/pessoas/banco_vazio.webp", 1650, 905, 500, tag="trio_objeto_b")
+    $ trio_objeto("sacola_camisas.webp", 1645, 736, 250, giro=-3)
     show joice campus_neutral at g1_pe(1080, 0.60)
     show copa_danilo a_escuta at g1_pe(660, 0.71)
     with corte_de_plano

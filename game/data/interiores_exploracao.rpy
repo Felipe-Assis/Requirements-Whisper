@@ -61,20 +61,20 @@ init 2 python:
         "joice_caderno": {"arquivo": "images/evolucao/joice/caderno_colecao.png", "recorte": (0, 0, 1536, 1024), "tamanho": (230, 65)},
         "referencias_cores": {"arquivo": "images/evolucao/joice/amostras_tecido.png", "recorte": (170, 120, 675, 1290), "tamanho": (45, 85)},
     }
-    # Pontos de apoio nos móveis das bases já usadas pelo jogo. O terceiro valor, opcional, é a ampliação.
-    INTERIOR_EXPLORACAO_POS = {
-        "ambulatorio": {"bloco": (780, 735), "garrafa": (940, 675)},
-        "sala_vidro": {"bloco": (730, 685), "caneta": (700, 775)},
-        "central": {"bloco": (315, 740), "garrafa": (540, 650)},
-        "quarto": {"bloco": (1614, 545, 0.55), "garrafa": (1712, 462)},
-        "campus_sala": {"mural": (770, 300), "bloco": (700, 820), "garrafa": (1040, 700)},
-        "cafe": {"bloco": (690, 640), "garrafa": (1020, 540), "caneta": (550, 660)},
-        "joice_casa": {"joice_caderno": (800, 635), "referencias_cores": (1060, 610), "garrafa": (710, 580)},
-    }
-
-    # Sala do campus de dia: outro enquadramento. (x, y, ampliação) na escala da mesa.
-    INTERIOR_EXPLORACAO_DIA = {
-        "campus_sala": {"mural": (930, 850, 1.6), "bloco": (395, 790, 1.7), "garrafa": (480, 600, 1.6)},
+    # A posição é do fundo, não da sala, porque a mesma sala usa fundos diferentes por rota.
+    # Começo do nome do fundo -> objeto: (x do centro, y da base, largura, altura) do desenho sobre o móvel.
+    # "lado": para onde a sombra foge da luz; "painel": x do painel, quando ele cobriria a mesa.
+    INTERIOR_EXPLORACAO_APOIO = {
+        "quarto": {"lado": 1, "painel": 40, "bloco": (1614, 580, 58, 13), "garrafa": (1722, 586, 40, 104)},
+        "escritorio_medica_mesa": {"lado": -1, "bloco": (335, 884, 150, 66), "garrafa": (1010, 822, 74, 192)},
+        "saude_consultorio_mesa_noite": {"lado": -1, "bloco": (335, 884, 150, 66), "garrafa": (1010, 822, 74, 192)},
+        "startup_sala_vidro": {"lado": -1, "bloco": (930, 710, 96, 34), "caneta": (785, 690, 70, 16)},
+        "central_atendimento": {"lado": -1, "bloco": (554, 798, 100, 28), "garrafa": (468, 786, 40, 106)},
+        "campus_sala": {"lado": -1, "mural": (1070, 954, 320, 96), "bloco": (520, 930, 215, 105), "garrafa": (545, 806, 86, 222)},
+        "empresa_cafe": {"lado": 1, "garrafa": (795, 594, 40, 104), "bloco": (866, 588, 70, 11), "caneta": (928, 584, 34, 6)},
+        "cafe_esquina": {"lado": -1, "painel": 40, "garrafa": (1235, 598, 42, 108), "bloco": (1330, 620, 112, 34), "caneta": (1440, 612, 66, 16)},
+        "cafe_torre_terreo": {"lado": 1, "painel": 40, "garrafa": (1455, 553, 30, 78), "bloco": (1530, 558, 72, 11), "caneta": (1605, 555, 40, 7)},
+        "joice_casa": {"lado": 1, "joice_caderno": (920, 672, 165, 38), "referencias_cores": (1040, 670, 34, 36), "garrafa": (790, 656, 40, 106)},
     }
 
     # Objetos para olhar dentro de uma cena da campanha, sem abrir o mapa. Coordenadas na
@@ -108,7 +108,7 @@ init 2 python:
         {"tipo": "rotulo", "pos": (416, 427), "texto": _("sáb 22 · rede"), "cor": "#28241d", "tam": 20},
         {"tipo": "rotulo", "pos": (388, 452), "texto": _("plano de volta funcionou · I."), "cor": "#2f5aa8", "tam": 17},
     ]
-    _CENA_PLACA_CO = {"tipo": "nota", "rect": (930, 728, 116, 34), "cor": "#f4f1ea",
+    _CENA_PLACA_CO = {"tipo": "nota", "rect": (930, 756, 116, 34), "cor": "#f4f1ea",
                       "texto": _("[player_name]\nestágio · 12º andar"), "giro": -12, "tam": 20}
     # A mesma plaquinha na arte do plano aberto.
     _CENA_PLACA_CO_ABERTO = {"tipo": "nota", "rect": (1192, 668, 82, 22), "cor": "#f4f1ea",
@@ -127,7 +127,7 @@ init 2 python:
             "escala": 1.0, "corte": (0, 0),
             "ordem": ["quadro", "postit", "pastas"],
             # Desenhado no fundo durante toda a cena, já sem texto (escala da sala).
-            "adereco": _CENA_QUADRO_SAUDE + [{"tipo": "nota", "rect": (752, 598, 28, 21), "cor": "#f2d65c", "giro": -16}],
+            "adereco": _CENA_QUADRO_SAUDE + [{"tipo": "nota", "rect": (748, 625, 30, 13), "cor": "#f2d65c", "giro": -16}],
             "adereco_feito": _CENA_QUADRO_SAUDE + [_CENA_POSTIT_QUADRO],
             "adereco_gesto": "colar",
             "objetos": {
@@ -141,7 +141,7 @@ init 2 python:
                 "postit": {
                     "nome": _("Post-it no chão"), "nome_feito": _("Post-it da reunião"),
                     # Colado, faz parte do quadro: sai da sala como ponto próprio e fica na lista.
-                    "area": (738, 582, 56, 52), "area_feito": None,
+                    "area": (734, 604, 58, 52), "area_feito": None,
                     "zoom": (691, 558, 150, 100), "zoom_feito": (222, 324, 225, 150),
                     "desenho": [{"tipo": "nota", "rect": (714, 568, 104, 78), "cor": "#f2d65c", "texto": _CENA_POSTIT_TEXTO, "giro": -6, "tam": 30}],
                     "desenho_feito": _CENA_QUADRO_SAUDE + [_CENA_POSTIT_QUADRO], "apos": "colar",
@@ -216,7 +216,7 @@ init 2 python:
                     "texto": _("Quatro sábados por mês, três em vermelho: são as janelas em que alguma mudança sobe para produção. Um deles está cinza, com um X. Embaixo, na letra da Ingrid: “voltou · plano de volta funcionou”."),
                 },
                 "mesa": {
-                    "nome": _("Sua mesa"), "area": (900, 696, 176, 96), "zoom": (838, 640, 300, 190),
+                    "nome": _("Sua mesa"), "area": (900, 696, 176, 120), "zoom": (838, 640, 300, 190),
                     "desenho": [_CENA_PLACA_CO], "desenho_feito": [dict(_CENA_PLACA_CO, giro=0)], "apos": "endireitar",
                     "gesto": {"id": "endireitar", "botao": _("Endireitar a plaquinha")},
                     "texto": _("A mesa perto da janela tem uma plaquinha dobrada com seu nome, impressa às pressas junto com o crachá. Ficou torta, meio caída para o lado do monitor."),

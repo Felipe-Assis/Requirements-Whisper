@@ -34,12 +34,8 @@ init python:
     }
     # Objetos soltos destas cenas: saem no corte de plano e no fim.
     G3_TAGS = ("g3_objeto", "g3_objeto_b", "g3_movel", "g3_grupo", "favor_banco", "catalogo_expositor")
-    # Área desenhada de cada objeto; o resto da imagem é margem transparente.
+    # Peças que usam a área de outra; as demais estão em OBJETOS_APOIO.
     G3_AREAS = {
-        "academia_banco": (133, 126, 1267, 780),
-        "sergio_luminaria": (419, 70, 711, 875),
-        "jantar_panela_funda": (204, 50, 1129, 936),
-        "nara_banca": (86, 25, 1364, 974),
         # Desenhadas no quadro da banca: mesma área, para cobrir a folha dela.
         "nara_folha_tema": (86, 25, 1364, 974),
         "nara_folha_processo": (86, 25, 1364, 974),
@@ -48,10 +44,7 @@ init python:
     for _g3_nome, (_g3_arquivo, _g3_origem, _g3_noite) in G3_PLANOS.items():
         renpy.image("bg " + _g3_nome, G3_PASTA + _g3_arquivo + "_fundo.webp")
         if _g3_noite:
-            # Sem arte própria de noite, o mesmo escurecimento dos fundos noturnos dos favores.
-            _g3_escuro = G3_PASTA + _g3_arquivo + "_fundo_noite.webp"
-            renpy.image("bg " + _g3_nome + "_noite", _g3_escuro if renpy.loadable(_g3_escuro) else
-                Transform(G3_PASTA + _g3_arquivo + "_fundo.webp", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12)))
+            renpy.image("bg " + _g3_nome + "_noite", G3_PASTA + _g3_arquivo + "_fundo_noite.webp")
 
     def g3_plano(nome):
         """Corta para outro plano: mostre as pessoas e use "with corte_de_plano" em seguida."""
@@ -81,18 +74,17 @@ init python:
             renpy.hide("bg")
             renpy.show(("bg",) + antes["bg"], behind=[t for t in renpy.get_showing_tags("master")])
 
-    def g3_objeto(nome, x, y, largura, tag="g3_objeto", zorder=0, no_piso=False, chega=False):
+    def g3_objeto(nome, x, y, largura, tag="g3_objeto", zorder=0, chega=False):
         """Objeto da história no cenário: centro em x, base em y, largura desenhada em pixels.
         chega: vem mais de perto e se acomoda quando a cena abre."""
         caminho = "images/favores/objetos/%s.png" % nome
-        area = G3_AREAS.get(nome) or (0, 0) + tuple(renpy.image_size(caminho))
-        objeto = Crop(area, caminho)
-        if no_piso:
-            sombra = Transform("images/planos/sombra.webp", xysize=(int(area[2] * 1.12), 190))
-            objeto = Composite((area[2], area[3]), (int(area[2] * -0.06), area[3] - 130), sombra, (0, 0), objeto)
-        if (renpy.get_attributes("bg") or ("",))[0].startswith(("favor_galeria", "favor_academia")) and time_period() == "noite":
-            # Nesses fundos a noite é um escurecimento: sem ele, o móvel pareceria aceso.
-            objeto = Transform(objeto, matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+        if nome in G3_AREAS:
+            # Folha da banca: desenhada no quadro dela, sem sombra própria.
+            area = G3_AREAS[nome]
+            objeto = Transform(Crop(area, caminho), matrixcolor=objeto_tom())
+        else:
+            area = OBJETOS_APOIO[caminho][0]
+            objeto = objeto_apoiado(caminho, area[2], area[3])
         lugar = planos_objeto
         if chega and persistent.vida_movimento and _preferences.transitions != 0:
             lugar = planos_objeto_chega
