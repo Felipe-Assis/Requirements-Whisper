@@ -200859,7 +200859,7 @@
           "path": "game/scripts/mechanics/tutorial_guiado.rpy",
           "line": 34,
           "scope": "",
-          "text": "\"texto\": _(\"Na Mochila, nos Contatos ou no notebook, use Esc para fechar a tela atual. Para rever este guia, vá às Preferências.\")},",
+          "text": "\"texto\": _(\"Na Mochila, nos Contatos ou no notebook, Esc fecha a tela atual; para rever este guia, vá às Preferências.\")},",
           "declaration": false
         },
         {
