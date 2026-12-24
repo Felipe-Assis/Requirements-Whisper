@@ -261,7 +261,7 @@ testsuite rede_capturas:
         advance until "Você e mais 41"
         pause 2.5
         $ rw_rede_foto("laboratorio_helena")
-        advance until "Agora. A equipe"
+        advance until "que bom que você veio" timeout 30
         pause 2.5
         $ rw_rede_foto("laboratorio_neutra")
         advance until screen "rede_escolha"
