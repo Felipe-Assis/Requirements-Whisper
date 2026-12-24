@@ -578,9 +578,9 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 114 | `cenario_laboratorio_rede` | `if rede_convite is None` |
 | 116 | `cenario_laboratorio_rede` | `if rede_concluida` |
 | 118 | `cenario_laboratorio_rede` | `else` |
-| 137 | `rede_jogar` | `if _return == "sair"` |
-| 139 | `rede_jogar` | `if _return == "continuar"` |
-| 142 | `rede_jogar` | `else` |
+| 136 | `rede_jogar` | `if _return == "sair"` |
+| 138 | `rede_jogar` | `if _return == "continuar"` |
+| 141 | `rede_jogar` | `else` |
 | 147 | `rede_laco` | `if isinstance(_return, tuple) and _return[0] == "sair"` |
 | 150 | `rede_laco` | `if rede["fim"] and not rede_concluida` |
 | 157 | `rede_sair` | `if rede["fase"] == "fim"` |
@@ -619,7 +619,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 42 | `rede_convite_semana7` | `call rede_jogar from _rede_jogar_convite` |
 | 43 | `rede_convite_semana7` | `call rede_despedida from _rede_despedida_convite` |
 | 123 | `cenario_laboratorio_rede` | `call rede_jogar from _rede_jogar_laboratorio` |
-| 136 | `rede_jogar` | `call screen rede_escolha` |
+| 135 | `rede_jogar` | `call screen rede_escolha` |
 | 146 | `rede_laco` | `call screen rede_tela` |
 
 </details>

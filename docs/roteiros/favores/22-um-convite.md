@@ -75,18 +75,18 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `encontro_joice` · linha 171 | Quero namorar você. | `ej_fim = "namoro" if ej_aceita else "calma" if ej_outra else "amizade"` |
 | `encontro_joice` · `visível se ej_outra` · linha 173 | Quero mais um encontro. Vamos com calma. | `ej_fim = "mais_um"` |
 | `encontro_joice` · linha 175 | Gosto de ser seu par de amizade. | `ej_fim = "par"` |
-| `encontro_sim` · linha 309 | A gente pode treinar. | Resposta: joice "Com régua, se precisar." |
-| `encontro_sim` · linha 311 | Para mim, ficou no lugar certo. | Resposta: joice "Ai. Essa eu vou ter que desenhar." |
-| `namoro_bom_dia` · linha 351 | Bom dia. E servia bem? | `namoro_mensagem(_("Bom dia. E servia bem?"))` |
-| `namoro_bom_dia` · linha 354 | Bom dia. Dormi pensando em você. | `namoro_mensagem(_("Bom dia. Dormi pensando em você."))` |
-| `namoro_bom_dia` · linha 363 | É a [NOME_JOICE]. | Resposta: npc_roommate "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas." |
-| `namoro_bom_dia` · linha 365 | É um meme da [NOME_JOICE]. | Resposta: npc_roommate "Os dois! Que fase boa. Chama ela para o jantar, mas avisa que a panela é uma só." |
-| `namoro_apoio_entrega` · linha 416 | Como você sabe? | `namoro_mensagem(_("Como você sabe?"))` |
-| `namoro_apoio_entrega` · linha 419 | Estou com medo de dar errado. | `namoro_mensagem(_("Estou com medo de dar errado."))` |
-| `namoro_palmeiras` · linha 437 | Dar a mão antes de responder | Resposta: joice "Isso foi um sim muito bem desenhado." |
-| `namoro_palmeiras` · linha 439 | Pode. Eu gosto que você pergunte. | Resposta: joice "Então eu vou perguntar até a gente ter cabelo branco. Pera. Falei alto?" |
-| `namoro_brinde` · linha 446 | A quem respondeu 'topo'. | Resposta: joice "Eu digitei 'topo' em meio segundo. Depois fingi que tinha pensado." |
-| `namoro_brinde` · linha 448 | À linha torta do seu desenho. | Resposta: joice "À linha torta! Que ela nunca seja consertada." |
+| `encontro_sim` · linha 310 | A gente pode treinar. | Resposta: joice "Com régua, se precisar." |
+| `encontro_sim` · linha 312 | Para mim, ficou no lugar certo. | Resposta: joice "Ai. Essa eu vou ter que desenhar." |
+| `namoro_bom_dia` · linha 352 | Bom dia. E servia bem? | `namoro_mensagem(_("Bom dia. E servia bem?"))` |
+| `namoro_bom_dia` · linha 355 | Bom dia. Dormi pensando em você. | `namoro_mensagem(_("Bom dia. Dormi pensando em você."))` |
+| `namoro_bom_dia` · linha 364 | É a [NOME_JOICE]. | Resposta: npc_roommate "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas." |
+| `namoro_bom_dia` · linha 366 | É um meme da [NOME_JOICE]. | Resposta: npc_roommate "Os dois! Que fase boa. Chama ela para o jantar, mas avisa que a panela é uma só." |
+| `namoro_apoio_entrega` · linha 417 | Como você sabe? | `namoro_mensagem(_("Como você sabe?"))` |
+| `namoro_apoio_entrega` · linha 420 | Estou com medo de dar errado. | `namoro_mensagem(_("Estou com medo de dar errado."))` |
+| `namoro_palmeiras` · linha 438 | Dar a mão antes de responder | Resposta: joice "Isso foi um sim muito bem desenhado." |
+| `namoro_palmeiras` · linha 440 | Pode. Eu gosto que você pergunte. | Resposta: joice "Então eu vou perguntar até a gente ter cabelo branco. Pera. Falei alto?" |
+| `namoro_brinde` · linha 447 | A quem respondeu 'topo'. | Resposta: joice "Eu digitei 'topo' em meio segundo. Depois fingi que tinha pensado." |
+| `namoro_brinde` · linha 449 | À linha torta do seu desenho. | Resposta: joice "À linha torta! Que ela nunca seja consertada." |
 
 </details>
 
@@ -148,16 +148,16 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 271 | `encontro_chegada` | `elif encontro_historico() < 15` |
 | 279 | `encontro_atividade` | `if programa == "cinema"` |
 | 286 | `encontro_atividade` | `else` |
-| 299 | `encontro_sim` | `if cg_disponivel(es_cg)` |
-| 302 | `encontro_sim` | `else` |
-| 317 | `encontro_sim` | `if favor_item_destino("convite_desenho", "quarto")` |
-| 319 | `encontro_sim` | `else` |
-| 330 | `namoro_fim_de_semana` | `if semana == 7 and "entrega" not in namoro_reacoes_vistas` |
-| 332 | `namoro_fim_de_semana` | `elif "bom_dia" not in namoro_reacoes_vistas` |
-| 334 | `namoro_fim_de_semana` | `elif "equipe" not in namoro_reacoes_vistas` |
-| 381 | `namoro_equipe` | `if ne_rota == "saude"` |
-| 384 | `namoro_equipe` | `elif ne_rota == "startup"` |
-| 387 | `namoro_equipe` | `else` |
+| 300 | `encontro_sim` | `if cg_disponivel(es_cg)` |
+| 303 | `encontro_sim` | `else` |
+| 318 | `encontro_sim` | `if favor_item_destino("convite_desenho", "quarto")` |
+| 320 | `encontro_sim` | `else` |
+| 331 | `namoro_fim_de_semana` | `if semana == 7 and "entrega" not in namoro_reacoes_vistas` |
+| 333 | `namoro_fim_de_semana` | `elif "bom_dia" not in namoro_reacoes_vistas` |
+| 335 | `namoro_fim_de_semana` | `elif "equipe" not in namoro_reacoes_vistas` |
+| 382 | `namoro_equipe` | `if ne_rota == "saude"` |
+| 385 | `namoro_equipe` | `elif ne_rota == "startup"` |
+| 388 | `namoro_equipe` | `else` |
 
 </details>
 
@@ -184,22 +184,22 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 242 | `scene bg joice_casa_tarde` |
 | 245 | `scene bg favor_galeria_corredor` |
 | 282 | `scene bg favor_cine_sala_escura` |
-| 301 | `$ cg_mostrar(es_cg)` |
-| 303 | `scene bg favor_praca_noite` |
-| 344 | `scene bg quarto_manha` |
-| 348 | `show joice portrait at retrato_remoto` |
-| 359 | `show npc_roommate base_positive at center_zoom` |
-| 368 | `scene black` |
-| 382 | `scene bg escritorio_interior_tarde_ocupado` |
-| 383 | `show developer_requirements neutral at sa_lugar(right_zoom)` |
-| 385 | `scene bg startup_coworking_tarde` |
-| 386 | `show st_mentora neutral at st_lugar("perto")` |
-| 388 | `scene bg compasso_escritorio_tarde_ocupado` |
-| 389 | `show co_mentora neutral at corp_pos(1180, 0.62)` |
-| 398 | `scene black` |
-| 409 | `scene bg quarto_noite` |
-| 413 | `show joice portrait at retrato_remoto` |
-| 427 | `scene black` |
+| 302 | `$ cg_mostrar(es_cg)` |
+| 304 | `scene bg favor_praca_noite` |
+| 345 | `scene bg quarto_manha` |
+| 349 | `show joice portrait at retrato_remoto` |
+| 360 | `show npc_roommate base_positive at center_zoom` |
+| 369 | `scene black` |
+| 383 | `scene bg escritorio_interior_tarde_ocupado` |
+| 384 | `show developer_requirements neutral at sa_lugar(right_zoom)` |
+| 386 | `scene bg startup_coworking_tarde` |
+| 387 | `show st_mentora neutral at st_lugar("perto")` |
+| 389 | `scene bg compasso_escritorio_tarde_ocupado` |
+| 390 | `show co_mentora neutral at corp_pos(1180, 0.62)` |
+| 399 | `scene black` |
+| 410 | `scene bg quarto_noite` |
+| 414 | `show joice portrait at retrato_remoto` |
+| 428 | `scene black` |
 
 </details>
 
@@ -229,13 +229,13 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 148 | `encontro_joice` | `call encontro_atividade(ej["programa"], ej_roupa) from _encontro_atividade` |
 | 186 | `encontro_joice` | `call encontro_sim(ej_roupa, ej_lembrancas) from _encontro_sim` |
 | 291 | `encontro_atividade` | `call encontro_responder(ea_respostas) from _encontro_responder_atividade` |
-| 331 | `namoro_fim_de_semana` | `call namoro_apoio_entrega from _namoro_apoio_entrega` |
-| 333 | `namoro_fim_de_semana` | `call namoro_bom_dia from _namoro_bom_dia` |
-| 335 | `namoro_fim_de_semana` | `call namoro_equipe from _namoro_equipe` |
-| 347 | `namoro_bom_dia` | `call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem` |
-| 396 | `namoro_equipe` | `call finais_pose_feliz(ne_rota) from _namoro_equipe_pose` |
-| 397 | `namoro_equipe` | `call finais_fala(ne_rota, ne_b) from _namoro_equipe_b` |
-| 412 | `namoro_apoio_entrega` | `call mensagem_recebida_entrada("joice") from _namoro_apoio_mensagem` |
+| 332 | `namoro_fim_de_semana` | `call namoro_apoio_entrega from _namoro_apoio_entrega` |
+| 334 | `namoro_fim_de_semana` | `call namoro_bom_dia from _namoro_bom_dia` |
+| 336 | `namoro_fim_de_semana` | `call namoro_equipe from _namoro_equipe` |
+| 348 | `namoro_bom_dia` | `call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem` |
+| 397 | `namoro_equipe` | `call finais_pose_feliz(ne_rota) from _namoro_equipe_pose` |
+| 398 | `namoro_equipe` | `call finais_fala(ne_rota, ne_b) from _namoro_equipe_b` |
+| 413 | `namoro_apoio_entrega` | `call mensagem_recebida_entrada("joice") from _namoro_apoio_mensagem` |
 
 </details>
 

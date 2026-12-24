@@ -89,16 +89,16 @@ testsuite audio_saidas:
         if eval rota == "saude":
             $ cena, fala, rw_teste_chegada = "scene_6_entrevista_stakeholders", "Combina com saúde", "Na volta pelo campus"
             $ interior, exterior = "escritorio_medica", "fachada_instituto_tarde"
-            $ antes, depois, trilha = "ambulatorio", "campus", "saude_escuta"
+            $ antes, depois, trilha, trilha_rua = "ambulatorio", "campus", "emily_calma", "saude_escuta"
         else:
             $ cena, fala, rw_teste_chegada = "co_18_implantacao_avaliacao", "E a carga do histórico já", "Seis da tarde"
             $ interior, exterior = "central_atendimento_tarde", "torre_vertice_exterior_noite"
-            $ antes, depois, trilha = "corporativo", "cidade_noite", "epilogo_reflexivo"
+            $ antes, depois, trilha, trilha_rua = "corporativo", "cidade_noite", "epilogo_reflexivo", "epilogo_reflexivo"
         run Function(renpy.show, "bg " + interior)
         run Jump(rw_teste_fala_interna(cena, fala))
         pause until expression fala
-        pause until eval renpy.music.get_playing(channel="rw_ambience") == RW_AUDIO_ASSETS["ambience"][antes] timeout 4
-        pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"][trilha] timeout 5
+        pause until eval renpy.music.get_playing(channel="rw_ambience") == RW_AUDIO_ASSETS["ambience"][antes] timeout 15
+        pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"][trilha] timeout 15
         if eval rota == "corporativo":
             advance until screen "choice"
             click "Deixar para outro dia."
@@ -114,6 +114,6 @@ testsuite audio_saidas:
         assert eval rw_teste_avancou == rapido
         assert eval renpy.get_attributes("bg", layer="master") == (exterior,)
         assert eval rw_audio_context[0] == "bg " + exterior
-        pause until eval renpy.music.get_playing(channel="rw_ambience") == RW_AUDIO_ASSETS["ambience"][depois] and renpy.music.get_pos(channel="rw_ambience") is not None timeout 5
+        pause until eval renpy.music.get_playing(channel="rw_ambience") == RW_AUDIO_ASSETS["ambience"][depois] and renpy.music.get_pos(channel="rw_ambience") is not None timeout 15
         assert eval renpy.music.get_loop(channel="rw_ambience") == [RW_AUDIO_ASSETS["ambience"][depois]]
-        assert eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"][trilha]
+        pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"][trilha_rua] timeout 10

@@ -3182,16 +3182,16 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_17b_resumos_ia` · linha 52 | Já. Só fui pensar nisso depois | Resposta: doutora_2 "(chamada) Então não fui só eu. Não conserta nada, mas é um alívio, viu?" |
-| `scene_17b_resumos_ia` · linha 54 | Ainda não, mas podia ter sido eu | Resposta: doutora_2 "(chamada) Podia mesmo. Eram onze da noite, eu estava cansada, e a página estava ali, aberta." |
-| `scene_17b_hoje` · linha 145 | Continuar usando, mas tirando o nome dos pacientes antes de colar. | `decisao("sa_ia_ok_hoje", False)`; `cam25_foco(0.66, 0.34, 1.14, t=1.8)`; `cam25_sai()` |
-| `scene_17b_hoje` · linha 151 | Parar por enquanto, avisar a encarregada de dados e pedir um ambiente aprovado. | `sa_ia_ok_hoje = True`; `decisao("sa_ia_ok_hoje", True)` |
-| `scene_17b_hoje` · linha 154 | Instalar um modelo aberto numa máquina do Instituto e trocar hoje mesmo. | `decisao("sa_ia_ok_hoje", False)`; `cam25_foco(0.38, 0.34, 1.14, t=1.8)`; `cam25_sai()` |
-| `scene_17b_hoje` · `if not sa_ia_ok_hoje` · linha 167 | Parar, contar à encarregada de dados o que já foi enviado e pedir à direção um ambiente aprovado. | `sa_ia_ok_hoje = True` |
-| `scene_17b_requisito` · linha 185 | Mostrar em cima do texto o aviso "gerado por IA, pode conter erros". | `decisao("sa_ia_ok_requisito", False)` |
-| `scene_17b_requisito` · linha 188 | Exigir que 95% dos resumos estejam certos. | `decisao("sa_ia_ok_requisito", False)` |
-| `scene_17b_requisito` · linha 192 | O resumo é um rascunho, com a origem de cada frase ao lado. Só vale depois que a médica assina. | `sa_ia_ok_requisito = True`; `decisao("sa_ia_ok_requisito", True)` |
-| `scene_17b_requisito` · `if not sa_ia_ok_requisito` · linha 201 | Cada frase mostra de que trecho da anotação saiu, e o resumo só entra no prontuário assinado pela médica. | `sa_ia_ok_requisito = True` |
+| `scene_17b_resumos_ia` · linha 53 | Já. Só fui pensar nisso depois | Resposta: doutora_2 "(chamada) Então não fui só eu. Não conserta nada, mas é um alívio, viu?" |
+| `scene_17b_resumos_ia` · linha 55 | Ainda não, mas podia ter sido eu | Resposta: doutora_2 "(chamada) Podia mesmo. Eram onze da noite, eu estava cansada, e a página estava ali, aberta." |
+| `scene_17b_hoje` · linha 147 | Continuar usando, mas tirando o nome dos pacientes antes de colar. | `decisao("sa_ia_ok_hoje", False)`; `cam25_foco(0.66, 0.34, 1.14, t=1.8)`; `cam25_sai()` |
+| `scene_17b_hoje` · linha 153 | Parar por enquanto, avisar a encarregada de dados e pedir um ambiente aprovado. | `sa_ia_ok_hoje = True`; `decisao("sa_ia_ok_hoje", True)` |
+| `scene_17b_hoje` · linha 156 | Instalar um modelo aberto numa máquina do Instituto e trocar hoje mesmo. | `decisao("sa_ia_ok_hoje", False)`; `cam25_foco(0.38, 0.34, 1.14, t=1.8)`; `cam25_sai()` |
+| `scene_17b_hoje` · `if not sa_ia_ok_hoje` · linha 169 | Parar, contar à encarregada de dados o que já foi enviado e pedir à direção um ambiente aprovado. | `sa_ia_ok_hoje = True` |
+| `scene_17b_requisito` · linha 187 | Mostrar em cima do texto o aviso "gerado por IA, pode conter erros". | `decisao("sa_ia_ok_requisito", False)` |
+| `scene_17b_requisito` · linha 190 | Exigir que 95% dos resumos estejam certos. | `decisao("sa_ia_ok_requisito", False)` |
+| `scene_17b_requisito` · linha 194 | O resumo é um rascunho, com a origem de cada frase ao lado. Só vale depois que a médica assina. | `sa_ia_ok_requisito = True`; `decisao("sa_ia_ok_requisito", True)` |
+| `scene_17b_requisito` · `if not sa_ia_ok_requisito` · linha 203 | Cada frase mostra de que trecho da anotação saiu, e o resumo só entra no prontuário assinado pela médica. | `sa_ia_ok_requisito = True` |
 
 </details>
 
@@ -3203,12 +3203,12 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 63 | `scene_17b_resumos_ia` | `if _return == "equipe"` |
-| 162 | `scene_17b_hoje` | `if not sa_ia_ok_hoje` |
-| 196 | `scene_17b_requisito` | `if not sa_ia_ok_requisito` |
-| 231 | `scene_17b_requisito` | `for titulo, resposta, cor in ((IA_SERVICOS, servico, "#1a403c"), (IA_ABERTOS, aberto, "#4a3a2c"))` |
-| 248 | `scene_17b_requisito` | `if n` |
-| 254 | `scene_17b_requisito` | `if n + 1 < len(IA_PERGUNTAS)` |
+| 65 | `scene_17b_resumos_ia` | `if _return == "equipe"` |
+| 164 | `scene_17b_hoje` | `if not sa_ia_ok_hoje` |
+| 198 | `scene_17b_requisito` | `if not sa_ia_ok_requisito` |
+| 233 | `scene_17b_requisito` | `for titulo, resposta, cor in ((IA_SERVICOS, servico, "#1a403c"), (IA_ABERTOS, aberto, "#4a3a2c"))` |
+| 250 | `scene_17b_requisito` | `if n` |
+| 256 | `scene_17b_requisito` | `if n + 1 < len(IA_PERGUNTAS)` |
 
 </details>
 
@@ -3226,33 +3226,35 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 23 | `show developer_ai mesa positive at sa_lugar(left_zoom)` |
 | 24 | `show developer_coding neutral at sa_lugar(right_zoom)` |
 | 28 | `show doutora_2 portrait at retrato_remoto` |
-| 34 | `show developer_ai mesa serious at sa_lugar(left_zoom)` |
-| 35 | `show developer_coding serious at sa_lugar(right_zoom)` |
-| 73 | `scene bg escritorio_interior_tarde_ocupado` |
-| 74 | `show developer_ai positive at sa_lugar(left_zoom)` |
-| 75 | `show developer_coding neutral at sa_lugar(right_zoom)` |
-| 81 | `show developer_ai thinking at sa_lugar(left_zoom)` |
-| 85 | `show doutora_2 portrait at retrato_remoto` |
-| 94 | `scene black` |
-| 102 | `scene bg escritorio_tarde_bancada` |
-| 103 | `show developer_ai mesa concentrated at sa_lugar(left_zoom)` |
-| 104 | `show developer_coding thinking at sa_lugar(right_zoom)` |
-| 108 | `show developer_ai mesa serious at sa_lugar(left_zoom)` |
-| 111 | `show developer_coding neutral at sa_lugar(right_zoom)` |
-| 120 | `scene bg escritorio_tarde_bancada` |
-| 121 | `show developer_ai mesa positive at sa_lugar(left_zoom)` |
-| 122 | `show developer_coding neutral at sa_lugar(right_zoom)` |
-| 137 | `show developer_ai mesa serious at sa_lugar(left_zoom)` |
-| 138 | `show doutora_2 portrait at retrato_remoto` |
-| 147 | `show developer_coding thinking at sa_lugar(right_zoom)` |
-| 156 | `show developer_ai mesa concentrated at sa_lugar(left_zoom)` |
-| 163 | `show developer_ai mesa serious at sa_lugar(left_zoom)` |
-| 171 | `show developer_ai mesa positive at sa_lugar(left_zoom)` |
-| 178 | `show developer_coding serious at sa_lugar(right_zoom)` |
-| 190 | `show developer_coding thinking at sa_lugar(right_zoom)` |
-| 197 | `show developer_ai mesa concentrated at sa_lugar(left_zoom)` |
-| 204 | `show developer_coding neutral at sa_lugar(right_zoom)` |
-| 208 | `show developer_ai mesa concentrated at sa_lugar(left_zoom)` |
+| 31 | `$ rw_audio_direct("revelacao")` |
+| 35 | `show developer_ai mesa serious at sa_lugar(left_zoom)` |
+| 36 | `show developer_coding serious at sa_lugar(right_zoom)` |
+| 63 | `$ rw_audio_direct("investigacao")` |
+| 75 | `scene bg escritorio_interior_tarde_ocupado` |
+| 76 | `show developer_ai positive at sa_lugar(left_zoom)` |
+| 77 | `show developer_coding neutral at sa_lugar(right_zoom)` |
+| 83 | `show developer_ai thinking at sa_lugar(left_zoom)` |
+| 87 | `show doutora_2 portrait at retrato_remoto` |
+| 96 | `scene black` |
+| 104 | `scene bg escritorio_tarde_bancada` |
+| 105 | `show developer_ai mesa concentrated at sa_lugar(left_zoom)` |
+| 106 | `show developer_coding thinking at sa_lugar(right_zoom)` |
+| 110 | `show developer_ai mesa serious at sa_lugar(left_zoom)` |
+| 113 | `show developer_coding neutral at sa_lugar(right_zoom)` |
+| 122 | `scene bg escritorio_tarde_bancada` |
+| 123 | `show developer_ai mesa positive at sa_lugar(left_zoom)` |
+| 124 | `show developer_coding neutral at sa_lugar(right_zoom)` |
+| 139 | `show developer_ai mesa serious at sa_lugar(left_zoom)` |
+| 140 | `show doutora_2 portrait at retrato_remoto` |
+| 149 | `show developer_coding thinking at sa_lugar(right_zoom)` |
+| 158 | `show developer_ai mesa concentrated at sa_lugar(left_zoom)` |
+| 165 | `show developer_ai mesa serious at sa_lugar(left_zoom)` |
+| 173 | `show developer_ai mesa positive at sa_lugar(left_zoom)` |
+| 180 | `show developer_coding serious at sa_lugar(right_zoom)` |
+| 192 | `show developer_coding thinking at sa_lugar(right_zoom)` |
+| 199 | `show developer_ai mesa concentrated at sa_lugar(left_zoom)` |
+| 206 | `show developer_coding neutral at sa_lugar(right_zoom)` |
+| 210 | `show developer_ai mesa concentrated at sa_lugar(left_zoom)` |
 
 </details>
 
@@ -3264,13 +3266,13 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 62 | `scene_17b_resumos_ia` | `call minijogo("fio") from _sa_17b_fio` |
-| 64 | `scene_17b_resumos_ia` | `call scene_17b_teste_contado from _sa_17b_teste_contado` |
-| 66 | `scene_17b_resumos_ia` | `call scene_17b_antes_de_escolher from _sa_17b_antes_de_escolher` |
-| 67 | `scene_17b_resumos_ia` | `call scene_17b_hoje from _sa_17b_hoje` |
-| 68 | `scene_17b_resumos_ia` | `call scene_17b_requisito from _sa_17b_requisito` |
-| 84 | `scene_17b_resumos_ia` | `call mensagem_recebida_entrada("doutora_2") from _sa_17b_mensagem` |
-| 128 | `scene_17b_antes_de_escolher` | `call screen ia_antes_de_escolher` |
+| 64 | `scene_17b_resumos_ia` | `call minijogo("fio") from _sa_17b_fio` |
+| 66 | `scene_17b_resumos_ia` | `call scene_17b_teste_contado from _sa_17b_teste_contado` |
+| 68 | `scene_17b_resumos_ia` | `call scene_17b_antes_de_escolher from _sa_17b_antes_de_escolher` |
+| 69 | `scene_17b_resumos_ia` | `call scene_17b_hoje from _sa_17b_hoje` |
+| 70 | `scene_17b_resumos_ia` | `call scene_17b_requisito from _sa_17b_requisito` |
+| 86 | `scene_17b_resumos_ia` | `call mensagem_recebida_entrada("doutora_2") from _sa_17b_mensagem` |
+| 130 | `scene_17b_antes_de_escolher` | `call screen ia_antes_de_escolher` |
 
 </details>
 

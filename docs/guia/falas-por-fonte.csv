@@ -43,11 +43,11 @@ co_dev;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquite
 co_dev;Character;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;3;23, 35, 139
 co_dev;Character;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;3;36, 42, 191
 co_dev;Character;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;26;29, 30, 64, 65, 85, 86, 87, 94, 113, 116, 123, 128, 129, 133, 136, 145, 170, 171, 177, 178, 183, 188, 192, 226, 255, 257
-co_dev;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_aviso;4;215, 225, 245, 247
-co_dev;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_chamado;3;171, 172, 178
-co_dev;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_contencao;4;137, 139, 142, 145
-co_dev;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_incidente;13;47, 49, 55, 57, 71, 73, 76, 79, 82, 98, 111, 115, 121
-co_dev;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_regra;5;267, 269, 288, 299, 318
+co_dev;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_aviso;4;216, 226, 246, 248
+co_dev;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_chamado;3;172, 173, 179
+co_dev;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_contencao;4;138, 140, 143, 146
+co_dev;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_incidente;13;47, 49, 55, 57, 72, 74, 77, 80, 83, 99, 112, 116, 122
+co_dev;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_regra;5;268, 270, 289, 300, 319
 co_dev;Character;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;11;33, 78, 94, 109, 121, 152, 156, 160, 199, 209, 308
 co_dev;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_foto;1;382
 co_dev;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;10;73, 76, 82, 156, 169, 170, 282, 287, 291, 349
@@ -83,8 +83,8 @@ co_legado;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arqu
 co_legado;Character;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;11;61, 73, 75, 88, 93, 97, 107, 108, 114, 121, 128
 co_legado;Character;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;9;111, 113, 123, 124, 128, 132, 133, 141, 164
 co_legado;Character;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;23;24, 25, 27, 43, 52, 53, 58, 59, 69, 75, 76, 104, 105, 202, 203, 204, 207, 208, 220, 231, 232, 259, 260
-co_legado;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_chamado;1;169
-co_legado;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_incidente;8;56, 58, 101, 103, 105, 107, 113, 117
+co_legado;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_chamado;1;170
+co_legado;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_incidente;8;56, 58, 102, 104, 106, 108, 114, 118
 co_legado;Character;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;2;182, 183
 co_legado;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;11;50, 53, 80, 85, 138, 204, 208, 321, 323, 327, 335
 co_legado;Character;game/story/rota_corporativo/co_ensaio.rpy;co_ensaio_registro;1;263
@@ -122,7 +122,7 @@ co_mentora;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arq
 co_mentora;Character;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;7;18, 19, 40, 86, 115, 122, 129
 co_mentora;Character;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;15;19, 20, 34, 37, 39, 46, 47, 56, 57, 61, 63, 65, 66, 92, 136
 co_mentora;Character;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;1;164
-co_mentora;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_aviso;2;199, 237
+co_mentora;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_aviso;2;200, 238
 co_mentora;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_foto;2;384, 398
 co_mentora;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;10;27, 36, 112, 123, 130, 131, 178, 224, 266, 347
 co_qualidade;Character;game/scripts/mechanics/oficina_farol.rpy;co_oficina_perfis;3;267, 275, 277
@@ -145,9 +145,9 @@ co_qualidade;Character;game/story/rota_corporativo/co_12_casa_sem3.rpy;co_12_cas
 co_qualidade;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;13;49, 50, 100, 101, 102, 115, 116, 119, 120, 123, 127, 128, 131
 co_qualidade;Character;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;5;27, 45, 82, 91, 110
 co_qualidade;Character;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;17;27, 58, 71, 78, 79, 83, 84, 88, 89, 97, 98, 129, 142, 145, 147, 159, 167
-co_qualidade;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_aviso;2;229, 241
-co_qualidade;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_chamado;1;181
-co_qualidade;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_regra;1;282
+co_qualidade;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_aviso;2;230, 242
+co_qualidade;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_chamado;1;182
+co_qualidade;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_regra;1;283
 co_qualidade;Character;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;40;23, 24, 28, 29, 35, 51, 65, 66, 71, 72, 77, 82, 88, 103, 106, 108, 112, 126, 127, 132, 136, 142, 164, 174, 189, 198, 202, 203, 204, 206, 207, 211, 239, 281, 301, 302, 304, 305, 310, 312
 co_qualidade;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;12;32, 33, 34, 38, 90, 92, 93, 104, 105, 136, 206, 351
 co_qualidade;Character;game/story/rota_corporativo/co_ensaio.rpy;co_acompanhamento_cena;1;365
@@ -165,7 +165,7 @@ co_solicitante;Character;game/story/joice_projetos.rpy;joice_projeto_corporativo
 co_solicitante;Character;game/story/rota_corporativo/co_05_entrevista.rpy;co_05_entrevista;19;33, 78, 79, 81, 82, 89, 107, 108, 116, 128, 141, 163, 172, 175, 181, 186, 192, 205, 209
 co_solicitante;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;3;180, 181, 190
 co_solicitante;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura.negociar;5;202, 209, 213, 220, 234
-co_solicitante;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_incidente;3;75, 77, 81
+co_solicitante;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_incidente;3;76, 78, 82
 co_solicitante;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;5;233, 234, 251, 284, 289
 co_solicitante;Character;game/story/rota_corporativo/co_ensaio.rpy;co_retrospectiva_fila.regra;1;420
 co_solicitante;Character;game/story/rota_corporativo/co_ensaio.rpy;co_retrospectiva_fila.tv_laco;1;462
@@ -188,8 +188,8 @@ co_supervisora;Character;game/story/intermissoes/corporativo/s07.rpy;im_corporat
 co_supervisora;Character;game/story/intermissoes/temas_opcionais.rpy;im_corporativo_s5_robo_da_fila;5;102, 108, 118, 121, 122
 co_supervisora;Character;game/story/rota_corporativo/co_05_entrevista.rpy;co_05_entrevista;16;25, 123, 124, 126, 129, 140, 162, 167, 170, 174, 182, 183, 184, 190, 200, 208
 co_supervisora;Character;game/story/rota_corporativo/co_11_inspecao.rpy;co_11_inspecao;2;132, 133
-co_supervisora;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_chamado;2;166, 175
-co_supervisora;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_regra;5;264, 272, 287, 294, 316
+co_supervisora;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_chamado;2;167, 176
+co_supervisora;Character;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_regra;5;265, 273, 288, 295, 317
 co_supervisora;Character;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;5;237, 259, 276, 277, 279
 co_supervisora;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;7;118, 230, 231, 265, 268, 270, 272
 co_supervisora;Character;game/story/rota_corporativo/co_ensaio.rpy;co_acompanhamento_cena;3;358, 360, 362
@@ -233,11 +233,11 @@ developer_ai;Character;game/story/act4_arquitetura/scene_14_discussao_arquitetur
 developer_ai;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;4;18, 43, 116, 155
 developer_ai;Character;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;2;66, 87
 developer_ai;Character;game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy;scene_17_tarde_estudos_tecnicos;2;117, 118
-developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_antes_de_escolher;2;125, 131
-developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_hoje;5;144, 158, 159, 164, 172
-developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_requisito;2;198, 209
-developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_resumos_ia;6;27, 32, 43, 57, 78, 82
-developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_teste_contado;1;109
+developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_antes_de_escolher;2;127, 133
+developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_hoje;5;146, 160, 161, 166, 174
+developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_requisito;2;200, 211
+developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_resumos_ia;6;27, 33, 44, 58, 80, 84
+developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_teste_contado;1;111
 developer_ai;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;3;59, 60, 156
 developer_ai;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;2;73, 180
 developer_ai;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;2;119, 243
@@ -257,11 +257,11 @@ developer_coding;Character;game/story/act4_arquitetura/scene_14_discussao_arquit
 developer_coding;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;2;79, 119
 developer_coding;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_shiu;1;203
 developer_coding;Character;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;2;61, 85
-developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_antes_de_escolher;1;130
-developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_hoje;1;149
-developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_requisito;4;180, 184, 191, 206
-developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_resumos_ia;5;38, 40, 44, 46, 79
-developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_teste_contado;2;107, 112
+developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_antes_de_escolher;1;132
+developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_hoje;1;151
+developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_requisito;4;182, 186, 193, 208
+developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_resumos_ia;5;39, 41, 45, 47, 81
+developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_teste_contado;2;109, 114
 developer_coding;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;4;18, 41, 94, 102
 developer_coding;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;6;24, 53, 63, 80, 90, 118
 developer_coding;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;1;239
@@ -403,9 +403,9 @@ doutora_1;Character;game/story/intermissoes/saude/s07.rpy;im_saude_s7_conversar_
 doutora_1;Character;game/story/intermissoes/saude/s07.rpy;im_saude_s7_observar_ambulatorio;8;118, 120, 124, 128, 130, 131, 133, 136
 doutora_2;Character;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;15;29, 55, 58, 76, 77, 84, 98, 101, 108, 129, 141, 143, 149, 151, 166
 doutora_2;Character;game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy;scene_12_especificacao_requisitos;1;244
-doutora_2;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_hoje;2;141, 170
-doutora_2;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_requisito;2;187, 207
-doutora_2;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_resumos_ia;10;31, 33, 39, 41, 45, 49, 53, 55, 87, 88
+doutora_2;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_hoje;2;143, 172
+doutora_2;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_requisito;2;189, 209
+doutora_2;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_resumos_ia;10;32, 34, 40, 42, 46, 50, 54, 56, 89, 90
 doutora_2;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;9;96, 99, 102, 105, 117, 119, 121, 125, 127
 doutora_2;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_doutora_2_1;7;642, 643, 645, 648, 650, 653, 655
 doutora_2;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_doutora_2_2;6;665, 667, 670, 672, 674, 675
@@ -511,22 +511,22 @@ joice;Character;game/story/favores/22_um_convite.rpy;encontro_atividade;1;293
 joice;Character;game/story/favores/22_um_convite.rpy;encontro_chegada;8;253, 256, 259, 262, 265, 268, 270, 272
 joice;Character;game/story/favores/22_um_convite.rpy;encontro_joice;19;99, 106, 120, 135, 139, 142, 145, 166, 168, 178, 179, 188, 189, 192, 193, 197, 198, 201, 202
 joice;Character;game/story/favores/22_um_convite.rpy;encontro_oferecer;2;63, 65
-joice;Character;game/story/favores/22_um_convite.rpy;encontro_sim;4;307, 310, 312, 314
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;4;415, 418, 421, 423
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_bom_dia;3;350, 353, 356
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_brinde;3;445, 447, 449
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_palmeiras;3;436, 438, 440
+joice;Character;game/story/favores/22_um_convite.rpy;encontro_sim;4;308, 311, 313, 315
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;4;416, 419, 422, 424
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_bom_dia;3;351, 354, 357
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_brinde;3;446, 448, 450
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_palmeiras;3;437, 439, 441
 joice;Character;game/story/joice.rpy;joice_apresentacao;2;13, 14
-joice;Character;game/story/joice.rpy;joice_compartilhar_projeto;13;557, 559, 561, 568, 571, 573, 580, 582, 584, 586, 589, 591, 594
-joice;Character;game/story/joice.rpy;joice_encontro;8;49, 50, 52, 64, 87, 91, 94, 96
-joice;Character;game/story/joice.rpy;joice_semana_1;11;123, 134, 137, 147, 151, 156, 159, 161, 164, 170, 173
-joice;Character;game/story/joice.rpy;joice_semana_2;9;184, 186, 199, 207, 209, 223, 225, 230, 232
-joice;Character;game/story/joice.rpy;joice_semana_3;8;247, 250, 258, 263, 264, 270, 271, 274
-joice;Character;game/story/joice.rpy;joice_semana_4;9;282, 284, 286, 295, 314, 317, 319, 322, 327
-joice;Character;game/story/joice.rpy;joice_semana_5;8;334, 337, 347, 351, 367, 369, 375, 377
-joice;Character;game/story/joice.rpy;joice_semana_6;11;390, 392, 403, 423, 425, 430, 432, 439, 441, 444, 446
-joice;Character;game/story/joice.rpy;joice_semana_7;10;459, 467, 468, 473, 478, 479, 482, 484, 488, 492
-joice;Character;game/story/joice.rpy;joice_semana_8;9;507, 510, 514, 521, 524, 528, 530, 532, 536
+joice;Character;game/story/joice.rpy;joice_compartilhar_projeto;13;561, 563, 565, 572, 575, 577, 584, 586, 588, 590, 593, 595, 598
+joice;Character;game/story/joice.rpy;joice_encontro;8;51, 52, 54, 66, 89, 93, 96, 98
+joice;Character;game/story/joice.rpy;joice_semana_1;11;125, 136, 139, 149, 153, 158, 161, 163, 166, 172, 175
+joice;Character;game/story/joice.rpy;joice_semana_2;9;186, 188, 201, 209, 211, 225, 227, 232, 234
+joice;Character;game/story/joice.rpy;joice_semana_3;8;249, 252, 260, 265, 266, 272, 273, 276
+joice;Character;game/story/joice.rpy;joice_semana_4;9;284, 286, 288, 297, 316, 319, 321, 324, 329
+joice;Character;game/story/joice.rpy;joice_semana_5;8;336, 339, 349, 353, 369, 371, 377, 379
+joice;Character;game/story/joice.rpy;joice_semana_6;11;392, 394, 405, 425, 427, 432, 434, 441, 443, 447, 450
+joice;Character;game/story/joice.rpy;joice_semana_7;10;463, 471, 472, 477, 482, 483, 486, 488, 492, 496
+joice;Character;game/story/joice.rpy;joice_semana_8;9;511, 514, 518, 525, 528, 532, 534, 536, 540
 joice;Character;game/story/joice_celular.rpy;joice_cel_co_s2;5;208, 211, 213, 217, 220
 joice;Character;game/story/joice_celular.rpy;joice_cel_co_s3;5;234, 238, 242, 244, 248
 joice;Character;game/story/joice_celular.rpy;joice_cel_co_s4;4;258, 259, 263, 265
@@ -539,7 +539,7 @@ joice;Character;game/story/joice_celular.rpy;joice_cel_st_s2;3;113, 116, 118
 joice;Character;game/story/joice_celular.rpy;joice_cel_st_s3;4;130, 135, 137, 149
 joice;Character;game/story/joice_celular.rpy;joice_cel_st_s4;4;164, 167, 169, 174
 joice;Character;game/story/joice_celular.rpy;joice_cel_st_s5;3;189, 192, 194
-joice;Character;game/story/joice_noite.rpy;joice_semana_5_noite;9;9, 24, 26, 34, 47, 61, 62, 66, 74
+joice;Character;game/story/joice_noite.rpy;joice_semana_5_noite;9;9, 24, 26, 35, 48, 62, 63, 67, 75
 joice;Character;game/story/joice_projetos.rpy;joice_projeto_corporativo;9;234, 239, 259, 278, 282, 284, 288, 299, 302
 joice;Character;game/story/joice_projetos.rpy;joice_projeto_saude;9;173, 176, 179, 188, 189, 194, 197, 211, 221
 joice;Character;game/story/joice_projetos.rpy;joice_projeto_startup;18;34, 39, 53, 61, 66, 76, 86, 90, 91, 101, 107, 111, 115, 119, 124, 129, 133, 138
@@ -587,9 +587,9 @@ narracao;narracao;game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy
 narracao;narracao;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;19;10, 11, 12, 13, 20, 34, 50, 62, 91, 109, 138, 158, 166, 170, 171, 175, 181, 182, 190
 narracao;narracao;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;6;11, 26, 139, 180, 196, 201
 narracao;narracao;game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy;scene_17_tarde_estudos_tecnicos;28;12, 16, 25, 33, 35, 37, 43, 45, 47, 49, 59, 61, 63, 69, 71, 73, 75, 76, 83, 94, 95, 98, 102, 104, 123, 142, 154, 161
-narracao;narracao;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_hoje;1;140
-narracao;narracao;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_resumos_ia;3;20, 37, 93
-narracao;narracao;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_teste_contado;1;110
+narracao;narracao;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_hoje;1;142
+narracao;narracao;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_resumos_ia;3;20, 38, 95
+narracao;narracao;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_teste_contado;1;112
 narracao;narracao;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;25;11, 27, 28, 66, 68, 70, 72, 74, 76, 78, 117, 122, 124, 126, 132, 135, 138, 141, 145, 146, 166, 167, 176, 177, 183
 narracao;narracao;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;24;10, 11, 33, 38, 105, 108, 111, 131, 150, 161, 163, 168, 184, 187, 188, 189, 191, 199, 208, 210, 216, 217, 225, 226
 narracao;narracao;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;16;14, 47, 102, 111, 128, 135, 182, 214, 246, 255, 259, 270, 274, 278, 286, 292
@@ -658,10 +658,10 @@ narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_atividade;1;288
 narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_chegada;6;252, 255, 258, 261, 264, 267
 narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_joice;4;104, 180, 190, 194
 narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_oferecer;2;51, 53
-narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_sim;4;306, 313, 318, 320
-narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;1;411
-narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_bom_dia;1;346
-narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_equipe;1;391
+narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_sim;4;307, 314, 319, 321
+narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;1;412
+narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_bom_dia;1;347
+narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_equipe;1;392
 narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_companhia;2;97, 106
 narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_consultar;4;70, 71, 76, 79
 narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_ler;2;64, 65
@@ -955,17 +955,17 @@ narracao;narracao;game/story/intermissoes/temas_opcionais.rpy;im_corporativo_s6_
 narracao;narracao;game/story/intermissoes/temas_opcionais.rpy;im_saude_s5_trinta_testes;2;27, 31
 narracao;narracao;game/story/intermissoes/temas_opcionais.rpy;im_startup_s7_conselho;1;52
 narracao;narracao;game/story/joice.rpy;joice_apresentacao;3;8, 15, 19
-narracao;narracao;game/story/joice.rpy;joice_compartilhar_projeto;3;574, 576, 592
+narracao;narracao;game/story/joice.rpy;joice_compartilhar_projeto;3;578, 580, 596
 narracao;narracao;game/story/joice.rpy;joice_convite_legado;1;28
-narracao;narracao;game/story/joice.rpy;joice_encontro;4;51, 54, 67, 97
-narracao;narracao;game/story/joice.rpy;joice_semana_1;6;122, 126, 136, 146, 152, 177
-narracao;narracao;game/story/joice.rpy;joice_semana_2;9;183, 197, 208, 214, 216, 224, 236, 238, 240
-narracao;narracao;game/story/joice.rpy;joice_semana_3;4;246, 249, 266, 275
-narracao;narracao;game/story/joice.rpy;joice_semana_4;2;280, 307
-narracao;narracao;game/story/joice.rpy;joice_semana_5;7;333, 336, 352, 360, 368, 381, 383
-narracao;narracao;game/story/joice.rpy;joice_semana_6;6;401, 416, 424, 433, 448, 450
-narracao;narracao;game/story/joice.rpy;joice_semana_7;4;456, 458, 460, 498
-narracao;narracao;game/story/joice.rpy;joice_semana_8;3;504, 506, 537
+narracao;narracao;game/story/joice.rpy;joice_encontro;4;53, 56, 69, 99
+narracao;narracao;game/story/joice.rpy;joice_semana_1;6;124, 128, 138, 148, 154, 179
+narracao;narracao;game/story/joice.rpy;joice_semana_2;9;185, 199, 210, 216, 218, 226, 238, 240, 242
+narracao;narracao;game/story/joice.rpy;joice_semana_3;4;248, 251, 268, 277
+narracao;narracao;game/story/joice.rpy;joice_semana_4;2;282, 309
+narracao;narracao;game/story/joice.rpy;joice_semana_5;7;335, 338, 354, 362, 370, 383, 385
+narracao;narracao;game/story/joice.rpy;joice_semana_6;6;403, 418, 426, 435, 452, 454
+narracao;narracao;game/story/joice.rpy;joice_semana_7;4;460, 462, 464, 502
+narracao;narracao;game/story/joice.rpy;joice_semana_8;3;508, 510, 541
 narracao;narracao;game/story/joice_celular.rpy;joice_cel_co_s2;1;207
 narracao;narracao;game/story/joice_celular.rpy;joice_cel_co_s3;1;233
 narracao;narracao;game/story/joice_celular.rpy;joice_cel_co_s4;1;260
@@ -975,7 +975,7 @@ narracao;narracao;game/story/joice_celular.rpy;joice_cel_sa_s5;2;58, 59
 narracao;narracao;game/story/joice_celular.rpy;joice_cel_st_s3;1;127
 narracao;narracao;game/story/joice_celular.rpy;joice_cel_st_s4;1;163
 narracao;narracao;game/story/joice_celular.rpy;joice_cel_st_s5;1;188
-narracao;narracao;game/story/joice_noite.rpy;joice_semana_5_noite;7;12, 48, 53, 60, 64, 68, 75
+narracao;narracao;game/story/joice_noite.rpy;joice_semana_5_noite;7;12, 49, 54, 61, 65, 69, 76
 narracao;narracao;game/story/joice_projetos.rpy;joice_projeto_corporativo;8;237, 254, 258, 263, 287, 296, 300, 306
 narracao;narracao;game/story/joice_projetos.rpy;joice_projeto_saude;9;149, 154, 157, 165, 172, 212, 216, 222, 223
 narracao;narracao;game/story/joice_projetos.rpy;joice_projeto_startup;17;32, 33, 50, 60, 64, 69, 74, 77, 85, 92, 96, 102, 106, 110, 118, 125, 127
@@ -1002,11 +1002,11 @@ narracao;narracao;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquit
 narracao;narracao;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;17;14, 36, 41, 46, 58, 69, 70, 78, 119, 126, 133, 135, 157, 158, 159, 161, 171
 narracao;narracao;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;8;15, 100, 180, 183, 205, 207, 215, 228
 narracao;narracao;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;18;16, 17, 38, 83, 91, 92, 111, 114, 118, 134, 151, 152, 191, 210, 242, 247, 275, 283
-narracao;narracao;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_aviso;4;197, 213, 223, 238
-narracao;narracao;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_chamado;2;164, 168
-narracao;narracao;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_contencao;2;138, 143
+narracao;narracao;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_aviso;4;198, 214, 224, 239
+narracao;narracao;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_chamado;2;165, 169
+narracao;narracao;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_contencao;2;139, 144
 narracao;narracao;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_incidente;4;35, 43, 48, 51
-narracao;narracao;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_regra;2;262, 310
+narracao;narracao;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_regra;2;263, 311
 narracao;narracao;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;17;16, 42, 91, 92, 102, 105, 107, 154, 158, 159, 229, 230, 249, 255, 267, 294, 332
 narracao;narracao;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_foto;2;392, 397
 narracao;narracao;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;25;16, 21, 22, 46, 61, 64, 117, 159, 180, 181, 186, 192, 195, 197, 216, 226, 228, 242, 274, 295, 315, 324, 359, 360, 368
@@ -1043,18 +1043,18 @@ narracao;narracao;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;3;
 narracao;narracao;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao;1;15
 narracao;narracao;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;10;140, 154, 164, 243, 249, 289, 293, 295, 307, 308
 narracao;narracao;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;26;14, 15, 37, 86, 87, 88, 89, 100, 102, 130, 131, 132, 139, 151, 152, 153, 192, 200, 216, 264, 281, 327, 328, 329, 330, 342
-narracao;narracao;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_duas_noites;3;19, 31, 68
-narracao;narracao;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_fim;2;202, 203
-narracao;narracao;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_lista;2;91, 117
+narracao;narracao;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_duas_noites;3;19, 31, 69
+narracao;narracao;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_fim;2;204, 205
+narracao;narracao;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_lista;2;93, 119
 narracao;narracao;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;27;14, 21, 33, 78, 134, 177, 205, 206, 208, 224, 225, 234, 235, 240, 246, 253, 258, 259, 268, 269, 272, 276, 286, 287, 288, 298, 300
-narracao;narracao;game/story/rota_startup/st_18_lancamento.rpy;st_18_foto;2;487, 492
-narracao;narracao;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;29;15, 16, 74, 76, 94, 99, 102, 117, 121, 135, 139, 144, 167, 168, 177, 179, 212, 250, 274, 277, 279, 340, 353, 381, 444, 446, 447, 449, 459
+narracao;narracao;game/story/rota_startup/st_18_lancamento.rpy;st_18_foto;2;488, 493
+narracao;narracao;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;29;15, 16, 74, 76, 94, 99, 102, 117, 121, 135, 139, 144, 167, 168, 177, 179, 212, 251, 275, 278, 280, 341, 354, 382, 445, 447, 448, 450, 460
 npc_roommate;Character;game/story/act1_descoberta/scene_4_retorno_casa.rpy;scene_4_retorno_casa;1;79
 npc_roommate;Character;game/story/cartaz_sopa.rpy;cartaz_sopa_convite_rafa;3;166, 167, 173
 npc_roommate;Character;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;3;119, 123, 125
 npc_roommate;Character;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;17;66, 78, 83, 119, 123, 156, 172, 178, 182, 200, 205, 215, 223, 272, 278, 284, 286
 npc_roommate;Character;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;4;484, 487, 500, 550
-npc_roommate;Character;game/story/favores/22_um_convite.rpy;namoro_bom_dia;3;362, 364, 366
+npc_roommate;Character;game/story/favores/22_um_convite.rpy;namoro_bom_dia;3;363, 365, 367
 npc_roommate;Character;game/story/interiores/rede.rpy;rede_abertura;2;82, 86
 npc_roommate;Character;game/story/interiores/rede.rpy;rede_convite_semana7;12;27, 28, 30, 31, 32, 36, 45, 49, 61, 62, 63, 65
 npc_roommate;Character;game/story/intermissoes/convivencia.rpy;convivencia_rafa_praca;4;460, 464, 466, 468
@@ -1079,9 +1079,9 @@ pergunta_menu;interface;game/story/act4_arquitetura/scene_15_aniversario_surpres
 pergunta_menu;interface;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;4;37, 58, 92, 150
 pergunta_menu;interface;game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy;scene_17_tarde_estudos_tecnicos;6;30, 40, 52, 56, 66, 107
 pergunta_menu;interface;game/story/act5_implementacao/evolucao_saude.rpy;sa_evo_comparar_fichas;1;51
-pergunta_menu;interface;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_hoje;1;166
-pergunta_menu;interface;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_requisito;1;200
-pergunta_menu;interface;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_resumos_ia;1;51
+pergunta_menu;interface;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_hoje;1;168
+pergunta_menu;interface;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_requisito;1;202
+pergunta_menu;interface;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_17b_resumos_ia;1;52
 pergunta_menu;interface;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;2;36, 91
 pergunta_menu;interface;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;2;46, 152
 pergunta_menu;interface;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;5;62, 148, 159, 170, 236
@@ -1121,8 +1121,8 @@ pergunta_menu;interface;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_
 pergunta_menu;interface;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;2;31, 100
 pergunta_menu;interface;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;5;75, 94, 120, 138, 153
 pergunta_menu;interface;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;5;47, 71, 157, 185, 214
-pergunta_menu;interface;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_aviso;2;203, 232
-pergunta_menu;interface;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_regra;2;276, 302
+pergunta_menu;interface;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_aviso;2;204, 233
+pergunta_menu;interface;game/story/rota_corporativo/co_16b_incidente.rpy;co_16b_regra;2;277, 303
 pergunta_menu;interface;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;5;60, 84, 116, 138, 168
 pergunta_menu;interface;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;3;100, 126, 163
 pergunta_menu;interface;game/story/rota_corporativo/co_ensaio.rpy;co_ensaio_registro.abrir;2;275, 306
@@ -1143,9 +1143,9 @@ pergunta_menu;interface;game/story/rota_startup/st_13_arquitetura.rpy;st_13_nego
 pergunta_menu;interface;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;2;39, 103
 pergunta_menu;interface;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;3;113, 179, 260
 pergunta_menu;interface;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;5;48, 74, 161, 189, 207
-pergunta_menu;interface;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_codigo;1;171
+pergunta_menu;interface;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_codigo;1;173
 pergunta_menu;interface;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_duas_noites;1;51
-pergunta_menu;interface;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_lista;1;111
+pergunta_menu;interface;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_lista;1;113
 pergunta_menu;interface;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;7;44, 70, 104, 127, 147, 171, 218
 pergunta_menu;interface;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;3;37, 63, 197
 saude_npc_celia;Character;game/story/intermissoes/convivencia.rpy;convivencia_celia_galeria;4;502, 506, 508, 510
@@ -1185,12 +1185,12 @@ st_ceo;Character;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;
 st_ceo;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;4;28, 30, 97, 126
 st_ceo;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;1;211
 st_ceo;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;6;158, 174, 189, 194, 208, 212
-st_ceo;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_codigo;3;147, 151, 179
-st_ceo;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_duas_noites;10;23, 38, 39, 42, 49, 53, 55, 58, 62, 69
-st_ceo;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_fim;2;194, 198
-st_ceo;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_lista;2;100, 119
-st_ceo;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_foto;1;477
-st_ceo;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;9;184, 236, 257, 259, 270, 278, 282, 284, 294
+st_ceo;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_codigo;3;149, 153, 181
+st_ceo;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_duas_noites;10;23, 38, 39, 42, 49, 53, 55, 59, 63, 70
+st_ceo;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_fim;2;196, 200
+st_ceo;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_lista;2;102, 121
+st_ceo;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_foto;1;478
+st_ceo;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;9;184, 236, 258, 260, 271, 279, 283, 285, 295
 st_estudante;Character;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_companhia;1;103
 st_estudante;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_1;3;22, 53, 57
 st_estudante;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;2;231, 235
@@ -1217,7 +1217,7 @@ st_estudante;Character;game/story/rota_startup/st_09_historias.rpy;st_09_histori
 st_estudante;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;1;168
 st_estudante;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;4;73, 84, 86, 88
 st_estudante;Character;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;2;139, 182
-st_estudante;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;10;185, 205, 302, 309, 310, 311, 320, 326, 328, 330
+st_estudante;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;10;185, 205, 303, 310, 311, 312, 321, 327, 329, 331
 st_mentora;Character;game/story/epilogue/desfecho.rpy;finais_fala;1;87
 st_mentora;Character;game/story/intermissoes/startup/s01.rpy;im_startup_abertura_1;6;15, 17, 18, 19, 22, 23
 st_mentora;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_mentora;8;174, 178, 180, 182, 184, 186, 190, 191
@@ -1243,9 +1243,9 @@ st_mentora;Character;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negocia
 st_mentora;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;3;36, 58, 116
 st_mentora;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao;6;22, 33, 36, 38, 40, 52
 st_mentora;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;16;68, 69, 75, 77, 91, 107, 109, 117, 126, 137, 226, 254, 256, 265, 266, 270
-st_mentora;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_fim;3;193, 195, 200
-st_mentora;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_foto;2;479, 493
-st_mentora;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;19;25, 27, 28, 54, 55, 60, 67, 204, 235, 362, 364, 366, 368, 373, 375, 377, 379, 389, 425
+st_mentora;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_fim;3;195, 197, 202
+st_mentora;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_foto;2;480, 494
+st_mentora;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;19;25, 27, 28, 54, 55, 60, 67, 204, 235, 363, 365, 367, 369, 374, 376, 378, 380, 390, 426
 st_mobile;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;4;66, 69, 71, 72
 st_mobile;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;2;294, 295
 st_mobile;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_ajudar_st_mobile;12;118, 124, 125, 126, 128, 129, 131, 134, 137, 138, 139, 141
@@ -1276,11 +1276,11 @@ st_mobile;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemora
 st_mobile;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;1;196
 st_mobile;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;4;108, 122, 123, 145
 st_mobile;Character;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;29;24, 26, 30, 38, 54, 65, 66, 93, 94, 95, 119, 121, 123, 125, 146, 148, 166, 167, 180, 181, 194, 203, 204, 212, 218, 222, 228, 229, 297
-st_mobile;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_codigo;3;159, 169, 180
-st_mobile;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_duas_noites;5;40, 57, 59, 67, 75
-st_mobile;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_lista;1;94
-st_mobile;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_teste_contado;2;130, 132
-st_mobile;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;11;30, 43, 59, 70, 71, 97, 142, 218, 219, 405, 427
+st_mobile;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_codigo;3;161, 171, 182
+st_mobile;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_duas_noites;5;40, 58, 60, 68, 77
+st_mobile;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_lista;1;96
+st_mobile;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_teste_contado;2;132, 134
+st_mobile;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;11;30, 43, 59, 70, 71, 97, 142, 218, 219, 406, 428
 st_npc_italo;Character;game/story/intermissoes/convivencia.rpy;convivencia_italo_cafe;5;544, 548, 549, 551, 553
 st_npc_italo;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;5;211, 216, 219, 240, 246
 st_npc_italo;Character;game/story/intermissoes/startup/retornos_pessoas.rpy;im_startup_retorno_italo;8;7, 10, 14, 18, 21, 24, 27, 29
@@ -1332,7 +1332,7 @@ st_qualidade;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao;1;4
 st_qualidade;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;9;132, 184, 185, 211, 219, 221, 222, 224, 231
 st_qualidade;Character;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;9;262, 263, 267, 270, 272, 288, 289, 291, 294
 st_qualidade;Character;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;28;24, 27, 29, 31, 34, 35, 36, 37, 39, 40, 49, 50, 55, 56, 66, 67, 74, 144, 152, 163, 164, 211, 212, 214, 223, 226, 250, 260
-st_qualidade;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;6;91, 133, 147, 225, 226, 413
+st_qualidade;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;6;91, 133, 147, 225, 226, 414
 st_techlead;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;5;74, 75, 78, 80, 81
 st_techlead;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_techlead;6;154, 155, 157, 160, 161, 162
 st_techlead;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_ajudar_st_techlead;14;22, 26, 27, 28, 30, 31, 34, 35, 39, 41, 48, 49, 51, 52
@@ -1358,9 +1358,9 @@ st_techlead;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemo
 st_techlead;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_lampada;4;198, 213, 214, 218
 st_techlead;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;1;201
 st_techlead;Character;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;22;27, 45, 53, 59, 60, 70, 71, 78, 79, 157, 169, 174, 175, 185, 186, 197, 240, 241, 246, 248, 299, 302
-st_techlead;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_codigo;2;164, 177
-st_techlead;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_duas_noites;4;32, 41, 43, 65
-st_techlead;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_lista;4;88, 101, 109, 118
-st_techlead;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_teste_contado;1;131
+st_techlead;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_codigo;2;166, 179
+st_techlead;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_duas_noites;4;32, 41, 43, 66
+st_techlead;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_lista;4;90, 103, 111, 120
+st_techlead;Character;game/story/rota_startup/st_16b_duas_noites.rpy;st_16b_teste_contado;1;133
 st_techlead;Character;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;27;61, 62, 80, 81, 91, 94, 96, 98, 99, 101, 108, 113, 114, 119, 120, 124, 131, 151, 157, 158, 168, 175, 189, 233, 236, 270, 271
-st_techlead;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;12;32, 42, 48, 49, 92, 96, 132, 143, 148, 211, 397, 428
+st_techlead;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;12;32, 42, 48, 49, 92, 96, 132, 143, 148, 211, 398, 429

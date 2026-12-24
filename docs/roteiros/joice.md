@@ -58,54 +58,54 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `joice_apresentacao` · linha 10 | Ouvir a mensagem de [NOME_JOICE] | Resposta: joice "(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Escolhe pelo que vc quer conhecer, não só pelo nome bonito da vaga." |
 | `joice_apresentacao` · linha 18 | Responder depois e continuar procurando as vagas | Resposta: "{i}Você deixa o áudio separado para ouvir com calma. O campus continua sendo um lugar para conversar quando houver tempo.{/i}" |
-| `joice_encontro` · `if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7)` · linha 89 | Aceitar combinar uma visita quando ela estiver em casa | `joice_convite_casa = True` |
-| `joice_encontro` · `if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7)` · linha 92 | Preferir os encontros no campus e no café | `joice_prefere_fora = True` |
-| `joice_semana_1` · linha 143 | Olhar os rascunhos e ouvir o que ela queria destacar | `joice_escolha = "ouvir"` |
-| `joice_semana_1` · linha 148 | Comparar o desenho com uma tela cheia de botões | `joice_escolha = "estudar"` |
-| `joice_semana_1` · linha 153 | Dizer que hoje você precisa de uma conversa mais leve | `joice_escolha = "pausa"` |
-| `joice_semana_1` · linha 158 | Contar do almoço | Resposta: joice "Com sobremesa? Então o dia já está ganho." |
-| `joice_semana_1` · linha 160 | Contar de uma bobagem que fez você rir | Resposta: joice "Essa eu vou guardar. Amanhã eu conto para alguém como se fosse minha." |
-| `joice_semana_1` · `if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos` · linha 166 | Emprestar a caneta | `caneta_evento("emprestada", "joice")` |
-| `joice_semana_1` · `if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos` · linha 171 | Ficar com a caneta para suas anotações | Resposta: joice "Claro. O lápis está aqui justamente para essas horas." |
-| `joice_semana_2` · linha 201 | Contar uma experiência que você já viveu no estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_cafe_projeto` |
-| `joice_semana_2` · linha 204 | Ouvir o que está pesando no projeto dela | `joice_escolha = "ouvir"` |
-| `joice_semana_2` · linha 210 | Ficar um pouco sem discutir trabalho | `joice_escolha = "pausa"`; `g1_escurece("j7_casual_preto")`; `g1_escurece()` |
-| `joice_semana_2` · linha 229 | Ela pediu mais cinco minutos. | Resposta: joice "Vou respeitar. Raramente um móvel me entende." |
-| `joice_semana_2` · linha 231 | Eu também precisava sentar. | Resposta: joice "Então fica. Não precisa inventar assunto." |
-| `joice_semana_3` · linha 261 | Oferecer ajuda para anotar os movimentos | `joice_escolha = "estudar"`; `favor_aceitar("concurso_joice")` |
-| `joice_semana_3` · linha 267 | Ouvir por que essa peça importa para ela | `joice_escolha = "ouvir"` |
-| `joice_semana_4` · linha 288 | Compartilhar uma situação concreta do estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_prazos_projeto` |
-| `joice_semana_4` · linha 291 | Admitir que hoje precisa só de companhia | `joice_escolha = "pausa"`; `joice_aproxima()`; `joice_escolha = "abraco"`; `joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"`; `campus_corte("quadro")`; `cam25_foco(0.51, 0.06, z=1.10, t=2.4, desfoque=6.0)`; `campus_corte("mesa")`; `joice_escolha = "companhia"` |
-| `joice_semana_4` · linha 297 | Aceitar um abraço | `joice_escolha = "abraco"`; `joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"`; `campus_corte("quadro")`; `cam25_foco(0.51, 0.06, z=1.10, t=2.4, desfoque=6.0)`; `campus_corte("mesa")` |
-| `joice_semana_4` · linha 312 | Preferir só a companhia | `joice_escolha = "companhia"` |
-| `joice_semana_4` · linha 315 | Perguntar como ela escolheu o que adiar | `joice_escolha = "ouvir"` |
-| `joice_semana_5` · linha 349 | Ouvir a frustração dela | `joice_escolha = "ouvir"` |
-| `joice_semana_5` · linha 353 | Compartilhar uma preocupação, sem pedir que ela resolva | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_chuva_projeto` |
-| `joice_semana_5` · linha 356 | Propor um intervalo sem assuntos de trabalho | `joice_escolha = "pausa"`; `joice_janela()`; `g1_escurece("j8_chuva")`; `joice_camera()`; `g1_escurece()` |
-| `joice_semana_5` · linha 374 | Serve para guardar preocupação. | Resposta: joice "Só se tiver fundo. Hoje eu trouxe bastante." |
-| `joice_semana_5` · linha 376 | Eu levaria um lanche. | Resposta: joice "Prioridade correta. A minha ia sair com fome e uma ideia ruim." |
-| `joice_semana_6` · linha 414 | Pedir que ela conte a decisão que deu mais trabalho | `joice_escolha = "ouvir"`; `g1_escurece("j9_casa_noite" if time_period() == "noite" else "j9_casa")`; `g1_escurece()` |
-| `joice_semana_6` · linha 429 | Guardar as duas lado a lado. | Resposta: joice "Sim. Não quero que pareça que comecei sabendo." |
-| `joice_semana_6` · linha 431 | Pedir que conte o que mudou no teste. | Resposta: joice "A costura puxava. No papel eu só via a forma; com movimento, vi o problema." |
-| `joice_semana_6` · linha 434 | Compartilhar uma revisão que você viveu no estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_revisao_projeto` |
-| `joice_semana_6` · linha 443 | Uma calma | Resposta: joice "Boa. Hoje o dia já fez barulho demais." |
-| `joice_semana_6` · linha 445 | Uma para cantar junto | Resposta: joice "Então canta mesmo, hein? Eu começo errado, e você me corrige." |
-| `joice_semana_7` · linha 475 | Perguntar uma coisa que não tenha relação com trabalho | `joice_escolha = "passear"` |
-| `joice_semana_7` · linha 481 | Perto do mar, sem hora para voltar | Resposta: joice "Vou junto. Eu levo a canga, e você escolhe onde tem sombra." |
-| `joice_semana_7` · linha 483 | Em casa, sem ninguém me chamar | Resposta: joice "Também vale. Nesse dia eu nem mando mensagem. Mando no dia seguinte." |
-| `joice_semana_7` · linha 485 | Dizer que você gosta da companhia mesmo sem novidades | `joice_escolha = "pausa"` |
-| `joice_semana_7` · linha 489 | Contar uma experiência do estágio, depois perguntar se ela quer mudar de assunto | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_passeio_projeto` |
-| `joice_semana_8` · linha 512 | Comemorar o trabalho dela e perguntar qual desenho ela vai guardar | `joice_escolha = "celebrar"` |
-| `joice_semana_8` · linha 515 | Contar uma experiência que ficou com você | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_celebracao_projeto` |
-| `joice_semana_8` · linha 518 | Dizer que ainda está organizando o que sente | `joice_escolha = "pausa"` |
-| `joice_compartilhar_projeto` · `if joice_previa is not None` · linha 550 | Mostrar uma cópia da interface | `call screen joice_previa_projeto(joice_previa)`; `joice_comentario = joice_previa_comentario(joice_previa)`; `return` |
-| `joice_compartilhar_projeto` · `if joice_previa is not None` · linha 563 | Contar uma experiência do estágio | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `joice_compartilhar_projeto` · `if joice_fato is None` · linha 570 | Errar na frente de todo mundo | Resposta: joice "Esse eu conheço. Eu erro primeiro na frente do manequim, que não comenta." |
-| `joice_compartilhar_projeto` · `if joice_fato is None` · linha 572 | Não saber o que perguntar | Resposta: joice "Então pergunta isso: ‘o que eu devia estar perguntando?’ Já me salvou numa aula." |
-| `joice_compartilhar_projeto` · linha 588 | Dizer que eu não sabia | Resposta: joice "Eu ensaio essa frase no espelho. Na hora sai outra coisa." |
-| `joice_compartilhar_projeto` · linha 590 | Decidir sem ter certeza | Resposta: joice "Sei como é. Antes de cortar tecido, eu meço três vezes e ainda corto de olho meio fechado." |
-| `joice_olhar_caderno` · linha 602 | Abrir o caderno de Joice | `joice_caderno_visto.add(im_semana_atual)`; `call screen joice_caderno`; `call pagina_joice_abrir from _pagina_joice_abrir_caderno` |
-| `joice_olhar_caderno` · linha 609 | Continuar a conversa | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `joice_encontro` · `if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7)` · linha 91 | Aceitar combinar uma visita quando ela estiver em casa | `joice_convite_casa = True` |
+| `joice_encontro` · `if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7)` · linha 94 | Preferir os encontros no campus e no café | `joice_prefere_fora = True` |
+| `joice_semana_1` · linha 145 | Olhar os rascunhos e ouvir o que ela queria destacar | `joice_escolha = "ouvir"` |
+| `joice_semana_1` · linha 150 | Comparar o desenho com uma tela cheia de botões | `joice_escolha = "estudar"` |
+| `joice_semana_1` · linha 155 | Dizer que hoje você precisa de uma conversa mais leve | `joice_escolha = "pausa"` |
+| `joice_semana_1` · linha 160 | Contar do almoço | Resposta: joice "Com sobremesa? Então o dia já está ganho." |
+| `joice_semana_1` · linha 162 | Contar de uma bobagem que fez você rir | Resposta: joice "Essa eu vou guardar. Amanhã eu conto para alguém como se fosse minha." |
+| `joice_semana_1` · `if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos` · linha 168 | Emprestar a caneta | `caneta_evento("emprestada", "joice")` |
+| `joice_semana_1` · `if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos` · linha 173 | Ficar com a caneta para suas anotações | Resposta: joice "Claro. O lápis está aqui justamente para essas horas." |
+| `joice_semana_2` · linha 203 | Contar uma experiência que você já viveu no estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_cafe_projeto` |
+| `joice_semana_2` · linha 206 | Ouvir o que está pesando no projeto dela | `joice_escolha = "ouvir"` |
+| `joice_semana_2` · linha 212 | Ficar um pouco sem discutir trabalho | `joice_escolha = "pausa"`; `g1_escurece("j7_casual_preto")`; `g1_escurece()` |
+| `joice_semana_2` · linha 231 | Ela pediu mais cinco minutos. | Resposta: joice "Vou respeitar. Raramente um móvel me entende." |
+| `joice_semana_2` · linha 233 | Eu também precisava sentar. | Resposta: joice "Então fica. Não precisa inventar assunto." |
+| `joice_semana_3` · linha 263 | Oferecer ajuda para anotar os movimentos | `joice_escolha = "estudar"`; `favor_aceitar("concurso_joice")` |
+| `joice_semana_3` · linha 269 | Ouvir por que essa peça importa para ela | `joice_escolha = "ouvir"` |
+| `joice_semana_4` · linha 290 | Compartilhar uma situação concreta do estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_prazos_projeto` |
+| `joice_semana_4` · linha 293 | Admitir que hoje precisa só de companhia | `joice_escolha = "pausa"`; `joice_aproxima()`; `joice_escolha = "abraco"`; `joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"`; `campus_corte("quadro")`; `cam25_foco(0.51, 0.06, z=1.10, t=2.4, desfoque=6.0)`; `campus_corte("mesa")`; `joice_escolha = "companhia"` |
+| `joice_semana_4` · linha 299 | Aceitar um abraço | `joice_escolha = "abraco"`; `joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"`; `campus_corte("quadro")`; `cam25_foco(0.51, 0.06, z=1.10, t=2.4, desfoque=6.0)`; `campus_corte("mesa")` |
+| `joice_semana_4` · linha 314 | Preferir só a companhia | `joice_escolha = "companhia"` |
+| `joice_semana_4` · linha 317 | Perguntar como ela escolheu o que adiar | `joice_escolha = "ouvir"` |
+| `joice_semana_5` · linha 351 | Ouvir a frustração dela | `joice_escolha = "ouvir"` |
+| `joice_semana_5` · linha 355 | Compartilhar uma preocupação, sem pedir que ela resolva | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_chuva_projeto` |
+| `joice_semana_5` · linha 358 | Propor um intervalo sem assuntos de trabalho | `joice_escolha = "pausa"`; `joice_janela()`; `g1_escurece("j8_chuva")`; `joice_camera()`; `g1_escurece()` |
+| `joice_semana_5` · linha 376 | Serve para guardar preocupação. | Resposta: joice "Só se tiver fundo. Hoje eu trouxe bastante." |
+| `joice_semana_5` · linha 378 | Eu levaria um lanche. | Resposta: joice "Prioridade correta. A minha ia sair com fome e uma ideia ruim." |
+| `joice_semana_6` · linha 416 | Pedir que ela conte a decisão que deu mais trabalho | `joice_escolha = "ouvir"`; `g1_escurece("j9_casa_noite" if time_period() == "noite" else "j9_casa")`; `g1_escurece()` |
+| `joice_semana_6` · linha 431 | Guardar as duas lado a lado. | Resposta: joice "Sim. Não quero que pareça que comecei sabendo." |
+| `joice_semana_6` · linha 433 | Pedir que conte o que mudou no teste. | Resposta: joice "A costura puxava. No papel eu só via a forma; com movimento, vi o problema." |
+| `joice_semana_6` · linha 436 | Compartilhar uma revisão que você viveu no estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_revisao_projeto` |
+| `joice_semana_6` · linha 445 | Uma calma | Resposta: joice "Boa. Hoje o dia já fez barulho demais." |
+| `joice_semana_6` · linha 448 | Uma para cantar junto | Resposta: joice "Então canta mesmo, hein? Eu começo errado, e você me corrige." |
+| `joice_semana_7` · linha 479 | Perguntar uma coisa que não tenha relação com trabalho | `joice_escolha = "passear"` |
+| `joice_semana_7` · linha 485 | Perto do mar, sem hora para voltar | Resposta: joice "Vou junto. Eu levo a canga, e você escolhe onde tem sombra." |
+| `joice_semana_7` · linha 487 | Em casa, sem ninguém me chamar | Resposta: joice "Também vale. Nesse dia eu nem mando mensagem. Mando no dia seguinte." |
+| `joice_semana_7` · linha 489 | Dizer que você gosta da companhia mesmo sem novidades | `joice_escolha = "pausa"` |
+| `joice_semana_7` · linha 493 | Contar uma experiência do estágio, depois perguntar se ela quer mudar de assunto | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_passeio_projeto` |
+| `joice_semana_8` · linha 516 | Comemorar o trabalho dela e perguntar qual desenho ela vai guardar | `joice_escolha = "celebrar"` |
+| `joice_semana_8` · linha 519 | Contar uma experiência que ficou com você | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_celebracao_projeto` |
+| `joice_semana_8` · linha 522 | Dizer que ainda está organizando o que sente | `joice_escolha = "pausa"` |
+| `joice_compartilhar_projeto` · `if joice_previa is not None` · linha 554 | Mostrar uma cópia da interface | `call screen joice_previa_projeto(joice_previa)`; `joice_comentario = joice_previa_comentario(joice_previa)`; `return` |
+| `joice_compartilhar_projeto` · `if joice_previa is not None` · linha 567 | Contar uma experiência do estágio | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `joice_compartilhar_projeto` · `if joice_fato is None` · linha 574 | Errar na frente de todo mundo | Resposta: joice "Esse eu conheço. Eu erro primeiro na frente do manequim, que não comenta." |
+| `joice_compartilhar_projeto` · `if joice_fato is None` · linha 576 | Não saber o que perguntar | Resposta: joice "Então pergunta isso: ‘o que eu devia estar perguntando?’ Já me salvou numa aula." |
+| `joice_compartilhar_projeto` · linha 592 | Dizer que eu não sabia | Resposta: joice "Eu ensaio essa frase no espelho. Na hora sai outra coisa." |
+| `joice_compartilhar_projeto` · linha 594 | Decidir sem ter certeza | Resposta: joice "Sei como é. Antes de cortar tecido, eu meço três vezes e ainda corto de olho meio fechado." |
+| `joice_olhar_caderno` · linha 606 | Abrir o caderno de Joice | `joice_caderno_visto.add(im_semana_atual)`; `call screen joice_caderno`; `call pagina_joice_abrir from _pagina_joice_abrir_caderno` |
+| `joice_olhar_caderno` · linha 613 | Continuar a conversa | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 
 </details>
 
@@ -120,85 +120,85 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 3 | `joice_apresentacao` | `if joice_intro_vista` |
 | 27 | `joice_convite_legado` | `if joice_era_sem_convite and semana < 8` |
 | 33 | `joice_encontro` | `if not joice_encontro_disponivel()` |
-| 39 | `joice_encontro` | `if campus_na_mesa()` |
-| 46 | `joice_encontro` | `if not joice_conhecida` |
-| 55 | `joice_encontro` | `if im_local == "joice_passeio"` |
-| 60 | `joice_encontro` | `else` |
-| 63 | `joice_encontro` | `if caneta_emprestada_para == "joice"` |
-| 69 | `joice_encontro` | `if im_semana_atual == 1` |
-| 71 | `joice_encontro` | `elif im_semana_atual == 2` |
-| 73 | `joice_encontro` | `elif im_semana_atual == 3` |
-| 75 | `joice_encontro` | `elif im_semana_atual == 4` |
-| 77 | `joice_encontro` | `elif im_semana_atual == 5` |
-| 79 | `joice_encontro` | `elif im_semana_atual == 6` |
-| 81 | `joice_encontro` | `elif im_semana_atual == 7` |
-| 83 | `joice_encontro` | `else` |
-| 85 | `joice_encontro` | `if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7)` |
-| 95 | `joice_encontro` | `if im_semana_atual == 2` |
-| 103 | `joice_encontro` | `if im_local == "joice_casa" and not (plano_nome() or "").startswith("joice_casa_")` |
-| 105 | `joice_encontro` | `elif (plano_nome() or "").startswith("campus_sala_quadro")` |
-| 114 | `joice_levanta` | `if campus_na_mesa() and joice_roupa() == "campus"` |
-| 127 | `joice_semana_1` | `if im_semana_atual == 1 and im_local == "joice_campus" and joice_roupa() == "campus" and 6 <= game_hour < 18` |
-| 139 | `joice_semana_1` | `if not renpy.showing("joice")` |
-| 162 | `joice_semana_1` | `if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos` |
-| 167 | `joice_semana_1` | `if joice_emprestar_caneta()` |
-| 182 | `joice_semana_2` | `if im_local == "joice_cafe"` |
-| 185 | `joice_semana_2` | `else` |
-| 187 | `joice_semana_2` | `if im_local == "joice_cafe" and not joice_lugar` |
-| 193 | `joice_semana_2` | `else` |
-| 195 | `joice_semana_2` | `if joice_lugar` |
-| 213 | `joice_semana_2` | `if im_local == "joice_cafe"` |
-| 215 | `joice_semana_2` | `else` |
-| 217 | `joice_semana_2` | `if im_semana_atual == 2 and im_local == "joice_cafe" and joice_roupa() == "casual_preto" and 6 <= game_hour < 18` |
-| 234 | `joice_semana_2` | `if im_local == "joice_cafe"` |
-| 235 | `joice_semana_2` | `if joice_escolha != "pausa"` |
-| 239 | `joice_semana_2` | `else` |
-| 245 | `joice_semana_3` | `if im_local == "joice_casa"` |
-| 248 | `joice_semana_3` | `else` |
-| 251 | `joice_semana_3` | `if im_local == "joice_casa"` |
-| 281 | `joice_semana_4` | `if 2 in joice_encontros and joice_encontros[2]["escolha"] == "ouvir"` |
-| 283 | `joice_semana_4` | `else` |
-| 301 | `joice_semana_4` | `if joice_de_pe` |
-| 308 | `joice_semana_4` | `if joice_de_pe` |
-| 321 | `joice_semana_4` | `if 2 in joice_encontros and joice_encontros[2]["escolha"] == "ouvir"` |
-| 325 | `joice_semana_4` | `if joice_escolha != "abraco":  # no abraço ela já se levantou` |
-| 332 | `joice_semana_5` | `if im_local == "joice_casa"` |
-| 335 | `joice_semana_5` | `else` |
-| 338 | `joice_semana_5` | `if im_local == "joice_casa" and not joice_lugar` |
-| 345 | `joice_semana_5` | `else` |
-| 361 | `joice_semana_5` | `if im_semana_atual == 5 and im_local == "joice_casa" and joice_roupa() == "chuva" and 6 <= game_hour < 18` |
-| 380 | `joice_semana_5` | `if joice_lugar == "sofa"` |
-| 382 | `joice_semana_5` | `else` |
-| 389 | `joice_semana_6` | `if im_local == "joice_casa"` |
-| 391 | `joice_semana_6` | `else` |
-| 393 | `joice_semana_6` | `if im_local == "joice_casa" and not joice_lugar` |
-| 399 | `joice_semana_6` | `else` |
-| 405 | `joice_semana_6` | `if im_local == "joice_casa" and joice_roupa() == "casa"` |
-| 417 | `joice_semana_6` | `if im_semana_atual == 6 and im_local == "joice_casa" and joice_roupa() == "casa" and (game_hour >= 16 or game_hour < 6)` |
-| 447 | `joice_semana_6` | `if im_local == "joice_casa"` |
-| 449 | `joice_semana_6` | `else` |
-| 455 | `joice_semana_7` | `if im_local == "joice_passeio"` |
-| 457 | `joice_semana_7` | `else` |
-| 461 | `joice_semana_7` | `if im_semana_atual == 7 and im_local == "joice_passeio" and joice_roupa() == "praia" and 6 <= game_hour < 18` |
-| 494 | `joice_semana_7` | `if im_local == "joice_passeio"` |
-| 496 | `joice_semana_7` | `if namorando()` |
-| 503 | `joice_semana_8` | `if im_local == "joice_casa"` |
-| 505 | `joice_semana_8` | `else` |
-| 522 | `joice_semana_8` | `if favor_estado("versoes_joice")["concluido"]` |
-| 525 | `joice_semana_8` | `if current_route() in joice_projetos` |
-| 527 | `joice_semana_8` | `if current_route() == "saude"` |
-| 529 | `joice_semana_8` | `elif current_route() == "startup"` |
-| 531 | `joice_semana_8` | `else` |
-| 540 | `joice_semana_8` | `if namorando()` |
-| 548 | `joice_compartilhar_projeto` | `if joice_previa is not None` |
-| 554 | `joice_compartilhar_projeto` | `if _return` |
-| 560 | `joice_compartilhar_projeto` | `else` |
-| 566 | `joice_compartilhar_projeto` | `if joice_fato is None` |
-| 579 | `joice_compartilhar_projeto` | `if current_route() == "saude"` |
-| 581 | `joice_compartilhar_projeto` | `elif current_route() == "startup"` |
-| 583 | `joice_compartilhar_projeto` | `else` |
-| 599 | `joice_olhar_caderno` | `if not renpy.loadable("images/evolucao/joice/caderno_colecao.png")` |
-| 606 | `joice_olhar_caderno` | `if _return == "pagina"` |
+| 41 | `joice_encontro` | `if campus_na_mesa()` |
+| 48 | `joice_encontro` | `if not joice_conhecida` |
+| 57 | `joice_encontro` | `if im_local == "joice_passeio"` |
+| 62 | `joice_encontro` | `else` |
+| 65 | `joice_encontro` | `if caneta_emprestada_para == "joice"` |
+| 71 | `joice_encontro` | `if im_semana_atual == 1` |
+| 73 | `joice_encontro` | `elif im_semana_atual == 2` |
+| 75 | `joice_encontro` | `elif im_semana_atual == 3` |
+| 77 | `joice_encontro` | `elif im_semana_atual == 4` |
+| 79 | `joice_encontro` | `elif im_semana_atual == 5` |
+| 81 | `joice_encontro` | `elif im_semana_atual == 6` |
+| 83 | `joice_encontro` | `elif im_semana_atual == 7` |
+| 85 | `joice_encontro` | `else` |
+| 87 | `joice_encontro` | `if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7)` |
+| 97 | `joice_encontro` | `if im_semana_atual == 2` |
+| 105 | `joice_encontro` | `if im_local == "joice_casa" and not (plano_nome() or "").startswith("joice_casa_")` |
+| 107 | `joice_encontro` | `elif (plano_nome() or "").startswith("campus_sala_quadro")` |
+| 116 | `joice_levanta` | `if campus_na_mesa() and joice_roupa() == "campus"` |
+| 129 | `joice_semana_1` | `if im_semana_atual == 1 and im_local == "joice_campus" and joice_roupa() == "campus" and 6 <= game_hour < 18` |
+| 141 | `joice_semana_1` | `if not renpy.showing("joice")` |
+| 164 | `joice_semana_1` | `if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos` |
+| 169 | `joice_semana_1` | `if joice_emprestar_caneta()` |
+| 184 | `joice_semana_2` | `if im_local == "joice_cafe"` |
+| 187 | `joice_semana_2` | `else` |
+| 189 | `joice_semana_2` | `if im_local == "joice_cafe" and not joice_lugar` |
+| 195 | `joice_semana_2` | `else` |
+| 197 | `joice_semana_2` | `if joice_lugar` |
+| 215 | `joice_semana_2` | `if im_local == "joice_cafe"` |
+| 217 | `joice_semana_2` | `else` |
+| 219 | `joice_semana_2` | `if im_semana_atual == 2 and im_local == "joice_cafe" and joice_roupa() == "casual_preto" and 6 <= game_hour < 18` |
+| 236 | `joice_semana_2` | `if im_local == "joice_cafe"` |
+| 237 | `joice_semana_2` | `if joice_escolha != "pausa"` |
+| 241 | `joice_semana_2` | `else` |
+| 247 | `joice_semana_3` | `if im_local == "joice_casa"` |
+| 250 | `joice_semana_3` | `else` |
+| 253 | `joice_semana_3` | `if im_local == "joice_casa"` |
+| 283 | `joice_semana_4` | `if 2 in joice_encontros and joice_encontros[2]["escolha"] == "ouvir"` |
+| 285 | `joice_semana_4` | `else` |
+| 303 | `joice_semana_4` | `if joice_de_pe` |
+| 310 | `joice_semana_4` | `if joice_de_pe` |
+| 323 | `joice_semana_4` | `if 2 in joice_encontros and joice_encontros[2]["escolha"] == "ouvir"` |
+| 327 | `joice_semana_4` | `if joice_escolha != "abraco":  # no abraço ela já se levantou` |
+| 334 | `joice_semana_5` | `if im_local == "joice_casa"` |
+| 337 | `joice_semana_5` | `else` |
+| 340 | `joice_semana_5` | `if im_local == "joice_casa" and not joice_lugar` |
+| 347 | `joice_semana_5` | `else` |
+| 363 | `joice_semana_5` | `if im_semana_atual == 5 and im_local == "joice_casa" and joice_roupa() == "chuva" and 6 <= game_hour < 18` |
+| 382 | `joice_semana_5` | `if joice_lugar == "sofa"` |
+| 384 | `joice_semana_5` | `else` |
+| 391 | `joice_semana_6` | `if im_local == "joice_casa"` |
+| 393 | `joice_semana_6` | `else` |
+| 395 | `joice_semana_6` | `if im_local == "joice_casa" and not joice_lugar` |
+| 401 | `joice_semana_6` | `else` |
+| 407 | `joice_semana_6` | `if im_local == "joice_casa" and joice_roupa() == "casa"` |
+| 419 | `joice_semana_6` | `if im_semana_atual == 6 and im_local == "joice_casa" and joice_roupa() == "casa" and (game_hour >= 16 or game_hour < 6)` |
+| 451 | `joice_semana_6` | `if im_local == "joice_casa"` |
+| 453 | `joice_semana_6` | `else` |
+| 459 | `joice_semana_7` | `if im_local == "joice_passeio"` |
+| 461 | `joice_semana_7` | `else` |
+| 465 | `joice_semana_7` | `if im_semana_atual == 7 and im_local == "joice_passeio" and joice_roupa() == "praia" and 6 <= game_hour < 18` |
+| 498 | `joice_semana_7` | `if im_local == "joice_passeio"` |
+| 500 | `joice_semana_7` | `if namorando()` |
+| 507 | `joice_semana_8` | `if im_local == "joice_casa"` |
+| 509 | `joice_semana_8` | `else` |
+| 526 | `joice_semana_8` | `if favor_estado("versoes_joice")["concluido"]` |
+| 529 | `joice_semana_8` | `if current_route() in joice_projetos` |
+| 531 | `joice_semana_8` | `if current_route() == "saude"` |
+| 533 | `joice_semana_8` | `elif current_route() == "startup"` |
+| 535 | `joice_semana_8` | `else` |
+| 544 | `joice_semana_8` | `if namorando()` |
+| 552 | `joice_compartilhar_projeto` | `if joice_previa is not None` |
+| 558 | `joice_compartilhar_projeto` | `if _return` |
+| 564 | `joice_compartilhar_projeto` | `else` |
+| 570 | `joice_compartilhar_projeto` | `if joice_fato is None` |
+| 583 | `joice_compartilhar_projeto` | `if current_route() == "saude"` |
+| 585 | `joice_compartilhar_projeto` | `elif current_route() == "startup"` |
+| 587 | `joice_compartilhar_projeto` | `else` |
+| 603 | `joice_olhar_caderno` | `if not renpy.loadable("images/evolucao/joice/caderno_colecao.png")` |
+| 610 | `joice_olhar_caderno` | `if _return == "pagina"` |
 
 </details>
 
@@ -210,66 +210,66 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 47 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 58 | `show expression joice_sprite("neutral") as joice at g1_vem(800, 0.30, 1010, 0.74)` |
-| 61 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 86 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 116 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 125 | `show expression joice_sprite("laugh") as joice at joice_enquadramento()` |
-| 130 | `$ cg_mostrar("j6_campus")` |
-| 140 | `show expression joice_sprite("laugh") as joice at joice_enquadramento()` |
-| 145 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 150 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 155 | `show expression joice_sprite("caring") as joice at joice_enquadramento()` |
-| 163 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 169 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 172 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 49 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 60 | `show expression joice_sprite("neutral") as joice at g1_vem(800, 0.30, 1010, 0.74)` |
+| 63 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 88 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 118 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 127 | `show expression joice_sprite("laugh") as joice at joice_enquadramento()` |
+| 132 | `$ cg_mostrar("j6_campus")` |
+| 142 | `show expression joice_sprite("laugh") as joice at joice_enquadramento()` |
+| 147 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 152 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 157 | `show expression joice_sprite("caring") as joice at joice_enquadramento()` |
+| 165 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 171 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
 | 174 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 191 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 194 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 206 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 212 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 219 | `$ cg_mostrar("j7_casual_preto")` |
-| 233 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 254 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 257 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 269 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 272 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 285 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 293 | `show expression joice_sprite("caring") as joice at joice_enquadramento()` |
-| 304 | `show joice abraco_neutral at planos_pessoa(980, 1167, 0.74)` |
-| 310 | `show expression joice_sprite("caring") as joice at joice_enquadramento()` |
-| 318 | `show expression joice_sprite("laugh") as joice at joice_enquadramento()` |
-| 320 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 323 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 342 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 346 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 358 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 363 | `$ cg_mostrar("j8_chuva")` |
-| 378 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 397 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 400 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 409 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 419 | `$ cg_mostrar("j9_casa_noite" if time_period() == "noite" else "j9_casa")` |
-| 437 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 440 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 463 | `$ cg_mostrar("j10_praia")` |
-| 471 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 477 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 487 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 493 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 508 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 520 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 523 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 526 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 533 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 535 | `$ cg_mostrar("j5_casa" if im_local == "joice_casa" else "j5_campus")` |
-| 555 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 558 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
-| 567 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 578 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
-| 585 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 593 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 176 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 193 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 196 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 208 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 214 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 221 | `$ cg_mostrar("j7_casual_preto")` |
+| 235 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 256 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 259 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 271 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 274 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 287 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 295 | `show expression joice_sprite("caring") as joice at joice_enquadramento()` |
+| 306 | `show joice abraco_neutral at planos_pessoa(980, 1167, 0.74)` |
+| 312 | `show expression joice_sprite("caring") as joice at joice_enquadramento()` |
+| 320 | `show expression joice_sprite("laugh") as joice at joice_enquadramento()` |
+| 322 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 325 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 344 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 348 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 360 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 365 | `$ cg_mostrar("j8_chuva")` |
+| 380 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 399 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 402 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 411 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 421 | `$ cg_mostrar("j9_casa_noite" if time_period() == "noite" else "j9_casa")` |
+| 439 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 442 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 467 | `$ cg_mostrar("j10_praia")` |
+| 475 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 481 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 491 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 497 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 512 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 524 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 527 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 530 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 537 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 539 | `$ cg_mostrar("j5_casa" if im_local == "joice_casa" else "j5_campus")` |
+| 559 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 562 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 571 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 582 | `show expression joice_sprite("thinking") as joice at joice_enquadramento()` |
+| 589 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 597 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
 
 </details>
 
@@ -281,31 +281,31 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 70 | `joice_encontro` | `call joice_semana_1 from _joice_semana_1` |
-| 72 | `joice_encontro` | `call joice_semana_2 from _joice_semana_2` |
-| 74 | `joice_encontro` | `call joice_semana_3 from _joice_semana_3` |
-| 76 | `joice_encontro` | `call joice_semana_4 from _joice_semana_4` |
-| 78 | `joice_encontro` | `call joice_semana_5 from _joice_semana_5` |
-| 80 | `joice_encontro` | `call joice_semana_6 from _joice_semana_6` |
-| 82 | `joice_encontro` | `call joice_semana_7 from _joice_semana_7` |
-| 84 | `joice_encontro` | `call joice_semana_8 from _joice_semana_8` |
-| 124 | `joice_semana_1` | `call joice_olhar_caderno from _joice_caderno_s1` |
-| 176 | `joice_semana_1` | `call joice_levanta from _joice_levanta_s1` |
-| 203 | `joice_semana_2` | `call joice_compartilhar_projeto from _joice_cafe_projeto` |
-| 259 | `joice_semana_3` | `call joice_olhar_caderno from _joice_caderno_s3` |
-| 290 | `joice_semana_4` | `call joice_compartilhar_projeto from _joice_prazos_projeto` |
-| 326 | `joice_semana_4` | `call joice_levanta from _joice_levanta_s4` |
-| 355 | `joice_semana_5` | `call joice_compartilhar_projeto from _joice_chuva_projeto` |
-| 384 | `joice_semana_5` | `call joice_semana_5_noite from _jc_joice_semana_5_noite` |
-| 404 | `joice_semana_6` | `call joice_olhar_caderno from _joice_caderno_s6` |
-| 436 | `joice_semana_6` | `call joice_compartilhar_projeto from _joice_revisao_projeto` |
-| 491 | `joice_semana_7` | `call joice_compartilhar_projeto from _joice_passeio_projeto` |
-| 497 | `joice_semana_7` | `call namoro_palmeiras from _namoro_palmeiras` |
-| 517 | `joice_semana_8` | `call joice_compartilhar_projeto from _joice_celebracao_projeto` |
-| 541 | `joice_semana_8` | `call namoro_brinde from _namoro_brinde` |
-| 552 | `joice_compartilhar_projeto` | `call screen joice_previa_projeto(joice_previa)` |
-| 605 | `joice_olhar_caderno` | `call screen joice_caderno` |
-| 607 | `joice_olhar_caderno` | `call pagina_joice_abrir from _pagina_joice_abrir_caderno` |
+| 72 | `joice_encontro` | `call joice_semana_1 from _joice_semana_1` |
+| 74 | `joice_encontro` | `call joice_semana_2 from _joice_semana_2` |
+| 76 | `joice_encontro` | `call joice_semana_3 from _joice_semana_3` |
+| 78 | `joice_encontro` | `call joice_semana_4 from _joice_semana_4` |
+| 80 | `joice_encontro` | `call joice_semana_5 from _joice_semana_5` |
+| 82 | `joice_encontro` | `call joice_semana_6 from _joice_semana_6` |
+| 84 | `joice_encontro` | `call joice_semana_7 from _joice_semana_7` |
+| 86 | `joice_encontro` | `call joice_semana_8 from _joice_semana_8` |
+| 126 | `joice_semana_1` | `call joice_olhar_caderno from _joice_caderno_s1` |
+| 178 | `joice_semana_1` | `call joice_levanta from _joice_levanta_s1` |
+| 205 | `joice_semana_2` | `call joice_compartilhar_projeto from _joice_cafe_projeto` |
+| 261 | `joice_semana_3` | `call joice_olhar_caderno from _joice_caderno_s3` |
+| 292 | `joice_semana_4` | `call joice_compartilhar_projeto from _joice_prazos_projeto` |
+| 328 | `joice_semana_4` | `call joice_levanta from _joice_levanta_s4` |
+| 357 | `joice_semana_5` | `call joice_compartilhar_projeto from _joice_chuva_projeto` |
+| 386 | `joice_semana_5` | `call joice_semana_5_noite from _jc_joice_semana_5_noite` |
+| 406 | `joice_semana_6` | `call joice_olhar_caderno from _joice_caderno_s6` |
+| 438 | `joice_semana_6` | `call joice_compartilhar_projeto from _joice_revisao_projeto` |
+| 495 | `joice_semana_7` | `call joice_compartilhar_projeto from _joice_passeio_projeto` |
+| 501 | `joice_semana_7` | `call namoro_palmeiras from _namoro_palmeiras` |
+| 521 | `joice_semana_8` | `call joice_compartilhar_projeto from _joice_celebracao_projeto` |
+| 545 | `joice_semana_8` | `call namoro_brinde from _namoro_brinde` |
+| 556 | `joice_compartilhar_projeto` | `call screen joice_previa_projeto(joice_previa)` |
+| 609 | `joice_olhar_caderno` | `call screen joice_caderno` |
+| 611 | `joice_olhar_caderno` | `call pagina_joice_abrir from _pagina_joice_abrir_caderno` |
 
 </details>
 
@@ -327,8 +327,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `joice_semana_5_noite` · `if not (plano_nome() or "").endswith("_noite")` · linha 11 | Ficar até a chuva passar (usa o resto da tarde) | `cam25_sai(0)`; `jc_espera_a_noite()`; `joice_sentar()`; `joice_sentar("sofa")`; `joice_camera()` |
 | `joice_semana_5_noite` · `if not (plano_nome() or "").endswith("_noite")` · linha 23 | Ir embora antes que piore | `return` |
-| `joice_semana_5_noite` · linha 36 | Procurar uma vela com ela | `call jc_lanterna_jogo from _jc_joice_lanterna`; `jump joice_espera_a_luz` |
-| `joice_semana_5_noite` · linha 45 | Esperar a luz voltar no sofá | `jc_passa_tempo(20)`; `return` |
+| `joice_semana_5_noite` · linha 37 | Procurar uma vela com ela | `call jc_lanterna_jogo from _jc_joice_lanterna`; `jump joice_espera_a_luz` |
+| `joice_semana_5_noite` · linha 46 | Esperar a luz voltar no sofá | `jc_passa_tempo(20)`; `return` |
 
 </details>
 
@@ -342,7 +342,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 |---|---|---|
 | 4 | `joice_semana_5_noite` | `if im_semana_atual != 5 or joice_lugar != "sofa" or joice_roupa() != "chuva" or jc_feitos.get("lanterna")` |
 | 7 | `joice_semana_5_noite` | `if not (plano_nome() or "").endswith("_noite")` |
-| 40 | `joice_semana_5_noite` | `if not _return` |
+| 41 | `joice_semana_5_noite` | `if not _return` |
 
 </details>
 
@@ -357,16 +357,16 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 8 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
 | 18 | `scene bg joice_casa_chuva_noite` |
 | 20 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 30 | `scene bg joice_sofa_apagao` |
-| 31 | `show expression joice_sprite("thinking") as joice at joice_enquadramento(), jc_no_escuro` |
-| 41 | `scene bg joice_sofa_apagao` |
-| 42 | `show expression joice_sprite("thinking") as joice at joice_enquadramento(), jc_no_escuro` |
-| 50 | `scene bg joice_sofa_chuva_noite` |
-| 51 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 55 | `scene bg joice_sofa_vela` |
-| 57 | `show joice desenha_neutral at joice_enquadramento(), jc_na_vela` |
-| 71 | `scene bg joice_sofa_chuva_noite` |
-| 72 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 31 | `scene bg joice_sofa_apagao` |
+| 32 | `show expression joice_sprite("thinking") as joice at joice_enquadramento(), jc_no_escuro` |
+| 42 | `scene bg joice_sofa_apagao` |
+| 43 | `show expression joice_sprite("thinking") as joice at joice_enquadramento(), jc_no_escuro` |
+| 51 | `scene bg joice_sofa_chuva_noite` |
+| 52 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 56 | `scene bg joice_sofa_vela` |
+| 58 | `show joice desenha_neutral at joice_enquadramento(), jc_na_vela` |
+| 72 | `scene bg joice_sofa_chuva_noite` |
+| 73 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
 
 </details>
 
@@ -378,8 +378,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 39 | `joice_semana_5_noite` | `call jc_lanterna_jogo from _jc_joice_lanterna` |
-| 65 | `joice_semana_5_noite` | `call screen jc_desenho_tela(em_cena=True)` |
+| 40 | `joice_semana_5_noite` | `call jc_lanterna_jogo from _jc_joice_lanterna` |
+| 66 | `joice_semana_5_noite` | `call screen jc_desenho_tela(em_cena=True)` |
 
 </details>
 

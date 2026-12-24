@@ -1787,8 +1787,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `st_18_lancamento` · linha 214 | Testo o celular da demo com o Davi. | `add_friendship_point("st_mobile", 1)` |
 | `st_18_lancamento` · linha 221 | Reviso com a Lorena se os slides têm contraste e legenda. | `add_friendship_point("st_qualidade", 1)` |
 | `st_18_lancamento` · `visível se pista_tem("st_p_retencao")` · linha 228 | Ensaio com o Vinícius e a Tainá a resposta sobre retenção, a única pergunta do ensaio na Maré | `pista_usar("st_p_retencao")`; `add_friendship_point("st_mentora", 1)`; `add_friendship_point("st_ceo", 0.5)` |
-| `st_18_foto` · linha 482 | Escolher a foto da equipe | `call jc_foto_jogo("startup") from _jc_st_18_foto_jogo` |
-| `st_18_foto` · linha 491 | Deixar que [NOME_ST_MENTORA] escolha | Resposta: "{i}O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}" |
+| `st_18_foto` · linha 483 | Escolher a foto da equipe | `call jc_foto_jogo("startup") from _jc_st_18_foto_jogo` |
+| `st_18_foto` · linha 492 | Deixar que [NOME_ST_MENTORA] escolha | Resposta: "{i}O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}" |
 
 </details>
 
@@ -1806,27 +1806,27 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 95 | `st_18_lancamento` | `else` |
 | 131 | `st_18_lancamento` | `if st_d17_carga` |
 | 136 | `st_18_lancamento` | `else` |
-| 276 | `st_18_lancamento` | `if "st_p_retencao" in pistas_usadas` |
-| 281 | `st_18_lancamento` | `if st_acordo_opcao == "investigar_agora"` |
-| 283 | `st_18_lancamento` | `else` |
-| 324 | `st_18_lancamento` | `if _st_entrega` |
-| 325 | `st_18_lancamento` | `if projeto_avaliar("startup")["status"] == "consistente"` |
-| 327 | `st_18_lancamento` | `else` |
-| 329 | `st_18_lancamento` | `if mentoria_conq_startup` |
-| 361 | `st_18_lancamento` | `if _st_status == "consistente"` |
-| 363 | `st_18_lancamento` | `elif _st_status == "revisao"` |
-| 365 | `st_18_lancamento` | `elif _st_status == "pendente"` |
-| 367 | `st_18_lancamento` | `else` |
-| 371 | `st_18_lancamento` | `if _st_reserva["estado"] == "concluido"` |
-| 372 | `st_18_lancamento` | `if _st_reserva["defeito_visto"]` |
-| 374 | `st_18_lancamento` | `else` |
-| 376 | `st_18_lancamento` | `elif _st_reserva["estado"] == "pendente"` |
-| 378 | `st_18_lancamento` | `if _st_reserva["estado"] != "nao_feito" or universidade_estado_tema("criterio", "startup") != "nova"` |
-| 385 | `st_18_lancamento` | `if get_friendship_point("st_mentora") >= 6` |
-| 393 | `st_18_lancamento` | `if get_friendship_point("st_techlead") >= 6` |
-| 401 | `st_18_lancamento` | `if get_friendship_point("st_mobile") >= 6` |
-| 409 | `st_18_lancamento` | `if get_friendship_point("st_qualidade") >= 6` |
-| 419 | `st_18_lancamento` | `if st_conq_equipe` |
+| 277 | `st_18_lancamento` | `if "st_p_retencao" in pistas_usadas` |
+| 282 | `st_18_lancamento` | `if st_acordo_opcao == "investigar_agora"` |
+| 284 | `st_18_lancamento` | `else` |
+| 325 | `st_18_lancamento` | `if _st_entrega` |
+| 326 | `st_18_lancamento` | `if projeto_avaliar("startup")["status"] == "consistente"` |
+| 328 | `st_18_lancamento` | `else` |
+| 330 | `st_18_lancamento` | `if mentoria_conq_startup` |
+| 362 | `st_18_lancamento` | `if _st_status == "consistente"` |
+| 364 | `st_18_lancamento` | `elif _st_status == "revisao"` |
+| 366 | `st_18_lancamento` | `elif _st_status == "pendente"` |
+| 368 | `st_18_lancamento` | `else` |
+| 372 | `st_18_lancamento` | `if _st_reserva["estado"] == "concluido"` |
+| 373 | `st_18_lancamento` | `if _st_reserva["defeito_visto"]` |
+| 375 | `st_18_lancamento` | `else` |
+| 377 | `st_18_lancamento` | `elif _st_reserva["estado"] == "pendente"` |
+| 379 | `st_18_lancamento` | `if _st_reserva["estado"] != "nao_feito" or universidade_estado_tema("criterio", "startup") != "nova"` |
+| 386 | `st_18_lancamento` | `if get_friendship_point("st_mentora") >= 6` |
+| 394 | `st_18_lancamento` | `if get_friendship_point("st_techlead") >= 6` |
+| 402 | `st_18_lancamento` | `if get_friendship_point("st_mobile") >= 6` |
+| 410 | `st_18_lancamento` | `if get_friendship_point("st_qualidade") >= 6` |
+| 420 | `st_18_lancamento` | `if st_conq_equipe` |
 
 </details>
 
@@ -1880,38 +1880,39 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 232 | `show st_mentora neutral at st_lugar("lado")` |
 | 233 | `show st_ceo thinking at st_lugar("perto")` |
 | 248 | `show bg demo_day_coxia at demoday_luz(0.62)` |
-| 253 | `show st_ceo neutral at st_anda("longe", "pulpito", 1.6)` |
-| 264 | `scene bg demo_day_auditorio` |
-| 268 | `show st_ceo neutral at demoday_palco` |
-| 288 | `scene bg demo_day_coxia` |
-| 289 | `show bg demo_day_coxia at demoday_luz(0.62)` |
-| 291 | `show st_ceo neutral at st_lugar("pulpito")` |
-| 297 | `show st_ceo neutral at st_anda("pulpito", "longe", 1.4)` |
-| 299 | `show st_estudante neutral at st_anda("perto", "lado", 1.4)` |
-| 308 | `$ cg_mostrar("u5")` |
-| 312 | `show st_ceo neutral at st_lugar("longe")` |
-| 313 | `show st_estudante neutral at st_lugar("lado")` |
-| 335 | `scene bg demo_day_auditorio` |
-| 338 | `show st_estudante neutral at demoday_palco` |
-| 355 | `scene bg demo_day_coxia` |
-| 357 | `show st_mentora neutral at st_lugar("lado")` |
-| 359 | `$ rw_audio_direct("resultado")` |
-| 386 | `show st_mentora neutral at st_lugar("lado")` |
-| 394 | `show st_techlead neutral at st_lugar("perto")` |
-| 402 | `show st_mobile neutral at st_lugar("lado")` |
-| 410 | `show st_qualidade neutral at st_lugar("perto")` |
-| 420 | `show st_mentora neutral at st_lugar("perto")` |
-| 421 | `show st_mobile neutral at st_lugar("lado")` |
-| 422 | `show st_techlead neutral at st_lugar("longe")` |
-| 436 | `play music music_home_reflecting fadein 1.5` |
-| 438 | `$ localidades_conteudo_limpar()` |
-| 440 | `scene bg quarto_noite` |
-| 455 | `$ localidades_conteudo_limpar()` |
-| 456 | `scene black` |
-| 464 | `$ localidades_conteudo_limpar()` |
-| 473 | `show st_mentora neutral at st_lugar("lado")` |
-| 474 | `show st_ceo positive at st_lugar("perto")` |
-| 486 | `show st_ceo corrida at foto_vem(1330, 1072, 0.62)` |
+| 250 | `$ rw_audio_direct("palco")` |
+| 254 | `show st_ceo neutral at st_anda("longe", "pulpito", 1.6)` |
+| 265 | `scene bg demo_day_auditorio` |
+| 269 | `show st_ceo neutral at demoday_palco` |
+| 289 | `scene bg demo_day_coxia` |
+| 290 | `show bg demo_day_coxia at demoday_luz(0.62)` |
+| 292 | `show st_ceo neutral at st_lugar("pulpito")` |
+| 298 | `show st_ceo neutral at st_anda("pulpito", "longe", 1.4)` |
+| 300 | `show st_estudante neutral at st_anda("perto", "lado", 1.4)` |
+| 309 | `$ cg_mostrar("u5")` |
+| 313 | `show st_ceo neutral at st_lugar("longe")` |
+| 314 | `show st_estudante neutral at st_lugar("lado")` |
+| 336 | `scene bg demo_day_auditorio` |
+| 339 | `show st_estudante neutral at demoday_palco` |
+| 356 | `scene bg demo_day_coxia` |
+| 358 | `show st_mentora neutral at st_lugar("lado")` |
+| 360 | `$ rw_audio_direct("resultado")` |
+| 387 | `show st_mentora neutral at st_lugar("lado")` |
+| 395 | `show st_techlead neutral at st_lugar("perto")` |
+| 403 | `show st_mobile neutral at st_lugar("lado")` |
+| 411 | `show st_qualidade neutral at st_lugar("perto")` |
+| 421 | `show st_mentora neutral at st_lugar("perto")` |
+| 422 | `show st_mobile neutral at st_lugar("lado")` |
+| 423 | `show st_techlead neutral at st_lugar("longe")` |
+| 437 | `play music music_home_reflecting fadein 1.5` |
+| 439 | `$ localidades_conteudo_limpar()` |
+| 441 | `scene bg quarto_noite` |
+| 456 | `$ localidades_conteudo_limpar()` |
+| 457 | `scene black` |
+| 465 | `$ localidades_conteudo_limpar()` |
+| 474 | `show st_mentora neutral at st_lugar("lado")` |
+| 475 | `show st_ceo positive at st_lugar("perto")` |
+| 487 | `show st_ceo corrida at foto_vem(1330, 1072, 0.62)` |
 
 </details>
 
@@ -1927,14 +1928,14 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 158 | `st_18_lancamento` | `call im_intermissao(8) from _im_startup_s8` |
 | 172 | `st_18_lancamento` | `call cidade_passagem("fachada", "aceleradora") from _cv_st_aceleradora` |
 | 246 | `st_18_lancamento` | `call evolucao_vinicius_caderno from _st18_vinicius_caderno` |
-| 258 | `st_18_lancamento` | `call evolucao_vinicius_palco from _st18_vinicius_palco` |
-| 272 | `st_18_lancamento` | `call screen av_documento_tela(notebook_documento("st_doc_coorte"))` |
-| 316 | `st_18_lancamento` | `call screen projeto_painel("startup", em_cena=True, publicar=True)` |
-| 322 | `st_18_lancamento` | `call screen st_produto_previa` |
-| 417 | `st_18_lancamento` | `call evolucao_vinicius_despedida from _st18_vinicius_despedida` |
-| 434 | `st_18_lancamento` | `call st_18_foto from _jc_st_18_foto` |
-| 451 | `st_18_lancamento` | `call screen contacts_screen` |
-| 490 | `st_18_foto` | `call jc_foto_jogo("startup") from _jc_st_18_foto_jogo` |
+| 259 | `st_18_lancamento` | `call evolucao_vinicius_palco from _st18_vinicius_palco` |
+| 273 | `st_18_lancamento` | `call screen av_documento_tela(notebook_documento("st_doc_coorte"))` |
+| 317 | `st_18_lancamento` | `call screen projeto_painel("startup", em_cena=True, publicar=True)` |
+| 323 | `st_18_lancamento` | `call screen st_produto_previa` |
+| 418 | `st_18_lancamento` | `call evolucao_vinicius_despedida from _st18_vinicius_despedida` |
+| 435 | `st_18_lancamento` | `call st_18_foto from _jc_st_18_foto` |
+| 452 | `st_18_lancamento` | `call screen contacts_screen` |
+| 491 | `st_18_foto` | `call jc_foto_jogo("startup") from _jc_st_18_foto_jogo` |
 
 </details>
 
@@ -2799,14 +2800,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `st_16b_duas_noites` · linha 52 | Ia, sim. Eu também ficaria abrindo o banco toda hora | Resposta: st_ceo "Está vendo, pessoal? Não era só eu, meu!" |
 | `st_16b_duas_noites` · linha 54 | Antes eu ia querer saber o que ele faz com o meu telefone | Resposta: st_ceo "Ele guarda para mandar o aviso. Acho que é só isso. Boa pergunta, eu não fui olhar." |
-| `st_16b_lista` · linha 89 | Pôr uma senha na página, manter o aviso no ar e revisar com calma na segunda. | `decisao("st_vc_ok_lista", False)`; `cam25_foco(0.42, 0.36, 1.14, t=1.8)`; `cam25_sai()` |
-| `st_16b_lista` · linha 96 | Apagar a lista agora e pedir que as pessoas se inscrevam de novo depois. | `decisao("st_vc_ok_lista", False)`; `cam25_foco(0.62, 0.34, 1.14, t=1.8)`; `cam25_sai()` |
-| `st_16b_lista` · linha 103 | Tirar do ar, ver na hospedagem quem abriu a lista e chamar a Tainá. | `st_vc_ok_lista = True`; `decisao("st_vc_ok_lista", True)` |
-| `st_16b_lista` · `if not st_vc_ok_lista` · linha 112 | Tirar o app do ar, guardar a lista fechada, olhar os acessos na hospedagem e chamar a Tainá. | `st_vc_ok_lista = True` |
-| `st_16b_codigo` · linha 152 | A ideia. O aviso entra na lista de pedidos e é refeito com teste e com alguém que leia o código. | `st_vc_ok_codigo = True`; `decisao("st_vc_ok_codigo", True)` |
-| `st_16b_codigo` · linha 155 | O código. Vai para o GranaGo, e vocês revisam só a parte dos telefones. | `decisao("st_vc_ok_codigo", False)`; `cam25_foco(0.42, 0.36, 1.14, t=1.8)`; `cam25_sai()` |
-| `st_16b_codigo` · linha 161 | Nada. E fica combinado que só quem programa usa IA para criar app. | `decisao("st_vc_ok_codigo", False)`; `cam25_foco(0.80, 0.34, 1.12, t=1.8)`; `cam25_sai()` |
-| `st_16b_codigo` · `if not st_vc_ok_codigo` · linha 172 | Alguém leu, testou e responde pelo código. O aviso da bolsa pode ser refeito assim, mais para a frente. | `st_vc_ok_codigo = True` |
+| `st_16b_lista` · linha 91 | Pôr uma senha na página, manter o aviso no ar e revisar com calma na segunda. | `decisao("st_vc_ok_lista", False)`; `cam25_foco(0.42, 0.36, 1.14, t=1.8)`; `cam25_sai()` |
+| `st_16b_lista` · linha 98 | Apagar a lista agora e pedir que as pessoas se inscrevam de novo depois. | `decisao("st_vc_ok_lista", False)`; `cam25_foco(0.62, 0.34, 1.14, t=1.8)`; `cam25_sai()` |
+| `st_16b_lista` · linha 105 | Tirar do ar, ver na hospedagem quem abriu a lista e chamar a Tainá. | `st_vc_ok_lista = True`; `decisao("st_vc_ok_lista", True)` |
+| `st_16b_lista` · `if not st_vc_ok_lista` · linha 114 | Tirar o app do ar, guardar a lista fechada, olhar os acessos na hospedagem e chamar a Tainá. | `st_vc_ok_lista = True` |
+| `st_16b_codigo` · linha 154 | A ideia. O aviso entra na lista de pedidos e é refeito com teste e com alguém que leia o código. | `st_vc_ok_codigo = True`; `decisao("st_vc_ok_codigo", True)` |
+| `st_16b_codigo` · linha 157 | O código. Vai para o GranaGo, e vocês revisam só a parte dos telefones. | `decisao("st_vc_ok_codigo", False)`; `cam25_foco(0.42, 0.36, 1.14, t=1.8)`; `cam25_sai()` |
+| `st_16b_codigo` · linha 163 | Nada. E fica combinado que só quem programa usa IA para criar app. | `decisao("st_vc_ok_codigo", False)`; `cam25_foco(0.80, 0.34, 1.12, t=1.8)`; `cam25_sai()` |
+| `st_16b_codigo` · `if not st_vc_ok_codigo` · linha 174 | Alguém leu, testou e responde pelo código. O aviso da bolsa pode ser refeito assim, mais para a frente. | `st_vc_ok_codigo = True` |
 
 </details>
 
@@ -2818,9 +2819,9 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 77 | `st_16b_duas_noites` | `if _return == "equipe"` |
-| 107 | `st_16b_lista` | `if not st_vc_ok_lista` |
-| 167 | `st_16b_codigo` | `if not st_vc_ok_codigo` |
+| 79 | `st_16b_duas_noites` | `if _return == "equipe"` |
+| 109 | `st_16b_lista` | `if not st_vc_ok_lista` |
+| 169 | `st_16b_codigo` | `if not st_vc_ok_codigo` |
 
 </details>
 
@@ -2841,27 +2842,29 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 37 | `$ cg_mostrar("u6")` |
 | 46 | `show st_mobile sentado at st_lugar("digitando")` |
 | 47 | `show st_ceo notebook at st_lugar("atras")` |
-| 60 | `show st_ceo notebook_serio at st_lugar("atras")` |
-| 63 | `show st_techlead thinking at st_lugar("perto")` |
-| 92 | `show st_mobile digitando at st_lugar("digitando")` |
-| 98 | `show st_ceo notebook_serio at st_lugar("atras")` |
-| 108 | `show st_techlead neutral at st_lugar("perto")` |
-| 115 | `show st_mobile digitando at st_lugar("digitando")` |
-| 116 | `show st_techlead neutral at st_lugar("perto")` |
-| 125 | `scene bg startup_coworking_janela` |
-| 126 | `show st_mobile sentado at st_lugar("digitando")` |
-| 127 | `show st_techlead thinking at st_lugar("atras")` |
-| 141 | `scene bg startup_coworking_janela` |
-| 142 | `show st_mobile sentado at st_lugar("digitando")` |
-| 143 | `show st_ceo notebook_serio at st_lugar("atras")` |
-| 144 | `show st_techlead neutral at st_lugar("perto")` |
-| 157 | `show st_mobile digitando at st_lugar("digitando")` |
-| 168 | `show st_mobile sentado at st_lugar("digitando")` |
-| 175 | `show st_mobile sentado at st_lugar("digitando")` |
-| 188 | `scene bg startup_coworking_manha` |
-| 189 | `show st_mentora neutral at st_lugar("meio")` |
-| 190 | `show st_ceo thinking at st_lugar("passagem")` |
-| 196 | `show st_ceo neutral at st_lugar("passagem")` |
+| 57 | `$ rw_audio_direct("problema")` |
+| 61 | `show st_ceo notebook_serio at st_lugar("atras")` |
+| 64 | `show st_techlead thinking at st_lugar("perto")` |
+| 75 | `$ rw_audio_direct("recuperacao")` |
+| 94 | `show st_mobile digitando at st_lugar("digitando")` |
+| 100 | `show st_ceo notebook_serio at st_lugar("atras")` |
+| 110 | `show st_techlead neutral at st_lugar("perto")` |
+| 117 | `show st_mobile digitando at st_lugar("digitando")` |
+| 118 | `show st_techlead neutral at st_lugar("perto")` |
+| 127 | `scene bg startup_coworking_janela` |
+| 128 | `show st_mobile sentado at st_lugar("digitando")` |
+| 129 | `show st_techlead thinking at st_lugar("atras")` |
+| 143 | `scene bg startup_coworking_janela` |
+| 144 | `show st_mobile sentado at st_lugar("digitando")` |
+| 145 | `show st_ceo notebook_serio at st_lugar("atras")` |
+| 146 | `show st_techlead neutral at st_lugar("perto")` |
+| 159 | `show st_mobile digitando at st_lugar("digitando")` |
+| 170 | `show st_mobile sentado at st_lugar("digitando")` |
+| 177 | `show st_mobile sentado at st_lugar("digitando")` |
+| 190 | `scene bg startup_coworking_manha` |
+| 191 | `show st_mentora neutral at st_lugar("meio")` |
+| 192 | `show st_ceo thinking at st_lugar("passagem")` |
+| 198 | `show st_ceo neutral at st_lugar("passagem")` |
 
 </details>
 
@@ -2873,11 +2876,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 71 | `st_16b_duas_noites` | `call st_16b_lista from _st_16b_lista` |
-| 76 | `st_16b_duas_noites` | `call minijogo("celular") from _st_16b_celular` |
-| 78 | `st_16b_duas_noites` | `call st_16b_teste_contado from _st_16b_teste_contado` |
-| 80 | `st_16b_duas_noites` | `call st_16b_codigo from _st_16b_codigo` |
-| 81 | `st_16b_duas_noites` | `call st_16b_fim from _st_16b_fim` |
+| 72 | `st_16b_duas_noites` | `call st_16b_lista from _st_16b_lista` |
+| 78 | `st_16b_duas_noites` | `call minijogo("celular") from _st_16b_celular` |
+| 80 | `st_16b_duas_noites` | `call st_16b_teste_contado from _st_16b_teste_contado` |
+| 82 | `st_16b_duas_noites` | `call st_16b_codigo from _st_16b_codigo` |
+| 83 | `st_16b_duas_noites` | `call st_16b_fim from _st_16b_fim` |
 
 </details>
 

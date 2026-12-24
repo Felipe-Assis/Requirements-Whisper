@@ -2670,14 +2670,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `co_16b_aviso` · linha 204 | Esperar a investigação terminar, para não assustar ninguém com informação pela metade. | `decisao("co_inc_ok_avisar", False)`; `corp_foco("co_dev", 1.18)` |
-| `co_16b_aviso` · linha 216 | Avisar agora quem decide, com o que já se sabe e o que ainda falta saber. | `co_inc_ok_avisar = True`; `decisao("co_inc_ok_avisar", True)` |
-| `co_16b_aviso` · linha 219 | Escrever no grupo geral: "A conta do Edson foi invadida, troquem a senha." | `decisao("co_inc_ok_avisar", False)`; `corp_foco("co_dev", 1.18)` |
-| `co_16b_aviso` · `if not co_inc_ok_avisar` · linha 233 | Primeiro para quem decide: o que já se sabe, o que falta saber, o que fazer e quando vem a próxima notícia. | `co_inc_ok_avisar = True` |
-| `co_16b_regra` · linha 277 | Perguntar o CPF e a data de nascimento antes de trocar. | `decisao("co_inc_ok_regra", False)`; `call mensagem_recebida_entrada("co_qualidade") from _co_16b_mensagem_ingrid` |
-| `co_16b_regra` · linha 285 | Fazer um treinamento e pedir mais atenção à equipe. | `decisao("co_inc_ok_regra", False)` |
-| `co_16b_regra` · linha 289 | Ligar de volta para o número do cadastro ou confirmar com o gestor. Sem confirmação, não troca: vai para o plantão. | `co_inc_ok_regra = True`; `decisao("co_inc_ok_regra", True)`; `corp_foco("co_supervisora", 1.14)`; `cam25_sai()` |
-| `co_16b_regra` · `if not co_inc_ok_regra` · linha 303 | Quem liga de volta é a central, para o número do cadastro. Ou o gestor confirma. Sem isso, a senha não muda e o plantão assume. | `co_inc_ok_regra = True` |
+| `co_16b_aviso` · linha 205 | Esperar a investigação terminar, para não assustar ninguém com informação pela metade. | `decisao("co_inc_ok_avisar", False)`; `corp_foco("co_dev", 1.18)` |
+| `co_16b_aviso` · linha 217 | Avisar agora quem decide, com o que já se sabe e o que ainda falta saber. | `co_inc_ok_avisar = True`; `decisao("co_inc_ok_avisar", True)` |
+| `co_16b_aviso` · linha 220 | Escrever no grupo geral: "A conta do Edson foi invadida, troquem a senha." | `decisao("co_inc_ok_avisar", False)`; `corp_foco("co_dev", 1.18)` |
+| `co_16b_aviso` · `if not co_inc_ok_avisar` · linha 234 | Primeiro para quem decide: o que já se sabe, o que falta saber, o que fazer e quando vem a próxima notícia. | `co_inc_ok_avisar = True` |
+| `co_16b_regra` · linha 278 | Perguntar o CPF e a data de nascimento antes de trocar. | `decisao("co_inc_ok_regra", False)`; `call mensagem_recebida_entrada("co_qualidade") from _co_16b_mensagem_ingrid` |
+| `co_16b_regra` · linha 286 | Fazer um treinamento e pedir mais atenção à equipe. | `decisao("co_inc_ok_regra", False)` |
+| `co_16b_regra` · linha 290 | Ligar de volta para o número do cadastro ou confirmar com o gestor. Sem confirmação, não troca: vai para o plantão. | `co_inc_ok_regra = True`; `decisao("co_inc_ok_regra", True)`; `corp_foco("co_supervisora", 1.14)`; `cam25_sai()` |
+| `co_16b_regra` · `if not co_inc_ok_regra` · linha 304 | Quem liga de volta é a central, para o número do cadastro. Ou o gestor confirma. Sem isso, a senha não muda e o plantão assume. | `co_inc_ok_regra = True` |
 
 </details>
 
@@ -2689,21 +2689,21 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 70 | `co_16b_incidente` | `if co_porta_feita` |
-| 72 | `co_16b_incidente` | `else` |
-| 100 | `co_16b_incidente` | `if co_porta_caiu` |
-| 102 | `co_16b_incidente` | `else` |
-| 104 | `co_16b_incidente` | `if co_porta_perdeu` |
-| 106 | `co_16b_incidente` | `else` |
-| 110 | `co_16b_incidente` | `if co_porta_caiu` |
-| 114 | `co_16b_incidente` | `else` |
-| 167 | `co_16b_chamado` | `if "co_p_vazio" in pistas` |
-| 227 | `co_16b_aviso` | `if not co_inc_ok_avisar` |
-| 244 | `co_16b_aviso` | `if game_hour >= 9` |
-| 246 | `co_16b_aviso` | `else` |
-| 266 | `co_16b_regra` | `if co_porta_caiu` |
-| 268 | `co_16b_regra` | `else` |
-| 297 | `co_16b_regra` | `if not co_inc_ok_regra` |
+| 71 | `co_16b_incidente` | `if co_porta_feita` |
+| 73 | `co_16b_incidente` | `else` |
+| 101 | `co_16b_incidente` | `if co_porta_caiu` |
+| 103 | `co_16b_incidente` | `else` |
+| 105 | `co_16b_incidente` | `if co_porta_perdeu` |
+| 107 | `co_16b_incidente` | `else` |
+| 111 | `co_16b_incidente` | `if co_porta_caiu` |
+| 115 | `co_16b_incidente` | `else` |
+| 168 | `co_16b_chamado` | `if "co_p_vazio" in pistas` |
+| 228 | `co_16b_aviso` | `if not co_inc_ok_avisar` |
+| 245 | `co_16b_aviso` | `if game_hour >= 9` |
+| 247 | `co_16b_aviso` | `else` |
+| 267 | `co_16b_regra` | `if co_porta_caiu` |
+| 269 | `co_16b_regra` | `else` |
+| 298 | `co_16b_regra` | `if not co_inc_ok_regra` |
 
 </details>
 
@@ -2719,48 +2719,49 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 41 | `$ rw_audio_direct("problema")` |
 | 44 | `show co_dev serious at corp_pos(1080, 0.62)` |
 | 54 | `$ cg_mostrar("c4")` |
-| 67 | `scene bg compasso_escritorio_telas_manha` |
-| 68 | `show co_dev mesa_neutral at corp_mesa(1240, 230, 0.44)` |
-| 74 | `show co_solicitante campo zorder 45 at co_quadro_ligacao_chega()` |
-| 78 | `show co_dev mesa_serious at corp_mesa(1240, 230, 0.44)` |
-| 80 | `show co_solicitante campo_serio zorder 45 at co_quadro_ligacao` |
-| 93 | `scene bg compasso_escritorio_janela_tarde` |
-| 94 | `show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)` |
-| 95 | `show co_legado neutral at corp_pos(690, 0.60)` |
-| 108 | `show co_dev mesa_thinking at corp_mesa(1215, 225, 0.33)` |
-| 120 | `show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)` |
-| 133 | `scene bg compasso_escritorio_telas_manha` |
-| 134 | `show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)` |
-| 140 | `show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)` |
-| 144 | `show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)` |
-| 154 | `$ rw_audio_direct("recuperacao")` |
-| 156 | `scene bg torre_reuniao_ilha` |
-| 157 | `show co_supervisora thinking at corp_ponta(760)` |
-| 158 | `show co_dev serious at corp_ponta(1030)` |
-| 159 | `show co_qualidade ilha_serious at corp_tela` |
-| 160 | `show co_legado ilha_serious at corp_tela` |
-| 173 | `show co_supervisora neutral at corp_ponta(760)` |
-| 177 | `show co_dev thinking at corp_ponta(1030)` |
-| 179 | `show co_qualidade ilha_neutral at corp_tela` |
-| 191 | `scene bg torre_reuniao_mesa` |
-| 192 | `show co_mentora neutral at torre_mesa_de_pe` |
-| 193 | `show co_dev mesa_serious at corp_mesa(930, 270, 0.33)` |
-| 194 | `show co_qualidade mesa_neutral at corp_mesa(1500, 190, 0.48)` |
-| 207 | `scene bg torre_reuniao_mesa` |
-| 209 | `show co_mentora neutral at torre_mesa_de_pe` |
-| 210 | `show co_dev mesa_thinking at corp_mesa(930, 270, 0.33)` |
-| 211 | `show co_qualidade mesa_neutral at corp_mesa(1500, 190, 0.48)` |
-| 222 | `show co_dev mesa_thinking at corp_mesa(930, 270, 0.33)` |
-| 239 | `show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)` |
-| 242 | `show co_dev mesa_neutral at corp_mesa(930, 270, 0.33)` |
-| 257 | `scene bg central_atendimento_baia` |
-| 258 | `show co_supervisora neutral at corp_pos(930, 0.60)` |
-| 259 | `show co_dev serious at corp_pos(1250, 0.54)` |
-| 270 | `show co_supervisora thinking at corp_pos(930, 0.60)` |
-| 280 | `show co_qualidade portrait at retrato_remoto` |
-| 292 | `show co_supervisora neutral at corp_pos(930, 0.60)` |
-| 312 | `show co_supervisora neutral at corp_pos(930, 0.60)` |
-| 313 | `show co_dev serious at corp_pos(1250, 0.54)` |
+| 64 | `$ rw_audio_direct("contido")` |
+| 68 | `scene bg compasso_escritorio_telas_manha` |
+| 69 | `show co_dev mesa_neutral at corp_mesa(1240, 230, 0.44)` |
+| 75 | `show co_solicitante campo zorder 45 at co_quadro_ligacao_chega()` |
+| 79 | `show co_dev mesa_serious at corp_mesa(1240, 230, 0.44)` |
+| 81 | `show co_solicitante campo_serio zorder 45 at co_quadro_ligacao` |
+| 94 | `scene bg compasso_escritorio_janela_tarde` |
+| 95 | `show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)` |
+| 96 | `show co_legado neutral at corp_pos(690, 0.60)` |
+| 109 | `show co_dev mesa_thinking at corp_mesa(1215, 225, 0.33)` |
+| 121 | `show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)` |
+| 134 | `scene bg compasso_escritorio_telas_manha` |
+| 135 | `show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)` |
+| 141 | `show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)` |
+| 145 | `show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)` |
+| 155 | `$ rw_audio_direct("recuperacao")` |
+| 157 | `scene bg torre_reuniao_ilha` |
+| 158 | `show co_supervisora thinking at corp_ponta(760)` |
+| 159 | `show co_dev serious at corp_ponta(1030)` |
+| 160 | `show co_qualidade ilha_serious at corp_tela` |
+| 161 | `show co_legado ilha_serious at corp_tela` |
+| 174 | `show co_supervisora neutral at corp_ponta(760)` |
+| 178 | `show co_dev thinking at corp_ponta(1030)` |
+| 180 | `show co_qualidade ilha_neutral at corp_tela` |
+| 192 | `scene bg torre_reuniao_mesa` |
+| 193 | `show co_mentora neutral at torre_mesa_de_pe` |
+| 194 | `show co_dev mesa_serious at corp_mesa(930, 270, 0.33)` |
+| 195 | `show co_qualidade mesa_neutral at corp_mesa(1500, 190, 0.48)` |
+| 208 | `scene bg torre_reuniao_mesa` |
+| 210 | `show co_mentora neutral at torre_mesa_de_pe` |
+| 211 | `show co_dev mesa_thinking at corp_mesa(930, 270, 0.33)` |
+| 212 | `show co_qualidade mesa_neutral at corp_mesa(1500, 190, 0.48)` |
+| 223 | `show co_dev mesa_thinking at corp_mesa(930, 270, 0.33)` |
+| 240 | `show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)` |
+| 243 | `show co_dev mesa_neutral at corp_mesa(930, 270, 0.33)` |
+| 258 | `scene bg central_atendimento_baia` |
+| 259 | `show co_supervisora neutral at corp_pos(930, 0.60)` |
+| 260 | `show co_dev serious at corp_pos(1250, 0.54)` |
+| 271 | `show co_supervisora thinking at corp_pos(930, 0.60)` |
+| 281 | `show co_qualidade portrait at retrato_remoto` |
+| 293 | `show co_supervisora neutral at corp_pos(930, 0.60)` |
+| 313 | `show co_supervisora neutral at corp_pos(930, 0.60)` |
+| 314 | `show co_dev serious at corp_pos(1250, 0.54)` |
 
 </details>
 
@@ -2773,10 +2774,10 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | Linha | Label de origem | Chamada |
 |---|---|---|
 | 62 | `co_16b_incidente` | `call co_minijogo_porta_luz from _co_16b_porta_luz` |
-| 86 | `co_16b_incidente` | `call co_16b_chamado from _co_16b_chamado` |
-| 87 | `co_16b_incidente` | `call co_16b_aviso from _co_16b_aviso` |
-| 88 | `co_16b_incidente` | `call co_16b_regra from _co_16b_regra` |
-| 279 | `co_16b_regra` | `call mensagem_recebida_entrada("co_qualidade") from _co_16b_mensagem_ingrid` |
+| 87 | `co_16b_incidente` | `call co_16b_chamado from _co_16b_chamado` |
+| 88 | `co_16b_incidente` | `call co_16b_aviso from _co_16b_aviso` |
+| 89 | `co_16b_incidente` | `call co_16b_regra from _co_16b_regra` |
+| 280 | `co_16b_regra` | `call mensagem_recebida_entrada("co_qualidade") from _co_16b_mensagem_ingrid` |
 
 </details>
 
