@@ -224,9 +224,9 @@ testsuite gestos_figurinos:
             persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps, _preferences.transitions = renpy._rw_gf_prefs
             del renpy._rw_gf_prefs
 
-    # Sete retornos: neutral, thinking e positive na roupa de retorno, no encontro real, com fonte maior e sem movimento.
-    testcase sete_retornos_no_encontro_real:
-        parameter indice = [3, 4, 6, 10, 16, 17, 18]
+    # Retornos com roupa própria: neutral, thinking e positive na roupa de retorno, no encontro real, com fonte maior e sem movimento.
+    testcase retornos_no_encontro_real:
+        parameter indice = [3, 4, 6, 17, 18]
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ persistent.vida_movimento = not maior
@@ -397,7 +397,8 @@ init python in rw_gf:
     def esperados(caso):
         """Arquivos das três atuações da roupa alternativa do caso (atributo, _thinking, _positive)."""
         prefixo = caso["attr"].split("_")[0]
-        atributos = [caso["attr"], prefixo + "_thinking", prefixo + "_positive"]
+        # Com a roupa do dia, a semana 4 só tem as poses neutra e pensativa.
+        atributos = ["neutral", "thinking"] if prefixo == "neutral" else [caso["attr"], prefixo + "_thinking", prefixo + "_positive"]
         return [renpy.get_registered_image((caso["id"], a)).filename for a in atributos]
 
     def verifica_arte_joice():
@@ -531,7 +532,10 @@ testsuite gestos_figurinos_retornos:
         $ rw_gf.piloto_ligar(1 if indice == 12 else 0)
         run Jump("rw_gf_encontro")
         if eval indice == 19:
-            advance until screen "contacts_screen"
+            advance until screen "av_documento_tela" timeout 30
+            click id "av_documento_voltar"
+            pause until not screen "av_documento_tela" timeout 30
+            advance until screen "contacts_screen" timeout 30
             click id "contatos_fechar"
         pause until eval rw_gf_fim timeout 90
         assert eval rw_gf_fim

@@ -229,6 +229,9 @@ testsuite cgs_favores_sete:
             run Function(renpy.restart_interaction)
             pause 0.2
             screenshot rw_insp.cap("mostra_dupla", maior)
+        advance until screen "choice" timeout 45
+        click "Por enquanto, só nesta"
+        pause until not screen "choice"
         advance until "Tenho um guarda-chuva em casa"
         assert eval cg_ativa is None and (("favor_mostra" in cg_vistas) == (formato == "dupla"))
         run Function(hud_avisos_limpar)

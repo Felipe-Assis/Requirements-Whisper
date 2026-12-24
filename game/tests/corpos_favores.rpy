@@ -92,8 +92,17 @@ testsuite corpos_favores:
             advance until screen "choice"
             click "Desenhar a curva da luminária"
         if eval alternativa and cid == "ademar":
+            # Antes da lembrança, Celina oferece o filme de sombras.
+            advance until screen "choice"
+            click "Encerrar a sessão por aqui."
+            pause until not screen "choice"
             advance until screen "choice"
             click "Preferir a lembrança das cadeiras vazias"
+        # A conversa pode ter uma escolha do jogador antes da reação.
+        advance until eval renpy.get_screen("choice") or (renpy.get_say_image_tag() == corpo_tag and renpy.get_attributes(corpo_tag) == (corpo_prefixo + "reacao",))
+        if screen "choice":
+            click expression renpy.get_screen("choice").scope["items"][0].caption
+            pause until not screen "choice"
         advance until eval renpy.get_say_image_tag() == corpo_tag and renpy.get_attributes(corpo_tag) == (corpo_prefixo + "reacao",)
         assert eval renpy.showing(corpo_tag) and retrato_remoto_na_fala() is None
         assert eval cg_ativa is None and not renpy.get_showing_tags("cg")

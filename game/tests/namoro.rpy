@@ -500,7 +500,9 @@ testsuite namoro_lugares:
         $ renpy.pop_call()
         run Jump("rw_namoro_encontro")
         pause until eval renpy.showing("joice")
-        $ del cg_guarda_disparos[:]  # a cena de abertura do jogo foi cortada pelo salto
+        # Só o salto do teste, que corta a cena de abertura, pode acionar a guarda; a chegada não.
+        assert eval all(n == "rw_namoro_encontro" for n in cg_guarda_disparos)
+        $ del cg_guarda_disparos[:]
         pause 1.6
         if eval rw_namoro.CAPTURA:
             screenshot rw_insp.cap("nm_lugar_" + programa)

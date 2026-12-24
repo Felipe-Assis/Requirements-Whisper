@@ -186,6 +186,10 @@ testsuite notebook_leitura:
     testcase salvar_e_carregar_com_leitura_aberta:
         # O notebook abre num contexto de menu: o save guarda a partida, não a janela.
         # Depois de carregar, nada fica preso e a leitura em dois painéis funciona de novo.
+        # O save guarda o começo da interação: avança uma fala para a preparação do teste entrar nele.
+        advance
+        pause until eval "buscar um estágio" in (_last_say_what or "") timeout 30
+        pause until screen "say"
         $ renpy._rw_nb_antes = rw_nb_estado()
         run Show("notebook_registros")
         pause until screen "notebook_registros"
@@ -195,7 +199,10 @@ testsuite notebook_leitura:
         run FileSave("notebook-leitura-teste", confirm=False)
         keysym "K_ESCAPE"
         pause 0.2
+        # A fala de antes ainda está na tela: a marca posta depois do save só some quando ele carrega.
+        $ rw_nb_depois_do_save = True
         run FileLoad("notebook-leitura-teste", confirm=False)
+        pause until eval not getattr(store, "rw_nb_depois_do_save", False) timeout 30
         pause until screen "say"
         assert not screen "tutorial_passo"
         run Show("notebook_registros")

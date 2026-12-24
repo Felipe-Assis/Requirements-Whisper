@@ -4,6 +4,24 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 | Quando (-03) | SHA | O que mudou |
 |---|---|---|
+| 2026-12-24 | `6f1bcdea` | Remova duas traduções repetidas que não tinham mais fala no roteiro |
+| 2026-12-24 | `2b2e2ae0` | Atualize as fotos do guia visual e mostre o contraplano do quarto na abertura |
+| 2026-12-24 | `ec1e5d2d` | Junte o contraplano do quarto, as reações e os rostos revisados |
+| 2026-12-24 | `a3ca4a4f` | Atualize as citações de linha dos roteiros dos favores |
+| 2026-12-24 | `e951753d` | Inclua no guia os temas dos favores e acerte as linhas citadas |
+| 2026-12-24 | `87990a02` | Junta as três versões dos temas dos favores |
+| 2026-12-24 | `8f1f292c` | Espere a interação fechar antes de salvar no teste da rede |
+| 2026-12-24 | `525db646` | Troque nos guias as telas do convite, do namoro e dos finais |
+| 2026-12-24 | `ac1d21c1` | Acompanhe no teste a música nova da entrevista na saída do Instituto |
+| 2026-12-24 | `02997253` | Junta os sete temas musicais e a direção das trilhas por cena |
+| 2026-12-24 | `f7623f4d` | Registre no changelog as junções do áudio e do convite |
+| 2026-12-24 | `17b2f37d` | Acompanhe no teste a fala nova da professora no laboratório |
+| 2026-12-24 | `f0e28eeb` | Junta a revisão do convite, dos finais e do álbum |
+| 2026-12-24 | `20ecb736` | Atualize os guias com o encontro, o namoro, os finais, a retrospectiva, os favores e os jogos novos |
+| 2026-12-24 | `2b8f925a` | Responda à conversa da lata no teste da festa da Startup |
+| 2026-12-24 | `25988643` | Junta as interjeições, os sons da abertura e os gestos dos minijogos |
+| 2026-12-24 | `73a2a929` | Dê mais tempo aos testes dos jogos lúdicos com a máquina ocupada |
+| 2026-12-24 | `d68fcf5f` | Dê mais tempo aos testes dos jogos de convivência com a máquina ocupada |
 | 2026-12-24 | `5112242c` | Troque as capturas antigas da página de interações pelas telas de hoje |
 | 2026-12-24 | `8f557da9` | Acerte o relógio da sexta de Vinícius e dê mais tempo aos testes do encontro com a máquina ocupada |
 | 2026-12-24 | `ddb6b8ab` | Devolva o tamanho da moldura de Joice sobre os móveis e acrescente os percursos novos à captura do guia |
@@ -148,3 +166,9 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - `rede`: o save guarda o começo da interação. O teste salvava antes de ela fechar e perdia a camada recém-ligada.
 - `finais_telas` às vezes lia o menu recém-clicado como se fosse o próximo. O teste espera o menu sair antes de avançar.
 - `visual-final` entrou até `5cc5710f`: contraplano do quarto na abertura, colega de retorno com olhos e boca vivos, faixa da Aline refeita e rótulos do mapa da rede separados. A ilustração do despertar sai antes da troca de cena, na mesma transição, como pede `tools/test_cgs.py`.
+- A página "O que há de novo" saiu de propósito (arquivos em `8f557da9`, atalhos em `20ecb736`): o guia descreve o jogo de hoje, sem formato de novidades.
+- Saves de versões anteriores ficaram fora de escopo por decisão do dono. `compatibilidade_continuidade`, `compatibilidade_vaga_legada`, `documentos_estudos_legado`, `retornos_versao_anterior` e o caso `save_original_defaults_e_continuidade` de `preservacao_integracao` continuam no repositório e podem falhar. Salvar e carregar na versão atual continua valendo.
+- Cena que ganha menu trava o teste que só avança falas. Ao acrescentar um menu, procure em `game/tests/` quem passa por ela.
+- Em menu de teste, `run ...items[i].action` não fecha a tela. Use `click` com o texto da opção e `pause until not screen "choice" timeout 30`.
+- `revisao_apoio_salvar` e `revisao_apoio_novo_processo` são um par: rode em sequência, com o mesmo `--savedir`. `audio_favor_piloto` precisa de `docs/` na cópia; `cgs_final` precisa de `RW_CGS_FINAL=1`.
+- `FileSave` no teste guarda o começo da interação: variável posta no meio dela não entra no save. Avance uma fala antes de salvar.

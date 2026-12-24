@@ -27,7 +27,8 @@ testsuite figurinos_expressoes:
         $ chosen_job = rw_figurino_caso["route"]
         $ im_semana_atual = 4
         $ im_local = "cafe"
-        $ rw_atuacao_attr = rw_figurino_caso["attr"].split("_")[0] + "_positive"
+        # Com a roupa do dia, a semana 4 só tem a pose pensativa; no st_ceo (12), ela vem da segunda opção.
+        $ rw_atuacao_attr = "thinking" if rw_figurino_caso["attr"] == "neutral" else rw_figurino_caso["attr"].split("_")[0] + "_positive"
         run Jump("rw_teste_figurino_encontro")
         if eval indice == 19:
             advance until screen "av_documento_tela"
@@ -35,11 +36,21 @@ testsuite figurinos_expressoes:
             pause until screen "say"
             advance until screen "contacts_screen"
             click id "contatos_fechar"
-        advance until eval renpy.showing((rw_figurino_caso["id"], rw_figurino_caso["attr"]))
-        if eval indice in (0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 20):
-            advance until screen "choice"
-            click expression renpy.get_screen("choice").scope["items"][escolha].caption
-        advance until eval renpy.showing((rw_figurino_caso["id"], rw_atuacao_attr))
+        advance until eval renpy.showing((rw_figurino_caso["id"], rw_figurino_caso["attr"])) timeout 30
+        # Cada cena tem de zero a três escolhas antes da reação; a primeira é a que o caso varia.
+        advance until eval renpy.get_screen("choice") or renpy.showing((rw_figurino_caso["id"], rw_atuacao_attr)) timeout 30
+        if eval renpy.get_screen("choice") and not renpy.showing((rw_figurino_caso["id"], rw_atuacao_attr)):
+            click expression renpy.get_screen("choice").scope["items"][1 if indice == 12 else escolha].caption
+            pause until not screen "choice" timeout 30
+        advance until eval renpy.get_screen("choice") or renpy.showing((rw_figurino_caso["id"], rw_atuacao_attr)) timeout 30
+        if eval renpy.get_screen("choice") and not renpy.showing((rw_figurino_caso["id"], rw_atuacao_attr)):
+            click expression renpy.get_screen("choice").scope["items"][0].caption
+            pause until not screen "choice" timeout 30
+        advance until eval renpy.get_screen("choice") or renpy.showing((rw_figurino_caso["id"], rw_atuacao_attr)) timeout 30
+        if eval renpy.get_screen("choice") and not renpy.showing((rw_figurino_caso["id"], rw_atuacao_attr)):
+            click expression renpy.get_screen("choice").scope["items"][0].caption
+            pause until not screen "choice" timeout 30
+        advance until eval renpy.showing((rw_figurino_caso["id"], rw_atuacao_attr)) timeout 30
         assert eval renpy.showing((rw_figurino_caso["id"], rw_atuacao_attr))
         run FileSave("rw_figurino_atuacao", confirm=False)
         pause 0.3

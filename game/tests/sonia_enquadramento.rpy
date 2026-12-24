@@ -10,7 +10,10 @@ init python:
     def rw_sonia_limites():
         d = renpy.game.context().scene_lists.get_displayable_by_tag("master", "saude_npc_recepcao")
         escolha = renpy.get_widget("choice", "choice_scroll")
-        largura = renpy.render(escolha, config.screen_width, config.screen_height, 0, 0).width
+        desenho = renpy.render(escolha, config.screen_width, config.screen_height, 0, 0)
+        largura = desenho.width
+        # Sem fala na tela, a lista de opções termina 60 px acima do pé.
+        topo_menu = config.screen_height - 60 - desenho.height
         esquerda_menu = (config.screen_width - largura) / 2.0
         # No PNG neutral, a borda direita do rosto está antes do pixel 570.
         while d is not None and (not hasattr(d, "state") or d.state.xpos is None or d.state.zoom not in (0.28, 0.6)):
@@ -22,7 +25,7 @@ init python:
         largura_sprite = 1024 * estado.zoom
         ancora = float(estado.xanchor.absolute) + estado.xanchor.relative * largura_sprite
         direita_rosto = x - ancora + 570 * estado.zoom
-        return direita_rosto, esquerda_menu
+        return direita_rosto, esquerda_menu, topo_menu
 
     def rw_sonia_custos():
         return (store.game_hour, store.game_minute, store.im_minutos, store.energia_semana, store.energia_diaria)
@@ -64,7 +67,8 @@ testsuite sonia_enquadramento:
         pause 0.3
         screenshot rw_sonia_foto("oferta_maior" if maior else "oferta_normal")
         $ rw_sonia_limite = rw_sonia_limites()
-        assert eval rw_sonia_limite[0] + 5 <= rw_sonia_limite[1]
+        # As opções ficam ao lado do rosto ou abaixo dele (o queixo está a menos de 1/3 da altura).
+        assert eval rw_sonia_limite[0] + 5 <= rw_sonia_limite[1] or rw_sonia_limite[2] > config.screen_height * 0.4
 
     testcase consentimento_e_custo:
         parameter aceitar = [False, True]

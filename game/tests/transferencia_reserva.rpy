@@ -282,11 +282,17 @@ testsuite transferencia_reserva:
             $ st_reserva_rodar()
         $ st_reserva_guardar()
         run Jump("st_18_lancamento")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click id "choice_opcao_0"
-        advance until screen "choice"
+        pause until not screen "choice" timeout 30
+        advance until screen "choice" timeout 30
         click id "choice_opcao_0"
-        advance until "O que importa é quem volta"
+        pause until not screen "choice" timeout 30
+        # O caderno do Vinícius, na coxia.
+        advance until screen "choice" timeout 30
+        click id "choice_opcao_0"
+        pause until not screen "choice" timeout 30
+        advance until "O que importa é quem volta" timeout 30
         click id "cenario_ler_painel"
         pause 0.2
         click id "cenario_ler_painel"

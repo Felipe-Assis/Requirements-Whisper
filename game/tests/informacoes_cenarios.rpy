@@ -180,7 +180,10 @@ testsuite informacoes_cenarios:
         assert eval favor_historia_valor("mostra", "formato") == ["mesa", "seta", "dupla"][variante]
         # A ilustração da fala em dupla esconde o painel até a pergunta do visitante.
         if eval variante == 2:
-            advance until "Tenho um guarda-chuva"
+            advance until screen "choice" timeout 30
+            click "Por enquanto, só nesta"
+            pause until not screen "choice" timeout 30
+            advance until "Tenho um guarda-chuva" timeout 30
         click "Ler painel"
         screenshot rw_insp.cap("mostra_leitura_" + str(variante), maior)
         click "Fechar leitura"
@@ -189,7 +192,8 @@ testsuite informacoes_cenarios:
         $ rw_fh_piloto.desligar()
         assert not eval renpy.showing("mostra_cartoes")
         run Jump("rw_mostra_continuidade")
-        advance until "Trouxe os três cartões"
+        # Quem não quis guardar os cartões ouve "Guardei os três cartões".
+        advance until "os três cartões"
         assert eval renpy.showing("mostra_cartoes")
         screenshot rw_insp.cap("mostra_continuidade_" + str(variante), maior)
         $ rw_fh_piloto.ligar(variante)

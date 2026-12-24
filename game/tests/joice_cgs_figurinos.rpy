@@ -109,7 +109,9 @@ testsuite joice_cgs_figurinos:
         assert eval joice_encontros[momento[0]]["local"] == rw_jc_destino
         assert eval cg_ativa is None and not renpy.get_screen("joice_caderno")
         assert eval rw_jc_tempo[1] - im_minutos == game_hour * 60 + game_minute - rw_jc_tempo[0]
-        assert eval rw_jc_tempo[1] - im_minutos == 30 + (rw_jc_trajeto["minutos"] if rw_jc_trajeto else 0)
+        # Na semana 5, quem aceita ficar para a noite da lanterna passa mais tempo na visita.
+        $ rw_jc_gasto = rw_jc_tempo[1] - im_minutos - 30 - (rw_jc_trajeto["minutos"] if rw_jc_trajeto else 0)
+        assert eval rw_jc_gasto == 0 or (momento[0] == 5 and rw_jc_gasto > 0)
 
     testcase noite_e_campus_sem_cg_incompativel:
         parameter semana = [1, 2, 5, 6, 7]

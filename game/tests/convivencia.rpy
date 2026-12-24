@@ -194,6 +194,7 @@ testsuite convivencia:
         advance until screen "choice"
         screenshot rw_insp.cap("convivencia_nina", maior)
         click "Você também gosta de costurar para si?"
+        pause until not screen "choice"
         advance until screen "choice"
         click "Trocar contato com Nina"
         advance until "Fim do reencontro com Nina."
@@ -209,6 +210,7 @@ testsuite convivencia:
         run Jump("rw_cv_fluxo")
         advance until screen "choice"
         click "Eu escolheria um salgado e guardaria o retalho"
+        pause until not screen "choice"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
         advance until "Fim do reencontro com Nina."
@@ -220,6 +222,7 @@ testsuite convivencia:
         run Jump("rw_cv_fluxo")
         advance until screen "choice"
         click "Você também gosta de costurar para si?"
+        pause until not screen "choice"
         advance until screen "choice"
         click "Trocar contato com Nina"
         advance until "Fim do reencontro com Nina."
@@ -339,6 +342,7 @@ testsuite convivencia:
         run Jump("rw_cv_encontro")
         advance until screen "choice"
         click "O que te chamou atenção?"
+        pause until not screen "choice"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
         advance until "Fim do reencontro."
@@ -657,6 +661,7 @@ testsuite convivencia:
         run Jump("rw_cv_encontro")
         advance until screen "choice"
         click "Você também precisa passear sem organizar passeio?"
+        pause until not screen "choice"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
         advance until "Fim do reencontro."

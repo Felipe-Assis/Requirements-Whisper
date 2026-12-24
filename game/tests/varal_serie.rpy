@@ -103,6 +103,10 @@ testsuite varal_serie:
         run Rollback()
         pause until screen "say"
         assert eval varal_periodos() == () and favor_historia_valor("varal_chuva", "etapa_posterior") is None
+        # A pergunta da Iara vem antes da lembrança.
+        advance until screen "choice" timeout 30
+        click "Só agora"
+        pause until not screen "choice" timeout 30
         advance until screen "choice"
         click "Agradecer e deixar com quem ofereceu"
         advance until "Fim da cena de teste."
@@ -132,6 +136,11 @@ testsuite varal_serie:
         if eval composicao == "segunda_etapa":
             advance until screen "choice"
             click "Manter a lembrança da segunda etapa pendente"
+            pause until not screen "choice" timeout 30
+        if eval composicao == "historia":
+            advance until screen "choice" timeout 30
+            click "Só a foto"
+            pause until not screen "choice" timeout 30
         advance until screen "choice"
         click "Agradecer e deixar com quem ofereceu"
         advance until "Fim da cena de teste."
