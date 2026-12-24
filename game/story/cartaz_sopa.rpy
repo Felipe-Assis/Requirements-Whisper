@@ -2,18 +2,22 @@
 # "O cartaz da sopa": cena opcional da semana 6, igual nas três rotas, chamada por
 # momentos_da_semana(6). Guto pediu à IA flores iguais às do desenho que quem joga tem na geladeira.
 # O desenho é de Joice, e quem joga é quem chama os dois para a mesma mesa. É sobre autoria e não
-# tem resposta certa: sem registro, sem decisão avaliada e sem parecer jurídico.
+# tem resposta certa: sem registro, sem decisão avaliada e sem parecer jurídico. A conversa é dos três;
+# Rafa e Lia só entram na hora de cortar e colar, e podem não aparecer.
 
-# Guto e Joice se conhecem por quem joga, aqui ou em "A conta que não fecha", o que vier antes.
+# Guto e Joice se conhecem por quem joga, aqui ou em "A conta que não fecha", o que vier antes. Na sopa, só
+# se Joice foi: fazer o favor sem ela não apresenta ninguém.
 default guto_joice_apresentados = False
-# Só para saves feitos no meio da cena antiga, em que os dois já estavam na cozinha.
-default cartaz_ja_se_conhecem = True
 
 init python:
     def guto_conhece_joice():
-        # Saves antigos: quem já fez uma das duas histórias viu os dois juntos.
-        return bool(store.guto_joice_apresentados or store.cartaz_sopa_pronto
-                    or "preparar" in favor_estado("conta_sopa")["etapas"])
+        return bool(store.guto_joice_apresentados)
+
+    def cartaz_ajudantes(convite_do_rafa):
+        """Quem senta para cortar e colar. Rafa: fez o convite ou já se enrolou com a planilha da sopa na
+        frente de quem joga. Lia: quem joga cuidou do jantar com ela."""
+        return ((["rafa"] if convite_do_rafa or "retorno" in favor_estado("conta_sopa")["etapas"] else [])
+                + (["lia"] if favor_estado("jantar")["concluido"] else []))
 
 label cartaz_sopa:
     $ cartaz_sopa_visto = True
@@ -22,9 +26,10 @@ label cartaz_sopa:
     with dissolve
     # Guto só é apresentado no jantar, que é opcional. Para quem não o conhece, o convite vem de Rafa,
     # que divide a república com quem joga.
-    $ renpy.dynamic("cartaz_conhece_guto", "cartaz_ja_se_conhecem")
+    $ renpy.dynamic("cartaz_conhece_guto", "cartaz_ja_se_conhecem", "cartaz_ajuda")
     $ cartaz_conhece_guto = chat_pessoa_conhecida("favor_guto")
     $ cartaz_ja_se_conhecem = guto_conhece_joice()
+    $ cartaz_ajuda = cartaz_ajudantes(not cartaz_conhece_guto)
     "{i}Domingo à noite. Você está no quarto quando o celular vibra.{/i}"
     if not cartaz_conhece_guto:
         call cartaz_sopa_convite_rafa from _cartaz_sopa_convite_rafa
@@ -55,8 +60,6 @@ label .cozinha:
     if not cartaz_conhece_guto:
         favor_guto "Oi! Você é [player_name], né? Eu sou o Guto. Faço a sopa de quinta aqui na cozinha, para quem aparecer."
     "{i}O cartaz está aberto em cima da pia. Tem flores grandes, folhas tortas e o horário da sopa.{/i}"
-    # Num save da cena antiga, ela já estaria aqui.
-    hide joice
     show favor_guto explicando at planos_pessoa(1130, 1190, 0.76)
     favor_guto "Sabe aquele desenho que você prendeu na geladeira? Pedi para a IA fazer flores iguais. Era uma homenagem."
     menu (tipo="conversa"):
@@ -130,15 +133,36 @@ label .cozinha:
     joice "Vamos fazer outro, com tesoura e papel. Pode ficar torto. [player_name], você cola?"
     show favor_guto explicando at planos_pessoa(1310, 1190, 0.76)
     favor_guto "Eu escrevo. Minha letra é feia, mas dá para ler."
+    if cartaz_ajuda:
+        call cartaz_sopa_ajuda from _cartaz_sopa_ajuda
     hide joice
     hide favor_guto
-    $ cg_mostrar("j11")
-    "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, e Joice empurra a cola para o seu lado.{/i}"
+    hide npc_roommate
+    hide favor_lia
+    if cartaz_ajuda:
+        with g2_entra
+    $ cg_mostrar("_".join(["j11"] + cartaz_ajuda))
+    if cartaz_ajuda == ["rafa", "lia"]:
+        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, Rafa ataca o papel verde, Lia dobra os caules, e Joice empurra a cola para o seu lado.{/i}"
+    elif cartaz_ajuda == ["rafa"]:
+        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, Rafa ataca o papel verde, e Joice empurra a cola para o seu lado.{/i}"
+    elif cartaz_ajuda == ["lia"]:
+        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, Lia dobra um caule de papel verde, e Joice empurra a cola para o seu lado.{/i}"
+    else:
+        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, e Joice empurra a cola para o seu lado.{/i}"
     joice "A cola é com você, [player_name]. Guto, isso aí era para ser o quê?"
     favor_guto "Uma pétala. Faz de conta."
+    if "rafa" in cartaz_ajuda:
+        npc_roommate "Faz muito de conta, hein."
+    if "lia" in cartaz_ajuda:
+        favor_lia "[player_name], cola o caule por baixo da flor. Por cima, vira cerca."
     $ cg_retirar(animar=False)
     call minijogo("cartaz") from _cartaz_sopa_minijogo
     scene bg favor_republica_cozinha_noite
+    if "rafa" in cartaz_ajuda:
+        show npc_roommate neutral at planos_pessoa(980, 960, 0.60)
+    if "lia" in cartaz_ajuda:
+        show favor_lia neutral at planos_pessoa(1640, 960, 0.58)
     show joice casa_neutral at planos_pessoa(640, 1190, 0.76)
     show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)
     with corte_de_plano
@@ -147,14 +171,48 @@ label .cozinha:
         favor_guto "E tem o nome de quem fez. Os dois."
     else:
         "{i}Guto cola o que falta, e você prende o cartaz na porta do armário. No canto de baixo, com duas letras diferentes, está escrito: Joice e Guto.{/i}"
+    if "rafa" in cartaz_ajuda:
+        npc_roommate "Meu nome não vai, não. Eu só cortei. Quem fez são vocês."
+    if "lia" in cartaz_ajuda:
+        favor_lia "O meu também não. Eu dobro papel e volto a ler."
     favor_guto "Da próxima vez eu pergunto antes. Mesmo se for surpresa."
     joice "Aí deixa de ser surpresa."
     favor_guto "É, essa parte eu ainda não resolvi. Obrigado, [player_name]. Sozinho eu tinha pendurado."
-    "{i}Guto lava a tesoura. Você acompanha [NOME_JOICE] até o portão.{/i}"
+    if cartaz_ajuda == ["rafa", "lia"]:
+        "{i}Rafa e Lia juntam os retalhos, Guto lava as tesouras. Você acompanha [NOME_JOICE] até o portão.{/i}"
+    elif cartaz_ajuda == ["rafa"]:
+        "{i}Rafa junta os retalhos, Guto lava as tesouras. Você acompanha [NOME_JOICE] até o portão.{/i}"
+    elif cartaz_ajuda == ["lia"]:
+        "{i}Lia junta os retalhos, Guto lava a tesoura. Você acompanha [NOME_JOICE] até o portão.{/i}"
+    else:
+        "{i}Guto lava a tesoura. Você acompanha [NOME_JOICE] até o portão.{/i}"
     hide joice
     hide favor_guto
+    hide npc_roommate
+    hide favor_lia
     scene black
     with dissolve
+    return
+
+
+# Rafa e Lia chegam com a conversa sobre o desenho já resolvida e só ajudam com o papel.
+label cartaz_sopa_ajuda:
+    $ cam25_sai(0)
+    if "rafa" in cartaz_ajuda:
+        show npc_roommate neutral at planos_pessoa(980, 960, 0.60)
+        with g2_entra
+        if cartaz_conhece_guto:
+            npc_roommate "Pô, oficina de tesoura na minha cozinha e ninguém me chama?"
+        else:
+            npc_roommate "Eu disse que o outro tava bom. Retiro metade. Me dá essa tesoura."
+        "{i}Rafa puxa a terceira cadeira e pega a outra tesoura.{/i}"
+    if "lia" in cartaz_ajuda:
+        show favor_lia neutral at planos_pessoa(1640, 960, 0.58)
+        with g2_entra
+        favor_lia "Barulho de tesoura a esta hora. É comida ou é papel?"
+        favor_guto "Papel. Ninguém cozinha."
+        favor_lia "Então eu fico. Os caules são meus."
+        call sopa_apresenta_lia from _cartaz_sopa_apresenta_lia
     return
 
 
@@ -172,32 +230,6 @@ label cartaz_sopa_convite_rafa:
         "Responder que hoje você vai dormir cedo":
             npc_roommate "(mensagem) Blz. Então ele vai ter q acreditar em mim"
             hide npc_roommate
-            scene black
-            with dissolve
-            return False
-
-
-# Só para saves feitos quando o convite vinha de Joice: o jogo novo não passa por aqui, mas esses saves guardam
-# estes três rótulos na pilha. Ela não diz mais que já está na cozinha, porque agora quem joga é quem a chama.
-label cartaz_sopa_convite_antigo:
-    call cartaz_sopa_convite_joice from _cartaz_sopa_convite_joice
-    if not _return:
-        return
-    jump cartaz_sopa.cozinha
-
-label cartaz_sopa_convite_joice:
-    call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice
-    show joice portrait at retrato_remoto
-    with dissolve
-    joice "(mensagem) Oii, sabe o Guto, aquele meu amigo q cozinha pra todo mundo? Ele tá aí na cozinha da república"
-    joice "(mensagem) Fez um cartaz pra sopa de quinta e quer a opinião de mais alguém. Vc passa lá? 😅"
-    menu (tipo="conversa"):
-        "Ir até a cozinha ver o cartaz":
-            hide joice
-            return True
-        "Responder que hoje você vai dormir cedo":
-            joice "(mensagem) Blz, descansa! Quinta tem sopa, aparece"
-            hide joice
             scene black
             with dissolve
             return False

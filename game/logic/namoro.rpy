@@ -23,15 +23,20 @@ default joice_pontos_dados = []
 init 7 python:
     ENCONTRO_LIMITE = 2
 
+    def joice_favores():
+        """Os favores vividos com Joice. Na conta da sopa, só se ela esteve em alguma visita."""
+        return FAVORES_COM_JOICE + (("conta_sopa",) if sopa_com_joice() else ())
+
     # ---------------- afinidade ----------------
 
     def joice_pontos_vividos():
         """{chave: pontos} do que já aconteceu. Só conta etapa jogada: não há como repetir."""
         pontos = {}
-        for fid in FAVORES_COM_JOICE:
+        for fid in joice_favores():
             registro = _favor_ref(fid)
             for etapa in registro["etapas"]:
-                pontos["%s:%s" % (fid, etapa)] = 0.5
+                if fid != "conta_sopa" or sopa_com_joice(etapa):
+                    pontos["%s:%s" % (fid, etapa)] = 0.5
             if registro["concluido"]:
                 pontos[fid] = 0.5
         for rota, ids in store.joice_fatos.items():
@@ -53,7 +58,7 @@ init 7 python:
         return sum(novos.values())
 
     def _joice_pontos_ouvinte(evento, favor_id, item_id):
-        if evento in ("atualizado", "concluido") and favor_id in FAVORES_COM_JOICE:
+        if evento in ("atualizado", "concluido") and favor_id in joice_favores():
             joice_pontos_acertar()
 
     FAVORES_EVENTOS.append(_joice_pontos_ouvinte)
@@ -144,7 +149,7 @@ init 7 python:
         """Favores com ela que você aceitou e estão parados há duas semanas ou mais."""
         semana = chat_semana_contexto()
         parados = []
-        for fid in FAVORES_COM_JOICE:
+        for fid in joice_favores():
             registro = _favor_ref(fid)
             if not favor_aceito(fid) or registro["concluido"]:
                 continue
@@ -176,7 +181,7 @@ init 7 python:
             "concurso_relato": bool(concurso.get("relato_recebido")) and not concurso.get("presenca_evento"),
             "versoes": _encontro_feito("versoes_joice"),
             "pagina": _encontro_feito("pagina_joice"),
-            "sopa": _encontro_feito("conta_sopa"),
+            "sopa": _encontro_feito("conta_sopa") and sopa_com_joice(),
             "camisas": _encontro_feito("camisas"),
             "plaquinha": _encontro_feito("plaquinha"),
             "campus": _encontro_feito("campus_avesso"),
@@ -199,7 +204,7 @@ init 7 python:
     def encontro_historico():
         """0 a 60: o que vocês viveram antes. O segundo encontro já conta o primeiro."""
         pontos = 0.0
-        for fid in FAVORES_COM_JOICE:
+        for fid in joice_favores():
             registro = _favor_ref(fid)
             pontos += 2 if registro["concluido"] else 1 if registro["etapas"] and favor_aceito(fid) else 0
         pontos += min(5, len(store.joice_encontros))

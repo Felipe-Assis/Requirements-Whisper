@@ -13,6 +13,9 @@
 # Quem chama a história espera o fundo e a câmera de antes: g3_fecha(antes) cuida dos dois em toda saída.
 
 image favor_lia mesa = "images/characters/favor_lia/mesa.png"
+# De frente para quem joga, com a conta da sopa na mesa.
+image favor_lia mesa_conta_neutral = "images/characters/favor_lia/mesa_conta_neutral.png"
+image favor_lia mesa_conta_positive = "images/characters/favor_lia/mesa_conta_positive.png"
 image favor_guto mesa = "images/characters/favor_guto/mesa.png"
 image npc_roommate jantar = "images/characters/amigo/mesa.png"
 image favor_ademar poltrona = "images/characters/favor_ademar/poltrona.png"

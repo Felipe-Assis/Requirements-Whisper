@@ -207,10 +207,12 @@ testsuite joice_celular_fotos:
         python hide:
             for nome in ("favor_guto mesa_thinking", "favor_guto mesa_positive", "copa_danilo camisa_maos", "copa_danilo camisa23_neutral",
                          "copa_danilo camisa23_positive", "developer_coding bracos_cruzados", "developer_coding panela",
-                         "st_ceo caderno_neutral", "st_ceo caderno_thinking", "joice fita_neutral", "joice colher_thinking"):
+                         "st_ceo caderno_neutral", "st_ceo caderno_thinking", "joice fita_neutral", "joice colher_thinking",
+                         "favor_lia mesa_conta_neutral", "favor_lia mesa_conta_positive"):
                 assert isinstance(renpy.get_registered_image(tuple(nome.split())), RostoVivo), nome
             for pose in ("guia_neutral", "telefone"):
                 assert isinstance(rosto_vivo("images/characters/bento/%s.png" % pose), RostoVivo), pose
-            for cid in ("favor_conta_sopa", "favor_conta_sopa_noite", "favor_camisas", "favor_camisas_noite", "favor_plaquinha",
+            for cid in ("favor_conta_sopa", "favor_conta_sopa_noite", "favor_conta_sopa_joice", "favor_conta_sopa_joice_noite",
+                        "j11", "j11_rafa", "j11_lia", "j11_rafa_lia", "favor_camisas", "favor_camisas_noite", "favor_plaquinha",
                         "favor_plaquinha_noite", "encontro_sonia", "st_vinicius_palco"):
                 assert cg_disponivel(cid), cid

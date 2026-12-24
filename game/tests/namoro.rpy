@@ -12,8 +12,8 @@ init 30 python in rw_namoro:
             "escolhas": dict(escolhas or {}, convite="aceito"), "etapas": {e: {"semana": semana} for e in etapas},
             "concluido": True, "resultado": "rw", "itens": [], "cobradas": [], "acesso_semana": None}})
 
-    def parar(fid, semana):
-        concluir(fid, semana, etapas=("preparar",))
+    def parar(fid, semana, escolhas=None):
+        concluir(fid, semana, escolhas, etapas=("preparar",))
         store.favores_dados[fid]["concluido"] = False
 
     def base(rota, semana=5, pontos=10.0):
@@ -31,7 +31,7 @@ init 30 python in rw_namoro:
             concluir("concurso_joice", 5, {"presenca_evento": True}, ("preparar", "evento"))
             concluir("versoes_joice", 4)
             concluir("pagina_joice", 4, {"cor_sua": "azul"})
-            concluir("conta_sopa", 5)
+            concluir("conta_sopa", 5, {"joice_preparar": True})
             store.joice_convite_casa = True
             store.jc_feitos = {"lanterna": store.chosen_job}
             store.caneta_gestos, store.item_caneta = {"joice"}, True
@@ -39,7 +39,7 @@ init 30 python in rw_namoro:
                                      for s, e in ((1, "ouvir"), (2, "ouvir"), (3, "abraco"), (4, "pausa"))}
         elif caso == "esquecido":
             parar("versoes_joice", 4)
-            parar("conta_sopa", 4)
+            parar("conta_sopa", 4, {"joice_preparar": True})
             store.joice_encontros = {1: {"rota": store.chosen_job, "escolha": "contar", "local": "campus"}}
             store.im_semana_atual = 6
         store.joice_pontos_dados = sorted(joice_pontos_vividos())
@@ -78,10 +78,30 @@ init 30 python in rw_namoro:
         assert joice_pontos_acertar() == 1.5 and store.amizade_joice == 3.5
         assert joice_pontos_acertar() == 0 and store.amizade_joice == 3.5
         favor_aceitar("conta_sopa")
+        favor_escolher("conta_sopa", "joice_preparar", True)
         favor_retornar("conta_sopa", "preparar")
         assert store.amizade_joice == 4.0, store.amizade_joice
         favor_retornar("conta_sopa", "preparar")
         assert store.amizade_joice == 4.0
+
+    def teste_sopa_so_conta_com_joice():
+        """Sem Joice na cozinha, a sopa não mexe em nada dela; só o pote continua disponível."""
+        def vale(montar, escolhas):
+            store.favores_dados, store.favores_aceitos, store.joice_pontos_dados = {}, {}, []
+            base("saude", semana=6, pontos=2.0)
+            store.joice_encontros = {s: {"rota": "saude", "escolha": "contar", "local": "campus"} for s in (1, 2)}
+            montar("conta_sopa", 4, escolhas)
+            store.joice_pontos_dados = []
+            joice_pontos_acertar()
+            return (store.amizade_joice, encontro_historico(), "sopa" in encontro_lembrancas_possiveis(),
+                    encontro_pendencias(), "sopa" in encontro_objetos())
+        assert vale(concluir, {}) == (2.0, 10, False, [], True)
+        assert vale(concluir, {"joice_preparar": True}) == (3.0, 20, True, [], True)
+        assert vale(concluir, {"joice_retorno": True}) == (3.0, 20, True, [], True)
+        assert vale(parar, {}) == (2.0, 10, False, [], False)
+        assert vale(parar, {"joice_preparar": True}) == (2.5, 5, False, ["conta_sopa"], False)
+        store.favores_dados["conta_sopa"]["escolhas"] = {"convite": "recusado"}
+        assert encontro_pendencias() == [], "recusar o favor de Guto não é recusar Joice"
 
     def retrato(rota, caso):
         base(rota)
@@ -173,6 +193,9 @@ testsuite namoro:
 
     testcase pontos_contam_uma_vez:
         $ rw_namoro.teste_pontos_uma_vez()
+
+    testcase sopa_so_conta_com_joice:
+        $ rw_namoro.teste_sopa_so_conta_com_joice()
 
     testcase historicos_dao_encontros_diferentes:
         parameter rota = ["saude", "startup", "corporativo"]
@@ -571,3 +594,42 @@ label rw_namoro_semanas:
     call encontro_do_fim_de_semana(7) from _rw_namoro_s7
     "Fim do teste das semanas."
     return
+
+# Campanha inteira pelo piloto, com os minutos, a energia e as janelas de verdade. A conta da sopa é feita
+# até o fim sem Joice, sem nenhuma conversa com ela pelo celular, que é o caso mais apertado. Ainda assim
+# dá para chegar a 10 de afinidade e a 60 de histórico, convidar na última ocasião e ouvir o sim.
+init 30 python in rw_alcance:
+    import types
+    from store import *
+    import store
+
+    # Só anota durante o teste de alcance (None fora dele).
+    diario = types.SimpleNamespace(linhas=None)
+
+    def _anotar(evento, favor_id, item_id):
+        if diario.linhas is not None and not store.encontros_feitos:
+            diario.linhas.append((store.im_semana_atual, favor_id, evento, get_friendship_point("joice"), encontro_historico()))
+
+    FAVORES_EVENTOS.append(_anotar)
+
+    def semana_dos_dois():
+        """A primeira semana com 10 de afinidade e 60 de histórico ao mesmo tempo, antes de qualquer encontro."""
+        return next((s for s, _f, _e, a, h in diario.linhas if a >= 10 and h >= 60), None)
+
+testsuite namoro_alcance:
+    after testcase:
+        $ rw_alcance.diario.linhas = None
+        $ autopiloto.desligar()
+
+    testcase dez_e_sessenta_sem_joice_na_sopa:
+        parameter rota = ["saude", "startup", "corporativo"]
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        $ rw_alcance.diario.linhas = []
+        $ autopiloto.ligar(rota, "primeira", forcar=["Quero namorar você."] + RW_COV_FORCAR, mapa="favores", favores=autopiloto.alvos_de(("conta_sopa",) + FAVORES_COM_JOICE), joice=True)
+        run Start()
+        pause until eval autopiloto.terminou() timeout 1800
+        assert eval favor_estado("conta_sopa")["concluido"] and not sopa_com_joice()
+        assert eval rw_alcance.semana_dos_dois() is not None and rw_alcance.semana_dos_dois() <= 8
+        assert eval encontros_feitos[0]["historico"] == 60 and namorando()

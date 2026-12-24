@@ -3571,6 +3571,38 @@
    ]
   }
  },
+ "images/characters/favor_lia/mesa_conta_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/favor_lia__mesa_conta_neutral__olhos.webp",
+   "pos": [
+    416,
+    224
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/favor_lia__mesa_conta_neutral__boca.webp",
+   "pos": [
+    490,
+    339
+   ]
+  }
+ },
+ "images/characters/favor_lia/mesa_conta_positive.png": {
+  "olhos": {
+   "arquivo": "images/rostos/favor_lia__mesa_conta_positive__olhos.webp",
+   "pos": [
+    416,
+    224
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/favor_lia__mesa_conta_positive__boca.webp",
+   "pos": [
+    479,
+    327
+   ]
+  }
+ },
  "images/characters/favor_lia/neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/favor_lia__neutral__olhos.webp",

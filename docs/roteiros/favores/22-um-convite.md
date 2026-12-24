@@ -41,10 +41,12 @@ O piloto também vai aos encontros e aceita favores com ela. Antes das quatro fo
 | Parte | Regra |
 |---|---|
 | Programas | Praça e orla existem sempre. Meia hora sem luz abre a orla à noite; cineclube ou retrato, o cinema; versões ou visita à casa, a tarde na casa dela; página, concurso ou campus, a galeria |
-| O que levar | Vela, caneta, lápis da cor escolhida, fotos, bilhete ou sopa, só se a história existiu |
+| O que levar | Vela, caneta, lápis da cor escolhida, fotos, bilhete ou sopa, só se a história existiu. O pote de sopa vale mesmo se Joice não foi à cozinha |
 | Lembranças | Ela cita duas coisas que aconteceram, da mais marcante para a mais leve. São 17, e nenhuma aparece sem ter sido vivida |
 | Pendência | Favor parado há duas semanas, convite recusado ou sumiço entram na conversa e podem ser reparados ali |
 | Clima | 60 pontos do histórico e 40 do dia. A partir de 60, perto; de 35, leve; abaixo, calma. Muda as falas do fim e a ilustração |
+
+**A conta da sopa** entra em pontos, histórico, pendências e lembranças só se Joice esteve em alguma das visitas (`sopa_com_joice()`). Sem ela, ainda dá para chegar a 10 de afinidade e a 60 de histórico. Medido com o piloto nas três rotas: com uma conversa por semana no celular, os dois chegam na semana 6; sem nenhuma conversa, na semana 8, a tempo da última ocasião para o convite.
 
 ## Como termina
 
@@ -54,7 +56,7 @@ Namorando: Joice abre a lista de contatos com moldura rosa, coração e “junto
 
 ## Testes
 
-Suíte `namoro`: abertura em 10 e não em 9,5, choque de horário com a copa, pontos sem repetição, três históricos com encontros diferentes, os três desfechos, namoro nas três rotas, segundo encontro na última ocasião, apoio de quem começa na semana 7, conversa só para leitura, celular e save sem os campos novos.
+Suíte `namoro_alcance`: campanha inteira nas três rotas, com a sopa feita sem Joice e sem conversas, até o namoro. Suíte `namoro`: abertura em 10 e não em 9,5, choque de horário com a copa, pontos sem repetição, três históricos com encontros diferentes, os três desfechos, namoro nas três rotas, segundo encontro na última ocasião, apoio de quem começa na semana 7, conversa só para leitura, celular e save sem os campos novos.
 
 ## Cenas
 

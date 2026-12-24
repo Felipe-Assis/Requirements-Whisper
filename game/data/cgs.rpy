@@ -23,6 +23,9 @@ init -2 python:
         "u5": {"momento": "st_18_lancamento"},
         "u6": {"momento": "st_16b_duas_noites"},
         "j11": {"momento": "cartaz_sopa"},
+        "j11_rafa": {"momento": "cartaz_sopa"},
+        "j11_lia": {"momento": "cartaz_sopa"},
+        "j11_rafa_lia": {"momento": "cartaz_sopa"},
         "c1": {"momento": "co_01_chegada", "monitor": (960, 176, 540, 360, 1672, 941),
                "artefato": "images/artifacts/co_sgc_legado.png"},
         "c2": {"momento": "co_14_comemoracao"},
@@ -63,6 +66,8 @@ init -2 python:
         "favor_campus_avesso": {"momento": "favor_historia_campus_avesso"},
         "favor_conta_sopa": {"momento": "favor_conta_sopa_procurar"},
         "favor_conta_sopa_noite": {"momento": "favor_conta_sopa_procurar"},
+        "favor_conta_sopa_joice": {"momento": "favor_conta_sopa_procurar"},
+        "favor_conta_sopa_joice_noite": {"momento": "favor_conta_sopa_procurar"},
         "favor_camisas": {"momento": "favor_camisas_procurar"},
         "favor_camisas_noite": {"momento": "favor_camisas_procurar"},
         "favor_plaquinha": {"momento": "favor_plaquinha_procurar"},
@@ -131,6 +136,9 @@ image cg_c3 = cg_cobrir(CGS["c3"]["arquivo"])
 image cg_c4 = cg_cobrir(CGS["c4"]["arquivo"])
 image cg_u6 = cg_cobrir(CGS["u6"]["arquivo"])
 image cg_j11 = cg_cobrir(CGS["j11"]["arquivo"])
+image cg_j11_rafa = cg_cobrir(CGS["j11_rafa"]["arquivo"])
+image cg_j11_lia = cg_cobrir(CGS["j11_lia"]["arquivo"])
+image cg_j11_rafa_lia = cg_cobrir(CGS["j11_rafa_lia"]["arquivo"])
 image cg_j1_seco = cg_cobrir(CGS["j1_seco"]["arquivo"])
 image cg_j1_chuva = cg_cobrir(CGS["j1_chuva"]["arquivo"])
 image cg_j2_orla = cg_cobrir(CGS["j2_orla"]["arquivo"])
@@ -165,6 +173,8 @@ image cg_favor_campus_avesso = cg_cobrir(CGS["favor_campus_avesso"]["arquivo"])
 
 image cg_favor_conta_sopa = cg_cobrir(CGS["favor_conta_sopa"]["arquivo"])
 image cg_favor_conta_sopa_noite = cg_cobrir(CGS["favor_conta_sopa_noite"]["arquivo"])
+image cg_favor_conta_sopa_joice = cg_cobrir(CGS["favor_conta_sopa_joice"]["arquivo"])
+image cg_favor_conta_sopa_joice_noite = cg_cobrir(CGS["favor_conta_sopa_joice_noite"]["arquivo"])
 image cg_favor_camisas = cg_cobrir(CGS["favor_camisas"]["arquivo"])
 image cg_favor_camisas_noite = cg_cobrir(CGS["favor_camisas_noite"]["arquivo"])
 image cg_favor_plaquinha = cg_cobrir(CGS["favor_plaquinha"]["arquivo"])

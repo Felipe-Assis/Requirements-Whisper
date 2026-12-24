@@ -352,6 +352,8 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/favor_catalogo.png | CG / galeria |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_cineclube.png | CG / cineclube |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_conta_sopa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/favor_conta_sopa_joice.png | CG / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
+| game/images/cgs/favor_conta_sopa_joice_noite.png | CG / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_conta_sopa_noite.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_feira.png | CG / praca_campus |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_feira_noite.png | CG / praca_campus |  | seletor dinâmico identificado |  |
@@ -372,6 +374,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/final_turma.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/j10_praia.png | CG / praca_campus | cg_j10_praia, j10_praia | seletor dinâmico identificado |  |
 | game/images/cgs/j11.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/j11_lia.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/j11_rafa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/j11_rafa_lia.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/j1_chuva.png | CG / casa_joice | cg_j1_chuva, j1_chuva | seletor dinâmico identificado |  |
 | game/images/cgs/j1_seco.png | CG / casa_joice | cg_j1_seco, j1_seco | seletor dinâmico identificado |  |
 | game/images/cgs/j2_cafe.png | CG / cafe_esquina | cg_j2_cafe, j2_cafe | seletor dinâmico identificado |  |
@@ -613,6 +618,8 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/favor_lia/alternativo_reacao.png | personagem / republica | favor_lia alternativo_reacao | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/favor_lia/explicando.png | personagem / republica | favor_lia explicando | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/favor_lia/mesa.png | personagem / republica | favor_lia mesa | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/favor_lia/mesa_conta_neutral.png | personagem / republica | favor_lia mesa_conta_neutral | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/characters/favor_lia/mesa_conta_positive.png | personagem / republica | favor_lia mesa_conta_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/favor_lia/neutral.png | personagem / republica | favor_lia neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/favor_lia/portrait.png | personagem / republica |  | seletor dinâmico identificado |  |
 | game/images/characters/favor_lia/reacao.png | personagem / republica | favor_lia reacao | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -2135,6 +2142,10 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/rostos/favor_lia__explicando__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/favor_lia__mesa__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/favor_lia__mesa__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/favor_lia__mesa_conta_neutral__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/favor_lia__mesa_conta_neutral__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/favor_lia__mesa_conta_positive__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/favor_lia__mesa_conta_positive__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/favor_lia__neutral__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/favor_lia__neutral__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/favor_lia__portrait__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |

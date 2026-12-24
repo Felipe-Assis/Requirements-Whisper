@@ -292,7 +292,18 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 ### Semana 6 · O cartaz da sopa
 
-Guto pediu à IA flores iguais às do desenho que você tem na geladeira. O desenho é de Joice. A cena começa só com vocês dois; ele pede ajuda, e você chama Joice. Cena opcional sobre autoria.
+Guto pediu à IA flores iguais às do desenho que você tem na geladeira. O desenho é de Joice. A cena começa só com vocês dois; ele pede ajuda, e você chama Joice. A conversa sobre a cópia fica entre os três. Cena opcional sobre autoria.
+
+Na hora de cortar e colar, pode chegar mais gente. Rafa vem se fez o convite (quando você ainda não conhece Guto) ou se já fez a segunda visita de "A conta que não fecha". Lia vem se você concluiu o favor do jantar. Os dois ajudam no recorte e não assinam o cartaz.
+
+| Quem ajuda | Ilustração |
+|---|---|
+| Ninguém | `j11` |
+| Rafa | `j11_rafa` |
+| Lia | `j11_lia` |
+| Rafa e Lia | `j11_rafa_lia` |
+
+Se Joice não foi à cozinha na conta da sopa, é aqui que você apresenta Guto a ela.
 
 Fonte: [game/story/cartaz_sopa.rpy](../../game/story/cartaz_sopa.rpy).
 
@@ -305,20 +316,18 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `cartaz_sopa` · linha 39 | Ir até a cozinha ver o cartaz | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `cartaz_sopa` · linha 41 | Responder que hoje você vai dormir cedo | `return` |
-| `cartaz_sopa` · linha 64 | Está bonito. E essa folha torta é da Joice. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `cartaz_sopa` · linha 66 | Você perguntou para a Joice antes? | Resposta: favor_guto "Não perguntei para ninguém. Perguntei para a máquina." |
-| `cartaz_sopa` · linha 79 | Chamar Joice para ver o cartaz de perto | Resposta: "{i}Você escreve que Guto fez um cartaz e que ela precisa ver uma coisa.{/i}" |
-| `cartaz_sopa` · linha 81 | Mandar uma foto e deixar que ela decida se vem | Resposta: "{i}Você manda a foto do cartaz, sem explicar. Os três pontinhos aparecem, somem e aparecem de novo.{/i}" |
-| `cartaz_sopa` · `else` · linha 105 | Joice, este é o Guto. O cartaz é dele. | Resposta: favor_guto "Prazer. O cartaz é meu. A folha, pelo visto, não." |
-| `cartaz_sopa` · `else` · linha 107 | Guto, esta é a Joice. A folha é dela. | Resposta: favor_guto "Prazer, Joice. Então era com você que eu tinha que ter falado." |
-| `cartaz_sopa` · linha 122 | Que me perguntassem antes | Resposta: joice "É. Uma mensagem já bastava. Eu ia dizer que sim e ainda ia mandar foto." |
-| `cartaz_sopa` · linha 126 | Com o meu nome no canto, eu já ficaria feliz | Resposta: favor_guto "Isso eu resolvo já. Cadê a caneta?" |
-| `cartaz_sopa_convite_rafa` · linha 169 | Ir até a cozinha ver o cartaz | `return True` |
-| `cartaz_sopa_convite_rafa` · linha 172 | Responder que hoje você vai dormir cedo | `return False` |
-| `cartaz_sopa_convite_joice` · linha 195 | Ir até a cozinha ver o cartaz | `return True` |
-| `cartaz_sopa_convite_joice` · linha 198 | Responder que hoje você vai dormir cedo | `return False` |
+| `cartaz_sopa` · linha 44 | Ir até a cozinha ver o cartaz | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `cartaz_sopa` · linha 46 | Responder que hoje você vai dormir cedo | `return` |
+| `cartaz_sopa` · linha 67 | Está bonito. E essa folha torta é da Joice. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `cartaz_sopa` · linha 69 | Você perguntou para a Joice antes? | Resposta: favor_guto "Não perguntei para ninguém. Perguntei para a máquina." |
+| `cartaz_sopa` · linha 82 | Chamar Joice para ver o cartaz de perto | Resposta: "{i}Você escreve que Guto fez um cartaz e que ela precisa ver uma coisa.{/i}" |
+| `cartaz_sopa` · linha 84 | Mandar uma foto e deixar que ela decida se vem | Resposta: "{i}Você manda a foto do cartaz, sem explicar. Os três pontinhos aparecem, somem e aparecem de novo.{/i}" |
+| `cartaz_sopa` · `else` · linha 108 | Joice, este é o Guto. O cartaz é dele. | Resposta: favor_guto "Prazer. O cartaz é meu. A folha, pelo visto, não." |
+| `cartaz_sopa` · `else` · linha 110 | Guto, esta é a Joice. A folha é dela. | Resposta: favor_guto "Prazer, Joice. Então era com você que eu tinha que ter falado." |
+| `cartaz_sopa` · linha 125 | Que me perguntassem antes | Resposta: joice "É. Uma mensagem já bastava. Eu ia dizer que sim e ainda ia mandar foto." |
+| `cartaz_sopa` · linha 129 | Com o meu nome no canto, eu já ficaria feliz | Resposta: favor_guto "Isso eu resolvo já. Cadê a caneta?" |
+| `cartaz_sopa_convite_rafa` · linha 227 | Ir até a cozinha ver o cartaz | `return True` |
+| `cartaz_sopa_convite_rafa` · linha 230 | Responder que hoje você vai dormir cedo | `return False` |
 
 </details>
 
@@ -330,16 +339,35 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 29 | `cartaz_sopa` | `if not cartaz_conhece_guto` |
-| 31 | `cartaz_sopa` | `if not _return` |
-| 55 | `cartaz_sopa` | `if not cartaz_conhece_guto` |
-| 69 | `cartaz_sopa` | `if cartaz_ja_se_conhecem` |
-| 71 | `cartaz_sopa` | `else` |
-| 100 | `cartaz_sopa` | `if cartaz_ja_se_conhecem` |
-| 102 | `cartaz_sopa` | `else` |
-| 145 | `cartaz_sopa` | `if cartaz_sopa_pronto` |
-| 148 | `cartaz_sopa` | `else` |
-| 184 | `cartaz_sopa_convite_antigo` | `if not _return` |
+| 34 | `cartaz_sopa` | `if not cartaz_conhece_guto` |
+| 36 | `cartaz_sopa` | `if not _return` |
+| 60 | `cartaz_sopa` | `if not cartaz_conhece_guto` |
+| 72 | `cartaz_sopa` | `if cartaz_ja_se_conhecem` |
+| 74 | `cartaz_sopa` | `else` |
+| 103 | `cartaz_sopa` | `if cartaz_ja_se_conhecem` |
+| 105 | `cartaz_sopa` | `else` |
+| 136 | `cartaz_sopa` | `if cartaz_ajuda` |
+| 142 | `cartaz_sopa` | `if cartaz_ajuda` |
+| 145 | `cartaz_sopa` | `if cartaz_ajuda == ["rafa", "lia"]` |
+| 147 | `cartaz_sopa` | `elif cartaz_ajuda == ["rafa"]` |
+| 149 | `cartaz_sopa` | `elif cartaz_ajuda == ["lia"]` |
+| 151 | `cartaz_sopa` | `else` |
+| 155 | `cartaz_sopa` | `if "rafa" in cartaz_ajuda` |
+| 157 | `cartaz_sopa` | `if "lia" in cartaz_ajuda` |
+| 162 | `cartaz_sopa` | `if "rafa" in cartaz_ajuda` |
+| 164 | `cartaz_sopa` | `if "lia" in cartaz_ajuda` |
+| 169 | `cartaz_sopa` | `if cartaz_sopa_pronto` |
+| 172 | `cartaz_sopa` | `else` |
+| 174 | `cartaz_sopa` | `if "rafa" in cartaz_ajuda` |
+| 176 | `cartaz_sopa` | `if "lia" in cartaz_ajuda` |
+| 181 | `cartaz_sopa` | `if cartaz_ajuda == ["rafa", "lia"]` |
+| 183 | `cartaz_sopa` | `elif cartaz_ajuda == ["rafa"]` |
+| 185 | `cartaz_sopa` | `elif cartaz_ajuda == ["lia"]` |
+| 187 | `cartaz_sopa` | `else` |
+| 201 | `cartaz_sopa_ajuda` | `if "rafa" in cartaz_ajuda` |
+| 204 | `cartaz_sopa_ajuda` | `if cartaz_conhece_guto` |
+| 206 | `cartaz_sopa_ajuda` | `else` |
+| 209 | `cartaz_sopa_ajuda` | `if "lia" in cartaz_ajuda` |
 
 </details>
 
@@ -351,31 +379,33 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 21 | `scene bg quarto_noite` |
-| 35 | `show favor_guto portrait at retrato_remoto` |
-| 44 | `scene black` |
-| 51 | `scene bg favor_republica_cozinha_noite` |
-| 52 | `show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)` |
-| 60 | `show favor_guto explicando at planos_pessoa(1130, 1190, 0.76)` |
-| 65 | `show favor_guto reacao at planos_pessoa(1130, 1190, 0.76)` |
-| 67 | `show favor_guto reacao at planos_pessoa(1130, 1190, 0.76)` |
-| 76 | `show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)` |
-| 84 | `show joice portrait at retrato_remoto` |
-| 96 | `show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)` |
-| 97 | `show joice casa_neutral at planos_pessoa(640, 1190, 0.76)` |
-| 114 | `show favor_guto reacao at planos_pessoa(1310, 1190, 0.76)` |
-| 124 | `show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)` |
+| 25 | `scene bg quarto_noite` |
+| 40 | `show favor_guto portrait at retrato_remoto` |
+| 49 | `scene black` |
+| 56 | `scene bg favor_republica_cozinha_noite` |
+| 57 | `show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)` |
+| 63 | `show favor_guto explicando at planos_pessoa(1130, 1190, 0.76)` |
+| 68 | `show favor_guto reacao at planos_pessoa(1130, 1190, 0.76)` |
+| 70 | `show favor_guto reacao at planos_pessoa(1130, 1190, 0.76)` |
+| 79 | `show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)` |
+| 87 | `show joice portrait at retrato_remoto` |
+| 99 | `show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)` |
+| 100 | `show joice casa_neutral at planos_pessoa(640, 1190, 0.76)` |
+| 117 | `show favor_guto reacao at planos_pessoa(1310, 1190, 0.76)` |
 | 127 | `show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)` |
-| 131 | `show favor_guto explicando at planos_pessoa(1310, 1190, 0.76)` |
-| 135 | `$ cg_mostrar("j11")` |
-| 141 | `scene bg favor_republica_cozinha_noite` |
-| 142 | `show joice casa_neutral at planos_pessoa(640, 1190, 0.76)` |
-| 143 | `show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)` |
-| 156 | `scene black` |
-| 164 | `show npc_roommate portrait at retrato_remoto` |
-| 175 | `scene black` |
-| 190 | `show joice portrait at retrato_remoto` |
-| 201 | `scene black` |
+| 130 | `show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)` |
+| 134 | `show favor_guto explicando at planos_pessoa(1310, 1190, 0.76)` |
+| 144 | `$ cg_mostrar("_".join(["j11"] + cartaz_ajuda))` |
+| 161 | `scene bg favor_republica_cozinha_noite` |
+| 163 | `show npc_roommate neutral at planos_pessoa(980, 960, 0.60)` |
+| 165 | `show favor_lia neutral at planos_pessoa(1640, 960, 0.58)` |
+| 166 | `show joice casa_neutral at planos_pessoa(640, 1190, 0.76)` |
+| 167 | `show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)` |
+| 193 | `scene black` |
+| 202 | `show npc_roommate neutral at planos_pessoa(980, 960, 0.60)` |
+| 210 | `show favor_lia neutral at planos_pessoa(1640, 960, 0.58)` |
+| 222 | `show npc_roommate portrait at retrato_remoto` |
+| 233 | `scene black` |
 
 </details>
 
@@ -387,13 +417,13 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 30 | `cartaz_sopa` | `call cartaz_sopa_convite_rafa from _cartaz_sopa_convite_rafa` |
-| 34 | `cartaz_sopa` | `call mensagem_recebida_entrada("favor_guto") from _cartaz_sopa_mensagem` |
-| 83 | `cartaz_sopa` | `call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice_chega` |
-| 140 | `cartaz_sopa` | `call minijogo("cartaz") from _cartaz_sopa_minijogo` |
-| 163 | `cartaz_sopa_convite_rafa` | `call mensagem_recebida_entrada("npc_roommate") from _cartaz_sopa_mensagem_rafa` |
-| 183 | `cartaz_sopa_convite_antigo` | `call cartaz_sopa_convite_joice from _cartaz_sopa_convite_joice` |
-| 189 | `cartaz_sopa_convite_joice` | `call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice` |
+| 35 | `cartaz_sopa` | `call cartaz_sopa_convite_rafa from _cartaz_sopa_convite_rafa` |
+| 39 | `cartaz_sopa` | `call mensagem_recebida_entrada("favor_guto") from _cartaz_sopa_mensagem` |
+| 86 | `cartaz_sopa` | `call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice_chega` |
+| 137 | `cartaz_sopa` | `call cartaz_sopa_ajuda from _cartaz_sopa_ajuda` |
+| 160 | `cartaz_sopa` | `call minijogo("cartaz") from _cartaz_sopa_minijogo` |
+| 215 | `cartaz_sopa_ajuda` | `call sopa_apresenta_lia from _cartaz_sopa_apresenta_lia` |
+| 221 | `cartaz_sopa_convite_rafa` | `call mensagem_recebida_entrada("npc_roommate") from _cartaz_sopa_mensagem_rafa` |
 
 </details>
 

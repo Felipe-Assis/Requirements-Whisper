@@ -56,8 +56,8 @@ As três rotas possuem oito registros centrais. As conquistas centrais diferem: 
 | Sábado não tem gente infinita | 3 | 120 | 34 | 8 | retorno |
 | Conhecer antes de levar | 3 | 80 | 36 | 15 | retorno |
 | Final, agora vai | 3 | 105 | 71 | 11 | retorno |
-| Uma página para os desenhos | 7 | 230 | 127 | 32 | robo |
-| A conta que não fecha | 3 | 90 | 131 | 47 | retorno |
+| Uma página para os desenhos | 7 | 230 | 128 | 32 | robo |
+| A conta que não fecha | 3 | 90 | 178 | 63 | retorno |
 | Dois camisas 10 | 3 | 90 | 116 | 35 | retorno |
 | A plaquinha do Pingo | 3 | 90 | 109 | 35 | retorno |
 <!-- guide:favors:end -->

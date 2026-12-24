@@ -988,7 +988,8 @@
       "cg": "favor_conta_sopa",
       "texto": [
         "Toda quinta, Guto faz sopa para oito pessoas. Todo mês falta dinheiro na conta dele. A planilha manda cobrar 50 de cada um e não reclama de nada.",
-        "Com a conta feita no papel, aparece a linha do gás, que nunca entrou na soma. Depois a planilha precisa aprender a avisar, e Guto precisa contar aos amigos quem vinha pagando a diferença."
+        "Com a conta feita no papel, aparece a linha do gás, que nunca entrou na soma. Depois a planilha precisa aprender a avisar, e Guto precisa contar aos amigos quem vinha pagando a diferença.",
+        "Lia, que divide o fogão com ele, ajuda a ensaiar a conversa. Joice também pode aparecer, se você disser no convite o que está acontecendo."
       ],
       "quadros": [
         {
@@ -1000,19 +1001,19 @@
           "legenda": "No papel dá 60. A planilha insiste em 50."
         },
         {
-          "quadro": "favores-h/00101",
+          "quadro": "favores-h/00105",
           "legenda": "São 210 reais, que ele completou sem falar nada."
         },
         {
-          "quadro": "favores-h/00260",
+          "quadro": "favores-h/00272",
           "legenda": "Na coluna do pão, alguém escreveu “60 reais”."
         },
         {
-          "quadro": "favores-h/00271",
+          "quadro": "favores-h/00283",
           "legenda": "A planilha reclama pela primeira vez."
         },
         {
-          "quadro": "favores-h/00370",
+          "quadro": "favores-h/00383",
           "legenda": "Guto ligou para a avó."
         }
       ],
@@ -1099,27 +1100,27 @@
       ],
       "quadros": [
         {
-          "quadro": "favores-h/00116",
+          "quadro": "favores-h/00120",
           "legenda": "Oito camisas na arara. Danilo conta de novo."
         },
         {
-          "quadro": "favores-h/00143",
+          "quadro": "favores-h/00147",
           "legenda": "Dois pedidos para a mesma camisa 10."
         },
         {
-          "quadro": "favores-h/00149",
+          "quadro": "favores-h/00153",
           "legenda": "A 10 era do irmão de Danilo."
         },
         {
-          "quadro": "favores-h/00298",
+          "quadro": "favores-h/00310",
           "legenda": "Um nome, dois Joões."
         },
         {
-          "quadro": "favores-h/00308",
+          "quadro": "favores-h/00320",
           "legenda": "Danilo ficou com a 23 e um ponto apertado no ombro."
         },
         {
-          "quadro": "favores-h/00382",
+          "quadro": "favores-h/00395",
           "legenda": "No ateliê, ele conta quem ficava na grade."
         }
       ],
@@ -1156,27 +1157,27 @@
       ],
       "quadros": [
         {
-          "quadro": "favores-h/00218",
+          "quadro": "favores-h/00222",
           "legenda": "Pingo dorme, com um cadarço no lugar da coleira."
         },
         {
-          "quadro": "favores-h/00228",
+          "quadro": "favores-h/00232",
           "legenda": "Tudo o que Bento queria gravar ali."
         },
         {
-          "quadro": "favores-h/00245",
+          "quadro": "favores-h/00249",
           "legenda": "Joice mede o cliente, que não acorda."
         },
         {
-          "quadro": "favores-h/00398",
+          "quadro": "favores-h/00411",
           "legenda": "O telefone está na frente. O código do verso não abre."
         },
         {
-          "quadro": "favores-h/00412",
+          "quadro": "favores-h/00425",
           "legenda": "Eram só dez metros. Bento correu mesmo assim."
         },
         {
-          "quadro": "favores-h/00461",
+          "quadro": "favores-h/00478",
           "legenda": "Na última visita, Bento tem novidade."
         }
       ],
