@@ -2,20 +2,20 @@
 
 Abra [integral.html](integral.html) em um navegador, mantendo `docs/catalogo` dentro da cópia completa do projeto. Não precisa instalar pacotes nem iniciar servidor. As imagens e os sons usam caminhos relativos para o repositório; o HTML não é um arquivo autônomo com todas as mídias embutidas.
 
-O guia acompanha a versão **1.8.2**. A abertura e as três rotas de oito semanas levam aos finais e às conquistas. O atlas também mostra onde encontrar cada personagem, como avançam os encontros com Joice e quando ficam disponíveis os 16 favores. A seção de cobertura permite conferir as fontes do guia. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
+O guia acompanha a versão **1.8.2**. A abertura e as três rotas de oito semanas levam aos finais e às conquistas. O atlas também mostra onde encontrar cada personagem, como avançam os encontros com Joice e quando ficam disponíveis os 20 favores. A seção de cobertura permite conferir as fontes do guia. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
 
 ## Por onde entrar
 
 | Página | Consulta |
 | --- | --- |
 | [Guia visual](guia.html) | A história em imagens: cenas das três rotas, cidade, elenco, Joice, favores, objetos, atividades e final |
-| [Guia completo](integral.html) | Premissa, percursos cena a cena, finais e conquistas, elenco, mecânicas, novidades, favores, acervo de arte e som, cobertura e blueprint |
+| [Guia completo](integral.html) | Premissa, percursos cena a cena, finais e conquistas, elenco, mecânicas, jogos das cenas, ranking, favores, acervo de arte e som, cobertura e blueprint |
 | [Cobertura](integral.html#cobertura) | Fonte de cada eixo, o que o guia enumera e os limites |
 | [Linha do tempo](integral.html#linha-do-tempo) | Oito semanas por rota, cenas, ramos, Joice, atividades, artefatos, itens e janelas dos favores |
 | [Galeria por lugar](integral.html#lugares) | Imagens por endereço, busca, filtros, ampliação e arquivo original |
 | [Interações](interacoes.html) | Interfaces, atividades e escolhas, com capturas do motor e links para as fontes |
 | [Navegação](navegacao.html) | Mapa, viagem, salas, objetos, horários, convites e exemplos documentais |
-| [Histórias da cidade](sidequests.html) | Os quinze favores, janelas de etapas, custos, consequências e fichas individuais |
+| [Histórias da cidade](sidequests.html) | Os vinte favores, janelas de etapas, custos, consequências e fichas individuais |
 | [Audioteca](audio.html) | Trilhas completas, ambientes, vozes, objetos, avisos e alternativas preservadas |
 
 O conteúdo atual vem primeiro. Nas páginas de navegação e favores, os exemplos operáveis, propostas e evidências anteriores ficam em **Demonstrações, propostas preservadas e evidências técnicas**. Cada exemplo conserva seu escopo; menções antigas a contagens ou pendências não definem o estado atual do jogo. `index.html`, `evolucao.html`, `oficinas.html` e os comparadores preservam referências e demonstrações de escopos anteriores.
@@ -32,7 +32,7 @@ Uma referência no código não comprova que a imagem apareceu em todos os percu
 
 A linha do tempo permite escolher a rota e mostrar ou ocultar as camadas de Joice, favores e atividades/recursos. As cenas seguem a campanha; a coluna paralela representa possibilidades na mesma semana, sem prometer que todas caibam no bloco. As etapas de favor mostram janela nominal, custo de atividade, energia e pré-requisitos. Viagens são custos separados. A rota selecionada permanece no parâmetro `rota` da URL; filtros da galeria preservam essa seleção.
 
-O quadro de decisões distingue caminhos excludentes de configurações revisáveis numa oficina. Os marcadores levam às fichas e fontes. Disponibilidade nominal, aceite e conclusão são estados diferentes. O quadro de viabilidade demonstra que concluir os 16 favores numa campanha excede o calendário das três rotas, mesmo com variantes curtas. Ele separa limites de orçamento de uma agenda realizável e não afirma um máximo de aceites. A prova detalhada está em [alcance e ramificações](../roteiros/alcance-e-ramificacoes.md).
+O quadro de decisões distingue caminhos excludentes de configurações revisáveis numa oficina. Os marcadores levam às fichas e fontes. Disponibilidade nominal, aceite e conclusão são estados diferentes. O quadro de viabilidade demonstra que concluir os 20 favores numa campanha excede o calendário das três rotas, mesmo com variantes curtas. Ele separa limites de orçamento de uma agenda realizável e não afirma um máximo de aceites. A prova detalhada está em [alcance e ramificações](../roteiros/alcance-e-ramificacoes.md).
 
 ## Fontes e manutenção
 

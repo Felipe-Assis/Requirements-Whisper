@@ -6,7 +6,7 @@
 
 ## Ler o jogo
 
-O guia descreve a versão **1.8.2**, declarada em `game/options.rpy`. As histórias e os recursos têm fontes para consulta. As interações novas estão no [guia HTML](catalogo/integral.html#novidades) e a execução está no [registro das levas](design/demonstracoes-visuais/execucao-demais-levas.md).
+O guia descreve a versão **1.8.2**, declarada em `game/options.rpy`. As histórias e os recursos têm fontes para consulta. O [guia completo](catalogo/integral.html) reúne as regras e as cenas; o [guia visual](catalogo/guia.html) conta a história em imagens.
 
 | Quero entender… | Onde começar |
 | --- | --- |
@@ -16,6 +16,8 @@ O guia descreve a versão **1.8.2**, declarada em `game/options.rpy`. As histór
 | Linha do tempo, exclusões e eventos de cada semana | [Mapa narrativo visual](catalogo/integral.html#linha-do-tempo) e [alcance das histórias](roteiros/alcance-e-ramificacoes.md) |
 | Personagens, aparições e quantidade de falas | [Fichas do elenco](guia/personagens.md) |
 | Perguntas, respostas, bancadas e artefatos dos produtos | [Minigames](guia/minigames.md) e [identidade dos projetos](guia/produtos-e-artefatos.md) |
+| Ranking, finais de carreira e de vida, retrospectiva | [Ranking e finais](guia/ranking-e-finais.md) |
+| Encontro e namoro com Joice | [Um convite](roteiros/favores/22-um-convite.md) |
 | Relevância da energia e regras para balancear | [Diagnóstico de energia](guia/energia.md) |
 | Mecânicas, mapa, itens, estado e notebook | [Guia e blueprint](guia/README.md) |
 | Como aparece o 10/10, onde procurar favores e como ouvir as faixas da partida | [Amizade](catalogo/integral.html#amizade), [pistas no mapa e na lista](catalogo/integral.html#pistas-de-favor) e [aparelho de som](catalogo/integral.html#aparelho-de-som) |

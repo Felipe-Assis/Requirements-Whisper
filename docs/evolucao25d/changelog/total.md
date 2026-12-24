@@ -4,6 +4,17 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 | Quando (-03) | SHA | O que mudou |
 |---|---|---|
+| 2026-12-24 | `5112242c` | Troque as capturas antigas da página de interações pelas telas de hoje |
+| 2026-12-24 | `8f557da9` | Acerte o relógio da sexta de Vinícius e dê mais tempo aos testes do encontro com a máquina ocupada |
+| 2026-12-24 | `ddb6b8ab` | Devolva o tamanho da moldura de Joice sobre os móveis e acrescente os percursos novos à captura do guia |
+| 2026-12-24 | `0f3fb728` | Junte o convite de Joice, o namoro, o ranking, os finais e a retrospectiva, de romance-finais |
+| 2026-12-24 | `bebbfda0` | Acerte a captura da prova e crie a ferramenta que repete as fotos do guia |
+| 2026-12-24 | `90d1be37` | Junte a ilustração da abertura sem o celular na mesa, de cenarios-correcao |
+| 2026-12-24 | `520b2872` | Refaça o catálogo de localidades com os cenários corrigidos |
+| 2026-12-24 | `dc0bd292` | Refaça documentos, guia, catálogo e página de novidades com os cenários corrigidos |
+| 2026-12-24 | `ff4adc50` | Tire da fala da abertura o lugar do celular, que a ilustração e o quarto mostram em móveis diferentes |
+| 2026-12-24 | `68c32b18` | Junte a documentação final dos cenários, de cenarios-correcao |
+| 2026-12-24 | `f8c21e23` | Atualize as fotos da página de novidades, tire os links locais e registre as junções |
 | 2026-12-24 | `9afe3b9d` | Junte a página O que há de novo, de guia-visual |
 | 2026-12-24 | `c4dbd952` | Junte os objetos assentados, as noites pintadas e a abertura no quarto novo, de cenarios-correcao |
 | 2026-12-24 | `8748b573` | Trate o corte da cidade como passagem pelo escuro na conferência de personagem dobrada |
@@ -128,3 +139,5 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - Clique perdido em teste: `pause until screen X` logo depois de `FileLoad` passa com a tela de antes. Espere um valor que só o save traz.
 - `cenarios-correcao` entrou até `5794206e`. Na conta da sopa ficou a chegada nova de Joice; a tigela que ela devolvia antes não existe mais.
 - `guia-visual` (`8c221480`): a página usa as fotos novas do cartaz, da lanterna, da conta, das camisas e da plaquinha, e não aponta mais para arquivos fora do repositório.
+- `audio-identidade` (`373421d4`): alarme mais baixo, sons da mochila e da porta, um som por gesto nos jogos da colagem, do fio e do celular, e 66 bancos de interjeições. As amostras de música ficaram fora.
+- Espera de 5 s em teste não basta com a máquina ocupada: em `advance until`, usar `timeout 30`. Quando o teste cai, a tela de erro do Ren'Py não fecha sozinha e segura a vaga de jogo; a fila precisa encerrar o processo.

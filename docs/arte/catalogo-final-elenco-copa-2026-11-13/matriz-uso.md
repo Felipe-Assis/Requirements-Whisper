@@ -30,6 +30,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/favores/cineclube.svg | interface / aceleradora, bandejao, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/concurso_joice.svg | interface / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/gui/favores/conta_sopa.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
+| game/gui/favores/convite_joice.svg | interface / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/gui/favores/copa_aterro.svg | interface / aterro |  | seletor dinâmico identificado |  |
 | game/gui/favores/feira.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/foto_joice.svg | interface / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
@@ -42,6 +43,63 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/favores/varal_chuva.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/versoes_joice.svg | interface / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/gui/favores/voluntariado.svg | interface / casarao, predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
+| game/gui/finais/coracao.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/faixa.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/badge_bug_buster.svg | interface / predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/badge_codigo_limpo.svg | interface / predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/badge_demo_colaborativa.svg | interface / predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/badge_devops.svg | interface / instituto, predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/badge_pr_transparente.svg | interface / predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/badge_resiliencia.svg | interface / predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/badge_team_work.svg | interface / instituto, predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/checklist_qualidade.svg | interface / predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_acordo.svg | interface / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_arqueologia.svg | interface / predio_projeto, subestacao, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_escuta.svg | interface / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_inspetor.svg | interface / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_janela.svg | interface / subestacao, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_memoria.svg | interface / republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_plantao.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_rede.svg | interface / subestacao, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_transicao.svg | interface / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/co_conq_trilha.svg | interface / subestacao, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/conq_dois_nomes.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/conquista_bug_vuln.svg | interface / predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/conquista_guardiao_privacidade.svg | interface / predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/jc_conq_foto.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/jc_conq_lanterna.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/jc_conq_tapa.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/jl_conq_lampada.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/jl_conq_shiu.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/jl_conq_sombra.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/medalha_estudioso.svg | interface / predio_projeto, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/mentoria_conq_corporativo.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/finais/icones/mentoria_conq_saude.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/finais/icones/mentoria_conq_startup.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/finais/icones/mindfulness_dev.svg | interface / predio_projeto |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/namoro_joice_conq.svg | interface / casa_joice, galeria, orla, praca_campus |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/pagina_caneca_conq.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/finais/icones/pagina_joice_conq.svg | interface / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/finais/icones/pagina_painel_conq.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/finais/icones/pagina_robo_conq.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/finais/icones/pagina_volta_conq.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/finais/icones/rede_concluida.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/sa_conq_fio.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/selo_codigo_sem_bugs.svg | interface / predio_projeto, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_acordo.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_criterio.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_equipe.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_escuta.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_foco.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_guardiao.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_inspetor.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_lancamento.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_mao.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_rascunho.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/icones/st_conq_revisor.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/medalha.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/moldura_par.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/gui/finais/moldura_par_foco.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/frame.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/game_menu.png | interface / republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/main_menu.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -112,8 +170,8 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/_deprecated/bg/central_atendimento_tarde.png | cenário / subestacao, torre_vertice | central_atendimento_tarde | Histórico |  |
 | game/images/_deprecated/bg/escritorio_festa.png | cenário /  | escritorio_festa | Histórico |  |
 | game/images/_deprecated/bg/escritorio_medica.png | cenário / instituto, predio_projeto | escritorio_medica | Histórico |  |
-| game/images/_deprecated/bg/quarto_manha.png | cenário / predio_projeto, republica, torre_vertice | quarto_manha | Histórico |  |
-| game/images/_deprecated/bg/quarto_noite.png | cenário / aceleradora, bandejao, casarao, praca_campus, predio_projeto, republica, torre_vertice | quarto_noite | Histórico |  |
+| game/images/_deprecated/bg/quarto_manha.png | cenário / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | quarto_manha | Histórico |  |
+| game/images/_deprecated/bg/quarto_noite.png | cenário / aceleradora, bandejao, casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | quarto_noite | Histórico |  |
 | game/images/_deprecated/bg/transito_dia.png | cenário /  | transito_dia | Histórico |  |
 | game/images/artifacts/cadastro_screen.png | objeto /  | cadastro_screen | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/artifacts/co_farol_arquitetura.png | objeto / torre_vertice | co_farol_arquitetura | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -197,7 +255,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/bg/planos/escritorio_chegada_mesa.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/mostra_palco.webp | objeto / torre_vertice | bg mostra_palco | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/mostra_palco_frente.webp | objeto / torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/bg/planos/quarto_manha.webp | objeto / predio_projeto, republica, torre_vertice | bg quarto_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/planos/quarto_manha.webp | objeto / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | bg quarto_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/quarto_manha_cabeceira.webp | objeto / torre_vertice | bg quarto_manha_cabeceira | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/bg/planos/quarto_manha_cabeceira_limpo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/bg/planos/quarto_manha_limpo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -276,6 +334,15 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/c4.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/copa_aterro_revisao.png | CG / aterro |  | seletor dinâmico identificado |  |
 | game/images/cgs/copa_aterro_revisao_noite.png | CG / aterro |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_casa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_cinema.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_mostra.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_noite.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_praca.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_sim.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_sim_casa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_sim_cinema.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_sonia.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_academia.png | CG / academia |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_animais.png | CG / pontes |  | seletor dinâmico identificado |  |
@@ -297,6 +364,12 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/favor_varal_chuva.png | CG / aterro |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_varal_chuva_noite.png | CG / aterro |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_voluntariado.png | CG / pontes |  | seletor dinâmico identificado |  |
+| game/images/cgs/final_despedida.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/final_equipe_corporativo.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/final_equipe_saude.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/final_equipe_startup.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/final_joice.png | CG / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
+| game/images/cgs/final_turma.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/j10_praia.png | CG / praca_campus | cg_j10_praia, j10_praia | seletor dinâmico identificado |  |
 | game/images/cgs/j11.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/j1_chuva.png | CG / casa_joice | cg_j1_chuva, j1_chuva | seletor dinâmico identificado |  |
@@ -325,7 +398,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/aline/faixa.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/aline/neutral.png | personagem / casarao, predio_projeto, torre_vertice | neutral | seletor dinâmico identificado |  |
 | game/images/characters/aline/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
-| game/images/characters/aline/positive.png | personagem / aceleradora, cafe_esquina, casa_joice, casarao, instituto, mercado, pontes, predio_projeto, republica, torre_vertice | positive | seletor dinâmico identificado |  |
+| game/images/characters/aline/positive.png | personagem / aceleradora, cafe_esquina, casa_joice, casarao, instituto, mercado, pontes, praca_campus, predio_projeto, republica, torre_vertice | positive | seletor dinâmico identificado |  |
 | game/images/characters/aline/retorno_neutral.png | personagem / aceleradora, casarao, republica, torre_vertice | retorno_neutral | seletor dinâmico identificado |  |
 | game/images/characters/aline/retorno_positive.png | personagem / aceleradora, cafe_esquina, casarao, predio_projeto, republica, torre_vertice | retorno_positive | seletor dinâmico identificado |  |
 | game/images/characters/aline/retorno_thinking.png | personagem / aceleradora, cafe_esquina, casarao, predio_projeto, republica, torre_vertice | retorno_thinking | seletor dinâmico identificado |  |
@@ -370,7 +443,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/co_mentora/mesa_neutral.png | personagem / torre_vertice | co_mentora mesa_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_mentora/mesa_serious.png | personagem / torre_vertice | co_mentora mesa_serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_mentora/mesa_thinking.png | personagem / torre_vertice | co_mentora mesa_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/co_mentora/neutral.png | personagem / predio_projeto, subestacao, torre_vertice | co_mentora concentrated, co_mentora confident, co_mentora enthusiastic, co_mentora neutral, co_mentora positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/co_mentora/neutral.png | personagem / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, subestacao, torre_vertice | co_mentora concentrated, co_mentora confident, co_mentora enthusiastic, co_mentora neutral, co_mentora positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_mentora/portrait.png | personagem / republica, torre_vertice | co_mentora portrait | seletor dinâmico identificado |  |
 | game/images/characters/co_mentora/serious.png | personagem / predio_projeto, republica, subestacao, torre_vertice | co_mentora serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/co_mentora/thinking.png | personagem / predio_projeto, republica, subestacao, torre_vertice | co_mentora thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -461,7 +534,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/developer_quality/refeitorio_bandeja.png | personagem / predio_projeto | developer_quality bandeja positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_quality/serious.png | personagem / predio_projeto, republica | developer_quality serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_quality/thinking.png | personagem / predio_projeto, republica, torre_vertice | developer_quality thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/developer_requirements/enthusiastic.png | personagem / instituto, predio_projeto, republica, torre_vertice | developer_requirements enthusiastic, developer_requirements positive, enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/developer_requirements/enthusiastic.png | personagem / casarao, instituto, praca_campus, predio_projeto, republica, torre_vertice | developer_requirements enthusiastic, developer_requirements positive, enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/entrevista_neutral.png | personagem / instituto, predio_projeto | developer_requirements entrevista enthusiastic | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/entrevista_positive.png | personagem / instituto, predio_projeto | developer_requirements entrevista neutral, developer_requirements entrevista positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/entrevista_thinking.png | personagem / instituto | developer_requirements entrevista thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -469,7 +542,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/developer_requirements/mesa_positive.png | personagem / predio_projeto, republica | developer_requirements mesa enthusiastic, developer_requirements mesa positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/mesa_serious.png | personagem / predio_projeto | developer_requirements mesa serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/mesa_thinking.png | personagem / predio_projeto | developer_requirements mesa thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/developer_requirements/neutral.png | personagem / predio_projeto | developer_requirements neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/developer_requirements/neutral.png | personagem / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | developer_requirements neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/portrait.png | personagem / republica, torre_vertice | developer_requirements portrait | seletor dinâmico identificado |  |
 | game/images/characters/developer_requirements/recepcao.png | personagem / predio_projeto | developer_requirements recepcao | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_requirements/serious.png | personagem / predio_projeto | developer_requirements serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -690,7 +763,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/st_estudante/sentada.png | personagem / casarao | st_estudante sentada | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_estudante/thinking.png | personagem /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_mentora/chegada.png | personagem / casarao | st_mentora chegada | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/st_mentora/neutral.png | personagem / aceleradora, casarao, republica | st_mentora concentrated, st_mentora confident, st_mentora enthusiastic, st_mentora neutral, st_mentora positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/st_mentora/neutral.png | personagem / aceleradora, casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | st_mentora concentrated, st_mentora confident, st_mentora enthusiastic, st_mentora neutral, st_mentora positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_mentora/portrait.png | personagem / republica, torre_vertice | st_mentora portrait | seletor dinâmico identificado |  |
 | game/images/characters/st_mentora/quadro.png | personagem / casarao | st_mentora quadro | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_mentora/sentada.png | personagem / casarao, republica | st_mentora sentada | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -884,7 +957,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/figurinos/lorena_pesquisa_neutral.png | personagem /  | lorena_pesquisa_neutral | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/figurinos/lorena_pesquisa_positive.png | personagem /  | lorena_pesquisa_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/figurinos/lorena_pesquisa_thinking.png | personagem /  | lorena_pesquisa_thinking | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/figurinos/npc_roommate_base_positive.png | personagem / republica, torre_vertice | npc_roommate base_positive, npc_roommate_base_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/figurinos/npc_roommate_base_positive.png | personagem / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | npc_roommate base_positive, npc_roommate_base_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/npc_roommate_base_thinking.png | personagem / bandejao, praca_campus, predio_projeto, republica, torre_vertice | npc_roommate base_thinking, npc_roommate_base_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/npc_roommate_retorno.png | personagem / republica, torre_vertice | npc_roommate retorno, npc_roommate_retorno | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/figurinos/npc_roommate_retorno_positive.png | personagem / republica, torre_vertice | npc_roommate retorno_positive, npc_roommate_retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -1042,10 +1115,10 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/joice/planos/tapete_tarde.webp | objeto / casa_joice, galeria, orla, praca_campus | bg joice_tapete_tarde | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/objetos/bloco_de_notas.png | objeto / torre_vertice | bloco_de_notas, item bloco_de_notas, item bloco_de_notas_hover, item bloco_de_notas_idle, item bloco_de_notas_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/caneta.png | objeto / torre_vertice | caneta, item caneta, item caneta_hover, item caneta_idle, item caneta_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/objetos/celular.png | objeto / aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, instituto, mercado, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | celular, item celular, item celular_hover, item celular_idle, item celular_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/objetos/celular.png | objeto / aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | celular, item celular, item celular_hover, item celular_idle, item celular_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/garrafinha.png | objeto / torre_vertice | garrafinha, item garrafinha, item garrafinha_hover, item garrafinha_idle, item garrafinha_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/garrafinha_vazia.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/images/evolucao/objetos/notebook.png | objeto / aterro, casarao, instituto, pontes, predio_projeto, republica, subestacao, torre_vertice | item notebook, item notebook_aberto, item notebook_aberto_hover, item notebook_aberto_idle, item notebook_aberto_small, item notebook_fechado, item notebook_fechado_hover, item notebook_fechado_idle, item notebook_fechado_small, item notebook_hover, item notebook_idle, notebook | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/objetos/notebook.png | objeto / aterro, casa_joice, casarao, cineclube, galeria, instituto, orla, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | item notebook, item notebook_aberto, item notebook_aberto_hover, item notebook_aberto_idle, item notebook_aberto_small, item notebook_fechado, item notebook_fechado_hover, item notebook_fechado_idle, item notebook_fechado_small, item notebook_hover, item notebook_idle, notebook | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/atelie/acrilica.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/atelie/bruxa_lua_agua.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/portfolio/atelie/bruxa_lua_areas.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1277,7 +1350,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/bg/mercado_salao.png | cenário / galeria | bg favor_mercado_salao, bg favor_mercado_salao_noite, mercado_salao | seletor dinâmico identificado |  |
 | game/images/favores/bg/mercado_salao_noite.png | objeto /  | bg favor_mercado_salao_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/orla_manha.png | cenário / orla | bg favor_orla_manha, orla_manha | seletor dinâmico identificado |  |
-| game/images/favores/bg/orla_noite.png | objeto /  | bg favor_orla_noite | seletor dinâmico identificado |  |
+| game/images/favores/bg/orla_noite.png | objeto / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | bg favor_orla_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/orla_tarde.png | cenário / orla | bg favor_orla_noite, bg favor_orla_tarde, orla_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/planos/atelie_livre.webp | objeto /  | bg atelie_livre | seletor dinâmico identificado |  |
 | game/images/favores/bg/planos/atelie_livre_camisas.webp | objeto /  | bg atelie_livre_camisas | seletor dinâmico identificado |  |
@@ -1339,6 +1412,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/objetos/cine_cartao_participante.png | objeto /  | cine_cartao_participante | seletor dinâmico identificado |  |
 | game/images/favores/objetos/cine_envelope.png | objeto /  | cine_envelope | seletor dinâmico identificado |  |
 | game/images/favores/objetos/cine_programa.png | objeto /  | cine_programa | seletor dinâmico identificado |  |
+| game/images/favores/objetos/convite_desenho.png | objeto / casarao, predio_projeto |  | seletor dinâmico identificado |  |
 | game/images/favores/objetos/copa_cartao.svg | objeto / aterro |  | seletor dinâmico identificado |  |
 | game/images/favores/objetos/danilo_etiqueta_a0.png | objeto / casarao, predio_projeto |  | seletor dinâmico identificado |  |
 | game/images/favores/objetos/feira_bolsa.png | objeto /  | feira_bolsa | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -1427,7 +1501,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/items/celular.png | objeto / casarao, pontes, republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/clock.png | objeto /  | clock | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/garrafinha.png | objeto / republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/items/mochila.png | objeto / aceleradora, aterro, cafe_esquina, casa_joice, casarao, cineclube, mercado, praca_campus, predio_projeto, republica, torre_vertice | item mochila, item mochila_hover, item mochila_idle, item mochila_small, mochila | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/items/mochila.png | objeto / aceleradora, aterro, cafe_esquina, casa_joice, casarao, cineclube, galeria, mercado, orla, praca_campus, predio_projeto, republica, torre_vertice | item mochila, item mochila_hover, item mochila_idle, item mochila_small, mochila | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/mochila_aberta_vazia.png | objeto /  | item mochila_aberta_vazia, item mochila_aberta_vazia_hover, item mochila_aberta_vazia_idle, item mochila_aberta_vazia_small, mochila_aberta_vazia | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/mochila_com_agua.png | objeto /  | item mochila_com_agua, item mochila_com_agua_hover, item mochila_com_agua_idle, item mochila_com_agua_small, mochila_com_agua | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/items/mochila_com_notebook.png | objeto /  | item mochila_com_notebook, item mochila_com_notebook_hover, item mochila_com_notebook_idle, item mochila_com_notebook_small, mochila_com_notebook | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |

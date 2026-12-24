@@ -39,7 +39,7 @@ Contam somente etapas necessárias à conclusão. Viagens, presentes, retornos p
 | Animais | Apresentação e devolutiva | 60 |
 | **Total** | | **1.050** |
 
-O concurso usa aqui a alternativa mais barata: receber o relato na semana 8 custa 15 minutos em vez de comparecer ao evento de 60 minutos na semana 7. O retorno pode seguir esse relato na própria semana 8. O retrato usa a saída de 30 minutos em vez de 45. Mesmo essas alternativas não tornam o conjunto viável.
+O concurso usa aqui a alternativa mais barata: receber o relato na semana 8 custa 15 minutos em vez de comparecer ao evento de 60 minutos na semana 7. O retorno pode seguir esse relato na própria semana 8. O retrato usa a saída de 30 minutos em vez de 45. Mesmo essas alternativas não tornam o conjunto viável. Os outros cinco favores (Final, agora vai; A conta que não fecha; Dois camisas 10; A plaquinha do Pingo; Uma página para os desenhos) pedem até 605 minutos a mais, somando todas as etapas.
 
 Confirmar o concurso exige que o encontro semanal com Joice na **semana 6** tenha acontecido. Esse encontro é a ação `conversar`, de 30 minutos, e não é executado pela etapa de outro favor. Logo, há pelo menos **1.080 minutos de atividade** nas semanas 3–8. Os dois encontros exigidos para o retrato podem ser feitos antes, nas semanas 1–2; seus custos são deliberadamente ignorados neste limite inferior. Outros encontros e o deslocamento até Joice também são ignorados, favorecendo a hipótese de que tudo coubesse.
 

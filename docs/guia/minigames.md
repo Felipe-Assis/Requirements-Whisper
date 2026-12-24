@@ -4,7 +4,7 @@ As atividades usam três formas de resposta: escolhas com feedback escrito, mani
 
 O inventário [perguntas-e-respostas.csv](perguntas-e-respostas.csv) relaciona menus de trabalho a enunciado anterior, pergunta, opção, feedback literal, efeito, label e linha. O enunciado preserva, por exemplo, o item concreto antes de “Como você classifica?”. Feedbacks e efeitos aninhados mantêm possibilidades condicionais; não significam que todos ocorram juntos. [minigames-dados.md](minigames-dados.md) contém todas as reescritas de ambiguidade e os quadros completos de requisitos, critérios e testes. As [fichas das campanhas](../roteiros/README.md) mostram onde cada atividade entra e o que acontece antes e depois.
 
-No guia HTML, dá para localizar as novas demonstrações pela cena. Na Startup, corte o sinal no [notebook do GranaGo](../catalogo/integral.html#nov-duplicado). No Corporativo, compare ordens de atendimento na [fila de sábado](../catalogo/integral.html#nov-compasso-fila). Nos favores, confira uma mudança no balcão da [Prova](../catalogo/integral.html#nov-prova) ou descubra como muda a leitura de uma [série de fotos](../catalogo/integral.html#nov-campus-avesso).
+No guia HTML, dá para localizar as demonstrações pela cena. Na Startup, corte o sinal no [notebook do GranaGo](../catalogo/integral.html#nov-duplicado). No Corporativo, compare ordens de atendimento na [fila de sábado](../catalogo/integral.html#nov-compasso-fila). Nos favores, confira uma mudança no balcão da [Prova](../catalogo/integral.html#nov-prova) ou descubra como muda a leitura de uma [série de fotos](../catalogo/integral.html#nov-campus-avesso).
 
 ## Ajuda para continuar
 
@@ -110,6 +110,32 @@ Os três patches são **tela** (não resolve publicação/autorização), **atô
 | `atendente_trilha` | Atendente não consulta a trilha restrita à supervisão |
 
 Negativas de acesso geram auditoria. Reabrir um chamado permitido exige motivo e estado público Resolvido; volta a Em atendimento, conserva a solução anterior no histórico e não comprova que o problema de VPN foi corrigido. Trocar patch limpa evidências e incrementa revisão. [oficina_farol.rpy](../../game/logic/oficina_farol.rpy) executa os casos; [avaliacao_projeto.rpy](../../game/logic/avaliacao_projeto.rpy) valida o resultado publicado, incluindo alterações indevidas e preservação do histórico.
+
+## Jogos dentro das cenas
+
+Cada jogo começa dizendo quem pediu, o que fazer e quando acaba. Mouse, toque e teclado fazem as mesmas jogadas, e o Voltar do jogo desfaz uma por vez. Dá para recusar ou deixar com a equipe, sem perder a cena.
+
+| Jogo | Onde | O que você faz | O que fica |
+|---|---|---|---|
+| Fita e fio | Saúde, semana 6, em Catorze resumos | Tapa o que identifica a pessoa numa ficha inventada, escolhe um lugar seguro para ela e liga cada frase do resumo ao trecho de onde veio. | O Fio da Meada |
+| Passa o celular | Startup, semana 6, em Programei em duas noites | Entrega o app de Vinícius a três pessoas, uma de cada vez, e muda a regra até cada uma ver só o próprio telefone. | De Mão em Mão |
+| Porta fechada, luz acesa | Corporativo, semana 6, em Foi o Edson que ligou? | Manda Kauã e Jorge aos lugares certos, rodada por rodada: copiar o registro, trocar a senha e encerrar a sessão. | Plantão das Sete e Quinze e uma nota no notebook |
+| Recortes | Três rotas, semana 6, no cartaz da sopa | Cola, move e gira os recortes até o cartaz dar o recado e mostrar os dois nomes. | Dois Nomes no Cartaz; o cartaz fica na cozinha |
+| O tapa certo | Corporativo, semana 2, no café da sexta | Descobre onde bater na máquina de expresso e risca do bilhete os passos que não ajudam, até Kauã conseguir sozinho. | Tapa documentado e o bilhete no notebook |
+| Só a lanterna | Três rotas, semana 5, no sofá de Joice | Move a luz do celular pela sala escura para achar a vela, os fósforos e o caderno. | Meia hora sem luz e o desenho no notebook |
+| Shiu! | Saúde, semana 4, no aniversário surpresa | Esconde seis peças da sala vista de cima e confere pelos olhos de Mateus, da porta e do bebedouro. | Shiu! e uma legenda na foto da festa |
+| A lâmpada que apagou | Startup, semana 4, na festa dos mil estudantes | Prende a garra no meio das suspeitas e corta o problema pela metade a cada teste. | Metade por vez e a lâmpada no quarto final |
+| Sombra na tela | Três rotas, no favor do cineclube | Cobre contornos com a sombra de seis objetos. Perto da luz, a sombra cresce. | Depois dos créditos e a silhueta de Ademar no programa |
+| Todo mundo de olho aberto | Três rotas, na última cena | Corre uma tira de 24 fotos e escolhe a da equipe. Qualquer uma serve. | Foto da equipe, que pode ir para o mural do quarto |
+| Feche a saída | Três rotas, fim da semana 7 e laboratório | Liga camadas de segurança para parar a saída de fichas. | Saída fechada |
+
+As conquistas desses jogos ficam na lista de cenas e tempo livre. Elas não mudam os oito registros nem a avaliação da entrega; no [ranking](ranking-e-finais.md), entram só na parte de extras.
+
+**Feche a saída** tem três salas: a porta, por dentro e o rastro. Dá para jogar em tempo real ou passo a passo, sem relógio. O tiro de luz só afasta o invasor; quem segura são as camadas. A chave de acesso resiste à página falsa, mas não protege uma sessão já aberta. O que já saiu não volta. Depois, o painel continua no Laboratório didático, aberto até 22h.
+
+**Uma página para os desenhos** reúne sete encontros com jogos próprios; as regras estão na [ficha do favor](../roteiros/favores/21-pagina-joice.md).
+
+Fontes: [Fita e fio, Passa o celular e Recortes](../../game/logic/mj_base.rpy), [Porta fechada, luz acesa](../../game/logic/co_porta_luz.rpy), [tapa, lanterna e foto](../../game/scripts/mechanics/jogos_convivencia_base.rpy), [Shiu!, lâmpada e sombra](../../game/scripts/mechanics/jogos_ludicos_base.rpy) e [rede](../../game/logic/rede.rpy).
 
 ## Aulas e sistemas dos favores
 

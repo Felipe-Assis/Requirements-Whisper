@@ -61,5 +61,51 @@
       "texto": "Quem preferiu os encontros no campus brinda ali mesmo, com um prato de salgados na mesa.",
       "alt": "Joice, de vestido vinho, brinda numa sala do campus"
     }
+  ],
+  "cenas": [
+    {
+      "id": "joice-convite",
+      "titulo": "Um convite pelo celular",
+      "texto": [
+        "Com 10 de afinidade, a conversa com Joice ganha o botão do convite. Você escolhe aonde ir e o que levar. Os lugares dependem do que vocês já viveram.",
+        "Ela também decide: pode aceitar, pedir calma ou preferir a amizade. Veja o encontro em Um convite, no fim dos favores."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/nm_chat_pode.png",
+          "legenda": "O botão aparece no alto da conversa."
+        },
+        {
+          "quadro": "suites/nm_convite.png",
+          "legenda": "Aonde ir, quando e o que levar."
+        },
+        {
+          "quadro": "suites/nm_chat_marcado.png",
+          "legenda": "Encontro marcado para o fim de semana."
+        }
+      ]
+    },
+    {
+      "id": "joice-namoro",
+      "titulo": "Se vocês namorarem",
+      "texto": [
+        "O namoro só começa se os dois quiserem. Joice ganha destaque nos contatos, manda bom dia e uma mensagem antes da entrega. Rafa e alguém da equipe percebem.",
+        "Quem prefere amizade continua recebendo Joice do mesmo jeito."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/nm_casal_saude_bom_dia.png",
+          "legenda": "O celular acende antes do despertador."
+        },
+        {
+          "quadro": "suites/nm_contatos.png",
+          "legenda": "Joice nos contatos, com a semana em que tudo começou."
+        },
+        {
+          "quadro": "suites/nm_casal_saude_rafa.png",
+          "legenda": "Rafa já estava escrevendo o discurso."
+        }
+      ]
+    }
   ]
 }

@@ -45,12 +45,12 @@
         "Valéria abre o SGC no monitor e aponta o chamado 48213: estado Resolvido, campo Solução vazio. Quem abriu o chamado não sabe o que foi feito e liga para a central, que atende cerca de 1.300 chamados por dia. O Projeto Compasso nasce daí, com oito semanas pela frente e uma implantação marcada para um sábado de madrugada."
       ],
       "quadros": [
-        {"quadro": "00027", "legenda": "A entrada do prédio onde você passa as próximas oito semanas."},
-        {"quadro": "00031", "legenda": "Valéria, sua mentora, recebe você ao lado do elevador."},
-        {"quadro": "00035", "legenda": "Jorge, o veterano do SGC, é a primeira pessoa que Valéria apresenta."},
-        {"quadro": "00042", "legenda": "No monitor de Valéria, o SGC e a tabela de chamados de letra miúda."},
-        {"quadro": "00054", "legenda": "Ingrid aponta o calendário de sábados vermelhos enquanto Jorge e Kauã discutem reescrever o SGC."},
-        {"quadro": "00060", "legenda": "Jorge conta a história da Tia Neide, o servidor bege de 2008."}
+        {"quadro": "corporativo/00027", "legenda": "A entrada do prédio onde você passa as próximas oito semanas."},
+        {"quadro": "corporativo/00031", "legenda": "Valéria, sua mentora, recebe você ao lado do elevador."},
+        {"quadro": "corporativo/00037", "legenda": "Jorge, o veterano do SGC, é a primeira pessoa que Valéria apresenta."},
+        {"quadro": "corporativo/00044", "legenda": "No monitor de Valéria, o SGC e a tabela de chamados de letra miúda."},
+        {"quadro": "corporativo/00056", "legenda": "Ingrid aponta o calendário de sábados vermelhos enquanto Jorge e Kauã discutem reescrever o SGC."},
+        {"quadro": "corporativo/00062", "legenda": "Jorge conta a história da Tia Neide, o servidor bege de 2008."}
       ],
       "objetos": [
         {"arte": "artifacts/co_sgc_legado", "nome": "Tela do SGC"}
@@ -67,12 +67,12 @@
         "Kauã sugere reescrever tudo do zero. Jorge conta que a diretoria tentou em 2016, cancelou catorze meses depois e deixou na rede uma pasta chamada SGC2_NAO_USAR. No fim do dia, a equipe desce à sala de servidores para conhecer a Tia Neide, o rack bege que já rodou o SGC sozinho."
       ],
       "quadros": [
-        {"quadro": "00065", "legenda": "Valéria começa a reunião no quadro branco, de caneta na mão."},
-        {"quadro": "00076", "legenda": "Ingrid explica o caminho de uma mudança até a produção."},
-        {"quadro": "00081", "legenda": "Kauã defende recomeçar tudo do zero, sem herdar nada do SGC."},
-        {"quadro": "00082", "legenda": "Jorge conta o que aconteceu da última vez que tentaram reescrever o SGC."},
-        {"quadro": "00088", "legenda": "A decisão que Valéria deixa nas suas mãos: por onde começar."},
-        {"quadro": "00104", "legenda": "Jorge apresenta a Tia Neide, o rack bege da sala de servidores."}
+        {"quadro": "corporativo/00067", "legenda": "Valéria começa a reunião no quadro branco, de caneta na mão."},
+        {"quadro": "corporativo/00078", "legenda": "Ingrid explica o caminho de uma mudança até a produção."},
+        {"quadro": "corporativo/00083", "legenda": "Kauã defende recomeçar tudo do zero, sem herdar nada do SGC."},
+        {"quadro": "corporativo/00084", "legenda": "Jorge conta o que aconteceu da última vez que tentaram reescrever o SGC."},
+        {"quadro": "corporativo/00090", "legenda": "A decisão que Valéria deixa nas suas mãos: por onde começar."},
+        {"quadro": "corporativo/00106", "legenda": "Jorge apresenta a Tia Neide, o rack bege da sala de servidores."}
       ],
       "escolha": {
         "pergunta": "Valéria pergunta qual é o primeiro passo antes de mexer no fechamento de chamados do SGC.",
@@ -103,11 +103,11 @@
         "No quarto, você revisa as anotações da semana e o celular vibra: Valéria separou 30 chamados reais do mês passado, sem dados pessoais, para ler com você na segunda. Antes de dormir, você abre os contatos para ver quem ainda está online e apaga a luz pensando em quantas regras um sistema junta em dezesseis anos."
       ],
       "quadros": [
-        {"quadro": "00163", "legenda": "Rafa, de pijama na cozinha, quer saber como foi a primeira semana."},
-        {"quadro": "00171", "legenda": "As anotações da semana no notebook: tipos de manutenção e o caminho de uma mudança."},
-        {"quadro": "00175", "legenda": "Valéria mandou mensagem e você escolhe como responder."},
-        {"quadro": "00178", "legenda": "Os contatos do celular: a equipe da torre, Joice e Rafa."},
-        {"quadro": "00179", "legenda": "O quarto apagado, com a cabeça ainda no chamado 48213."}
+        {"quadro": "corporativo/00166", "legenda": "Rafa, de pijama na cozinha, quer saber como foi a primeira semana."},
+        {"quadro": "corporativo/00174", "legenda": "As anotações da semana no notebook: tipos de manutenção e o caminho de uma mudança."},
+        {"quadro": "corporativo/00178", "legenda": "Valéria mandou mensagem e você escolhe como responder."},
+        {"quadro": "corporativo/00181", "legenda": "Os contatos do celular: a equipe da torre, Joice e Rafa."},
+        {"quadro": "corporativo/00182", "legenda": "O quarto apagado, com a cabeça ainda no chamado 48213."}
       ],
       "objetos": [
         {"arte": "items/notebook_aberto", "nome": "Notebook"},
@@ -125,12 +125,12 @@
         "Na central, você passa uma hora ao lado da Neusa, atendente há doze anos, e ouve seis ligações, todas sobre problemas antigos. À tarde, na sala do arquivo, você cruza os nove chamados vazios com o banco: sete são de reset de senha e foram fechados exatamente 72 horas depois de abertos. Jorge reconhece a rotina TRG_FECHA_SENHA_72H, que nasceu em 2013, depois de uma greve, e que ninguém registrou."
       ],
       "quadros": [
-        {"quadro": "00188", "legenda": "O SGC em tela: um chamado fechado que não diz o que foi feito."},
-        {"quadro": "00196", "legenda": "Valéria pergunta onde procurar o que o SGC faz de verdade."},
-        {"quadro": "00203", "legenda": "A central de atendimento, onde cada ligação começa com a mesma pergunta."},
-        {"quadro": "00211", "legenda": "Na sala do arquivo, Jorge puxa o manual de 2011 e Valéria confere."},
-        {"quadro": "00217", "legenda": "Jorge apresenta a rotina do banco que fecha chamados de senha sozinha."},
-        {"quadro": "00221", "legenda": "Jorge segura a pasta empoeirada e você decide o que fazer com a descoberta."}
+        {"quadro": "corporativo/00202", "legenda": "O SGC em tela: um chamado fechado que não diz o que foi feito."},
+        {"quadro": "corporativo/00210", "legenda": "Valéria pergunta onde procurar o que o SGC faz de verdade."},
+        {"quadro": "corporativo/00217", "legenda": "A central de atendimento, onde cada ligação começa com a mesma pergunta."},
+        {"quadro": "corporativo/00225", "legenda": "Na sala do arquivo, Jorge puxa o manual de 2011 e Valéria confere."},
+        {"quadro": "corporativo/00231", "legenda": "Jorge apresenta a rotina do banco que fecha chamados de senha sozinha."},
+        {"quadro": "corporativo/00235", "legenda": "Jorge segura a pasta empoeirada e você decide o que fazer com a descoberta."}
       ],
       "escolha": {
         "pergunta": "Antes da entrevista, onde buscar o comportamento real do SGC?",
@@ -161,12 +161,12 @@
         "Quando você pede uma história, Edson conta o caso do notebook do Wellington: sem VPN, três ligações em dias seguidos e um dia de campo perdido. Os dois discordam sobre exigir que o atendente escreva a solução, e a conversa só destrava quando Rosângela encontra no relatório um número: 18% das ligações da central são cobrança de andamento."
       ],
       "quadros": [
-        {"quadro": "00235", "legenda": "Rosângela chega com pressa: só tem até o meio-dia."},
-        {"quadro": "00239", "legenda": "Edson se junta à mesa ainda de colete refletivo."},
-        {"quadro": "00242", "legenda": "Três jeitos de abrir a conversa, e Valéria observa de perto."},
-        {"quadro": "00248", "legenda": "Edson conta o dia de campo que o técnico perdeu por falta de resposta."},
-        {"quadro": "00269", "legenda": "Rosângela e Edson puxam para lados opostos e olham para você."},
-        {"quadro": "00273", "legenda": "Rosângela corre o dedo pelo relatório e encontra o número que une os dois."}
+        {"quadro": "corporativo/00262", "legenda": "Rosângela chega com pressa: só tem até o meio-dia."},
+        {"quadro": "corporativo/00266", "legenda": "Edson se junta à mesa ainda de colete refletivo."},
+        {"quadro": "corporativo/00269", "legenda": "Três jeitos de abrir a conversa, e Valéria observa de perto."},
+        {"quadro": "corporativo/00275", "legenda": "Edson conta o dia de campo que o técnico perdeu por falta de resposta."},
+        {"quadro": "corporativo/00296", "legenda": "Rosângela e Edson puxam para lados opostos e olham para você."},
+        {"quadro": "corporativo/00300", "legenda": "Rosângela corre o dedo pelo relatório e encontra o número que une os dois."}
       ],
       "escolha": {
         "pergunta": "Os três olham para você: como abrir a conversa?",
@@ -197,12 +197,12 @@
         "O 'tema escuro com mascote' que apareceu no grupo da equipe vai para a coluna dos desejos, assim como o aviso por WhatsApp do Edson, registrado sem data. 'Desejo não é lixo, é fila de espera', diz Ingrid, que um dia classificou 'relatório em PDF' como restrição e passou vergonha no CAB."
       ],
       "quadros": [
-        {"quadro": "00295", "legenda": "Valéria comenta o resumo da entrevista que você escreveu."},
-        {"quadro": "00299", "legenda": "Ingrid chega com o tablet para ensinar a separar os pedidos."},
-        {"quadro": "00305", "legenda": "Ingrid mostra o pedido de desempenho da Rosângela e pergunta de que tipo ele é."},
-        {"quadro": "00313", "legenda": "Agora o pedido é da própria Ingrid, sobre o que o Compasso pode tocar no SGC."},
-        {"quadro": "00318", "legenda": "O aviso por WhatsApp do Edson entra na coluna dos desejos."},
-        {"quadro": "00324", "legenda": "O andar esvazia ao anoitecer, com o documento já organizado."}
+        {"quadro": "corporativo/00322", "legenda": "Valéria comenta o resumo da entrevista que você escreveu."},
+        {"quadro": "corporativo/00326", "legenda": "Ingrid chega com o tablet para ensinar a separar os pedidos."},
+        {"quadro": "corporativo/00332", "legenda": "Ingrid mostra o pedido de desempenho da Rosângela e pergunta de que tipo ele é."},
+        {"quadro": "corporativo/00340", "legenda": "Agora o pedido é da própria Ingrid, sobre o que o Compasso pode tocar no SGC."},
+        {"quadro": "corporativo/00345", "legenda": "O aviso por WhatsApp do Edson entra na coluna dos desejos."},
+        {"quadro": "corporativo/00351", "legenda": "O andar esvazia ao anoitecer, com o documento já organizado."}
       ],
       "escolha": {
         "pergunta": "Ingrid lê um pedido da Rosângela: a consulta do chamado deve responder em até 3 s para 95% dos acessos, com 1.500 usuários simultâneos no pico das 9h. Que tipo de requisito é esse?",
@@ -233,12 +233,12 @@
         "A conversa chega ao assunto que divide a equipe: o SGC vai ter que morrer? Jorge responde que sistema grande não morre, é substituído aos pedaços, como a figueira mata-pau que nasce em cima de uma árvore velha e desce raízes em volta dela. Kauã resume: em vez de demolir o prédio, construir ao lado e mudar os moradores aos poucos."
       ],
       "quadros": [
-        {"quadro": "00329", "legenda": "O café do andar, com a máquina de expresso no balcão."},
-        {"quadro": "00331", "legenda": "Kauã mostra no celular o comentário que achou lendo o código."},
-        {"quadro": "00333", "legenda": "Jorge assume a autoria do comentário e explica o porquê."},
-        {"quadro": "00336", "legenda": "Você escolhe o assunto que puxa com os dois."},
-        {"quadro": "00343", "legenda": "Kauã traduz a figueira de Jorge para o que a equipe vai fazer."},
-        {"quadro": "00349", "legenda": "Kauã quer tombar o comentário como patrimônio, e Jorge exige uma placa."}
+        {"quadro": "corporativo/00358", "legenda": "O café do andar, com a máquina de expresso no balcão."},
+        {"quadro": "corporativo/00360", "legenda": "Kauã mostra no celular o comentário que achou lendo o código."},
+        {"quadro": "corporativo/00362", "legenda": "Jorge assume a autoria do comentário e explica o porquê."},
+        {"quadro": "corporativo/00365", "legenda": "Você escolhe o assunto que puxa com os dois."},
+        {"quadro": "corporativo/00372", "legenda": "Kauã traduz a figueira de Jorge para o que a equipe vai fazer."},
+        {"quadro": "corporativo/00386", "legenda": "Kauã quer tombar o comentário como patrimônio, e Jorge exige uma placa."}
       ]
     },
     {
@@ -248,15 +248,15 @@
       "lugar": "republica",
       "sala": "Quarto da república",
       "texto": [
-        "Na volta, você repassa a rotina de 2013, o manual desatualizado e o técnico que esperou um dia por uma resposta. Nada disso estava num único documento: estava nos dados, no código e na cabeça das pessoas. No quarto, você sublinha uma frase de Valéria: 'Quando duas fontes discordam, aí tem pergunta boa.'",
+        "Em casa, na sexta à noite, você repassa a rotina de 2013, o manual desatualizado e o técnico que esperou um dia por uma resposta. Nada disso estava num único documento: estava nos dados, no código e na cabeça das pessoas. No quarto, você sublinha uma frase de Valéria: 'Quando duas fontes discordam, aí tem pergunta boa.'",
         "O celular vibra: Kauã mandou a foto do comentário 'NAO MEXER - JT 2010' numa moldura dourada, com uma plaquinha 'Patrimônio tombado'. Ele já mandou imprimir, e na segunda o quadro vai para a parede, ao lado do calendário da Ingrid. Antes de dormir, você abre a lista de contatos para ver quem ainda está online."
       ],
       "quadros": [
-        {"quadro": "00407", "legenda": "A república ao anoitecer, com a janela do seu quarto acesa."},
-        {"quadro": "00411", "legenda": "As anotações da entrevista: o episódio do Wellington, os 18% e as quatro colunas."},
-        {"quadro": "00417", "legenda": "Kauã mandou uma foto do comentário na moldura, e você pensa na resposta."},
-        {"quadro": "00418", "legenda": "Kauã não resiste a mais uma piada sobre o tombamento."},
-        {"quadro": "00421", "legenda": "Os contatos mostram quem está disponível para uma conversa antes de dormir."}
+        {"quadro": "00444", "legenda": "No quarto, você repassa o que descobriu na semana."},
+        {"quadro": "corporativo/00448", "legenda": "As anotações da entrevista: o episódio do Wellington, os 18% e as quatro colunas."},
+        {"quadro": "corporativo/00454", "legenda": "Kauã mandou uma foto do comentário na moldura, e você pensa na resposta."},
+        {"quadro": "corporativo/00455", "legenda": "Kauã não resiste a mais uma piada sobre o tombamento."},
+        {"quadro": "corporativo/00471", "legenda": "Os contatos mostram quem está disponível para uma conversa antes de dormir."}
       ],
       "objetos": [
         {"arte": "items/celular", "nome": "Celular"}
@@ -273,12 +273,12 @@
         "Kauã chega curioso e entra na lista de casos de uso, que mostra quem faz cada coisa: solicitante, atendente, supervisor e admin. Na hora do critério de aceitação, ele faz a pergunta que quase ninguém faz: e se o atendente, no fim do turno, tentar resolver sem escrever nada? À tarde, ele mostra o protótipo do cartão do chamado, e vocês passam uma hora lendo cada critério em voz alta."
       ],
       "quadros": [
-        {"quadro": "00434", "legenda": "Valéria volta ao chamado 48213 para lembrar por que a história existe."},
-        {"quadro": "00442", "legenda": "Os cinco casos de uso do Compasso, cada um com o seu ator."},
-        {"quadro": "00443", "legenda": "Kauã reconhece nos atores os perfis de acesso do sistema."},
-        {"quadro": "00469", "legenda": "Valéria pede o critério que diga como saber se a história ficou pronta."},
-        {"quadro": "00478", "legenda": "Kauã levanta um caso limite, e Valéria devolve a pergunta para você."},
-        {"quadro": "00488", "legenda": "O protótipo de Kauã mostra atendente, solução registrada e botão de reabrir."}
+        {"quadro": "corporativo/00484", "legenda": "Valéria volta ao chamado 48213 para lembrar por que a história existe."},
+        {"quadro": "corporativo/00492", "legenda": "Os cinco casos de uso do Compasso, cada um com o seu ator."},
+        {"quadro": "corporativo/00493", "legenda": "Kauã reconhece nos atores os perfis de acesso do sistema."},
+        {"quadro": "corporativo/00519", "legenda": "Valéria pede o critério que diga como saber se a história ficou pronta."},
+        {"quadro": "corporativo/00528", "legenda": "Kauã levanta um caso limite, e Valéria devolve a pergunta para você."},
+        {"quadro": "corporativo/00538", "legenda": "O protótipo de Kauã mostra atendente, solução registrada e botão de reabrir."}
       ],
       "objetos": [
         {"arte": "artifacts/co_farol_consulta", "nome": "Cartão de consulta do Compasso"}
@@ -312,12 +312,12 @@
         "Na mesa da janela, Jorge garante que o estrogonofe de quarta nunca falhou desde 2008, e Ingrid responde que ninguém abriu chamado, o que não quer dizer que não houve incidente. Ela conta a sexta de 2019 em que uma mudança pequena subiu às cinco da tarde sem plano de volta, e o post-mortem perguntou o que deixou o erro passar, não quem errou. Na volta, Jorge marca meia hora na sexta para mostrar o código da rotina das 72 horas, e Ingrid oferece pôr seu nome na lista do CAB como ouvinte."
       ],
       "quadros": [
-        {"quadro": "00497", "legenda": "O refeitório da torre na hora do almoço, com a equipe se dividindo em duas mesas."},
-        {"quadro": "00500", "legenda": "Você para com a bandeja na mão: duas mesas, duas companhias."},
-        {"quadro": "00501", "legenda": "Jorge e Ingrid dividem a mesa da janela e dão as boas-vindas."},
-        {"quadro": "00505", "legenda": "Hora de escolher o assunto da conversa com os dois."},
-        {"quadro": "00506", "legenda": "Ingrid conta, séria, a pior mudança que já viu subir."},
-        {"quadro": "00510", "legenda": "Na volta, Jorge convida você para ver o código da rotina de 72 horas."}
+        {"quadro": "corporativo/00558", "legenda": "O refeitório da torre na hora do almoço, com a equipe se dividindo em duas mesas."},
+        {"quadro": "corporativo/00561", "legenda": "Você para com a bandeja na mão: duas mesas, duas companhias."},
+        {"quadro": "corporativo/00562", "legenda": "Jorge e Ingrid dividem a mesa da janela e dão as boas-vindas."},
+        {"quadro": "corporativo/00566", "legenda": "Hora de escolher o assunto da conversa com os dois."},
+        {"quadro": "corporativo/00567", "legenda": "Ingrid conta, séria, a pior mudança que já viu subir."},
+        {"quadro": "corporativo/00571", "legenda": "Na volta, Jorge convida você para ver o código da rotina de 72 horas."}
       ],
       "escolha": {
         "pergunta": "A equipe se dividiu em duas mesas. Onde você senta?",
@@ -344,12 +344,12 @@
         "Você aponta o que falta no pedido de reabrir chamado e troca 'rápida' por números que Rosângela e Kauã leem igual. Quando duas regras brigam, o bloqueio de chamados sem descrição e a rotina das 72 horas, o conflito vai para Rosângela, dona da regra. Ela mantém a rotina, com uma frase padrão no campo Solução e 'sistema' como autor na trilha. Um chatbot com avatar 3D, sugestão de Kauã, é cortado, e você escreve com as suas palavras o requisito que Edson pediu."
       ],
       "quadros": [
-        {"quadro": "00517", "legenda": "Ingrid conduz a inspeção de requisitos com Valéria ao lado."},
-        {"quadro": "00520", "legenda": "O checklist de Ingrid: cinco perguntas para cada requisito."},
-        {"quadro": "00536", "legenda": "Duas regras, uma nova e outra herdada do SGC, não podem valer juntas."},
-        {"quadro": "00544", "legenda": "A resposta de Rosângela chega por mensagem, com uma exigência."},
-        {"quadro": "00558", "legenda": "O pedido do Edson vira texto: você escreve o requisito com as suas palavras."},
-        {"quadro": "00566", "legenda": "Ao fim da tarde, Ingrid resume o que a inspeção fez com o documento."}
+        {"quadro": "corporativo/00581", "legenda": "Ingrid conduz a inspeção de requisitos com Valéria ao lado."},
+        {"quadro": "corporativo/00584", "legenda": "O checklist de Ingrid: cinco perguntas para cada requisito."},
+        {"quadro": "corporativo/00600", "legenda": "Duas regras, uma nova e outra herdada do SGC, não podem valer juntas."},
+        {"quadro": "corporativo/00608", "legenda": "A resposta de Rosângela chega por mensagem, com uma exigência."},
+        {"quadro": "corporativo/00622", "legenda": "O pedido do Edson vira texto: você escreve o requisito com as suas palavras."},
+        {"quadro": "corporativo/00630", "legenda": "Ao fim da tarde, Ingrid resume o que a inspeção fez com o documento."}
       ],
       "escolha": {
         "pergunta": "O documento tem duas regras que brigam: o bloqueio de chamados sem descrição (RF-03) e a rotina das 72 horas herdada do SGC (RN-07). O que fazer?",
@@ -376,15 +376,15 @@
       "lugar": "republica",
       "sala": "Ônibus e quarto da república",
       "texto": [
-        "Sexta às sete da noite, o ônibus anda devagar pela avenida, e você consegue lugar na janela. No celular, relê o rascunho do requisito de reabrir chamado, escrito na quinta. Algumas palavras você trocaria, mas a ideia está lá: quem reabre, por quê, e o que a pessoa vê depois.",
-        "Em casa, você escreve na primeira página da semana três perguntas para usar em qualquer requisito: falta alguma coisa? Tem duas leituras? Briga com outra regra? À noite, Jorge manda no grupo da equipe uma foto do lançamento do SGC, em 2008, e comenta o cabelo que tinha na época. A semana pesou, mas foi boa, e você abre os contatos para ver quem ainda está acordado."
+        "Sexta à noite, em casa, você relê o rascunho do requisito de reabrir chamado, escrito na quinta. Algumas palavras você trocaria, mas a ideia está lá: quem reabre, por quê, e o que a pessoa vê depois.",
+        "Você escreve na primeira página da semana três perguntas para usar em qualquer requisito: falta alguma coisa? Tem duas leituras? Briga com outra regra? À noite, Jorge manda no grupo da equipe uma foto do lançamento do SGC, em 2008, e comenta o cabelo que tinha na época. A semana pesou, mas foi boa, e você abre os contatos para ver quem ainda está acordado."
       ],
       "quadros": [
-        {"quadro": "00623", "legenda": "O ônibus urbano da sexta à noite, debaixo de chuva."},
-        {"quadro": "00629", "legenda": "No quarto, você resume a semana em três perguntas sobre requisitos."},
-        {"quadro": "00636", "legenda": "Jorge mandou uma foto de 2008 no grupo, e você decide o que responder."},
-        {"quadro": "00637", "legenda": "Jorge responde na hora, com mais histórias da foto."},
-        {"quadro": "00646", "legenda": "A lista de contatos, com o nível de amizade de cada colega."}
+        {"quadro": "00689", "legenda": "Em casa, você reabre o rascunho que escreveu na quinta."},
+        {"quadro": "corporativo/00693", "legenda": "No quarto, você resume a semana em três perguntas sobre requisitos."},
+        {"quadro": "corporativo/00700", "legenda": "Jorge mandou uma foto de 2008 no grupo, e você decide o que responder."},
+        {"quadro": "corporativo/00701", "legenda": "Jorge responde na hora, com mais histórias da foto."},
+        {"quadro": "corporativo/00713", "legenda": "A lista de contatos, com o nível de amizade de cada colega."}
       ],
       "objetos": [
         {"arte": "items/celular", "nome": "Celular"}
@@ -418,12 +418,12 @@
         "No diagrama, Ingrid explica a trilha de auditoria: uma tabela de histórico só de inclusão, onde ninguém altera nem apaga. À tarde, Edson aparece de colete para pedir o aviso por WhatsApp já na primeira entrega. Kauã explica o que isso exige, um contrato com provedor oficial, parecer do jurídico e teste de segurança, e os dois olham para você para saber como conduzir."
       ],
       "quadros": [
-        {"quadro": "00654", "legenda": "Kauã chega animado com a proposta que desenhou no fim de semana."},
-        {"quadro": "00661", "legenda": "Três caminhos para o Compasso e a pergunta de Valéria sobre qual escolher."},
-        {"quadro": "00671", "legenda": "O diagrama de Valéria: SGC, camada tradutora, histórico e o módulo Compasso."},
-        {"quadro": "00685", "legenda": "Kauã entendeu o motivo, mas a ideia que desenhou ainda pesa."},
-        {"quadro": "00697", "legenda": "Edson e Kauã esperam o que você vai propor para o pedido de WhatsApp."},
-        {"quadro": "00717", "legenda": "Edson aceita o acordo escrito no quadro e Kauã vai colar o texto no wiki."}
+        {"quadro": "corporativo/00730", "legenda": "Kauã chega animado com a proposta que desenhou no fim de semana."},
+        {"quadro": "corporativo/00737", "legenda": "Três caminhos para o Compasso e a pergunta de Valéria sobre qual escolher."},
+        {"quadro": "corporativo/00748", "legenda": "O diagrama de Valéria: SGC, camada tradutora, histórico e o módulo Compasso."},
+        {"quadro": "corporativo/00762", "legenda": "Kauã entendeu o motivo, mas a ideia que desenhou ainda pesa."},
+        {"quadro": "corporativo/00788", "legenda": "Edson e Kauã esperam o que você vai propor para o pedido de WhatsApp."},
+        {"quadro": "corporativo/00794", "legenda": "Edson aceita o acordo escrito no quadro e Kauã vai colar o texto no wiki."}
       ],
       "objetos": [
         {"arte": "artifacts/co_farol_arquitetura", "nome": "Diagrama do Compasso"}
@@ -461,12 +461,12 @@
         "No meio da festa, Jorge anuncia que se aposenta em março. Ingrid pergunta o que será das rotinas noturnas do SGC, que não estão em documento nenhum, e Valéria dá nome ao problema: fator ônibus, ou seja, o que vai embora junto com uma pessoa que sai. Jorge admite que está tudo na cabeça dele e que isso é um risco, e você propõe uma homenagem."
       ],
       "quadros": [
-        {"quadro": "00774", "legenda": "Valéria descobre na intranet o aniversário de casa que Jorge não contou."},
-        {"quadro": "00779", "legenda": "Valéria, Ingrid e Kauã dividem as tarefas da surpresa."},
-        {"quadro": "00781", "legenda": "Jorge entra e encontra o andar enfeitado, com bolo no balcão."},
-        {"quadro": "00790", "legenda": "O anúncio de Jorge deixa a equipe séria no meio da festa."},
-        {"quadro": "00792", "legenda": "Você precisa propor uma homenagem que também proteja o que Jorge sabe."},
-        {"quadro": "00796", "legenda": "Kauã quer logo o bolo, com a parte da Solução vazia intacta."}
+        {"quadro": "corporativo/00860", "legenda": "Valéria descobre na intranet o aniversário de casa que Jorge não contou."},
+        {"quadro": "corporativo/00865", "legenda": "Valéria, Ingrid e Kauã dividem as tarefas da surpresa."},
+        {"quadro": "corporativo/00867", "legenda": "Jorge entra e encontra o andar enfeitado, com bolo no balcão."},
+        {"quadro": "corporativo/00876", "legenda": "O anúncio de Jorge deixa a equipe séria no meio da festa."},
+        {"quadro": "corporativo/00880", "legenda": "Você precisa propor uma homenagem que também proteja o que Jorge sabe."},
+        {"quadro": "corporativo/00884", "legenda": "Kauã quer logo o bolo, com a parte da Solução vazia intacta."}
       ],
       "escolha": {
         "pergunta": "Jorge acabou de dizer que se aposenta em março. Que homenagem você propõe?",
@@ -497,12 +497,12 @@
         "Jorge confessa o que tira o seu sono: a carga de 200 mil descrições antigas do SGC, com texto de 2008, colagens do Word e campos de 4 mil caracteres. A equipe combina um ensaio numa cópia de produção, com critério de parada e script de reversão. Na quarta à noite, Ingrid projeta o registro do ensaio na parede, e vocês comparam duas formas de voltar atrás."
       ],
       "quadros": [
-        {"quadro": "00808", "legenda": "Valéria abre a semana com o calendário de mudanças e a janela de sábado."},
-        {"quadro": "00812", "legenda": "Kauã traz notícias sobre o aviso por WhatsApp do Edson."},
-        {"quadro": "00817", "legenda": "No plano da entrega, cada cartão ocupa uma das duas vagas disponíveis."},
-        {"quadro": "00830", "legenda": "Você decide como tratar o risco da carga do histórico."},
-        {"quadro": "00846", "legenda": "Quarta à noite, Ingrid e você revisam o registro do ensaio da carga."},
-        {"quadro": "00857", "legenda": "Ingrid pede que você escolha qual reversão entra no roteiro da janela."}
+        {"quadro": "corporativo/00902", "legenda": "Valéria abre a semana com o calendário de mudanças e a janela de sábado."},
+        {"quadro": "corporativo/00906", "legenda": "Kauã traz notícias sobre o aviso por WhatsApp do Edson."},
+        {"quadro": "corporativo/00911", "legenda": "No plano da entrega, cada cartão ocupa uma das duas vagas disponíveis."},
+        {"quadro": "corporativo/00924", "legenda": "Você decide como tratar o risco da carga do histórico."},
+        {"quadro": "corporativo/00955", "legenda": "Quarta à noite, Ingrid e você revisam o registro do ensaio da carga."},
+        {"quadro": "corporativo/00966", "legenda": "Ingrid pede que você escolha qual reversão entra no roteiro da janela."}
       ],
       "escolha": {
         "pergunta": "Jorge está preocupado com a carga de 200 mil descrições antigas. Como tratar o risco?",
@@ -533,14 +533,14 @@
         "Vocês registram o problema para outra rodada, porque o fuso não está na RFC, e a mudança da regra cabe em poucas linhas. Na bancada você compara o fechamento antigo com a mudança, e uma matriz liga cada critério a um requisito e a um teste. À tarde, Kauã pede revisão do pull request da tela de consulta, e depois Jorge devolve a revisão do seu: dar ao teste um nome que diga o comportamento e lembrar que três espaços já enganaram a validação do SGC em 2011."
       ],
       "quadros": [
-        {"quadro": "00913", "legenda": "Jorge e Kauã dividem com você a mudança do fechamento."},
-        {"quadro": "00919", "legenda": "Três caminhos para começar a mudança no coração do fechamento."},
-        {"quadro": "00934", "legenda": "Jorge lembra que em 2015 ninguém registrou a reclamação sobre o fuso do Norte."},
-        {"quadro": "00942", "legenda": "Na bancada, você compara o fechamento antigo com a mudança em três chamados."},
-        {"quadro": "00948", "legenda": "A matriz liga cada critério a um requisito e a um teste."},
-        {"quadro": "00954", "legenda": "Na homologação, o 48213 aparece em atendimento, com a solução vazia."},
-        {"quadro": "00956", "legenda": "No pull request de Kauã, os testes estão verdes e você precisa comentar."},
-        {"quadro": "00973", "legenda": "Na homologação, o 48213 mostra a solução e o teste de três espaços é recusado."}
+        {"quadro": "corporativo/01038", "legenda": "Jorge e Kauã dividem com você a mudança do fechamento."},
+        {"quadro": "corporativo/01044", "legenda": "Três caminhos para começar a mudança no coração do fechamento."},
+        {"quadro": "corporativo/01059", "legenda": "Jorge lembra que em 2015 ninguém registrou a reclamação sobre o fuso do Norte."},
+        {"quadro": "corporativo/01067", "legenda": "Na bancada, você compara o fechamento antigo com a mudança em três chamados."},
+        {"quadro": "corporativo/01073", "legenda": "A matriz liga cada critério a um requisito e a um teste."},
+        {"quadro": "corporativo/01079", "legenda": "Na homologação, o 48213 aparece em atendimento, com a solução vazia."},
+        {"quadro": "corporativo/01081", "legenda": "No pull request de Kauã, os testes estão verdes e você precisa comentar."},
+        {"quadro": "corporativo/01098", "legenda": "Na homologação, o 48213 mostra a solução e o teste de três espaços é recusado."}
       ],
       "escolha": {
         "pergunta": "No pull request de Kauã, a tela bloqueia o botão Resolver com descrição vazia e todos os testes passam. Que comentário você faz?",
@@ -561,6 +561,64 @@
       }
     },
     {
+      "id": "corporativo-co_16b_incidente",
+      "semana": 6,
+      "titulo": "Foi o Edson que ligou?",
+      "lugar": "torre_vertice",
+      "sala": "Escritório do Compasso",
+      "texto": [
+        "São 7h10, e a conta de Edson copia a agenda da empresa. Só que Edson está numa subestação, com um sanduíche na mão. Alguém ligou de madrugada, fingiu ser ele e ganhou uma senha nova.",
+        "Kauã quer desligar tudo. Jorge pede para fechar a porta e deixar a luz acesa: tirar o invasor sem derrubar a central nem apagar o registro. Resolvido o incidente, falta decidir quem precisa saber e que regra impede a próxima ligação."
+      ],
+      "quadros": [
+        {
+          "quadro": "01106",
+          "legenda": "Quatro mil nomes saíram desde as 3h40."
+        },
+        {
+          "quadro": "01110",
+          "legenda": "Jorge segura a pressa de Kauã pelo telefone."
+        },
+        {
+          "quadro": "01113",
+          "legenda": "Você distribui as tarefas da primeira hora."
+        },
+        {
+          "quadro": "01115",
+          "legenda": "Edson confirma que não ligou para ninguém."
+        },
+        {
+          "quadro": "01131",
+          "legenda": "Valéria pergunta o que dizer, e para quem."
+        },
+        {
+          "quadro": "01145",
+          "legenda": "A regra precisa funcionar às três da manhã."
+        },
+        {
+          "quadro": "01150",
+          "legenda": "Sem confirmação, o chamado espera."
+        }
+      ],
+      "escolha": {
+        "pergunta": "O que Valéria diz, e para quem?",
+        "opcoes": [
+          {
+            "texto": "Esperar a investigação terminar, para não assustar ninguém com informação pela metade.",
+            "efeito": "Às dez, um técnico recebe a ligação de alguém que sabe o nome dele, o setor e o chefe. Ele conversa por dez minutos."
+          },
+          {
+            "texto": "Avisar agora quem decide, com o que já se sabe e o que ainda falta saber.",
+            "efeito": "O aviso sai em quatro linhas para a encarregada de dados, o jurídico e a diretoria."
+          },
+          {
+            "texto": "Escrever no grupo geral: \"A conta do Edson foi invadida, troquem a senha.\"",
+            "efeito": "O prédio inteiro liga para a central no horário de pico, e Edson vira assunto no elevador."
+          }
+        ]
+      }
+    },
+    {
       "id": "corporativo-co_17_testes_seguranca",
       "semana": 7,
       "titulo": "O teste pelo lado do não",
@@ -571,14 +629,14 @@
         "Nesse dia, Kauã encontra no repositório a senha do usuário de integração, marcada como 'provisório' desde 2012, e Ingrid pede calma e um relato sem procurar culpados. Na quarta, Neusa e Paulo testam o Compasso na central, e Rosângela aprova, com a condição de treinar a equipe antes da janela. Na quinta, Ingrid volta do CAB com a mudança aprovada: janela de sábado, da meia-noite às quatro, e nenhuma pergunta."
       ],
       "quadros": [
-        {"quadro": "01037", "legenda": "Ingrid e Kauã dividem os seis blocos do plano de testes."},
-        {"quadro": "01043", "legenda": "A trilha de auditoria mostra quem pode ler o quê, por perfil."},
-        {"quadro": "01068", "legenda": "Ingrid pede calma depois que Kauã encontra a senha esquecida no arquivo."},
-        {"quadro": "01069", "legenda": "Você escolhe como relatar a senha que está no repositório."},
-        {"quadro": "01079", "legenda": "Na central, Rosângela separa Neusa e Paulo e quarenta minutos para o teste."},
-        {"quadro": "01083", "legenda": "Rosângela confere se o modelo de descrição cabe no tempo de cada atendimento."},
-        {"quadro": "01085", "legenda": "Rosângela vê 'sistema' como autor na trilha e lembra da planilha de 2021."},
-        {"quadro": "01090", "legenda": "Ingrid volta do CAB com o tablet e a janela de sábado aprovada."}
+        {"quadro": "corporativo/01286", "legenda": "Ingrid e Kauã dividem os seis blocos do plano de testes."},
+        {"quadro": "corporativo/01292", "legenda": "A trilha de auditoria mostra quem pode ler o quê, por perfil."},
+        {"quadro": "corporativo/01317", "legenda": "Ingrid pede calma depois que Kauã encontra a senha esquecida no arquivo."},
+        {"quadro": "corporativo/01318", "legenda": "Você escolhe como relatar a senha que está no repositório."},
+        {"quadro": "corporativo/01328", "legenda": "Na central, Rosângela separa Neusa e Paulo e quarenta minutos para o teste."},
+        {"quadro": "corporativo/01332", "legenda": "Rosângela confere se o modelo de descrição cabe no tempo de cada atendimento."},
+        {"quadro": "corporativo/01334", "legenda": "Rosângela vê 'sistema' como autor na trilha e lembra da planilha de 2021."},
+        {"quadro": "corporativo/01339", "legenda": "Ingrid volta do CAB com o tablet e a janela de sábado aprovada."}
       ],
       "objetos": [
         {"arte": "artifacts/co_farol_auditoria", "nome": "Trilha de auditoria do Compasso"}
@@ -612,14 +670,14 @@
         "Às 2h10, a validação acusa registros com caractere quebrado, e o critério de parada, zero registro corrompido, não é cumprido. Kauã, que escreveu o script da carga, anda de um lado para o outro, e Ingrid quer ouvir o que você faria. O Compasso é ligado às 3h52, e na segunda você conduz a conversa com Rosângela e Edson: as ligações de cobrança de andamento, antes 18% da central, já caíram, e Edson reabre pelo celular o chamado do Wellington, que voltou a perder a VPN."
       ],
       "quadros": [
-        {"quadro": "01212", "legenda": "Valéria e Ingrid na sala de guerra, de olho no roteiro e nos monitores."},
-        {"quadro": "01219", "legenda": "O rack bege da Tia Neide pisca no canto, de plantão com todo mundo."},
-        {"quadro": "01227", "legenda": "Jorge, Ingrid e Kauã encaram a carga que passou do critério de parada."},
-        {"quadro": "01231", "legenda": "Faltam menos de duas horas de janela, e você precisa decidir."},
-        {"quadro": "01245", "legenda": "Kauã assume a culpa pelo script e não consegue ficar parado."},
-        {"quadro": "01252", "legenda": "Ingrid e Jorge encerram o registro da mudança às 4h15."},
-        {"quadro": "01257", "legenda": "Na segunda, Rosângela abre a reunião com o número que a central esperava."},
-        {"quadro": "01261", "legenda": "O chamado do Wellington volta a Em atendimento, com a solução anterior guardada."}
+        {"quadro": "corporativo/01509", "legenda": "Valéria e Ingrid na sala de guerra, de olho no roteiro e nos monitores."},
+        {"quadro": "corporativo/01516", "legenda": "O rack bege da Tia Neide pisca no canto, de plantão com todo mundo."},
+        {"quadro": "corporativo/01524", "legenda": "Jorge, Ingrid e Kauã encaram a carga que passou do critério de parada."},
+        {"quadro": "corporativo/01528", "legenda": "Faltam menos de duas horas de janela, e você precisa decidir."},
+        {"quadro": "corporativo/01542", "legenda": "Kauã assume a culpa pelo script e não consegue ficar parado."},
+        {"quadro": "corporativo/01549", "legenda": "Ingrid e Jorge encerram o registro da mudança às 4h15."},
+        {"quadro": "corporativo/01554", "legenda": "Na segunda, Rosângela abre a reunião com o número que a central esperava."},
+        {"quadro": "corporativo/01558", "legenda": "O chamado do Wellington volta a Em atendimento, com a solução anterior guardada."}
       ],
       "escolha": {
         "pergunta": "A carga do histórico não passou no critério de parada e faltam menos de duas horas de janela. O que fazer?",

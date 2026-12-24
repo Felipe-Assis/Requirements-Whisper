@@ -2,6 +2,47 @@
   "lide": "Depois da última entrega, você volta para o quarto onde tudo começou. O que mudou nele depende do que você viveu.",
   "cenas": [
     {
+      "id": "final-retro",
+      "semana": 8,
+      "titulo": "As oito semanas, passadas a limpo",
+      "lugar": "republica",
+      "luz": "noite",
+      "texto": [
+        "Antes de ir embora, você ouve de alguém da equipe o que vem depois do estágio e vive uma última cena fora dele. Em seguida, seis quadros recontam a partida: as ilustrações que você viu, as conquistas, os números e as pessoas que ficaram por perto.",
+        "O último dá uma letra, de D a S+, e três ideias para outra partida. O álbum guarda os finais que você já encontrou."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/fin_saude_cheio_1.png",
+          "legenda": "As semanas em imagens, só com o que você viveu."
+        },
+        {
+          "quadro": "suites/fin_saude_cheio_cena.png",
+          "legenda": "Emily traz um convite, e você escolhe como responder."
+        },
+        {
+          "quadro": "suites/fin_saude_cheio_2.png",
+          "legenda": "As conquistas da partida. As silhuetas esperam por outra."
+        },
+        {
+          "quadro": "suites/fin_saude_cheio_3.png",
+          "legenda": "A sua jornada em números."
+        },
+        {
+          "quadro": "suites/fin_saude_cheio_4.png",
+          "legenda": "Quem ficou por perto."
+        },
+        {
+          "quadro": "suites/fin_saude_cheio_6.png",
+          "legenda": "A letra, os pontos e três ideias para outra partida."
+        },
+        {
+          "quadro": "suites/fin_saude_cheio_album.png",
+          "legenda": "No álbum, os finais que faltam deixam uma pista."
+        }
+      ]
+    },
+    {
       "id": "final-epilogo",
       "semana": 8,
       "titulo": "Oito semanas depois",
@@ -14,15 +55,14 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/01229",
+          "quadro": "saude/01574",
           "legenda": "O quarto à noite, com o mural, o celular e o notebook ao alcance."
         },
         {
-          "quadro": "saude/01230",
-          "legenda": "O resumo reúne conquistas, registros e as decisões que você tomou."
+          "quadro": "saude/01573", "legenda": "Um dos quadros finais traz os números da jornada: decisões, registros e conquistas."
         },
         {
-          "quadro": "saude/01232",
+          "quadro": "saude/01575",
           "legenda": "No escuro, outra vaga aparece na tela do celular."
         }
       ]
@@ -40,6 +80,74 @@
     {
       "cg": "c3",
       "texto": "Corporativo: Valéria e Kauã atravessam a madrugada da implantação."
+    }
+  ],
+  "desfechos": [
+    {
+      "titulo": "No trabalho",
+      "texto": "Depende da entrega e da letra.",
+      "itens": [
+        [
+          "Convite para ficar",
+          "A equipe pede a sua contratação. Entrega consistente e letra A ou maior."
+        ],
+        [
+          "Estágio renovado",
+          "Mais um período. Entrega consistente com B ou C, ou com pontos em aberto e B ou maior."
+        ],
+        [
+          "Mais um ciclo, com mentoria",
+          "Você segue na equipe, com acompanhamento toda semana."
+        ],
+        [
+          "Despedida com plano de correção",
+          "O estágio termina com falha crítica ou sem demonstração, e você leva um plano do que corrigir primeiro."
+        ]
+      ]
+    },
+    {
+      "titulo": "Na vida",
+      "texto": "Combina com qualquer final de trabalho.",
+      "itens": [
+        [
+          "Com Joice",
+          "O namoro aceito pelos dois."
+        ],
+        [
+          "Amizade com Joice",
+          "A resposta dada no encontro, ou uma amizade com três encontros."
+        ],
+        [
+          "A turma",
+          "Amizade alta com a equipe e dois favores concluídos."
+        ],
+        [
+          "Foco no trabalho",
+          "Você fecha as semanas no seu ritmo."
+        ]
+      ]
+    },
+    {
+      "titulo": "A letra",
+      "texto": "São 100 pontos. O namoro não vale nenhum.",
+      "itens": [
+        [
+          "S+, a partir de 95",
+          "Com entrega consistente."
+        ],
+        [
+          "S, 85 · A, 70",
+          "Sem falha crítica."
+        ],
+        [
+          "B, 55",
+          "O máximo para quem entrega com falha crítica."
+        ],
+        [
+          "C, 40 · D",
+          "O começo está registrado."
+        ]
+      ]
     }
   ]
 }

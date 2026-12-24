@@ -43,8 +43,7 @@
 <a href="#cidade">Mapa e navegação</a>
 <a href="#elenco">Personagens</a>
 <a href="#mecanicas">Mecânicas</a>
-<a href="#novidades">Novidades</a>
-<a href="#favores">16 favores</a>
+<a href="#favores">Favores</a>
 <a href="#arte">Direção de arte</a>
 <a href="#audio-producao">Música e som</a>
 <a href="#blueprint">Blueprint</a>
@@ -54,10 +53,10 @@
 <section id="historia" class="guide-section">
 <figure class="atlas-capa"><a href="guia.html"><img src="guia/capa.webp" alt="Joice e Emily conversam numa varanda florida, com a cidade e a baía ao fundo"></a>
 <figcaption><a href="guia.html">Abrir o guia visual</a> para acompanhar a história pelas cenas do jogo. Esta página reúne as regras, as tabelas e as fontes.</figcaption></figure>
-<p class="eyebrow">Guia do jogo · 1.8.2 · revisão de 12 de dezembro de 2026</p>
+<p class="eyebrow">Guia do jogo · 1.8.2 · 24 de dezembro de 2026</p>
 <h1>O estágio, as pessoas<br>e a cidade.</h1>
 <p class="lead">Oito semanas para descobrir o que um software precisa fazer — e aprender a trabalhar com quem vai usá-lo.</p>
-<p>The Requirements Whisperer é uma visual novel educacional em português. Você é estudante universitário e escolhe um estágio: um sistema clínico, um app financeiro ou um módulo corporativo. O trabalho passa por entrevistas, requisitos, especificação, arquitetura, planejamento, código, testes e entrega. As escolhas mudam o que fica registrado, o que foi demonstrado e os vínculos com as pessoas.</p>
+<p>The Requirements Whisperer é uma visual novel educacional em português. Você é estudante universitário e escolhe um estágio: um sistema clínico, um app financeiro ou um módulo corporativo. O trabalho passa por entrevistas, requisitos, especificação, arquitetura, planejamento, código, testes e entrega. As escolhas mudam o que fica registrado, o que foi demonstrado e os vínculos com as pessoas. No fim, uma <a href="#ranking">retrospectiva</a> junta as oito semanas, e cada partida termina com um final de carreira e um de vida.</p>
 <p>No quarto da República das Amendoeiras, recolha notebook e celular, prepare o kit e preencha o currículo. O nome é opcional; Alex é usado quando fica vazio. A vaga define a história profissional. O mapa abre nos intervalos, e o notebook conserva o percurso. Cada partida percorre uma rota até seu encerramento e o epílogo compartilhado.</p>
 <p>
 <strong>Como consultar:</strong> comece pelas rotas e mecânicas; abra uma ficha para o percurso cena a cena. Use a galeria por lugar para ampliar fundos, objetos e personagens. As referências de fonte permitem conferir regras e recursos. Este HTML é um guia offline: suas demonstrações não executam o jogo nem alteram saves.</p>
@@ -66,7 +65,7 @@
 <p><strong>Spoilers por escolha.</strong> O percurso cena a cena de cada rota, a lista de conquistas e os desfechos ficam em blocos recolhidos. Cada bloco só se abre quando você pede. As conquistas que você ainda não obteve também ficam ocultas dentro do jogo, no notebook.</p>
 <ul>
 <li><a href="#rotas">Três rotas</a> e <a href="#finais-conquistas">finais, conquistas e opcionais</a>: o que acontece e o que muda o resultado.</li>
-<li><a href="#cidade">Mapa</a>, <a href="#elenco">elenco e onde encontrar cada pessoa</a>, <a href="#mecanicas">mecânicas</a> e <a href="#novidades">novidades desta revisão</a>: o que fazer no jogo.</li>
+<li><a href="#cidade">Mapa</a>, <a href="#elenco">elenco e onde encontrar cada pessoa</a>, <a href="#mecanicas">mecânicas</a> e <a href="#jogos-dentro-das-cenas">jogos dentro das cenas</a>: o que fazer no jogo.</li>
 <li><a href="#favores">Favores</a>, <a href="#arte">arte</a> e <a href="#audio-producao">som</a>: acervo consultável, com imagens e sons locais.</li>
 <li><a href="#cobertura">Cobertura</a>: fonte de cada eixo, o que o guia enumera e o que ele não enumera.</li>
 </ul>
@@ -92,7 +91,7 @@
 <ol id="timeline-weeks" class="timeline-weeks" aria-label="Percurso de oito semanas"></ol>
 <noscript><p>Ative JavaScript para escolher a rota e abrir os marcadores. Os <a href="../roteiros/README.md">roteiros em Markdown</a> e os percursos abaixo continuam disponíveis sem JavaScript.</p></noscript>
 <div class="timeline-ending"><h3>Entrega → avaliação → epílogo</h3><p>A campanha reconverge no encerramento, conservando suas consequências. A entrega pode estar consistente, com pendências, exigir revisão ou ainda não ter avaliação. Aprendizagem e relações são dimensões separadas. O epílogo recupera somente o que aconteceu e oferece recomeçar, créditos ou sair.</p></div>
-<article id="timeline-capacity" class="timeline-capacity"><h3>O que pode ficar de fora de uma partida</h3><p><strong>Uma partida não mostra todas as alternativas.</strong> A vaga exclui duas campanhas; a mesa escolhida exclui as outras conversas daquele almoço; preferir encontros fora da casa de Joice conserva esse limite; recusar um favor bloqueia suas próximas etapas. Nas bancadas, muitas configurações podem ser revistas, mas a primeira tentativa e a versão publicada não são apagadas por isso.</p><p><strong>As janelas também excluem.</strong> Preparar a Mostra e a Prova exige semana 3; o evento da Mostra acontece na 4. Segundo passeio e seleção de Campus pelo avesso e remarcação da Copa exigem a 6. Feira só na 7. Adiar não estende uma janela além da semana 8. As noites de terça e quinta não oferecem os favores do bloco principal.</p><div id="timeline-feasibility"><p><strong>Não é possível concluir os 16 favores na mesma campanha.</strong> O limite vem do calendário, mesmo antes de procurar uma sequência perfeita: as atividades mínimas até as quinze conclusões somam <strong>1.050 minutos</strong>, já usando o retrato curto e o relato do concurso no lugar do evento. Confirmar o concurso também exige o encontro de Joice na semana 6, mais <strong>30 minutos</strong>. Os deslocamentos necessários fazem essa base de 1.080 minutos ultrapassar os blocos disponíveis.</p><div class="table-wrap"><table class="source-table"><caption>Limite superior do tempo disponível e limite inferior do tempo necessário · semanas 3–8</caption><thead><tr><th scope="col">Rota</th><th scope="col">Máximo disponível</th><th scope="col">Mínimo necessário</th><th scope="col">Resultado</th></tr></thead><tbody><tr><th scope="row">Saúde</th><td>1.260 min</td><td>1.080 + pelo menos 185 de viagem = 1.265 min</td><td>Excede em pelo menos 5 min</td></tr><tr><th scope="row">Startup</th><td>1.200 min</td><td>1.080 + pelo menos 160 de viagem = 1.240 min</td><td>Excede em pelo menos 40 min</td></tr><tr><th scope="row">Corporativo</th><td>1.080 min</td><td>1.080 min de atividade e encontro, mais deslocamentos obrigatórios</td><td>Não sobra tempo para viajar</td></tr></tbody></table></div><p>São limites favoráveis ao jogador: não são agendas realizáveis. Energia baixa, hora extra, espera entre semanas e outros encontros só acrescentam restrições. As noites de terça e quinta não oferecem favores e não ampliam esse teto. Concluir um favor também não significa ter visto todos os seus retornos, presentes, sessões ou escolhas.</p><p><strong>Aceitar ou iniciar quinze histórias é uma pergunta diferente.</strong> Esta conta prova a impossibilidade das quinze conclusões na mesma campanha; não define o máximo de aceites nem uma combinação ideal. A <a href="../roteiros/alcance-e-ramificacoes.md">matriz de alcance e ramificações</a> detalha a prova e as exclusões. Para planejar um recorte, consulte o <a href="../roteiros/favores/README.md">calendário e os pré-requisitos dos favores</a>.</p></div><p>Para expansão, registre cada novo marcador com entrada, janela, custo, escolha, consequência e retorno. Um requisito “pode acontecer na semana 6” só é alcançável se a agenda permitir chegar e realizar a ação naquela semana.</p></article>
+<article id="timeline-capacity" class="timeline-capacity"><h3>O que pode ficar de fora de uma partida</h3><p><strong>Uma partida não mostra todas as alternativas.</strong> A vaga exclui duas campanhas; a mesa escolhida exclui as outras conversas daquele almoço; preferir encontros fora da casa de Joice conserva esse limite; recusar um favor bloqueia suas próximas etapas. Nas bancadas, muitas configurações podem ser revistas, mas a primeira tentativa e a versão publicada não são apagadas por isso.</p><p><strong>As janelas também excluem.</strong> Preparar a Mostra e a Prova exige semana 3; o evento da Mostra acontece na 4. Segundo passeio e seleção de Campus pelo avesso e remarcação da Copa exigem a 6. Feira só na 7. Adiar não estende uma janela além da semana 8. As noites de terça e quinta não oferecem os favores do bloco principal.</p><div id="timeline-feasibility"><p><strong>Não é possível concluir os 20 favores na mesma campanha.</strong> O limite vem do calendário, mesmo antes de procurar uma sequência perfeita: quinze deles já somam no mínimo <strong>1.050 minutos</strong>, já usando o retrato curto e o relato do concurso no lugar do evento. Confirmar o concurso também exige o encontro de Joice na semana 6, mais <strong>30 minutos</strong>. Os deslocamentos necessários fazem essa base de 1.080 minutos ultrapassar os blocos disponíveis. Os outros cinco favores pedem até 605 minutos a mais, somando todas as etapas.</p><div class="table-wrap"><table class="source-table"><caption>Tempo disponível e tempo mínimo para quinze favores · semanas 3–8</caption><thead><tr><th scope="col">Rota</th><th scope="col">Máximo disponível</th><th scope="col">Mínimo necessário</th><th scope="col">Resultado</th></tr></thead><tbody><tr><th scope="row">Saúde</th><td>1.260 min</td><td>1.080 + pelo menos 185 de viagem = 1.265 min</td><td>Excede em pelo menos 5 min</td></tr><tr><th scope="row">Startup</th><td>1.200 min</td><td>1.080 + pelo menos 160 de viagem = 1.240 min</td><td>Excede em pelo menos 40 min</td></tr><tr><th scope="row">Corporativo</th><td>1.080 min</td><td>1.080 min de atividade e encontro, mais deslocamentos obrigatórios</td><td>Não sobra tempo para viajar</td></tr></tbody></table></div><p>São limites favoráveis ao jogador: não são agendas realizáveis. Energia baixa, hora extra, espera entre semanas e outros encontros só acrescentam restrições. As noites de terça e quinta não oferecem favores e não ampliam esse teto. Concluir um favor também não significa ter visto todos os seus retornos, presentes, sessões ou escolhas.</p><p><strong>Aceitar ou iniciar todas as histórias é uma pergunta diferente.</strong> Esta conta vale para as conclusões na mesma campanha; não define o máximo de aceites nem uma combinação ideal. A <a href="../roteiros/alcance-e-ramificacoes.md">matriz de alcance e ramificações</a> detalha a prova e as exclusões. Para planejar um recorte, consulte o <a href="../roteiros/favores/README.md">calendário e os pré-requisitos dos favores</a>.</p></div><p>Para expansão, registre cada novo marcador com entrada, janela, custo, escolha, consequência e retorno. Um requisito “pode acontecer na semana 6” só é alcançável se a agenda permitir chegar e realizar a ação naquela semana.</p></article>
 <div class="source-links"><a href="../roteiros/README.md">Todos os roteiros e ramos</a><a href="../guia/balanceamento.md">Densidade e limites das contagens</a><a href="../guia/cidade.md">Viagens, salas e relógio</a></div>
 </section>
 <section id="rotas" class="guide-section">
@@ -244,6 +243,14 @@
 </p>
 </article>
 <article class="scene-row">
+<a class="scene-foto" href="guia.html#saude-scene_17b_resumos_ia"><img src="guia/cenas/saude-scene_17b_resumos_ia-2.webp" alt="Ver a cena no guia visual: catorze resumos" loading="lazy"></a>
+<h4><small>Semana 6 · Ato 5</small> Catorze resumos</h4>
+<p>A Dra. Nathalia fez os resumos do grupo de quarta num chat de IA, com o nome das pessoas. Um deles trouxe de volta o adesivo que ela tinha suspendido por alergia. A equipe testa com uma ficha inventada, no jogo <a href="#jogos-dentro-das-cenas">Fita e fio</a>, e compara serviços prontos com modelos abertos. Duas decisões fecham a cena: o que ela faz hoje e o que o pedido precisa dizer. Cada frase mostra de onde veio, e o resumo só vale depois que a médica assina.</p>
+<p class="source-links">
+<a href="../../game/story/act5_implementacao/scene_17b_resumos_ia.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
 <a class="scene-foto" href="guia.html#saude-scene_18_codificacao_implementacao"><img src="guia/cenas/saude-scene_18_codificacao_implementacao-2.webp" alt="Ver a cena no guia visual: construir e ensaiar" loading="lazy"></a>
 <h4><small>Semana 6 · Ato 5</small> Construir e ensaiar</h4>
 <p>Rapidez, boas práticas, pair programming e inovação arriscada alteram o desenvolvimento. A bancada de cadastro permite ordenar validação, duplicidade e gravação e observar fichas recusadas que foram gravadas cedo demais. Terminar à noite abre a escolha entre virar a madrugada ou descansar e revisar pela manhã. A imagem final de interface não apaga pendências do ensaio.</p>
@@ -283,6 +290,18 @@
 <a href="../../game/story/act5_implementacao/scene_21_avaliacao_final.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
+</details>
+<details>
+<summary>Conversas e encontros entre as cenas — Saúde</summary>
+<ul>
+<li><strong>Semana 4 · Joseph e Renan</strong> · depois da reunião de arquitetura, Joseph precisa avisar um antigo estagiário de que a biblioteca de datas erra depois das 21h. O relato fica em três partes: passos, esperado e obtido.</li>
+<li><strong>Semana 5 · Almoço com Sônia</strong> · ela escreve de cor a receita do risoto da família e garante que está tudo no papel.</li>
+<li><strong>Semana 5 · Trinta testes, opcional</strong> · César mostra trinta testes que uma IA escreveu. Todos passam, mesmo com o cadastro quebrado.</li>
+<li><strong>Semana 7 · A receita de Sônia, opcional</strong> · Joice segue o papel na cozinha da república, e o risoto vira parede. Sônia assiste calada e descobre o que fazia de memória.</li>
+<li><strong>Semana 7 · Uma hora sem sistema, opcional</strong> · Mateus e Sônia ensaiam o balcão com o sistema fora do ar.</li>
+<li><strong>Semana 8 · Risoto no deploy</strong> · Joseph traz a panela que prometeu e conta o que Renan respondeu.</li>
+</ul>
+<p>Os encontros marcados como opcionais podem ser recusados sem perda. As respostas mudam a conversa, e não os registros nem a avaliação. Os cinco <a href="#momentos-curtos">momentos curtos</a> e o cartaz da sopa valem para as três rotas.</p>
 </details>
 <details>
 <summary>Escolhas e consequências — Saúde</summary>
@@ -450,6 +469,14 @@
 </p>
 </article>
 <article class="scene-row">
+<a class="scene-foto" href="guia.html#startup-st_16b_duas_noites"><img src="guia/cenas/startup-st_16b_duas_noites-2.webp" alt="Ver a cena no guia visual: programei em duas noites" loading="lazy"></a>
+<h4><small>Semana 6 · GranaGo</small> Programei em duas noites</h4>
+<p>Vinícius mostra o “Caiu?”, um app que fez com IA para avisar quando a bolsa cai. Ele descreveu, a IA escreveu e ninguém leu o código, o que chama de <strong>vibe coding</strong>. A ideia é boa e já tem 212 inscritos, mas a lista de telefones abre para quem tiver o link. No jogo <a href="#jogos-dentro-das-cenas">Passa o celular</a>, três pessoas testam uma cópia com nomes inventados. As decisões são o que fazer com a lista agora e o que guardar do protótipo. As 212 pessoas recebem um aviso antes das seis.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_16b_duas_noites.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
 <a class="scene-foto" href="guia.html#startup-st_17_testes_seguranca"><img src="guia/cenas/startup-st_17_testes_seguranca-2.webp" alt="Ver a cena no guia visual: pico e dados financeiros" loading="lazy"></a>
 <h4><small>Semana 7 · Ato 5</small> Pico e dados financeiros</h4>
 <p>O teste de carga simula o almoço dos calouros, em vez de confiar que a infraestrutura escalará sozinha. Tokens exigem armazenamento seguro; excluir conta precisa tratar dados e consentimentos. Pistas sobre conexões e e-mail nos logs ampliam a investigação. Resolver um bug sozinho até tarde reduz energia e tempo livre seguinte.</p>
@@ -465,6 +492,17 @@
 <a href="../../game/story/rota_startup/st_18_lancamento.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
+</details>
+<details>
+<summary>Conversas e encontros entre as cenas — Startup</summary>
+<ul>
+<li><strong>Semana 4 · A lata de Vinícius</strong> · no fim da comemoração, ele conta por que guarda todas as notas.</li>
+<li><strong>Semana 5 · A fatura da nuvem, opcional</strong> · Otávio mostra uma conta que cresceu de uma noite para outra.</li>
+<li><strong>Semana 7 · Oitenta letras, opcional</strong> · Vinícius precisa dizer o que o GranaGo faz no espaço curto da loja.</li>
+<li><strong>Semana 7 · O conselho da IA, opcional</strong> · Davi testa uma IA que manda economizar no ônibus. Bia só queria ver o total certo.</li>
+<li><strong>Semana 8 · O caderno e o palco</strong> · o pitch de cinco minutos passa a ter três. O caderno da mãe de Vinícius ajuda a escolher o que fica.</li>
+</ul>
+<p>Os encontros marcados como opcionais podem ser recusados sem perda. As respostas mudam a conversa, e não os registros nem a avaliação. Os cinco <a href="#momentos-curtos">momentos curtos</a> e o cartaz da sopa valem para as três rotas.</p>
 </details>
 <details>
 <summary>Escolhas e consequências — Startup</summary>
@@ -631,6 +669,14 @@
 </p>
 </article>
 <article class="scene-row">
+<a class="scene-foto" href="guia.html#corporativo-co_16b_incidente"><img src="guia/cenas/corporativo-co_16b_incidente-2.webp" alt="Ver a cena no guia visual: foi o Edson que ligou?" loading="lazy"></a>
+<h4><small>Semana 6 · Compasso</small> Foi o Edson que ligou?</h4>
+<p>São 7h10, e a conta de Edson copia a agenda da empresa enquanto ele está em campo. Alguém ligou de madrugada, fingiu ser ele e ganhou uma senha nova. No jogo <a href="#jogos-dentro-das-cenas">Porta fechada, luz acesa</a>, Kauã e Jorge seguem as suas ordens para fechar a conta sem perder o registro. Depois a equipe decide quem precisa do aviso e que regra vale para trocar senha por telefone.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_16b_incidente.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
 <a class="scene-foto" href="guia.html#corporativo-co_17_testes_seguranca"><img src="guia/cenas/corporativo-co_17_testes_seguranca-1.webp" alt="Ver a cena no guia visual: tentar o acesso proibido" loading="lazy"></a>
 <h4><small>Semana 7 · Ato 5</small> Tentar o acesso proibido</h4>
 <p>O quadro de rastreabilidade e a oficina de perfis verificam solicitante em chamado alheio, atendente em outro setor e atendente na trilha. A recusa deve acontecer na operação e deixar registro. Regressão cobre o SGC atingido pelo Compasso, incluindo RN-07 e relatório mensal. A senha no repositório deve ser relatada sem expor ou culpar colegas.</p>
@@ -646,6 +692,16 @@
 <a href="../../game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy">Abrir roteiro-fonte</a>
 </p>
 </article>
+</details>
+<details>
+<summary>Conversas e encontros entre as cenas — Corporativo</summary>
+<ul>
+<li><strong>Semana 5 · A agenda do salão</strong> · a agenda que Kauã fez aos dezesseis anos parou, e ele encontra o próprio aviso de não mexer.</li>
+<li><strong>Semana 5 · O robô da fila, opcional</strong> · Edson quer saber se um atendente automático vai tomar o lugar de Neusa. Rosângela conta a regra que escreveu.</li>
+<li><strong>Semana 7 · O campo errado, opcional</strong> · Kauã quer limpar o campo do nome e quase apaga uma alergia.</li>
+<li><strong>Semana 8 · A saída</strong> · ele troca o aviso de não mexer por quatro linhas que explicam o porquê.</li>
+</ul>
+<p>Os encontros marcados como opcionais podem ser recusados sem perda. As respostas mudam a conversa, e não os registros nem a avaliação. Os cinco <a href="#momentos-curtos">momentos curtos</a> e o cartaz da sopa valem para as três rotas.</p>
 </details>
 <details>
 <summary>Escolhas e consequências — Corporativo</summary>
@@ -690,7 +746,7 @@
 <section id="finais-conquistas" class="guide-section">
 <p class="eyebrow">Como termina, o que fica registrado e o que é opcional</p>
 <h2>Finais, conquistas e opcionais.</h2>
-<p>O jogo não tem um final único nem uma nota de aprovação. O encerramento combina três coisas separadas: o que a entrega demonstrou, o vínculo com a equipe e o caminho de aprendizagem. Quem não faz nenhuma atividade opcional ainda chega ao fim da campanha principal.</p>
+<p>O encerramento combina o que a entrega demonstrou, o vínculo com as pessoas e o caminho de aprendizagem. Um <a href="#finais-carreira">final de carreira e um de vida</a> se juntam em 16 combinações, e a retrospectiva mostra o <a href="#ranking">ranking</a> da partida. A letra resume o que aconteceu; ela não aprova nem certifica ninguém. Quem não faz nenhuma atividade opcional também chega ao fim da campanha principal.</p>
 <article id="finais-desfecho" class="mechanic">
 <h3>O desfecho de cada rota</h3>
 <p>Nas três rotas a última cena avalia a <strong>entrega publicada</strong> na oficina e a despedida muda conforme o resultado. A avaliação não lê a amizade nem as conquistas: <code>projeto_avaliar</code> usa os casos executados na revisão incorporada, os acordos e a atualidade das evidências.</p>
@@ -711,7 +767,7 @@
 <summary>Oito semanas depois · objetos do quarto</summary>
 <p>A capa <strong>Oito semanas depois</strong> mostra a empresa e a revisão técnica. No quarto à noite, toque nos objetos ou use as setas e Enter. Todas as consultas são opcionais.</p>
 <ul>
-<li><strong>Notebook.</strong> Consulte o estado técnico, as evidências que sustentam a devolutiva e o próximo passo. O painel da entrega e o <em>Resumo da sua jornada</em> continuam acessíveis, com conquistas, registros, primeiras tentativas, ajustes com orientação e escrita. As lembranças dos favores concluídos também podem ser revistas.</li>
+<li><strong>Notebook.</strong> Consulte o estado técnico, as evidências que sustentam a devolutiva e o próximo passo. O painel da entrega e o <em>Resumo da sua jornada</em> ficam acessíveis, com conquistas, registros, primeiras tentativas, ajustes com orientação e escrita. As lembranças dos favores concluídos também podem ser revistas.</li>
 <li><strong>Celular.</strong> Os contatos conhecidos que chegaram a 10/10 deixam recados. Sem um laço máximo, o contato conhecido mais próximo escreve. A amizade muda a despedida e a avaliação técnica continua lendo os casos demonstrados.</li>
 <li><strong>Mural.</strong> Escolha uma cena vista na sua campanha ou a manhã da abertura. <em>Ver na moldura</em> abre a arte sem HUD nem caixa de fala para uma captura pelo aparelho. Se desejar, deixe uma foto no quarto inicial para a próxima partida. A lembrança local guarda apenas a imagem e a rota e pode ser retirada no mural.</li>
 <li><strong>Tocador.</strong> Se você recebeu o aparelho, pode ouvir outra vez uma faixa descoberta na partida.</li>
@@ -728,9 +784,65 @@
 <a href="../roteiros/abertura-e-epilogo.md">Abertura e epílogo (roteiro)</a>
 </div>
 </article>
+<article id="finais-carreira" class="mechanic">
+<h3>O dia seguinte: um final de carreira e um de vida</h3>
+<ul class="prints"><li><a href="guia/cenas/final-retro-6.webp"><img src="guia/cenas/final-retro-6.webp" alt="A letra e os pontos no último quadro" loading="lazy"></a><span>A letra e os pontos no último quadro</span></li><li><a href="guia/cenas/final-retro-5.webp"><img src="guia/cenas/final-retro-5.webp" alt="Os dois finais da partida" loading="lazy"></a><span>Os dois finais da partida</span></li><li><a href="guia/cenas/final-retro-7.webp"><img src="guia/cenas/final-retro-7.webp" alt="O álbum de finais" loading="lazy"></a><span>O álbum de finais</span></li></ul>
+<p>No dia seguinte à entrega, você volta para devolver o crachá e conversa sobre o que vem agora. À tarde, a história termina com quem ficou por perto. As respostas nessas conversas mudam as falas; o final já está decidido pelo que a partida guardou.</p>
+<details><summary>Ver quando cada final aparece (spoiler)</summary>
+<div class="table-wrap"><table class="source-table"><caption>Final de carreira</caption>
+<thead><tr><th scope="col">Final</th><th scope="col">Quando acontece</th></tr></thead><tbody>
+<tr><th scope="row">Convite para ficar</th><td>Entrega consistente e letra A, S ou S+.</td></tr>
+<tr><th scope="row">Estágio renovado</th><td>Entrega consistente com B ou C, ou com pendências e letra B ou maior.</td></tr>
+<tr><th scope="row">Mais um ciclo, com mentoria</th><td>Entrega consistente com D, com pendências e letra C ou D, ou falha crítica com B.</td></tr>
+<tr><th scope="row">Despedida com plano de correção</th><td>Falha crítica ou nenhuma demonstração, com C ou D.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="source-table"><caption>Final de vida</caption>
+<thead><tr><th scope="col">Final</th><th scope="col">Quando acontece</th></tr></thead><tbody>
+<tr><th scope="row">Com Joice</th><td>Você e ela aceitaram namorar no <a href="#encontro-joice">encontro</a>.</td></tr>
+<tr><th scope="row">Amizade com Joice</th><td>Foi a resposta dada no encontro, ou vocês têm amizade 2 e três encontros juntos.</td></tr>
+<tr><th scope="row">A turma</th><td>Amizades em 75% da meta da equipe e dois favores concluídos.</td></tr>
+<tr><th scope="row">Foco no trabalho</th><td>Nenhum dos anteriores.</td></tr>
+</tbody></table></div></details>
+<p>O <strong>álbum de finais</strong> guarda os oito finais já vistos, de uma partida para outra. Os que faltam aparecem como silhueta, com uma pista.</p>
+<div class="source-links">
+<a href="../../game/data/finais.rpy">Textos e limiares</a>
+<a href="../../game/story/epilogue/desfecho.rpy">Desfecho</a>
+<a href="../guia/ranking-e-finais.md">Ranking e finais em Markdown</a>
+</div>
+</article>
+<article id="ranking" class="mechanic">
+<h3>Retrospectiva e ranking</h3>
+<ul class="prints"><li><a href="guia/cenas/final-retro-1.webp"><img src="guia/cenas/final-retro-1.webp" alt="As semanas em imagens" loading="lazy"></a><span>As semanas em imagens</span></li><li><a href="guia/cenas/final-retro-3.webp"><img src="guia/cenas/final-retro-3.webp" alt="A jornada em números" loading="lazy"></a><span>A jornada em números</span></li><li><a href="guia/cenas/final-retro-4.webp"><img src="guia/cenas/final-retro-4.webp" alt="Quem ficou por perto" loading="lazy"></a><span>Quem ficou por perto</span></li></ul>
+<p>A retrospectiva tem seis quadros: as semanas em imagens, as conquistas, a jornada em números, quem ficou por perto, os dois finais e, por último, a letra com os pontos. Avance por clique ou teclado, volte um quadro ou pule direto para o resultado. O último quadro traz três ideias para outra partida, escolhidas pelo que faltou nesta.</p>
+<div class="table-wrap"><table class="source-table"><caption>De onde vêm os 100 pontos</caption>
+<thead><tr><th scope="col">Parte</th><th scope="col">Máximo</th><th scope="col">Como conta</th></tr></thead><tbody>
+<tr><th scope="row">Entrega do projeto</th><td>30</td><td>Consistente 30, com pendências 18, requer revisão 8, sem demonstração 0.</td></tr>
+<tr><th scope="row">Decisões</th><td>25</td><td>Cada decisão sem apoio vale 1; com revisão guiada, 0,7. O total é proporcional ao que foi respondido.</td></tr>
+<tr><th scope="row">Notebook</th><td>10</td><td>Proporção dos oito registros.</td></tr>
+<tr><th scope="row">Escrita e planejamento</th><td>5</td><td>Metade pela escrita confirmada e metade pela cobertura do plano.</td></tr>
+<tr><th scope="row">Amizades na equipe</th><td>15</td><td>Soma das amizades sobre a meta da rota.</td></tr>
+<tr><th scope="row">Vida fora do estágio</th><td>10</td><td>2 por favor concluído e 1 por passeio ou encontro diferente.</td></tr>
+<tr><th scope="row">Cenas e jogos extras</th><td>5</td><td>1 por conquista extra e 0,5 por registro extra.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="source-table"><caption>Letras</caption>
+<thead><tr><th scope="col">Letra</th><th scope="col">A partir de</th><th scope="col">Condição</th></tr></thead><tbody>
+<tr><th scope="row">S+</th><td>95</td><td>Entrega consistente.</td></tr>
+<tr><th scope="row">S</th><td>85</td><td>Sem falha crítica.</td></tr>
+<tr><th scope="row">A</th><td>70</td><td>Sem falha crítica.</td></tr>
+<tr><th scope="row">B</th><td>55</td><td>É o teto de quem entrega com falha crítica.</td></tr>
+<tr><th scope="row">C</th><td>40</td><td>Nenhuma.</td></tr>
+<tr><th scope="row">D</th><td>0</td><td>Nenhuma.</td></tr>
+</tbody></table></div>
+<p>O <strong>namoro não vale pontos</strong>, e a conquista dele fica fora da conta: quem não quer romance também pode chegar a S+. Pedir ajuda não é falha. A retrospectiva diz ainda que terminar o jogo não certifica domínio de engenharia de software.</p>
+<div class="source-links">
+<a href="../../game/logic/finais.rpy">Contas do ranking</a>
+<a href="../../game/scripts/mechanics/finais_tela.rpy">Telas da retrospectiva</a>
+<a href="../guia/ranking-e-finais.md">Ranking e finais em Markdown</a>
+</div>
+</article>
 <article id="conquistas" class="mechanic">
 <h3>Conquistas por rota</h3>
-<p>Há 32 conquistas de projeto nas três rotas (13 na Saúde, 10 na Startup, 9 no Corporativo) e três conquistas de mentoria, uma por rota. As listas abaixo estão fechadas para evitar spoilers. No jogo, o notebook mostra só as que você já obteve, em <strong>Conquistas</strong>, com a origem de cada uma (Projeto ou Tempo livre). Elas não são uma certificação de competência.</p>
+<p>Há 32 conquistas de projeto nas três rotas (13 na Saúde, 10 na Startup, 9 no Corporativo). Cada rota tem mais 14 de cenas e tempo livre: a da mentoria, as dos <a href="#jogos-dentro-das-cenas">jogos</a>, as da página de Joice e a do namoro. As listas abaixo estão fechadas para evitar spoilers. No jogo, o notebook mostra só as que você já obteve, em <strong>Conquistas</strong>, com a origem de cada uma. Elas não são uma certificação de competência.</p>
 <p>Nas rotas novas, as conquistas <strong>pedagógicas</strong> pedem acerto de primeira, sem orientação, e entram na contagem do resumo (“N de 8”). Decisões ajustadas depois de uma revisão orientada continuam registradas no resumo, mas não liberam essas conquistas. “Guardião dos dados”, por exemplo, só sai quando as duas decisões sobre o token e a exclusão de dados foram acertadas sem apoio.</p>
 <details>
 <summary>Saúde · ByeByeFumo — 14 conquistas (13 do projeto e 1 da mentoria)</summary>
@@ -785,6 +897,29 @@
 <tr><th scope="row">Causos Registrados</th><td>Concluiu os cinco encontros com o Jorge.</td><td>Mentoria (tempo livre)</td></tr>
 </tbody></table></div>
 </details>
+<details>
+<summary>Cenas e tempo livre — 11 nas três rotas e 6 próprias de uma rota</summary>
+<p>Vêm de atividades opcionais e não entram na contagem do projeto. A da mentoria está na lista de cada rota. As seis últimas linhas são de uma rota só.</p>
+<div class="table-wrap"><table class="source-table"><thead><tr><th scope="col">Conquista</th><th scope="col">O que pede</th><th scope="col">Origem</th></tr></thead><tbody>
+<tr><th scope="row">Dois Nomes no Cartaz</th><td>Refez o cartaz da sopa com Joice e Guto, com o nome dos dois.</td><td>Cartaz da sopa</td></tr>
+<tr><th scope="row">Meia hora sem luz</th><td>Achou a vela, os fósforos e o caderno só com a luz do celular.</td><td>Só a lanterna</td></tr>
+<tr><th scope="row">Foto da equipe</th><td>Escolheu a foto da equipe na última semana.</td><td>Todo mundo de olho aberto</td></tr>
+<tr><th scope="row">Depois dos créditos</th><td>Fez um filme de sombras com Celina e Ademar no cineclube.</td><td>Sombra na tela</td></tr>
+<tr><th scope="row">Saída fechada</th><td>Ajudou Helena e Rafa a parar a saída de fichas do Portal do Aluno.</td><td>Feche a saída</td></tr>
+<tr><th scope="row">Embaixo da caneca</th><td>Descobriu o que se perdeu no meio dos bilhetes da lojinha.</td><td>Página de Joice</td></tr>
+<tr><th scope="row">Uma cópia para cada</th><td>Atendeu a lojinha pelo painel até todo mundo receber o que pagou.</td><td>Página de Joice</td></tr>
+<tr><th scope="row">Robô com limites</th><td>Fez um robô que ajuda os clientes e não cai nos truques de Caio.</td><td>Página de Joice</td></tr>
+<tr><th scope="row">A volta de Caio</th><td>Venceu o desafio opcional do robô.</td><td>Página de Joice</td></tr>
+<tr><th scope="row">Quem fez está escrito</th><td>Ajudou Joice a mostrar os desenhos com o nome dela.</td><td>Página de Joice</td></tr>
+<tr><th scope="row">Sem pular página</th><td>Você e Joice começaram a namorar.</td><td>Um convite</td></tr>
+<tr><th scope="row">O Fio da Meada</th><td>Achou de onde veio cada frase de um resumo feito por IA.</td><td>Saúde · Fita e fio</td></tr>
+<tr><th scope="row">Shiu!</th><td>Escondeu a equipe e o bolo para a festa surpresa de Mateus.</td><td>Saúde · Shiu!</td></tr>
+<tr><th scope="row">De Mão em Mão</th><td>Testou o app de Vinícius na mão de três pessoas até fechar a lista.</td><td>Startup · Passa o celular</td></tr>
+<tr><th scope="row">Metade por vez</th><td>Achou a lâmpada queimada e reacendeu o varal da festa.</td><td>Startup · A lâmpada que apagou</td></tr>
+<tr><th scope="row">Plantão das Sete e Quinze</th><td>Comandou a primeira hora do incidente do começo ao fim.</td><td>Corporativo · Porta fechada, luz acesa</td></tr>
+<tr><th scope="row">Tapa documentado</th><td>Deixou escrito o jeito de fazer a máquina de expresso funcionar.</td><td>Corporativo · O tapa certo</td></tr>
+</tbody></table></div>
+</details>
 <div class="source-links">
 <a href="../../game/data/routes.rpy">Conquistas da Saúde</a>
 <a href="../../game/story/rota_startup/estado_startup.rpy">Conquistas da Startup</a>
@@ -794,7 +929,7 @@
 </article>
 <article id="opcionais" class="mechanic">
 <h3>Opcionais: campus, Joice, favores e cidade</h3>
-<p>Nada daqui é exigido para terminar. Cada atividade ocupa o tempo livre do mapa, que tem minutos e energia limitados, e uma partida não cabe tudo: as <a href="../roteiros/alcance-e-ramificacoes.md">contas de alcance</a> mostram que os 15 favores não cabem na mesma campanha.</p>
+<p>Nada daqui é exigido para terminar. Cada atividade ocupa o tempo livre do mapa, que tem minutos e energia limitados, e uma partida não cabe tudo: as <a href="../roteiros/alcance-e-ramificacoes.md">contas de alcance</a> mostram que os 20 favores não cabem na mesma campanha.</p>
 <div class="table-wrap"><table class="source-table">
 <thead><tr><th scope="col">Opcional</th><th scope="col">Onde e quando</th><th scope="col">Custo</th><th scope="col">O que deixa na partida</th></tr></thead>
 <tbody>
@@ -802,7 +937,10 @@
 <tr><th scope="row">Grupo de estudo</th><td>Campus, terça ou quinta após renegociar.</td><td>45 min e 1 de energia</td><td>Contato do colega, até +0,5 de amizade dentro do teto e retornos de leitura.</td></tr>
 <tr><th scope="row">Mentoria</th><td>Nathalia (Saúde), Lorena (Startup), Jorge (Corporativo), cinco encontros com semana mínima.</td><td>90 min e 1 de energia por encontro</td><td>Pistas, pequenas histórias e uma conquista extra por rota.</td></tr>
 <tr><th scope="row">Joice</th><td>Campus, café, casa por convite, chuva, passeio e celebração; um encontro por semana nas oito semanas, nas três rotas.</td><td>Conversar: 30 min</td><td>Memória dos encontros, roupas, CGs, prévia da interface e favores com ela. Não altera a avaliação técnica.</td></tr>
-<tr><th scope="row">16 favores</th><td>Aceite em cena a partir da semana 3, em lugares da cidade. <a href="sidequests.html">Fichas individuais</a>.</td><td>Por etapa, mais o trajeto</td><td>Aceite, etapas, retorno, objetos, conquistas e música própria. Recusar ou adiar não penaliza.</td></tr>
+<tr><th scope="row"><a href="#encontro-joice">Encontro com Joice</a></th><td>Pelo celular, com 10 de afinidade, em qualquer semana. Acontece no fim de semana.</td><td>Não usa o tempo livre</td><td>Namoro, mais um encontro ou amizade, e um final de vida. Não vale pontos no ranking.</td></tr>
+<tr><th scope="row"><a href="#jogos-dentro-das-cenas">Jogos dentro das cenas</a></th><td>Onze jogos curtos nas cenas, no cineclube e no laboratório.</td><td>O tempo da própria cena</td><td>Conquistas e lembranças. Dá para recusar ou deixar com a equipe.</td></tr>
+<tr><th scope="row"><a href="#momentos-curtos">Momentos curtos e cartaz da sopa</a></th><td>No fim das semanas 1 a 6.</td><td>Sem custo</td><td>Conversas pequenas e, no cartaz, uma conquista.</td></tr>
+<tr><th scope="row">20 favores</th><td>Aceite em cena a partir da semana 3, em lugares da cidade. <a href="sidequests.html">Fichas individuais</a>.</td><td>Por etapa, mais o trajeto</td><td>Aceite, etapas, retorno, objetos, conquistas e música própria. Recusar ou adiar não penaliza.</td></tr>
 <tr><th scope="row">Reencontros públicos</th><td>28 conversas curtas em praça, café, orla, galeria, parque e foyer, depois de conhecer a pessoa.</td><td>Só o trajeto</td><td>Falas, roupas alternativas e cadastro de contato.</td></tr>
 <tr><th scope="row">Cidade aberta</th><td>Entrada pública do Instituto, mesa do Casarão, café da Torre; oficina do bairro na Aceleradora a partir da semana 2.</td><td>15 min; oficina 45 min e 1 de energia</td><td>Registro por rota e semana, sem repetir a recompensa.</td></tr>
 <tr><th scope="row">Biblioteca, praia e laboratório</th><td>Salas do campus e da orla, com horários próprios.</td><td>De 15 a 30 min; descanso na praia dá +1 de energia</td><td>Leitura, pausa e amostras com bancada didática.</td></tr>
@@ -812,7 +950,7 @@
 <div class="source-links">
 <a href="#campus">Campus e agenda</a>
 <a href="#joice">Joice</a>
-<a href="#favores">16 favores</a>
+<a href="#favores">20 favores</a>
 <a href="../roteiros/atividades-comuns.md">Cidade, campus e apoio</a>
 <a href="../roteiros/joice.md">Roteiro de Joice</a>
 <a href="../guia/energia.md">Matriz de energia</a>
@@ -909,7 +1047,7 @@
 <article class="guide-person" id="pessoa-copa_tomas">
 <h3>Tomás Azevedo</h3>
 <!-- npc-counts:copa_tomas:begin -->
-<p class="character-count"><strong>29 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Tomás Azevedo</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>30 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Tomás Azevedo</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:copa_tomas:end -->
 <img loading="lazy" src="../../game/images/characters/copa_tomas/a_aberto.png" alt="Tomás Azevedo">
 <p>pessoa das histórias de favor</p>
@@ -941,11 +1079,11 @@
 <article class="guide-person" id="pessoa-copa_danilo">
 <h3>Danilo Moura</h3>
 <!-- npc-counts:copa_danilo:begin -->
-<p class="character-count"><strong>46 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Danilo Moura</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>122 falas estáticas</strong> · 3 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Danilo Moura</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:copa_danilo:end -->
 <img loading="lazy" src="../../game/images/characters/copa_danilo/a_escuta.png" alt="Danilo Moura">
 <p>pessoa das histórias de favor</p>
-<p>Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<p>Aparece em “A tabela também joga” e “Dois camisas 10”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
 <details>
 <summary>Arquivos de Danilo Moura</summary>
 <ul>
@@ -973,7 +1111,7 @@
 <article class="guide-person" id="pessoa-copa_renato">
 <h3>Renato Nakamura</h3>
 <!-- npc-counts:copa_renato:begin -->
-<p class="character-count"><strong>41 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Renato Nakamura</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>43 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Renato Nakamura</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:copa_renato:end -->
 <img loading="lazy" src="../../game/images/characters/copa_renato/a_anotando.png" alt="Renato Nakamura">
 <p>pessoa das histórias de favor</p>
@@ -1005,7 +1143,7 @@
 <article class="guide-person" id="pessoa-developer_test">
 <h3>César</h3>
 <!-- npc-counts:developer_test:begin -->
-<p class="character-count"><strong>123 falas estáticas</strong> · 20 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de César</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>149 falas estáticas</strong> · 23 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de César</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:developer_test:end -->
 <img loading="lazy" src="../../game/images/characters/developer_test/portrait.png" alt="César">
 <p>equipe</p>
@@ -1043,7 +1181,7 @@
 <article class="guide-person" id="pessoa-developer_coding">
 <h3>Joseph</h3>
 <!-- npc-counts:developer_coding:begin -->
-<p class="character-count"><strong>113 falas estáticas</strong> · 17 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Joseph</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>157 falas estáticas</strong> · 20 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Joseph</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:developer_coding:end -->
 <img loading="lazy" src="../../game/images/characters/developer_coding/portrait.png" alt="Joseph">
 <p>equipe</p>
@@ -1078,7 +1216,7 @@
 <article class="guide-person" id="pessoa-developer_management">
 <h3>Robert</h3>
 <!-- npc-counts:developer_management:begin -->
-<p class="character-count"><strong>82 falas estáticas</strong> · 12 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Robert</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>83 falas estáticas</strong> · 13 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Robert</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:developer_management:end -->
 <img loading="lazy" src="../../game/images/characters/developer_management/portrait.png" alt="Robert">
 <p>equipe</p>
@@ -1113,7 +1251,7 @@
 <article class="guide-person" id="pessoa-developer_requirements">
 <h3>Emily</h3>
 <!-- npc-counts:developer_requirements:begin -->
-<p class="character-count"><strong>200 falas estáticas</strong> · 22 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Emily</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>206 falas estáticas</strong> · 23 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Emily</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:developer_requirements:end -->
 <img loading="lazy" src="../../game/images/characters/developer_requirements/portrait.png" alt="Emily">
 <p>equipe</p>
@@ -1151,7 +1289,7 @@
 <article class="guide-person" id="pessoa-developer_ai">
 <h3>Lucas</h3>
 <!-- npc-counts:developer_ai:begin -->
-<p class="character-count"><strong>61 falas estáticas</strong> · 16 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Lucas</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>80 falas estáticas</strong> · 17 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Lucas</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:developer_ai:end -->
 <img loading="lazy" src="../../game/images/characters/developer_ai/portrait.png" alt="Lucas">
 <p>equipe</p>
@@ -1186,7 +1324,7 @@
 <article class="guide-person" id="pessoa-developer_quality">
 <h3>Daiana</h3>
 <!-- npc-counts:developer_quality:begin -->
-<p class="character-count"><strong>87 falas estáticas</strong> · 17 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Daiana</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>90 falas estáticas</strong> · 17 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Daiana</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:developer_quality:end -->
 <img loading="lazy" src="../../game/images/characters/developer_quality/portrait.png" alt="Daiana">
 <p>equipe</p>
@@ -1256,7 +1394,7 @@
 <article class="guide-person" id="pessoa-developer_security">
 <h3>Mateus</h3>
 <!-- npc-counts:developer_security:begin -->
-<p class="character-count"><strong>103 falas estáticas</strong> · 11 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Mateus</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>113 falas estáticas</strong> · 11 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Mateus</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:developer_security:end -->
 <img loading="lazy" src="../../game/images/characters/developer_security/portrait.png" alt="Mateus">
 <p>equipe</p>
@@ -1291,7 +1429,7 @@
 <article class="guide-person" id="pessoa-npc_roommate">
 <h3>Rafa</h3>
 <!-- npc-counts:npc_roommate:begin -->
-<p class="character-count"><strong>27 falas estáticas</strong> · 5 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Rafa</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>65 falas estáticas</strong> · 11 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Rafa</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:npc_roommate:end -->
 <img loading="lazy" src="../../game/images/characters/amigo/base.png" alt="Rafa">
 <p>NPC</p>
@@ -1362,7 +1500,7 @@
 <article class="guide-person" id="pessoa-doutora_2">
 <h3>Dra. Nathalia</h3>
 <!-- npc-counts:doutora_2:begin -->
-<p class="character-count"><strong>125 falas estáticas</strong> · 10 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Dra. Nathalia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>139 falas estáticas</strong> · 11 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Dra. Nathalia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:doutora_2:end -->
 <img loading="lazy" src="../../game/images/characters/doutora_2/portrait.png" alt="Dra. Nathalia">
 <p>stakeholder</p>
@@ -1400,7 +1538,7 @@
 <article class="guide-person" id="pessoa-st_mentora">
 <h3>Tainá</h3>
 <!-- npc-counts:st_mentora:begin -->
-<p class="character-count"><strong>254 falas estáticas</strong> · 21 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Tainá</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>260 falas estáticas</strong> · 23 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Tainá</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:st_mentora:end -->
 <img loading="lazy" src="../../game/images/characters/st_mentora/portrait.png" alt="Tainá">
 <p>equipe</p>
@@ -1435,7 +1573,7 @@
 <article class="guide-person" id="pessoa-st_techlead">
 <h3>Otávio</h3>
 <!-- npc-counts:st_techlead:begin -->
-<p class="character-count"><strong>209 falas estáticas</strong> · 20 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Otávio</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>239 falas estáticas</strong> · 22 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Otávio</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:st_techlead:end -->
 <img loading="lazy" src="../../game/images/characters/st_techlead/portrait.png" alt="Otávio">
 <p>equipe</p>
@@ -1470,7 +1608,7 @@
 <article class="guide-person" id="pessoa-st_mobile">
 <h3>Davi</h3>
 <!-- npc-counts:st_mobile:begin -->
-<p class="character-count"><strong>219 falas estáticas</strong> · 20 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Davi</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>257 falas estáticas</strong> · 24 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Davi</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:st_mobile:end -->
 <img loading="lazy" src="../../game/images/characters/st_mobile/portrait.png" alt="Davi">
 <p>equipe</p>
@@ -1505,7 +1643,7 @@
 <article class="guide-person" id="pessoa-st_qualidade">
 <h3>Lorena</h3>
 <!-- npc-counts:st_qualidade:begin -->
-<p class="character-count"><strong>271 falas estáticas</strong> · 24 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Lorena</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>273 falas estáticas</strong> · 24 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Lorena</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:st_qualidade:end -->
 <img loading="lazy" src="../../game/images/evolucao/harmonizacao/lorena_portrait.png" alt="Lorena">
 <p>equipe</p>
@@ -1564,7 +1702,7 @@
 <article class="guide-person" id="pessoa-st_ceo">
 <h3>Vinícius</h3>
 <!-- npc-counts:st_ceo:begin -->
-<p class="character-count"><strong>131 falas estáticas</strong> · 15 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Vinícius</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>189 falas estáticas</strong> · 18 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Vinícius</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:st_ceo:end -->
 <img loading="lazy" src="../../game/images/characters/st_ceo/portrait.png" alt="Vinícius">
 <p>stakeholder</p>
@@ -1599,7 +1737,7 @@
 <article class="guide-person" id="pessoa-st_estudante">
 <h3>Bia</h3>
 <!-- npc-counts:st_estudante:begin -->
-<p class="character-count"><strong>115 falas estáticas</strong> · 16 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Bia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>122 falas estáticas</strong> · 18 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Bia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:st_estudante:end -->
 <img loading="lazy" src="../../game/images/evolucao/harmonizacao/bia_portrait.png" alt="Bia">
 <p>stakeholder</p>
@@ -1655,7 +1793,7 @@
 <article class="guide-person" id="pessoa-co_mentora">
 <h3>Valéria</h3>
 <!-- npc-counts:co_mentora:begin -->
-<p class="character-count"><strong>248 falas estáticas</strong> · 23 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Valéria</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>257 falas estáticas</strong> · 25 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Valéria</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:co_mentora:end -->
 <img loading="lazy" src="../../game/images/characters/co_mentora/portrait.png" alt="Valéria">
 <p>equipe</p>
@@ -1690,7 +1828,7 @@
 <article class="guide-person" id="pessoa-co_legado">
 <h3>Jorge</h3>
 <!-- npc-counts:co_legado:begin -->
-<p class="character-count"><strong>299 falas estáticas</strong> · 25 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Jorge</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>328 falas estáticas</strong> · 29 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Jorge</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:co_legado:end -->
 <img loading="lazy" src="../../game/images/characters/co_legado/portrait.png" alt="Jorge">
 <p>equipe</p>
@@ -1725,7 +1863,7 @@
 <article class="guide-person" id="pessoa-co_dev">
 <h3>Kauã</h3>
 <!-- npc-counts:co_dev:begin -->
-<p class="character-count"><strong>191 falas estáticas</strong> · 22 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Kauã</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>275 falas estáticas</strong> · 28 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Kauã</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:co_dev:end -->
 <img loading="lazy" src="../../game/images/characters/co_dev/portrait.png" alt="Kauã">
 <p>equipe</p>
@@ -1760,7 +1898,7 @@
 <article class="guide-person" id="pessoa-co_qualidade">
 <h3>Ingrid</h3>
 <!-- npc-counts:co_qualidade:begin -->
-<p class="character-count"><strong>252 falas estáticas</strong> · 20 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Ingrid</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>257 falas estáticas</strong> · 21 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Ingrid</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:co_qualidade:end -->
 <img loading="lazy" src="../../game/images/characters/co_qualidade/portrait.png" alt="Ingrid">
 <p>equipe</p>
@@ -1795,7 +1933,7 @@
 <article class="guide-person" id="pessoa-co_supervisora">
 <h3>Rosângela</h3>
 <!-- npc-counts:co_supervisora:begin -->
-<p class="character-count"><strong>129 falas estáticas</strong> · 14 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Rosângela</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>141 falas estáticas</strong> · 16 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Rosângela</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:co_supervisora:end -->
 <img loading="lazy" src="../../game/images/characters/co_supervisora/portrait.png" alt="Rosângela">
 <p>stakeholder</p>
@@ -1830,7 +1968,7 @@
 <article class="guide-person" id="pessoa-co_solicitante">
 <h3>Edson</h3>
 <!-- npc-counts:co_solicitante:begin -->
-<p class="character-count"><strong>75 falas estáticas</strong> · 10 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Edson</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>96 falas estáticas</strong> · 13 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Edson</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:co_solicitante:end -->
 <img loading="lazy" src="../../game/images/characters/co_solicitante/portrait.png" alt="Edson">
 <p>stakeholder</p>
@@ -1865,7 +2003,7 @@
 <article class="guide-person" id="pessoa-saude_npc_recepcao">
 <h3>Sônia</h3>
 <!-- npc-counts:saude_npc_recepcao:begin -->
-<p class="character-count"><strong>13 falas estáticas</strong> · 4 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Sônia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>38 falas estáticas</strong> · 6 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Sônia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:saude_npc_recepcao:end -->
 <img loading="lazy" src="../../game/images/characters/saude_npc_recepcao/neutral.png" alt="Sônia">
 <p>recepção do ambulatório</p>
@@ -2025,7 +2163,7 @@
 <article class="guide-person" id="pessoa-st_npc_italo">
 <h3>Ítalo</h3>
 <!-- npc-counts:st_npc_italo:begin -->
-<p class="character-count"><strong>17 falas estáticas</strong> · 3 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Ítalo</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>18 falas estáticas</strong> · 3 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Ítalo</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:st_npc_italo:end -->
 <img loading="lazy" src="../../game/images/characters/st_npc_italo/neutral.png" alt="Ítalo">
 <p>participante do Clube das Testers</p>
@@ -2057,7 +2195,7 @@
 <article class="guide-person" id="pessoa-favor_helena">
 <h3>Helena Duarte</h3>
 <!-- npc-counts:favor_helena:begin -->
-<p class="character-count"><strong>57 falas estáticas</strong> · 3 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Helena Duarte</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>72 falas estáticas</strong> · 4 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Helena Duarte</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_helena:end -->
 <img loading="lazy" src="../../game/images/characters/helena/neutral.png" alt="Helena Duarte">
 <p>pessoa das histórias de favor</p>
@@ -2121,7 +2259,7 @@
 <article class="guide-person" id="pessoa-favor_sergio">
 <h3>Sérgio</h3>
 <!-- npc-counts:favor_sergio:begin -->
-<p class="character-count"><strong>25 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Sérgio</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>31 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Sérgio</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_sergio:end -->
 <img loading="lazy" src="../../game/images/characters/sergio/neutral.png" alt="Sérgio">
 <p>pessoa das histórias de favor</p>
@@ -2153,7 +2291,7 @@
 <article class="guide-person" id="pessoa-favor_malu">
 <h3>Antônio</h3>
 <!-- npc-counts:favor_malu:begin -->
-<p class="character-count"><strong>30 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Antônio</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>37 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Antônio</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_malu:end -->
 <img loading="lazy" src="../../game/images/characters/malu/neutral.png" alt="Antônio">
 <p>pessoa das histórias de favor</p>
@@ -2185,7 +2323,7 @@
 <article class="guide-person" id="pessoa-favor_aline">
 <h3>Aline</h3>
 <!-- npc-counts:favor_aline:begin -->
-<p class="character-count"><strong>30 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Aline</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>37 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Aline</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_aline:end -->
 <img loading="lazy" src="../../game/images/characters/aline/neutral.png" alt="Aline">
 <p>pessoa das histórias de favor</p>
@@ -2217,11 +2355,11 @@
 <article class="guide-person" id="pessoa-favor_bento">
 <h3>Bento</h3>
 <!-- npc-counts:favor_bento:begin -->
-<p class="character-count"><strong>30 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Bento</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>109 falas estáticas</strong> · 4 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Bento</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_bento:end -->
 <img loading="lazy" src="../../game/images/characters/bento/neutral.png" alt="Bento">
 <p>pessoa das histórias de favor</p>
-<p>Aparece em “Conhecer antes de levar”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<p>Aparece em “Conhecer antes de levar”, “A plaquinha do Pingo” e “Uma página para os desenhos”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
 <details>
 <summary>Arquivos de Bento</summary>
 <ul>
@@ -2249,7 +2387,7 @@
 <article class="guide-person" id="pessoa-favor_nina">
 <h3>Nina</h3>
 <!-- npc-counts:favor_nina:begin -->
-<p class="character-count"><strong>28 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Nina</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>32 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Nina</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_nina:end -->
 <img loading="lazy" src="../../game/images/characters/favor_nina/alternativo_explicando.png" alt="Nina">
 <p>pessoa das histórias de favor</p>
@@ -2284,7 +2422,7 @@
 <article class="guide-person" id="pessoa-favor_nair">
 <h3>Dona Nair</h3>
 <!-- npc-counts:favor_nair:begin -->
-<p class="character-count"><strong>29 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Dona Nair</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>36 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Dona Nair</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_nair:end -->
 <img loading="lazy" src="../../game/images/characters/favor_nair/alternativo_explicando.png" alt="Dona Nair">
 <p>pessoa das histórias de favor</p>
@@ -2319,11 +2457,11 @@
 <article class="guide-person" id="pessoa-favor_lia">
 <h3>Lia</h3>
 <!-- npc-counts:favor_lia:begin -->
-<p class="character-count"><strong>24 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Lia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>30 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Lia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_lia:end -->
 <img loading="lazy" src="../../game/images/characters/favor_lia/alternativo_explicando.png" alt="Lia">
 <p>pessoa das histórias de favor</p>
-<p>Aparece em “Jantar para sete, panelas para três”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
+<p>Aparece em “Jantar para sete, panelas para três”, “A conta que não fecha” e “Uma página para os desenhos”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
 <details>
 <summary>Arquivos de Lia</summary>
 <ul>
@@ -2351,14 +2489,31 @@
 </ul>
 </details>
 </article>
+<article class="guide-person" id="pessoa-favor_colega">
+<h3>Colega da optativa</h3>
+<!-- npc-counts:favor_colega:begin -->
+<p class="character-count"><strong>4 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Colega da optativa</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_colega:end -->
+<img loading="lazy" src="../../game/images/characters/colega_optativa/neutral.png" alt="Colega da optativa">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “Prova de consulta”, na revisão antes da prova.</p>
+<details>
+<summary>Arquivos de Colega da optativa</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/colega_optativa/neutral.png">neutral.png</a>
+</li>
+</ul>
+</details>
+</article>
 <article class="guide-person" id="pessoa-favor_guto">
 <h3>Guto</h3>
 <!-- npc-counts:favor_guto:begin -->
-<p class="character-count"><strong>30 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Guto</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>131 falas estáticas</strong> · 5 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Guto</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_guto:end -->
 <img loading="lazy" src="../../game/images/characters/favor_guto/alternativo_explicando.png" alt="Guto">
 <p>pessoa das histórias de favor</p>
-<p>Aparece em “Jantar para sete, panelas para três”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
+<p>Aparece em “Jantar para sete, panelas para três”, “A conta que não fecha” e “Uma página para os desenhos”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
 <details>
 <summary>Arquivos de Guto</summary>
 <ul>
@@ -2389,7 +2544,7 @@
 <article class="guide-person" id="pessoa-favor_celina">
 <h3>Celina</h3>
 <!-- npc-counts:favor_celina:begin -->
-<p class="character-count"><strong>28 falas estáticas</strong> · 3 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Celina</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>37 falas estáticas</strong> · 3 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Celina</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_celina:end -->
 <img loading="lazy" src="../../game/images/favores/personagens/celina_portrait.png" alt="Celina">
 <p>pessoa das histórias de favor</p>
@@ -2424,7 +2579,7 @@
 <article class="guide-person" id="pessoa-favor_ademar">
 <h3>Seu Ademar</h3>
 <!-- npc-counts:favor_ademar:begin -->
-<p class="character-count"><strong>15 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Seu Ademar</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>18 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Seu Ademar</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_ademar:end -->
 <img loading="lazy" src="../../game/images/characters/favor_ademar/alternativo_explicando.png" alt="Seu Ademar">
 <p>pessoa das histórias de favor</p>
@@ -2494,7 +2649,7 @@
 <article class="guide-person" id="pessoa-favor_iara">
 <h3>Iara</h3>
 <!-- npc-counts:favor_iara:begin -->
-<p class="character-count"><strong>22 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Iara</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>29 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Iara</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:favor_iara:end -->
 <img loading="lazy" src="../../game/images/characters/favor_iara/alternativo_explicando.png" alt="Iara">
 <p>pessoa das histórias de favor</p>
@@ -2529,7 +2684,7 @@
 <article class="guide-person" id="pessoa-joice">
 <h3>Joice</h3>
 <!-- npc-counts:joice:begin -->
-<p class="character-count"><strong>189 falas estáticas</strong> · 5 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Joice</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<p class="character-count"><strong>586 falas estáticas</strong> · 19 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Joice</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
 <!-- npc-counts:joice:end -->
 <img loading="lazy" src="../../game/images/characters/joice/portrait.png" alt="Joice">
 <p>amiga do campus</p>
@@ -2614,7 +2769,7 @@
 </article>
 </div>
 <!-- npc-counts:episodic:begin -->
-<details id="falantes-episodicos"><summary>Oito falantes episódicos, além dos 47 personagens declarados</summary><p>São nomes literais usados no diálogo. Não acrescentam objetos Character ao inventário. O mesmo rótulo pode representar aparições em fontes diferentes; isso não demonstra identidade única entre todos os encontros.</p><div class="table-wrap"><table class="source-table"><caption>Participações episódicas no roteiro</caption><thead><tr><th scope="col">Falante</th><th scope="col">Falas estáticas</th><th scope="col">Arquivos com fala</th></tr></thead><tbody><tr><th scope="row">Atendente</th><td>1</td><td>1</td></tr><tr><th scope="row">Colega da optativa</th><td>3</td><td>1</td></tr><tr><th scope="row">Neusa</th><td>7</td><td>1</td></tr><tr><th scope="row">Paciente</th><td>4</td><td>3</td></tr><tr><th scope="row">Pessoa no corredor</th><td>1</td><td>1</td></tr><tr><th scope="row">Pessoa no fundo</th><td>1</td><td>1</td></tr><tr><th scope="row">Supervisor da noite</th><td>6</td><td>1</td></tr><tr><th scope="row">Visitante</th><td>6</td><td>3</td></tr></tbody></table></div><p><a href="../guia/falas-por-falante.csv">Contagens e caminhos das fontes</a> · <a href="../guia/personagens.md">Método e fichas do elenco</a></p></details>
+<details id="falantes-episodicos"><summary>Onze falantes episódicos, além dos 48 personagens declarados</summary><p>São nomes literais usados no diálogo. Não acrescentam objetos Character ao inventário. O mesmo rótulo pode representar aparições em fontes diferentes; isso não demonstra identidade única entre todos os encontros.</p><div class="table-wrap"><table class="source-table"><caption>Participações episódicas no roteiro</caption><thead><tr><th scope="col">Falante</th><th scope="col">Falas estáticas</th><th scope="col">Arquivos com fala</th></tr></thead><tbody><tr><th scope="row">Aluna</th><td>5</td><td>1</td></tr><tr><th scope="row">Atendente</th><td>2</td><td>2</td></tr><tr><th scope="row">Bibliotecário</th><td>3</td><td>1</td></tr><tr><th scope="row">Colega</th><td>6</td><td>1</td></tr><tr><th scope="row">Estudante</th><td>3</td><td>1</td></tr><tr><th scope="row">Neusa</th><td>7</td><td>1</td></tr><tr><th scope="row">Paciente</th><td>4</td><td>3</td></tr><tr><th scope="row">Pessoa no corredor</th><td>1</td><td>1</td></tr><tr><th scope="row">Pessoa no fundo</th><td>1</td><td>1</td></tr><tr><th scope="row">Supervisor da noite</th><td>6</td><td>1</td></tr><tr><th scope="row">Visitante</th><td>8</td><td>3</td></tr></tbody></table></div><p><a href="../guia/falas-por-falante.csv">Contagens e caminhos das fontes</a> · <a href="../guia/personagens.md">Método e fichas do elenco</a></p></details>
 <!-- npc-counts:episodic:end -->
 <article id="joice-companhia">
 <h3>Joice: uma amizade transversal</h3>
@@ -2629,7 +2784,7 @@
 <p>A interação usa diálogos, menus, seleção e botões. A revisão orientada permite continuar depois de uma resposta inadequada e conserva o que aconteceu na primeira tentativa. As oficinas trabalham com exemplos fictícios.</p>
 <p><strong>Resolver comigo</strong> aplica uma solução válida nos desafios com resposta definida, sem exigir erros anteriores nem penalizar o pedido de ajuda. O resultado conserva a primeira tentativa. Nas oficinas, os ensaios são executados pelas regras reais e a publicação continua explícita. Atividades abertas oferecem <strong>Ver uma sugestão</strong>, para o jogador decidir se adota o exemplo. O <a href="../guia/minigames.md">guia de minigames</a> detalha cada família.</p>
 <article id="familias-minigames" class="mechanic">
-<h3>As dez famílias de atividades</h3>
+<h3>As famílias de atividades</h3>
 <ul class="prints"><li><a href="guia/cenas/atividade-ambiguidade-1.webp"><img src="guia/cenas/atividade-ambiguidade-1.webp" alt="Caça à ambiguidade" loading="lazy"></a><span>Caça à ambiguidade</span></li><li><a href="guia/cenas/atividade-planejamento-1.webp"><img src="guia/cenas/atividade-planejamento-1.webp" alt="Planejamento" loading="lazy"></a><span>Planejamento</span></li><li><a href="guia/cenas/atividade-rastreio-1.webp"><img src="guia/cenas/atividade-rastreio-1.webp" alt="Rastreabilidade" loading="lazy"></a><span>Rastreabilidade</span></li><li><a href="guia/cenas/atividade-oficinas-1.webp"><img src="guia/cenas/atividade-oficinas-1.webp" alt="Oficina" loading="lazy"></a><span>Oficina</span></li></ul>
 <p>As atividades têm três formas de resposta: escolha com feedback escrito, manipulação de uma amostra e redação com autoavaliação. Não têm o mesmo tipo de gabarito: uma escolha pode ser inadequada segundo o roteiro, uma decisão de arquitetura pode ser um trade-off e um texto livre não recebe correção semântica. Em todas, a <strong>primeira tentativa fica guardada</strong> e a revisão orientada deixa continuar, sem penalidade.</p>
 <div class="table-wrap"><table class="source-table">
@@ -2644,14 +2799,75 @@
 <tr><th scope="row">Oficina ByeByeFumo</th><td>Reordena gravação, validação e duplicidade; executa cinco casos de cadastro e o acordo do cadastro provisório sem CPF.</td><td>Saúde.</td></tr>
 <tr><th scope="row">Oficina GranaGo</th><td>Opera lançamentos, compara cancelar, confirmar e desfazer exclusão, e organiza os módulos da interface.</td><td>Startup (e a folha de critério da aula).</td></tr>
 <tr><th scope="row">Oficina Compasso</th><td>Compara bloqueio na tela, atualização atômica e atualização de todos os chamados; ensaia a RN-07 de 72 h, os perfis de acesso e a reabertura com motivo.</td><td>Corporativo.</td></tr>
+<tr><th scope="row">Jogos dentro das cenas</th><td>Resolve um problema da própria cena com objetos: fitas e fios, um celular que passa de mão em mão, uma lâmpada queimada, uma foto. Todos têm ajuda ou podem ficar com a equipe.</td><td>As três rotas; veja <a href="#jogos-dentro-das-cenas">onde está cada um</a>.</td></tr>
 <tr><th scope="row">Aulas e sistemas dos favores</th><td>Aulas: hierarquia, critério e capacidade, com exemplo fictício. Favores: folhas com seleção, prévia e confirmação; a Copa tem inscrições, rodadas e avisos próprios.</td><td>Campus; histórias da cidade.</td></tr>
 </tbody></table></div>
 <p>Ensaiar, incorporar e publicar são passos diferentes: publicar a entrega é uma ação explícita, e mudar a configuração invalida a evidência anterior. As oficinas são amostras limitadas e fictícias: não avaliam toda a segurança clínica, a sincronização com as lojas nem a produção do Compasso. Abaixo, cada família tem seu artigo com passos, estado guardado e fontes. O gabarito, as perguntas e os distratores completos estão em <a href="../guia/minigames.md">minigames</a>, <a href="../guia/minigames-dados.md">minigames-dados</a> e <a href="../guia/perguntas-e-respostas.csv">perguntas-e-respostas</a>.</p>
 </article>
+<article id="jogos-dentro-das-cenas" class="mechanic">
+<h3>Jogos dentro das cenas</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-fio-2.webp"><img src="guia/cenas/atividade-fio-2.webp" alt="Fita e fio" loading="lazy"></a><span>Fita e fio</span></li><li><a href="guia/cenas/atividade-passa-2.webp"><img src="guia/cenas/atividade-passa-2.webp" alt="Passa o celular" loading="lazy"></a><span>Passa o celular</span></li><li><a href="guia/cenas/atividade-recortes-2.webp"><img src="guia/cenas/atividade-recortes-2.webp" alt="Recortes" loading="lazy"></a><span>Recortes</span></li><li><a href="guia/cenas/atividade-plantao-1.webp"><img src="guia/cenas/atividade-plantao-1.webp" alt="Porta fechada, luz acesa" loading="lazy"></a><span>Porta fechada, luz acesa</span></li><li><a href="guia/cenas/atividade-tapa-1.webp"><img src="guia/cenas/atividade-tapa-1.webp" alt="O tapa certo" loading="lazy"></a><span>O tapa certo</span></li><li><a href="guia/cenas/atividade-lanterna-1.webp"><img src="guia/cenas/atividade-lanterna-1.webp" alt="Só a lanterna" loading="lazy"></a><span>Só a lanterna</span></li><li><a href="guia/cenas/atividade-shiu-1.webp"><img src="guia/cenas/atividade-shiu-1.webp" alt="Shiu!" loading="lazy"></a><span>Shiu!</span></li><li><a href="guia/cenas/atividade-lampada-1.webp"><img src="guia/cenas/atividade-lampada-1.webp" alt="A lâmpada que apagou" loading="lazy"></a><span>A lâmpada que apagou</span></li><li><a href="guia/cenas/atividade-sombra-1.webp"><img src="guia/cenas/atividade-sombra-1.webp" alt="Sombra na tela" loading="lazy"></a><span>Sombra na tela</span></li><li><a href="guia/cenas/atividade-foto-1.webp"><img src="guia/cenas/atividade-foto-1.webp" alt="Todo mundo de olho aberto" loading="lazy"></a><span>Todo mundo de olho aberto</span></li></ul>
+<p>Cada jogo começa dizendo quem pediu, o que fazer e quando acaba. A lista do que falta se marca sozinha. Mouse, toque e teclado fazem as mesmas jogadas, e o Voltar do jogo desfaz uma por vez. Quem prefere não jogar recusa ou deixa com a equipe, e a história conta como foi.</p>
+<div class="table-wrap"><table class="source-table">
+<thead><tr><th scope="col">Jogo</th><th scope="col">Onde</th><th scope="col">O que você faz</th><th scope="col">O que fica</th></tr></thead><tbody>
+<tr><th scope="row">Fita e fio</th><td>Saúde, semana 6, em Catorze resumos</td><td>Tapa o que identifica a pessoa numa ficha inventada, escolhe um lugar seguro para ela e liga cada frase do resumo ao trecho de onde veio.</td><td>O Fio da Meada</td></tr>
+<tr><th scope="row">Passa o celular</th><td>Startup, semana 6, em Programei em duas noites</td><td>Entrega o app de Vinícius a três pessoas, uma de cada vez, e muda a regra até cada uma ver só o próprio telefone.</td><td>De Mão em Mão</td></tr>
+<tr><th scope="row">Porta fechada, luz acesa</th><td>Corporativo, semana 6, em Foi o Edson que ligou?</td><td>Manda Kauã e Jorge aos lugares certos, rodada por rodada: copiar o registro, trocar a senha e encerrar a sessão.</td><td>Plantão das Sete e Quinze e uma nota no notebook</td></tr>
+<tr><th scope="row">Recortes</th><td>Três rotas, semana 6, no cartaz da sopa</td><td>Cola, move e gira os recortes até o cartaz dar o recado e mostrar os dois nomes.</td><td>Dois Nomes no Cartaz; o cartaz fica na cozinha</td></tr>
+<tr><th scope="row">O tapa certo</th><td>Corporativo, semana 2, no café da sexta</td><td>Descobre onde bater na máquina de expresso e risca do bilhete os passos que não ajudam, até Kauã conseguir sozinho.</td><td>Tapa documentado e o bilhete no notebook</td></tr>
+<tr><th scope="row">Só a lanterna</th><td>Três rotas, semana 5, no sofá de Joice</td><td>Move a luz do celular pela sala escura para achar a vela, os fósforos e o caderno.</td><td>Meia hora sem luz e o desenho no notebook</td></tr>
+<tr><th scope="row">Shiu!</th><td>Saúde, semana 4, no aniversário surpresa</td><td>Esconde seis peças da sala vista de cima e confere pelos olhos de Mateus, da porta e do bebedouro.</td><td>Shiu! e uma legenda na foto da festa</td></tr>
+<tr><th scope="row">A lâmpada que apagou</th><td>Startup, semana 4, na festa dos mil estudantes</td><td>Prende a garra no meio das suspeitas e corta o problema pela metade a cada teste.</td><td>Metade por vez e a lâmpada no quarto final</td></tr>
+<tr><th scope="row">Sombra na tela</th><td>Três rotas, no favor do cineclube</td><td>Cobre contornos com a sombra de seis objetos. Perto da luz, a sombra cresce.</td><td>Depois dos créditos e a silhueta de Ademar no programa</td></tr>
+<tr><th scope="row">Todo mundo de olho aberto</th><td>Três rotas, na última cena</td><td>Corre uma tira de 24 fotos e escolhe a da equipe. Qualquer uma serve.</td><td>Foto da equipe, que pode ir para o mural do quarto</td></tr>
+<tr><th scope="row">Feche a saída</th><td>Três rotas, fim da semana 7 e laboratório</td><td>Liga camadas de segurança para parar a saída de fichas. Veja <a href="#feche-a-saida">como funciona</a>.</td><td>Saída fechada</td></tr>
+</tbody></table></div>
+<p>As conquistas desses jogos ficam na lista de cenas e tempo livre. Elas não mudam os oito registros, a contagem do projeto nem a avaliação da entrega. No ranking, entram só na parte de extras.</p>
+<div class="source-links">
+<a href="../guia/minigames.md#jogos-dentro-das-cenas">Regras em Markdown</a>
+<a href="../../game/logic/mj_base.rpy">Fita e fio, Passa o celular e Recortes</a>
+<a href="../../game/logic/co_porta_luz.rpy">Porta fechada, luz acesa</a>
+<a href="../../game/scripts/mechanics/jogos_convivencia_base.rpy">Tapa, lanterna e foto</a>
+<a href="../../game/scripts/mechanics/jogos_ludicos_base.rpy">Shiu!, lâmpada e sombra</a>
+</div>
+</article>
+<article id="feche-a-saida" class="mechanic">
+<h3>Feche a saída: camadas de segurança</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-rede-1.webp"><img src="guia/cenas/atividade-rede-1.webp" alt="Helena explica o painel" loading="lazy"></a><span>Helena explica o painel</span></li><li><a href="guia/cenas/atividade-rede-2.webp"><img src="guia/cenas/atividade-rede-2.webp" alt="A primeira sala" loading="lazy"></a><span>A primeira sala</span></li><li><a href="guia/cenas/atividade-rede-3.webp"><img src="guia/cenas/atividade-rede-3.webp" alt="Camadas para ligar" loading="lazy"></a><span>Camadas para ligar</span></li></ul>
+<p>No fim da semana 7, Rafa conta que digitou a senha num cartaz falso de matrícula. Alguém usa essa senha, e a de mais 41 pessoas, para levar fichas do Portal do Aluno. No Laboratório didático, a professora Helena mostra um painel em que você é a seta. O tiro de luz afasta o invasor por um momento; quem segura são as camadas que você liga.</p>
+<ul>
+<li>São três salas: a porta, por dentro e o rastro. Dá para jogar em tempo real ou <strong>passo a passo</strong>, sem relógio.</li>
+<li>Cada camada diz o que barra e o que não barra. A senha não para quem já tem uma cópia dela. O código por SMS não para a página falsa. A chave de acesso para as duas, mas não protege uma sessão já aberta.</li>
+<li>Por dentro, contam o acesso mínimo, o alerta e o encerramento das sessões. O que já saiu não volta, e a universidade avisa as pessoas.</li>
+<li>Você pode ir na hora, deixar para depois ou pedir que Rafa conte. O painel continua no Laboratório didático, aberto até 22h, para refazer de outro jeito.</li>
+</ul>
+<div class="source-links">
+<a href="../../game/logic/rede.rpy">Regras das salas e camadas</a>
+<a href="../../game/scripts/mechanics/rede_arena.rpy">Arena em tempo real</a>
+<a href="../../game/story/interiores/rede.rpy">Convite e laboratório</a>
+</div>
+</article>
+<article id="momentos-curtos" class="mechanic">
+<h3>Momentos curtos e o cartaz da sopa</h3>
+<ul class="prints"><li><a href="guia/cenas/atividade-momentos-1.webp"><img src="guia/cenas/atividade-momentos-1.webp" alt="A blusa de três mangas" loading="lazy"></a><span>A blusa de três mangas</span></li><li><a href="guia/cenas/atividade-momentos-2.webp"><img src="guia/cenas/atividade-momentos-2.webp" alt="O número novo do primo" loading="lazy"></a><span>O número novo do primo</span></li><li><a href="guia/cenas/atividade-momentos-3.webp"><img src="guia/cenas/atividade-momentos-3.webp" alt="O pudim" loading="lazy"></a><span>O pudim</span></li></ul>
+<p>Entre uma semana e outra, cinco situações pequenas mostram a mesma tecnologia fora do trabalho. Elas aparecem sozinhas, têm uma resposta sua e não cobram tempo.</p>
+<ul>
+<li><strong>Três mangas.</strong> Joice seguiu um molde feito por IA, e a blusa saiu com um braço a mais.</li>
+<li><strong>Mudei de número.</strong> Na noite em casa da semana 2, o primo de Rafa pede dinheiro por um número novo. Uma ligação para o número antigo resolve.</li>
+<li><strong>O pudim.</strong> Na semana 3, um colega mostra o app que fez para dividir a conta. Ele só tinha testado com almoço.</li>
+<li><strong>A fórmula.</strong> Na semana 4, Rafa usa uma fórmula pronta na planilha das contas e cobra 30 reais a mais. O papel ganha.</li>
+<li><strong>O aviso.</strong> Na semana 5, um cartaz na faculdade diz que a matrícula será cancelada hoje. Você aponta o que está estranho nele.</li>
+<li><strong>O cartaz da sopa.</strong> No fim da semana 6, Guto mostra um cartaz com flores copiadas do desenho de Joice. Ele descobre que o desenho tinha dona, pede desculpa, e os três fazem outro com tesoura e papel. O convite pode ser recusado.</li>
+</ul>
+<div class="source-links">
+<a href="../../game/story/momentos_curtos.rpy">Momentos curtos</a>
+<a href="../../game/story/cartaz_sopa.rpy">Cartaz da sopa</a>
+</div>
+</article>
 <article id="abertura" class="mechanic">
 <h3>Quarto e coleta inicial</h3>
 <ul class="prints"><li><a href="capturas-integracao/quarto_notebook.png"><img src="capturas-integracao/quarto_notebook.png" alt="O notebook na escrivaninha" loading="lazy"></a><span>O notebook na escrivaninha</span></li><li><a href="capturas-integracao/quarto_celular.png"><img src="capturas-integracao/quarto_celular.png" alt="O celular no criado-mudo" loading="lazy"></a><span>O celular no criado-mudo</span></li></ul>
-<p>O novo quarto usa fundo e objetos separados. Notebook e celular ficam sobre os móveis e respondem a clique, botão ou Enter no momento em que a cena pede a coleta. O objeto some do ambiente quando a posse é registrada; os demais itens entram no kit pelo roteiro.</p>
+<p>O quarto usa fundo e objetos separados. Notebook e celular ficam sobre os móveis e respondem a clique, botão ou Enter no momento em que a cena pede a coleta. O objeto some do ambiente quando a posse é registrada; os demais itens entram no kit pelo roteiro.</p>
 <ul>
 <li>Pegue o notebook na escrivaninha e o celular no criado-mudo.</li>
 <li>Informe nome opcional e gênero, leia as vagas e escolha o projeto.</li>
@@ -2686,12 +2902,13 @@
 <article id="mapa" class="mechanic">
 <h3>Cidade, agenda e deslocamento</h3>
 <ul class="prints"><li><a href="guia/cenas/atividade-mapa-1.webp"><img src="guia/cenas/atividade-mapa-1.webp" alt="O mapa no fim da tarde" loading="lazy"></a><span>O mapa no fim da tarde</span></li></ul>
-<p>Uma cidade fictícia inspirada no Rio reúne 18 lugares em sete bairros; a Subestação Caju é área restrita, sem sala de visita. As agendas abrem sublocais e mostram pessoas em atividades. A nova ação Entrar leva ao interior; dali o jogador visita outras salas abertas do mesmo prédio sem gastar minutos. Executar a ação continua cobrando seu tempo e energia, e deslocamentos externos continuam no orçamento. A luz do mapa segue a hora corrente: manhã, tarde ou noite. A Casa de Joice é um ponto residencial ficcional em Laranjeiras; a agenda do atlas é potencial, sem presumir convite ou presença numa partida.</p>
+<p>Uma cidade fictícia inspirada no Rio reúne 18 lugares em sete bairros; a Subestação Caju é área restrita, sem sala de visita. As agendas abrem sublocais e mostram pessoas em atividades. A ação Entrar leva ao interior; dali o jogador visita outras salas abertas do mesmo prédio sem gastar minutos. Executar a ação continua cobrando seu tempo e energia, e deslocamentos externos continuam no orçamento. A luz do mapa segue a hora corrente: manhã, tarde ou noite. A Casa de Joice é um ponto residencial ficcional em Laranjeiras; a agenda do atlas é potencial, sem presumir convite ou presença numa partida.</p>
 <ul>
 <li>Consulte pessoas e ações da semana; use Entrar para ver o interior e as salas abertas.</li>
 <li>Mude entre salas do mesmo prédio sem custo; confira tempo e energia antes de executar uma ação.</li>
 <li>Use a alternativa em lista ou volte ao mapa por Esc. Encerrar o tempo livre conserva a saída para casa.</li>
 </ul>
+<p id="deslocamentos"><strong>Pelo caminho.</strong> Ônibus, metrô, calçadas, fachadas e corredores ligam uma cena à outra, também na história principal. A luz e a chuva seguem a hora e a semana, e os planos se alternam para não repetir a mesma imagem em viagens seguidas. O cartão que abre a semana mostra a fachada do lugar de trabalho. Com <em>Movimento dos personagens: não</em> ou com as transições desligadas, os planos ficam parados.</p>
 <p>O que fica na partida: im_feitas guarda ações e minutos por semana; im_local e im_minutos representam o bloco atual. A preferência de mapa em lista fica fora do save.</p>
 <details>
 <summary>Fontes e recursos</summary>
@@ -2764,6 +2981,20 @@
 </ul>
 </details>
 </article>
+<article id="nov-dias" class="mechanic">
+<h3>Passagem dos dias</h3>
+<p>Entre uma semana e a seguinte, o jogo diz onde a pessoa está e que dia é, mesmo quando o tempo livre foi pulado. As três rotas usam o cartão de chegada, com a fachada do lugar de trabalho. As cenas que atravessam vários dias ajustam relógio, fundo e fala juntos.</p>
+<div class="table-wrap"><table class="source-table">
+<thead><tr><th scope="col">Corte</th><th scope="col">O que o jogador vê</th></tr></thead>
+<tbody>
+<tr><th scope="row">Saúde, semanas 4 e 8</th><td>A cartela identifica fase e escritório, por exemplo <em>Semana 4 · Arquitetura</em> e <em>Semana 8 · Implantação</em>, às 9h; a primeira conversa nomeia o compromisso e o Histórico o conserva depois de carregar.</td></tr>
+<tr><th scope="row">Saúde, quinta da semana 3</th><td>A cena abre no escritório às 9h18. A lembrança do grupo de terça só aparece para quem participou; reservar e faltar conta como ausência.</td></tr>
+<tr><th scope="row">Startup, entrevista</th><td>A entrevista cita o dia em que o lanche duplicou: “sábado” para quem viveu o incidente no ônibus nesse dia.</td></tr>
+<tr><th scope="row">Startup, semana do lançamento</th><td>O relógio se recolhe durante a montagem, volta na quarta ao meio-dia e marca 14h20 na viagem de quinta, com a arte do trânsito da tarde.</td></tr>
+<tr><th scope="row">Corporativo, revisão da RFC</th><td>A simulação da falha fica na quarta às 22h30; a devolutiva chega com cenário, relógio e fala de sexta às 15h.</td></tr>
+</tbody></table></div>
+<p class="small">Matriz completa das 24 combinações de rota e semana em <a href="../validacao/revisao-jogo-2026-11-19/transicoes.md">transições</a>. Fontes: <a href="../../game/scripts/mechanics/intermissao_fluxo.rpy">intermissao_fluxo.rpy</a>, <a href="../../game/tests/cronologia_semanal.rpy">casos de cronologia</a>. Os testes dirigidos não percorreram cada combinação em tela, e a orientação de jogadores novos ainda não foi medida.</p>
+</article>
 <article id="amizade" class="mechanic">
 <h3>Pessoas, amizade e mentoria</h3>
 <ul class="prints"><li><a href="guia/cenas/atividade-celular-1.webp"><img src="guia/cenas/atividade-celular-1.webp" alt="Contatos e amizade no celular" loading="lazy"></a><span>Contatos e amizade no celular</span></li></ul>
@@ -2811,6 +3042,8 @@
 <li>Uma pessoa presente na cena, retorno ou mentoria fica indisponível para mensagem naquele local.</li>
 </ul>
 <p>Há 29 reencontros públicos opcionais, com falas próprias. Eles respeitam missões e compromissos, sem abrir salas reservadas. A conversa breve não acrescenta custo; a viagem mantém seu custo normal. Depois de conversar, a pessoa continua na atividade daquele lugar. Consulte a <a href="../roteiros/convivencia.md">agenda e os roteiros de convivência</a>.</p>
+<p id="joice-celular"><strong>Joice pelo celular.</strong> Ela escreve ou liga quatro vezes em cada rota: na Saúde, nas semanas 2, 3, 5 e 6; na Startup e no Corporativo, da semana 2 à 5. São mensagens, fotos e ligações sobre a vida dela, e cada uma tem uma resposta sua. O topo da conversa mostra a afinidade e, ao chegar a 10, o botão do <a href="#encontro-joice">convite</a>.</p>
+<p>Na Startup, Bia abre o assunto “Antes de terminar estas semanas...” na segunda-feira da semana 8.</p>
 <p id="passagens-da-cidade">No Corporativo, você pode encontrar Rosângela à procura de um disco na feira da praça, na semana 8, depois de conhecê-la na Central. Na galeria, a placa da abertura permite reler a legenda de Portfólio caso Nara a tenha aprovado. Na primeira chegada ao Centro Pontes, a entrada situa o prédio antes da sala. Na semana 8 do Corporativo, a volta do plantão apresenta a segunda-feira à tarde assim que a Central aparece.</p>
 <p>O que fica na partida: Históricos separados e ramos em andamento são salvos. Concluir um assunto inédito pode conceder amizade uma vez por contato e momento; reabrir não repete o ganho. Fila e requisições antigas são transitórias e invalidadas ao carregar. Texto de resposta não altera progresso ou agenda.</p>
 <details>
@@ -3001,6 +3234,11 @@
 </ul>
 </details>
 </article>
+<article id="nov-byebyefumo" class="mechanic">
+<h3>Fichas DEMO do ByeByeFumo</h3>
+<p>As cenas de implementação da Saúde mostram uma ficha DEMO e a listagem do ensaio do próprio ByeByeFumo. A listagem distingue a cópia inicial dos resultados da sequência atual e indica quando um caso não foi ensaiado. O cartão acompanha a conversa e sai com ela.</p>
+<p class="small">Fonte: <a href="../../game/scripts/mechanics/sa_cadastro_demonstracao.rpy">sa_cadastro_demonstracao.rpy</a>.</p>
+</article>
 <article id="oficina-trocado" class="mechanic">
 <h3>Oficina GranaGo: excluir só ao confirmar</h3>
 <ul class="prints"><li><a href="capturas-interacoes/oficina_startup_entrada.png"><img src="capturas-interacoes/oficina_startup_entrada.png" alt="A lista e o total" loading="lazy"></a><span>A lista e o total</span></li><li><a href="capturas-interacoes/oficina_startup_confirmacao.png"><img src="capturas-interacoes/oficina_startup_confirmacao.png" alt="A confirmação antes de excluir" loading="lazy"></a><span>A confirmação antes de excluir</span></li></ul>
@@ -3039,6 +3277,17 @@
 </li>
 </ul>
 </details>
+</article>
+<article id="nov-trocado" class="mechanic">
+<h3>Folha de critério e resultado real no Trocado</h3>
+<p>Na Startup, a folha de <em>critério</em> da aula propõe conferir o que sobra da lista depois de <em>Cancelar</em> uma exclusão. Na terça da semana 6, a bancada do GranaGo (cena de codificação) deixa recuperar essa pergunta, e o ensaio mostra um <strong>recibo</strong> com o resultado de verdade da partida. Davi comenta o primeiro resultado obtido, tenha o jogador ido à aula ou não: quem pulou a faculdade usa a mesma bancada e descobre o defeito sozinho.</p>
+<p><strong>Exemplo.</strong> A amostra fictícia soma R$ 100,00 com um almoço de R$ 20,00 no topo. Na versão com defeito, <em>Cancelar</em> faz o almoço desaparecer e o total cair de R$ 100 para R$ 80. Na versão corrigida, o almoço continua na lista e o total continua em R$ 100. Davi: “Lembra da pergunta da aula? Olha o recibo do seu primeiro teste. Você cancelou e o almoço continuou na lista. Deu R$ 100 antes e R$ 100 depois.” Outro valor de amostra muda o recibo na hora, porque ele acompanha o gasto da partida.</p>
+<p class="small">Fontes: <a href="../../game/story/rota_startup/st_16_codificacao.rpy">st_16_codificacao.rpy</a>, <a href="../../game/logic/oficina_trocado.rpy">oficina_trocado.rpy</a>, <a href="../../game/data/universidade.rpy">folhas</a>.</p>
+</article>
+<article id="nov-duplicado" class="mechanic">
+<h3>O café duplicado do GranaGo</h3>
+<p>Na discussão de arquitetura da semana 4, Davi abre uma simulação no notebook. O jogador pode cortar o sinal antes de o pedido chegar ou quando a resposta está voltando. Em seguida, testa formas de reconhecer o mesmo pedido e vê como cada uma trata o túnel, dois cafés do mesmo preço e um gasto salvo sem sinal.</p>
+<p class="small"><a href="../../game/scripts/mechanics/st_fluxo_duplicado.rpy">Bancada de sincronização</a>.</p>
 </article>
 <article id="oficina-farol" class="mechanic">
 <h3>Oficina Compasso: resolução, perfil e reabertura</h3>
@@ -3082,10 +3331,20 @@
 </ul>
 </details>
 </article>
+<article id="nov-compasso-monitor" class="mechanic">
+<h3>Monitor do Compasso</h3>
+<p>Na implantação do Corporativo, a consulta de Wellington abre no chamado correto. O monitor mostra somente o que a partida observou no ensaio, com comparação opcional. Estados como dado pendente, retorno e leitura não modificam o registro.</p>
+<p class="small">Fonte: <a href="../../game/scripts/mechanics/co_ensaio_monitor.rpy">co_ensaio_monitor.rpy</a>.</p>
+</article>
+<article id="nov-compasso-fila" class="mechanic">
+<h3>Fila de sábado na retrospectiva</h3>
+<p>Na retrospectiva do Compasso, a TV da central mostra o prazo e o horário previsto de cada chamado. Trocar a ordem de dois cartões muda quem termina a tempo; Edson reage quando o atraso da VPN de Wellington adia a entrega. A ordem pode ser registrada na retrospectiva sem alterar o chamado em produção nem a avaliação.</p>
+<p class="small">Fonte: <a href="../../game/scripts/mechanics/co_fila_tela.rpy">co_fila_tela.rpy</a>.</p>
+</article>
 <article id="interiores" class="mechanic">
 <h3>Interiores e três evidências examináveis</h3>
 <ul class="prints"><li><a href="guia/fundos-mini/biblioteca_dia.webp"><img src="guia/fundos-mini/biblioteca_dia.webp" alt="Biblioteca" loading="lazy"></a><span>Biblioteca</span></li><li><a href="guia/fundos-mini/laboratorio_dia.webp"><img src="guia/fundos-mini/laboratorio_dia.webp" alt="Laboratório" loading="lazy"></a><span>Laboratório</span></li><li><a href="guia/fundos-mini/sala_arquivo_tarde.webp"><img src="guia/fundos-mini/sala_arquivo_tarde.webp" alt="Sala do arquivo" loading="lazy"></a><span>Sala do arquivo</span></li></ul>
-<p>Consultório, sala de entrevista e central receberam pares dia/noite e objetos separados. No ambulatório da semana 4, a prancheta conta a perda de um formulário; na sala de vidro da Startup, semana 2, a pasta compara perguntas; na central corporativa, semana 1, o terminal registra as três ligações. Examinar abre a folha antes de guardar a nota.</p>
+<p>Consultório, sala de entrevista e central têm versões de dia e de noite, com objetos separados. No ambulatório da semana 4, a prancheta conta a perda de um formulário; na sala de vidro da Startup, semana 2, a pasta compara perguntas; na central corporativa, semana 1, o terminal registra as três ligações. Examinar abre a folha antes de guardar a nota.</p>
 <ul>
 <li>Execute a observação ou estudo do sublocal na semana correspondente.</li>
 <li>Examine o objeto por clique ou Enter; leia a folha.</li>
@@ -3143,6 +3402,11 @@
 </li>
 </ul>
 </details>
+</article>
+<article id="nov-lugares" class="mechanic">
+<h3>Objetos para olhar nas cenas</h3>
+<p>Alguns cenários têm objetos que respondem ao toque. Na chegada ao Compasso, calendário, manual e plaquinha com o nome do jogador aguardam exploração. No refeitório da Saúde, o relógio da cozinha fica visível no celular. Na noite de estudo, o botão <strong>Olhar a sala</strong> permite marcar uma página e reencontrar uma tira amarela em outras noites.</p>
+<p class="small">Fonte: <a href="../../game/data/interiores_exploracao.rpy">interiores_exploracao.rpy</a>.</p>
 </article>
 <article id="objetos" class="mechanic">
 <h3>Água e caneta emprestada</h3>
@@ -3213,6 +3477,14 @@
 </ul>
 </details>
 </article>
+<article id="nov-campus" class="mechanic">
+<h3>Campus: noite, releitura e custo</h3>
+<p>A noite no campus (terça e quinta, semanas 2 a 4) tem um botão por toque para abrir o menu. <strong>Esc</strong> e <strong>Voltar</strong> abrem e fecham o menu sem encerrar a noite: reserva, minutos e local continuam os mesmos. Só <strong>Encerrar a noite</strong> sai, e se havia reserva ele pede confirmação antes de contar a falta.</p>
+<p><strong>Exemplo.</strong> Com uma reserva de grupo na terça, tocar em Encerrar a noite mostra “Encerrar a noite sem participar?” e explica: a reserva fica como falta no calendário, nada é cobrado e faltar não impede concluir o estágio; dá para combinar outra ocasião com a mentoria. Escolher <em>Voltar às opções da noite</em> mantém os 90 minutos e a reserva.</p>
+<figure class="guia-fig-one"><img loading="lazy" src="../validacao/revisao-jogo-2026-11-19/campus-aviso-de-falta.png" alt="Sala do campus com o aviso que pergunta se o jogador quer encerrar a noite sem participar, explicando que a reserva ficará como falta."><figcaption>Aviso de falta na sala do campus.</figcaption></figure>
+<p><strong>Custo e releitura.</strong> Na tela da noite, <strong>Consultar as folhas · sem custo</strong> abre as folhas já guardadas e permite preparar uma ideia para o estágio sem gastar tempo nem energia. Entrar na aula custa 60 min e 1 de energia; a aula de grupo custa 45 min e 1 de energia. Dentro da aula o jogador pode <em>Deixar para depois</em> (a folha continua nova, o tempo não volta e a presença conta) ou concluir. Quando as três folhas já estão no caderno, a aula vira releitura: dá para rever o que guardou e preparar uma ideia sem criar nota nova, e rever e preparar não custam mais nada além da aula. Cada tema mostra seu estado: <em>Folha nova</em>, <em>No caderno · rever</em>, <em>Preparada para o estágio · rever</em> ou <em>Aplicada no estágio · rever</em>.</p>
+<p class="small">Fontes: <a href="../../game/scripts/mechanics/agenda_semanal.rpy">agenda_semanal.rpy</a>, <a href="../../game/scripts/mechanics/universidade.rpy">universidade.rpy</a>, <a href="../../game/data/campus_rotina.rpy">custos</a>, <a href="../design/aulas-universidade.md">desenho das aulas</a>. Testes: agenda 44 casos/184 asserções e universidade 15/71 no relatório de implementação.</p>
+</article>
 <article id="reacoes-visuais" class="mechanic">
 <h3>Reação, pensamento e documento em cena</h3>
 <p>Três momentos de inspeção mostram o trecho discutido depois da resposta e do feedback: entrada/resultado do cálculo clínico, confirmação/cancelamento da exclusão e exceção da RN-07 decidida por Rosângela. Expressões canônicas e um pensamento curto do protagonista ligam o argumento ao documento; não acrescentam uma entrega ou consequência nova.</p>
@@ -3246,6 +3518,24 @@
 </li>
 </ul>
 </details>
+</article>
+<article id="nov-quadros" class="mechanic">
+<h3>Quadros vivos</h3>
+<p>Na triagem do GranaGo, os post-its vão para a parede de vidro conforme as decisões. Na discussão de arquitetura da Saúde, o quadro traça o caminho escolhido e separa o que ficou para depois. Os dois quadros podem ser lidos de perto.</p>
+<p class="small">Fonte: <a href="../../game/scripts/mechanics/quadros_cena.rpy">quadros_cena.rpy</a>.</p>
+</article>
+<article id="nov-demoday" class="mechanic">
+<h3>Direção do Demo Day</h3>
+<p>O telão do auditório acompanha a cena. Na chegada, ele mostra a marca da aceleradora. Na apresentação a luz baixa sobre a plateia, o rosto de quem apresenta fica entre a coluna de avisos e o texto do telão e aparecem os dados. <strong>Ler painel</strong> fica acessível entre os avisos e o slide. Na despedida a projeção se apaga e o painel deixa de responder.</p>
+<p><strong>Exemplo.</strong> Ao ajudar a QA no ensaio, a escolha entre retenção de 41% para 57% e 312 estudantes com o total conferido aparece no slide minutos depois, como a pessoa a organizou.</p>
+<figure class="guia-fig-one"><img loading="lazy" src="../validacao/revisao-jogo-2026-11-19/direcao-cena.jpg" alt="Seis momentos capturados no motor: telão do Demo Day, chamada da doutora e ônibus de volta da Saúde."><figcaption>Seis momentos de direção de cena capturados no motor.</figcaption></figure>
+<p class="small">Fontes: <a href="../../game/story/rota_startup/st_18_lancamento.rpy">st_18_lancamento.rpy</a>, <a href="../../game/scripts/mechanics/informacoes_cenarios.rpy">informacoes_cenarios.rpy</a>, <a href="../../game/tests/direcao_cena.rpy">casos de direção</a>. Trilha da apresentação: <code>startup_apresentacao</code>.</p>
+</article>
+<article id="nov-onibus" class="mechanic">
+<h3>Ônibus da Startup e chamada da doutora</h3>
+<p><strong>O “toc” no ônibus.</strong> No sábado da semana 1, o jogador lança um lanche de R$ 7 no GranaGo (“Lanche · biscoito”, sábado, 19h40). O primeiro toque em Salvar fica sem sinal no túnel; o segundo gera o lançamento repetido. O jogo então mostra dois lançamentos de R$ 7 e o total R$ 14 mais alto, e o jogador anota sábado, 19h40, túnel, sem sinal, dois toques e gasto duplicado, o que alimenta a entrevista da semana seguinte. Quem prefere só avançar a fala também chega ao mesmo resultado.</p>
+<p><strong>A chamada.</strong> No deploy da Saúde, o aviso mostra <em>Chamada de [nome da doutora]</em> com “Chamando…”, um único “brr” (parado quando o movimento está reduzido) e, quando a colega atende, “No viva-voz da sala”. Em mudo o jogador ainda distingue quem ligou e quem atendeu. A volta da avaliação usa o mesmo ônibus da ida.</p>
+<p class="small">Fontes: <a href="../../game/story/rota_startup/st_03_casa_sem1.rpy">st_03_casa_sem1.rpy</a>, <a href="../../game/scripts/mechanics/mensagens_recebidas.rpy">mensagens_recebidas.rpy</a>, <a href="../../game/story/act5_implementacao/scene_20_deploy_final.rpy">scene_20_deploy_final.rpy</a>.</p>
 </article>
 <article id="agenda-semanal" class="mechanic">
 <h3>Agenda: reservar, combinar e realizar</h3>
@@ -3307,6 +3597,22 @@
 </li>
 </ul>
 </details>
+</article>
+<article id="encontro-joice" class="mechanic">
+<h3>Um encontro com Joice</h3>
+<ul class="prints"><li><a href="guia/cenas/favor-convite_joice-1.webp"><img src="guia/cenas/favor-convite_joice-1.webp" alt="O convite pelo celular" loading="lazy"></a><span>O convite pelo celular</span></li><li><a href="guia/cenas/favor-convite_joice-3.webp"><img src="guia/cenas/favor-convite_joice-3.webp" alt="O encontro" loading="lazy"></a><span>O encontro</span></li><li><a href="guia/cenas/favor-convite_joice-5.webp"><img src="guia/cenas/favor-convite_joice-5.webp" alt="Joice nos contatos" loading="lazy"></a><span>Joice nos contatos</span></li></ul>
+<p>Com <strong>10 de afinidade</strong>, em qualquer semana, a conversa com Joice no celular mostra o botão do convite. O encontro acontece no fim de semana, não aparece no mapa e não usa o tempo livre. Ninguém é obrigado: dá para nunca convidar, e o convite espera.</p>
+<ul>
+<li><strong>De onde vem a afinidade.</strong> 1 ponto por assunto terminado no celular, um por cena. Meio ponto por encontro da semana, etapa ou conclusão de favor com ela, história do estágio contada e caneta emprestada. Quem conversa toda semana chega a 10 na semana 4 ou 5.</li>
+<li><strong>O que muda.</strong> São cinco programas: a praça e a orla existem sempre; o cinema, a tarde na casa dela e a galeria dependem do que vocês já viveram. Você escolhe o que levar entre as coisas que a partida guardou, e Joice lembra de dois momentos que aconteceram de verdade.</li>
+<li><strong>Como termina.</strong> Você pode pedir para namorar, propor mais um encontro ou ficar na amizade. Joice também decide: sem história suficiente, ela prefere ir com calma. Cabem dois encontros por partida.</li>
+</ul>
+<p>Namorando, o contato dela ganha moldura rosa, um coração e a semana em que tudo começou. O desenho que ela faz vai para a parede do quarto ou para a mochila. Rafa e a equipe reagem, Joice manda bom dia e uma mensagem antes da entrega, e os encontros das semanas 7 e 8 têm um trecho a mais. Há uma conquista e um <a href="#finais-carreira">final de vida</a>. <strong>Nenhum desfecho tira pontos, e o namoro não conta no ranking.</strong></p>
+<div class="source-links">
+<a href="../roteiros/favores/22-um-convite.md">Ficha e condições</a>
+<a href="../../game/logic/namoro.rpy">Regras</a>
+<a href="../../game/story/favores/22_um_convite.rpy">Cenas</a>
+</div>
 </article>
 <article id="joice-previa" class="mechanic">
 <h3>Mostrar a interface a Joice e guardar a versão vista</h3>
@@ -3398,6 +3704,16 @@
 <ul class="prints"><li><a href="capturas-interacoes/mochila_hover_completa.jpg"><img src="capturas-interacoes/mochila_hover_completa.jpg" alt="Mochila, avisos e relógio durante a cena" loading="lazy"></a><span>Mochila, avisos e relógio durante a cena</span></li></ul>
 <p>A HUD apresenta mochila, local declarado, notebook/celular, energia e relógio. A mochila reúne itens; o notebook abre registros, documentos, mensagens, favores e conquistas. A fila de avisos mostra aquisição, amizade e marcos sem conceder recompensas pela consulta. Água, empréstimo e devolução respeitam posse: examinar um objeto não o duplica. Salvar e carregar conservam o estado da partida; recomeçar pelo epílogo reinicia os estados.</p>
 </article>
+<article id="nov-interface" class="mechanic">
+<h3>Mapa em lista, histórico e saves</h3>
+<ul>
+<li><strong>Mapa em lista.</strong> A escolha “Ver como lista” persiste entre visitas e semanas; “Ver como mapa” continua disponível.</li>
+<li><strong>Histórico de quem está ausente.</strong> No celular, o contato indisponível mostra <em>Ver histórico</em>. Reler não envia mensagem, não avança o relógio e não dá amizade.</li>
+<li><strong>Saves em português.</strong> A tela mostra “Página”, “Espaço vazio”, “Salvamentos automáticos”, data e confirmações em português.</li>
+<li><strong>Texto maior</strong> amplia também a escrita na tela pequena. As Preferências têm ainda texto instantâneo, transições desligadas, destaque de quem fala e movimento dos personagens.</li>
+</ul>
+<p class="small">Fontes: <a href="../../game/scripts/mechanics/mapa_screen.rpy">mapa_screen.rpy</a>, <a href="../../game/scripts/mechanics/contacts_screen.rpy">contacts_screen.rpy</a>, <a href="../../game/screens.rpy">screens.rpy</a>.</p>
+</article>
 <article id="entrada-guiada" class="mechanic">
 <h3>Abertura guiada, currículo e portal de vagas</h3>
 <ul class="prints"><li><a href="capturas-interacoes/guia_2_kit.jpg"><img src="capturas-interacoes/guia_2_kit.jpg" alt="O guia mostra o kit" loading="lazy"></a><span>O guia mostra o kit</span></li><li><a href="capturas-interacoes/portal_lista.png"><img src="capturas-interacoes/portal_lista.png" alt="As três vagas" loading="lazy"></a><span>As três vagas</span></li></ul>
@@ -3409,6 +3725,16 @@
 <a href="../../game/story/act1_descoberta/scene_1_quarto.rpy">scene_1_quarto.rpy</a>
 <a href="../roteiros/abertura-e-epilogo.md">Abertura (roteiro)</a>
 </div>
+</article>
+<article id="nov-curriculo" class="mechanic">
+<h3>Currículo e escrita no celular</h3>
+<p>O currículo é a primeira tela antes das vagas. O nome é opcional (sem nome o jogo usa <em>Alex</em>) e o tratamento também: tocar de novo na opção marcada desmarca. O campo aparece como o botão <strong>Editar nome</strong>; só ele abre a edição. Na versão web com toque, o jogo mostra um teclado opaco, preso à parte de baixo, com letras acentuadas e as teclas <strong>Concluir</strong> e <strong>Cancelar</strong> sempre visíveis. O editor de requisito e critério usa o mesmo teclado, e o teclado tem <strong>Nova linha</strong> para os textos de várias linhas, como a justificativa de reabertura do chamado. No navegador sem toque, o campo HTML aceita teclado físico e acentos do sistema.</p>
+<p><strong>Exemplo.</strong> No retrato (390 × 844) o currículo mostra “Nome (opcional; sem nome, usamos Alex)” e as opções de tratamento sem teclado por cima. Em paisagem, a escrita do requisito mostra o pedido, o editor e os controles de conclusão na mesma tela.</p>
+<div class="guia-figs">
+<figure><img loading="lazy" src="../validacao/revisao-jogo-2026-11-19/curriculo-retrato.png" alt="Currículo do jogo em retrato, com os campos de nome e tratamento opcionais."><figcaption>Currículo em retrato.</figcaption></figure>
+<figure><img loading="lazy" src="../validacao/revisao-jogo-2026-11-19/escrita-paisagem.png" alt="Tela de escrita do requisito em paisagem, com o editor e os controles de conclusão visíveis."><figcaption>Editor de requisito em paisagem.</figcaption></figure>
+</div>
+<p class="small">Fontes: <a href="../../game/scripts/mechanics/portal_vagas.rpy">portal_vagas.rpy</a>, <a href="../../game/scripts/mechanics/teclado_toque.rpy">teclado_toque.rpy</a>. Limite: Safari/iOS e aparelhos reais continuam pendentes de teste manual.</p>
 </article>
 <article id="preferencias" class="mechanic">
 <h3>Preferências, acessibilidade e tocador</h3>
@@ -3423,212 +3749,10 @@
 </div>
 </article>
 </section>
-<section id="novidades" class="guide-section">
-<p class="eyebrow">Revisão de 22 de novembro de 2026 · demais-levas</p>
-<h2>O que mudou nesta revisão</h2>
-<p>Veja as interações que entraram nas campanhas e nos favores e os gestos disponíveis em cada cena. Consulte os <a href="../design/demonstracoes-visuais/execucao-demais-levas.md">resultados e testes das levas</a>.</p>
-<nav class="guide-nav" aria-label="Amizade, cidade, som e encerramento">
-<a href="#amizade">Amizade 10/10</a>
-<a href="#pistas-de-favor">Pistas de favor</a>
-<a href="#aparelho-de-som">Aparelho de som</a>
-<a href="#quarto-final">Quarto final e lembranças</a>
-<a href="#passagens-da-cidade">Encontros e chegadas</a>
-</nav>
-<nav class="guide-nav" aria-label="Novidades">
-<a href="#nov-curriculo">Currículo e toque</a>
-<a href="#nov-dias">Passagem dos dias</a>
-<a href="#nov-campus">Campus: noite, releitura e custo</a>
-<a href="#nov-trocado">Folha de critério e Trocado</a>
-<a href="#nov-demoday">Demo Day</a>
-<a href="#nov-onibus">Ônibus e chamada</a>
-<a href="#nov-mixagem">Mixagem</a>
-<a href="#nov-interface">Mapa, chat e saves</a>
-<a href="#nov-paletas">Paletas e ações reconhecíveis</a>
-<a href="#nov-quadros">Quadros vivos</a>
-<a href="#nov-duplicado">Café duplicado no GranaGo</a>
-<a href="#nov-lugares">Mais lugares para explorar</a>
-<a href="#nov-compasso-monitor">Monitor do Compasso</a>
-<a href="#nov-compasso-fila">Fila de sábado</a>
-<a href="#nov-campus-avesso">Campus Avesso: mesa de montagem</a>
-<a href="#nov-campus-fotos">Campus: oito fotos</a>
-<a href="#nov-portfolio-jantar">Portfólio e Jantar</a>
-<a href="#nov-varal">Varal: ensaio interativo</a>
-<a href="#nov-byebyefumo">Fichas DEMO do ByeByeFumo</a>
-<a href="#nov-cabine">Cabine de projeção</a>
-<a href="#nov-prova">Prova: primeira questão manipulável</a>
-<a href="#nov-copa-mostra">Copa e Mostra: avisos e cartões</a>
-</nav>
-
-<article id="nov-curriculo" class="mechanic">
-<h3>Currículo e escrita no celular</h3>
-<p>O currículo é a primeira tela antes das vagas. O nome é opcional (sem nome o jogo usa <em>Alex</em>) e o tratamento também: tocar de novo na opção marcada desmarca. O campo aparece como o botão <strong>Editar nome</strong>; só ele abre a edição. Na versão web com toque, o teclado do SDK deu lugar a um teclado opaco, preso à parte de baixo, com letras acentuadas e as teclas <strong>Concluir</strong> e <strong>Cancelar</strong> sempre visíveis. O editor de requisito e critério usa o mesmo teclado, e o teclado tem <strong>Nova linha</strong> para os textos de várias linhas, como a justificativa de reabertura do chamado. No navegador sem toque o campo HTML continua, com teclado físico e acentos do sistema.</p>
-<p><strong>Exemplo.</strong> No retrato (390 × 844) o currículo mostra “Nome (opcional; sem nome, usamos Alex)” e as opções de tratamento sem teclado por cima. Em paisagem, a escrita do requisito mostra o pedido, o editor e os controles de conclusão na mesma tela.</p>
-<div class="guia-figs">
-<figure><img loading="lazy" src="../validacao/revisao-jogo-2026-11-19/curriculo-retrato.png" alt="Currículo do jogo em retrato, com os campos de nome e tratamento opcionais."><figcaption>Currículo em retrato.</figcaption></figure>
-<figure><img loading="lazy" src="../validacao/revisao-jogo-2026-11-19/escrita-paisagem.png" alt="Tela de escrita do requisito em paisagem, com o editor e os controles de conclusão visíveis."><figcaption>Editor de requisito em paisagem.</figcaption></figure>
-</div>
-<p class="small">Fontes: <a href="../../game/scripts/mechanics/portal_vagas.rpy">portal_vagas.rpy</a>, <a href="../../game/scripts/mechanics/teclado_toque.rpy">teclado_toque.rpy</a>. Limite: Safari/iOS e aparelhos reais continuam pendentes de teste manual.</p>
-</article>
-
-<article id="nov-dias" class="mechanic">
-<h3>Passagem dos dias</h3>
-<p>Entre uma semana e a seguinte, o jogo agora diz onde a pessoa está e que dia é, mesmo quando o tempo livre foi pulado. O cartão de chegada existente passou a ser usado também na Saúde, e as cenas que atravessavam vários dias ajustam relógio, fundo e fala juntos.</p>
-<div class="table-wrap"><table class="source-table">
-<thead><tr><th scope="col">Corte</th><th scope="col">O que o jogador vê agora</th></tr></thead>
-<tbody>
-<tr><th scope="row">Saúde, semanas 4 e 8</th><td>A cartela identifica fase e escritório, por exemplo <em>Semana 4 · Arquitetura</em> e <em>Semana 8 · Implantação</em>, às 9h; a primeira conversa nomeia o compromisso e o Histórico o conserva depois de carregar.</td></tr>
-<tr><th scope="row">Saúde, quinta da semana 3</th><td>A cena abre no escritório às 9h18. A lembrança do grupo de terça só aparece para quem participou; reservar e faltar conta como ausência.</td></tr>
-<tr><th scope="row">Startup, entrevista</th><td>O lanche duplicado vira “sábado” para quem viveu o incidente no ônibus nesse dia; um save anterior ao sábado conserva “sexta”.</td></tr>
-<tr><th scope="row">Startup, semana do lançamento</th><td>O relógio se recolhe durante a montagem, volta na quarta ao meio-dia e marca 14h20 na viagem de quinta, com a arte do trânsito da tarde.</td></tr>
-<tr><th scope="row">Corporativo, revisão da RFC</th><td>A simulação da falha fica na quarta às 22h30; a devolutiva chega com cenário, relógio e fala de sexta às 15h.</td></tr>
-</tbody></table></div>
-<p class="small">Matriz completa das 24 combinações de rota e semana em <a href="../validacao/revisao-jogo-2026-11-19/transicoes.md">transições</a>. Fontes: <a href="../../game/scripts/mechanics/intermissao_fluxo.rpy">intermissao_fluxo.rpy</a>, <a href="../../game/tests/cronologia_semanal.rpy">casos de cronologia</a>. Os testes dirigidos não percorreram cada combinação em tela, e a orientação de jogadores novos ainda não foi medida.</p>
-</article>
-
-<article id="nov-campus" class="mechanic">
-<h3>Campus: noite, releitura e custo</h3>
-<p>A noite no campus (terça e quinta, semanas 2 a 4) ganhou um botão por toque para abrir o menu. <strong>Esc</strong> e <strong>Voltar</strong> abrem e fecham o menu sem encerrar a noite: reserva, minutos e local continuam os mesmos. Só <strong>Encerrar a noite</strong> sai, e se havia reserva ele pede confirmação antes de contar a falta.</p>
-<p><strong>Exemplo.</strong> Com uma reserva de grupo na terça, tocar em Encerrar a noite mostra “Encerrar a noite sem participar?” e explica: a reserva fica como falta no calendário, nada é cobrado e faltar não impede concluir o estágio; dá para combinar outra ocasião com a mentoria. Escolher <em>Voltar às opções da noite</em> mantém os 90 minutos e a reserva.</p>
-<figure class="guia-fig-one"><img loading="lazy" src="../validacao/revisao-jogo-2026-11-19/campus-aviso-de-falta.png" alt="Sala do campus com o aviso que pergunta se o jogador quer encerrar a noite sem participar, explicando que a reserva ficará como falta."><figcaption>Aviso de falta na sala do campus.</figcaption></figure>
-<p><strong>Custo e releitura.</strong> Na tela da noite, <strong>Consultar as folhas · sem custo</strong> abre as folhas já guardadas e permite preparar uma ideia para o estágio sem gastar tempo nem energia. Entrar na aula custa 60 min e 1 de energia; a aula de grupo custa 45 min e 1 de energia. Dentro da aula o jogador pode <em>Deixar para depois</em> (a folha continua nova, o tempo não volta e a presença conta) ou concluir. Quando as três folhas já estão no caderno, a aula vira releitura: dá para rever o que guardou e preparar uma ideia sem criar nota nova, e rever e preparar não custam mais nada além da aula. Cada tema mostra seu estado: <em>Folha nova</em>, <em>No caderno · rever</em>, <em>Preparada para o estágio · rever</em> ou <em>Aplicada no estágio · rever</em>.</p>
-<p class="small">Fontes: <a href="../../game/scripts/mechanics/agenda_semanal.rpy">agenda_semanal.rpy</a>, <a href="../../game/scripts/mechanics/universidade.rpy">universidade.rpy</a>, <a href="../../game/data/campus_rotina.rpy">custos</a>, <a href="../design/aulas-universidade.md">desenho das aulas</a>. Testes: agenda 44 casos/184 asserções e universidade 15/71 no relatório de implementação.</p>
-</article>
-
-<article id="nov-trocado" class="mechanic">
-<h3>Folha de critério e resultado real no Trocado</h3>
-<p>Na Startup, a folha de <em>critério</em> da aula propõe conferir o que sobra da lista depois de <em>Cancelar</em> uma exclusão. Na terça da semana 6, a bancada do GranaGo (cena de codificação) deixa recuperar essa pergunta, e o ensaio mostra um <strong>recibo</strong> com o resultado de verdade da partida. Davi comenta o primeiro resultado obtido, tenha o jogador ido à aula ou não: quem pulou a faculdade usa a mesma bancada e descobre o defeito sozinho.</p>
-<p><strong>Exemplo.</strong> A amostra fictícia soma R$ 100,00 com um almoço de R$ 20,00 no topo. Na versão com defeito, <em>Cancelar</em> faz o almoço desaparecer e o total cair de R$ 100 para R$ 80. Na versão corrigida, o almoço continua na lista e o total continua em R$ 100. Davi: “Lembra da pergunta da aula? Olha o recibo do seu primeiro teste. Você cancelou e o almoço continuou na lista. Deu R$ 100 antes e R$ 100 depois.” Outro valor de amostra muda o recibo na hora, porque ele acompanha o gasto da partida.</p>
-<p class="small">Fontes: <a href="../../game/story/rota_startup/st_16_codificacao.rpy">st_16_codificacao.rpy</a>, <a href="../../game/logic/oficina_trocado.rpy">oficina_trocado.rpy</a>, <a href="../../game/data/universidade.rpy">folhas</a>. A mesma ideia para Saúde e Corporativo ainda é proposta em <a href="../validacao/revisao-jogo-2026-11-19/universidade.md">universidade</a>.</p>
-</article>
-
-<article id="nov-demoday" class="mechanic">
-<h3>Direção do Demo Day</h3>
-<p>O telão do auditório acompanha a cena. Na chegada, ele mostra a marca da aceleradora, sem o gráfico que já vinha pintado no fundo. Na apresentação a luz baixa sobre a plateia, o rosto de quem apresenta fica entre a coluna de avisos e o texto do telão e aparecem os dados. <strong>Ler painel</strong> fica acessível entre os avisos e o slide. Na despedida a projeção se apaga e o painel deixa de responder.</p>
-<p><strong>Exemplo.</strong> Ao ajudar a QA no ensaio, a escolha entre retenção de 41% para 57% e 312 estudantes com o total conferido aparece no slide minutos depois, como a pessoa a organizou.</p>
-<figure class="guia-fig-one"><img loading="lazy" src="../validacao/revisao-jogo-2026-11-19/direcao-cena.jpg" alt="Seis momentos capturados no motor: telão do Demo Day, chamada da doutora e ônibus de volta da Saúde."><figcaption>Seis momentos de direção de cena capturados no motor.</figcaption></figure>
-<p class="small">Fontes: <a href="../../game/story/rota_startup/st_18_lancamento.rpy">st_18_lancamento.rpy</a>, <a href="../../game/scripts/mechanics/informacoes_cenarios.rpy">informacoes_cenarios.rpy</a>, <a href="../../game/tests/direcao_cena.rpy">casos de direção</a>. Trilha da apresentação: <code>startup_apresentacao</code>.</p>
-</article>
-
-<article id="nov-onibus" class="mechanic">
-<h3>Ônibus da Startup e chamada da doutora</h3>
-<p><strong>O “toc” no ônibus.</strong> No sábado da semana 1, o jogador lança um lanche de R$ 7 no GranaGo (“Lanche · biscoito”, sábado, 19h40). O primeiro toque em Salvar fica sem sinal no túnel; o segundo gera o lançamento repetido. O jogo então mostra dois lançamentos de R$ 7 e o total R$ 14 mais alto, e o jogador anota sábado, 19h40, túnel, sem sinal, dois toques e gasto duplicado, o que alimenta a entrevista da semana seguinte. Quem prefere só avançar a fala também chega ao mesmo resultado.</p>
-<p><strong>A chamada.</strong> No deploy da Saúde, o aviso mostra <em>Chamada de [nome da doutora]</em> com “Chamando…”, um único “brr” (parado quando o movimento está reduzido) e, quando a colega atende, “No viva-voz da sala”. Em mudo o jogador ainda distingue quem ligou e quem atendeu. A volta da avaliação usa o mesmo ônibus da ida.</p>
-<p class="small">Fontes: <a href="../../game/story/rota_startup/st_03_casa_sem1.rpy">st_03_casa_sem1.rpy</a>, <a href="../../game/scripts/mechanics/mensagens_recebidas.rpy">mensagens_recebidas.rpy</a>, <a href="../../game/story/act5_implementacao/scene_20_deploy_final.rpy">scene_20_deploy_final.rpy</a>.</p>
-</article>
-
-<article id="nov-mixagem" class="mechanic">
-<h3>Mixagem</h3>
-<p>Quando uma voz toca, a trilha abaixa para 0,44 do seu ganho (de 0,55 para 0,242) em 0,18 s e volta em 0,6 s. A ambiência cai de 0,55 para 0,30 e o detalhe de 0,30 para 0,15. Com a voz em zero ou no mudo, o ganho da música fica em 0,55. As saídas do Instituto e da Torre trocam a ambiência interna pela externa. Em <strong>Preferências</strong>, os botões <em>Testar</em> de efeitos e de voz tocam uma amostra real do jogo (<code>plate_place</code> e a voz de Emily dizendo “certo”).</p>
-<p>Ouvir um arquivo isolado não reproduz essa mixagem: o ganho por cena, as transições e a redução durante a voz são aplicados na execução. Veja <a href="#acervo-som">acervo sonoro</a> para ouvir os arquivos.</p>
-<p class="small">Fonte: <a href="../../game/logic/audio_local.rpy">audio_local.rpy</a>. A comparação em fones e em alto-falante de celular ainda depende de escuta humana.</p>
-</article>
-
-<article id="nov-interface" class="mechanic">
-<h3>Mapa, chat, saves e resumo</h3>
-<ul>
-<li><strong>Mapa em lista.</strong> A escolha “Ver como lista” agora persiste entre visitas e semanas; “Ver como mapa” continua disponível.</li>
-<li><strong>Histórico de quem está ausente.</strong> No celular, o contato indisponível mostra <em>Ver histórico</em>. Reler não envia mensagem, não avança o relógio e não dá amizade.</li>
-<li><strong>Saves em português.</strong> A tela mostra “Página”, “Espaço vazio”, “Salvamentos automáticos”, data e confirmações em português.</li>
-<li><strong>Texto maior</strong> amplia também a escrita na tela pequena. As Preferências têm ainda texto instantâneo, transições desligadas, destaque de quem fala e movimento dos personagens.</li>
-<li><strong>Bia, semana 8.</strong> O assunto “Antes de terminar estas semanas...” aparece na segunda da semana 8, não só no intervalo.</li>
-<li><strong>Guardião dos dados</strong> exige as duas decisões sobre token e exclusão acertadas sem orientação; conquistas antigas são preservadas.</li>
-<li><strong>Epílogo.</strong> A capa apresenta a devolutiva da rota. O quarto permite revisitar a entrega e guardar uma foto.</li>
-</ul>
-<p class="small">Fontes: <a href="../../game/scripts/mechanics/mapa_screen.rpy">mapa_screen.rpy</a>, <a href="../../game/scripts/mechanics/contacts_screen.rpy">contacts_screen.rpy</a>, <a href="../../game/screens.rpy">screens.rpy</a>, <a href="../../game/story/rota_startup/estado_startup.rpy">estado_startup.rpy</a>.</p>
-</article>
-
-<article id="nov-paletas" class="mechanic">
-<h3>Paletas e ações reconhecíveis</h3>
-<p>A revisão de cores estabelece uma direção visual coerente para cada superfície do jogo. A navegação mantém petróleo e latão; o conteúdo do ByeByeFumo usa azul; a Prova e documentos usam papel fosco com grafite. Caixa de fala, seleção, foco e estados ligados ganham contorno consistente e rótulos. Capturas com texto maior e em cinza ajudaram a corrigir contrastes.</p>
-<p class="small">Fonte: <a href="../guia/paletas-interface.md">Guia das paletas</a>.</p>
-</article>
-
-<article id="nov-quadros" class="mechanic">
-<h3>Quadros vivos</h3>
-<p>Na triagem do GranaGo, os post-its vão para a parede de vidro conforme as decisões. Na discussão de arquitetura da Saúde, o quadro traça o caminho escolhido e separa o que ficou para depois. Os dois quadros podem ser lidos de perto.</p>
-<p class="small">Fonte: <a href="../../game/scripts/mechanics/quadros_cena.rpy">quadros_cena.rpy</a>.</p>
-</article>
-
-<article id="nov-duplicado" class="mechanic">
-<h3>O café duplicado do GranaGo</h3>
-<p>Na discussão de arquitetura da semana 4, Davi abre uma simulação no notebook. O jogador pode cortar o sinal antes de o pedido chegar ou quando a resposta está voltando. Em seguida, testa formas de reconhecer o mesmo pedido e vê como cada uma trata o túnel, dois cafés do mesmo preço e um gasto salvo sem sinal.</p>
-<p class="small"><a href="../../game/scripts/mechanics/st_fluxo_duplicado.rpy">Bancada de sincronização</a>.</p>
-</article>
-
-<article id="nov-lugares" class="mechanic">
-<h3>Mais lugares para explorar</h3>
-<p>Objetos novos ganham interatividade em cenários já existentes. Na chegada ao Compasso, calendário, manual e plaquinha com o nome do jogador aguardam exploração. No refeitório da Saúde, o relógio da cozinha fica visível no celular. Na noite de estudo, o botão <strong>Olhar a sala</strong> permite marcar uma página e reencontrar uma tira amarela em outras noites. Todos os lugares reaproveitam a arte e ajustam enquadramento ao cenário.</p>
-<p class="small">Fonte: <a href="../../game/data/interiores_exploracao.rpy">interiores_exploracao.rpy</a>.</p>
-</article>
-
-<article id="nov-compasso-monitor" class="mechanic">
-<h3>Monitor do Compasso</h3>
-<p>Na implantação do Corporativo, a consulta de Wellington abre no chamado correto. O monitor mostra somente o que a partida observou no ensaio, com comparação opcional. Estados como dado pendente, retorno e leitura não modificam o registro.</p>
-<p class="small">Fonte: <a href="../../game/scripts/mechanics/co_ensaio_monitor.rpy">co_ensaio_monitor.rpy</a>.</p>
-</article>
-
-<article id="nov-compasso-fila" class="mechanic">
-<h3>Fila de sábado na retrospectiva</h3>
-<p>Na retrospectiva do Compasso, a TV da central mostra o prazo e o horário previsto de cada chamado. Trocar a ordem de dois cartões muda quem termina a tempo; Edson reage quando o atraso da VPN de Wellington adia a entrega. A ordem pode ser registrada na retrospectiva sem alterar o chamado em produção nem a avaliação.</p>
-<p class="small">Fonte: <a href="../../game/scripts/mechanics/co_fila_tela.rpy">co_fila_tela.rpy</a>.</p>
-</article>
-
-<article id="nov-campus-avesso" class="mechanic">
-<h3>Campus Avesso: mesa de montagem</h3>
-<p>As três fotos tiradas na partida entram na mesa de montagem. É possível testar as seis ordens possíveis, trocar pelo toque, teclado ou botões e conferir o que fica na abertura e no fechamento. Joice comenta a montagem e o retorno do mural cita a imagem que fechou a série. A confirmação da montagem fica separada do destino das fotos.</p>
-<p class="small">Fonte: <a href="../../game/story/favores/08_campus_avesso.rpy">08_campus_avesso.rpy</a>.</p>
-</article>
-
-<article id="nov-campus-fotos" class="mechanic">
-<h3>Campus: oito fotos</h3>
-<p>ImageGen gerou oito imagens do campus para complementar as duas existentes. As novas fotos mantêm traço, enquadramento e acabamento: impressões ilustradas 3:2 de arquitetura universitária, sem interface nem pessoas, com borda branca fina. Os originais têm 1536 × 1024; as versões de jogo são 960 × 640. As fotos aparecem conforme os registros dos passeios: <em>corrimão, sala, placa de silêncio, cadeiras, cartaz, janelas, sombra, reflexo</em>.</p>
-<div class="guia-figs">
-<figure><img loading="lazy" src="../../game/images/favores/artefatos/campus_foto_cadeiras.png" alt="Fileira de cadeiras apoiadas junto à parede do campus."><figcaption>Cadeiras · o que quebra a rotina.</figcaption></figure>
-<figure><img loading="lazy" src="../../game/images/favores/artefatos/campus_foto_janelas.png" alt="Janelas verdes em sequência, uma delas com a persiana pela metade."><figcaption>Janelas · linhas e luz.</figcaption></figure>
-</div>
-<p class="small"><a href="../design/demonstracoes-visuais/execucao-demais-levas.md#imagens-da-série-do-campus-avesso">Ver as oito fotos e os arquivos de referência</a>.</p>
-</article>
-
-<article id="nov-portfolio-jantar" class="mechanic">
-<h3>Portfólio e Jantar</h3>
-<p>Na preparação do Portfólio, o jogador compara duas vitrines com as obras de Nara e ensaia o percurso de um visitante. No Jantar, o teste com uma panela revela espaço ocupado e permite recolher a mesa para liberar espaço. A confirmação aplica a escolha que já fazia parte do favor.</p>
-<p class="small">Fonte: <a href="../../game/story/favores/gestos_portfolio_jantar.rpy">gestos_portfolio_jantar.rpy</a>.</p>
-</article>
-
-<article id="nov-varal" class="mechanic">
-<h3>Varal: ensaio interativo</h3>
-<p>Antes de decidir o que cabe no abrigo, o jogador pode pendurar três impressões, testar sua ordem e ver como ficam ao vento. Iara comenta a sequência e a saída descarta o ensaio. O protótipo usa seleção por toque em vez de arrastar para funcionar com teclado e em tela pequena.</p>
-<p class="small">Fonte: <a href="../../game/story/favores/07_varal.rpy">07_varal.rpy</a>.</p>
-</article>
-
-<article id="nov-byebyefumo" class="mechanic">
-<h3>Fichas DEMO do ByeByeFumo</h3>
-<p>As cenas de implementação da Saúde deixaram de usar capturas antigas para mostrar uma ficha DEMO e a listagem do ensaio do próprio ByeByeFumo. A listagem distingue a cópia inicial dos resultados da sequência atual e indica quando um caso não foi ensaiado. O cartão acompanha a conversa e sai com ela.</p>
-<p class="small">Fonte: <a href="../../game/scripts/mechanics/sa_cadastro_demonstracao.rpy">sa_cadastro_demonstracao.rpy</a>.</p>
-</article>
-
-<article id="nov-cabine" class="mechanic">
-<h3>Cabine de projeção</h3>
-<p>Na cabine do cineclube, o jogador compara três quadros de <em>Maré de Estrada</em> em dois modos: “Imagem inteira” e “Preencher a tela”. A área perdida pelo corte fica marcada. É possível sair da comparação ou guardar o enquadramento para a sessão. As imagens e texturas da primeira leva continuam em uso.</p>
-<p class="small">Fonte: <a href="../../game/scripts/mechanics/cinema_projecao.rpy">cinema_projecao.rpy</a>.</p>
-</article>
-
-<article id="nov-prova" class="mechanic">
-<h3>Prova: primeira questão manipulável</h3>
-<p>Na primeira questão da Prova, retirar um guarda-chuva, atualizar a ficha e conferir o balcão mostra a diferença entre alterar um registro e verificar se ele corresponde à situação. O jogador pode responder por escrito, pedir orientação ou consultar. A entrega, revisão e nota usam as mesmas respostas de antes.</p>
-<p class="small">Fonte: <a href="../../game/scripts/mechanics/prova_mesa.rpy">prova_mesa.rpy</a>.</p>
-</article>
-
-<article id="nov-copa-mostra" class="mechanic">
-<h3>Copa e Mostra: avisos e cartões</h3>
-<p>Na Copa, Renato lê cada modelo de aviso e a tela marca onde se chega ao novo horário, ajudando a escolher o formato da proposta. A publicação continua sendo uma ação separada. Na Mostra, tocar em um cartão põe sua peça na abertura; a ordem confirmada vira a sequência da projeção e muda o que a plateia pergunta primeiro.</p>
-<p class="small">Fonte: <a href="../../game/story/favores/gestos_copa_mostra.rpy">gestos_copa_mostra.rpy</a>.</p>
-</article>
-</section>
 <section id="favores" class="guide-section">
 <p class="eyebrow">Histórias opcionais</p>
-<h2>Quinze favores na cidade.</h2>
-<p id="favores-conquistas">Cada favor tem aceite, recusa ou adiamento e etapas condicionadas por semana. Concluir não é o mesmo que aceitar; devoluções, autorizações, consumíveis e retornos têm estado próprio. Os favores não são obrigatórios para terminar o estágio. O jardim e o gato de Joice são um arco de convivência adicional, separado dos quinze registros de favor.</p>
+<h2>Vinte favores na cidade.</h2>
+<p id="favores-conquistas">Cada favor tem aceite, recusa ou adiamento e etapas condicionadas por semana. Concluir não é o mesmo que aceitar; devoluções, autorizações, consumíveis e retornos têm estado próprio. Os favores não são obrigatórios para terminar o estágio. O jardim e o gato de Joice são um arco de convivência adicional, separado dos vinte favores. O <a href="#encontro-joice">encontro com Joice</a> também aparece no caderno de favores, mas é marcado pelo celular.</p>
 <div class="table-wrap">
 <table class="source-table">
 <caption>Histórias, janelas e ações</caption>
@@ -3871,12 +3995,131 @@
 </ul>
 </td>
 </tr>
+<tr>
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-conta_sopa"><img src="guia/cgs/favor_conta_sopa.webp" alt="Ver em imagens: A conta que não fecha" loading="lazy"></a>
+<a href="../roteiros/favores/18-conta-sopa.md">A conta que não fecha</a>
+</th>
+<td>Achar com Guto por que a conta da sopa nunca fecha.</td>
+<td>
+<ul>
+<li>Semana 4–7: A quinta da sopa dá prejuízo · 45 min</li>
+<li>Semana 5–8: Sessenta reais por extenso · 30 min</li>
+<li>Semana 6–8: Quem avisa até terça · 15 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-camisas"><img src="guia/cgs/favor_camisas.webp" alt="Ver em imagens: Dois camisas 10" loading="lazy"></a>
+<a href="../roteiros/favores/19-camisas.md">Dois camisas 10</a>
+</th>
+<td>Separar as camisas de dois jogadores chamados João.</td>
+<td>
+<ul>
+<li>Semana 4–7: Nove pessoas, oito camisas · 45 min</li>
+<li>Semana 5–8: Quem fica com a 10 · 30 min</li>
+<li>Semana 6–8: A camisa que sobrou · 15 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-plaquinha"><img src="guia/cgs/favor_plaquinha.webp" alt="Ver em imagens: A plaquinha do Pingo" loading="lazy"></a>
+<a href="../roteiros/favores/20-plaquinha.md">A plaquinha do Pingo</a>
+</th>
+<td>Escolher com Bento o que cabe na plaquinha de Pingo e testar a volta.</td>
+<td>
+<ul>
+<li>Semana 4–7: O que cabe na coleira · 45 min</li>
+<li>Semana 5–8: Perdido de mentira · 30 min</li>
+<li>Semana 6–8: Uma ligação de verdade · 15 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row" class="com-arte">
+<a href="guia.html#favor-pagina_joice"><img src="guia/cenas/favor-pagina_joice-1.webp" alt="Ver em imagens: Uma página para os desenhos" loading="lazy"></a>
+<a href="../roteiros/favores/21-pagina-joice.md">Uma página para os desenhos</a>
+</th>
+<td>Montar com Joice uma página para os desenhos, da primeira foto à primeira encomenda.</td>
+<td>
+<ul>
+<li>Semana 3–7: Uma foto sem a sombra dela · 30 min</li>
+<li>Semana 4–7: Uma frase para cada desenho · 30 min</li>
+<li>Semana 5–7: Que cor você daria? · 45 min</li>
+<li>Semana 5–8: Os pedidos em bilhetes · 30 min</li>
+<li>Semana 6–8: Um painel no lugar dos bilhetes · 45 min</li>
+<li>Semana 7–8: As regras do robô · 30 min</li>
+<li>Semana 8: As tulipas de Bento · 20 min</li>
+</ul>
+</td>
+</tr>
 </tbody>
 </table>
 </div>
 <p>
 <strong>A tabela também joga</strong> integra a Copa do Aterro: combinar a copa, conferir a tabela, remarcar e acompanhar o retorno. Tomás, Danilo e Renato trazem perspectivas de organização, inscrição e comunicação. O site ficcional operável tem formulário, tabela e avisos: pedido recebido, conferência e publicação versionada são estados diferentes. A consulta posterior no notebook não cobra de novo nem confirma inscrição. O favor não exige ganhar uma partida esportiva.</p>
 <p>No Varal, a série de três fotos aparece após a troca confirmada; pendência não antecipa exposição. No cuidado animal, conhecer e combinar responsabilidade precedem qualquer decisão de levar. Fotografias e empréstimos seguem as escolhas efetivamente confirmadas.</p>
+<article id="nov-copa-mostra" class="mechanic">
+<h3>Copa e Mostra: avisos e cartões</h3>
+<p>Na Copa, Renato lê cada modelo de aviso e a tela marca onde se chega ao novo horário, ajudando a escolher o formato da proposta. A publicação continua sendo uma ação separada. Na Mostra, tocar em um cartão põe sua peça na abertura; a ordem confirmada vira a sequência da projeção e muda o que a plateia pergunta primeiro.</p>
+<p class="small">Fonte: <a href="../../game/story/favores/gestos_copa_mostra.rpy">gestos_copa_mostra.rpy</a>.</p>
+</article>
+<article id="nov-prova" class="mechanic">
+<h3>Prova: primeira questão manipulável</h3>
+<p>Na primeira questão da Prova, retirar um guarda-chuva, atualizar a ficha e conferir o balcão mostra a diferença entre alterar um registro e verificar se ele corresponde à situação. O jogador pode responder por escrito, pedir orientação ou consultar.</p>
+<p class="small">Fonte: <a href="../../game/scripts/mechanics/prova_mesa.rpy">prova_mesa.rpy</a>.</p>
+</article>
+<article id="nov-cabine" class="mechanic">
+<h3>Cabine de projeção</h3>
+<p>Na cabine do cineclube, o jogador compara três quadros de <em>Maré de Estrada</em> em dois modos: “Imagem inteira” e “Preencher a tela”. A área perdida pelo corte fica marcada. É possível sair da comparação ou guardar o enquadramento para a sessão.</p>
+<p class="small">Fonte: <a href="../../game/scripts/mechanics/cinema_projecao.rpy">cinema_projecao.rpy</a>.</p>
+</article>
+<article id="nov-varal" class="mechanic">
+<h3>Varal: ensaio interativo</h3>
+<p>Antes de decidir o que cabe no abrigo, o jogador pode pendurar três impressões, testar sua ordem e ver como ficam ao vento. Iara comenta a sequência e a saída descarta o ensaio. A seleção é por toque ou teclado, sem arrastar, e funciona em tela pequena.</p>
+<p class="small">Fonte: <a href="../../game/story/favores/07_varal.rpy">07_varal.rpy</a>.</p>
+</article>
+<article id="nov-campus-avesso" class="mechanic">
+<h3>Campus Avesso: mesa de montagem</h3>
+<p>As três fotos tiradas na partida entram na mesa de montagem. É possível testar as seis ordens possíveis, trocar pelo toque, teclado ou botões e conferir o que fica na abertura e no fechamento. Joice comenta a montagem e o retorno do mural cita a imagem que fechou a série. A confirmação da montagem fica separada do destino das fotos.</p>
+<p class="small">Fonte: <a href="../../game/story/favores/08_campus_avesso.rpy">08_campus_avesso.rpy</a>.</p>
+</article>
+<article id="nov-campus-fotos" class="mechanic">
+<h3>Campus Avesso: as fotos dos passeios</h3>
+<p>A série tem dez fotos: impressões ilustradas 3:2 de arquitetura universitária, sem interface nem pessoas, com borda branca fina. As oito dos detalhes aparecem conforme os registros dos passeios: <em>corrimão, sala, placa de silêncio, cadeiras, cartaz, janelas, sombra, reflexo</em>.</p>
+<div class="guia-figs">
+<figure><img loading="lazy" src="../../game/images/favores/artefatos/campus_foto_cadeiras.png" alt="Fileira de cadeiras apoiadas junto à parede do campus."><figcaption>Cadeiras · o que quebra a rotina.</figcaption></figure>
+<figure><img loading="lazy" src="../../game/images/favores/artefatos/campus_foto_janelas.png" alt="Janelas verdes em sequência, uma delas com a persiana pela metade."><figcaption>Janelas · linhas e luz.</figcaption></figure>
+</div>
+<p class="small"><a href="../design/demonstracoes-visuais/execucao-demais-levas.md#imagens-da-série-do-campus-avesso">Ver as oito fotos e os arquivos de referência</a>.</p>
+</article>
+<article id="nov-portfolio-jantar" class="mechanic">
+<h3>Portfólio e Jantar</h3>
+<p>Na preparação do Portfólio, o jogador compara duas vitrines com as obras de Nara e ensaia o percurso de um visitante. No Jantar, o teste com uma panela revela espaço ocupado e permite recolher a mesa para liberar espaço. A confirmação aplica a escolha que já fazia parte do favor.</p>
+<p class="small">Fonte: <a href="../../game/story/favores/gestos_portfolio_jantar.rpy">gestos_portfolio_jantar.rpy</a>.</p>
+</article>
+<article id="pagina-joice" class="mechanic">
+<h3>Uma página para os desenhos</h3>
+<p>É a história mais longa da cidade: sete encontros entre as semanas 3 e 8. Para ver todos, comece na semana 3 ou 4. Os nove desenhos são reais, e a autora concordou que aparecessem no jogo.</p>
+<div class="table-wrap"><table class="source-table"><thead><tr><th scope="col">Jogo</th><th scope="col">O que você faz</th></tr></thead><tbody>
+<tr><th scope="row">Sem a minha sombra</th><td>Acerta a luz e os quatro cantos da foto de três folhas.</td></tr>
+<tr><th scope="row">De olhos fechados</th><td>Acha a frase que só serve para um desenho, como numa descrição para quem não vê a imagem.</td></tr>
+<tr><th scope="row">O ateliê</th><td>Pinta com tinta, no digital ou em camadas, com modo livre. O traço de Joice nunca é apagado.</td></tr>
+<tr><th scope="row">Embaixo da caneca</th><td>Atende três dias de pedidos em bilhetes e vê o que se perde.</td></tr>
+<tr><th scope="row">O painel da lojinha</th><td>Escolhe três regras: só o serviço de pagamento confirma, e um aviso repetido não vale em dobro.</td></tr>
+<tr><th scope="row">Robô com limites</th><td>Monta sete regras e roda onze testes. Recusar tudo barra os truques e não atende ninguém.</td></tr>
+<tr><th scope="row">A volta de Caio, opcional</th><td>Enfrenta truques novos com clientes parecidos. Passar nos testes que existem não prova o resto.</td></tr>
+</tbody></table></div>
+<p>Não há relógio nem derrota. Se você sair antes do fim, Joice termina a parte dela, e a história segue.</p>
+</article>
+<article id="favores-do-bairro" class="mechanic">
+<h3>Sopa, camisas e plaquinha</h3>
+<p><strong>A conta que não fecha.</strong> A planilha de Guto soma três das quatro contas e não avisa. Refazer um mês no papel mostra o total certo, 480 para oito pessoas, e depois serve para testar a planilha.</p>
+<p><strong>Dois camisas 10.</strong> São nove jogadores e oito camisas, porque dois se chamam João Silva. Cada camisa recebe um código que nunca muda. No Aterro, chame “João!” e veja os dois correrem.</p>
+<p><strong>A plaquinha do Pingo.</strong> Em três centímetros cabem o nome, um telefone e um aviso. O teste é perder Pingo de mentira, com pouca luz, a placa molhada e o telefone de outra pessoa.</p>
+</article>
 <div class="source-links">
 <a href="sidequests.html">Caderno dos favores</a>
 <a href="../roteiros/favores/README.md">Uma ficha por favor</a>
@@ -3959,6 +4202,11 @@
 <p class="small">Telas e documentos usam dados fictícios e não são aplicações reais. O texto de cada tela é desenhado pelo motor.</p>
 </details>
 </article>
+<article id="nov-paletas" class="mechanic">
+<h3>Paletas e ações reconhecíveis</h3>
+<p>Cada superfície do jogo tem uma direção de cor. A navegação mantém petróleo e latão; o conteúdo do ByeByeFumo usa azul; a Prova e documentos usam papel fosco com grafite. Caixa de fala, seleção, foco e estados ligados têm contorno e rótulo, e nenhum estado depende só da cor.</p>
+<p class="small">Fonte: <a href="../guia/paletas-interface.md">Guia das paletas</a>.</p>
+</article>
 <div class="source-links">
 <a href="#lugares">Ampliar o acervo atual por lugar</a>
 <a href="#elenco">Arquivos por personagem</a>
@@ -4002,6 +4250,12 @@
 <a href="../../game/data/audio_sfx_cues.json">Efeitos</a>
 <a href="../../game/data/audio_transition_cues.json">Transições</a>
 </div>
+</article>
+<article id="nov-mixagem" class="mechanic">
+<h3>Mixagem</h3>
+<p>Quando uma voz toca, a trilha abaixa para 0,44 do seu ganho (de 0,55 para 0,242) em 0,18 s e volta em 0,6 s. A ambiência cai de 0,55 para 0,30 e o detalhe de 0,30 para 0,15. Com a voz em zero ou no mudo, o ganho da música fica em 0,55. As saídas do Instituto e da Torre trocam a ambiência interna pela externa. Em <strong>Preferências</strong>, os botões <em>Testar</em> de efeitos e de voz tocam uma amostra real do jogo (<code>plate_place</code> e a voz de Emily dizendo “certo”).</p>
+<p>Ouvir um arquivo isolado não reproduz essa mixagem: o ganho por cena, as transições e a redução durante a voz são aplicados na execução. Veja <a href="#acervo-som">acervo sonoro</a> para ouvir os arquivos.</p>
+<p class="small">Fonte: <a href="../../game/logic/audio_local.rpy">audio_local.rpy</a>. A comparação em fones e em alto-falante de celular ainda depende de escuta humana.</p>
 </article>
 <div class="source-links">
 <a href="audio.html">Ouvir músicas, ambientes, vozes e efeitos</a>
@@ -4080,19 +4334,18 @@
 <section id="cobertura" class="guide-section">
 <p class="eyebrow">Auditoria de cobertura</p>
 <h2>O que este guia cobre e o que não enumera.</h2>
-<p>A revisão comparou este guia com a fonte de cada eixo: o código em <code>game/</code> (dados, lógica, telas e cenas), os registros do catálogo e o relatório de <a href="../validacao/revisao-jogo-2026-11-19/README.md">revisão de 19/11</a>. A tabela diz onde cada eixo está, que página aprofunda e o que ficou de fora. Contagem de arquivo ou de fala não mede duração, aprendizagem nem qualidade artística.</p>
+<p>A fonte de cada eixo é o código em <code>game/</code> (dados, lógica, telas e cenas) e os registros do catálogo. A tabela diz onde cada eixo está, que página aprofunda e o que ficou de fora. Contagem de arquivo ou de fala não mede duração, aprendizagem nem qualidade artística.</p>
 <div class="table-wrap"><table class="source-table coverage-table">
 <caption class="small">Cobertura por eixo, com a fonte usada na conferência.</caption>
 <thead><tr><th scope="col">Eixo</th><th scope="col">Fonte conferida</th><th scope="col">Neste guia</th><th scope="col">Aprofundamento</th><th scope="col">Limite</th></tr></thead>
 <tbody>
-<tr><th scope="row">Abertura e três rotas</th><td><code>script.rpy</code>, <code>rota_startup.rpy</code>, <code>rota_corporativo.rpy</code>, <code>story/</code>: 22 cenas da Saúde, 18 da Startup e 18 do Corporativo</td><td><a href="#rotas">Três rotas</a>: as 58 cenas têm ficha e link ao roteiro-fonte; <a href="#linha-do-tempo">linha do tempo</a> por semana</td><td><a href="../roteiros/README.md">Roteiros</a></td><td>Resumo editorial. Não lista todas as alternativas de menu.</td></tr>
+<tr><th scope="row">Abertura e três rotas</th><td><code>script.rpy</code>, <code>rota_startup.rpy</code>, <code>rota_corporativo.rpy</code>, <code>story/</code>: 23 cenas da Saúde, 19 da Startup e 19 do Corporativo</td><td><a href="#rotas">Três rotas</a>: as 61 cenas têm ficha e link ao roteiro-fonte; <a href="#linha-do-tempo">linha do tempo</a> por semana</td><td><a href="../roteiros/README.md">Roteiros</a></td><td>Resumo editorial. Não lista todas as alternativas de menu.</td></tr>
 <tr><th scope="row">Eventos, ramos, condições e consequências</th><td><code>avaliacao_projeto.rpy</code>, <code>learning.rpy</code>, cenas finais</td><td><a href="#finais-conquistas">Finais e conquistas</a>, artigos de oficina e de agenda</td><td><a href="../roteiros/alcance-e-ramificacoes.md">Alcance e ramificações</a>, <a href="../guia/perguntas-e-respostas.csv">perguntas e respostas</a></td><td>Não enumera as combinações de escolhas; destaca as que mudam resultado, registro ou relação.</td></tr>
-<tr><th scope="row">Finais e conquistas</th><td><code>routes.rpy</code>, <code>estado_startup.rpy</code>, <code>estado_corporativo.rpy</code>, epílogo</td><td>32 conquistas de projeto e 3 de mentoria, 6 textos de despedida</td><td><a href="../guia/mecanicas.md">Mecânicas</a></td><td>Outras conquistas de favores ficam nas fichas dos favores.</td></tr>
-<tr><th scope="row">Campus, Joice, favores e cidade</th><td><code>campus_rotina.rpy</code>, <code>joice.rpy</code>, <code>favores.rpy</code>, <code>convivencia.rpy</code></td><td><a href="#opcionais">Opcionais</a>, <a href="#campus">campus</a>, <a href="#joice">Joice</a>, <a href="#favores">16 favores</a></td><td><a href="sidequests.html">Histórias da cidade</a>, <a href="../roteiros/joice.md">Joice</a></td><td>Os 15 favores não cabem numa só campanha.</td></tr>
+<tr><th scope="row">Finais e conquistas</th><td><code>routes.rpy</code>, <code>estado_startup.rpy</code>, <code>estado_corporativo.rpy</code>, <code>finais.rpy</code>, epílogo</td><td>Finais de carreira e de vida, ranking, 32 conquistas de projeto e 14 de cenas e tempo livre por rota</td><td><a href="../guia/ranking-e-finais.md">Ranking e finais</a></td><td>Outras conquistas de favores ficam nas fichas dos favores.</td></tr>
+<tr><th scope="row">Campus, Joice, favores e cidade</th><td><code>campus_rotina.rpy</code>, <code>joice.rpy</code>, <code>favores.rpy</code>, <code>convivencia.rpy</code></td><td><a href="#opcionais">Opcionais</a>, <a href="#campus">campus</a>, <a href="#joice">Joice</a>, <a href="#encontro-joice">encontro</a>, <a href="#favores">20 favores</a></td><td><a href="sidequests.html">Histórias da cidade</a>, <a href="../roteiros/joice.md">Joice</a></td><td>Os 20 favores não cabem numa só campanha.</td></tr>
 <tr><th scope="row">Elenco</th><td><code>elenco.csv</code>, <code>falas-por-falante.csv</code>, agendas e reencontros</td><td>47 fichas e o quadro <a href="#onde-encontrar">onde encontrar e o que fazer</a></td><td><a href="../guia/personagens.md">Personagens</a></td><td>Falas contadas por trecho de código, não por partida.</td></tr>
 <tr><th scope="row">Locais</th><td><code>mapa_cidade.rpy</code>, <code>intermissoes_*.rpy</code>, <code>favores_mundo.rpy</code></td><td>18 lugares em 7 bairros e 49 salas e pontos de interesse do mapa base, mais as salas dos favores; <a href="#cidade">cidade</a> e <a href="#lugares">galeria</a></td><td><a href="navegacao.html">Navegação</a></td><td>A agenda do atlas é potencial, não prova presença numa partida.</td></tr>
-<tr><th scope="row">Atividades, oficinas, documentos, inventário, celular, agenda, mapa</th><td><code>scripts/mechanics/</code>, <code>logic/</code></td><td><a href="#familias-minigames">Dez famílias de atividades</a> e <a href="#mecanicas">mecânicas</a></td><td><a href="../guia/minigames.md">Minigames</a>, <a href="../guia/produtos-e-artefatos.md">produtos e artefatos</a></td><td>As telas são descritas, não executadas aqui.</td></tr>
-<tr><th scope="row">Novidades de 19/11</th><td><a href="../validacao/revisao-jogo-2026-11-19/implementacao.md">Implementação</a> e código</td><td><a href="#novidades">Novidades</a></td><td><a href="../validacao/revisao-jogo-2026-11-19/transicoes.md">Transições</a>, <a href="../validacao/revisao-jogo-2026-11-19/universidade.md">universidade</a></td><td>Compreensão por jogadores novatos não foi medida; Safari e iOS não foram testados.</td></tr>
+<tr><th scope="row">Atividades, oficinas, documentos, inventário, celular, agenda, mapa</th><td><code>scripts/mechanics/</code>, <code>logic/</code></td><td><a href="#familias-minigames">Famílias de atividades</a>, <a href="#jogos-dentro-das-cenas">jogos dentro das cenas</a> e <a href="#mecanicas">mecânicas</a></td><td><a href="../guia/minigames.md">Minigames</a>, <a href="../guia/produtos-e-artefatos.md">produtos e artefatos</a></td><td>As telas são descritas, não executadas aqui.</td></tr>
 <tr><th scope="row">Arte</th><td><code>game/images</code>, <code>integral-data.js</code></td><td><a href="#acervo-visual">Acervo visual</a> e <a href="#lugares">galeria por lugar</a></td><td><a href="estilo-elenco.html">Estilo do elenco</a>, <a href="cenarios-direcao-arte.html">cenários</a></td><td>Imagem sem referência no código pode ser escolhida em tempo de execução; arquivo não prova uso.</td></tr>
 <tr><th scope="row">Música, efeitos, ambiências e vozes</th><td><code>game/audio/local</code> (1.095 arquivos), <code>audio_*_cues.json</code></td><td><a href="#acervo-som">Acervo sonoro</a> com players locais</td><td><a href="audio.html">Audioteca</a>, <a href="../guia/audio.md">guia de áudio</a></td><td>Audioteca tem dados de 12/11. Mixagem se ouve só no jogo; avaliação artística humana pendente.</td></tr>
 </tbody></table></div>
@@ -4104,7 +4357,6 @@
 <li>O português é a edição principal; o inglês é parcial.</li>
 <li>As páginas <a href="index.html">índice histórico</a>, <a href="evolucao.html">evolução</a> e <a href="oficinas.html">oficinas</a> preservam referências de escopos anteriores e não foram reescritas; suas contagens e pendências não definem o estado atual.</li>
 <li>O índice editorial da linha do tempo (<code>timeline-data.js</code>) não é gerado: depende de conferência manual contra as cadeias de rota.</li>
-<li>O verificador de preservação (<code>check_catalog_preservation.py</code>) aponta, nesta revisão, três divergências e quatro alterações a revisar: <code>game/logic/intermissao.rpy</code> e <code>game/data/friends_data.rpy</code> mudaram depois da última revisão registrada no contrato, e <code>tela_conquistas.png</code> mudou com a correção do título. O contrato e os manifestos históricos não foram regenerados para esconder isso.</li>
 </ul>
 <h3>Como conferir</h3>
 <p>Na raiz do repositório: <code>python tools/check_game_guide.py --check</code> (links, âncoras, contagens de falas), <code>python tools/build_full_catalog.py --check</code> (inventário de mídia), <code>python tools/check_locality_catalog.py</code> (galeria) e <code>python tools/build_story_docs.py --check</code> (roteiros). Detalhes de manutenção em <a href="INTEGRAL-LEIA-ME.md">INTEGRAL-LEIA-ME</a> e resultados em <a href="INTEGRAL-VERIFICACAO.md">INTEGRAL-VERIFICACAO</a>.</p>

@@ -136,6 +136,13 @@ window.RW_TIMELINE = {
         },
         {
           "week": 6,
+          "title": "scene_17b_resumos_ia — catorze resumos",
+          "text": "A Dra. Nathalia colou catorze anotações do grupo num chat de IA. Uma resposta trouxe de volta o adesivo que ela tinha suspendido. A equipe testa com uma ficha inventada, decide o que fazer hoje e escreve um pedido que dê para conferir: cada frase mostra de onde veio, e o resumo só vale com a assinatura da médica.",
+          "source": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
+          "conditional": false
+        },
+        {
+          "week": 6,
           "title": "scene_18_codificacao_implementacao — construir e ensaiar",
           "text": "Rapidez, boas práticas, pair programming e inovação arriscada alteram o desenvolvimento. A bancada de cadastro permite ordenar validação, duplicidade e gravação e observar fichas recusadas que foram gravadas cedo demais. Terminar à noite abre a escolha entre virar a madrugada ou descansar e revisar pela manhã. A imagem final de interface não apaga pendências do ensaio.",
           "source": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
@@ -453,6 +460,142 @@ window.RW_TIMELINE = {
               "Ordem e espera entre visitas"
             ]
           ]
+        },
+        {
+          "week": 4,
+          "kind": "Encontro",
+          "title": "Joseph e o relato para Renan",
+          "text": "Depois da reunião de arquitetura, Joseph precisa avisar um antigo estagiário sobre um defeito. Você ajuda a escrever passos, esperado e obtido. A resposta chega na semana 8, com risoto.",
+          "links": [
+            [
+              "../../game/story/act4_arquitetura/evolucao_joseph.rpy",
+              "Roteiro"
+            ]
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "Jogo",
+          "title": "Shiu!",
+          "text": "No aniversário surpresa, esconda a equipe e o bolo dos dois pontos de vista de Mateus.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "Encontro",
+          "title": "Almoço com Sônia",
+          "text": "Sônia escreve de cor uma receita de risoto. O papel volta na semana 7.",
+          "links": [
+            [
+              "../../game/story/encontros_semana7.rpy",
+              "Roteiro"
+            ]
+          ]
+        },
+        {
+          "week": 7,
+          "kind": "Opcional",
+          "title": "A receita de Sônia",
+          "text": "Joice segue a receita na cozinha da república e o risoto vira parede. Sônia vem ver o que ela fazia de memória e o papel não dizia.",
+          "links": [
+            [
+              "../../game/story/encontros_semana7.rpy",
+              "Roteiro"
+            ]
+          ]
+        },
+        {
+          "week": 7,
+          "kind": "Opcional",
+          "title": "Uma hora sem sistema",
+          "text": "No tempo livre, Mateus e Sônia ensaiam a recepção com o sistema fora do ar.",
+          "links": [
+            [
+              "../roteiros/atividades-comuns.md",
+              "Ações por semana"
+            ]
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "Jogo",
+          "title": "Só a lanterna",
+          "text": "Na visita à casa de Joice, a luz acaba. Ache a vela, os fósforos e o caderno com a luz do celular.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "Opcional",
+          "title": "O cartaz da sopa",
+          "text": "Guto copiou as flores de Joice com uma IA. Os três refazem o cartaz com tesoura e papel, com o nome de quem fez.",
+          "links": [
+            [
+              "../../game/story/cartaz_sopa.rpy",
+              "Roteiro"
+            ],
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 7,
+          "kind": "Jogo",
+          "title": "Feche a saída",
+          "text": "Rafa digitou a senha num cartaz falso. No Laboratório didático, ligue as camadas que param a saída de fichas. Dá para voltar pelo laboratório, até 22h.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "Jogo",
+          "title": "Todo mundo de olho aberto",
+          "text": "Escolha a foto da equipe na última cena.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "Final",
+          "title": "O dia seguinte e a retrospectiva",
+          "text": "Um final de carreira e um de vida se combinam, e a retrospectiva mostra as escolhas, o ranking e o álbum.",
+          "links": [
+            [
+              "../guia/ranking-e-finais.md",
+              "Ranking e finais"
+            ]
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "Opcional",
+          "title": "Um encontro com Joice",
+          "text": "Com 10 de afinidade, em qualquer semana, o convite abre na conversa do celular. O encontro acontece no fim de semana e não usa o tempo livre.",
+          "links": [
+            [
+              "../roteiros/favores/22-um-convite.md",
+              "Um convite"
+            ]
+          ]
         }
       ],
       "budgets": [
@@ -607,6 +750,13 @@ window.RW_TIMELINE = {
           "title": "st_16_codificacao — reproduzir, corrigir e revisar",
           "text": "Testes do critério e do cancelamento precedem um PR pequeno. Na oficina, abrir a confirmação já apaga AL-18 na versão defeituosa: comparar antes/depois, trocar para excluir ao confirmar e testar cancelar, confirmar e desfazer produz evidência local. O review também questiona dados pessoais nos logs e a repetição do mesmo ID.",
           "source": "game/story/rota_startup/st_16_codificacao.rpy",
+          "conditional": false
+        },
+        {
+          "week": 6,
+          "title": "st_16b_duas_noites — programei em duas noites",
+          "text": "Vinícius fez com IA um app que avisa quando a bolsa cai. Duzentas e doze pessoas se inscreveram, e a lista de telefones está aberta para quem tiver o link. A equipe tira o app do ar, olha os acessos, avisa as pessoas e decide o que aproveitar do protótipo.",
+          "source": "game/story/rota_startup/st_16b_duas_noites.rpy",
           "conditional": false
         },
         {
@@ -894,6 +1044,130 @@ window.RW_TIMELINE = {
               "Ordem e espera entre visitas"
             ]
           ]
+        },
+        {
+          "week": 4,
+          "kind": "Jogo",
+          "title": "A lâmpada que apagou",
+          "text": "Na festa dos mil estudantes, ache a lâmpada queimada cortando as suspeitas pela metade.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "Encontro",
+          "title": "A lata de Vinícius",
+          "text": "Vinícius guarda as notas como a mãe guardava, numa lata de biscoito.",
+          "links": [
+            [
+              "../../game/story/rota_startup/evolucao_vinicius.rpy",
+              "Roteiro"
+            ]
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "Opcional",
+          "title": "A fatura da nuvem",
+          "text": "No tempo livre, Otávio mostra uma fatura que cresceu de uma noite para outra.",
+          "links": [
+            [
+              "../roteiros/atividades-comuns.md",
+              "Ações por semana"
+            ]
+          ]
+        },
+        {
+          "week": 7,
+          "kind": "Opcional",
+          "title": "Oitenta letras",
+          "text": "Vinícius tenta dizer o que o GranaGo faz no texto da loja. O caderno da mãe dele volta no Demo Day da semana 8.",
+          "links": [
+            [
+              "../../game/story/encontros_semana7.rpy",
+              "Roteiro"
+            ]
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "Jogo",
+          "title": "Só a lanterna",
+          "text": "Na visita à casa de Joice, a luz acaba. Ache a vela, os fósforos e o caderno com a luz do celular.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "Opcional",
+          "title": "O cartaz da sopa",
+          "text": "Guto copiou as flores de Joice com uma IA. Os três refazem o cartaz com tesoura e papel, com o nome de quem fez.",
+          "links": [
+            [
+              "../../game/story/cartaz_sopa.rpy",
+              "Roteiro"
+            ],
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 7,
+          "kind": "Jogo",
+          "title": "Feche a saída",
+          "text": "Rafa digitou a senha num cartaz falso. No Laboratório didático, ligue as camadas que param a saída de fichas. Dá para voltar pelo laboratório, até 22h.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "Jogo",
+          "title": "Todo mundo de olho aberto",
+          "text": "Escolha a foto da equipe na última cena.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "Final",
+          "title": "O dia seguinte e a retrospectiva",
+          "text": "Um final de carreira e um de vida se combinam, e a retrospectiva mostra as escolhas, o ranking e o álbum.",
+          "links": [
+            [
+              "../guia/ranking-e-finais.md",
+              "Ranking e finais"
+            ]
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "Opcional",
+          "title": "Um encontro com Joice",
+          "text": "Com 10 de afinidade, em qualquer semana, o convite abre na conversa do celular. O encontro acontece no fim de semana e não usa o tempo livre.",
+          "links": [
+            [
+              "../roteiros/favores/22-um-convite.md",
+              "Um convite"
+            ]
+          ]
         }
       ],
       "budgets": [
@@ -1048,6 +1322,13 @@ window.RW_TIMELINE = {
           "title": "co_16_codificacao — regra no servidor",
           "text": "Testes de caracterização incluem a rotina das 72 horas antes de uma mudança pequena. Na oficina, o jogador compara bloqueio só na tela, atualização atômica do chamado e alteração de todos os chamados; só a segunda protege a operação correta. O PR precisa recusar descrição vazia na API, inclusive quando contém apenas espaços.",
           "source": "game/story/rota_corporativo/co_16_codificacao.rpy",
+          "conditional": false
+        },
+        {
+          "week": 6,
+          "title": "co_16b_incidente — foi o Edson que ligou?",
+          "text": "Às 7h10, a conta de Edson copia a agenda da empresa, e ele está em campo. Alguém ligou de madrugada e ganhou uma senha nova. Kauã e Jorge seguram o incidente sem perder o registro; depois a equipe decide quem avisar e que regra vale para trocar senha por telefone.",
+          "source": "game/story/rota_corporativo/co_16b_incidente.rpy",
           "conditional": false
         },
         {
@@ -1337,6 +1618,118 @@ window.RW_TIMELINE = {
             [
               "../../game/logic/favores_mundo.rpy",
               "Ordem e espera entre visitas"
+            ]
+          ]
+        },
+        {
+          "week": 2,
+          "kind": "Jogo",
+          "title": "O tapa certo",
+          "text": "No café da sexta, descubra o jeito da máquina de Jorge e deixe um bilhete que Kauã consiga seguir.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "Encontro",
+          "title": "A agenda do salão",
+          "text": "A agenda que Kauã fez aos dezesseis anos parou. Ele encontra o próprio aviso de não mexer.",
+          "links": [
+            [
+              "../../game/story/rota_corporativo/evolucao_kaua.rpy",
+              "Roteiro"
+            ]
+          ]
+        },
+        {
+          "week": 7,
+          "kind": "Opcional",
+          "title": "O campo errado",
+          "text": "Kauã quer limpar os nomes da agenda e descobre o que a madrinha guardava ali. A conversa fecha na semana 8.",
+          "links": [
+            [
+              "../../game/story/encontros_semana7.rpy",
+              "Roteiro"
+            ]
+          ]
+        },
+        {
+          "week": 5,
+          "kind": "Jogo",
+          "title": "Só a lanterna",
+          "text": "Na visita à casa de Joice, a luz acaba. Ache a vela, os fósforos e o caderno com a luz do celular.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 6,
+          "kind": "Opcional",
+          "title": "O cartaz da sopa",
+          "text": "Guto copiou as flores de Joice com uma IA. Os três refazem o cartaz com tesoura e papel, com o nome de quem fez.",
+          "links": [
+            [
+              "../../game/story/cartaz_sopa.rpy",
+              "Roteiro"
+            ],
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 7,
+          "kind": "Jogo",
+          "title": "Feche a saída",
+          "text": "Rafa digitou a senha num cartaz falso. No Laboratório didático, ligue as camadas que param a saída de fichas. Dá para voltar pelo laboratório, até 22h.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "Jogo",
+          "title": "Todo mundo de olho aberto",
+          "text": "Escolha a foto da equipe na última cena.",
+          "links": [
+            [
+              "../guia/minigames.md#jogos-dentro-das-cenas",
+              "Jogos dentro das cenas"
+            ]
+          ]
+        },
+        {
+          "week": 8,
+          "kind": "Final",
+          "title": "O dia seguinte e a retrospectiva",
+          "text": "Um final de carreira e um de vida se combinam, e a retrospectiva mostra as escolhas, o ranking e o álbum.",
+          "links": [
+            [
+              "../guia/ranking-e-finais.md",
+              "Ranking e finais"
+            ]
+          ]
+        },
+        {
+          "week": 4,
+          "kind": "Opcional",
+          "title": "Um encontro com Joice",
+          "text": "Com 10 de afinidade, em qualquer semana, o convite abre na conversa do celular. O encontro acontece no fim de semana e não usa o tempo livre.",
+          "links": [
+            [
+              "../roteiros/favores/22-um-convite.md",
+              "Um convite"
             ]
           ]
         }
@@ -2143,6 +2536,252 @@ window.RW_TIMELINE = {
         {
           "id": "copa_cartao",
           "name": "Cartão da Copa do Aterro",
+          "type": "proprio"
+        }
+      ]
+    },
+    {
+      "id": "versoes_joice",
+      "title": "Final, agora vai",
+      "doc": "../roteiros/favores/17-versoes-joice.md",
+      "condition": "Exige Joice conhecida. A visita final é opcional.",
+      "steps": [
+        {
+          "id": "preparar",
+          "title": "O arquivo que encolheu",
+          "first": 4,
+          "last": 7,
+          "place": "predio_projeto",
+          "minutes": 45,
+          "energy": -1
+        },
+        {
+          "id": "retorno",
+          "title": "A cópia volta quando precisa?",
+          "first": 5,
+          "last": 8,
+          "place": "cafe_esquina",
+          "minutes": 30,
+          "energy": 0
+        },
+        {
+          "id": "continuidade",
+          "title": "Um recado para cada versão",
+          "first": 6,
+          "last": 8,
+          "place": "casa_joice",
+          "minutes": 30,
+          "energy": 0
+        }
+      ],
+      "items": [
+        {
+          "id": "versoes_etiqueta",
+          "name": "Etiqueta bordada por Joice",
+          "type": "proprio"
+        }
+      ]
+    },
+    {
+      "id": "conta_sopa",
+      "title": "A conta que não fecha",
+      "doc": "../roteiros/favores/18-conta-sopa.md",
+      "condition": "Exige Joice conhecida. Conclui no retorno; a visita da continuidade é opcional.",
+      "steps": [
+        {
+          "id": "preparar",
+          "title": "A quinta da sopa dá prejuízo",
+          "first": 4,
+          "last": 7,
+          "place": "republica",
+          "minutes": 45,
+          "energy": -1
+        },
+        {
+          "id": "retorno",
+          "title": "Sessenta reais por extenso",
+          "first": 5,
+          "last": 8,
+          "place": "republica",
+          "minutes": 30,
+          "energy": 0
+        },
+        {
+          "id": "continuidade",
+          "title": "Quem avisa até terça",
+          "first": 6,
+          "last": 8,
+          "place": "republica",
+          "minutes": 15,
+          "energy": 0
+        }
+      ],
+      "items": [
+        {
+          "id": "guto_conta_lapis",
+          "name": "Conta a lápis da sopa",
+          "type": "proprio"
+        }
+      ]
+    },
+    {
+      "id": "camisas",
+      "title": "Dois camisas 10",
+      "doc": "../roteiros/favores/19-camisas.md",
+      "condition": "Exige Joice conhecida. Conclui no retorno; a visita da continuidade é opcional.",
+      "steps": [
+        {
+          "id": "preparar",
+          "title": "Nove pessoas, oito camisas",
+          "first": 4,
+          "last": 7,
+          "place": "mercado",
+          "minutes": 45,
+          "energy": -1
+        },
+        {
+          "id": "retorno",
+          "title": "Quem fica com a 10",
+          "first": 5,
+          "last": 8,
+          "place": "aterro",
+          "minutes": 30,
+          "energy": 0
+        },
+        {
+          "id": "continuidade",
+          "title": "A camisa que sobrou",
+          "first": 6,
+          "last": 8,
+          "place": "mercado",
+          "minutes": 15,
+          "energy": 0
+        }
+      ],
+      "items": [
+        {
+          "id": "danilo_etiqueta_a0",
+          "name": "Etiqueta A0 do time",
+          "type": "proprio"
+        }
+      ]
+    },
+    {
+      "id": "plaquinha",
+      "title": "A plaquinha do Pingo",
+      "doc": "../roteiros/favores/20-plaquinha.md",
+      "condition": "Exige Joice conhecida. Conclui no retorno; a visita da continuidade é opcional.",
+      "steps": [
+        {
+          "id": "preparar",
+          "title": "O que cabe na coleira",
+          "first": 4,
+          "last": 7,
+          "place": "pontes",
+          "minutes": 45,
+          "energy": -1
+        },
+        {
+          "id": "retorno",
+          "title": "Perdido de mentira",
+          "first": 5,
+          "last": 8,
+          "place": "pontes",
+          "minutes": 30,
+          "energy": 0
+        },
+        {
+          "id": "continuidade",
+          "title": "Uma ligação de verdade",
+          "first": 6,
+          "last": 8,
+          "place": "pontes",
+          "minutes": 15,
+          "energy": 0
+        }
+      ],
+      "items": [
+        {
+          "id": "bento_plaquinha_teste",
+          "name": "Chaveiro da primeira plaquinha",
+          "type": "proprio"
+        }
+      ]
+    },
+    {
+      "id": "pagina_joice",
+      "title": "Uma página para os desenhos",
+      "doc": "../roteiros/favores/21-pagina-joice.md",
+      "condition": "Exige Joice conhecida e, para duas etapas, o convite para a casa dela. Para ver os sete encontros, comece na semana 3 ou 4.",
+      "steps": [
+        {
+          "id": "preparar",
+          "title": "Uma foto sem a sombra dela",
+          "first": 3,
+          "last": 7,
+          "place": "predio_projeto",
+          "minutes": 30,
+          "energy": -1
+        },
+        {
+          "id": "catalogo",
+          "title": "Uma frase para cada desenho",
+          "first": 4,
+          "last": 7,
+          "place": "cafe_esquina",
+          "minutes": 30,
+          "energy": 0
+        },
+        {
+          "id": "cor",
+          "title": "Que cor você daria?",
+          "first": 5,
+          "last": 7,
+          "place": "casa_joice",
+          "minutes": 45,
+          "energy": 0
+        },
+        {
+          "id": "bilhetes",
+          "title": "Os pedidos em bilhetes",
+          "first": 5,
+          "last": 8,
+          "place": "predio_projeto",
+          "minutes": 30,
+          "energy": -1
+        },
+        {
+          "id": "painel",
+          "title": "Um painel no lugar dos bilhetes",
+          "first": 6,
+          "last": 8,
+          "place": "predio_projeto",
+          "minutes": 45,
+          "energy": -1
+        },
+        {
+          "id": "robo",
+          "title": "As regras do robô",
+          "first": 7,
+          "last": 8,
+          "place": "casa_joice",
+          "minutes": 30,
+          "energy": 0
+        },
+        {
+          "id": "continuidade",
+          "title": "As tulipas de Bento",
+          "first": 8,
+          "last": 8,
+          "place": "pontes",
+          "minutes": 20,
+          "energy": 0
+        }
+      ],
+      "items": [
+        {
+          "id": "pagina_peca",
+          "name": "Peça que você coloriu no ateliê de Joice",
           "type": "proprio"
         }
       ]

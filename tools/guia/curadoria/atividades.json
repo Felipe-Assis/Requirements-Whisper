@@ -9,19 +9,19 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/00100",
+          "quadro": "saude/00102",
           "legenda": "O mapa no fim da tarde, com as pessoas que você pode encontrar agora."
         },
         {
-          "quadro": "saude/00093",
+          "quadro": "saude/00095",
           "legenda": "Antes do mapa, o que há de novo na semana."
         },
         {
-          "quadro": "saude/00112",
+          "quadro": "saude/00114",
           "legenda": "Na sala de reuniões, Robert tem meia hora para conversar."
         },
         {
-          "quadro": "saude/00142",
+          "quadro": "saude/00144",
           "legenda": "No fim, o que você fez e o que ficou para outra vez."
         }
       ]
@@ -35,11 +35,11 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/00380",
+          "quadro": "saude/00421",
           "legenda": "Três palavras que pareciam claras e não eram."
         },
         {
-          "quadro": "saude/00384",
+          "quadro": "saude/00425",
           "legenda": "O mesmo pedido, agora com números e condições."
         }
       ]
@@ -53,11 +53,11 @@
       ],
       "quadros": [
         {
-          "quadro": "startup/00546",
+          "quadro": "startup/00597",
           "legenda": "O pedido chega e a folha está em branco."
         },
         {
-          "quadro": "startup/00548",
+          "quadro": "startup/00599",
           "legenda": "Na revisão, quatro pontos para conferir antes de guardar."
         }
       ]
@@ -70,11 +70,11 @@
       ],
       "quadros": [
         {
-          "quadro": "startup/00823",
+          "quadro": "startup/00921",
           "legenda": "Tudo parece importante. Só dois cartões entram."
         },
         {
-          "quadro": "saude/00760",
+          "quadro": "saude/00853",
           "legenda": "Em outra equipe, o plano fechado e o que ficou de fora."
         }
       ]
@@ -88,27 +88,27 @@
       ],
       "quadros": [
         {
-          "quadro": "startup/00941",
+          "quadro": "startup/01053",
           "legenda": "GranaGo: o almoço aparece duas vezes e o total não fecha."
         },
         {
-          "quadro": "startup/00463",
+          "quadro": "startup/00499",
           "legenda": "GranaGo: você reorganiza a tela e vê a prévia mudar."
         },
         {
-          "quadro": "startup/00654",
+          "quadro": "startup/00716",
           "legenda": "GranaGo: o celular ficou sem sinal no meio do envio."
         },
         {
-          "quadro": "saude/00888",
+          "quadro": "saude/01064",
           "legenda": "ByeByeFumo: a ordem das conferências muda o que fica gravado."
         },
         {
-          "quadro": "corporativo/00942",
+          "quadro": "corporativo/01067",
           "legenda": "Compasso: o sistema antigo e o novo diante do mesmo chamado."
         },
         {
-          "quadro": "corporativo/01290",
+          "quadro": "corporativo/01588",
           "legenda": "Compasso: quatro chamados na fila e um deles vai atrasar."
         }
       ]
@@ -121,11 +121,11 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/00797",
+          "quadro": "saude/00918",
           "legenda": "O quadro começa com as ligações em aberto."
         },
         {
-          "quadro": "corporativo/00948",
+          "quadro": "corporativo/01073",
           "legenda": "No Compasso, a rotina de 72 horas também entra na conta."
         }
       ]
@@ -139,7 +139,7 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/00155",
+          "quadro": "saude/00157",
           "legenda": "No fim da primeira semana, os contatos já têm rosto e amizade."
         },
         {
@@ -187,6 +187,257 @@
         {
           "quadro": "capturas-interacoes-extras/campeonato_formulario_entrada.jpg",
           "legenda": "O formulário da Copa do Aterro, com times de demonstração."
+        }
+      ]
+    },
+    {
+      "id": "atividade-fio",
+      "titulo": "Tapar e ligar os fios",
+      "texto": [
+        "Na Saúde, uma ficha inventada vai para um resumo de IA. Com a fita, você tapa o que identifica a pessoa. Com o fio, liga cada frase ao trecho de onde ela veio.",
+        "A frase que não tem de onde vir aparece sozinha."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/fio_3_tapada.png",
+          "legenda": "Mesmo sem o nome, três pessoas ainda combinam com a ficha."
+        },
+        {
+          "quadro": "suites/fio_6_ligado.png",
+          "legenda": "Cada frase presa ao trecho da anotação."
+        },
+        {
+          "quadro": "suites/fio_8_resumo.png",
+          "legenda": "No fim, o que você tapou, ligou e corrigiu."
+        }
+      ]
+    },
+    {
+      "id": "atividade-passa",
+      "titulo": "Passar o celular",
+      "texto": [
+        "Na Startup, o app de Vinícius vai de mão em mão. Você muda a trava de lugar e entrega o celular a cada pessoa, até cada uma ver só o próprio telefone."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/celular_2_vinicius.png",
+          "legenda": "Na mão de quem fez, tudo parece certo."
+        },
+        {
+          "quadro": "suites/celular_3_davi_ve_tudo.png",
+          "legenda": "Davi abre a lista e vê o telefone de todo mundo."
+        },
+        {
+          "quadro": "suites/celular_5_pronto.png",
+          "legenda": "Cada pessoa vê só o seu."
+        }
+      ]
+    },
+    {
+      "id": "atividade-recortes",
+      "titulo": "Recortar e colar",
+      "texto": [
+        "O cartaz da sopa fez sucesso, mas ninguém sabe o dia nem quem desenhou. Você cola, move e gira os recortes de Joice e as letras de Guto."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/cartaz_2_inicio.png",
+          "legenda": "A folha em branco e os recortes na mesa."
+        },
+        {
+          "quadro": "suites/cartaz_3_montado.png",
+          "legenda": "O cartaz diz o que é, quando é e quem fez."
+        },
+        {
+          "quadro": "suites/cartaz_5_cozinha.png",
+          "legenda": "Pronto, ele vai para a parede da cozinha."
+        }
+      ]
+    },
+    {
+      "id": "atividade-plantao",
+      "titulo": "Fechar a porta com a luz acesa",
+      "texto": [
+        "No Corporativo, a conta de Edson está levando a agenda da empresa, e Edson está numa subestação. Você manda Kauã e Jorge aos lugares certos, uma rodada por vez.",
+        "Desligar tudo para o ataque, mas também a central e o rastro."
+      ],
+      "quadros": [
+        {
+          "quadro": "corporativo/01113",
+          "legenda": "Alguém está na conta de Edson, e você organiza a reação."
+        },
+        {
+          "quadro": "corporativo/01110",
+          "legenda": "Jorge avisa: desligar o servidor apaga o rastro."
+        }
+      ]
+    },
+    {
+      "id": "atividade-tapa",
+      "titulo": "Achar o tapa certo",
+      "texto": [
+        "A máquina de expresso só funciona com um tapa, e cada pessoa ensina um ritual. Você testa, descobre onde bater e risca do bilhete o que não ajuda."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/tapa-1-comeco-False.png",
+          "legenda": "A máquina, o bilhete e muitos tapas possíveis."
+        },
+        {
+          "quadro": "suites/tapa-3-bilhete-False.png",
+          "legenda": "No bilhete, só fica o que ajuda."
+        },
+        {
+          "quadro": "suites/tapa-7-fim-False.png",
+          "legenda": "Kauã consegue o próprio café."
+        }
+      ]
+    },
+    {
+      "id": "atividade-lanterna",
+      "titulo": "Procurar só com a lanterna",
+      "texto": [
+        "A luz acaba na casa de Joice. Com o celular, você acha a vela, os fósforos e o caderno dela no meio da sala escura."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/lanterna-1-comeco-False.png",
+          "legenda": "Só dá para ver onde a luz bate."
+        },
+        {
+          "quadro": "suites/lanterna-3-fosforos-False.png",
+          "legenda": "Os fósforos apareceram."
+        },
+        {
+          "quadro": "suites/joice-5-desenho.png",
+          "legenda": "Com a vela acesa, ela desenha a noite."
+        }
+      ]
+    },
+    {
+      "id": "atividade-shiu",
+      "titulo": "Esconder a festa",
+      "texto": [
+        "Seis pessoas e coisas precisam sumir antes de Mateus voltar. Você posiciona cada uma na sala vista de cima e confere o que se enxerga da porta e do bebedouro."
+      ],
+      "quadros": [
+        {
+          "quadro": "saude/00796",
+          "legenda": "A sala de cima, com César, Lucas, Daiana, o bolo, os balões e a caixa de som."
+        },
+        {
+          "quadro": "saude/00797",
+          "legenda": "A luz apaga. Ninguém respira."
+        },
+        {
+          "quadro": "saude/00798",
+          "legenda": "A foto da festa ganha uma legenda nova."
+        }
+      ]
+    },
+    {
+      "id": "atividade-lampada",
+      "titulo": "Achar a lâmpada que apagou",
+      "texto": [
+        "O varal da festa da Startup não acende. Você prende a garra no meio das suspeitas e corta o problema pela metade a cada teste."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/lampada_2_testa.png",
+          "legenda": "A garra divide o varal em dois pedaços."
+        },
+        {
+          "quadro": "suites/lampada_3_achou.png",
+          "legenda": "Metade por vez, sobra uma."
+        },
+        {
+          "quadro": "suites/lampada_7_fim.png",
+          "legenda": "O varal acende, e a lâmpada queimada vai com você."
+        }
+      ]
+    },
+    {
+      "id": "atividade-sombra",
+      "titulo": "Fazer sombra na tela",
+      "texto": [
+        "Depois da sessão no cineclube, seis objetos viram um filme de sombras. Perto da luz, a sombra cresce; longe, encolhe."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/sombra_1_abre.png",
+          "legenda": "A caixa está longe da luz, e o ônibus ficou pequeno."
+        },
+        {
+          "quadro": "suites/sombra_8_banca_pronta.png",
+          "legenda": "A banca tem alguém trabalhando."
+        },
+        {
+          "quadro": "suites/sombra_10_ademar.png",
+          "legenda": "Seu Ademar entra no filme."
+        }
+      ]
+    },
+    {
+      "id": "atividade-foto",
+      "titulo": "Escolher a foto da equipe",
+      "texto": [
+        "Uma pisca, outro chega correndo, um terceiro acena. Você corre a tira de 24 fotos e fica com uma. Não existe escolha errada."
+      ],
+      "quadros": [
+        {
+          "quadro": "saude/01549",
+          "legenda": "Vinte e quatro tentativas de uma foto só."
+        },
+        {
+          "quadro": "saude/01550",
+          "legenda": "A escolhida pode ir para o mural do quarto."
+        }
+      ]
+    },
+    {
+      "id": "atividade-rede",
+      "titulo": "Fechar a saída",
+      "texto": [
+        "Rafa digitou a senha num cartaz falso, e alguém usa essa senha para levar fichas da universidade. Você é a seta no painel da professora Helena.",
+        "O tiro de luz só afasta. Quem segura são as camadas que você liga, uma sala de cada vez, em tempo real ou passo a passo."
+      ],
+      "quadros": [
+        {
+          "quadro": "saude/01385",
+          "legenda": "Helena explica o painel no laboratório."
+        },
+        {
+          "quadro": "saude/01386",
+          "legenda": "Dá para jogar com pressa ou sem relógio."
+        },
+        {
+          "quadro": "saude/01387",
+          "legenda": "Na porta, cada camada mostra o que barra e o que deixa passar."
+        }
+      ]
+    },
+    {
+      "id": "atividade-momentos",
+      "titulo": "Resolver uma coisa pequena",
+      "texto": [
+        "Entre as semanas, a tecnologia aparece fora do trabalho: uma blusa com um braço a mais, um primo com número novo, um pudim que ninguém sabe dividir, uma fórmula, um cartaz suspeito."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/momento_1_mangas.png",
+          "legenda": "Joice seguiu o molde da IA até o fim."
+        },
+        {
+          "quadro": "suites/momento_2_rafa.png",
+          "legenda": "O primo de Rafa pede dinheiro por um número novo."
+        },
+        {
+          "quadro": "suites/momento_3_pudim_b.png",
+          "legenda": "O Rachaí divide o pudim por quatro. Só uma pessoa comeu."
+        },
+        {
+          "quadro": "suites/momento_5_aviso.png",
+          "legenda": "No mural, um cartaz com pressa demais."
         }
       ]
     }

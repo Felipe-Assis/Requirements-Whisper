@@ -829,10 +829,10 @@
       "ambulatorio": [
        "doutora_2"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -932,10 +932,10 @@
       "ambulatorio": [
        "doutora_2"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -987,10 +987,10 @@
       "servidores": [
        "developer_security"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -1041,10 +1041,10 @@
       "servidores": [
        "developer_security"
       ],
-      "joice_campus": [
+      "joice_passeio": [
        "joice"
       ],
-      "joice_passeio": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -1097,10 +1097,10 @@
       "servidores": [
        "developer_security"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -1193,6 +1193,11 @@
      "text": "Antes do deploy, escreva como voltar: para qual versão, quem decide, em quanto tempo e o que acontece com os dados gravados na versão nova. Ensaie a volta em homologação. Rollback nunca testado é só uma esperança."
     },
     {
+     "id": "saude_extra_fonte",
+     "title": "Rascunho com fonte",
+     "text": "Tirar o nome não basta para esconder uma pessoa: idade, trabalho, bairro e um dia da semana podem apontar para uma só. Antes de colar um texto numa ferramenta, veja para onde ele vai, o que está combinado sobre ele e quem autorizou. Resposta de IA é rascunho. Cada frase precisa mostrar de onde saiu, o que ficou de fora também conta, e uma pessoa lê, corrige e assina antes de valer."
+    },
+    {
      "id": "universidade_saude_hierarquia",
      "title": "O que seus olhos procuram primeiro?",
      "text": "Hierarquia ajuda a encontrar a tarefa. Feedback mostra o que aconteceu depois da ação. Tamanho, posição e palavras precisam trabalhar juntos; destaque não corrige sozinho um comportamento incorreto."
@@ -1216,6 +1221,11 @@
      "id": "universidade_saude_ia",
      "title": "O que a IA deixou passar?",
      "text": "A mesma taxa de acerto pode esconder erros com custos bem diferentes. Deixar passar uma urgência custa mais do que conferir um alarme falso. A sugestão ajuda a ordenar a fila de conferência; quem fecha o chamado continua sendo uma pessoa."
+    },
+    {
+     "id": "rede_saude_camadas",
+     "title": "Camadas, não muralha",
+     "text": "Cada proteção segura uma coisa e deixa passar outra. Senha, segundo passo e chave cuidam da porta. Papéis, sessões, registro e alerta diminuem o estrago de quem entrou. O backup traz de volta o que foi apagado, mas não o que vazou."
     }
    ],
    "mentoria": {
@@ -1262,6 +1272,94 @@
      "var": "mentoria_conq_saude",
      "title": "Olhar de Ambulatório",
      "desc": "Concluiu os cinco encontros com a Dra. Nathalia."
+    },
+    {
+     "id": "conq_dois_nomes",
+     "var": "conq_dois_nomes",
+     "title": "Dois Nomes no Cartaz",
+     "desc": "Refez o cartaz da sopa com Joice e Guto, com o nome dos dois."
+    },
+    {
+     "id": "jc_conq_lanterna",
+     "var": "jc_conq_lanterna",
+     "title": "Meia hora sem luz",
+     "desc": "Achou a vela, os fósforos e o caderno de desenho só com a luz do celular."
+    },
+    {
+     "id": "jc_conq_foto",
+     "var": "jc_conq_foto",
+     "cena": true,
+     "title": "Foto da equipe",
+     "desc": "Escolheu a foto da equipe na última semana."
+    },
+    {
+     "id": "jl_conq_shiu",
+     "var": "jl_conq_shiu",
+     "cena": true,
+     "title": "Shiu!",
+     "desc": "Escondeu a equipe e o bolo para a festa surpresa de Mateus."
+    },
+    {
+     "id": "jl_conq_sombra",
+     "var": "jl_conq_sombra",
+     "title": "Depois dos créditos",
+     "desc": "Fez um filme de sombras com Celina e Ademar no cineclube."
+    },
+    {
+     "id": "sa_conq_fio",
+     "var": "sa_conq_fio",
+     "cena": true,
+     "title": "O Fio da Meada",
+     "desc": "Achou de onde veio cada frase de um resumo feito por IA."
+    },
+    {
+     "id": "pagina_caneca_conq",
+     "var": "pagina_caneca_conq",
+     "title": "Embaixo da caneca",
+     "desc": "Descobriu o que se perdeu no meio dos bilhetes da lojinha.",
+     "cena": true
+    },
+    {
+     "id": "pagina_painel_conq",
+     "var": "pagina_painel_conq",
+     "title": "Uma cópia para cada",
+     "desc": "Atendeu a lojinha pelo painel até todo mundo receber o que pagou.",
+     "cena": true
+    },
+    {
+     "id": "pagina_robo_conq",
+     "var": "pagina_robo_conq",
+     "title": "Robô com limites",
+     "desc": "Fez um robô que ajuda os clientes e não cai nos truques de Caio.",
+     "cena": true
+    },
+    {
+     "id": "pagina_volta_conq",
+     "var": "pagina_volta_conq",
+     "title": "A volta de Caio",
+     "desc": "Venceu o desafio opcional: nenhum truque novo passou, e nenhum cliente ficou sem resposta.",
+     "cena": true
+    },
+    {
+     "id": "pagina_joice_conq",
+     "var": "pagina_joice_conq",
+     "title": "Quem fez está escrito",
+     "desc": "Ajudou Joice a mostrar os desenhos com o nome dela.",
+     "cena": true
+    },
+    {
+     "id": "rede_concluida",
+     "var": "rede_concluida",
+     "icone": "images/evolucao/rede/conquista.png",
+     "title": "Saída fechada",
+     "desc": "Ajudou Helena e Rafa a parar a saída de fichas do Portal do Aluno."
+    },
+    {
+     "id": "namoro_joice_conq",
+     "var": "namoro_joice_conq",
+     "title": "Sem pular página",
+     "desc": "Você e Joice começaram a namorar.",
+     "cena": true
     }
    ],
    "rastreabilidade": {
@@ -2218,10 +2316,10 @@
        "st_estudante",
        "st_qualidade"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -2339,10 +2437,10 @@
        "st_estudante",
        "st_qualidade"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -2405,10 +2503,10 @@
       "aceleradora": [
        "st_ceo"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -2480,10 +2578,10 @@
       "aceleradora": [
        "st_ceo"
       ],
-      "joice_campus": [
+      "joice_passeio": [
        "joice"
       ],
-      "joice_passeio": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -2546,10 +2644,10 @@
       "aceleradora": [
        "st_ceo"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -2680,6 +2778,11 @@
      "text": "Nas lojas, cada versão passa por revisão (horas ou dias) e uma instalação não se desfaz. Por isso: envie com folga, libere em etapas (no Google você escolhe a porcentagem; na Apple a liberação em fases leva sete dias), deixe o que é novo atrás de uma feature flag que desliga sem versão nova e acompanhe falhas e tempos no painel."
     },
     {
+     "id": "st_extra_prototipo",
+     "title": "Protótipo aposentado",
+     "text": "Pedir um programa a uma IA e usar sem ler o código serve para testar uma ideia, com dados inventados. Com dado de verdade, alguém precisa entender, testar e responder pelo que vai ao ar. Teste também como outra pessoa: quem se cadastrou, quem só tem o link, quem tenta mudar o que não é seu. A regra de acesso fica em cada dado, não só na tela de entrada. Mudou o app, teste tudo de novo."
+    },
+    {
      "id": "universidade_startup_hierarquia",
      "title": "O que seus olhos procuram primeiro?",
      "text": "Hierarquia ajuda a encontrar a tarefa. Feedback mostra o que aconteceu depois da ação. Tamanho, posição e palavras precisam trabalhar juntos; destaque não corrige sozinho um comportamento incorreto."
@@ -2703,6 +2806,11 @@
      "id": "universidade_startup_ia",
      "title": "O que a IA deixou passar?",
      "text": "A mesma taxa de acerto pode esconder erros com custos bem diferentes. Deixar passar uma urgência custa mais do que conferir um alarme falso. A sugestão ajuda a ordenar a fila de conferência; quem fecha o chamado continua sendo uma pessoa."
+    },
+    {
+     "id": "rede_startup_camadas",
+     "title": "Camadas, não muralha",
+     "text": "Cada proteção segura uma coisa e deixa passar outra. Senha, segundo passo e chave cuidam da porta. Papéis, sessões, registro e alerta diminuem o estrago de quem entrou. O backup traz de volta o que foi apagado, mas não o que vazou."
     }
    ],
    "mentoria": {
@@ -2749,6 +2857,94 @@
      "var": "mentoria_conq_startup",
      "title": "Clube das Testers",
      "desc": "Concluiu os cinco encontros do clube de testers com a Lorena e a Bia."
+    },
+    {
+     "id": "conq_dois_nomes",
+     "var": "conq_dois_nomes",
+     "title": "Dois Nomes no Cartaz",
+     "desc": "Refez o cartaz da sopa com Joice e Guto, com o nome dos dois."
+    },
+    {
+     "id": "jc_conq_lanterna",
+     "var": "jc_conq_lanterna",
+     "title": "Meia hora sem luz",
+     "desc": "Achou a vela, os fósforos e o caderno de desenho só com a luz do celular."
+    },
+    {
+     "id": "jc_conq_foto",
+     "var": "jc_conq_foto",
+     "cena": true,
+     "title": "Foto da equipe",
+     "desc": "Escolheu a foto da equipe na última semana."
+    },
+    {
+     "id": "jl_conq_lampada",
+     "var": "jl_conq_lampada",
+     "cena": true,
+     "title": "Metade por vez",
+     "desc": "Achou a lâmpada queimada e reacendeu o varal da festa."
+    },
+    {
+     "id": "jl_conq_sombra",
+     "var": "jl_conq_sombra",
+     "title": "Depois dos créditos",
+     "desc": "Fez um filme de sombras com Celina e Ademar no cineclube."
+    },
+    {
+     "id": "st_conq_mao",
+     "var": "st_conq_mao",
+     "cena": true,
+     "title": "De Mão em Mão",
+     "desc": "Testou o app de Vinícius na mão de três pessoas até fechar a lista."
+    },
+    {
+     "id": "pagina_caneca_conq",
+     "var": "pagina_caneca_conq",
+     "title": "Embaixo da caneca",
+     "desc": "Descobriu o que se perdeu no meio dos bilhetes da lojinha.",
+     "cena": true
+    },
+    {
+     "id": "pagina_painel_conq",
+     "var": "pagina_painel_conq",
+     "title": "Uma cópia para cada",
+     "desc": "Atendeu a lojinha pelo painel até todo mundo receber o que pagou.",
+     "cena": true
+    },
+    {
+     "id": "pagina_robo_conq",
+     "var": "pagina_robo_conq",
+     "title": "Robô com limites",
+     "desc": "Fez um robô que ajuda os clientes e não cai nos truques de Caio.",
+     "cena": true
+    },
+    {
+     "id": "pagina_volta_conq",
+     "var": "pagina_volta_conq",
+     "title": "A volta de Caio",
+     "desc": "Venceu o desafio opcional: nenhum truque novo passou, e nenhum cliente ficou sem resposta.",
+     "cena": true
+    },
+    {
+     "id": "pagina_joice_conq",
+     "var": "pagina_joice_conq",
+     "title": "Quem fez está escrito",
+     "desc": "Ajudou Joice a mostrar os desenhos com o nome dela.",
+     "cena": true
+    },
+    {
+     "id": "rede_concluida",
+     "var": "rede_concluida",
+     "icone": "images/evolucao/rede/conquista.png",
+     "title": "Saída fechada",
+     "desc": "Ajudou Helena e Rafa a parar a saída de fichas do Portal do Aluno."
+    },
+    {
+     "id": "namoro_joice_conq",
+     "var": "namoro_joice_conq",
+     "title": "Sem pular página",
+     "desc": "Você e Joice começaram a namorar.",
+     "cena": true
     }
    ],
    "rastreabilidade": {
@@ -3657,10 +3853,10 @@
       "arquivo": [
        "co_legado"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -3741,10 +3937,10 @@
       "sala_cab": [
        "co_qualidade"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -3788,10 +3984,10 @@
       "sala_cab": [
        "co_qualidade"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -3838,10 +4034,10 @@
       "servidores": [
        "co_qualidade"
       ],
-      "joice_campus": [
+      "joice_passeio": [
        "joice"
       ],
-      "joice_passeio": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -3879,10 +4075,10 @@
       "arquivo": [
        "co_legado"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ]
      },
@@ -3984,6 +4180,11 @@
      "text": "Critério de parada é a condição, combinada antes da janela, que manda voltar. Bom critério é medível ('zero registro corrompido'), tem dono (quem decide), tem hora limite (até quando dá para tentar) e diz qual passo volta (só a carga ou a janela toda). Saber quanto tempo cada volta leva faz parte do plano. Depois, registre: incidente se algo parou; problema se há causa a investigar."
     },
     {
+     "id": "co_extra_incidente",
+     "title": "Porta fechada, luz acesa",
+     "text": "Num incidente de segurança, a ordem ajuda mais que a pressa. Conter: bloquear a conta, trocar a senha e encerrar as sessões abertas. Guardar o registro: copiar antes de apagar ou desligar qualquer coisa. Avisar cedo quem decide, separando o que já se sabe do que falta saber. Recuperar: devolver o acesso à pessoa certa, confirmada por um caminho que a empresa já conhecia. Mudar a regra: a próxima madrugada não pode depender de alguém estar atento."
+    },
+    {
      "id": "universidade_corporativo_hierarquia",
      "title": "O que seus olhos procuram primeiro?",
      "text": "Hierarquia ajuda a encontrar a tarefa. Feedback mostra o que aconteceu depois da ação. Tamanho, posição e palavras precisam trabalhar juntos; destaque não corrige sozinho um comportamento incorreto."
@@ -4007,6 +4208,11 @@
      "id": "universidade_corporativo_ia",
      "title": "O que a IA deixou passar?",
      "text": "A mesma taxa de acerto pode esconder erros com custos bem diferentes. Deixar passar uma urgência custa mais do que conferir um alarme falso. A sugestão ajuda a ordenar a fila de conferência; quem fecha o chamado continua sendo uma pessoa."
+    },
+    {
+     "id": "rede_corporativo_camadas",
+     "title": "Camadas, não muralha",
+     "text": "Cada proteção segura uma coisa e deixa passar outra. Senha, segundo passo e chave cuidam da porta. Papéis, sessões, registro e alerta diminuem o estrago de quem entrou. O backup traz de volta o que foi apagado, mas não o que vazou."
     }
    ],
    "mentoria": {
@@ -4053,6 +4259,94 @@
      "var": "mentoria_conq_corporativo",
      "title": "Causos Registrados",
      "desc": "Concluiu os cinco encontros com o Jorge."
+    },
+    {
+     "id": "conq_dois_nomes",
+     "var": "conq_dois_nomes",
+     "title": "Dois Nomes no Cartaz",
+     "desc": "Refez o cartaz da sopa com Joice e Guto, com o nome dos dois."
+    },
+    {
+     "id": "co_conq_plantao",
+     "var": "co_conq_plantao",
+     "cena": true,
+     "title": "Plantão das Sete e Quinze",
+     "desc": "Comandou a primeira hora do incidente do começo ao fim."
+    },
+    {
+     "id": "jc_conq_tapa",
+     "var": "jc_conq_tapa",
+     "cena": true,
+     "title": "Tapa documentado",
+     "desc": "Deixou escrito o jeito de fazer a máquina de expresso funcionar."
+    },
+    {
+     "id": "jc_conq_lanterna",
+     "var": "jc_conq_lanterna",
+     "title": "Meia hora sem luz",
+     "desc": "Achou a vela, os fósforos e o caderno de desenho só com a luz do celular."
+    },
+    {
+     "id": "jc_conq_foto",
+     "var": "jc_conq_foto",
+     "cena": true,
+     "title": "Foto da equipe",
+     "desc": "Escolheu a foto da equipe na última semana."
+    },
+    {
+     "id": "jl_conq_sombra",
+     "var": "jl_conq_sombra",
+     "title": "Depois dos créditos",
+     "desc": "Fez um filme de sombras com Celina e Ademar no cineclube."
+    },
+    {
+     "id": "pagina_caneca_conq",
+     "var": "pagina_caneca_conq",
+     "title": "Embaixo da caneca",
+     "desc": "Descobriu o que se perdeu no meio dos bilhetes da lojinha.",
+     "cena": true
+    },
+    {
+     "id": "pagina_painel_conq",
+     "var": "pagina_painel_conq",
+     "title": "Uma cópia para cada",
+     "desc": "Atendeu a lojinha pelo painel até todo mundo receber o que pagou.",
+     "cena": true
+    },
+    {
+     "id": "pagina_robo_conq",
+     "var": "pagina_robo_conq",
+     "title": "Robô com limites",
+     "desc": "Fez um robô que ajuda os clientes e não cai nos truques de Caio.",
+     "cena": true
+    },
+    {
+     "id": "pagina_volta_conq",
+     "var": "pagina_volta_conq",
+     "title": "A volta de Caio",
+     "desc": "Venceu o desafio opcional: nenhum truque novo passou, e nenhum cliente ficou sem resposta.",
+     "cena": true
+    },
+    {
+     "id": "pagina_joice_conq",
+     "var": "pagina_joice_conq",
+     "title": "Quem fez está escrito",
+     "desc": "Ajudou Joice a mostrar os desenhos com o nome dela.",
+     "cena": true
+    },
+    {
+     "id": "rede_concluida",
+     "var": "rede_concluida",
+     "icone": "images/evolucao/rede/conquista.png",
+     "title": "Saída fechada",
+     "desc": "Ajudou Helena e Rafa a parar a saída de fichas do Portal do Aluno."
+    },
+    {
+     "id": "namoro_joice_conq",
+     "var": "namoro_joice_conq",
+     "title": "Sem pular página",
+     "desc": "Você e Joice começaram a namorar.",
+     "cena": true
     }
    ],
    "rastreabilidade": {
@@ -4501,6 +4795,36 @@
    "icone": "gui/favores/versoes_joice.svg",
    "alt": "Três folhas empilhadas com uma seta de voltar",
    "resumo": "Ajudar Joice a recuperar um desenho e a confiar na cópia de segurança."
+  },
+  "pagina_joice": {
+   "titulo": "Uma página para os desenhos",
+   "icone": "gui/favores/pagina_joice.svg",
+   "alt": "Uma página aberta com uma flor desenhada",
+   "resumo": "Ajudar Joice a mostrar os desenhos numa página, com o nome dela, e a cuidar dos primeiros pedidos."
+  },
+  "conta_sopa": {
+   "titulo": "A conta que não fecha",
+   "icone": "gui/favores/conta_sopa.svg",
+   "alt": "Tigela de sopa com um sinal de igual",
+   "resumo": "Descobrir com Guto por que a sopa de quinta sempre sai do bolso dele."
+  },
+  "camisas": {
+   "titulo": "Dois camisas 10",
+   "icone": "gui/favores/camisas.svg",
+   "alt": "Duas camisas de time sobrepostas",
+   "resumo": "Ajudar Danilo a fechar a lista de uniformes do time."
+  },
+  "plaquinha": {
+   "titulo": "A plaquinha do Pingo",
+   "icone": "gui/favores/plaquinha.svg",
+   "alt": "Medalha redonda presa a uma coleira",
+   "resumo": "Escolher com Bento o que a plaquinha do Pingo precisa dizer."
+  },
+  "convite_joice": {
+   "titulo": "Um convite",
+   "icone": "gui/favores/convite_joice.svg",
+   "alt": "Dois copos de café com um coração no vapor",
+   "resumo": "Um encontro com Joice, marcado pelo celular, do jeito de vocês."
   }
  },
  "FAVORES_HISTORIAS": {
@@ -5094,6 +5418,174 @@
      "energia": 0
     }
    ]
+  },
+  "pagina_joice": {
+   "label": "favor_historia_pagina_joice",
+   "conclusao": "robo",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Uma foto sem a sombra dela",
+     "semana_min": 3,
+     "semana_max": 7,
+     "lugar": "predio_projeto",
+     "minutos": 30,
+     "energia": -1
+    },
+    {
+     "id": "catalogo",
+     "titulo": "Uma frase para cada desenho",
+     "semana_min": 4,
+     "semana_max": 7,
+     "lugar": "cafe_esquina",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "cor",
+     "titulo": "Que cor você daria?",
+     "semana_min": 5,
+     "semana_max": 7,
+     "lugar": "casa_joice",
+     "minutos": 45,
+     "energia": 0
+    },
+    {
+     "id": "bilhetes",
+     "titulo": "Os pedidos em bilhetes",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "predio_projeto",
+     "minutos": 30,
+     "energia": -1
+    },
+    {
+     "id": "painel",
+     "titulo": "Um painel no lugar dos bilhetes",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "predio_projeto",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "robo",
+     "titulo": "As regras do robô",
+     "semana_min": 7,
+     "semana_max": 8,
+     "lugar": "casa_joice",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "As tulipas de Bento",
+     "semana_min": 8,
+     "semana_max": 8,
+     "lugar": "pontes",
+     "minutos": 20,
+     "energia": 0
+    }
+   ]
+  },
+  "conta_sopa": {
+   "label": "favor_historia_conta_sopa",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "A quinta da sopa dá prejuízo",
+     "semana_min": 4,
+     "semana_max": 7,
+     "lugar": "republica",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Sessenta reais por extenso",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "republica",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Quem avisa até terça",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "republica",
+     "minutos": 15,
+     "energia": 0
+    }
+   ]
+  },
+  "camisas": {
+   "label": "favor_historia_camisas",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "Nove pessoas, oito camisas",
+     "semana_min": 4,
+     "semana_max": 7,
+     "lugar": "mercado",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Quem fica com a 10",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "aterro",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "A camisa que sobrou",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "mercado",
+     "minutos": 15,
+     "energia": 0
+    }
+   ]
+  },
+  "plaquinha": {
+   "label": "favor_historia_plaquinha",
+   "conclusao": "retorno",
+   "etapas": [
+    {
+     "id": "preparar",
+     "titulo": "O que cabe na coleira",
+     "semana_min": 4,
+     "semana_max": 7,
+     "lugar": "pontes",
+     "minutos": 45,
+     "energia": -1
+    },
+    {
+     "id": "retorno",
+     "titulo": "Perdido de mentira",
+     "semana_min": 5,
+     "semana_max": 8,
+     "lugar": "pontes",
+     "minutos": 30,
+     "energia": 0
+    },
+    {
+     "id": "continuidade",
+     "titulo": "Uma ligação de verdade",
+     "semana_min": 6,
+     "semana_max": 8,
+     "lugar": "pontes",
+     "minutos": 15,
+     "energia": 0
+    }
+   ]
   }
  },
  "FAVORES_HISTORIAS_ITENS": {
@@ -5185,6 +5677,11 @@
    "tipo": "emprestimo",
    "asset": "campus_camera"
   },
+  "convite_desenho": {
+   "nome": "Desenho que Joice fez de vocês",
+   "tipo": "proprio",
+   "asset": "convite_desenho"
+  },
   "foto_joice_moldura": {
    "nome": "Moldura com retrato privado autorizado",
    "tipo": "proprio",
@@ -5235,6 +5732,26 @@
    "nome": "Etiqueta bordada por Joice",
    "tipo": "proprio",
    "asset": "versoes_etiqueta"
+  },
+  "pagina_peca": {
+   "nome": "Peça que você coloriu no ateliê de Joice",
+   "tipo": "proprio",
+   "asset": null
+  },
+  "guto_conta_lapis": {
+   "nome": "Conta a lápis da sopa",
+   "tipo": "proprio",
+   "asset": "guto_conta_lapis"
+  },
+  "danilo_etiqueta_a0": {
+   "nome": "Etiqueta A0 do time",
+   "tipo": "proprio",
+   "asset": "danilo_etiqueta_a0"
+  },
+  "bento_plaquinha_teste": {
+   "nome": "Chaveiro da primeira plaquinha",
+   "tipo": "proprio",
+   "asset": "bento_plaquinha_teste"
   }
  },
  "ITENS_DESC": {
@@ -5680,6 +6197,18 @@
    "noite": false,
    "arquivo": "images/cgs/u5.png"
   },
+  "u6": {
+   "momento": "st_16b_duas_noites",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/u6.png"
+  },
+  "j11": {
+   "momento": "cartaz_sopa",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/j11.png"
+  },
   "c1": {
    "momento": "co_01_chegada",
    "monitor": [
@@ -5706,6 +6235,12 @@
    "ocultar": [],
    "noite": false,
    "arquivo": "images/cgs/c3.png"
+  },
+  "c4": {
+   "momento": "co_16b_incidente",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/c4.png"
   },
   "j1_seco": {
    "noite": true,
@@ -5886,6 +6421,144 @@
    "ocultar": [],
    "noite": false,
    "arquivo": "images/cgs/favor_campus_avesso.png"
+  },
+  "favor_conta_sopa": {
+   "momento": "favor_conta_sopa_procurar",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_conta_sopa.png"
+  },
+  "favor_conta_sopa_noite": {
+   "momento": "favor_conta_sopa_procurar",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_conta_sopa_noite.png"
+  },
+  "favor_camisas": {
+   "momento": "favor_camisas_procurar",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_camisas.png"
+  },
+  "favor_camisas_noite": {
+   "momento": "favor_camisas_procurar",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_camisas_noite.png"
+  },
+  "favor_plaquinha": {
+   "momento": "favor_plaquinha_procurar",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_plaquinha.png"
+  },
+  "favor_plaquinha_noite": {
+   "momento": "favor_plaquinha_procurar",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/favor_plaquinha_noite.png"
+  },
+  "encontro_sonia": {
+   "momento": "encontro_sonia",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_sonia.png"
+  },
+  "st_vinicius_palco": {
+   "momento": "evolucao_vinicius_palco",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/st_vinicius_palco.png"
+  },
+  "encontro_praca": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_praca.png"
+  },
+  "encontro_orla": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla.png"
+  },
+  "encontro_orla_noite": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_noite.png"
+  },
+  "encontro_cinema": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_cinema.png"
+  },
+  "encontro_casa": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_casa.png"
+  },
+  "encontro_mostra": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_mostra.png"
+  },
+  "encontro_sim": {
+   "momento": "encontro_sim",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_sim.png"
+  },
+  "encontro_sim_cinema": {
+   "momento": "encontro_sim",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_sim_cinema.png"
+  },
+  "encontro_sim_casa": {
+   "momento": "encontro_sim",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_sim_casa.png"
+  },
+  "final_equipe_saude": {
+   "momento": "finais_desfecho",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/final_equipe_saude.png"
+  },
+  "final_equipe_startup": {
+   "momento": "finais_desfecho",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/final_equipe_startup.png"
+  },
+  "final_equipe_corporativo": {
+   "momento": "finais_desfecho",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/final_equipe_corporativo.png"
+  },
+  "final_despedida": {
+   "momento": "finais_desfecho",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/final_despedida.png"
+  },
+  "final_joice": {
+   "momento": "finais_fim_de_tarde",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/final_joice.png"
+  },
+  "final_turma": {
+   "momento": "finais_fim_de_tarde",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/final_turma.png"
   },
   "rw_teste": {
    "momento": "teste",

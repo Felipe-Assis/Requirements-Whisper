@@ -15,7 +15,9 @@ O resultado do projeto vem da **entrega publicada e dos casos observados nas ofi
 
 Modificar a configuração invalida a evidência anterior. Experimentar, ensaiar e publicar são operações diferentes. [entrega_projeto.rpy](../../game/logic/entrega_projeto.rpy) conserva entregas e primeiro ensaio; voltar à bancada não reescreve automaticamente a cópia publicada.
 
-A amizade produz uma dimensão separada da despedida: o vínculo é considerado próximo com soma de pelo menos 30 pontos da equipe da Saúde ou 15 nas outras equipes. Joice não entra nessa soma. Acolhimento não aprova um caso que falhou. O resumo de aprendizagem relata primeiras escolhas, apoio e demonstrações; não certifica domínio profissional.
+A amizade produz uma dimensão separada da despedida: o vínculo é considerado próximo com soma de pelo menos 30 pontos da equipe da Saúde ou 15 nas outras equipes. Joice não entra nessa soma. Acolhimento não aprova um caso que falhou. O epílogo combina um final de carreira e um de vida, mostra a retrospectiva e dá uma letra de D a S+; pontos, limiares e finais estão em [Ranking e finais](ranking-e-finais.md). O namoro com Joice é opcional e não vale pontos.
+
+O resumo de aprendizagem relata primeiras escolhas, apoio e demonstrações; não certifica domínio profissional.
 
 ## Oficina, decisão e aprendizagem
 
@@ -109,7 +111,7 @@ O **Curso aberto de Computação Aplicada** tem folhas de hierarquia e feedback,
 
 Na revisão da escrita, “Associar critérios e evidências” permite apontar um trecho exato do requisito ou critério. A associação é guardada no próprio exercício, em `escritas[eid]["evidencias"]`. Conferir só localiza o trecho; não interpreta seu significado, marca o checklist ou aprova automaticamente o texto. A revisão do autor e a validação da equipe continuam distintas.
 
-Os 20 favores do mapa registrados em [favores.rpy](../../game/data/favores.rpy) usam aceite, etapa e conclusão próprios. A copa tem sistema específico de inscrições, rodadas e avisos; os outros 19 têm etapas em [favores_historias.rpy](../../game/data/favores_historias.rpy). O jardim de Joice é uma sequência adicional, não um 18.º favor nesse registro. Recusar ou adiar não comprova participação. Retornos e acessos dependem das escolhas efetivamente guardadas. O 21.º registro, `convite_joice`, não vai ao mapa: é o [encontro marcado pelo celular](../roteiros/favores/22-um-convite.md), que abre com 10 de afinidade.
+Os 20 favores do mapa registrados em [favores.rpy](../../game/data/favores.rpy) usam aceite, etapa e conclusão próprios. A copa tem sistema específico de inscrições, rodadas e avisos; os outros 19 têm etapas em [favores_historias.rpy](../../game/data/favores_historias.rpy). O jardim de Joice é uma sequência adicional, não um favor nesse registro. Recusar ou adiar não comprova participação. Retornos e acessos dependem das escolhas efetivamente guardadas. O 21.º registro, `convite_joice`, não vai ao mapa: é o [encontro marcado pelo celular](../roteiros/favores/22-um-convite.md), que abre com 10 de afinidade.
 
 ## Mapa do estado para autoria
 

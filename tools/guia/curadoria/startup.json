@@ -46,27 +46,27 @@
       ],
       "quadros": [
         {
-          "quadro": "00028",
+          "quadro": "startup/00027",
           "legenda": "O casarão amarelo da GranaGo, onde a equipe trabalha, fica perto do metrô."
         },
         {
-          "quadro": "00037",
+          "quadro": "startup/00037",
           "legenda": "Otávio se apresenta junto de Tainá, na primeira manhã no coworking."
         },
         {
-          "quadro": "00047",
+          "quadro": "startup/00047",
           "legenda": "Lorena, da qualidade e da pesquisa, lê avaliações de uma estrela enquanto cumprimenta você."
         },
         {
-          "quadro": "00051",
+          "quadro": "startup/00051",
           "legenda": "Davi mostra a lista de outubro do app, com ícones por categoria."
         },
         {
-          "quadro": "00061",
+          "quadro": "startup/00061",
           "legenda": "O painel de métricas mostra o tamanho do problema que a equipe enfrenta."
         },
         {
-          "quadro": "00071",
+          "quadro": "startup/00071",
           "legenda": "Você escolhe por onde começar a conversa com a equipe."
         }
       ],
@@ -110,27 +110,27 @@
       ],
       "quadros": [
         {
-          "quadro": "00082",
+          "quadro": "startup/00084",
           "legenda": "O aquário reúne a equipe em volta de um quadro branco."
         },
         {
-          "quadro": "00084",
+          "quadro": "startup/00086",
           "legenda": "Vinícius, o CEO, passa rápido para dar as boas-vindas."
         },
         {
-          "quadro": "00095",
+          "quadro": "startup/00097",
           "legenda": "O quadro Kanban ganha suas cinco colunas e um limite por pessoa."
         },
         {
-          "quadro": "00100",
+          "quadro": "startup/00102",
           "legenda": "Otávio e Tainá discutem como uma startup pode ser rápida sem pular etapas."
         },
         {
-          "quadro": "00106",
+          "quadro": "startup/00108",
           "legenda": "Lorena completa a conversa falando de medir o resultado do ciclo."
         },
         {
-          "quadro": "00109",
+          "quadro": "startup/00111",
           "legenda": "A equipe espera sua resposta sobre o que é um MVP."
         }
       ],
@@ -170,27 +170,27 @@
       ],
       "quadros": [
         {
-          "quadro": "00164",
+          "quadro": "startup/00166",
           "legenda": "Sábado de manhã na república, antes de sair para Botafogo."
         },
         {
-          "quadro": "00165",
+          "quadro": "startup/00167",
           "legenda": "Com o biscoito comprado, você segue para o ponto de ônibus."
         },
         {
-          "quadro": "00168",
+          "quadro": "startup/00170",
           "legenda": "No túnel, a tela de salvar o gasto fica parada."
         },
         {
-          "quadro": "00169",
+          "quadro": "startup/00171",
           "legenda": "Você procura um jeito de apagar o lanche repetido, sem achar."
         },
         {
-          "quadro": "00177",
+          "quadro": "startup/00179",
           "legenda": "Tainá escreve para fechar a primeira semana e marcar a entrevista."
         },
         {
-          "quadro": "00188",
+          "quadro": "startup/00190",
           "legenda": "Na cozinha da república, Rafa mostra por que prefere a planilha."
         }
       ],
@@ -217,27 +217,27 @@
       ],
       "quadros": [
         {
-          "quadro": "00196",
+          "quadro": "startup/00209",
           "legenda": "O coworking ainda está vazio na segunda de manhã."
         },
         {
-          "quadro": "00198",
+          "quadro": "startup/00211",
           "legenda": "Lorena traz o resumo das queixas que chegaram pelo beta."
         },
         {
-          "quadro": "00205",
+          "quadro": "startup/00218",
           "legenda": "Tainá e Lorena conversam sobre o que as queixas já mostram."
         },
         {
-          "quadro": "00207",
+          "quadro": "startup/00220",
           "legenda": "Seu caso do biscoito entra na lista como mais uma evidência."
         },
         {
-          "quadro": "00211",
+          "quadro": "startup/00224",
           "legenda": "Você escolhe como montar o roteiro da entrevista."
         },
         {
-          "quadro": "00219",
+          "quadro": "startup/00236",
           "legenda": "A folha do roteiro vai para o notebook com uma pergunta sublinhada."
         }
       ],
@@ -277,23 +277,23 @@
       ],
       "quadros": [
         {
-          "quadro": "00220",
+          "quadro": "startup/00237",
           "legenda": "A entrevista com Bia e Vinícius acontece no aquário, à tarde."
         },
         {
-          "quadro": "00227",
+          "quadro": "startup/00244",
           "legenda": "Vinícius chega depois de Bia e Tainá, ainda no telefone."
         },
         {
-          "quadro": "00233",
+          "quadro": "startup/00250",
           "legenda": "Bia conta a noite do almoço duplicado em uma cena de lembrança."
         },
         {
-          "quadro": "00246",
+          "quadro": "startup/00263",
           "legenda": "Vinícius explica o que, para ele, seria um app fácil de verdade."
         },
         {
-          "quadro": "00252",
+          "quadro": "startup/00269",
           "legenda": "Você precisa decidir como conduzir a discordância entre os dois."
         }
       ],
@@ -327,27 +327,27 @@
       ],
       "quadros": [
         {
-          "quadro": "00267",
+          "quadro": "startup/00285",
           "legenda": "Os post-its da entrevista tomam a mesa antes de ganharem coluna."
         },
         {
-          "quadro": "00272",
+          "quadro": "startup/00290",
           "legenda": "Lorena explica por que separar os tipos ajuda a testar."
         },
         {
-          "quadro": "00285",
+          "quadro": "startup/00303",
           "legenda": "Você decide onde entra o pedido de importar gastos do banco."
         },
         {
-          "quadro": "00289",
+          "quadro": "startup/00307",
           "legenda": "À tarde, Lorena revisa suas anotações da entrevista."
         },
         {
-          "quadro": "00293",
+          "quadro": "startup/00311",
           "legenda": "Lorena reescreve a frase com o que Bia realmente fez."
         },
         {
-          "quadro": "00298",
+          "quadro": "startup/00316",
           "legenda": "Tainá olha o quadro pronto, com os post-its já separados."
         }
       ],
@@ -381,23 +381,23 @@
       ],
       "quadros": [
         {
-          "quadro": "00306",
+          "quadro": "startup/00326",
           "legenda": "Fim de expediente: Davi chama o grupo para o café do térreo."
         },
         {
-          "quadro": "00309",
+          "quadro": "startup/00330",
           "legenda": "A mesa perto da janela junta cafés, pão de queijo e um celular de teste."
         },
         {
-          "quadro": "00310",
+          "quadro": "startup/00331",
           "legenda": "Você escolhe o assunto que vai puxar com Davi e Lorena."
         },
         {
-          "quadro": "00311",
+          "quadro": "startup/00332",
           "legenda": "Davi conta do primeiro app que fez, ainda aos 17 anos."
         },
         {
-          "quadro": "00319",
+          "quadro": "startup/00340",
           "legenda": "Davi explica por que também testa no celular mais barato da loja."
         }
       ],
@@ -431,27 +431,26 @@
       ],
       "quadros": [
         {
-          "quadro": "00394",
-          "legenda": "Você revisa as anotações da semana pensando na volta de sexta."
+          "quadro": "00417", "legenda": "Em casa, você confere as anotações da semana."
         },
         {
-          "quadro": "00375",
+          "quadro": "startup/00398",
           "legenda": "Bia lança o suco da lanchonete na mesa do bandejão."
         },
         {
-          "quadro": "00384",
+          "quadro": "startup/00407",
           "legenda": "Bia e Lorena conversam sobre o jeito de Bia conferir os gastos."
         },
         {
-          "quadro": "00399",
+          "quadro": "startup/00422",
           "legenda": "A foto do caderno de flores chega com os gastos da semana."
         },
         {
-          "quadro": "00406",
+          "quadro": "startup/00429",
           "legenda": "Otávio responde que o horário vai ajudar a rastrear o bug."
         },
         {
-          "quadro": "00412",
+          "quadro": "startup/00448",
           "legenda": "Você fecha o notebook com a última pergunta anotada à mão."
         }
       ],
@@ -474,27 +473,27 @@
       ],
       "quadros": [
         {
-          "quadro": "00418",
+          "quadro": "startup/00454",
           "legenda": "A semana 3 começa com o coworking ainda quase vazio."
         },
         {
-          "quadro": "00423",
+          "quadro": "startup/00459",
           "legenda": "Davi e Tainá abrem a manhã com o quadro à frente."
         },
         {
-          "quadro": "00442",
+          "quadro": "startup/00478",
           "legenda": "Você escolhe qual história vai para o cartão."
         },
         {
-          "quadro": "00450",
+          "quadro": "startup/00486",
           "legenda": "O protótipo mostra a lista de outubro e a confirmação de exclusão."
         },
         {
-          "quadro": "00454",
+          "quadro": "startup/00490",
           "legenda": "Bia responde ao protótipo com um caso que ninguém tinha previsto."
         },
         {
-          "quadro": "00477",
+          "quadro": "startup/00513",
           "legenda": "Tainá fecha a manhã com o cartão pronto no quadro."
         }
       ],
@@ -534,27 +533,27 @@
       ],
       "quadros": [
         {
-          "quadro": "00479",
+          "quadro": "startup/00527",
           "legenda": "A copa do coworking vira um bufê de pratos trazidos de casa."
         },
         {
-          "quadro": "00481",
+          "quadro": "startup/00529",
           "legenda": "Tainá chama você para servir o prato logo na chegada."
         },
         {
-          "quadro": "00484",
+          "quadro": "startup/00532",
           "legenda": "Você escolhe com quem sentar para almoçar."
         },
         {
-          "quadro": "00487",
+          "quadro": "startup/00535",
           "legenda": "Otávio conta uma história de banco, com Davi ouvindo."
         },
         {
-          "quadro": "00497",
+          "quadro": "startup/00545",
           "legenda": "Vinícius aparece só para pegar farofa e falar do fundo."
         },
         {
-          "quadro": "00503",
+          "quadro": "startup/00551",
           "legenda": "Lorena e Otávio concordam sobre a ordem de prioridades."
         }
       ],
@@ -584,27 +583,27 @@
       ],
       "quadros": [
         {
-          "quadro": "00512",
+          "quadro": "startup/00563",
           "legenda": "A luz laranja da tarde cai sobre os post-its do coworking."
         },
         {
-          "quadro": "00515",
+          "quadro": "startup/00566",
           "legenda": "Lorena apresenta o checklist que a equipe vai usar na leitura."
         },
         {
-          "quadro": "00517",
+          "quadro": "startup/00568",
           "legenda": "O documento da especificação abre na tela para a leitura em grupo."
         },
         {
-          "quadro": "00532",
+          "quadro": "startup/00583",
           "legenda": "Dois requisitos parecem brigar, e você tem de dizer qual é o problema."
         },
         {
-          "quadro": "00536",
+          "quadro": "startup/00587",
           "legenda": "Otávio manda uma mensagem sobre o requisito que ficou bloqueado."
         },
         {
-          "quadro": "00554",
+          "quadro": "startup/00605",
           "legenda": "Lorena encerra o dia com a especificação mais clara."
         }
       ],
@@ -633,24 +632,23 @@
       "lugar": "republica",
       "sala": "Quarto",
       "texto": [
-        "Sexta à noite, o ônibus anda devagar pela praia de Botafogo, e no túnel você nem tenta lançar a passagem. Em casa, abre a especificação: dois requisitos corrigidos, um bloqueado à espera do Otávio e dois critérios com valores.",
+        "Sexta à noite, em casa, você lembra de um aviso da Lorena: dá para testar, passar e ainda mostrar o total errado. Você abre a especificação: dois requisitos corrigidos, um bloqueado à espera do Otávio e dois critérios com valores.",
         "Você escreve um rascunho: corrigir o valor de um gasto exige um número maior que zero, e o critério muda R$ 20 para R$ 15. Surge uma dúvida: e corrigir um gasto de um mês já fechado? Você anota para perguntar à Bia na segunda, e Lorena cola o checklist no grupo."
       ],
       "quadros": [
         {
-          "quadro": "00610",
-          "legenda": "O ônibus segue devagar na noite de chuva em Botafogo."
+          "quadro": "00662", "legenda": "Sexta à noite, uma frase da Lorena volta à cabeça."
         },
         {
-          "quadro": "00614",
+          "quadro": "startup/00664",
           "legenda": "Em casa, você reabre a especificação no notebook."
         },
         {
-          "quadro": "00625",
+          "quadro": "startup/00676",
           "legenda": "Lorena cola o checklist da equipe no grupo de mensagens."
         },
         {
-          "quadro": "00634",
+          "quadro": "startup/00687",
           "legenda": "Antes de dormir, a lista de contatos mostra quem ainda está online."
         }
       ],
@@ -673,27 +671,27 @@
       ],
       "quadros": [
         {
-          "quadro": "00640",
+          "quadro": "startup/00702",
           "legenda": "Um desenho novo de caneta azul aparece na parede de vidro."
         },
         {
-          "quadro": "00645",
+          "quadro": "startup/00707",
           "legenda": "Otávio explica o caminho do lançamento, do celular até a nuvem."
         },
         {
-          "quadro": "00660",
+          "quadro": "startup/00722",
           "legenda": "Davi e Otávio esperam sua ideia para impedir o lançamento duplicado."
         },
         {
-          "quadro": "00685",
+          "quadro": "startup/00755",
           "legenda": "Vinícius volta animado da reunião com o fundo de investimento."
         },
         {
-          "quadro": "00692",
+          "quadro": "startup/00762",
           "legenda": "Você precisa decidir como conduzir o novo pedido de Vinícius."
         },
         {
-          "quadro": "00721",
+          "quadro": "startup/00791",
           "legenda": "Tainá registra no documento o que foi decidido e por quê."
         }
       ],
@@ -737,23 +735,23 @@
       ],
       "quadros": [
         {
-          "quadro": "00779",
+          "quadro": "startup/00854",
           "legenda": "A notícia dos mil estudantes chega ao grupo no fim da tarde."
         },
         {
-          "quadro": "00782",
+          "quadro": "startup/00857",
           "legenda": "Vinícius comemora os mil estudantes com a equipe no terraço."
         },
         {
-          "quadro": "00791",
+          "quadro": "startup/00876",
           "legenda": "Lorena lembra à equipe o que os mil cadastros ainda não mostram."
         },
         {
-          "quadro": "00796",
+          "quadro": "startup/00881",
           "legenda": "Você ergue o copo e escolhe o que dizer no brinde."
         },
         {
-          "quadro": "00801",
+          "quadro": "startup/00892",
           "legenda": "Otávio fala da rotina de startup e chama você para a conversa."
         }
       ],
@@ -787,27 +785,27 @@
       ],
       "quadros": [
         {
-          "quadro": "00816",
+          "quadro": "startup/00914",
           "legenda": "Faltam três semanas, e o aquário recebe o planejamento do ciclo."
         },
         {
-          "quadro": "00819",
+          "quadro": "startup/00917",
           "legenda": "O quadro mostra a importação como investigação, sem ocupar vaga."
         },
         {
-          "quadro": "00836",
+          "quadro": "startup/00934",
           "legenda": "A definição de pronto ganha novas linhas na tela do documento."
         },
         {
-          "quadro": "00840",
+          "quadro": "startup/00938",
           "legenda": "O painel mostra cadastros subindo e a retenção parada em 22%."
         },
         {
-          "quadro": "00844",
+          "quadro": "startup/00942",
           "legenda": "Lorena e Vinícius esperam sua opinião sobre a métrica do slide."
         },
         {
-          "quadro": "00863",
+          "quadro": "startup/00966",
           "legenda": "À tarde, Tainá conversa com você sobre a pressão do trabalho."
         }
       ],
@@ -851,35 +849,35 @@
       ],
       "quadros": [
         {
-          "quadro": "00923",
+          "quadro": "startup/01035",
           "legenda": "O cartão com o seu nome acaba de entrar na coluna Fazendo."
         },
         {
-          "quadro": "00928",
+          "quadro": "startup/01040",
           "legenda": "As duas telas do protótipo mostram a lista e a caixa de confirmação."
         },
         {
-          "quadro": "00931",
+          "quadro": "startup/01043",
           "legenda": "Você escolhe por onde começar a implementar o cartão."
         },
         {
-          "quadro": "00938",
+          "quadro": "startup/01050",
           "legenda": "Os dois primeiros testes falham, e Davi comemora o vermelho."
         },
         {
-          "quadro": "00947",
+          "quadro": "startup/01059",
           "legenda": "Davi pede que você revise o PR dele sobre o id único."
         },
         {
-          "quadro": "00953",
+          "quadro": "startup/01065",
           "legenda": "Você escolhe o comentário a deixar no PR do Davi."
         },
         {
-          "quadro": "00968",
+          "quadro": "startup/01080",
           "legenda": "Lorena chega do teste de usabilidade com um Android de entrada."
         },
         {
-          "quadro": "00974",
+          "quadro": "startup/01086",
           "legenda": "Lorena confere a exclusão e o cancelamento no celular de teste."
         }
       ],
@@ -908,6 +906,60 @@
       }
     },
     {
+      "id": "startup-st_16b_duas_noites",
+      "semana": 6,
+      "titulo": "Programei em duas noites",
+      "lugar": "casarao",
+      "sala": "Coworking",
+      "texto": [
+        "Vinícius descreveu, a IA escreveu e ninguém leu o código. É o tal do vibe coding. Em duas noites nasceu o “Caiu?”, que avisa quando a bolsa entra na conta. O problema que ele achou é real: a bolsa atrasa, e ninguém na equipe sabia.",
+        "Só que a lista mostra o telefone de 212 pessoas para quem tiver o link. Você ajuda a fechar o que está aberto, encontra a falha numa cópia com nomes inventados e decide o que aproveitar do protótipo."
+      ],
+      "quadros": [
+        {
+          "quadro": "01193",
+          "legenda": "Vinícius mostra o “Caiu?” com orgulho."
+        },
+        {
+          "quadro": "01204",
+          "legenda": "Davi aperta um botão e vê o telefone de todo mundo."
+        },
+        {
+          "quadro": "01208",
+          "legenda": "No alto da tela, duzentos e doze inscritos."
+        },
+        {
+          "quadro": "01210",
+          "legenda": "A lista está aberta. O que vem primeiro?"
+        },
+        {
+          "quadro": "01226",
+          "legenda": "Com Tainá, Vinícius escolhe o que dizer às pessoas."
+        },
+        {
+          "quadro": "01230",
+          "legenda": "A ideia vira um pedido na lista."
+        }
+      ],
+      "escolha": {
+        "pergunta": "A lista está aberta para quem tiver o link. O que você faria agora?",
+        "opcoes": [
+          {
+            "texto": "Pôr uma senha na página, manter o aviso no ar e revisar com calma na segunda.",
+            "efeito": "Davi digita o endereço da lista direto no navegador, e ela abre. Até segunda são três dias."
+          },
+          {
+            "texto": "Apagar a lista agora e pedir que as pessoas se inscrevam de novo depois.",
+            "efeito": "Sem a lista, Vinícius não tem como avisar ninguém. E uma cópia feita ontem continuaria por aí."
+          },
+          {
+            "texto": "Tirar do ar, ver na hospedagem quem abriu a lista e chamar a Tainá.",
+            "efeito": "O app sai do ar com um recado curto, e Otávio vai olhar os acessos com Vinícius."
+          }
+        ]
+      }
+    },
+    {
       "id": "startup-st_17_testes_seguranca",
       "semana": 7,
       "titulo": "Teste de pico e conta apagada",
@@ -919,35 +971,35 @@
       ],
       "quadros": [
         {
-          "quadro": "01048",
+          "quadro": "startup/01277",
           "legenda": "A coluna Revisão está cheia no quadro, e a Fazendo quase vazia."
         },
         {
-          "quadro": "01054",
+          "quadro": "startup/01283",
           "legenda": "Lorena mostra no tablet as camadas do plano de testes."
         },
         {
-          "quadro": "01059",
+          "quadro": "startup/01288",
           "legenda": "Você escolhe como testar o pico do começo do semestre."
         },
         {
-          "quadro": "01063",
+          "quadro": "startup/01292",
           "legenda": "Otávio explica o que o gráfico do banco mostrou."
         },
         {
-          "quadro": "01070",
+          "quadro": "startup/01299",
           "legenda": "A equipe decide onde guardar o token da importação bancária."
         },
         {
-          "quadro": "01074",
+          "quadro": "startup/01303",
           "legenda": "Bia manda uma dúvida sobre os gastos de quem apaga a conta."
         },
         {
-          "quadro": "01089",
+          "quadro": "startup/01318",
           "legenda": "No bandejão, Bia mostra o melhor lugar para ver a fila."
         },
         {
-          "quadro": "01144",
+          "quadro": "startup/01376",
           "legenda": "Lorena mostra o bug que achou com o celular em modo avião."
         }
       ],
@@ -987,35 +1039,35 @@
       ],
       "quadros": [
         {
-          "quadro": "01160",
+          "quadro": "startup/01432",
           "legenda": "A semana 8 começa com a folha da 1.0 no quadro Kanban."
         },
         {
-          "quadro": "01166",
+          "quadro": "startup/01438",
           "legenda": "Você escolhe como liberar a nova versão para os estudantes."
         },
         {
-          "quadro": "01173",
+          "quadro": "startup/01445",
           "legenda": "Lorena responde ao pedido do Google com o caminho de excluir a conta."
         },
         {
-          "quadro": "01178",
+          "quadro": "startup/01450",
           "legenda": "O painel mostra o pico do primeiro dia de aula."
         },
         {
-          "quadro": "01233",
+          "quadro": "startup/01508",
           "legenda": "A equipe vai de ônibus para o demo day na Maré."
         },
         {
-          "quadro": "01236",
+          "quadro": "startup/01513",
           "legenda": "Vinícius e Bia esperam, nervosos, a hora de subir ao palco."
         },
         {
-          "quadro": "01244",
+          "quadro": "startup/01535",
           "legenda": "No palco, Vinícius mostra a retenção e quem fechou o mês."
         },
         {
-          "quadro": "01249",
+          "quadro": "startup/01540",
           "legenda": "Bia assume o palco para contar a própria história com o app."
         }
       ],

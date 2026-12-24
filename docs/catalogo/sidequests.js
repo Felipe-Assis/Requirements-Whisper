@@ -117,6 +117,54 @@ const favorPreviews = [
     "title": "Conhecer antes de levar",
     "icon": "../../game/gui/favores/animais.svg",
     "alt": "Tigela com uma pequena onda de água"
+  },
+  {
+    "id": "copa_aterro",
+    "anchor": "copa_aterro",
+    "file": "15-campeonato-proposta.md",
+    "title": "A tabela também joga",
+    "icon": "../../game/gui/favores/copa_aterro.svg",
+    "alt": "Escudo da Copa do Aterro"
+  },
+  {
+    "id": "versoes_joice",
+    "anchor": "versoes_joice",
+    "file": "17-versoes-joice.md",
+    "title": "Final, agora vai",
+    "icon": "../../game/gui/favores/versoes_joice.svg",
+    "alt": "Ícone do favor Final, agora vai"
+  },
+  {
+    "id": "conta_sopa",
+    "anchor": "conta_sopa",
+    "file": "18-conta-sopa.md",
+    "title": "A conta que não fecha",
+    "icon": "../../game/gui/favores/conta_sopa.svg",
+    "alt": "Ícone do favor A conta que não fecha"
+  },
+  {
+    "id": "camisas",
+    "anchor": "camisas",
+    "file": "19-camisas.md",
+    "title": "Dois camisas 10",
+    "icon": "../../game/gui/favores/camisas.svg",
+    "alt": "Ícone do favor Dois camisas 10"
+  },
+  {
+    "id": "plaquinha",
+    "anchor": "plaquinha",
+    "file": "20-plaquinha.md",
+    "title": "A plaquinha do Pingo",
+    "icon": "../../game/gui/favores/plaquinha.svg",
+    "alt": "Ícone do favor A plaquinha do Pingo"
+  },
+  {
+    "id": "pagina_joice",
+    "anchor": "pagina_joice",
+    "file": "21-pagina-joice.md",
+    "title": "Uma página para os desenhos",
+    "icon": "../../game/gui/favores/pagina_joice.svg",
+    "alt": "Ícone do favor Uma página para os desenhos"
   }
 ];
 let favorPreviewTimer;

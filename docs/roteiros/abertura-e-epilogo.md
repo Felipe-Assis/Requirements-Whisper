@@ -60,7 +60,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 6 | `scene bg quarto_manha` |
-| 10 | `play sound "audio/local/sfx/alarm_clock.ogg" volume .55` |
+| 10 | `play sound "audio/local/sfx/alarm_clock.ogg" volume .20` |
 | 11 | `play music music_home_dreamy fadein 1.5` |
 | 12 | `$ cg_mostrar("t1")` |
 | 27 | `show item notebook_aberto as notebook at objeto_detalhe` |

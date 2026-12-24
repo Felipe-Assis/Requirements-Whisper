@@ -16,7 +16,7 @@ As rotas compartilham a abertura e o epílogo, que combina um final de carreira 
 
 Os intervalos abrem o mapa. Lugar e sala são níveis diferentes: viajar leva a um destino; dentro dele, **Outras salas** permite consultar ambientes abertos. Agenda, semana, horário, energia, acesso e escolhas determinam quais atividades aparecem. Um objeto desenhado no cenário só é interativo quando o motor oferece uma ação correspondente.
 
-Rafa é o colega da república. Joice acompanha as três rotas com conversas, visitas, criação e memória dos marcos compartilhados. Com 10 de afinidade, dá para marcar um encontro com ela, e o namoro é opcional. Dezenove favores oferecem histórias de campus e cidade: mostra, prova, concurso, feira, jantar, cinema, varal, campus pelo avesso, foto, portfólio, catálogo, academia, voluntariado, animais, campeonato, o arquivo perdido de Joice, a planilha da sopa de Guto, as camisas do time de Danilo e a plaquinha de Pingo. O jardim de Joice tem continuidade própria. Aceitar um convite, concluir uma etapa e viver o retorno são estados distintos.
+Rafa é o colega da república. Joice acompanha as três rotas com conversas, visitas, criação e memória dos marcos compartilhados. Com 10 de afinidade, dá para marcar um encontro com ela, e o namoro é opcional. Vinte favores oferecem histórias de campus e cidade: mostra, prova, concurso, feira, jantar, cinema, varal, campus pelo avesso, foto, portfólio, catálogo, academia, voluntariado, animais, campeonato, o arquivo perdido de Joice, a planilha da sopa de Guto, as camisas do time de Danilo, a plaquinha de Pingo e a página dos desenhos de Joice. O jardim de Joice tem continuidade própria. Aceitar um convite, concluir uma etapa e viver o retorno são estados distintos.
 
 ## Aprendizagem e mecânicas
 

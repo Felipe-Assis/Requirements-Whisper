@@ -162,8 +162,11 @@ def importar(capturas):
         for bloco in ler_json(arquivo).get("cenas", []):
             for n, q in enumerate(bloco["quadros"], 1):
                 nome = f"{bloco['id']}-{n}"
-                if "." in q["quadro"]:  # print que já estava no catálogo
-                    origem = CATALOGO / q["quadro"]
+                if "." in q["quadro"]:  # print que já estava no catálogo, ou tirado por uma suíte e posto em <capturas>/suites
+                    origem = capturas / q["quadro"] if q["quadro"].startswith("suites/") else CATALOGO / q["quadro"]
+                    if not origem.exists() and nome in antigos:
+                        fatos[nome] = antigos[nome]
+                        continue
                     fatos[nome] = {"arquivo": q.get("roteiro", ""), "hora": q.get("hora", ""), "quem": None, "fala": None, "cena": {}}
                 else:
                     percurso, _, numero = q["quadro"].rpartition("/")
@@ -392,7 +395,9 @@ def joice():
     d = CURADORIA["joice"]
     marcos = "".join(f'<li>{ampliavel(cg(m["cg"]), cg(m["cg"]), m["alt"], m["texto"])}<p><strong>{t(m["quando"])}</strong> {t(m["texto"])}</p></li>'
                      for m in d["marcos"])
-    return capitulo("joice", "tarde", "Joice", d["lide"], f'<ol class="marcos">{marcos}</ol>')
+    corpo = "".join(f'<article class="atividade" id="{c["id"]}">{palco(quadros_de(c["id"], c["quadros"]), c["id"], c["titulo"])}'
+                    f'<div><h3>{t(c["titulo"])}</h3>{paragrafos(c["texto"])}</div></article>' for c in d["cenas"])
+    return capitulo("joice", "tarde", "Joice", d["lide"], f'<ol class="marcos">{marcos}</ol>{corpo}')
 
 
 def favor(fid, dados):
@@ -401,7 +406,7 @@ def favor(fid, dados):
         erros.append(f"favor {fid} sem curadoria")
         return ""
     qs, passos = quadros_de(c["id"], c["quadros"]), []
-    for p in MUNDO["FAVORES_HISTORIAS"][fid]["etapas"]:
+    for p in MUNDO["FAVORES_HISTORIAS"].get(fid, {"etapas": ()})["etapas"]:
         a, b = p["semana_min"], p["semana_max"]
         quando = f"Semana {a}" if a == b else f"Semanas {a} a {b}"
         passos.append(f'<li><strong>{t(p["titulo"])}</strong> <span>{quando}, {p["minutos"]} min, {t(MUNDO["MAPA_LUGARES"][p["lugar"]]["nome"])}</span></li>')
@@ -410,12 +415,12 @@ def favor(fid, dados):
     return f'''<details class="cartaz" id="{c['id']}" name="cartaz"><summary>{img(capa)}<span class="cartaz-nome">{t(dados['titulo'])}</span>
 <span class="cartaz-resumo">{t(dados['resumo'])}</span></summary>
 <div class="cartaz-dentro">{palco(qs, c['id'], dados['titulo'])}<div class="cena-texto">{paragrafos(c['texto'])}
-{escolha(c.get('escolha'), c['id'])}{rostos(ids)}{coisas(c.get('objetos'))}</div><div class="passos"><h4>Etapas</h4><ol>{"".join(passos)}</ol></div></div></details>'''
+{escolha(c.get('escolha'), c['id'])}{rostos(ids)}{coisas(c.get('objetos'))}</div>{f'<div class="passos"><h4>Etapas</h4><ol>{"".join(passos)}</ol></div>' if passos else ""}</div></details>'''
 
 
 def favores():
     cartazes = "".join(favor(fid, dados) for fid, dados in MUNDO["FAVORES"].items())
-    return capitulo("favores", "noite", f"{len(MUNDO['FAVORES'])} favores", CURADORIA["textos"]["favores"], f'<div class="cartazes">{cartazes}</div>')
+    return capitulo("favores", "noite", f"{len(MUNDO['FAVORES_HISTORIAS'])} favores e um convite", CURADORIA["textos"]["favores"], f'<div class="cartazes">{cartazes}</div>')
 
 
 def objetos():
@@ -439,16 +444,25 @@ def final():
     for rid, r in ROTAS.items():
         itens = "".join(f'<li><strong>{t(c["title"])}</strong> {t(c["desc"])}</li>' for c in MUNDO["ROUTES"][rid]["achievements"])
         conquistas.append(f'<div data-rota="{rid}"><h4>{r["nome"]}</h4><ul>{itens}</ul></div>')
+    por_rota = {rid: {c["id"]: c for c in MUNDO["ROUTES"][rid]["conquistas_extra"]} for rid in ROTAS}
+    comuns = set.intersection(*map(set, por_rota.values()))
+    grupos = [("Nas três histórias", "", [por_rota["saude"][i] for i in por_rota["saude"] if i in comuns])]
+    grupos += [(ROTAS[rid]["nome"], rid, [c for i, c in extras.items() if i not in comuns]) for rid, extras in por_rota.items()]
+    extras = "".join(f'<div data-rota="{rid}"><h4>{nome}</h4><ul>' + "".join(f'<li><strong>{t(c["title"])}</strong> {t(c["desc"])}</li>' for c in lista) + "</ul></div>"
+                     for nome, rid, lista in grupos)
+    desfechos = "".join(f'<div><h4>{t(g["titulo"])}</h4><p>{t(g["texto"])}</p><ul>' + "".join(f'<li><strong>{t(a)}</strong> {t(b)}</li>' for a, b in g["itens"]) + "</ul></div>"
+                        for g in d["desfechos"])
     corpo = "".join(map(cena, d["cenas"]))
     return capitulo("final", "noite", "A luz do quarto", d["lide"], f'''<details class="spoiler"><summary>Ver como cada estágio termina e todas as conquistas (spoiler)</summary>
-<ul class="finais">{artes}</ul><div class="conquistas">{"".join(conquistas)}</div></details>''') + corpo
+<ul class="finais">{artes}</ul><div class="conquistas">{desfechos}</div>
+<h3>Conquistas do projeto</h3><div class="conquistas">{"".join(conquistas)}</div>
+<h3>Conquistas de cenas e tempo livre</h3><div class="conquistas">{extras}</div></details>''') + corpo
 
 
 def pagina():
     textos = CURADORIA["textos"]
     capa = webp(RAIZ / "game/gui/main_menu_cidade_2026.png", "capa.webp", 1920, 84)
-    menu = '<li><a href="novidades.html">O que há de novo</a></li>'
-    menu += "".join(f'<li><a href="#{i}">{n}</a></li>' for i, n in CAPITULOS)
+    menu = "".join(f'<li><a href="#{i}">{n}</a></li>' for i, n in CAPITULOS)
     corpo = abertura() + campanha() + cidade() + elenco() + joice() + favores() + objetos() + atividades() + final()
     return f'''<!doctype html>
 <!-- Gerado por tools/guia/montar.py. Edite tools/guia/curadoria e gere de novo. -->
@@ -468,7 +482,7 @@ def pagina():
 <main>
 <section class="capa" id="topo">{img(capa, "Joice e Emily conversam numa varanda florida, com a cidade e a baía ao fundo", carregar="eager")}
 <div><h1>The Requirements <span>Whisperer</span></h1><p>{t(textos['capa'])}</p>
-<p class="acoes"><a class="botao" href="#abertura">Começar a história</a> <a class="botao claro" href="novidades.html">O que há de novo</a> <a class="botao claro" href="{ITCH}">Jogar no navegador</a></p></div></section>
+<p class="acoes"><a class="botao" href="#abertura">Começar a história</a> <a class="botao claro" href="{ITCH}">Jogar no navegador</a></p></div></section>
 {corpo}
 </main>
 <footer class="rodape"><p>{t(textos['rodape'])}</p><ul><li><a href="integral.html">Atlas completo</a></li><li><a href="interacoes.html">Interações</a></li>
