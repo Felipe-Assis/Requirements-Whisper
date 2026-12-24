@@ -30,10 +30,15 @@ PERCURSOS = {
     "favores-e": ("startup", "E", _FAVOR),
     "favores-f": ("corporativo", "F", _FAVOR + ",copa_site"),
     "favores-g": ("startup", "H", _FAVOR),
+    "favores-h": ("saude", "I", _FAVOR),
+    "favores-i": ("corporativo", "J", _FAVOR),
+    "convite": ("startup", "", "22_um_convite,encontro_convite,story/epilogue,resumo_rota,finais_album"),
     "salas-saude": ("saude", "visitas", "im_interior"),
     "salas-startup": ("startup", "visitas", "im_interior"),
     "salas-corporativo": ("corporativo", "visitas", "im_interior"),
 }
+# No percurso do convite o piloto procura Joice toda semana e pede namoro.
+EXTRAS = {"convite": {"RW_AUTOPILOTO_JOICE": "3", "RW_AUTOPILOTO_FORCAR": "Quero namorar você."}}
 
 
 def rodar(nome, base, limite):
@@ -50,7 +55,7 @@ def rodar(nome, base, limite):
     perfil.mkdir()
     ambiente = dict(os.environ, RW_AUTOPILOTO=f"{rota}:primeira", RW_AUTOPILOTO_RELATORIO=str(pasta / "relatorio.json"),
                     RW_FOTO_DIR=str(pasta), RW_FOTO_CONJUNTO=conjunto, RW_FOTO_SO=filtro, RENPY_PATH_TO_SAVES=str(perfil),
-                    SDL_AUDIODRIVER="dummy")
+                    SDL_AUDIODRIVER="dummy", **EXTRAS.get(nome, {}))
     try:
         with open(pasta / "saida.txt", "w", encoding="utf-8") as saida:
             codigo = subprocess.run([str(SDK / "lib/py3-windows-x86_64/python.exe"), str(SDK / "renpy.py"),

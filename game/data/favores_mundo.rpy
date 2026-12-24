@@ -313,7 +313,7 @@ init 5 python:
         "versoes_etiqueta": "mesa", "pagina_peca": "mesa",
         "guto_conta_lapis": "mesa", "danilo_etiqueta_a0": "mesa", "bento_plaquinha_teste": "mesa",
     }
-    FAVORES_QUARTO_TAM = {"convite_desenho": (150, 195), "foto_joice_moldura": (170, 150), "foto_joice_bilhete": (150, 105),
+    FAVORES_QUARTO_TAM = {"convite_desenho": (150, 195), "foto_joice_bilhete": (150, 105),
                           "varal_impressao": (140, 95), "campus_suporte_fotos": (140, 95),
                           "cine_cartao_programa": (240, 110)}
     # (x do centro, y do pé, escala; na mesa, também a altura do objeto deitado, em fração) sobre a imagem do quarto em 1920x1080, manhã e noite.
