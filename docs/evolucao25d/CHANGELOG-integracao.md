@@ -5,6 +5,8 @@ Cada agente registra o detalhe em `docs/evolucao25d/changelog/<grupo>.md`, na pr
 
 ## Eventos
 
+- 2026-12-24 18:05 | Junção na branch `juncao-cenas` (base `61231319`, sem push, `main` intacta): `sopa-opcional` (`935fea32`, merge `b868f32d`) e `destaque-ajuste` (`5eca3cfe`, merge `a071cc0b`), sem conflito; `dialogos-ajuste` ficou de fora. Ajuste `348a621e`: "Na entrada da república", fala nova da sopa, passa a ganhar destaque. Lint limpo; 756 testes Python e 49 de `tools/audio` passaram; 42 suítes do motor passaram (`favores_campanha` só com os conjuntos A, J e K); autopiloto 15 de 15 e uma partida com `--safe-mode`. Capturas do motor precisam de `--overwrite-screenshots`: `sopa_com_e_sem_joice` usa o mesmo nome de imagem em casos diferentes. `presenca_elenco` estourou a espera de 5 s com a máquina ocupada e passou na repetição.
+
 - 2026-12-24 | Claude Code | Promovido `f7dc74fe` para a main local, sem push. Em andamento: cenas opcionais (sopa e cartaz), correções de diálogo, destaque de nomes e nova revisão de texto.
 
 - 2026-12-24 | Revisão final de perdas (`fe997d87..6f1bcdea`): sem perda em merge nem teste afrouxado; um link e dois trechos desatualizados nos guias devolvidos à junção. A página `novidades` removida em `8f557da9` é recuperável de `ddb6b8ab`.
