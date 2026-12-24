@@ -104,6 +104,18 @@ init 30 python in rw_namoro:
         assert e["pendencias"][:2] == ["versoes_joice", "conta_sopa"] and "sumiu" in e["pendencias"], e
         assert not p["pendencias"] and p["historico"] >= 50 > 20 >= m["historico"] >= e["historico"], casos
 
+    def teste_texto_neutro():
+        """O par é Joice e quem joga: nenhum texto do convite e dos finais põe os dois no masculino."""
+        import re
+        for f in ("data/namoro.rpy", "data/finais.rpy", "story/favores/22_um_convite.rpy", "story/epilogue/desfecho.rpy"):
+            texto = renpy.open_file(f, encoding="utf-8").read()
+            achado = re.search(r"(?i)velhinho|voc[eê]s dois|n[oó]s dois|testar juntos|namorados", texto)
+            assert not achado, (f, achado.group(0))
+        assert finais_txt(FINAIS_VIDA["joice_namoro"]["resumo"]).startswith("Você e Joice")
+
+    def conversa():
+        return [tuple(m) for m in store.chat_historicos.get("joice", [])]
+
     def teste_dados_completos():
         """Toda lembrança, programa e atividade tem texto e condição."""
         base("saude")
@@ -116,6 +128,16 @@ init 999 python:
     def rw_namoro_menu():
         tela = renpy.get_screen("choice")
         return [i.caption for i in tela.scope["items"]] if tela else []
+
+label rw_namoro_fim:
+    call encontro_antes_do_fim from _rw_namoro_fim
+    "Fim do teste da última ocasião."
+    return
+
+label rw_namoro_semana7:
+    call encontro_do_fim_de_semana(7) from _rw_namoro_semana7
+    "Fim do teste da semana 7."
+    return
 
 label rw_namoro_encontro:
     call encontro_joice from _rw_namoro_encontro
@@ -154,6 +176,85 @@ testsuite namoro:
 
     testcase textos_completos:
         $ rw_namoro.teste_dados_completos()
+
+    testcase textos_neutros:
+        $ rw_namoro.teste_texto_neutro()
+
+    # Adiado até a última ocasião: o segundo encontro ainda se joga, antes do desfecho.
+    testcase segundo_encontro_antes_do_desfecho:
+        parameter pedido = ["Quero namorar você.", "Quero mais um encontro. Vamos com calma."]
+        $ rw_namoro.base("startup", semana=8)
+        $ renpy.pop_call()
+        run Jump("rw_namoro_fim")
+        advance until screen "choice"
+        click "Convidar Joice para um encontro"
+        pause until screen "encontro_convite"
+        click id "encontro_programa_orla"
+        pause 0.2
+        click id "encontro_mandar"
+        pause until not screen "encontro_convite"
+        advance until screen "choice"
+        click "Pode pensar. Eu espero."
+        advance until screen "choice"
+        click "Podemos falar disso outro dia?"
+        advance until screen "choice"
+        click "Andar do lado dela"
+        advance until screen "choice"
+        assert eval not encontro_joice_aceita()
+        click expression pedido
+        advance until screen "choice"
+        assert eval namoro_estado == "calma" and len(encontros_feitos) == 1 and "Convidar Joice para um encontro" in rw_namoro_menu()
+        click "Convidar Joice para um encontro"
+        pause until screen "encontro_convite"
+        click id "encontro_programa_praca"
+        pause 0.2
+        click id "encontro_hora_domingo_manha"
+        pause 0.2
+        click id "encontro_mandar"
+        pause until not screen "encontro_convite"
+        advance until eval any("amizade" in c for c in rw_namoro_menu())
+        assert eval not any("mais um encontro" in c for c in rw_namoro_menu())
+        click "Gosto de ser seu par de amizade."
+        advance until "Fim do teste da última ocasião."
+        assert eval len(encontros_feitos) == 2 and namoro_estado == "amizade" and encontro_marcado is None
+
+    testcase recusar_a_ultima_ocasiao_encerra:
+        $ rw_namoro.base("saude", semana=8)
+        $ renpy.pop_call()
+        run Jump("rw_namoro_fim")
+        advance until screen "choice"
+        click "Deixar para outra hora"
+        pause until "O convite fica para depois destas oito semanas."
+        advance until "Fim do teste da última ocasião."
+        assert eval encontros_feitos == [] and encontro_marcado is None
+
+    # Começar a namorar no fim da semana 7 ainda traz a mensagem de antes da entrega.
+    testcase namoro_iniciado_na_semana_7_recebe_apoio:
+        $ rw_namoro.base("corporativo", semana=7)
+        $ rw_namoro.historico("presente")
+        $ encontro_marcar("praca", "sabado_tarde")
+        $ renpy.pop_call()
+        run Jump("rw_namoro_semana7")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click "Quero namorar você."
+        advance until screen "choice"
+        click "A gente pode treinar."
+        advance until screen "choice"
+        assert eval namorando() and namoro_semana == 7
+        click "Estou com medo de dar errado."
+        advance until "Fim do teste da semana 7."
+        assert eval namoro_reacoes_vistas == ["entrega"]
+        assert eval [a for a, _m in rw_namoro.conversa()[-4:]] == ["assistant", "user", "assistant", "assistant"]
+        assert eval rw_namoro.conversa()[-3][1] == "Estou com medo de dar errado."
+        assert eval rw_namoro.conversa()[-4][1].startswith("Oi, meu bem.") and "(mensagem)" not in str(rw_namoro.conversa())
 
     # Histórico cheio: ela aceita, e o namoro aparece no celular, no quarto e no final.
     testcase namoro_nas_tres_rotas:
@@ -262,6 +363,28 @@ testsuite namoro:
         keysym "K_ESCAPE"
         pause until not screen "chat_with_backend"
 
+    # Joice ao lado do jogador: a conversa abre para reler e não manda convite.
+    testcase conversa_so_para_leitura_nao_convida:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_namoro.base("saude")
+        $ chat_guardar("joice", "assistant", "Oi!")
+        $ disponivel_joice = False
+        $ amigo_selecionado = "joice"
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        assert eval encontro_situacao() == "pode" and renpy.get_widget("chat_with_backend", "encontro_convidar") is None
+        assert eval "quando ela puder responder" in renpy.get_widget("chat_with_backend", "encontro_estado").text[0]
+        $ encontro_mandar("praca", "sabado_tarde", "nada", False)
+        assert eval encontro_marcado is None and rw_namoro.conversa() == [("assistant", "Oi!")]
+        if eval rw_namoro.CAPTURA:
+            screenshot rw_insp.cap("nm_chat_leitura", maior)
+        $ disponivel_joice = True
+        $ renpy.restart_interaction()
+        pause until eval renpy.get_widget("chat_with_backend", "encontro_convidar") is not None
+        keysym "K_ESCAPE"
+        pause until not screen "chat_with_backend"
+
     testcase celular_de_quem_namora:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
@@ -311,6 +434,10 @@ testsuite namoro:
         click "Como você sabe?"
         advance until "Fim do teste das semanas."
         assert eval namoro_reacoes_vistas == ["bom_dia", "equipe", "entrega"]
+        # O que chegou por mensagem está na conversa do celular, com as respostas.
+        assert eval [a for a, _m in rw_namoro.conversa()] == ["assistant", "user", "assistant"] + ["assistant", "user", "assistant", "assistant"]
+        assert eval rw_namoro.conversa()[1][1] == "Bom dia. E servia bem?" and rw_namoro.conversa()[4][1] == "Como você sabe?"
+        assert eval rw_namoro.conversa()[0][1].startswith("Bom diaaa") and rw_namoro.conversa()[-1][1].startswith("Vc fez um monte")
 
     testcase desenho_na_parede_do_quarto:
         $ rw_namoro.preparar("startup", "presente")

@@ -101,7 +101,7 @@ init -1 python:
     # Pendência: (id, fala). O jogador pode reparar ali mesmo; a primeira que valer entra na conversa.
     ENCONTRO_PENDENCIAS = [
         ("concurso_joice", _("Posso falar uma coisa? Você tinha ficado de me ajudar a ver a peça andando. Eu acabei vendo sozinha, com o celular apoiado num vaso.")),
-        ("versoes_joice", _("Posso falar uma coisa? A gente ia testar juntos se a cópia dos desenhos voltava. Eu não testei. Fiquei olhando para o botão.")),
+        ("versoes_joice", _("Posso falar uma coisa? A gente ia testar se a cópia dos desenhos voltava. Eu não testei. Fiquei olhando para o botão.")),
         ("pagina_joice", _("Posso falar uma coisa? A página dos desenhos parou no meio. Eu abro, vejo a foto torta e fecho. Achei que a gente ia terminar.")),
         ("campus_avesso", _("Posso falar uma coisa? As fotos do campus ficaram pela metade. Eu passei no banco outro dia e ele estava lá, esperando.")),
         ("foto_joice", _("Posso falar uma coisa? A gente começou a escolher um retrato meu e não voltou no assunto. A moldura está virada para a parede.")),

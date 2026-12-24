@@ -91,7 +91,7 @@ co_legado;Character;game/story/rota_corporativo/co_ensaio.rpy;co_ensaio_registro
 co_legado;Character;game/story/rota_corporativo/co_ensaio.rpy;co_ensaio_registro.abrir;5;282, 301, 311, 318, 325
 co_legado;Character;game/story/rota_corporativo/co_ensaio.rpy;co_janela_reversao;1;346
 co_legado;Character;game/story/rota_corporativo/evolucao_kaua.rpy;evolucao_kaua_saida;1;72
-co_mentora;Character;game/story/epilogue/desfecho.rpy;finais_fala;1;87
+co_mentora;Character;game/story/epilogue/desfecho.rpy;finais_fala;1;89
 co_mentora;Character;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_abertura_1;7;15, 16, 18, 19, 21, 22, 23
 co_mentora;Character;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_conversar_co_mentora;6;166, 170, 172, 175, 179, 180
 co_mentora;Character;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_abertura_2;2;15, 21
@@ -342,7 +342,7 @@ developer_requirements;Character;game/story/act5_implementacao/scene_18_2_codifi
 developer_requirements;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;1;159
 developer_requirements;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;8;25, 27, 29, 55, 141, 143, 145, 147
 developer_requirements;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_foto;2;205, 221
-developer_requirements;Character;game/story/epilogue/desfecho.rpy;finais_fala;1;83
+developer_requirements;Character;game/story/epilogue/desfecho.rpy;finais_fala;1;85
 developer_requirements;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;5;57, 58, 61, 63, 64
 developer_requirements;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_requirements_1;6;83, 85, 86, 90, 93, 96
 developer_requirements;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_requirements_2;7;108, 110, 112, 114, 118, 121, 123
@@ -474,7 +474,7 @@ joice;Character;game/story/act4_arquitetura/evolucao_joseph.rpy;evolucao_joseph_
 joice;Character;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;10;43, 48, 49, 50, 61, 68, 69, 76, 85, 90
 joice;Character;game/story/cartaz_sopa.rpy;cartaz_sopa_convite_joice;3;105, 106, 112
 joice;Character;game/story/encontros_semana7.rpy;encontro_sonia;16;101, 102, 109, 121, 127, 138, 143, 155, 159, 163, 168, 170, 183, 188, 197, 202
-joice;Character;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;8;136, 139, 141, 142, 150, 153, 155, 156
+joice;Character;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;8;138, 141, 143, 144, 152, 155, 157, 158
 joice;Character;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;45;24, 25, 28, 43, 56, 61, 77, 84, 88, 95, 105, 108, 110, 112, 115, 123, 125, 127, 131, 134, 138, 144, 147, 149, 151, 165, 167, 170, 172, 175, 177, 179, 189, 191, 194, 196, 198, 200, 203, 205, 207, 209, 213, 228, 248
 joice;Character;game/story/favores/08_campus_avesso.rpy;favor_historia_campus_avesso_cena;32;36, 37, 40, 62, 68, 80, 82, 96, 103, 110, 112, 114, 131, 132, 136, 140, 144, 150, 159, 163, 165, 167, 170, 177, 183, 207, 213, 215, 217, 223, 229, 232
 joice;Character;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_cena;31;39, 41, 44, 48, 54, 58, 61, 69, 72, 79, 89, 93, 98, 105, 107, 110, 112, 118, 124, 127, 129, 131, 133, 135, 141, 145, 148, 156, 160, 162, 171
@@ -501,15 +501,15 @@ joice;Character;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;9;273
 joice;Character;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;10;324, 330, 331, 335, 338, 341, 342, 351, 354, 356
 joice;Character;game/story/favores/21_pagina_joice.rpy;pagina_joice_sombra;17;64, 66, 67, 70, 77, 81, 82, 86, 89, 92, 93, 98, 102, 107, 109, 110, 112
 joice;Character;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;13;373, 374, 389, 392, 395, 404, 405, 411, 415, 418, 420, 422, 424
-joice;Character;game/story/favores/22_um_convite.rpy;encontro_atividade;1;269
-joice;Character;game/story/favores/22_um_convite.rpy;encontro_chegada;8;229, 232, 235, 238, 241, 244, 246, 248
-joice;Character;game/story/favores/22_um_convite.rpy;encontro_joice;17;81, 88, 102, 117, 121, 124, 127, 148, 150, 162, 163, 166, 167, 171, 172, 175, 176
-joice;Character;game/story/favores/22_um_convite.rpy;encontro_oferecer;2;52, 54
-joice;Character;game/story/favores/22_um_convite.rpy;encontro_sim;6;274, 275, 283, 286, 288, 290
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;4;379, 381, 383, 384
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_bom_dia;3;317, 319, 321
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_brinde;3;405, 407, 409
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_palmeiras;3;396, 398, 400
+joice;Character;game/story/favores/22_um_convite.rpy;encontro_atividade;1;287
+joice;Character;game/story/favores/22_um_convite.rpy;encontro_chegada;8;247, 250, 253, 256, 259, 262, 264, 266
+joice;Character;game/story/favores/22_um_convite.rpy;encontro_joice;17;99, 106, 120, 135, 139, 142, 145, 166, 168, 180, 181, 184, 185, 189, 190, 193, 194
+joice;Character;game/story/favores/22_um_convite.rpy;encontro_oferecer;2;63, 65
+joice;Character;game/story/favores/22_um_convite.rpy;encontro_sim;6;292, 293, 301, 304, 306, 308
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;4;400, 403, 406, 408
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_bom_dia;3;335, 338, 341
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_brinde;3;430, 432, 434
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_palmeiras;3;421, 423, 425
 joice;Character;game/story/joice.rpy;joice_apresentacao;2;13, 14
 joice;Character;game/story/joice.rpy;joice_compartilhar_projeto;13;557, 559, 561, 568, 571, 573, 580, 582, 584, 586, 589, 591, 594
 joice;Character;game/story/joice.rpy;joice_encontro;8;49, 50, 52, 64, 87, 91, 94, 96
@@ -594,8 +594,8 @@ narracao;narracao;game/story/encontros_semana7.rpy;almoco_sonia;8;52, 58, 61, 65
 narracao;narracao;game/story/encontros_semana7.rpy;encontro_kaua;12;330, 332, 336, 346, 349, 353, 354, 360, 365, 367, 371, 379
 narracao;narracao;game/story/encontros_semana7.rpy;encontro_sonia;10;122, 123, 125, 131, 141, 145, 148, 150, 158, 171
 narracao;narracao;game/story/encontros_semana7.rpy;encontro_vinicius;12;214, 236, 239, 243, 251, 262, 265, 269, 272, 273, 277, 279
-narracao;narracao;game/story/epilogue/desfecho.rpy;finais_desfecho;5;30, 63, 65, 67, 70
-narracao;narracao;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;6;105, 106, 111, 118, 130, 144
+narracao;narracao;game/story/epilogue/desfecho.rpy;finais_desfecho;5;29, 62, 64, 66, 69
+narracao;narracao;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;6;107, 108, 113, 120, 132, 146
 narracao;narracao;game/story/epilogue/scene_epilogo_conquistas_final.rpy;creditos_finais;5;116, 117, 118, 119, 120
 narracao;narracao;game/story/epilogue/scene_epilogo_conquistas_final.rpy;epilogo_menu_final;1;102
 narracao;narracao;game/story/epilogue/scene_epilogo_conquistas_final.rpy;scene_epilogo_conquistas_final;3;7, 84, 93
@@ -643,14 +643,16 @@ narracao;narracao;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;8;2
 narracao;narracao;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;2;323, 355
 narracao;narracao;game/story/favores/21_pagina_joice.rpy;pagina_joice_sombra;5;63, 101, 103, 106, 108
 narracao;narracao;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;5;371, 382, 385, 396, 425
-narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_atividade;1;264
-narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_chegada;6;228, 231, 234, 237, 240, 243
-narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_joice;5;86, 164, 168, 181, 183
-narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_oferecer;4;40, 42, 57, 59
-narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_sim;3;276, 282, 289
-narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;1;375
-narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_bom_dia;1;313
-narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_equipe;1;355
+narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_adiar;2;78, 80
+narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_antes_do_fim;1;38
+narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_atividade;1;282
+narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_chegada;6;246, 249, 252, 255, 258, 261
+narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_joice;5;104, 182, 186, 199, 201
+narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_oferecer;2;51, 53
+narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_sim;3;294, 300, 307
+narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;1;396
+narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_bom_dia;1;331
+narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_equipe;1;376
 narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_companhia;2;97, 106
 narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_consultar;4;70, 71, 76, 79
 narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_ler;2;64, 65
@@ -1039,10 +1041,10 @@ narracao;narracao;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_teste
 narracao;narracao;game/story/rota_startup/st_18_lancamento.rpy;st_18_foto;2;486, 491
 narracao;narracao;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;29;15, 16, 74, 76, 94, 99, 102, 117, 121, 135, 139, 144, 167, 168, 176, 178, 211, 249, 273, 276, 278, 339, 352, 380, 443, 445, 446, 448, 458
 npc_roommate;Character;game/story/act1_descoberta/scene_4_retorno_casa.rpy;scene_4_retorno_casa;1;79
-npc_roommate;Character;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;3;117, 121, 123
+npc_roommate;Character;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;3;119, 123, 125
 npc_roommate;Character;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;17;66, 78, 83, 119, 123, 156, 172, 178, 182, 200, 205, 215, 223, 272, 278, 284, 286
 npc_roommate;Character;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;4;448, 451, 464, 514
-npc_roommate;Character;game/story/favores/22_um_convite.rpy;namoro_bom_dia;3;326, 328, 330
+npc_roommate;Character;game/story/favores/22_um_convite.rpy;namoro_bom_dia;3;347, 349, 351
 npc_roommate;Character;game/story/interiores/rede.rpy;rede_abertura;2;82, 86
 npc_roommate;Character;game/story/interiores/rede.rpy;rede_convite_semana7;12;27, 28, 30, 31, 32, 36, 45, 49, 61, 62, 63, 65
 npc_roommate;Character;game/story/intermissoes/convivencia.rpy;convivencia_rafa_praca;4;460, 464, 466, 468
@@ -1206,7 +1208,7 @@ st_estudante;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comem
 st_estudante;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;4;73, 84, 86, 88
 st_estudante;Character;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;2;139, 182
 st_estudante;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;10;184, 204, 301, 308, 309, 310, 319, 325, 327, 329
-st_mentora;Character;game/story/epilogue/desfecho.rpy;finais_fala;1;85
+st_mentora;Character;game/story/epilogue/desfecho.rpy;finais_fala;1;87
 st_mentora;Character;game/story/intermissoes/startup/s01.rpy;im_startup_abertura_1;6;15, 17, 18, 19, 22, 23
 st_mentora;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_mentora;8;174, 178, 180, 182, 184, 186, 190, 191
 st_mentora;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_estudar_sala_vidro;2;203, 205

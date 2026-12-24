@@ -28,8 +28,6 @@ init -1 python:
     # Soma da amizade da equipe que vale os 15 pontos. A equipe da saúde tem oito
     # pessoas e as outras têm quatro: a mesma meta por pessoa seria inalcançável lá.
     FINAIS_AMIZADE_META = {"saude": 32.0, "startup": 28.0, "corporativo": 28.0}
-    # Com poucas respostas registradas, a proporção não pode valer a nota cheia.
-    FINAIS_DECISOES_MINIMO = 8
 
     FINAIS_CARREIRA = {
         "convite": {"titulo": _("Convite para ficar"), "cg": "equipe",
@@ -43,7 +41,7 @@ init -1 python:
     }
     FINAIS_VIDA = {
         "joice_namoro": {"titulo": _("Com [NOME_JOICE]"), "cg": "joice",
-            "resumo": _("Vocês dois começam o próximo capítulo no mesmo banco da praça."), "pista": _("Começa com um convite pelo celular.")},
+            "resumo": _("Você e [NOME_JOICE] começam o próximo capítulo no mesmo banco da praça."), "pista": _("Começa com um convite pelo celular.")},
         "joice_amizade": {"titulo": _("Amizade com [NOME_JOICE]"), "cg": "joice",
             "resumo": _("Uma amizade com caderno, café e tempo para conversar."), "pista": _("Alguém do campus gosta de companhia para desenhar.")},
         "turma": {"titulo": _("A turma"), "cg": "turma",

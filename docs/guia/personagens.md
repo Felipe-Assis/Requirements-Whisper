@@ -669,7 +669,7 @@ Um nome como Paciente ou Visitante pode representar pessoas diferentes em cenas 
 | anonimo:Pessoa no fundo | nome_literal | 1 | 1 |
 | anonimo:Supervisor da noite | nome_literal | 6 | 1 |
 | anonimo:Visitante | nome_literal | 8 | 3 |
-| narracao | narracao | 2696 | 147 |
+| narracao | narracao | 2697 | 147 |
 | pergunta_menu | interface | 239 | 66 |
 
 O protagonista também se manifesta por opções escolhidas e inputs; isso não é contado como um `Character` falante. Falas anônimas em um único literal podem ser narração ou pensamento em segunda pessoa. O parser conserva essa ambiguidade. Um identificador como `nome_colega`, se existir como falante sob um label, entra como dinâmico e não é atribuído automaticamente a Rafa.

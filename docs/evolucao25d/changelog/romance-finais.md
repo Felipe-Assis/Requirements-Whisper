@@ -16,6 +16,22 @@ Branch `romance-finais`, worktree próprio. Regras em [Ranking e finais](../../g
 | `57cd7454` | Semana em que a afinidade chega a 10, medida por rota |
 | `d8956c8a` | Teste do desenho na parede do quarto |
 | `6ce1cdd3` e seguintes | Pergunta da equipe junto das respostas, testes e este registro |
+| `47cb96e4` | Último commit antes da revisão independente do lote 3 |
+| commit seguinte | Os sete achados da revisão, cada um com teste (lista abaixo) |
+
+## Revisão independente (lote 3)
+
+| Achado | O que mudou | Teste |
+|---|---|---|
+| Segundo encontro impossível na última ocasião | Ele é oferecido e jogado ali mesmo, antes do desfecho; recusar diz que o convite fica para depois | `segundo_encontro_antes_do_desfecho`, `recusar_a_ultima_ocasiao_encerra` |
+| Convite saía da conversa só para leitura | O botão some e o envio confere a disponibilidade | `conversa_so_para_leitura_nao_convida` |
+| Decisão com revisão tirava pontos | Divisor fixo por rota e melhores respostas contadas | `decisao_a_mais_nunca_tira_ponto` |
+| Álbum com arte de outra rota e final salvo antes da cena | Guarda a rota de cada final e só grava depois da cena | `album_mostra_a_arte_da_rota_vista`, `desfecho_e_quadros` |
+| Mesma praia contava duas vezes | Uma praia, um passeio | `mesma_praia_conta_uma_vez` |
+| Namoro iniciado na semana 7 sem apoio; mensagens fora do histórico | A mensagem vem depois do encontro, e as de casal entram na conversa | `namoro_iniciado_na_semana_7_recebe_apoio`, `momentos_de_casal` |
+| Par no masculino | “até a gente ter cabelo branco” e “Você e Joice” | `textos_neutros` |
+
+“Juntos desde a semana N” continua no celular porque o texto veio do pedido do dono.
 
 ## Arquivos compartilhados tocados
 
@@ -44,4 +60,6 @@ O resto de `favores_campanha` (saúde E a K, startup e corporativo); som de ouvi
 - Uma conversa por cena e meio ponto por encontro não levam a 10 antes da semana 5. Medir com o piloto antes de escolher um limiar.
 - Ilustração de comemoração muda por rota: a frase que a acompanha também precisa mudar (bolo na saúde e no corporativo, pizza na startup).
 - Ilustração com roupa fixa só serve ao encontro daquela roupa. O “sim” tem três versões.
+- Nota por proporção cai quando entra uma resposta mediana. Para participar nunca custar ponto, o divisor precisa ser fixo.
+- Última ocasião de uma cena com continuação precisa oferecer também a continuação, ou a fala promete o que não existe.
 - Captura de teste repetida no mesmo nome vira comparação de pixels. Usar `--overwrite-screenshots`.

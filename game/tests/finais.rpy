@@ -32,8 +32,10 @@ init 30 python in rw_finais:
         return projeto_avaliar(rota)["status"]
 
     def decisoes(rota, sozinho, apoio):
-        ids = [d for d in FINAIS_DECISOES if d.startswith({"saude": ("saude", "sa_"), "startup": "st_", "corporativo": "co_"}[rota])]
-        store.aprendizagem = {d: i < sozinho for i, d in enumerate(ids[:sozinho + apoio])}
+        """Partes de 12: a campanha inteira responde a todas as decisões nomeadas da rota."""
+        ids = [d for d in FINAIS_DECISOES if d.startswith(FINAIS_PREFIXOS[rota])]
+        sozinho, total = round(len(ids) * sozinho / 12.0), round(len(ids) * (sozinho + apoio) / 12.0)
+        store.aprendizagem = {d: i < sozinho for i, d in enumerate(ids[:total])}
 
     def notebook(rota, n):
         store.registros = {r["id"] for r in route_records(rota)[:n]}
@@ -109,6 +111,31 @@ init 30 python in rw_finais:
         assert r["letra"] == caso, (rota, caso, r)
         assert len(finais_sugestoes(rota)) == 3 and len(set(finais_sugestoes(rota))) == 3
 
+    def teste_decisao_a_mais_nunca_tira(rota):
+        meta = len([d for d in FINAIS_DECISOES if d.startswith(FINAIS_PREFIXOS[rota])])
+        pontos = lambda s, c: finais_pontos_decisoes(rota, s, c)
+        for s in range(meta + 5):
+            for c in range(meta + 5):
+                assert pontos(s, c) <= min(pontos(s + 1, c), pontos(s, c + 1)) + 1e-9, (rota, s, c)
+        assert pontos(0, 0) == 0 and abs(pontos(meta, 0) - 25) < 1e-9 and abs(pontos(0, meta) - 17.5) < 1e-9
+        # O caso da revisão: oito acertos sem apoio e uma nona resposta com revisão.
+        ids = [d for d in FINAIS_DECISOES if d.startswith(FINAIS_PREFIXOS[rota])]
+        store.chosen_job = rota
+        store.aprendizagem = {d: True for d in ids[:8]}
+        antes = finais_ranking(rota)["pontos"]["decisoes"]
+        store.aprendizagem[ids[8]] = False
+        assert finais_ranking(rota)["pontos"]["decisoes"] > antes
+
+    def teste_mesma_praia_conta_uma_vez():
+        store.chosen_job = "saude"
+        areia = [["praia_areia", "praia_curta", "praia_areia"], ["praia_areia", "praia_descanso", "praia_areia"]]
+        store.im_feitas = {"saude": {3: {"acoes": areia[:1]}}}
+        assert finais_passeios("saude") == 1
+        store.im_feitas = {"saude": {3: {"acoes": areia}, 4: {"acoes": areia[1:]}}}
+        assert finais_passeios("saude") == 1
+        store.im_feitas["saude"][4]["acoes"].append(["orla", "visita_publica", "orla"])
+        assert finais_passeios("saude") == 2
+
     def teste_falha_critica_para_em_b(rota):
         r = partida(rota, "revisao", 12, 0, 8, True, 2, 10, 5, 5, 5)
         assert r["total"] >= 70 and r["letra"] == "B" and r["limitada"], r
@@ -168,6 +195,13 @@ testsuite finais:
     testcase falha_critica_para_em_b:
         parameter rota = ["saude", "startup", "corporativo"]
         $ rw_finais.teste_falha_critica_para_em_b(rota)
+
+    testcase decisao_a_mais_nunca_tira_ponto:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ rw_finais.teste_decisao_a_mais_nunca_tira(rota)
+
+    testcase mesma_praia_conta_uma_vez:
+        $ rw_finais.teste_mesma_praia_conta_uma_vez()
 
     testcase s_mais_pede_entrega_consistente:
         assert eval finais_faixa(100, "consistente") == "S+"
@@ -243,19 +277,37 @@ testsuite finais:
             persistent.rw_finais = None
             store.chosen_job = "startup"
             assert finais_album_total() == (0, 8)
-            finais_registrar()
-            assert finais_album() == {"carreira": ["correcao"], "vida": ["trabalho"], "faixas": {"startup": "D"}}
-            finais_registrar()
-            assert finais_album_total() == (2, 8)
+            for _vez in range(2):
+                finais_registrar("carreira", finais_carreira())
+                finais_registrar("vida", finais_vida())
+                finais_registrar("faixas")
+                assert finais_album() == {"carreira": ["correcao"], "vida": ["trabalho"],
+                    "rotas": {"correcao": "startup", "trabalho": "startup"}, "faixas": {"startup": "D"}}
+                assert finais_album_total() == (2, 8)
             rw_finais.partida("startup", "consistente", 9, 3, 8, True, 2, 4, 2, 3, 2)
-            finais_registrar()
-            assert finais_album()["faixas"] == {"startup": "S"} and "convite" in finais_album()["carreira"]
+            finais_registrar("faixas")
+            assert finais_album()["faixas"] == {"startup": "S"} and finais_carreira() == "convite"
             store.projeto_entregas = {}
-            finais_registrar()
+            finais_registrar("faixas")
             assert finais_album()["faixas"] == {"startup": "S"}
             for estranho in ("x", {"carreira": ["outro"], "faixas": {"nada": "S"}}, {"faixas": None}):
                 persistent.rw_finais = estranho
                 assert finais_album_total() == (0, 8) and finais_album()["faixas"] == {}
+
+    # A arte do cartão é a da rota em que aquele final apareceu, não a da primeira letra guardada.
+    testcase album_mostra_a_arte_da_rota_vista:
+        python hide:
+            persistent.rw_finais = None
+            for rota, fid in (("saude", "correcao"), ("startup", "convite"), ("corporativo", "convite"), ("corporativo", "renovado")):
+                store.chosen_job = rota
+                finais_registrar("carreira", fid)
+                finais_registrar("faixas")
+            assert finais_album_cg("convite") == "final_equipe_startup", finais_album_cg("convite")
+            assert finais_album_cg("renovado") == "final_equipe_corporativo"
+            assert finais_album_cg("correcao") == "final_despedida"
+            # Álbum gravado sem a rota: a tela não inventa uma comemoração.
+            persistent.rw_finais = {"carreira": ["convite"], "faixas": {"saude": "A"}}
+            assert finais_album_cg("convite") == "quarto"
 
 label rw_teste_desfecho:
     call finais_desfecho from _rw_teste_desfecho
@@ -291,6 +343,8 @@ testsuite finais_telas:
         advance until screen "choice"
         if eval rw_finais.CAPTURA:
             screenshot rw_insp.cap("fin_%s_%s_cena" % (rota, caso), parado)
+        # Sair no meio da conversa não revela nada no álbum.
+        assert eval finais_album() == {"carreira": [], "vida": [], "rotas": {}, "faixas": {}}
         if eval caso == "vazio":
             click "Agradecer e guardar o plano"
         else:
@@ -300,9 +354,10 @@ testsuite finais_telas:
             if eval rw_finais.CAPTURA:
                 pause 0.6
                 screenshot rw_insp.cap("fin_%s_%s_vida" % (rota, caso), parado)
+            assert eval len(finais_album()["carreira"]) == 1 and finais_album()["vida"] == []
             click "Contar a melhor história das oito semanas"
         advance until screen "resumo_rota"
-        assert eval finais_album_total()[0] == 2
+        assert eval finais_album_total()[0] == 2 and finais_album()["faixas"] == {}
         if eval rw_finais.CAPTURA:
             pause 2.4
             screenshot rw_insp.cap("fin_%s_%s_1" % (rota, caso), parado)
@@ -334,6 +389,7 @@ testsuite finais_telas:
         click id "retro_avancar"
         pause until eval renpy.get_screen("resumo_rota").scope["quadro"] == 5
         assert eval renpy.get_widget("resumo_rota", "retro_letra").text[0] == finais_ranking()["letra"]
+        assert eval finais_album()["faixas"] == {rota: finais_ranking()["letra"]}
         assert eval "não certifica domínio" in renpy.get_widget("resumo_rota", "retro_aviso").text[0]
         if eval rw_finais.CAPTURA:
             pause 4.2

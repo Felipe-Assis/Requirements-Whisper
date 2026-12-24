@@ -34,6 +34,7 @@ init python:
 
     def retro_tocar(quadro):
         if quadro == "ranking":
+            finais_registrar("faixas")
             if finais_ranking()["letra"] in ("S+", "S", "A", "B"):
                 rw_audio_sfx("applause_small")
             else:
@@ -114,6 +115,10 @@ init python:
             return None
         cid = "final_equipe_" + rota if cg == "equipe" else "final_" + cg
         return cid if cid in CGS and cg_disponivel(cid) else None
+
+    def finais_album_cg(fid):
+        """Arte do cartão, na rota em que o final apareceu."""
+        return finais_cg_de((FINAIS_CARREIRA.get(fid) or FINAIS_VIDA[fid])["cg"], finais_album()["rotas"].get(fid, "")) or "quarto"
 
 
 transform retro_parado:
@@ -553,7 +558,6 @@ screen finais_album():
                         spacing 20
                         for fid, dados in tabela.items():
                             $ visto = fid in album[chave]
-                            $ cid = finais_cg_de(dados["cg"], next(iter(album["faixas"]), "saude"))
                             frame:
                                 style "retro_papel"
                                 background Solid("#efe6d2" if visto else "#1f2a32")
@@ -561,7 +565,7 @@ screen finais_album():
                                 vbox:
                                     spacing 6
                                     if visto:
-                                        add retro_foto(cid or "quarto", 302, 170)
+                                        add retro_foto(finais_album_cg(fid), 302, 170)
                                         text finais_txt(dados["titulo"]) style "retro_tinta" size epi_tam(24) bold True xmaximum 379 substitute False
                                         text finais_txt(dados["resumo"]) style "retro_tinta" size epi_tam(18) xmaximum 379 substitute False
                                     else:
