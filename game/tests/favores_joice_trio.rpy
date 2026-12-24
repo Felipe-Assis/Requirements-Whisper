@@ -213,6 +213,19 @@ testsuite favores_joice_trio:
         advance until "É uma história curta e cara"
         assert eval not favor_historia_valor("conta_sopa", "apresentou")
 
+    testcase bento_reconhece_joice_da_encomenda:
+        # As tulipas podem ter sido encomendadas pela página antes de Joice e Bento se verem.
+        parameter painel = [True, False]
+        $ rw_tr_montar("plaquinha", "preparar", 7)
+        if eval painel:
+            $ favor_iniciar("pagina_joice")
+            $ favor_retornar("pagina_joice", "painel")
+        run Jump("rw_trio")
+        $ rw_tr_esperar(RW_TR_TODOS)
+        advance until eval "Prazer" in (_last_say_what or "")
+        advance until eval "Prazer" not in (_last_say_what or "")
+        assert eval ("Joice das tulipas" in _last_say_what) is painel
+
     testcase favor_inteiro_termina_limpo:
         parameter favor = ["conta_sopa", "camisas", "plaquinha"]
         parameter hora = [15, 19]

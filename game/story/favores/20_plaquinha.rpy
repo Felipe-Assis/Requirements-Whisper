@@ -241,6 +241,10 @@ label favor_plaquinha_coleira:
         "Bento, esta é a Joice. A coleira fica com ela.":
             $ favor_escolher("plaquinha", "apresentou", "joice")
             favor_bento "Prazer, Joice. Não repara no cadarço. É do meu tênis."
+    # Quem fez o painel da página antes já ouviu falar da encomenda: os dois só se conheciam por mensagem.
+    if "painel" in pagina_etapas():
+        favor_bento "Espera. Joice das tulipas? A encomenda lá na página é minha."
+        joice "Então o Bento das tulipas é você! As suas já estão começadas. Hoje eu cuido da coleira."
     favor_bento "[player_name] cortou a minha lista até caber em três centímetros."
     joice "Faz isso o dia inteiro no estágio. Hoje está fazendo hora extra para cachorro."
     return

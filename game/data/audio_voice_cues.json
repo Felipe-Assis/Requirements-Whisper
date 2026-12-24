@@ -1593,20 +1593,20 @@
     "text": "Mas ontem abria!",
     "reaction": "surpresa",
     "reason": "A página sumiu.",
-    "source": "game/story/favores/20_plaquinha.rpy:296"
+    "source": "game/story/favores/20_plaquinha.rpy:300"
   },
   {
     "character": "favor_bento",
     "text": "Ele é meu. Fica com ele, por favor? Eu estou... eu estou chegando.",
     "reaction": "suspiro",
     "reason": "Alívio de quem recebe a ligação.",
-    "source": "game/story/favores/20_plaquinha.rpy:349"
+    "source": "game/story/favores/20_plaquinha.rpy:353"
   },
   {
     "character": "favor_bento",
     "text": "Olha aí. Fugiu e voltou. Todo dia ele treina também.",
     "reaction": "risadinha",
     "reason": "Fecha a história rindo do Pingo.",
-    "source": "game/story/favores/20_plaquinha.rpy:410"
+    "source": "game/story/favores/20_plaquinha.rpy:414"
   }
 ]
