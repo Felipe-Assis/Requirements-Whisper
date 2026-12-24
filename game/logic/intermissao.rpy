@@ -547,19 +547,26 @@ init python:
         if desl.get("_variante_aplicada"):
             return desl.get("imagem")
         meio = desl.get("meio")
-        if meio not in ("onibus", "metro"):
+        if not meio:
             return desl.get("imagem")
         disponivel = disponivel or renpy.loadable
-        noite = cenario_periodo(desl["hora_fim"]) == "noite"
+        periodo = cenario_periodo(desl["hora_fim"])
         nomes = {("onibus", False): "onibus_dia_azul", ("onibus", True): "onibus_noite_vermelho",
                  ("metro", False): "metro_dia_plataforma", ("metro", True): "metro_noite_vagao"}
-        nova = "images/evolucao/jogabilidade/transicoes/" + nomes[(meio, noite)] + ".png"
-        candidatas = [p for p in (nova, desl.get("imagem")) if p and disponivel(p)]
+        de, para = desl.get("de"), desl.get("para")
+        # Com chuva entram só os planos de chuva; sem nenhum para a hora, valem os de sempre.
+        candidatas = cidade_do_mapa(meio, periodo, de, para, chuva=True) if cidade_chove_no_mapa(desl) else []
+        chove = bool(candidatas)
+        if not chove:
+            candidatas = [desl.get("imagem")] + cidade_do_mapa(meio, periodo, de, para)
+        if (meio, False) in nomes and not chove:
+            candidatas.insert(0, "images/evolucao/jogabilidade/transicoes/" + nomes[(meio, periodo == "noite")] + ".png")
+        candidatas = [p for p in candidatas if p and disponivel(p)]
         if candidatas:
-            anterior = store.im_ultima_variante.get(meio)
-            escolhida = next((p for p in candidatas if p != anterior), candidatas[0])
+            escolhida = cidade_mais_antiga(candidatas)
             desl["imagem"] = escolhida
             store.im_ultima_variante[meio] = escolhida
+            cidade_viu(escolhida)
         desl["_variante_aplicada"] = True
         return desl.get("imagem")
 

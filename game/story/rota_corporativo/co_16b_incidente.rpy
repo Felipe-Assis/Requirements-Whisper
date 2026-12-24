@@ -29,6 +29,10 @@ init python:
 
 label co_16b_incidente:
     $ set_available("co_mentora", "co_legado", "co_qualidade", "co_supervisora", "co_solicitante")
+    $ set_time(6, 30)
+    $ cidade_mostrar_plano("metro_entrada_manha")
+    with cidade_corte()
+    "{i}Seis e meia. A essa hora ainda dá para descer a escada do metrô sem pedir licença.{/i}"
     $ set_time(7, 10)
 
     $ cam25_corta()

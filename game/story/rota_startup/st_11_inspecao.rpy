@@ -6,6 +6,8 @@
 label st_11_inspecao:
     $ rw_audio_direct("social")
     $ set_available("st_techlead", "st_mobile", "st_ceo", "st_estudante")
+    $ set_time(13, 50)
+    call cidade_passagem("fachada", "casarao") from _cv_st_inspecao
     $ set_time(14, 0)
 
     play music music_office_focused_2 fadein 1.0

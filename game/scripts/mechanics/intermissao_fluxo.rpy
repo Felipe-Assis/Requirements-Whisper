@@ -187,6 +187,9 @@ label im_voltar_ao_trabalho(semana):
     if im_desl is not None:
         call im_trajeto_telas(im_desl) from _im_trajeto_telas_trabalho
         $ advance_minutes(im_desl["hora_fim"] - im_desl["hora_ini"])
+        # A narração da volta aparece sobre o prédio da equipe.
+        $ cidade_mostrar("fachada", im_desl["para"])
+        with cidade_corte()
     $ im_volta_texto = im_volta_ao_trabalho(semana)
     "{i}[im_volta_texto!t]{/i}"
     scene black
@@ -276,17 +279,19 @@ init python:
 label im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=None):
     # O avanço rápido não deve ficar preso em cartões temporizados.
     if not renpy.is_skipping():
-        call screen im_indicador_dia(dia, semana, fundo, contexto, fase)
+        $ renpy.dynamic("im_dia_plano")
+        $ im_dia_plano = cidade_cartao(fundo)
+        call screen im_indicador_dia(dia, semana, fundo, contexto, fase, im_dia_plano)
     return
 
 transform im_dia_entrada:
     alpha 0.0
     linear 0.8 alpha 1.0
 
-screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=None):
+screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=None, plano=None):
     modal True
     zorder 200
-    add ("bg " + fundo)
+    add ("bg cidade_" + plano if plano else "bg " + fundo)
     if im_animacoes_ligadas():
         add Solid("#15212b55") at im_dia_entrada
     else:

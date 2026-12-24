@@ -8,7 +8,7 @@ init python:
             return primeiro == hashlib.sha256(f.read()).digest()
 
     def rw_ft_bus_indisponivel(caminho, *args, **kwargs):
-        if caminho and (caminho.startswith("images/bg/transicao_onibus") or "jogabilidade/transicoes/onibus_" in caminho):
+        if caminho and (caminho.startswith(("images/bg/transicao_onibus", "images/cidade/onibus_", "images/cidade/transito_")) or "jogabilidade/transicoes/onibus_" in caminho):
             return False
         return renpy._rw_ft_loadable_original(caminho, *args, **kwargs)
 

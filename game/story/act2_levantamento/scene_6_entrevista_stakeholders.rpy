@@ -4,6 +4,7 @@ label scene_6_entrevista_stakeholders:
     $ set_available("developer_ai", "developer_coding", "developer_management", "developer_project", "developer_quality", "developer_security", "developer_test")
 
     play music music_office_relaxed fadein 1.0
+    call cidade_passagem("interno", "instituto") from _cv_sa_entrevista
     scene bg escritorio_medica
     show saude_entrevista
     with fade

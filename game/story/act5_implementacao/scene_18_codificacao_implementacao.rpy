@@ -152,6 +152,8 @@ label scene_18_codificacao_implementacao:
             "Como prefere lidar com o trabalho restante?"
             "Virar a noite e entregar tudo ainda hoje.":
                 play music music_home_reflecting fadein 1.3
+                # Chove desde a saída do escritório (bg transito_noite).
+                call cidade_passagem("fachada", "republica", chuva=True) from _cv_sa_virada
                 scene bg quarto_noite
                 with (fade if im_animacoes_ligadas() else None)
                 scene bg quarto_noite_mesa

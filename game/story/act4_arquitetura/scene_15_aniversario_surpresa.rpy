@@ -29,7 +29,13 @@ label scene_15_aniversario_surpresa:
             $ inventario.append("bolo")
             hide developer_quality with dissolve
             $ advance_minutes(20)
+            $ cidade_mostrar("campus")
+            with cidade_corte()
             "{i}Você vai à padaria da esquina e volta com o bolo numa caixa sem nome.{/i}"
+            scene bg escritorio_interior_tarde_ocupado
+            show developer_requirements thinking at sa_lugar(left_zoom)
+            show developer_ai positive at sa_lugar(right_zoom)
+            with cidade_corte()
         "Faço uma vaquinha rápida pelo chat e compro docinhos e salgadinhos.":
             $ add_friendship_point("developer_security", 1)
             $ add_friendship_point("developer_ai", 1)
@@ -39,7 +45,12 @@ label scene_15_aniversario_surpresa:
             $ inventario.append("salgadinhos")
             hide developer_ai with dissolve
             $ advance_minutes(20)
+            $ cidade_mostrar("campus")
+            with cidade_corte()
             "{i}O dinheiro cai em poucos minutos. Você volta da rua com duas sacolas.{/i}"
+            scene bg escritorio_interior_tarde_ocupado
+            show developer_requirements thinking at sa_lugar(left_zoom)
+            with cidade_corte()
         "Sugiro fazer cartões de parabéns assinados por toda a equipe.":
             $ add_friendship_point("developer_security", 2)
             $ add_friendship_point("developer_project", 1)

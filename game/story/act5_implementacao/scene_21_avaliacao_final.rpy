@@ -46,6 +46,10 @@ label scene_21_avaliacao_final:
     play sound "audio/effects/passos.ogg"
     "{i}Você desce do ônibus e segue com o grupo até a sala de reuniões do Instituto, sentindo a responsabilidade pesar — e o orgulho também.{/i}"
 
+    $ cidade_mostrar("interno", "instituto")
+    with cidade_corte()
+    "{i}No corredor, uma avó interrompe a história que contava ao neto e deseja boa sorte ao grupo.{/i}"
+
     # Sala de reunião: início da apresentação
     scene bg escritorio_medica
     with dissolve

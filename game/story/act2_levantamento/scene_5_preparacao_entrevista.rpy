@@ -85,6 +85,8 @@ label scene_5_preparacao_entrevista:
     $ advance_minutes(5)
     $ cam25_sai()
 
+    $ cidade_mostrar("campus")
+    with cidade_corte()
     "{i}Vocês atravessam juntos a praça do campus até o Instituto, onde as médicas atendem. O clima é de leve tensão, mas também de expectativa pelo que você pode aprender hoje.{/i}"
     hide developer_requirements
 
@@ -93,6 +95,8 @@ label scene_5_preparacao_entrevista:
     scene black
     with fade
     $ advance_minutes(15)
+    $ cidade_mostrar("fachada", "instituto")
+    with cidade_corte()
     "{i}Alguns minutos depois, tudo pronto para começar a entrevista...{/i}" id scene_5_preparacao_entrevista_35608a35
 
     return
