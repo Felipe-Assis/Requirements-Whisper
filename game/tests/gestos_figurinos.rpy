@@ -647,7 +647,7 @@ testsuite gestos_figurinos_joice:
     testcase looks_novos_com_arte_real_sem_alias:
         assert eval rw_gf.verifica_arte_joice() == []
         assert eval JOICE_LOOKS_ATIVOS == set(JOICE_LOOKS_NOVOS)
-        assert eval not renpy.has_image(("joice", "casual_preto_thinking"))
+        assert eval joice_look_arquivo("casual_preto", "thinking") != joice_look_arquivo("casual_preto", "chiclete") and renpy.has_image(("joice", "casual_preto_thinking"))
         assert eval renpy.has_image(("joice", "casual_preto_chiclete")) and renpy.has_image(("joice", "praia_thinking"))
 
     testcase gates_e_cgs_preservados:
