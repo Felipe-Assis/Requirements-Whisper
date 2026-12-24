@@ -144,4 +144,6 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - `romance-finais` entrou até `9756fddb`: a nota de decisões usa o total de cada rota, o álbum recebe cada final só depois da cena, e a noite do sim fica na tela até a entrega do desenho.
 - Nos guias, as contagens de fala dos cartões do elenco são conferidas com o CSV gerado. Depois de juntar cenas, atualize `integral.html` e rode `tools/check_game_guide.py --check`.
 - `audio-identidade` (`d4cf08e9`): sete temas em três versões e o uso das trilhas anteriores por cena. Conflito em `encontro_sim`: ficou a cena do `romance-finais` com o tema da Joice.
+- `audio-identidade` (`2ecc731d`): cinco temas de favor em três versões; na chegada toca a música do lugar.
+- `rede`: o save guarda o começo da interação. O teste salvava antes de ela fechar e perdia a camada recém-ligada.
 - `finais_telas` às vezes lia o menu recém-clicado como se fosse o próximo. O teste espera o menu sair antes de avançar.
