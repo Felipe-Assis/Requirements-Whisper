@@ -190,7 +190,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                                         text _("Você") style "chat_autor_text" xalign 1.0
                                         frame:
                                             style "user_msg_frame"
-                                            text chat_texto_literal(msg) style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
+                                            texto_destaque chat_texto_literal(msg) fundo "#24425e" style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
                                 else:
                                     vbox:
                                         xalign 0.0
@@ -198,7 +198,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                                         text "[char_name]" style "chat_autor_text"
                                         frame:
                                             style "assistant_msg_frame"
-                                            text chat_texto_literal(msg) style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
+                                            texto_destaque chat_texto_literal(msg) fundo "#2a333d" style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
 
                     if pendente_local:
                         text _("[char_name] está digitando...") style "nb_dica" size tam id "chat_digitando_local"

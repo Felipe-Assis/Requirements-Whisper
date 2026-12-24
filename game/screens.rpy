@@ -150,7 +150,7 @@ screen say(who, what):
                 padding (0, 0)
                 text who id "who" size (40 if maior else 34)
 
-        text what:
+        texto_destaque what:
             id "what"
             xpos inicio_texto
             ypos (92 if who is not None else 48)
@@ -1245,7 +1245,7 @@ screen history():
                             text_color h.who_args["color"]
 
                 $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
-                text what:
+                texto_destaque what:
                     substitute False
                     size (tamanho_texto_maior(gui.interface_text_size, 40) if maior else gui.interface_text_size)
 
