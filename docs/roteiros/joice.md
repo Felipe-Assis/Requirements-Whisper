@@ -322,8 +322,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `joice_semana_5_noite` · `if not (plano_nome() or "").endswith("_noite")` · linha 11 | Ficar até a chuva passar (usa o resto da tarde) | `cam25_sai(0)`; `jc_espera_a_noite()`; `joice_sentar()`; `joice_sentar("sofa")`; `joice_camera()` |
 | `joice_semana_5_noite` · `if not (plano_nome() or "").endswith("_noite")` · linha 23 | Ir embora antes que piore | `return` |
-| `joice_semana_5_noite` · linha 36 | Procurar uma vela com ela | `call jc_lanterna_jogo from _jc_joice_lanterna` |
-| `joice_semana_5_noite` · linha 40 | Esperar a luz voltar no sofá | `jc_passa_tempo(20)`; `return` |
+| `joice_semana_5_noite` · linha 36 | Procurar uma vela com ela | `call jc_lanterna_jogo from _jc_joice_lanterna`; `jump joice_espera_a_luz` |
+| `joice_semana_5_noite` · linha 45 | Esperar a luz voltar no sofá | `jc_passa_tempo(20)`; `return` |
 
 </details>
 
@@ -337,6 +337,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 |---|---|---|
 | 4 | `joice_semana_5_noite` | `if im_semana_atual != 5 or joice_lugar != "sofa" or joice_roupa() != "chuva" or jc_feitos.get("lanterna")` |
 | 7 | `joice_semana_5_noite` | `if not (plano_nome() or "").endswith("_noite")` |
+| 40 | `joice_semana_5_noite` | `if not _return` |
 
 </details>
 
@@ -353,12 +354,14 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 20 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
 | 30 | `scene bg joice_sofa_apagao` |
 | 31 | `show expression joice_sprite("thinking") as joice at joice_enquadramento(), jc_no_escuro` |
-| 44 | `scene bg joice_sofa_chuva_noite` |
-| 45 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
-| 49 | `scene bg joice_sofa_vela` |
-| 51 | `show joice desenha_neutral at joice_enquadramento(), jc_na_vela` |
-| 65 | `scene bg joice_sofa_chuva_noite` |
-| 66 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
+| 41 | `scene bg joice_sofa_apagao` |
+| 42 | `show expression joice_sprite("thinking") as joice at joice_enquadramento(), jc_no_escuro` |
+| 50 | `scene bg joice_sofa_chuva_noite` |
+| 51 | `show expression joice_sprite("neutral") as joice at joice_enquadramento()` |
+| 55 | `scene bg joice_sofa_vela` |
+| 57 | `show joice desenha_neutral at joice_enquadramento(), jc_na_vela` |
+| 71 | `scene bg joice_sofa_chuva_noite` |
+| 72 | `show expression joice_sprite("positive") as joice at joice_enquadramento()` |
 
 </details>
 
@@ -371,7 +374,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | Linha | Label de origem | Chamada |
 |---|---|---|
 | 39 | `joice_semana_5_noite` | `call jc_lanterna_jogo from _jc_joice_lanterna` |
-| 59 | `joice_semana_5_noite` | `call screen jc_desenho_tela(em_cena=True)` |
+| 65 | `joice_semana_5_noite` | `call screen jc_desenho_tela(em_cena=True)` |
 
 </details>
 

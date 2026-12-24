@@ -317,6 +317,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `cartaz_sopa` · linha 126 | Com o meu nome no canto, eu já ficaria feliz | Resposta: favor_guto "Isso eu resolvo já. Cadê a caneta?" |
 | `cartaz_sopa_convite_rafa` · linha 169 | Ir até a cozinha ver o cartaz | `return True` |
 | `cartaz_sopa_convite_rafa` · linha 172 | Responder que hoje você vai dormir cedo | `return False` |
+| `cartaz_sopa_convite_joice` · linha 195 | Ir até a cozinha ver o cartaz | `return True` |
+| `cartaz_sopa_convite_joice` · linha 198 | Responder que hoje você vai dormir cedo | `return False` |
 
 </details>
 
@@ -337,6 +339,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 102 | `cartaz_sopa` | `else` |
 | 145 | `cartaz_sopa` | `if cartaz_sopa_pronto` |
 | 148 | `cartaz_sopa` | `else` |
+| 184 | `cartaz_sopa_convite_antigo` | `if not _return` |
 
 </details>
 
@@ -371,6 +374,8 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 156 | `scene black` |
 | 164 | `show npc_roommate portrait at retrato_remoto` |
 | 175 | `scene black` |
+| 190 | `show joice portrait at retrato_remoto` |
+| 201 | `scene black` |
 
 </details>
 
@@ -384,9 +389,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 |---|---|---|
 | 30 | `cartaz_sopa` | `call cartaz_sopa_convite_rafa from _cartaz_sopa_convite_rafa` |
 | 34 | `cartaz_sopa` | `call mensagem_recebida_entrada("favor_guto") from _cartaz_sopa_mensagem` |
-| 83 | `cartaz_sopa` | `call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice` |
+| 83 | `cartaz_sopa` | `call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice_chega` |
 | 140 | `cartaz_sopa` | `call minijogo("cartaz") from _cartaz_sopa_minijogo` |
 | 163 | `cartaz_sopa_convite_rafa` | `call mensagem_recebida_entrada("npc_roommate") from _cartaz_sopa_mensagem_rafa` |
+| 183 | `cartaz_sopa_convite_antigo` | `call cartaz_sopa_convite_joice from _cartaz_sopa_convite_joice` |
+| 189 | `cartaz_sopa_convite_joice` | `call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice` |
 
 </details>
 
@@ -571,12 +578,12 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 114 | `cenario_laboratorio_rede` | `if rede_convite is None` |
 | 116 | `cenario_laboratorio_rede` | `if rede_concluida` |
 | 118 | `cenario_laboratorio_rede` | `else` |
-| 134 | `rede_jogar` | `if _return == "sair"` |
-| 136 | `rede_jogar` | `if _return == "continuar"` |
-| 139 | `rede_jogar` | `else` |
-| 144 | `rede_laco` | `if isinstance(_return, tuple) and _return[0] == "sair"` |
-| 147 | `rede_laco` | `if rede["fim"] and not rede_concluida` |
-| 154 | `rede_sair` | `if rede["fase"] == "fim"` |
+| 137 | `rede_jogar` | `if _return == "sair"` |
+| 139 | `rede_jogar` | `if _return == "continuar"` |
+| 142 | `rede_jogar` | `else` |
+| 147 | `rede_laco` | `if isinstance(_return, tuple) and _return[0] == "sair"` |
+| 150 | `rede_laco` | `if rede["fim"] and not rede_concluida` |
+| 157 | `rede_sair` | `if rede["fase"] == "fim"` |
 
 </details>
 
@@ -612,8 +619,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 42 | `rede_convite_semana7` | `call rede_jogar from _rede_jogar_convite` |
 | 43 | `rede_convite_semana7` | `call rede_despedida from _rede_despedida_convite` |
 | 123 | `cenario_laboratorio_rede` | `call rede_jogar from _rede_jogar_laboratorio` |
-| 133 | `rede_jogar` | `call screen rede_escolha` |
-| 143 | `rede_laco` | `call screen rede_tela` |
+| 136 | `rede_jogar` | `call screen rede_escolha` |
+| 146 | `rede_laco` | `call screen rede_tela` |
 
 </details>
 

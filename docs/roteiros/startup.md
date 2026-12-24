@@ -188,13 +188,13 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_02_reuniao_ciclo` · linha 100 | A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade. | `st_decidir("st_d02_mvp", True)` |
-| `st_02_reuniao_ciclo` · linha 104 | O app completo, só que sem acabamento, para lançar logo. | `st_decidir("st_d02_mvp", False)` |
-| `st_02_reuniao_ciclo` · linha 108 | Um protótipo bonito para impressionar os investidores. | `st_decidir("st_d02_mvp", False)` |
-| `st_02_reuniao_ciclo` · `if not st_d02_mvp` · linha 119 | Então o MVP precisa resolver um problema e gerar aprendizado com gente real? | Resposta: st_mentora "Exato. Pensa no total do mês." |
-| `st_02_reuniao_ciclo` · linha 133 | Fazendo junto, em par. | `add_friendship_point("st_mobile", 1)` |
-| `st_02_reuniao_ciclo` · linha 136 | Observando e anotando primeiro. | `add_friendship_point("st_mentora", 1)` |
-| `st_02_reuniao_ciclo` · linha 139 | Vendo os usuários usarem o app. | `add_friendship_point("st_qualidade", 1)` |
+| `st_02_reuniao_ciclo` · linha 102 | A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade. | `st_decidir("st_d02_mvp", True)` |
+| `st_02_reuniao_ciclo` · linha 106 | O app completo, só que sem acabamento, para lançar logo. | `st_decidir("st_d02_mvp", False)` |
+| `st_02_reuniao_ciclo` · linha 110 | Um protótipo bonito para impressionar os investidores. | `st_decidir("st_d02_mvp", False)` |
+| `st_02_reuniao_ciclo` · `if not st_d02_mvp` · linha 121 | Então o MVP precisa resolver um problema e gerar aprendizado com gente real? | Resposta: st_mentora "Exato. Pensa no total do mês." |
+| `st_02_reuniao_ciclo` · linha 135 | Fazendo junto, em par. | `add_friendship_point("st_mobile", 1)` |
+| `st_02_reuniao_ciclo` · linha 138 | Observando e anotando primeiro. | `add_friendship_point("st_mentora", 1)` |
+| `st_02_reuniao_ciclo` · linha 141 | Vendo os usuários usarem o app. | `add_friendship_point("st_qualidade", 1)` |
 
 </details>
 
@@ -206,7 +206,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 115 | `st_02_reuniao_ciclo` | `if not st_d02_mvp` |
+| 117 | `st_02_reuniao_ciclo` | `if not st_d02_mvp` |
 
 </details>
 
@@ -218,24 +218,36 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 6 | `play music music_office_concentrated_1 fadein 1.0` |
-| 7 | `scene bg casarao_reuniao_dia` |
-| 13 | `show st_ceo neutral at st_anda("porta", "perto", 1.4)` |
-| 19 | `play sound "audio/effects/phone_rining.ogg"` |
-| 28 | `scene bg casarao_reuniao_quadro` |
-| 29 | `show st_techlead sentado at st_lugar("sentado")` |
-| 32 | `show st_mobile neutral at st_lugar("mesa") behind st_techlead` |
-| 35 | `show st_mentora neutral at st_lugar("quadro")` |
-| 40 | `show st_mentora quadro at st_lugar("quadro")` |
-| 56 | `show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at artefato_tela` |
-| 68 | `show st_mentora neutral at st_lugar("quadro")` |
-| 69 | `show st_techlead sentado at st_lugar("sentado")` |
-| 76 | `show st_mobile thinking at st_lugar("mesa") behind st_techlead` |
-| 85 | `show st_qualidade neutral at st_lugar("mesa") behind st_techlead` |
-| 93 | `show st_mentora neutral at st_lugar("quadro")` |
-| 110 | `show st_qualidade serious at st_lugar("mesa")` |
-| 113 | `show st_qualidade neutral at st_lugar("mesa")` |
-| 129 | `show st_mobile neutral at st_lugar("meio") behind st_qualidade` |
+| 8 | `play music music_office_concentrated_1 fadein 1.0` |
+| 9 | `scene bg casarao_reuniao_dia` |
+| 15 | `show st_ceo neutral at st_anda("porta", "perto", 1.4)` |
+| 21 | `play sound "audio/effects/phone_rining.ogg"` |
+| 30 | `scene bg casarao_reuniao_quadro` |
+| 31 | `show st_techlead sentado at st_lugar("sentado")` |
+| 34 | `show st_mobile neutral at st_lugar("mesa") behind st_techlead` |
+| 37 | `show st_mentora neutral at st_lugar("quadro")` |
+| 42 | `show st_mentora quadro at st_lugar("quadro")` |
+| 58 | `show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at artefato_tela` |
+| 70 | `show st_mentora neutral at st_lugar("quadro")` |
+| 71 | `show st_techlead sentado at st_lugar("sentado")` |
+| 78 | `show st_mobile thinking at st_lugar("mesa") behind st_techlead` |
+| 87 | `show st_qualidade neutral at st_lugar("mesa") behind st_techlead` |
+| 95 | `show st_mentora neutral at st_lugar("quadro")` |
+| 112 | `show st_qualidade serious at st_lugar("mesa")` |
+| 115 | `show st_qualidade neutral at st_lugar("mesa")` |
+| 131 | `show st_mobile neutral at st_lugar("meio") behind st_qualidade` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 5 | `st_02_reuniao_ciclo` | `call cidade_trajeto("republica", "casarao", hora=(10, 0)) from _cv_st_quarta` |
 
 </details>
 
@@ -948,23 +960,23 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_11_inspecao` · linha 41 | Ambíguo: "muito" precisa de referência, por exemplo, ao atingir 80% do orçamento do mês. | `st_decidir("st_d11_ambiguo", True)` |
-| `st_11_inspecao` · linha 45 | Inconsistente com outro requisito. | `st_decidir("st_d11_ambiguo", False)` |
-| `st_11_inspecao` · linha 50 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 54 | Está bom, o dev escolhe o limite. | `st_decidir("st_d11_ambiguo", False)` |
-| `st_11_inspecao` · linha 59 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 75 | Ausente: falta a confirmação, o cancelamento e o recálculo do total que combinamos com a Bia. | `st_decidir("st_d11_ausente", True)` |
-| `st_11_inspecao` · linha 79 | Redundante com o RF04, que fala de editar gasto. | `st_decidir("st_d11_ausente", False)` |
-| `st_11_inspecao` · linha 84 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 88 | Está completo e dá para testar. | `st_decidir("st_d11_ausente", False)` |
-| `st_11_inspecao` · linha 93 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 107 | Inconsistentes: o RF08 contradiz o RNF02. Precisamos decidir finalidade e prazo com o Otávio. | `st_decidir("st_d11_inconsistente", True)` |
-| `st_11_inspecao` · linha 111 | O RF08 é só ambíguo; falta dizer onde guarda. | `st_decidir("st_d11_inconsistente", False)` |
-| `st_11_inspecao` · linha 116 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 120 | Não é problema, métrica é importante para o demo day. | `st_decidir("st_d11_inconsistente", False)` |
-| `st_11_inspecao` · linha 125 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `st_11_inspecao` · linha 195 | Agradeço à Lorena pelo checklist. | `add_friendship_point("st_qualidade", 1)` |
-| `st_11_inspecao` · linha 198 | Comento que é cansativo, mas útil. | Resposta: st_qualidade "Cansa menos do que consertar em produção. Pergunta para o Otávio sobre a sexta-feira de 2009." |
+| `st_11_inspecao` · linha 43 | Ambíguo: "muito" precisa de referência, por exemplo, ao atingir 80% do orçamento do mês. | `st_decidir("st_d11_ambiguo", True)` |
+| `st_11_inspecao` · linha 47 | Inconsistente com outro requisito. | `st_decidir("st_d11_ambiguo", False)` |
+| `st_11_inspecao` · linha 52 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 56 | Está bom, o dev escolhe o limite. | `st_decidir("st_d11_ambiguo", False)` |
+| `st_11_inspecao` · linha 61 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 77 | Ausente: falta a confirmação, o cancelamento e o recálculo do total que combinamos com a Bia. | `st_decidir("st_d11_ausente", True)` |
+| `st_11_inspecao` · linha 81 | Redundante com o RF04, que fala de editar gasto. | `st_decidir("st_d11_ausente", False)` |
+| `st_11_inspecao` · linha 86 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 90 | Está completo e dá para testar. | `st_decidir("st_d11_ausente", False)` |
+| `st_11_inspecao` · linha 95 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 109 | Inconsistentes: o RF08 contradiz o RNF02. Precisamos decidir finalidade e prazo com o Otávio. | `st_decidir("st_d11_inconsistente", True)` |
+| `st_11_inspecao` · linha 113 | O RF08 é só ambíguo; falta dizer onde guarda. | `st_decidir("st_d11_inconsistente", False)` |
+| `st_11_inspecao` · linha 118 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 122 | Não é problema, métrica é importante para o demo day. | `st_decidir("st_d11_inconsistente", False)` |
+| `st_11_inspecao` · linha 127 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 197 | Agradeço à Lorena pelo checklist. | `add_friendship_point("st_qualidade", 1)` |
+| `st_11_inspecao` · linha 200 | Comento que é cansativo, mas útil. | Resposta: st_qualidade "Cansa menos do que consertar em produção. Pergunta para o Otávio sobre a sexta-feira de 2009." |
 
 </details>
 
@@ -976,10 +988,10 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 143 | `st_11_inspecao` | `if st_inspecao_acertos >= 2` |
-| 145 | `st_11_inspecao` | `else` |
-| 172 | `st_11_inspecao` | `if st_escrita_concluida` |
-| 175 | `st_11_inspecao` | `else` |
+| 145 | `st_11_inspecao` | `if st_inspecao_acertos >= 2` |
+| 147 | `st_11_inspecao` | `else` |
+| 174 | `st_11_inspecao` | `if st_escrita_concluida` |
+| 177 | `st_11_inspecao` | `else` |
 
 </details>
 
@@ -992,36 +1004,36 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 7 | `$ rw_audio_direct("social")` |
-| 11 | `play music music_office_focused_2 fadein 1.0` |
-| 12 | `scene bg startup_coworking_tarde` |
-| 18 | `scene bg startup_coworking_mesa_tarde` |
-| 19 | `show st_mentora neutral at st_lugar("atras")` |
-| 20 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 25 | `$ rw_audio_direct("foco")` |
-| 43 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 47 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 52 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 56 | `show st_mentora serious at st_lugar("atras")` |
-| 61 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 68 | `show st_mentora thinking at st_lugar("atras")` |
-| 77 | `show st_mentora neutral at st_lugar("atras")` |
-| 81 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 86 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 90 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 95 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 109 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 113 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 118 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 122 | `show st_mentora serious at st_lugar("atras")` |
-| 127 | `show st_qualidade sentada at st_lugar("sentada")` |
-| 130 | `show st_mentora neutral at st_lugar("atras")` |
-| 134 | `show st_techlead portrait at retrato_remoto` |
-| 147 | `$ rw_audio_direct("social")` |
-| 151 | `show st_mentora thinking at st_lugar("atras")` |
-| 170 | `show st_mentora neutral at st_lugar("atras")` |
-| 179 | `scene bg startup_coworking_noite` |
-| 187 | `show st_qualidade neutral at st_lugar("meio")` |
-| 199 | `show st_qualidade serious at st_lugar("meio")` |
+| 13 | `play music music_office_focused_2 fadein 1.0` |
+| 14 | `scene bg startup_coworking_tarde` |
+| 20 | `scene bg startup_coworking_mesa_tarde` |
+| 21 | `show st_mentora neutral at st_lugar("atras")` |
+| 22 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 27 | `$ rw_audio_direct("foco")` |
+| 45 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 49 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 54 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 58 | `show st_mentora serious at st_lugar("atras")` |
+| 63 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 70 | `show st_mentora thinking at st_lugar("atras")` |
+| 79 | `show st_mentora neutral at st_lugar("atras")` |
+| 83 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 88 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 92 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 97 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 111 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 115 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 120 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 124 | `show st_mentora serious at st_lugar("atras")` |
+| 129 | `show st_qualidade sentada at st_lugar("sentada")` |
+| 132 | `show st_mentora neutral at st_lugar("atras")` |
+| 136 | `show st_techlead portrait at retrato_remoto` |
+| 149 | `$ rw_audio_direct("social")` |
+| 153 | `show st_mentora thinking at st_lugar("atras")` |
+| 172 | `show st_mentora neutral at st_lugar("atras")` |
+| 181 | `scene bg startup_coworking_noite` |
+| 189 | `show st_qualidade neutral at st_lugar("meio")` |
+| 201 | `show st_qualidade serious at st_lugar("meio")` |
 
 </details>
 
@@ -1033,10 +1045,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 32 | `st_11_inspecao` | `call screen av_documento_tela(checklist_outra_rota("startup"))` |
-| 99 | `st_11_inspecao` | `call vn_reacao_startup from _vn_startup_cancelamento` |
-| 133 | `st_11_inspecao` | `call mensagem_recebida_entrada("st_techlead") from _feedback_st_11_inspecao_129` |
-| 166 | `st_11_inspecao` | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_11_exercicio_escrita` |
+| 10 | `st_11_inspecao` | `call cidade_passagem("fachada", "casarao") from _cv_st_inspecao` |
+| 34 | `st_11_inspecao` | `call screen av_documento_tela(checklist_outra_rota("startup"))` |
+| 101 | `st_11_inspecao` | `call vn_reacao_startup from _vn_startup_cancelamento` |
+| 135 | `st_11_inspecao` | `call mensagem_recebida_entrada("st_techlead") from _feedback_st_11_inspecao_129` |
+| 168 | `st_11_inspecao` | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_11_exercicio_escrita` |
 
 </details>
 
@@ -1265,14 +1278,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_14_comemoracao` · linha 38 | Monto a playlist com o Davi. | `add_friendship_point("st_mobile", 1)` |
-| `st_14_comemoracao` · linha 43 | Escrevo no quadro os nomes dos beta testers que mais mandaram feedback, com a Bia no topo. | `add_friendship_point("st_qualidade", 1)` |
-| `st_14_comemoracao` · linha 53 | Preparo o guaraná com gelo e os copos para todo mundo. | `add_friendship_point("st_mentora", 1)` |
-| `st_14_comemoracao` · linha 102 | “Aos mil, e aos que vão continuar usando.” | `add_friendship_point("st_techlead", 1)` |
-| `st_14_comemoracao` · linha 109 | “Ao time que me recebeu tão bem.” | `add_friendship_point("st_mentora", 1)` |
-| `st_14_comemoracao` · linha 116 | “Ao próximo bug que a gente vai achar antes do usuário.” | `add_friendship_point("st_qualidade", 1)` |
-| `st_14_lampada` · linha 197 | Achar a lâmpada queimada com o time. | `call jl_lampada_jogo from _jl_st_14_lampada_jogo`; `cam25_foco(0.80, 0.34, 1.08, t=1.6)`; `cam25_foco(0.50, 0.36, 1.10, t=1.6)`; `cam25_sai()` |
-| `st_14_lampada` · linha 214 | Deixar com [NOME_ST_TECHLEAD]. | Resposta: st_techlead "Deixa comigo. São uns quatro testes." |
+| `st_14_comemoracao` · linha 41 | Monto a playlist com o Davi. | `add_friendship_point("st_mobile", 1)` |
+| `st_14_comemoracao` · linha 46 | Escrevo no quadro os nomes dos beta testers que mais mandaram feedback, com a Bia no topo. | `add_friendship_point("st_qualidade", 1)` |
+| `st_14_comemoracao` · linha 56 | Preparo o guaraná com gelo e os copos para todo mundo. | `add_friendship_point("st_mentora", 1)` |
+| `st_14_comemoracao` · linha 105 | “Aos mil, e aos que vão continuar usando.” | `add_friendship_point("st_techlead", 1)` |
+| `st_14_comemoracao` · linha 112 | “Ao time que me recebeu tão bem.” | `add_friendship_point("st_mentora", 1)` |
+| `st_14_comemoracao` · linha 119 | “Ao próximo bug que a gente vai achar antes do usuário.” | `add_friendship_point("st_qualidade", 1)` |
+| `st_14_lampada` · linha 200 | Achar a lâmpada queimada com o time. | `call jl_lampada_jogo from _jl_st_14_lampada_jogo`; `cam25_foco(0.80, 0.34, 1.08, t=1.6)`; `cam25_foco(0.50, 0.36, 1.10, t=1.6)`; `cam25_sai()` |
+| `st_14_lampada` · linha 217 | Deixar com [NOME_ST_TECHLEAD]. | Resposta: st_techlead "Deixa comigo. São uns quatro testes." |
 
 </details>
 
@@ -1284,10 +1297,10 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 13 | `st_14_comemoracao` | `if (game_hour, game_minute) == (18, 0)` |
-| 15 | `st_14_comemoracao` | `else` |
-| 145 | `st_14_comemoracao` | `if energia_cansaco()` |
-| 160 | `st_14_comemoracao` | `if jl_feitos.get("lampada")` |
+| 16 | `st_14_comemoracao` | `if (game_hour, game_minute) == (18, 0)` |
+| 18 | `st_14_comemoracao` | `else` |
+| 148 | `st_14_comemoracao` | `if energia_cansaco()` |
+| 163 | `st_14_comemoracao` | `if jl_feitos.get("lampada")` |
 
 </details>
 
@@ -1300,35 +1313,35 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 9 | `play music music_coffee_break_energized fadein 1.0` |
-| 10 | `scene bg startup_terraco_noite` |
-| 22 | `show st_ceo neutral at st_lugar("perto")` |
-| 29 | `show st_mentora neutral at st_lugar("meio") behind st_ceo` |
-| 30 | `show st_mobile neutral at st_lugar("caixa")` |
-| 46 | `show st_qualidade neutral at st_lugar("caixa")` |
-| 69 | `scene bg startup_terraco_mureta` |
-| 70 | `show st_mobile neutral at st_lugar("fundo")` |
-| 71 | `show st_ceo neutral at st_lugar("longe")` |
-| 72 | `show st_techlead mureta at st_lugar("mureta")` |
-| 73 | `show st_qualidade thinking at st_lugar("lado")` |
-| 90 | `scene bg startup_terraco_noite` |
-| 92 | `show st_ceo neutral at st_lugar("perto")` |
-| 104 | `show st_techlead neutral at st_lugar("caixa")` |
-| 111 | `show st_mentora neutral at st_lugar("caixa")` |
-| 118 | `show st_qualidade neutral at st_lugar("caixa")` |
-| 134 | `$ rw_audio_direct("conversa")` |
-| 135 | `scene bg startup_terraco_mureta` |
-| 139 | `show st_techlead mureta at st_lugar("mureta")` |
-| 156 | `play music music_home_dreamy fadein 1.5` |
-| 157 | `scene bg quarto_noite` |
-| 164 | `show st_estudante portrait at retrato_remoto` |
-| 173 | `scene black` |
-| 186 | `scene bg startup_terraco_apagado` |
-| 189 | `show st_techlead neutral at st_lugar("meio")` |
-| 190 | `show st_mobile thinking at st_lugar("caixa")` |
-| 202 | `scene bg startup_terraco_noite` |
-| 203 | `show st_techlead neutral at st_lugar("meio")` |
-| 204 | `show st_ceo neutral at st_lugar("caixa")` |
-| 220 | `scene bg startup_terraco_noite` |
+| 13 | `scene bg startup_terraco_noite` |
+| 25 | `show st_ceo neutral at st_lugar("perto")` |
+| 32 | `show st_mentora neutral at st_lugar("meio") behind st_ceo` |
+| 33 | `show st_mobile neutral at st_lugar("caixa")` |
+| 49 | `show st_qualidade neutral at st_lugar("caixa")` |
+| 72 | `scene bg startup_terraco_mureta` |
+| 73 | `show st_mobile neutral at st_lugar("fundo")` |
+| 74 | `show st_ceo neutral at st_lugar("longe")` |
+| 75 | `show st_techlead mureta at st_lugar("mureta")` |
+| 76 | `show st_qualidade thinking at st_lugar("lado")` |
+| 93 | `scene bg startup_terraco_noite` |
+| 95 | `show st_ceo neutral at st_lugar("perto")` |
+| 107 | `show st_techlead neutral at st_lugar("caixa")` |
+| 114 | `show st_mentora neutral at st_lugar("caixa")` |
+| 121 | `show st_qualidade neutral at st_lugar("caixa")` |
+| 137 | `$ rw_audio_direct("conversa")` |
+| 138 | `scene bg startup_terraco_mureta` |
+| 142 | `show st_techlead mureta at st_lugar("mureta")` |
+| 159 | `play music music_home_dreamy fadein 1.5` |
+| 160 | `scene bg quarto_noite` |
+| 167 | `show st_estudante portrait at retrato_remoto` |
+| 176 | `scene black` |
+| 189 | `scene bg startup_terraco_apagado` |
+| 192 | `show st_techlead neutral at st_lugar("meio")` |
+| 193 | `show st_mobile thinking at st_lugar("caixa")` |
+| 205 | `scene bg startup_terraco_noite` |
+| 206 | `show st_techlead neutral at st_lugar("meio")` |
+| 207 | `show st_ceo neutral at st_lugar("caixa")` |
+| 223 | `scene bg startup_terraco_noite` |
 
 </details>
 
@@ -1340,11 +1353,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 64 | `st_14_comemoracao` | `call st_14_lampada from _jl_st_14_lampada` |
-| 131 | `st_14_comemoracao` | `call evolucao_vinicius_lata from _st14_vinicius_lata` |
-| 163 | `st_14_comemoracao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135` |
-| 171 | `st_14_comemoracao` | `call screen contacts_screen` |
-| 201 | `st_14_lampada` | `call jl_lampada_jogo from _jl_st_14_lampada_jogo` |
+| 67 | `st_14_comemoracao` | `call st_14_lampada from _jl_st_14_lampada` |
+| 134 | `st_14_comemoracao` | `call evolucao_vinicius_lata from _st14_vinicius_lata` |
+| 166 | `st_14_comemoracao` | `call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135` |
+| 174 | `st_14_comemoracao` | `call screen contacts_screen` |
+| 204 | `st_14_lampada` | `call jl_lampada_jogo from _jl_st_14_lampada_jogo` |
 
 </details>
 
@@ -1769,13 +1782,13 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `st_18_lancamento` · linha 45 | Liberar para 100% hoje à noite, de uma vez, para os números subirem antes do demo day. | `st_decidir("st_d18_rollout", False)` |
 | `st_18_lancamento` · linha 51 | Esperar o demo day passar para lançar com calma. | `st_decidir("st_d18_rollout", False)` |
 | `st_18_lancamento` · `if not st_d18_rollout` · linha 65 | Libero em etapas, com a novidade desligável e o painel aberto. | Resposta: st_mentora "Isso. Dez por cento hoje, metade amanhã, todo mundo na quarta cedo, se o painel deixar." |
-| `st_18_lancamento` · linha 198 | Ensaio a fala da Bia com a Tainá. | `add_friendship_point("st_mentora", 1)` |
-| `st_18_lancamento` · linha 206 | Confiro o painel de métricas com o Otávio. | `add_friendship_point("st_techlead", 1)` |
-| `st_18_lancamento` · linha 213 | Testo o celular da demo com o Davi. | `add_friendship_point("st_mobile", 1)` |
-| `st_18_lancamento` · linha 220 | Reviso com a Lorena se os slides têm contraste e legenda. | `add_friendship_point("st_qualidade", 1)` |
-| `st_18_lancamento` · `visível se pista_tem("st_p_retencao")` · linha 227 | Ensaio com o Vinícius e a Tainá a resposta sobre retenção, a única pergunta do ensaio na Maré | `pista_usar("st_p_retencao")`; `add_friendship_point("st_mentora", 1)`; `add_friendship_point("st_ceo", 0.5)` |
-| `st_18_foto` · linha 481 | Escolher a foto da equipe | `call jc_foto_jogo("startup") from _jc_st_18_foto_jogo` |
-| `st_18_foto` · linha 490 | Deixar que [NOME_ST_MENTORA] escolha | Resposta: "{i}O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}" |
+| `st_18_lancamento` · linha 199 | Ensaio a fala da Bia com a Tainá. | `add_friendship_point("st_mentora", 1)` |
+| `st_18_lancamento` · linha 207 | Confiro o painel de métricas com o Otávio. | `add_friendship_point("st_techlead", 1)` |
+| `st_18_lancamento` · linha 214 | Testo o celular da demo com o Davi. | `add_friendship_point("st_mobile", 1)` |
+| `st_18_lancamento` · linha 221 | Reviso com a Lorena se os slides têm contraste e legenda. | `add_friendship_point("st_qualidade", 1)` |
+| `st_18_lancamento` · `visível se pista_tem("st_p_retencao")` · linha 228 | Ensaio com o Vinícius e a Tainá a resposta sobre retenção, a única pergunta do ensaio na Maré | `pista_usar("st_p_retencao")`; `add_friendship_point("st_mentora", 1)`; `add_friendship_point("st_ceo", 0.5)` |
+| `st_18_foto` · linha 482 | Escolher a foto da equipe | `call jc_foto_jogo("startup") from _jc_st_18_foto_jogo` |
+| `st_18_foto` · linha 491 | Deixar que [NOME_ST_MENTORA] escolha | Resposta: "{i}O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}" |
 
 </details>
 
@@ -1793,27 +1806,27 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 95 | `st_18_lancamento` | `else` |
 | 131 | `st_18_lancamento` | `if st_d17_carga` |
 | 136 | `st_18_lancamento` | `else` |
-| 275 | `st_18_lancamento` | `if "st_p_retencao" in pistas_usadas` |
-| 280 | `st_18_lancamento` | `if st_acordo_opcao == "investigar_agora"` |
-| 282 | `st_18_lancamento` | `else` |
-| 323 | `st_18_lancamento` | `if _st_entrega` |
-| 324 | `st_18_lancamento` | `if projeto_avaliar("startup")["status"] == "consistente"` |
-| 326 | `st_18_lancamento` | `else` |
-| 328 | `st_18_lancamento` | `if mentoria_conq_startup` |
-| 360 | `st_18_lancamento` | `if _st_status == "consistente"` |
-| 362 | `st_18_lancamento` | `elif _st_status == "revisao"` |
-| 364 | `st_18_lancamento` | `elif _st_status == "pendente"` |
-| 366 | `st_18_lancamento` | `else` |
-| 370 | `st_18_lancamento` | `if _st_reserva["estado"] == "concluido"` |
-| 371 | `st_18_lancamento` | `if _st_reserva["defeito_visto"]` |
-| 373 | `st_18_lancamento` | `else` |
-| 375 | `st_18_lancamento` | `elif _st_reserva["estado"] == "pendente"` |
-| 377 | `st_18_lancamento` | `if _st_reserva["estado"] != "nao_feito" or universidade_estado_tema("criterio", "startup") != "nova"` |
-| 384 | `st_18_lancamento` | `if get_friendship_point("st_mentora") >= 6` |
-| 392 | `st_18_lancamento` | `if get_friendship_point("st_techlead") >= 6` |
-| 400 | `st_18_lancamento` | `if get_friendship_point("st_mobile") >= 6` |
-| 408 | `st_18_lancamento` | `if get_friendship_point("st_qualidade") >= 6` |
-| 418 | `st_18_lancamento` | `if st_conq_equipe` |
+| 276 | `st_18_lancamento` | `if "st_p_retencao" in pistas_usadas` |
+| 281 | `st_18_lancamento` | `if st_acordo_opcao == "investigar_agora"` |
+| 283 | `st_18_lancamento` | `else` |
+| 324 | `st_18_lancamento` | `if _st_entrega` |
+| 325 | `st_18_lancamento` | `if projeto_avaliar("startup")["status"] == "consistente"` |
+| 327 | `st_18_lancamento` | `else` |
+| 329 | `st_18_lancamento` | `if mentoria_conq_startup` |
+| 361 | `st_18_lancamento` | `if _st_status == "consistente"` |
+| 363 | `st_18_lancamento` | `elif _st_status == "revisao"` |
+| 365 | `st_18_lancamento` | `elif _st_status == "pendente"` |
+| 367 | `st_18_lancamento` | `else` |
+| 371 | `st_18_lancamento` | `if _st_reserva["estado"] == "concluido"` |
+| 372 | `st_18_lancamento` | `if _st_reserva["defeito_visto"]` |
+| 374 | `st_18_lancamento` | `else` |
+| 376 | `st_18_lancamento` | `elif _st_reserva["estado"] == "pendente"` |
+| 378 | `st_18_lancamento` | `if _st_reserva["estado"] != "nao_feito" or universidade_estado_tema("criterio", "startup") != "nova"` |
+| 385 | `st_18_lancamento` | `if get_friendship_point("st_mentora") >= 6` |
+| 393 | `st_18_lancamento` | `if get_friendship_point("st_techlead") >= 6` |
+| 401 | `st_18_lancamento` | `if get_friendship_point("st_mobile") >= 6` |
+| 409 | `st_18_lancamento` | `if get_friendship_point("st_qualidade") >= 6` |
+| 419 | `st_18_lancamento` | `if st_conq_equipe` |
 
 </details>
 
@@ -1855,50 +1868,50 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 162 | `$ localidades_conteudo_limpar()` |
 | 164 | `scene bg transito_tarde` |
 | 170 | `$ localidades_conteudo_limpar()` |
-| 172 | `scene bg demo_day_auditorio` |
-| 179 | `show st_ceo neutral at st_lugar("fila")` |
-| 180 | `show st_estudante neutral at st_lugar("fila_direita")` |
-| 191 | `scene bg demo_day_coxia` |
-| 200 | `show st_mentora neutral at st_lugar("lado")` |
-| 201 | `show st_estudante neutral at st_lugar("perto")` |
-| 208 | `show st_techlead neutral at st_lugar("perto")` |
-| 215 | `show st_mobile neutral at st_lugar("lado")` |
-| 222 | `show st_qualidade thinking at st_lugar("perto")` |
-| 231 | `show st_mentora neutral at st_lugar("lado")` |
-| 232 | `show st_ceo thinking at st_lugar("perto")` |
-| 247 | `show bg demo_day_coxia at demoday_luz(0.62)` |
-| 252 | `show st_ceo neutral at st_anda("longe", "pulpito", 1.6)` |
-| 263 | `scene bg demo_day_auditorio` |
-| 267 | `show st_ceo neutral at demoday_palco` |
-| 287 | `scene bg demo_day_coxia` |
-| 288 | `show bg demo_day_coxia at demoday_luz(0.62)` |
-| 290 | `show st_ceo neutral at st_lugar("pulpito")` |
-| 296 | `show st_ceo neutral at st_anda("pulpito", "longe", 1.4)` |
-| 298 | `show st_estudante neutral at st_anda("perto", "lado", 1.4)` |
-| 307 | `$ cg_mostrar("u5")` |
-| 311 | `show st_ceo neutral at st_lugar("longe")` |
-| 312 | `show st_estudante neutral at st_lugar("lado")` |
-| 334 | `scene bg demo_day_auditorio` |
-| 337 | `show st_estudante neutral at demoday_palco` |
-| 354 | `scene bg demo_day_coxia` |
-| 356 | `show st_mentora neutral at st_lugar("lado")` |
-| 358 | `$ rw_audio_direct("resultado")` |
-| 385 | `show st_mentora neutral at st_lugar("lado")` |
-| 393 | `show st_techlead neutral at st_lugar("perto")` |
-| 401 | `show st_mobile neutral at st_lugar("lado")` |
-| 409 | `show st_qualidade neutral at st_lugar("perto")` |
-| 419 | `show st_mentora neutral at st_lugar("perto")` |
-| 420 | `show st_mobile neutral at st_lugar("lado")` |
-| 421 | `show st_techlead neutral at st_lugar("longe")` |
-| 435 | `play music music_home_reflecting fadein 1.5` |
-| 437 | `$ localidades_conteudo_limpar()` |
-| 439 | `scene bg quarto_noite` |
-| 454 | `$ localidades_conteudo_limpar()` |
-| 455 | `scene black` |
-| 463 | `$ localidades_conteudo_limpar()` |
-| 472 | `show st_mentora neutral at st_lugar("lado")` |
-| 473 | `show st_ceo positive at st_lugar("perto")` |
-| 485 | `show st_ceo corrida at foto_vem(1330, 1072, 0.62)` |
+| 173 | `scene bg demo_day_auditorio` |
+| 180 | `show st_ceo neutral at st_lugar("fila")` |
+| 181 | `show st_estudante neutral at st_lugar("fila_direita")` |
+| 192 | `scene bg demo_day_coxia` |
+| 201 | `show st_mentora neutral at st_lugar("lado")` |
+| 202 | `show st_estudante neutral at st_lugar("perto")` |
+| 209 | `show st_techlead neutral at st_lugar("perto")` |
+| 216 | `show st_mobile neutral at st_lugar("lado")` |
+| 223 | `show st_qualidade thinking at st_lugar("perto")` |
+| 232 | `show st_mentora neutral at st_lugar("lado")` |
+| 233 | `show st_ceo thinking at st_lugar("perto")` |
+| 248 | `show bg demo_day_coxia at demoday_luz(0.62)` |
+| 253 | `show st_ceo neutral at st_anda("longe", "pulpito", 1.6)` |
+| 264 | `scene bg demo_day_auditorio` |
+| 268 | `show st_ceo neutral at demoday_palco` |
+| 288 | `scene bg demo_day_coxia` |
+| 289 | `show bg demo_day_coxia at demoday_luz(0.62)` |
+| 291 | `show st_ceo neutral at st_lugar("pulpito")` |
+| 297 | `show st_ceo neutral at st_anda("pulpito", "longe", 1.4)` |
+| 299 | `show st_estudante neutral at st_anda("perto", "lado", 1.4)` |
+| 308 | `$ cg_mostrar("u5")` |
+| 312 | `show st_ceo neutral at st_lugar("longe")` |
+| 313 | `show st_estudante neutral at st_lugar("lado")` |
+| 335 | `scene bg demo_day_auditorio` |
+| 338 | `show st_estudante neutral at demoday_palco` |
+| 355 | `scene bg demo_day_coxia` |
+| 357 | `show st_mentora neutral at st_lugar("lado")` |
+| 359 | `$ rw_audio_direct("resultado")` |
+| 386 | `show st_mentora neutral at st_lugar("lado")` |
+| 394 | `show st_techlead neutral at st_lugar("perto")` |
+| 402 | `show st_mobile neutral at st_lugar("lado")` |
+| 410 | `show st_qualidade neutral at st_lugar("perto")` |
+| 420 | `show st_mentora neutral at st_lugar("perto")` |
+| 421 | `show st_mobile neutral at st_lugar("lado")` |
+| 422 | `show st_techlead neutral at st_lugar("longe")` |
+| 436 | `play music music_home_reflecting fadein 1.5` |
+| 438 | `$ localidades_conteudo_limpar()` |
+| 440 | `scene bg quarto_noite` |
+| 455 | `$ localidades_conteudo_limpar()` |
+| 456 | `scene black` |
+| 464 | `$ localidades_conteudo_limpar()` |
+| 473 | `show st_mentora neutral at st_lugar("lado")` |
+| 474 | `show st_ceo positive at st_lugar("perto")` |
+| 486 | `show st_ceo corrida at foto_vem(1330, 1072, 0.62)` |
 
 </details>
 
@@ -1912,15 +1925,16 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 |---|---|---|
 | 34 | `st_18_lancamento` | `call pista_lembrar("st_p_loja") from _pl_st18_rollout` |
 | 158 | `st_18_lancamento` | `call im_intermissao(8) from _im_startup_s8` |
-| 245 | `st_18_lancamento` | `call evolucao_vinicius_caderno from _st18_vinicius_caderno` |
-| 257 | `st_18_lancamento` | `call evolucao_vinicius_palco from _st18_vinicius_palco` |
-| 271 | `st_18_lancamento` | `call screen av_documento_tela(notebook_documento("st_doc_coorte"))` |
-| 315 | `st_18_lancamento` | `call screen projeto_painel("startup", em_cena=True, publicar=True)` |
-| 321 | `st_18_lancamento` | `call screen st_produto_previa` |
-| 416 | `st_18_lancamento` | `call evolucao_vinicius_despedida from _st18_vinicius_despedida` |
-| 433 | `st_18_lancamento` | `call st_18_foto from _jc_st_18_foto` |
-| 450 | `st_18_lancamento` | `call screen contacts_screen` |
-| 489 | `st_18_foto` | `call jc_foto_jogo("startup") from _jc_st_18_foto_jogo` |
+| 172 | `st_18_lancamento` | `call cidade_passagem("fachada", "aceleradora") from _cv_st_aceleradora` |
+| 246 | `st_18_lancamento` | `call evolucao_vinicius_caderno from _st18_vinicius_caderno` |
+| 258 | `st_18_lancamento` | `call evolucao_vinicius_palco from _st18_vinicius_palco` |
+| 272 | `st_18_lancamento` | `call screen av_documento_tela(notebook_documento("st_doc_coorte"))` |
+| 316 | `st_18_lancamento` | `call screen projeto_painel("startup", em_cena=True, publicar=True)` |
+| 322 | `st_18_lancamento` | `call screen st_produto_previa` |
+| 417 | `st_18_lancamento` | `call evolucao_vinicius_despedida from _st18_vinicius_despedida` |
+| 434 | `st_18_lancamento` | `call st_18_foto from _jc_st_18_foto` |
+| 451 | `st_18_lancamento` | `call screen contacts_screen` |
+| 490 | `st_18_foto` | `call jc_foto_jogo("startup") from _jc_st_18_foto_jogo` |
 
 </details>
 
