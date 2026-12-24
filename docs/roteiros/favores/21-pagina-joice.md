@@ -58,7 +58,7 @@ O jogador vive a cena; Joice acompanha. Cada encontro tem ao menos um menu em qu
 | Encontro | O que perguntam | O que a resposta muda |
 |---|---|---|
 | Sem a minha sombra | Você tem algo que fez e nunca mostrou? | A última conversa, no portão do Centro Pontes |
-| O ateliê | Qual é a sua cor? Se você já disse na [tarde das tintas](22-um-convite.md#a-cor-e-a-roupa), ela não pergunta | A tinta que já espera na tigela e a roupa dela no encontro |
+| O ateliê | Qual é a sua cor? Se você já disse na [tarde das tintas](22-um-convite.md#a-cor-e-a-roupa), ela não pergunta. A resposta daqui pode ser trocada lá | A tinta que já espera na tigela e a roupa dela no encontro |
 | Embaixo da caneca | Já aconteceu de perder ou não entender uma anotação? | A reação dela |
 | Robô com limites | Você gosta quando é um robô que atende? | A reação dela |
 

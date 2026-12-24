@@ -40,7 +40,7 @@ O piloto também vai aos encontros e aceita favores com ela. Antes das quatro fo
 
 Antes do convite, com 4 de afinidade ou mais, Joice chama para salvar as tintas dela na sala de estudo do campus (`story/joice_tintas.rpy`, jogo em `scripts/mechanics/joice_tintas.rpy`). A cena abre no fim da semana, antes da oferta do encontro, e também antes da última ocasião. No jogo, dois tubos por vez formam verde, laranja e rosa. “Deixar com Joice” ou Esc sai sem perda. Depois ela pergunta a sua cor e não diz para quê. Quem recusa o chamado recebe mais um; nada disso tranca o encontro.
 
-Se você já disse a sua cor no ateliê dela, na história da página, essa resposta vale e ela não pergunta de novo. O contrário também: a cor dita aqui já espera na tigela do ateliê.
+Se você já disse a sua cor no ateliê dela, na história da página, ela lembra e não pergunta de novo, mas dá para dizer que mudou de ideia: é assim que quem respondeu lá chega ao marrom, que o ateliê não oferece. A última cor dita aqui é a que vale. O contrário também: a cor dita aqui já espera na tigela do ateliê.
 
 | Cor | Look no encontro | De onde vem |
 |---|---|---|
@@ -48,9 +48,10 @@ Se você já disse a sua cor no ateliê dela, na história da página, essa resp
 | Rosa | Vestido rosa com a flor no ombro | Roupa de celebração, que o cinema já usava |
 | Azul | Camisa listrada aberta, regata preta e short cru | Look do passeio da semana 7 |
 | Vermelho | Vestido vermelho e colar de contas verdes | Roupa nova |
+| Marrom | Blusa marrom, jaqueta jeans cinza-escura, jeans e tênis | Roupa do dia a dia no campus, em três poses sem o caderno |
 | Sem resposta | Casual preto | Look do café da semana 2, com uma pose pensativa nova |
 
-Ela chega com a roupa, comenta e fica com ela até o beijo no ponto. `joice_cor()` diz a cor, `encontro_look()` o look e `encontro_cg(base, look)` a ilustração; tudo sai de `ENCONTRO_LOOKS`, em `game/data/namoro.rpy`. Cada look tem uma ilustração por programa e uma do “sim”, 35 no total, mais os dois quadros do beijo (`BEIJO_CGS`). Para trocar uma roupa, mude a descrição em `tools/arte/looks_encontro.py` e gere de novo.
+Ela chega com a roupa, comenta e fica com ela até o beijo no ponto. `joice_cor()` diz a cor, `encontro_look()` o look e `encontro_cg(base, look)` a ilustração; tudo sai de `ENCONTRO_LOOKS`, em `game/data/namoro.rpy`. Cada look tem uma ilustração por programa e uma do “sim”, 42 no total, mais os dois quadros do beijo (`BEIJO_CGS`). Para trocar uma roupa, mude a descrição em `tools/arte/looks_encontro.py` e gere de novo.
 
 ## O que o histórico muda
 
@@ -92,7 +93,7 @@ Namorando: Joice abre a lista de contatos com moldura rosa, coração e “junto
 
 ## Testes
 
-Suítes `joice_tintas` (quando o chamado cabe, misturas, mouse, teclado, recusa e a pergunta que não se repete) e `looks_do_encontro` (as quatro cores e o casual preto, da chegada ao beijo). Suíte `namoro_alcance`: campanha inteira nas três rotas, com a sopa feita sem Joice e sem conversas, até o namoro. Suíte `namoro_ponto`: as três respostas à deixa com cada jeito de ligar, o rosto livre nos dois tamanhos de texto, o pulo bloqueado, salvar, carregar e voltar no meio do beijo. Suíte `namoro_lugares`: os seis lugares, da chegada à ligação. Suíte `namoro`: abertura em 10 e não em 9,5, choque de horário com a copa, pontos sem repetição, três históricos com encontros diferentes, os três desfechos, namoro nas três rotas, segundo encontro na última ocasião, apoio de quem começa na semana 7, conversa só para leitura, celular e save sem os campos novos.
+Suítes `joice_tintas` (quando o chamado cabe, misturas, mouse, teclado, recusa a pergunta que não se repete e a troca da cor) e `looks_do_encontro` (as cinco cores e o casual preto, da chegada ao beijo). Suíte `namoro_alcance`: campanha inteira nas três rotas, com a sopa feita sem Joice e sem conversas, até o namoro. Suíte `namoro_ponto`: as três respostas à deixa com cada jeito de ligar, o rosto livre nos dois tamanhos de texto, o pulo bloqueado, salvar, carregar e voltar no meio do beijo. Suíte `namoro_lugares`: os seis lugares, da chegada à ligação. Suíte `namoro`: abertura em 10 e não em 9,5, choque de horário com a copa, pontos sem repetição, três históricos com encontros diferentes, os três desfechos, namoro nas três rotas, segundo encontro na última ocasião, apoio de quem começa na semana 7, conversa só para leitura, celular e save sem os campos novos.
 ## Cenas
 
 Fonte: [game/story/joice_tintas.rpy](../../../game/story/joice_tintas.rpy)
@@ -105,17 +106,20 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `joice_tintas` · linha 28 | Ir para a sala de estudo | `call joice_tintas_mesa from _joice_tintas_mesa` |
-| `joice_tintas` · linha 33 | Dizer que hoje não dá | Resposta: joice "(mensagem) Tranquilo! Vou salvando o que der por aqui" |
-| `joice_tintas_mesa` · `if jt_cor` · linha 71 | Você lembrou. | Resposta: joice "Ué, claro. Aniversário eu esqueço. Cor, não." |
-| `joice_tintas_mesa` · `if jt_cor` · linha 73 | O que você vai fazer com ele? | Resposta: joice "Nada. Guardar. Por enquanto." |
-| `joice_tintas_mesa` · `else` · linha 79 | {image=tinta_amarelo} Amarelo | `tintas_cor = "amarelo"` |
-| `joice_tintas_mesa` · `else` · linha 83 | {image=tinta_vermelho} Vermelho | `tintas_cor = "vermelho"` |
-| `joice_tintas_mesa` · `else` · linha 87 | {image=tinta_azul} Azul | `tintas_cor = "azul"` |
-| `joice_tintas_mesa` · `else` · linha 91 | {image=tinta_rosa} Rosa | `tintas_cor = "rosa"` |
-| `joice_tintas_mesa` · `else` · linha 95 | Não sei escolher uma só | Resposta: joice "Tudo bem. Eu também mudo toda semana." |
-| `joice_tintas_mesa` · `else; if tintas_cor` · linha 101 | Para que você quer saber? | Resposta: joice "Pra nada. Curiosidade. Nossa, olha a hora." |
-| `joice_tintas_mesa` · `else; if tintas_cor` · linha 103 | E a sua, qual é? | Resposta: joice "Hoje? A que não saiu da minha unha. Me passa o pano?" |
+| `joice_tintas` · linha 29 | Ir para a sala de estudo | `call joice_tintas_mesa from _joice_tintas_mesa` |
+| `joice_tintas` · linha 34 | Dizer que hoje não dá | Resposta: joice "(mensagem) Tranquilo! Vou salvando o que der por aqui" |
+| `joice_tintas_mesa` · `if jt_cor` · linha 72 | Você lembrou. | Resposta: joice "Ué, claro. Aniversário eu esqueço. Cor, não." |
+| `joice_tintas_mesa` · `if jt_cor` · linha 74 | O que você vai fazer com ele? | Resposta: joice "Nada. Guardar. Por enquanto." |
+| `joice_tintas_mesa` · `if jt_cor` · linha 76 | Mudei de ideia desde aquele dia. | `jt_mudou = True` |
+| `joice_tintas_mesa` · `if jt_mudou or not jt_cor` · linha 83 | {image=tinta_amarelo} Amarelo | `tintas_cor = "amarelo"` |
+| `joice_tintas_mesa` · `if jt_mudou or not jt_cor` · linha 87 | {image=tinta_vermelho} Vermelho | `tintas_cor = "vermelho"` |
+| `joice_tintas_mesa` · `if jt_mudou or not jt_cor` · linha 91 | {image=tinta_azul} Azul | `tintas_cor = "azul"` |
+| `joice_tintas_mesa` · `if jt_mudou or not jt_cor` · linha 95 | {image=tinta_rosa} Rosa | `tintas_cor = "rosa"` |
+| `joice_tintas_mesa` · `if jt_mudou or not jt_cor` · linha 99 | {image=tinta_marrom} Marrom | `tintas_cor = "marrom"` |
+| `joice_tintas_mesa` · `if jt_mudou or not jt_cor; visível se jt_mudou` · linha 103 | Pensando bem, fica a mesma | Resposta: joice "Então fica. O tubo nem chegou a sair da minha mão." |
+| `joice_tintas_mesa` · `if jt_mudou or not jt_cor; visível se not jt_mudou` · linha 106 | Não sei escolher uma só | Resposta: joice "Tudo bem. Eu também mudo toda semana." |
+| `joice_tintas_mesa` · `if jt_mudou or not jt_cor; if tintas_cor` · linha 112 | Para que você quer saber? | Resposta: joice "Pra nada. Curiosidade. Nossa, olha a hora." |
+| `joice_tintas_mesa` · `if jt_mudou or not jt_cor; if tintas_cor` · linha 114 | E a sua, qual é? | Resposta: joice "Hoje? A que não saiu da minha unha. Me passa o pano?" |
 
 </details>
 
@@ -127,11 +131,11 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 57 | `joice_tintas_mesa` | `if _return` |
-| 60 | `joice_tintas_mesa` | `else` |
-| 65 | `joice_tintas_mesa` | `if jt_cor` |
-| 75 | `joice_tintas_mesa` | `else` |
-| 98 | `joice_tintas_mesa` | `if tintas_cor` |
+| 58 | `joice_tintas_mesa` | `if _return` |
+| 61 | `joice_tintas_mesa` | `else` |
+| 66 | `joice_tintas_mesa` | `if jt_cor` |
+| 79 | `joice_tintas_mesa` | `if jt_mudou or not jt_cor` |
+| 109 | `joice_tintas_mesa` | `if tintas_cor` |
 
 </details>
 
@@ -143,20 +147,22 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 21 | `scene bg favor_praca_tarde` |
-| 25 | `show joice portrait at retrato_remoto` |
-| 37 | `scene black` |
-| 48 | `show joice mesa_neutral at campus_enquadramento()` |
-| 58 | `show joice mesa_laugh at tintas_ao_lado` |
-| 61 | `show joice mesa_positive at tintas_ao_lado` |
-| 68 | `show joice mesa_positive at tintas_ao_lado` |
-| 76 | `show joice mesa_thinking at tintas_ao_lado` |
-| 81 | `show joice mesa_positive at tintas_ao_lado` |
+| 22 | `scene bg favor_praca_tarde` |
+| 26 | `show joice portrait at retrato_remoto` |
+| 38 | `scene black` |
+| 49 | `show joice mesa_neutral at campus_enquadramento()` |
+| 59 | `show joice mesa_laugh at tintas_ao_lado` |
+| 62 | `show joice mesa_positive at tintas_ao_lado` |
+| 69 | `show joice mesa_positive at tintas_ao_lado` |
+| 80 | `show joice mesa_thinking at tintas_ao_lado` |
 | 85 | `show joice mesa_positive at tintas_ao_lado` |
 | 89 | `show joice mesa_positive at tintas_ao_lado` |
 | 93 | `show joice mesa_positive at tintas_ao_lado` |
-| 96 | `show joice mesa_neutral at tintas_ao_lado` |
-| 105 | `show joice mesa_positive at tintas_ao_lado` |
+| 97 | `show joice mesa_positive at tintas_ao_lado` |
+| 101 | `show joice mesa_positive at tintas_ao_lado` |
+| 104 | `show joice mesa_positive at tintas_ao_lado` |
+| 107 | `show joice mesa_neutral at tintas_ao_lado` |
+| 116 | `show joice mesa_positive at tintas_ao_lado` |
 
 </details>
 
@@ -168,9 +174,9 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 24 | `joice_tintas` | `call mensagem_recebida_entrada("joice") from _joice_tintas_mensagem` |
-| 32 | `joice_tintas` | `call joice_tintas_mesa from _joice_tintas_mesa` |
-| 55 | `joice_tintas_mesa` | `call screen joice_tintas_tela` |
+| 25 | `joice_tintas` | `call mensagem_recebida_entrada("joice") from _joice_tintas_mensagem` |
+| 33 | `joice_tintas` | `call joice_tintas_mesa from _joice_tintas_mesa` |
+| 56 | `joice_tintas_mesa` | `call screen joice_tintas_tela` |
 
 </details>
 

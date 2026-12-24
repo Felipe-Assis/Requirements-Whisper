@@ -6578,6 +6578,12 @@
    "noite": false,
    "arquivo": "images/cgs/encontro_praca_azul.png"
   },
+  "encontro_praca_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_praca_marrom.png"
+  },
   "encontro_orla_preto": {
    "momento": "encontro_joice",
    "ocultar": [],
@@ -6601,6 +6607,12 @@
    "ocultar": [],
    "noite": false,
    "arquivo": "images/cgs/encontro_orla_azul.png"
+  },
+  "encontro_orla_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_marrom.png"
   },
   "encontro_orla_noite_preto": {
    "momento": "encontro_joice",
@@ -6626,6 +6638,12 @@
    "noite": false,
    "arquivo": "images/cgs/encontro_orla_noite_azul.png"
   },
+  "encontro_orla_noite_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_noite_marrom.png"
+  },
   "encontro_cinema_preto": {
    "momento": "encontro_joice",
    "ocultar": [],
@@ -6649,6 +6667,12 @@
    "ocultar": [],
    "noite": false,
    "arquivo": "images/cgs/encontro_cinema_azul.png"
+  },
+  "encontro_cinema_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_cinema_marrom.png"
   },
   "encontro_casa_preto": {
    "momento": "encontro_joice",
@@ -6680,6 +6704,12 @@
    "noite": false,
    "arquivo": "images/cgs/encontro_casa_azul.png"
   },
+  "encontro_casa_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_casa_marrom.png"
+  },
   "encontro_mostra_preto": {
    "momento": "encontro_joice",
    "ocultar": [],
@@ -6703,6 +6733,12 @@
    "ocultar": [],
    "noite": false,
    "arquivo": "images/cgs/encontro_mostra_azul.png"
+  },
+  "encontro_mostra_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_mostra_marrom.png"
   },
   "encontro_sim": {
    "momento": "encontro_sim",
@@ -6733,6 +6769,12 @@
    "ocultar": [],
    "noite": false,
    "arquivo": "images/cgs/encontro_sim_azul.png"
+  },
+  "encontro_sim_marrom": {
+   "momento": "encontro_sim",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_sim_marrom.png"
   },
   "beijo_passeio": {
    "momento": "encontro_ponto",
@@ -6793,11 +6835,24 @@
    "noite": false,
    "arquivo": "images/cgs/beijo_azul.png"
   },
+  "beijo_marrom": {
+   "momento": "encontro_ponto",
+   "entrada": 0.9,
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_marrom.png"
+  },
   "beijo_azul_abertos": {
    "momento": "encontro_ponto",
    "ocultar": [],
    "noite": false,
    "arquivo": "images/cgs/beijo_azul_abertos.png"
+  },
+  "beijo_marrom_abertos": {
+   "momento": "encontro_ponto",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_marrom_abertos.png"
   },
   "final_equipe_saude": {
    "momento": "finais_desfecho",

@@ -109,8 +109,9 @@ init 7 python:
     # ---------------- a cor e o look ----------------
 
     def joice_cor():
-        """A cor que você disse a Joice, no ateliê dela ou na tarde das tintas; None se ainda não disse."""
-        cor = _favor_ref("pagina_joice")["escolhas"].get("cor_sua") or getattr(store, "tintas_cor", None)
+        """A cor que você disse a Joice, no ateliê dela ou na tarde das tintas; None se ainda não disse. A tarde das
+        tintas vale mais: nela dá para trocar a do ateliê, que por sua vez não pergunta de novo."""
+        cor = getattr(store, "tintas_cor", None) or _favor_ref("pagina_joice")["escolhas"].get("cor_sua")
         return cor if cor in ENCONTRO_CORES else None
 
     def encontro_look():

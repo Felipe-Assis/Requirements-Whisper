@@ -2192,21 +2192,21 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 83,
+          "line": 86,
           "scope": "",
           "text": "(\"camisas\", _(\"Eu vi o Danilo com a 23 na quinta. Ele explicou a conta da metade de dez para uma pessoa no ônibus. A pessoa desceu.\"), [",
           "declaration": false
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 127,
+          "line": 130,
           "scope": "",
           "text": "(\"camisas\", _(\"Posso falar uma coisa? O time do Danilo ficou esperando a lista das camisas. Eu inventei que era suspense.\")),",
           "declaration": false
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 197,
+          "line": 200,
           "scope": "",
           "text": "\"camisas\": _(\"Tem um fio torto na 23 do Danilo. Foi porque chegou mensagem sua bem na hora.\"),",
           "declaration": false
@@ -2227,7 +2227,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 203,
+          "line": 204,
           "scope": "def encontro_lembrancas_possiveis()",
           "text": "\"camisas\": _encontro_feito(\"camisas\"),",
           "declaration": false
@@ -2573,7 +2573,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 203,
+          "line": 204,
           "scene": "def encontro_lembrancas_possiveis()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -3186,7 +3186,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 124,
+          "line": 127,
           "scope": "",
           "text": "(\"campus_avesso\", _(\"Posso falar uma coisa? As fotos do campus ficaram pela metade. Eu passei no banco outro dia e ele estava lá, esperando.\")),",
           "declaration": false
@@ -3214,14 +3214,14 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 126,
+          "line": 127,
           "scope": "def encontro_objetos()",
           "text": "registro = _favor_ref(\"campus_avesso\")",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 205,
+          "line": 206,
           "scope": "def encontro_lembrancas_possiveis()",
           "text": "\"campus\": _encontro_feito(\"campus_avesso\"),",
           "declaration": false
@@ -3586,7 +3586,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 126,
+          "line": 127,
           "scene": "def encontro_objetos()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -3598,7 +3598,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 205,
+          "line": 206,
           "scene": "def encontro_lembrancas_possiveis()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -6397,7 +6397,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 121,
+          "line": 124,
           "scope": "",
           "text": "(\"concurso_joice\", _(\"Posso falar uma coisa? Você tinha ficado de me ajudar a ver a peça andando. Eu acabei vendo sozinha, com o celular apoiado num vaso.\")),",
           "declaration": false
@@ -6509,14 +6509,14 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 176,
+          "line": 177,
           "scope": "def encontro_favores_parados()",
           "text": "if semana - ultima >= (3 if fid == \"concurso_joice\" else 2):",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 193,
+          "line": 194,
           "scope": "def encontro_lembrancas_possiveis()",
           "text": "concurso = _favor_ref(\"concurso_joice\")[\"escolhas\"]",
           "declaration": false
@@ -6983,7 +6983,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 176,
+          "line": 177,
           "scene": "def encontro_favores_parados()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -6995,7 +6995,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 193,
+          "line": 194,
           "scene": "def encontro_lembrancas_possiveis()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7548,7 +7548,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 126,
+          "line": 129,
           "scope": "",
           "text": "(\"conta_sopa\", _(\"Posso falar uma coisa? O Guto me perguntou da conta da sopa. Eu disse que você ia voltar. Ele guardou um lugar na mesa, com guardanapo e tudo.\")),",
           "declaration": false
@@ -7583,14 +7583,14 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 133,
+          "line": 134,
           "scope": "def encontro_objetos()",
           "text": "\"sopa\": _encontro_feito(\"conta_sopa\"),",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 202,
+          "line": 203,
           "scope": "def encontro_lembrancas_possiveis()",
           "text": "\"sopa\": _encontro_feito(\"conta_sopa\") and sopa_com_joice(),",
           "declaration": false
@@ -8142,7 +8142,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 133,
+          "line": 134,
           "scene": "def encontro_objetos()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8154,7 +8154,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 202,
+          "line": 203,
           "scene": "def encontro_lembrancas_possiveis()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -9068,21 +9068,21 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 161,
+          "line": 162,
           "scope": "def encontro_marcar(programa, hora, objeto=\"nada\")",
           "text": "favor_aceitar(\"convite_joice\")",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 261,
+          "line": 262,
           "scope": "def encontro_encerrar(fim, lembrancas)",
           "text": "favor_retornar(\"convite_joice\", \"encontro_%d\" % len(store.encontros_feitos))",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 266,
+          "line": 267,
           "scope": "def encontro_encerrar(fim, lembrancas)",
           "text": "favor_concluir(\"convite_joice\", fim)",
           "declaration": false
@@ -9197,7 +9197,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 161,
+          "line": 162,
           "scene": "def encontro_marcar(programa, hora, objeto=\"nada\")",
           "dialogue": "favor_aceitar(\"convite_joice\")",
           "route": "Não resolvida estaticamente",
@@ -9209,7 +9209,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 261,
+          "line": 262,
           "scene": "def encontro_encerrar(fim, lembrancas)",
           "dialogue": "favor_retornar(\"convite_joice\", \"encontro_%d\" % len(store.encontros_feitos))",
           "route": "Não resolvida estaticamente",
@@ -9221,7 +9221,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 266,
+          "line": 267,
           "scene": "def encontro_encerrar(fim, lembrancas)",
           "dialogue": "favor_concluir(\"convite_joice\", fim)",
           "route": "Não resolvida estaticamente",
@@ -9522,7 +9522,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 141,
+          "line": 142,
           "scope": "def encontro_hora_motivo(hora, semana=None)",
           "text": "if hora == \"sabado_tarde\" and semana == 6 and favor_aceito(\"copa_aterro\"):",
           "declaration": false
@@ -9758,7 +9758,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 141,
+          "line": 142,
           "scene": "def encontro_hora_motivo(hora, semana=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -10896,7 +10896,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 125,
+          "line": 128,
           "scope": "",
           "text": "(\"foto_joice\", _(\"Posso falar uma coisa? A gente começou a escolher um retrato meu e não voltou no assunto. A moldura está virada para a parede.\")),",
           "declaration": false
@@ -10994,14 +10994,14 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 206,
+          "line": 207,
           "scope": "def encontro_lembrancas_possiveis()",
           "text": "\"foto\": bool(_favor_ref(\"foto_joice\")[\"escolhas\"].get(\"versao\") in (\"riso\", \"tranquila\")),",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 207,
+          "line": 208,
           "scope": "def encontro_lembrancas_possiveis()",
           "text": "\"gato\": \"jardim_conhecer\" in _favor_ref(\"foto_joice\")[\"etapas\"],",
           "declaration": false
@@ -11563,7 +11563,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 206,
+          "line": 207,
           "scene": "def encontro_lembrancas_possiveis()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -11575,7 +11575,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 207,
+          "line": 208,
           "scene": "def encontro_lembrancas_possiveis()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -13307,14 +13307,14 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 165,
+          "line": 168,
           "scope": "",
           "text": "\"mostra\": (_(\"{i}Dois desenhos dela dividem a parede com os de outras pessoas. Ela para a três passos e finge que está lendo a placa.{/i}\"),",
           "declaration": false
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 186,
+          "line": 189,
           "scope": "",
           "text": "\"mostra\": _(\"Eu li aquela plaquinha umas seis vezes, de nervoso. Não sei o que tava escrito.\"),",
           "declaration": false
@@ -14176,7 +14176,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 123,
+          "line": 126,
           "scope": "",
           "text": "(\"pagina_joice\", _(\"Posso falar uma coisa? A página dos desenhos parou no meio. Eu abro, vejo a foto torta e fecho. Achei que a gente ia terminar.\")),",
           "declaration": false
@@ -14225,14 +14225,14 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 113,
+          "line": 114,
           "scope": "def joice_cor()",
-          "text": "cor = _favor_ref(\"pagina_joice\")[\"escolhas\"].get(\"cor_sua\") or getattr(store, \"tintas_cor\", None)",
+          "text": "cor = getattr(store, \"tintas_cor\", None) or _favor_ref(\"pagina_joice\")[\"escolhas\"].get(\"cor_sua\")",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 201,
+          "line": 202,
           "scope": "def encontro_lembrancas_possiveis()",
           "text": "\"pagina\": _encontro_feito(\"pagina_joice\"),",
           "declaration": false
@@ -14672,7 +14672,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 113,
+          "line": 114,
           "scene": "def joice_cor()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -14684,7 +14684,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 201,
+          "line": 202,
           "scene": "def encontro_lembrancas_possiveis()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -15412,21 +15412,21 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 86,
+          "line": 89,
           "scope": "",
           "text": "(\"plaquinha\", _(\"O Pingo passou por mim na rua e eu li a plaquinha em voz alta, para testar. O Bento atendeu na outra calçada.\"), [",
           "declaration": false
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 128,
+          "line": 131,
           "scope": "",
           "text": "(\"plaquinha\", _(\"Posso falar uma coisa? O Pingo ainda está com a coleira sem plaquinha. O Bento escreveu o telefone num papel e colou com fita.\")),",
           "declaration": false
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 198,
+          "line": 201,
           "scope": "",
           "text": "\"plaquinha\": _(\"Se eu contar pro Bento que a gente tá junto, até o Pingo vai ficar sabendo.\"),",
           "declaration": false
@@ -15447,7 +15447,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 204,
+          "line": 205,
           "scope": "def encontro_lembrancas_possiveis()",
           "text": "\"plaquinha\": _encontro_feito(\"plaquinha\"),",
           "declaration": false
@@ -15737,7 +15737,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 204,
+          "line": 205,
           "scene": "def encontro_lembrancas_possiveis()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -18842,7 +18842,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 122,
+          "line": 125,
           "scope": "",
           "text": "(\"versoes_joice\", _(\"Posso falar uma coisa? A gente ia testar se a cópia dos desenhos voltava. Eu não testei. Fiquei olhando para o botão.\")),",
           "declaration": false
@@ -18870,7 +18870,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 200,
+          "line": 201,
           "scope": "def encontro_lembrancas_possiveis()",
           "text": "\"versoes\": _encontro_feito(\"versoes_joice\"),",
           "declaration": false
@@ -19081,7 +19081,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 200,
+          "line": 201,
           "scene": "def encontro_lembrancas_possiveis()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -22150,7 +22150,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 311,
+          "line": 312,
           "scope": "def encontro_etapas_texto()",
           "text": "ROUTES[_rota].setdefault(\"conquistas_extra\", []).append({\"id\": \"namoro_joice_conq\", \"var\": \"namoro_joice_conq\",",
           "declaration": false
@@ -22177,7 +22177,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 311,
+          "line": 312,
           "scene": "def encontro_etapas_texto()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -22372,7 +22372,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 313,
+          "line": 314,
           "scope": "def encontro_etapas_texto()",
           "text": "ROUTES[_rota][\"conquistas_extra\"].append({\"id\": \"ponto_joice_conq\", \"var\": \"ponto_joice_conq\",",
           "declaration": false
@@ -22399,7 +22399,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 313,
+          "line": 314,
           "scene": "def encontro_etapas_texto()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -23725,7 +23725,7 @@
         },
         {
           "path": "game/scripts/mechanics/joice_tintas.rpy",
-          "line": 73,
+          "line": 79,
           "scope": "screen joice_tintas_tela()",
           "text": "key \"game_menu\" action Return(fim)",
           "declaration": false
@@ -24423,7 +24423,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/joice_tintas.rpy",
-          "line": 73,
+          "line": 79,
           "scene": "screen joice_tintas_tela()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25669,7 +25669,7 @@
         },
         {
           "path": "game/scripts/mechanics/joice_tintas.rpy",
-          "line": 73,
+          "line": 79,
           "scope": "screen joice_tintas_tela()",
           "text": "key \"game_menu\" action Return(fim)",
           "declaration": false
@@ -26379,7 +26379,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/joice_tintas.rpy",
-          "line": 73,
+          "line": 79,
           "scene": "screen joice_tintas_tela()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27700,7 +27700,7 @@
         },
         {
           "path": "game/scripts/mechanics/joice_tintas.rpy",
-          "line": 73,
+          "line": 79,
           "scope": "screen joice_tintas_tela()",
           "text": "key \"game_menu\" action Return(fim)",
           "declaration": false
@@ -28410,7 +28410,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/joice_tintas.rpy",
-          "line": 73,
+          "line": 79,
           "scene": "screen joice_tintas_tela()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -32081,7 +32081,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 202,
+          "line": 211,
           "scope": "def cg_composta(cid)",
           "text": "image cg_c1 = cg_composta(\"c1\")",
           "declaration": true
@@ -48452,23 +48452,23 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 123,
+          "line": 130,
           "scope": "",
           "text": "\"beijo_azul\": {\"momento\": \"encontro_ponto\", \"entrada\": 0.9},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 280,
+          "line": 296,
           "scope": "def cg_composta(cid)",
           "text": "image cg_beijo_azul = cg_que_chega(\"beijo_azul\", cg_aproxima)",
           "declaration": true
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 210,
+          "line": 213,
           "scope": "",
-          "text": "\"vermelho\": \"beijo_vermelho\", \"praia\": \"beijo_azul\"}",
+          "text": "\"vermelho\": \"beijo_vermelho\", \"praia\": \"beijo_azul\", \"campus_livre\": \"beijo_marrom\"}",
           "declaration": false
         }
       ],
@@ -48514,14 +48514,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 124,
+          "line": 132,
           "scope": "",
           "text": "\"beijo_azul_abertos\": {\"momento\": \"encontro_ponto\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 281,
+          "line": 298,
           "scope": "def cg_composta(cid)",
           "text": "image cg_beijo_azul_abertos = cg_que_chega(\"beijo_azul_abertos\", cg_perto)",
           "declaration": true
@@ -48569,21 +48569,21 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 117,
+          "line": 124,
           "scope": "",
           "text": "\"beijo_cinema\": {\"momento\": \"encontro_ponto\", \"entrada\": 0.9},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 274,
+          "line": 290,
           "scope": "def cg_composta(cid)",
           "text": "image cg_beijo_cinema = cg_que_chega(\"beijo_cinema\", cg_aproxima)",
           "declaration": true
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 209,
+          "line": 212,
           "scope": "",
           "text": "BEIJO_CGS = {\"passeio\": \"beijo_passeio\", \"celebracao\": \"beijo_cinema\", \"casual_preto\": \"beijo_preto\",",
           "declaration": false
@@ -48631,16 +48631,133 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 118,
+          "line": 125,
           "scope": "",
           "text": "\"beijo_cinema_abertos\": {\"momento\": \"encontro_ponto\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 275,
+          "line": 291,
           "scope": "def cg_composta(cid)",
           "text": "image cg_beijo_cinema_abertos = cg_que_chega(\"beijo_cinema_abertos\", cg_perto)",
+          "declaration": true
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/data/cgs.rpy",
+          "selector": "cg_mostrar / registro CG",
+          "reach": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita"
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/data/cgs.rpy",
+          "line": null,
+          "scene": "cg_mostrar / registro CG",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/cgs/beijo_marrom.png",
+      "sha256": "960e980745fd7db343ab8db52a593fcf54675456c1ce115a9f4523351144bfbe",
+      "family": "",
+      "aliases": [],
+      "localities": [],
+      "kind": "CG",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 131,
+          "scope": "",
+          "text": "\"beijo_marrom\": {\"momento\": \"encontro_ponto\", \"entrada\": 0.9},",
+          "declaration": false
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 297,
+          "scope": "def cg_composta(cid)",
+          "text": "image cg_beijo_marrom = cg_que_chega(\"beijo_marrom\", cg_aproxima)",
+          "declaration": true
+        },
+        {
+          "path": "game/data/namoro.rpy",
+          "line": 213,
+          "scope": "",
+          "text": "\"vermelho\": \"beijo_vermelho\", \"praia\": \"beijo_azul\", \"campus_livre\": \"beijo_marrom\"}",
+          "declaration": false
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/data/cgs.rpy",
+          "selector": "cg_mostrar / registro CG",
+          "reach": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita"
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/data/cgs.rpy",
+          "line": null,
+          "scene": "cg_mostrar / registro CG",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/cgs/beijo_marrom_abertos.png",
+      "sha256": "2f10e1073d4245df7a1b19954ac92164b9478ba067c19870afc78a2f9fdd166d",
+      "family": "",
+      "aliases": [],
+      "localities": [],
+      "kind": "CG",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 133,
+          "scope": "",
+          "text": "\"beijo_marrom_abertos\": {\"momento\": \"encontro_ponto\"},",
+          "declaration": false
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 299,
+          "scope": "def cg_composta(cid)",
+          "text": "image cg_beijo_marrom_abertos = cg_que_chega(\"beijo_marrom_abertos\", cg_perto)",
           "declaration": true
         }
       ],
@@ -48686,28 +48803,28 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 115,
+          "line": 122,
           "scope": "",
           "text": "\"beijo_passeio\": {\"momento\": \"encontro_ponto\", \"entrada\": 0.9},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 272,
+          "line": 288,
           "scope": "def cg_composta(cid)",
           "text": "image cg_beijo_passeio = cg_que_chega(\"beijo_passeio\", cg_aproxima)",
           "declaration": true
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 209,
+          "line": 212,
           "scope": "",
           "text": "BEIJO_CGS = {\"passeio\": \"beijo_passeio\", \"celebracao\": \"beijo_cinema\", \"casual_preto\": \"beijo_preto\",",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 278,
+          "line": 279,
           "scope": "def beijo_cg(roupa, abertos=False)",
           "text": "return BEIJO_CGS.get(roupa, \"beijo_passeio\") + (\"_abertos\" if abertos else \"\")",
           "declaration": false
@@ -48728,7 +48845,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 278,
+          "line": 279,
           "scene": "def beijo_cg(roupa, abertos=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -48767,14 +48884,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 116,
+          "line": 123,
           "scope": "",
           "text": "\"beijo_passeio_abertos\": {\"momento\": \"encontro_ponto\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 273,
+          "line": 289,
           "scope": "def cg_composta(cid)",
           "text": "image cg_beijo_passeio_abertos = cg_que_chega(\"beijo_passeio_abertos\", cg_perto)",
           "declaration": true
@@ -48822,21 +48939,21 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 119,
+          "line": 126,
           "scope": "",
           "text": "\"beijo_preto\": {\"momento\": \"encontro_ponto\", \"entrada\": 0.9},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 276,
+          "line": 292,
           "scope": "def cg_composta(cid)",
           "text": "image cg_beijo_preto = cg_que_chega(\"beijo_preto\", cg_aproxima)",
           "declaration": true
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 209,
+          "line": 212,
           "scope": "",
           "text": "BEIJO_CGS = {\"passeio\": \"beijo_passeio\", \"celebracao\": \"beijo_cinema\", \"casual_preto\": \"beijo_preto\",",
           "declaration": false
@@ -48884,14 +49001,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 120,
+          "line": 127,
           "scope": "",
           "text": "\"beijo_preto_abertos\": {\"momento\": \"encontro_ponto\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 277,
+          "line": 293,
           "scope": "def cg_composta(cid)",
           "text": "image cg_beijo_preto_abertos = cg_que_chega(\"beijo_preto_abertos\", cg_perto)",
           "declaration": true
@@ -48939,23 +49056,23 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 121,
+          "line": 128,
           "scope": "",
           "text": "\"beijo_vermelho\": {\"momento\": \"encontro_ponto\", \"entrada\": 0.9},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 278,
+          "line": 294,
           "scope": "def cg_composta(cid)",
           "text": "image cg_beijo_vermelho = cg_que_chega(\"beijo_vermelho\", cg_aproxima)",
           "declaration": true
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 210,
+          "line": 213,
           "scope": "",
-          "text": "\"vermelho\": \"beijo_vermelho\", \"praia\": \"beijo_azul\"}",
+          "text": "\"vermelho\": \"beijo_vermelho\", \"praia\": \"beijo_azul\", \"campus_livre\": \"beijo_marrom\"}",
           "declaration": false
         }
       ],
@@ -49001,14 +49118,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 122,
+          "line": 129,
           "scope": "",
           "text": "\"beijo_vermelho_abertos\": {\"momento\": \"encontro_ponto\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 279,
+          "line": 295,
           "scope": "def cg_composta(cid)",
           "text": "image cg_beijo_vermelho_abertos = cg_que_chega(\"beijo_vermelho_abertos\", cg_perto)",
           "declaration": true
@@ -49068,7 +49185,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 202,
+          "line": 211,
           "scope": "def cg_composta(cid)",
           "text": "image cg_c1 = cg_composta(\"c1\")",
           "declaration": true
@@ -49192,7 +49309,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 186,
+          "line": 195,
           "scope": "def cg_composta(cid)",
           "text": "image cg_c2 = cg_cobrir(CGS[\"c2\"][\"arquivo\"])",
           "declaration": true
@@ -49316,7 +49433,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 187,
+          "line": 196,
           "scope": "def cg_composta(cid)",
           "text": "image cg_c3 = cg_cobrir(CGS[\"c3\"][\"arquivo\"])",
           "declaration": true
@@ -49437,7 +49554,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 188,
+          "line": 197,
           "scope": "def cg_composta(cid)",
           "text": "image cg_c4 = cg_cobrir(CGS[\"c4\"][\"arquivo\"])",
           "declaration": true
@@ -49520,7 +49637,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 176,
+          "line": 185,
           "scope": "def cg_composta(cid)",
           "text": "image cg_copa_aterro_revisao = cg_cobrir(CGS[\"copa_aterro_revisao\"][\"arquivo\"])",
           "declaration": true
@@ -49627,7 +49744,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 177,
+          "line": 186,
           "scope": "def cg_composta(cid)",
           "text": "image cg_copa_aterro_revisao_noite = cg_cobrir(CGS[\"copa_aterro_revisao_noite\"][\"arquivo\"])",
           "declaration": true
@@ -49727,14 +49844,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 101,
+          "line": 105,
           "scope": "",
           "text": "\"encontro_casa_amarelo\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 259,
+          "line": 272,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_casa_amarelo = cg_cobrir(CGS[\"encontro_casa_amarelo\"][\"arquivo\"])",
           "declaration": true
@@ -49784,16 +49901,73 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 104,
+          "line": 108,
           "scope": "",
           "text": "\"encontro_casa_azul\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 262,
+          "line": 275,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_casa_azul = cg_cobrir(CGS[\"encontro_casa_azul\"][\"arquivo\"])",
+          "declaration": true
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/data/cgs.rpy",
+          "selector": "cg_mostrar / registro CG",
+          "reach": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita"
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/data/cgs.rpy",
+          "line": null,
+          "scene": "cg_mostrar / registro CG",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/cgs/encontro_casa_marrom.png",
+      "sha256": "62fa38d8a0bbcc9c8ce6364efba9a4ee9a46a349d700f6e992638252e74c28fd",
+      "family": "",
+      "aliases": [],
+      "localities": [
+        "torre_vertice"
+      ],
+      "kind": "CG",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 109,
+          "scope": "",
+          "text": "\"encontro_casa_marrom\": {\"momento\": \"encontro_joice\"},",
+          "declaration": false
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 276,
+          "scope": "def cg_composta(cid)",
+          "text": "image cg_encontro_casa_marrom = cg_cobrir(CGS[\"encontro_casa_marrom\"][\"arquivo\"])",
           "declaration": true
         }
       ],
@@ -49841,14 +50015,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 100,
+          "line": 104,
           "scope": "",
           "text": "\"encontro_casa_preto\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 258,
+          "line": 271,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_casa_preto = cg_cobrir(CGS[\"encontro_casa_preto\"][\"arquivo\"])",
           "declaration": true
@@ -49898,14 +50072,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 102,
+          "line": 106,
           "scope": "",
           "text": "\"encontro_casa_rosa\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 260,
+          "line": 273,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_casa_rosa = cg_cobrir(CGS[\"encontro_casa_rosa\"][\"arquivo\"])",
           "declaration": true
@@ -49955,14 +50129,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 103,
+          "line": 107,
           "scope": "",
           "text": "\"encontro_casa_vermelho\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 261,
+          "line": 274,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_casa_vermelho = cg_cobrir(CGS[\"encontro_casa_vermelho\"][\"arquivo\"])",
           "declaration": true
@@ -50019,7 +50193,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 240,
+          "line": 249,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_cinema = cg_cobrir(CGS[\"encontro_cinema\"][\"arquivo\"])",
           "declaration": true
@@ -50083,14 +50257,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 97,
+          "line": 100,
           "scope": "",
           "text": "\"encontro_cinema_amarelo\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 255,
+          "line": 267,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_cinema_amarelo = cg_cobrir(CGS[\"encontro_cinema_amarelo\"][\"arquivo\"])",
           "declaration": true
@@ -50140,16 +50314,73 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 99,
+          "line": 102,
           "scope": "",
           "text": "\"encontro_cinema_azul\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 257,
+          "line": 269,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_cinema_azul = cg_cobrir(CGS[\"encontro_cinema_azul\"][\"arquivo\"])",
+          "declaration": true
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/data/cgs.rpy",
+          "selector": "cg_mostrar / registro CG",
+          "reach": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita"
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/data/cgs.rpy",
+          "line": null,
+          "scene": "cg_mostrar / registro CG",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/cgs/encontro_cinema_marrom.png",
+      "sha256": "9bb4453f6b07bbed2959e2db912126bdb1198e9d5899384b26607843b56efc1e",
+      "family": "",
+      "aliases": [],
+      "localities": [
+        "torre_vertice"
+      ],
+      "kind": "CG",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 103,
+          "scope": "",
+          "text": "\"encontro_cinema_marrom\": {\"momento\": \"encontro_joice\"},",
+          "declaration": false
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 270,
+          "scope": "def cg_composta(cid)",
+          "text": "image cg_encontro_cinema_marrom = cg_cobrir(CGS[\"encontro_cinema_marrom\"][\"arquivo\"])",
           "declaration": true
         }
       ],
@@ -50197,14 +50428,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 96,
+          "line": 99,
           "scope": "",
           "text": "\"encontro_cinema_preto\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 254,
+          "line": 266,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_cinema_preto = cg_cobrir(CGS[\"encontro_cinema_preto\"][\"arquivo\"])",
           "declaration": true
@@ -50254,14 +50485,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 98,
+          "line": 101,
           "scope": "",
           "text": "\"encontro_cinema_vermelho\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 256,
+          "line": 268,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_cinema_vermelho = cg_cobrir(CGS[\"encontro_cinema_vermelho\"][\"arquivo\"])",
           "declaration": true
@@ -50318,7 +50549,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 241,
+          "line": 250,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_mostra = cg_cobrir(CGS[\"encontro_mostra\"][\"arquivo\"])",
           "declaration": true
@@ -50382,16 +50613,73 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 108,
+          "line": 113,
           "scope": "",
           "text": "\"encontro_mostra_azul\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 266,
+          "line": 280,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_mostra_azul = cg_cobrir(CGS[\"encontro_mostra_azul\"][\"arquivo\"])",
+          "declaration": true
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/data/cgs.rpy",
+          "selector": "cg_mostrar / registro CG",
+          "reach": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita"
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/data/cgs.rpy",
+          "line": null,
+          "scene": "cg_mostrar / registro CG",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/cgs/encontro_mostra_marrom.png",
+      "sha256": "122e0b9d4002ead97b2d52363f72033d10c9bd447f59670ee22cf5250b5a2245",
+      "family": "",
+      "aliases": [],
+      "localities": [
+        "torre_vertice"
+      ],
+      "kind": "CG",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 114,
+          "scope": "",
+          "text": "\"encontro_mostra_marrom\": {\"momento\": \"encontro_joice\"},",
+          "declaration": false
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 281,
+          "scope": "def cg_composta(cid)",
+          "text": "image cg_encontro_mostra_marrom = cg_cobrir(CGS[\"encontro_mostra_marrom\"][\"arquivo\"])",
           "declaration": true
         }
       ],
@@ -50439,14 +50727,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 105,
+          "line": 110,
           "scope": "",
           "text": "\"encontro_mostra_preto\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 263,
+          "line": 277,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_mostra_preto = cg_cobrir(CGS[\"encontro_mostra_preto\"][\"arquivo\"])",
           "declaration": true
@@ -50496,14 +50784,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 106,
+          "line": 111,
           "scope": "",
           "text": "\"encontro_mostra_rosa\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 264,
+          "line": 278,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_mostra_rosa = cg_cobrir(CGS[\"encontro_mostra_rosa\"][\"arquivo\"])",
           "declaration": true
@@ -50553,14 +50841,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 107,
+          "line": 112,
           "scope": "",
           "text": "\"encontro_mostra_vermelho\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 265,
+          "line": 279,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_mostra_vermelho = cg_cobrir(CGS[\"encontro_mostra_vermelho\"][\"arquivo\"])",
           "declaration": true
@@ -50617,7 +50905,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 238,
+          "line": 247,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_orla = cg_cobrir(CGS[\"encontro_orla\"][\"arquivo\"])",
           "declaration": true
@@ -50638,7 +50926,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 120,
+          "line": 121,
           "scope": "def encontro_cg(base, look=None)",
           "text": "\"\"\"Id da ilustração na roupa do encontro (\"encontro_orla\" + \"azul\"); None se essa arte não existe.\"\"\"",
           "declaration": false
@@ -50659,7 +50947,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 120,
+          "line": 121,
           "scene": "def encontro_cg(base, look=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -50700,16 +50988,73 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 91,
+          "line": 92,
           "scope": "",
           "text": "\"encontro_orla_azul\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 249,
+          "line": 259,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_orla_azul = cg_cobrir(CGS[\"encontro_orla_azul\"][\"arquivo\"])",
+          "declaration": true
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/data/cgs.rpy",
+          "selector": "cg_mostrar / registro CG",
+          "reach": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita"
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/data/cgs.rpy",
+          "line": null,
+          "scene": "cg_mostrar / registro CG",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/cgs/encontro_orla_marrom.png",
+      "sha256": "b485a078f727216159650284f7692cd067101136b25ae2342e6264e3a692bb9a",
+      "family": "",
+      "aliases": [],
+      "localities": [
+        "torre_vertice"
+      ],
+      "kind": "CG",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 93,
+          "scope": "",
+          "text": "\"encontro_orla_marrom\": {\"momento\": \"encontro_joice\"},",
+          "declaration": false
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 260,
+          "scope": "def cg_composta(cid)",
+          "text": "image cg_encontro_orla_marrom = cg_cobrir(CGS[\"encontro_orla_marrom\"][\"arquivo\"])",
           "declaration": true
         }
       ],
@@ -50764,7 +51109,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 239,
+          "line": 248,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_orla_noite = cg_cobrir(CGS[\"encontro_orla_noite\"][\"arquivo\"])",
           "declaration": true
@@ -50828,16 +51173,73 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 95,
+          "line": 97,
           "scope": "",
           "text": "\"encontro_orla_noite_azul\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 253,
+          "line": 264,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_orla_noite_azul = cg_cobrir(CGS[\"encontro_orla_noite_azul\"][\"arquivo\"])",
+          "declaration": true
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/data/cgs.rpy",
+          "selector": "cg_mostrar / registro CG",
+          "reach": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita"
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/data/cgs.rpy",
+          "line": null,
+          "scene": "cg_mostrar / registro CG",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/cgs/encontro_orla_noite_marrom.png",
+      "sha256": "dccbd5fc8892764c87fdbe97400648bd01af545d6ca5187265ed83b121cf1c84",
+      "family": "",
+      "aliases": [],
+      "localities": [
+        "torre_vertice"
+      ],
+      "kind": "CG",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 98,
+          "scope": "",
+          "text": "\"encontro_orla_noite_marrom\": {\"momento\": \"encontro_joice\"},",
+          "declaration": false
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 265,
+          "scope": "def cg_composta(cid)",
+          "text": "image cg_encontro_orla_noite_marrom = cg_cobrir(CGS[\"encontro_orla_noite_marrom\"][\"arquivo\"])",
           "declaration": true
         }
       ],
@@ -50885,14 +51287,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 92,
+          "line": 94,
           "scope": "",
           "text": "\"encontro_orla_noite_preto\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 250,
+          "line": 261,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_orla_noite_preto = cg_cobrir(CGS[\"encontro_orla_noite_preto\"][\"arquivo\"])",
           "declaration": true
@@ -50942,14 +51344,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 93,
+          "line": 95,
           "scope": "",
           "text": "\"encontro_orla_noite_rosa\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 251,
+          "line": 262,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_orla_noite_rosa = cg_cobrir(CGS[\"encontro_orla_noite_rosa\"][\"arquivo\"])",
           "declaration": true
@@ -50999,14 +51401,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 94,
+          "line": 96,
           "scope": "",
           "text": "\"encontro_orla_noite_vermelho\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 252,
+          "line": 263,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_orla_noite_vermelho = cg_cobrir(CGS[\"encontro_orla_noite_vermelho\"][\"arquivo\"])",
           "declaration": true
@@ -51056,14 +51458,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 88,
+          "line": 89,
           "scope": "",
           "text": "\"encontro_orla_preto\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 246,
+          "line": 256,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_orla_preto = cg_cobrir(CGS[\"encontro_orla_preto\"][\"arquivo\"])",
           "declaration": true
@@ -51113,14 +51515,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 89,
+          "line": 90,
           "scope": "",
           "text": "\"encontro_orla_rosa\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 247,
+          "line": 257,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_orla_rosa = cg_cobrir(CGS[\"encontro_orla_rosa\"][\"arquivo\"])",
           "declaration": true
@@ -51170,14 +51572,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 90,
+          "line": 91,
           "scope": "",
           "text": "\"encontro_orla_vermelho\": {\"momento\": \"encontro_joice\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 248,
+          "line": 258,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_orla_vermelho = cg_cobrir(CGS[\"encontro_orla_vermelho\"][\"arquivo\"])",
           "declaration": true
@@ -51234,7 +51636,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 237,
+          "line": 246,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_praca = cg_cobrir(CGS[\"encontro_praca\"][\"arquivo\"])",
           "declaration": true
@@ -51305,9 +51707,66 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 245,
+          "line": 254,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_praca_azul = cg_cobrir(CGS[\"encontro_praca_azul\"][\"arquivo\"])",
+          "declaration": true
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/data/cgs.rpy",
+          "selector": "cg_mostrar / registro CG",
+          "reach": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita"
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/data/cgs.rpy",
+          "line": null,
+          "scene": "cg_mostrar / registro CG",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/cgs/encontro_praca_marrom.png",
+      "sha256": "e8885e66533d1cd59bc66ac4366de78ad9cd8e03c8a5b9923f4649a944548d6f",
+      "family": "",
+      "aliases": [],
+      "localities": [
+        "torre_vertice"
+      ],
+      "kind": "CG",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 88,
+          "scope": "",
+          "text": "\"encontro_praca_marrom\": {\"momento\": \"encontro_joice\"},",
+          "declaration": false
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 255,
+          "scope": "def cg_composta(cid)",
+          "text": "image cg_encontro_praca_marrom = cg_cobrir(CGS[\"encontro_praca_marrom\"][\"arquivo\"])",
           "declaration": true
         }
       ],
@@ -51362,7 +51821,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 242,
+          "line": 251,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_praca_preto = cg_cobrir(CGS[\"encontro_praca_preto\"][\"arquivo\"])",
           "declaration": true
@@ -51419,7 +51878,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 243,
+          "line": 252,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_praca_rosa = cg_cobrir(CGS[\"encontro_praca_rosa\"][\"arquivo\"])",
           "declaration": true
@@ -51476,7 +51935,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 244,
+          "line": 253,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_praca_vermelho = cg_cobrir(CGS[\"encontro_praca_vermelho\"][\"arquivo\"])",
           "declaration": true
@@ -51526,42 +51985,49 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 109,
+          "line": 115,
           "scope": "",
           "text": "\"encontro_sim\": {\"momento\": \"encontro_sim\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 110,
+          "line": 116,
           "scope": "",
           "text": "\"encontro_sim_cinema\": {\"momento\": \"encontro_sim\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 111,
+          "line": 117,
           "scope": "",
           "text": "\"encontro_sim_preto\": {\"momento\": \"encontro_sim\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 112,
+          "line": 118,
           "scope": "",
           "text": "\"encontro_sim_vermelho\": {\"momento\": \"encontro_sim\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 113,
+          "line": 119,
           "scope": "",
           "text": "\"encontro_sim_azul\": {\"momento\": \"encontro_sim\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 267,
+          "line": 120,
+          "scope": "",
+          "text": "\"encontro_sim_marrom\": {\"momento\": \"encontro_sim\"},",
+          "declaration": false
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 282,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_sim = cg_cobrir(CGS[\"encontro_sim\"][\"arquivo\"])",
           "declaration": true
@@ -51720,14 +52186,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 113,
+          "line": 119,
           "scope": "",
           "text": "\"encontro_sim_azul\": {\"momento\": \"encontro_sim\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 271,
+          "line": 286,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_sim_azul = cg_cobrir(CGS[\"encontro_sim_azul\"][\"arquivo\"])",
           "declaration": true
@@ -51777,14 +52243,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 110,
+          "line": 116,
           "scope": "",
           "text": "\"encontro_sim_cinema\": {\"momento\": \"encontro_sim\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 268,
+          "line": 283,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_sim_cinema = cg_cobrir(CGS[\"encontro_sim_cinema\"][\"arquivo\"])",
           "declaration": true
@@ -51795,6 +52261,63 @@
           "scope": "",
           "text": "\"rosa\": {\"roupa\": \"celebracao\", \"cgs\": {\"encontro_cinema\": \"encontro_cinema\", \"encontro_sim\": \"encontro_sim_cinema\"},",
           "declaration": false
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/data/cgs.rpy",
+          "selector": "cg_mostrar / registro CG",
+          "reach": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita"
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/data/cgs.rpy",
+          "line": null,
+          "scene": "cg_mostrar / registro CG",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Chamadas e seletores por chave nas ocorrências; luz e condições não equivalem a abertura irrestrita",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/cgs/encontro_sim_marrom.png",
+      "sha256": "8c52e239560b87c4db7b3b11abf409eb3be86e8ee4f4332140ddaf0310992469",
+      "family": "",
+      "aliases": [],
+      "localities": [
+        "torre_vertice"
+      ],
+      "kind": "CG",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 120,
+          "scope": "",
+          "text": "\"encontro_sim_marrom\": {\"momento\": \"encontro_sim\"},",
+          "declaration": false
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 287,
+          "scope": "def cg_composta(cid)",
+          "text": "image cg_encontro_sim_marrom = cg_cobrir(CGS[\"encontro_sim_marrom\"][\"arquivo\"])",
+          "declaration": true
         }
       ],
       "dynamic": [
@@ -51841,14 +52364,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 111,
+          "line": 117,
           "scope": "",
           "text": "\"encontro_sim_preto\": {\"momento\": \"encontro_sim\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 269,
+          "line": 284,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_sim_preto = cg_cobrir(CGS[\"encontro_sim_preto\"][\"arquivo\"])",
           "declaration": true
@@ -51898,14 +52421,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 112,
+          "line": 118,
           "scope": "",
           "text": "\"encontro_sim_vermelho\": {\"momento\": \"encontro_sim\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 270,
+          "line": 285,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_sim_vermelho = cg_cobrir(CGS[\"encontro_sim_vermelho\"][\"arquivo\"])",
           "declaration": true
@@ -51962,7 +52485,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 234,
+          "line": 243,
           "scope": "def cg_composta(cid)",
           "text": "image cg_encontro_sonia = cg_cobrir(CGS[\"encontro_sonia\"][\"arquivo\"])",
           "declaration": true
@@ -52045,7 +52568,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 214,
+          "line": 223,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_academia = cg_cobrir(CGS[\"favor_academia\"][\"arquivo\"])",
           "declaration": true
@@ -52232,7 +52755,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 216,
+          "line": 225,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_animais = cg_cobrir(CGS[\"favor_animais\"][\"arquivo\"])",
           "declaration": true
@@ -52457,7 +52980,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 230,
+          "line": 239,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_camisas = cg_cobrir(CGS[\"favor_camisas\"][\"arquivo\"])",
           "declaration": true
@@ -52533,7 +53056,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 231,
+          "line": 240,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_camisas_noite = cg_cobrir(CGS[\"favor_camisas_noite\"][\"arquivo\"])",
           "declaration": true
@@ -52590,7 +53113,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 224,
+          "line": 233,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_campus_avesso = cg_cobrir(CGS[\"favor_campus_avesso\"][\"arquivo\"])",
           "declaration": true
@@ -52711,7 +53234,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 213,
+          "line": 222,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_catalogo = cg_cobrir(CGS[\"favor_catalogo\"][\"arquivo\"])",
           "declaration": true
@@ -52839,7 +53362,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 211,
+          "line": 220,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_cineclube = cg_cobrir(CGS[\"favor_cineclube\"][\"arquivo\"])",
           "declaration": true
@@ -53045,7 +53568,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 226,
+          "line": 235,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_conta_sopa = cg_cobrir(CGS[\"favor_conta_sopa\"][\"arquivo\"])",
           "declaration": true
@@ -53124,7 +53647,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 228,
+          "line": 237,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_conta_sopa_joice = cg_cobrir(CGS[\"favor_conta_sopa_joice\"][\"arquivo\"])",
           "declaration": true
@@ -53210,7 +53733,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 229,
+          "line": 238,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_conta_sopa_joice_noite = cg_cobrir(CGS[\"favor_conta_sopa_joice_noite\"][\"arquivo\"])",
           "declaration": true
@@ -53274,7 +53797,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 227,
+          "line": 236,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_conta_sopa_noite = cg_cobrir(CGS[\"favor_conta_sopa_noite\"][\"arquivo\"])",
           "declaration": true
@@ -53331,7 +53854,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 219,
+          "line": 228,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_feira = cg_cobrir(CGS[\"favor_feira\"][\"arquivo\"])",
           "declaration": true
@@ -53466,7 +53989,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 220,
+          "line": 229,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_feira_noite = cg_cobrir(CGS[\"favor_feira_noite\"][\"arquivo\"])",
           "declaration": true
@@ -53568,7 +54091,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 221,
+          "line": 230,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_jantar = cg_cobrir(CGS[\"favor_jantar\"][\"arquivo\"])",
           "declaration": true
@@ -53748,7 +54271,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 210,
+          "line": 219,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_mostra = cg_cobrir(CGS[\"favor_mostra\"][\"arquivo\"])",
           "declaration": true
@@ -53921,7 +54444,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 232,
+          "line": 241,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_plaquinha = cg_cobrir(CGS[\"favor_plaquinha\"][\"arquivo\"])",
           "declaration": true
@@ -53997,7 +54520,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 233,
+          "line": 242,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_plaquinha_noite = cg_cobrir(CGS[\"favor_plaquinha_noite\"][\"arquivo\"])",
           "declaration": true
@@ -54054,7 +54577,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 212,
+          "line": 221,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_portfolio = cg_cobrir(CGS[\"favor_portfolio\"][\"arquivo\"])",
           "declaration": true
@@ -54234,7 +54757,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 218,
+          "line": 227,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_prova = cg_cobrir(CGS[\"favor_prova\"][\"arquivo\"])",
           "declaration": true
@@ -54381,7 +54904,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 222,
+          "line": 231,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_varal_chuva = cg_cobrir(CGS[\"favor_varal_chuva\"][\"arquivo\"])",
           "declaration": true
@@ -54483,7 +55006,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 223,
+          "line": 232,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_varal_chuva_noite = cg_cobrir(CGS[\"favor_varal_chuva_noite\"][\"arquivo\"])",
           "declaration": true
@@ -54585,7 +55108,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 215,
+          "line": 224,
           "scope": "def cg_composta(cid)",
           "text": "image cg_favor_voluntariado = cg_cobrir(CGS[\"favor_voluntariado\"][\"arquivo\"])",
           "declaration": true
@@ -54791,14 +55314,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 128,
+          "line": 137,
           "scope": "",
           "text": "\"final_despedida\": {\"momento\": \"finais_desfecho\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 285,
+          "line": 303,
           "scope": "def cg_composta(cid)",
           "text": "image cg_final_despedida = cg_cobrir(CGS[\"final_despedida\"][\"arquivo\"])",
           "declaration": true
@@ -54848,14 +55371,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 127,
+          "line": 136,
           "scope": "",
           "text": "\"final_equipe_corporativo\": {\"momento\": \"finais_desfecho\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 284,
+          "line": 302,
           "scope": "def cg_composta(cid)",
           "text": "image cg_final_equipe_corporativo = cg_cobrir(CGS[\"final_equipe_corporativo\"][\"arquivo\"])",
           "declaration": true
@@ -54905,14 +55428,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 125,
+          "line": 134,
           "scope": "",
           "text": "\"final_equipe_saude\": {\"momento\": \"finais_desfecho\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 282,
+          "line": 300,
           "scope": "def cg_composta(cid)",
           "text": "image cg_final_equipe_saude = cg_cobrir(CGS[\"final_equipe_saude\"][\"arquivo\"])",
           "declaration": true
@@ -54962,14 +55485,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 126,
+          "line": 135,
           "scope": "",
           "text": "\"final_equipe_startup\": {\"momento\": \"finais_desfecho\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 283,
+          "line": 301,
           "scope": "def cg_composta(cid)",
           "text": "image cg_final_equipe_startup = cg_cobrir(CGS[\"final_equipe_startup\"][\"arquivo\"])",
           "declaration": true
@@ -55022,14 +55545,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 129,
+          "line": 138,
           "scope": "",
           "text": "\"final_joice\": {\"momento\": \"finais_fim_de_tarde\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 286,
+          "line": 304,
           "scope": "def cg_composta(cid)",
           "text": "image cg_final_joice = cg_cobrir(CGS[\"final_joice\"][\"arquivo\"])",
           "declaration": true
@@ -55079,14 +55602,14 @@
       "references": [
         {
           "path": "game/data/cgs.rpy",
-          "line": 130,
+          "line": 139,
           "scope": "",
           "text": "\"final_turma\": {\"momento\": \"finais_fim_de_tarde\"},",
           "declaration": false
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 287,
+          "line": 305,
           "scope": "def cg_composta(cid)",
           "text": "image cg_final_turma = cg_cobrir(CGS[\"final_turma\"][\"arquivo\"])",
           "declaration": true
@@ -55146,7 +55669,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 208,
+          "line": 217,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j10_praia = cg_cobrir(CGS[\"j10_praia\"][\"arquivo\"])",
           "declaration": true
@@ -55274,7 +55797,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 190,
+          "line": 199,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j11 = cg_cobrir(CGS[\"j11\"][\"arquivo\"])",
           "declaration": true
@@ -55357,7 +55880,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 192,
+          "line": 201,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j11_lia = cg_cobrir(CGS[\"j11_lia\"][\"arquivo\"])",
           "declaration": true
@@ -55421,7 +55944,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 191,
+          "line": 200,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j11_rafa = cg_cobrir(CGS[\"j11_rafa\"][\"arquivo\"])",
           "declaration": true
@@ -55485,7 +56008,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 193,
+          "line": 202,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j11_rafa_lia = cg_cobrir(CGS[\"j11_rafa_lia\"][\"arquivo\"])",
           "declaration": true
@@ -55552,7 +56075,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 195,
+          "line": 204,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j1_chuva = cg_cobrir(CGS[\"j1_chuva\"][\"arquivo\"])",
           "declaration": true
@@ -55657,7 +56180,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 194,
+          "line": 203,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j1_seco = cg_cobrir(CGS[\"j1_seco\"][\"arquivo\"])",
           "declaration": true
@@ -55762,7 +56285,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 197,
+          "line": 206,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j2_cafe = cg_cobrir(CGS[\"j2_cafe\"][\"arquivo\"])",
           "declaration": true
@@ -55912,7 +56435,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 198,
+          "line": 207,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j2_cafe_noite = cg_cobrir(CGS[\"j2_cafe_noite\"][\"arquivo\"])",
           "declaration": true
@@ -56062,7 +56585,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 196,
+          "line": 205,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j2_orla = cg_cobrir(CGS[\"j2_orla\"][\"arquivo\"])",
           "declaration": true
@@ -56212,7 +56735,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 199,
+          "line": 208,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j3 = cg_cobrir(CGS[\"j3\"][\"arquivo\"])",
           "declaration": true
@@ -56343,7 +56866,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 201,
+          "line": 210,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j5_campus = cg_cobrir(CGS[\"j5_campus\"][\"arquivo\"])",
           "declaration": true
@@ -56448,7 +56971,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 200,
+          "line": 209,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j5_casa = cg_cobrir(CGS[\"j5_casa\"][\"arquivo\"])",
           "declaration": true
@@ -56553,7 +57076,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 203,
+          "line": 212,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j6_campus = cg_cobrir(CGS[\"j6_campus\"][\"arquivo\"])",
           "declaration": true
@@ -56665,7 +57188,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 204,
+          "line": 213,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j7_casual_preto = cg_cobrir(CGS[\"j7_casual_preto\"][\"arquivo\"])",
           "declaration": true
@@ -56796,7 +57319,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 205,
+          "line": 214,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j8_chuva = cg_cobrir(CGS[\"j8_chuva\"][\"arquivo\"])",
           "declaration": true
@@ -56927,7 +57450,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 206,
+          "line": 215,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j9_casa = cg_cobrir(CGS[\"j9_casa\"][\"arquivo\"])",
           "declaration": true
@@ -57058,7 +57581,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 207,
+          "line": 216,
           "scope": "def cg_composta(cid)",
           "text": "image cg_j9_casa_noite = cg_cobrir(CGS[\"j9_casa_noite\"][\"arquivo\"])",
           "declaration": true
@@ -57189,7 +57712,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 180,
+          "line": 189,
           "scope": "def cg_composta(cid)",
           "text": "image cg_s1 = cg_cobrir(CGS[\"s1\"][\"arquivo\"])",
           "declaration": true
@@ -57313,7 +57836,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 181,
+          "line": 190,
           "scope": "def cg_composta(cid)",
           "text": "image cg_s4 = cg_cobrir(CGS[\"s4\"][\"arquivo\"])",
           "declaration": true
@@ -57456,7 +57979,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 182,
+          "line": 191,
           "scope": "def cg_composta(cid)",
           "text": "image cg_s6 = cg_cobrir(CGS[\"s6\"][\"arquivo\"])",
           "declaration": true
@@ -57577,7 +58100,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 235,
+          "line": 244,
           "scope": "def cg_composta(cid)",
           "text": "image cg_st_vinicius_palco = cg_cobrir(CGS[\"st_vinicius_palco\"][\"arquivo\"])",
           "declaration": true
@@ -57663,7 +58186,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 179,
+          "line": 188,
           "scope": "def cg_composta(cid)",
           "text": "image cg_t1 = cg_cobrir(CGS[\"t1\"][\"arquivo\"])",
           "declaration": true
@@ -57920,7 +58443,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 183,
+          "line": 192,
           "scope": "def cg_composta(cid)",
           "text": "image cg_u1 = cg_cobrir(CGS[\"u1\"][\"arquivo\"])",
           "declaration": true
@@ -58044,7 +58567,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 184,
+          "line": 193,
           "scope": "def cg_composta(cid)",
           "text": "image cg_u2 = cg_cobrir(CGS[\"u2\"][\"arquivo\"])",
           "declaration": true
@@ -58168,7 +58691,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 185,
+          "line": 194,
           "scope": "def cg_composta(cid)",
           "text": "image cg_u5 = cg_cobrir(CGS[\"u5\"][\"arquivo\"])",
           "declaration": true
@@ -58289,7 +58812,7 @@
         },
         {
           "path": "game/data/cgs.rpy",
-          "line": 189,
+          "line": 198,
           "scope": "def cg_composta(cid)",
           "text": "image cg_u6 = cg_cobrir(CGS[\"u6\"][\"arquivo\"])",
           "declaration": true
@@ -59091,7 +59614,7 @@
         },
         {
           "path": "game/data/joice.rpy",
-          "line": 104,
+          "line": 108,
           "scope": "",
           "text": "JOICE_LOOKS_NOVOS = {\"casual_preto\": (\"neutral\", \"positive\", \"chiclete\", \"thinking\"), \"praia\": (\"neutral\", \"positive\", \"thinking\")}",
           "declaration": false
@@ -75313,7 +75836,7 @@
         },
         {
           "path": "game/data/joice.rpy",
-          "line": 104,
+          "line": 108,
           "scope": "",
           "text": "JOICE_LOOKS_NOVOS = {\"casual_preto\": (\"neutral\", \"positive\", \"chiclete\", \"thinking\"), \"praia\": (\"neutral\", \"positive\", \"thinking\")}",
           "declaration": false
@@ -82284,14 +82807,14 @@
         },
         {
           "path": "game/data/joice.rpy",
-          "line": 104,
+          "line": 108,
           "scope": "",
           "text": "JOICE_LOOKS_NOVOS = {\"casual_preto\": (\"neutral\", \"positive\", \"chiclete\", \"thinking\"), \"praia\": (\"neutral\", \"positive\", \"thinking\")}",
           "declaration": false
         },
         {
           "path": "game/data/joice.rpy",
-          "line": 106,
+          "line": 110,
           "scope": "",
           "text": "JOICE_ESTADO_NO_LOOK = {\"casual_preto\": {\"thinking\": \"chiclete\"}}",
           "declaration": false
@@ -91968,14 +92491,14 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 119,
+          "line": 120,
           "scope": "def encontro_cg(base, look=None)",
           "text": "def encontro_cg(base, look=None):",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 122,
+          "line": 123,
           "scope": "def encontro_cg(base, look=None)",
           "text": "cid = ENCONTRO_LOOKS[look][\"cgs\"].get(base, \"%s_%s\" % (base, look))",
           "declaration": false
@@ -93020,7 +93543,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 119,
+          "line": 120,
           "scene": "def encontro_cg(base, look=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -93032,7 +93555,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 122,
+          "line": 123,
           "scene": "def encontro_cg(base, look=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -95094,7 +95617,7 @@
         },
         {
           "path": "game/data/joice.rpy",
-          "line": 92,
+          "line": 96,
           "scope": "",
           "text": "image joice portrait = \"images/characters/joice/portrait.png\"",
           "declaration": true
@@ -95556,7 +96079,7 @@
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 25,
+          "line": 26,
           "scope": "label joice_tintas",
           "text": "show joice portrait at retrato_remoto",
           "declaration": false
@@ -96433,7 +96956,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 25,
+          "line": 26,
           "scene": "label joice_tintas",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -148122,7 +148645,7 @@
         },
         {
           "path": "game/data/joice.rpy",
-          "line": 81,
+          "line": 85,
           "scope": "",
           "text": "image joice campus_caring = \"images/characters/joice/campus_caring.png\"",
           "declaration": true
@@ -148185,7 +148708,7 @@
         },
         {
           "path": "game/data/joice.rpy",
-          "line": 82,
+          "line": 86,
           "scope": "",
           "text": "image joice campus_laugh = \"images/characters/joice/campus_laugh.png\"",
           "declaration": true
@@ -148374,6 +148897,171 @@
           "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
           "evidence": []
         },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/joice.rpy",
+          "line": null,
+          "scene": "joice_roupa / joice_sprite",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Semana+POI escolhem roupa; JOICE_LOOKS_ATIVOS permite casual_preto s2 café e praia s7 praça. Gestos pertencem ao look, não são roupas adicionais; fallback campus preservado.",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/characters/joice/campus_livre_neutral.png",
+      "sha256": "48f457b745796c419072a6b2f5d31b2ad87dfb63f0de1088cb51afbd77e98e9c",
+      "family": "",
+      "aliases": [
+        "joice campus_livre_neutral"
+      ],
+      "localities": [
+        "casa_joice",
+        "galeria",
+        "orla",
+        "praca_campus"
+      ],
+      "kind": "personagem",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/joice.rpy",
+          "line": 82,
+          "scope": "",
+          "text": "image joice campus_livre_neutral = \"images/characters/joice/campus_livre_neutral.png\"",
+          "declaration": true
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/logic/joice.rpy",
+          "selector": "joice_roupa / joice_sprite",
+          "reach": "Semana+POI escolhem roupa; JOICE_LOOKS_ATIVOS permite casual_preto s2 café e praia s7 praça. Gestos pertencem ao look, não são roupas adicionais; fallback campus preservado."
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/joice.rpy",
+          "line": null,
+          "scene": "joice_roupa / joice_sprite",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Semana+POI escolhem roupa; JOICE_LOOKS_ATIVOS permite casual_preto s2 café e praia s7 praça. Gestos pertencem ao look, não são roupas adicionais; fallback campus preservado.",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/characters/joice/campus_livre_positive.png",
+      "sha256": "3e6dd8a35c2e6538f0750526f3b94e0d11f6dd73ce02a9abe208d0394c725dcb",
+      "family": "",
+      "aliases": [
+        "joice campus_livre_positive"
+      ],
+      "localities": [
+        "casa_joice",
+        "galeria",
+        "orla",
+        "praca_campus"
+      ],
+      "kind": "personagem",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/joice.rpy",
+          "line": 84,
+          "scope": "",
+          "text": "image joice campus_livre_positive = \"images/characters/joice/campus_livre_positive.png\"",
+          "declaration": true
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/logic/joice.rpy",
+          "selector": "joice_roupa / joice_sprite",
+          "reach": "Semana+POI escolhem roupa; JOICE_LOOKS_ATIVOS permite casual_preto s2 café e praia s7 praça. Gestos pertencem ao look, não são roupas adicionais; fallback campus preservado."
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/joice.rpy",
+          "line": null,
+          "scene": "joice_roupa / joice_sprite",
+          "route": "Conforme seletor",
+          "week": "Conforme agenda",
+          "time": "Conforme seletor",
+          "condition": "Semana+POI escolhem roupa; JOICE_LOOKS_ATIVOS permite casual_preto s2 café e praia s7 praça. Gestos pertencem ao look, não são roupas adicionais; fallback campus preservado.",
+          "evidence": []
+        }
+      ],
+      "occurrence_status": "referencia_estatica",
+      "occupancy": {
+        "state": "nao_aplicavel",
+        "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
+      }
+    },
+    {
+      "path": "game/images/characters/joice/campus_livre_thinking.png",
+      "sha256": "f7a9a57ebb123ac18ba09b195cf0bc453b6fbde08d73f28951eae26583509b0d",
+      "family": "",
+      "aliases": [
+        "joice campus_livre_thinking"
+      ],
+      "localities": [
+        "casa_joice",
+        "galeria",
+        "orla",
+        "praca_campus"
+      ],
+      "kind": "personagem",
+      "archived": false,
+      "use_status": "seletor dinâmico; alcance descrito",
+      "references": [
+        {
+          "path": "game/data/joice.rpy",
+          "line": 83,
+          "scope": "",
+          "text": "image joice campus_livre_thinking = \"images/characters/joice/campus_livre_thinking.png\"",
+          "declaration": true
+        }
+      ],
+      "dynamic": [
+        {
+          "source": "game/logic/joice.rpy",
+          "selector": "joice_roupa / joice_sprite",
+          "reach": "Semana+POI escolhem roupa; JOICE_LOOKS_ATIVOS permite casual_preto s2 café e praia s7 praça. Gestos pertencem ao look, não são roupas adicionais; fallback campus preservado."
+        }
+      ],
+      "period": "Conforme cena e estado; não inferir horário apenas pelo nome.",
+      "reach": "seletor dinâmico identificado",
+      "pending": "",
+      "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
+      "occurrences": [
         {
           "status": "referencia_estatica",
           "source": "game/logic/joice.rpy",
@@ -151660,7 +152348,7 @@
       "references": [
         {
           "path": "game/data/joice.rpy",
-          "line": 87,
+          "line": 91,
           "scope": "",
           "text": "image joice mesa_caring = \"images/characters/joice/mesa_caring.png\"",
           "declaration": true
@@ -151715,7 +152403,7 @@
       "references": [
         {
           "path": "game/data/joice.rpy",
-          "line": 90,
+          "line": 94,
           "scope": "",
           "text": "image joice mesa_conta_neutral = \"images/characters/joice/mesa_conta_neutral.png\"",
           "declaration": true
@@ -151770,7 +152458,7 @@
       "references": [
         {
           "path": "game/data/joice.rpy",
-          "line": 91,
+          "line": 95,
           "scope": "",
           "text": "image joice mesa_conta_positive = \"images/characters/joice/mesa_conta_positive.png\"",
           "declaration": true
@@ -151825,14 +152513,14 @@
       "references": [
         {
           "path": "game/data/joice.rpy",
-          "line": 88,
+          "line": 92,
           "scope": "",
           "text": "image joice mesa_laugh = \"images/characters/joice/mesa_laugh.png\"",
           "declaration": true
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 58,
+          "line": 59,
           "scope": "label joice_tintas_mesa",
           "text": "show joice mesa_laugh at tintas_ao_lado",
           "declaration": false
@@ -151853,7 +152541,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 58,
+          "line": 59,
           "scene": "label joice_tintas_mesa",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -151899,7 +152587,7 @@
       "references": [
         {
           "path": "game/data/joice.rpy",
-          "line": 84,
+          "line": 88,
           "scope": "",
           "text": "image joice mesa_neutral = \"images/characters/joice/mesa_neutral.png\"",
           "declaration": true
@@ -151920,14 +152608,14 @@
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 48,
+          "line": 49,
           "scope": "label joice_tintas_mesa",
           "text": "show joice mesa_neutral at campus_enquadramento()",
           "declaration": false
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 96,
+          "line": 107,
           "scope": "label joice_tintas_mesa",
           "text": "show joice mesa_neutral at tintas_ao_lado",
           "declaration": false
@@ -151972,7 +152660,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 48,
+          "line": 49,
           "scene": "label joice_tintas_mesa",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -151984,13 +152672,13 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 96,
+          "line": 107,
           "scene": "label joice_tintas_mesa",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "else: / menu (tipo=\"conversa\"):",
+          "condition": "if jt_mudou or not jt_cor: / menu (tipo=\"conversa\"):",
           "evidence": []
         },
         {
@@ -152030,7 +152718,7 @@
       "references": [
         {
           "path": "game/data/joice.rpy",
-          "line": 86,
+          "line": 90,
           "scope": "",
           "text": "image joice mesa_positive = \"images/characters/joice/mesa_positive.png\"",
           "declaration": true
@@ -152051,21 +152739,14 @@
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 61,
+          "line": 62,
           "scope": "label joice_tintas_mesa",
           "text": "show joice mesa_positive at tintas_ao_lado",
           "declaration": false
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 68,
-          "scope": "label joice_tintas_mesa",
-          "text": "show joice mesa_positive at tintas_ao_lado",
-          "declaration": false
-        },
-        {
-          "path": "game/story/joice_tintas.rpy",
-          "line": 81,
+          "line": 69,
           "scope": "label joice_tintas_mesa",
           "text": "show joice mesa_positive at tintas_ao_lado",
           "declaration": false
@@ -152093,7 +152774,28 @@
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 105,
+          "line": 97,
+          "scope": "label joice_tintas_mesa",
+          "text": "show joice mesa_positive at tintas_ao_lado",
+          "declaration": false
+        },
+        {
+          "path": "game/story/joice_tintas.rpy",
+          "line": 101,
+          "scope": "label joice_tintas_mesa",
+          "text": "show joice mesa_positive at tintas_ao_lado",
+          "declaration": false
+        },
+        {
+          "path": "game/story/joice_tintas.rpy",
+          "line": 104,
+          "scope": "label joice_tintas_mesa",
+          "text": "show joice mesa_positive at tintas_ao_lado",
+          "declaration": false
+        },
+        {
+          "path": "game/story/joice_tintas.rpy",
+          "line": 116,
           "scope": "label joice_tintas_mesa",
           "text": "show joice mesa_positive at tintas_ao_lado",
           "declaration": false
@@ -152138,7 +152840,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 61,
+          "line": 62,
           "scene": "label joice_tintas_mesa",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -152150,7 +152852,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 68,
+          "line": 69,
           "scene": "label joice_tintas_mesa",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -152162,25 +152864,13 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 81,
-          "scene": "label joice_tintas_mesa",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "else: / menu (tipo=\"conversa\"):",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/joice_tintas.rpy",
           "line": 85,
           "scene": "label joice_tintas_mesa",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "else: / menu (tipo=\"conversa\"):",
+          "condition": "if jt_mudou or not jt_cor: / menu (tipo=\"conversa\"):",
           "evidence": []
         },
         {
@@ -152192,7 +152882,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "else: / menu (tipo=\"conversa\"):",
+          "condition": "if jt_mudou or not jt_cor: / menu (tipo=\"conversa\"):",
           "evidence": []
         },
         {
@@ -152204,13 +152894,49 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "else: / menu (tipo=\"conversa\"):",
+          "condition": "if jt_mudou or not jt_cor: / menu (tipo=\"conversa\"):",
           "evidence": []
         },
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 105,
+          "line": 97,
+          "scene": "label joice_tintas_mesa",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "if jt_mudou or not jt_cor: / menu (tipo=\"conversa\"):",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/joice_tintas.rpy",
+          "line": 101,
+          "scene": "label joice_tintas_mesa",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "if jt_mudou or not jt_cor: / menu (tipo=\"conversa\"):",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/joice_tintas.rpy",
+          "line": 104,
+          "scene": "label joice_tintas_mesa",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "if jt_mudou or not jt_cor: / menu (tipo=\"conversa\"):",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/joice_tintas.rpy",
+          "line": 116,
           "scene": "label joice_tintas_mesa",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -152256,7 +152982,7 @@
       "references": [
         {
           "path": "game/data/joice.rpy",
-          "line": 85,
+          "line": 89,
           "scope": "",
           "text": "image joice mesa_thinking = \"images/characters/joice/mesa_thinking.png\"",
           "declaration": true
@@ -152270,7 +152996,7 @@
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 76,
+          "line": 80,
           "scope": "label joice_tintas_mesa",
           "text": "show joice mesa_thinking at tintas_ao_lado",
           "declaration": false
@@ -152303,13 +153029,13 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 76,
+          "line": 80,
           "scene": "label joice_tintas_mesa",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "else:",
+          "condition": "if jt_mudou or not jt_cor:",
           "evidence": []
         },
         {
@@ -152805,7 +153531,7 @@
         },
         {
           "path": "game/data/joice.rpy",
-          "line": 92,
+          "line": 96,
           "scope": "",
           "text": "image joice portrait = \"images/characters/joice/portrait.png\"",
           "declaration": true
@@ -153001,7 +153727,7 @@
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 25,
+          "line": 26,
           "scope": "label joice_tintas",
           "text": "show joice portrait at retrato_remoto",
           "declaration": false
@@ -153346,7 +154072,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 25,
+          "line": 26,
           "scene": "label joice_tintas",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -176495,7 +177221,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 134,
+          "line": 135,
           "scope": "def encontro_objetos()",
           "text": "\"vela\": bool(store.jc_feitos.get(\"lanterna\")),",
           "declaration": false
@@ -176560,7 +177286,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 134,
+          "line": 135,
           "scene": "def encontro_objetos()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -186705,7 +187431,7 @@
       "references": [
         {
           "path": "game/logic/namoro.rpy",
-          "line": 206,
+          "line": 207,
           "scope": "def encontro_lembrancas_possiveis()",
           "text": "\"foto\": bool(_favor_ref(\"foto_joice\")[\"escolhas\"].get(\"versao\") in (\"riso\", \"tranquila\")),",
           "declaration": false
@@ -186748,7 +187474,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 206,
+          "line": 207,
           "scene": "def encontro_lembrancas_possiveis()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -188646,7 +189372,7 @@
       "references": [
         {
           "path": "game/data/joice.rpy",
-          "line": 96,
+          "line": 100,
           "scope": "",
           "text": "image bg joice_casa_chuva = Transform(\"images/evolucao/joice/casa_chuva.png\", xysize=(1920, 1080), fit=\"cover\")",
           "declaration": true
@@ -188737,7 +189463,7 @@
       "references": [
         {
           "path": "game/data/joice.rpy",
-          "line": 93,
+          "line": 97,
           "scope": "",
           "text": "image bg joice_casa_dia = Transform(\"images/evolucao/joice/casa_dia.png\", xysize=(1920, 1080), fit=\"cover\")",
           "declaration": true
@@ -188809,7 +189535,7 @@
       "references": [
         {
           "path": "game/data/joice.rpy",
-          "line": 95,
+          "line": 99,
           "scope": "",
           "text": "image bg joice_casa_noite = Transform(\"images/evolucao/joice/casa_noite.png\", xysize=(1920, 1080), fit=\"cover\")",
           "declaration": true
@@ -188883,7 +189609,7 @@
         },
         {
           "path": "game/data/joice.rpy",
-          "line": 94,
+          "line": 98,
           "scope": "",
           "text": "image bg joice_casa_tarde = Transform(\"images/evolucao/joice/casa_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
           "declaration": true
@@ -190618,7 +191344,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 129,
+          "line": 130,
           "scope": "def encontro_objetos()",
           "text": "\"caneta\": \"joice\" in store.caneta_gestos and store.item_caneta,",
           "declaration": false
@@ -191236,7 +191962,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 129,
+          "line": 130,
           "scene": "def encontro_objetos()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -192410,7 +193136,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 121,
+          "line": 124,
           "scope": "",
           "text": "(\"concurso_joice\", _(\"Posso falar uma coisa? Você tinha ficado de me ajudar a ver a peça andando. Eu acabei vendo sozinha, com o celular apoiado num vaso.\")),",
           "declaration": false
@@ -192592,14 +193318,14 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 150,
+          "line": 151,
           "scope": "def encontro_marcar(programa, hora, objeto=\"nada\")",
           "text": "\"\"\"O jogador convida pelo celular; Joice responde na mesma conversa.\"\"\"",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 287,
+          "line": 288,
           "scope": "def namoro_mensagem(resposta=None)",
           "text": "\"\"\"Leva para a conversa do celular a mensagem que Joice acabou de mandar na cena e a resposta do jogador.\"\"\"",
           "declaration": false
@@ -194195,7 +194921,7 @@
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 23,
+          "line": 24,
           "scope": "label joice_tintas",
           "text": "\"{i}Sexta-feira, fim da tarde. Você está atravessando a praça do campus quando o celular vibra.{/i}\"",
           "declaration": false
@@ -195163,7 +195889,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 150,
+          "line": 151,
           "scene": "def encontro_marcar(programa, hora, objeto=\"nada\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -195175,7 +195901,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 287,
+          "line": 288,
           "scene": "def namoro_mensagem(resposta=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -197911,7 +198637,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 23,
+          "line": 24,
           "scene": "label joice_tintas",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -199787,7 +200513,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 296,
+          "line": 297,
           "scope": "def encontro_etapas_texto()",
           "text": "\"\"\"Linhas do cartão no notebook.\"\"\"",
           "declaration": false
@@ -201419,7 +202145,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 296,
+          "line": 297,
           "scene": "def encontro_etapas_texto()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -205479,7 +206205,7 @@
       "references": [
         {
           "path": "game/scripts/mechanics/joice_tintas.rpy",
-          "line": 74,
+          "line": 80,
           "scope": "screen joice_tintas_tela()",
           "text": "add \"images/evolucao/portfolio/mesa_cima.webp\"",
           "declaration": false
@@ -205508,7 +206234,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/joice_tintas.rpy",
-          "line": 74,
+          "line": 80,
           "scene": "screen joice_tintas_tela()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -218244,14 +218970,14 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 150,
+          "line": 153,
           "scope": "",
           "text": "\"orla_noite\": (_(\"{i}Vocês sentam perto do muro, fora do vento. Ela acende a vela, protege a chama com o caderno e vira a parede de pedra num palco.{/i}\"),",
           "declaration": false
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 183,
+          "line": 186,
           "scope": "",
           "text": "\"orla_noite\": _(\"Meu caderno ficou cheirando a vela. Adorei.\"),",
           "declaration": false
@@ -220644,7 +221370,7 @@
         },
         {
           "path": "game/story/joice_tintas.rpy",
-          "line": 21,
+          "line": 22,
           "scope": "label joice_tintas",
           "text": "scene bg favor_praca_tarde",
           "declaration": false
@@ -220728,7 +221454,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/joice_tintas.rpy",
-          "line": 21,
+          "line": 22,
           "scene": "label joice_tintas",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -225012,7 +225738,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 132,
+          "line": 133,
           "scope": "def encontro_objetos()",
           "text": "\"bilhete\": store.favores_itens.get(\"foto_joice_bilhete\", {}).get(\"estado\") == \"posse\",",
           "declaration": false
@@ -225047,7 +225773,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 132,
+          "line": 133,
           "scene": "def encontro_objetos()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -230229,7 +230955,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 129,
+          "line": 130,
           "scope": "def encontro_objetos()",
           "text": "\"caneta\": \"joice\" in store.caneta_gestos and store.item_caneta,",
           "declaration": false
@@ -230391,7 +231117,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 129,
+          "line": 130,
           "scene": "def encontro_objetos()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -237257,7 +237983,7 @@
       "references": [
         {
           "path": "game/logic/namoro.rpy",
-          "line": 315,
+          "line": 316,
           "scope": "def encontro_etapas_texto()",
           "text": "\"icone\": \"images/mapa/icones/onibus_ponto.png\"})",
           "declaration": false
@@ -237278,7 +238004,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 315,
+          "line": 316,
           "scene": "def encontro_etapas_texto()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -242505,16 +243231,16 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 145,
+          "line": 148,
           "scope": "",
           "text": "\"orla\": (_(\"{i}O sol já está baixo. Ela tira a sandália e anda na beira, onde a água quase alcança.{/i}\"),",
           "declaration": false
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 182,
+          "line": 185,
           "scope": "",
-          "text": "\"orla\": _(\"Tem areia na minha sandália até agora.\"),",
+          "text": "\"orla\": _(\"Tem areia no meu pé até agora.\"),",
           "declaration": false
         },
         {
@@ -280466,12 +281192,12 @@
     }
   ],
   "occurrence_counts": {
-    "referencia_estatica": 1215,
+    "referencia_estatica": 1227,
     "reserva": 1605,
     "arquivada": 7
   },
   "counts": {
-    "files": 2827,
+    "files": 2839,
     "archived": 7,
     "pending": 1605
   }

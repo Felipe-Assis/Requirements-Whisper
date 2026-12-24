@@ -6,7 +6,7 @@ O beijo só gera o quadro de olhos fechados; o de olhos abertos sai de tools/art
 O filtro é um pedaço do id: "azul", "cinema", "cinema_azul".
 
 Cada roupa é descrita só em LOOKS. Para trocar uma cor, mude ali e gere de novo as fases daquele look.
-Só o vermelho é roupa nova: as outras quatro são figurinos que o jogo já tinha.
+Só o vermelho é roupa nova: as outras cinco são figurinos que o jogo já tinha.
 Quem escolhe a roupa e a ilustração no jogo é ENCONTRO_LOOKS, em game/data/namoro.rpy.
 """
 import json, os, sys
@@ -34,6 +34,11 @@ LOOKS = {
     "azul": ("camisa de botão larga listrada de AZUL-CLARO e branco, usada aberta e com as mangas dobradas até o cotovelo, sobre uma regata "
              "preta por dentro de um short cru de cintura alta e perna solta, com colares prateados finos e pingente azul-claro; barriga "
              "coberta; óculos de sol de lente redonda apoiados no alto do cabelo", CABELO, RAIZ + "/game/images/evolucao/figurinos/joice_praia_neutral.png"),
+    # A roupa do dia a dia no campus. O caderno que ela segura nos sprites não faz parte da roupa.
+    "marrom": ("blusa MARROM-CAFÉ de malha com gola alta, por dentro de uma calça jeans azul de cintura alta e perna reta, jaqueta jeans "
+               "CINZA-ESCURA de botões claros, aberta, com as mangas compridas, tênis creme com listras azul-marinho e colar prateado fino "
+               "com pingente de coração por cima da gola; as mãos ficam como na primeira imagem, sem nenhum caderno verde", CABELO,
+               JOICE + "campus_neutral.png"),
 }
 
 IDENTIDADE = (
@@ -56,8 +61,19 @@ PROGRAMAS = {
     "mostra": ("encontro_mostra", "ela com as mãos juntas na frente da boca, sorrindo, a galeria de arcos e os dois desenhos de vestido na parede", ("amarelo",)),
     "sim": ("encontro_sim", "ela na rua à noite, embaixo do poste, segurando com as duas mãos a folha de caderno dobrada na altura do peito, o "
             "jardim florido, a janela acesa e a luz do poste", ("amarelo", "rosa")),
-    "sim": ("encontro_sim", "ela na rua à noite, embaixo do poste, segurando com as duas mãos a folha de caderno dobrada na altura do peito, o "
-            "jardim florido, a janela acesa e a luz do poste", ("amarelo", "rosa")),
+}
+# As poses de campus sem o caderno (campus_livre_*). No jogo, o rosto delas é o do sprite original, colado por cima com
+# borda suave; por isso usam os mesmos recortes de olhos e boca em rostos.json.
+SEM_CADERNO = {
+    "neutral": "o braço do lado direito do quadro, que segurava o caderno, agora cai relaxado ao lado do corpo, com o polegar enganchado no bolso da calça jeans",
+    "positive": "o braço do lado direito do quadro, que segurava o caderno, agora cai relaxado ao lado do corpo, com a mão aberta junto da coxa; a outra mão continua com o polegar para cima",
+    "thinking": "o braço do lado direito do quadro, que segurava o caderno, agora cruza a cintura, com a mão apoiando o cotovelo do braço que vai ao queixo",
+}
+# (programa, look): o que essa roupa muda no quadro.
+AJUSTES = {
+    ("orla", "marrom"): "No lugar da sandália, ela segura pela mão os DOIS TÊNIS creme com listras azul-marinho; os pés estão descalços. A jaqueta "
+                        "cobre a cintura e o jeans é solto, sem marcar o corpo.",
+    ("casa", "marrom"): "Ela está SEM tênis, só de meias creme, porque está em cima do tapete.",
 }
 # A base da tarde em casa mostra a roupa de ficar em casa, que o encontro não usa mais: fica só como referência.
 ENCONTRO_CASA = os.environ.get("RW_ENCONTRO_CASA", RAIZ + "/docs/arte/referencias/encontro-casa-base.png")
@@ -70,6 +86,16 @@ def tarefas(staging, fase):
             yield {"id": "base_" + look, "refs": [JOICE + "passeio_neutral.png", JOICE + "portrait.png"], "tamanho": "1024x1536",
                    "prompt": "Edite a primeira imagem, um sprite de visual novel. Mantenha a pose, as mãos, a expressão e a pessoa. "
                              + IDENTIDADE + " Mude SOMENTE a roupa e o colar para: " + roupa + ". " + SPRITE}
+        elif fase == "poses" and look == "marrom":
+            for pose, braco in SEM_CADERNO.items():
+                yield {"id": "pose_marrom_" + pose, "refs": [JOICE + "campus_%s.png" % pose], "tamanho": "1024x1536",
+                       "prompt": ("Edite a imagem, um sprite de visual novel. TIRE o caderno verde: %s. A jaqueta cinza-escura aberta e"
+                                 " a blusa marrom de gola alta aparecem inteiras onde o caderno cobria. Mantenha idênticos o rosto, a "
+                                 "expressão, o cabelo cacheado, as argolas, o colar prateado com coração, a jaqueta, a blusa, a calça "
+                                 "jeans, os tênis, a outra mão, o traço e as cores. Joice, mulher adulta de 29 anos, roupa composta, "
+                                 "sem ênfase no corpo. Anatomia correta: dois braços, duas mãos, cinco dedos. Mesmo enquadramento: "
+                                 "corpo inteiro em pé, do topo do cabelo aos pés, na mesma posição e no mesmo tamanho do quadro "
+                                 "1024x1536, com fundo totalmente transparente (PNG com alfa real), sem sombra no chão, sem texto.") % braco}
         elif fase == "poses":
             # O casual preto já tem a pose alegre; as outras roupas prontas têm as três.
             for pose in () if pronta and look != "preto" else ("thinking",) if pronta else ("positive", "thinking"):
@@ -87,7 +113,7 @@ def tarefas(staging, fase):
                                  "fundo e: " + fica + ". Mantenha a pose, as mãos, a expressão, a posição e o tamanho dela no quadro. "
                                  + IDENTIDADE + " Mude SOMENTE a roupa, os acessórios do pescoço e o penteado, copiando a segunda imagem. "
                                  "Roupa: " + roupa + ". Penteado: " + cabelo + ". Aceite na roupa a luz da cena, mas a cor continua "
-                                 "reconhecível. Nenhuma outra pessoa, sem texto, sem moldura."}
+                                 "reconhecível. " + AJUSTES.get((programa, look), "") + " Nenhuma outra pessoa, sem texto, sem moldura."}
         elif fase == "beijo" and look not in ("amarelo", "rosa"):
             yield {"id": "beijo_" + look, "refs": [BEIJO, neutra], "tamanho": "1672x941",
                    "prompt": "Edite a primeira imagem anexa, uma ilustração de momento de visual novel. Mantenha idênticos: o rosto de Joice, "

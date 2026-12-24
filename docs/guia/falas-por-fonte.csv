@@ -558,8 +558,8 @@ joice;Character;game/story/joice_noite.rpy;joice_semana_5_noite;9;9, 24, 26, 35,
 joice;Character;game/story/joice_projetos.rpy;joice_projeto_corporativo;9;234, 239, 259, 278, 282, 284, 288, 299, 302
 joice;Character;game/story/joice_projetos.rpy;joice_projeto_saude;9;173, 176, 179, 188, 189, 194, 197, 211, 221
 joice;Character;game/story/joice_projetos.rpy;joice_projeto_startup;18;34, 39, 53, 61, 66, 76, 86, 90, 91, 101, 107, 111, 115, 119, 124, 129, 133, 138
-joice;Character;game/story/joice_tintas.rpy;joice_tintas;3;27, 29, 34
-joice;Character;game/story/joice_tintas.rpy;joice_tintas_mesa;16;52, 53, 59, 62, 69, 72, 74, 78, 82, 86, 90, 94, 97, 102, 104, 106
+joice;Character;game/story/joice_tintas.rpy;joice_tintas;3;28, 30, 35
+joice;Character;game/story/joice_tintas.rpy;joice_tintas_mesa;19;53, 54, 60, 63, 70, 73, 75, 78, 82, 86, 90, 94, 98, 102, 105, 108, 113, 115, 117
 joice;Character;game/story/momentos_curtos.rpy;momento_tres_mangas;8;49, 50, 54, 55, 56, 60, 62, 63
 narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;agenda_noite;4;230, 244, 248, 249
 narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;campus_descansar;1;373
@@ -1002,8 +1002,8 @@ narracao;narracao;game/story/joice_noite.rpy;joice_semana_5_noite;7;12, 49, 54, 
 narracao;narracao;game/story/joice_projetos.rpy;joice_projeto_corporativo;8;237, 254, 258, 263, 287, 296, 300, 306
 narracao;narracao;game/story/joice_projetos.rpy;joice_projeto_saude;9;149, 154, 157, 165, 172, 212, 216, 222, 223
 narracao;narracao;game/story/joice_projetos.rpy;joice_projeto_startup;17;32, 33, 50, 60, 64, 69, 74, 77, 85, 92, 96, 102, 106, 110, 118, 125, 127
-narracao;narracao;game/story/joice_tintas.rpy;joice_tintas;1;23
-narracao;narracao;game/story/joice_tintas.rpy;joice_tintas_mesa;2;51, 99
+narracao;narracao;game/story/joice_tintas.rpy;joice_tintas;1;24
+narracao;narracao;game/story/joice_tintas.rpy;joice_tintas_mesa;2;52, 110
 narracao;narracao;game/story/momentos_curtos.rpy;momento_a_formula;1;325
 narracao;narracao;game/story/momentos_curtos.rpy;momento_mudei_de_numero;5;116, 126, 133, 135, 140
 narracao;narracao;game/story/momentos_curtos.rpy;momento_o_aviso;6;350, 356, 358, 361, 363, 364

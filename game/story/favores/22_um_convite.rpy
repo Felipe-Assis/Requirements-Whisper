@@ -267,7 +267,7 @@ label encontro_chegada(programa):
         "{i}[NOME_JOICE] já guardou o banco da sombra com a bolsa, o caderno e um olhar feroz para quem chega perto.{/i}"
         joice "Defendi o banco com a minha vida. Um senhor quase ganhou de mim. Café?"
     elif programa == "orla":
-        "{i}[NOME_JOICE] vem pelo calçadão com a sandália numa mão e dois copos de mate na outra.{/i}"
+        "{i}[NOME_JOICE] vem pelo calçadão com o sapato numa mão e dois copos de mate na outra.{/i}"
         joice "Trouxe mate. O seu é o que eu não provei. Quer dizer, provei só um pouquinho."
     elif programa == "orla_noite":
         "{i}A orla à noite tem mais barulho de mar e menos gente. [NOME_JOICE] acena debaixo do poste, como se você pudesse não ver.{/i}"
@@ -545,7 +545,7 @@ label encontro_ligacao(programa, semana, beijo, ultima=False):
                 "Eu tava criando coragem pra ligar.":
                     joice "(no telefone) Coragem pra quê? Sou eu."
             if el_casa:
-                joice "(no telefone) Eu voltei correndo pra casa. Toda arrumada, imagina."
+                joice "(no telefone) Eu voltei correndo pra casa. E eu nem corro!"
             else:
                 joice "(no telefone) Eu cheguei agorinha. Nem tirei o sapato."
     $ rw_audio_direct("conversa")

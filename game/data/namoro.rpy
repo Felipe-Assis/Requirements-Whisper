@@ -57,8 +57,11 @@ init -1 python:
         "rosa": {"roupa": "celebracao", "cgs": {"encontro_cinema": "encontro_cinema", "encontro_sim": "encontro_sim_cinema"},
                  "repara": _("{i}O vestido é rosa, com uma flor no ombro. Rosa, como você respondeu.{/i}"),
                  "fala": _("Exagerei? A vizinha perguntou de quem era o casamento.")},
+        # A roupa de todo dia no campus, em poses sem o caderno no braço.
+        "marrom": {"roupa": "campus_livre", "cgs": {}, "repara": _("{i}A blusa é marrom, a cor que você respondeu. É a mesma de todo dia no campus.{/i}"),
+                   "fala": _("Tinha três vestidos em cima da cama. Aí lembrei que você falou marrom. Vim de mim mesma.")},
     }
-    ENCONTRO_CORES = {"azul": _("azul"), "vermelho": _("vermelha"), "amarelo": _("amarela"), "rosa": _("rosa")}
+    ENCONTRO_CORES = {"azul": _("azul"), "vermelho": _("vermelha"), "amarelo": _("amarela"), "rosa": _("rosa"), "marrom": _("marrom")}
 
     # (id, fala, respostas), da mais marcante para a mais leve. Condições em logic/namoro.rpy.
     ENCONTRO_LEMBRANCAS = [
@@ -179,10 +182,10 @@ init -1 python:
     # O ponto de ônibus, depois do "sim": uma fala pelo programa do dia.
     ENCONTRO_PONTO_FALAS = {
         "praca": _("Vou botar o desenho que você fez de mim na geladeira. Ninguém tira."),
-        "orla": _("Tem areia na minha sandália até agora."),
+        "orla": _("Tem areia no meu pé até agora."),
         "orla_noite": _("Meu caderno ficou cheirando a vela. Adorei."),
         "cinema": _("Ainda tô pensando naquele casaco. Não era da época, tô te falando."),
-        "casa": _("Me arrumei toda pra ficar em casa e vim parar no ponto. Olha o nível."),
+        "casa": _("Era só te levar até o portão e eu vim parar no ponto. Olha o nível."),
         "mostra": _("Eu li aquela plaquinha umas seis vezes, de nervoso. Não sei o que tava escrito."),
     }
     # Enquanto o próximo ônibus não vem: a primeira lembrança que ainda não entrou em nenhum encontro.
@@ -207,7 +210,7 @@ init -1 python:
     }
     # Ilustração do beijo pela roupa do encontro. Roupa nova: uma linha aqui e os dois quadros em CGS.
     BEIJO_CGS = {"passeio": "beijo_passeio", "celebracao": "beijo_cinema", "casual_preto": "beijo_preto",
-                 "vermelho": "beijo_vermelho", "praia": "beijo_azul"}
+                 "vermelho": "beijo_vermelho", "praia": "beijo_azul", "campus_livre": "beijo_marrom"}
 
     # Mensagens e reações de quem está namorando. Uma por fim de semana, na ordem.
     NAMORO_REACOES = {

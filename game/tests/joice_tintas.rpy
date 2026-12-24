@@ -48,12 +48,19 @@ init 31 python in rw_tintas:
     def teste_cor_e_look():
         base()
         assert joice_cor() is None and encontro_look() == "preto"
-        for cor in ("amarelo", "vermelho", "azul", "rosa"):
+        for cor in ("amarelo", "vermelho", "azul", "rosa", "marrom"):
             store.tintas_cor = cor
             assert joice_cor() == encontro_look() == cor and "lapis" in encontro_objetos()
-        # A resposta do ateliê vale mais.
+            assert ENCONTRO_CORES[cor] and atelie_rgb(tintas_tom(cor))
+        # A tarde das tintas vale mais; sem resposta nela, fica a do ateliê.
         store.rw_namoro.concluir("pagina_joice", 4, {"cor_sua": "azul"})
+        assert joice_cor() == "marrom"
+        store.tintas_cor = None
         assert joice_cor() == "azul"
+        # Quem disse marrom começa o ateliê com marrom na tigela, mesmo sem esse tubo lá.
+        for cor, tom in [(k, c) for k, _n, c in ATELIE_TINTAS if k in ENCONTRO_CORES] + [("marrom", tintas_tom("marrom"))]:
+            store.rw_namoro.concluir("pagina_joice", 4, {"cor_sua": cor})
+            assert atelie_mesa_nova("bruxa_lua")["cor"] == tom, cor
 
     def teste_arte_completa():
         """Todo look tem as três poses e uma ilustração própria em cada programa e no "sim"."""
@@ -64,7 +71,7 @@ init 31 python in rw_tintas:
             for base_cg in [p["cg"] for p in ENCONTRO_PROGRAMAS.values()] + ["encontro_sim"]:
                 assert encontro_cg(base_cg, look), (look, base_cg)
                 usadas.append(encontro_cg(base_cg, look))
-        assert len(usadas) == len(set(usadas)) == 35, usadas
+        assert len(usadas) == len(set(usadas)) == 42, usadas
         assert set(usadas) == set(c for c in CGS if CGS[c]["momento"] in ("encontro_joice", "encontro_sim"))
         assert encontro_cg("encontro_inexistente", "azul") is None
 
@@ -110,7 +117,7 @@ testsuite joice_tintas:
 
     # Mouse, nos dois tamanhos de texto. A cor respondida fica, e a hora da semana não anda.
     testcase mistura_com_o_mouse_e_responde:
-        parameter caso = [("Amarelo", "amarelo", False), ("Vermelho", "vermelho", True), ("Azul", "azul", False), ("Rosa", "rosa", False)]
+        parameter caso = [("Amarelo", "amarelo", False), ("Vermelho", "vermelho", True), ("Azul", "azul", False), ("Rosa", "rosa", False), ("Marrom", "marrom", True)]
         $ persistent.texto_maior = caso[2]
         $ rw_tintas.base()
         $ renpy._rw_ti_hora = (game_hour, game_minute, show_clock, disponivel_joice)
@@ -192,10 +199,42 @@ testsuite joice_tintas:
         advance until screen "joice_tintas_tela" timeout 30
         keysym "K_ESCAPE"
         advance until screen "choice" timeout 30
-        assert eval rw_namoro_menu() == ["Você lembrou.", "O que você vai fazer com ele?"]
+        assert eval rw_namoro_menu() == ["Você lembrou.", "O que você vai fazer com ele?", "Mudei de ideia desde aquele dia."]
         click "Você lembrou."
         advance until "Fim do teste das tintas." timeout 30
         assert eval joice_cor() == encontro_look() == "rosa" and tintas_cor is None
+
+    # Quem respondeu no ateliê pode trocar, inclusive pelo marrom, que lá não existe, ou ficar com a mesma.
+    testcase troca_a_cor_do_atelie:
+        parameter caso = [("Marrom", "marrom"), ("Pensando bem, fica a mesma", "rosa")]
+        $ rw_tintas.base()
+        $ rw_namoro.concluir("pagina_joice", 4, {"cor_sua": "rosa"})
+        $ renpy.pop_call()
+        run Jump("rw_tintas_cena")
+        advance until screen "choice" timeout 30
+        click "Ir para a sala de estudo"
+        advance until screen "joice_tintas_tela" timeout 30
+        click id "tintas_tubo_azul"
+        pause 0.2
+        click id "tintas_tubo_marrom"
+        pause 0.2
+        assert eval rw_tintas.tela()["feitas"] == ["cinza"]
+        keysym "K_ESCAPE"
+        advance until screen "choice" timeout 30
+        click "Mudei de ideia desde aquele dia."
+        advance until screen "choice" timeout 30
+        assert eval len(rw_namoro_menu()) == 6 and "Não sei escolher uma só" not in rw_namoro_menu()
+        if eval rw_tintas.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("ti_troca_" + caso[1])
+        $ renpy._rw_ti_opcao = rw_tintas.opcao(caso[0])
+        click id ("choice_opcao_%d" % renpy._rw_ti_opcao)
+        advance until eval renpy.get_screen("choice") or _last_say_what == "Fim do teste das tintas." timeout 30
+        assert eval joice_cor() == encontro_look() == caso[1]
+        if screen "choice":
+            click "Para que você quer saber?"
+        advance until "Fim do teste das tintas." timeout 30
+        assert eval joice_cor() == caso[1] and favor_historia_valor("pagina_joice", "cor_sua") == "rosa"
 
     # Recusar uma vez deixa mais um chamado; duas encerram, sem tirar nada.
     testcase recusar_nao_tranca:
@@ -232,7 +271,7 @@ testsuite looks_do_encontro:
             del renpy._rw_ti_prefs
 
     testcase da_chegada_ao_beijo:
-        parameter caso = [(None, "praca"), ("amarelo", "cinema"), ("vermelho", "orla_noite"), ("azul", "mostra"), ("rosa", "casa")]
+        parameter caso = [(None, "praca"), ("amarelo", "cinema"), ("vermelho", "orla_noite"), ("azul", "mostra"), ("rosa", "casa"), ("marrom", "orla"), ("marrom", "cinema")]
         $ rw_tintas.base(caso[0], pontos=10.0)
         $ rw_namoro.historico("presente")
         $ favores_dados["pagina_joice"]["escolhas"].pop("cor_sua")

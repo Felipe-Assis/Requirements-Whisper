@@ -58,7 +58,7 @@ Interfaces, documentos e avisos são desenhados pelo motor quando precisam mostr
 
 ## CGs e animais
 
-[cgs.rpy](../../game/data/cgs.rpy) registra 40 imagens: uma transversal de abertura, três de cada campanha profissional, 14 de Joice e 16 de favores/Copa. As 14 de Joice incluem variantes de clima, lugar e horário; não representam 14 eventos independentes. O encontro com Joice tem um conjunto à parte: 35 ilustrações, uma por look em cada programa e no “sim”, e dez quadros do beijo. A CG corporativa C1 compõe o artefato SGC dentro do monitor para manter legível a interface real.
+[cgs.rpy](../../game/data/cgs.rpy) registra 40 imagens: uma transversal de abertura, três de cada campanha profissional, 14 de Joice e 16 de favores/Copa. As 14 de Joice incluem variantes de clima, lugar e horário; não representam 14 eventos independentes. O encontro com Joice tem um conjunto à parte: 42 ilustrações, uma por look em cada programa e no “sim”, e 12 quadros do beijo. A CG corporativa C1 compõe o artefato SGC dentro do monitor para manter legível a interface real.
 
 As CGs entram por [scripts/mechanics/cgs.rpy](../../game/scripts/mechanics/cgs.rpy). O helper conserva o contexto de entrada, controla interfaces sobrepostas e restaura a cena; a imagem sozinha não define em qual escolha aparece. Para o gatilho, consulte o campo `momento` e o label correspondente nos [roteiros](../roteiros/README.md).
 

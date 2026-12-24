@@ -78,6 +78,10 @@ image joice celebracao_positive = "images/characters/joice/celebracao_positive.p
 image joice vermelho_neutral = "images/characters/joice/vermelho_neutral.png"
 image joice vermelho_thinking = "images/characters/joice/vermelho_thinking.png"
 image joice vermelho_positive = "images/characters/joice/vermelho_positive.png"
+# A roupa do campus sem o caderno no braço, para o encontro.
+image joice campus_livre_neutral = "images/characters/joice/campus_livre_neutral.png"
+image joice campus_livre_thinking = "images/characters/joice/campus_livre_thinking.png"
+image joice campus_livre_positive = "images/characters/joice/campus_livre_positive.png"
 image joice campus_caring = "images/characters/joice/campus_caring.png"
 image joice campus_laugh = "images/characters/joice/campus_laugh.png"
 # Sentada à mesa da sala de estudo (campus_sentado). A mesma arte com o rosto de cada estado.

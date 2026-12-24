@@ -1706,18 +1706,20 @@ co_solicitante;game/story/joice_projetos.rpy;joice_projeto_corporativo;294;;show
 joice;game/story/joice_projetos.rpy;joice_projeto_corporativo;297;;show por tag literal;show joice campus_positive
 joice;game/story/joice_projetos.rpy;joice_projeto_corporativo;301;;show por tag literal;show joice campus_neutral
 co_solicitante;game/story/joice_projetos.rpy;joice_projeto_corporativo;303;;show por tag literal;show co_solicitante retorno_positive at g1_pe(1180, 0.62)
-joice;game/story/joice_tintas.rpy;joice_tintas;25;;show por tag literal;show joice portrait at retrato_remoto
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;48;;show por tag literal;show joice mesa_neutral at campus_enquadramento()
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;58;if _return;show por tag literal;show joice mesa_laugh at tintas_ao_lado
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;61;else;show por tag literal;show joice mesa_positive at tintas_ao_lado
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;68;if jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;76;else;show por tag literal;show joice mesa_thinking at tintas_ao_lado
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;81;else;show por tag literal;show joice mesa_positive at tintas_ao_lado
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;85;else;show por tag literal;show joice mesa_positive at tintas_ao_lado
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;89;else;show por tag literal;show joice mesa_positive at tintas_ao_lado
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;93;else;show por tag literal;show joice mesa_positive at tintas_ao_lado
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;96;else;show por tag literal;show joice mesa_neutral at tintas_ao_lado
-joice;game/story/joice_tintas.rpy;joice_tintas_mesa;105;;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas;26;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;49;;show por tag literal;show joice mesa_neutral at campus_enquadramento()
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;59;if _return;show por tag literal;show joice mesa_laugh at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;62;else;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;69;if jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;80;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_thinking at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;85;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;89;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;93;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;97;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;101;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;104;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;107;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_neutral at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;116;;show por tag literal;show joice mesa_positive at tintas_ao_lado
 joice;game/story/momentos_curtos.rpy;momento_tres_mangas;47;;show por tag literal;show joice portrait at retrato_remoto
 npc_roommate;game/story/momentos_curtos.rpy;momento_mudei_de_numero;113;;show por tag literal;show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)
 npc_roommate;game/story/momentos_curtos.rpy;momento_mudei_de_numero;130;;show por tag literal;show npc_roommate celular at planos_pessoa(1180, 1180, 0.76)

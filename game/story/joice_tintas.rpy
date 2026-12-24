@@ -4,14 +4,15 @@ image tinta_amarelo = Transform(Solid("#f4bd14"), xysize=(30, 30))
 image tinta_vermelho = Transform(Solid("#c8202f"), xysize=(30, 30))
 image tinta_azul = Transform(Solid("#1f55b0"), xysize=(30, 30))
 image tinta_rosa = Transform(Solid("#dc5088"), xysize=(30, 30))
+image tinta_marrom = Transform(Solid("#735028"), xysize=(30, 30))
 
-# Depois do jogo ela fica à direita: as cinco respostas da cor cobririam o rosto no meio da tela.
+# Depois do jogo ela fica à direita: as seis respostas da cor cobririam o rosto no meio da tela.
 transform tintas_ao_lado:
     campus_sentado
     xpos 1580
 
 label joice_tintas:
-    $ renpy.dynamic("jt_hora", "jt_disponivel", "jt_cor", "rw_audio_story")
+    $ renpy.dynamic("jt_hora", "jt_disponivel", "jt_cor", "jt_mudou", "rw_audio_story")
     $ rw_audio_story = "joice_semana_tintas"
     $ tintas_convites += 1
     # A hora vale só aqui: o relógio da semana não anda.
@@ -61,9 +62,9 @@ label joice_tintas_mesa:
         show joice mesa_positive at tintas_ao_lado
         joice "Deixa que eu misturo o resto. Fica aí me fazendo companhia, que já ajuda."
     $ cam25_foco(0.66, 0.32, z=1.08, t=2.0)
-    $ jt_cor = joice_cor()
+    $ jt_cor, jt_mudou = joice_cor(), False
     if jt_cor:
-        # Você já respondeu no ateliê dela: ela lembra, em vez de perguntar outra vez.
+        # Você já respondeu no ateliê dela: ela lembra, e só pergunta outra vez se você quiser trocar.
         $ jt_cor = __(TINTAS_NOMES[jt_cor])
         show joice mesa_positive at tintas_ao_lado
         joice "E esse tubo aqui eu não misturo com nada. É [jt_cor]. A sua cor, lembra?"
@@ -72,7 +73,10 @@ label joice_tintas_mesa:
                 joice "Ué, claro. Aniversário eu esqueço. Cor, não."
             "O que você vai fazer com ele?":
                 joice "Nada. Guardar. Por enquanto."
-    else:
+            "Mudei de ideia desde aquele dia.":
+                $ jt_mudou = True
+                joice "Ih, pode isso? Pode, vai. Cor não é tatuagem."
+    if jt_mudou or not jt_cor:
         show joice mesa_thinking at tintas_ao_lado
         menu (tipo="conversa"):
             joice "Agora me fala uma coisa. Se fosse pra escolher uma cor só, a sua. Qual?"
@@ -92,7 +96,14 @@ label joice_tintas_mesa:
                 $ tintas_cor = "rosa"
                 show joice mesa_positive at tintas_ao_lado
                 joice "Rosa? Olha só. Essa eu não esperava, e gostei."
-            "Não sei escolher uma só":
+            "{image=tinta_marrom} Marrom":
+                $ tintas_cor = "marrom"
+                show joice mesa_positive at tintas_ao_lado
+                joice "Marrom! Ninguém escolhe marrom. Coitado do tubo, tá cheio até a tampa."
+            "Pensando bem, fica a mesma" if jt_mudou:
+                show joice mesa_positive at tintas_ao_lado
+                joice "Então fica. O tubo nem chegou a sair da minha mão."
+            "Não sei escolher uma só" if not jt_mudou:
                 show joice mesa_neutral at tintas_ao_lado
                 joice "Tudo bem. Eu também mudo toda semana."
         if tintas_cor:

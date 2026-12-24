@@ -6,17 +6,18 @@
 # encontro (ENCONTRO_LOOKS, em data/namoro.rpy); quem não responde encontra o casual preto.
 # "Deixar com Joice" (ou Esc) sai do jogo sem perda, e a conversa segue igual.
 
-default tintas_cor = None  # "amarelo", "vermelho", "azul" ou "rosa"
+default tintas_cor = None  # "amarelo", "vermelho", "azul", "rosa" ou "marrom"
 default tintas_feita = False
 default tintas_convites = 0
 
 init 1 python:
     # Mesmo ponto em que o notebook começa a mostrar quanto falta para o convite.
     TINTAS_AFINIDADE = 4
-    TINTAS_TUBOS = ("amarelo", "vermelho", "azul", "branco")
+    TINTAS_TUBOS = ("amarelo", "vermelho", "azul", "branco", "marrom")
     TINTAS_NOMES = {
-        "amarelo": _("amarelo"), "vermelho": _("vermelho"), "azul": _("azul"), "rosa": _("rosa"), "branco": _("branco"),
+        "amarelo": _("amarelo"), "vermelho": _("vermelho"), "azul": _("azul"), "rosa": _("rosa"), "branco": _("branco"), "marrom": _("marrom"),
         "verde": _("verde"), "laranja": _("laranja"), "roxo": _("roxo"), "azul_claro": _("azul-claro"), "amarelo_claro": _("amarelo-claro"),
+        "mostarda": _("mostarda"), "tijolo": _("tijolo"), "cinza": _("cinza"), "bege": _("bege"),
     }
     TINTAS_PEDIDAS = ("verde", "laranja", "rosa")
     # Os dois tubos: (o que sai, o que ela diz).
@@ -27,6 +28,10 @@ init 1 python:
         frozenset(("vermelho", "azul")): ("roxo", _("“Roxo! Ninguém pediu, e eu já amei.”")),
         frozenset(("azul", "branco")): ("azul_claro", _("“Esse é o céu de dez da manhã.”")),
         frozenset(("amarelo", "branco")): ("amarelo_claro", _("“Parece manteiga. Agora fiquei com fome.”")),
+        frozenset(("amarelo", "marrom")): ("mostarda", _("“Mostarda. Todo sofá de vó já foi dessa cor.”")),
+        frozenset(("vermelho", "marrom")): ("tijolo", _("“Tijolo. Dá pra pintar um muro inteiro com isso.”")),
+        frozenset(("azul", "marrom")): ("cinza", _("“Cinza! Da cor da minha jaqueta. Nem eu sabia que saía daí.”")),
+        frozenset(("branco", "marrom")): ("bege", _("“Café com leite. Mais leite que café.”")),
     }
 
     def tintas_pode():
@@ -54,10 +59,11 @@ init 1 python:
 
     def tintas_tom(cor):
         """A cor de um tubo ou de uma mistura. O branco entra em dobro para clarear de verdade."""
-        for tubos, (nome, _fala) in TINTAS_MISTURAS.items():
-            if nome == cor and cor != "rosa":
-                return atelie_mistura(sorted(tubos) + (["branco"] if "branco" in tubos else []))
-        return atelie_mistura([cor])
+        tubos = next((sorted(t) for t, (nome, _fala) in TINTAS_MISTURAS.items() if nome == cor and cor != "rosa"), [cor])
+        if len(tubos) == 2 and "branco" in tubos:
+            tubos = tubos + ["branco"]
+        # O ateliê não tem marrom: aqui ele é ocre com um pouco de preto, e cada tubo vale quatro gotas.
+        return atelie_mistura([g for t in tubos for g in (["ocre"] * 3 + ["preto"] if t == "marrom" else [t] * 4)])
 
     def tintas_peca(nome, cor, tamanho):
         return Transform("images/evolucao/portfolio/tinta_%s.webp" % nome, matrixcolor=TintMatrix(cor), xysize=tamanho, fit="contain")
@@ -113,8 +119,8 @@ screen joice_tintas_tela():
             color "#3b1f2a"
             size (tam + 4)
     hbox:
-        pos (70, 780)
-        spacing 20
+        pos (70, 800)
+        spacing 15
         for tubo in TINTAS_TUBOS:
             $ dentro = tubo in m["gotas"] and not saiu
             button:
@@ -122,11 +128,11 @@ screen joice_tintas_tela():
                 background Solid("#ffe2a0" if dentro else "#fffdf6")
                 hover_background Solid("#f7b4cb")
                 padding (10, 10)
-                xysize (290, 270)
+                xysize (232, 230)
                 sensitive not fim
                 alt __("Pôr {cor} na tigela").format(cor=__(TINTAS_NOMES[tubo]))
                 action Function(tintas_gota, m, tubo)
-                add tintas_peca("tubo", tintas_tom(tubo), (270, 190)) xalign 0.5
+                add tintas_peca("tubo", tintas_tom(tubo), (212, 150)) align (0.5, 0.35)
                 text __(TINTAS_NOMES[tubo]).capitalize() color "#3b1f2a" size (tam + 2) bold True align (0.5, 1.0)
     $ fala = saiu[1] if saiu else _("“Esse já está aí. Escolhe outro para misturar.”") if m["repetiu"] else _("“Isso. Agora mais um.”") if m["gotas"] else _("“São dois tubos por vez, que a tigela é pequena.”")
     use pagina_lado(_("O que ainda não secou"), _("Joice quer salvar as tintas antes que sequem. Misture dois tubos por vez até achar as três cores que ela precisa."),

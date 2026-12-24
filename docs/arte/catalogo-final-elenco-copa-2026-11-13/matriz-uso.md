@@ -335,6 +335,8 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/beijo_azul_abertos.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/beijo_cinema.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/beijo_cinema_abertos.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_marrom.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_marrom_abertos.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/beijo_passeio.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/beijo_passeio_abertos.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/beijo_preto.png | CG /  |  | seletor dinâmico identificado |  |
@@ -349,23 +351,28 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/copa_aterro_revisao_noite.png | CG / aterro |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_casa_amarelo.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_casa_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_casa_marrom.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_casa_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_casa_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_casa_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_cinema.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_cinema_amarelo.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_cinema_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_cinema_marrom.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_cinema_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_cinema_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_mostra.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_mostra_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_mostra_marrom.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_mostra_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_mostra_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_mostra_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_marrom.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_noite.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_noite_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_noite_marrom.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_noite_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_noite_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_noite_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
@@ -374,12 +381,14 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/encontro_orla_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_praca.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_praca_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_praca_marrom.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_praca_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_praca_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_praca_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_sim.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_sim_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_sim_cinema.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_sim_marrom.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_sim_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_sim_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_sonia.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
@@ -702,6 +711,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/joice/cafe_positive.png | personagem / casa_joice, galeria, orla, praca_campus | joice cafe_positive | seletor dinâmico identificado |  |
 | game/images/characters/joice/campus_caring.png | personagem / casa_joice, galeria, orla, praca_campus | campus_caring, joice campus_caring | seletor dinâmico identificado |  |
 | game/images/characters/joice/campus_laugh.png | personagem / casa_joice, galeria, orla, praca_campus | campus_laugh, joice campus_laugh | seletor dinâmico identificado |  |
+| game/images/characters/joice/campus_livre_neutral.png | personagem / casa_joice, galeria, orla, praca_campus | joice campus_livre_neutral | seletor dinâmico identificado |  |
+| game/images/characters/joice/campus_livre_positive.png | personagem / casa_joice, galeria, orla, praca_campus | joice campus_livre_positive | seletor dinâmico identificado |  |
+| game/images/characters/joice/campus_livre_thinking.png | personagem / casa_joice, galeria, orla, praca_campus | joice campus_livre_thinking | seletor dinâmico identificado |  |
 | game/images/characters/joice/campus_neutral.png | personagem / casa_joice, galeria, orla, praca_campus | campus_neutral, joice campus_neutral | seletor dinâmico identificado |  |
 | game/images/characters/joice/campus_positive.png | personagem / casa_joice, galeria, orla, praca_campus | campus_positive, joice campus_positive | seletor dinâmico identificado |  |
 | game/images/characters/joice/campus_thinking.png | personagem / casa_joice, galeria, orla, praca_campus | campus_thinking, joice campus_thinking | seletor dinâmico identificado |  |
