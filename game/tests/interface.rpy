@@ -115,6 +115,8 @@ testsuite interface:
         $ decisao("rw_d1", True)
         $ inventario.append("medalha_estudioso")
         run Jump("scene_epilogo_conquistas_final")
+        advance until screen "choice"
+        click "Agradecer e guardar o plano"
         advance until screen "epilogo_quarto"
         assert eval projeto_avaliar("saude")["status"] == "nao_avaliado"
         # O resumo é consulta do notebook no quarto final.
@@ -122,6 +124,10 @@ testsuite interface:
         pause until screen "epilogo_painel"
         click id "epi_resumo"
         pause until screen "resumo_rota"
+        click id "retro_avancar"
+        pause 0.1
+        click id "retro_avancar"
+        pause until eval renpy.get_widget("resumo_rota", "resumo_registros") is not None
         assert eval "1 de 8" in renpy.get_widget("resumo_rota", "resumo_registros").text[0]
         assert eval [a["id"] for a in route_achievements() if achievement_unlocked(a)] == ["medalha_estudioso"]
         keysym "K_PAGEDOWN"

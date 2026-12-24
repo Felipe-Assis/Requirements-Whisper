@@ -148,6 +148,8 @@ testsuite inspecao:
         $ decisao("rw_insp_d2", False)
         $ escritas["rw_insp"] = {"req": "x", "crit": "y", "checks": 4, "status": "confirmado"}
         run Jump("scene_epilogo_conquistas_final")
+        advance until screen "choice"
+        click "Agradecer e guardar o plano"
         advance until screen "epilogo_quarto"
         click id "epi_notebook"
         pause until screen "epilogo_painel"

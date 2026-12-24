@@ -416,7 +416,6 @@ init python:
         }
 
     config.overlay_screens.append("energia_hud")
-    config.overlay_screens.append("im_resumo_epilogo")
 
 
 # ---------------- estilos ----------------
@@ -1130,24 +1129,10 @@ screen energia_hud():
 
 
 screen im_resumo_tempo_livre():
-    # Linha do tempo livre para o resumo do epílogo. Pode ser usada dentro de
-    # resumo_rota (use im_resumo_tempo_livre); até lá, im_resumo_epilogo a
-    # mostra por cima, no canto livre do painel.
+    # Linha do tempo livre no quadro de números da retrospectiva (finais_tela.rpy).
     $ tl = tempo_livre_resumo()
     vbox:
         spacing 2
         text _("Tempo livre: mentoria {a} de {b} · pistas {p} (usadas {u}) · extras {e} de {t}").format(
             a=tl["mentoria"][0], b=tl["mentoria"][1], p=tl["pistas"], u=tl["pistas_usadas"],
-            e=tl["extras"][0], t=tl["extras"][1]) style "nb_dica" size 20
-        if tl["conquistas"]:
-            text _("Do tempo livre: {lista}").format(lista=", ".join(tl["conquistas"])) style "nb_dica" size 20 color gui.accent_color
-
-
-screen im_resumo_epilogo():
-    zorder 111
-    if renpy.get_screen("resumo_rota") and im_houve_tempo_livre():
-        fixed:
-            pos (260, 930)
-            xsize 1050
-            fit_first True
-            use im_resumo_tempo_livre
+            e=tl["extras"][0], t=tl["extras"][1]) style "nb_dica" size epi_tam(22)

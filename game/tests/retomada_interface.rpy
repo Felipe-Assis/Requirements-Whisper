@@ -110,7 +110,7 @@ testsuite retomada_interface:
         $ st_decidir("st_d17_exclusao", True)
         $ st_checar_conquistas()
         assert eval st_conq_guardiao == (not apoio)
-        run Show("resumo_rota")
+        run Show("resumo_rota", inicio="numeros")
         pause until screen "resumo_rota"
         pause 1.0
         assert eval (renpy.get_widget("resumo_rota", "resumo_nota_apoio") is not None) == apoio
