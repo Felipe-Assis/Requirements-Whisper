@@ -186,6 +186,20 @@ init 7 python:
             return g1_pe(980, 0.74)
         return campus_enquadramento()
 
+    def joice_sofa_save_antigo():
+        """Save feito com ela na frente do sofá: ao carregar, vai para o assento."""
+        if store.joice_lugar != "sofa" or not renpy.showing("joice", layer="master"):
+            return
+        antes = renpy.get_at_list("joice", layer="master") or []
+        antigo = [getattr(getattr(t, "context", None), "context", {}) == {"x": 720, "y": 873, "z": 0.62} for t in antes]
+        if any(antigo):
+            pose = ("joice",) + renpy.get_attributes("joice", layer="master")
+            # Sem tirar antes, ela herdaria o zoom antigo.
+            renpy.hide("joice")
+            renpy.show(pose, at_list=[joice_enquadramento() if a else t for a, t in zip(antigo, antes)])
+
+    config.after_load_callbacks.append(joice_sofa_save_antigo)
+
     def joice_aproxima():
         """O momento em que a conversa pesa: mais perto, com o fundo fora de foco."""
         if store.joice_lugar:

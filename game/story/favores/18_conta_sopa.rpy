@@ -81,7 +81,7 @@ init python:
 
     SOPA_GUTO, SOPA_JOICE = (912, 1646, 1.0), (1540, 1240, 0.80)
 
-    def sopa_mesa(guto, joice, rafa=False):
+    def sopa_mesa(guto, joice=None, rafa=False):
         """Corta para a mesa. A transição é corte_g1: as mesmas pessoas mudam de pose."""
         trio_tela()
         g2_some()
