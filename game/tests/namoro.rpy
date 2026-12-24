@@ -466,6 +466,7 @@ testsuite namoro:
 # Os seis lugares, da chegada à ilustração do "sim": roupa, hora e quadro combinam.
 testsuite namoro_lugares:
     before testcase:
+        $ del cg_guarda_disparos[:]
         python hide:
             renpy._rw_nm_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions)
             _preferences.text_cps = 0
@@ -515,8 +516,33 @@ testsuite namoro_lugares:
             pause 0.8
             screenshot rw_insp.cap("nm_sim_" + programa)
         click id "choice_opcao_0"
+        # O desenho é entregue ainda sob o poste: a ilustração da noite fica, e o dia não volta.
+        advance until "O desenho vai para a parede do seu quarto."
+        assert eval cg_ativa == {"cinema": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(programa, "encontro_sim")
+        assert eval renpy.showing("black") and not renpy.showing("joice")
+        if eval rw_namoro.CAPTURA:
+            pause 0.5
+            screenshot rw_insp.cap("nm_desenho_" + programa)
         advance until "Fim do teste do encontro."
         assert eval namorando() and cg_ativa is None and show_clock
+        assert eval cg_guarda_disparos == []
+
+    # Três respostas longas na pendência: a lista fica abaixo do rosto dela.
+    testcase pendencia_deixa_o_rosto_livre:
+        parameter programa = ["praca", "orla", "orla_noite", "cinema", "casa", "mostra"]
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_namoro.base("saude")
+        $ rw_namoro.historico("esquecido")
+        $ encontro_marcado = {"programa": programa, "hora": ENCONTRO_PROGRAMAS[programa]["horas"][0], "objeto": "nada", "semana": 6}
+        $ renpy.pop_call()
+        run Jump("rw_namoro_encontro")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until eval any("prometi e não voltei" in c for c in rw_namoro_menu())
+        pause 0.8
+        if eval rw_namoro.CAPTURA:
+            screenshot rw_insp.cap("nm_pendencia_" + programa, maior)
 
 label rw_namoro_quarto:
     scene bg quarto_noite

@@ -1614,42 +1614,42 @@
     "text": "Engraçado. A gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:266"
+    "source": "game/story/favores/22_um_convite.rpy:271"
   },
   {
     "character": "joice",
     "text": "Defendi o banco com a minha vida. Um senhor quase ganhou de mim. Café?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:247"
+    "source": "game/story/favores/22_um_convite.rpy:252"
   },
   {
     "character": "joice",
     "text": "Trouxe mate. O seu é o que eu não provei. Quer dizer, provei só um pouquinho.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:250"
+    "source": "game/story/favores/22_um_convite.rpy:255"
   },
   {
     "character": "joice",
     "text": "Eles estão ali. Eu não olhei. Vim esperar você para ter coragem.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
-    "source": "game/story/favores/22_um_convite.rpy:262"
+    "source": "game/story/favores/22_um_convite.rpy:267"
   },
   {
     "character": "joice",
     "text": "Pera. 'Então tá' é uma resposta horrível. Sim. Quero. Muito.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:293"
+    "source": "game/story/favores/22_um_convite.rpy:179"
   },
   {
     "character": "joice",
     "text": "Errei o ângulo. Eu, que vivo de ângulo.",
     "reaction": "risada_aberta",
     "reason": "Ri do beijo torto.",
-    "source": "game/story/favores/22_um_convite.rpy:301"
+    "source": "game/story/favores/22_um_convite.rpy:306"
   },
   {
     "character": "joice",
@@ -1663,27 +1663,27 @@
     "text": "Par de amizade. Gostei. Tem carteirinha?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:193"
+    "source": "game/story/favores/22_um_convite.rpy:201"
   },
   {
     "character": "joice",
     "text": "Isso foi um sim muito bem desenhado.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:423"
+    "source": "game/story/favores/22_um_convite.rpy:437"
   },
   {
     "character": "joice",
     "text": "Eu pensei nisso também. E acho que a gente é muito bom nessa amizade. Não quero trocar uma coisa certa por uma que eu ainda não sei.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
-    "source": "game/story/favores/22_um_convite.rpy:184"
+    "source": "game/story/favores/22_um_convite.rpy:192"
   },
   {
     "character": "joice",
     "text": "Com calma é a minha velocidade preferida. Depois de 'atrasada'.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:189"
+    "source": "game/story/favores/22_um_convite.rpy:197"
   }
 ]

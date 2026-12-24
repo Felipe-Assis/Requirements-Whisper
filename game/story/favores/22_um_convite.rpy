@@ -175,7 +175,15 @@ label encontro_joice:
         "Gosto de ser seu par de amizade.":
             $ ej_fim = "par"
     if ej_fim == "namoro":
-        call encontro_sim(ej_roupa) from _encontro_sim
+        joice "Então tá."
+        joice "Pera. 'Então tá' é uma resposta horrível. Sim. Quero. Muito."
+        "{i}Ninguém quer ser a primeira pessoa a ir embora. Já é noite quando vocês param embaixo de um poste, a meio caminho de tudo.{/i}"
+        # Uma ilustração não atravessa label (cg_guarda_de_label): esta sai para o escuro, e o dia sai junto.
+        $ g1_escurece()
+        $ cam25_sai(0)
+        scene black
+        $ cg_retirar()
+        call encontro_sim(ej_roupa, ej_lembrancas) from _encontro_sim
     elif ej_fim == "calma":
         joice "Eu gosto dessa ideia. E quero chegar nela sem pular página."
         joice "A gente ainda se conhece pouco fora do celular. Me chama para mais um? Eu escolho a comida, você escolhe o resto."
@@ -192,19 +200,16 @@ label encontro_joice:
         $ ej_fim = "amizade"
         joice "Par de amizade. Gostei. Tem carteirinha?"
         joice "Eu também gosto da gente assim. E olha: hoje continua valendo como um dia ótimo."
-    $ encontro_encerrar(ej_fim, ej_lembrancas)
-    if ej_fim == "namoro":
-        $ favor_entregar("convite_joice", "convite_desenho")
-        if favor_item_destino("convite_desenho", "quarto"):
-            "{i}O desenho vai para a parede do seu quarto. Também dá para levar na mochila.{/i}"
-        else:
-            "{i}O desenho fica na mochila, entre duas folhas, até sobrar um lugar na parede do quarto.{/i}"
+    if ej_fim != "namoro":
+        $ encontro_encerrar(ej_fim, ej_lembrancas)
     $ g1_escurece()
-    $ cg_retirar()
     $ cam25_sai(0)
-    hide joice
-    scene black
-    with dissolve
+    if cg_ativa:
+        scene black
+        $ cg_retirar()
+    else:
+        scene black
+        with dissolve
     $ game_hour, game_minute, show_clock = ej_hora
     $ set_available("all")
     $ disponivel_joice = True
@@ -287,16 +292,16 @@ label encontro_atividade(programa, roupa):
     joice "[_return]"
     return
 
-label encontro_sim(roupa):
+label encontro_sim(roupa, lembrancas):
     $ renpy.dynamic("es_cg")
-    joice "Então tá."
-    joice "Pera. 'Então tá' é uma resposta horrível. Sim. Quero. Muito."
-    "{i}Ninguém quer ser a primeira pessoa a ir embora. Já é noite quando vocês param embaixo de um poste, a meio caminho de tudo.{/i}"
     $ es_cg = {"celebracao": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(roupa, "encontro_sim")
     if cg_disponivel(es_cg):
         # A roupa do quadro é a do encontro.
-        $ g1_escurece(es_cg)
         $ cg_mostrar(es_cg)
+    else:
+        scene bg favor_praca_noite
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(980, 0.62)])
+        with dissolve
     "{i}Ela chega perto, pergunta com os olhos e espera. O beijo é curto e um pouco torto.{/i}"
     joice "Errei o ângulo. Eu, que vivo de ângulo."
     menu (tipo="conversa"):
@@ -306,6 +311,15 @@ label encontro_sim(roupa):
             joice "Ai. Essa eu vou ter que desenhar."
     "{i}Antes de se despedir, ela tira do bolso uma folha de caderno dobrada e entrega.{/i}"
     joice "Fiz enquanto você não olhava. É a gente. Minha mão tremeu nessa linha, e eu não vou consertar."
+    $ encontro_encerrar("namoro", lembrancas)
+    $ favor_entregar("convite_joice", "convite_desenho")
+    if favor_item_destino("convite_desenho", "quarto"):
+        "{i}O desenho vai para a parede do seu quarto. Também dá para levar na mochila.{/i}"
+    else:
+        "{i}O desenho fica na mochila, entre duas folhas, até sobrar um lugar na parede do quarto.{/i}"
+    $ g1_escurece()
+    $ cg_retirar()
+    hide joice
     return
 
 

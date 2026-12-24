@@ -769,12 +769,12 @@ joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;352;;show por tag
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;369;;show por tag literal;show joice quadro_neutral at planos_pessoa(560, 1143, 0.42)
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;402;;show por tag literal;show joice quadro_positive
 joice;game/story/favores/22_um_convite.rpy;encontro_oferecer;61;if encontro_marcado;show por tag literal;show joice portrait at retrato_remoto
-joice;game/story/favores/22_um_convite.rpy;namoro_bom_dia;333;;show por tag literal;show joice portrait at retrato_remoto
-npc_roommate;game/story/favores/22_um_convite.rpy;namoro_bom_dia;344;;show por tag literal;show npc_roommate base_positive at center_zoom
-developer_requirements;game/story/favores/22_um_convite.rpy;namoro_equipe;368;"if ne_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
-st_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;371;"elif ne_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
-co_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;374;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
-joice;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;398;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/22_um_convite.rpy;namoro_bom_dia;347;;show por tag literal;show joice portrait at retrato_remoto
+npc_roommate;game/story/favores/22_um_convite.rpy;namoro_bom_dia;358;;show por tag literal;show npc_roommate base_positive at center_zoom
+developer_requirements;game/story/favores/22_um_convite.rpy;namoro_equipe;382;"if ne_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
+st_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;385;"elif ne_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
+co_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;388;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
+joice;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;412;;show por tag literal;show joice portrait at retrato_remoto
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;36;;show por tag literal;show developer_quality positive at g2_oficina_corredor
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;46;;show por tag literal;show developer_quality positive at g2_oficina_perto
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;52;;show por tag literal;show developer_quality thinking
