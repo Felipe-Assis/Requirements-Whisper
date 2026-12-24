@@ -227,7 +227,8 @@ label encontro_lugar(programa, roupa):
             scene bg favor_praca_manha
         else:
             scene bg favor_praca_tarde
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1240, 0.34, 980, 0.62)])
+        # Mais perto do que nos outros lugares: no plano aberto da praça, a lista de respostas cobre o rosto.
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_chega(1240, 864, 0.34, 980, 1425, 0.86) if persistent.vida_movimento else planos_pessoa(980, 1425, 0.86)])
     elif programa == "orla":
         scene bg favor_orla_tarde
         $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])

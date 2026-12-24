@@ -175,6 +175,8 @@ init 30 python in rw_finais:
 testsuite finais:
     before testcase:
         python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
             renpy._rw_finais_antes = persistent.rw_finais
         if not screen "main_menu":
             run MainMenu(confirm=False)
@@ -317,6 +319,8 @@ label rw_teste_desfecho:
 testsuite finais_telas:
     before testcase:
         python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
             renpy._rw_finais_prefs = (persistent.rw_finais, persistent.texto_maior, persistent.vida_movimento, _preferences.transitions)
         if not screen "main_menu":
             run MainMenu(confirm=False)

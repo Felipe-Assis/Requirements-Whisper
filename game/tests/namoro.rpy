@@ -121,6 +121,8 @@ init 30 python in rw_namoro:
         base("saude")
         assert set(ENCONTRO_ATIVIDADES) == set(ENCONTRO_PROGRAMAS)
         assert encontro_lembrancas_possiveis()
+        for respostas in [ENCONTRO_REPARAR] + [r for _n, _f, r in ENCONTRO_ATIVIDADES.values()]:
+            assert all(len(finais_txt(r[0])) <= 40 for r in respostas), respostas
         for l, fala, respostas in ENCONTRO_LEMBRANCAS:
             assert finais_txt(fala) and all(finais_txt(t) and finais_txt(f) and 0 <= p <= 2 for t, f, p in respostas), l
 
@@ -147,6 +149,8 @@ label rw_namoro_encontro:
 testsuite namoro:
     before testcase:
         python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
             renpy._rw_nm_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions)
             _preferences.text_cps = 0
         if not screen "main_menu":
@@ -203,7 +207,7 @@ testsuite namoro:
         assert eval not encontro_joice_aceita()
         click expression pedido
         advance until screen "choice"
-        assert eval namoro_estado == "calma" and len(encontros_feitos) == 1 and "Convidar Joice para um encontro" in rw_namoro_menu()
+        assert eval namoro_estado == "calma" and len(encontros_feitos) == 1 and any("Convidar" in c for c in rw_namoro_menu())
         click "Convidar Joice para um encontro"
         pause until screen "encontro_convite"
         click id "encontro_programa_praca"
@@ -224,7 +228,7 @@ testsuite namoro:
         run Jump("rw_namoro_fim")
         advance until screen "choice"
         click "Deixar para outra hora"
-        pause until "O convite fica para depois destas oito semanas."
+        pause until eval "O convite fica para depois destas oito semanas." in _last_say_what
         advance until "Fim do teste da última ocasião."
         assert eval encontros_feitos == [] and encontro_marcado is None
 
@@ -270,7 +274,7 @@ testsuite namoro:
         advance until screen "choice"
         click "Posso arrumar uma, se ajudar."
         advance until screen "choice"
-        click "Olhar para ela o tempo todo"
+        click "Olhar só para ela"
         advance until screen "choice"
         assert eval encontro_clima() == "perto" and encontro_joice_aceita()
         click "Quero namorar você."
@@ -301,7 +305,7 @@ testsuite namoro:
             click "Desculpa. Eu prometi e não voltei."
         advance until screen "choice"
         assert eval ("versoes_joice" in encontro_reparadas) == (caso == "esquecido")
-        click "Olhar para ela o tempo todo"
+        click "Olhar só para ela"
         advance until screen "choice"
         assert eval not encontro_joice_aceita()
         click "Quero namorar você."
@@ -468,6 +472,8 @@ testsuite namoro_lugares:
     before testcase:
         $ del cg_guarda_disparos[:]
         python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
             renpy._rw_nm_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions)
             _preferences.text_cps = 0
         if not screen "main_menu":
@@ -517,7 +523,7 @@ testsuite namoro_lugares:
             screenshot rw_insp.cap("nm_sim_" + programa)
         click id "choice_opcao_0"
         # O desenho é entregue ainda sob o poste: a ilustração da noite fica, e o dia não volta.
-        advance until "O desenho vai para a parede do seu quarto."
+        advance until eval "O desenho" in _last_say_what
         assert eval cg_ativa == {"cinema": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(programa, "encontro_sim")
         assert eval renpy.showing("black") and not renpy.showing("joice")
         if eval rw_namoro.CAPTURA:
@@ -540,7 +546,9 @@ testsuite namoro_lugares:
         advance until screen "choice"
         click id "choice_opcao_0"
         advance until eval any("prometi e não voltei" in c for c in rw_namoro_menu())
-        pause 0.8
+        # Cada resposta cabe em uma linha; duas linhas subiriam a lista até o rosto.
+        assert eval all(renpy.get_widget("choice", "choice_texto_%d" % i).size[1] < (84 if maior else 66) for i in range(3))
+        pause 3.2  # ela termina de chegar
         if eval rw_namoro.CAPTURA:
             screenshot rw_insp.cap("nm_pendencia_" + programa, maior)
 

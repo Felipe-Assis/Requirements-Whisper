@@ -1614,28 +1614,28 @@
     "text": "Engraçado. A gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
-    "source": "game/story/favores/22_um_convite.rpy:271"
+    "source": "game/story/favores/22_um_convite.rpy:272"
   },
   {
     "character": "joice",
     "text": "Defendi o banco com a minha vida. Um senhor quase ganhou de mim. Café?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:252"
+    "source": "game/story/favores/22_um_convite.rpy:253"
   },
   {
     "character": "joice",
     "text": "Trouxe mate. O seu é o que eu não provei. Quer dizer, provei só um pouquinho.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:255"
+    "source": "game/story/favores/22_um_convite.rpy:256"
   },
   {
     "character": "joice",
     "text": "Eles estão ali. Eu não olhei. Vim esperar você para ter coragem.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
-    "source": "game/story/favores/22_um_convite.rpy:267"
+    "source": "game/story/favores/22_um_convite.rpy:268"
   },
   {
     "character": "joice",
@@ -1649,7 +1649,7 @@
     "text": "Errei o ângulo. Eu, que vivo de ângulo.",
     "reaction": "risada_aberta",
     "reason": "Ri do beijo torto.",
-    "source": "game/story/favores/22_um_convite.rpy:306"
+    "source": "game/story/favores/22_um_convite.rpy:307"
   },
   {
     "character": "joice",
@@ -1670,7 +1670,7 @@
     "text": "Isso foi um sim muito bem desenhado.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
-    "source": "game/story/favores/22_um_convite.rpy:437"
+    "source": "game/story/favores/22_um_convite.rpy:438"
   },
   {
     "character": "joice",
