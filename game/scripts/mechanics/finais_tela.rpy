@@ -454,6 +454,7 @@ screen resumo_rota(consulta=False, inicio="semanas"):
     add Solid(RETRO_NOITE)
     if nome != "ranking" or not finais_cg("carreira"):
         add retro_fundo()
+        add Solid("#0c1216a0")
 
     # Quadros diferentes são telas diferentes: a entrada recomeça a cada avanço.
     fixed:

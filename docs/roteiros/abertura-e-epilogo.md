@@ -208,12 +208,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `finais_desfecho` · `if fd_carreira == "correcao"` · linha 40 | Perguntar por onde começar | `fd_a = finais_txt(FINAIS_RESPOSTAS["comecar"][fd_rota])` |
 | `finais_desfecho` · `else` · linha 44 | Aceitar na hora | `fd_a = finais_txt(FINAIS_RESPOSTAS["sim"][fd_rota])` |
 | `finais_desfecho` · `else` · linha 46 | Pedir uns dias para pensar | `fd_a = finais_txt(FINAIS_RESPOSTAS["pensar"][fd_rota])` |
-| `finais_fim_de_tarde` · `if vida == "turma"` · linha 117 | Contar a melhor história das oito semanas | Resposta: npc_roommate "Essa eu já ouvi pela metade. Conta de novo, que agora tem público." |
-| `finais_fim_de_tarde` · `if vida == "turma"` · linha 119 | Perguntar da semana de cada um | Resposta: npc_roommate "Viu? É por isso que todo mundo veio. E é por isso que vai faltar arroz." |
-| `finais_fim_de_tarde` · `if vida == "joice_namoro"` · linha 135 | Contar tudo, sem resumir | Resposta: joice "Eu desenhei enquanto você falava. Ficou com cara de quem descansou. Demorou oito semanas." |
-| `finais_fim_de_tarde` · `if vida == "joice_namoro"` · linha 137 | Dizer que antes você quer só ficar ali | Resposta: joice "Pode. A gente começa pelo silêncio. O resto do mundo espera cinco minutos." |
-| `finais_fim_de_tarde` · `else` · linha 149 | Desenhar o crachá que você devolveu | Resposta: joice "Parece um pão de forma com foto. Adorei. Assina embaixo." |
-| `finais_fim_de_tarde` · `else` · linha 151 | Desenhar o banco da praça | Resposta: joice "Você esqueceu uma perna. Deixa. Agora ele tem personalidade." |
+| `finais_fim_de_tarde` · `if vida == "turma"` · linha 120 | Contar a melhor história das oito semanas | Resposta: npc_roommate "Essa eu já ouvi pela metade. Conta de novo, que agora tem público." |
+| `finais_fim_de_tarde` · `if vida == "turma"` · linha 122 | Perguntar da semana de cada um | Resposta: npc_roommate "Viu? É por isso que todo mundo veio. E é por isso que vai faltar arroz." |
+| `finais_fim_de_tarde` · `if vida == "joice_namoro"` · linha 138 | Contar tudo, sem resumir | Resposta: joice "Eu desenhei enquanto você falava. Ficou com cara de quem descansou. Demorou oito semanas." |
+| `finais_fim_de_tarde` · `if vida == "joice_namoro"` · linha 140 | Dizer que antes você quer só ficar ali | Resposta: joice "Pode. A gente começa pelo silêncio. O resto do mundo espera cinco minutos." |
+| `finais_fim_de_tarde` · `else` · linha 152 | Desenhar o crachá que você devolveu | Resposta: joice "Parece um pão de forma com foto. Adorei. Assina embaixo." |
+| `finais_fim_de_tarde` · `else` · linha 154 | Desenhar o banco da praça | Resposta: joice "Você esqueceu uma perna. Deixa. Agora ele tem personalidade." |
 
 </details>
 
@@ -234,24 +234,26 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 52 | `finais_desfecho` | `if fd_cg` |
 | 59 | `finais_desfecho` | `else` |
 | 61 | `finais_desfecho` | `if FINAIS_CARREIRA[fd_carreira]["cg"] == "equipe"` |
-| 63 | `finais_desfecho` | `else` |
-| 65 | `finais_desfecho` | `while fd_frases` |
-| 79 | `finais_fala` | `if rota == "saude"` |
-| 81 | `finais_fala` | `elif rota == "startup"` |
-| 83 | `finais_fala` | `else` |
-| 88 | `finais_pose_feliz` | `if rota == "saude"` |
-| 90 | `finais_pose_feliz` | `elif rota == "startup"` |
-| 92 | `finais_pose_feliz` | `else` |
-| 99 | `finais_fim_de_tarde` | `if vida == "trabalho"` |
-| 105 | `finais_fim_de_tarde` | `if vida == "turma"` |
-| 109 | `finais_fim_de_tarde` | `if ft_cg` |
-| 111 | `finais_fim_de_tarde` | `else` |
-| 126 | `finais_fim_de_tarde` | `if vida == "joice_namoro"` |
-| 128 | `finais_fim_de_tarde` | `if ft_cg` |
-| 130 | `finais_fim_de_tarde` | `else` |
-| 140 | `finais_fim_de_tarde` | `else` |
-| 142 | `finais_fim_de_tarde` | `if ft_cg` |
-| 144 | `finais_fim_de_tarde` | `else` |
+| 62 | `finais_desfecho` | `if fd_rota == "startup"` |
+| 64 | `finais_desfecho` | `else` |
+| 66 | `finais_desfecho` | `else` |
+| 68 | `finais_desfecho` | `while fd_frases` |
+| 82 | `finais_fala` | `if rota == "saude"` |
+| 84 | `finais_fala` | `elif rota == "startup"` |
+| 86 | `finais_fala` | `else` |
+| 91 | `finais_pose_feliz` | `if rota == "saude"` |
+| 93 | `finais_pose_feliz` | `elif rota == "startup"` |
+| 95 | `finais_pose_feliz` | `else` |
+| 102 | `finais_fim_de_tarde` | `if vida == "trabalho"` |
+| 108 | `finais_fim_de_tarde` | `if vida == "turma"` |
+| 112 | `finais_fim_de_tarde` | `if ft_cg` |
+| 114 | `finais_fim_de_tarde` | `else` |
+| 129 | `finais_fim_de_tarde` | `if vida == "joice_namoro"` |
+| 131 | `finais_fim_de_tarde` | `if ft_cg` |
+| 133 | `finais_fim_de_tarde` | `else` |
+| 143 | `finais_fim_de_tarde` | `else` |
+| 145 | `finais_fim_de_tarde` | `if ft_cg` |
+| 147 | `finais_fim_de_tarde` | `else` |
 
 </details>
 
@@ -270,18 +272,18 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 27 | `scene bg compasso_escritorio_tarde_ocupado` |
 | 28 | `show co_mentora neutral at corp_pos(1180, 0.62)` |
 | 58 | `$ cg_mostrar(fd_cg)` |
-| 89 | `show developer_requirements positive` |
-| 91 | `show st_mentora positive` |
-| 93 | `show co_mentora positive` |
-| 100 | `scene bg onibus_tarde` |
-| 106 | `scene bg favor_republica_cozinha_noite` |
-| 110 | `$ cg_mostrar(ft_cg)` |
-| 112 | `show npc_roommate base_positive at center_zoom` |
-| 124 | `scene bg favor_praca_tarde` |
-| 129 | `$ cg_mostrar(ft_cg)` |
-| 131 | `show joice passeio_positive at g1_pe(980, 0.62)` |
-| 143 | `$ cg_mostrar(ft_cg)` |
-| 145 | `show joice passeio_positive at g1_pe(980, 0.62)` |
+| 92 | `show developer_requirements positive` |
+| 94 | `show st_mentora positive` |
+| 96 | `show co_mentora positive` |
+| 103 | `scene bg onibus_tarde` |
+| 109 | `scene bg favor_republica_cozinha_noite` |
+| 113 | `$ cg_mostrar(ft_cg)` |
+| 115 | `show npc_roommate base_positive at center_zoom` |
+| 127 | `scene bg favor_praca_tarde` |
+| 132 | `$ cg_mostrar(ft_cg)` |
+| 134 | `show joice passeio_positive at g1_pe(980, 0.62)` |
+| 146 | `$ cg_mostrar(ft_cg)` |
+| 148 | `show joice passeio_positive at g1_pe(980, 0.62)` |
 
 </details>
 
@@ -298,8 +300,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 33 | `finais_desfecho` | `call finais_pose_feliz(fd_rota) from _finais_pose_a` |
 | 35 | `finais_desfecho` | `call finais_fala(fd_rota, fd_b) from _finais_fala_b` |
 | 48 | `finais_desfecho` | `call finais_fala(fd_rota, fd_a) from _finais_fala_c` |
-| 70 | `finais_desfecho` | `call finais_fim_de_tarde(fd_vida) from _finais_fim_de_tarde` |
-| 73 | `finais_desfecho` | `call screen resumo_rota` |
+| 73 | `finais_desfecho` | `call finais_fim_de_tarde(fd_vida) from _finais_fim_de_tarde` |
+| 76 | `finais_desfecho` | `call screen resumo_rota` |
 
 </details>
 

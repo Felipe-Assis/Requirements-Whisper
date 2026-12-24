@@ -59,7 +59,10 @@ label finais_desfecho:
     else:
         $ cam25_sai(0.8)
     if FINAIS_CARREIRA[fd_carreira]["cg"] == "equipe":
-        "{i}A equipe tinha guardado um bolo na copa. Alguém fez um discurso de uma frase, e ele bastou.{/i}"
+        if fd_rota == "startup":
+            "{i}A equipe tinha escondido uma pizza na copa. Alguém fez um discurso de uma frase, e ele bastou.{/i}"
+        else:
+            "{i}A equipe tinha guardado um bolo na copa. Alguém fez um discurso de uma frase, e ele bastou.{/i}"
     else:
         "{i}Não tem bolo nem discurso. Tem um café passado na hora, o seu caderno em cima da mesa e tempo para conversar.{/i}"
     while fd_frases:
