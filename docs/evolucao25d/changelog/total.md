@@ -4,6 +4,10 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 | Quando (-03) | SHA | O que mudou |
 |---|---|---|
+| 2026-12-24 | `9afe3b9d` | Junte a página O que há de novo, de guia-visual |
+| 2026-12-24 | `c4dbd952` | Junte os objetos assentados, as noites pintadas e a abertura no quarto novo, de cenarios-correcao |
+| 2026-12-24 | `8748b573` | Trate o corte da cidade como passagem pelo escuro na conferência de personagem dobrada |
+| 2026-12-24 | `67a0e2f7` | Registre no changelog a cidade viva, a composição de Joice e a segunda revisão |
 | 2026-12-24 | `626db5b0` | Volte a contar os jogos lúdicos no relatório do piloto automático |
 | 2026-12-24 | `7a6b5935` | Acerte o relógio ao sair da arena em saves que já tinham pago a entrada |
 | 2026-12-24 | `accd8932` | Mantenha a pose de Joice ao levar saves antigos para o sofá e atualize as falas dos testes de planos |
@@ -122,3 +126,5 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - `direcao_cena`, `fachadas_progresso` e `g1_planos` procuravam falas, menus ou horários que o conjunto mudou de propósito. Os testes foram atualizados.
 - As dez falas de `dialogos/ajustes.csv` com redação diferente foram conferidas: nenhuma se perdeu. Varal, sopa (3), entrevistas (2) e risoto (2) mudaram com a reescrita posterior das cenas; as de Mateus e Vinícius entraram, com pequeno acréscimo ou divididas.
 - Clique perdido em teste: `pause until screen X` logo depois de `FileLoad` passa com a tela de antes. Espere um valor que só o save traz.
+- `cenarios-correcao` entrou até `5794206e`. Na conta da sopa ficou a chegada nova de Joice; a tigela que ela devolvia antes não existe mais.
+- `guia-visual` (`8c221480`): a página usa as fotos novas do cartaz, da lanterna, da conta, das camisas e da plaquinha, e não aponta mais para arquivos fora do repositório.
