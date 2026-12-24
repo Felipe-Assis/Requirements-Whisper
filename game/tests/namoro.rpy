@@ -290,15 +290,41 @@ testsuite namoro:
         $ renpy.pop_call()
         run Jump("rw_namoro_semanas")
         advance until screen "choice"
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_casal_%s_bom_dia" % rota)
         click "Bom dia. E servia bem?"
         advance until screen "choice"
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_casal_%s_rafa" % rota)
         click "É a Joice."
         advance until screen "choice"
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_casal_%s_equipe" % rota)
         click "Contar que você está namorando a Joice"
         advance until screen "choice"
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_casal_%s_entrega" % rota)
         click "Como você sabe?"
         advance until "Fim do teste das semanas."
         assert eval namoro_reacoes_vistas == ["bom_dia", "equipe", "entrega"]
+
+    testcase desenho_na_parede_do_quarto:
+        $ rw_namoro.base("startup")
+        $ rw_namoro.historico("presente")
+        $ favor_aceitar("convite_joice")
+        $ favor_entregar("convite_joice", "convite_desenho")
+        assert eval favor_item_destino("convite_desenho", "quarto")
+        $ renpy.pop_call()
+        run Jump("rw_namoro_quarto")
+        pause until screen "say"
+        assert eval any("convite_desenho" in str(peca[0]) for peca in favor_quarto_desenho())
+        if eval rw_namoro.CAPTURA:
+            pause 1.0
+            screenshot rw_insp.cap("nm_quarto")
 
     # Save anterior: sem as variáveis novas, o celular e a semana seguem como antes.
     testcase save_sem_os_campos_novos:
@@ -365,6 +391,11 @@ testsuite namoro_lugares:
         click id "choice_opcao_0"
         advance until "Fim do teste do encontro."
         assert eval namorando() and cg_ativa is None and show_clock
+
+label rw_namoro_quarto:
+    scene bg quarto_noite
+    "Fim do teste do quarto."
+    return
 
 label rw_namoro_semanas:
     call encontro_do_fim_de_semana(5) from _rw_namoro_s5
