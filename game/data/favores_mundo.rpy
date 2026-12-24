@@ -81,7 +81,8 @@ image bg copa_aterro_noite = Transform("images/favores/bg/copa_aterro_noite.png"
 init 5 python:
     FAVORES_SEMANA_INICIAL = 3
     FAVORES_BLOCOS = ("principal", "legado")
-    FAVORES_ORDEM = list(FAVORES)
+    # "Um convite" é combinado pelo celular (logic/namoro.rpy) e não ocupa lugar no mapa.
+    FAVORES_ORDEM = [f for f in FAVORES if f != "convite_joice"]
     FAVORES_COM_JOICE = ("concurso_joice", "campus_avesso", "foto_joice", "versoes_joice", "pagina_joice", "conta_sopa", "camisas", "plaquinha")
     # A continuidade destes dois é uma conversa ("achou um canto para o presente?"), não uma visita
     # reservada: as histórias não oferecem reserva e é ali que o presente vai para o quarto ou a mochila.
@@ -251,6 +252,7 @@ init 5 python:
         "pontes_chave": "voluntariado", "pontes_caderno": "voluntariado", "bento_caderno_campo": "animais",
         "versoes_etiqueta": "versoes_joice", "pagina_peca": "pagina_joice",
         "guto_conta_lapis": "conta_sopa", "danilo_etiqueta_a0": "camisas", "bento_plaquinha_teste": "plaquinha",
+        "convite_desenho": "convite_joice",
     }
     # Só o que é seu e não tem destino reservado pode sair numa troca.
     FAVORES_ITENS_TROCAVEIS = ("passe_colaborador", "amostra_tecido", "cine_cartao_programa",
@@ -304,14 +306,14 @@ init 5 python:
     # O que pode ficar à vista no quarto: objetos próprios com arte. "parede" ou "mesa".
     FAVORES_QUARTO_TIPO = {
         "copa_cartao": "mesa",
-        "foto_joice_moldura": "mesa", "foto_joice_bilhete": "mesa", "varal_impressao": "parede",
+        "foto_joice_moldura": "mesa", "foto_joice_bilhete": "mesa", "varal_impressao": "parede", "convite_desenho": "parede",
         "nara_zine": "mesa", "passe_colaborador": "mesa", "amostra_tecido": "mesa",
         "cine_cartao_programa": "mesa", "academia_cartao": "mesa", "campus_suporte_fotos": "parede",
         "bento_caderno_campo": "mesa", "pontes_caderno": "mesa",
         "versoes_etiqueta": "mesa", "pagina_peca": "mesa",
         "guto_conta_lapis": "mesa", "danilo_etiqueta_a0": "mesa", "bento_plaquinha_teste": "mesa",
     }
-    FAVORES_QUARTO_TAM = {"foto_joice_moldura": (170, 150), "foto_joice_bilhete": (150, 105),
+    FAVORES_QUARTO_TAM = {"convite_desenho": (150, 195), "foto_joice_moldura": (170, 150), "foto_joice_bilhete": (150, 105),
                           "varal_impressao": (140, 95), "campus_suporte_fotos": (140, 95),
                           "cine_cartao_programa": (240, 110)}
     # (x do centro, y do pé, escala) sobre a imagem do quarto em 1920x1080, manhã e noite.

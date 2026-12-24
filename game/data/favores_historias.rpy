@@ -151,6 +151,7 @@ init python:
         "varal_impressao": {"nome": _("Impressão da janela da tarde · Iara"), "tipo": "proprio", "asset": "varal_impressoes", "pasta": "artefatos"},
         "campus_suporte_fotos": {"nome": _("Suporte de papel para três imagens"), "tipo": "proprio", "asset": "campus_suporte_fotos"},
         "campus_camera": {"nome": _("Câmera da oficina do campus"), "tipo": "emprestimo", "asset": "campus_camera"},
+        "convite_desenho": {"nome": _("Desenho que Joice fez de vocês"), "tipo": "proprio", "asset": "convite_desenho"},
         "foto_joice_moldura": {"nome": _("Moldura com retrato privado autorizado"), "tipo": "proprio", "asset": "foto_joice_moldura"},
         "foto_joice_bilhete": {"nome": _("Bilhete de Joice sobre o passeio"), "tipo": "proprio", "asset": "foto_joice_bilhete"},
         "jardim_tigela": {"nome": _("Tigela para entregar no jardim"), "tipo": "transferencia", "asset": "jardim_tigela"},
@@ -290,4 +291,7 @@ init python:
             return _("As camisas das Amendoeiras têm códigos que ninguém vê. Danilo joga com a 23 e diz a quem pergunta que é metade de dez, arredondada com boa vontade.")
         if favor_id == "plaquinha":
             return _("Pingo continua com a plaquinha virada para fora. Na geladeira de Bento há três nomes, e um deles é o seu.")
+        if favor_id == "convite_joice":
+            return (_("Você e Joice começaram a namorar. O desenho que ela fez de vocês ainda tem uma linha torta, e ela não deixa consertar.") if namorando()
+                    else _("Você e Joice saíram juntos e escolheram continuar amigos, sem sumir."))
         return ""

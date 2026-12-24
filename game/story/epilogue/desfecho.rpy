@@ -7,6 +7,7 @@
 # Sem a ilustração do final, a cena segue com o cenário e quem está nele.
 
 label finais_desfecho:
+    call encontro_antes_do_fim from _finais_encontro
     $ renpy.dynamic("fd_rota", "fd_carreira", "fd_vida", "fd_a", "fd_b", "fd_frases", "fd_frase", "fd_relogio", "fd_cg")
     $ fd_rota = current_route()
     $ fd_carreira, fd_vida = finais_carreira(), finais_vida()

@@ -32,7 +32,7 @@ define HUD_FAVOR_CORES = {
     "copa_aterro": "#9A5038",
     "mostra": "#2e6b73", "prova": "#3a5a8c", "concurso_joice": "#c8624d", "feira": "#244d53",
     "jantar": "#713c45", "cineclube": "#34345e", "varal_chuva": "#a8743c", "campus_avesso": "#8a5a2b",
-    "foto_joice": "#4f7fa0", "portfolio": "#64418a", "catalogo": "#954a32", "academia": "#356747",
+    "foto_joice": "#4f7fa0", "convite_joice": "#c2527c", "portfolio": "#64418a", "catalogo": "#954a32", "academia": "#356747",
     "voluntariado": "#2857a2", "animais": "#713f67", "versoes_joice": "#3f6f62", "pagina_joice": "#b5486a",
     "conta_sopa": "#8a4b1f", "camisas": "#6d2438", "plaquinha": "#1f6670",
 }

@@ -550,8 +550,8 @@ init 6 python:
         for item in favores_lista_dados():
             favor_id = item["id"]
             registro = _favor_ler(favor_id)
-            etapas = []
-            for etapa in favor_etapas_ids(favor_id):
+            etapas = encontro_etapas_texto() if favor_id == "convite_joice" else []
+            for etapa in (favor_etapas_ids(favor_id) if favor_id in FAVORES_HISTORIAS else ()):
                 if etapa == "relato" and "relato" not in registro["etapas"]:
                     continue
                 if etapa == "continuidade" and registro["escolhas"].get("acesso") is not True:
