@@ -7,7 +7,8 @@
 
 | Data e hora (-03) | SHA | O quê | Arquivos compartilhados tocados | Pendências |
 |---|---|---|---|---|
-| 2026-12-24 | este commit | catálogo e guia refeitos depois da segunda junção | catálogo e guia gerados: refaça depois da junção | nenhuma |
+| 2026-12-24 | este commit | apaga o celular da mesa na ilustração da abertura (`t1`): na cena ele está no criado-mudo | nenhum | nenhuma |
+| 2026-12-24 | `99ff2728` | catálogo e guia refeitos depois da segunda junção | catálogo e guia gerados: refaça depois da junção | nenhuma |
 | 2026-12-24 | `5794206e` | tira o sol e as sombras de folha de seis fachadas da cidade viva à noite e na chuva (M3, B4, B5) | `game/images/cidade` | nenhuma |
 | 2026-12-24 | `5c1e9b50` | ilustração da abertura (`t1`) e fundo da mesa à noite (`quarto_noite_mesa`) refeitos no quarto novo; bloco, garrafa e lembranças do quarto deitados, com sombra e folga medida (B2) | `favores_mundo.rpy` (`FAVORES_QUARTO_SLOTS` com altura do objeto deitado), `interiores_exploracao.rpy` (o quarto usa `INTERIOR_EXPLORACAO_APOIO`; saiu `INTERIOR_EXPLORACAO_POS`) | nenhuma |
 | 2026-12-24 | `c930eb81` | junção de `evolucao-total` (`21925764`) com o quarto da manhã novo | os cinco arquivos em conflito foram resolvidos à mão | nenhuma |
