@@ -311,7 +311,7 @@ screen choice_selo(t, maior=False):
             text selo["icone"] style "choice_selo_text" color selo["cor"] size (30 if maior else 24) yalign 0.5
             text selo["rotulo"] style "choice_selo_text" color selo["cor"] size (24 if maior else 20) yalign 0.5
 
-screen choice(items, tipo=None, questao=None):
+screen choice(items, tipo=None, questao=None, coluna=None):
     style_prefix "choice"
 
     $ maior = texto_maior_ativo()
@@ -330,13 +330,17 @@ screen choice(items, tipo=None, questao=None):
     ## área, o que jogava a lista para o canto superior esquerdo. Assim ela fica
     ## do tamanho das opções, logo acima da caixa de diálogo. (Sem o
     ## prefixo, xfill/yfill iriam para o side que envolve viewport e barra.)
+    ## coluna=(centro, largura): lista estreita no vão sem rostos. O selo do tipo sai uma vez,
+    ## no alto, para o texto caber sem rolar.
+    $ lados = {"xsize": coluna[1], "left_padding": 24, "right_padding": 24, "top_padding": 2, "bottom_padding": 2} if coluna else {}
+
     viewport:
         id "choice_scroll"
         viewport_xfill False
         viewport_yfill False
         # Com "Ver uma orientação" à direita, a lista recua para o botão não cobrir a última opção.
-        xpos (config.screen_width - 455 if menu_ajudas(items) else config.screen_width // 2)
-        xanchor (1.0 if menu_ajudas(items) else 0.5)
+        xpos (coluna[0] if coluna else config.screen_width - 455 if menu_ajudas(items) else config.screen_width // 2)
+        xanchor (1.0 if menu_ajudas(items) and not coluna else 0.5)
         # Encostada na caixa de fala, ou no pé da tela quando não há fala: no meio, cobria os rostos.
         ypos base
         yanchor 1.0
@@ -350,10 +354,21 @@ screen choice(items, tipo=None, questao=None):
         vbox:
             ypos 0
             yanchor 0.0
+            spacing (6 if coluna else gui.choice_spacing)
+            if coluna and menu_tipo(items[0], tipo):
+                fixed:
+                    xsize coluna[1]
+                    fit_first "height"
+                    frame:
+                        style "choice_selo"
+                        background None
+                        padding (0, 0)
+                        xalign 0.5
+                        use choice_selo(menu_tipo(items[0], tipo), maior)
             for indice, i in enumerate(items):
                 $ t = menu_tipo(i, tipo)
                 $ recomendada = orientada and i in menu_ajudas(items)
-                if t:
+                if t and not coluna:
                     button:
                         style ("choice_orientada_button" if recomendada else "choice_button")
                         id ("choice_opcao_%d" % indice)
@@ -380,8 +395,9 @@ screen choice(items, tipo=None, questao=None):
                         style ("choice_orientada_button" if recomendada else "choice_button")
                         id ("choice_opcao_%d" % indice)
                         action [Function(aprendizagem_submeter, questao), i.action]
+                        properties lados
                         selected recomendada
-                        alt (renpy.filter_text_tags(__(i.caption), allow=[]) + (_(" · Solução possível") if recomendada else ""))
+                        alt ((__(MENU_TIPOS[t]["nome"]) + ": " if t else "") + renpy.filter_text_tags(__(i.caption), allow=[]) + (_(" · Solução possível") if recomendada else ""))
                         text menu_legenda(i, recomendada):
                             id ("choice_texto_%d" % indice)
                             style "choice_button_text"
