@@ -214,10 +214,7 @@ label encontro_lugar(programa, roupa):
         scene bg favor_cine_foyer
         $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(960, 0.52)])
     elif programa == "casa":
-        if game_hour < 12:
-            scene bg joice_casa_dia
-        else:
-            scene bg joice_casa_tarde
+        scene bg joice_casa_tarde
         $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(1000, 0.64)])
     else:
         scene bg favor_galeria_corredor
@@ -272,11 +269,15 @@ label encontro_atividade(programa, roupa):
     return
 
 label encontro_sim(roupa):
+    $ renpy.dynamic("es_cg")
     joice "Então tá."
     joice "Pera. 'Então tá' é uma resposta horrível. Sim. Quero. Muito."
-    if cg_disponivel("encontro_sim"):
-        $ g1_escurece("encontro_sim")
-        $ cg_mostrar("encontro_sim")
+    "{i}Ninguém quer ser a primeira pessoa a ir embora. Já é noite quando vocês param embaixo de um poste, a meio caminho de tudo.{/i}"
+    $ es_cg = {"celebracao": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(roupa, "encontro_sim")
+    if cg_disponivel(es_cg):
+        # A roupa do quadro é a do encontro.
+        $ g1_escurece(es_cg)
+        $ cg_mostrar(es_cg)
     "{i}Ela chega perto, pergunta com os olhos e espera. O beijo é curto e um pouco torto.{/i}"
     joice "Errei o ângulo. Eu, que vivo de ângulo."
     menu (tipo="conversa"):
@@ -284,7 +285,7 @@ label encontro_sim(roupa):
             joice "Com régua, se precisar."
         "Para mim, ficou no lugar certo.":
             joice "Ai. Essa eu vou ter que desenhar."
-    "{i}Na volta, de mãos dadas, ela para embaixo de um poste, arranca uma folha do caderno e entrega dobrada.{/i}"
+    "{i}Antes de se despedir, ela tira do bolso uma folha de caderno dobrada e entrega.{/i}"
     joice "Fiz enquanto você não olhava. É a gente. Minha mão tremeu nessa linha, e eu não vou consertar."
     return
 

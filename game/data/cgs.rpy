@@ -69,6 +69,22 @@ init -2 python:
         "favor_plaquinha_noite": {"momento": "favor_plaquinha_procurar"},
         "encontro_sonia": {"momento": "encontro_sonia"},
         "st_vinicius_palco": {"momento": "evolucao_vinicius_palco"},
+        # Um convite (story/favores/22_um_convite.rpy) e o desfecho (story/epilogue/desfecho.rpy).
+        "encontro_praca": {"momento": "encontro_joice"},
+        "encontro_orla": {"momento": "encontro_joice"},
+        "encontro_orla_noite": {"momento": "encontro_joice"},
+        "encontro_cinema": {"momento": "encontro_joice"},
+        "encontro_casa": {"momento": "encontro_joice"},
+        "encontro_mostra": {"momento": "encontro_joice"},
+        "encontro_sim": {"momento": "encontro_sim"},
+        "encontro_sim_cinema": {"momento": "encontro_sim"},
+        "encontro_sim_casa": {"momento": "encontro_sim"},
+        "final_equipe_saude": {"momento": "finais_desfecho"},
+        "final_equipe_startup": {"momento": "finais_desfecho"},
+        "final_equipe_corporativo": {"momento": "finais_desfecho"},
+        "final_despedida": {"momento": "finais_desfecho"},
+        "final_joice": {"momento": "finais_fim_de_tarde"},
+        "final_turma": {"momento": "finais_fim_de_tarde"},
     })
 
     for _cid, _dados in CGS.items():
@@ -155,3 +171,19 @@ image cg_favor_plaquinha = cg_cobrir(CGS["favor_plaquinha"]["arquivo"])
 image cg_favor_plaquinha_noite = cg_cobrir(CGS["favor_plaquinha_noite"]["arquivo"])
 image cg_encontro_sonia = cg_cobrir(CGS["encontro_sonia"]["arquivo"])
 image cg_st_vinicius_palco = cg_cobrir(CGS["st_vinicius_palco"]["arquivo"])
+
+image cg_encontro_praca = cg_cobrir(CGS["encontro_praca"]["arquivo"])
+image cg_encontro_orla = cg_cobrir(CGS["encontro_orla"]["arquivo"])
+image cg_encontro_orla_noite = cg_cobrir(CGS["encontro_orla_noite"]["arquivo"])
+image cg_encontro_cinema = cg_cobrir(CGS["encontro_cinema"]["arquivo"])
+image cg_encontro_casa = cg_cobrir(CGS["encontro_casa"]["arquivo"])
+image cg_encontro_mostra = cg_cobrir(CGS["encontro_mostra"]["arquivo"])
+image cg_encontro_sim = cg_cobrir(CGS["encontro_sim"]["arquivo"])
+image cg_encontro_sim_cinema = cg_cobrir(CGS["encontro_sim_cinema"]["arquivo"])
+image cg_encontro_sim_casa = cg_cobrir(CGS["encontro_sim_casa"]["arquivo"])
+image cg_final_equipe_saude = cg_cobrir(CGS["final_equipe_saude"]["arquivo"])
+image cg_final_equipe_startup = cg_cobrir(CGS["final_equipe_startup"]["arquivo"])
+image cg_final_equipe_corporativo = cg_cobrir(CGS["final_equipe_corporativo"]["arquivo"])
+image cg_final_despedida = cg_cobrir(CGS["final_despedida"]["arquivo"])
+image cg_final_joice = cg_cobrir(CGS["final_joice"]["arquivo"])
+image cg_final_turma = cg_cobrir(CGS["final_turma"]["arquivo"])

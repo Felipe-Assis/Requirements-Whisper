@@ -109,7 +109,6 @@ init python:
         if fid in ids:
             return False
         ids.append(fid)
-        joice_pontos_acertar()
         return True
 
     def joice_fatos_compartilhados(rota=None):
@@ -123,7 +122,6 @@ init python:
             return False
         store.item_caneta = False
         store.caneta_emprestada_para = "joice"
-        joice_pontos_acertar()
         return True
 
     def joice_devolver_caneta():

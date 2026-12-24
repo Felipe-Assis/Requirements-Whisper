@@ -222,6 +222,11 @@ init python:
         if cid in FINAIS_FOTOS:
             semana, legenda, prioridade = FINAIS_FOTOS[cid]
             return (semana, finais_txt(legenda), prioridade)
+        encontro = next((e for e in getattr(store, "encontros_feitos", []) if ENCONTRO_PROGRAMAS[e["programa"]]["cg"] == cid
+                         or (cid.startswith("encontro_sim") and e["fim"] == "namoro")), None)
+        if encontro:
+            legenda = _("O começo do namoro") if cid.startswith("encontro_sim") else ENCONTRO_PROGRAMAS[encontro["programa"]]["titulo"]
+            return (encontro["semana"], finais_txt(legenda), 0)
         fid = FINAIS_FOTOS_FAVOR.get(cid)
         if fid is None and cid.startswith("favor_"):
             fid = cid[len("favor_"):].replace("_noite", "")

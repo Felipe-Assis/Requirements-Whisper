@@ -162,7 +162,7 @@ testsuite namoro:
         $ renpy.pop_call()
         run Jump("rw_namoro_encontro")
         advance until screen "choice"
-        assert eval renpy.showing("bg favor_praca_tarde") and renpy.showing("joice") and (game_hour, game_minute) == (16, 20)
+        assert eval renpy.showing("bg favor_praca_tarde") and renpy.showing("joice") and (game_hour, game_minute) == (16, 50)
         click "Eu também lembro. Precisava dele."
         advance until screen "choice"
         click "A costura aguentou. Você também."

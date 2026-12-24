@@ -46,7 +46,6 @@ label finais_desfecho:
             "Pedir uns dias para pensar":
                 $ fd_a = finais_txt(FINAIS_RESPOSTAS["pensar"][fd_rota])
     call finais_fala(fd_rota, fd_a) from _finais_fala_c
-    $ cam25_sai(0.8)
 
     # A pessoa sai antes da ilustração: a CG já traz o retrato dela.
     $ fd_cg = finais_cg("carreira")
@@ -55,7 +54,10 @@ label finais_desfecho:
         hide st_mentora
         hide co_mentora
         with dissolve
+        $ cam25_sai(0)
         $ cg_mostrar(fd_cg)
+    else:
+        $ cam25_sai(0.8)
     if FINAIS_CARREIRA[fd_carreira]["cg"] == "equipe":
         "{i}A equipe tinha guardado um bolo na copa. Alguém fez um discurso de uma frase, e ele bastou.{/i}"
     else:

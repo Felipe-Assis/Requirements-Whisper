@@ -248,6 +248,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 # --- LABEL EXEMPLO DE USO ---
 # --- LABEL GENÉRICO DE CHAT ---
 label chat_amigo:
+    $ joice_pontos_acertar()
     $ chat_abrir(amigo_selecionado)
     python:
         # Busca os dados do amigo selecionado

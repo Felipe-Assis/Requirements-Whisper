@@ -6,16 +6,11 @@
 # Cada lembrança só entra se a condição for verdadeira na partida: ela nunca cita o que não houve.
 # Resposta: (texto do jogador, fala dela, pontos do dia de 0 a 2). Nenhuma é castigo.
 
-init -2 python:
-    # Fora de FAVORES_ORDEM: não aparece no mapa; é combinado pelo celular.
-    FAVORES["convite_joice"] = {"titulo": _("Um convite"), "icone": "gui/favores/convite_joice.svg",
-        "alt": _("Dois copos de café com um coração no vapor"), "resumo": _("Um encontro com Joice, marcado pelo celular, do jeito de vocês.")}
-
 init -1 python:
     ENCONTRO_AFINIDADE = 10
 
     ENCONTRO_HORAS = {
-        "sabado_tarde": (_("Sábado à tarde"), 16, 20),
+        "sabado_tarde": (_("Sábado à tarde"), 16, 50),
         "sabado_noite": (_("Sábado à noite"), 19, 30),
         "domingo_manha": (_("Domingo de manhã"), 9, 40),
     }
@@ -31,7 +26,7 @@ init -1 python:
         "cinema": {"titulo": _("Uma sessão no cineclube"), "desc": _("Um filme curto, pipoca grande e conversa na saída."),
                    "horas": ("sabado_noite",), "cg": "encontro_cinema"},
         "casa": {"titulo": _("Tarde na casa dela"), "desc": _("Sofá, música baixa e o caderno que quase ninguém vê."),
-                 "horas": ("sabado_tarde", "domingo_manha"), "cg": "encontro_casa"},
+                 "horas": ("sabado_tarde",), "cg": "encontro_casa"},
         "mostra": {"titulo": _("Os desenhos na galeria"), "desc": _("Ver o trabalho dela na parede, como quem não conhece a artista."),
                    "horas": ("sabado_tarde", "domingo_manha"), "cg": "encontro_mostra"},
     }
