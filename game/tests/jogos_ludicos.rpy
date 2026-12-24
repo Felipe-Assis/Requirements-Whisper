@@ -590,6 +590,9 @@ testsuite jogos_ludicos:
         # A volta para casa cita o número da lâmpada: o texto precisa abrir, não só o jogo.
         advance until screen "choice" timeout 30
         click "Ao time que me recebeu"
+        advance until "toda casa tinha uma lata" timeout 30
+        advance until screen "choice" timeout 30
+        click "Perguntar quanto deu a pizza"
         advance until "queimada na mesa, ao lado do notebook" timeout 30
         run Jump("rw_epi_quarto")
         advance until screen "epilogo_quarto" timeout 30
