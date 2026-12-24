@@ -150,7 +150,7 @@ screen say(who, what):
                 padding (0, 0)
                 text who id "who" size (40 if maior else 34)
 
-        text what:
+        texto_destaque what:
             id "what"
             xpos inicio_texto
             ypos (92 if who is not None else 48)
@@ -1063,6 +1063,9 @@ screen preferences():
                             textbutton (_("Destacar quem fala: sim") if persistent.fala_destaque else _("Destacar quem fala: não")):
                                 id "pref_fala_destaque"
                                 action ToggleField(persistent, "fala_destaque")
+                            textbutton (_("Destacar nomes e lugares: sim") if persistent.destaque_nomes else _("Destacar nomes e lugares: não")):
+                                id "pref_destaque_nomes"
+                                action ToggleField(persistent, "destaque_nomes")
                             textbutton (_("Movimento dos personagens: sim") if persistent.vida_movimento else _("Movimento dos personagens: não")):
                                 id "pref_vida_movimento"
                                 action ToggleField(persistent, "vida_movimento")
@@ -1245,7 +1248,7 @@ screen history():
                             text_color h.who_args["color"]
 
                 $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
-                text what:
+                texto_destaque what:
                     substitute False
                     size (tamanho_texto_maior(gui.interface_text_size, 40) if maior else gui.interface_text_size)
 
