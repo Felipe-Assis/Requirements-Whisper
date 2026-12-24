@@ -158,7 +158,7 @@ testsuite joice_tintas:
         click id ("choice_opcao_%d" % renpy._rw_ti_opcao)
         advance until screen "choice" timeout 30
         assert eval tintas_cor == joice_cor() == caso[1]
-        click "Para que você quer saber?"
+        click "Pra que você quer saber?"
         advance until "Fim do teste das tintas." timeout 30
         assert eval (game_hour, game_minute, show_clock, disponivel_joice) == renpy._rw_ti_hora and tintas_feita and not tintas_pode()
 
@@ -232,7 +232,7 @@ testsuite joice_tintas:
         advance until eval renpy.get_screen("choice") or _last_say_what == "Fim do teste das tintas." timeout 30
         assert eval joice_cor() == encontro_look() == caso[1]
         if screen "choice":
-            click "Para que você quer saber?"
+            click "Pra que você quer saber?"
         advance until "Fim do teste das tintas." timeout 30
         assert eval joice_cor() == caso[1] and favor_historia_valor("pagina_joice", "cor_sua") == "rosa"
 

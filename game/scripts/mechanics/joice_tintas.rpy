@@ -134,7 +134,7 @@ screen joice_tintas_tela():
                 action Function(tintas_gota, m, tubo)
                 add tintas_peca("tubo", tintas_tom(tubo), (212, 150)) align (0.5, 0.35)
                 text __(TINTAS_NOMES[tubo]).capitalize() color "#3b1f2a" size (tam + 2) bold True align (0.5, 1.0)
-    $ fala = saiu[1] if saiu else _("“Esse já está aí. Escolhe outro para misturar.”") if m["repetiu"] else _("“Isso. Agora mais um.”") if m["gotas"] else _("“São dois tubos por vez, que a tigela é pequena.”")
+    $ fala = saiu[1] if saiu else _("“Esse já tá aí. Escolhe outro.”") if m["repetiu"] else _("“Isso. Agora mais um.”") if m["gotas"] else _("“São dois tubos por vez, que a tigela é pequena.”")
     use pagina_lado(_("O que ainda não secou"), _("Joice quer salvar as tintas antes que sequem. Misture dois tubos por vez até achar as três cores que ela precisa."),
                     [(c in m["feitas"], __("Fazer {cor}").format(cor=__(TINTAS_NOMES[c]))) for c in TINTAS_PEDIDAS],
                     "mesa_positive" if saiu else "mesa_neutral", fala,

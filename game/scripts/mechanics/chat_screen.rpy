@@ -237,6 +237,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                                                 text_size tam
                                                 id ("chat_assunto_" + assunto["id"])
                                                 action Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, assunto["id"])
+                        elif chat_despediu:
+                            text _("Vocês já se despediram. Para falar de outra coisa, abra a conversa de novo.") style "nb_texto" size tam id "chat_despedida"
                         else:
                             text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "nb_texto" size tam
 

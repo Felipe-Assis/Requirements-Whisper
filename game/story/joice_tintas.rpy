@@ -83,7 +83,7 @@ label joice_tintas_mesa:
             "{image=tinta_amarelo} Amarelo":
                 $ tintas_cor = "amarelo"
                 show joice mesa_positive at tintas_ao_lado
-                joice "Amarelo! Justo o que está acabando. Tá. Esse eu guardo."
+                joice "Amarelo! Justo o que tá acabando. Tá. Esse eu guardo."
             "{image=tinta_vermelho} Vermelho":
                 $ tintas_cor = "vermelho"
                 show joice mesa_positive at tintas_ao_lado
@@ -109,7 +109,7 @@ label joice_tintas_mesa:
         if tintas_cor:
             "{i}Ela separa o tubo dessa cor e guarda no bolso da jaqueta, não na caixa.{/i}"
             menu (tipo="conversa"):
-                "Para que você quer saber?":
+                "Pra que você quer saber?":
                     joice "Pra nada. Curiosidade. Nossa, olha a hora."
                 "E a sua, qual é?":
                     joice "Hoje? A que não saiu da minha unha. Me passa o pano?"

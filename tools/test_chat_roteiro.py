@@ -15,7 +15,7 @@ class RoteiroTests(unittest.TestCase):
             user_input='', is_waiting=False, pending_response=None, server_response='',
             user_id='test', current_assistant_id=None, registros=set(), im_semana_atual=1,
             im_feitas={}, agenda_semanas={}, chat_roteiro_progresso={}, chat_conhecidos=set(),
-            chat_conhecidos_semana={}, chat_remoto_ativado=False, contacts=set(), chat_amizade_dada=set(),
+            chat_conhecidos_semana={}, chat_remoto_ativado=False, contacts=set(), chat_amizade_dada=set(), chat_despediu=False,
             favores_estado={}, joice_fatos=set(), joice_encontros={})
         self.route = 'startup'
         self.ns = {'store': self.store, '_': lambda s: s, '__': lambda s: s,
@@ -342,6 +342,32 @@ class RoteiroTests(unittest.TestCase):
                 self.assertTrue(self.choose(cid, 'despedida', 'continuar'))
         self.assertEqual({}, self.store.favores_estado)
         self.assertEqual(set(), self.store.registros)
+
+    def test_continue_and_goodbye_have_their_own_lines_for_everyone(self):
+        restos = []
+        for cid, topics in self.ns['CHAT_ROTEIROS'].items():
+            for topic in topics:
+                continuar, encerrar = topic['opcoes']
+                with self.subTest(cid=cid, assunto=topic['id']):
+                    self.assertEqual(('continuar', 'encerrar'), (continuar['id'], encerrar['id']))
+                    self.assertNotEqual(continuar['texto'], encerrar['texto'])
+                    self.assertNotEqual(continuar['resposta'], encerrar['resposta'])
+                if topic['id'] == 'despedida':
+                    restos.append(continuar['resposta'])
+        self.assertEqual(47, len(set(restos)))
+
+    def test_goodbye_ends_the_conversation_until_the_phone_opens_again(self):
+        self.finish_intro('st_mobile')
+        self.assertTrue(self.ns['chat_roteiro_assuntos']('st_mobile'))
+        self.choose('st_mobile', 'semana_1')
+        self.assertTrue(self.choose('st_mobile', 'semana_1', 'encerrar'))
+        self.assertEqual([], self.ns['chat_roteiro_assuntos']('st_mobile'))
+        self.assertFalse(self.choose('st_mobile', 'pessoal_1'))
+        self.ns['chat_fechar']()
+        self.open('st_mobile')
+        ids = [a['id'] for a in self.ns['chat_roteiro_assuntos']('st_mobile', limite=None)]
+        self.assertIn('pessoal_1', ids)
+        self.assertNotIn('semana_1', ids)
 
     def test_corporate_criteria_recollection_stays_with_co09_without_later_api_discovery(self):
         self.route = 'corporativo'

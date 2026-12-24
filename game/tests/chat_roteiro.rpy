@@ -106,6 +106,41 @@ testsuite chat_roteiro:
         keysym "K_ESCAPE"
         assert not screen "chat_with_backend"
 
+    testcase continuar_segue_e_encerrar_se_despede:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "startup"
+        $ im_semana_atual = 8
+        $ amigo_selecionado = "st_mobile"
+        $ contato_st_mobile = True
+        $ disponivel_st_mobile = True
+        $ chat_roteiro_progresso["st_mobile"] = {"concluidos": {"apresentacao"}, "atual": None}
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        # Continuar responde do jeito da pessoa e a lista de assuntos volta.
+        click id "chat_assunto_despedida"
+        pause until eval chat_roteiro_opcoes("st_mobile")
+        assert "Então eu chamo mesmo, hein?"
+        click id "chat_escolha_continuar"
+        pause until eval len(chat_history) == 4 and not chat_roteiro_pendente("st_mobile")
+        assert eval "trocadilho" in chat_history[-1][1]
+        assert eval chat_roteiro_assuntos("st_mobile")
+        # Encerrar é tchau: nenhum assunto novo até abrir de novo.
+        click id "chat_assunto_semana_8"
+        pause until eval chat_roteiro_opcoes("st_mobile")
+        click id "chat_escolha_encerrar"
+        pause until eval len(chat_history) == 8 and not chat_roteiro_pendente("st_mobile")
+        pause 0.2
+        assert id "chat_despedida"
+        assert eval not chat_roteiro_assuntos("st_mobile")
+        screenshot rw_insp.cap("chat_despedida", maior)
+        keysym "K_ESCAPE"
+        pause until not screen "chat_with_backend"
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        assert eval chat_roteiro_assuntos("st_mobile")
+        keysym "K_ESCAPE"
+
     testcase semana_avancada_nao_inventa_favor:
         $ chosen_job = "startup"
         $ amigo_selecionado = "favor_nina"

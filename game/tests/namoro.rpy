@@ -354,7 +354,7 @@ testsuite namoro:
         assert eval any("Ainda não" in c for c in rw_namoro_menu()) and not ponto_joice_conq
         click "Chegar mais perto e esperar por ela"
         advance until screen "choice" timeout 60
-        click "Para mim, ficou no lugar certo."
+        click "Pra mim, foi no lugar certo."
         advance until screen "choice" timeout 30
         click "Está."
         advance until screen "choice" timeout 30

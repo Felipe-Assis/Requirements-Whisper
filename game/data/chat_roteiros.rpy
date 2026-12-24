@@ -2,6 +2,8 @@
 init 6 python:
     CHAT_ROTEIROS = {}
 
+    # "continuar" ouve o resto e segue na conversa; "encerrar" é um tchau: a pessoa responde e não
+    # puxa outro assunto até o celular ser aberto de novo (chat_despediu, em logic/chat_roteiro.rpy).
     def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates):
         assunto = {"id": aid, "titulo": titulo, "pergunta": titulo, "resposta": resposta,
             "opcoes": [{"id": "continuar", "texto": _("Quero ouvir o resto."), "resposta": continuacao},
@@ -601,9 +603,60 @@ init 6 python:
         "copa_danilo": _("Se me encontrar sem papel na mão, não precisa arranjar um assunto administrativo. A conversa pode esperar eu terminar de guardar os pedidos."),
         "copa_renato": _("Pode chamar para uma resenha sem precisar anunciar no grupo. Uma conversa pessoal não precisa ganhar título de comunicado."),
     }
+    # A resposta a "Então eu chamo mesmo, hein?", na despedida: cada pessoa do seu jeito.
+    _CHAT_DESPEDIDAS_RESTO = {
+        "developer_ai": _("Chama! Tenho uma página em branco aqui. Bora estragar ela juntos 😅"),
+        "developer_requirements": _("Chama, sim 🙂 O primeiro café é por minha conta. O segundo a gente vê."),
+        "developer_coding": _("Chama. Se eu demorar, é que o risoto não me deixa largar a colher."),
+        "developer_management": _("Pode chamar. E, se eu propuser um horário, finja que não viu."),
+        "developer_quality": _("Chama! E traz pergunta boba também. São as que eu mais gosto de responder."),
+        "developer_project": _("Chame. Eu levo a lista dos bancos com encosto. São poucos."),
+        "developer_security": _("Pode chamar. Se eu estiver no ônibus cheio, respondo com uma palavra só. Não é raiva."),
+        "developer_test": _("Chama. E, se eu disser que é só uma partida, não acredita 👀"),
+        "doutora_1": _("Chame, sim. Se eu estiver atendendo, respondo depois do último paciente. Mas respondo."),
+        "doutora_2": _("Olha, eu vou gostar. E já vá pensando na cadeira, viu? 🙂"),
+        "st_mentora": _("Chama, ué. Eu ponho a garrafa na mesa e vc confere se eu bebi 🙂"),
+        "st_techlead": _("Chama. Só aviso que eu ando devagar e conto história no caminho."),
+        "st_mobile": _("Chama, pô! Já tenho um trocadilho guardado aqui. É horrível kkk"),
+        "st_qualidade": _("Oxe, chama! Vou até separar um livro pra te emprestar 😄"),
+        "st_ceo": _("Chama mesmo, meu. E, se eu começar com 'imagina o seguinte', pode me cortar."),
+        "st_estudante": _("Égua, chama mesmo! Só não repara se eu responder com a boca cheia 😂"),
+        "co_mentora": _("Chame. Eu levo o café e você traz o assunto. Ninguém leva ata."),
+        "co_legado": _("Pode chamar. Eu lavo a caneca e deixo um causo separado. É comprido, já vou avisando."),
+        "co_dev": _("Chama, pô. Me tira da frente do computador. Eu finjo que reclamo kkk"),
+        "co_qualidade": _("Chame. Eu chego na hora e provo o café primeiro. Se estiver ruim, você fica sabendo."),
+        "co_supervisora": _("Olha, chama mesmo. E, se tocar um telefone perto, a gente finge que não ouviu."),
+        "co_solicitante": _("Chama! Eu paro, desligo o carro e respondo. Padaria boa pra isso eu conheço."),
+        "joice": _("Chama, vai. Se eu demorar é pq tô com a mão suja de tinta 😅"),
+        "npc_roommate": _("Pô, eu moro no quarto do lado. Grita que eu ouço 😂"),
+        "saude_npc_recepcao": _("Pode chamar. Só não grita 'próximo', que eu levanto na hora."),
+        "saude_npc_ivo": _("Chame, sim. Se o time tiver perdido, só me dê uma horinha antes."),
+        "saude_npc_celia": _("Ué, escreva mesmo! Eu ponho os óculos e respondo. Demoro, mas respondo."),
+        "st_npc_joana": _("Chama. E vem com uma opinião bem errada, que rende mais."),
+        "st_npc_rayane": _("Chama, chama! Eu encosto a bike e te respondo 😄"),
+        "st_npc_italo": _("Chama! Se bem que, tipo, se eu me perder no campus, quem vai te chamar sou eu 😅"),
+        "favor_helena": _("Pode chamar. Prometo deixar a caneta vermelha em casa."),
+        "favor_nara": _("Chama, sim. Eu fico meio quieta no começo. Depois ninguém me para 😅"),
+        "favor_sergio": _("Pode chamar. Só não repare se eu disser o preço de alguma coisa no meio. É costume."),
+        "favor_malu": _("Chame, sim. Eu guardo um lugar no banco, sem mochila em cima 🙂"),
+        "favor_aline": _("Chama! Se eu não responder, é pq o celular sumiu embaixo do material 😅"),
+        "favor_bento": _("Chama, né. O Pingo não vai entender nada, mas vai querer ir junto."),
+        "favor_nina": _("Chama mesmo. Eu levo um pedaço do tecido e vc me diz se é a minha cara 😅"),
+        "favor_nair": _("Chame, meu bem. Eu já deixo uma cadeira do lado da minha 🙂"),
+        "favor_lia": _("Chama. Vc escolhe o lugar. Só exijo que tenha comida e que não seja eu fazendo."),
+        "favor_guto": _("Chama! Só a gente, juro. Tá, no máximo três 😅"),
+        "favor_celina": _("Chame, sim. Só não me conte o final, se você tiver visto antes de mim."),
+        "favor_ademar": _("Chame. Eu ando por aqui quase todo dia. É só vir sem pressa."),
+        "favor_dora": _("Pode chamar. Me pegue num dia sem montagem, que aí eu sento de verdade."),
+        "favor_iara": _("Chama. Se a luz ficar bonita, eu me distraio no meio da frase. É normal."),
+        "copa_tomas": _("Fechou! Sem apito e sem prancheta. Se eu contar os jogadores em campo, me dá um toque."),
+        "copa_danilo": _("Chama, pô. Se eu não responder, é que acabou a rodada e eu tô catando papel."),
+        "copa_renato": _("Pode chamar. Prometo não narrar. Gol é outra história."),
+    }
     for _cid, _resposta in _CHAT_DESPEDIDAS.items():
         CHAT_ROTEIROS[_cid].append(_chat_assunto("despedida", _("Antes de terminar estas semanas..."),
-            _resposta, _CHAT_APRESENTACOES[_cid][3], _CHAT_APRESENTACOES[_cid][3], semana=8))
+            _resposta, _CHAT_DESPEDIDAS_RESTO[_cid], _CHAT_APRESENTACOES[_cid][3], semana=8))
+        CHAT_ROTEIROS[_cid][-1]["opcoes"][0]["texto"] = _("Então eu chamo mesmo, hein?")
 
     # Dois caminhos pessoais permanecem disponíveis fora da janela semanal.
     _CHAT_PESSOAIS_RECORRENTES = {

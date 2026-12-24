@@ -467,7 +467,7 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
         menu (tipo="conversa"):
             "A gente pode treinar.":
                 joice "Com régua, se precisar."
-            "Para mim, ficou no lugar certo.":
+            "Pra mim, foi no lugar certo.":
                 joice "Ai. Essa eu vou ter que desenhar."
         if perdeu_cena:
             joice "Viu? Era essa a cena que você perdeu."

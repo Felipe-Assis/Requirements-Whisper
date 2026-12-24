@@ -80,9 +80,9 @@ init -1 python:
         ("pagina", _("Ontem uma moça comprou um desenho pela página e escreveu 'achei você fácil'. Fácil! Eu lembrei da gente brigando com a sombra na foto."), [
             (_("A sombra perdeu."), _("Perdeu feio. Eu devia ter guardado a foto para rir da cara dela."), 2),
             (_("O nome na página é o seu. O mérito também."), _("Tá. Hoje eu vou aceitar esse elogio inteiro, sem devolver metade."), 2)]),
-        ("sopa", _("O Guto me contou que agora refaz a conta no papel antes de cobrar a sopa. Disse que aprendeu com a gente."), [
-            (_("A gente faz uma boa dupla."), _("Faz. Eu reparei antes de você, só estava esperando."), 2),
-            (_("Você teve paciência com aquela planilha."), _("Com a planilha, nenhuma. Fiquei por causa da companhia."), 2)]),
+        ("sopa", _("Sabe o Guto? Agora ele faz a conta da sopa no papel antes de cobrar. Diz que aprendeu com a gente."), [
+            (_("A gente faz uma boa dupla."), _("Faz, né? Eu reparei primeiro. Tava só esperando você."), 2),
+            (_("Você teve paciência com aquela planilha."), _("Paciência? Com ela, nenhuma. Fiquei pela companhia."), 2)]),
         ("camisas", _("Eu vi o Danilo com a 23 na quinta. Ele explicou a conta da metade de dez para uma pessoa no ônibus. A pessoa desceu."), [
             (_("Desceu convencida?"), _("Desceu antes do ponto dela, eu acho."), 2),
             (_("Foi você que bordou o código na camisa dele?"), _("Fui! A6, por dentro da barra. Tem um pontinho torto que só eu sei onde está. Agora você também."), 2)]),

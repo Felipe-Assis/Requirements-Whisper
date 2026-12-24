@@ -116,6 +116,7 @@ init python:
         store.chat_mode_status = _("Conversa pelo celular")
 
     def chat_fechar():
+        store.chat_despediu = False
         store.user_input = ""
         store.is_waiting = False
         store.pending_response = None

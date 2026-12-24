@@ -5,6 +5,8 @@ default chat_conhecidos_semana = {}
 default chat_remoto_ativado = False
 # Disponibilidade da equipe antes do tempo livre; None fora dele.
 default im_disp_antes = None
+# Você se despediu nesta conversa: sem assunto novo até abrir o celular de novo.
+default chat_despediu = False
 
 init python:
     def chat_conhecer(cid):
@@ -129,7 +131,7 @@ init python:
         if not chat_roteiro_acessivel(cid):
             return []
         estado = _chat_roteiro_estado(cid)
-        if estado["atual"] or estado.get("pendente"):
+        if store.chat_despediu or estado["atual"] or estado.get("pendente"):
             return []
         assuntos = CHAT_ROTEIROS.get(cid, [])
         if "apresentacao" not in estado["concluidos"]:
@@ -174,6 +176,7 @@ init python:
                 return False
             estado["concluidos"].add(assunto_id)
             estado["atual"] = None
+            store.chat_despediu = escolha_id == "encerrar"
             mensagens = (opcao["texto"], opcao["resposta"])
         estado["pendente"] = {"assunto": assunto_id, "escolha": escolha_id,
                               "resposta": __(mensagens[1]), "amizade": escolha_id is not None}
