@@ -255,11 +255,15 @@ init python:
 
 # define build.itch_project = "renpytom/test-project"
 
-# Sem placa de vídeo utilizável, o Ren'Py desenha por software, e reduzir uma imagem que ele recortou pode ler
-# fora dela e derrubar o jogo. Nesse modo o recorte não traz ganho, então fica desligado. Ver docs/APRENDIZADOS.md.
-init python:
-    def rw_sem_recorte_por_software():
-        if renpy.get_renderer_info()["renderer"] == "sw":
-            renpy.config.optimize_texture_bounds = False
+# Sem placa de vídeo utilizável, o Ren'Py desenha por software, e reduzir ou girar uma imagem pode ler uma linha
+# além do fim dela e derrubar o jogo. As superfícies que o motor cria têm margem para isso; as texturas carregadas,
+# não. Aqui elas passam a ter. Ver docs/APRENDIZADOS.md.
+init python hide:
+    import renpy.display.swdraw as swdraw
 
-    config.display_start_callbacks.append(rw_sem_recorte_por_software)
+    carregar = swdraw.SWDraw.load_texture
+
+    def textura_com_margem(self, surf, transient=False, properties={}):
+        return swdraw.copy_surface(carregar(self, surf, transient, properties))
+
+    swdraw.SWDraw.load_texture = textura_com_margem

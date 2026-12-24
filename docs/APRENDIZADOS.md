@@ -156,7 +156,7 @@ Em 23/12/2026, objetos aprovados de dia foram reprovados pelo dono à noite. Me�
 
 ## Imagem recortada pelo motor derruba o jogo no desenho por software
 
-Em 23/12/2026, três partidas caíram com 0xc0000005 em `librenpython.dll`. Sem placa de vídeo utilizável, o Ren'Py desenha por software; ao reduzir `notebook.png`, que ele mesmo tinha recortado em 1247 × 1253, lia além da última linha. Um projeto mínimo com `--safe-mode` caiu em 4 de 4 partidas com a imagem comum e em nenhuma de 4 com `Image(..., optimize_bounds=False)`. `game/options.rpy` desliga o recorte só nesse modo, porque outras 285 imagens têm recorte parecido. Para reproduzir, `RENPY_RENDERER=sw` não serve: a 8.5.3 ignora o valor e usa `gl2`.
+Em 23 e 24/12/2026, partidas caíram com 0xc0000005 em `librenpython.dll` (`0x59b834`). Sem placa de vídeo utilizável, o Ren'Py desenha por software e, ao reduzir ou girar uma imagem, lê uma linha além do fim dela. A primeira correção só desligou o recorte automático e não bastou: o celular do aviso do HUD, inteiro e girado, derrubava a abertura em toda partida com `--safe-mode`. As superfícies que o motor cria já têm margem de 2 px; `game/options.rpy` dá a mesma margem às texturas carregadas (teste `desenho_software`). Para reproduzir, rode com `--safe-mode`; `RENPY_RENDERER=sw` não serve, porque a 8.5.3 ignora o valor e usa `gl2`. Ao validar uma versão, faça ao menos uma partida automática com `--safe-mode`.
 
 ## Fala reescrita precisa guardar o `id` da tradução
 

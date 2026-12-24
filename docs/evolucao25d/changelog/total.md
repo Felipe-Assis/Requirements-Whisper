@@ -4,6 +4,7 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 | Quando (-03) | SHA | O que mudou |
 |---|---|---|
+| 2026-12-24 | `0ffb1523` | Atualize os testes aos menus e roupas de hoje, corrija o atalho do atlas e registre a bateria final |
 | 2026-12-24 | `6f1bcdea` | Remova duas traduções repetidas que não tinham mais fala no roteiro |
 | 2026-12-24 | `2b2e2ae0` | Atualize as fotos do guia visual e mostre o contraplano do quarto na abertura |
 | 2026-12-24 | `ec1e5d2d` | Junte o contraplano do quarto, as reações e os rostos revisados |
@@ -136,7 +137,7 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 
 - Três quedas com 0xc0000005 em 23/12, às 14h04, 17h11 e 18h34 (Startup `aleatorio:7`, aos 10 s de partida).
 - As três caem no mesmo endereço de `librenpython.dll` (`0x59b834`). Causa: no desenho por software, o motor lê fora da imagem ao reduzir um PNG que ele recortou.
-- O notebook, o alarme, a mochila e as marcas passam a ser carregados inteiros, e o recorte fica desligado quando não há placa de vídeo. Em um projeto mínimo: 4 quedas em 4 antes, nenhuma em 4 depois.
+- O notebook, o alarme, a mochila e as marcas passam a ser carregados inteiros, e o recorte fica desligado quando não há placa de vídeo. (Correção parcial: ver o fim deste arquivo.) Em um projeto mínimo: 4 quedas em 4 antes, nenhuma em 4 depois.
 - `campeonato` também saiu com esse código às 18h47, mas com o `faulthandler` ligado e sem registro no Windows; não conta como repetição.
 
 ## Aprendizados
@@ -172,3 +173,4 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - Em menu de teste, `run ...items[i].action` não fecha a tela. Use `click` com o texto da opção e `pause until not screen "choice" timeout 30`.
 - `revisao_apoio_salvar` e `revisao_apoio_novo_processo` são um par: rode em sequência, com o mesmo `--savedir`. `audio_favor_piloto` precisa de `docs/` na cópia; `cgs_final` precisa de `RW_CGS_FINAL=1`.
 - `FileSave` no teste guarda o começo da interação: variável posta no meio dela não entra no save. Avance uma fala antes de salvar.
+- Queda 0xc0000005 sem placa de vídeo: a correção de 23/12 cobria só imagens recortadas. O celular do aviso do HUD, inteiro e girado, ainda derrubava a abertura. As texturas do desenho por software ganharam margem em `game/options.rpy`. Com `--safe-mode`: 4 quedas em 4 antes; depois, 4 partidas inteiras em 4, nas três rotas.
