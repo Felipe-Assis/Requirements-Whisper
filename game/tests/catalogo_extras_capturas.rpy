@@ -306,17 +306,16 @@ testsuite catalogo_extras_capturas:
         screenshot rw_insp.cap("prova_questao_1_entrada", maior)
         $ rw_ce_nota("prova_questao_1_entrada", "sidequest-prova", "saude", estado="questão 1 aberta, sem opção escolhida", tela="prova_questao")
         click id "favor_opcao_0"
-        pause until eval renpy.get_screen("prova_questao").scope.get("selecionada") is not None
         pause 0.4
         screenshot rw_insp.cap("prova_questao_1_opcao_clicada", maior)
-        $ rw_ce_nota("prova_questao_1_opcao_clicada", "sidequest-prova", "saude", estado="opção clicada: a variável de tela selecionada fica definida, mas a folha não mostra a prévia e o botão Confirmar escolha continua desativado nesta tela (achado do motor, produto não alterado)", tela="prova_questao", selecionada_no_escopo=renpy.get_screen("prova_questao").scope.get("selecionada"))
-        click id "prova_resolver"
-        pause until eval not renpy.get_screen("prova_questao")
-        advance until screen "prova_questao"
+        $ rw_ce_nota("prova_questao_1_opcao_clicada", "sidequest-prova", "saude", estado="resposta escrita marcada, com a prévia aberta e ainda sem confirmar", tela="prova_questao")
+        click id "favor_confirmar"
+        advance until eval renpy.get_screen("prova_questao") and "Questão 2" in renpy.get_screen("prova_questao").scope["titulo"]
         pause 0.4
         screenshot rw_insp.cap("prova_questao_2_entrada", maior)
-        $ rw_ce_nota("prova_questao_2_entrada", "sidequest-prova", "saude", estado="questão 2 aberta depois de Resolver comigo na 1 (caminho que avança); resposta 1 guardada", tela="prova_questao", resposta_1=favor_historia_valor("prova", "resposta_1"))
-        click id "prova_resolver"
+        $ rw_ce_nota("prova_questao_2_entrada", "sidequest-prova", "saude", estado="questão 2 aberta depois de confirmar a 1; resposta 1 guardada", tela="prova_questao", resposta_1=favor_historia_valor("prova", "resposta_1"))
+        click id "favor_opcao_0"
+        click id "favor_confirmar"
         pause until eval not renpy.get_screen("prova_questao")
         advance until screen "choice"
         pause 0.3
