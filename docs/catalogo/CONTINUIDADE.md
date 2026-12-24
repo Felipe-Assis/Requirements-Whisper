@@ -16,7 +16,7 @@ A memória de encontros evita retorno para quem foi apenas mencionado. Save anti
 
 ## Joice, uma rotina nas três rotas
 
-Joice é uma amiga do campus que estuda moda e design. Ela tem projeto, limites e assuntos próprios; a convivência não serve para aprovar o trabalho do estágio. O atlas a inclui nos filtros de Saúde, Startup e Corporativo, contando uma pessoa no elenco.
+Joice, de 29 anos, é uma amiga do campus que estuda moda e design. Ela tem projeto, limites e assuntos próprios; a convivência não serve para aprovar o trabalho do estágio. O atlas a inclui nos filtros de Saúde, Startup e Corporativo, contando uma pessoa no elenco.
 
 São cinco roupas e 18 PNGs: campus com estados neutro, reflexivo, positivo, acolhedor e riso; casa, passeio, chuva e celebração com três estados cada; além do retrato. A ficha mostra os arquivos físicos e mantém cada roupa separada das expressões. A rotina de oito semanas alterna campus, café, casa e passeio, sujeita ao convite, à ocasião e à memória da partida.
 

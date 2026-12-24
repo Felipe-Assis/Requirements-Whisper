@@ -115,6 +115,8 @@ init python:
         "bg transito_manha_ponto": "bg transito_manha",
         "bg onibus_tarde": "bg transito_tarde",
         "bg onibus_noite": "bg transito_noite",
+        "bg ponto_noite": "bg transito_noite",
+        "bg ponto_noite_onibus": "bg transito_noite",
     }
 
 transform onibus_janela:

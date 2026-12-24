@@ -442,6 +442,11 @@ init 20 python:
             return "joice_media", .36, 1.5
         if label == "encontro_sim" and not bg.startswith("bg favor_cine_sala"):
             return "joice_calma", .32, 1.8
+        # O ponto: só a rua até ela dar a deixa; o tema dela na espera e a valsa a partir do beijo.
+        if label == "encontro_ponto":
+            return {"espera": ("joice_ponto", .32, 2.5), "beijo": ("joice_valsa", .34, 2.5)}.get(moment, (None, 0., 2.5))
+        if label == "encontro_ligacao":
+            return ("joice_calma", .18, 2.5) if moment == "conversa" else (None, 0., 1.)
         if label in ("scene_3_reuniao_inicial", "scene_16_reuniao_gerenciamento") and office:
             return "emily_media", .4, 1.5
         if label == "scene_6_entrevista_stakeholders" and bg.startswith("bg escritorio_medica"):
@@ -644,7 +649,7 @@ init 20 python:
                 if music:
                     rw_audio_music_play(music, transition=transition)
                 else:
-                    rw_audio_music_stop(fadeout=.6)
+                    rw_audio_music_stop(fadeout=transition if label == "encontro_ponto" else .6)
                 rw_audio_log("context", context)
                 rw_audio_log("music", (music, gain, transition))
             if changed:

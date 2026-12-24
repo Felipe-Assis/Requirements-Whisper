@@ -64,7 +64,20 @@ init python:
             store.cg_vistas.append(cid)
         trans = cg_transicao()
         if trans:
-            renpy.with_statement(trans)
+            renpy.with_statement(Dissolve(CGS[cid]["entrada"]) if CGS[cid].get("entrada") else trans)
+        return True
+
+    def cg_trocar(cid):
+        """Passa para outro quadro da ilustração aberta, sem mostrar a cena entre os dois."""
+        if not store.cg_ativa or not cg_disponivel(cid):
+            return False
+        renpy.hide("cg_" + store.cg_ativa, layer="cg")
+        renpy.show("cg_" + cid, layer="cg")
+        store.cg_ativa = cid
+        if cid not in store.cg_vistas:
+            store.cg_vistas.append(cid)
+        if cg_transicao():
+            renpy.with_statement(Dissolve(0.4))
         return True
 
     def cg_retirar(animar=True, restaurar=True):

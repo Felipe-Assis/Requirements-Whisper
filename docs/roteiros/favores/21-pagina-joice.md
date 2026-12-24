@@ -58,7 +58,7 @@ O jogador vive a cena; Joice acompanha. Cada encontro tem ao menos um menu em qu
 | Encontro | O que perguntam | O que a resposta muda |
 |---|---|---|
 | Sem a minha sombra | Você tem algo que fez e nunca mostrou? | A última conversa, no portão do Centro Pontes |
-| O ateliê | Qual é a sua cor? | A tinta que já espera na tigela |
+| O ateliê | Qual é a sua cor? Se você já disse na [tarde das tintas](22-um-convite.md#a-cor-e-a-roupa), ela não pergunta. A resposta daqui pode ser trocada lá | A tinta que já espera na tigela e a roupa dela no encontro |
 | Embaixo da caneca | Já aconteceu de perder ou não entender uma anotação? | A reação dela |
 | Robô com limites | Você gosta quando é um robô que atende? | A reação dela |
 
@@ -122,24 +122,24 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `pagina_joice_cor` · linha 175 | Dizer que os desenhos são seus e mandar a lista do que pode | `favor_escolher("pagina_joice", "conhecido", "lista")` |
 | `pagina_joice_cor` · linha 178 | Não responder mais | `favor_escolher("pagina_joice", "conhecido", "silencio")` |
 | `pagina_joice_cor` · linha 183 | Explicar para ele como um gerador funciona | `favor_escolher("pagina_joice", "conhecido", "aula")` |
-| `pagina_joice_cor` · linha 193 | Azul | `favor_escolher("pagina_joice", "cor_sua", "azul")` |
-| `pagina_joice_cor` · linha 196 | Vermelho | `favor_escolher("pagina_joice", "cor_sua", "vermelho")` |
-| `pagina_joice_cor` · linha 199 | Amarelo | `favor_escolher("pagina_joice", "cor_sua", "amarelo")` |
-| `pagina_joice_cor` · linha 202 | Rosa | `favor_escolher("pagina_joice", "cor_sua", "rosa")` |
-| `pagina_joice_bilhetes` · linha 255 | Já perdi um papel que era importante | `favor_escolher("pagina_joice", "bilhete_seu", "perdi")` |
-| `pagina_joice_bilhetes` · linha 258 | Já anotei e depois não entendi a minha letra | `favor_escolher("pagina_joice", "bilhete_seu", "letra")` |
-| `pagina_joice_bilhetes` · linha 261 | Eu anoto tudo no celular | `favor_escolher("pagina_joice", "bilhete_seu", "celular")` |
-| `pagina_joice_painel` · linha 285 | Mandar a pessoa para a página do serviço de pagamento | `favor_escolher("pagina_joice", "cartao", "servico")` |
-| `pagina_joice_painel` · linha 288 | Fazer um formulário para o cartão na página dela | `favor_escolher("pagina_joice", "cartao", "formulario")` |
-| `pagina_joice_painel` · linha 293 | Anotar os cartões numa planilha com senha | `favor_escolher("pagina_joice", "cartao", "planilha")` |
-| `pagina_joice_robo` · linha 337 | Gosto, se ele resolver logo | `favor_escolher("pagina_joice", "robo_seu", "gosto")` |
-| `pagina_joice_robo` · linha 340 | Não, eu sempre peço para falar com uma pessoa | `favor_escolher("pagina_joice", "robo_seu", "pessoa")` |
-| `pagina_joice_robo` · linha 343 | Só não gosto quando ele finge que é gente | `favor_escolher("pagina_joice", "robo_seu", "finge")` |
-| `pagina_joice_tulipas` · linha 391 | Esperar em silêncio, com calma | `favor_escolher("pagina_joice", "preco", "esperar")` |
-| `pagina_joice_tulipas` · linha 394 | Fazer que sim com a cabeça | `favor_escolher("pagina_joice", "preco", "sinal")` |
-| `pagina_joice_tulipas` · linha 397 | Comentar que deu muito trabalho | `favor_escolher("pagina_joice", "preco", "comentar")` |
-| `pagina_joice_tulipas` · `if favor_historia_valor("pagina_joice", "guardado") == "guarda"` · linha 417 | Semana que vem, eu trago | `favor_escolher("pagina_joice", "mostrar", "trago")` |
-| `pagina_joice_tulipas` · `if favor_historia_valor("pagina_joice", "guardado") == "guarda"` · linha 420 | Ainda não sei se quero | `favor_escolher("pagina_joice", "mostrar", "depois")` |
+| `pagina_joice_cor` · `else` · linha 200 | Azul | `favor_escolher("pagina_joice", "cor_sua", "azul")` |
+| `pagina_joice_cor` · `else` · linha 203 | Vermelho | `favor_escolher("pagina_joice", "cor_sua", "vermelho")` |
+| `pagina_joice_cor` · `else` · linha 206 | Amarelo | `favor_escolher("pagina_joice", "cor_sua", "amarelo")` |
+| `pagina_joice_cor` · `else` · linha 209 | Rosa | `favor_escolher("pagina_joice", "cor_sua", "rosa")` |
+| `pagina_joice_bilhetes` · linha 262 | Já perdi um papel que era importante | `favor_escolher("pagina_joice", "bilhete_seu", "perdi")` |
+| `pagina_joice_bilhetes` · linha 265 | Já anotei e depois não entendi a minha letra | `favor_escolher("pagina_joice", "bilhete_seu", "letra")` |
+| `pagina_joice_bilhetes` · linha 268 | Eu anoto tudo no celular | `favor_escolher("pagina_joice", "bilhete_seu", "celular")` |
+| `pagina_joice_painel` · linha 292 | Mandar a pessoa para a página do serviço de pagamento | `favor_escolher("pagina_joice", "cartao", "servico")` |
+| `pagina_joice_painel` · linha 295 | Fazer um formulário para o cartão na página dela | `favor_escolher("pagina_joice", "cartao", "formulario")` |
+| `pagina_joice_painel` · linha 300 | Anotar os cartões numa planilha com senha | `favor_escolher("pagina_joice", "cartao", "planilha")` |
+| `pagina_joice_robo` · linha 344 | Gosto, se ele resolver logo | `favor_escolher("pagina_joice", "robo_seu", "gosto")` |
+| `pagina_joice_robo` · linha 347 | Não, eu sempre peço para falar com uma pessoa | `favor_escolher("pagina_joice", "robo_seu", "pessoa")` |
+| `pagina_joice_robo` · linha 350 | Só não gosto quando ele finge que é gente | `favor_escolher("pagina_joice", "robo_seu", "finge")` |
+| `pagina_joice_tulipas` · linha 398 | Esperar em silêncio, com calma | `favor_escolher("pagina_joice", "preco", "esperar")` |
+| `pagina_joice_tulipas` · linha 401 | Fazer que sim com a cabeça | `favor_escolher("pagina_joice", "preco", "sinal")` |
+| `pagina_joice_tulipas` · linha 404 | Comentar que deu muito trabalho | `favor_escolher("pagina_joice", "preco", "comentar")` |
+| `pagina_joice_tulipas` · `if favor_historia_valor("pagina_joice", "guardado") == "guarda"` · linha 424 | Semana que vem, eu trago | `favor_escolher("pagina_joice", "mostrar", "trago")` |
+| `pagina_joice_tulipas` · `if favor_historia_valor("pagina_joice", "guardado") == "guarda"` · linha 427 | Ainda não sei se quero | `favor_escolher("pagina_joice", "mostrar", "depois")` |
 
 </details>
 
@@ -162,21 +162,23 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 51 | `pagina_joice_abrir` | `while True` |
 | 53 | `pagina_joice_abrir` | `if _return != "atelie"` |
 | 69 | `pagina_joice_sombra` | `if not _return` |
-| 208 | `pagina_joice_cor` | `if atelie_pecas` |
-| 216 | `pagina_joice_cor` | `else` |
-| 230 | `pagina_joice_bilhetes` | `if guto_conhece_joice()` |
-| 232 | `pagina_joice_bilhetes` | `else` |
-| 248 | `pagina_joice_bilhetes` | `if favor_historia_valor("pagina_joice", "bilhetes") == "feito"` |
-| 304 | `pagina_joice_painel` | `if favor_historia_valor("pagina_joice", "painel") == "feito"` |
-| 309 | `pagina_joice_painel` | `if current_route() == "saude"` |
-| 311 | `pagina_joice_painel` | `elif current_route() == "startup"` |
-| 313 | `pagina_joice_painel` | `else` |
-| 350 | `pagina_joice_robo` | `if favor_historia_valor("pagina_joice", "robo") == "feito"` |
-| 352 | `pagina_joice_robo` | `if _return == "volta"` |
-| 414 | `pagina_joice_tulipas` | `if favor_historia_valor("pagina_joice", "guardado") == "guarda"` |
-| 423 | `pagina_joice_tulipas` | `elif favor_historia_valor("pagina_joice", "guardado") == "nunca"` |
-| 425 | `pagina_joice_tulipas` | `elif favor_historia_valor("pagina_joice", "guardado") == "mostra"` |
-| 427 | `pagina_joice_tulipas` | `else` |
+| 191 | `pagina_joice_cor` | `if joice_cor()` |
+| 197 | `pagina_joice_cor` | `else` |
+| 215 | `pagina_joice_cor` | `if atelie_pecas` |
+| 223 | `pagina_joice_cor` | `else` |
+| 237 | `pagina_joice_bilhetes` | `if guto_conhece_joice()` |
+| 239 | `pagina_joice_bilhetes` | `else` |
+| 255 | `pagina_joice_bilhetes` | `if favor_historia_valor("pagina_joice", "bilhetes") == "feito"` |
+| 311 | `pagina_joice_painel` | `if favor_historia_valor("pagina_joice", "painel") == "feito"` |
+| 316 | `pagina_joice_painel` | `if current_route() == "saude"` |
+| 318 | `pagina_joice_painel` | `elif current_route() == "startup"` |
+| 320 | `pagina_joice_painel` | `else` |
+| 357 | `pagina_joice_robo` | `if favor_historia_valor("pagina_joice", "robo") == "feito"` |
+| 359 | `pagina_joice_robo` | `if _return == "volta"` |
+| 421 | `pagina_joice_tulipas` | `if favor_historia_valor("pagina_joice", "guardado") == "guarda"` |
+| 430 | `pagina_joice_tulipas` | `elif favor_historia_valor("pagina_joice", "guardado") == "nunca"` |
+| 432 | `pagina_joice_tulipas` | `elif favor_historia_valor("pagina_joice", "guardado") == "mostra"` |
+| 434 | `pagina_joice_tulipas` | `else` |
 
 </details>
 
@@ -200,22 +202,22 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 167 | `show joice escrivaninha_neutral at planos_pessoa(*JOICE_ESCRIVANINHA)` |
 | 171 | `show joice escrivaninha_thinking` |
 | 188 | `show joice escrivaninha_neutral` |
-| 207 | `show joice escrivaninha_positive` |
-| 226 | `show joice campus_thinking at g1_pe(1130, 0.64)` |
-| 235 | `show favor_guto explicando at g1_vem(180, 0.50, 520, 0.68)` |
-| 242 | `show joice mesa_neutral at campus_enquadramento()` |
-| 250 | `show joice mesa_thinking at campus_enquadramento()` |
-| 265 | `show joice mesa_positive at campus_enquadramento()` |
-| 274 | `show joice notebook_neutral at g1_vem(420, 0.40, 800, 0.52)` |
-| 280 | `show joice lab_neutral at planos_pessoa(470, 1330, 0.80)` |
-| 299 | `show joice lab_thinking` |
-| 306 | `show joice lab_positive` |
-| 325 | `show joice casa_thinking at g1_pe(1330, 0.66)` |
-| 331 | `show joice escrivaninha_thinking at planos_pessoa(*JOICE_ESCRIVANINHA)` |
-| 354 | `show joice escrivaninha_positive` |
-| 356 | `show joice escrivaninha_positive` |
-| 373 | `show joice quadro_neutral at planos_pessoa(560, 1143, 0.42)` |
-| 406 | `show joice quadro_positive` |
+| 214 | `show joice escrivaninha_positive` |
+| 233 | `show joice campus_thinking at g1_pe(1130, 0.64)` |
+| 242 | `show favor_guto explicando at g1_vem(180, 0.50, 520, 0.68)` |
+| 249 | `show joice mesa_neutral at campus_enquadramento()` |
+| 257 | `show joice mesa_thinking at campus_enquadramento()` |
+| 272 | `show joice mesa_positive at campus_enquadramento()` |
+| 281 | `show joice notebook_neutral at g1_vem(420, 0.40, 800, 0.52)` |
+| 287 | `show joice lab_neutral at planos_pessoa(470, 1330, 0.80)` |
+| 306 | `show joice lab_thinking` |
+| 313 | `show joice lab_positive` |
+| 332 | `show joice casa_thinking at g1_pe(1330, 0.66)` |
+| 338 | `show joice escrivaninha_thinking at planos_pessoa(*JOICE_ESCRIVANINHA)` |
+| 361 | `show joice escrivaninha_positive` |
+| 363 | `show joice escrivaninha_positive` |
+| 380 | `show joice quadro_neutral at planos_pessoa(560, 1143, 0.42)` |
+| 413 | `show joice quadro_positive` |
 
 </details>
 
@@ -240,13 +242,13 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 68 | `pagina_joice_sombra` | `call favor_historia_convite("pagina_joice") from _pagina_joice_convite` |
 | 79 | `pagina_joice_sombra` | `call pagina_joice_jogo from _pagina_joice_jogo_sombra` |
 | 130 | `pagina_joice_olhos` | `call pagina_joice_jogo from _pagina_joice_jogo_olhos` |
-| 206 | `pagina_joice_cor` | `call pagina_joice_jogo from _pagina_joice_jogo_atelie` |
-| 215 | `pagina_joice_cor` | `call favor_historia_presente("pagina_joice", "pagina_peca", _("Joice imprime a peça que você fez e escreve a data atrás. Ela quer que você fique com esta.")) from _pagina_joice_presente` |
-| 247 | `pagina_joice_bilhetes` | `call pagina_joice_jogo from _pagina_joice_jogo_bilhetes` |
-| 303 | `pagina_joice_painel` | `call pagina_joice_jogo from _pagina_joice_jogo_painel` |
-| 348 | `pagina_joice_robo` | `call pagina_joice_jogo from _pagina_joice_jogo_robo` |
-| 363 | `pagina_joice_robo` | `call favor_historia_acesso("pagina_joice", _("Ela vai entregar as tulipas ao Bento no portão do Centro Pontes e está nervosa com a hora de dizer o preço. Pergunta se você iria junto. A página já está pronta; seria só pela companhia.")) from _pagina_joice_acesso` |
-| 412 | `pagina_joice_tulipas` | `call pagina_joice_abrir from _pagina_joice_abrir_fim` |
+| 213 | `pagina_joice_cor` | `call pagina_joice_jogo from _pagina_joice_jogo_atelie` |
+| 222 | `pagina_joice_cor` | `call favor_historia_presente("pagina_joice", "pagina_peca", _("Joice imprime a peça que você fez e escreve a data atrás. Ela quer que você fique com esta.")) from _pagina_joice_presente` |
+| 254 | `pagina_joice_bilhetes` | `call pagina_joice_jogo from _pagina_joice_jogo_bilhetes` |
+| 310 | `pagina_joice_painel` | `call pagina_joice_jogo from _pagina_joice_jogo_painel` |
+| 355 | `pagina_joice_robo` | `call pagina_joice_jogo from _pagina_joice_jogo_robo` |
+| 370 | `pagina_joice_robo` | `call favor_historia_acesso("pagina_joice", _("Ela vai entregar as tulipas ao Bento no portão do Centro Pontes e está nervosa com a hora de dizer o preço. Pergunta se você iria junto. A página já está pronta; seria só pela companhia.")) from _pagina_joice_acesso` |
+| 419 | `pagina_joice_tulipas` | `call pagina_joice_abrir from _pagina_joice_abrir_fim` |
 
 </details>
 

@@ -9,10 +9,12 @@
 default namoro_estado = None  # None, "calma" (cabe mais um encontro), "amizade" ou "namoro"
 default namoro_semana = None
 default namoro_joice_conq = False
+# O ônibus que vocês deixaram passar: vale com beijo ou de mãos dadas.
+default ponto_joice_conq = False
 default namoro_reacoes_vistas = []
 # {"programa", "hora", "objeto", "semana"} do convite aceito; None sem encontro marcado.
 default encontro_marcado = None
-# Encontros vividos: {"programa", "hora", "objeto", "semana", "clima", "historico", "dia", "fim", "lembrancas"}.
+# Encontros vividos: {"programa", "hora", "objeto", "semana", "clima", "historico", "dia", "fim", "look", "lembrancas"}.
 default encontros_feitos = []
 default encontro_reparadas = []
 default encontro_dia = 0
@@ -104,12 +106,29 @@ init 7 python:
         feitos = [e["programa"] for e in store.encontros_feitos]
         return [p for p in saida if p[0] not in feitos]
 
+    # ---------------- a cor e o look ----------------
+
+    def joice_cor():
+        """A cor que você disse a Joice, no ateliê dela ou na tarde das tintas; None se ainda não disse. A tarde das
+        tintas vale mais: nela dá para trocar a do ateliê, que por sua vez não pergunta de novo."""
+        cor = getattr(store, "tintas_cor", None) or _favor_ref("pagina_joice")["escolhas"].get("cor_sua")
+        return cor if cor in ENCONTRO_CORES else None
+
+    def encontro_look():
+        return joice_cor() or "preto"
+
+    def encontro_cg(base, look=None):
+        """Id da ilustração na roupa do encontro ("encontro_orla" + "azul"); None se essa arte não existe."""
+        look = look or encontro_look()
+        cid = ENCONTRO_LOOKS[look]["cgs"].get(base, "%s_%s" % (base, look))
+        return cid if cid in CGS and cg_disponivel(cid) else None
+
     def encontro_objetos():
         registro = _favor_ref("campus_avesso")
         tem = {
             "nada": True,
             "caneta": "joice" in store.caneta_gestos and store.item_caneta,
-            "lapis": _favor_ref("pagina_joice")["escolhas"].get("cor_sua") in ENCONTRO_CORES,
+            "lapis": joice_cor() is not None,
             "fotos": registro["concluido"] and registro["escolhas"].get("destino") != "descartado",
             "bilhete": store.favores_itens.get("foto_joice_bilhete", {}).get("estado") == "posse",
             "sopa": _encontro_feito("conta_sopa"),
@@ -235,7 +254,7 @@ init 7 python:
         marcado = store.encontro_marcado
         if not marcado or fim not in ("namoro", "calma", "amizade"):
             return False
-        feito = dict(marcado, clima=encontro_clima(), historico=encontro_historico(), dia=store.encontro_dia, fim=fim,
+        feito = dict(marcado, clima=encontro_clima(), historico=encontro_historico(), dia=store.encontro_dia, fim=fim, look=encontro_look(),
                      lembrancas=list(lembrancas))
         store.encontros_feitos = list(store.encontros_feitos) + [feito]
         store.encontro_marcado = None
@@ -247,6 +266,23 @@ init 7 python:
         if fim != "calma" or len(store.encontros_feitos) >= ENCONTRO_LIMITE:
             favor_concluir("convite_joice", fim)
         return True
+
+    # ---------------- o ponto de ônibus ----------------
+
+    def encontro_ponto_lembranca():
+        """A lembrança da espera; None se os encontros já usaram todas."""
+        possiveis = encontro_lembrancas_possiveis()
+        return next((ENCONTRO_PONTO_LEMBRANCAS[l] for l in ENCONTRO_PONTO_LEMBRANCAS if l in possiveis), None)
+
+    def beijo_cg(roupa, abertos=False):
+        """Único lugar que escolhe a ilustração do beijo: pela roupa e pelos olhos dela."""
+        return BEIJO_CGS.get(roupa, "beijo_passeio") + ("_abertos" if abertos else "")
+
+    def beijo_pausa(segundos):
+        """Pausa que o clique e o pulo não encurtam. Desliga o pulo aqui porque um save feito no meio volta com ele ligado."""
+        renpy.stop_skipping()
+        store._skipping = False
+        renpy.pause(segundos, hard=True)
 
     def namoro_mensagem(resposta=None):
         """Leva para a conversa do celular a mensagem que Joice acabou de mandar na cena e a resposta do jogador."""
@@ -275,6 +311,9 @@ init 7 python:
     for _rota in ROUTES:
         ROUTES[_rota].setdefault("conquistas_extra", []).append({"id": "namoro_joice_conq", "var": "namoro_joice_conq",
             "title": _("Sem pular página"), "desc": _("Você e Joice começaram a namorar."), "cena": True})
+        ROUTES[_rota]["conquistas_extra"].append({"id": "ponto_joice_conq", "var": "ponto_joice_conq",
+            "title": _("Deixa esse passar"), "desc": _("Você e Joice perderam o ônibus de propósito."), "cena": True,
+            "icone": "images/mapa/icones/onibus_ponto.png"})
 
     def _namoro_apos_carregar():
         if store.joice_conhecida:

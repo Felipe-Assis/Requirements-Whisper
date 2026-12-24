@@ -188,20 +188,27 @@ label pagina_joice_cor:
     show joice escrivaninha_neutral
     $ cam25_foco(0.80, 0.42, z=1.16, t=2.2, desfoque=0.0)
     joice "Programa eu uso, não tenho nada contra. Endireitar foto, pintar por cima, botar filtro. Mas quem escolhe sou eu. Ou você, se eu deixar."
-    joice "Hoje eu deixo. O desenho é meu, mas hoje a cor é você que escolhe. Me fala: qual é a sua cor?"
-    menu (tipo="conversa"):
-        "Azul":
-            $ favor_escolher("pagina_joice", "cor_sua", "azul")
-            joice "Azul acalma. Já deixei um pouco pronto na tigela. Pega um desenho e vai."
-        "Vermelho":
-            $ favor_escolher("pagina_joice", "cor_sua", "vermelho")
-            joice "Direto no vermelho! Já deixei um pouco pronto na tigela. Pega um desenho e vai."
-        "Amarelo":
-            $ favor_escolher("pagina_joice", "cor_sua", "amarelo")
-            joice "Amarelo eu quase não uso, quero ver isso. Já está na tigela. Pega um desenho e vai."
-        "Rosa":
-            $ favor_escolher("pagina_joice", "cor_sua", "rosa")
-            joice "Rosa! Combina com quase tudo daqui. Já está na tigela. Pega um desenho e vai."
+    if joice_cor():
+        # Ela já perguntou, na tarde das tintas (story/joice_tintas.rpy).
+        $ favor_escolher("pagina_joice", "cor_sua", joice_cor())
+        $ renpy.dynamic("pj_cor")
+        $ pj_cor = __(TINTAS_NOMES[joice_cor()])
+        joice "Hoje eu deixo. O desenho é meu, e a cor é a sua: [pj_cor]. Eu não esqueci. Já está na tigela. Pega um desenho e vai."
+    else:
+        joice "Hoje eu deixo. O desenho é meu, mas hoje a cor é você que escolhe. Me fala: qual é a sua cor?"
+        menu (tipo="conversa"):
+            "Azul":
+                $ favor_escolher("pagina_joice", "cor_sua", "azul")
+                joice "Azul acalma. Já deixei um pouco pronto na tigela. Pega um desenho e vai."
+            "Vermelho":
+                $ favor_escolher("pagina_joice", "cor_sua", "vermelho")
+                joice "Direto no vermelho! Já deixei um pouco pronto na tigela. Pega um desenho e vai."
+            "Amarelo":
+                $ favor_escolher("pagina_joice", "cor_sua", "amarelo")
+                joice "Amarelo eu quase não uso, quero ver isso. Já está na tigela. Pega um desenho e vai."
+            "Rosa":
+                $ favor_escolher("pagina_joice", "cor_sua", "rosa")
+                joice "Rosa! Combina com quase tudo daqui. Já está na tigela. Pega um desenho e vai."
     $ pagina_jogo = ("atelie_tela", "cor")
     call pagina_joice_jogo from _pagina_joice_jogo_atelie
     show joice escrivaninha_positive

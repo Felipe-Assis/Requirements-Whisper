@@ -41,13 +41,14 @@ silenciosamente, para confirmar início real sem pressupor escuta.
 | Vocalizações | Concordância, dúvida, percepção, surpresa e pequenas risadas | [audio_voice_cues.json](../../game/data/audio_voice_cues.json), [audio_local.rpy](../../game/logic/audio_local.rpy) |
 | Transição | Marca chegada e fim de dia sem prolongar a trilha anterior | [audio_transition_cues.json](../../game/data/audio_transition_cues.json) |
 
-O registro local contém 44 chaves musicais, 60 de ambiência, 73 efeitos e 57 avisos de interface. Há 59 identidades na tabela de vozes, incluindo falantes que não equivalem aos 47 objetos `Character` do inventário. Essas quantidades descrevem tabelas, não número de músicas ou vozes necessariamente ouvidas numa campanha. [audio-recursos.csv](audio-recursos.csv) lista cada chave e arquivo.
+O registro local contém 89 chaves musicais, 60 de ambiência, 73 efeitos e 57 avisos de interface. Há 59 identidades na tabela de vozes, incluindo falantes que não equivalem aos 47 objetos `Character` do inventário. Essas quantidades descrevem tabelas, não número de músicas ou vozes necessariamente ouvidas numa campanha. [audio-recursos.csv](audio-recursos.csv) lista cada chave e arquivo.
 
 ## Música por situação
 
 | Situação | Direção em uso |
 |---|---|
 | Moradia e cidade | `casa`, `casa_noite`, `republica`, `cidade`, `onibus`, `metro` |
+| Ponto de ônibus com Joice | silêncio na chegada, `joice_ponto` na espera e `joice_valsa` a partir do beijo; `joice_calma` baixa na ligação |
 | Saúde | `saude_escritorio`, `saude_escuta`, `saude_foco`, `saude_celebracao` e música do ambulatório |
 | GranaGo | `startup`, `startup_foco`, `startup_tensao`, `startup_celebracao`, `startup_apresentacao` |
 | Compasso | `corporativo`, `corporativo_foco`, `corporativo_tensao`, `corporativo_plantao`, `corporativo_celebracao` |

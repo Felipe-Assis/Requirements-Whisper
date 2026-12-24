@@ -1360,6 +1360,14 @@
      "title": "Sem pular página",
      "desc": "Você e Joice começaram a namorar.",
      "cena": true
+    },
+    {
+     "id": "ponto_joice_conq",
+     "var": "ponto_joice_conq",
+     "title": "Deixa esse passar",
+     "desc": "Você e Joice perderam o ônibus de propósito.",
+     "cena": true,
+     "icone": "images/mapa/icones/onibus_ponto.png"
     }
    ],
    "rastreabilidade": {
@@ -2945,6 +2953,14 @@
      "title": "Sem pular página",
      "desc": "Você e Joice começaram a namorar.",
      "cena": true
+    },
+    {
+     "id": "ponto_joice_conq",
+     "var": "ponto_joice_conq",
+     "title": "Deixa esse passar",
+     "desc": "Você e Joice perderam o ônibus de propósito.",
+     "cena": true,
+     "icone": "images/mapa/icones/onibus_ponto.png"
     }
    ],
    "rastreabilidade": {
@@ -4347,6 +4363,14 @@
      "title": "Sem pular página",
      "desc": "Você e Joice começaram a namorar.",
      "cena": true
+    },
+    {
+     "id": "ponto_joice_conq",
+     "var": "ponto_joice_conq",
+     "title": "Deixa esse passar",
+     "desc": "Você e Joice perderam o ônibus de propósito.",
+     "cena": true,
+     "icone": "images/mapa/icones/onibus_ponto.png"
     }
    ],
    "rastreabilidade": {
@@ -6524,17 +6548,197 @@
    "noite": false,
    "arquivo": "images/cgs/encontro_cinema.png"
   },
-  "encontro_casa": {
-   "momento": "encontro_joice",
-   "ocultar": [],
-   "noite": false,
-   "arquivo": "images/cgs/encontro_casa.png"
-  },
   "encontro_mostra": {
    "momento": "encontro_joice",
    "ocultar": [],
    "noite": false,
    "arquivo": "images/cgs/encontro_mostra.png"
+  },
+  "encontro_praca_preto": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_praca_preto.png"
+  },
+  "encontro_praca_rosa": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_praca_rosa.png"
+  },
+  "encontro_praca_vermelho": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_praca_vermelho.png"
+  },
+  "encontro_praca_azul": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_praca_azul.png"
+  },
+  "encontro_praca_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_praca_marrom.png"
+  },
+  "encontro_orla_preto": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_preto.png"
+  },
+  "encontro_orla_rosa": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_rosa.png"
+  },
+  "encontro_orla_vermelho": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_vermelho.png"
+  },
+  "encontro_orla_azul": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_azul.png"
+  },
+  "encontro_orla_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_marrom.png"
+  },
+  "encontro_orla_noite_preto": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_noite_preto.png"
+  },
+  "encontro_orla_noite_rosa": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_noite_rosa.png"
+  },
+  "encontro_orla_noite_vermelho": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_noite_vermelho.png"
+  },
+  "encontro_orla_noite_azul": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_noite_azul.png"
+  },
+  "encontro_orla_noite_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_orla_noite_marrom.png"
+  },
+  "encontro_cinema_preto": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_cinema_preto.png"
+  },
+  "encontro_cinema_amarelo": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_cinema_amarelo.png"
+  },
+  "encontro_cinema_vermelho": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_cinema_vermelho.png"
+  },
+  "encontro_cinema_azul": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_cinema_azul.png"
+  },
+  "encontro_cinema_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_cinema_marrom.png"
+  },
+  "encontro_casa_preto": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_casa_preto.png"
+  },
+  "encontro_casa_amarelo": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_casa_amarelo.png"
+  },
+  "encontro_casa_rosa": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_casa_rosa.png"
+  },
+  "encontro_casa_vermelho": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_casa_vermelho.png"
+  },
+  "encontro_casa_azul": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_casa_azul.png"
+  },
+  "encontro_casa_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_casa_marrom.png"
+  },
+  "encontro_mostra_preto": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_mostra_preto.png"
+  },
+  "encontro_mostra_rosa": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_mostra_rosa.png"
+  },
+  "encontro_mostra_vermelho": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_mostra_vermelho.png"
+  },
+  "encontro_mostra_azul": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_mostra_azul.png"
+  },
+  "encontro_mostra_marrom": {
+   "momento": "encontro_joice",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_mostra_marrom.png"
   },
   "encontro_sim": {
    "momento": "encontro_sim",
@@ -6548,11 +6752,107 @@
    "noite": false,
    "arquivo": "images/cgs/encontro_sim_cinema.png"
   },
-  "encontro_sim_casa": {
+  "encontro_sim_preto": {
    "momento": "encontro_sim",
    "ocultar": [],
    "noite": false,
-   "arquivo": "images/cgs/encontro_sim_casa.png"
+   "arquivo": "images/cgs/encontro_sim_preto.png"
+  },
+  "encontro_sim_vermelho": {
+   "momento": "encontro_sim",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_sim_vermelho.png"
+  },
+  "encontro_sim_azul": {
+   "momento": "encontro_sim",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_sim_azul.png"
+  },
+  "encontro_sim_marrom": {
+   "momento": "encontro_sim",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/encontro_sim_marrom.png"
+  },
+  "beijo_passeio": {
+   "momento": "encontro_ponto",
+   "entrada": 0.9,
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_passeio.png"
+  },
+  "beijo_passeio_abertos": {
+   "momento": "encontro_ponto",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_passeio_abertos.png"
+  },
+  "beijo_cinema": {
+   "momento": "encontro_ponto",
+   "entrada": 0.9,
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_cinema.png"
+  },
+  "beijo_cinema_abertos": {
+   "momento": "encontro_ponto",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_cinema_abertos.png"
+  },
+  "beijo_preto": {
+   "momento": "encontro_ponto",
+   "entrada": 0.9,
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_preto.png"
+  },
+  "beijo_preto_abertos": {
+   "momento": "encontro_ponto",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_preto_abertos.png"
+  },
+  "beijo_vermelho": {
+   "momento": "encontro_ponto",
+   "entrada": 0.9,
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_vermelho.png"
+  },
+  "beijo_vermelho_abertos": {
+   "momento": "encontro_ponto",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_vermelho_abertos.png"
+  },
+  "beijo_azul": {
+   "momento": "encontro_ponto",
+   "entrada": 0.9,
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_azul.png"
+  },
+  "beijo_marrom": {
+   "momento": "encontro_ponto",
+   "entrada": 0.9,
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_marrom.png"
+  },
+  "beijo_azul_abertos": {
+   "momento": "encontro_ponto",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_azul_abertos.png"
+  },
+  "beijo_marrom_abertos": {
+   "momento": "encontro_ponto",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_marrom_abertos.png"
   },
   "final_equipe_saude": {
    "momento": "finais_desfecho",

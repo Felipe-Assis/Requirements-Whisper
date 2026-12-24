@@ -770,29 +770,31 @@ joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_cor;161;;show por tag 
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_cor;167;;show por tag literal;show joice escrivaninha_neutral at planos_pessoa(*JOICE_ESCRIVANINHA)
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_cor;171;;show por tag literal;show joice escrivaninha_thinking
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_cor;188;;show por tag literal;show joice escrivaninha_neutral
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_cor;207;;show por tag literal;show joice escrivaninha_positive
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;226;;show por tag literal;show joice campus_thinking at g1_pe(1130, 0.64)
-favor_guto;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;235;;show por tag literal;show favor_guto explicando at g1_vem(180, 0.50, 520, 0.68)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;242;;show por tag literal;show joice mesa_neutral at campus_enquadramento()
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;250;;show por tag literal;show joice mesa_thinking at campus_enquadramento()
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;265;;show por tag literal;show joice mesa_positive at campus_enquadramento()
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;274;;show por tag literal;show joice notebook_neutral at g1_vem(420, 0.40, 800, 0.52)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;280;;show por tag literal;show joice lab_neutral at planos_pessoa(470, 1330, 0.80)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;299;;show por tag literal;show joice lab_thinking
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;306;;show por tag literal;show joice lab_positive
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;325;;show por tag literal;show joice casa_thinking at g1_pe(1330, 0.66)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;331;;show por tag literal;show joice escrivaninha_thinking at planos_pessoa(*JOICE_ESCRIVANINHA)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;354;"if _return == ""volta""";show por tag literal;show joice escrivaninha_positive
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;356;;show por tag literal;show joice escrivaninha_positive
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;373;;show por tag literal;show joice quadro_neutral at planos_pessoa(560, 1143, 0.42)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;406;;show por tag literal;show joice quadro_positive
-joice;game/story/favores/22_um_convite.rpy;encontro_oferecer;61;if encontro_marcado;show por tag literal;show joice portrait at retrato_remoto
-joice;game/story/favores/22_um_convite.rpy;namoro_bom_dia;352;;show por tag literal;show joice portrait at retrato_remoto
-npc_roommate;game/story/favores/22_um_convite.rpy;namoro_bom_dia;363;;show por tag literal;show npc_roommate base_positive at center_zoom
-developer_requirements;game/story/favores/22_um_convite.rpy;namoro_equipe;387;"if ne_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
-st_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;390;"elif ne_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
-co_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;393;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
-joice;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;417;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_cor;214;;show por tag literal;show joice escrivaninha_positive
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;233;;show por tag literal;show joice campus_thinking at g1_pe(1130, 0.64)
+favor_guto;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;242;;show por tag literal;show favor_guto explicando at g1_vem(180, 0.50, 520, 0.68)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;249;;show por tag literal;show joice mesa_neutral at campus_enquadramento()
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;257;;show por tag literal;show joice mesa_thinking at campus_enquadramento()
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;272;;show por tag literal;show joice mesa_positive at campus_enquadramento()
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;281;;show por tag literal;show joice notebook_neutral at g1_vem(420, 0.40, 800, 0.52)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;287;;show por tag literal;show joice lab_neutral at planos_pessoa(470, 1330, 0.80)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;306;;show por tag literal;show joice lab_thinking
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;313;;show por tag literal;show joice lab_positive
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;332;;show por tag literal;show joice casa_thinking at g1_pe(1330, 0.66)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;338;;show por tag literal;show joice escrivaninha_thinking at planos_pessoa(*JOICE_ESCRIVANINHA)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;361;"if _return == ""volta""";show por tag literal;show joice escrivaninha_positive
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;363;;show por tag literal;show joice escrivaninha_positive
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;380;;show por tag literal;show joice quadro_neutral at planos_pessoa(560, 1143, 0.42)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;413;;show por tag literal;show joice quadro_positive
+joice;game/story/favores/22_um_convite.rpy;encontro_oferecer;65;if encontro_marcado;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/22_um_convite.rpy;encontro_ligacao;522;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/22_um_convite.rpy;encontro_ligacao;538;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/22_um_convite.rpy;namoro_bom_dia;603;;show por tag literal;show joice portrait at retrato_remoto
+npc_roommate;game/story/favores/22_um_convite.rpy;namoro_bom_dia;614;;show por tag literal;show npc_roommate base_positive at center_zoom
+developer_requirements;game/story/favores/22_um_convite.rpy;namoro_equipe;638;"if ne_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
+st_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;641;"elif ne_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
+co_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;644;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
+joice;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;670;;show por tag literal;show joice portrait at retrato_remoto
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;36;;show por tag literal;show developer_quality positive at g2_oficina_corredor
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;46;;show por tag literal;show developer_quality positive at g2_oficina_perto
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;52;;show por tag literal;show developer_quality thinking
@@ -1704,6 +1706,20 @@ co_solicitante;game/story/joice_projetos.rpy;joice_projeto_corporativo;294;;show
 joice;game/story/joice_projetos.rpy;joice_projeto_corporativo;297;;show por tag literal;show joice campus_positive
 joice;game/story/joice_projetos.rpy;joice_projeto_corporativo;301;;show por tag literal;show joice campus_neutral
 co_solicitante;game/story/joice_projetos.rpy;joice_projeto_corporativo;303;;show por tag literal;show co_solicitante retorno_positive at g1_pe(1180, 0.62)
+joice;game/story/joice_tintas.rpy;joice_tintas;26;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;49;;show por tag literal;show joice mesa_neutral at campus_enquadramento()
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;59;if _return;show por tag literal;show joice mesa_laugh at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;62;else;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;69;if jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;80;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_thinking at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;85;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;89;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;93;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;97;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;101;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;104;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_positive at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;107;if jt_mudou or not jt_cor;show por tag literal;show joice mesa_neutral at tintas_ao_lado
+joice;game/story/joice_tintas.rpy;joice_tintas_mesa;116;;show por tag literal;show joice mesa_positive at tintas_ao_lado
 joice;game/story/momentos_curtos.rpy;momento_tres_mangas;47;;show por tag literal;show joice portrait at retrato_remoto
 npc_roommate;game/story/momentos_curtos.rpy;momento_mudei_de_numero;113;;show por tag literal;show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)
 npc_roommate;game/story/momentos_curtos.rpy;momento_mudei_de_numero;130;;show por tag literal;show npc_roommate celular at planos_pessoa(1180, 1180, 0.76)

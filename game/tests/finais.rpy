@@ -63,7 +63,7 @@ init 30 python in rw_finais:
         store.im_feitas = {rota: {3: {"acoes": [["p%d" % i, "visita_publica", "lugar%d" % i] for i in range(n)]}}}
 
     def extras(rota, n):
-        for a in [a for a in conquistas_extra(rota) if "var" in a and a["id"] != "namoro_joice_conq"][:n]:
+        for a in [a for a in conquistas_extra(rota) if "var" in a and a["id"] not in FINAIS_CONQUISTAS_FORA][:n]:
             setattr(store, a["var"], True)
 
     def partida(rota, status, sozinho, apoio, reg, esc, cob, amizade, fav, pas, ext):
@@ -265,13 +265,16 @@ testsuite finais:
             assert [f["semana"] for f in fotos] == sorted(f["semana"] for f in fotos) and len(fotos) == 6
             assert "c1" in [f["cid"] for f in fotos] and "t1" not in [f["cid"] for f in fotos], fotos
             # Toda ilustração do jogo tem semana e legenda, para nenhuma lembrança ficar de fora.
-            do_encontro = [c for c in CGS if CGS[c]["momento"] in ("encontro_joice", "encontro_sim")]
+            do_encontro = [c for c in CGS if CGS[c]["momento"] in ("encontro_joice", "encontro_sim", "encontro_ponto")]
             faltam = [c for c in CGS if c not in do_encontro and not c.startswith(("final_", "rw_")) and finais_foto_dados(c) is None]
             assert not faltam, faltam
             for programa, dados in ENCONTRO_PROGRAMAS.items():
-                store.encontros_feitos = [{"programa": programa, "semana": 5, "fim": "namoro"}]
-                assert finais_foto_dados(dados["cg"])[:2] == (5, finais_txt(dados["titulo"])), programa
-                assert finais_foto_dados("encontro_sim")[0] == 5
+                for look in ENCONTRO_LOOKS:
+                    store.encontros_feitos = [{"programa": programa, "semana": 5, "fim": "namoro", "look": look}]
+                    assert finais_foto_dados(encontro_cg(dados["cg"], look))[:2] == (5, finais_txt(dados["titulo"])), (programa, look)
+                    assert finais_foto_dados(encontro_cg("encontro_sim", look))[0] == 5, look
+                # Do beijo, só o quadro de olhos abertos vai para o álbum.
+                assert finais_foto_dados("beijo_azul_abertos")[0] == 5 and finais_foto_dados("beijo_azul") is None
             store.encontros_feitos = []
 
     testcase album_guarda_finais_e_melhor_faixa:

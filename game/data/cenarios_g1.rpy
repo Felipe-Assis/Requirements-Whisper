@@ -137,7 +137,7 @@ init 7 python:
     # Piso (horizonte, altura por zoom) dos fundos que outros grupos também usam. Fica aqui,
     # e não em CENARIO_PLANOS, para não mudar a posição de quem aparece neles em outras cenas.
     G1_PISO = {"favor_praca": (480, 1130), "favor_orla": (500, 934), "favor_jardim_joice": (440, 1040),
-               "cafe_esquina": (400, 1040), "joice_casa": (400, 1071)}
+               "cafe_esquina": (400, 1040), "joice_casa": (400, 1071), "ponto_noite": (390, 1460)}
 
     # Lugar: móvel que passa na frente, fundo, roupa da pose, x, y do pé, zoom e câmera.
     JOICE_LUGARES = {

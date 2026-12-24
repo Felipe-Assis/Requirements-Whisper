@@ -79,11 +79,58 @@ init -2 python:
         "encontro_orla": {"momento": "encontro_joice"},
         "encontro_orla_noite": {"momento": "encontro_joice"},
         "encontro_cinema": {"momento": "encontro_joice"},
-        "encontro_casa": {"momento": "encontro_joice"},
         "encontro_mostra": {"momento": "encontro_joice"},
+        # Os outros looks de Joice (ENCONTRO_LOOKS, em data/namoro.rpy). Sem sufixo: amarelo, e rosa no cinema.
+        "encontro_praca_preto": {"momento": "encontro_joice"},
+        "encontro_praca_rosa": {"momento": "encontro_joice"},
+        "encontro_praca_vermelho": {"momento": "encontro_joice"},
+        "encontro_praca_azul": {"momento": "encontro_joice"},
+        "encontro_praca_marrom": {"momento": "encontro_joice"},
+        "encontro_orla_preto": {"momento": "encontro_joice"},
+        "encontro_orla_rosa": {"momento": "encontro_joice"},
+        "encontro_orla_vermelho": {"momento": "encontro_joice"},
+        "encontro_orla_azul": {"momento": "encontro_joice"},
+        "encontro_orla_marrom": {"momento": "encontro_joice"},
+        "encontro_orla_noite_preto": {"momento": "encontro_joice"},
+        "encontro_orla_noite_rosa": {"momento": "encontro_joice"},
+        "encontro_orla_noite_vermelho": {"momento": "encontro_joice"},
+        "encontro_orla_noite_azul": {"momento": "encontro_joice"},
+        "encontro_orla_noite_marrom": {"momento": "encontro_joice"},
+        "encontro_cinema_preto": {"momento": "encontro_joice"},
+        "encontro_cinema_amarelo": {"momento": "encontro_joice"},
+        "encontro_cinema_vermelho": {"momento": "encontro_joice"},
+        "encontro_cinema_azul": {"momento": "encontro_joice"},
+        "encontro_cinema_marrom": {"momento": "encontro_joice"},
+        "encontro_casa_preto": {"momento": "encontro_joice"},
+        "encontro_casa_amarelo": {"momento": "encontro_joice"},
+        "encontro_casa_rosa": {"momento": "encontro_joice"},
+        "encontro_casa_vermelho": {"momento": "encontro_joice"},
+        "encontro_casa_azul": {"momento": "encontro_joice"},
+        "encontro_casa_marrom": {"momento": "encontro_joice"},
+        "encontro_mostra_preto": {"momento": "encontro_joice"},
+        "encontro_mostra_rosa": {"momento": "encontro_joice"},
+        "encontro_mostra_vermelho": {"momento": "encontro_joice"},
+        "encontro_mostra_azul": {"momento": "encontro_joice"},
+        "encontro_mostra_marrom": {"momento": "encontro_joice"},
         "encontro_sim": {"momento": "encontro_sim"},
         "encontro_sim_cinema": {"momento": "encontro_sim"},
-        "encontro_sim_casa": {"momento": "encontro_sim"},
+        "encontro_sim_preto": {"momento": "encontro_sim"},
+        "encontro_sim_vermelho": {"momento": "encontro_sim"},
+        "encontro_sim_azul": {"momento": "encontro_sim"},
+        "encontro_sim_marrom": {"momento": "encontro_sim"},
+        # O beijo no ponto: "entrada" abre a ilustração mais devagar, em segundos.
+        "beijo_passeio": {"momento": "encontro_ponto", "entrada": 0.9},
+        "beijo_passeio_abertos": {"momento": "encontro_ponto"},
+        "beijo_cinema": {"momento": "encontro_ponto", "entrada": 0.9},
+        "beijo_cinema_abertos": {"momento": "encontro_ponto"},
+        "beijo_preto": {"momento": "encontro_ponto", "entrada": 0.9},
+        "beijo_preto_abertos": {"momento": "encontro_ponto"},
+        "beijo_vermelho": {"momento": "encontro_ponto", "entrada": 0.9},
+        "beijo_vermelho_abertos": {"momento": "encontro_ponto"},
+        "beijo_azul": {"momento": "encontro_ponto", "entrada": 0.9},
+        "beijo_marrom": {"momento": "encontro_ponto", "entrada": 0.9},
+        "beijo_azul_abertos": {"momento": "encontro_ponto"},
+        "beijo_marrom_abertos": {"momento": "encontro_ponto"},
         "final_equipe_saude": {"momento": "finais_desfecho"},
         "final_equipe_startup": {"momento": "finais_desfecho"},
         "final_equipe_corporativo": {"momento": "finais_desfecho"},
@@ -100,6 +147,11 @@ init -2 python:
     def cg_cobrir(arquivo):
         # Mesmo papel do bg_cobrir: a imagem cobre a tela inteira, centralizada.
         return Transform(arquivo, fit="cover", xysize=(config.screen_width, config.screen_height))
+
+    def cg_que_chega(cid, movimento):
+        # Com movimento reduzido, a mesma imagem fica parada.
+        imagem = cg_cobrir(CGS[cid]["arquivo"])
+        return ConditionSwitch("persistent.vida_movimento", At(imagem, movimento), "True", imagem)
 
     def cg_composta(cid):
         # C1: a CG com o artefato original do SGC dentro do retângulo do monitor.
@@ -120,6 +172,15 @@ init -2 python:
                       xysize=(round(w * escala), round(h * escala)),
                       xpos=round(x * escala - corte_x), ypos=round(y * escala - corte_y)),
             xysize=(larg, alt))
+
+# Termina antes de o texto voltar, para o quadro seguinte começar no mesmo tamanho.
+transform cg_aproxima:
+    subpixel True
+    align (0.5, 0.5) zoom 1.0
+    ease 4.0 zoom 1.04
+
+transform cg_perto:
+    align (0.5, 0.5) zoom 1.04
 
 image cg_copa_aterro_revisao = cg_cobrir(CGS["copa_aterro_revisao"]["arquivo"])
 image cg_copa_aterro_revisao_noite = cg_cobrir(CGS["copa_aterro_revisao_noite"]["arquivo"])
@@ -186,11 +247,56 @@ image cg_encontro_praca = cg_cobrir(CGS["encontro_praca"]["arquivo"])
 image cg_encontro_orla = cg_cobrir(CGS["encontro_orla"]["arquivo"])
 image cg_encontro_orla_noite = cg_cobrir(CGS["encontro_orla_noite"]["arquivo"])
 image cg_encontro_cinema = cg_cobrir(CGS["encontro_cinema"]["arquivo"])
-image cg_encontro_casa = cg_cobrir(CGS["encontro_casa"]["arquivo"])
 image cg_encontro_mostra = cg_cobrir(CGS["encontro_mostra"]["arquivo"])
+image cg_encontro_praca_preto = cg_cobrir(CGS["encontro_praca_preto"]["arquivo"])
+image cg_encontro_praca_rosa = cg_cobrir(CGS["encontro_praca_rosa"]["arquivo"])
+image cg_encontro_praca_vermelho = cg_cobrir(CGS["encontro_praca_vermelho"]["arquivo"])
+image cg_encontro_praca_azul = cg_cobrir(CGS["encontro_praca_azul"]["arquivo"])
+image cg_encontro_praca_marrom = cg_cobrir(CGS["encontro_praca_marrom"]["arquivo"])
+image cg_encontro_orla_preto = cg_cobrir(CGS["encontro_orla_preto"]["arquivo"])
+image cg_encontro_orla_rosa = cg_cobrir(CGS["encontro_orla_rosa"]["arquivo"])
+image cg_encontro_orla_vermelho = cg_cobrir(CGS["encontro_orla_vermelho"]["arquivo"])
+image cg_encontro_orla_azul = cg_cobrir(CGS["encontro_orla_azul"]["arquivo"])
+image cg_encontro_orla_marrom = cg_cobrir(CGS["encontro_orla_marrom"]["arquivo"])
+image cg_encontro_orla_noite_preto = cg_cobrir(CGS["encontro_orla_noite_preto"]["arquivo"])
+image cg_encontro_orla_noite_rosa = cg_cobrir(CGS["encontro_orla_noite_rosa"]["arquivo"])
+image cg_encontro_orla_noite_vermelho = cg_cobrir(CGS["encontro_orla_noite_vermelho"]["arquivo"])
+image cg_encontro_orla_noite_azul = cg_cobrir(CGS["encontro_orla_noite_azul"]["arquivo"])
+image cg_encontro_orla_noite_marrom = cg_cobrir(CGS["encontro_orla_noite_marrom"]["arquivo"])
+image cg_encontro_cinema_preto = cg_cobrir(CGS["encontro_cinema_preto"]["arquivo"])
+image cg_encontro_cinema_amarelo = cg_cobrir(CGS["encontro_cinema_amarelo"]["arquivo"])
+image cg_encontro_cinema_vermelho = cg_cobrir(CGS["encontro_cinema_vermelho"]["arquivo"])
+image cg_encontro_cinema_azul = cg_cobrir(CGS["encontro_cinema_azul"]["arquivo"])
+image cg_encontro_cinema_marrom = cg_cobrir(CGS["encontro_cinema_marrom"]["arquivo"])
+image cg_encontro_casa_preto = cg_cobrir(CGS["encontro_casa_preto"]["arquivo"])
+image cg_encontro_casa_amarelo = cg_cobrir(CGS["encontro_casa_amarelo"]["arquivo"])
+image cg_encontro_casa_rosa = cg_cobrir(CGS["encontro_casa_rosa"]["arquivo"])
+image cg_encontro_casa_vermelho = cg_cobrir(CGS["encontro_casa_vermelho"]["arquivo"])
+image cg_encontro_casa_azul = cg_cobrir(CGS["encontro_casa_azul"]["arquivo"])
+image cg_encontro_casa_marrom = cg_cobrir(CGS["encontro_casa_marrom"]["arquivo"])
+image cg_encontro_mostra_preto = cg_cobrir(CGS["encontro_mostra_preto"]["arquivo"])
+image cg_encontro_mostra_rosa = cg_cobrir(CGS["encontro_mostra_rosa"]["arquivo"])
+image cg_encontro_mostra_vermelho = cg_cobrir(CGS["encontro_mostra_vermelho"]["arquivo"])
+image cg_encontro_mostra_azul = cg_cobrir(CGS["encontro_mostra_azul"]["arquivo"])
+image cg_encontro_mostra_marrom = cg_cobrir(CGS["encontro_mostra_marrom"]["arquivo"])
 image cg_encontro_sim = cg_cobrir(CGS["encontro_sim"]["arquivo"])
 image cg_encontro_sim_cinema = cg_cobrir(CGS["encontro_sim_cinema"]["arquivo"])
-image cg_encontro_sim_casa = cg_cobrir(CGS["encontro_sim_casa"]["arquivo"])
+image cg_encontro_sim_preto = cg_cobrir(CGS["encontro_sim_preto"]["arquivo"])
+image cg_encontro_sim_vermelho = cg_cobrir(CGS["encontro_sim_vermelho"]["arquivo"])
+image cg_encontro_sim_azul = cg_cobrir(CGS["encontro_sim_azul"]["arquivo"])
+image cg_encontro_sim_marrom = cg_cobrir(CGS["encontro_sim_marrom"]["arquivo"])
+image cg_beijo_passeio = cg_que_chega("beijo_passeio", cg_aproxima)
+image cg_beijo_passeio_abertos = cg_que_chega("beijo_passeio_abertos", cg_perto)
+image cg_beijo_cinema = cg_que_chega("beijo_cinema", cg_aproxima)
+image cg_beijo_cinema_abertos = cg_que_chega("beijo_cinema_abertos", cg_perto)
+image cg_beijo_preto = cg_que_chega("beijo_preto", cg_aproxima)
+image cg_beijo_preto_abertos = cg_que_chega("beijo_preto_abertos", cg_perto)
+image cg_beijo_vermelho = cg_que_chega("beijo_vermelho", cg_aproxima)
+image cg_beijo_vermelho_abertos = cg_que_chega("beijo_vermelho_abertos", cg_perto)
+image cg_beijo_azul = cg_que_chega("beijo_azul", cg_aproxima)
+image cg_beijo_marrom = cg_que_chega("beijo_marrom", cg_aproxima)
+image cg_beijo_azul_abertos = cg_que_chega("beijo_azul_abertos", cg_perto)
+image cg_beijo_marrom_abertos = cg_que_chega("beijo_marrom_abertos", cg_perto)
 image cg_final_equipe_saude = cg_cobrir(CGS["final_equipe_saude"]["arquivo"])
 image cg_final_equipe_startup = cg_cobrir(CGS["final_equipe_startup"]["arquivo"])
 image cg_final_equipe_corporativo = cg_cobrir(CGS["final_equipe_corporativo"]["arquivo"])

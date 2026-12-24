@@ -10,6 +10,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 
 - **Vinícius** nasceu em Campinas e fala como paulista, com um ou dois traços por fala no máximo.
 - **Dona Nair** nasceu em Feira de Santana, onde a irmã mora, e também puxa assunto.
+- **Joice** tem 29 anos (24/12/2026). Estuda moda e design no campus já adulta; nenhuma fala ou imagem deve sugerir menos.
 - **Jorge e Mateus**: origem fica para depois.
 - Cinco mudanças de texto aprovadas: entrevistas de Tainá e Valéria, lembrança de Vinícius, conversa de Dona Nair no celular, Daiana e Lucas na revisão de código, Ítalo respondendo no tempo dele.
 
@@ -238,7 +239,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 
 ## Joice
 
-**No texto** — Amiga de [player_name] nas três rotas. Desenha, escolhe fotos e tenta preservar tempo para criar.
+**No texto** — Amiga de [player_name] nas três rotas. Desenha, escolhe fotos e tenta preservar tempo para criar. Tem 29 anos e diz a idade no ponto de ônibus (game/story/favores/22_um_convite.rpy).
 
 - “Não me deixa fechar isso. Tenho a impressão de que, se eu fechar, piora.” (evo-final · game/story/favores/17_versoes_joice.rpy:29)
 - “(mensagem) Eu nunca abri. E só anoto gasto quando já me arrependi dele. Sirvo?” (evo-final · game/story/joice_projetos.rpy:33)

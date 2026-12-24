@@ -12,6 +12,7 @@ default persistent.rw_finais = None
 
 init python:
     # Saídas a lugares da cidade e encontros; estudo, mentoria e trabalho não entram.
+    FINAIS_CONQUISTAS_FORA = ("namoro_joice_conq", "ponto_joice_conq")
     FINAIS_ACOES_PASSEIO = ("visita_publica", "oficina", "convivencia", "praia_curta", "praia_descanso", "grupo")
 
     def finais_txt(texto, **valores):
@@ -49,8 +50,8 @@ init python:
         return len(lugares) + len(store.joice_encontros) + len(getattr(store, "encontros_semana7", {}))
 
     def finais_extras(rota):
-        """Conquistas de cenas e jogos, mais meio ponto por registro extra. A do namoro fica fora."""
-        ids = [a["id"] for a in conquistas_extra_obtidas(rota) if a["id"] != "namoro_joice_conq"]
+        """Conquistas de cenas e jogos, mais meio ponto por registro extra. As do namoro ficam fora."""
+        ids = [a["id"] for a in conquistas_extra_obtidas(rota) if a["id"] not in FINAIS_CONQUISTAS_FORA]
         return len(ids) + 0.5 * extras_contagem(rota)[0]
 
     # ---------------- pontos ----------------
@@ -230,10 +231,15 @@ init python:
         if cid in FINAIS_FOTOS:
             semana, legenda, prioridade = FINAIS_FOTOS[cid]
             return (semana, finais_txt(legenda), prioridade)
-        encontro = next((e for e in getattr(store, "encontros_feitos", []) if ENCONTRO_PROGRAMAS[e["programa"]]["cg"] == cid
-                         or (cid.startswith("encontro_sim") and e["fim"] == "namoro")), None)
+        # Dos dois quadros do beijo, o álbum guarda o de olhos abertos.
+        if cid.startswith("beijo_") and not cid.endswith("_abertos"):
+            return None
+        do_namoro = {"encontro_sim": _("O começo do namoro"), "beijo_": _("O ônibus que a gente deixou passar")}
+        do_namoro = next((legenda for inicio, legenda in do_namoro.items() if cid.startswith(inicio)), None)
+        encontro = next((e for e in getattr(store, "encontros_feitos", []) if encontro_cg(ENCONTRO_PROGRAMAS[e["programa"]]["cg"], e.get("look")) == cid
+                         or (do_namoro and e["fim"] == "namoro")), None)
         if encontro:
-            legenda = _("O começo do namoro") if cid.startswith("encontro_sim") else ENCONTRO_PROGRAMAS[encontro["programa"]]["titulo"]
+            legenda = do_namoro or ENCONTRO_PROGRAMAS[encontro["programa"]]["titulo"]
             return (encontro["semana"], finais_txt(legenda), 0)
         fid = FINAIS_FOTOS_FAVOR.get(cid)
         if fid is None and cid.startswith("favor_"):

@@ -678,7 +678,7 @@
    "reason": "Reconhece a pessoa pela linha da tabela."
   },
   {
-   "source": "game/story/favores/22_um_convite.rpy:368",
+   "source": "game/story/favores/22_um_convite.rpy:619",
    "speaker": "npc_roommate",
    "character": "npc_roommate",
    "emote": "alegria",
