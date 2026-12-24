@@ -331,27 +331,57 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/brands/byebyefumo_icon.png | objeto /  | byebyefumo_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/brands/compasso_icon.png | objeto /  | compasso_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/brands/granago_icon.png | objeto /  | granago_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/cgs/beijo_casa.png | CG /  |  | seletor dinâmico identificado |  |
-| game/images/cgs/beijo_casa_abertos.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_azul.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_azul_abertos.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/beijo_cinema.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/beijo_cinema_abertos.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/beijo_passeio.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/beijo_passeio_abertos.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_preto.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_preto_abertos.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_vermelho.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_vermelho_abertos.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/c1.png | CG / torre_vertice | c1, cg_c1 | seletor dinâmico identificado |  |
 | game/images/cgs/c2.png | CG / torre_vertice | c2, cg_c2 | seletor dinâmico identificado |  |
 | game/images/cgs/c3.png | CG / torre_vertice | c3, cg_c3 | seletor dinâmico identificado |  |
 | game/images/cgs/c4.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/copa_aterro_revisao.png | CG / aterro |  | seletor dinâmico identificado |  |
 | game/images/cgs/copa_aterro_revisao_noite.png | CG / aterro |  | seletor dinâmico identificado |  |
-| game/images/cgs/encontro_casa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_casa_amarelo.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_casa_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_casa_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_casa_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_casa_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_cinema.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_cinema_amarelo.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_cinema_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_cinema_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_cinema_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_mostra.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_mostra_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_mostra_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_mostra_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_mostra_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_orla_noite.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_noite_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_noite_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_noite_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_noite_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_orla_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_praca.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_praca_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_praca_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_praca_rosa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_praca_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_sim.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
-| game/images/cgs/encontro_sim_casa.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_sim_azul.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_sim_cinema.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_sim_preto.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/cgs/encontro_sim_vermelho.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/encontro_sonia.png | CG / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_academia.png | CG / academia |  | seletor dinâmico identificado |  |
 | game/images/cgs/favor_animais.png | CG / pontes |  | seletor dinâmico identificado |  |
@@ -717,6 +747,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/joice/sofa_thinking.png | personagem / casa_joice, galeria, orla, praca_campus | joice sofa_thinking | seletor dinâmico identificado |  |
 | game/images/characters/joice/tapete_neutral.png | personagem / casa_joice, galeria, orla, praca_campus | joice tapete_neutral | seletor dinâmico identificado |  |
 | game/images/characters/joice/tapete_thinking.png | personagem / casa_joice, galeria, orla, praca_campus | joice tapete_thinking | seletor dinâmico identificado |  |
+| game/images/characters/joice/vermelho_neutral.png | personagem / casa_joice, galeria, orla, praca_campus | joice vermelho_neutral | seletor dinâmico identificado |  |
+| game/images/characters/joice/vermelho_positive.png | personagem / casa_joice, galeria, orla, praca_campus | joice vermelho_positive | seletor dinâmico identificado |  |
+| game/images/characters/joice/vermelho_thinking.png | personagem / casa_joice, galeria, orla, praca_campus | joice vermelho_thinking | seletor dinâmico identificado |  |
 | game/images/characters/malu/mural.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/malu/neutral.png | personagem / torre_vertice |  | seletor dinâmico identificado |  |
 | game/images/characters/malu/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
@@ -964,6 +997,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/figurinos/joice_casual_preto_chiclete.png | personagem / casa_joice, galeria, orla, praca_campus | joice casual_preto_chiclete, joice_casual_preto_chiclete | seletor dinâmico identificado |  |
 | game/images/evolucao/figurinos/joice_casual_preto_neutral.png | personagem / casa_joice, galeria, orla, praca_campus | joice casual_preto_neutral, joice_casual_preto_neutral | seletor dinâmico identificado |  |
 | game/images/evolucao/figurinos/joice_casual_preto_positive.png | personagem / casa_joice, galeria, orla, praca_campus | joice casual_preto_positive, joice_casual_preto_positive | seletor dinâmico identificado |  |
+| game/images/evolucao/figurinos/joice_casual_preto_thinking.png | personagem / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/images/evolucao/figurinos/joice_praia_neutral.png | personagem / casa_joice, galeria, orla, praca_campus | joice praia_neutral, joice_praia_neutral | seletor dinâmico identificado |  |
 | game/images/evolucao/figurinos/joice_praia_positive.png | personagem / casa_joice, galeria, orla, praca_campus | joice praia_positive, joice_praia_positive | seletor dinâmico identificado |  |
 | game/images/evolucao/figurinos/joice_praia_thinking.png | personagem / casa_joice, galeria, orla, praca_campus | joice praia_thinking, joice_praia_thinking | seletor dinâmico identificado |  |
@@ -1196,6 +1230,9 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/portfolio/obras/tulipas.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/portfolio/obras/tulipas_processo.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/portfolio/sombra.webp | objeto / cineclube |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/portfolio/tinta_poca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/portfolio/tinta_tigela.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/portfolio/tinta_tubo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/quarto/celular_em_pe_manha.webp | objeto / torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/quarto/celular_manha.png | objeto /  | celular_manha | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/quarto/notebook_fechado_manha.png | objeto /  | notebook_fechado_manha | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -2303,6 +2340,8 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/rostos/figurinos__joice_casual_preto_neutral__boca.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/figurinos__joice_casual_preto_neutral__olhos.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/figurinos__joice_casual_preto_positive__boca_fechada.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/figurinos__joice_casual_preto_thinking__boca.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/figurinos__joice_casual_preto_thinking__olhos.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/figurinos__joice_praia_neutral__boca.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/figurinos__joice_praia_neutral__olhos.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/figurinos__joice_praia_positive__boca.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -2539,6 +2578,11 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/rostos/joice__tapete_neutral__olhos.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/joice__tapete_thinking__boca.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/joice__tapete_thinking__olhos.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/joice__vermelho_neutral__boca.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/joice__vermelho_neutral__olhos.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/joice__vermelho_positive__boca.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/joice__vermelho_thinking__boca.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/rostos/joice__vermelho_thinking__olhos.webp | objeto / casa_joice, galeria, orla, praca_campus |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/malu__mural__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/malu__mural__olhos.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/rostos/malu__neutral__boca.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |

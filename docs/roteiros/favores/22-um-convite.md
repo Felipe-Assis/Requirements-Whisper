@@ -36,6 +36,22 @@ Afinidade no fim de cada semana, medida com o piloto na campanha inteira (`RW_AU
 
 O piloto também vai aos encontros e aceita favores com ela. Antes das quatro fontes novas, quem fazia tudo só chegava a 10 na semana 5, nas três rotas.
 
+## A cor e a roupa
+
+Antes do convite, com 4 de afinidade ou mais, Joice chama para salvar as tintas dela na sala de estudo do campus (`story/joice_tintas.rpy`, jogo em `scripts/mechanics/joice_tintas.rpy`). A cena abre no fim da semana, antes da oferta do encontro, e também antes da última ocasião. No jogo, dois tubos por vez formam verde, laranja e rosa. “Deixar com Joice” ou Esc sai sem perda. Depois ela pergunta a sua cor e não diz para quê. Quem recusa o chamado recebe mais um; nada disso tranca o encontro.
+
+Se você já disse a sua cor no ateliê dela, na história da página, essa resposta vale e ela não pergunta de novo. O contrário também: a cor dita aqui já espera na tigela do ateliê.
+
+| Cor | Look no encontro | De onde vem |
+|---|---|---|
+| Amarelo | Frente única amarela | Roupa de passeio, que o encontro já usava |
+| Rosa | Vestido rosa com a flor no ombro | Roupa de celebração, que o cinema já usava |
+| Azul | Camisa listrada aberta, regata preta e short cru | Look do passeio da semana 7 |
+| Vermelho | Vestido vermelho e colar de contas verdes | Roupa nova |
+| Sem resposta | Casual preto | Look do café da semana 2, com uma pose pensativa nova |
+
+Ela chega com a roupa, comenta e fica com ela até o beijo no ponto. `joice_cor()` diz a cor, `encontro_look()` o look e `encontro_cg(base, look)` a ilustração; tudo sai de `ENCONTRO_LOOKS`, em `game/data/namoro.rpy`. Cada look tem uma ilustração por programa e uma do “sim”, 35 no total, mais os dois quadros do beijo (`BEIJO_CGS`). Para trocar uma roupa, mude a descrição em `tools/arte/looks_encontro.py` e gere de novo.
+
 ## O que o histórico muda
 
 | Parte | Regra |
@@ -76,12 +92,11 @@ Namorando: Joice abre a lista de contatos com moldura rosa, coração e “junto
 
 ## Testes
 
-Suíte `namoro_alcance`: campanha inteira nas três rotas, com a sopa feita sem Joice e sem conversas, até o namoro. Suíte `namoro_ponto`: as três respostas à deixa com cada jeito de ligar, o rosto livre nos dois tamanhos de texto, o pulo bloqueado, salvar, carregar e voltar no meio do beijo. Suíte `namoro_lugares`: os seis lugares, da chegada à ligação. Suíte `namoro`: abertura em 10 e não em 9,5, choque de horário com a copa, pontos sem repetição, três históricos com encontros diferentes, os três desfechos, namoro nas três rotas, segundo encontro na última ocasião, apoio de quem começa na semana 7, conversa só para leitura, celular e save sem os campos novos.
-
+Suítes `joice_tintas` (quando o chamado cabe, misturas, mouse, teclado, recusa e a pergunta que não se repete) e `looks_do_encontro` (as quatro cores e o casual preto, da chegada ao beijo). Suíte `namoro_alcance`: campanha inteira nas três rotas, com a sopa feita sem Joice e sem conversas, até o namoro. Suíte `namoro_ponto`: as três respostas à deixa com cada jeito de ligar, o rosto livre nos dois tamanhos de texto, o pulo bloqueado, salvar, carregar e voltar no meio do beijo. Suíte `namoro_lugares`: os seis lugares, da chegada à ligação. Suíte `namoro`: abertura em 10 e não em 9,5, choque de horário com a copa, pontos sem repetição, três históricos com encontros diferentes, os três desfechos, namoro nas três rotas, segundo encontro na última ocasião, apoio de quem começa na semana 7, conversa só para leitura, celular e save sem os campos novos.
 ## Cenas
 
-Fonte: [game/story/favores/22_um_convite.rpy](../../../game/story/favores/22_um_convite.rpy)
-<!-- story-docs:begin game/story/favores/22_um_convite.rpy -->
+Fonte: [game/story/joice_tintas.rpy](../../../game/story/joice_tintas.rpy)
+<!-- story-docs:begin game/story/joice_tintas.rpy -->
 
 <details>
 <summary>Escolhas de conversa e efeitos no roteiro</summary>
@@ -90,45 +105,17 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `encontro_oferecer` · linha 55 | Convidar [NOME_JOICE] para um encontro | `call screen encontro_convite(chamada=True)`; `call mensagem_recebida_entrada("joice") from _encontro_resposta`; `call encontro_adiar(ultima) from _encontro_adiar_tela` |
-| `encontro_oferecer` · linha 69 | Deixar para outra hora | `call encontro_adiar(ultima) from _encontro_adiar_menu` |
-| `encontro_joice` · `else` · linha 140 | Posso arrumar uma, se ajudar. | `encontro_somar(2)` |
-| `encontro_joice` · `else` · linha 143 | Eu também não tenho nenhuma. | `encontro_somar(2)` |
-| `encontro_joice` · linha 175 | Quero namorar você. | `ej_fim = "namoro" if ej_aceita else "calma" if ej_outra else "amizade"` |
-| `encontro_joice` · `visível se ej_outra` · linha 177 | Quero mais um encontro. Vamos com calma. | `ej_fim = "mais_um"` |
-| `encontro_joice` · linha 179 | Gosto de ser seu par de amizade. | `ej_fim = "par"` |
-| `encontro_sim` · linha 319 | Minha boca é torta assim? | Resposta: joice "Não é, não. É que você não parava de rir." |
-| `encontro_sim` · linha 321 | Posso ficar com ele? | Resposta: joice "É seu, ué. Fiz pra você." |
-| `encontro_ponto` · `if ep_casa` · linha 366 | Vou no próximo. | Resposta: joice "Era isso que eu queria ouvir." |
-| `encontro_ponto` · `if ep_casa` · linha 369 | Você quer que eu vá? | Resposta: joice "Quero nada. Fica aqui comigo." |
-| `encontro_ponto` · `else` · linha 375 | Fica. Pega o próximo. | Resposta: joice "Era isso que eu queria ouvir." |
-| `encontro_ponto` · `else` · linha 378 | Você quer ir nesse? | Resposta: joice "Quero nada. Quero ficar aqui com você." |
-| `encontro_ponto` · linha 403 | Posso te beijar? | `ep_beijo = True` |
-| `encontro_ponto` · linha 407 | Chegar mais perto e esperar por ela | `ep_beijo = True` |
-| `encontro_ponto` · linha 410 | Ainda não. Fica aqui comigo. | `ep_beijo = False` |
-| `encontro_ponto` · `if ep_beijo` · linha 447 | A gente pode treinar. | Resposta: joice "Com régua, se precisar." |
-| `encontro_ponto` · `if ep_beijo` · linha 449 | Para mim, ficou no lugar certo. | Resposta: joice "Ai. Essa eu vou ter que desenhar." |
-| `encontro_ponto` · `if ep_beijo` · linha 455 | Está. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `encontro_ligacao` · linha 498 | Ligar para [NOME_JOICE] | `call chamada_feita_entrada("joice") from _encontro_ligacao_feita`; `renpy.pause(1.8)` |
-| `encontro_ligacao` · linha 506 | Só queria saber se você chegou bem. | Resposta: joice "(no telefone) Eu só subi a rua, né? E você, tudo certo?" |
-| `encontro_ligacao` · linha 511 | Já tava com saudade. | Resposta: joice "(no telefone) Ai, para. Não faz nem uma hora. Eu também." |
-| `encontro_ligacao` · linha 513 | Deixar o celular do lado e esperar | `call chamada_recebida_entrada("joice") from _encontro_ligacao_recebida`; `renpy.pause(1.4)` |
-| `encontro_ligacao` · linha 522 | Acabei de entrar. | Resposta: joice "(no telefone) Ah, bom. Eu já tava olhando o celular de minuto em minuto." |
-| `encontro_ligacao` · linha 524 | Eu tava criando coragem pra ligar. | Resposta: joice "(no telefone) Coragem pra quê? Sou eu." |
-| `encontro_ligacao` · linha 538 | Eu também vim rindo no ônibus. | Resposta: joice "(no telefone) Ai, que bom. Achei que era só eu." |
-| `encontro_ligacao` · linha 540 | Hoje foi muito bom. | Resposta: joice "(no telefone) Foi, né? Tô até sem sono." |
-| `encontro_ligacao` · linha 550 | Desliga você primeiro. | Resposta: joice "(no telefone) Eu não. Você." |
-| `encontro_ligacao` · linha 553 | Boa noite, [NOME_JOICE]. | Resposta: joice "(no telefone) Boa noite. Sonha com uma coisa boa. Comigo, no caso." |
-| `namoro_bom_dia` · linha 585 | Bom dia. E servia bem? | `namoro_mensagem(_("Bom dia. E servia bem?"))` |
-| `namoro_bom_dia` · linha 588 | Bom dia. Dormi pensando em você. | `namoro_mensagem(_("Bom dia. Dormi pensando em você."))` |
-| `namoro_bom_dia` · linha 597 | É a [NOME_JOICE]. | Resposta: npc_roommate "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas." |
-| `namoro_bom_dia` · linha 599 | É um meme da [NOME_JOICE]. | Resposta: npc_roommate "Os dois! Que fase boa. Chama ela para o jantar, mas avisa que a panela é uma só." |
-| `namoro_apoio_entrega` · linha 652 | Como você sabe? | `namoro_mensagem(_("Como você sabe?"))` |
-| `namoro_apoio_entrega` · linha 655 | Estou com medo de dar errado. | `namoro_mensagem(_("Estou com medo de dar errado."))` |
-| `namoro_palmeiras` · linha 673 | Dar a mão antes de responder | Resposta: joice "Isso foi um sim muito bem desenhado." |
-| `namoro_palmeiras` · linha 675 | Pode. Eu gosto que você pergunte. | Resposta: joice "Então eu vou perguntar até a gente ter cabelo branco. Pera. Falei alto?" |
-| `namoro_brinde` · linha 682 | A quem respondeu 'topo'. | Resposta: joice "Eu digitei 'topo' em meio segundo. Depois fingi que tinha pensado." |
-| `namoro_brinde` · linha 684 | À linha torta do seu desenho. | Resposta: joice "À linha torta! Que ela nunca seja consertada." |
+| `joice_tintas` · linha 28 | Ir para a sala de estudo | `call joice_tintas_mesa from _joice_tintas_mesa` |
+| `joice_tintas` · linha 33 | Dizer que hoje não dá | Resposta: joice "(mensagem) Tranquilo! Vou salvando o que der por aqui" |
+| `joice_tintas_mesa` · `if jt_cor` · linha 71 | Você lembrou. | Resposta: joice "Ué, claro. Aniversário eu esqueço. Cor, não." |
+| `joice_tintas_mesa` · `if jt_cor` · linha 73 | O que você vai fazer com ele? | Resposta: joice "Nada. Guardar. Por enquanto." |
+| `joice_tintas_mesa` · `else` · linha 79 | {image=tinta_amarelo} Amarelo | `tintas_cor = "amarelo"` |
+| `joice_tintas_mesa` · `else` · linha 83 | {image=tinta_vermelho} Vermelho | `tintas_cor = "vermelho"` |
+| `joice_tintas_mesa` · `else` · linha 87 | {image=tinta_azul} Azul | `tintas_cor = "azul"` |
+| `joice_tintas_mesa` · `else` · linha 91 | {image=tinta_rosa} Rosa | `tintas_cor = "rosa"` |
+| `joice_tintas_mesa` · `else` · linha 95 | Não sei escolher uma só | Resposta: joice "Tudo bem. Eu também mudo toda semana." |
+| `joice_tintas_mesa` · `else; if tintas_cor` · linha 101 | Para que você quer saber? | Resposta: joice "Pra nada. Curiosidade. Nossa, olha a hora." |
+| `joice_tintas_mesa` · `else; if tintas_cor` · linha 103 | E a sua, qual é? | Resposta: joice "Hoje? A que não saiu da minha unha. Me passa o pano?" |
 
 </details>
 
@@ -140,91 +127,11 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 15 | `encontro_do_fim_de_semana` | `if encontro_situacao() == "pode" and not encontro_avisado` |
-| 18 | `encontro_do_fim_de_semana` | `if encontro_marcado` |
-| 21 | `encontro_do_fim_de_semana` | `if semana == 7 and namorando()` |
-| 23 | `encontro_do_fim_de_semana` | `elif namorando()` |
-| 32 | `encontro_antes_do_fim` | `if encontro_situacao() == "pode"` |
-| 34 | `encontro_antes_do_fim` | `if encontro_marcado` |
-| 37 | `encontro_antes_do_fim` | `if len(encontros_feitos) > ef_antes and encontro_situacao() == "pode"` |
-| 40 | `encontro_antes_do_fim` | `if encontro_marcado` |
-| 52 | `encontro_oferecer` | `if encontros_feitos` |
-| 59 | `encontro_oferecer` | `if encontro_marcado` |
-| 62 | `encontro_oferecer` | `if encontros_feitos` |
-| 64 | `encontro_oferecer` | `else` |
-| 67 | `encontro_oferecer` | `else` |
-| 77 | `encontro_adiar` | `if ultima` |
-| 79 | `encontro_adiar` | `else` |
-| 98 | `encontro_joice` | `if caneta_emprestada_para == "joice"` |
-| 102 | `encontro_joice` | `if ej["objeto"] == "lapis"` |
-| 110 | `encontro_joice` | `while ej_n < len(ej_lembrancas)` |
-| 113 | `encontro_joice` | `if ej_n == 0` |
-| 125 | `encontro_joice` | `if ej_pendencia` |
-| 131 | `encontro_joice` | `if ENCONTRO_REPARAR[ej_escolha][3]` |
-| 136 | `encontro_joice` | `else` |
-| 158 | `encontro_joice` | `if ej_clima != "calma" and cg_disponivel(ej_cg)` |
-| 167 | `encontro_joice` | `else` |
-| 181 | `encontro_joice` | `if ej_fim == "namoro"` |
-| 195 | `encontro_joice` | `elif ej_fim == "calma"` |
-| 199 | `encontro_joice` | `elif ej_fim == "amizade"` |
-| 203 | `encontro_joice` | `elif ej_fim == "mais_um"` |
-| 207 | `encontro_joice` | `else` |
-| 211 | `encontro_joice` | `if ej_fim != "namoro"` |
-| 215 | `encontro_joice` | `if cg_ativa` |
-| 218 | `encontro_joice` | `else` |
-| 233 | `encontro_lugar` | `if programa == "praca"` |
-| 234 | `encontro_lugar` | `if game_hour < 12` |
-| 236 | `encontro_lugar` | `else` |
-| 240 | `encontro_lugar` | `elif programa == "orla"` |
-| 243 | `encontro_lugar` | `elif programa == "orla_noite"` |
-| 246 | `encontro_lugar` | `elif programa == "cinema"` |
-| 249 | `encontro_lugar` | `elif programa == "casa"` |
-| 252 | `encontro_lugar` | `else` |
-| 259 | `encontro_chegada` | `if programa == "praca"` |
-| 262 | `encontro_chegada` | `elif programa == "orla"` |
-| 265 | `encontro_chegada` | `elif programa == "orla_noite"` |
-| 268 | `encontro_chegada` | `elif programa == "cinema"` |
-| 271 | `encontro_chegada` | `elif programa == "casa"` |
-| 274 | `encontro_chegada` | `else` |
-| 277 | `encontro_chegada` | `if encontros_feitos` |
-| 279 | `encontro_chegada` | `elif encontro_historico() < 15` |
-| 287 | `encontro_atividade` | `if programa == "cinema"` |
-| 294 | `encontro_atividade` | `else` |
-| 309 | `encontro_sim` | `if cg_disponivel(es_cg)` |
-| 312 | `encontro_sim` | `else` |
-| 325 | `encontro_sim` | `if favor_item_destino("convite_desenho", "quarto")` |
-| 327 | `encontro_sim` | `else` |
-| 346 | `encontro_ponto` | `if not ep_casa` |
-| 356 | `encontro_ponto` | `if ep_casa` |
-| 358 | `encontro_ponto` | `else` |
-| 360 | `encontro_ponto` | `if ultima` |
-| 362 | `encontro_ponto` | `elif len(encontros_feitos) > 1` |
-| 364 | `encontro_ponto` | `if ep_casa` |
-| 373 | `encontro_ponto` | `else` |
-| 393 | `encontro_ponto` | `if ep_fala` |
-| 417 | `encontro_ponto` | `if ep_beijo` |
-| 451 | `encontro_ponto` | `if perdeu_cena` |
-| 468 | `encontro_ponto` | `if ep_casa` |
-| 470 | `encontro_ponto` | `else` |
-| 473 | `encontro_ponto` | `if ep_casa` |
-| 477 | `encontro_ponto` | `else` |
-| 507 | `encontro_ligacao` | `if el_casa` |
-| 509 | `encontro_ligacao` | `else` |
-| 526 | `encontro_ligacao` | `if el_casa` |
-| 528 | `encontro_ligacao` | `else` |
-| 531 | `encontro_ligacao` | `if not beijo` |
-| 533 | `encontro_ligacao` | `elif el_casa` |
-| 535 | `encontro_ligacao` | `else` |
-| 542 | `encontro_ligacao` | `if ultima` |
-| 544 | `encontro_ligacao` | `elif semana == 7` |
-| 546 | `encontro_ligacao` | `else` |
-| 564 | `namoro_fim_de_semana` | `if semana == 7 and "entrega" not in namoro_reacoes_vistas` |
-| 566 | `namoro_fim_de_semana` | `elif "bom_dia" not in namoro_reacoes_vistas` |
-| 568 | `namoro_fim_de_semana` | `elif "equipe" not in namoro_reacoes_vistas` |
-| 615 | `namoro_equipe` | `if ne_rota == "saude"` |
-| 618 | `namoro_equipe` | `elif ne_rota == "startup"` |
-| 621 | `namoro_equipe` | `else` |
-| 645 | `namoro_apoio_entrega` | `if mesma_noite` |
+| 57 | `joice_tintas_mesa` | `if _return` |
+| 60 | `joice_tintas_mesa` | `else` |
+| 65 | `joice_tintas_mesa` | `if jt_cor` |
+| 75 | `joice_tintas_mesa` | `else` |
+| 98 | `joice_tintas_mesa` | `if tintas_cor` |
 
 </details>
 
@@ -236,57 +143,20 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 49 | `scene bg quarto_noite` |
-| 61 | `show joice portrait at retrato_remoto` |
-| 71 | `scene black` |
-| 163 | `$ cg_mostrar(ej_cg)` |
-| 188 | `scene black` |
-| 216 | `scene black` |
-| 219 | `scene black` |
-| 235 | `scene bg favor_praca_manha` |
-| 237 | `scene bg favor_praca_tarde` |
-| 241 | `scene bg favor_orla_tarde` |
-| 244 | `scene bg favor_orla_noite` |
-| 247 | `scene bg favor_cine_foyer` |
-| 250 | `scene bg joice_casa_tarde` |
-| 253 | `scene bg favor_galeria_corredor` |
-| 290 | `scene bg favor_cine_sala_escura` |
-| 311 | `$ cg_mostrar(es_cg)` |
-| 313 | `scene bg favor_praca_noite` |
-| 340 | `$ rw_audio_direct("rua")` |
-| 341 | `scene bg ponto_noite` |
-| 352 | `show bg ponto_noite_onibus` |
-| 383 | `show bg ponto_noite` |
-| 390 | `$ rw_audio_direct("espera")` |
-| 423 | `$ rw_audio_direct("beijo")` |
-| 425 | `scene bg ponto_noite` |
-| 426 | `show black` |
-| 431 | `$ cg_mostrar(beijo_cg(roupa))` |
-| 442 | `scene bg ponto_noite` |
-| 459 | `$ rw_audio_direct("despedida")` |
-| 463 | `show bg ponto_noite_onibus` |
-| 474 | `scene bg onibus_noite` |
-| 481 | `scene black` |
-| 490 | `$ rw_audio_direct("chegada")` |
-| 492 | `scene bg quarto_noite` |
-| 501 | `show joice portrait at retrato_remoto` |
-| 517 | `show joice portrait at retrato_remoto` |
-| 530 | `$ rw_audio_direct("conversa")` |
-| 556 | `$ rw_audio_direct("depois")` |
-| 578 | `scene bg quarto_manha` |
-| 582 | `show joice portrait at retrato_remoto` |
-| 593 | `show npc_roommate base_positive at center_zoom` |
-| 602 | `scene black` |
-| 616 | `scene bg escritorio_interior_tarde_ocupado` |
-| 617 | `show developer_requirements neutral at sa_lugar(right_zoom)` |
-| 619 | `scene bg startup_coworking_tarde` |
-| 620 | `show st_mentora neutral at st_lugar("perto")` |
-| 622 | `scene bg compasso_escritorio_tarde_ocupado` |
-| 623 | `show co_mentora neutral at corp_pos(1180, 0.62)` |
-| 632 | `scene black` |
-| 643 | `scene bg quarto_noite` |
-| 649 | `show joice portrait at retrato_remoto` |
-| 663 | `scene black` |
+| 21 | `scene bg favor_praca_tarde` |
+| 25 | `show joice portrait at retrato_remoto` |
+| 37 | `scene black` |
+| 48 | `show joice mesa_neutral at campus_enquadramento()` |
+| 58 | `show joice mesa_laugh at tintas_ao_lado` |
+| 61 | `show joice mesa_positive at tintas_ao_lado` |
+| 68 | `show joice mesa_positive at tintas_ao_lado` |
+| 76 | `show joice mesa_thinking at tintas_ao_lado` |
+| 81 | `show joice mesa_positive at tintas_ao_lado` |
+| 85 | `show joice mesa_positive at tintas_ao_lado` |
+| 89 | `show joice mesa_positive at tintas_ao_lado` |
+| 93 | `show joice mesa_positive at tintas_ao_lado` |
+| 96 | `show joice mesa_neutral at tintas_ao_lado` |
+| 105 | `show joice mesa_positive at tintas_ao_lado` |
 
 </details>
 
@@ -298,35 +168,268 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 17 | `encontro_do_fim_de_semana` | `call encontro_oferecer from _encontro_oferecer_semana` |
-| 19 | `encontro_do_fim_de_semana` | `call encontro_joice from _encontro_joice_semana` |
-| 22 | `encontro_do_fim_de_semana` | `call namoro_fim_de_semana(semana, mesma_noite=True) from _namoro_fim_de_semana_encontro` |
-| 24 | `encontro_do_fim_de_semana` | `call namoro_fim_de_semana(semana) from _namoro_fim_de_semana` |
-| 33 | `encontro_antes_do_fim` | `call encontro_oferecer(ultima=True) from _encontro_oferecer_fim` |
-| 35 | `encontro_antes_do_fim` | `call encontro_joice(ultima=True) from _encontro_joice_fim` |
-| 39 | `encontro_antes_do_fim` | `call encontro_oferecer(ultima=True) from _encontro_oferecer_fim_segundo` |
-| 41 | `encontro_antes_do_fim` | `call encontro_joice(ultima=True) from _encontro_joice_fim_segundo` |
-| 57 | `encontro_oferecer` | `call screen encontro_convite(chamada=True)` |
-| 60 | `encontro_oferecer` | `call mensagem_recebida_entrada("joice") from _encontro_resposta` |
-| 68 | `encontro_oferecer` | `call encontro_adiar(ultima) from _encontro_adiar_tela` |
-| 70 | `encontro_oferecer` | `call encontro_adiar(ultima) from _encontro_adiar_menu` |
-| 95 | `encontro_joice` | `call encontro_lugar(ej["programa"], ej_roupa) from _encontro_lugar_chegada` |
-| 96 | `encontro_joice` | `call encontro_chegada(ej["programa"]) from _encontro_chegada` |
-| 118 | `encontro_joice` | `call encontro_responder(ej_respostas) from _encontro_responder_lembranca` |
-| 150 | `encontro_joice` | `call encontro_atividade(ej["programa"], ej_roupa) from _encontro_atividade` |
-| 192 | `encontro_joice` | `call encontro_sim(ej_roupa, ej_lembrancas) from _encontro_sim` |
-| 193 | `encontro_joice` | `call encontro_ponto(ej["programa"], ej_roupa, ej_perdeu, ultima) from _encontro_ponto` |
-| 194 | `encontro_joice` | `call encontro_ligacao(ej["programa"], ej["semana"], _return, ultima) from _encontro_ligacao` |
-| 299 | `encontro_atividade` | `call encontro_responder(ea_respostas) from _encontro_responder_atividade` |
-| 499 | `encontro_ligacao` | `call chamada_feita_entrada("joice") from _encontro_ligacao_feita` |
-| 515 | `encontro_ligacao` | `call chamada_recebida_entrada("joice") from _encontro_ligacao_recebida` |
-| 565 | `namoro_fim_de_semana` | `call namoro_apoio_entrega(mesma_noite) from _namoro_apoio_entrega` |
-| 567 | `namoro_fim_de_semana` | `call namoro_bom_dia from _namoro_bom_dia` |
-| 569 | `namoro_fim_de_semana` | `call namoro_equipe from _namoro_equipe` |
-| 581 | `namoro_bom_dia` | `call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem` |
-| 630 | `namoro_equipe` | `call finais_pose_feliz(ne_rota) from _namoro_equipe_pose` |
-| 631 | `namoro_equipe` | `call finais_fala(ne_rota, ne_b) from _namoro_equipe_b` |
-| 648 | `namoro_apoio_entrega` | `call mensagem_recebida_entrada("joice") from _namoro_apoio_mensagem` |
+| 24 | `joice_tintas` | `call mensagem_recebida_entrada("joice") from _joice_tintas_mensagem` |
+| 32 | `joice_tintas` | `call joice_tintas_mesa from _joice_tintas_mesa` |
+| 55 | `joice_tintas_mesa` | `call screen joice_tintas_tela` |
+
+</details>
+
+<!-- story-docs:end -->
+
+Fonte: [game/story/favores/22_um_convite.rpy](../../../game/story/favores/22_um_convite.rpy)
+<!-- story-docs:begin game/story/favores/22_um_convite.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `encontro_oferecer` · linha 59 | Convidar [NOME_JOICE] para um encontro | `call screen encontro_convite(chamada=True)`; `call mensagem_recebida_entrada("joice") from _encontro_resposta`; `call encontro_adiar(ultima) from _encontro_adiar_tela` |
+| `encontro_oferecer` · linha 73 | Deixar para outra hora | `call encontro_adiar(ultima) from _encontro_adiar_menu` |
+| `encontro_joice` · `else` · linha 147 | Posso arrumar uma, se ajudar. | `encontro_somar(2)` |
+| `encontro_joice` · `else` · linha 150 | Eu também não tenho nenhuma. | `encontro_somar(2)` |
+| `encontro_joice` · linha 182 | Quero namorar você. | `ej_fim = "namoro" if ej_aceita else "calma" if ej_outra else "amizade"` |
+| `encontro_joice` · `visível se ej_outra` · linha 184 | Quero mais um encontro. Vamos com calma. | `ej_fim = "mais_um"` |
+| `encontro_joice` · linha 186 | Gosto de ser seu par de amizade. | `ej_fim = "par"` |
+| `encontro_sim` · linha 340 | Minha boca é torta assim? | Resposta: joice "Não é, não. É que você não parava de rir." |
+| `encontro_sim` · linha 342 | Posso ficar com ele? | Resposta: joice "É seu, ué. Fiz pra você." |
+| `encontro_ponto` · `if ep_casa` · linha 387 | Vou no próximo. | Resposta: joice "Era isso que eu queria ouvir." |
+| `encontro_ponto` · `if ep_casa` · linha 390 | Você quer que eu vá? | Resposta: joice "Quero nada. Fica aqui comigo." |
+| `encontro_ponto` · `else` · linha 396 | Fica. Pega o próximo. | Resposta: joice "Era isso que eu queria ouvir." |
+| `encontro_ponto` · `else` · linha 399 | Você quer ir nesse? | Resposta: joice "Quero nada. Quero ficar aqui com você." |
+| `encontro_ponto` · linha 424 | Posso te beijar? | `ep_beijo = True` |
+| `encontro_ponto` · linha 428 | Chegar mais perto e esperar por ela | `ep_beijo = True` |
+| `encontro_ponto` · linha 431 | Ainda não. Fica aqui comigo. | `ep_beijo = False` |
+| `encontro_ponto` · `if ep_beijo` · linha 468 | A gente pode treinar. | Resposta: joice "Com régua, se precisar." |
+| `encontro_ponto` · `if ep_beijo` · linha 470 | Para mim, ficou no lugar certo. | Resposta: joice "Ai. Essa eu vou ter que desenhar." |
+| `encontro_ponto` · `if ep_beijo` · linha 476 | Está. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `encontro_ligacao` · linha 519 | Ligar para [NOME_JOICE] | `call chamada_feita_entrada("joice") from _encontro_ligacao_feita`; `renpy.pause(1.8)` |
+| `encontro_ligacao` · linha 527 | Só queria saber se você chegou bem. | Resposta: joice "(no telefone) Eu só subi a rua, né? E você, tudo certo?" |
+| `encontro_ligacao` · linha 532 | Já tava com saudade. | Resposta: joice "(no telefone) Ai, para. Não faz nem uma hora. Eu também." |
+| `encontro_ligacao` · linha 534 | Deixar o celular do lado e esperar | `call chamada_recebida_entrada("joice") from _encontro_ligacao_recebida`; `renpy.pause(1.4)` |
+| `encontro_ligacao` · linha 543 | Acabei de entrar. | Resposta: joice "(no telefone) Ah, bom. Eu já tava olhando o celular de minuto em minuto." |
+| `encontro_ligacao` · linha 545 | Eu tava criando coragem pra ligar. | Resposta: joice "(no telefone) Coragem pra quê? Sou eu." |
+| `encontro_ligacao` · linha 559 | Eu também vim rindo no ônibus. | Resposta: joice "(no telefone) Ai, que bom. Achei que era só eu." |
+| `encontro_ligacao` · linha 561 | Hoje foi muito bom. | Resposta: joice "(no telefone) Foi, né? Tô até sem sono." |
+| `encontro_ligacao` · linha 571 | Desliga você primeiro. | Resposta: joice "(no telefone) Eu não. Você." |
+| `encontro_ligacao` · linha 574 | Boa noite, [NOME_JOICE]. | Resposta: joice "(no telefone) Boa noite. Sonha com uma coisa boa. Comigo, no caso." |
+| `namoro_bom_dia` · linha 606 | Bom dia. E servia bem? | `namoro_mensagem(_("Bom dia. E servia bem?"))` |
+| `namoro_bom_dia` · linha 609 | Bom dia. Dormi pensando em você. | `namoro_mensagem(_("Bom dia. Dormi pensando em você."))` |
+| `namoro_bom_dia` · linha 618 | É a [NOME_JOICE]. | Resposta: npc_roommate "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas." |
+| `namoro_bom_dia` · linha 620 | É um meme da [NOME_JOICE]. | Resposta: npc_roommate "Os dois! Que fase boa. Chama ela para o jantar, mas avisa que a panela é uma só." |
+| `namoro_apoio_entrega` · linha 673 | Como você sabe? | `namoro_mensagem(_("Como você sabe?"))` |
+| `namoro_apoio_entrega` · linha 676 | Estou com medo de dar errado. | `namoro_mensagem(_("Estou com medo de dar errado."))` |
+| `namoro_palmeiras` · linha 694 | Dar a mão antes de responder | Resposta: joice "Isso foi um sim muito bem desenhado." |
+| `namoro_palmeiras` · linha 696 | Pode. Eu gosto que você pergunte. | Resposta: joice "Então eu vou perguntar até a gente ter cabelo branco. Pera. Falei alto?" |
+| `namoro_brinde` · linha 703 | A quem respondeu 'topo'. | Resposta: joice "Eu digitei 'topo' em meio segundo. Depois fingi que tinha pensado." |
+| `namoro_brinde` · linha 705 | À linha torta do seu desenho. | Resposta: joice "À linha torta! Que ela nunca seja consertada." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 15 | `encontro_do_fim_de_semana` | `if tintas_pode()` |
+| 17 | `encontro_do_fim_de_semana` | `if encontro_situacao() == "pode" and not encontro_avisado` |
+| 20 | `encontro_do_fim_de_semana` | `if encontro_marcado` |
+| 23 | `encontro_do_fim_de_semana` | `if semana == 7 and namorando()` |
+| 25 | `encontro_do_fim_de_semana` | `elif namorando()` |
+| 34 | `encontro_antes_do_fim` | `if tintas_pode()` |
+| 36 | `encontro_antes_do_fim` | `if encontro_situacao() == "pode"` |
+| 38 | `encontro_antes_do_fim` | `if encontro_marcado` |
+| 41 | `encontro_antes_do_fim` | `if len(encontros_feitos) > ef_antes and encontro_situacao() == "pode"` |
+| 44 | `encontro_antes_do_fim` | `if encontro_marcado` |
+| 56 | `encontro_oferecer` | `if encontros_feitos` |
+| 63 | `encontro_oferecer` | `if encontro_marcado` |
+| 66 | `encontro_oferecer` | `if encontros_feitos` |
+| 68 | `encontro_oferecer` | `else` |
+| 71 | `encontro_oferecer` | `else` |
+| 81 | `encontro_adiar` | `if ultima` |
+| 83 | `encontro_adiar` | `else` |
+| 105 | `encontro_joice` | `if caneta_emprestada_para == "joice"` |
+| 109 | `encontro_joice` | `if ej["objeto"] == "lapis"` |
+| 117 | `encontro_joice` | `while ej_n < len(ej_lembrancas)` |
+| 120 | `encontro_joice` | `if ej_n == 0` |
+| 132 | `encontro_joice` | `if ej_pendencia` |
+| 138 | `encontro_joice` | `if ENCONTRO_REPARAR[ej_escolha][3]` |
+| 143 | `encontro_joice` | `else` |
+| 165 | `encontro_joice` | `if ej_clima != "calma" and ej_cg` |
+| 174 | `encontro_joice` | `else` |
+| 188 | `encontro_joice` | `if ej_fim == "namoro"` |
+| 202 | `encontro_joice` | `elif ej_fim == "calma"` |
+| 206 | `encontro_joice` | `elif ej_fim == "amizade"` |
+| 210 | `encontro_joice` | `elif ej_fim == "mais_um"` |
+| 214 | `encontro_joice` | `else` |
+| 218 | `encontro_joice` | `if ej_fim != "namoro"` |
+| 222 | `encontro_joice` | `if cg_ativa` |
+| 225 | `encontro_joice` | `else` |
+| 240 | `encontro_lugar` | `if programa == "praca"` |
+| 241 | `encontro_lugar` | `if game_hour < 12` |
+| 243 | `encontro_lugar` | `else` |
+| 247 | `encontro_lugar` | `elif programa == "orla"` |
+| 250 | `encontro_lugar` | `elif programa == "orla_noite"` |
+| 253 | `encontro_lugar` | `elif programa == "cinema"` |
+| 256 | `encontro_lugar` | `elif programa == "casa"` |
+| 259 | `encontro_lugar` | `else` |
+| 266 | `encontro_chegada` | `if programa == "praca"` |
+| 269 | `encontro_chegada` | `elif programa == "orla"` |
+| 272 | `encontro_chegada` | `elif programa == "orla_noite"` |
+| 275 | `encontro_chegada` | `elif programa == "cinema"` |
+| 278 | `encontro_chegada` | `elif programa == "casa"` |
+| 281 | `encontro_chegada` | `else` |
+| 284 | `encontro_chegada` | `if encontros_feitos` |
+| 286 | `encontro_chegada` | `elif encontro_historico() < 15` |
+| 294 | `encontro_repara` | `if encontros_feitos and encontros_feitos[-1].get("look") == look` |
+| 297 | `encontro_repara` | `if er_repara` |
+| 308 | `encontro_atividade` | `if programa == "cinema"` |
+| 315 | `encontro_atividade` | `else` |
+| 331 | `encontro_sim` | `if es_cg` |
+| 333 | `encontro_sim` | `else` |
+| 346 | `encontro_sim` | `if favor_item_destino("convite_desenho", "quarto")` |
+| 348 | `encontro_sim` | `else` |
+| 367 | `encontro_ponto` | `if not ep_casa` |
+| 377 | `encontro_ponto` | `if ep_casa` |
+| 379 | `encontro_ponto` | `else` |
+| 381 | `encontro_ponto` | `if ultima` |
+| 383 | `encontro_ponto` | `elif len(encontros_feitos) > 1` |
+| 385 | `encontro_ponto` | `if ep_casa` |
+| 394 | `encontro_ponto` | `else` |
+| 414 | `encontro_ponto` | `if ep_fala` |
+| 438 | `encontro_ponto` | `if ep_beijo` |
+| 472 | `encontro_ponto` | `if perdeu_cena` |
+| 489 | `encontro_ponto` | `if ep_casa` |
+| 491 | `encontro_ponto` | `else` |
+| 494 | `encontro_ponto` | `if ep_casa` |
+| 498 | `encontro_ponto` | `else` |
+| 528 | `encontro_ligacao` | `if el_casa` |
+| 530 | `encontro_ligacao` | `else` |
+| 547 | `encontro_ligacao` | `if el_casa` |
+| 549 | `encontro_ligacao` | `else` |
+| 552 | `encontro_ligacao` | `if not beijo` |
+| 554 | `encontro_ligacao` | `elif el_casa` |
+| 556 | `encontro_ligacao` | `else` |
+| 563 | `encontro_ligacao` | `if ultima` |
+| 565 | `encontro_ligacao` | `elif semana == 7` |
+| 567 | `encontro_ligacao` | `else` |
+| 585 | `namoro_fim_de_semana` | `if semana == 7 and "entrega" not in namoro_reacoes_vistas` |
+| 587 | `namoro_fim_de_semana` | `elif "bom_dia" not in namoro_reacoes_vistas` |
+| 589 | `namoro_fim_de_semana` | `elif "equipe" not in namoro_reacoes_vistas` |
+| 636 | `namoro_equipe` | `if ne_rota == "saude"` |
+| 639 | `namoro_equipe` | `elif ne_rota == "startup"` |
+| 642 | `namoro_equipe` | `else` |
+| 666 | `namoro_apoio_entrega` | `if mesma_noite` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 53 | `scene bg quarto_noite` |
+| 65 | `show joice portrait at retrato_remoto` |
+| 75 | `scene black` |
+| 170 | `$ cg_mostrar(ej_cg)` |
+| 195 | `scene black` |
+| 223 | `scene black` |
+| 226 | `scene black` |
+| 242 | `scene bg favor_praca_manha` |
+| 244 | `scene bg favor_praca_tarde` |
+| 248 | `scene bg favor_orla_tarde` |
+| 251 | `scene bg favor_orla_noite` |
+| 254 | `scene bg favor_cine_foyer` |
+| 257 | `scene bg joice_casa_tarde` |
+| 260 | `scene bg favor_galeria_corredor` |
+| 311 | `scene bg favor_cine_sala_escura` |
+| 332 | `$ cg_mostrar(es_cg)` |
+| 334 | `scene bg favor_praca_noite` |
+| 361 | `$ rw_audio_direct("rua")` |
+| 362 | `scene bg ponto_noite` |
+| 373 | `show bg ponto_noite_onibus` |
+| 404 | `show bg ponto_noite` |
+| 411 | `$ rw_audio_direct("espera")` |
+| 444 | `$ rw_audio_direct("beijo")` |
+| 446 | `scene bg ponto_noite` |
+| 447 | `show black` |
+| 452 | `$ cg_mostrar(beijo_cg(roupa))` |
+| 463 | `scene bg ponto_noite` |
+| 480 | `$ rw_audio_direct("despedida")` |
+| 484 | `show bg ponto_noite_onibus` |
+| 495 | `scene bg onibus_noite` |
+| 502 | `scene black` |
+| 511 | `$ rw_audio_direct("chegada")` |
+| 513 | `scene bg quarto_noite` |
+| 522 | `show joice portrait at retrato_remoto` |
+| 538 | `show joice portrait at retrato_remoto` |
+| 551 | `$ rw_audio_direct("conversa")` |
+| 577 | `$ rw_audio_direct("depois")` |
+| 599 | `scene bg quarto_manha` |
+| 603 | `show joice portrait at retrato_remoto` |
+| 614 | `show npc_roommate base_positive at center_zoom` |
+| 623 | `scene black` |
+| 637 | `scene bg escritorio_interior_tarde_ocupado` |
+| 638 | `show developer_requirements neutral at sa_lugar(right_zoom)` |
+| 640 | `scene bg startup_coworking_tarde` |
+| 641 | `show st_mentora neutral at st_lugar("perto")` |
+| 643 | `scene bg compasso_escritorio_tarde_ocupado` |
+| 644 | `show co_mentora neutral at corp_pos(1180, 0.62)` |
+| 653 | `scene black` |
+| 664 | `scene bg quarto_noite` |
+| 670 | `show joice portrait at retrato_remoto` |
+| 684 | `scene black` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 16 | `encontro_do_fim_de_semana` | `call joice_tintas from _joice_tintas_semana` |
+| 19 | `encontro_do_fim_de_semana` | `call encontro_oferecer from _encontro_oferecer_semana` |
+| 21 | `encontro_do_fim_de_semana` | `call encontro_joice from _encontro_joice_semana` |
+| 24 | `encontro_do_fim_de_semana` | `call namoro_fim_de_semana(semana, mesma_noite=True) from _namoro_fim_de_semana_encontro` |
+| 26 | `encontro_do_fim_de_semana` | `call namoro_fim_de_semana(semana) from _namoro_fim_de_semana` |
+| 35 | `encontro_antes_do_fim` | `call joice_tintas from _joice_tintas_fim` |
+| 37 | `encontro_antes_do_fim` | `call encontro_oferecer(ultima=True) from _encontro_oferecer_fim` |
+| 39 | `encontro_antes_do_fim` | `call encontro_joice(ultima=True) from _encontro_joice_fim` |
+| 43 | `encontro_antes_do_fim` | `call encontro_oferecer(ultima=True) from _encontro_oferecer_fim_segundo` |
+| 45 | `encontro_antes_do_fim` | `call encontro_joice(ultima=True) from _encontro_joice_fim_segundo` |
+| 61 | `encontro_oferecer` | `call screen encontro_convite(chamada=True)` |
+| 64 | `encontro_oferecer` | `call mensagem_recebida_entrada("joice") from _encontro_resposta` |
+| 72 | `encontro_oferecer` | `call encontro_adiar(ultima) from _encontro_adiar_tela` |
+| 74 | `encontro_oferecer` | `call encontro_adiar(ultima) from _encontro_adiar_menu` |
+| 101 | `encontro_joice` | `call encontro_lugar(ej["programa"], ej_roupa) from _encontro_lugar_chegada` |
+| 102 | `encontro_joice` | `call encontro_chegada(ej["programa"]) from _encontro_chegada` |
+| 103 | `encontro_joice` | `call encontro_repara(ej_look) from _encontro_repara` |
+| 125 | `encontro_joice` | `call encontro_responder(ej_respostas) from _encontro_responder_lembranca` |
+| 157 | `encontro_joice` | `call encontro_atividade(ej["programa"], ej_roupa) from _encontro_atividade` |
+| 199 | `encontro_joice` | `call encontro_sim(ej_roupa, ej_lembrancas) from _encontro_sim` |
+| 200 | `encontro_joice` | `call encontro_ponto(ej["programa"], ej_roupa, ej_perdeu, ultima) from _encontro_ponto` |
+| 201 | `encontro_joice` | `call encontro_ligacao(ej["programa"], ej["semana"], _return, ultima) from _encontro_ligacao` |
+| 320 | `encontro_atividade` | `call encontro_responder(ea_respostas) from _encontro_responder_atividade` |
+| 520 | `encontro_ligacao` | `call chamada_feita_entrada("joice") from _encontro_ligacao_feita` |
+| 536 | `encontro_ligacao` | `call chamada_recebida_entrada("joice") from _encontro_ligacao_recebida` |
+| 586 | `namoro_fim_de_semana` | `call namoro_apoio_entrega(mesma_noite) from _namoro_apoio_entrega` |
+| 588 | `namoro_fim_de_semana` | `call namoro_bom_dia from _namoro_bom_dia` |
+| 590 | `namoro_fim_de_semana` | `call namoro_equipe from _namoro_equipe` |
+| 602 | `namoro_bom_dia` | `call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem` |
+| 651 | `namoro_equipe` | `call finais_pose_feliz(ne_rota) from _namoro_equipe_pose` |
+| 652 | `namoro_equipe` | `call finais_fala(ne_rota, ne_b) from _namoro_equipe_b` |
+| 669 | `namoro_apoio_entrega` | `call mensagem_recebida_entrada("joice") from _namoro_apoio_mensagem` |
 
 </details>
 

@@ -3926,6 +3926,13 @@
   "cena": {}
  },
  "favor-convite_joice-2": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "favor-convite_joice-3": {
   "arquivo": "game/story/favores/22_um_convite.rpy",
   "linha": 65,
   "hora": "21:30",
@@ -3937,7 +3944,7 @@
   },
   "percurso": "convite"
  },
- "favor-convite_joice-3": {
+ "favor-convite_joice-4": {
   "arquivo": "game/story/favores/22_um_convite.rpy",
   "linha": 253,
   "hora": "16:50",
@@ -3949,7 +3956,14 @@
   },
   "percurso": "convite"
  },
- "favor-convite_joice-4": {
+ "favor-convite_joice-5": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "favor-convite_joice-6": {
   "arquivo": "game/story/favores/22_um_convite.rpy",
   "linha": 168,
   "hora": "16:50",
@@ -3960,21 +3974,21 @@
   },
   "percurso": "convite"
  },
- "favor-convite_joice-5": {
-  "arquivo": "",
-  "hora": "",
-  "quem": null,
-  "fala": null,
-  "cena": {}
- },
- "favor-convite_joice-6": {
-  "arquivo": "",
-  "hora": "",
-  "quem": null,
-  "fala": null,
-  "cena": {}
- },
  "favor-convite_joice-7": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "favor-convite_joice-8": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "favor-convite_joice-9": {
   "arquivo": "",
   "hora": "",
   "quem": null,

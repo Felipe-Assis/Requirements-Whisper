@@ -269,11 +269,12 @@ testsuite finais:
             faltam = [c for c in CGS if c not in do_encontro and not c.startswith(("final_", "rw_")) and finais_foto_dados(c) is None]
             assert not faltam, faltam
             for programa, dados in ENCONTRO_PROGRAMAS.items():
-                store.encontros_feitos = [{"programa": programa, "semana": 5, "fim": "namoro"}]
-                assert finais_foto_dados(dados["cg"])[:2] == (5, finais_txt(dados["titulo"])), programa
-                assert finais_foto_dados("encontro_sim")[0] == 5
+                for look in ENCONTRO_LOOKS:
+                    store.encontros_feitos = [{"programa": programa, "semana": 5, "fim": "namoro", "look": look}]
+                    assert finais_foto_dados(encontro_cg(dados["cg"], look))[:2] == (5, finais_txt(dados["titulo"])), (programa, look)
+                    assert finais_foto_dados(encontro_cg("encontro_sim", look))[0] == 5, look
                 # Do beijo, só o quadro de olhos abertos vai para o álbum.
-                assert finais_foto_dados("beijo_casa_abertos")[0] == 5 and finais_foto_dados("beijo_casa") is None
+                assert finais_foto_dados("beijo_azul_abertos")[0] == 5 and finais_foto_dados("beijo_azul") is None
             store.encontros_feitos = []
 
     testcase album_guarda_finais_e_melhor_faixa:

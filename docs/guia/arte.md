@@ -31,11 +31,11 @@ As roupas distinguem ocasião e continuidade. A roupa escolhida no início de um
 |---|---|---|
 | Equipes e stakeholders | Roupa-base e retorno; Emily também tem roupa de campo, Lorena de pesquisa, Jorge de arquivo | [figurinos_integracao.rpy](../../game/data/figurinos_integracao.rpy), [figurinos_expressoes.rpy](../../game/data/figurinos_expressoes.rpy) |
 | Pessoas do ambulatório e das testers | Neutral, thinking e positive em base e retorno | [figurinos_integracao.rpy](../../game/data/figurinos_integracao.rpy) |
-| Joice | Campus, casa, passeio, chuva, celebração; casual preto no café da semana 2 e praia no passeio da semana 7 | [joice.rpy](../../game/data/joice.rpy) |
+| Joice | Campus, casa, passeio, chuva, celebração; casual preto no café da semana 2 e praia no passeio da semana 7; no encontro, a cor escolhida decide entre passeio, celebração, praia, vermelho e casual preto | [joice.rpy](../../game/data/joice.rpy) |
 | Pessoas dos favores | Corpos e expressões da roupa-base e alternativa; retratos independentes | [favores_corpos.rpy](../../game/data/favores_corpos.rpy) |
 | Copa | Seis poses de cada organizador, agrupadas em conjuntos A e B | [campeonato.rpy](../../game/data/campeonato.rpy) |
 
-Joice casual preto tem neutral, positive e chiclete; a pausa pedida como thinking usa o gesto de chiclete desse look. Praia tem neutral, positive e thinking. O helper só ativa um look novo se seus três arquivos forem carregáveis. A rotina semanal e a roupa de uma história específica podem ser diferentes: não substitua automaticamente a roupa de uma CG pelo look semanal.
+Joice casual preto tem neutral, positive, chiclete e thinking; no café, a pausa pedida como thinking usa o gesto de chiclete, e a pose thinking é do encontro. Praia tem neutral, positive e thinking. O helper só ativa um look novo se seus arquivos forem carregáveis. A rotina semanal e a roupa de uma história específica podem ser diferentes: não substitua automaticamente a roupa de uma CG pelo look semanal.
 
 O agrupamento de roupas do atlas é uma convenção de inventário, não uma contagem universal de figurinos. A Copa e corpos dos favores têm nomes próprios de poses; confira os atributos declarados antes de interpretar um grupo chamado “original” como uma única roupa.
 
@@ -58,7 +58,7 @@ Interfaces, documentos e avisos são desenhados pelo motor quando precisam mostr
 
 ## CGs e animais
 
-[cgs.rpy](../../game/data/cgs.rpy) registra 40 imagens: uma transversal de abertura, três de cada campanha profissional, 14 de Joice e 16 de favores/Copa. As 14 de Joice incluem variantes de clima, lugar e horário; não representam 14 eventos independentes. A CG corporativa C1 compõe o artefato SGC dentro do monitor para manter legível a interface real.
+[cgs.rpy](../../game/data/cgs.rpy) registra 40 imagens: uma transversal de abertura, três de cada campanha profissional, 14 de Joice e 16 de favores/Copa. As 14 de Joice incluem variantes de clima, lugar e horário; não representam 14 eventos independentes. O encontro com Joice tem um conjunto à parte: 35 ilustrações, uma por look em cada programa e no “sim”, e dez quadros do beijo. A CG corporativa C1 compõe o artefato SGC dentro do monitor para manter legível a interface real.
 
 As CGs entram por [scripts/mechanics/cgs.rpy](../../game/scripts/mechanics/cgs.rpy). O helper conserva o contexto de entrada, controla interfaces sobrepostas e restaura a cena; a imagem sozinha não define em qual escolha aparece. Para o gatilho, consulte o campo `momento` e o label correspondente nos [roteiros](../roteiros/README.md).
 

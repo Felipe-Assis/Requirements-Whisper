@@ -1208,12 +1208,17 @@
     {
       "id": "favor-convite_joice",
       "texto": [
+        "Antes do convite, numa sexta, Joice chama você para salvar as tintas que estão secando. No meio da conversa ela pergunta a sua cor, e não diz para quê.",
         "Você escreveu e apagou a mesma frase duas vezes. Quando a mensagem sai, Joice responde com um “Topo!” e um emoji nervoso.",
         "No encontro, ela lembra coisas que vocês viveram, cobra o que ficou pendente e propõe um desenho sem olhar para o papel. No fim, vocês conversam sobre o que querem. Dá para namorar, marcar outro encontro ou ficar na amizade.",
         "Se der namoro, a noite ainda passa pelo ponto de ônibus, e um de vocês liga ao chegar em casa.",
         "O encontro cabe no fim de semana e não gasta tempo livre nem energia."
       ],
       "quadros": [
+        {
+          "quadro": "suites/ti_tigela.png",
+          "legenda": "Dois tubos por vez, até salvar a caixa de tintas dela."
+        },
         {
           "quadro": "suites/nm_convite.png",
           "legenda": "Aonde ir, quando e o que levar."
@@ -1225,6 +1230,10 @@
         {
           "quadro": "convite/00006",
           "legenda": "Ela defendeu o banco da sombra."
+        },
+        {
+          "quadro": "suites/lk_lembranca_azul.png",
+          "legenda": "Quem disse azul encontra Joice de azul."
         },
         {
           "quadro": "convite/00019",

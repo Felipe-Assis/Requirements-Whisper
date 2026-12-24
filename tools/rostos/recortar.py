@@ -38,6 +38,7 @@ SEM_PISCAR = {
     "images/characters/joice/celebracao_positive.png",
     "images/characters/joice/chuva_positive.png",
     "images/characters/joice/passeio_positive.png",
+    "images/characters/joice/vermelho_positive.png",
     "images/evolucao/figurinos/co_dev_retorno_positive.png",
     "images/evolucao/figurinos/co_solicitante_base_positive.png",
     "images/evolucao/figurinos/developer_quality_retorno_positive.png",

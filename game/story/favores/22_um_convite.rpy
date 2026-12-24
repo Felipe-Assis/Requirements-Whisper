@@ -12,6 +12,8 @@ default encontro_avisado = False
 # Entre o tempo livre e a semana seguinte, em todas as rotas.
 label encontro_do_fim_de_semana(semana):
     $ joice_pontos_acertar()
+    if tintas_pode():
+        call joice_tintas from _joice_tintas_semana
     if encontro_situacao() == "pode" and not encontro_avisado:
         $ encontro_avisado = True
         call encontro_oferecer from _encontro_oferecer_semana
@@ -29,6 +31,8 @@ label encontro_antes_do_fim:
     $ renpy.dynamic("ef_antes")
     $ ef_antes = len(encontros_feitos)
     $ joice_pontos_acertar()
+    if tintas_pode():
+        call joice_tintas from _joice_tintas_fim
     if encontro_situacao() == "pode":
         call encontro_oferecer(ultima=True) from _encontro_oferecer_fim
     if encontro_marcado:
@@ -81,7 +85,7 @@ label encontro_adiar(ultima):
     return
 
 label encontro_joice(ultima=False):
-    $ renpy.dynamic("ej", "ej_hora", "ej_lembrancas", "ej_n", "ej_fala", "ej_respostas", "ej_escolha", "ej_pendencia", "ej_aceita", "ej_clima", "ej_roupa", "ej_cg", "ej_outra", "ej_fim", "ej_perdeu")
+    $ renpy.dynamic("ej", "ej_hora", "ej_lembrancas", "ej_n", "ej_fala", "ej_respostas", "ej_escolha", "ej_pendencia", "ej_aceita", "ej_clima", "ej_look", "ej_roupa", "ej_cg", "ej_outra", "ej_fim", "ej_perdeu")
     $ ej = dict(encontro_marcado)
     $ ej_hora = (game_hour, game_minute, show_clock)
     $ encontro_dia = 0
@@ -90,17 +94,20 @@ label encontro_joice(ultima=False):
     $ game_hour, game_minute, show_clock = ENCONTRO_HORAS[ej["hora"]][1], ENCONTRO_HORAS[ej["hora"]][2], False
     $ set_available(*[c for c in route_contact_ids() if c != "joice"])
     $ disponivel_joice = False
-    $ ej_roupa = {"cinema": "celebracao", "casa": "casa"}.get(ej["programa"], "passeio")
+    # A roupa é a da cor que você escolheu e vale do primeiro ao último quadro.
+    $ ej_look = encontro_look()
+    $ ej_roupa = ENCONTRO_LOOKS[ej_look]["roupa"]
     $ cam25_corta()
     call encontro_lugar(ej["programa"], ej_roupa) from _encontro_lugar_chegada
     call encontro_chegada(ej["programa"]) from _encontro_chegada
+    call encontro_repara(ej_look) from _encontro_repara
 
     if caneta_emprestada_para == "joice":
         joice "Antes de tudo: sua caneta. Eu ando com ela no bolso desde aquele dia. Virou meio amuleto."
         $ devolver_caneta("joice")
     $ ej_fala = finais_txt(ENCONTRO_OBJETOS[ej["objeto"]][1])
     if ej["objeto"] == "lapis":
-        $ ej_escolha = finais_txt(ENCONTRO_CORES[favor_estado("pagina_joice")["escolhas"]["cor_sua"]])
+        $ ej_escolha = finais_txt(ENCONTRO_CORES[joice_cor()])
         "{i}Você tira do bolso um lápis de ponta [ej_escolha].{/i}"
     $ renpy.show("joice " + ej_roupa + "_positive")
     joice "[ej_fala]"
@@ -153,9 +160,9 @@ label encontro_joice(ultima=False):
     $ rw_audio_story = "encontro_sim"
     # Conversa final.
     $ ej_clima = encontro_clima()
-    $ ej_cg = ENCONTRO_PROGRAMAS[ej["programa"]]["cg"]
+    $ ej_cg = encontro_cg(ENCONTRO_PROGRAMAS[ej["programa"]]["cg"])
     $ ej_aceita = encontro_joice_aceita()
-    if ej_clima != "calma" and cg_disponivel(ej_cg):
+    if ej_clima != "calma" and ej_cg:
         # Com história entre vocês, o quadro chega perto; sem ela, a cena fica no plano aberto.
         hide joice
         with dissolve
@@ -280,6 +287,20 @@ label encontro_chegada(programa):
         joice "Engraçado. A gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura."
     return
 
+# O comentário sobre a roupa. No segundo encontro com o mesmo look, ela brinca com a repetição.
+label encontro_repara(look):
+    $ renpy.dynamic("er_repara", "er_fala")
+    $ er_repara, er_fala = ENCONTRO_LOOKS[look]["repara"], finais_txt(ENCONTRO_LOOKS[look]["fala"])
+    if encontros_feitos and encontros_feitos[-1].get("look") == look:
+        joice "A roupa é a mesma, sim. Da outra vez deu sorte."
+        return
+    if er_repara:
+        joice "Reparou?"
+        $ er_repara = finais_txt(er_repara)
+        "[er_repara]"
+    joice "[er_fala]"
+    return
+
 label encontro_atividade(programa, roupa):
     $ renpy.dynamic("ea_narra", "ea_fala", "ea_respostas")
     $ ea_narra, ea_fala, ea_respostas = ENCONTRO_ATIVIDADES[programa]
@@ -305,9 +326,9 @@ label encontro_atividade(programa, roupa):
 label encontro_sim(roupa, lembrancas):
     $ renpy.dynamic("es_cg", "rw_audio_story")
     $ rw_audio_story = "encontro_sim"
-    $ es_cg = {"celebracao": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(roupa, "encontro_sim")
-    if cg_disponivel(es_cg):
-        # A roupa do quadro é a do encontro.
+    # A roupa do quadro é a do encontro; sem arte daquele look, a cena usa a pose dela.
+    $ es_cg = encontro_cg("encontro_sim")
+    if es_cg:
         $ cg_mostrar(es_cg)
     else:
         scene bg favor_praca_noite
@@ -473,7 +494,7 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
     if ep_casa:
         scene bg onibus_noite
         with fade
-        "{i}Pela janela, você vê [NOME_JOICE] dando tchau no ponto, de chinelo, até o ônibus virar a esquina.{/i}"
+        "{i}Pela janela, você vê [NOME_JOICE] dando tchau no ponto até o ônibus virar a esquina.{/i}"
     else:
         hide joice
         with dissolve
@@ -524,7 +545,7 @@ label encontro_ligacao(programa, semana, beijo, ultima=False):
                 "Eu tava criando coragem pra ligar.":
                     joice "(no telefone) Coragem pra quê? Sou eu."
             if el_casa:
-                joice "(no telefone) Eu voltei correndo pra casa. De chinelo, imagina."
+                joice "(no telefone) Eu voltei correndo pra casa. Toda arrumada, imagina."
             else:
                 joice "(no telefone) Eu cheguei agorinha. Nem tirei o sapato."
     $ rw_audio_direct("conversa")

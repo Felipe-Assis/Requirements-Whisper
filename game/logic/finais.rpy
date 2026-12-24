@@ -236,7 +236,7 @@ init python:
             return None
         do_namoro = {"encontro_sim": _("O começo do namoro"), "beijo_": _("O ônibus que a gente deixou passar")}
         do_namoro = next((legenda for inicio, legenda in do_namoro.items() if cid.startswith(inicio)), None)
-        encontro = next((e for e in getattr(store, "encontros_feitos", []) if ENCONTRO_PROGRAMAS[e["programa"]]["cg"] == cid
+        encontro = next((e for e in getattr(store, "encontros_feitos", []) if encontro_cg(ENCONTRO_PROGRAMAS[e["programa"]]["cg"], e.get("look")) == cid
                          or (do_namoro and e["fim"] == "namoro")), None)
         if encontro:
             legenda = do_namoro or ENCONTRO_PROGRAMAS[encontro["programa"]]["titulo"]

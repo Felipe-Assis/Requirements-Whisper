@@ -41,6 +41,23 @@ init -1 python:
         "sopa": (_("Um pote da sopa de quinta"), _("Você trouxe sopa para um encontro. Eu nunca me senti tão compreendida.")),
         "vela": (_("Uma vela e uma caixa de fósforos"), _("Vela e fósforo! Agora não falta mais nada. Nem se faltar luz.")),
     }
+    # Look de Joice no encontro, pela cor que você escolheu (joice_cor); sem cor, "preto". "roupa" é o prefixo das poses
+    # ("joice passeio_neutral"); "cgs" aponta as ilustrações que já existiam com aquela roupa, e as outras se chamam
+    # <base>_<look>. Só o vermelho é roupa nova. A descrição usada para gerar a arte está em tools/arte/looks_encontro.py.
+    ENCONTRO_LOOKS = {
+        "preto": {"roupa": "casual_preto", "cgs": {}, "repara": None,
+                  "fala": _("Eu troquei de roupa quatro vezes e voltei para a primeira. Preto nunca me deixou na mão.")},
+        "amarelo": {"roupa": "passeio", "cgs": {c: c for c in ("encontro_praca", "encontro_orla", "encontro_orla_noite", "encontro_mostra", "encontro_sim")},
+                    "repara": _("{i}O vestido é amarelo, a cor que você disse que era a sua.{/i}"),
+                    "fala": _("Perguntei e fiz cara de quem não queria nada. Enganei bem?")},
+        "vermelho": {"roupa": "vermelho", "cgs": {}, "repara": _("{i}O vestido é vermelho. Foi a cor que você respondeu.{/i}"),
+                     "fala": _("Quase troquei umas três vezes. Aí pensei: não, foi você que escolheu.")},
+        "azul": {"roupa": "praia", "cgs": {}, "repara": _("{i}A camisa é listrada de azul, a cor que você respondeu.{/i}"),
+                 "fala": _("Revirei o armário inteiro atrás dessa camisa. Estava no varal.")},
+        "rosa": {"roupa": "celebracao", "cgs": {"encontro_cinema": "encontro_cinema", "encontro_sim": "encontro_sim_cinema"},
+                 "repara": _("{i}O vestido é rosa, com uma flor no ombro. Rosa, como você respondeu.{/i}"),
+                 "fala": _("Exagerei? A vizinha perguntou de quem era o casamento.")},
+    }
     ENCONTRO_CORES = {"azul": _("azul"), "vermelho": _("vermelha"), "amarelo": _("amarela"), "rosa": _("rosa")}
 
     # (id, fala, respostas), da mais marcante para a mais leve. Condições em logic/namoro.rpy.
@@ -165,7 +182,7 @@ init -1 python:
         "orla": _("Tem areia na minha sandália até agora."),
         "orla_noite": _("Meu caderno ficou cheirando a vela. Adorei."),
         "cinema": _("Ainda tô pensando naquele casaco. Não era da época, tô te falando."),
-        "casa": _("Vim te trazer no ponto de chinelo. Olha o nível."),
+        "casa": _("Me arrumei toda pra ficar em casa e vim parar no ponto. Olha o nível."),
         "mostra": _("Eu li aquela plaquinha umas seis vezes, de nervoso. Não sei o que tava escrito."),
     }
     # Enquanto o próximo ônibus não vem: a primeira lembrança que ainda não entrou em nenhum encontro.
@@ -189,7 +206,8 @@ init -1 python:
         "mensagens": _("Eu apago umas três mensagens antes de te mandar uma. Agora você sabe."),
     }
     # Ilustração do beijo pela roupa do encontro. Roupa nova: uma linha aqui e os dois quadros em CGS.
-    BEIJO_CGS = {"passeio": "beijo_passeio", "celebracao": "beijo_cinema", "casa": "beijo_casa"}
+    BEIJO_CGS = {"passeio": "beijo_passeio", "celebracao": "beijo_cinema", "casual_preto": "beijo_preto",
+                 "vermelho": "beijo_vermelho", "praia": "beijo_azul"}
 
     # Mensagens e reações de quem está namorando. Uma por fim de semana, na ordem.
     NAMORO_REACOES = {

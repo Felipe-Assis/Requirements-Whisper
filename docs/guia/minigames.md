@@ -123,6 +123,7 @@ Cada jogo começa dizendo quem pediu, o que fazer e quando acaba. Mouse, toque e
 | Recortes | Três rotas, semana 6, no cartaz da sopa | Cola, move e gira os recortes até o cartaz dar o recado e mostrar os dois nomes. | Dois Nomes no Cartaz; o cartaz fica na cozinha |
 | O tapa certo | Corporativo, semana 2, no café da sexta | Descobre onde bater na máquina de expresso e risca do bilhete os passos que não ajudam, até Kauã conseguir sozinho. | Tapa documentado e o bilhete no notebook |
 | Só a lanterna | Três rotas, semana 5, no sofá de Joice | Move a luz do celular pela sala escura para achar a vela, os fósforos e o caderno. | Meia hora sem luz e o desenho no notebook |
+| O que ainda não secou | Três rotas, com 4 de afinidade com Joice, antes do convite | Mistura dois tubos de tinta por vez até achar verde, laranja e rosa. | A sua cor, que decide a [roupa dela no encontro](../roteiros/favores/22-um-convite.md#a-cor-e-a-roupa) |
 | Shiu! | Saúde, semana 4, no aniversário surpresa | Esconde seis peças da sala vista de cima e confere pelos olhos de Mateus, da porta e do bebedouro. | Shiu! e uma legenda na foto da festa |
 | A lâmpada que apagou | Startup, semana 4, na festa dos mil estudantes | Prende a garra no meio das suspeitas e corta o problema pela metade a cada teste. | Metade por vez e a lâmpada no quarto final |
 | Sombra na tela | Três rotas, no favor do cineclube | Cobre contornos com a sombra de seis objetos. Perto da luz, a sombra cresce. | Depois dos créditos e a silhueta de Ademar no programa |

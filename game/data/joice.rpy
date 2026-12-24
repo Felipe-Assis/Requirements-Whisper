@@ -74,6 +74,10 @@ image joice chuva_positive = "images/characters/joice/chuva_positive.png"
 image joice celebracao_neutral = "images/characters/joice/celebracao_neutral.png"
 image joice celebracao_thinking = "images/characters/joice/celebracao_thinking.png"
 image joice celebracao_positive = "images/characters/joice/celebracao_positive.png"
+# O vestido vermelho do encontro (ENCONTRO_LOOKS, em data/namoro.rpy).
+image joice vermelho_neutral = "images/characters/joice/vermelho_neutral.png"
+image joice vermelho_thinking = "images/characters/joice/vermelho_thinking.png"
+image joice vermelho_positive = "images/characters/joice/vermelho_positive.png"
 image joice campus_caring = "images/characters/joice/campus_caring.png"
 image joice campus_laugh = "images/characters/joice/campus_laugh.png"
 # Sentada à mesa da sala de estudo (campus_sentado). A mesma arte com o rosto de cada estado.
@@ -92,14 +96,13 @@ image bg joice_casa_noite = Transform("images/evolucao/joice/casa_noite.png", xy
 image bg joice_casa_chuva = Transform("images/evolucao/joice/casa_chuva.png", xysize=(1920, 1080), fit="cover")
 
 # Looks novos de Joice: casual preto no café da semana 2 e praia na praça da semana 7. A arte é a real, em
-# images/evolucao/figurinos/joice_<look>_<estado>.png; não há alias para os looks que já existiam. Cada look tem os três
-# gestos que o produtor entregou: casual preto = neutral, positive e chiclete; praia = neutral, positive e thinking.
+# images/evolucao/figurinos/joice_<look>_<estado>.png; não há alias para os looks que já existiam. Gestos:
+# casual preto = neutral, positive, chiclete e thinking; praia = neutral, positive e thinking.
 # favor_joice_roupa() continua lendo JOICE_ROTINA, então as CGs J2, J3 e J5 não mudam de roupa.
 init 6 python:
     JOICE_ROUPA_ENCONTRO = {(2, "joice_cafe"): "casual_preto", (7, "joice_passeio"): "praia"}
-    JOICE_LOOKS_NOVOS = {"casual_preto": ("neutral", "positive", "chiclete"), "praia": ("neutral", "positive", "thinking")}
-    # A cena pede "thinking" (pausa antes de a conversa começar). O casual preto não tem esse gesto: ali entra o chiclete,
-    # que é um gesto próprio do look, não uma cópia de outro arquivo.
+    JOICE_LOOKS_NOVOS = {"casual_preto": ("neutral", "positive", "chiclete", "thinking"), "praia": ("neutral", "positive", "thinking")}
+    # No café, a pausa antes de a conversa começar ("thinking") é o chiclete. A pose pensativa do casual preto é do encontro.
     JOICE_ESTADO_NO_LOOK = {"casual_preto": {"thinking": "chiclete"}}
 
     def joice_look_arquivo(look, estado):

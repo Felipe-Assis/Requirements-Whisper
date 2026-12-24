@@ -5053,6 +5053,47 @@
    ]
   }
  },
+ "images/characters/joice/vermelho_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__vermelho_neutral__olhos.webp",
+   "pos": [
+    394,
+    119
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__vermelho_neutral__boca.webp",
+   "pos": [
+    414,
+    218
+   ]
+  }
+ },
+ "images/characters/joice/vermelho_positive.png": {
+  "boca": {
+   "arquivo": "images/rostos/joice__vermelho_positive__boca.webp",
+   "pos": [
+    412,
+    209
+   ]
+  }
+ },
+ "images/characters/joice/vermelho_thinking.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__vermelho_thinking__olhos.webp",
+   "pos": [
+    408,
+    138
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__vermelho_thinking__boca.webp",
+   "pos": [
+    459,
+    232
+   ]
+  }
+ },
  "images/characters/malu/mural.png": {
   "olhos": {
    "arquivo": "images/rostos/malu__mural__olhos.webp",
@@ -7575,6 +7616,22 @@
    "pos": [
     433,
     212
+   ]
+  }
+ },
+ "images/evolucao/figurinos/joice_casual_preto_thinking.png": {
+  "olhos": {
+   "arquivo": "images/rostos/figurinos__joice_casual_preto_thinking__olhos.webp",
+   "pos": [
+    408,
+    157
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/figurinos__joice_casual_preto_thinking__boca.webp",
+   "pos": [
+    445,
+    241
    ]
   }
  },

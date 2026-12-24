@@ -14,7 +14,7 @@ default ponto_joice_conq = False
 default namoro_reacoes_vistas = []
 # {"programa", "hora", "objeto", "semana"} do convite aceito; None sem encontro marcado.
 default encontro_marcado = None
-# Encontros vividos: {"programa", "hora", "objeto", "semana", "clima", "historico", "dia", "fim", "lembrancas"}.
+# Encontros vividos: {"programa", "hora", "objeto", "semana", "clima", "historico", "dia", "fim", "look", "lembrancas"}.
 default encontros_feitos = []
 default encontro_reparadas = []
 default encontro_dia = 0
@@ -106,12 +106,28 @@ init 7 python:
         feitos = [e["programa"] for e in store.encontros_feitos]
         return [p for p in saida if p[0] not in feitos]
 
+    # ---------------- a cor e o look ----------------
+
+    def joice_cor():
+        """A cor que você disse a Joice, no ateliê dela ou na tarde das tintas; None se ainda não disse."""
+        cor = _favor_ref("pagina_joice")["escolhas"].get("cor_sua") or getattr(store, "tintas_cor", None)
+        return cor if cor in ENCONTRO_CORES else None
+
+    def encontro_look():
+        return joice_cor() or "preto"
+
+    def encontro_cg(base, look=None):
+        """Id da ilustração na roupa do encontro ("encontro_orla" + "azul"); None se essa arte não existe."""
+        look = look or encontro_look()
+        cid = ENCONTRO_LOOKS[look]["cgs"].get(base, "%s_%s" % (base, look))
+        return cid if cid in CGS and cg_disponivel(cid) else None
+
     def encontro_objetos():
         registro = _favor_ref("campus_avesso")
         tem = {
             "nada": True,
             "caneta": "joice" in store.caneta_gestos and store.item_caneta,
-            "lapis": _favor_ref("pagina_joice")["escolhas"].get("cor_sua") in ENCONTRO_CORES,
+            "lapis": joice_cor() is not None,
             "fotos": registro["concluido"] and registro["escolhas"].get("destino") != "descartado",
             "bilhete": store.favores_itens.get("foto_joice_bilhete", {}).get("estado") == "posse",
             "sopa": _encontro_feito("conta_sopa"),
@@ -237,7 +253,7 @@ init 7 python:
         marcado = store.encontro_marcado
         if not marcado or fim not in ("namoro", "calma", "amizade"):
             return False
-        feito = dict(marcado, clima=encontro_clima(), historico=encontro_historico(), dia=store.encontro_dia, fim=fim,
+        feito = dict(marcado, clima=encontro_clima(), historico=encontro_historico(), dia=store.encontro_dia, fim=fim, look=encontro_look(),
                      lembrancas=list(lembrancas))
         store.encontros_feitos = list(store.encontros_feitos) + [feito]
         store.encontro_marcado = None

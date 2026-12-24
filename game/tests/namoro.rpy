@@ -24,6 +24,8 @@ init 30 python in rw_namoro:
         store.amizade_joice = float(pontos)
         # O que cada caso monta já está nos pontos pedidos.
         store.joice_pontos_dados = sorted(joice_pontos_vividos())
+        # A tarde das tintas tem teste próprio (tests/joice_tintas.rpy).
+        store.tintas_feita = True
 
     def historico(caso):
         """Três partidas com 10 de afinidade e vidas bem diferentes com ela."""
@@ -365,7 +367,7 @@ testsuite namoro:
         advance until screen "choice" timeout 30
         click "Desliga você primeiro."
         advance until "Fim do teste do encontro." timeout 30
-        assert eval cg_vistas[-2:] == ["beijo_passeio", "beijo_passeio_abertos"] and cg_ativa is None
+        assert eval cg_vistas[-2:] == ["beijo_azul", "beijo_azul_abertos"] and cg_ativa is None
         assert eval namorando() and namoro_semana == 5 and namoro_joice_conq and ponto_joice_conq
         assert eval disponivel_joice and _skipping and not renpy.get_screen("chamada_recebida_aviso")
         assert eval favores_itens["convite_desenho"]["estado"] == "posse"
@@ -712,10 +714,10 @@ testsuite namoro_ponto:
     # A escolha da ilustração passa por uma função só, e toda lembrança tem fala no ponto.
     testcase dados_do_ponto:
         python hide:
-            for roupa in ("passeio", "celebracao", "casa", "roupa_nova"):
+            for roupa in [l["roupa"] for l in ENCONTRO_LOOKS.values()] + ["roupa_nova"]:
                 for abertos in (False, True):
                     assert cg_disponivel(beijo_cg(roupa, abertos)), (roupa, abertos)
-            assert beijo_cg("roupa_nova") == "beijo_passeio"
+            assert beijo_cg("roupa_nova") == "beijo_passeio" and set(BEIJO_CGS) == set(l["roupa"] for l in ENCONTRO_LOOKS.values())
             assert set(ENCONTRO_PONTO_FALAS) == set(ENCONTRO_PROGRAMAS)
             assert set(ENCONTRO_PONTO_LEMBRANCAS) == {l for l, _f, _r in ENCONTRO_LEMBRANCAS}
 
@@ -765,20 +767,21 @@ testsuite namoro_lugares:
             screenshot rw_insp.cap("nm_atividade_" + programa)
         click id "choice_opcao_0"
         advance until screen "choice" timeout 30
-        assert eval cg_ativa == ENCONTRO_PROGRAMAS[programa]["cg"]
+        # "presente" já disse azul no ateliê dela.
+        assert eval cg_ativa == ENCONTRO_PROGRAMAS[programa]["cg"] + "_azul"
         if eval rw_namoro.CAPTURA:
             pause 0.8
             screenshot rw_insp.cap("nm_final_" + programa)
         click "Quero namorar você."
         advance until screen "choice" timeout 30
-        assert eval cg_ativa == {"cinema": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(programa, "encontro_sim")
+        assert eval cg_ativa == "encontro_sim_azul"
         if eval rw_namoro.CAPTURA:
             pause 0.8
             screenshot rw_insp.cap("nm_sim_" + programa)
         click id "choice_opcao_0"
         # O desenho é entregue ainda sob o poste: a ilustração da noite fica, e o dia não volta.
         advance until eval "O desenho" in _last_say_what timeout 30
-        assert eval cg_ativa == {"cinema": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(programa, "encontro_sim")
+        assert eval cg_ativa == "encontro_sim_azul"
         assert eval renpy.showing("black") and not renpy.showing("joice")
         if eval rw_namoro.CAPTURA:
             pause 0.5
@@ -801,11 +804,11 @@ testsuite namoro_lugares:
             screenshot rw_insp.cap("nm_deixa_" + programa)
         click "Posso te beijar?"
         advance until eval "beijo curto" in _last_say_what timeout 60
-        assert eval cg_ativa == {"cinema": "beijo_cinema", "casa": "beijo_casa"}.get(programa, "beijo_passeio")
+        assert eval cg_ativa == "beijo_azul"
         if eval rw_namoro.CAPTURA:
             screenshot rw_insp.cap("nm_beijo_" + programa)
         advance until eval "Errei o" in _last_say_what timeout 30
-        assert eval cg_ativa == {"cinema": "beijo_cinema", "casa": "beijo_casa"}.get(programa, "beijo_passeio") + "_abertos"
+        assert eval cg_ativa == "beijo_azul_abertos"
         if eval rw_namoro.CAPTURA:
             screenshot rw_insp.cap("nm_beijo_abertos_" + programa)
         advance until screen "choice" timeout 30
