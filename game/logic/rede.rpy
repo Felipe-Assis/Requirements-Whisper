@@ -724,11 +724,14 @@ init python:
     def rede_acertar_conta(op, saida):
         """No mapa: recusar não custa nada; parar no meio cobra uma vez e deixa retomar no mesmo bloco.
         Devolve True quando o jogo terminou e a atividade pode ser registrada."""
-        if saida == "nao":
+        if saida == "nao" and not im_acao_paga(op["valor"]):
             return False
-        nova = not im_acao_paga(op["valor"])
         im_pagar_acao(op)
-        if saida != "fim" and nova:
+        # "pagas" cuida do tempo livre; o relógio tem conta própria, porque o save antigo pagava ao entrar
+        # e só andava com o relógio ao terminar.
+        relogio = im_registro_bloco().setdefault("relogio", [])
+        if saida != "fim" and list(op["valor"]) not in relogio:
+            relogio.append(list(op["valor"]))
             advance_minutes(op["min_acao"])
         return saida == "fim"
 

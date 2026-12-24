@@ -470,6 +470,8 @@ testsuite rede:
         $ rede["registro"] = False
         run FileLoad("rw_rede", confirm=False)
         pause until screen "rede_tela"
+        # A tela de antes de carregar ainda conta como aberta: espere o estado voltar.
+        pause until eval rede["registro"]
         assert eval rede["registro"] and rede["sala"] == 3 and RedeMundo.pausa
         # O mundo é outro, montado a partir do estado carregado.
         assert eval RedeMundo.pega().estado is rede
@@ -547,6 +549,19 @@ testsuite rede:
         pause until not screen "rede_escolha"
 
     # Recusar não custa; parar cobra uma vez e deixa retomar; terminar registra.
+    testcase save_antigo_na_arena_acerta_o_relogio:
+        # O save antigo pagava ao entrar e só andava com o relógio ao terminar.
+        python hide:
+            store.rede_convite, store.im_semana_atual, store.im_bloco_atual = "depois", 7, "principal"
+            store.im_blocos, store.im_feitas, store.im_local, store.im_minutos = {}, {}, "laboratorio", 40
+            set_time(15, 0)
+            im_registro_bloco(7)
+            op = rw_rede_op()
+            im_pagar_acao(op)
+            assert rw_rede_reg() == (10, (15, 0), 0)
+            assert not rede_acertar_conta(op, "meio") and rw_rede_reg() == (10, (15, 30), 0)
+            assert not rede_acertar_conta(rw_rede_op(), "meio") and rw_rede_reg() == (10, (15, 30), 0)
+
     testcase laboratorio_cobra_so_quem_joga:
         python hide:
             store.rede, store.rede_convite, store.im_semana_atual, store.im_bloco_atual = None, "depois", 7, "principal"
