@@ -522,6 +522,7 @@ label favor_conta_sopa_conferir:
             $ favor_escolher("conta_sopa", "testa", "raiva")
             favor_guto "Vai com calma, ela acabou de ser consertada. Eu ainda estou apegado."
     window hide
+    $ rw_audio_direct("climax")
     call screen sopa_quebrar(_("Quebrar a planilha"), opcoes=[(True, _("Testar os três jeitos"), "")])
     window auto
     $ favor_escolher("conta_sopa", "quebrou", bool(_return))
@@ -536,6 +537,7 @@ label favor_conta_sopa_conferir:
     "{i}Antes de fechar, você pede para refazer aquele primeiro mês do papel. Se a mudança estragou alguma coisa que já funcionava, é ali que aparece. Dá 60.{/i}"
     $ sopa_mesa_pose("mesa_thinking", "mesa_conta_neutral")
     favor_guto "Então a conta do papel não era só para achar o erro. Serve toda vez que alguém mexer."
+    $ rw_audio_direct("calma")
     $ sopa_mesa_pose("mesa_positive", None)
     $ cam25_foco(0.50, 0.30, z=1.14, t=2.2)
     favor_guto "Vou pôr na geladeira. Ao lado do ímã do dentista, que também só serve quando dói."

@@ -23,7 +23,8 @@ testsuite audio_favores_entrega:
         run Function(rw_audio_crossfade_reset)
 
     testcase familia_instalada_e_encontrada:
-        parameter family = ["favor_joice", "favor_feira", "favor_nara", "favor_sergio", "favor_helena", "favor_jantar", "favor_cineclube", "favor_varal", "favor_academia", "favor_voluntariado", "favor_animais", "favor_campeonato"]
+        parameter family = ["favor_joice", "favor_feira", "favor_nara", "favor_sergio", "favor_helena", "favor_jantar", "favor_cineclube", "favor_varal", "favor_academia", "favor_voluntariado", "favor_animais", "favor_campeonato",
+            "favor_animais_media", "favor_animais_agitada", "favor_jantar_media", "favor_jantar_agitada", "favor_cineclube_media", "favor_cineclube_agitada", "favor_helena_media", "favor_helena_agitada", "favor_campeonato_calma", "favor_campeonato_agitada"]
         $ rw_ae_file = RW_AUDIO_ASSETS["music"][family]
         assert eval renpy.loadable(rw_ae_file)
         run Function(rw_audio_music_play, rw_ae_file, .3)

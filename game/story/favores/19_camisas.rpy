@@ -165,6 +165,7 @@ label favor_camisas_procurar:
     show copa_danilo a_papel at g1_pe(1010, 0.76)
     $ cam25_foco(0.56, 0.30, z=1.08, t=1.8)
     copa_danilo "Agora são nove linhas. Os dois Joões existem. Um deles vai ficar emocionado quando chegar."
+    $ rw_audio_direct("climax")
     "{i}Você confere linha por linha e para na sexta: há dois pedidos de 10.{/i}"
     "{i}[NOME_COPA_DANILO] arruma a prancheta, que já estava reta.{/i}"
     copa_danilo "Um é do Ícaro."
@@ -183,6 +184,7 @@ label favor_camisas_procurar:
             $ favor_escolher("camisas", "nome_lido", "letra")
             copa_danilo "Nunca pensei que a minha caligrafia fosse depor contra mim."
 
+    $ rw_audio_direct("calma")
     $ trio_cg("favor_camisas")
     copa_danilo "Eu cuido da regra do time. Se eu disser que a 10 é minha, a regra passa a ser eu."
     copa_danilo "Era a camisa do meu irmão. Ele jogava aqui, antes de se mudar para o Norte. Eu ficava na grade segurando a garrafa de água."

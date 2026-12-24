@@ -75,6 +75,7 @@ label copa_encontro_combinar:
                 $ favor_escolher("copa_aterro", "convite", "recusado")
                 copa_tomas "Certo. A gente resolve com o quadro que já tem. Se passar para conversar, passa sem obrigação."
                 return False
+    $ rw_audio_direct("atividade")
     copa_tomas "Hoje eu saí do trabalho jurando que não ia consertar mais nada."
     "{i}Você diz que ainda dá para só segurar o papel.{/i}"
     copa_tomas "Foi assim que começou da última vez."

@@ -1,4 +1,14 @@
 define RW_PLAYER_TITLES = {
+    "favor_animais_media": _("Tempo de observar · média"),
+    "favor_animais_agitada": _("Tempo de observar · agitada"),
+    "favor_jantar_media": _("Mesa compartilhada · média"),
+    "favor_jantar_agitada": _("Mesa compartilhada · agitada"),
+    "favor_cineclube_media": _("Cadeiras e histórias · média"),
+    "favor_cineclube_agitada": _("Cadeiras e histórias · agitada"),
+    "favor_helena_media": _("Três cartões · média"),
+    "favor_helena_agitada": _("Três cartões · agitada"),
+    "favor_campeonato_calma": _("Um campo, quatro times · calma"),
+    "favor_campeonato_agitada": _("Um campo, quatro times · agitada"),
     "joice_calma": _("Linha e agulha · calma"),
     "joice_media": _("Linha e agulha · média"),
     "joice_agitada": _("Linha e agulha · agitada"),
@@ -76,6 +86,16 @@ define RW_PLAYER_FAMILIAS = {
 }
 
 define RW_PLAYER_FAMILIA_DE = {
+    "favor_animais_media": "pontes",
+    "favor_animais_agitada": "pontes",
+    "favor_jantar_media": "republica",
+    "favor_jantar_agitada": "republica",
+    "favor_cineclube_media": "cineclube",
+    "favor_cineclube_agitada": "cineclube",
+    "favor_helena_media": "campus",
+    "favor_helena_agitada": "campus",
+    "favor_campeonato_calma": "orla",
+    "favor_campeonato_agitada": "orla",
     "joice_calma": "joice",
     "joice_media": "joice",
     "joice_agitada": "joice",

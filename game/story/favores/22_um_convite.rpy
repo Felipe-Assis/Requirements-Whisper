@@ -145,8 +145,11 @@ label encontro_joice:
                 joice "Então estamos em dia. Isso não acontece nem com o meu caderno."
 
     # Terceiro momento: o que vocês fazem ali.
+    $ renpy.dynamic("rw_audio_story")
+    $ rw_audio_story = "encontro_atividade"
     call encontro_atividade(ej["programa"], ej_roupa) from _encontro_atividade
 
+    $ rw_audio_story = "encontro_sim"
     # Conversa final.
     $ ej_clima = encontro_clima()
     $ ej_cg = ENCONTRO_PROGRAMAS[ej["programa"]]["cg"]

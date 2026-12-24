@@ -155,6 +155,7 @@ label favor_plaquinha_procurar:
             $ trio_tela("placa_pingo", "minimo", "direita")
             "{i}O código ajuda, mas não pode ser o único caminho. Na frente entram o nome, um telefone e o aviso do guarda-chuva. O código vai para o verso.{/i}"
     $ g2_bento("neutral", 1150, 1202, 0.70)
+    $ rw_audio_direct("climax")
     $ trio_tela("placa_pingo", "verso", "direita")
     favor_bento "E no verso eu queria uma página que eu pudesse mudar. Se um dia o remédio mudar, não quero gravar outro cachorro."
     "{i}Você resume: a frente é o que não pode falhar, e o verso é o que pode mudar.{/i}"
@@ -162,6 +163,7 @@ label favor_plaquinha_procurar:
     favor_bento "Você devia trabalhar com isso."
     call favor_plaquinha_coleira from _favor_plaquinha_coleira
 
+    $ rw_audio_direct("calma")
     $ trio_cg("favor_plaquinha")
     "{i}[NOME_JOICE] passa a fita no pescoço do Pingo e dita a medida para você anotar. Ele abre um olho, aprova e volta a dormir.{/i}"
     favor_bento "Na terça eu gritei o nome dele em quatro ruas. Nunca tinha gritado aqui. As pessoas abriram a janela e eu pedi desculpa."

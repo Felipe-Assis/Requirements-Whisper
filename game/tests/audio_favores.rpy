@@ -91,9 +91,9 @@ testsuite audio_favores_percursos:
         $ rw_af_probe.state.active = True
         run Jump("rw_audio_favor_percurso")
         pause until eval rw_audio_story == FAVORES_HISTORIAS[favor]["label"] timeout 8
-        $ rw_af_expected = rw_audio_direction(rw_audio_background(), rota, rw_audio_story)[0]
-        pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"][rw_af_expected] and (renpy.music.get_pos() or 0) > .1 timeout 8
-        assert eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"][rw_af_expected]
+        $ rw_af_expected = rw_audio_resolve(rw_audio_background(), rota, rw_audio_story, rw_af_stage)[0]
+        pause until eval renpy.music.get_playing() == rw_af_expected and (renpy.music.get_pos() or 0) > .1 timeout 8
+        assert eval renpy.music.get_playing() == rw_af_expected
         $ rw_af_probe.sample()
         $ rw_fh_piloto.ligar(0)
         pause until eval rw_af_done timeout 60

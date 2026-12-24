@@ -378,10 +378,10 @@ init 20 python:
     def rw_audio_direct(moment):
         # Dono explícito permite retomar a cena depois de um helper sem vazar
         # tensão para a intermissão ou para outro lugar.
-        owner = rw_audio_story_label(renpy.get_filename_line()[0], store.rw_audio_label)
+        owner = getattr(store, "rw_audio_story", None) or rw_audio_story_label(renpy.get_filename_line()[0], store.rw_audio_label)
         store.rw_audio_moment = (owner, moment)
 
-    def rw_audio_direction(bg, route, label, moment=None, activity=False):
+    def rw_audio_direction(bg, route, label, moment=None, activity=False, stage=None):
         # Atividade com tema próprio: rw_audio_activity traz o nome da música.
         if isinstance(activity, str):
             return activity, .22 if activity.startswith("rede_") else .4, 1.
@@ -438,6 +438,8 @@ init 20 python:
             if label == "joice_semana_8":
                 return "joice_agitada", .30, 1.3
             return "joice_media", .40, 1.5
+        if label == "encontro_atividade" and not bg.startswith("bg favor_cine_sala"):
+            return "joice_media", .36, 1.5
         if label == "encontro_sim" and not bg.startswith("bg favor_cine_sala"):
             return "joice_calma", .32, 1.8
         if label in ("scene_3_reuniao_inicial", "scene_16_reuniao_gerenciamento") and office:
@@ -486,11 +488,11 @@ init 20 python:
         if route == "saude" and bg == "bg escritorio_medica":
             return "saude_escuta", .35, 1.5
         # Temas próprios ficam na atividade; a visita livre segue o lugar.
-        # Joice compartilha um master e Helena compartilha Mostra/Prova.
+        # A faixa original da Copa é a média. Nas outras quatro famílias é a calma.
         stories = {
             "mostra": ("favor_helena", .45), "prova": ("favor_helena", .35),
-            "concurso_joice": ("favor_joice", .45), "campus_avesso": ("favor_joice", .40),
-            "foto_joice": ("favor_joice", .35), "versoes_joice": ("favor_joice", .40), "pagina_joice": ("favor_joice", .40), "feira": ("favor_feira", .50),
+            "concurso_joice": ("joice_media", .45), "campus_avesso": ("favor_joice", .40),
+            "foto_joice": ("joice_media", .35), "versoes_joice": ("joice_media", .40), "pagina_joice": ("joice_media", .40), "feira": ("favor_feira", .50),
             "jantar": ("favor_jantar", .45), "cineclube": ("favor_cineclube", .45),
             "varal_chuva": ("favor_varal", .45), "portfolio": ("favor_nara", .45),
             "catalogo": ("favor_sergio", .45), "academia": ("favor_academia", .45),
@@ -501,6 +503,17 @@ init 20 python:
         story = label.removeprefix("favor_historia_").removesuffix("_cena") if label.startswith("favor_historia_") else None
         if story in stories:
             family, gain = stories[story]
+            if stage in ("preparar", "combinar") and moment is None:
+                return ("patio_animal" if story == "animais" else ""), .45, 1.5
+            if family in ("favor_helena", "favor_jantar", "favor_cineclube", "favor_animais", "favor_campeonato", "joice_media"):
+                if moment == "climax" or stage in ("remarcar", "robo") or (stage == "evento" and story in ("mostra", "concurso_joice", "cineclube")):
+                    return family.removesuffix("_media") + "_agitada", .32, 1.3
+                if moment == "calma" or stage in ("retorno", "continuidade", "relato"):
+                    if family in ("favor_campeonato", "joice_media"):
+                        family = family.removesuffix("_media") + "_calma"
+                    return family, .35, 1.8
+                if family not in ("favor_campeonato", "joice_media"):
+                    family += "_media"
             return family, gain, 1.5
         return "", .55, 1.
 
@@ -530,7 +543,7 @@ init 20 python:
             music = RW_AUDIO_ASSETS["music"][{"saude":"saude_escritorio", "startup":"startup", "corporativo":"corporativo"}.get(route, "saude_escritorio")]
         if route == "saude" and label.startswith("scene_6_entrevista"):
             music = RW_AUDIO_ASSETS["music"]["saude_escuta"]
-        if bg.startswith("bg campus_") and "noite" in bg:
+        if (bg == "bg fachada_instituto_noite" and not label.startswith("scene_6_entrevista")) or (bg.startswith("bg campus_") and "noite" in bg):
             music = RW_AUDIO_ASSETS["music"].get("campus_noite", music)
         if bg == "bg demo_day_auditorio":
             music = RW_AUDIO_ASSETS["music"]["startup_apresentacao"]
@@ -538,15 +551,13 @@ init 20 python:
             ambience = RW_AUDIO_ASSETS["ambience"]["escritorio_noite" if label == "co_14_comemoracao" and moment == "silencio" else "office_gathering"]
         if route == "corporativo" and bg in ("bg central_atendimento_noite", "bg escritorio_interior_noite"):
             music = RW_AUDIO_ASSETS["music"]["corporativo_plantao"]
-        family, gain, transition = rw_audio_direction(bg, route, label, moment, activity)
+        family, gain, transition = rw_audio_direction(bg, route, label, moment, activity, stage)
         if family is None:
             music = None
         elif family in RW_AUDIO["legacy_music"]:
             music = family
         elif family:
             music = RW_AUDIO_ASSETS["music"][family]
-        if family == "favor_animais" and stage == "retorno":
-            music = RW_AUDIO_ASSETS["music"]["patio_animal"]
         if label.startswith("favor_historia_prova") and stage == "evento":
             music = None
         if label.startswith("favor_historia_varal_chuva") or "favor_aterro_abrigo" in bg:
@@ -623,7 +634,7 @@ init 20 python:
                               and music is not None and renpy.music.get_loop(channel="music") != [music])
             silence_broken = music is None and bool(renpy.music.get_loop(channel="music"))
             if changed or replace_legacy or manual_changed or silence_broken:
-                family, gain, transition = rw_audio_direction(bg, route, label, moment, activity)
+                family, gain, transition = rw_audio_direction(bg, route, label, moment, activity, stage)
                 if family in RW_AUDIO["legacy_music"] and music != family:
                     gain = .4
                 # Compensa os masters aprovados sem recodificá-los, mesmo no tocador.
