@@ -207,7 +207,7 @@ label scene_11_almoco_equipe:
                         developer_quality "Esses exemplos de campo são os melhores! Se topar, depois pode mostrar pro time inteiro."
                     else:
                         show developer_quality thinking at refeitorio_perto
-                        developer_quality "Quem aqui nunca passou um perrengue desses? Eu aprendi bastante assim."
+                        developer_quality "Quem aqui nunca passou um perrengue desses? Eu aprendi bastante assim." id scene_11_almoco_equipe_7d198a04
                     # Interrupção de developer_requirements
                     show developer_requirements positive at refeitorio_fundo behind developer_quality, developer_security
                     developer_requirements "Compartilhe esses exemplos no grupo depois, assim todos aprendem juntos."

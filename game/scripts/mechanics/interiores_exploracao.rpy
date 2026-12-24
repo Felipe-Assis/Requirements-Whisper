@@ -7,14 +7,10 @@ init python:
         if apoio:
             return objeto_apoiado(dado["arquivo"], apoio[objeto][2], apoio[objeto][3], 0.16 if foco else 0.0, apoio["lado"])
         luz = (-0.12 if time_period() == "noite" else 0.0) + (0.16 if foco else 0.0)
-        zoom = INTERIOR_EXPLORACAO_DIA[sala][objeto][2] if interior_exploracao_dia(sala) else 1.0
+        lugar = INTERIOR_EXPLORACAO_POS.get(sala, {}).get(objeto, ())
+        zoom = lugar[2] if len(lugar) > 2 else 1.0
         return Transform(dado["arquivo"], crop=dado["recorte"], xysize=tuple(int(n * zoom) for n in dado["tamanho"]),
                          matrixcolor=BrightnessMatrix(luz))
-
-    def interior_exploracao_dia(sala):
-        if sala == "quarto":
-            return interior_exploracao_fundo(sala) == "bg quarto_manha"
-        return False
 
     def interior_exploracao_apoio(sala):
         """Apoios medidos no fundo que a sala mostra agora; None no quarto, que tem medidas próprias."""
@@ -24,15 +20,13 @@ init python:
         return next((dados for nome, dados in INTERIOR_EXPLORACAO_APOIO.items() if fundo.startswith(nome)), None)
 
     def interior_exploracao_pos(sala, objeto):
-        if interior_exploracao_dia(sala):
-            return INTERIOR_EXPLORACAO_DIA[sala][objeto][:2]
         if objeto == "fonte":
             return INTERIOR_OBJETOS[INTERIOR_SALAS[sala]["fonte"]]["pos"]
         apoio = interior_exploracao_apoio(sala)
         if apoio:
             x, base, largura, altura = apoio[objeto]
             return (int(x - largura / 2.0), base - altura)
-        return INTERIOR_EXPLORACAO_POS[sala][objeto]
+        return INTERIOR_EXPLORACAO_POS[sala][objeto][:2]
 
     def interior_exploracao_fundo(sala):
         if sala == "quarto":

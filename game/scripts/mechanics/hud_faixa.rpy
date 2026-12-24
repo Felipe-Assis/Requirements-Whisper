@@ -507,7 +507,7 @@ screen hud_mensagens():
         fixed:
             xysize (78, 66)
             align (0.5, 0.5)
-            add Transform("images/evolucao/objetos/notebook.png", xysize=(60, 60), fit="contain") pos (0, 2)
+            add Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(60, 60), fit="contain") pos (0, 2)
             add Transform(Transform("images/evolucao/objetos/celular.png", xysize=(40, 40), fit="contain"), rotate=-16) pos (36, 20)
         if novas:
             frame:

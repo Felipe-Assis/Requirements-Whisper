@@ -102,6 +102,19 @@ label rw_teste_rede(modo="tempo", sala=1):
     "Fim do teste da rede."
     return
 
+init python:
+    def rw_rede_op():
+        return next(o for o in im_opcoes(7, todas=True) if o["acao"] == "laboratorio_rede")
+
+    def rw_rede_reg():
+        return (store.im_minutos, (store.game_hour, store.game_minute), len(im_registro_bloco(7)["acoes"]))
+
+# O laboratório pelo caminho do mapa, com cobrança e registro.
+label rw_teste_rede_mapa:
+    call im_executar(7, ("acao", "laboratorio", "laboratorio_rede", "laboratorio"))
+    "De volta ao mapa."
+    return
+
 # Encerra a interação atual, como um marco da arena.
 screen rw_rede_marco():
     zorder 900
@@ -532,3 +545,40 @@ testsuite rede:
         advance until screen "rede_escolha"
         click id "rede_nao"
         pause until not screen "rede_escolha"
+
+    # Recusar não custa; parar cobra uma vez e deixa retomar; terminar registra.
+    testcase laboratorio_cobra_so_quem_joga:
+        python hide:
+            store.rede, store.rede_convite, store.im_semana_atual, store.im_bloco_atual = None, "depois", 7, "principal"
+            store.im_blocos, store.im_feitas, store.im_local, store.im_minutos = {}, {}, "laboratorio", 40
+            set_time(15, 0)
+            im_registro_bloco(7)
+        run Call("rw_teste_rede_mapa")
+        advance until screen "rede_escolha"
+        click id "rede_nao"
+        advance until "De volta ao mapa."
+        assert eval rw_rede_reg() == (40, (15, 0), 0) and rw_rede_op()["ok"]
+        run Call("rw_teste_rede_mapa")
+        advance until screen "rede_escolha"
+        click id "rede_modo_passo"
+        pause until screen "rede_tela"
+        $ rw_rede_passo_ate(lambda s: s["sala"] == 2)
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause 0.3
+        click id "rede_sair"
+        advance until "De volta ao mapa."
+        assert eval rede["sala"] == 2 and rw_rede_reg() == (10, (15, 30), 0)
+        # Sobraram 10 minutos, menos que os 30 do jogo, e a volta continua aberta.
+        assert eval rw_rede_op()["ok"] and rw_rede_op()["min_acao"] == 0
+        run Call("rw_teste_rede_mapa")
+        advance until screen "rede_escolha"
+        click id "rede_continuar"
+        pause until screen "rede_tela"
+        $ rw_rede_passo_ate(lambda s: s["fase"] == "fim")
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause 0.3
+        click id "rede_terminar"
+        advance until "De volta ao mapa."
+        assert eval rede is None and rw_rede_reg() == (10, (15, 30), 1) and rw_rede_op()["feita"]

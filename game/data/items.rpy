@@ -1,10 +1,12 @@
 # items.rpy
+# optimize_bounds=False: o recorte automático destas imagens encosta só em uma parte das bordas, e o motor
+# lia fora da memória ao reduzi-las no desenho por software (queda 0xc0000005, docs/APRENDIZADOS.md).
 
 # Alarme
-image item alarme = Transform("items/alarme.png", zoom=0.35)
-image item alarme_small = Transform("items/alarme.png", zoom=0.2)
-image item alarme_idle = Transform("items/alarme.png", xysize=(128, 128))
-image item alarme_hover = Transform("items/alarme.png", xysize=(128, 128))
+image item alarme = Transform(Image("items/alarme.png", optimize_bounds=False), zoom=0.35)
+image item alarme_small = Transform(Image("items/alarme.png", optimize_bounds=False), zoom=0.2)
+image item alarme_idle = Transform(Image("items/alarme.png", optimize_bounds=False), xysize=(128, 128))
+image item alarme_hover = Transform(Image("items/alarme.png", optimize_bounds=False), xysize=(128, 128))
 
 # Armário
 image item armario = Transform("items/armario.png", zoom=0.35)
@@ -45,10 +47,10 @@ image item mochila_aberta_vazia_hover = Transform("items/mochila_aberta_vazia.pn
 
 # Mochila aberta com o kit completo (cinco objetos); posse parcial usa a vazia
 # mais o resumo escrito, sem mostrar objetos que a pessoa ainda não tem.
-image item mochila_aberta_completa = Transform("images/evolucao/jogabilidade/mochila_aberta_completa.png", zoom=0.35)
-image item mochila_aberta_completa_small = Transform("images/evolucao/jogabilidade/mochila_aberta_completa.png", zoom=0.2)
-image item mochila_aberta_completa_idle = Transform("images/evolucao/jogabilidade/mochila_aberta_completa.png", xysize=(128, 128), fit="contain")
-image item mochila_aberta_completa_hover = Transform("images/evolucao/jogabilidade/mochila_aberta_completa.png", xysize=(128, 128), fit="contain")
+image item mochila_aberta_completa = Transform(Image("images/evolucao/jogabilidade/mochila_aberta_completa.png", optimize_bounds=False), zoom=0.35)
+image item mochila_aberta_completa_small = Transform(Image("images/evolucao/jogabilidade/mochila_aberta_completa.png", optimize_bounds=False), zoom=0.2)
+image item mochila_aberta_completa_idle = Transform(Image("images/evolucao/jogabilidade/mochila_aberta_completa.png", optimize_bounds=False), xysize=(128, 128), fit="contain")
+image item mochila_aberta_completa_hover = Transform(Image("images/evolucao/jogabilidade/mochila_aberta_completa.png", optimize_bounds=False), xysize=(128, 128), fit="contain")
 
 # Mochila com água
 image item mochila_com_agua = Transform("items/mochila_com_agua.png", zoom=0.35)
@@ -64,22 +66,22 @@ image item mochila_com_notebook_hover = Transform("items/mochila_com_notebook.pn
 
 
 # Notebook fechado
-image item notebook = Transform("images/evolucao/objetos/notebook.png", xysize=(440, 440), fit="contain")
-image item notebook_idle = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
-image item notebook_hover = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
+image item notebook = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(440, 440), fit="contain")
+image item notebook_idle = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(128, 128), fit="contain")
+image item notebook_hover = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(128, 128), fit="contain")
 
 
 # Notebook aberto
-image item notebook_aberto = Transform("images/evolucao/objetos/notebook.png", xysize=(440, 440), fit="contain")
-image item notebook_aberto_small = Transform("images/evolucao/objetos/notebook.png", xysize=(220, 220), fit="contain")
-image item notebook_aberto_idle = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
-image item notebook_aberto_hover = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
+image item notebook_aberto = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(440, 440), fit="contain")
+image item notebook_aberto_small = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(220, 220), fit="contain")
+image item notebook_aberto_idle = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(128, 128), fit="contain")
+image item notebook_aberto_hover = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(128, 128), fit="contain")
 
 # Notebook fechado
-image item notebook_fechado = Transform("images/evolucao/objetos/notebook.png", xysize=(440, 440), fit="contain")
-image item notebook_fechado_small = Transform("images/evolucao/objetos/notebook.png", xysize=(220, 220), fit="contain")
-image item notebook_fechado_idle = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
-image item notebook_fechado_hover = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
+image item notebook_fechado = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(440, 440), fit="contain")
+image item notebook_fechado_small = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(220, 220), fit="contain")
+image item notebook_fechado_idle = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(128, 128), fit="contain")
+image item notebook_fechado_hover = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(128, 128), fit="contain")
 
 
 # Notebook aberto sobre a mesa do quarto: luz de manhã ou à noite (18h às 6h,

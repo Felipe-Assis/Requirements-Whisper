@@ -68,7 +68,7 @@ label scene_20_deploy_final:
         "Backup do banco e dos arquivos realizado?"
         "Sim, já salvei o backup em nuvem e local.":
             show developer_project positive at sa_lugar(right_zoom)
-            developer_project "Ótimo. Agora testa se consegue restaurar os dados. E repete esse teste de tempos em tempos."
+            developer_project "Ótimo. Agora testa se consegue restaurar os dados. E repete esse teste de tempos em tempos." id scene_20_deploy_final_a9c47287
             hide developer_project
         "Ainda não, mas vou fazer agora.":
             show developer_project serious at sa_lugar(right_zoom)
@@ -191,7 +191,7 @@ label scene_20_deploy_final:
             $ inventario.append("badge_team_work")
         "Suspendo a publicação e aviso a equipe e a clínica.":
             show developer_quality positive at sa_lugar(right_zoom)
-            developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão de entrega."
+            developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão de entrega." id scene_20_deploy_final_a7d41de1
             hide developer_quality
             "{i}Em homologação, a equipe identifica a consulta lenta, corrige o problema e repete o teste com mais de mil pacientes. [NOME_DEVELOPER_REQUIREMENTS] avisa a [NOME_DOUTORA_1] que a equipe vai publicar assim que confirmar o resultado.{/i}"
             "{i}Você ganhou o selo 'Resiliência' no inventário.{/i}"
@@ -223,9 +223,9 @@ label scene_20_deploy_final:
     $ cam25_foco(0.5, 0.36, 1.18, t=0)
     with corte_com_gente
     $ cam25_sai(4.0)
-    developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
+    developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda." id scene_20_deploy_final_ed5d3359
     $ cam25_foco(0.8, 0.36, 1.12)
-    developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software."
+    developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software." id scene_20_deploy_final_47662cc5
     $ cam25_foco(0.45, 0.36, 1.20)
     if sa_cadastro_aberta and not sa_cadastro_pronto():
         developer_test "A entrega saiu, mas a pendência do cadastro foi junto no relatório. Amanhã a gente mostra as duas coisas, tá?"

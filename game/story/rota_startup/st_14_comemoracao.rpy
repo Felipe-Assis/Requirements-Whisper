@@ -7,6 +7,9 @@ label st_14_comemoracao:
     $ time_at_least(18, 0)
 
     play music music_coffee_break_energized fadein 1.0
+    $ cidade_mostrar("fachada", "casarao")
+    with cidade_corte()
+    "{i}Da calçada já dá para ouvir a música lá em cima. Quem passa olha para o terraço e sorri.{/i}"
     scene bg startup_terraco_noite
     with fade
 

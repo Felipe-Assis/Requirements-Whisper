@@ -590,19 +590,10 @@ init 6 python:
         return [i for i, r in _favor_itens().items()
                 if r["estado"] == "posse" and i in FAVORES_QUARTO_TIPO and favor_item_imagem(i)]
 
-    def quarto_de_manha():
-        """O quarto à vista é o da manhã? A arte da noite tem outro enquadramento."""
-        if renpy.showing("bg quarto_manha"):
-            return True
-        return not renpy.showing("bg quarto_noite") and time_period() != "noite"
-
     def favor_quarto_lugar(item_id, n):
-        """(posição, tamanho) do objeto no quarto que está à vista."""
-        tipo = FAVORES_QUARTO_TIPO[item_id]
+        """(posição, tamanho) do objeto no quarto."""
         w, h = FAVORES_QUARTO_TAM.get(item_id, (150, 110))
-        if not quarto_de_manha():
-            return FAVORES_QUARTO_SLOTS[tipo][n], (w, h)
-        x, y, escala = QUARTO_MANHA_SLOTS[tipo][n]
+        x, y, escala = FAVORES_QUARTO_SLOTS[FAVORES_QUARTO_TIPO[item_id]][n]
         return (x, y), (int(w * escala), int(h * escala))
 
     def favor_quarto_desenho():
@@ -693,10 +684,10 @@ init 6 python:
                 locais.setdefault(cid, "copa_mesa")
         return locais
 
-    def favor_presentes_missao(poi_id, semana):
+    def favor_presentes_missao(poi_id, semana, locais=None):
         """Quem está no local agora por causa de um favor já aceito e de uma etapa aberta.
         Ter o nome no registro não conta como encontro: sem aceite e sem etapa aberta, ninguém aparece."""
-        locais = favor_locais(semana)
+        locais = favor_locais(semana) if locais is None else locais
         if poi_id == "copa_mesa":
             return [cid for cid in COPA_TRIO if locais.get(cid) == poi_id]
         return [cid for cid in FAVORES_PESSOAS if locais.get(cid) == poi_id]
@@ -710,11 +701,12 @@ init 6 python:
         return [im_nome(cid) for cid in FAVORES_PESSOAS if favor_pessoa_participa(cid, a) and cid in locais
                 and im_lugar_do_poi(locais[cid]) != aqui]
 
-    def favor_presentes(poi_id, semana):
-        presentes = favor_presentes_missao(poi_id, semana)
+    def favor_presentes(poi_id, semana, locais=None, agenda=None):
+        """O mapa pergunta por sala e passa `locais` e `agenda` prontos, para não refazer a conta em cada uma."""
+        presentes = favor_presentes_missao(poi_id, semana, locais)
         if store.im_semana_atual != semana or "convivencia_agenda" not in globals():
             return presentes
-        agenda = list(convivencia_agenda().values())
+        agenda = list((convivencia_agenda() if agenda is None else agenda).values())
         passeando = {e["cid"] for e in agenda}
         presentes = [cid for cid in presentes if cid not in passeando]
         presentes.extend(e["cid"] for e in agenda if e["poi"] == poi_id and e["cid"] not in presentes)

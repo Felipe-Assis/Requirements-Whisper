@@ -72,7 +72,7 @@ Em 22/12/2026, uma suíte rodada direto criou 26 arquivos na pasta de capturas d
 
 ## Trocar um fundo desloca os objetos soltos
 
-Em 22/12/2026, o quarto de dia ganhou outra escrivaninha, e bloco e garrafa da exploração ficariam no ar: a posição deles é medida na arte antiga. Ao trocar um fundo, procure também `INTERIOR_EXPLORACAO_POS`, `INTERIOR_EXPLORACAO_DIA` e as âncoras do notebook. O teste `abertura_joice.luz_do_quarto_acompanha_relogio` cobre o quarto.
+Em 22/12/2026, o quarto de dia ganhou outra escrivaninha, e bloco e garrafa da exploração ficariam no ar: a posição deles é medida na arte antiga. Ao trocar um fundo, procure também `INTERIOR_EXPLORACAO_POS`, `INTERIOR_EXPLORACAO_APOIO` e as âncoras do notebook. O teste `abertura_joice.luz_do_quarto_acompanha_relogio` cobre o quarto.
 
 ## Figurante pintado no fundo segue o traço do elenco
 
@@ -153,3 +153,11 @@ Em 23/12/2026, os objetos da galeria ficaram 100 px acima do lugar. `bg_cobrir` 
 ## Conferir uma variante do fundo não vale pelas outras
 
 Em 23/12/2026, objetos aprovados de dia foram reprovados pelo dono à noite. Meça a base contra o contorno do tampo e olhe todas as horas, a chuva e os estados depois das escolhas: `tools/test_tampos.py` faz a medida e falha se surgir um fundo não conferido.
+
+## Imagem recortada pelo motor derruba o jogo no desenho por software
+
+Em 23/12/2026, três partidas caíram com 0xc0000005 em `librenpython.dll`. Sem placa de vídeo utilizável, o Ren'Py desenha por software; ao reduzir `notebook.png`, que ele mesmo tinha recortado em 1247 × 1253, lia além da última linha. Um projeto mínimo com `--safe-mode` caiu em 4 de 4 partidas com a imagem comum e em nenhuma de 4 com `Image(..., optimize_bounds=False)`. `game/options.rpy` desliga o recorte só nesse modo, porque outras 285 imagens têm recorte parecido. Para reproduzir, `RENPY_RENDERER=sw` não serve: a 8.5.3 ignora o valor e usa `gl2`.
+
+## Fala reescrita precisa guardar o `id` da tradução
+
+Em 23/12/2026, 25 blocos em inglês ficaram sem fala depois que o texto em português mudou, porque o identificador vem do texto. Ao reescrever uma fala que já tem bloco em `game/tl/english`, ponha `id <identificador antigo>` no fim da linha. `documentos_estudos` acusa em três cenas; para ver todas, compare `language_translates` com `default_translates` no motor.

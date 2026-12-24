@@ -129,7 +129,7 @@ testsuite catalogo_paginas:
         else:
             keysym "K_ESCAPE"
             keysym "K_ESCAPE"
-        pause until eval rw_pv_retorno is False timeout 10
+        advance until eval rw_pv_retorno is False timeout 10
         assert eval favor_historia_valor("catalogo", "formato") is None
 
     # Só teclado: foco na miniatura, Enter abre, o foco cai em "Escolher", Enter marca.
@@ -142,9 +142,10 @@ testsuite catalogo_paginas:
         advance until eval bool(rw_cp_tela())
         run Function(renpy.set_focus, "catalogo_paginas", "catalogo_pagina_vitrine")
         keysym "K_RETURN"
-        assert eval rw_cp_escopo("aberta") == "vitrine"
-        pause 0.1
+        pause until eval rw_cp_escopo("aberta") == "vitrine"
+        pause 0.4
         keysym "K_RETURN"
+        pause 0.3
         assert eval rw_cp_escopo("selecionada") == "vitrine"
         run Function(renpy.set_focus, "catalogo_paginas", "favor_confirmar")
         keysym "K_RETURN"

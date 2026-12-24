@@ -4,14 +4,14 @@
     "text": "Se servir café eu fico mais calma, viu? (risos) Mas falando sério, a rotina aqui é puxada. Precisamos de algo que ajude de verdade.",
     "reaction": "risadinha",
     "reason": "Rubrica `(risos)` na própria fala.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:28"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:29"
   },
   {
     "character": "doutora_2",
     "text": "Exatamente! Pode contar comigo também, [player_name]. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
     "reaction": "risada_curta",
     "reason": "Rubrica `(risos)` após a brincadeira da tela verde.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:165"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:166"
   },
   {
     "character": "developer_test",
@@ -228,7 +228,7 @@
     "text": "Boa! Gestos simples valem muito. Eu topo ajudar a desenhar algo especial.",
     "reaction": "concordancia",
     "reason": "Aprova a contribuição coletiva para a festa e oferece ajuda com o desenho.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:47"
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:58"
   },
   {
     "character": "developer_management",
@@ -242,7 +242,7 @@
     "text": "Boa! Validação previne bugs e problemas para o usuário final.",
     "reaction": "concordancia",
     "reason": "Aprova a validação que o jogador acaba de adicionar ao campo na revisão.",
-    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:45"
+    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:47"
   },
   {
     "character": "developer_requirements",
@@ -277,7 +277,7 @@
     "text": "Concordo. Segunda isso entra na pauta. Hoje é dia de pizza.",
     "reaction": "concordancia",
     "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:80"
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:83"
   },
   {
     "character": "st_qualidade",
@@ -326,7 +326,7 @@
     "text": "Fechado. Prefiro três linhas a nenhuma.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o compromisso de descrição curta e modelos para casos comuns; três linhas são melhores que campo vazio.",
-    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:173"
+    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:175"
   },
   {
     "character": "co_dev",
@@ -396,28 +396,28 @@
     "text": "Boa solução! Vamos equilibrar essas demandas no levantamento, pensando em fluxos práticos para cada perfil de usuário.",
     "reaction": "concordancia",
     "reason": "Aprova o equilíbrio proposto entre notificações e relatórios, sem escolher apenas uma médica.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:93"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:94"
   },
   {
     "character": "doutora_1",
     "text": "Finalmente alguém me entende! Um sistema sem indicadores clínicos e relatórios personalizáveis perde o sentido, inclusive para prestação de contas e publicações científicas.",
     "reaction": "concordancia_aham",
     "reason": "Concorda expressamente com a prioridade de relatórios defendida pelo jogador neste ramo.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:96"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:97"
   },
   {
     "character": "developer_requirements",
     "text": "Ótima observação, [NOME_DEVELOPER_PROJECT]! Essa separação é fundamental para facilitar manutenções e evitar bugs futuros.",
     "reaction": "concordancia",
     "reason": "Concorda presencialmente com a revisão do fluxograma; a fala anterior do colega é escrita no chat.",
-    "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:62"
+    "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:64"
   },
   {
     "character": "developer_requirements",
     "text": "Seria incrível! Por enquanto, o foco é garantir que o fluxo básico funcione, mas vamos deixar isso anotado como caso de uso desejável, como a integração com o app Adeus Cigarro e a geração automática de indicadores.",
     "reaction": "concordancia_aham",
     "reason": "Reconhece a ideia de IA, mas mantém o fluxo básico como prioridade; gesto de acolhimento, sem aprovar entrega futura.",
-    "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:72"
+    "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:74"
   },
   {
     "character": "developer_ai",
@@ -445,14 +445,14 @@
     "text": "Excelente! Código limpo facilita a vida de todo mundo, inclusive a sua no futuro.",
     "reaction": "concordancia",
     "reason": "Valida a refatoração que acabou de ser selecionada, sem aprovar os outros itens pendentes do PR.",
-    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:39"
+    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:41"
   },
   {
     "character": "developer_quality",
     "text": "Ótima iniciativa! Documentação clara agiliza suporte e facilita onboarding de novos devs.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o chamado para revisar documentação, dentro do ramo correspondente.",
-    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:51"
+    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:53"
   },
   {
     "character": "developer_security",
@@ -748,7 +748,7 @@
     "text": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
     "reaction": "suspiro",
     "reason": "Lembra de ter perdido a entrevista inteira; desabafo cansado.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:57",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:58",
     "curation": "e7-20261114"
   },
   {
@@ -756,7 +756,7 @@
     "text": "Só não me deixe de fora, hein? Preciso dos avisos de rotina!",
     "reaction": "risadinha",
     "reason": "Cobrança em tom de brincadeira (hein?).",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:97",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:98",
     "curation": "e7-20261114"
   },
   {
@@ -996,7 +996,7 @@
     "text": "Que nostalgia, [player_name]! Boa ideia para dar boas risadas juntos.",
     "reaction": "risada_curta",
     "reason": "Fala em dar boas risadas juntos na festa.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:68",
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:79",
     "curation": "e7-20261114"
   },
   {
@@ -1004,7 +1004,7 @@
     "text": "Piada digna de deploy em sexta-feira à noite!",
     "reaction": "risada_curta",
     "reason": "Reage a piada de deploy de sexta.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:144",
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:155",
     "curation": "e7-20261114"
   },
   {
@@ -1068,7 +1068,7 @@
     "text": "E sobre o Adeus Cigarro: confesso que fiquei chateada na hora. Mas o autosave e as escalas eram mesmo o mais urgente. Agora quero marcar aquela investigação da integração.",
     "reaction": "suspiro",
     "reason": "Confessa que ficou chateada com o adiamento.",
-    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:106",
+    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:110",
     "curation": "e7-20261114"
   },
   {
@@ -1124,7 +1124,7 @@
     "text": "Pessoal, dois minutos, prometo! [player_name], né? Vinícius, CEO. Boas-vindas à revolução do trocado!",
     "reaction": "risadinha",
     "reason": "Dois minutos, prometo: entrada animada do CEO.",
-    "source": "game/story/rota_startup/st_02_reuniao_ciclo.rpy:15",
+    "source": "game/story/rota_startup/st_02_reuniao_ciclo.rpy:17",
     "curation": "e7-20261114"
   },
   {
@@ -1164,7 +1164,7 @@
     "text": "Que bom que serviu. Eu copiei de uma ficha de correção de redação, sabia? Só troquei \"coesão\" por \"testável\".",
     "reaction": "risadinha",
     "reason": "Confessa que copiou a ficha de correção de redação.",
-    "source": "game/story/rota_startup/st_11_inspecao.rpy:197",
+    "source": "game/story/rota_startup/st_11_inspecao.rpy:199",
     "curation": "e7-20261114"
   },
   {
@@ -1172,7 +1172,7 @@
     "text": "Eu cuido do som. Alguém me salva dessa playlist de pitch do Vinícius?",
     "reaction": "risadinha",
     "reason": "Pede socorro contra a playlist de pitch.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:32",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:35",
     "curation": "e7-20261114"
   },
   {
@@ -1196,7 +1196,7 @@
     "text": "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. Se a rede cair, melhor: é a nossa demo.",
     "reaction": "risadinha",
     "reason": "Se a rede cair, melhor: é a nossa demo.",
-    "source": "game/story/rota_startup/st_18_lancamento.rpy:217",
+    "source": "game/story/rota_startup/st_18_lancamento.rpy:218",
     "curation": "e7-20261114"
   },
   {
@@ -1276,7 +1276,7 @@
     "text": "Fala, pessoal! Desculpa o colete. Vim direto de uma subestação em Nova Iguaçu.",
     "reaction": "risadinha",
     "reason": "Pede desculpa pelo colete de campo.",
-    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:31",
+    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:33",
     "curation": "e7-20261114"
   },
   {
@@ -1284,7 +1284,7 @@
     "text": "O Wellington ficou um dia inteiro parado na base, esperando. Um dia de campo perdido.",
     "reaction": "suspiro",
     "reason": "Um dia de campo perdido.",
-    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:80",
+    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:82",
     "curation": "e7-20261114"
   },
   {
@@ -1348,7 +1348,7 @@
     "text": "Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:153",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:156",
     "curation": "e7-20261114"
   },
   {
@@ -1356,7 +1356,7 @@
     "text": "Vão para casa. A Tia Neide e eu cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:205",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:208",
     "curation": "e7-20261114"
   },
   {

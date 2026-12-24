@@ -4,6 +4,19 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 | Quando (-03) | SHA | O que mudou |
 |---|---|---|
+| 2026-12-23 | `181fbdac` | Junte as bocas refeitas na segunda conferência dos rostos |
+| 2026-12-23 | `c32a40c9` | Atualize testes que não esperavam o menu, a fala ou o clique |
+| 2026-12-23 | `d36ef76c` | Desligue o recorte de imagens quando o jogo desenha sem placa de vídeo |
+| 2026-12-23 | `f0f53d66` | Ligue as falas reescritas da saúde às traduções que já existiam |
+| 2026-12-23 | `20e30c81` | Calcule uma vez por mapa quem está em cada sala |
+| 2026-12-23 | `e1cad058` | Não grave pintura ao montar o ateliê e tire da conta a cor apagada |
+| 2026-12-23 | `6e4670af` | Deixe sair do jogo da lanterna e esperar a luz no sofá |
+| 2026-12-23 | `c5a1bb3c` | Cobre o laboratório da rede só de quem joga e deixe retomar no mesmo bloco |
+| 2026-12-23 | `03758c78` | Junte o quarto da manhã igual ao da noite, de telas-corrigidas |
+| 2026-12-23 | `2d896a58` | Carregue inteiras as imagens de itens e marcas cujo recorte derrubava o motor |
+| 2026-12-23 | `1b967ba5` | junção de `gerador-imagem` (`5a4a1d02`): prompt literal, candidatas e conferência do PNG |
+| 2026-12-23 | `966efbde` | testes das Preferências e do catálogo de Sérgio |
+| 2026-12-23 | `4798c5c9` | guia e catálogo com o quarto novo; testes do chat esperam o clique |
 | 2026-12-23 | `5bd1c771` | bocas revistas de Danilo com a prancheta e de Bia com a foto |
 | 2026-12-23 | `e7037cd2` | junção de `rostos-revisao` (`0daacd5b` e `252bba58`) |
 | 2026-12-23 | `15beaacf` | lâmpada da `st_14` no canto livre da escrivaninha, no epílogo; testes passam pelos menus novos da copa e de Joice |
@@ -66,12 +79,23 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 ## Rostos
 
 - `rostos.json` tem 518 poses, o mesmo total da revisão. A entrega não traz a lista de nomes, então não dá para confirmar pose por pose.
+- Junção de `1f20ea92` em `181fbdac`: 244 bocas refeitas na conferência ampliada.
 - 33 poses entraram depois de `fcbe0cea`. As duas de `para-juncao` foram revistas; as outras 31 estão no relatório da junção.
+
+## Revisão independente
+
+- Laboratório da rede: "Agora não" não cobra nem gasta a entrada. Sair no meio cobra os 30 minutos uma vez e deixa retomar no mesmo bloco. Terminar registra a atividade.
+- Só a lanterna: "Esperar a luz" sai do jogo e leva à espera no sofá, sem conquista.
+- Ateliê: montar a tela não cria mais uma pintura no save. A cor apagada inteira pela borracha sai da conta e do pedido do cliente.
+- Mapa: quem está em cada sala é calculado uma vez por desenho da tela.
+- 25 falas reescritas voltaram a apontar para os seus blocos em inglês.
 
 ## Violação de acesso do motor
 
-- Quedas com 0xc0000005 em 23/12: 17h11, Startup `aleatorio:7` às 18h34 (aos 10 s de partida) e `campeonato` às 18h47, esta com o `faulthandler` ligado.
-- As duas primeiras caem no mesmo endereço de `librenpython.dll` (`0x59b834`). É dentro do SDK; a causa não foi encontrada.
+- Três quedas com 0xc0000005 em 23/12, às 14h04, 17h11 e 18h34 (Startup `aleatorio:7`, aos 10 s de partida).
+- As três caem no mesmo endereço de `librenpython.dll` (`0x59b834`). Causa: no desenho por software, o motor lê fora da imagem ao reduzir um PNG que ele recortou.
+- O notebook, o alarme, a mochila e as marcas passam a ser carregados inteiros, e o recorte fica desligado quando não há placa de vídeo. Em um projeto mínimo: 4 quedas em 4 antes, nenhuma em 4 depois.
+- `campeonato` também saiu com esse código às 18h47, mas com o `faulthandler` ligado e sem registro no Windows; não conta como repetição.
 
 ## Aprendizados
 

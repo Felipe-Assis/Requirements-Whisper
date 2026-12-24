@@ -8,6 +8,9 @@ label co_10_almoco:
     $ set_time(12, 30)
 
     play music music_coffee_break_friendly fadein 1.0
+    $ cidade_mostrar("interno", "torre_vertice")
+    with cidade_corte()
+    "{i}Na hora do almoço, o elevador para em todos os andares. Alguém segura a porta para quem vem correndo pelo corredor.{/i}"
     scene bg refeitorio_torre_tarde_ocupado
     $ cenario_servico_mostrar()
     with fade

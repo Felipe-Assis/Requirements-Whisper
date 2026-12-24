@@ -61,13 +61,9 @@ init 2 python:
         "joice_caderno": {"arquivo": "images/evolucao/joice/caderno_colecao.png", "recorte": (0, 0, 1536, 1024), "tamanho": (230, 65)},
         "referencias_cores": {"arquivo": "images/evolucao/joice/amostras_tecido.png", "recorte": (170, 120, 675, 1290), "tamanho": (45, 85)},
     }
-    # Quarto: a arte e estas posições são cuidadas à parte (canto de cima do recorte inteiro).
+    # Quarto: a arte e estas posições são cuidadas à parte (canto de cima do recorte inteiro, ampliação opcional).
     INTERIOR_EXPLORACAO_POS = {
-        "quarto": {"bloco": (1580, 550), "garrafa": (1740, 475)},
-    }
-    # De dia o quarto tem outro enquadramento. (x, y, ampliação) na escala da mesa.
-    INTERIOR_EXPLORACAO_DIA = {
-        "quarto": {"bloco": (1170, 422, 0.65), "garrafa": (1405, 394, 0.65)},
+        "quarto": {"bloco": (1614, 545, 0.55), "garrafa": (1712, 462)},
     }
     # Demais salas: a posição é do fundo, não da sala, porque a mesma sala usa fundos diferentes por rota.
     # Começo do nome do fundo -> objeto: (x do centro, y da base, largura, altura) do desenho sobre o móvel.

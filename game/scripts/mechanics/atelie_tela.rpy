@@ -8,14 +8,15 @@
 init python:
     def atelie_mesa_nova(obra):
         m = atelie_mao()
-        m.update(obra=obra, aba="tinta", desafio="livre", parte=None, tipo="marcador", letra=None, titulo="", comparar=0, fala=None, feita=False)
+        m.update(obra=obra, em_branco=atelie_nova(obra), aba="tinta", desafio="livre", parte=None, tipo="marcador", letra=None, titulo="", comparar=0, fala=None, feita=False)
         # A tigela começa com a cor que o jogador disse a Joice.
         sua = favor_historia_valor("pagina_joice", "cor_sua")
         m["cor"] = next((c for k, _nome, c in ATELIE_TINTAS if k == sua), m["cor"])
         return m
 
     def atelie_abre(m, obra):
-        m.update(obra=obra, parte=None, desfeitos=[], ultimo=None, recusa=False, fala=None, titulo="", feita=False)
+        m.update(obra=obra, em_branco=atelie_nova(obra), parte=None, desfeitos=[], ultimo=None, recusa=False, fala=None, titulo="", feita=False)
+        atelie_poe_na_mesa(m)
 
     def atelie_aba(m, aba):
         m["aba"], m["parado"], m["teclado"] = aba, aba == "edicao", False
@@ -80,11 +81,11 @@ screen atelie_grupo(titulo, itens, atual, acao, prefixo, tam):
 screen atelie_tela():
     modal True
     zorder 130
-    on "show" action Function(renpy.retain_after_load)
     default m = atelie_mesa_nova(atelie_abertos()[-1])
+    on "show" action [Function(atelie_poe_na_mesa, m), Function(renpy.retain_after_load)]
     default ajuda = False
     default campo_titulo = DictInputValue(m, "titulo", default=False, returnable=False)
-    $ v = atelie_versao(m["obra"])
+    $ v = atelie_versao(m["obra"], m["em_branco"])
     $ e = v["editar"]
     $ nome, altura, partes = ATELIE_OBRAS[m["obra"]]
     $ tam = 32 if texto_maior_ativo() else 27

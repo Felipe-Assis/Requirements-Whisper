@@ -42,6 +42,7 @@ image bg sala_reunioes_tarde = bg_cobrir("images/bg/sala_reunioes_tarde.png")
 
 # Quartos
 image bg quarto_manha = bg_cobrir("images/bg/planos/quarto_manha.webp", largura=1672, altura=941)
+image bg quarto_manha_cabeceira = bg_cobrir("images/bg/planos/quarto_manha_cabeceira.webp", largura=1672, altura=941)
 image bg quarto_noite = bg_cobrir("images/evolucao/quarto/quarto_noite_base.png", largura=1672, altura=941)
 
 # Empresa/Escritório - Exterior

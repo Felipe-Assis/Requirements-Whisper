@@ -38,5 +38,5 @@ testsuite abertura_joice:
         parameter hora = [7, 15, 19]
         $ set_time(hora, 0)
         assert eval interior_exploracao_fundo("quarto") == ("bg quarto_noite" if hora == 19 else "bg quarto_manha")
-        # O fundo da manhã tem outra escrivaninha: bloco e garrafa acompanham.
-        assert eval interior_exploracao_dia("quarto") == (hora != 19)
+        # Manhã e noite têm a mesma escrivaninha: bloco e garrafa ficam no mesmo lugar.
+        assert eval interior_exploracao_pos("quarto", "bloco") == (1614, 545)

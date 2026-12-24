@@ -469,6 +469,27 @@ testsuite jogos_convivencia:
             advance until eval rw_convivio.passou
             assert eval plano_nome() == "joice_sofa_chuva_noite" and game_hour == 18
 
+    testcase desistir_da_lanterna_espera_a_luz:
+        $ chosen_job = "startup"
+        python hide:
+            store.im_semana_atual, store.im_local, store.im_minutos, store.joice_lugar = 5, "joice_casa", 90, ""
+            set_time(18, 10)
+            renpy.scene()
+            renpy.show("bg joice_casa_chuva_noite")
+            joice_sentar("sofa")
+        run Call("rw_convivio_cena", "joice_semana_5_noite")
+        advance until screen "choice"
+        click "Procurar uma vela com ela"
+        pause until screen "jc_lanterna_tela"
+        if eval rw_convivio.CAPTURA:
+            screenshot rw_convivio.foto("lanterna-desistir")
+        click id "jc_desiste"
+        advance until "Também serve."
+        assert eval renpy.showing("joice") and plano_nome() == "joice_sofa_apagao"
+        advance until eval rw_convivio.passou
+        assert eval plano_nome() == "joice_sofa_chuva_noite" and (game_hour, game_minute) == (18, 30)
+        assert eval jc_feitos == {} and not jc_conq_lanterna
+
     testcase joice_chega_a_noite:
         # A sala da chuva escurece com a hora; de dia continua a mesma.
         python hide:

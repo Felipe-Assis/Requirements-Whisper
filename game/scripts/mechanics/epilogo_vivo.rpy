@@ -269,15 +269,16 @@ screen epilogo_quarto():
             padding (8, 8)
             add epi_foto(epi_mural_cg, 210, 118)
 
-    # Notebook na escrivaninha e celular no criado-mudo, no ângulo da noite.
-    for oid in ("notebook", "celular"):
-        add Transform(quarto_objeto_imagem(oid, objetos=QUARTO_OBJETOS_NOITE), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12)):
-            pos QUARTO_OBJETOS_NOITE[oid]["pos"]
+    # Notebook e celular nos mesmos lugares da manhã da abertura. A tela do celular está acesa.
+    add Transform(quarto_objeto_imagem("notebook"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12)):
+        pos QUARTO_OBJETOS["notebook"]["pos"]
+    add Transform(quarto_objeto_imagem("celular"), matrixcolor=BrightnessMatrix(-0.04)):
+        pos QUARTO_OBJETOS["celular"]["pos"]
 
     # A lâmpada queimada do varal da festa (st_14), com o número dela, no canto livre da escrivaninha.
     if jl_feitos.get("lampada"):
-        add Transform(jl_img("lampada_queimada"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12), rotate=78, ysize=70, fit="contain") pos (1352, 566) anchor (0.5, 0.5)
-        text str(jl_feitos["lampada"]["numero"]) size 22 color "#f4eee3" outlines [(2, "#0f1a22", 0, 0)] anchor (0.5, 0.5) pos (1296, 572)
+        add Transform(jl_img("lampada_queimada"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12), rotate=78, ysize=46, fit="contain") pos (1342, 577) anchor (0.5, 0.5)
+        text str(jl_feitos["lampada"]["numero"]) size 22 color "#f4eee3" outlines [(2, "#0f1a22", 0, 0)] anchor (0.5, 0.5) pos (1296, 577)
 
     textbutton _("Notebook"):
         style "epi_etiqueta"
@@ -291,7 +292,7 @@ screen epilogo_quarto():
         style "epi_etiqueta"
         id "epi_celular"
         anchor (0.5, 1.0)
-        pos (272, 640)
+        pos (262, 588)
         action Function(epi_abrir_celular)
         alt _("Celular: mensagens")
     textbutton _("Mural"):

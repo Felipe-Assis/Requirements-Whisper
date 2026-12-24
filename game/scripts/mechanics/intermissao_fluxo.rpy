@@ -101,19 +101,24 @@ label im_executar(semana, valor):
         call favor_executar(im_op) from _im_executar_favor
         return
     call im_deslocar(im_op) from _im_deslocar_acao
-    $ im_pagar_acao(im_op)
+    # O painel da rede só cobra se a pessoa jogar (ver rede_acertar_conta).
+    if im_op["acao"] != "laboratorio_rede":
+        $ im_pagar_acao(im_op)
     $ im_mostrar_local(im_op)
     $ renpy.dynamic("im_cenario_clinico")
     $ im_cenario_clinico = cenario_clinico(im_op)
     if im_cenario_clinico:
         $ cenario_exibir(im_cenario_clinico)
     call expression im_label_conteudo(im_op) from _im_conteudo_acao
+    $ renpy.dynamic("im_valeu")
+    $ im_valeu = im_op["acao"] != "laboratorio_rede" or rede_acertar_conta(im_op, _return)
     if im_cenario_clinico:
         $ im_mostrar_local(im_op)
     call npc_retornos_oferecer(im_op) from _im_retornos_pessoas
     call interior_retornos_oferecer(im_op) from _im_retornos_exploracao
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, semana))
-    $ im_aplicar_recompensa(im_op)
+    if im_valeu:
+        $ im_aplicar_recompensa(im_op)
     if im_op["acao"] in ("conversar", "mentoria") and im_op["alvo"] == AGENDA_MENTORES[current_route()]:
         call agenda_conversa(agenda_semana_visivel()) from _agenda_conversa_mentor
     return
@@ -182,6 +187,9 @@ label im_voltar_ao_trabalho(semana):
     if im_desl is not None:
         call im_trajeto_telas(im_desl) from _im_trajeto_telas_trabalho
         $ advance_minutes(im_desl["hora_fim"] - im_desl["hora_ini"])
+        # A narração da volta aparece sobre o prédio da equipe.
+        $ cidade_mostrar("fachada", im_desl["para"])
+        with cidade_corte()
     $ im_volta_texto = im_volta_ao_trabalho(semana)
     "{i}[im_volta_texto!t]{/i}"
     scene black
@@ -271,17 +279,19 @@ init python:
 label im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=None):
     # O avanço rápido não deve ficar preso em cartões temporizados.
     if not renpy.is_skipping():
-        call screen im_indicador_dia(dia, semana, fundo, contexto, fase)
+        $ renpy.dynamic("im_dia_plano")
+        $ im_dia_plano = cidade_cartao(fundo)
+        call screen im_indicador_dia(dia, semana, fundo, contexto, fase, im_dia_plano)
     return
 
 transform im_dia_entrada:
     alpha 0.0
     linear 0.8 alpha 1.0
 
-screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=None):
+screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=None, plano=None):
     modal True
     zorder 200
-    add ("bg " + fundo)
+    add ("bg cidade_" + plano if plano else "bg " + fundo)
     if im_animacoes_ligadas():
         add Solid("#15212b55") at im_dia_entrada
     else:

@@ -233,6 +233,7 @@ init python:
         if MAPA_CASA not in ordem:
             ordem.append(MAPA_CASA)
 
+        locais, encontros = favor_locais(semana), convivencia_agenda()
         lugares = {}
         for lid, L in MAPA_LUGARES.items():
             cx = _im_caixa(lid) if geometria else None
@@ -241,7 +242,7 @@ init python:
             for p in pois:
                 if p.get("lugar") != lid:
                     continue
-                quem = (d.get("agenda", {}).get(p["id"], []) + favor_presentes(p["id"], semana)) if p["estado"] == "aberto" else []
+                quem = (d.get("agenda", {}).get(p["id"], []) + favor_presentes(p["id"], semana, locais, encontros)) if p["estado"] == "aberto" else []
                 gente = []
                 for cid in quem:
                     icone, frase = atividade.get(cid, (p.get("icone", "programando"), None))

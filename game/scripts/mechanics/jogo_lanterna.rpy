@@ -86,6 +86,7 @@ init python:
             return ("acende",)
         drags[0].snap(drags[0].start_x, drags[0].start_y, 0.15 if jc_movimento() else 0)
 
+# Devolve False quando a pessoa prefere esperar a luz voltar.
 label jc_lanterna_jogo:
     $ renpy.dynamic("rw_audio_activity", "_jc_fim")
     $ rw_audio_activity = True
@@ -95,6 +96,9 @@ label jc_lanterna_jogo:
     while not _jc_fim:
         $ jc_boca(jc_lanterna["fala"])
         call screen jc_lanterna_tela
+        if _return[0] == "desiste":
+            window auto
+            return False
         $ _jc_fim = lanterna_jogada(jc_lanterna, _return)
     $ jc_concluir("lanterna", current_route())
     scene bg joice_casa_vela
@@ -103,7 +107,7 @@ label jc_lanterna_jogo:
     pause 1.6
     call screen jc_lanterna_fim
     window auto
-    return
+    return True
 
 screen jc_lanterna_tela():
     modal True
@@ -191,11 +195,18 @@ screen jc_lanterna_tela():
         padding (12, 12)
         vbox:
             spacing 10
-            textbutton _("Dica"):
-                style "jc_botao"
-                text_size t
-                id "jc_dica"
-                action Return(("dica",))
+            hbox:
+                spacing 10
+                textbutton _("Dica"):
+                    style "jc_botao"
+                    text_size t
+                    id "jc_dica"
+                    action Return(("dica",))
+                textbutton _("Esperar a luz"):
+                    style "jc_botao"
+                    text_size t
+                    id "jc_desiste"
+                    action Return(("desiste",))
             text _("Mouse, dedo ou setas movem a luz. Clique ou Enter pega.") style "jc_texto" size (t - 3) color "#cfe3dc" id "jc_como"
 
 screen jc_lanterna_fim():

@@ -167,7 +167,7 @@ def category(path):
         return "sprite"
     if "/mapa/" in path:
         return "map"
-    if ("/bg/" in path or "/interiores/" in path or re.search(r"/quarto/.*_base\.", path)
+    if ("/bg/" in path or "/interiores/" in path or "/cidade/" in path or re.search(r"/quarto/.*_base\.", path)
             or re.search(r"/evolucao/joice/casa_(dia|tarde|noite|chuva)\.", path)):
         return "background"
     if ("/items/" in path or "/objetos/" in path or "/artefatos/" in path or "/convivencia/" in path or "/artifacts/" in path or "/quarto/" in path

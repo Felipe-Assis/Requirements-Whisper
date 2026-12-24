@@ -49,7 +49,7 @@ testsuite cgs_favores_reuso:
         pause .2
         screenshot rw_insp.cap(rw_reuso_cg, maior)
         advance until screen "choice"
-        assert eval cg_ativa is None and rw_cgs_gesto() == "passeio_positive"
+        assert eval cg_ativa is None and rw_cgs_gesto() == ("banco_neutral" if rw_reuso_local == "orla" else "passeio_positive")
         screenshot rw_insp.cap(rw_reuso_cg + "_retorno", maior)
 
     testcase concurso_antes_do_resultado:

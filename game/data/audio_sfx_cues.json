@@ -78,7 +78,7 @@
     "sfx": "laptop_open",
     "volume": 0.35,
     "reason": "Abre o computador para consultar roteiro e formulário na entrevista.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:31"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:32"
   },
   {
     "character": null,

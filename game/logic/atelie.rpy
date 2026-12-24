@@ -104,7 +104,7 @@ init -2 python:
                 "corte": "inteiro", "giro": 0, "espelho": False, "moldura": "nada", "cor": "#8c2340", "texto": ""}
 
     def atelie_usadas(v):
-        """As cores que ainda valem: o que foi limpo ou coberto por balde não conta."""
+        """As cores que ainda valem: o que foi limpo, apagado ou coberto por balde não conta."""
         return set(c for g in atelie_vivos(v) for c in (g.get("cor"), g.get("cor2")) if c)
 
     def atelie_pintadas(v):
@@ -117,6 +117,8 @@ init -2 python:
                 vivos = [o for o in vivos if o["camada"] != g["camada"] or (g["area"] and o["area"] != g["area"])]
             if g["tipo"] in ("balde", "pincel"):
                 vivos.append(g)
+        if any(g["tipo"] == "borracha" for g in v["gestos"]):
+            return atelie_papel(v).sobram(v["gestos"], vivos)
         return vivos
 
     def atelie_cor_da_area(v, area):
@@ -129,6 +131,7 @@ init -2 python:
 
         def __init__(self, obra, na_mesa=True):
             self.na_mesa = na_mesa
+            self.vistos = None
             self.obra, self.altura = obra, ATELIE_OBRAS[obra][1]
             self.tam = (ATELIE_LARGURA, self.altura)
             self.areas = [a[0] for a in ATELIE_OBRAS[obra][2]]
@@ -229,12 +232,50 @@ init -2 python:
                     m.blit(p, (int(x0 + (x - x0) * k / n - w / 2.0), int(y0 + (y - y0) * k / n - w / 2.0)), special_flags=pygame.BLEND_RGBA_MAX)
             return m
 
-        def aplica(self, camada, g, forma=None):
+        def onde(self, g, forma=None):
+            """A parte da folha que o gesto alcança."""
+            if g["tipo"] not in ("pincel", "borracha"):
+                return self.mascara(g["area"])
+            onde = (forma or self.forma(g)).copy()
+            onde.blit(self.mascara(g["area"]), (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+            return onde
+
+        def alcance(self, g):
+            """Um retângulo que contém o gesto, sem pintar nada."""
+            r = pygame.Rect(self.mascara(g["area"]).get_bounding_rect())
             if g["tipo"] in ("pincel", "borracha"):
-                onde = (forma or self.forma(g)).copy()
-                onde.blit(self.mascara(g["area"]), (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
-            else:
-                onde = self.mascara(g["area"])
+                xs, ys, folga = [p[0] for p in g["pontos"]], [p[1] for p in g["pontos"]], g["largura"] // 2 + 2
+                r = r.clip(pygame.Rect(min(xs) - folga, min(ys) - folga, max(xs) - min(xs) + 2 * folga, max(ys) - min(ys) + 2 * folga))
+            return r
+
+        def sobram(self, gestos, vivos):
+            """Tira dos vivos o que a borracha apagou inteiro depois, na mesma camada."""
+            if self.vistos and self.vistos[0] == gestos:
+                return list(self.vistos[1])
+            apagado, fica, ids = {}, [], set(id(g) for g in vivos)
+            for g in reversed(gestos):
+                c = g["camada"]
+                if g["tipo"] == "borracha":
+                    onde, r = self.onde(g), self.alcance(g)
+                    if c in apagado:
+                        onde.blit(apagado[c][0], (0, 0), special_flags=pygame.BLEND_RGBA_MAX)
+                        r = r.union(apagado[c][1])
+                    apagado[c] = (onde, r)
+                elif id(g) in ids:
+                    # O retângulo descarta quase tudo sem comparar ponto a ponto.
+                    if c in apagado and apagado[c][1].inflate(8, 8).contains(self.alcance(g)):
+                        resto = self.onde(g).copy()
+                        resto.blit(self.contra(apagado[c][0]), (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+                        # Na beira macia do pincel sempre fica um resto fraco, que não se vê como cor.
+                        if not resto.get_bounding_rect(min_alpha=80).width:
+                            continue
+                    fica.append(g)
+            fica.reverse()
+            self.vistos = (list(gestos), fica)
+            return list(fica)
+
+        def aplica(self, camada, g, forma=None):
+            onde = self.onde(g, forma)
             if g["tipo"] != "pincel":
                 camada.blit(self.contra(onde), (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
                 if g["tipo"] != "balde":

@@ -2,7 +2,7 @@
  "about": "Momentos editoriais de emote: cena (arquivo:linha de referência), personagem que reage, motivo e emote. Casados no início da fala por arquivo + texto exato, como as deixas de voz; nunca pela pontuação.",
  "momentos": [
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:57",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:58",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "frustracao",
@@ -10,7 +10,7 @@
    "reason": "Relata a perda da entrevista inteira; frustração com o sistema atual."
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:165",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:166",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "riso",
@@ -130,7 +130,7 @@
    "reason": "Relê a regra de cancelamento e entende o que fica."
   },
   {
-   "source": "game/story/rota_startup/st_14_comemoracao.rpy:77",
+   "source": "game/story/rota_startup/st_14_comemoracao.rpy:80",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "reflexao",
@@ -154,7 +154,7 @@
    "reason": "Hoje deixa eu sorrir."
   },
   {
-   "source": "game/story/rota_corporativo/co_05_entrevista.rpy:80",
+   "source": "game/story/rota_corporativo/co_05_entrevista.rpy:82",
    "speaker": "co_solicitante",
    "character": "co_solicitante",
    "emote": "frustracao",
@@ -194,7 +194,7 @@
    "reason": "Retoma o roteiro com calma antes de alterar o legado."
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:120",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:123",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "reflexao",
@@ -202,7 +202,7 @@
    "reason": "Pede para consultar o plano antes de agir."
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:153",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:156",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "preocupacao",
@@ -398,7 +398,7 @@
    "reason": "Esperava a chegada do protagonista."
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:61",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:62",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "cansaco",
@@ -454,7 +454,7 @@
    "reason": "Pergunta por evidencias ao conhecer a equipe."
   },
   {
-   "source": "game/story/rota_startup/st_02_reuniao_ciclo.rpy:121",
+   "source": "game/story/rota_startup/st_02_reuniao_ciclo.rpy:123",
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "reflexao",
@@ -462,7 +462,7 @@
    "reason": "Pondera como medir a confianca no MVP."
   },
   {
-   "source": "game/story/rota_startup/st_11_inspecao.rpy:91",
+   "source": "game/story/rota_startup/st_11_inspecao.rpy:93",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "surpresa",
@@ -494,7 +494,7 @@
    "reason": "Confessa ter trabalhado no prototipo no domingo."
   },
   {
-   "source": "game/story/rota_corporativo/co_10_almoco.rpy:67",
+   "source": "game/story/rota_corporativo/co_10_almoco.rpy:70",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "reflexao",
@@ -518,7 +518,7 @@
    "reason": "Lembra de projetos que ignoraram testes e documentacao."
   },
   {
-   "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:80",
+   "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:82",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "alegria",
