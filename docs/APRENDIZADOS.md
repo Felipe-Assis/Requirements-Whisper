@@ -72,7 +72,7 @@ Em 22/12/2026, uma suíte rodada direto criou 26 arquivos na pasta de capturas d
 
 ## Trocar um fundo desloca os objetos soltos
 
-Em 22/12/2026, o quarto de dia ganhou outra escrivaninha, e bloco e garrafa da exploração ficariam no ar: a posição deles é medida na arte antiga. Ao trocar um fundo, procure também `INTERIOR_EXPLORACAO_POS`, `INTERIOR_EXPLORACAO_APOIO` e as âncoras do notebook. O teste `abertura_joice.luz_do_quarto_acompanha_relogio` cobre o quarto.
+Em 22/12/2026, o quarto de dia ganhou outra escrivaninha, e bloco e garrafa da exploração ficariam no ar: a posição deles é medida na arte antiga. Ao trocar um fundo, procure também `INTERIOR_EXPLORACAO_APOIO` e as âncoras do notebook. O teste `abertura_joice.luz_do_quarto_acompanha_relogio` cobre o quarto.
 
 ## Figurante pintado no fundo segue o traço do elenco
 

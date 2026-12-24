@@ -38,10 +38,26 @@ init python:
         "images/favores/objetos/passe_colaborador.png": ((225, 12, 1071, 1004), "deitado"),
         "images/favores/objetos/amostra_tecido.png": ((238, 45, 1068, 934), "deitado"),
         "images/favores/objetos/nara_zine.png": ((356, 42, 807, 917), "deitado"),
+        "images/favores/objetos/foto_joice_moldura.png": ((313, 106, 910, 791), "deitado"),
+        "images/favores/objetos/foto_joice_bilhete.png": ((362, 114, 796, 755), "deitado"),
+        "images/favores/objetos/academia_cartao_com_carimbos.png": ((257, 144, 1024, 696), "deitado"),
+        "images/favores/objetos/academia_cartao_sem_carimbos.png": ((259, 144, 1022, 696), "deitado"),
+        "images/favores/objetos/bento_caderno_campo.png": ((350, 103, 836, 823), "deitado"),
+        "images/favores/objetos/pontes_caderno_amarelo.png": ((320, 87, 880, 853), "deitado"),
+        "images/favores/objetos/versoes_etiqueta.png": ((0, 0, 620, 255), "deitado"),
+        "images/favores/objetos/guto_conta_lapis.png": ((252, 42, 1031, 940), "deitado"),
+        "images/favores/objetos/danilo_etiqueta_a0.png": ((48, 46, 1440, 932), "deitado"),
+        "images/favores/objetos/bento_plaquinha_teste.png": ((211, 42, 1112, 940), "deitado"),
+        "images/favores/objetos/cine_cartao_participante.png": ((243, 131, 1063, 753), "deitado"),
+        "images/favores/objetos/cine_programa.png": ((336, 35, 862, 945), "deitado"),
         "images/favores/objetos/campus_suporte_fotos.png": ((137, 80, 1261, 824), (0.95, 0, -6)),
         "images/planos_g2/pessoas/banco_vazio.webp": ((10, 833, 976, 382), (0.95, 0, 0)),
         "images/favores/objetos/sacola_camisas.webp": ((0, 0, 800, 591), (0.95, 0, 0)),
     }
+
+    # O quarto à noite só tem a luz fria da janela e a do corredor.
+    def quarto_tom():
+        return TintMatrix("#a9a6c4") if time_period() == "noite" else None
 
     def objeto_tom():
         """Luz de lâmpada sobre a arte dos objetos, que foi pintada de dia."""

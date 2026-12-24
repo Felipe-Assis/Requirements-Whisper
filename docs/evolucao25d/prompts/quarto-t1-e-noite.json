@@ -1,0 +1,32 @@
+[
+  {
+    "id": "t1",
+    "prompt": "IMAGE 1 is the exact bedroom, the authority for the room: architecture, wall color, furniture design and where each piece stands. IMAGE 2 is an older illustration of another room: use it ONLY for the mood, the high camera and the list of objects, and discard its room (gray wall, desk under the window). Draw a new illustration of the bedroom of IMAGE 1 at sunrise, seen by someone who has just woken up and looks toward the desk. Camera a bit higher and closer than in IMAGE 1, on the same side of the room, looking slightly down to the right. Lower left foreground, partly cropped by the frame: the same bed, with the curved wooden headboard at the far left, white pillow and rumpled blue blanket just thrown back. The foot of the bed points right, toward the desk. Dusty-pink wall. Behind the bed, on the back wall, the same wooden sliding window with a hillside of small houses and trees outside, brass rod and ONE single blue curtain tied back on the LEFT side of the window. To the RIGHT of the window, never under it, stands the same wooden desk against the same pink back wall, with plain wall above it and the small wooden pencil holder with two pencils and a ruler hanging on that wall. The wooden chair with blue cushion stands in front of the desk, with an open beige backpack hanging from its backrest. The desk is large in the frame, its top clearly visible from above. On the desk top, all resting flat, fully inside the edges, well separated, with small contact shadows: a closed dark gray laptop on the right part, a blue smartphone lying flat, a teal spiral notebook, a blue pen, and a transparent water bottle with blue cap standing. Exactly one of each. Warm morning sunlight comes from the window and lands on the bed, desk and wooden floor. Part of the blue rug shows on the floor. No door, no wardrobe. Hand-painted anime visual novel background style, clean dark outlines, soft shading, same rendering, palette and line weight as the attached images. No people, no text, no letters, no logos, no watermark. Widescreen 16:9 landscape image, full bleed. ",
+    "refs": [
+      "game/images/bg/planos/quarto_manha.webp",
+      "game/images/cgs/t1.png"
+    ],
+    "candidatas": 2,
+    "tamanho": "1672x941"
+  },
+  {
+    "id": "noite_mesa",
+    "prompt": "IMAGE 1 is the exact bedroom at night, the authority for the room: architecture, furniture design and where each piece stands. IMAGE 2 is an older, WRONG background of the same room, taken from the desk: keep its camera height, night light, warm lamp glow on the lower left floor and empty lower third, but fix its layout. Draw the same bedroom of IMAGE 1 seen by someone who sits at the desk, near the back wall, and looks LEFT along that wall, toward the wall with the cork board. So: facing wall, straight ahead: the big empty cork board, the framed plant poster to the LEFT of the cork board, both on this wall. Against this facing wall stand the small wooden nightstand with the round alarm clock and three books, and to the RIGHT of the nightstand the curved wooden headboard of the bed. The bed comes from the facing wall TOWARD the camera, its long side parallel to and right next to the right wall, blue blanket, white pillow by the headboard. The foot of the bed is nearest to the camera. RIGHT wall: the same wooden window over the bed, dark blue night sky with a hillside of small lit houses, with ONE single blue curtain tied back at the far end of the window, near the corner. In the far right corner there is the same narrow vertical column of the wall. LEFT wall: a wooden door slightly ajar with warm light through the gap. The blue rug lies on the wooden floor beside the bed, on its left. Do NOT draw a desk, chair, lamp or any object in the foreground: a desk will be added later over the lower third, so the lower part shows only the floor and the bed foot. Mauve-gray night walls, dim cool ambient light. Hand-painted anime visual novel background style, clean dark outlines, soft shading, same rendering, palette and line weight as the attached images. No people, no text, no letters, no logos, no watermark. Widescreen 16:9 landscape image, full bleed. ",
+    "refs": [
+      "game/images/evolucao/quarto/quarto_noite_base.png",
+      "game/images/bg/profundidade/quarto_noite_mesa.webp"
+    ],
+    "candidatas": 2,
+    "tamanho": "1672x941"
+  },
+  {
+    "id": "t1_ceu",
+    "prompt": "Edit IMAGE 1. Change ONLY the sky seen through the window: replace the sunrise, the sun disc and the pink clouds with the same clear bright blue morning sky and small white clouds seen through the window in IMAGE 2, and light the hillside and houses with the same neutral daylight as IMAGE 2. Keep everything else in IMAGE 1 pixel-for-pixel the same: framing, bed, pillow, blanket, curtain, window frame, wall, pencil holder, desk, bottle, pen, notebook, smartphone, laptop, chair, backpack, rug, floor and all the sunlight and shadows. No people, no text.",
+    "refs": [
+      "saída de t1",
+      "game/images/bg/planos/quarto_manha.webp"
+    ],
+    "espacial": false,
+    "tamanho": "1672x941"
+  }
+]

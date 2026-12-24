@@ -311,13 +311,13 @@ init 5 python:
         "versoes_etiqueta": "mesa", "pagina_peca": "mesa",
         "guto_conta_lapis": "mesa", "danilo_etiqueta_a0": "mesa", "bento_plaquinha_teste": "mesa",
     }
-    FAVORES_QUARTO_TAM = {"foto_joice_moldura": (170, 150), "foto_joice_bilhete": (150, 105),
+    FAVORES_QUARTO_TAM = {"foto_joice_bilhete": (150, 105),
                           "varal_impressao": (140, 95), "campus_suporte_fotos": (140, 95),
                           "cine_cartao_programa": (240, 110)}
-    # (x do centro, y do pé, escala) sobre a imagem do quarto em 1920x1080, manhã e noite.
-    # Mesa: canto da escrivaninha, criado-mudo e sobre a colcha. A direita da escrivaninha é do notebook.
+    # (x do centro, y do pé, escala; na mesa, também a altura do objeto deitado, em fração) sobre a imagem do quarto em 1920x1080, manhã e noite.
+    # Mesa: colcha, criado-mudo e colcha. Na escrivaninha, a cadeira e o notebook tomam o lugar.
     FAVORES_QUARTO_SLOTS = {
-        "mesa": [(1378, 568, 0.6), (372, 668, 0.6), (1010, 660, 0.65)],
+        "mesa": [(880, 665, 0.55, 0.42), (292, 670, 0.38, 0.26), (1050, 672, 0.6, 0.42)],
         "parede": [(225, 355, 1.0), (405, 355, 1.0), (1650, 260, 1.0), (1630, 430, 1.0)],
     }
     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.

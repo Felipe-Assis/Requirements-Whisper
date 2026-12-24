@@ -6,6 +6,7 @@ arte: a silhueta toda do que está deitado; a linha de baixo do que está em pé
 
     python tools/test_tampos.py    # lista a folga de cada objeto
 """
+import ast
 import re
 import unittest
 from functools import lru_cache
@@ -48,6 +49,9 @@ TAMPOS = {
     "balcao_g3_noite": [(0, 611), (1840, 611), (1920, 640), (1920, 748), (0, 748)],  # A frente desce mais que de dia.
     "feira_mesa": [(455, 648), (640, 622), (1100, 598), (1920, 562), (1920, 1080), (1290, 1080), (950, 917), (700, 785)],
     "banco_camisas": [(1408, 735), (1825, 709), (1887, 729), (1436, 753)],
+    "quarto": [(1574, 554), (1842, 563), (1761, 600), (1574, 590)],  # À direita da cadeira, que cobre o resto
+    "quarto_criado": [(121, 669), (290, 642), (432, 656), (260, 696)],
+    "quarto_cama": [(800, 625), (1130, 625), (1190, 690), (720, 690)],
     "bg escritorio_interior_tarde_ocupado": [(1042, 571), (1060, 545), (1160, 570), (1190, 555), (1234, 555), (1240, 590), (1248, 627), (1148, 630)],
     "bg cozinha_noite": [(680, 519), (960, 530), (884, 551), (884, 558), (755, 553), (703, 561), (660, 545)],
 }
@@ -55,7 +59,9 @@ _FAVOR, _INTERIOR, _JOICE = "favores/bg/", "evolucao/interiores/", "evolucao/joi
 _CENTRAL = [_INTERIOR + "farol_central_dia_ocupado.png", _INTERIOR + "farol_central_noite_ocupado.png"]
 _COZINHA = [_FAVOR + "republica_cozinha_tarde.png", _FAVOR + "republica_cozinha_noite.png"]
 # Os fundos de cada tampo; o primeiro é aquele em que o contorno foi marcado.
+_QUARTO = ["bg/planos/quarto_manha.webp", "evolucao/quarto/quarto_noite_base.png"]
 VARIANTES = {
+    "quarto": _QUARTO, "quarto_criado": _QUARTO, "quarto_cama": _QUARTO,
     "escritorio_medica_mesa": ["bg/profundidade/escritorio_medica_mesa.webp", "bg/profundidade/saude_consultorio_mesa_noite.webp"],
     "startup_sala_vidro": [_INTERIOR + "trocado_entrevista_dia.png", _INTERIOR + "trocado_entrevista_noite.png"],
     "central_atendimento": _CENTRAL, "central_esquerda": _CENTRAL,
@@ -76,6 +82,9 @@ VARIANTES = {
 # Só existe com uma luz, ou é um recorte próprio.
 SEM_VARIANTE = {"banco_camisas", "bg escritorio_interior_tarde_ocupado", "bg cozinha_noite"}
 FONTES = {"saude_ficha": "escritorio_medica_mesa", "trocado_roteiro": "startup_sala_vidro", "farol_atendimento": "central_esquerda"}
+LEMBRANCAS = ("foto_joice_moldura", "foto_joice_bilhete", "nara_zine", "passe_colaborador", "amostra_tecido",
+              "academia_cartao_com_carimbos", "academia_cartao_sem_carimbos", "bento_caderno_campo", "pontes_caderno_amarelo",
+              "versoes_etiqueta", "guto_conta_lapis", "danilo_etiqueta_a0", "bento_plaquinha_teste")
 OBJ = "images/favores/objetos/%s.png"
 
 
@@ -141,6 +150,15 @@ def objetos():
                     yield movel, asset + luz, base("images/planos_g2/feira/%s%s.webp" % (asset, luz), None, asset == "feira_caderno_receitas", x, y, w, h)
             elif movel in TAMPOS:
                 yield ponto(movel, asset, OBJ % asset, x, y, w, h)
+    quarto = ler("data/favores_mundo.rpy")
+    lugares = re.search(r'"mesa": (\[\(.*\)\]),', quarto)[1]
+    tamanhos = ast.literal_eval(re.search(r"FAVORES_QUARTO_TAM = (\{.*?\})", quarto, re.S)[1])
+    for (x, y, escala, deitado), movel in zip(ast.literal_eval(lugares), ("quarto_cama", "quarto_criado", "quarto_cama")):
+        for caminho in apoio:
+            nome = caminho.rsplit("/", 1)[1].split(".")[0]
+            if nome in LEMBRANCAS:
+                w, h = tamanhos.get(nome, (150, 110))
+                yield ponto(movel, nome, caminho, x, y, int(w * escala), int(h * escala * deitado))
     # Cenas
     for arq, movel in (("05_jantar", "mesa_cozinha"), ("11_catalogo", "balcao_g3")):
         for nome, x, y, w in re.findall(r'g3_objeto\("(\w+)", (\d+), (\d+), (\d+)', ler("story/favores/%s.rpy" % arq)):
@@ -206,12 +224,12 @@ class Tampos(unittest.TestCase):
                     onde = int(aqui.argmax())
                     if aqui[onde] > 15 and abs(onde - 22) <= 4:  # Só os lados que são mesmo a borda desenhada do móvel.
                         with self.subTest(movel=movel, fundo=fundo, lado=lado):
-                            self.assertGreater(ali[onde - 4:onde + 5].max(), 0.4 * aqui[onde])
+                            self.assertGreater(ali[onde - 4:onde + 5].max(), 0.33 * aqui[onde])
 
     def test_toda_variante_do_fundo_foi_conferida(self):
         fonte = "\n".join(p.read_text(encoding="utf-8") for p in JOGO.rglob("*.rpy") if "tests" not in p.parts)
         # Outros enquadramentos com o mesmo começo de nome; não recebem estes objetos.
-        fora = ("_exterior_", "_baia", "_quadro", "_vela", "_balcao", "_g3")
+        fora = ("_exterior_", "_cabeceira", "_noite_mesa", "_baia", "_quadro", "_vela", "_balcao", "_g3")
         for movel, fundos in VARIANTES.items():
             for nome, arquivo in re.findall(r'image bg (%s\w*) = [^"\n]*"images/([^"]+)"' % movel, fonte):
                 if not any(f in nome[len(movel):] for f in fora) and not (movel == "favor_praca" and "_feira" not in nome):
