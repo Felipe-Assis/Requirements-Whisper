@@ -354,11 +354,9 @@ label namoro_equipe:
     with dissolve
     "{i}No fim do expediente, com as telas já desligando.{/i}"
     $ renpy.say({"saude": developer_requirements, "startup": st_mentora}.get(ne_rota, co_mentora), "[ne_a]", interact=False)
-    menu (tipo="conversa"):
-        "Contar que você está namorando a [NOME_JOICE]":
-            pass
-        "Dizer que a semana foi boa, e que ela tem nome":
-            pass
+    # Pelo Python, a pergunta continua na caixa; a instrução menu a esconderia.
+    $ renpy.display_menu([(finais_txt(t), n) for n, t in enumerate((_("Contar que você está namorando a [NOME_JOICE]"),
+        _("Dizer que a semana foi boa, e que ela tem nome")))], _kwargs={"tipo": "conversa"})
     call finais_pose_feliz(ne_rota) from _namoro_equipe_pose
     call finais_fala(ne_rota, ne_b) from _namoro_equipe_b
     scene black

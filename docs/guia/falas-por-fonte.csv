@@ -506,10 +506,10 @@ joice;Character;game/story/favores/22_um_convite.rpy;encontro_chegada;8;229, 232
 joice;Character;game/story/favores/22_um_convite.rpy;encontro_joice;17;81, 88, 102, 117, 121, 124, 127, 148, 150, 162, 163, 166, 167, 171, 172, 175, 176
 joice;Character;game/story/favores/22_um_convite.rpy;encontro_oferecer;2;52, 54
 joice;Character;game/story/favores/22_um_convite.rpy;encontro_sim;6;274, 275, 283, 286, 288, 290
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;4;381, 383, 385, 386
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;4;379, 381, 383, 384
 joice;Character;game/story/favores/22_um_convite.rpy;namoro_bom_dia;3;317, 319, 321
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_brinde;3;407, 409, 411
-joice;Character;game/story/favores/22_um_convite.rpy;namoro_palmeiras;3;398, 400, 402
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_brinde;3;405, 407, 409
+joice;Character;game/story/favores/22_um_convite.rpy;namoro_palmeiras;3;396, 398, 400
 joice;Character;game/story/joice.rpy;joice_apresentacao;2;13, 14
 joice;Character;game/story/joice.rpy;joice_compartilhar_projeto;13;557, 559, 561, 568, 571, 573, 580, 582, 584, 586, 589, 591, 594
 joice;Character;game/story/joice.rpy;joice_encontro;8;49, 50, 52, 64, 87, 91, 94, 96
@@ -648,7 +648,7 @@ narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_chegada;6;228, 2
 narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_joice;5;86, 164, 168, 181, 183
 narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_oferecer;4;40, 42, 57, 59
 narracao;narracao;game/story/favores/22_um_convite.rpy;encontro_sim;3;276, 282, 289
-narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;1;377
+narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;1;375
 narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_bom_dia;1;313
 narracao;narracao;game/story/favores/22_um_convite.rpy;namoro_equipe;1;355
 narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_companhia;2;97, 106

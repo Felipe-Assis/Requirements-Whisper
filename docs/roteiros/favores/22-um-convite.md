@@ -79,14 +79,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `namoro_bom_dia` · linha 320 | Bom dia. Dormi pensando em você. | Resposta: joice "(mensagem) Para, que eu tô no ônibus e fiquei rindo sozinha 😅 A moça do lado sorriu tb. Agora é de nós três" |
 | `namoro_bom_dia` · linha 327 | É a [NOME_JOICE]. | Resposta: npc_roommate "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas." |
 | `namoro_bom_dia` · linha 329 | É um meme da [NOME_JOICE]. | Resposta: npc_roommate "Os dois! Que fase boa. Chama ela para o jantar, mas avisa que a panela é uma só." |
-| `namoro_equipe` · linha 358 | Contar que você está namorando a [NOME_JOICE] | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `namoro_equipe` · linha 360 | Dizer que a semana foi boa, e que ela tem nome | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `namoro_apoio_entrega` · linha 382 | Como você sabe? | Resposta: joice "(mensagem) Pq eu tô encarando o tecido dobrado 😅 Fecha o olho 1 min. Eu fecho daqui tb" |
-| `namoro_apoio_entrega` · linha 384 | Estou com medo de dar errado. | Resposta: joice "(mensagem) Se der errado, vc conserta e me conta. Se der certo, me conta tb. Eu fico nas duas 💛" |
-| `namoro_palmeiras` · linha 399 | Dar a mão antes de responder | Resposta: joice "Isso foi um sim muito bem desenhado." |
-| `namoro_palmeiras` · linha 401 | Pode. Eu gosto que você pergunte. | Resposta: joice "Então eu vou perguntar até a gente ficar velhinho. Pera. Falei alto?" |
-| `namoro_brinde` · linha 408 | A quem respondeu 'topo'. | Resposta: joice "Eu digitei 'topo' em meio segundo. Depois fingi que tinha pensado." |
-| `namoro_brinde` · linha 410 | À linha torta do seu desenho. | Resposta: joice "À linha torta! Que ela nunca seja consertada." |
+| `namoro_apoio_entrega` · linha 380 | Como você sabe? | Resposta: joice "(mensagem) Pq eu tô encarando o tecido dobrado 😅 Fecha o olho 1 min. Eu fecho daqui tb" |
+| `namoro_apoio_entrega` · linha 382 | Estou com medo de dar errado. | Resposta: joice "(mensagem) Se der errado, vc conserta e me conta. Se der certo, me conta tb. Eu fico nas duas 💛" |
+| `namoro_palmeiras` · linha 397 | Dar a mão antes de responder | Resposta: joice "Isso foi um sim muito bem desenhado." |
+| `namoro_palmeiras` · linha 399 | Pode. Eu gosto que você pergunte. | Resposta: joice "Então eu vou perguntar até a gente ficar velhinho. Pera. Falei alto?" |
+| `namoro_brinde` · linha 406 | A quem respondeu 'topo'. | Resposta: joice "Eu digitei 'topo' em meio segundo. Depois fingi que tinha pensado." |
+| `namoro_brinde` · linha 408 | À linha torta do seu desenho. | Resposta: joice "À linha torta! Que ela nunca seja consertada." |
 
 </details>
 
@@ -185,10 +183,10 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 350 | `show st_mentora neutral at st_lugar("perto")` |
 | 352 | `scene bg compasso_escritorio_tarde_ocupado` |
 | 353 | `show co_mentora neutral at corp_pos(1180, 0.62)` |
-| 364 | `scene black` |
-| 375 | `scene bg quarto_noite` |
-| 379 | `show joice portrait at retrato_remoto` |
-| 389 | `scene black` |
+| 362 | `scene black` |
+| 373 | `scene bg quarto_noite` |
+| 377 | `show joice portrait at retrato_remoto` |
+| 387 | `scene black` |
 
 </details>
 
@@ -217,9 +215,9 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 300 | `namoro_fim_de_semana` | `call namoro_bom_dia from _namoro_bom_dia` |
 | 302 | `namoro_fim_de_semana` | `call namoro_equipe from _namoro_equipe` |
 | 314 | `namoro_bom_dia` | `call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem` |
-| 362 | `namoro_equipe` | `call finais_pose_feliz(ne_rota) from _namoro_equipe_pose` |
-| 363 | `namoro_equipe` | `call finais_fala(ne_rota, ne_b) from _namoro_equipe_b` |
-| 378 | `namoro_apoio_entrega` | `call mensagem_recebida_entrada("joice") from _namoro_apoio_mensagem` |
+| 360 | `namoro_equipe` | `call finais_pose_feliz(ne_rota) from _namoro_equipe_pose` |
+| 361 | `namoro_equipe` | `call finais_fala(ne_rota, ne_b) from _namoro_equipe_b` |
+| 376 | `namoro_apoio_entrega` | `call mensagem_recebida_entrada("joice") from _namoro_apoio_mensagem` |
 
 </details>
 

@@ -774,7 +774,7 @@ npc_roommate;game/story/favores/22_um_convite.rpy;namoro_bom_dia;323;;show por t
 developer_requirements;game/story/favores/22_um_convite.rpy;namoro_equipe;347;"if ne_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
 st_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;350;"elif ne_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
 co_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;353;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
-joice;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;379;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;377;;show por tag literal;show joice portrait at retrato_remoto
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;36;;show por tag literal;show developer_quality positive at g2_oficina_corredor
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;46;;show por tag literal;show developer_quality positive at g2_oficina_perto
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;52;;show por tag literal;show developer_quality thinking

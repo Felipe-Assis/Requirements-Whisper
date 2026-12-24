@@ -315,7 +315,8 @@ testsuite namoro:
     testcase desenho_na_parede_do_quarto:
         $ rw_namoro.preparar("startup", "presente")
         $ favor_entregar("convite_joice", "convite_desenho")
-        assert eval favor_item_destino("convite_desenho", "quarto")
+        $ favor_item_destino("convite_desenho", "quarto")
+        assert eval favores_itens["convite_desenho"]["destino"] == "quarto"
         $ renpy.pop_call()
         run Jump("rw_namoro_quarto")
         pause until screen "say"
