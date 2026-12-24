@@ -228,7 +228,7 @@
     "text": "Boa! Gestos simples valem muito. Eu topo ajudar a desenhar algo especial.",
     "reaction": "concordancia",
     "reason": "Aprova a contribuição coletiva para a festa e oferece ajuda com o desenho.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:57"
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:58"
   },
   {
     "character": "developer_management",
@@ -996,7 +996,7 @@
     "text": "Que nostalgia, [player_name]! Boa ideia para dar boas risadas juntos.",
     "reaction": "risada_curta",
     "reason": "Fala em dar boas risadas juntos na festa.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:78",
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:79",
     "curation": "e7-20261114"
   },
   {
@@ -1004,7 +1004,7 @@
     "text": "Piada digna de deploy em sexta-feira à noite!",
     "reaction": "risada_curta",
     "reason": "Reage a piada de deploy de sexta.",
-    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:154",
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:155",
     "curation": "e7-20261114"
   },
   {

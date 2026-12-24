@@ -158,6 +158,20 @@ testsuite cidade_viva:
         assert eval cidade_vistos and cidade_vistos[-1] in caso[3] and len(cidade_vistos) <= 2
         assert eval not (renpy.get_attributes("bg") or ("",))[0].startswith("cidade_")
 
+    testcase compra_do_bolo_devolve_quem_estava_na_sala:
+        parameter opcao = [0, 1]
+        $ chosen_job = "saude"
+        $ persistent.im_pular = True
+        run Jump("scene_15_aniversario_surpresa")
+        advance until screen "choice"
+        click id ("choice_opcao_%d" % opcao)
+        advance until eval cidade_vistos and cidade_vistos[-1].startswith("campus")
+        assert eval not renpy.showing("developer_requirements")
+        advance until screen "choice"
+        assert eval renpy.showing("bg escritorio_interior_tarde_ocupado") and renpy.showing("developer_requirements")
+        assert eval renpy.showing("developer_ai") == (opcao == 0)
+        $ persistent.im_pular = False
+
 # Fotos para olhar: RW_EV_DIR recebe os PNG; RW_CV_IDS escolhe os planos e
 # RW_CV_TEMPOS, os segundos de cada quadro (padrão: um quadro a 1,6 s, com a narração).
 label rw_cv_fotos:
@@ -253,6 +267,67 @@ testsuite cidade_viva_cenas:
             pause 3.8
             $ ev_foto("%s_%d" % (caso[1], caso[3][2][1]))
         $ config.auto_choice_delay = None
+
+    testcase compra_do_bolo:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 60
+            renpy.set_physical_size((1920, 1080))
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ cg_retirar(animar=False)
+        run Hide("quarto_ambiente")
+        $ _preferences.text_cps = 0
+        $ _preferences.transitions = 2
+        $ persistent.vida_movimento = True
+        $ persistent.im_pular = True
+        $ player_name = "Alex"
+        $ chosen_job = "saude"
+        run Jump("scene_15_aniversario_surpresa")
+        advance until screen "choice"
+        pause 1.0
+        $ ev_foto("scene_15_1")
+        click id "choice_opcao_0"
+        advance until eval renpy.get_screen("say") and "padaria da esquina" in renpy.get_screen("say").scope["what"]
+        pause 3.8
+        $ ev_foto("scene_15_2")
+        advance until screen "choice"
+        pause 1.0
+        $ ev_foto("scene_15_3")
+        $ persistent.im_pular = False
+
+    testcase finais:
+        parameter caso = [("saude", "scene_21_avaliacao_final", "uma avó interrompe"), ("startup", "st_18_lancamento", "credenciamento")]
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 60
+            renpy.set_physical_size((1920, 1080))
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ cg_retirar(animar=False)
+        run Hide("quarto_ambiente")
+        $ _preferences.text_cps = 0
+        $ _preferences.transitions = 2
+        $ persistent.vida_movimento = True
+        $ persistent.im_pular = True
+        $ player_name = "Alex"
+        $ chosen_job = caso[0]
+        $ config.auto_choice_delay = 0.3
+        run Jump(caso[1])
+        advance until eval renpy.get_screen("say") and caso[2] in renpy.get_screen("say").scope["what"]
+        pause 3.8
+        $ ev_foto(caso[1] + "_1")
+        advance
+        pause 2.0
+        $ ev_foto(caso[1] + "_2")
+        $ config.auto_choice_delay = None
+        $ persistent.im_pular = False
 
     testcase cartao:
         parameter rota = ["saude", "startup", "corporativo"]
