@@ -221,6 +221,8 @@ label im_ponto_parada(semana):
     # Fim de cada semana (1 a 7): autosave, nome do save e a tela com o
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
     # Antes do autosave, o momento curto da semana (story/momentos_curtos.rpy).
+    # O fim de semana com Joice, se houver convite aceito, e a rotina de quem namora.
+    call encontro_do_fim_de_semana(semana) from _im_parada_encontro
     call momentos_da_semana(semana) from _im_parada_momento
     if semana == 7 and rede_convite is None:
         # Antes do resumo, para o registro novo aparecer nele.

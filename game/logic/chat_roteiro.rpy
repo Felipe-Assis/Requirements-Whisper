@@ -29,6 +29,9 @@ init python:
             if (cid not in ordem and info["rota"] in ("", current_route())
                     and getattr(store, "contato_" + cid, False)):
                 ordem.append(cid)
+        if namorando() and "joice" in ordem:
+            # Namorando, Joice abre a lista. Sem namoro, a ordem é a de sempre.
+            ordem = ["joice"] + [c for c in ordem if c != "joice"]
         return ordem
 
     def chat_atualizar_disponibilidade_cidade(presentes=()):

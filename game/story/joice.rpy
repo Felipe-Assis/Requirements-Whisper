@@ -493,6 +493,8 @@ label joice_semana_7:
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     if im_local == "joice_passeio":
         $ cam25_foco(0.62, 0.12, z=1.14, t=3.0, desfoque=0.0)
+    if namorando():
+        call namoro_palmeiras from _namoro_palmeiras
     "{i}Vocês ficam mais um pouco olhando as palmeiras. A conversa não precisa de uma conclusão para ter valido o encontro.{/i}"
     return
 
@@ -535,6 +537,8 @@ label joice_semana_8:
     "{i}Vocês brindam com o que há na mesa. Tem coisas para comemorar e coisas ainda difíceis de contar. Há tempo para as duas.{/i}"
     $ g1_escurece()
     $ cg_retirar()
+    if namorando():
+        call namoro_brinde from _namoro_brinde
     return
 
 

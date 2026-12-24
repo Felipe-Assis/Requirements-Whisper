@@ -41,11 +41,15 @@ screen contact_tile(cid):
         $ _alt_amizade = __("amizade {v} de 10").format(v=amizade_fmt(_amizade)) + (", " + __("laço firme") if _laco else "")
         $ _nome = AMIGOS_DATA[cid]["name"]
         $ _desc = AMIGOS_DATA[cid]["desc"]
+        $ _par = cid == "joice" and namorando()
         button:
             style "contato_tile"
+            if _par:
+                background Frame("gui/finais/moldura_par.png", 14, 14)
+                hover_background Frame("gui/finais/moldura_par_foco.png", 14, 14)
             id ("contato_" + cid)
             if _disponivel:
-                alt (_nome + ", " + _alt_amizade)
+                alt (_nome + ", " + (namoro_desde_texto() + ", " if _par else "") + _alt_amizade)
             elif _reler:
                 alt (__("{nome}, indisponível agora. Ver histórico da conversa.").format(nome=_nome) + " " + _alt_amizade)
             else:
@@ -71,6 +75,8 @@ screen contact_tile(cid):
                         add Transform(AMIGOS_DATA[cid]["portrait"], xysize=(140, 140), fit="contain") id ("contato_retrato_" + cid) align (0.5, 0.5)
                     else:
                         add Transform(AMIGOS_DATA[cid]["portrait"], xysize=(140, 140), fit="contain") at grayscale_icon id ("contato_retrato_" + cid) align (0.5, 0.5)
+                    if _par:
+                        add "gui/finais/coracao.png" xysize (52, 52) pos (102, -4) id "contato_coracao"
                 text _nome style "contato_tile_text" size (28 if _maior else 22) bold True
                 if _disponivel:
                     text _("Disponível") style "contato_tile_text" size (24 if _maior else 20)
@@ -93,7 +99,9 @@ screen contact_tile(cid):
                         yalign 0.5
                     text _fracao style "contato_tile_text" size (22 if _maior else 18) yalign 0.5 id ("contato_amizade_" + cid)
                 # Marca escrita do máximo: não depende da cor da barra.
-                if _laco:
+                if _par:
+                    text namoro_desde_texto().capitalize() style "contato_tile_text" size (22 if _maior else 18) color "#f7b4cb" hover_color "#3b1022" id "contato_par" substitute False
+                elif _laco:
                     text _("Laço firme") style "contato_tile_text" size (22 if _maior else 18) italic True id ("contato_laco_" + cid)
 
 

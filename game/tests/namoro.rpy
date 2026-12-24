@@ -1,0 +1,404 @@
+# Um convite: a afinidade que abre, o que o histórico muda no encontro, os três desfechos e o
+# que o namoro muda no celular, na mochila e no quarto. O encontro é jogado pela cena real.
+init 30 python in rw_namoro:
+    from store import *
+    import store
+
+    CAPTURA = bool(__import__("os").environ.get("RW_NAMORO_CAPTURA"))
+
+    def concluir(fid, semana, escolhas=None, etapas=("preparar", "retorno")):
+        store.favores_aceitos = dict(store.favores_aceitos, **{fid: {"semana": semana, "rota": current_route(), "hora": 18, "minuto": 0}})
+        store.favores_dados = dict(store.favores_dados, **{fid: {
+            "escolhas": dict(escolhas or {}, convite="aceito"), "etapas": {e: {"semana": semana} for e in etapas},
+            "concluido": True, "resultado": "rw", "itens": [], "cobradas": [], "acesso_semana": None}})
+
+    def parar(fid, semana):
+        concluir(fid, semana, etapas=("preparar",))
+        store.favores_dados[fid]["concluido"] = False
+
+    def base(rota, semana=5, pontos=10.0):
+        store.chosen_job = rota
+        if not store.joice_conhecida:
+            joice_apresentar()
+        store.im_semana_atual = semana
+        store.amizade_joice = float(pontos)
+        # O que cada caso monta já está nos pontos pedidos.
+        store.joice_pontos_dados = sorted(joice_pontos_vividos())
+
+    def historico(caso):
+        """Três partidas com 10 de afinidade e vidas bem diferentes com ela."""
+        if caso == "presente":
+            concluir("concurso_joice", 5, {"presenca_evento": True}, ("preparar", "evento"))
+            concluir("versoes_joice", 4)
+            concluir("pagina_joice", 4, {"cor_sua": "azul"})
+            concluir("conta_sopa", 5)
+            store.joice_convite_casa = True
+            store.jc_feitos = {"lanterna": store.chosen_job}
+            store.caneta_gestos, store.item_caneta = {"joice"}, True
+            store.joice_encontros = {s: {"rota": store.chosen_job, "escolha": e, "local": "campus"}
+                                     for s, e in ((1, "ouvir"), (2, "ouvir"), (3, "abraco"), (4, "pausa"))}
+        elif caso == "esquecido":
+            parar("versoes_joice", 4)
+            parar("conta_sopa", 4)
+            store.joice_encontros = {1: {"rota": store.chosen_job, "escolha": "contar", "local": "campus"}}
+            store.im_semana_atual = 6
+        store.joice_pontos_dados = sorted(joice_pontos_vividos())
+
+    def preparar(rota, caso):
+        base(rota)
+        historico(caso)
+        assert encontro_marcar("praca", "sabado_tarde"), encontro_situacao()
+
+    def teste_dez_abre(rota):
+        base(rota, semana=2, pontos=9.5)
+        assert encontro_situacao() == "fechado" and encontro_falta() == 0.5
+        assert "9,5 de 10" in encontro_falta_texto() and "0,5" in encontro_falta_texto(), encontro_falta_texto()
+        assert not encontro_marcar("praca", "sabado_tarde") and store.encontro_marcado is None
+        add_friendship_point("joice", 0.5)
+        for semana in range(1, 9):
+            store.im_semana_atual = semana
+            assert encontro_situacao() == "pode", semana
+        assert not encontro_marcar("casa", "sabado_tarde"), "programa que a história não abriu"
+        assert not encontro_marcar("praca", "sabado_noite"), "horário que o programa não tem"
+        assert encontro_marcar("praca", "domingo_manha")
+        assert encontro_situacao() == "marcado" and not encontro_marcar("orla", "sabado_tarde")
+        assert "convite_joice" not in FAVORES_ORDEM and favor_aceito("convite_joice")
+
+    def teste_agenda_da_copa():
+        base("saude", semana=6)
+        store.favores_aceitos = {"copa_aterro": {"semana": 5, "rota": "saude", "hora": 18, "minuto": 0}}
+        assert encontro_hora_motivo("sabado_tarde") and encontro_hora_motivo("domingo_manha") is None
+        assert not encontro_marcar("praca", "sabado_tarde") and encontro_marcar("praca", "domingo_manha")
+
+    def teste_pontos_uma_vez():
+        base("startup", pontos=2.0)
+        store.joice_pontos_dados = []
+        concluir("pagina_joice", 4)
+        # Etapa refeita ou evento repetido não soma de novo; save antigo recebe o que já viveu.
+        assert joice_pontos_acertar() == 1.5 and store.amizade_joice == 3.5
+        assert joice_pontos_acertar() == 0 and store.amizade_joice == 3.5
+        favor_aceitar("conta_sopa")
+        favor_retornar("conta_sopa", "preparar")
+        assert store.amizade_joice == 4.0, store.amizade_joice
+        favor_retornar("conta_sopa", "preparar")
+        assert store.amizade_joice == 4.0
+
+    def retrato(rota, caso):
+        base(rota)
+        historico(caso)
+        return {"programas": [p for p, _m in encontro_programas()], "objetos": encontro_objetos(),
+                "lembrancas": encontro_lembrancas(), "pendencias": encontro_pendencias(), "historico": encontro_historico()}
+
+    def teste_historicos_diferentes(rota):
+        zero = {n: getattr(store, n) for n in ("favores_dados", "favores_aceitos", "jc_feitos", "caneta_gestos", "joice_encontros", "joice_convite_casa")}
+        casos = {}
+        for caso in ("presente", "esquecido", "mensagens"):
+            for n, v in zero.items():
+                setattr(store, n, type(v)(v))
+            casos[caso] = retrato(rota, caso)
+        p, e, m = casos["presente"], casos["esquecido"], casos["mensagens"]
+        assert p["programas"] == ["praca", "orla", "orla_noite", "casa", "mostra"], p
+        assert e["programas"] == m["programas"] == ["praca", "orla"], (e, m)
+        assert p["lembrancas"] == ["abraco", "concurso_foi"] and m["lembrancas"] == ["mensagens"], (p, m)
+        assert set(p["objetos"]) == {"nada", "caneta", "lapis", "sopa", "vela"} and m["objetos"] == ["nada"], (p, m)
+        assert e["pendencias"][:2] == ["versoes_joice", "conta_sopa"] and "sumiu" in e["pendencias"], e
+        assert not p["pendencias"] and p["historico"] >= 50 > 20 >= m["historico"] >= e["historico"], casos
+
+    def teste_dados_completos():
+        """Toda lembrança, programa e atividade tem texto e condição."""
+        base("saude")
+        assert set(ENCONTRO_ATIVIDADES) == set(ENCONTRO_PROGRAMAS)
+        assert encontro_lembrancas_possiveis()
+        for l, fala, respostas in ENCONTRO_LEMBRANCAS:
+            assert finais_txt(fala) and all(finais_txt(t) and finais_txt(f) and 0 <= p <= 2 for t, f, p in respostas), l
+
+init 999 python:
+    def rw_namoro_menu():
+        tela = renpy.get_screen("choice")
+        return [i.caption for i in tela.scope["items"]] if tela else []
+
+label rw_namoro_encontro:
+    call encontro_joice from _rw_namoro_encontro
+    "Fim do teste do encontro."
+    return
+
+testsuite namoro:
+    before testcase:
+        python hide:
+            renpy._rw_nm_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions)
+            _preferences.text_cps = 0
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    after testcase:
+        python hide:
+            persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._rw_nm_prefs
+            del renpy._rw_nm_prefs
+
+    testcase dez_abre_e_nove_e_meio_nao:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ rw_namoro.teste_dez_abre(rota)
+
+    testcase sabado_da_copa_nao_colide:
+        $ rw_namoro.teste_agenda_da_copa()
+
+    testcase pontos_contam_uma_vez:
+        $ rw_namoro.teste_pontos_uma_vez()
+
+    testcase historicos_dao_encontros_diferentes:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ rw_namoro.teste_historicos_diferentes(rota)
+
+    testcase textos_completos:
+        $ rw_namoro.teste_dados_completos()
+
+    # Histórico cheio: ela aceita, e o namoro aparece no celular, no quarto e no final.
+    testcase namoro_nas_tres_rotas:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ rw_namoro.preparar(rota, "presente")
+        $ renpy.pop_call()
+        run Jump("rw_namoro_encontro")
+        advance until screen "choice"
+        assert eval renpy.showing("bg favor_praca_tarde") and renpy.showing("joice") and (game_hour, game_minute) == (16, 50)
+        click "Eu também lembro. Precisava dele."
+        advance until screen "choice"
+        click "A costura aguentou. Você também."
+        advance until screen "choice"
+        click "Posso arrumar uma, se ajudar."
+        advance until screen "choice"
+        click "Olhar para ela o tempo todo"
+        advance until screen "choice"
+        assert eval encontro_clima() == "perto" and encontro_joice_aceita()
+        click "Quero namorar você."
+        advance until screen "choice"
+        click "A gente pode treinar."
+        advance until "Fim do teste do encontro."
+        assert eval namorando() and namoro_semana == 5 and namoro_joice_conq
+        assert eval favores_itens["convite_desenho"]["estado"] == "posse"
+        assert eval chat_contatos_ordem()[0] == "joice"
+        assert eval finais_vida() == "joice_namoro"
+        assert eval favor_estado("convite_joice")["concluido"] and "convite_joice" not in finais_favores()
+        assert eval not renpy.showing("joice") and encontro_marcado is None
+
+    # Sem história entre vocês, o mesmo pedido recebe calma e cabe mais um encontro.
+    testcase sem_historico_ela_pede_calma:
+        parameter caso = ["mensagens", "esquecido"]
+        $ rw_namoro.preparar("startup", caso)
+        $ renpy.pop_call()
+        run Jump("rw_namoro_encontro")
+        advance until screen "choice"
+        if eval caso == "mensagens":
+            click "Pode pensar. Eu espero."
+            advance until screen "choice"
+            click "Podemos falar disso outro dia?"
+        else:
+            click "Pode pensar. Eu espero."
+            advance until screen "choice"
+            click "Desculpa. Eu prometi e não voltei."
+        advance until screen "choice"
+        assert eval ("versoes_joice" in encontro_reparadas) == (caso == "esquecido")
+        click "Olhar para ela o tempo todo"
+        advance until screen "choice"
+        assert eval not encontro_joice_aceita()
+        click "Quero namorar você."
+        advance until "Fim do teste do encontro."
+        assert eval namoro_estado == "calma" and not namorando() and encontro_situacao() == "pode"
+        assert eval "praca" not in [p for p, _m in encontro_programas()]
+        assert eval chat_contatos_ordem()[0] != "joice" or len(chat_contatos_ordem()) == 1
+
+    testcase amizade_e_segundo_encontro:
+        $ rw_namoro.preparar("corporativo", "presente")
+        python hide:
+            store.encontro_dia = 20
+            assert encontro_encerrar("calma", ["abraco", "concurso_foi"])
+            assert encontro_situacao() == "pode" and "abraco" not in encontro_lembrancas()
+            assert encontro_marcar("orla", "sabado_tarde")
+        $ renpy.pop_call()
+        run Jump("rw_namoro_encontro")
+        advance until screen "choice"
+        click "Você teria achado o arquivo sem mim."
+        advance until screen "choice"
+        click "A sombra perdeu."
+        advance until screen "choice"
+        click "Eu também não tenho nenhuma."
+        advance until screen "choice"
+        click "Andar do lado dela"
+        advance until screen "choice"
+        assert eval not any("mais um encontro" in c for c in rw_namoro_menu())
+        click "Gosto de ser seu par de amizade."
+        advance until "Fim do teste do encontro."
+        assert eval namoro_estado == "amizade" and encontro_situacao() == "amizade" and len(encontros_feitos) == 2
+        assert eval finais_vida() == "joice_amizade" and not namoro_joice_conq
+
+    testcase convite_pelo_celular:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_namoro.base("startup")
+        $ rw_namoro.historico("presente")
+        $ amigo_selecionado = "joice"
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        if eval rw_namoro.CAPTURA:
+            screenshot rw_insp.cap("nm_chat_pode", maior)
+        click id "encontro_convidar"
+        pause until screen "encontro_convite"
+        click id "encontro_programa_orla_noite"
+        pause 0.2
+        click id "encontro_objeto_vela"
+        pause 0.2
+        if eval rw_namoro.CAPTURA:
+            screenshot rw_insp.cap("nm_convite", maior)
+        click id "encontro_mandar"
+        pause until not screen "encontro_convite"
+        assert eval encontro_marcado == {"programa": "orla_noite", "hora": "sabado_noite", "objeto": "vela", "semana": 5}
+        assert eval "Encontro marcado" in renpy.get_widget("chat_with_backend", "encontro_estado").text[0]
+        assert eval "Topo!" in str(chat_historicos["joice"][-1])
+        if eval rw_namoro.CAPTURA:
+            pause 0.3
+            screenshot rw_insp.cap("nm_chat_marcado", maior)
+        keysym "K_ESCAPE"
+        pause until not screen "chat_with_backend"
+
+    testcase celular_de_quem_namora:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_namoro.base("saude")
+        $ namoro_estado, namoro_semana = "namoro", 4
+        run Show("contacts_screen")
+        pause until screen "contacts_screen"
+        assert eval renpy.get_widget("contacts_screen", "contato_par").text[0] == "Juntos desde a semana 4"
+        if eval rw_namoro.CAPTURA:
+            pause 0.4
+            screenshot rw_insp.cap("nm_contatos", maior)
+        run Hide("contacts_screen")
+        $ amigo_selecionado = "joice"
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        assert eval renpy.get_widget("chat_with_backend", "chat_coracao") is not None
+        if eval rw_namoro.CAPTURA:
+            screenshot rw_insp.cap("nm_chat_par", maior)
+        keysym "K_ESCAPE"
+        pause until not screen "chat_with_backend"
+
+    testcase momentos_de_casal:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ rw_namoro.base(rota)
+        $ namoro_estado, namoro_semana = "namoro", 5
+        $ renpy.pop_call()
+        run Jump("rw_namoro_semanas")
+        advance until screen "choice"
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_casal_%s_bom_dia" % rota)
+        click "Bom dia. E servia bem?"
+        advance until screen "choice"
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_casal_%s_rafa" % rota)
+        click "É a Joice."
+        advance until screen "choice"
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_casal_%s_equipe" % rota)
+        click "Contar que você está namorando a Joice"
+        advance until screen "choice"
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_casal_%s_entrega" % rota)
+        click "Como você sabe?"
+        advance until "Fim do teste das semanas."
+        assert eval namoro_reacoes_vistas == ["bom_dia", "equipe", "entrega"]
+
+    testcase desenho_na_parede_do_quarto:
+        $ rw_namoro.preparar("startup", "presente")
+        $ favor_entregar("convite_joice", "convite_desenho")
+        $ favor_item_destino("convite_desenho", "quarto")
+        assert eval favores_itens["convite_desenho"]["destino"] == "quarto"
+        $ renpy.pop_call()
+        run Jump("rw_namoro_quarto")
+        pause until screen "say"
+        assert eval any("convite_desenho" in str(peca[0]) for peca in favor_quarto_desenho())
+        if eval rw_namoro.CAPTURA:
+            pause 8.0  # os avisos da coluna somem
+            screenshot rw_insp.cap("nm_quarto")
+
+    # Save anterior: sem as variáveis novas, o celular e a semana seguem como antes.
+    testcase save_sem_os_campos_novos:
+        python hide:
+            rw_namoro.base("startup", pontos=3.0)
+            rw_namoro.concluir("pagina_joice", 4)
+            for nome in ("namoro_estado", "joice_pontos_dados", "encontro_marcado", "encontros_feitos"):
+                if hasattr(store, nome):
+                    delattr(store, nome)
+            assert encontro_situacao() == "fechado" and not namorando()
+            assert joice_pontos_acertar() == 1.5 and store.amizade_joice == 4.5
+
+# Os seis lugares, da chegada à ilustração do "sim": roupa, hora e quadro combinam.
+testsuite namoro_lugares:
+    before testcase:
+        python hide:
+            renpy._rw_nm_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions)
+            _preferences.text_cps = 0
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    after testcase:
+        python hide:
+            persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._rw_nm_prefs
+            del renpy._rw_nm_prefs
+
+    testcase do_lugar_ao_sim:
+        parameter programa = ["praca", "orla", "orla_noite", "cinema", "casa", "mostra"]
+        $ rw_namoro.base("saude")
+        $ rw_namoro.historico("presente")
+        $ rw_namoro.concluir("cineclube", 5)
+        $ encontro_marcado = {"programa": programa, "hora": ENCONTRO_PROGRAMAS[programa]["horas"][0], "objeto": "nada", "semana": 5}
+        $ renpy.pop_call()
+        run Jump("rw_namoro_encontro")
+        pause until eval renpy.showing("joice")
+        pause 1.6
+        if eval rw_namoro.CAPTURA:
+            screenshot rw_insp.cap("nm_lugar_" + programa)
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_atividade_" + programa)
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        assert eval cg_ativa == ENCONTRO_PROGRAMAS[programa]["cg"]
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_final_" + programa)
+        click "Quero namorar você."
+        advance until screen "choice"
+        assert eval cg_ativa == {"cinema": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(programa, "encontro_sim")
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_sim_" + programa)
+        click id "choice_opcao_0"
+        advance until "Fim do teste do encontro."
+        assert eval namorando() and cg_ativa is None and show_clock
+
+label rw_namoro_quarto:
+    scene bg quarto_noite
+    "Fim do teste do quarto."
+    return
+
+label rw_namoro_semanas:
+    call encontro_do_fim_de_semana(5) from _rw_namoro_s5
+    call encontro_do_fim_de_semana(6) from _rw_namoro_s6
+    call encontro_do_fim_de_semana(7) from _rw_namoro_s7
+    "Fim do teste das semanas."
+    return

@@ -364,6 +364,10 @@ screen epilogo_painel(tipo):
                         style "nb_botao"
                         id "epi_resumo"
                         action Show("resumo_rota", consulta=True)
+                    textbutton _("Álbum de finais"):
+                        style "nb_botao"
+                        id "epi_album"
+                        action Show("finais_album")
             elif tipo == "celular":
                 $ mensagens = epi_mensagens()
                 text _("Celular") style "nb_titulo"

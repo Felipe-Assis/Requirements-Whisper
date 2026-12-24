@@ -163,6 +163,10 @@ init 999 python in autopiloto:
         ap.favor_etapas_vistas = 0
         # Com joice, a conversa semanal com Joice vem antes dos favores (ela precisa ser conhecida).
         ap.joice = joice
+        # Conversas com Joice pelo celular, no máximo N por semana (0 = nenhuma).
+        ap.celular_joice = 0
+        ap.celular_feitas = {}
+        ap.joice_eventos = []
         ap.voltas_mapa = {}
         ap.mapa_escolhas = []
         diag = store.IM_DIAG
@@ -177,6 +181,34 @@ init 999 python in autopiloto:
         """
         _novo_estado(rota, modo, forcar, mapa, favores, pausar, joice)
         _aplicar_prefs()
+
+    def _joice_subiu(cid, antes, depois):
+        if ap.ativo and not ap.fim and cid == "joice" and depois > antes:
+            ap.joice_eventos.append([store.chat_semana_contexto(), antes, depois, _label_atual()])
+
+    store.AMIZADE_EVENTOS.append(_joice_subiu)
+
+    def joice_semana_dos(pontos):
+        """Primeira semana em que a amizade com Joice chegou a `pontos`, ou None."""
+        return next((s for s, _a, d, _l in ap.joice_eventos if d >= pontos), None)
+
+    def _conversar_com_joice():
+        """Uma conversa curta pelo celular, com as mesmas funções dos botões, quando o jogador poderia abri-lo."""
+        semana = store.chat_semana_contexto()
+        if (ap.celular_feitas.get(semana, 0) >= ap.celular_joice or not store.item_celular or not store.inventory_enabled
+                or "joice" in store.chat_amizade_dada or not renpy.get_screen("say")):
+            return
+        assuntos = store.chat_roteiro_assuntos("joice")
+        if not assuntos:
+            return
+        antes, store.chat_contato_ativo = store.chat_contato_ativo, "joice"
+        store.chat_roteiro_escolher("joice", assuntos[0]["id"])
+        store.chat_roteiro_entregar("joice", store.chat_roteiro_pendente("joice"))
+        opcao = store.chat_roteiro_opcoes("joice")[0]
+        store.chat_roteiro_escolher("joice", opcao["assunto_id"], opcao["id"])
+        store.chat_roteiro_entregar("joice", store.chat_roteiro_pendente("joice"))
+        store.chat_contato_ativo = antes
+        ap.celular_feitas[semana] = ap.celular_feitas.get(semana, 0) + 1
 
     def retomar():
         """Continua depois de uma pausa em favor."""
@@ -615,6 +647,13 @@ init 999 python in autopiloto:
             "pistas_usadas": sorted(store.pistas_usadas),
             "mentoria": store.mentoria_passos.get(ap.rota, 0),
             "conquistas_extra": [a["id"] for a in store.conquistas_extra_obtidas()],
+            "joice": {"eventos": ap.joice_eventos, "semana_dos_10": joice_semana_dos(10), "conversas": ap.celular_feitas,
+                "favores": {f: store.favor_estado(f)["semanas"] for f in store.FAVORES_COM_JOICE},
+                "concluidos": {f: store._favor_ref(f)["conclusao_semana"] for f in store.FAVORES_COM_JOICE},
+                "romance": {"estado": store.namoro_estado, "feitos": store.encontros_feitos},
+                "encontros": sorted(store.joice_encontros), "fatos": store.joice_fatos},
+            "ranking": dict(store.finais_ranking()),
+            "finais": [store.finais_carreira(), store.finais_vida()],
             "extras": list(store.extras_contagem()),
             "conteudo_generico": sorted(set(diag.genericos[g:])),
             "relogio_volta": list(diag.relogio_volta[r:]),
@@ -737,6 +776,9 @@ init 999 python in autopiloto:
             _finalizar("limite de interações")
             return
 
+        if ap.celular_joice:
+            _conversar_com_joice()
+
         valor = True
         choice = renpy.get_screen("choice")
         if choice is not None:
@@ -756,6 +798,12 @@ init 999 python in autopiloto:
         elif renpy.get_screen("rede_tela"):
             _tela("rede_tela")
             valor = store.rw_rede_passo()
+        elif renpy.get_screen("encontro_convite"):
+            # O primeiro programa e o primeiro horário que cabem; o objeto é o mais pessoal que existir.
+            _tela("encontro_convite")
+            programa = store.encontro_programas()[0 if ap.modo == "primeira" else -1][0]
+            hora = next(h for h, motivo in store.encontro_horas(programa) if motivo is None)
+            store.encontro_marcar(programa, hora, store.encontro_objetos()[-1])
         elif renpy.get_screen("quarto_objetos"):
             _tela("quarto_objetos")
             valor = renpy.get_screen("quarto_objetos").scope["alvo"]
@@ -773,7 +821,7 @@ init 999 python in autopiloto:
                 renpy.restart_interaction()
                 return
             if ap.resumo_registros is None:
-                renpy.show_screen("resumo_rota", consulta=True)
+                renpy.show_screen("resumo_rota", consulta=True, inicio="numeros")
                 renpy.restart_interaction()
                 return
             valor = "luz"
@@ -975,9 +1023,8 @@ init 999 python in autopiloto:
             _tela("contacts_screen")
             valor = _contatos()
         elif renpy.get_screen("resumo_rota"):
+            # Retrospectiva chamada pelo desfecho; os registros são lidos depois, na consulta do quarto.
             _tela("resumo_rota")
-            w = renpy.get_widget("resumo_rota", "resumo_registros")
-            ap.resumo_registros = w.text[0] if w is not None else None
         elif renpy.get_screen("notebook_registros"):
             _tela("notebook_registros")
         elif renpy.get_screen("rast_escolher"):
@@ -1002,6 +1049,10 @@ init 999 python in autopiloto:
     if _env:
         _partes = _env.split(":", 1)
         _forcar = [t for t in os.environ.get("RW_AUTOPILOTO_FORCAR", "").split("|") if t]
-        _novo_estado(_partes[0], _partes[1] if len(_partes) > 1 else "primeira", _forcar)
+        # RW_AUTOPILOTO_JOICE=N: no tempo livre só encontros e favores com Joice, e até N conversas por semana.
+        _joice = int(os.environ.get("RW_AUTOPILOTO_JOICE") or -1)
+        _novo_estado(_partes[0], _partes[1] if len(_partes) > 1 else "primeira", _forcar,
+                     *(("favores", ["jardim_joice:" + e for e in store.FAVORES_JARDIM] + alvos_de(store.FAVORES_COM_JOICE), False, True) if _joice >= 0 else ()))
+        ap.celular_joice = max(_joice, 0)
         ap.avulso = True
         config.exception_handler = _exception_handler

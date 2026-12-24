@@ -10,13 +10,13 @@ The Requirements Whisperer é uma visual novel educacional em português brasile
 | Startup | GranaGo, aplicativo financeiro universitário: escolher e testar um recorte viável para o demo day | Pesquisa com estudantes, histórias, inspeção, negociação de escopo, implementação e lançamento |
 | Corporativo | Compasso, módulo de chamados do Grupo Vértice junto ao legado SGC: melhorar a operação com rastreabilidade | Entrevistas, regras do legado, inspeção, arquitetura, mudança, segurança e implantação |
 
-As rotas compartilham a abertura e o epílogo. Cada campanha tem cenas próprias e decisões com consequências no projeto, nas relações e nos registros. Os identificadores antigos `trocado` e `farol` continuam no código para preservar referências; os nomes apresentados são GranaGo e Compasso.
+As rotas compartilham a abertura e o epílogo, que combina um final de carreira e um de vida e termina numa retrospectiva com ranking de D a S+ ([regras](guia/ranking-e-finais.md)). Cada campanha tem cenas próprias e decisões com consequências no projeto, nas relações e nos registros. Os identificadores antigos `trocado` e `farol` continuam no código para preservar referências; os nomes apresentados são GranaGo e Compasso.
 
 ## Cidade, convivência e tempo
 
 Os intervalos abrem o mapa. Lugar e sala são níveis diferentes: viajar leva a um destino; dentro dele, **Outras salas** permite consultar ambientes abertos. Agenda, semana, horário, energia, acesso e escolhas determinam quais atividades aparecem. Um objeto desenhado no cenário só é interativo quando o motor oferece uma ação correspondente.
 
-Rafa é o colega da república. Joice acompanha as três rotas com conversas, visitas, criação e memória dos marcos compartilhados. Dezenove favores oferecem histórias de campus e cidade: mostra, prova, concurso, feira, jantar, cinema, varal, campus pelo avesso, foto, portfólio, catálogo, academia, voluntariado, animais, campeonato, o arquivo perdido de Joice, a planilha da sopa de Guto, as camisas do time de Danilo e a plaquinha de Pingo. O jardim de Joice tem continuidade própria. Aceitar um convite, concluir uma etapa e viver o retorno são estados distintos.
+Rafa é o colega da república. Joice acompanha as três rotas com conversas, visitas, criação e memória dos marcos compartilhados. Com 10 de afinidade, dá para marcar um encontro com ela, e o namoro é opcional. Dezenove favores oferecem histórias de campus e cidade: mostra, prova, concurso, feira, jantar, cinema, varal, campus pelo avesso, foto, portfólio, catálogo, academia, voluntariado, animais, campeonato, o arquivo perdido de Joice, a planilha da sopa de Guto, as camisas do time de Danilo e a plaquinha de Pingo. O jardim de Joice tem continuidade própria. Aceitar um convite, concluir uma etapa e viver o retorno são estados distintos.
 
 ## Aprendizagem e mecânicas
 

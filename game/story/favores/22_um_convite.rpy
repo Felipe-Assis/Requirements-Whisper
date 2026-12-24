@@ -1,0 +1,410 @@
+# 22_um_convite.rpy
+# -------------------------------
+# UM CONVITE: o encontro com Joice, no fim de semana
+# -------------------------------
+# Regras em logic/namoro.rpy, textos variáveis em data/namoro.rpy. Três momentos (o que vocês
+# lembram, o que ficou pendente, o que fazem juntos) e a conversa final. O histórico decide quais
+# programas, lembranças e pendências existem e pesa mais do que as respostas do dia.
+# Não há resposta errada: sem histórico, ela pede calma, e cabe mais um encontro.
+
+default encontro_avisado = False
+
+# Entre o tempo livre e a semana seguinte, em todas as rotas.
+label encontro_do_fim_de_semana(semana):
+    $ joice_pontos_acertar()
+    if encontro_situacao() == "pode" and not encontro_avisado:
+        $ encontro_avisado = True
+        call encontro_oferecer from _encontro_oferecer_semana
+    if encontro_marcado:
+        call encontro_joice from _encontro_joice_semana
+    elif namorando():
+        call namoro_fim_de_semana(semana) from _namoro_fim_de_semana
+    return
+
+# Última ocasião: antes de o epílogo começar a se despedir.
+label encontro_antes_do_fim:
+    $ joice_pontos_acertar()
+    if encontro_situacao() == "pode":
+        call encontro_oferecer from _encontro_oferecer_fim
+    if encontro_marcado:
+        call encontro_joice from _encontro_joice_fim
+    return
+
+label encontro_oferecer:
+    $ renpy.dynamic("eo_relogio")
+    $ eo_relogio = show_clock
+    $ show_clock = False
+    $ cam25_corta()
+    scene bg quarto_noite
+    with dissolve
+    "{i}A conversa com [NOME_JOICE] está aberta no celular. Você já escreveu e apagou a mesma frase duas vezes.{/i}"
+    if encontros_feitos:
+        "{i}O último encontro ficou com vontade de mais um.{/i}"
+    menu:
+        "Convidar [NOME_JOICE] para um encontro":
+            window hide
+            call screen encontro_convite(chamada=True)
+            window auto
+            if encontro_marcado:
+                call mensagem_recebida_entrada("joice") from _encontro_resposta
+                show joice portrait at retrato_remoto
+                if encontros_feitos:
+                    joice "(mensagem) Topo! Tava torcendo pra vc chamar de novo 💛"
+                else:
+                    joice "(mensagem) Pera. Um encontro ENCONTRO? 😅 Topo!"
+                hide joice
+            else:
+                "{i}Você guarda o celular. O convite continua na conversa com ela, para quando der vontade.{/i}"
+        "Deixar para outra hora":
+            "{i}Você guarda o celular. O convite continua na conversa com ela, para quando der vontade.{/i}"
+    scene black
+    with dissolve
+    $ show_clock = eo_relogio
+    return
+
+label encontro_joice:
+    $ renpy.dynamic("ej", "ej_hora", "ej_lembrancas", "ej_n", "ej_fala", "ej_respostas", "ej_escolha", "ej_pendencia", "ej_aceita", "ej_clima", "ej_roupa", "ej_cg", "ej_outra", "ej_fim")
+    $ ej = dict(encontro_marcado)
+    $ ej_hora = (game_hour, game_minute, show_clock)
+    $ encontro_dia = 0
+    $ ej_lembrancas = encontro_lembrancas()
+    # A hora do encontro vale só aqui: o relógio da semana não anda.
+    $ game_hour, game_minute, show_clock = ENCONTRO_HORAS[ej["hora"]][1], ENCONTRO_HORAS[ej["hora"]][2], False
+    $ set_available(*[c for c in route_contact_ids() if c != "joice"])
+    $ disponivel_joice = False
+    $ ej_roupa = {"cinema": "celebracao", "casa": "casa"}.get(ej["programa"], "passeio")
+    $ cam25_corta()
+    call encontro_lugar(ej["programa"], ej_roupa) from _encontro_lugar_chegada
+    call encontro_chegada(ej["programa"]) from _encontro_chegada
+
+    if caneta_emprestada_para == "joice":
+        joice "Antes de tudo: sua caneta. Eu ando com ela no bolso desde aquele dia. Virou meio amuleto."
+        $ devolver_caneta("joice")
+    $ ej_fala = finais_txt(ENCONTRO_OBJETOS[ej["objeto"]][1])
+    if ej["objeto"] == "lapis":
+        $ ej_escolha = finais_txt(ENCONTRO_CORES[favor_estado("pagina_joice")["escolhas"]["cor_sua"]])
+        "{i}Você tira do bolso um lápis de ponta [ej_escolha].{/i}"
+    $ renpy.show("joice " + ej_roupa + "_positive")
+    joice "[ej_fala]"
+
+    # Primeiro momento: o que vocês já viveram.
+    $ ej_n = 0
+    while ej_n < len(ej_lembrancas):
+        $ ej_fala, ej_respostas = next((f, r) for l, f, r in ENCONTRO_LEMBRANCAS if l == ej_lembrancas[ej_n])
+        $ renpy.show("joice " + ej_roupa + ("_thinking" if ej_n == 0 else "_neutral"))
+        if ej_n == 0:
+            $ cam25_foco(0.52, 0.28, z=1.10, t=2.4)
+        $ ej_fala = finais_txt(ej_fala)
+        # A fala fica na caixa enquanto o menu está aberto.
+        $ renpy.say(joice, "[ej_fala]", interact=False)
+        call encontro_responder(ej_respostas) from _encontro_responder_lembranca
+        $ renpy.show("joice " + ej_roupa + "_positive")
+        joice "[_return]"
+        $ ej_n += 1
+
+    # Segundo momento: uma pendência de verdade, se houver; sem nenhuma, uma folga.
+    $ ej_pendencia = next(iter(encontro_pendencias()), None)
+    if ej_pendencia:
+        $ ej_fala = finais_txt(dict(ENCONTRO_PENDENCIAS)[ej_pendencia])
+        $ renpy.show("joice " + ej_roupa + "_thinking")
+        $ renpy.say(joice, "[ej_fala]", interact=False)
+        $ ej_escolha = renpy.display_menu([(finais_txt(t), i) for i, (t, _f, _p, _r) in enumerate(ENCONTRO_REPARAR)], _kwargs={"tipo": "conversa"})
+        $ encontro_somar(ENCONTRO_REPARAR[ej_escolha][2])
+        if ENCONTRO_REPARAR[ej_escolha][3]:
+            $ encontro_reparadas = encontro_reparadas + [ej_pendencia]
+        $ ej_fala = finais_txt(ENCONTRO_REPARAR[ej_escolha][1])
+        $ renpy.show("joice " + ej_roupa + ("_positive" if ENCONTRO_REPARAR[ej_escolha][3] else "_neutral"))
+        joice "[ej_fala]"
+    else:
+        $ renpy.show("joice " + ej_roupa + "_neutral")
+        menu (tipo="conversa"):
+            joice "Fiquei procurando uma coisa para reclamar de você, por educação. Não achei. Que situação."
+            "Posso arrumar uma, se ajudar.":
+                $ encontro_somar(2)
+                joice "Arruma, vai. Uma pequena. De bolso."
+            "Eu também não tenho nenhuma.":
+                $ encontro_somar(2)
+                joice "Então estamos em dia. Isso não acontece nem com o meu caderno."
+
+    # Terceiro momento: o que vocês fazem ali.
+    call encontro_atividade(ej["programa"], ej_roupa) from _encontro_atividade
+
+    # Conversa final.
+    $ ej_clima = encontro_clima()
+    $ ej_cg = ENCONTRO_PROGRAMAS[ej["programa"]]["cg"]
+    $ ej_aceita = encontro_joice_aceita()
+    if ej_clima != "calma" and cg_disponivel(ej_cg):
+        # Com história entre vocês, o quadro chega perto; sem ela, a cena fica no plano aberto.
+        hide joice
+        with dissolve
+        $ cam25_sai(0)
+        $ cg_mostrar(ej_cg)
+        window hide
+        pause 1.0
+        window auto
+    else:
+        $ cam25_sai(1.2)
+    $ ej_fala = finais_txt(ENCONTRO_FALAS_FINAIS[ej_clima][0])
+    joice "[ej_fala]"
+    $ ej_fala = finais_txt(ENCONTRO_FALAS_FINAIS[ej_clima][1])
+    joice "[ej_fala]"
+    $ ej_outra = len(encontros_feitos) + 1 < ENCONTRO_LIMITE
+    menu (tipo="conversa"):
+        "Quero namorar você.":
+            $ ej_fim = "namoro" if ej_aceita else "calma" if ej_outra else "amizade"
+        "Quero mais um encontro. Vamos com calma." if ej_outra:
+            $ ej_fim = "mais_um"
+        "Gosto de ser seu par de amizade.":
+            $ ej_fim = "par"
+    if ej_fim == "namoro":
+        call encontro_sim(ej_roupa) from _encontro_sim
+    elif ej_fim == "calma":
+        joice "Eu gosto dessa ideia. E quero chegar nela sem pular página."
+        joice "A gente ainda se conhece pouco fora do celular. Me chama para mais um? Eu escolho a comida, você escolhe o resto."
+        "{i}Ela não solta a sua mão na hora de atravessar a rua. Só depois.{/i}"
+    elif ej_fim == "amizade":
+        joice "Eu pensei nisso também. E acho que a gente é muito bom nessa amizade. Não quero trocar uma coisa certa por uma que eu ainda não sei."
+        joice "Mas não some, tá? Amizade minha tem visita obrigatória."
+        "{i}Ela encosta o ombro no seu por um segundo. A volta tem mais risada do que silêncio.{/i}"
+    elif ej_fim == "mais_um":
+        $ ej_fim = "calma"
+        joice "Com calma é a minha velocidade preferida. Depois de 'atrasada'."
+        joice "Então me chama de novo. Eu já vou deixar a roupa separada, só para você saber que eu levo a sério."
+    else:
+        $ ej_fim = "amizade"
+        joice "Par de amizade. Gostei. Tem carteirinha?"
+        joice "Eu também gosto da gente assim. E olha: hoje continua valendo como um dia ótimo."
+    $ encontro_encerrar(ej_fim, ej_lembrancas)
+    if ej_fim == "namoro":
+        $ favor_entregar("convite_joice", "convite_desenho")
+        if favor_item_destino("convite_desenho", "quarto"):
+            "{i}O desenho vai para a parede do seu quarto. Também dá para levar na mochila.{/i}"
+        else:
+            "{i}O desenho fica na mochila, entre duas folhas, até sobrar um lugar na parede do quarto.{/i}"
+    $ g1_escurece()
+    $ cg_retirar()
+    $ cam25_sai(0)
+    hide joice
+    scene black
+    with dissolve
+    $ game_hour, game_minute, show_clock = ej_hora
+    $ set_available("all")
+    $ disponivel_joice = True
+    return
+
+label encontro_responder(respostas):
+    $ renpy.dynamic("er_n")
+    $ er_n = renpy.display_menu([(finais_txt(t), i) for i, (t, _f, _p) in enumerate(respostas)], _kwargs={"tipo": "conversa"})
+    $ encontro_somar(respostas[er_n][2])
+    return finais_txt(respostas[er_n][1])
+
+label encontro_lugar(programa, roupa):
+    if programa == "praca":
+        if game_hour < 12:
+            scene bg favor_praca_manha
+        else:
+            scene bg favor_praca_tarde
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1240, 0.34, 980, 0.62)])
+    elif programa == "orla":
+        scene bg favor_orla_tarde
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
+    elif programa == "orla_noite":
+        scene bg favor_orla_noite
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
+    elif programa == "cinema":
+        scene bg favor_cine_foyer
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(960, 0.52)])
+    elif programa == "casa":
+        scene bg joice_casa_tarde
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(1000, 0.64)])
+    else:
+        scene bg favor_galeria_corredor
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1180, 0.40, 960, 0.64)])
+    with fade
+    return
+
+label encontro_chegada(programa):
+    if programa == "praca":
+        "{i}[NOME_JOICE] já guardou o banco da sombra com a bolsa, o caderno e um olhar feroz para quem chega perto.{/i}"
+        joice "Defendi o banco com a minha vida. Um senhor quase ganhou de mim. Café?"
+    elif programa == "orla":
+        "{i}[NOME_JOICE] vem pelo calçadão com a sandália numa mão e dois copos de mate na outra.{/i}"
+        joice "Trouxe mate. O seu é o que eu não provei. Quer dizer, provei só um pouquinho."
+    elif programa == "orla_noite":
+        "{i}A orla à noite tem mais barulho de mar e menos gente. [NOME_JOICE] acena debaixo do poste, como se você pudesse não ver.{/i}"
+        joice "Você veio! Eu cheguei cedo e fiquei treinando uma cara de quem acabou de chegar."
+    elif programa == "cinema":
+        "{i}[NOME_JOICE] espera ao lado do cartaz, com dois ingressos na mão. Ela trocou o caderno por uma bolsa pequena demais para ele.{/i}"
+        joice "Hoje eu vim sem caderno. Se eu começar a desenhar no guardanapo, me segura."
+    elif programa == "casa":
+        "{i}[NOME_JOICE] abre a porta antes de você tocar. A cadeira que vivia cheia de planos está vazia.{/i}"
+        joice "Olha: eu liberei a cadeira. É a maior prova de carinho que esta casa já viu."
+    else:
+        "{i}Na Galeria Estação, [NOME_JOICE] espera perto da entrada, olhando para todos os lados menos para a parede com os desenhos.{/i}"
+        joice "Eles estão ali. Eu não olhei. Vim esperar você para ter coragem."
+    if encontros_feitos:
+        joice "Segundo encontro. Eu contei para o espelho que agora eu sei como funciona. Ele não acreditou."
+    elif encontro_historico() < 15:
+        joice "Engraçado. A gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura."
+    return
+
+label encontro_atividade(programa, roupa):
+    $ renpy.dynamic("ea_narra", "ea_fala", "ea_respostas")
+    $ ea_narra, ea_fala, ea_respostas = ENCONTRO_ATIVIDADES[programa]
+    $ ea_narra, ea_fala = finais_txt(ea_narra), finais_txt(ea_fala)
+    if programa == "cinema":
+        $ g1_tira_gente()
+        $ cam25_sai(0)
+        scene bg favor_cine_sala_escura
+        with fade
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(1080, 0.60)])
+        with dissolve
+    else:
+        $ cam25_foco(0.5, 0.36, z=1.05, t=2.6)
+    "[ea_narra]"
+    $ renpy.show("joice " + roupa + "_neutral")
+    $ renpy.say(joice, "[ea_fala]", interact=False)
+    call encontro_responder(ea_respostas) from _encontro_responder_atividade
+    $ renpy.show("joice " + roupa + "_positive")
+    joice "[_return]"
+    return
+
+label encontro_sim(roupa):
+    $ renpy.dynamic("es_cg")
+    joice "Então tá."
+    joice "Pera. 'Então tá' é uma resposta horrível. Sim. Quero. Muito."
+    "{i}Ninguém quer ser a primeira pessoa a ir embora. Já é noite quando vocês param embaixo de um poste, a meio caminho de tudo.{/i}"
+    $ es_cg = {"celebracao": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(roupa, "encontro_sim")
+    if cg_disponivel(es_cg):
+        # A roupa do quadro é a do encontro.
+        $ g1_escurece(es_cg)
+        $ cg_mostrar(es_cg)
+    "{i}Ela chega perto, pergunta com os olhos e espera. O beijo é curto e um pouco torto.{/i}"
+    joice "Errei o ângulo. Eu, que vivo de ângulo."
+    menu (tipo="conversa"):
+        "A gente pode treinar.":
+            joice "Com régua, se precisar."
+        "Para mim, ficou no lugar certo.":
+            joice "Ai. Essa eu vou ter que desenhar."
+    "{i}Antes de se despedir, ela tira do bolso uma folha de caderno dobrada e entrega.{/i}"
+    joice "Fiz enquanto você não olhava. É a gente. Minha mão tremeu nessa linha, e eu não vou consertar."
+    return
+
+
+# ---------------- quem namora: um momento curto por fim de semana ----------------
+
+label namoro_fim_de_semana(semana):
+    if semana == 7 and "entrega" not in namoro_reacoes_vistas:
+        call namoro_apoio_entrega from _namoro_apoio_entrega
+    elif "bom_dia" not in namoro_reacoes_vistas:
+        call namoro_bom_dia from _namoro_bom_dia
+    elif "equipe" not in namoro_reacoes_vistas:
+        call namoro_equipe from _namoro_equipe
+    return
+
+label namoro_bom_dia:
+    $ namoro_reacoes_vistas = namoro_reacoes_vistas + ["bom_dia"]
+    $ renpy.dynamic("nb_relogio")
+    $ nb_relogio = show_clock
+    $ show_clock = False
+    $ cam25_corta()
+    scene bg quarto_manha
+    with dissolve
+    "{i}O celular acende antes do despertador.{/i}"
+    call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem
+    show joice portrait at retrato_remoto
+    menu (tipo="conversa"):
+        joice "(mensagem) Bom diaaa 💛 Sonhei que vc tinha três mangas"
+        "Bom dia. E servia bem?":
+            joice "(mensagem) Servia sim. Fiquei com inveja 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
+        "Bom dia. Dormi pensando em você.":
+            joice "(mensagem) Para, que eu tô no ônibus e fiquei rindo sozinha 😅 A moça do lado sorriu tb. Agora é de nós três"
+    hide joice
+    show npc_roommate base_positive at center_zoom
+    with dissolve
+    menu (tipo="conversa"):
+        npc_roommate "Você está sorrindo para o celular às sete da manhã. Ou é meme, ou é a [NOME_JOICE]."
+        "É a [NOME_JOICE].":
+            npc_roommate "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas."
+        "É um meme da [NOME_JOICE].":
+            npc_roommate "Os dois! Que fase boa. Chama ela para o jantar, mas avisa que a panela é uma só."
+    hide npc_roommate
+    scene black
+    with dissolve
+    $ show_clock = nb_relogio
+    return
+
+label namoro_equipe:
+    $ namoro_reacoes_vistas = namoro_reacoes_vistas + ["equipe"]
+    $ renpy.dynamic("ne_relogio", "ne_rota", "ne_a", "ne_b")
+    $ ne_relogio = show_clock
+    $ show_clock = False
+    $ ne_rota = current_route()
+    $ ne_a, ne_b = [finais_txt(f) for f in NAMORO_REACOES[ne_rota][1]]
+    $ cam25_corta()
+    if ne_rota == "saude":
+        scene bg escritorio_interior_tarde_ocupado
+        show developer_requirements neutral at sa_lugar(right_zoom)
+    elif ne_rota == "startup":
+        scene bg startup_coworking_tarde
+        show st_mentora neutral at st_lugar("perto")
+    else:
+        scene bg compasso_escritorio_tarde_ocupado
+        show co_mentora neutral at corp_pos(1180, 0.62)
+    with dissolve
+    "{i}No fim do expediente, com as telas já desligando.{/i}"
+    $ renpy.say({"saude": developer_requirements, "startup": st_mentora}.get(ne_rota, co_mentora), "[ne_a]", interact=False)
+    # Pelo Python, a pergunta continua na caixa; a instrução menu a esconderia.
+    $ renpy.display_menu([(finais_txt(t), n) for n, t in enumerate((_("Contar que você está namorando a [NOME_JOICE]"),
+        _("Dizer que a semana foi boa, e que ela tem nome")))], _kwargs={"tipo": "conversa"})
+    call finais_pose_feliz(ne_rota) from _namoro_equipe_pose
+    call finais_fala(ne_rota, ne_b) from _namoro_equipe_b
+    scene black
+    with dissolve
+    $ show_clock = ne_relogio
+    return
+
+label namoro_apoio_entrega:
+    $ namoro_reacoes_vistas = namoro_reacoes_vistas + ["entrega"]
+    $ renpy.dynamic("na_relogio")
+    $ na_relogio = show_clock
+    $ show_clock = False
+    $ cam25_corta()
+    scene bg quarto_noite
+    with dissolve
+    "{i}Falta uma semana para a entrega. A tela do notebook está fechada, e você continua olhando para ela.{/i}"
+    call mensagem_recebida_entrada("joice") from _namoro_apoio_mensagem
+    show joice portrait at retrato_remoto
+    menu (tipo="conversa"):
+        joice "(mensagem) Oi, meu bem. Aposto que vc tá encarando o notebook fechado"
+        "Como você sabe?":
+            joice "(mensagem) Pq eu tô encarando o tecido dobrado 😅 Fecha o olho 1 min. Eu fecho daqui tb"
+        "Estou com medo de dar errado.":
+            joice "(mensagem) Se der errado, vc conserta e me conta. Se der certo, me conta tb. Eu fico nas duas 💛"
+    joice "(mensagem) Vc fez um monte de coisa nessas semanas. Dorme. Amanhã a tela ainda vai estar lá, msm sem vc vigiando"
+    hide joice
+    with dissolve
+    scene black
+    with dissolve
+    $ show_clock = na_relogio
+    return
+
+
+# Trechos somados aos encontros das semanas 7 e 8 (story/joice.rpy); a cena de sempre continua igual.
+label namoro_palmeiras:
+    menu (tipo="conversa"):
+        joice "Posso te dar a mão? Eu sei que posso. É que eu gosto de perguntar."
+        "Dar a mão antes de responder":
+            joice "Isso foi um sim muito bem desenhado."
+        "Pode. Eu gosto que você pergunte.":
+            joice "Então eu vou perguntar até a gente ficar velhinho. Pera. Falei alto?"
+    return
+
+label namoro_brinde:
+    menu (tipo="conversa"):
+        joice "Tem mais um brinde. Esse é só nosso: a quem mandou o convite."
+        "A quem respondeu 'topo'.":
+            joice "Eu digitei 'topo' em meio segundo. Depois fingi que tinha pensado."
+        "À linha torta do seu desenho.":
+            joice "À linha torta! Que ela nunca seja consertada."
+    return

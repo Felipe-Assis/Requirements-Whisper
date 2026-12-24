@@ -6,6 +6,8 @@ O protagonista começa no quarto. Nome, tratamento, mochila, notebook e celular 
 
 No encerramento, **Oito semanas depois** situa a avaliação técnica da rota. No quarto à noite, o notebook abre a devolutiva da entrega e dá acesso ao painel, ao resumo e às lembranças dos favores concluídos. O celular recebe os recados dos laços máximos ou do contato conhecido mais próximo. O mural permite escolher uma cena vista, ou a manhã da abertura, e abrir a imagem numa moldura para captura pelo próprio aparelho. Salvar uma foto para exibição no quarto inicial preserva apenas sua identidade e rota. Quem recebeu o tocador pode ouvir uma música da coleção.
 
+Antes do quarto, o [desfecho](../../game/story/epilogue/desfecho.rpy) mostra o final de carreira e o de vida, e a retrospectiva apresenta em seis quadros o que foi vivido, até a letra do ranking. As regras estão em [Ranking e finais](../guia/ranking-e-finais.md).
+
 O jogador pode apagar a luz sem consultar os objetos. Depois vem uma sugestão de outra vaga e a opção de recomeçar pelo currículo, ver créditos ou encerrar. A [cena do quarto final](../../game/scripts/mechanics/epilogo_vivo.rpy) define os objetos, a moldura e o convite.
 
 ## Escolhas, condições e recursos
@@ -106,9 +108,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `epilogo_menu_final` · linha 98 | Responder a esta vaga (nova partida) | `renpy.full_restart()` |
-| `epilogo_menu_final` · linha 101 | Ver os créditos | `call creditos_finais from _epilogo_creditos`; `jump epilogo_menu_final` |
-| `epilogo_menu_final` · linha 107 | Encerrar por hoje | `return` |
+| `epilogo_menu_final` · linha 101 | Responder a esta vaga (nova partida) | `renpy.full_restart()` |
+| `epilogo_menu_final` · linha 104 | Ver os créditos | `call creditos_finais from _epilogo_creditos`; `jump epilogo_menu_final` |
+| `epilogo_menu_final` · linha 110 | Encerrar por hoje | `return` |
 
 </details>
 
@@ -120,14 +122,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 80 | `scene_epilogo_conquistas_final` | `if "numero" in momentos_vistos` |
-| 130 | `creditos_finais` | `if consulta` |
-| 172 | `creditos_finais` | `if obtidas` |
-| 173 | `creditos_finais` | `for a in obtidas` |
-| 175 | `creditos_finais` | `else` |
-| 183 | `creditos_finais` | `if adequadas or com_apoio` |
-| 188 | `creditos_finais` | `if com_apoio` |
-| 190 | `creditos_finais` | `else` |
+| 83 | `scene_epilogo_conquistas_final` | `if "numero" in momentos_vistos` |
 
 </details>
 
@@ -140,9 +135,9 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 2 | `scene bg tela_conquistas` |
-| 103 | `scene bg quarto_noite` |
-| 104 | `show epi_escuro` |
-| 111 | `scene bg creditos` |
+| 106 | `scene bg quarto_noite` |
+| 107 | `show epi_escuro` |
+| 114 | `scene bg creditos` |
 
 </details>
 
@@ -154,9 +149,10 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 15 | `scene_epilogo_conquistas_final` | `call favores_epilogo_oferecer from _epilogo_favores_oferecer` |
-| 84 | `scene_epilogo_conquistas_final` | `call epilogo_quarto from _epilogo_quarto` |
-| 102 | `epilogo_menu_final` | `call creditos_finais from _epilogo_creditos` |
+| 14 | `scene_epilogo_conquistas_final` | `call favores_epilogo_oferecer from _epilogo_favores_oferecer` |
+| 18 | `scene_epilogo_conquistas_final` | `call finais_desfecho from _epilogo_finais_desfecho` |
+| 87 | `scene_epilogo_conquistas_final` | `call epilogo_quarto from _epilogo_quarto` |
+| 105 | `epilogo_menu_final` | `call creditos_finais from _epilogo_creditos` |
 
 </details>
 
@@ -195,3 +191,118 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 - [Corporativo](corporativo.md)
 - [Joice](joice.md)
 - [Favores](favores/README.md)
+
+### Desfecho
+
+Fonte: [game/story/epilogue/desfecho.rpy](../../game/story/epilogue/desfecho.rpy)
+<!-- story-docs:begin game/story/epilogue/desfecho.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `finais_desfecho` · `if fd_carreira == "correcao"` · linha 38 | Agradecer e guardar o plano | `fd_a = finais_txt(FINAIS_RESPOSTAS["guardar"][fd_rota])` |
+| `finais_desfecho` · `if fd_carreira == "correcao"` · linha 40 | Perguntar por onde começar | `fd_a = finais_txt(FINAIS_RESPOSTAS["comecar"][fd_rota])` |
+| `finais_desfecho` · `else` · linha 44 | Aceitar na hora | `fd_a = finais_txt(FINAIS_RESPOSTAS["sim"][fd_rota])` |
+| `finais_desfecho` · `else` · linha 46 | Pedir uns dias para pensar | `fd_a = finais_txt(FINAIS_RESPOSTAS["pensar"][fd_rota])` |
+| `finais_fim_de_tarde` · `if vida == "turma"` · linha 120 | Contar a melhor história das oito semanas | Resposta: npc_roommate "Essa eu já ouvi pela metade. Conta de novo, que agora tem público." |
+| `finais_fim_de_tarde` · `if vida == "turma"` · linha 122 | Perguntar da semana de cada um | Resposta: npc_roommate "Viu? É por isso que todo mundo veio. E é por isso que vai faltar arroz." |
+| `finais_fim_de_tarde` · `if vida == "joice_namoro"` · linha 138 | Contar tudo, sem resumir | Resposta: joice "Eu desenhei enquanto você falava. Ficou com cara de quem descansou. Demorou oito semanas." |
+| `finais_fim_de_tarde` · `if vida == "joice_namoro"` · linha 140 | Dizer que antes você quer só ficar ali | Resposta: joice "Pode. A gente começa pelo silêncio. O resto do mundo espera cinco minutos." |
+| `finais_fim_de_tarde` · `else` · linha 152 | Desenhar o crachá que você devolveu | Resposta: joice "Parece um pão de forma com foto. Adorei. Assina embaixo." |
+| `finais_fim_de_tarde` · `else` · linha 154 | Desenhar o banco da praça | Resposta: joice "Você esqueceu uma perna. Deixa. Agora ele tem personalidade." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 20 | `finais_desfecho` | `if fd_rota == "saude"` |
+| 23 | `finais_desfecho` | `elif fd_rota == "startup"` |
+| 26 | `finais_desfecho` | `else` |
+| 32 | `finais_desfecho` | `if fd_carreira in ("convite", "renovado")` |
+| 36 | `finais_desfecho` | `if fd_carreira == "correcao"` |
+| 42 | `finais_desfecho` | `else` |
+| 52 | `finais_desfecho` | `if fd_cg` |
+| 59 | `finais_desfecho` | `else` |
+| 61 | `finais_desfecho` | `if FINAIS_CARREIRA[fd_carreira]["cg"] == "equipe"` |
+| 62 | `finais_desfecho` | `if fd_rota == "startup"` |
+| 64 | `finais_desfecho` | `else` |
+| 66 | `finais_desfecho` | `else` |
+| 68 | `finais_desfecho` | `while fd_frases` |
+| 82 | `finais_fala` | `if rota == "saude"` |
+| 84 | `finais_fala` | `elif rota == "startup"` |
+| 86 | `finais_fala` | `else` |
+| 91 | `finais_pose_feliz` | `if rota == "saude"` |
+| 93 | `finais_pose_feliz` | `elif rota == "startup"` |
+| 95 | `finais_pose_feliz` | `else` |
+| 102 | `finais_fim_de_tarde` | `if vida == "trabalho"` |
+| 108 | `finais_fim_de_tarde` | `if vida == "turma"` |
+| 112 | `finais_fim_de_tarde` | `if ft_cg` |
+| 114 | `finais_fim_de_tarde` | `else` |
+| 129 | `finais_fim_de_tarde` | `if vida == "joice_namoro"` |
+| 131 | `finais_fim_de_tarde` | `if ft_cg` |
+| 133 | `finais_fim_de_tarde` | `else` |
+| 143 | `finais_fim_de_tarde` | `else` |
+| 145 | `finais_fim_de_tarde` | `if ft_cg` |
+| 147 | `finais_fim_de_tarde` | `else` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 21 | `scene bg escritorio_interior_tarde_ocupado` |
+| 22 | `show developer_requirements neutral at sa_lugar(right_zoom)` |
+| 24 | `scene bg startup_coworking_tarde` |
+| 25 | `show st_mentora neutral at st_lugar("perto")` |
+| 27 | `scene bg compasso_escritorio_tarde_ocupado` |
+| 28 | `show co_mentora neutral at corp_pos(1180, 0.62)` |
+| 58 | `$ cg_mostrar(fd_cg)` |
+| 92 | `show developer_requirements positive` |
+| 94 | `show st_mentora positive` |
+| 96 | `show co_mentora positive` |
+| 103 | `scene bg onibus_tarde` |
+| 109 | `scene bg favor_republica_cozinha_noite` |
+| 113 | `$ cg_mostrar(ft_cg)` |
+| 115 | `show npc_roommate base_positive at center_zoom` |
+| 127 | `scene bg favor_praca_tarde` |
+| 132 | `$ cg_mostrar(ft_cg)` |
+| 134 | `show joice passeio_positive at g1_pe(980, 0.62)` |
+| 146 | `$ cg_mostrar(ft_cg)` |
+| 148 | `show joice passeio_positive at g1_pe(980, 0.62)` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 10 | `finais_desfecho` | `call encontro_antes_do_fim from _finais_encontro` |
+| 31 | `finais_desfecho` | `call finais_fala(fd_rota, fd_a) from _finais_fala_a` |
+| 33 | `finais_desfecho` | `call finais_pose_feliz(fd_rota) from _finais_pose_a` |
+| 35 | `finais_desfecho` | `call finais_fala(fd_rota, fd_b) from _finais_fala_b` |
+| 48 | `finais_desfecho` | `call finais_fala(fd_rota, fd_a) from _finais_fala_c` |
+| 73 | `finais_desfecho` | `call finais_fim_de_tarde(fd_vida) from _finais_fim_de_tarde` |
+| 76 | `finais_desfecho` | `call screen resumo_rota` |
+
+</details>
+
+<!-- story-docs:end -->

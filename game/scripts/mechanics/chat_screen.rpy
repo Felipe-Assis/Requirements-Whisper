@@ -134,10 +134,14 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                         fixed:
                             xysize (88, 88)
                             yalign 0.5
+                            if chat_contato_ativo == "joice" and namorando():
+                                add Solid("#e27a9f") xysize (96, 96) offset (-4, -4)
                             add Transform(rosto_vivo(retrato_atual), xysize=(88, 88), fit="contain") id "chat_retrato"
                             $ emote_celular = chat_emote(chat_contato_ativo)
                             if emote_celular is not None:
                                 add emote_celular pos (50, -16) id "chat_emote"
+                            if chat_contato_ativo == "joice" and namorando():
+                                add "gui/finais/coracao.png" xysize (40, 40) pos (60, 58) id "chat_coracao"
                         vbox:
                             yalign 0.5
                             spacing 2
@@ -156,11 +160,14 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                             id "chat_fechar"
                             action Return()
 
+                    if chat_contato_ativo == "joice" and encontro_situacao():
+                        use encontro_faixa
+
                     viewport:
                         style "chat_log_viewport"
                         style_prefix "nb"
                         id "chat_log"
-                        ysize (390 if maior else 420)
+                        ysize ((390 if maior else 420) - (76 if chat_contato_ativo == "joice" and encontro_situacao() else 0))
                         yadjustment chat_adj
                         draggable True
                         mousewheel True
@@ -241,6 +248,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 # --- LABEL EXEMPLO DE USO ---
 # --- LABEL GENÉRICO DE CHAT ---
 label chat_amigo:
+    $ joice_pontos_acertar()
     $ chat_abrir(amigo_selecionado)
     python:
         # Busca os dados do amigo selecionado

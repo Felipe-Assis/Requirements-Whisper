@@ -551,6 +551,11 @@ screen navigation():
 
         textbutton _("Preferências") action ShowMenu("preferences")
 
+        ## Só depois do primeiro final, para não anunciar nada a quem está começando.
+        if main_menu and finais_album_total()[0]:
+
+            textbutton _("Finais vistos") action Show("finais_album")
+
         if _in_replay:
 
             textbutton _("End Replay") action EndReplay(confirm=True)

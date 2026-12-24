@@ -244,6 +244,8 @@ testsuite catalogo_interacoes_capturas:
         $ decisao("rw_catalogo_d1", True)
         $ escritas["rw_catalogo"] = {"req": "Requisito de ensaio", "crit": "Criterio de ensaio", "checks": 1, "status": "confirmado"}
         run Jump("scene_epilogo_conquistas_final")
+        advance until screen "choice"
+        click "Agradecer e guardar o plano"
         advance until screen "epilogo_quarto"
         assert eval projeto_avaliar("saude")["status"] == "nao_avaliado"
         # O resumo é consulta do notebook no quarto final.
@@ -251,6 +253,10 @@ testsuite catalogo_interacoes_capturas:
         pause until screen "epilogo_painel"
         click id "epi_resumo"
         pause until screen "resumo_rota"
+        click id "retro_avancar"
+        pause 0.1
+        click id "retro_avancar"
+        pause until eval renpy.get_widget("resumo_rota", "resumo_registros") is not None
         assert eval "1 de 8" in renpy.get_widget("resumo_rota", "resumo_registros").text[0]
         assert eval len([a for a in route_achievements() if achievement_unlocked(a)]) == 1
         pause 0.3

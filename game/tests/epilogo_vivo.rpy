@@ -9,7 +9,7 @@ label rw_epi_quarto:
 testsuite epilogo_vivo:
     before testcase:
         python hide:
-            renpy._rw_epi_prefs = (persistent.texto_maior, persistent.rw_mural_foto)
+            renpy._rw_epi_prefs = (persistent.texto_maior, persistent.rw_mural_foto, persistent.rw_finais)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -17,7 +17,7 @@ testsuite epilogo_vivo:
     after testcase:
         $ autopiloto.desligar()
         python hide:
-            persistent.texto_maior, persistent.rw_mural_foto = renpy._rw_epi_prefs
+            persistent.texto_maior, persistent.rw_mural_foto, persistent.rw_finais = renpy._rw_epi_prefs
             del renpy._rw_epi_prefs
 
     # O piloto de ponta a ponta abre o resumo como consulta e ainda o lê.
@@ -140,6 +140,10 @@ testsuite epilogo_vivo:
         # O resumo abre como consulta e fecha sem encerrar o quarto.
         click id "epi_resumo"
         pause until screen "resumo_rota"
+        click id "retro_avancar"
+        pause 0.1
+        click id "retro_avancar"
+        pause until eval renpy.get_widget("resumo_rota", "resumo_registros") is not None
         assert eval "de 8 registros" in renpy.get_widget("resumo_rota", "resumo_registros").text[0]
         click id "resumo_continuar"
         pause until not screen "resumo_rota"
@@ -237,7 +241,9 @@ testsuite epilogo_vivo:
         if eval rw_dc_capturar:
             pause 0.3
             screenshot rw_insp.cap("epi_titulo", False)
-        # Painel e resumo não são obrigatórios: a cena vai direto ao quarto.
+        # Painel e demonstração não são obrigatórios; o desfecho e a retrospectiva passam com avanços.
+        advance until screen "choice"
+        click "Agradecer e guardar o plano"
         advance until screen "epilogo_quarto"
         assert not screen "epilogo_titulo"
         assert not screen "projeto_painel"
