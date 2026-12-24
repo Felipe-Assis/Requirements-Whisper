@@ -21,6 +21,19 @@ De onde vêm os pontos, sempre uma vez por acontecimento:
 
 As quatro últimas são novas. Uma partida salva antes disso recebe, ao carregar, o que já viveu.
 
+Afinidade no fim de cada semana, medida com o piloto na campanha inteira (`RW_AUTOPILOTO_JOICE` = conversas por semana):
+
+| Rota e jogador | S1 | S2 | S3 | S4 | S5 | Chega a 10 |
+|---|---:|---:|---:|---:|---:|---|
+| Saúde, todas as conversas | 4 | 7 | 9,5 | 10 | 10 | semana 4 |
+| Startup, todas as conversas | 5 | 7 | 9,5 | 10 | 10 | semana 4 |
+| Corporativo, todas as conversas | 5 | 7 | 9,5 | 10 | 10 | semana 4 |
+| Saúde, uma conversa por semana | 2 | 4 | 6,5 | 10 | 10 | semana 4 |
+| Startup, uma conversa por semana | 2 | 4 | 6,5 | 9,5 | 10 | semana 5 |
+| Corporativo, uma conversa por semana | 2 | 4 | 6,5 | 9,5 | 10 | semana 5 |
+
+O piloto também vai aos encontros e aceita favores com ela. Antes das quatro fontes novas, quem fazia tudo só chegava a 10 na semana 5, nas três rotas.
+
 ## O que o histórico muda
 
 | Parte | Regra |

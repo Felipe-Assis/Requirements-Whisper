@@ -10,6 +10,9 @@ Branch `romance-finais`, worktree próprio. Regras em [Ranking e finais](../../g
 | `71afe608` | Retrospectiva em seis quadros, desfecho, álbum e ícones das conquistas |
 | `09e6a623` | Convite aos 10 de afinidade, encontro, celular de quem namora |
 | `bda80fae` | 15 ilustrações e o desenho de Joice |
+| `3add12f4` | Fala visível durante as escolhas do encontro, medalhas alinhadas, convite sem rolagem, documentação |
+| `e8753989` | Convite, finais e retrospectiva citados nos guias |
+| `c7794837` | Fundo da retrospectiva mais escuro e a pizza da startup |
 
 ## Arquivos compartilhados tocados
 
