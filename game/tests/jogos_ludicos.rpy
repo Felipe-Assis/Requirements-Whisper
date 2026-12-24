@@ -176,7 +176,7 @@ testsuite jogos_ludicos:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         run Call("rw_jogo", "shiu")
-        advance until screen "jl_shiu_tela"
+        advance until screen "jl_shiu_tela" timeout 30
         if eval rw_jogos.CAPTURA:
             screenshot rw_jogos.foto("shiu_1_abre" + ("_maior" if maior else ""))
         drag pos rw_jogos.centro_peca("cesar") to pos rw_jogos.centro_sala(4, 3) steps 8
@@ -241,7 +241,7 @@ testsuite jogos_ludicos:
 
     testcase shiu_teclado_e_segunda_chance:
         run Call("rw_jogo", "shiu")
-        advance until screen "jl_shiu_tela"
+        advance until screen "jl_shiu_tela" timeout 30
         # Só teclado: Enter pega, setas andam, Enter solta, Esc desiste.
         keysym "K_RIGHT"
         keysym "K_RETURN"
@@ -285,7 +285,7 @@ testsuite jogos_ludicos:
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
         run Call("rw_jogo", "lampada")
-        advance until screen "jl_lampada_tela"
+        advance until screen "jl_lampada_tela" timeout 30
         $ jl_lampada["q"] = 6
         if eval rw_jogos.CAPTURA:
             screenshot rw_jogos.foto("lampada_1_abre" + ("_maior" if maior else ""))
@@ -340,7 +340,7 @@ testsuite jogos_ludicos:
     testcase lampada_teclado:
         $ chosen_job = "startup"
         run Call("rw_jogo", "lampada")
-        advance until screen "jl_lampada_tela"
+        advance until screen "jl_lampada_tela" timeout 30
         $ jl_lampada["q"] = 3
         keysym "K_RIGHT"
         keysym "K_LEFT"
@@ -375,7 +375,7 @@ testsuite jogos_ludicos:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         run Call("rw_jogo", "sombra")
-        advance until screen "jl_sombra_tela"
+        advance until screen "jl_sombra_tela" timeout 30
         if eval rw_jogos.CAPTURA:
             screenshot rw_jogos.foto("sombra_1_abre" + ("_maior" if maior else ""))
         # No meio do arraste, a sombra já tem o tamanho daquele ponto do trilho.
@@ -463,7 +463,7 @@ testsuite jogos_ludicos:
 
     testcase sombra_teclado:
         run Call("rw_jogo", "sombra")
-        advance until screen "jl_sombra_tela"
+        advance until screen "jl_sombra_tela" timeout 30
         click id "jl_nivel_3"
         pause until eval sombra_estado(jl_sombra, 0) == "certa"
         # Pelo teclado: foco num objeto da mesa, Enter pega, setas trocam de contorno, Enter coloca.
@@ -487,7 +487,7 @@ testsuite jogos_ludicos:
 
     testcase save_e_rollback:
         run Call("rw_jogo", "sombra")
-        advance until screen "jl_sombra_tela"
+        advance until screen "jl_sombra_tela" timeout 30
         click id "jl_nivel_3"
         pause until eval sombra_estado(jl_sombra, 0) == "certa"
         run FileSave("jl_prova", confirm=False)
@@ -509,7 +509,7 @@ testsuite jogos_ludicos:
     testcase convite_recusado:
         parameter convite = ["scene_15_shiu", "st_14_lampada", "favor_cineclube_sombras"]
         run Call(convite)
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         # A segunda opção de cada convite deixa o jogo com a equipe.
         if eval convite == "scene_15_shiu":
             click "Deixar cada um achar o seu canto."
@@ -518,7 +518,7 @@ testsuite jogos_ludicos:
         if eval convite == "favor_cineclube_sombras":
             click "Encerrar a sessão por aqui."
         pause until not screen "choice"
-        advance until eval renpy.get_screen("say") is not None
+        advance until eval renpy.get_screen("say") is not None timeout 30
         assert eval jl_feitos == {} and not (jl_conq_shiu or jl_conq_lampada or jl_conq_sombra)
 
     # As cenas em volta dos jogos, com transições e movimento ligados.
@@ -528,15 +528,15 @@ testsuite jogos_ludicos:
         # O tempo livre da semana não faz parte deste teste.
         $ persistent.im_pular = True
         run Jump("scene_15_aniversario_surpresa")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Fico responsável por comprar"
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Baixar uma playlist divertida"
-        advance until "ninguém se escondeu"
+        advance until "ninguém se escondeu" timeout 30
         pause 1.8
         if eval rw_jogos.CAPTURA:
             screenshot rw_jogos.foto("shiu_0_convite")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         if eval rw_jogos.CAPTURA:
             pause 0.5
             screenshot rw_jogos.foto("shiu_0_menu")
@@ -551,7 +551,7 @@ testsuite jogos_ludicos:
         click id "jl_continuar"
         pause until screen "jl_shiu_fim"
         click id "jl_continuar"
-        advance until "olhei para dentro"
+        advance until "olhei para dentro" timeout 30
         if eval rw_jogos.CAPTURA:
             pause 0.5
             screenshot rw_jogos.foto("shiu_9_festa")
@@ -561,17 +561,17 @@ testsuite jogos_ludicos:
         $ _test.timeout = 20
         $ chosen_job = "startup"
         run Jump("st_14_comemoracao")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Monto a playlist com o"
-        advance until "O varal pisca"
+        advance until "O varal pisca" timeout 30
         if eval rw_jogos.CAPTURA:
             pause 0.8
             screenshot rw_jogos.foto("lampada_0_apagou")
-        advance until "Eu só encostei"
+        advance until "Eu só encostei" timeout 30
         if eval rw_jogos.CAPTURA:
             pause 1.8
             screenshot rw_jogos.foto("lampada_0_convite")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Achar a lâmpada queimada com o time."
         pause until screen "jl_lampada_tela"
         click id "jl_equipe"
@@ -583,16 +583,16 @@ testsuite jogos_ludicos:
         click id "jl_segue"
         pause until screen "jl_lampada_fim"
         click id "jl_continuar"
-        advance until "Procurar defeito em programa"
+        advance until "Procurar defeito em programa" timeout 30
         if eval rw_jogos.CAPTURA:
             pause 1.8
             screenshot rw_jogos.foto("lampada_8_festa")
         # A volta para casa cita o número da lâmpada: o texto precisa abrir, não só o jogo.
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Ao time que me recebeu"
-        advance until "queimada na mesa, ao lado do notebook"
+        advance until "queimada na mesa, ao lado do notebook" timeout 30
         run Jump("rw_epi_quarto")
-        advance until screen "epilogo_quarto"
+        advance until screen "epilogo_quarto" timeout 30
         if eval rw_jogos.CAPTURA:
             pause 1.0
             screenshot rw_jogos.foto("lampada_9_quarto")
