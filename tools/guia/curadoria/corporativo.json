@@ -252,7 +252,7 @@
         "O celular vibra: Kauã mandou a foto do comentário 'NAO MEXER - JT 2010' numa moldura dourada, com uma plaquinha 'Patrimônio tombado'. Ele já mandou imprimir, e na segunda o quadro vai para a parede, ao lado do calendário da Ingrid. Antes de dormir, você abre a lista de contatos para ver quem ainda está online."
       ],
       "quadros": [
-        {"quadro": "00444", "legenda": "No quarto, você repassa o que descobriu na semana."},
+        {"quadro": "corporativo/00444", "legenda": "No quarto, você repassa o que descobriu na semana."},
         {"quadro": "corporativo/00448", "legenda": "As anotações da entrevista: o episódio do Wellington, os 18% e as quatro colunas."},
         {"quadro": "corporativo/00454", "legenda": "Kauã mandou uma foto do comentário na moldura, e você pensa na resposta."},
         {"quadro": "corporativo/00455", "legenda": "Kauã não resiste a mais uma piada sobre o tombamento."},
@@ -380,7 +380,7 @@
         "Você escreve na primeira página da semana três perguntas para usar em qualquer requisito: falta alguma coisa? Tem duas leituras? Briga com outra regra? À noite, Jorge manda no grupo da equipe uma foto do lançamento do SGC, em 2008, e comenta o cabelo que tinha na época. A semana pesou, mas foi boa, e você abre os contatos para ver quem ainda está acordado."
       ],
       "quadros": [
-        {"quadro": "00689", "legenda": "Em casa, você reabre o rascunho que escreveu na quinta."},
+        {"quadro": "corporativo/00689", "legenda": "Em casa, você reabre o rascunho que escreveu na quinta."},
         {"quadro": "corporativo/00693", "legenda": "No quarto, você resume a semana em três perguntas sobre requisitos."},
         {"quadro": "corporativo/00700", "legenda": "Jorge mandou uma foto de 2008 no grupo, e você decide o que responder."},
         {"quadro": "corporativo/00701", "legenda": "Jorge responde na hora, com mais histórias da foto."},
@@ -572,31 +572,31 @@
       ],
       "quadros": [
         {
-          "quadro": "01106",
+          "quadro": "corporativo/01106",
           "legenda": "Quatro mil nomes saíram desde as 3h40."
         },
         {
-          "quadro": "01110",
+          "quadro": "corporativo/01110",
           "legenda": "Jorge segura a pressa de Kauã pelo telefone."
         },
         {
-          "quadro": "01113",
+          "quadro": "corporativo/01113",
           "legenda": "Você distribui as tarefas da primeira hora."
         },
         {
-          "quadro": "01115",
+          "quadro": "corporativo/01115",
           "legenda": "Edson confirma que não ligou para ninguém."
         },
         {
-          "quadro": "01131",
+          "quadro": "corporativo/01131",
           "legenda": "Valéria pergunta o que dizer, e para quem."
         },
         {
-          "quadro": "01145",
+          "quadro": "corporativo/01145",
           "legenda": "A regra precisa funcionar às três da manhã."
         },
         {
-          "quadro": "01150",
+          "quadro": "corporativo/01150",
           "legenda": "Sem confirmação, o chamado espera."
         }
       ],

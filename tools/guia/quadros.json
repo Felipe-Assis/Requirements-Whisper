@@ -3914,31 +3914,31 @@
  },
  "favor-convite_joice-2": {
   "arquivo": "game/story/favores/22_um_convite.rpy",
-  "linha": 54,
+  "linha": 65,
   "hora": "21:30",
   "quem": "Joice",
   "fala": "(mensagem) Pera. Um encontro ENCONTRO? 😅 Topo!",
   "cena": {
-   "joice": "portrait",
-   "bg": "quarto_noite"
+   "bg": "quarto_noite",
+   "joice": "portrait"
   },
   "percurso": "convite"
  },
  "favor-convite_joice-3": {
   "arquivo": "game/story/favores/22_um_convite.rpy",
-  "linha": 229,
+  "linha": 253,
   "hora": "16:50",
   "quem": "Joice",
   "fala": "Defendi o banco com a minha vida. Um senhor quase ganhou de mim. Café?",
   "cena": {
-   "joice": "passeio_neutral",
-   "bg": "favor_praca_tarde"
+   "bg": "favor_praca_tarde",
+   "joice": "passeio_neutral"
   },
   "percurso": "convite"
  },
  "favor-convite_joice-4": {
   "arquivo": "game/story/favores/22_um_convite.rpy",
-  "linha": 150,
+  "linha": 168,
   "hora": "16:50",
   "quem": "Joice",
   "fala": "Vou com a que sobrou: eu gosto de você, Ana. Não é só de ter você por perto. É de você.",

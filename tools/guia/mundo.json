@@ -829,10 +829,10 @@
       "ambulatorio": [
        "doutora_2"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -932,10 +932,10 @@
       "ambulatorio": [
        "doutora_2"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -987,10 +987,10 @@
       "servidores": [
        "developer_security"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -1041,10 +1041,10 @@
       "servidores": [
        "developer_security"
       ],
-      "joice_passeio": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_passeio": [
        "joice"
       ]
      },
@@ -1097,10 +1097,10 @@
       "servidores": [
        "developer_security"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -2316,10 +2316,10 @@
        "st_estudante",
        "st_qualidade"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -2437,10 +2437,10 @@
        "st_estudante",
        "st_qualidade"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -2503,10 +2503,10 @@
       "aceleradora": [
        "st_ceo"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -2578,10 +2578,10 @@
       "aceleradora": [
        "st_ceo"
       ],
-      "joice_passeio": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_passeio": [
        "joice"
       ]
      },
@@ -2644,10 +2644,10 @@
       "aceleradora": [
        "st_ceo"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -3853,10 +3853,10 @@
       "arquivo": [
        "co_legado"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -3937,10 +3937,10 @@
       "sala_cab": [
        "co_qualidade"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -3984,10 +3984,10 @@
       "sala_cab": [
        "co_qualidade"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },
@@ -4034,10 +4034,10 @@
       "servidores": [
        "co_qualidade"
       ],
-      "joice_passeio": [
+      "joice_campus": [
        "joice"
       ],
-      "joice_campus": [
+      "joice_passeio": [
        "joice"
       ]
      },
@@ -4075,10 +4075,10 @@
       "arquivo": [
        "co_legado"
       ],
-      "joice_campus": [
+      "joice_casa": [
        "joice"
       ],
-      "joice_casa": [
+      "joice_campus": [
        "joice"
       ]
      },

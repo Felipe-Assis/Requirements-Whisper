@@ -431,7 +431,7 @@
       ],
       "quadros": [
         {
-          "quadro": "00417", "legenda": "Em casa, você confere as anotações da semana."
+          "quadro": "startup/00417", "legenda": "Em casa, você confere as anotações da semana."
         },
         {
           "quadro": "startup/00398",
@@ -637,7 +637,7 @@
       ],
       "quadros": [
         {
-          "quadro": "00662", "legenda": "Sexta à noite, uma frase da Lorena volta à cabeça."
+          "quadro": "startup/00662", "legenda": "Sexta à noite, uma frase da Lorena volta à cabeça."
         },
         {
           "quadro": "startup/00664",
@@ -917,27 +917,27 @@
       ],
       "quadros": [
         {
-          "quadro": "01193",
+          "quadro": "startup/01193",
           "legenda": "Vinícius mostra o “Caiu?” com orgulho."
         },
         {
-          "quadro": "01204",
+          "quadro": "startup/01204",
           "legenda": "Davi aperta um botão e vê o telefone de todo mundo."
         },
         {
-          "quadro": "01208",
+          "quadro": "startup/01208",
           "legenda": "No alto da tela, duzentos e doze inscritos."
         },
         {
-          "quadro": "01210",
+          "quadro": "startup/01210",
           "legenda": "A lista está aberta. O que vem primeiro?"
         },
         {
-          "quadro": "01226",
+          "quadro": "startup/01226",
           "legenda": "Com Tainá, Vinícius escolhe o que dizer às pessoas."
         },
         {
-          "quadro": "01230",
+          "quadro": "startup/01230",
           "legenda": "A ideia vira um pedido na lista."
         }
       ],

@@ -61,9 +61,9 @@
       ],
       "quadros": [
         {"quadro": "saude/00145", "legenda": "O quarto da república, já de noite, depois do primeiro dia."},
-        {"quadro": "00148", "legenda": "O caderno de anotações aparece na tela."},
+        {"quadro": "saude/00148", "legenda": "O caderno de anotações aparece na tela."},
         {"quadro": "saude/00150", "legenda": "As anotações da primeira semana ficam registradas no notebook."},
-        {"quadro": "00154", "legenda": "Emily manda uma mensagem e oferece ajuda."},
+        {"quadro": "saude/00154", "legenda": "Emily manda uma mensagem e oferece ajuda."},
         {"quadro": "saude/00157", "legenda": "A lista de contatos mostra quem do time você já conhece."},
         {"quadro": "saude/00160", "legenda": "Na cozinha, Rafa quer saber do seu dia."}
       ],
@@ -81,7 +81,7 @@
         "Um café ajuda a segurar a pressa, e você pode levar um para ela também."
       ],
       "quadros": [
-        {"quadro": "00187", "legenda": "O dia começa corrido, no ponto de ônibus."},
+        {"quadro": "saude/00187", "legenda": "O dia começa corrido, no ponto de ônibus."},
         {"quadro": "saude/00187", "legenda": "Você chega ao escritório e Emily já está de pé."},
         {"quadro": "saude/00190", "legenda": "Ela olha o relógio, mas dá a chance de você explicar."},
         {"quadro": "saude/00191", "legenda": "É hora de decidir o que dizer sobre o atraso."},
@@ -411,27 +411,27 @@
       ],
       "quadros": [
         {
-          "quadro": "01008",
+          "quadro": "saude/01008",
           "legenda": "A Dra. Nathalia conta a novidade pela chamada."
         },
         {
-          "quadro": "01012",
+          "quadro": "saude/01012",
           "legenda": "Joseph faz a pergunta que muda o assunto."
         },
         {
-          "quadro": "01024",
+          "quadro": "saude/01024",
           "legenda": "Na ficha inventada, tapar o nome não basta."
         },
         {
-          "quadro": "01026",
+          "quadro": "saude/01026",
           "legenda": "Antes de comparar ferramentas, para onde vai o texto?"
         },
         {
-          "quadro": "01031",
+          "quadro": "saude/01031",
           "legenda": "Ela tem grupo às cinco e precisa de uma resposta para hoje."
         },
         {
-          "quadro": "01045",
+          "quadro": "saude/01045",
           "legenda": "O pedido entra na lista, sem mudar a entrega do mês."
         }
       ],
