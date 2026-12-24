@@ -464,6 +464,8 @@ testsuite rede:
         $ rede_acende("registro")
         $ renpy.show_screen("rw_rede_marco")
         $ renpy.restart_interaction()
+        # O save guarda o começo da interação: salvar antes de o marco fechá-la perderia a camada.
+        pause until eval renpy.get_screen("rw_rede_marco") is None and renpy.get_screen("rede_tela") is not None timeout 15
         pause until eval rede["registro"] and RedeMundo.atual is not None
         run FileSave("rw_rede", confirm=False)
         pause 0.3
@@ -471,7 +473,7 @@ testsuite rede:
         run FileLoad("rw_rede", confirm=False)
         pause until screen "rede_tela"
         # A tela de antes de carregar ainda conta como aberta: espere o estado voltar.
-        pause until eval rede["registro"]
+        pause until eval rede["registro"] timeout 15
         assert eval rede["registro"] and rede["sala"] == 3 and RedeMundo.pausa
         # O mundo é outro, montado a partir do estado carregado.
         assert eval RedeMundo.pega().estado is rede
