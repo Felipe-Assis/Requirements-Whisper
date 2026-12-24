@@ -13,9 +13,31 @@ Branch `romance-finais`, worktree próprio. Regras em [Ranking e finais](../../g
 | `3add12f4` | Fala visível durante as escolhas do encontro, medalhas alinhadas, convite sem rolagem, documentação |
 | `e8753989` | Convite, finais e retrospectiva citados nos guias |
 | `c7794837` | Fundo da retrospectiva mais escuro e a pizza da startup |
+| `57cd7454` | Semana em que a afinidade chega a 10, medida por rota |
+| `d8956c8a` | Teste do desenho na parede do quarto |
 
 ## Arquivos compartilhados tocados
 
 `screens.rpy`, `story/joice.rpy` (duas chamadas no fim das semanas 7 e 8), `data/cgs.rpy`, `data/favores.rpy`, `data/favores_historias.rpy`, `data/favores_mundo.rpy`, `data/audio_voice_cues.json`, `logic/chat_roteiro.rpy`, `logic/favores_mundo.rpy`, `chat_screen.rpy`, `contacts_screen.rpy`, `favores_screen.rpy`, `hud_faixa.rpy`, `intermissao_fluxo.rpy`, `mapa_screen.rpy`, `epilogo_vivo.rpy`, `scene_epilogo_conquistas_final.rpy` e os testes que passam pelo resumo do epílogo.
 
 Na junção, `story/joice.rpy` pode bater com `joice-composicao`: ficam as duas mudanças. As chamadas `namoro_palmeiras` e `namoro_brinde` só entram para quem namora.
+
+## Testado
+
+Lint limpo, 745 testes Python e, no jogo: `finais`, `finais_telas`, `namoro`, `namoro_lugares`, epílogo, conquistas, contatos, chat, celular, Joice (três suítes), encontros da semana 7, autosave, interface, retomada, favores (três suítes), quarto, `cgs`, rotas, mecânicas, faixa do HUD, intermissões, laço de amizade e elenco. O piloto automático fez seis campanhas completas, duas por rota, sem erro nem cena faltando.
+
+`direcao_cena` falha em `demo_day_telao_e_despedida` e `saude_volta_de_onibus`: o teste não responde a escolhas que já existiam em `evolucao_vinicius.rpy` e `scene_21_avaliacao_final.rpy`. Este lote não mexe nesses arquivos nem na suíte.
+
+## Sem verificar
+
+Som de ouvido; ritmo das animações por uma pessoa; saves gravados em versões anteriores, abertos de verdade (há só o teste sem os campos novos); tradução para o inglês; junção com `joice-composicao`.
+
+## Aprendizados
+
+- `renpy.display_menu` depois de uma fala comum mostra a caixa vazia. Repetir a fala com `renpy.say(..., interact=False)` antes do menu, ou pôr a fala dentro do `menu`.
+- `grid min(3, n) (n + 2) // 3` é lido como uma chamada só. Calcular colunas e linhas em `$` antes.
+- `hbox` com `box_wrap` espalha a última linha incompleta. Para medalhas em colunas, `grid` com `allow_underfull`.
+- Uma conversa por cena e meio ponto por encontro não levam a 10 antes da semana 5. Medir com o piloto antes de escolher um limiar.
+- Ilustração de comemoração muda por rota: a frase que a acompanha também precisa mudar (bolo na saúde e no corporativo, pizza na startup).
+- Ilustração com roupa fixa só serve ao encontro daquela roupa. O “sim” tem três versões.
+- Captura de teste repetida no mesmo nome vira comparação de pixels. Usar `--overwrite-screenshots`.

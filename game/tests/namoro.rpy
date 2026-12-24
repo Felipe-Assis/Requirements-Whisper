@@ -313,9 +313,7 @@ testsuite namoro:
         assert eval namoro_reacoes_vistas == ["bom_dia", "equipe", "entrega"]
 
     testcase desenho_na_parede_do_quarto:
-        $ rw_namoro.base("startup")
-        $ rw_namoro.historico("presente")
-        $ favor_aceitar("convite_joice")
+        $ rw_namoro.preparar("startup", "presente")
         $ favor_entregar("convite_joice", "convite_desenho")
         assert eval favor_item_destino("convite_desenho", "quarto")
         $ renpy.pop_call()

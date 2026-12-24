@@ -353,7 +353,7 @@ label namoro_equipe:
         show co_mentora neutral at corp_pos(1180, 0.62)
     with dissolve
     "{i}No fim do expediente, com as telas já desligando.{/i}"
-    call finais_fala(ne_rota, ne_a) from _namoro_equipe_a
+    $ renpy.say({"saude": developer_requirements, "startup": st_mentora}.get(ne_rota, co_mentora), "[ne_a]", interact=False)
     menu (tipo="conversa"):
         "Contar que você está namorando a [NOME_JOICE]":
             pass

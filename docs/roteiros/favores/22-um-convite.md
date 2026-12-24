@@ -217,7 +217,6 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 300 | `namoro_fim_de_semana` | `call namoro_bom_dia from _namoro_bom_dia` |
 | 302 | `namoro_fim_de_semana` | `call namoro_equipe from _namoro_equipe` |
 | 314 | `namoro_bom_dia` | `call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem` |
-| 356 | `namoro_equipe` | `call finais_fala(ne_rota, ne_a) from _namoro_equipe_a` |
 | 362 | `namoro_equipe` | `call finais_pose_feliz(ne_rota) from _namoro_equipe_pose` |
 | 363 | `namoro_equipe` | `call finais_fala(ne_rota, ne_b) from _namoro_equipe_b` |
 | 378 | `namoro_apoio_entrega` | `call mensagem_recebida_entrada("joice") from _namoro_apoio_mensagem` |
