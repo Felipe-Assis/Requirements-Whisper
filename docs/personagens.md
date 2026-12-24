@@ -242,7 +242,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 
 - “Não me deixa fechar isso. Tenho a impressão de que, se eu fechar, piora.” (evo-final · game/story/favores/17_versoes_joice.rpy:29)
 - “(mensagem) Eu nunca abri. E só anoto gasto quando já me arrependi dele. Sirvo?” (evo-final · game/story/joice_projetos.rpy:33)
-- “Quebrar de propósito, com autorização? Vamos. O pão eu já tenho.” (ext-favores · game/story/favores/18_conta_sopa.rpy:599)
+- “Quebrar de propósito, com autorização? Quero ver. Você testa com jeito ou com raiva?” (ext-favores · game/story/favores/18_conta_sopa.rpy:706)
 - “(áudio) Aí a caloura perguntou: e se a linha arrebentar no dois? Eu ia dizer que não arrebenta. Arrebentou enquanto eu falava.” (ext-celular · game/story/joice_celular.rpy:42)
 - “(mensagem) Avisei que tem alfinete. Ela disse que toma cuidado ao sentar.” (ext-celular · game/story/joice_celular.rpy:205)
 
@@ -542,8 +542,8 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 
 - “Pequena com sete pessoas.” (main · game/story/favores/05_jantar.rpy:26)
 - “Eu já fiz isso e saí de um filme muito diferente. O cartaz sabia guardar segredo.” (main · game/story/intermissoes/convivencia.rpy:145)
-- “Escreve comigo. Se eu escrever sozinho, sai um pedido de desculpas e no fim eu ofereço sobremesa.” (ext-favores · game/story/favores/18_conta_sopa.rpy:464)
-- “Domingo eu vou lá. Levo a sopa pronta e conto os pratos antes.” (ext-favores · game/story/favores/18_conta_sopa.rpy:833)
+- “Escreve comigo. Se eu escrever sozinho, sai um pedido de desculpas e no fim eu ofereço sobremesa.” (ext-favores · game/story/favores/18_conta_sopa.rpy:466)
+- “Domingo eu vou lá. Levo a sopa pronta e conto os pratos antes.” (ext-favores · game/story/favores/18_conta_sopa.rpy:868)
 
 **Direção inferida** — Começa confiante, trava nos números. Humor às próprias custas. Admite o erro e pede para escrever junto.
 
@@ -558,7 +558,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 - “Você tem uma hora? Me diz o que topa fazer antes de eu te entregar uma faca.” (main · game/story/favores/05_jantar.rpy:31)
 - “Posso pedir que lave a tábua?” (main · game/story/favores/05_jantar.rpy:98)
 - “Planejar já ajuda. A comida a gente combina antes.” (main · game/story/favores/05_jantar.rpy:171)
-- “Eu já briguei com a cozinha inteira por um pote sem nome. Era meu. Pode falar.” (ext-favores · game/story/favores/18_conta_sopa.rpy:526)
+- “Eu já briguei com a cozinha inteira por um pote sem nome. Era meu. Pode falar.” (ext-favores · game/story/favores/18_conta_sopa.rpy:534)
 - “E você, está passeando ou atravessando a praça no caminho de outra tarefa? Pode me dar a resposta honesta.” (main · game/story/intermissoes/convivencia.rpy:301)
 
 **Direção inferida** — Perguntas curtas, humor afiado. Contesta perguntando quem foi avisado. Pede uma tarefa definida antes de passar a faca.

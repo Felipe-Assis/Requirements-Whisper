@@ -3631,7 +3631,7 @@
  },
  "favor-conta_sopa-4": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 640,
+  "linha": 668,
   "hora": "18:15",
   "quem": null,
   "fala": "As quatro linhas estão dentro da soma. No pão, em vez de um número, está escrito: 60 reais.",
@@ -3647,7 +3647,7 @@
  },
  "favor-conta_sopa-5": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 706,
+  "linha": 733,
   "hora": "18:15",
   "quem": "Guto",
   "fala": "Ela reclamou! Olha, ficou vermelha! Que orgulho.",
@@ -3663,7 +3663,7 @@
  },
  "favor-conta_sopa-6": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 805,
+  "linha": 840,
   "hora": "16:50",
   "quem": "Guto",
   "fala": "Fiz uma coisa ontem. Liguei para a minha avó e perguntei se ela jantou. Não se deu. Se ela jantou.",

@@ -30,6 +30,12 @@ init python:
         if etapa != "preparar":
             favor_iniciar(favor)
 
+    def rw_tr_com_joice(etapa):
+        """Joice nesta visita da sopa: pelo convite ou, na última, por já ter vindo antes."""
+        rw_tr_menu.prefere = tuple(RW_TR_JOICE_VEM.values())
+        if etapa == "continuidade":
+            favor_escolher("conta_sopa", "joice_preparar", True)
+
     def rw_tr_limpo():
         """Voltou ao lugar de antes: fundo, câmera, pessoas, objetos e telas. A avaliação não mudou."""
         return (tuple(renpy.get_attributes("bg") or ()) == rw_trio_dados["bg"] and not cam_ativo
@@ -47,7 +53,7 @@ init python:
     RW_TR_TODOS = "(nenhum menu tem este texto)"
     rw_tr_menu = types.SimpleNamespace(alvo=None, vistos=[], prefere=())
     # O convite que faz Joice ir à cozinha, na primeira e na segunda visita.
-    RW_TR_JOICE_VEM = {"preparar": "Escrever para Joice que Guto", "retorno": "Falta alguém que não fez"}
+    RW_TR_JOICE_VEM = {"preparar": "Escrever para Joice que Guto", "retorno": "Quem olha de fora ajuda"}
 
     def rw_tr_opcoes():
         menu = renpy.get_screen("choice")
@@ -179,14 +185,89 @@ testsuite favores_joice_trio:
         advance until eval rw_tr_fala in (_last_say_what or "")
         assert eval (repr(aprendizagem), repr(registros)) == rw_trio_dados["avaliacao"]
 
+    # Na sopa, o que Joice pergunta ou responde quando está é de Lia quando ela não vem.
+    # Cada caso: etapa, semana, resposta, chave, valor e quem reage, com que fala, com Joice e sem ela.
+    testcase respostas_da_sopa_com_e_sem_joice:
+        parameter com_joice = [True, False]
+        parameter caso = [
+            ("preparar", 4, "Já. E ainda disse", "pagou", "sim", ("joice", "Somos três, então"), ("favor_lia", "Três no clube")),
+            ("preparar", 4, "Não. Eu cobro", "pagou", "cobro", ("favor_guto", "Com figurinha!"), ("favor_guto", "Com figurinha!")),
+            ("preparar", 4, "Prefiro responder longe", "pagou", "depois", ("joice", "Resposta aceita"), ("favor_lia", "Pergunta na cozinha")),
+            ("preparar", 4, "Do mesmo jeito", "acerto", "grupo", ("favor_guto", "Trinta reais"), ("favor_guto", "Trinta reais")),
+            ("preparar", 4, "Por mensagem", "acerto", "mensagem", ("favor_guto", "Escreve comigo"), ("favor_guto", "Escreve comigo")),
+            ("retorno", 5, "Deixar só o Guto", "trava", "so_guto", ("joice", "quem vai perceber?"), ("favor_lia", "quem fica sabendo?")),
+            ("retorno", 5, "Com jeito", "testa", "jeito", ("joice", "É o pior tipo"), ("favor_lia", "O pior tipo")),
+            ("retorno", 5, "Com raiva", "testa", "raiva", ("favor_guto", "Vai com calma"), ("favor_guto", "Vai com calma")),
+            ("continuidade", 6, "A fórmula explicada", "regra", "formula", ("joice", "continuo sem saber quem paga"), ("favor_lia", "Quem paga continua em segredo")),
+            ("continuidade", 6, "Tenho. Acho que ligo", "ligacao", "hoje", ("favor_guto", "Pergunta o que a pessoa comeu"), ("favor_guto", "Pergunta o que a pessoa comeu")),
+            ("continuidade", 6, "Liguei ontem", "ligacao", "ontem", ("joice", "Uma hora sobre nada"), ("favor_lia", "Uma hora sobre nada")),
+            ("continuidade", 6, "Mandei uma figurinha", "ligacao", "figurinha", ("favor_guto", "Conta como entrada"), ("favor_guto", "Conta como entrada")),
+        ]
+        $ rw_tr_texto, rw_tr_chave, rw_tr_valor = caso[2:5]
+        $ rw_tr_quem, rw_tr_fala = caso[5] if com_joice else caso[6]
+        $ rw_tr_montar("conta_sopa", *caso[:2])
+        if eval com_joice:
+            $ rw_tr_com_joice(caso[0])
+        run Jump("rw_trio")
+        $ rw_tr_esperar(rw_tr_texto)
+        advance until eval rw_tr_no_menu(rw_tr_texto)
+        assert eval sopa_com_joice(caso[0]) == com_joice
+        click expression rw_tr_texto
+        assert eval favor_historia_valor("conta_sopa", rw_tr_chave) == rw_tr_valor
+        advance until eval rw_tr_fala in (_last_say_what or "")
+        assert eval _last_say_who == rw_tr_quem
+        $ rw_tr_esperar(RW_TR_TODOS)
+        advance until "Depois da cena."
+        assert eval rw_tr_limpo()
+
+    # Falas curtas que lembram o que quem joga fez antes: no jantar, no convite a Joice, na resposta do
+    # "pagou" e na sopa que pediu. Cada caso: etapa, semana, escolhas, Joice vem agora e a fala esperada.
+    testcase sopa_lembra_do_que_quem_joga_fez:
+        parameter caso = [
+            ("preparar", 4, {"jantar": {"tarefa": "lavar"}}, False, "favor_lia", "hoje não tem louça para você"),
+            ("preparar", 4, {"jantar": {"tarefa": "mesa"}}, False, "favor_lia", "Hoje você não precisa pôr a mesa"),
+            ("preparar", 4, {}, False, "favor_lia", "Guto, quem foi que não avisaram"),
+            ("retorno", 5, {"conta_sopa": {"convite_joice": "vago"}}, True, "joice", "Da outra vez era urgente"),
+            ("retorno", 5, {"conta_sopa": {"convite_joice": "claro", "joice_preparar": True}}, True, "joice", "saí de lá refazendo as minhas"),
+            ("retorno", 5, {"conta_sopa": {"convite_joice": "nenhum"}}, True, "joice", "Pão quentinho"),
+            ("retorno", 5, {"conta_sopa": {"pagou": "cobro"}}, False, "favor_guto", "E eu cobrei com a sua figurinha"),
+            ("retorno", 5, {"conta_sopa": {"pagou": "sim"}}, False, "favor_guto", "Lembrei de você na hora de mandar"),
+            ("retorno", 5, {"conta_sopa": {"pagou": "depois"}}, False, "favor_guto", "longe da panela"),
+            ("retorno", 5, {"conta_sopa": {"joice_preparar": True}}, True, "favor_lia", "A mesma mesa da outra vez"),
+            ("retorno", 5, {"conta_sopa": {"joice_preparar": True}}, False, "favor_lia", "Sem a Joice, o pão é o do armário"),
+            ("continuidade", 6, {"conta_sopa": {"sopa": "ervilha"}}, False, "favor_guto", "A sua ervilha acabou"),
+            ("continuidade", 6, {"conta_sopa": {"sopa": "abobora"}}, False, "favor_guto", "A sua abóbora acabou"),
+            ("continuidade", 6, {"conta_sopa": {"sopa": "queijo"}}, False, "favor_guto", "o queijo foi primeiro"),
+        ]
+        $ rw_tr_montar("conta_sopa", *caso[:2])
+        $ guto_joice_apresentados = lia_joice_apresentadas = bool(caso[2].get("conta_sopa", {}).get("joice_preparar"))
+        python:
+            for rw_f, rw_escolhas in caso[2].items():
+                favor_iniciar(rw_f)
+                for rw_c, rw_v in rw_escolhas.items():
+                    favor_escolher(rw_f, rw_c, rw_v)
+        $ rw_tr_menu.prefere = tuple(RW_TR_JOICE_VEM.values()) if caso[3] else ()
+        $ rw_tr_fala = caso[5]
+        run Jump("rw_trio")
+        $ rw_tr_esperar(RW_TR_TODOS)
+        advance until eval rw_tr_fala in (_last_say_what or "")
+        assert eval _last_say_who == caso[4]
+        advance until "Depois da cena."
+        assert eval rw_tr_limpo()
+
     testcase cada_etapa_pergunta_ao_jogador:
         # Fora convite, lembrança e visita, toda etapa tem um menu de resposta a uma pergunta de alguém.
-        parameter etapa = [(f, e, s) for f in ("conta_sopa", "camisas", "plaquinha") for e, s in (("preparar", 4), ("retorno", 5), ("continuidade", 6))]
-        $ rw_tr_montar(*etapa)
+        # O último valor é Joice na sopa; nos outros dois favores ela já faz parte.
+        parameter etapa = [(f, e, s, j) for f in ("conta_sopa", "camisas", "plaquinha") for e, s in (("preparar", 4), ("retorno", 5), ("continuidade", 6))
+                           for j in ((False, True) if f == "conta_sopa" else (False,))]
+        $ rw_tr_montar(*etapa[:3])
+        if eval etapa[3]:
+            $ rw_tr_com_joice(etapa[1])
         $ rw_tr_esperar(RW_TR_TODOS)
         run Jump("rw_trio")
         advance until "Depois da cena."
         assert eval rw_tr_perguntas() >= 2
+        assert eval etapa[0] != "conta_sopa" or sopa_com_joice(etapa[1]) == etapa[3]
         assert eval (repr(aprendizagem), repr(registros)) == rw_trio_dados["avaliacao"]
 
     testcase joice_entra_quando_e_chamada:

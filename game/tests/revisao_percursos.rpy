@@ -53,7 +53,7 @@ init 999 python in rw_percursos:
             forcar=["Aceitar este favor", "Quero conferir uma janela", "Aceitar a lembrança",
                     "Aceitar combinar uma visita", "Ajudo. Futebol", "Pode usar meu nome",
                     # Joice só na segunda visita da sopa: o guia mostra a mesa com e sem ela.
-                    "Falta alguém que não fez"])
+                    "Quem olha de fora ajuda"])
 
     def encerrar():
         global ativo

@@ -1514,28 +1514,28 @@
     "text": "O queijo! Ele era inocente esse tempo todo. Quinta ele volta, com pedido de desculpas.",
     "reaction": "risada_contida",
     "reason": "Festeja a volta do queijo.",
-    "source": "game/story/favores/18_conta_sopa.rpy:727"
+    "source": "game/story/favores/18_conta_sopa.rpy:754"
   },
   {
     "character": "favor_guto",
     "text": "Ela reclamou! Olha, ficou vermelha! Que orgulho.",
     "reaction": "risada_curta",
     "reason": "Festeja o aviso da planilha.",
-    "source": "game/story/favores/18_conta_sopa.rpy:706"
+    "source": "game/story/favores/18_conta_sopa.rpy:733"
   },
   {
     "character": "joice",
     "text": "E você? Tem alguém para quem está devendo uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
-    "source": "game/story/favores/18_conta_sopa.rpy:810"
+    "source": "game/story/favores/18_conta_sopa.rpy:845"
   },
   {
     "character": "npc_roommate",
     "text": "O que tem de errado? Está em português.",
     "reaction": "duvida",
     "reason": "Rafa não vê o problema.",
-    "source": "game/story/favores/18_conta_sopa.rpy:642"
+    "source": "game/story/favores/18_conta_sopa.rpy:670"
   },
   {
     "character": "favor_lia",
@@ -1549,21 +1549,21 @@
     "text": "Se está escrito, ninguém me pergunta. Gostei, [player_name].",
     "reaction": "concordancia",
     "reason": "Aprova a regra escrita.",
-    "source": "game/story/favores/18_conta_sopa.rpy:785"
+    "source": "game/story/favores/18_conta_sopa.rpy:820"
   },
   {
     "character": "favor_lia",
     "text": "E você? Tem alguém esperando uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
-    "source": "game/story/favores/18_conta_sopa.rpy:822"
+    "source": "game/story/favores/18_conta_sopa.rpy:857"
   },
   {
     "character": "joice",
-    "text": "Quebrar de propósito, com autorização? Vamos. O pão eu já tenho.",
+    "text": "Quebrar de propósito, com autorização? Quero ver. Você testa com jeito ou com raiva?",
     "reaction": "risadinha",
     "reason": "Topa a brincadeira na hora.",
-    "source": "game/story/favores/18_conta_sopa.rpy:599"
+    "source": "game/story/favores/18_conta_sopa.rpy:706"
   },
   {
     "character": "joice",

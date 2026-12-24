@@ -57,6 +57,24 @@
   "prompt": "EDIÇÃO DE LUZ da imagem 1, ilustração 16:9 de visual novel: a MESMA cena, agora À NOITE. A imagem 2 é outra ilustração do mesmo lugar à noite e serve só para copiar a luz e as cores: céu escuro na janela, prédios com janelas acesas, sem raios de sol na mesa, luz quente das lâmpadas da cozinha. Não copie as pessoas nem as poses da imagem 2. TODO O DESENHO da imagem 1 fica igual, traço por traço: as mesmas pessoas nos mesmos lugares, os rostos, as expressões, a direção dos olhares, os corpos, as mãos, os cabelos, as roupas, as folhas, as tigelas, a cesta de pães e o enquadramento. Rostos bem legíveis, sem escurecer demais. Sem texto."
  },
  {
+  "id": "sopa_lia_folha",
+  "refs": [
+   "sopa_lia_joice",
+   "game/images/characters/favor_lia/portrait.png",
+   "game/images/characters/joice/portrait.png",
+   "game/images/cgs/favor_conta_sopa.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, ilustração 16:9 de visual novel. Mude SOMENTE quem está com a folha da conta. Lia, a moça do meio (trança castanha sobre o ombro, argolas douradas, camiseta terracota e avental creme), agora segura com uma mão a folha que estava com a moça da direita: a folha fica de pé ao lado do rosto dela, à direita dela na imagem, virada para nós, sem cobrir o rosto dela nem o de ninguém; o outro antebraço continua apoiado na mesa. O rosto de Lia fica igual: cabeça reta, olhos direto para a câmera, uma sobrancelha levemente erguida, boca fechada. Joice, a moça da direita (cabelo cacheado preto, jaqueta jeans escura, gola marrom, colar de coração), NÃO segura folha nenhuma: os dois antebraços estão apoiados na mesa, atrás da tigela, e com uma mão ela segura uma fatia de pão perto da tigela. O rosto de Joice fica igual: séria e atenta, olhando para a câmera. TODO O RESTO fica igual, traço por traço: Guto à esquerda (dreads curtos, camiseta amarela listrada) lendo e escrevendo a lápis na folha dele, as três tigelas de sopa, a cesta de pães no centro, a cozinha, a luz de fim de tarde e o enquadramento. As imagens 2 e 3 servem para conferir os rostos de Lia e de Joice. A imagem 4 mostra Lia segurando a mesma folha em outra ilustração, só como referência do gesto. Traço de visual novel em cel shading com contorno escuro limpo, igual ao da imagem 1. São exatamente duas folhas na cena: a de Guto e a de Lia. Cada pessoa com exatamente duas mãos de cinco dedos. Tudo o que está sobre a mesa toca o tampo e tem sombra de contato. Quem joga não aparece: nenhuma mão nem corpo a mais. Sem clima de romance: ninguém troca olhares demorados. Rabiscos ilegíveis nas folhas, sem letras, sem marca d'água. Formato 16:9."
+ },
+ {
+  "id": "sopa_lia_folha_noite",
+  "refs": [
+   "sopa_lia_folha",
+   "game/images/cgs/favor_conta_sopa_noite.png"
+  ],
+  "prompt": "EDIÇÃO DE LUZ da imagem 1, ilustração 16:9 de visual novel: a MESMA cena, agora À NOITE. A imagem 2 é outra ilustração do mesmo lugar à noite e serve só para copiar a luz e as cores: céu escuro na janela, prédios com janelas acesas, sem raios de sol na mesa, luz quente das lâmpadas da cozinha. Não copie as pessoas nem as poses da imagem 2. TODO O DESENHO da imagem 1 fica igual, traço por traço: as mesmas pessoas nos mesmos lugares, os rostos, as expressões, a direção dos olhares, os corpos, as mãos, os cabelos, as roupas, as folhas, as tigelas, a cesta de pães e o enquadramento. Rostos bem legíveis, sem escurecer demais. Sem texto. As unhas de Lia continuam sem esmalte."
+ },
+ {
   "id": "cartaz_rafa",
   "refs": [
    "cartaz_rafa_previa",

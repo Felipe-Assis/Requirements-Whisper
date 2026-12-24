@@ -15,7 +15,7 @@ init python:
 
     def cartaz_ajudantes(convite_do_rafa):
         """Quem senta para cortar e colar. Rafa: fez o convite ou já se enrolou com a planilha da sopa na
-        frente de quem joga. Lia: quem joga cuidou do jantar com ela."""
+        frente de quem joga. Lia: quem joga cuidou do jantar com ela. Cada um entra lembrando disso."""
         return ((["rafa"] if convite_do_rafa or "retorno" in favor_estado("conta_sopa")["etapas"] else [])
                 + (["lia"] if favor_estado("jantar")["concluido"] else []))
 
@@ -26,7 +26,7 @@ label cartaz_sopa:
     with dissolve
     # Guto só é apresentado no jantar, que é opcional. Para quem não o conhece, o convite vem de Rafa,
     # que divide a república com quem joga.
-    $ renpy.dynamic("cartaz_conhece_guto", "cartaz_ja_se_conhecem", "cartaz_ajuda")
+    $ renpy.dynamic("cartaz_conhece_guto", "cartaz_ja_se_conhecem", "cartaz_ajuda", "cartaz_foto")
     $ cartaz_conhece_guto = chat_pessoa_conhecida("favor_guto")
     $ cartaz_ja_se_conhecem = guto_conhece_joice()
     $ cartaz_ajuda = cartaz_ajudantes(not cartaz_conhece_guto)
@@ -71,6 +71,8 @@ label .cozinha:
             favor_guto "Não perguntei para ninguém. Perguntei para a máquina."
     if cartaz_ja_se_conhecem:
         favor_guto "É da Joice? Eu conheço a Joice e não reconheci a flor. Ficou pior."
+    elif favor_historia_valor("conta_sopa", "convite_joice") == "vago":
+        favor_guto "Joice? A que você chamou com urgência e estava na aula? Eu achei que o desenho tinha vindo com o ímã."
     else:
         favor_guto "Joice? O desenho tem dona? Achei que tinha vindo com o ímã."
     "{i}Você conta que ela desenhou aquilo para você, numa folha de caderno.{/i}"
@@ -80,13 +82,21 @@ label .cozinha:
     menu (tipo="conversa"):
         favor_guto "Você me ajuda? Eu não sei nem como começar."
         "Chamar Joice para ver o cartaz de perto":
+            $ cartaz_foto = False
             "{i}Você escreve que Guto fez um cartaz e que ela precisa ver uma coisa.{/i}"
         "Mandar uma foto e deixar que ela decida se vem":
+            $ cartaz_foto = True
             "{i}Você manda a foto do cartaz, sem explicar. Os três pontinhos aparecem, somem e aparecem de novo.{/i}"
     call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice_chega
     show joice portrait at retrato_remoto
     with dissolve
-    joice "(mensagem) Ué. Essa folha é minha?? Tô indo aí"
+    # Quem a chamou "com urgência" para a conta da sopa ouve isso dela agora.
+    if favor_historia_valor("conta_sopa", "convite_joice") != "vago":
+        joice "(mensagem) Ué. Essa folha é minha?? Tô indo aí"
+    elif cartaz_foto:
+        joice "(mensagem) Outro dia era urgente, hoje nem legenda tem kkk Pera. Essa folha é minha?? Tô indo aí"
+    else:
+        joice "(mensagem) Olha, dessa vez vc explicou kkk Pera. Essa folha é minha?? Tô indo aí"
     hide joice
     with dissolve
     favor_guto "Ela pôs dois pontos de interrogação. Isso é bom?"
@@ -101,7 +111,7 @@ label .cozinha:
     with corte_de_plano
     $ cam25_foco(0.44, 0.36, 1.08, t=2.4)
     if cartaz_ja_se_conhecem:
-        joice "Oi, [player_name]. Oi, Guto. Vim de chinelo mesmo. Cadê a folha?"
+        joice "Oi, [player_name]. Oi, Guto. Vim de chinelo e sem pão. Cadê a folha?"
     else:
         menu (tipo="conversa"):
             joice "Oi, [player_name]. Vim de chinelo mesmo. Cadê a folha?"
@@ -135,6 +145,8 @@ label .cozinha:
     favor_guto "Eu escrevo. Minha letra é feia, mas dá para ler."
     if cartaz_ajuda:
         call cartaz_sopa_ajuda from _cartaz_sopa_ajuda
+    else:
+        favor_guto "Hoje somos só nós três. [player_name], se eu cortar torto demais, me avisa antes da cola."
     hide joice
     hide favor_guto
     hide npc_roommate
@@ -156,6 +168,8 @@ label .cozinha:
         npc_roommate "Faz muito de conta, hein."
     if "lia" in cartaz_ajuda:
         favor_lia "[player_name], cola o caule por baixo da flor. Por cima, vira cerca."
+    if len(cartaz_ajuda) == 2:
+        npc_roommate "[player_name], o caule da Lia saiu retinho. A minha folha você cola meio escondida."
     $ cg_retirar(animar=False)
     call minijogo("cartaz") from _cartaz_sopa_minijogo
     scene bg favor_republica_cozinha_noite
@@ -202,16 +216,20 @@ label cartaz_sopa_ajuda:
         show npc_roommate neutral at planos_pessoa(980, 960, 0.60)
         with g2_entra
         if cartaz_conhece_guto:
-            npc_roommate "Pô, oficina de tesoura na minha cozinha e ninguém me chama?"
+            npc_roommate "[player_name], hoje não tem planilha, né? Então eu ajudo."
+            favor_guto "Só papel. Aqui você pode escrever ‘reais’ à vontade."
         else:
-            npc_roommate "Eu disse que o outro tava bom. Retiro metade. Me dá essa tesoura."
+            npc_roommate "[player_name], eu te chamei para falar que o outro tava bom. Retiro metade. Me dá essa tesoura."
         "{i}Rafa puxa a terceira cadeira e pega a outra tesoura.{/i}"
     if "lia" in cartaz_ajuda:
         show favor_lia neutral at planos_pessoa(1640, 960, 0.58)
         with g2_entra
         favor_lia "Barulho de tesoura a esta hora. É comida ou é papel?"
         favor_guto "Papel. Ninguém cozinha."
-        favor_lia "Então eu fico. Os caules são meus."
+        if favor_historia_valor("jantar", "tarefa") == "lavar":
+            favor_lia "Então eu fico. No jantar você lavou a louça, [player_name], e eu comi sentada. Hoje eu faço os caules."
+        else:
+            favor_lia "Então eu fico. No jantar você pôs a mesa, [player_name], e eu comi sentada. Hoje eu faço os caules."
         call sopa_apresenta_lia from _cartaz_sopa_apresenta_lia
     return
 

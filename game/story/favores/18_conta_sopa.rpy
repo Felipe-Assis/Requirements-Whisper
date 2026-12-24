@@ -31,7 +31,7 @@ init python:
     }
 
     # Peças do gesto: (id, o que está escrito, o que a célula responde, quem comenta, comentário, critério).
-    # "ajuda" é quem trouxe os papéis: Lia ou, se veio, Joice. O comentário tem as duas falas, nesta ordem.
+    # "ajuda" é quem acompanha o teste: Lia ou, se veio, Joice. O comentário tem as duas falas, nesta ordem.
     SOPA_PECAS = (
         ("sessenta", _("sessenta"), _("Recusado: aqui só entra número."), "ajuda",
          (_("Por extenso, não. Essa não conversa."), _("Por extenso, nada. Ela é exigente.")), "palavra"),
@@ -240,7 +240,7 @@ screen sopa_quebrar(titulo, cartoes=(), opcoes=(), origem=""):
                 vbox:
                     spacing 14
                     xsize 820
-                    text (_("Os papéis de Joice") if sopa_joice_aqui else _("Os papéis de Lia")) style "nb_secao" size t
+                    text _("Os papéis de Lia") style "nb_secao" size t
                     grid 2 2:
                         spacing 14
                         for _pid, _escrito, _r, _q, _c, _k in SOPA_PECAS:
@@ -453,13 +453,15 @@ label favor_conta_sopa_procurar:
     $ sopa_mesa("mesa", "mesa_conta_neutral", "mesa_conta_neutral")
     with corte_g1
     $ cam25_foco(0.50, 0.32, z=1.14, t=2.4)
+    if sopa_joice_aqui:
+        "{i}[NOME_FAVOR_LIA] passa a folha para [NOME_JOICE] conferir a soma e deixa o lápis do seu lado.{/i}"
 
     menu (tipo="conversa"):
-        favor_guto "E agora? Se fosse você, contava para eles?"
-        "Contava. Os sete precisam saber, com o número.":
+        favor_guto "Contei tudo e não pedi desculpa nenhuma vez. E para os sete, [player_name], como é que eu conto?"
+        "Do mesmo jeito. Eles precisam saber, com o número.":
             $ favor_escolher("conta_sopa", "acerto", "grupo")
             favor_guto "Trinta reais de cada um. Escrito assim parece pequeno. Sozinho comigo parecia enorme."
-        "Contava. Se quiser, eu escrevo a mensagem com você.":
+        "Por mensagem. Se quiser, eu escrevo com você.":
             $ favor_escolher("conta_sopa", "acerto", "mensagem")
             favor_guto "Escreve comigo. Se eu escrever sozinho, sai um pedido de desculpas e no fim eu ofereço sobremesa."
     $ trio_tela("planilha_sopa", "certa")
@@ -506,17 +508,23 @@ label favor_conta_sopa_chamar:
     with corte_g1
     $ cam25_foco(0.62, 0.32, z=1.06, t=2.2)
     if chat_pessoa_conhecida("favor_lia"):
-        favor_lia "Oi, [player_name]. Guto, quem foi que não avisaram desta vez?"
-        favor_guto "Os sete. É isso que eu vou ensaiar."
+        # O que quem joga fez no jantar dela.
+        if favor_historia_valor("jantar", "tarefa") == "lavar":
+            favor_lia "Oi, [player_name]. Pode ficar aí, hoje não tem louça para você. Guto, quem foi que não avisaram desta vez?"
+        elif favor_historia_valor("jantar", "tarefa") == "mesa":
+            favor_lia "Oi, [player_name]. Hoje você não precisa pôr a mesa. Guto, quem foi que não avisaram desta vez?"
+        else:
+            favor_lia "Oi, [player_name]. Guto, quem foi que não avisaram desta vez?"
+        favor_guto "Já chego nessa parte. É ela que eu quero ensaiar."
     else:
         menu (tipo="conversa"):
             favor_lia "Oi. Lia, divido o fogão com ele. [player_name], é coisa de ouvir ou de fazer?"
             "De ouvir. O Guto tem uma conta para contar.":
                 $ favor_escolher("conta_sopa", "apresentou", "ouvir")
-                favor_guto "Eu faço a sopa e, pelo visto, também pago."
+                favor_guto "Ouvir e não me deixar pedir desculpa. É só isso."
             "De fazer conta. A faca fica na gaveta.":
                 $ favor_escolher("conta_sopa", "apresentou", "conta")
-                favor_guto "Senta. É uma história curta e cara."
+                favor_guto "A conta já está feita. Falta eu conseguir contar."
     if joice_conhece():
         call favor_conta_sopa_chamar_joice from _favor_conta_sopa_chamar_joice
     if sopa_joice_aqui:
@@ -524,6 +532,8 @@ label favor_conta_sopa_chamar:
         joice "Eu já cortei doze mangas por um molde errado. Ficaram lindas. Nenhuma entrava em braço."
     $ sopa_mesa_pose(None, "mesa_conta_positive")
     favor_lia "Eu já briguei com a cozinha inteira por um pote sem nome. Era meu. Pode falar."
+    if sopa_joice_aqui:
+        "{i}[NOME_JOICE] lê a conta até o fim e devolve a folha para [NOME_FAVOR_LIA].{/i}"
     return
 
 # Joice vem quando o recado diz o que é. Sem saber, ela segue o dia dela, e ninguém perde nada.
@@ -588,15 +598,22 @@ label favor_conta_sopa_caminho:
     with corte_de_plano
     $ cam25_foco(0.58, 0.30, z=1.06, t=2.4)
     "{i}Na entrada da república, você dá de cara com [NOME_JOICE]. Ela vem da padaria e ainda tem uma hora antes da aula.{/i}"
+    # Ela lembra de como foi chamada na primeira visita.
+    if favor_historia_valor("conta_sopa", "convite_joice") == "vago":
+        joice "[player_name]! Da outra vez era urgente, e era a conta de uma sopa. Passei a aula pensando nisso."
+    elif sopa_com_joice("preparar"):
+        joice "[player_name]! Da outra vez você me chamou para ouvir uma conta, e eu saí de lá refazendo as minhas."
+    else:
+        joice "Oi, [player_name]! Pão quentinho, sente só."
     menu (tipo="conversa"):
-        joice "Oi, [player_name]! Que cara é essa? Você vai para uma festa ou para uma prova?"
+        joice "Que cara é essa? Você vai para uma festa ou para uma prova?"
         "Nem queira saber. É um problema enorme.":
             $ favor_escolher("conta_sopa", "encontro_joice", "vago")
             joice "Então eu não quero saber. Mentira, quero, mas me conta depois, com o problema menor."
-        "O Guto refez a planilha da sopa. Falta alguém que não fez tentar quebrar. Quer vir?":
+        "O Guto me chamou por causa da planilha da sopa. Quer vir? Quem olha de fora ajuda.":
             $ favor_escolher("conta_sopa", "encontro_joice", "claro")
             show joice campus_laugh at planos_pessoa(1130, 1240, 0.78)
-            joice "Quebrar de propósito, com autorização? Vamos. O pão eu já tenho."
+            joice "Olhar de fora e dar palpite? Vamos. O pão eu já tenho."
             $ sopa_chega_joice("retorno")
         "Vou ali na cozinha e já volto. Boa aula!":
             $ favor_escolher("conta_sopa", "encontro_joice", "nenhum")
@@ -617,6 +634,13 @@ label favor_conta_sopa_conferir:
     $ cam25_foco(0.38, 0.28, z=1.08, t=2.6)
     favor_guto "[player_name], entra. Eu te chamei porque ela aprontou de novo, e você já conhece o histórico."
     favor_guto "A parte boa: todo mundo pagou os trinta. O Rafa pagou com uma figurinha chorando, mas pagou."
+    # A resposta de quem joga sobre já ter pagado por todo mundo.
+    if favor_historia_valor("conta_sopa", "pagou") == "cobro":
+        favor_guto "E eu cobrei com a sua figurinha, [player_name]. Funcionou melhor que o meu texto."
+    elif favor_historia_valor("conta_sopa", "pagou") == "sim":
+        favor_guto "Lembrei de você na hora de mandar, [player_name]. Eu já tinha escrito ‘não foi nada’. Apaguei."
+    elif favor_historia_valor("conta_sopa", "pagou") == "depois":
+        favor_guto "E você ficou de me responder uma coisa longe da panela, [player_name]. Sem pressa. Eu não esqueci."
     show favor_guto reacao at g1_pe(620, 0.80)
     $ cam25_foco(0.52, 0.28, z=1.06, t=2.2)
     favor_guto "Aí eu liberei a planilha para cada um lançar o que comprou. Moderno. Durou quatro dias."
@@ -625,14 +649,18 @@ label favor_conta_sopa_conferir:
     $ sopa_mesa("mesa_thinking", "mesa_conta_neutral", "mesa_conta_neutral", rafa=True)
     with corte_g1
     if sopa_joice_aqui:
-        "{i}[NOME_JOICE] veio com você e põe o pão na mesa. [NOME_FAVOR_LIA] já está lá, com a cadeira puxada.{/i}"
+        "{i}[NOME_JOICE] veio com você e põe o pão na mesa. [NOME_FAVOR_LIA] já está lá e entrega a ela a conta do papel.{/i}"
         if not guto_conhece_joice():
-            joice "Oi! Eu sou a Joice. Me falaram que aqui se quebra planilha com hora marcada."
-            favor_guto "Prazer, Joice. Entra. É a primeira vez que eu convido alguém para isso."
+            joice "Oi! Eu sou a Joice. Me falaram que aqui até a sopa tem planilha."
+            favor_guto "Prazer, Joice. Entra. É a primeira vez que alguém vem por causa dela."
             $ guto_joice_apresentados = True
         call sopa_apresenta_lia from _favor_conta_sopa_apresenta_lia_retorno
+        if sopa_com_joice("preparar"):
+            favor_lia "A mesma mesa da outra vez. [player_name], o seu lugar é aqui, na frente da planilha."
     else:
         "{i}[NOME_FAVOR_LIA] já está na cozinha. Ela põe o pão na mesa e puxa uma cadeira.{/i}"
+        if sopa_com_joice("preparar"):
+            favor_lia "Sem a Joice, o pão é o do armário. Senta aqui, [player_name]. Você corta."
     $ trio_tela("planilha_sopa", "texto")
     $ cam25_foco(0.52, 0.34, z=1.05, t=2.4)
     favor_guto "O total deu 52,50. Eu fiz no papel antes, como você me ensinou. É 60. Percebi sem ajuda, pode anotar."
@@ -672,10 +700,10 @@ label favor_conta_sopa_conferir:
             "{i}O erro sairia da coluna e voltaria para ele. Vocês reabrem a planilha, mas a coluna passa a aceitar só número e a mostrar quantas contas somou.{/i}"
     $ sopa_mesa_pose(None, "mesa_conta_positive", "mesa_conta_positive")
     $ cam25_foco(0.76, 0.32, z=1.12, t=1.8)
+    favor_lia "Agora alguém que não fez precisa tentar quebrar. Anotei o que o povo digita. Topa? A mão é a sua."
     if sopa_joice_aqui:
-        joice "Agora alguém precisa tentar quebrar, e é melhor que não seja quem fez. Eu escrevi uns papéis com o que o povo digita. A mão é a sua."
         menu (tipo="conversa"):
-            joice "Antes, uma curiosidade. Quando você testa uma coisa, vai com jeito ou vai com raiva?"
+            joice "Quebrar de propósito, com autorização? Quero ver. Você testa com jeito ou com raiva?"
             "Com jeito. Primeiro o erro mais bobo.":
                 $ favor_escolher("conta_sopa", "testa", "jeito")
                 joice "É o pior tipo. Quando a pessoa percebe, já está sem planilha."
@@ -683,7 +711,6 @@ label favor_conta_sopa_conferir:
                 $ favor_escolher("conta_sopa", "testa", "raiva")
                 favor_guto "Vai com calma, ela acabou de ser consertada. Eu ainda estou apegado."
     else:
-        favor_lia "Agora alguém que não fez precisa tentar quebrar. Anotei o que o povo digita. Topa? A mão é a sua."
         menu (tipo="conversa"):
             favor_lia "Me diz antes: você testa com jeito ou com raiva?"
             "Com jeito. Primeiro o erro mais bobo.":
@@ -749,7 +776,15 @@ label favor_conta_sopa_regras:
         "{i}Você e [NOME_JOICE] sobem com as tigelas que faltava devolver. [NOME_FAVOR_LIA] está no armário e faz lugar para elas.{/i}"
     else:
         "{i}Você sobe com as tigelas que faltava devolver. [NOME_FAVOR_LIA] está no armário e faz lugar para elas.{/i}"
-    favor_guto "[player_name], você disse que me ajudava com a regra de quem falta. Chegou na hora. A sopa acabou, e a discussão, não."
+    # A sopa que quem joga pediu na segunda visita.
+    if favor_historia_valor("conta_sopa", "sopa") == "ervilha":
+        favor_guto "[player_name], você disse que me ajudava com a regra de quem falta. Chegou na hora. A sua ervilha acabou antes do gás. A discussão, não."
+    elif favor_historia_valor("conta_sopa", "sopa") == "abobora":
+        favor_guto "[player_name], você disse que me ajudava com a regra de quem falta. Chegou na hora. A sua abóbora acabou, e o Rafa repetiu. A discussão, não."
+    elif favor_historia_valor("conta_sopa", "sopa") == "queijo":
+        favor_guto "[player_name], você disse que me ajudava com a regra de quem falta. Chegou na hora. A sua sopa acabou, e o queijo foi primeiro. A discussão, não."
+    else:
+        favor_guto "[player_name], você disse que me ajudava com a regra de quem falta. Chegou na hora. A sopa acabou, e a discussão, não."
     favor_guto "Caso novo. Duas pessoas não vêm este mês. Uma avisou no domingo. A outra avisou na quinta, com a sopa no prato."
     show favor_guto alternativo_explicando at g1_pe(1270, 0.62)
     favor_guto "Combinamos entre todos: quem avisa até terça não paga aquele mês. Agora falta escrever, antes que cada um lembre de um jeito."
