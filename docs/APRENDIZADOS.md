@@ -161,3 +161,11 @@ Em 23 e 24/12/2026, partidas caíram com 0xc0000005 em `librenpython.dll` (`0x59
 ## Fala reescrita precisa guardar o `id` da tradução
 
 Em 23/12/2026, 25 blocos em inglês ficaram sem fala depois que o texto em português mudou, porque o identificador vem do texto. Ao reescrever uma fala que já tem bloco em `game/tl/english`, ponha `id <identificador antigo>` no fim da linha. `documentos_estudos` acusa em três cenas; para ver todas, compare `language_translates` com `default_translates` no motor.
+
+## Captura com o mesmo nome em casos diferentes
+
+Em 24/12/2026, `sopa_com_e_sem_joice` gravava a mesma imagem em casos parametrizados diferentes. O segundo caso era comparado com a foto do primeiro e falhava, ou a apagava quando a suíte rodava com `--overwrite-screenshots`. Ponha no nome tudo o que muda a imagem: cada parâmetro do caso e a hora.
+
+## Os testes de `tools/audio` rodam à parte, com outro Python
+
+Em 24/12/2026, os fundos do ponto de ônibus entraram sem ligação em `game/data/audio_local.json`. O som tocava, porque `RW_AUDIO_PLANOS` em `game/ui/styles/cenas_saude.rpy` emprestava o da rua, e só `tools/audio/test_bindings.py` acusou. `python -m unittest discover -s tools` não entra nessa pasta, e o Python comum não tem `soundfile` nem `pyloudnorm`. Rode também `X:/audio-local/repos/chatterbox/.venv/Scripts/python.exe -m unittest discover -s tools/audio`.

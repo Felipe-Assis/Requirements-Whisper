@@ -43,6 +43,8 @@ bg startup_terraco_noite;audio/local/music/terraco.ogg;audio/local/ambience/terr
 bg tela_conquistas;audio/local/music/menu.ogg;audio/local/ambience/menu.ogg;{};[]
 bg transito_manha;audio/local/music/cidade.ogg;audio/local/ambience/cidade.ogg;{};[]
 bg transito_noite;audio/local/music/cidade.ogg;audio/local/ambience/cidade_noite.ogg;{};[]
+bg ponto_noite;audio/local/music/cidade.ogg;audio/local/ambience/cidade_noite.ogg;{};[]
+bg ponto_noite_onibus;audio/local/music/cidade.ogg;audio/local/ambience/cidade_noite.ogg;{};[]
 bg transito_tarde;audio/local/music/cidade.ogg;audio/local/ambience/cidade.ogg;{};[]
 bg favor_academia_estudio;audio/local/music/academia.ogg;audio/local/ambience/academia.ogg;{};[]
 bg favor_academia_recepcao_manha;audio/local/music/academia.ogg;audio/local/ambience/academia_recepcao.ogg;{};[]

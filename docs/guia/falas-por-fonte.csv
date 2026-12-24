@@ -563,7 +563,7 @@ joice;Character;game/story/joice_tintas.rpy;joice_tintas_mesa;19;53, 54, 60, 63,
 joice;Character;game/story/momentos_curtos.rpy;momento_tres_mangas;8;49, 50, 54, 55, 56, 60, 62, 63
 narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;agenda_noite;4;230, 244, 248, 249
 narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;campus_descansar;1;373
-narracao;narracao;game/scripts/mechanics/chat_screen.rpy;chat_amigo;3;264, 266, 269
+narracao;narracao;game/scripts/mechanics/chat_screen.rpy;chat_amigo;3;266, 268, 271
 narracao;narracao;game/scripts/mechanics/cidade_viva.rpy;cidade_passagem;1;124
 narracao;narracao;game/scripts/mechanics/cidade_viva.rpy;cidade_trajeto;4;144, 146, 153, 157
 narracao;narracao;game/scripts/mechanics/cinema_projecao.rpy;cinema_curta;1;193

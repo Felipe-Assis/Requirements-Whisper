@@ -449,14 +449,14 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1773,
+          "line": 1789,
           "scope": "screen bubble(who, what)",
           "text": "style_prefix \"bubble\"",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1814,
+          "line": 1830,
           "scope": "screen bubble(who, what)",
           "text": "define bubble.frame = Frame(\"gui/bubble.png\", 55, 55, 55, 95)",
           "declaration": true
@@ -471,7 +471,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1773,
+          "line": 1789,
           "scene": "screen bubble(who, what)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -830,7 +830,7 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -1531,7 +1531,7 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -4206,7 +4206,7 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -5147,7 +5147,7 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -6382,7 +6382,7 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -10079,7 +10079,7 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -12354,7 +12354,7 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -15855,7 +15855,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(560, 760)):",
           "evidence": []
         },
         {
@@ -15867,7 +15867,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(560, 760)):",
           "evidence": []
         },
         {
@@ -15879,7 +15879,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(560, 760)):",
           "evidence": []
         },
         {
@@ -15891,7 +15891,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(560, 760)):",
           "evidence": []
         },
         {
@@ -15903,7 +15903,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(560, 760)):",
           "evidence": []
         },
         {
@@ -15915,7 +15915,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(560, 760)):",
           "evidence": []
         },
         {
@@ -16035,7 +16035,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(330, 620)):",
           "evidence": []
         },
         {
@@ -16047,7 +16047,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(330, 620)):",
           "evidence": []
         },
         {
@@ -16059,7 +16059,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(330, 620)):",
           "evidence": []
         },
         {
@@ -16071,7 +16071,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(330, 620)):",
           "evidence": []
         },
         {
@@ -16083,7 +16083,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(330, 620)):",
           "evidence": []
         },
         {
@@ -16179,7 +16179,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1590, 620)):",
           "evidence": []
         },
         {
@@ -16191,7 +16191,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1590, 620)):",
           "evidence": []
         },
         {
@@ -16203,7 +16203,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1590, 620)):",
           "evidence": []
         },
         {
@@ -16215,7 +16215,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1590, 620)):",
           "evidence": []
         },
         {
@@ -16227,7 +16227,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1590, 620)):",
           "evidence": []
         },
         {
@@ -16274,7 +16274,7 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -18195,7 +18195,7 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -19464,7 +19464,7 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -23499,7 +23499,7 @@
         },
         {
           "path": "game/screens.rpy",
-          "line": 1528,
+          "line": 1544,
           "scope": "label _(CONFIRMACOES_PT.get(message, message))",
           "text": "background Frame([ \"gui/confirm_frame.png\", \"gui/frame.png\"], gui.confirm_frame_borders, tile=gui.frame_tile)",
           "declaration": false
@@ -23526,7 +23526,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1528,
+          "line": 1544,
           "scene": "label _(CONFIRMACOES_PT.get(message, message))",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -23570,21 +23570,21 @@
         },
         {
           "path": "game/screens.rpy",
-          "line": 680,
+          "line": 696,
           "scope": "screen game_menu(title, scroll=None, yinitial=0.0, spacing=0)",
           "text": "style_prefix \"game_menu\"",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scope": "label title",
           "text": "key \"game_menu\" action ShowMenu(\"main_menu\")",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1518,
+          "line": 1534,
           "scope": "label _(CONFIRMACOES_PT.get(message, message))",
           "text": "key \"game_menu\" action no_action",
           "declaration": false
@@ -23633,7 +23633,7 @@
         },
         {
           "path": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 246,
+          "line": 248,
           "scope": "screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image=\"images/characters/developer_requirements/portrait.png\")",
           "text": "key \"game_menu\" action Return()",
           "declaration": false
@@ -24103,7 +24103,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 680,
+          "line": 696,
           "scene": "screen game_menu(title, scroll=None, yinitial=0.0, spacing=0)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -24115,7 +24115,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scene": "label title",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -24127,7 +24127,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1518,
+          "line": 1534,
           "scene": "label _(CONFIRMACOES_PT.get(message, message))",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -24211,7 +24211,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 246,
+          "line": 248,
           "scene": "screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image=\"images/characters/developer_requirements/portrait.png\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25033,14 +25033,14 @@
         },
         {
           "path": "game/screens.rpy",
-          "line": 660,
+          "line": 676,
           "scope": "screen main_menu()",
           "text": "properties gui.text_properties(\"main_menu\", accent=True)",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scope": "label title",
           "text": "key \"game_menu\" action ShowMenu(\"main_menu\")",
           "declaration": false
@@ -25079,7 +25079,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 660,
+          "line": 676,
           "scene": "screen main_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25091,7 +25091,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scene": "label title",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25221,7 +25221,7 @@
         },
         {
           "path": "game/screens.rpy",
-          "line": 1781,
+          "line": 1797,
           "scope": "screen bubble(who, what)",
           "text": "id \"namebox\"",
           "declaration": false
@@ -25284,7 +25284,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1781,
+          "line": 1797,
           "scene": "screen bubble(who, what)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25312,21 +25312,21 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1610,
+          "line": 1626,
           "scope": "screen notify(message)",
           "text": "style_prefix \"notify\"",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1615,
+          "line": 1631,
           "scope": "screen notify(message)",
           "text": "timer 3.25 action Hide('notify')",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1638,
+          "line": 1654,
           "scope": "screen notify(message)",
           "text": "properties gui.text_properties(\"notify\")",
           "declaration": false
@@ -25341,7 +25341,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1610,
+          "line": 1626,
           "scene": "screen notify(message)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25353,7 +25353,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1615,
+          "line": 1631,
           "scene": "screen notify(message)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25365,7 +25365,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1638,
+          "line": 1654,
           "scene": "screen notify(message)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25393,7 +25393,7 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1720,
+          "line": 1736,
           "scope": "screen nvl_dialogue(dialogue)",
           "text": "background \"gui/nvl.png\"",
           "declaration": false
@@ -25408,7 +25408,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1720,
+          "line": 1736,
           "scene": "screen nvl_dialogue(dialogue)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25436,14 +25436,14 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1495,
+          "line": 1511,
           "scope": "screen confirm(message, yes_action, no_action)",
           "text": "style_prefix \"confirm\"",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1497,
+          "line": 1513,
           "scope": "screen confirm(message, yes_action, no_action)",
           "text": "add \"gui/overlay/confirm.png\"",
           "declaration": false
@@ -25458,7 +25458,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1495,
+          "line": 1511,
           "scene": "screen confirm(message, yes_action, no_action)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25470,7 +25470,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1497,
+          "line": 1513,
           "scene": "screen confirm(message, yes_action, no_action)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25507,28 +25507,28 @@
         },
         {
           "path": "game/screens.rpy",
-          "line": 680,
+          "line": 696,
           "scope": "screen game_menu(title, scroll=None, yinitial=0.0, spacing=0)",
           "text": "style_prefix \"game_menu\"",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scope": "label title",
           "text": "key \"game_menu\" action ShowMenu(\"main_menu\")",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 767,
+          "line": 783,
           "scope": "label title",
           "text": "background \"gui/overlay/game_menu.png\"",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1518,
+          "line": 1534,
           "scope": "label _(CONFIRMACOES_PT.get(message, message))",
           "text": "key \"game_menu\" action no_action",
           "declaration": false
@@ -25577,7 +25577,7 @@
         },
         {
           "path": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 246,
+          "line": 248,
           "scope": "screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image=\"images/characters/developer_requirements/portrait.png\")",
           "text": "key \"game_menu\" action Return()",
           "declaration": false
@@ -26047,7 +26047,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 680,
+          "line": 696,
           "scene": "screen game_menu(title, scroll=None, yinitial=0.0, spacing=0)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26059,7 +26059,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scene": "label title",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26071,7 +26071,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 767,
+          "line": 783,
           "scene": "label title",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26083,7 +26083,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1518,
+          "line": 1534,
           "scene": "label _(CONFIRMACOES_PT.get(message, message))",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26167,7 +26167,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 246,
+          "line": 248,
           "scene": "screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image=\"images/characters/developer_requirements/portrait.png\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26989,21 +26989,21 @@
         },
         {
           "path": "game/screens.rpy",
-          "line": 650,
+          "line": 666,
           "scope": "screen main_menu()",
           "text": "background \"gui/overlay/main_menu.png\"",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 660,
+          "line": 676,
           "scope": "screen main_menu()",
           "text": "properties gui.text_properties(\"main_menu\", accent=True)",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scope": "label title",
           "text": "key \"game_menu\" action ShowMenu(\"main_menu\")",
           "declaration": false
@@ -27042,7 +27042,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 650,
+          "line": 666,
           "scene": "screen main_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27054,7 +27054,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 660,
+          "line": 676,
           "scene": "screen main_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27066,7 +27066,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scene": "label title",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27094,7 +27094,7 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1928,
+          "line": 1944,
           "scope": "screen quick_menu()",
           "text": "bottom_bar Frame(\"gui/phone/bar/bottom.png\", gui.vbar_borders, tile=gui.bar_tile)",
           "declaration": false
@@ -27109,7 +27109,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1928,
+          "line": 1944,
           "scene": "screen quick_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27137,7 +27137,7 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1921,
+          "line": 1937,
           "scope": "screen quick_menu()",
           "text": "left_bar Frame(\"gui/phone/bar/left.png\", gui.bar_borders, tile=gui.bar_tile)",
           "declaration": false
@@ -27152,7 +27152,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1921,
+          "line": 1937,
           "scene": "screen quick_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27180,7 +27180,7 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1922,
+          "line": 1938,
           "scope": "screen quick_menu()",
           "text": "right_bar Frame(\"gui/phone/bar/right.png\", gui.bar_borders, tile=gui.bar_tile)",
           "declaration": false
@@ -27195,7 +27195,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1922,
+          "line": 1938,
           "scene": "screen quick_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27223,7 +27223,7 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1927,
+          "line": 1943,
           "scope": "screen quick_menu()",
           "text": "top_bar Frame(\"gui/phone/bar/top.png\", gui.vbar_borders, tile=gui.bar_tile)",
           "declaration": false
@@ -27238,7 +27238,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1927,
+          "line": 1943,
           "scene": "screen quick_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27486,7 +27486,7 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1896,
+          "line": 1912,
           "scope": "screen quick_menu()",
           "text": "background \"gui/phone/nvl.png\"",
           "declaration": false
@@ -27501,7 +27501,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1896,
+          "line": 1912,
           "scene": "screen quick_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27538,28 +27538,28 @@
         },
         {
           "path": "game/screens.rpy",
-          "line": 680,
+          "line": 696,
           "scope": "screen game_menu(title, scroll=None, yinitial=0.0, spacing=0)",
           "text": "style_prefix \"game_menu\"",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scope": "label title",
           "text": "key \"game_menu\" action ShowMenu(\"main_menu\")",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1518,
+          "line": 1534,
           "scope": "label _(CONFIRMACOES_PT.get(message, message))",
           "text": "key \"game_menu\" action no_action",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1904,
+          "line": 1920,
           "scope": "screen quick_menu()",
           "text": "background \"gui/phone/overlay/game_menu.png\"",
           "declaration": false
@@ -27608,7 +27608,7 @@
         },
         {
           "path": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 246,
+          "line": 248,
           "scope": "screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image=\"images/characters/developer_requirements/portrait.png\")",
           "text": "key \"game_menu\" action Return()",
           "declaration": false
@@ -28078,7 +28078,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 680,
+          "line": 696,
           "scene": "screen game_menu(title, scroll=None, yinitial=0.0, spacing=0)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -28090,7 +28090,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scene": "label title",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -28102,7 +28102,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1518,
+          "line": 1534,
           "scene": "label _(CONFIRMACOES_PT.get(message, message))",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -28114,7 +28114,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1904,
+          "line": 1920,
           "scene": "screen quick_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -28198,7 +28198,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 246,
+          "line": 248,
           "scene": "screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image=\"images/characters/developer_requirements/portrait.png\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29020,21 +29020,21 @@
         },
         {
           "path": "game/screens.rpy",
-          "line": 660,
+          "line": 676,
           "scope": "screen main_menu()",
           "text": "properties gui.text_properties(\"main_menu\", accent=True)",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scope": "label title",
           "text": "key \"game_menu\" action ShowMenu(\"main_menu\")",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1900,
+          "line": 1916,
           "scope": "screen quick_menu()",
           "text": "background \"gui/phone/overlay/main_menu.png\"",
           "declaration": false
@@ -29073,7 +29073,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 660,
+          "line": 676,
           "scene": "screen main_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29085,7 +29085,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 747,
+          "line": 763,
           "scene": "label title",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29097,7 +29097,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1900,
+          "line": 1916,
           "scene": "screen quick_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29477,7 +29477,7 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1884,
+          "line": 1900,
           "scope": "screen quick_menu()",
           "text": "background \"gui/phone/textbox.png\"",
           "declaration": false
@@ -29492,7 +29492,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1884,
+          "line": 1900,
           "scene": "screen quick_menu()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29696,21 +29696,21 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1025,
+          "line": 1041,
           "scope": "label _(\"Pular\")",
           "text": "textbutton _(\"Texto não lido\") action Preference(\"skip\", \"toggle\")",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1554,
+          "line": 1570,
           "scope": "screen skip_indicator()",
           "text": "style_prefix \"skip\"",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 1588,
+          "line": 1604,
           "scope": "screen skip_indicator()",
           "text": "background Frame(\"gui/skip.png\", gui.skip_frame_borders, tile=gui.frame_tile)",
           "declaration": false
@@ -29725,7 +29725,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1025,
+          "line": 1041,
           "scene": "label _(\"Pular\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29737,7 +29737,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1554,
+          "line": 1570,
           "scene": "screen skip_indicator()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29749,7 +29749,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 1588,
+          "line": 1604,
           "scene": "screen skip_indicator()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29996,7 +29996,7 @@
       "references": [
         {
           "path": "game/screens.rpy",
-          "line": 1815,
+          "line": 1831,
           "scope": "screen bubble(who, what)",
           "text": "define bubble.thoughtframe = Frame(\"gui/thoughtbubble.png\", 55, 55, 55, 55)",
           "declaration": true
@@ -66655,7 +66655,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -66667,7 +66667,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -66679,7 +66679,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -66691,7 +66691,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -68011,7 +68011,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(560, 760)):",
           "evidence": []
         },
         {
@@ -79072,7 +79072,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(560, 760)):",
           "evidence": []
         },
         {
@@ -79096,7 +79096,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(560, 760)):",
           "evidence": []
         },
         {
@@ -87145,7 +87145,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -87157,7 +87157,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -92673,21 +92673,21 @@
         {
           "path": "game/screens.rpy",
           "line": 319,
-          "scope": "screen choice(items, tipo=None, questao=None)",
+          "scope": "screen choice(items, tipo=None, questao=None, coluna=None)",
           "text": "$ base = config.screen_height - (altura_fala + 10 if renpy.get_screen(\"say\") else 60)",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 341,
-          "scope": "screen choice(items, tipo=None, questao=None)",
+          "line": 345,
+          "scope": "screen choice(items, tipo=None, questao=None, coluna=None)",
           "text": "ypos base",
           "declaration": false
         },
         {
           "path": "game/screens.rpy",
-          "line": 343,
-          "scope": "screen choice(items, tipo=None, questao=None)",
+          "line": 347,
+          "scope": "screen choice(items, tipo=None, questao=None, coluna=None)",
           "text": "ymaximum (base - 30)",
           "declaration": false
         },
@@ -93800,7 +93800,7 @@
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
           "line": 319,
-          "scene": "screen choice(items, tipo=None, questao=None)",
+          "scene": "screen choice(items, tipo=None, questao=None, coluna=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -93811,8 +93811,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 341,
-          "scene": "screen choice(items, tipo=None, questao=None)",
+          "line": 345,
+          "scene": "screen choice(items, tipo=None, questao=None, coluna=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -93823,8 +93823,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/screens.rpy",
-          "line": 343,
-          "scene": "screen choice(items, tipo=None, questao=None)",
+          "line": 347,
+          "scene": "screen choice(items, tipo=None, questao=None, coluna=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -94177,7 +94177,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -95784,14 +95784,14 @@
         },
         {
           "path": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 258,
+          "line": 260,
           "scope": "label chat_amigo",
           "text": "char_image = amigo_info[\"portrait\"]",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 262,
+          "line": 264,
           "scope": "label chat_amigo",
           "text": "char_image = \"images/characters/doutora_1/portrait.png\"",
           "declaration": false
@@ -96396,7 +96396,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 258,
+          "line": 260,
           "scene": "label chat_amigo",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -96408,7 +96408,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 262,
+          "line": 264,
           "scene": "label chat_amigo",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -102751,7 +102751,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -120516,7 +120516,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -120528,7 +120528,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -120540,7 +120540,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -120552,7 +120552,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         }
       ],
@@ -120606,7 +120606,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         }
       ],
@@ -120667,7 +120667,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -120679,7 +120679,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         }
       ],
@@ -124222,7 +124222,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -124234,7 +124234,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -124246,7 +124246,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -127798,7 +127798,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -127810,7 +127810,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -127822,7 +127822,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -131999,7 +131999,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -132011,7 +132011,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -132023,7 +132023,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         }
       ],
@@ -132117,7 +132117,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -132129,7 +132129,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -132141,7 +132141,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -134159,7 +134159,7 @@
         },
         {
           "path": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 262,
+          "line": 264,
           "scope": "label chat_amigo",
           "text": "char_image = \"images/characters/doutora_1/portrait.png\"",
           "declaration": false
@@ -134180,7 +134180,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/chat_screen.rpy",
-          "line": 262,
+          "line": 264,
           "scene": "label chat_amigo",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -191258,6 +191258,13 @@
           "declaration": false
         },
         {
+          "path": "game/data/chat_roteiros.rpy",
+          "line": 638,
+          "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
+          "text": "\"favor_helena\": _(\"Pode chamar. Prometo deixar a caneta vermelha em casa.\"),",
+          "declaration": false
+        },
+        {
           "path": "game/data/interiores_exploracao.rpy",
           "line": 15,
           "scope": "",
@@ -192960,98 +192967,105 @@
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 19,
+          "line": 21,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"developer_security\": (_(\"Você é tão calmo fora do trabalho?\"), _(\"Nem sempre. No ônibus cheio eu fico quieto de tão cansado. Aí parece que estou calmo.\"), _(\"Depois gosto de caminhar um trecho sem fone. É meu intervalo entre o ônibus e casa.\"), _(\"Vou guardar o celular um pouco. Até mais.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 20,
+          "line": 22,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"developer_test\": (_(\"Você topa conversa sem cronômetro?\"), _(\"Topo. No escritório às vezes me empolgo em terminar rápido. No celular ninguém precisa disputar tempo.\"), _(\"Tem dia em que a melhor resposta demora porque fui fazer outra coisa, não porque encontrei um bug.\"), _(\"Vou fazer minha pausa sem medir os minutos. Até!\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 22,
+          "line": 24,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"doutora_2\": (_(\"Como é conversar com você fora do ambulatório?\"), _(\"Com menos interrupções, espero! E sem transformar o celular numa consulta. Há outros assuntos na vida.\"), _(\"Às vezes quero só uma boa indicação de lugar para sentar e olhar a rua.\"), _(\"Vou sair um pouco da tela. Até!\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 37,
+          "line": 39,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"saude_npc_recepcao\": (_(\"Posso falar com você fora do balcão?\"), _(\"Pode. Aqui eu não estou com uma fila na frente e outra na tela. É outro ritmo.\"), _(\"Só não vamos resolver agenda de paciente pelo meu celular pessoal, combinado?\"), _(\"Vou aproveitar meu intervalo. Até.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 41,
+          "line": 43,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"st_npc_rayane\": (_(\"Você responde pedalando?\"), _(\"Nem pensar! Paro a bicicleta primeiro. Se eu demorar, devo estar subindo uma ladeira 😅\"), _(\"A tela já é trincada. Não vou acrescentar o resto do celular à coleção.\"), _(\"Vou guardar o telefone e seguir. Até!\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 42,
+          "line": 44,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"st_npc_italo\": (_(\"Já se acostumou a conversar com tanta gente nova?\"), _(\"Tô me acostumando. Ainda confundo prédio com nome de matéria. Mas no celular eu já salvo os nomes.\"), _(\"Vc tb pensa melhor escrevendo? Eu às vezes prefiro. Falando na hora, esqueço o que ia perguntar.\"), _(\"Vou procurar minha sala. Até!\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 45,
+          "line": 47,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"favor_sergio\": (_(\"Seu celular também é balcão?\"), _(\"É telefone primeiro. Se eu começar a te oferecer um armário sem você pedir, pode me interromper.\"), _(\"Gosto das histórias dos objetos. Mas não preciso vender um para ter conversa.\"), _(\"Vou fechar uma gaveta aqui. Até depois.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 59,
+          "line": 61,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"copa_renato\": (_(\"Mensagem sua sempre vira aviso no grupo?\"), _(\"Esta não. Aprendi a separar uma conversa de um comunicado, pelo menos na minha intenção.\"), _(\"Se eu começar a narrar sua resposta como gol, pode pedir silêncio.\"), _(\"Vou largar o celular um pouco. Até!\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 83,
+          "line": 85,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Você gosta de ler no celular?\"), _(\"De mensagem eu gosto. Se o texto é comprido, apoio o celular e leio de mais longe.\"), _(\"E gosto de reler sem uma tela fugir para o lado. Até receita tem sua hora de esperar.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 200,
+          "line": 202,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Como é a sua pausa do almoço?\"), _(\"Tento deixar o celular virado para baixo. Às vezes lembro que tenho comida antes de ter uma resposta.\"), _(\"O mundo aguenta uns minutos sem a minha próxima hipótese.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 262,
+          "line": 264,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Você consegue deixar o celular de lado?\"), _(\"Consigo quando aviso que vou ficar fora. Aí não preciso conferir se alguém já está preocupado.\"), _(\"Uma pausa não precisa parecer desaparecimento.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 269,
+          "line": 271,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O que você faz enquanto espera?\"), _(\"Pego o celular e esqueço até o que eu tava esperando. Era melhor olhar pela janela.\"), _(\"Estou testando não preencher todos os minutos. Sem relatório do teste.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 333,
+          "line": 335,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Como você escolhe o celular?\"), _(\"Pelo que cabe no bolso e aguenta meu uso. Já perdi tempo demais desejando especificação que eu não ia usar.\"), _(\"Celular não precisa conhecer meu currículo. Precisa não morrer antes de eu chegar.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 668,
+          "line": 642,
+          "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
+          "text": "\"favor_aline\": _(\"Chama! Se eu não responder, é pq o celular sumiu embaixo do material 😅\"),",
+          "declaration": false
+        },
+        {
+          "path": "game/data/chat_roteiros.rpy",
+          "line": 721,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Você consegue assistir a alguma coisa sem multitarefa?\"), _(\"Consigo se largar o celular do outro lado da sala. Se ele fica aqui, eu me distraio antes da abertura.\"), _(\"Quero voltar a lembrar do filme inteiro e não só das mensagens que chegaram no meio.\")),",
           "declaration": false
@@ -193254,14 +193268,14 @@
         },
         {
           "path": "game/logic/chat_contexto.rpy",
-          "line": 132,
+          "line": 133,
           "scope": "def chat_restaurar_historico()",
           "text": "store.chat_mode_status = _(\"Conversa pelo celular\")",
           "declaration": false
         },
         {
           "path": "game/logic/chat_roteiro.rpy",
-          "line": 182,
+          "line": 185,
           "scope": "def chat_roteiro_escolher(cid, assunto_id, escolha_id=None)",
           "text": "store.chat_mode_status = _(\"Conversa pelo celular\")",
           "declaration": false
@@ -195703,7 +195717,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/chat_contexto.rpy",
-          "line": 132,
+          "line": 133,
           "scene": "def chat_restaurar_historico()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -195715,7 +195729,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/chat_roteiro.rpy",
-          "line": 182,
+          "line": 185,
           "scene": "def chat_roteiro_escolher(cid, assunto_id, escolha_id=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -200374,14 +200388,14 @@
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 317,
+          "line": 319,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O que dá vontade de fazer numa tarde livre?\"), _(\"Sentar num café. O notebook fica em casa dessa vez.\"), _(\"Se eu começar a montar pauta no guardanapo, pode trocar o guardanapo por um pão.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 394,
+          "line": 396,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Você consegue sair de casa sem levar notebook?\"), _(\"Consigo, mas confiro a mochila como se tivesse esquecido um documento.\"), _(\"Depois de meia hora eu lembro que a praça não pediu uma demonstração.\")),",
           "declaration": false
@@ -232420,44 +232434,51 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 28,
+          "line": 30,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"st_estudante\": (_(\"Pode conversar entre as aulas?\"), _(\"Pode! Se eu sumir é pq entrei na aula, tá? Falo com vc depois\"), _(\"Tem dia que minha mochila está mais organizada que meu horário. E olha que tem papel de pão lá dentro.\"), _(\"Minha aula vai começar. A gente se fala!\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 46,
+          "line": 48,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"favor_malu\": (_(\"Pode conversar sem ser sobre treino?\"), _(\"Claro. De vez em quando eu até sento pra conversar, acredita?\"), _(\"Se aparecer mochila ocupando o banco, o problema é comigo, não com o banco.\"), _(\"Vou fazer minha pausa sentado. Até!\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 92,
+          "line": 94,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O que você quer fazer fora do clube?\"), _(\"Pedalar sem mochila de entrega. A mesma rua fica diferente quando não tem prazo na chegada.\"), _(\"Só não vou prometer passeio por mensagem. Preciso ver o dia e a energia das pernas.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 98,
+          "line": 100,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O caderno continua na mochila?\"), _(\"Continua. Tem conta, mapa e uma lista de coisas que eu ainda não achei no mercado.\"), _(\"Não é sistema alternativo de nada. Às vezes eu só preciso não esquecer um número.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 361,
+          "line": 363,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Sua mochila está muito cheia?\"), _(\"Tem um caderno que eu levo por garantia e nunca abro. Ele está fazendo a graduação comigo sem entregar nada.\"), _(\"Eu devia tirar, mas vai que justo amanhã... Pronto, perdi de novo.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 394,
+          "line": 396,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Você consegue sair de casa sem levar notebook?\"), _(\"Consigo, mas confiro a mochila como se tivesse esquecido um documento.\"), _(\"Depois de meia hora eu lembro que a praça não pediu uma demonstração.\")),",
+          "declaration": false
+        },
+        {
+          "path": "game/data/chat_roteiros.rpy",
+          "line": 641,
+          "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
+          "text": "\"favor_malu\": _(\"Chame, sim. Eu guardo um lugar no banco, sem mochila em cima 🙂\"),",
           "declaration": false
         },
         {
@@ -235837,7 +235858,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235849,7 +235870,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235861,7 +235882,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235873,7 +235894,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235885,7 +235906,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235897,7 +235918,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235909,7 +235930,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235921,7 +235942,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235933,7 +235954,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235945,7 +235966,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235969,7 +235990,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235981,7 +236002,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -235993,7 +236014,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1052, 760)):",
           "evidence": []
         },
         {
@@ -236113,7 +236134,7 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "menu (tipo=\"conversa\", coluna=(1590, 620)):",
           "evidence": []
         },
         {
@@ -237005,35 +237026,35 @@
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 144,
+          "line": 146,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O que faz quando sai da cozinha?\"), _(\"Caminho ou fico conversando num banco. Adoro lugar onde eu não conheço a localização da esponja.\"), _(\"Dá uma paz não enxergar uma panela esperando minha atenção no canto.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 208,
+          "line": 210,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Como foi começar na sua área?\"), _(\"No começo eu queria fazer a pergunta perfeita. Acabava ouvindo pouco a resposta.\"), _(\"Hoje deixo uma pergunta mudar o caminho. Sem perder de vista por que estamos conversando.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 265,
+          "line": 267,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O que gostaria de conservar desta convivência?\"), _(\"A liberdade de perguntar e de pôr um limite sem estragar a conversa.\"), _(\"Também cabe seguir conversando sem um assunto de trabalho para justificar.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 375,
+          "line": 377,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O que você faz para descansar a voz?\"), _(\"Ando um pouco sem ligação. Depois de passar o dia conversando, silêncio não é falta de assunto.\"), _(\"Se tiver companhia que aceite isso, o passeio fica ótimo.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 418,
+          "line": 420,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Como gostaria de terminar estas semanas?\"), _(\"Com tempo de agradecer sem o telefone tocar no meio. Estou pedindo uma coisa ambiciosa.\"), _(\"E com vontade de continuar conversando, sem ser só sobre fila.\")),",
           "declaration": false
@@ -238541,21 +238562,21 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 117,
+          "line": 119,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"E aquela recepção da academia?\"), _(\"Continua sendo lugar de perguntar antes de chegar ao grupo. Pelo telefone não vou prometer vaga que não conferi.\"), _(\"Pode vir só pra conversar. O banco foi comprado pra sentar. A turma das mochilas é que discorda.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 742,
+          "line": 795,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"favor_malu\": _(\"E o banco da academia?\"),",
           "declaration": false
@@ -240927,14 +240948,14 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 152,
+          "line": 154,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O que você confere primeiro numa sessão?\"), _(\"A cópia que realmente chegou. Minha lembrança de um filme não é uma versão disponível para projetar.\"), _(\"Gostar de um final não faz ele aparecer no arquivo. Essa é a parte menos poética do cineclube.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 187,
+          "line": 189,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "_CHAT_RETORNOS_FAVORES = {\"favor_nara\": [\"portfolio\",\"preparar\"],\"favor_sergio\": [\"catalogo\",\"preparar\"],\"favor_malu\": [\"academia\",\"preparar\"],\"favor_aline\": [\"voluntariado\",\"retorno\"],\"favor_bento\": [\"animais\",\"preparar\"],\"favor_nina\": [\"concurso_joice\",\"preparar\"],\"favor_nair\": [\"feira\",\"preparar\"],\"favor_lia\": [\"jantar\",\"preparar\"],\"favor_guto\": [\"jantar\",\"preparar\"],\"favor_celina\": [\"cineclube\",\"preparar\"],\"favor_ademar\": [\"cineclube\",\"preparar\"],\"favor_dora\": [\"varal_chuva\",\"preparar\"],\"favor_iara\": [\"varal_chuva\",\"preparar\"]}",
           "declaration": false
@@ -242381,28 +242402,28 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 103,
+          "line": 105,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Você consegue olhar sem corrigir?\"), _(\"Consigo. Fico desconfiada quando começo uma visita procurando o que falta em vez do que está diante de mim.\"), _(\"Na optativa eu preciso avaliar. Numa galeria posso simplesmente gostar e continuar andando.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 112,
+          "line": 114,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O que você mais gosta nas peças da galeria?\"), _(\"Ver uma coisa ganhar outro uso sem fingir que acabou de sair da fábrica.\"), _(\"As marcas também contam. Só precisam ser mostradas antes de alguém atravessar a cidade para ver.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 123,
+          "line": 125,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O que você faz quando não está no Centro?\"), _(\"Gosto de visitar galeria e escolher uma coisa para olhar devagar. Sem calcular quantas pessoas cabem na sala.\"), _(\"Hoje eu queria sair sem levar fita adesiva na bolsa. Vamos ver se consigo.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 587,
+          "line": 589,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"favor_nara\": _(\"Se passar na galeria, pode chamar para olhar uma página. A conversa não precisa caber numa placa nem virar apresentação de portfólio.\"),",
           "declaration": false
@@ -243163,21 +243184,21 @@
       "references": [
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 98,
+          "line": 100,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O caderno continua na mochila?\"), _(\"Continua. Tem conta, mapa e uma lista de coisas que eu ainda não achei no mercado.\"), _(\"Não é sistema alternativo de nada. Às vezes eu só preciso não esquecer um número.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 402,
+          "line": 404,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Você gosta de fazer lista em casa?\"), _(\"Para compra, sim. Para me lembrar de três coisas que eu ia esquecer na porta do mercado.\"), _(\"Não preciso de uma auditoria da geladeira. Uma lista já resolve a parte que eu quero resolver.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 414,
+          "line": 416,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Você prefere feira ou mercado?\"), _(\"Feira quando posso demorar. Mercado quando preciso resolver o básico e voltar.\"), _(\"Não são versões melhor e pior do mesmo passeio. Tem dia que eu preciso de cada um.\")),",
           "declaration": false
@@ -243622,14 +243643,14 @@
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 118,
+          "line": 120,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Você passeia na orla para treinar?\"), _(\"Também passeio para ver a água. Se toda volta virar treino, até o descanso ganha uniforme.\"), _(\"Gosto de sentar olhando o movimento sem contar repetição nenhuma.\")),",
           "declaration": false
         },
         {
           "path": "game/data/chat_roteiros.rpy",
-          "line": 589,
+          "line": 591,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"favor_malu\": _(\"Se me encontrar fora da recepção, pode chamar para conversar. Na orla também sei sentar sem contar repetição nenhuma.\"),",
           "declaration": false

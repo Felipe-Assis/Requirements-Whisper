@@ -118,7 +118,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `joice_tintas_mesa` · `if jt_mudou or not jt_cor` · linha 99 | {image=tinta_marrom} Marrom | `tintas_cor = "marrom"` |
 | `joice_tintas_mesa` · `if jt_mudou or not jt_cor; visível se jt_mudou` · linha 103 | Pensando bem, fica a mesma | Resposta: joice "Então fica. O tubo nem chegou a sair da minha mão." |
 | `joice_tintas_mesa` · `if jt_mudou or not jt_cor; visível se not jt_mudou` · linha 106 | Não sei escolher uma só | Resposta: joice "Tudo bem. Eu também mudo toda semana." |
-| `joice_tintas_mesa` · `if jt_mudou or not jt_cor; if tintas_cor` · linha 112 | Para que você quer saber? | Resposta: joice "Pra nada. Curiosidade. Nossa, olha a hora." |
+| `joice_tintas_mesa` · `if jt_mudou or not jt_cor; if tintas_cor` · linha 112 | Pra que você quer saber? | Resposta: joice "Pra nada. Curiosidade. Nossa, olha a hora." |
 | `joice_tintas_mesa` · `if jt_mudou or not jt_cor; if tintas_cor` · linha 114 | E a sua, qual é? | Resposta: joice "Hoje? A que não saiu da minha unha. Me passa o pano?" |
 
 </details>
@@ -209,7 +209,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `encontro_ponto` · linha 428 | Chegar mais perto e esperar por ela | `ep_beijo = True` |
 | `encontro_ponto` · linha 431 | Ainda não. Fica aqui comigo. | `ep_beijo = False` |
 | `encontro_ponto` · `if ep_beijo` · linha 468 | A gente pode treinar. | Resposta: joice "Com régua, se precisar." |
-| `encontro_ponto` · `if ep_beijo` · linha 470 | Para mim, ficou no lugar certo. | Resposta: joice "Ai. Essa eu vou ter que desenhar." |
+| `encontro_ponto` · `if ep_beijo` · linha 470 | Pra mim, foi no lugar certo. | Resposta: joice "Ai. Essa eu vou ter que desenhar." |
 | `encontro_ponto` · `if ep_beijo` · linha 476 | Está. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `encontro_ligacao` · linha 519 | Ligar para [NOME_JOICE] | `call chamada_feita_entrada("joice") from _encontro_ligacao_feita`; `renpy.pause(1.8)` |
 | `encontro_ligacao` · linha 527 | Só queria saber se você chegou bem. | Resposta: joice "(no telefone) Eu só subi a rua, né? E você, tudo certo?" |
