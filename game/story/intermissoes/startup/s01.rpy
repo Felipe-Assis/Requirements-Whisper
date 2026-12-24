@@ -186,7 +186,7 @@ label im_startup_s1_conversar_st_mentora:
             st_mentora "Essa é a pergunta do meu trabalho inteiro. Bom começo."
     show st_mentora neutral at planos_posicao(left_zoom)
     call objeto_emprestimo_caneta("st_mentora") from _objeto_caneta_startup
-    "{i}Ela escreve a sua dúvida num post-it coral, do jeito que você falou, e cola no seu caderno.{/i}"
+    "{i}Ela anota a dúvida do jeito que você falou e cola o post-it no seu caderno.{/i}"
     st_mentora "Segunda tem entrevista com uma estudante do beta. Leva esse post-it."
     st_mentora "Dúvida anotada vira pergunta de entrevista. Dúvida só lembrada some na sexta."
     call objeto_devolver_caneta("st_mentora") from _objeto_caneta_startup_volta
@@ -235,7 +235,7 @@ label im_startup_s1_conversar_st_qualidade:
 label im_startup_s1_conversar_st_ceo:
     show st_ceo neutral at planos_posicao(center_zoom)
     with dissolve
-    "{i}No terraço, [NOME_ST_CEO] fala para os vasos de manjericão, com o celular na mão marcando o tempo.{/i}"
+    "{i}No terraço, [NOME_ST_CEO] ensaia para os vasos de manjericão, com o celular marcando o tempo. Você chega na parte em que ele contava moeda no fim do mês.{/i}"
     st_ceo "...e por isso o GranaGo vai ser o app de dinheiro de um milhão de estudantes! Obrigado!"
     st_ceo "Ah! [player_name]! Plateia de verdade, finalmente. Os vasos não reagem muito."
     menu (tipo="conversa"):

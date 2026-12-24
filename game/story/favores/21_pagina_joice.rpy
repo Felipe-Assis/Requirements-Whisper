@@ -302,7 +302,7 @@ label pagina_joice_painel:
         $ pagina_painel_conq = True
     show joice lab_positive
     $ cam25_foco(0.34, 0.30, z=1.10, t=2.2)
-    joice "Todo mundo recebeu, e eu não procurei papel nenhum! No seu estágio também é assim?"
+    joice "No teste, todo mundo recebeu! E eu nem corri atrás de papel. No seu estágio é assim também?"
     if current_route() == "saude":
         "{i}Você conta que na clínica é parecido: primeiro alguém diz onde dói, depois a equipe escreve o que o sistema precisa fazer e testa com o caso real.{/i}"
     elif current_route() == "startup":
@@ -380,7 +380,7 @@ label pagina_joice_tulipas:
     favor_bento "Lá em casa eu não posso ter tulipa de verdade. Faz mal pra cachorro, e o Pingo come tudo que cai no chão."
     favor_bento "Essas aqui ele pode olhar à vontade."
     favor_bento "E foi você que ajudou com a página, né? Achei o preço das cópias rapidinho."
-    "{i}Pingo ouve o nome e abre os olhos, mas não se levanta.{/i}"
+    "{i}Pingo entreabre os olhos e continua deitado.{/i}"
     favor_bento "E quanto ficou?"
     $ cam25_foco(0.30, 0.62, z=1.42, t=1.8)
     "{i}[NOME_JOICE] olha para você. O combinado é dizer o valor e parar de falar.{/i}"

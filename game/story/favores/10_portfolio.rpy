@@ -98,10 +98,10 @@ label favor_historia_portfolio(etapa="preparar"):
             favor_nara "Perguntaram se a janela existia. Contei da sombra sem começar pedindo desculpa por ser pequeno."
             call convivencia_trocar_contato("favor_nara")
         else:
-            favor_nara "Uma pessoa quis saber por que guardei a impressão torta. Já veio com uma lista de dicas."
+            favor_nara "Perguntaram por que eu guardei a impressão torta. Uma pessoa já veio com receita de bolo pra endireitar."
         $ favor_historia_pessoa("nara", "retorno_thinking", lugar=NARA_FRENTE)
         if favor_historia_valor("portfolio", "amostra") == 1:
-            favor_nara "A amostra deixou curiosidade pelo ritmo. Acrescentei que o caderno tem uma história contínua."
+            favor_nara "Quiseram saber se tinha mais. Escrevi na página que a história continua no caderno."
         else:
             favor_nara "Entenderam a passagem entre páginas. Perguntaram se a última repetia a janela. Essa eu não contei."
         $ cam25_foco(0.68, 0.45, 1.1, t=2.4)
@@ -119,9 +119,9 @@ label favor_historia_portfolio(etapa="preparar"):
                 favor_nara "Acrescentei. Agora a página diz que tem continuação, e a última continua no caderno."
             "Manter a legenda aprovada":
                 $ favor_escolher("portfolio", "historia_sequencia", False)
-                favor_nara "Fica do jeito que você e eu revisamos, sem acréscimo."
+                favor_nara "Deixo do jeito que a gente leu junto."
         $ cam25_foco(0.38, 0.35, 1.18, t=2.0, desfoque=4)
-        favor_nara "Este exemplar impresso pode ir inteiro. Estou dando, não esqueci o limite da amostra."
+        favor_nara "Esse exemplar é seu, inteiro mesmo. Não esqueci o limite da amostra, não. Tô dando."
         $ cam25_sai()
         call favor_historia_presente("portfolio", "nara_zine", _("Nara assina um exemplar físico de As casas acordadas. A oferta não muda o limite da amostra pública."))
         call favor_historia_acesso("portfolio", _("Ela oferece uma oficina de dobra na mesa de artistas: trinta minutos, com reserva e presença dela."))

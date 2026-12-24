@@ -375,7 +375,7 @@ testsuite temas_restantes:
         assert eval not sa_fio_feito and "sa_ia_conferir" not in aprendizagem
 
     testcase catorze_resumos:
-        parameter (hoje, pedido) = [("Parar por enquanto", "O resumo é um rascunho"), ("Continuar usando", "Mostrar em cima"), ("Instalar um modelo", "Exigir que 95%")]
+        parameter (hoje, pedido) = [("Parar por enquanto", "O resumo é rascunho"), ("Continuar usando", "Mostrar em cima"), ("Instalar um modelo", "Exigir que 95%")]
         $ rw_antes = registros_contagem()
         run Call("rw_tr_sub", "scene_17b_resumos_ia")
         advance until "Senta aqui com a gente"
@@ -416,17 +416,17 @@ testsuite temas_restantes:
         advance until "Agora a minha parte"
         assert eval sa_ia_ok_hoje and aprendizagem["sa_ia_ok_hoje"] == (hoje == "Parar por enquanto")
         advance until screen "choice"
-        if eval pedido == "O resumo é um rascunho":
-            click "O resumo é um rascunho"
+        if eval pedido == "O resumo é rascunho":
+            click "O resumo é rascunho"
         elif eval pedido == "Mostrar em cima":
             click "Mostrar em cima"
         elif eval pedido == "Exigir que 95%":
             click "Exigir que"
-        if eval pedido != "O resumo é um rascunho":
+        if eval pedido != "O resumo é rascunho":
             advance until screen "choice"
             click "Cada frase mostra"
         advance until "Dois testes"
-        assert eval aprendizagem["sa_ia_ok_requisito"] == (pedido == "O resumo é um rascunho")
+        assert eval aprendizagem["sa_ia_ok_requisito"] == (pedido == "O resumo é rascunho")
         advance until "Na próxima vez que eu recomendar"
         pause 0.8
         screenshot rw_insp.cap("saude_5_fim")

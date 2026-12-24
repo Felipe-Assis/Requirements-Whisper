@@ -181,7 +181,7 @@ label im_corporativo_mentoria_4:
     co_legado "E a hora do Norte. Mexeu no horário da rotina, mexeu no relatório de Manaus."
     "{i}Seis: quem sabe mais.{/i}"
     show co_legado neutral at corp_pos(800, 0.62)
-    co_legado "No campo 'quem sabe mais' eu escrevi meu nome. Agora risca e põe mais um."
+    co_legado "No campo ‘quem sabe mais’, eu pus meu nome. Põe o seu logo embaixo, com a data."
     "{i}Você escreve o seu nome embaixo do dele, com a data de hoje.{/i}"
     co_legado "História boa diverte. Registro bom avisa."
     co_legado "Daqui a cinco anos, alguém vai querer desligar essa rotina numa sexta à tarde. Essa página vai dizer: espera, lê isto antes."

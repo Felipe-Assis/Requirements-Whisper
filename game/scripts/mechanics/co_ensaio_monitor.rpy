@@ -35,7 +35,7 @@ screen co_monitor_traco(ficou):
 
 screen co_monitor_coluna(col, tam, largura):
     $ titulos = {"restauracao": _("Reversão A"), "marca": _("Reversão B"), "pausa": _("Pausa e restauração")}
-    $ acoes = {"restauracao": _("Restaurar a tabela das 23h30"),
+    $ acoes = {"restauracao": _("Voltar à cópia das 23h30"),
                "marca": _("Apagar as linhas com a marca E-0618"),
                "pausa": _("Pausar a rotina das 72 h e restaurar")}
     $ estados = {"observado": _("Observado no registro"), "relatado": _("Relatado por mensagem"), "pendente": _("Pendente")}

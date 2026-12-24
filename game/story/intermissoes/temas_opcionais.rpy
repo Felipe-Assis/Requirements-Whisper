@@ -67,7 +67,7 @@ label im_startup_s7_conselho:
     show st_estudante thinking at planos_posicao(left_zoom)
     $ cam25_foco(0.40, 0.34, 1.06, t=2.0)
     st_estudante "Tipo assim, ela mandou eu cortar o ônibus. Égua, e eu vou como?"
-    st_mobile "Ela não sabe que a pé eu levo uma hora e meia. Só viu que o ônibus era o maior gasto."
+    st_mobile "Ela não sabe que a pé você leva uma hora e meia. Só viu que o ônibus era o maior gasto."
     st_estudante "E aqui ela diz que eu gasto muito com almoço. São quatro e cinquenta, no bandejão!"
     show st_mobile thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.60, 0.34, 1.06, t=2.0)
@@ -115,7 +115,7 @@ label im_corporativo_s5_robo_da_fila:
             co_solicitante "É, para senha eu também falo com ele. Só não me deixa preso lá."
         "Com uma pessoa":
             co_solicitante "Fala para eles, então! Comigo eles acham que é implicância."
-    co_supervisora "Foi o que eu escrevi. Ele tem duas tentativas. Na terceira, passa para uma pessoa, com tudo o que você já contou."
+    co_supervisora "Foi o que eu pus na proposta. Duas tentativas. Na terceira, alguém atende e recebe o que você já contou."
     "{i}Neusa pergunta quem escreve as respostas do robô. Rosângela demora um pouco.{/i}"
     show co_supervisora thinking at corp_pos(1070, 0.60) behind co_neusa
     co_supervisora "Vocês. Coloquei isso no papel também. E perguntei à diretoria o que acontece com a equipe. Ainda não responderam."
@@ -165,7 +165,7 @@ label im_corporativo_s6_explica_a_linha:
     co_legado "O resto está certo. O prazo vem de um arquivo que o Osvaldo, que trabalhava comigo e já se aposentou, deixava na rede em 2009. Isso não está escrito em lugar nenhum, então ela não tinha como saber."
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
     $ corp_foco("co_dev", 1.14)
-    co_dev "Vou continuar usando, porque me poupou um dia. Mas cada linha que ela explicar eu confiro no banco. E agora vou escrever o que você falou do arquivo."
+    co_dev "Vou continuar usando. Me poupou um dia. Agora eu confiro o que ela diz no código e nos dados. E já vou anotar essa do arquivo."
     co_legado "Põe o nome do Osvaldo. Ele ia gostar."
     hide co_legado
     with dissolve

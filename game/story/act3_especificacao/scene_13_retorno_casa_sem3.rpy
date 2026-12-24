@@ -37,7 +37,7 @@ label scene_13_retorno_casa_sem3:
     pause 0.8
     window show
 
-    "\"Requisito bom não é só texto bonito, é clareza para todo mundo. Se o tester e o programador entendem igual, já ganhou metade da batalha!\""
+    "\"Pede pra quem vai programar e pra quem vai testar te dizerem o que entenderam. Se cada um entendeu uma coisa, volta nesse requisito.\""
 
     $ cam25_sai()
     "{i}Você aproveita para anotar algumas dicas práticas daquela conversa.{/i}" id scene_13_retorno_casa_sem3_627b7074

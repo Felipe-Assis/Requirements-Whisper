@@ -77,7 +77,7 @@ label co_04_preparacao:
                 show co_mentora neutral at planos_posicao(left_zoom)
                 co_mentora "Agora sim. Dados, código e pessoas. Se uma das três discordar, a gente anota a dúvida."
 
-    co_mentora "Então começamos pelas pessoas. Antes do almoço, uma hora ao lado da Neusa, na central."
+    co_mentora "Agora vamos conferir com quem usa o SGC. Antes do almoço, uma hora com a Neusa na central."
     hide co_legado
     hide co_mentora
     with dissolve

@@ -119,7 +119,7 @@ label agenda_conversa(semana):
     if agenda_estado(semana)["pedido_quinta"]:
         # A pergunta fica na tela junto das respostas, na voz da mentora da rota.
         $ renpy.say(agenda_mentor, __(agenda_falas["pedido"]), interact=False)
-        $ agenda_quinta_aceita = renpy.display_menu([(__("Quero essa opção"), True), (__("Retirar o pedido"), False)])
+        $ agenda_quinta_aceita = renpy.display_menu([(__("Quero poder escolher o grupo na quinta"), True), (__("Retirar o pedido"), False)])
         $ agenda_renegociar_quinta(semana, agenda_quinta_aceita)
         $ renpy.say(agenda_mentor, __(agenda_falas["aceito" if agenda_quinta_aceita else "retirado"]))
     if agenda_quinta_aceita:
@@ -227,9 +227,9 @@ label agenda_noite(semana, noite, mesmo_dia=False):
     scene bg campus_sala_noite
     $ cena_olhar_adereco_mostrar("campus_noite")
     with fade
-    "{i}Você chega à sala de estudo. Há noventa minutos livres. A reserva organiza a noite; participar continua sendo uma escolha. Na mesa, alguém deixou um bloquinho de post-its ao lado de um livro aberto.{/i}"
+    "{i}Você chega à sala de estudo com noventa minutos livres. Alguém deixou um bloquinho de post-its ao lado de um livro aberto. Você ainda decide se fica.{/i}"
     if agenda_pendente(semana):
-        $ renpy.say(None, __("{{i}}Sua agenda mudou desde a última conversa. O acordo anterior continua no notebook; dá para combinar a mudança com {nome} pelo celular.{{/i}}").format(nome=agenda_mentora_nome()))
+        $ renpy.say(None, __("{{i}}Sua agenda mudou. O acordo anterior ainda está no notebook. Você pode rever a reserva na agenda e falar com {nome} na próxima conversa.{{/i}}").format(nome=agenda_mentora_nome()))
     $ agenda_sair = False
     while im_opcoes(semana) and not agenda_sair:
         window hide
@@ -329,7 +329,7 @@ screen im_noite_escolha(semana, noite):
                     vbox:
                         spacing 16
                         text _("Encerrar a noite sem participar?") style "nb_secao" size tam
-                        text (__("Voltar pra casa agora conta como falta de {atividade}. A atividade não gasta tempo nem energia. O estágio segue normalmente, e dá para combinar outra ocasião com {nome}.").format(atividade=agenda_resumo_escolha(compromisso), nome=agenda_mentora_nome())) style "nb_texto" size tam xmaximum 1180
+                        text (__("Se você voltar para casa agora, fica uma falta em “{atividade}”. Você não gasta tempo nem energia com essa atividade. O estágio segue, e dá para combinar outro dia com {nome}.").format(atividade=agenda_resumo_escolha(compromisso), nome=agenda_mentora_nome())) style "nb_texto" size tam xmaximum 1180
                         textbutton _("Encerrar e voltar para casa") style "nb_botao" text_size tam id "noite_encerrar_confirmar" action Return("encerrar")
                         textbutton _("Continuar no campus") style "nb_botao" text_size tam id "noite_continuar" action SetScreenVariable("confirmar_saida", False)
             elif confirmar_aula is not None:
@@ -370,5 +370,5 @@ screen im_noite_escolha(semana, noite):
                 text (_("Sair agora registra uma falta. Não custa minutos nem energia.") if falta else __("Você volta para casa; os {n} min que sobram não são usados.").format(n=im_minutos)) style "nb_dica" size (tam - 6) xmaximum 1220
 
 label campus_descansar:
-    "{i}Você fecha o caderno, bebe água e descansa por uma hora. Não é preciso preencher todos os espaços do calendário.{/i}"
+    "{i}Você fecha o caderno, bebe água e descansa por uma hora.{/i}"
     return

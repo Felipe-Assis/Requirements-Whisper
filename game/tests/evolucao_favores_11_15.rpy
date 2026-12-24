@@ -139,7 +139,7 @@ testsuite evolucao_favores_11_15:
         assert eval favor_historia_valor("academia", "acesso") is False
         assert eval not favor_historia_valor("academia", "visita")
         assert eval rw_f1115.falou("não vestiu fantasia")
-        $ rw_f1115_prefere = ("Quero conferir uma janela",)
+        $ rw_f1115_prefere = ("Quero ver se dá pra marcar",)
         run Jump("rw_f1115_cena")
         pause until eval rw_f1115_fim timeout 60
         assert eval favor_historia_valor("academia", "acesso") is True
@@ -204,6 +204,6 @@ testsuite evolucao_favores_11_15:
         run Jump("rw_f1115_cena")
         pause until eval rw_f1115_fim timeout 60
         assert eval rw_f1115.falou("quando o pedido ficou completo") is (politica == "ordem_completos")
-        assert eval rw_f1115.falou("registro do sorteio") is (politica == "janela_sorteio")
+        assert eval rw_f1115.falou("Mostrei o sorteio pro quinto time") is (politica == "janela_sorteio")
         assert eval copa_estado()["relato"] is True
         assert eval copa_estado()["politica"] == politica

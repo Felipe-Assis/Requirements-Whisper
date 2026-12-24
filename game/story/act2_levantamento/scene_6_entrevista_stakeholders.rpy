@@ -73,7 +73,7 @@ label scene_6_entrevista_stakeholders:
 
     "{i}Você aproveita e pede que contem também como é um dia comum.{/i}"
     show doutora_2 mesa neutral
-    doutora_2 "Começo cadastrando pacientes novos. São muitos dados de identificação, e o sistema podia puxar o que já existe das visitas anteriores."
+    doutora_2 "Começo cadastrando quem chega. Às vezes a pessoa já veio e eu digito tudo de novo. Nome, data de nascimento, tudo."
     doutora_2 "Depois registro evoluções, incluo exames, confiro pendências e acompanho as tentativas de parar de fumar."
     show doutora_1 mesa neutral
     doutora_1 "Eu uso os relatórios clínicos nas reuniões com a diretoria e nas pesquisas. Preciso de filtros por estágio motivacional e por carga tabágica, e de exportar em PDF ou Excel. Hoje, exportar é um sofrimento."
@@ -91,7 +91,7 @@ label scene_6_entrevista_stakeholders:
             $ add_friendship_point("doutora_2", 1)
             $ add_friendship_point("doutora_1", 1)
             show developer_requirements entrevista enthusiastic
-            developer_requirements "Boa solução! Vamos equilibrar essas demandas no levantamento, pensando em fluxos práticos para cada perfil de usuário."
+            developer_requirements "Boa. Vou anotar os avisos que fazem falta no plantão e os relatórios que a doutora leva pra diretoria."
         "Concordo com a [NOME_DOUTORA_1], relatórios bem feitos são essenciais.":
             $ add_friendship_point("doutora_1", 1)
             doutora_1 "Finalmente alguém me entende! Um sistema sem indicadores clínicos e relatórios personalizáveis perde o sentido, inclusive para prestação de contas e publicações científicas."
@@ -104,7 +104,7 @@ label scene_6_entrevista_stakeholders:
     $ advance_minutes(4)
 
     # SEGUNDA RODADA: esclarecer uma palavra ambígua.
-    "{i}Você volta ao cadastro, que apareceu na fala das duas.{/i}"
+    "{i}Você retoma o cadastro com a [NOME_DOUTORA_2].{/i}"
     doutora_2 "No fim das contas, o que eu queria mesmo é um cadastro mais prático."
 
     menu (tipo="trabalho", questao="saude_d6_ambiguidade"):

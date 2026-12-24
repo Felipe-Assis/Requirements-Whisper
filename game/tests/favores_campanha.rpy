@@ -33,7 +33,7 @@ init python:
 
     # Sem isto o piloto reveza as opções de um mesmo menu e acaba adiando ou recusando convites;
     # aqui o objetivo é percorrer cada favor até o fim. Recusar e adiar têm testes próprios.
-    RW_COV_FORCAR = ["Aceitar este favor", "Quero conferir uma janela", "Aceitar a lembrança"]
+    RW_COV_FORCAR = ["Aceitar este favor", "Quero ver se dá pra marcar", "Aceitar a lembrança"]
 
     def rw_cov_snap():
         return repr((favores_dados, favores_itens, favores_aceitos, im_minutos, energia_semana,

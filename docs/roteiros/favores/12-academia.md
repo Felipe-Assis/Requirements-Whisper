@@ -58,7 +58,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_historia_academia` · `if etapa == "preparar"` · linha 56 | Destacar o caminho até a recepção | `favor_escolher("academia", "orientacao", "caminho")` |
 | `favor_historia_academia` · `if etapa == "preparar"` · linha 59 | Destacar o que perguntar antes de vir | `favor_escolher("academia", "orientacao", "perguntas")` |
 | `favor_historia_academia` · `elif etapa == "retorno"` · linha 95 | Teria | Resposta: favor_malu "Então a página serviu para alguém como você." |
-| `favor_historia_academia` · `elif etapa == "retorno"` · linha 97 | Eu ia aparecer sem avisar | Resposta: favor_malu "Eu também. Por isso pus o horário bem grande." |
+| `favor_historia_academia` · `elif etapa == "retorno"` · linha 97 | Eu ia aparecer sem avisar | Resposta: favor_malu "Eu também ia. Por isso, embaixo do horário, eu pus que é pra combinar antes." |
 | `favor_historia_academia` · `elif etapa == "continuidade"` · linha 116 | Observar como organizam o espaço | `cam25_foco(0.4, 0.45, 1.14, t=2.4, prof=700, desfoque=0)`; `favor_escolher("academia", "visita", "observar")` |
 | `favor_historia_academia` · `elif etapa == "continuidade"` · linha 120 | Participar da conversa de apresentação | `cam25_foco(0.5, 0.55, 1.1, t=2.4, prof=700, desfoque=0)`; `favor_escolher("academia", "visita", "conversa")` |
 

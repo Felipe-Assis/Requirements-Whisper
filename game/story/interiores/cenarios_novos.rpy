@@ -76,7 +76,7 @@ label cenario_biblioteca_consultar:
             "{i}Você relê a primeira versão. Ela continua separando o que foi observado do que precisa ser perguntado.{/i}"
         "Só ler, sem guardar":
             pass
-    "{i}Você devolve a folha e volta à sala do campus. A prova e sua devolutiva continuam no horário combinado.{/i}"
+    "{i}Você devolve a folha e volta à sala do campus.{/i}"
     $ cenario_voltar_campus()
     return
 
@@ -87,7 +87,7 @@ label cenario_biblioteca_revisitar:
             $ biblioteca_nota = _("Fonte: três pessoas pediram ajuda para encontrar a sala.\nInterpretação: talvez a sinalização esteja confusa.\nPergunta: em qual ponto elas pararam?\nReleitura: perguntar também o que elas esperavam encontrar naquele ponto.\nA hipótese ainda precisa ser conferida.")
         "Conservar a primeira versão":
             pass
-    "{i}Você fecha a mesma nota e volta à sala de estudo. Não há outro documento para colecionar.{/i}"
+    "{i}Você fecha a nota e volta à sala de estudo.{/i}"
     $ cenario_voltar_campus()
     return
 

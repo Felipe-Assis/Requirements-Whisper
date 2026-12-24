@@ -110,7 +110,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `epilogo_menu_final` · linha 101 | Responder a esta vaga (nova partida) | `renpy.full_restart()` |
+| `epilogo_menu_final` · linha 101 | Começar nova partida | `renpy.full_restart()` |
 | `epilogo_menu_final` · linha 104 | Ver os créditos | `call creditos_finais from _epilogo_creditos`; `jump epilogo_menu_final` |
 | `epilogo_menu_final` · linha 110 | Encerrar por hoje | `return` |
 

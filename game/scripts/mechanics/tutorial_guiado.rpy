@@ -31,7 +31,7 @@ init 2 python:
          "texto": _("O notebook guarda registros, documentos e mensagens do seu projeto.")},
         {"id": "retorno", "tela": None, "alvo": (16, 10, 80, 80),
          "titulo": _("Voltar à história"),
-         "texto": _("Feche qualquer tela com Esc para voltar à história; este guia pode ser revisto nas Preferências.")},
+         "texto": _("Na Mochila, nos Contatos ou no notebook, use Esc para fechar a tela atual. Para rever este guia, vá às Preferências.")},
     ]
     TUTORIAL_TELAS_REAIS = ("inventory_screen", "contacts_screen", "notebook_registros")
 

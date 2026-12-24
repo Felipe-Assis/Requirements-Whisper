@@ -110,7 +110,7 @@ testsuite versoes_joice:
         advance until screen "choice"
         click "Aceitar a lembrança"
         advance until screen "choice"
-        click "Quero conferir uma janela"
+        click "Quero ver se dá pra marcar"
         advance until "Depois da cena."
         assert eval favor_estado("versoes_joice")["concluido"] and favores_itens["versoes_etiqueta"]["estado"] == "posse"
         assert eval favor_item_imagem("versoes_etiqueta") is not None

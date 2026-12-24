@@ -434,7 +434,7 @@ testsuite jogos_convivencia:
             advance until eval rw_convivio.passou timeout 30
             assert eval (game_hour, game_minute) == (16, 40) and im_minutos == 90 and not jc_conq_lanterna
         else:
-            click "Ficar até a chuva passar (usa o resto da tarde)"
+            click "Esperar a chuva aliviar aqui (usa o resto da tarde)"
             advance until eval plano_nome() == "joice_sofa_chuva_noite" timeout 30
             pause 0.5
             assert eval (game_hour, game_minute) == (18, 10) and im_minutos == 0

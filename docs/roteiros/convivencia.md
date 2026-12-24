@@ -428,7 +428,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `encontro_vinicius` · linha 254 | Dizer o que a pessoa faz: ‘Anote um gasto em segundos. Errou? Exclua e veja o total corrigido.’ | `encontros_semana7["startup"] = "acao"` |
 | `encontro_vinicius` · linha 258 | Prometer o resultado: ‘Nunca mais termine o mês no vermelho.’ | `encontros_semana7["startup"] = "promessa"` |
 | `encontro_vinicius` · linha 266 | Listar tudo: ‘Gastos, categorias, metas, gráficos, avisos, modo offline e mais.’ | `encontros_semana7["startup"] = "lista"` |
-| `encontro_vinicius` · linha 283 | Pedir que ele diga de novo, para gravar | Resposta: st_ceo "‘Um total que está certo.’ Na loja eu ainda preciso dizer de quê, né? Mas gostei de falar assim. Me manda a gravação depois?" |
+| `encontro_vinicius` · linha 283 | Pedir que ele diga de novo, para gravar | Resposta: st_ceo "‘Um total que está certo.’ Na loja vão perguntar ‘total de quê?’. Mas gostei. Me manda a gravação depois?" |
 | `encontro_vinicius` · linha 285 | Perguntar quem mais podia ler antes de publicar | Resposta: st_ceo "Minha mãe. Se ela perguntar ‘e para que serve?’, eu reescrevo. Ela não tem dó. É a melhor revisora que existe." |
 | `encontro_kaua` · linha 304 | Descer para o café | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `encontro_kaua` · linha 306 | Mandar um abraço para o pato e ir para casa | `return` |

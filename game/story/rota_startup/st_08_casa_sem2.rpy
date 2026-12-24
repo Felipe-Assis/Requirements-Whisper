@@ -53,7 +53,7 @@ label st_08_casa_sem2:
     hide st_estudante
     with dissolve
     $ cam25_foco(0.64, 0.46, 1.10, t=4.0)
-    "{i}Um caderno paralelo para conferir o app. É a solução de contorno que a pessoa inventa quando o sistema não dá conta. E é a prova mais forte de que a necessidade é real.{/i}"
+    "{i}Ela lança no app e toda noite confere tudo de novo no caderno. Solução de contorno: o que a pessoa inventa quando o sistema não dá conta.{/i}"
 
     $ cam25_sai(1.0)
     $ advance_minutes(15)

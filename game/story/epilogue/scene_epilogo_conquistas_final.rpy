@@ -98,7 +98,7 @@ label epilogo_menu_final:
     $ epi_vaga_fala = "{}: {}".format(epi_vaga["nome"], epi_vaga["pergunta"]) if epi_vaga else ""
     menu:
         "[epi_vaga_fala]"
-        "Responder a esta vaga (nova partida)":
+        "Começar nova partida":
             "Uma nova partida começa no quarto, na manhã do primeiro dia. O portal mostra as três vagas outra vez, e a candidatura é feita como da primeira vez."
             $ renpy.full_restart()
         "Ver os créditos":

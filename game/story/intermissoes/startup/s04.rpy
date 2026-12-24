@@ -54,7 +54,7 @@ label im_startup_s4_conversar_st_ceo:
         st_ceo "O post sai daqui a pouco. Escuta: “Mil estudantes confiam na GranaGo para cuidar do dinheiro!” Forte, né?"
     menu (tipo="conversa"):
         "Ajudo a deixar o texto mais simples.":
-            "{i}Você troca “confiam na GranaGo para cuidar do dinheiro” por “mil estudantes já entraram na GranaGo”. Entrar é fato; confiar ainda precisa de número.{/i}"
+            "{i}Você corta a parte da confiança e deixa “mil estudantes se cadastraram na GranaGo”. É isso que o painel conta.{/i}"
             st_ceo "Mais curto e mais verdadeiro. Detesto quando isso acontece. Fica assim!"
         "Pergunto quantos desses mil voltam a usar.":
             show st_ceo thinking at planos_posicao(right_zoom)

@@ -47,7 +47,7 @@ label scene_18_codificacao_implementacao:
         "Implementar rápido, mas sem muitos comentários e testes.":
             $ tempo_gasto += 2
             $ bugs_detectados += 2
-            $ feedback_coding = "Desempenho foi bom, mas a qualidade deixou a desejar. Prepare-se para corrigir bugs depois!"
+            $ feedback_coding = "A primeira versão saiu rápido. Os testes pegaram duas falhas."
             hide developer_coding
             show developer_coding mesa serious at sa_lugar(left_zoom)
             developer_coding "Esse código tá rodando, mas falta clareza. Se eu não entender, ninguém mais vai!"
@@ -63,7 +63,7 @@ label scene_18_codificacao_implementacao:
             developer_coding "Excelente padrão! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, o prazo não perdoa."
             hide developer_test
             show developer_test enthusiastic at sa_lugar(right_zoom)
-            developer_test "Testar código assim é uma alegria. Quase não achei falhas!"
+            developer_test "Testar código assim é uma alegria. Os que eu rodei passaram!"
         "Buscar ajuda do time, fazer pair programming por notebook/telefone.":
             $ tempo_gasto += 2
             $ bugs_detectados += 1
@@ -124,11 +124,11 @@ label scene_18_codificacao_implementacao:
     else:
         hide developer_test
         show developer_test enthusiastic at sa_lugar(right_zoom)
-        developer_test "Na abordagem que você escolheu, os testes previstos passaram de primeira. As pendências da bancada continuam registradas à parte."
+        developer_test "Os testes da abordagem que você escolheu passaram de primeira. O que faltou na bancada eu deixei anotado à parte."
 
     # Listagem lida do ensaio da bancada, sem a captura antiga.
     show screen sa_cadastro_demonstracao("listagem")
-    "{i}Após os ajustes e revisões, você confere a listagem do módulo. O ensaio de cadastro continua no notebook, com os resultados e as pendências que você deixou.{/i}"
+    "{i}Você abre a lista de pacientes. No notebook ficam os resultados do ensaio de cadastro e o que ainda falta conferir.{/i}"
     hide screen sa_cadastro_demonstracao
     pause 0.7
     call joice_cel_sa_s6 from _jc_gancho_sa_s6
@@ -150,7 +150,7 @@ label scene_18_codificacao_implementacao:
         "{i}Já é noite quando você deixa o escritório, com o corpo cansado e o notebook na mochila. Ainda falta terminar parte do módulo...{/i}"
         menu (tipo="trabalho"):
             "Como prefere lidar com o trabalho restante?"
-            "Virar a noite e entregar tudo ainda hoje.":
+            "Continuar em casa e terminar de madrugada.":
                 play music music_home_reflecting fadein 1.3
                 # Chove desde a saída do escritório (bg transito_noite).
                 call cidade_passagem("fachada", "republica", chuva=True) from _cv_sa_virada
@@ -173,7 +173,7 @@ label scene_18_codificacao_implementacao:
     if finalizou_no_escritorio:
         show developer_quality positive at sa_lugar(right_zoom2)
         $ cam25_foco(0.88, 0.34, 1.18)
-        developer_quality "Gostei do seu código, [player_name]. Ficou limpo e bem testado. Eu escrevi um teste diferente pra esse caso. Quer comparar?" id scene_18_codificacao_implementacao_64b18b31
+        developer_quality "Escrevi mais um teste pro cadastro, [player_name]. Roda comigo? Quero comparar com os primeiros resultados." id scene_18_codificacao_implementacao_64b18b31
         hide developer_quality
         show developer_ai positive at sa_lugar(center_zoom)
         $ cam25_foco(0.5, 0.34, 1.12)
@@ -205,7 +205,7 @@ label scene_18_codificacao_implementacao:
         with fade
         $ advance_minutes(17)
         $ cam25_foco(0.35, 0.45, 1.10, t=7.0, desfoque=0.0)
-        "{i}Em casa, você relembra como aplicar conceitos avançados de programação, testabilidade e boas práticas mudou o resultado do projeto.{/i}"
+        "{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}"
         $ cam25_sai()
         "{i}A teoria da faculdade, finalmente, faz sentido na prática.{/i}"
     else:

@@ -44,8 +44,8 @@ translate english creditos_finais_28d38f67:
 
 translate english strings:
 
-    old "Responder a esta vaga (nova partida)"
-    new "Respond to this opening (new game)"
+    old "Começar nova partida"
+    new "Start a new game"
 
     old "Ver os créditos"
     new "View credits"

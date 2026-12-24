@@ -25,10 +25,10 @@ translate english scene_13_retorno_casa_sem3_d4782c6f:
     "{i}Ao reler cada item, você lembra de uma conversa recente com [NOME_DEVELOPER_QUALITY]:{/i}"
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:26
-translate english scene_13_retorno_casa_sem3_72e71099:
+translate english scene_13_retorno_casa_sem3_9f964a5d:
 
-    # "\"Requisito bom não é só texto bonito, é clareza para todo mundo. Se o tester e o programador entendem igual, já ganhou metade da batalha!\""
-    "\"Requisito bom não é só texto bonito, é clareza para todo mundo. Se o tester e o programador entendem igual, já ganhou metade da batalha!\""
+    # "\"Pede pra quem vai programar e pra quem vai testar te dizerem o que entenderam. Se cada um entendeu uma coisa, volta nesse requisito.\""
+    "\"Pede pra quem vai programar e pra quem vai testar te dizerem o que entenderam. Se cada um entendeu uma coisa, volta nesse requisito.\""
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:28
 translate english scene_13_retorno_casa_sem3_627b7074:

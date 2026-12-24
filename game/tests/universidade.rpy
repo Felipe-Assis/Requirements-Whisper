@@ -406,7 +406,7 @@ testsuite universidade:
         click id "uni_ia_usar_b"
         pause until eval universidade_atividade.get("uso") == "b"
         pause 0.2
-        assert eval "alarmes custam 8 min" in universidade_resumo(universidade_atividade)
+        assert eval "alarmes falsos tomam 8 min" in universidade_resumo(universidade_atividade)
         assert eval rw_uni_faixa_visivel("uni_ia_usar_b") == rw_uni_altura
         screenshot rw_insp.cap("universidade_ia_faixa", maior)
         click id "uni_adiar"

@@ -21,12 +21,12 @@ label im_saude_retorno_ivo:
     "{i}Você explica que suas anotações não têm nome nem história pessoal. O que ficou foi o problema de procurar a informação entre várias fichas.{/i}"
     saude_npc_ivo "Aí está certo. Anota o trabalho que deu, não a minha vida."
     if energia_cansaco():
-        saude_npc_ivo "Pode guardar esse caderno. Você também já tá querendo pegar o ônibus, né?"
+        saude_npc_ivo "Pode guardar esse caderno. Com essa cara, você tá precisando do ônibus mais do que eu."
     show saude_npc_ivo retorno_positive
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     saude_npc_ivo "Quando você voltar, pode cumprimentar. Não precisa estar trabalhando toda vez."
     $ cam25_sai()
-    "{i}Você se despede sem perguntar pelo tratamento. O encontro confirma uma necessidade de informação e um limite: acompanhar uma história não é tomar posse dela.{/i}"
+    "{i}Você se despede sem perguntar pelo tratamento.{/i}"
     $ npc_retorno_concluir("saude_npc_ivo")
     hide saude_npc_ivo
     with dissolve

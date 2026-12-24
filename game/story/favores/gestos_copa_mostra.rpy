@@ -101,7 +101,7 @@ screen copa_aviso_celulares(formato_atual, tam):
             xsize 500
             yalign 1.0
             spacing 10
-            text _("Ensaio sem efeito: Renato lê cada versão para alguém sem internet. Nada muda até você escolher um formato.") style "nb_documento_meta" size (tam - 4)
+            text _("Renato lê cada versão para quem está sem internet. É só um ensaio. Escolher o formato ainda não publica o aviso.") style "nb_documento_meta" size (tam - 4)
             textbutton (_("Parar a leitura") if ler else _("Ler em voz alta")):
                 id "copa_ler_voz_alta"
                 style "nb_botao"

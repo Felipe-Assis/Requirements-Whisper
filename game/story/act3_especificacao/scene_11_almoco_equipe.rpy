@@ -50,7 +50,7 @@ label scene_11_almoco_equipe:
 
             # Extra: reação especial para alta amizade com coding
             if get_friendship_point("developer_coding") >= 4:
-                developer_coding "Sabia que você ia vir pra cá! Bom ter alguém que gosta de arquitetura no time."
+                developer_coding "Sabia que você ia sentar aqui! Tem algum padrão de arquitetura que você curte mais?"
             else:
                 developer_coding "E aí, [player_name]! Gostando do projeto até agora? Estávamos debatendo padrões de arquitetura. Tem algum que você prefira usar?"
 
@@ -170,7 +170,7 @@ label scene_11_almoco_equipe:
             $ add_friendship_point("developer_security", 1)
 
             if get_friendship_point("developer_quality") >= 4:
-                developer_quality "Senta aqui, [player_name]! Depois quero ver suas anotações de bugs, sei que são detalhadas!"
+                developer_quality "Senta aqui, [player_name]! A gente tá contando os bugs mais estranhos que já pegou."
             else:
                 developer_quality "Estávamos falando sobre os maiores bugs que já pegamos em produção... e olha, foram uns casos cabeludos."
             show developer_security thinking at refeitorio_meio
@@ -234,7 +234,7 @@ label scene_11_almoco_equipe:
     show developer_security serious at refeitorio_perto
     with dissolve
     if get_friendship_point("developer_security") >= 4:
-        developer_security "[player_name], obrigado por sempre pensar em segurança! Se quiser se aprofundar, me chama depois."
+        developer_security "[player_name], me chama depois. Eu te mostro o que a gente vai conferir antes de publicar."
     else:
         developer_security "E, [player_name], se quiser conversar sobre proteção de dados, só procurar!"
     hide developer_security with dissolve

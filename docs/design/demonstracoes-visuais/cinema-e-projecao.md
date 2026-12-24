@@ -242,7 +242,7 @@ As duas escolhas são boas, por razões diferentes. A imagem inteira respeita a 
 | **Entrada** | Na visita à cabine, o menu que já existe ([`cinema_abertura`](../../../game/scripts/mechanics/cinema_projecao.rpy#L86)) ganha uma terceira opção, entre as duas atuais: **“Ver com Celina como a cópia cabe na tela”**. Quem não escolhe essa opção faz exatamente o caminho de hoje. |
 | **Ação** | Abre a tela `cinema_janela`: a sala vazia (`bg favor_cine_sala_projecao`) com a caixa real no telão, já tratada pelo CIN-1. Dois botões grandes, **Imagem inteira** e **Preencher a tela**, mais **Ver próximo quadro**, que percorre nave, observatório e aurora. |
 | **Resposta** | Em “Preencher a tela”, a parte que sai do telão aparece apagada (alfa 0,25) acima e abaixo da caixa, com contorno tracejado. A pessoa vê exatamente o que perde. Em “Imagem inteira”, as faixas laterais ficam visíveis. Uma linha de Celina muda com a escolha. Nada é gravado enquanto a pessoa alterna. |
-| **Saída** | **Usar nas sessões alternativas** grava a escolha e volta ao menu com uma fala de Celina. **Voltar sem mudar** volta ao menu sem gravar nada e sem fala nova. Em seguida, “Assistir a Maré de Estrelas” já projeta com a janela escolhida: esse é o retorno imediato. Nas semanas 7–8, as sessões alternativas usam a mesma janela. |
+| **Saída** | **Usar em Maré de Estrelas e nas sessões alternativas** grava a escolha e volta ao menu com uma fala de Celina. **Voltar sem mudar** volta ao menu sem gravar nada e sem fala nova. Em seguida, “Assistir a Maré de Estrelas” já projeta com a janela escolhida: esse é o retorno imediato. Nas semanas 7–8, as sessões alternativas usam a mesma janela. |
 
 ### Texto exemplo
 
@@ -255,7 +255,7 @@ Dentro da tela, como fala de Celina vinda da cabine, sem retrato:
 
 Depois de confirmar, já no diálogo:
 
-> **Celina:** Combinado. Nas sessões alternativas eu projeto assim.
+> **Celina:** Combinado. Maré de Estrelas e as sessões alternativas ficam assim.
 > **Celina:** A da Rita continua inteira. Foi desse jeito que ela montou e autorizou.
 
 As falas por quadro devem ser escritas olhando o recorte real de cada um. Só a da nave foi conferida neste caderno.
@@ -276,7 +276,7 @@ As falas por quadro devem ser escritas olhando o recorte real de cada um. Só a 
 │  │ Nada da cópia fica de fora.   │   │ da imagem ficam fora.         │     │
 │  └─────────────────────────────┘   └─────────────────────────────┘     │
 │  Celina: “Assim a vela cabe inteira. A faixa escura fica…”              │  y 820–890
-│  [Ver próximo quadro · 1 de 3]  [Usar nas sessões alternativas]  [Voltar sem mudar] │  y 920–1000
+│  [Ver próximo quadro · 1 de 3]  [Usar em Maré de Estrelas e nas sessões alternativas]  [Voltar sem mudar] │  y 920–1000
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -296,7 +296,7 @@ Na variante `small`, a sala e a caixa ficam no mesmo lugar, porque a comparaçã
 | --- | --- |
 | Estado existente lido | `favor_historia_valor("cineclube", chave, padrao)` ([L153](../../../game/data/favores_historias.rpy#L153)); quadros de `CINEMA_FILMES["mare_estrelas"]`. |
 | Estado novo | Uma chave em `escolhas` do favor: `favor_escolher("cineclube", "janela", "inteira" \| "cheia")` ([`favor_escolher`](../../../game/logic/favores.rpy#L107)). A tela guarda a escolha provisória e o quadro atual em `default` de tela, que não vão para o save como escolha. |
-| Escrita | Só ao tocar em “Usar nas sessões alternativas”. Alternar e ver quadros não grava nada, não marca `mare_estrelas_assistido` e não mexe em tempo ou energia. |
+| Escrita | Só ao tocar em “Usar em Maré de Estrelas e nas sessões alternativas”. Alternar e ver quadros não grava nada, não marca `mare_estrelas_assistido` e não mexe em tempo ou energia. |
 | Quem lê depois | `cinema_abertura` (Maré logo em seguida) e `cinema_sessao` passam `fit=cinema_janela_fit()` à tela comum. `cinema_curta` nunca passa: a curta fica sempre inteira. |
 | Saves antigos | Sem a chave, `cinema_janela_fit()` devolve `"contain"`, o comportamento de hoje. Nenhum label é renomeado. |
 | Rollback | A chave está no registro do favor, que fica no `store`. Rollback antes da confirmação não deixa rastro. |

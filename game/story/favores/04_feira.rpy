@@ -33,7 +33,7 @@ label favor_historia_feira_cena(etapa="preparar"):
             return False
         call screen favor_folha(_("Mesa de trocas"), [(_("Caixa de costura"), _("Tampa riscada, divisória solta. Troca somente por item próprio aceito por Nair.")), (_("Luminária"), _("Empréstimo até a mesa de retirada da semana 8. Volta mesmo se couber no quarto.")), (_("Caderno de receitas"), _("Não sai da mesa. Pode copiar a receita, com a lacuna no tempo do forno marcada.")), (_("Rádio, bolsa e câmera"), _("Rádio remendado, sem garantia; bolsa para troca combinada; câmera com obturador emperrado, somente exposição."))], origem=_("Olhar não troca nem empresta objetos"), imagem=favor_historia_asset("feira_caixa_costura"))
         $ g2_cg("favor_feira_noite" if time_period() == "noite" else "favor_feira")
-        favor_nair "Gostou de alguma coisa ou tá só de olho? Se quiser, senta aí. Tem uma cadeira que ninguém quis carregar."
+        favor_nair "Gostou de alguma coisa ou tá só de olho, meu bem? Senta aí. Tem uma cadeira que ninguém quis carregar."
         $ cg_retirar()
         show favor_nair reacao at favor_corpo_feira
         with g2_entra
@@ -54,7 +54,7 @@ label favor_historia_feira_cena(etapa="preparar"):
                 "Propor uma troca por caixa ou porta-retrato":
                     $ fh_trocas = favor_trocas_disponiveis()
                     if not fh_trocas:
-                        favor_nair "Não tem nada pra trocar hoje? Tudo bem. Vamos ver o que mais tem na mesa."
+                        favor_nair "Não trouxe nada pra trocar? Chega mais. Vamos olhar o que tem na mesa."
                     else:
                         call screen favor_folha(_("Sua parte da troca"), [(_("Só objetos próprios"), _("Material de estágio, empréstimos e objetos com destino reservado ficam de fora."))], [(i, n, _("Oferecer este objeto a Nair. Nada sai da mochila antes da confirmação final.")) for i, n in fh_trocas], origem=_("Troca local · pode cancelar"))
                         $ fh_oferecido = _return

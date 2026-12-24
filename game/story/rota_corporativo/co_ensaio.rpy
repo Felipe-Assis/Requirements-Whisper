@@ -135,8 +135,8 @@ init python:
     def co_fila_fala_edson(ids):
         r = co_fila_simular_ordem(ids)
         if ids.index("48301") < ids.index("48303"):
-            return _("A VPN da subestação ficou esperando a impressora. O Wellington ficava sem notebook até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
-        return _("A VPN da subestação ainda passa do prazo. O Wellington ficava sem notebook até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+            return _("A VPN da subestação ficou esperando a impressora. O Wellington ficaria sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+        return _("A VPN da subestação ainda passa do prazo. O Wellington ficaria sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
 
     def co_fila_quadro():
         linhas = []
@@ -266,7 +266,7 @@ label co_ensaio_registro:
         show co_qualidade neutral at corp_pos(900, 0.62)
         with corte_de_plano
         $ cam25_foco(0.40, y=0.32, z=1.12, t=2.0)
-        "{i}[NOME_CO_QUALIDADE] projeta o registro do ensaio na parede. Além da carga, há duas linhas que ninguém pediu na segunda: a reversão testada de dois jeitos.{/i}"
+        "{i}[NOME_CO_QUALIDADE] projeta o registro do ensaio. Logo abaixo da carga, você vê os dois testes de reversão.{/i}"
 
     $ cam25_sai()
 
@@ -291,7 +291,7 @@ label .abrir:
 
         "A reversão B: apagar só as linhas com a marca da carga." if "marca" not in co_ensaio_dados_vistos:
             $ co_ensaio_dados_vistos.append("marca")
-            "{i}Reversão B, apagar as linhas com a marca da carga (id_carga E-0618) · 4 minutos. A carga só insere, então tirar as linhas marcadas devolve a tabela ao que era. As 14 linhas da rotina das 72 h continuam lá, com autor \"sistema\".{/i}"
+            "{i}Reversão B, apagar as linhas com a marca da carga (id_carga E-0618) · 4 minutos. A carga só insere. Ao tirar as linhas marcadas, as 14 da rotina das 72 h continuam lá, com autor \"sistema\".{/i}"
             jump .abrir
 
         "Já vi o bastante: escolher a reversão da janela." if "restauracao" in co_ensaio_dados_vistos and "marca" in co_ensaio_dados_vistos:
@@ -417,7 +417,7 @@ label .regra:
     $ _co_resultado = co_fila_resultado(_co_regra)
     co_supervisora "[_co_resultado]"
     if _co_regra == "chegada" and co_fila_simular("chegada")["atrasados"]:
-        co_solicitante "A VPN da subestação ficou esperando a impressora. O Wellington ficava sem notebook até as 9h45."
+        co_solicitante "A VPN da subestação ficou esperando a impressora. O Wellington ficaria sem VPN até as 9h45."
     if len(co_retro_fila_regras) < 3:
         $ _co_pergunta = _("Quer testar outra regra com os mesmos quatro chamados?")
         jump .regra

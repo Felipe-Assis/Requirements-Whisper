@@ -227,7 +227,7 @@ init python:
             elif s["senha"] and estava_fora and not s["golpe"]:
                 s["golpe"] = True
                 falas.append(["", __("Alguém, ao telefone da central"), __("Bom dia! Aqui é o Edson. Perdi a senha de novo.")])
-                falas.append(["co_dev serious", kaua, __("O Edson de verdade já falou comigo! Desligou na minha cara.") if s["avisou"]
+                falas.append(["co_dev serious", kaua, __("O Edson de verdade já falou com a gente! Tava em cima de uma escada e disse que não pediu senha nenhuma.") if s["avisou"]
                               else __("Não troquei nada. Mas o Edson ainda nem sabe que tem outro Edson.")])
                 eco = __("O invasor tentou o mesmo golpe outra vez. Não colou.")
             elif s["senha"]:

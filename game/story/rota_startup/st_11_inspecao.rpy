@@ -81,7 +81,7 @@ label st_11_inspecao:
         "Redundante com o RF04, que fala de editar gasto.":
             $ st_decidir("st_d11_ausente", False)
             show st_qualidade sentada at st_lugar("sentada")
-            st_qualidade "Editar e excluir são ações diferentes, com riscos diferentes. Se eu errar na edição, mudo o valor. Se eu errar na exclusão, o gasto some."
+            st_qualidade "Se eu erro ao editar, mudo o valor. Se eu erro ao excluir, o gasto some."
             menu (tipo="trabalho", questao="st_d11_ausente"):
                 "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("A frase omite confirmação, cancelamento e recálculo do total, que fazem parte da necessidade combinada. Explicitar esses resultados impede uma exclusão que pareça concluída mas deixe o total errado.")):
                     pass
@@ -90,7 +90,7 @@ label st_11_inspecao:
         "Está completo e dá para testar.":
             $ st_decidir("st_d11_ausente", False)
             show st_qualidade sentada at st_lugar("sentada")
-            st_qualidade "Dá para testar e passar com o total errado. É exatamente o problema que a Bia contou."
+            st_qualidade "Dá para testar e passar com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou."
             menu (tipo="trabalho", questao="st_d11_ausente"):
                 "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("A frase omite confirmação, cancelamento e recálculo do total, que fazem parte da necessidade combinada. Explicitar esses resultados impede uma exclusão que pareça concluída mas deixe o total errado.")):
                     pass

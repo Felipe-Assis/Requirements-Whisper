@@ -55,9 +55,9 @@ label co_11_inspecao:
         co_mentora "Lê de novo como se você fosse testar amanhã. O que você precisaria perguntar antes?"
         menu (tipo="trabalho", questao="co_ok_insp_ausente"):
             "Que perguntas o requisito não responde?"
-            "Quem, até quando, com qual motivo e o que acontece com a solução anterior." (ajuda=True, orientacao=_("A frase sobre reabrir deixa regras essenciais em aberto: perfil, prazo, motivo e destino da solução anterior. Sem essas condições não há um comportamento único para implementar e testar.")):
+            "Quem pode reabrir, até quando, se precisa informar o motivo e o que acontece com a solução anterior." (ajuda=True, orientacao=_("A frase sobre reabrir deixa regras essenciais em aberto: perfil, prazo, motivo e destino da solução anterior. Sem essas condições não há um comportamento único para implementar e testar.")):
                 show co_qualidade neutral at corp_pos(1240, 0.62)
-                co_qualidade "Isso. Cada pergunta sem resposta vira uma decisão tomada às pressas por quem está codando. Agora fica anotada."
+                co_qualidade "Isso. O que a gente deixar em branco, quem pegar o código vai ter que decidir na pressa. Anota aí."
 
     $ advance_minutes(25)
     $ corp_foco("co_qualidade", 1.12)
@@ -73,16 +73,16 @@ label co_11_inspecao:
         "Tirar o requisito; desempenho é problema da infraestrutura.":
             $ co_erro("co_ok_insp_ambiguo")
             co_qualidade "O Compasso lê o mesmo Oracle da central. Sem requisito, ninguém testa carga, e no pico das nove a tela do atendente trava junto."
-        "Definir tempo, percentual, carga e onde medir, como fizemos na classificação." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
+        "Definir tempo, percentual, carga e horário do pico, como fizemos na classificação." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
             $ co_acerto("co_ok_insp_ambiguo")
             show co_qualidade neutral at corp_pos(1240, 0.62)
-            co_qualidade "Isso. 3 s para 95\% das consultas, com 1.500 usuários, no pico das 9h. Agora o teste de carga tem uma meta."
+            co_qualidade "Isso. Até 3 s em 95\% das consultas, com 1.500 usuários simultâneos no pico das 9h. Agora dá pra testar."
 
     if not co_ok_insp_ambiguo:
         co_mentora "Procura as palavras que cada pessoa leria de um jeito."
         menu (tipo="trabalho", questao="co_ok_insp_ambiguo"):
             "Quais palavras têm mais de uma leitura?"
-            "'Rápida' e 'pico': substituir por 3 s, 95\%, 1.500 usuários, 9h." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
+            "'Rápida' e 'pico': até 3 s para 95\% das consultas, com 1.500 usuários simultâneos no pico das 9h." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
                 show co_qualidade neutral at corp_pos(1240, 0.62)
                 co_qualidade "Isso. Ambiguidade se resolve com número que a [NOME_CO_SUPERVISORA] e o [NOME_CO_DEV] leem igual."
 
@@ -159,7 +159,7 @@ label co_11_inspecao:
     $ cam25_sai()
     show co_mentora mesa_neutral at corp_mesa(585, 225, 0.34)
     co_mentora "Agora uma escrita sua. O [NOME_CO_SOLICITANTE] pediu para reabrir chamado quando a solução não funciona. Escreve o requisito e um critério de aceitação."
-    co_mentora "Depois você revisa com quatro perguntas: quem age, sob quais condições, que resultado dá para observar e que caso deve ser recusado."
+    co_mentora "Depois confere. Quem pode reabrir? Em que situação? O que você espera ver? Em que caso o sistema tem que recusar?"
     "O jogo não corrige o texto. Ele guarda o que você escrever e a sua autoavaliação."
 
     hide co_mentora
@@ -176,9 +176,9 @@ label co_11_inspecao:
     with corte_de_plano
     $ corp_foco("co_mentora", 1.14, t=3.0)
     if co_escrita_status == "rascunho":
-        co_mentora "Rascunho guardado. Na próxima semana a gente lê junto com o [NOME_CO_SOLICITANTE] e vê se ele entende o mesmo que você."
+        co_mentora "Guardei o rascunho. Quando o [NOME_CO_SOLICITANTE] voltar, quero ouvir o que ele entendeu."
     else:
-        co_mentora "Ficou pendente, e tudo bem. Pendência registrada é melhor que texto apressado. Dá para retomar depois."
+        co_mentora "Tudo bem deixar em aberto. A gente volta com tempo e escreve direito."
 
     $ co_registrar("co_reg_inspecao")
 

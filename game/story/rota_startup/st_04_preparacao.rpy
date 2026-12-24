@@ -75,7 +75,7 @@ label st_04_preparacao:
         "Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos." (ajuda=True, orientacao=_("Perguntas abertas sobre episódios recentes revelam o que aconteceu sem sugerir a resposta. Cruzar o relato com as avaliações permite conferir a recorrência e investigar divergências.")):
             $ st_decidir("st_d04_roteiro", True)
             st_mentora "Isso. Os dados dizem onde cavar; a conversa diz por quê."
-            st_mentora "Se a [NOME_ST_ESTUDANTE] contar algo que bate com os 14 post-its, ótimo. Se contar algo que não está em nenhum, melhor ainda."
+            st_mentora "Se a [NOME_ST_ESTUDANTE] contar algo que bate com os post-its, ótimo. Se trouxer outra coisa, a gente vai atrás."
 
         "Levar o desenho da tela nova para eles aprovarem.":
             $ st_decidir("st_d04_roteiro", False)

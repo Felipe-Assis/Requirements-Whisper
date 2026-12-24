@@ -45,7 +45,7 @@ label im_corporativo_s5_conversar_co_dev:
     "{i}Você pergunta o que ele mudou depois do ensaio.{/i}"
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     co_dev "Agora ele confere cada descrição antes de gravar. Se achar um caractere estranho, separa e avisa. Não engole calado."
-    co_dev "Lembra da minha primeira RFC, que voltou três vezes? Na primeira, faltava o impacto. Na segunda, o responsável. Na terceira, o plano de volta."
+    co_dev "A minha primeira RFC voltou três vezes. Na primeira, faltava o impacto. Na segunda, o responsável. Na terceira, o plano de volta."
     $ corp_foco("co_dev", 1.18, t=1.8)
     co_dev "Desta vez a [NOME_CO_QUALIDADE] devolveu com dois comentários pequenos. Para mim, isso é medalha."
     $ cam25_corta()
@@ -87,7 +87,7 @@ label im_corporativo_s5_conversar_co_solicitante:
     with dissolve
     $ corp_foco(0.56, 1.14)
     co_solicitante "Fala! Olha aqui. O Wellington pegou aquele print do Compasso e mostrou para dois colegas na base."
-    co_solicitante "Um perguntou se dava para ver quem atendeu. Dava. O outro perguntou se dava para reclamar. Aí eu disse que era para isso o Reabrir."
+    co_solicitante "Um perguntou se dava para ver quem atendeu. Dava. O outro perguntou o que fazer se o problema voltar. Aí eu mostrei o Reabrir."
     show co_solicitante thinking at corp_pos(1110, 0.56)
     if co_negociacao_opcao == "investigar_agora":
         co_solicitante "E o WhatsApp? O [NOME_CO_DEV] me disse que o jurídico pediu vinte dias."

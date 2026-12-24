@@ -81,7 +81,7 @@ label co_15_gestao:
             $ co_erro("co_ok_cab")
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
             co_qualidade "Emergencial é para restaurar serviço parado. Usar para furar fila faz o CAB desconfiar de todo pedido nosso."
-            co_qualidade "Em 2019, uma mudança sem registro zerou o relatório da diretoria. Durante seis meses depois disso, a gente teve que revisar cada RFC duas vezes. Não quero repetir."
+            co_qualidade "Em 2019, uma mudança sem registro zerou o relatório da diretoria. Aí foram seis meses revisando cada RFC duas vezes. Não quero repetir."
         "Implantar numa terça às 15h e avisar por e-mail; é um módulo novo.":
             $ co_erro("co_ok_cab")
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
@@ -120,7 +120,7 @@ label co_15_gestao:
         "Como tratar o risco da carga do histórico?"
         "Deixar o [NOME_CO_LEGADO] de sobreaviso; ele resolve se der problema.":
             $ co_erro("co_ok_risco")
-            co_legado "Em março eu não estarei aqui. Risco com plano é risco gerenciado."
+            co_legado "Em março eu não tô aqui. Quem ficar de plantão vai saber quando parar a carga? Já treinou como desfazer?"
             co_legado "Risco comigo de sobreaviso é sorte. E sorte não entra em RFC."
         "Ensaiar a carga numa cópia de produção, definir um critério de parada e testar o script de reversão." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
             $ co_acerto("co_ok_risco")

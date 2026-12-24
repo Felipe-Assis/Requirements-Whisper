@@ -170,7 +170,7 @@ label favor_versoes_joice_recados:
     "{i}As versões estão em fila na tela do notebook. Ao lado de cada data, há um espaço em branco.{/i}"
     joice "Agora dá para voltar a qualquer uma. Só não sei por que eu voltaria. ‘Final’, ‘final 2’, ‘final agora vai’. Nenhum desses nomes me conta nada."
     show joice escrivaninha_thinking
-    joice "Esta é a de ontem, em que soltei o ombro. O que eu escrevo do lado?"
+    joice "Olha, foi nessa aqui que eu soltei o ombro. O que eu escrevo do lado?"
     menu (tipo="conversa"):
         "Ombro solto: o braço levanta sem puxar a costura":
             $ favor_escolher("versoes_joice", "recado", "motivo")

@@ -43,16 +43,16 @@ translate english scene_16_reuniao_gerenciamento_83d9e061:
     developer_requirements "Ótima percepção! Melhor revisar tarefas pendentes e entender os gargalos antes que virem problema maior."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:34
-translate english scene_16_reuniao_gerenciamento_f34c5940:
+translate english scene_16_reuniao_gerenciamento_a7d97863:
 
-    # developer_management "Podemos revisar entregáveis e negociar prazos, se necessário. Transparência é tudo."
-    developer_management "Podemos revisar entregáveis e negociar prazos, se necessário. Transparência é tudo."
+    # developer_management "Vamos ver o que ainda falta entregar. Se alguma coisa não couber no prazo, a gente conversa sobre a data."
+    developer_management "Vamos ver o que ainda falta entregar. Se alguma coisa não couber no prazo, a gente conversa sobre a data."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:37
-translate english scene_16_reuniao_gerenciamento_bbd08ed8:
+translate english scene_16_reuniao_gerenciamento_96becb61:
 
-    # developer_requirements "Talvez falte clareza nos critérios de pronto. Podemos revisar juntos as definições de done?"
-    developer_requirements "Talvez falte clareza nos critérios de pronto. Podemos revisar juntos as definições de done?"
+    # developer_requirements "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto."
+    developer_requirements "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:39
 translate english scene_16_reuniao_gerenciamento_7bb82150:
@@ -67,16 +67,16 @@ translate english scene_16_reuniao_gerenciamento_3269e592:
     developer_management "E sobre o prazo: alguém acha que o cronograma está ficando apertado?"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:48
-translate english scene_16_reuniao_gerenciamento_341af25d:
+translate english scene_16_reuniao_gerenciamento_e03ba09c:
 
-    # developer_coding "A complexidade aumentou, vale dividir tarefas ou renegociar datas."
-    developer_coding "A complexidade aumentou, vale dividir tarefas ou renegociar datas."
+    # developer_coding "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas. Pra outras, acho que vamos ter de mudar a data."
+    developer_coding "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas. Pra outras, acho que vamos ter de mudar a data."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:50
-translate english scene_16_reuniao_gerenciamento_fae7f748:
+translate english scene_16_reuniao_gerenciamento_94348449:
 
-    # developer_management "É papel da liderança escutar e ajustar expectativas. Vamos adaptar juntos."
-    developer_management "É papel da liderança escutar e ajustar expectativas. Vamos adaptar juntos."
+    # developer_management "Me diz quais estão passando do prazo. A gente vê o que dá pra dividir e qual data precisa mudar."
+    developer_management "Me diz quais estão passando do prazo. A gente vê o que dá pra dividir e qual data precisa mudar."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:53
 translate english scene_16_reuniao_gerenciamento_db5de1d2:
@@ -193,10 +193,10 @@ translate english scene_16_reuniao_gerenciamento_a08dfaf3:
     "{i}Horas depois, já à tarde, o time faz uma pausa para um café rápido e revisão das decisões.{/i}"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:131
-translate english scene_16_reuniao_gerenciamento_22bed633:
+translate english scene_16_reuniao_gerenciamento_85a7ae80:
 
-    # developer_requirements "Gostei das ideias de hoje. Cronograma atualizado, riscos mapeados e time motivado."
-    developer_requirements "Gostei das ideias de hoje. Cronograma atualizado, riscos mapeados e time motivado."
+    # developer_requirements "Fechamos o cronograma. Vou anotar o que entra primeiro e o que a gente combinou fazer se der problema."
+    developer_requirements "Fechamos o cronograma. Vou anotar o que entra primeiro e o que a gente combinou fazer se der problema."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:132
 translate english scene_16_reuniao_gerenciamento_494b6416:

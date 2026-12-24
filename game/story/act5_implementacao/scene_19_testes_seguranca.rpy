@@ -19,7 +19,7 @@ label scene_19_testes_seguranca:
     $ cam25_foco(0.3, 0.34, 1.16, t=0)
     with corte_de_plano
 
-    developer_quality "Vamos começar pelo checklist de qualidade. Lembre-se: um sistema pode funcionar, mas só é confiável se passar nos testes."
+    developer_quality "Abre o checklist comigo. Antes de dar o ok, vamos ver o que aconteceu em cada teste."
     $ cam25_foco(0.78, 0.34, 1.16, t=3.0)
     developer_security "E qualquer brecha de segurança pode virar dor de cabeça. Atenção máxima aos detalhes!"
     $ cam25_sai()
@@ -100,7 +100,7 @@ label scene_19_testes_seguranca:
                 show developer_quality mesa serious at sa_lugar(left_zoom)
                 with dissolve
                 "{i}O relatório mostra 82\% de cobertura. O que falta está nas telas de relatório.{/i}"
-                developer_quality "Cobertura acima de 80\% é o ideal. Me chama se precisar gerar relatório."
+                developer_quality "Passou de 80\%. Agora abre a parte dos relatórios comigo. Quero ver o que ficou sem teste."
                 hide developer_quality with dissolve
             "Testes de autenticação" if "autenticacao" in checklist_opcoes:
                 $ testes_realizados.append("autenticacao")
@@ -137,7 +137,7 @@ label scene_19_testes_seguranca:
     show developer_security serious at sa_lugar(right_zoom)
     with dissolve
     $ cam25_foco(0.72, 0.32, 1.14, t=6.0)
-    developer_security "Funciona assim: cada teste de segurança que fizemos hoje conta ponto. Depois, três perguntas sobre como o time trabalha."
+    developer_security "Cada teste de segurança de hoje vale dois pontos. No máximo seis. Depois, três perguntas sobre como o time trabalha."
     developer_security "Prática adequada vale 2 pontos, meia solução vale 1, e o resto vale 0. Sem chutar para cima, combinado?"
     $ cam25_sai()
 
@@ -146,7 +146,7 @@ label scene_19_testes_seguranca:
 
     menu (tipo="trabalho", questao="scene_19_testes_seguranca_questao_1"):
         "Os relatórios de pesquisa da [NOME_DOUTORA_1] exportam dados de pacientes. O que o time faz?"
-        "Anonimiza os dados antes da exportação: sem nome, CPF ou contato." (ajuda=True, orientacao=_("O relatório de pesquisa precisa dos indicadores, não da identificação dos pacientes. Retirar nome, CPF e contato reduz a exposição; uma senha sozinha mantém esses dados no arquivo.")):
+        "Anonimiza antes de exportar: tira nome, CPF e contato e confere se ainda dá pra identificar alguém pelos outros dados." (ajuda=True, orientacao=_("O relatório de pesquisa precisa dos indicadores, não da identificação dos pacientes. Retirar nome, CPF e contato reduz a exposição; uma senha sozinha mantém esses dados no arquivo.")):
             $ s19_pontos_maturidade += 2
             developer_security "Isso. Pesquisa precisa dos números, não de quem é o paciente. É o que a LGPD pede."
         "Coloca senha no arquivo exportado.":
@@ -195,7 +195,7 @@ label scene_19_testes_seguranca:
 
     show developer_quality mesa positive at sa_lugar(left_zoom)
     $ cam25_foco(0.34, 0.3, 1.22)
-    developer_quality "Nossa avaliação ficou em [maturidade_percentual]\% — Nível [nivel_maturidade]. Isso mostra como evoluímos desde o início!"
+    developer_quality "Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
     if maturidade_percentual < 91:
         show developer_quality mesa thinking at sa_lugar(left_zoom)
         developer_quality "Para chegar ao Excelente, falta cobrir mais testes de segurança ou fechar as práticas que ficaram pela metade."
@@ -217,7 +217,7 @@ label scene_19_testes_seguranca:
     # escrito, a falha nem chegou; sem ele, aparece agora.
     if rast_lacuna_achada("saude_rast_acesso"):
         show developer_test confident at sa_lugar(right_zoom2)
-        developer_test "Uma boa notícia no meio dos bugs: a recepção abrindo o histórico de saúde nem chegou até hoje. O teste do quadro falhou na pipeline semana passada e o [NOME_DEVELOPER_CODING] corrigiu no mesmo dia."
+        developer_test "Boa notícia! Lembra do teste do quadro? Pegou a recepção abrindo o histórico inteiro. O [NOME_DEVELOPER_CODING] corrigiu no mesmo dia."
         hide developer_test
     else:
         show developer_security serious at sa_lugar(right_zoom)
@@ -252,7 +252,7 @@ label scene_19_testes_seguranca:
             else:
                 developer_security "A senha emprestada. Então corrigir o perfil não basta: se a recepção continuar com a senha da doutora, o histórico abre para a pessoa errada e a trilha registra a médica."
             developer_security "A correção tem duas partes: um login para cada pessoa da recepção, com agenda e cadastro, e uma conversa com a [NOME_DOUTORA_2] sobre senha emprestada."
-            "{i}Vocês escrevem juntos a mensagem para a [NOME_DOUTORA_2]: sem culpa, com o motivo. A correção passa a cobrir a causa, não só o sintoma.{/i}"
+            "{i}Vocês escrevem juntos para a [NOME_DOUTORA_2], sem culpar ninguém: cada pessoa da recepção vai ter login próprio, com agenda e cadastro.{/i}"
             $ add_friendship_point("developer_security", 0.5)
             hide developer_security
 
@@ -267,7 +267,7 @@ label scene_19_testes_seguranca:
     # Fechamento: Reflexão e estatísticas
     scene bg escritorio_interior_noite_ocupado
     with fade
-    "{i}Fim do expediente: todos comemoram os bugs corrigidos, e a confiança na segurança do sistema cresce. A equipe aprende que maturidade não é só pontuação: é cultura de melhoria contínua e colaboração.{/i}"
+    "{i}No fim do expediente, você guarda no checklist os resultados e o que falta testar.{/i}"
 
     # Feedback final e conquistas
     if bugs_encontrados + vulnerabilidades >= 3:

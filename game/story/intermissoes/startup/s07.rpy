@@ -228,10 +228,10 @@ label im_startup_s7_ajudar_st_ceo:
     show st_ceo thinking at planos_posicao(center_zoom)
     with dissolve
     st_ceo "Então! Olha, a gente cresceu muito, a festa dos mil foi um marco, o boca a boca nas repúblicas é incrível, e..."
-    "{i}Você anota. Um minuto e vinte segundos de resposta. O número só aparece no fim: dos estudantes do beta, 57 por cento voltam a lançar gastos toda semana. Antes da correção do lançamento duplicado, eram 41.{/i}"
+    "{i}Você marca um minuto e vinte. Só no fim vem o número: no beta, 57 por cento voltam a lançar gastos toda semana. Eram 41 antes da correção do lançamento duplicado. Dos que entraram há um mês, nada.{/i}"
     "{i}A mentora agradece e sai para atender o telefone.{/i}"
     st_ceo "E aí? Fui bem?"
-    "{i}Você mostra o caderno. A resposta tem o número certo, mas ele está enterrado embaixo de três frases de festa.{/i}"
+    "{i}Você aponta a pergunta no caderno. Quantos dos que entraram há um mês ainda usam o app?{/i}"
     show st_ceo serious
     $ cam25_foco(0.28, 0.36, 1.09, t=3.0)
     st_ceo "Pô. Eu comecei pelos cadastros de novo. Ela perguntou de quem fica, e eu respondi de quem chega."
@@ -240,7 +240,7 @@ label im_startup_s7_ajudar_st_ceo:
     st_ceo "Valeu de verdade. Investidor nenhum me diz onde eu enrolo. Você disse em um minuto!"
     if energia_cansaco():
         "{i}Você sente o peso da manhã nos ombros. Vinícius repara.{/i}"
-        st_ceo "Vai comer alguma coisa. O resto eu ensaio no espelho."
+        st_ceo "Vai comer alguma coisa. O pitch eu ensaio no espelho."
     hide st_ceo
     with dissolve
     $ cam25_sai(1.4)

@@ -170,7 +170,7 @@ label co_16b_chamado:
     co_legado "Então ninguém sabe como a central conferiu quem era. Nem a gente, nem quem atendeu vai lembrar direito."
     $ cam25_foco(0.54, y=0.36, z=1.18)
     co_dev "O alerta tocou às 4h20. Foi para uma caixa de e-mail que ninguém abre de madrugada. E já procurei: teve outra senha trocada por telefone esta noite. Bloqueei também."
-    co_dev "Quem atendeu a pessoa que se passou pelo Edson?"
+    co_dev "Quem atendeu a ligação de quem fingiu ser o Edson?"
     show co_supervisora neutral at corp_ponta(760)
     $ cam25_foco(0.40, y=0.36, z=1.20, t=2.0)
     co_supervisora "Quem atendeu fez o que eu cobro: rápido. Então a pergunta é para mim."
@@ -235,7 +235,7 @@ label co_16b_aviso:
                 $ co_inc_ok_avisar = True
 
     $ corp_foco("co_mentora", 1.14)
-    co_mentora "Quatro linhas: o que houve, o que já fechamos, o que ainda não sabemos e a hora da próxima notícia."
+    co_mentora "Quatro linhas. O que aconteceu e o que já fizemos. O que falta saber. O que cada um faz agora. A hora da próxima notícia."
     "{i}O aviso vai para a encarregada de dados, que cuida das informações pessoais na empresa, para o jurídico e para a diretoria.{/i}"
     show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
     $ corp_foco("co_qualidade", 1.14)
@@ -243,9 +243,9 @@ label co_16b_aviso:
     show co_dev mesa_neutral at corp_mesa(930, 270, 0.33)
     $ corp_foco("co_dev", 1.18, t=1.8)
     if game_hour >= 9:
-        co_dev "Prometi uma hora ao Edson e passou. Ligo agora e começo pedindo desculpa. A equipe dele precisa saber: se ligarem usando o nome dele, desliga e retorna."
+        co_dev "Prometi ligar pro Edson e já passou da hora. Vou pedir desculpa. Se ligarem pra equipe dele de novo, é pra desligar e confirmar pelo contato que já têm."
     else:
-        co_dev "E eu ligo para o Edson, como prometi. A equipe dele precisa saber: se ligarem usando o nome dele, desliga e retorna."
+        co_dev "E eu ligo pro Edson, como prometi. Se ligarem pra equipe dele de novo, é pra desligar e confirmar pelo contato que já têm."
     $ cam25_sai()
     return
 

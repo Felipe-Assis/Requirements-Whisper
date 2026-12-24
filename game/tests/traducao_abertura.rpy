@@ -55,7 +55,7 @@ testsuite traducao_abertura:
         assert eval rw_tl_tem_traducao("scene_1_quarto_391c4e45")
         advance until screen "convite_resposta"
         click id "convite_continuar"
-        advance until "Depois de ler, você sente"
+        advance until "Você termina de ler o convite"
         assert eval rw_tl_no_atual() == "scene_1_quarto_a31140ae" and rw_tl_tem_traducao("scene_1_quarto_a31140ae")
         advance until screen "tutorial_passo"
         click id "tutorial_pular"

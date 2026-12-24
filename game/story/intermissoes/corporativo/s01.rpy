@@ -80,7 +80,7 @@ label im_corporativo_s1_ajudar_co_dev:
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     "{i}Ele abre o wiki da equipe e acrescenta o passo que faltava, com um exemplo e o nome do arquivo.{/i}"
     co_dev "Pronto. Agora existe. Se não está registrado, não aconteceu, como diz a [NOME_CO_QUALIDADE]."
-    "{i}No fim da tarde, o Compasso roda na sua máquina pela primeira vez. A tela de consulta abre, ainda sem dados, com um chamado de exemplo.{/i}"
+    "{i}No fim da tarde, o Compasso roda na sua máquina pela primeira vez. Na tela de consulta, só tem um chamado de exemplo.{/i}"
     co_dev "Pair é isso: um digita, o outro pergunta. Quem pergunta acha os bugs."
     co_dev "Valeu, sério. Você me poupou de explicar esse erro para a próxima pessoa que chegar."
     $ cam25_corta()

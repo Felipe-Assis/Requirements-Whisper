@@ -125,7 +125,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
         if favor_historia_valor("mostra", "papel") == "apresentar":
             favor_helena "Obrigada pela apresentação. Você cuidou do tempo e do que a gente podia dizer."
         else:
-            favor_helena "Sua parte terminou. Obrigada por ficar na montagem e pelo cuidado com o que a gente podia dizer."
+            favor_helena "Obrigada pela montagem. Você cuidou dos cartões e do que a gente podia dizer."
         $ favor_escolher("mostra", "pergunta", "devolucao_outra_sala")
         $ favor_retornar("mostra", "evento")
         $ favor_concluir("mostra", "contribuicao_confirmada")

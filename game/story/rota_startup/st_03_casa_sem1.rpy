@@ -32,7 +32,7 @@ label .retorno_legado:
     "{i}Você tenta apagar o segundo. Arrasta para o lado, segura o dedo em cima, abre o item. Não existe opção de excluir.{/i}"
     "{i}É a avaliação que a Lorena leu na segunda: “lancei o almoço duas vezes e não consigo apagar”. Só que agora o lanche é seu.{/i}"
     $ st_viu_duplicado = True
-    "{i}Antes que esqueça, você anota no celular: “Sexta, 19h40, dentro do túnel. Sem sinal, toquei Salvar duas vezes. Lanche duplicado, total R$ 14 a mais.”{/i}"
+    "{i}Você anota no celular: “Sexta, 19h40, no túnel. Sem sinal, toquei Salvar duas vezes. Dois lançamentos de R$ 7. Subiu R$ 14 em vez de R$ 7.”{/i}"
     if not im_retorno_apresentado(1):
         $ advance_minutes(30)
 

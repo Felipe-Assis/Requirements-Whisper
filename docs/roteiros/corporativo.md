@@ -559,7 +559,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `co_06_avaliacao` · `if not co_ok_class_restricao` · linha 121 | O ambiente e o CAB; limita a solução, então é restrição. | Resposta: co_qualidade "Isso. Coluna três." |
 | `co_06_avaliacao` · linha 149 | Quero entender onde acertei e onde errei. | `add_friendship_point("co_qualidade", 1)` |
 | `co_06_avaliacao` · linha 154 | [NOME_CO_MENTORA], você lembra do seu primeiro requisito ruim? | `add_friendship_point("co_mentora", 1)`; `corp_foco("co_mentora", 1.16, desfoque=4.0)`; `cam25_sai()` |
-| `co_06_avaliacao` · linha 162 | Classificação parece burocracia. | Resposta: co_qualidade "Parece. Mas lembra do 3 s no pico? Na coluna errada, ninguém marca teste de carga. Cada coluna vira um tipo de teste." |
+| `co_06_avaliacao` · linha 162 | Classificação parece burocracia. | Resposta: co_qualidade "Parece. Mas lembra dos 3 s no pico? Se a gente põe esse item na coluna errada, o teste de carga nem entra no plano." |
 
 </details>
 
@@ -991,11 +991,11 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `co_11_inspecao` · linha 43 | Faltam as condições: quem pode reabrir, até quando, se o motivo é obrigatório e o que acontece com a solução anterior. | `co_acerto("co_ok_insp_ausente")` |
 | `co_11_inspecao` · linha 47 | Está completo; o desenvolvedor decide os detalhes. | `co_erro("co_ok_insp_ausente")` |
 | `co_11_inspecao` · linha 50 | O problema é o verbo: troque 'pode' por 'deve'. | `co_erro("co_ok_insp_ausente")` |
-| `co_11_inspecao` · `if not co_ok_insp_ausente` · linha 58 | Quem, até quando, com qual motivo e o que acontece com a solução anterior. | Resposta: co_qualidade "Isso. Cada pergunta sem resposta vira uma decisão tomada às pressas por quem está codando. Agora fica anotada." |
+| `co_11_inspecao` · `if not co_ok_insp_ausente` · linha 58 | Quem pode reabrir, até quando, se precisa informar o motivo e o que acontece com a solução anterior. | Resposta: co_qualidade "Isso. O que a gente deixar em branco, quem pegar o código vai ter que decidir na pressa. Anota aí." |
 | `co_11_inspecao` · linha 70 | Trocar por 'deve ser muito rápida e eficiente'. | `co_erro("co_ok_insp_ambiguo")` |
 | `co_11_inspecao` · linha 73 | Tirar o requisito; desempenho é problema da infraestrutura. | `co_erro("co_ok_insp_ambiguo")` |
-| `co_11_inspecao` · linha 76 | Definir tempo, percentual, carga e onde medir, como fizemos na classificação. | `co_acerto("co_ok_insp_ambiguo")` |
-| `co_11_inspecao` · `if not co_ok_insp_ambiguo` · linha 85 | 'Rápida' e 'pico': substituir por 3 s, 95%, 1.500 usuários, 9h. | Resposta: co_qualidade "Isso. Ambiguidade se resolve com número que a [NOME_CO_SUPERVISORA] e o [NOME_CO_DEV] leem igual." |
+| `co_11_inspecao` · linha 76 | Definir tempo, percentual, carga e horário do pico, como fizemos na classificação. | `co_acerto("co_ok_insp_ambiguo")` |
+| `co_11_inspecao` · `if not co_ok_insp_ambiguo` · linha 85 | 'Rápida' e 'pico': até 3 s para 95% das consultas, com 1.500 usuários simultâneos no pico das 9h. | Resposta: co_qualidade "Isso. Ambiguidade se resolve com número que a [NOME_CO_SUPERVISORA] e o [NOME_CO_DEV] leem igual." |
 | `co_11_inspecao` · linha 103 | Apagar a RN-07; é regra velha do legado. | `co_erro("co_ok_insp_inconsistente")` |
 | `co_11_inspecao` · linha 106 | Apontar o conflito e levar a decisão à [NOME_CO_SUPERVISORA], dona da regra, com uma proposta. | `co_acerto("co_ok_insp_inconsistente")` |
 | `co_11_inspecao` · linha 110 | Manter as duas; o código decide qual roda primeiro. | `co_erro("co_ok_insp_inconsistente")` |
@@ -2287,10 +2287,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
 | `im_corporativo_s6_conversar_co_legado` · linha 217 | "Troquei. Agora o nome diz o comportamento: resolver sem descrição mantém Em atendimento." | Resposta: co_legado "Agora sim. Daqui a cinco anos, alguém vê isso falhar e sabe o que quebrou. Sem me ligar." |
-| `im_corporativo_s6_conversar_co_legado` · linha 220 | "Ainda não. Faço segunda, antes de qualquer outra coisa." | Resposta: co_legado "Faz. Teste com nome de número é bilhete sem remetente." |
+| `im_corporativo_s6_conversar_co_legado` · linha 220 | "Segunda eu confiro. Se ainda estiver com aquele número, eu troco." | Resposta: co_legado "Faz. Teste com nome de número é bilhete sem remetente." |
 | `im_corporativo_s6_ajudar_co_qualidade` · linha 277 | "Quanto tempo leva para voltar, se der errado às 3h?" | Resposta: co_qualidade "Boa. Tem plano de volta, mas sem tempo medido. Vou cronometrar cada volta antes da janela e mostrar o número na tela." |
 | `im_corporativo_s6_ajudar_co_qualidade` · linha 279 | "Quem decide parar a carga, e até que horas dá para tentar?" | Resposta: co_qualidade "Boa. O critério está escrito, mas o nome de quem decide estava só na minha cabeça. Vou pôr no slide." |
-| `im_corporativo_s6_ajudar_co_qualidade` · linha 281 | "O que acontece com a central se o Compasso travar no pico das nove?" | Resposta: co_qualidade "Boa. O Compasso só lê. Se travar, a central segue no SGC. Mas eu tenho que dizer isso logo no começo, não no fim." |
+| `im_corporativo_s6_ajudar_co_qualidade` · linha 281 | "O que acontece com a central se o Compasso travar no pico das nove?" | Resposta: co_qualidade "Boa. Se o Compasso travar, a central ainda atende pelo SGC. Vou abrir a apresentação com isso." |
 
 </details>
 
@@ -2800,7 +2800,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `evolucao_kaua_salao` · linha 30 | Guarda uma cópia, testa como ela funciona hoje e muda só o que quebrou | `co_kaua_agenda = "cuidado"` |
 | `evolucao_kaua_salao` · linha 33 | Reescreve tudo no fim de semana, agora que sabe programar melhor | `co_kaua_agenda = "reescrever"` |
-| `evolucao_kaua_salao` · linha 38 | Apaga o aviso e vê o que acontece | `co_kaua_agenda = "apagar"` |
+| `evolucao_kaua_salao` · linha 38 | Tira a linha que ele mandou deixar e vê o que acontece | `co_kaua_agenda = "apagar"` |
 
 </details>
 

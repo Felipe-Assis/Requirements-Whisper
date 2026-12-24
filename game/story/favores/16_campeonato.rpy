@@ -79,7 +79,7 @@ label copa_encontro_combinar:
     copa_tomas "Hoje eu saí do trabalho jurando que não ia consertar mais nada."
     "{i}Você diz que ainda dá para só segurar o papel.{/i}"
     copa_tomas "Foi assim que começou da última vez."
-    copa_danilo "Então vamos combinar onde acaba. Você confirma o campo, eu confiro os pedidos e o Renato cuida dos avisos. Quem ajuda a página não ganha emprego aqui."
+    copa_danilo "Então vamos combinar onde acaba. Tomás, você confirma o campo. Eu confiro os pedidos, o Renato avisa. E quem ajuda com a página não ganha emprego aqui."
     call screen favor_folha(_("Um regulamento que cabe na tela"), [(_("Acordo desta copa"), COPA_REGULAMENTO)], origem=_("Dados inventados para testar; sem cadastro de pessoas reais"))
     copa_danilo "Eu jogo nas Amendoeiras. Justamente por isso, não quero escolher quem entra só porque conheço."
     "{i}Você sugere decidir a regra antes de olhar o quinto pedido.{/i}"
@@ -239,7 +239,7 @@ label copa_encontro_remarcar:
     copa_tomas "Na primeira rodada deu certo. Para a segunda, a manutenção pediu a faixa das duas horas. Tenho o campo às quatro e às quatro e meia."
     call convivencia_trocar_contato("copa_tomas")
     $ cam25_foco(0.68, 0.38, 1.06, t=2.0)
-    copa_danilo "Os quatro times aceitaram procurar outra janela. Ainda não disseram todos que viram esta aqui."
+    copa_danilo "Os quatro toparam procurar outro horário. Falta saber se todo mundo viu esses dois."
     call convivencia_trocar_contato("copa_danilo")
     if copa_estado()["recebimentos"].get("D", "pendente") == "pendente":
         copa_renato "Três responderam. O Palmeiras continua em silêncio. Se eu apertar publicar, a página sabe antes deles."
@@ -247,7 +247,7 @@ label copa_encontro_remarcar:
     else:
         copa_renato "As quatro confirmações já ficaram registradas. Falta decidir se publicamos a proposta guardada."
     if copa_estado()["ajudas"]:
-        copa_danilo "A revisão que você deixou comigo ficou no documento, com quem conferiu. Ninguém precisa fingir que fez tudo sozinho."
+        copa_danilo "Anotei no documento quem conferiu cada parte. A nossa ficou com o nosso nome."
     else:
         copa_tomas "Usei o caso do campo duplicado para conferir a reserva. Dessa vez tinha duas linhas diferentes de verdade."
     $ copa_preparar_revisao()
@@ -342,7 +342,7 @@ label copa_encontro_retorno:
     if copa_estado()["politica"] == "ordem_completos":
         copa_danilo "Um time perguntou por que estava na espera. Mostrei quando o pedido ficou completo e a mesma regra para os quatro. Não virou favorito por ser meu conhecido."
     else:
-        copa_danilo "O quinto time viu o registro do sorteio. Não ficou feliz por esperar, mas entendeu como a gente chegou ao resultado. A próxima vaga segue o combinado."
+        copa_danilo "Mostrei o sorteio pro quinto time. Ninguém gosta de esperar, mas eles viram como saiu o resultado. A próxima vaga segue o combinado."
     if copa_estado()["formato"] == "comparacao_curta":
         copa_renato "Li o antes e depois para quem estava sem internet. A pessoa repetiu os horários e parei de explicar."
     else:

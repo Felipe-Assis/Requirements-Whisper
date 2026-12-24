@@ -86,9 +86,9 @@ label im_startup_mentoria_2:
     "{i}Tarefa 2: dizer o total do mês. As três conseguem.{/i}"
     "{i}Tarefa 3: achar o gasto de ontem. As três conseguem. Joana ouve a lista inteira pelo leitor de tela e acha antes da Bia.{/i}"
     if im_semana_atual <= 5:
-        "{i}Tarefa 4: apagar um gasto lançado errado. Ninguém consegue: no beta ainda não existe. E as três fazem a mesma coisa: tentam arrastar o gasto para o lado.{/i}"
+        "{i}Tarefa 4: apagar um gasto lançado errado. As três tentam arrastar para o lado. No beta, ainda não dá para apagar.{/i}"
     else:
-        "{i}Tarefa 4: apagar um gasto lançado errado, na versão nova. As três conseguem, mas todas tentam primeiro arrastar o gasto para o lado. A lixeira fica dentro do gasto.{/i}"
+        "{i}Tarefa 4: apagar um gasto na versão nova. As três tentam arrastar primeiro. A lixeira fica dentro do gasto.{/i}"
     "{i}No meio da tarefa, Rayane para, aponta a tela e olha para você.{/i}"
     $ npc_encontro_registrar("st_npc_rayane")
     show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at planos_posicao(center_zoom)
@@ -98,9 +98,9 @@ label im_startup_mentoria_2:
             show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane
             st_npc_rayane "Acho que é arrastando. Tô arrastando... não vai."
             st_qualidade "(baixinho) Isso. Devolver a pergunta. A tarefa é dela."
-        "Apontar o lugar certo na tela":
+        "Apontar para a tela":
             show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane
-            st_npc_rayane "Ah, tá. Pronto."
+            st_npc_rayane "Aqui? Ah, tá. Vou tentar."
             show st_qualidade serious
             st_qualidade "(baixinho) Oxe. Agora a gente nunca vai saber se ela acharia sem ajuda."
             st_qualidade "Tudo bem, acontece com todo mundo. Anota \"precisou de ajuda\". Da próxima vez, devolve: \"o que você acha?\""
@@ -115,7 +115,7 @@ label im_startup_mentoria_2:
     if im_semana_atual <= 5:
         "{i}Você escreve: \"Tarefa 4: 0 de 3 conseguiram apagar; 3 de 3 tentaram arrastar. Tarefa 5: 0 de 3 souberam dizer se salvou.\"{/i}"
     else:
-        "{i}Você escreve: \"Tarefa 4: 3 de 3 conseguiram apagar; 3 de 3 tentaram arrastar antes. Tarefa 5: 0 de 3 souberam dizer se salvou.\"{/i}"
+        "{i}Você escreve: \"Tarefa 4: 3 de 3 tentaram arrastar antes de achar a lixeira. Tarefa 5: 0 de 3 souberam dizer se salvou.\"{/i}"
     show st_qualidade neutral
     $ cam25_foco(0.25, 0.34, 1.14, t=1.8, desfoque=3.0)
     st_qualidade "Cadê a evidência? Tá aqui: três de três."

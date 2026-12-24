@@ -13,10 +13,10 @@ translate english scene_7_avaliacao_requisitos_7812fad8:
     "{i}Você abre seu notebook e compartilha o resumo dos requisitos coletados.{/i}"
 
 # game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:26
-translate english scene_7_avaliacao_requisitos_a8e0d130:
+translate english scene_7_avaliacao_requisitos_f37f4700:
 
-    # developer_quality "Entendo, foi um dia puxado. Depois podemos revisar com calma, sem estresse!"
-    developer_quality "Entendo, foi um dia puxado. Depois podemos revisar com calma, sem estresse!"
+    # developer_quality "Uma só, então. Quando alguém disser que o sistema tem que ser rápido, pergunta quanto tempo dá pra esperar."
+    developer_quality "Uma só, então. Quando alguém disser que o sistema tem que ser rápido, pergunta quanto tempo dá pra esperar."
 
 # game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:43
 translate english scene_7_avaliacao_requisitos_d50d01ba:
@@ -25,10 +25,10 @@ translate english scene_7_avaliacao_requisitos_d50d01ba:
     "{i}Vocês riem juntos ao perceber que a lista de requisitos só cresce, mas a equipe está animada com o progresso.{/i}"
 
 # game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:50
-translate english scene_7_avaliacao_requisitos_e0633ae9:
+translate english scene_7_avaliacao_requisitos_32bb0d93:
 
-    # developer_requirements "Se quiser minha ajuda para organizar tudo em formato de documento, estou por aqui. E lembre-se: documentação bem feita é amiga do desenvolvedor!"
-    developer_requirements "Se quiser minha ajuda para organizar tudo em formato de documento, estou por aqui. E lembre-se: documentação bem feita é amiga do desenvolvedor!"
+    # developer_requirements "Quer ajuda pra montar o documento? A gente lê junto e vê onde quem vai programar ainda teria pergunta."
+    developer_requirements "Quer ajuda pra montar o documento? A gente lê junto e vê onde quem vai programar ainda teria pergunta."
 
 # game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:53
 translate english strings:

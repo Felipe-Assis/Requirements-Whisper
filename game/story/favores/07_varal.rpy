@@ -69,7 +69,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         if _return == "rodizio":
             favor_iara "Minha mãe só chega depois. Para mim, o segundo funciona. Quero as três juntas."
             $ cam25_foco(0.80, 0.32, 1.12, t=2.0)
-            favor_dora "Consultei as outras autoras. Eu faço a troca depois que você sair e aviso os horários na entrada."
+            favor_dora "Já falei com as outras autoras. Quando sua mãe chegar, eu ponho as três juntas e aviso lá na entrada."
         elif _return == "historia":
             $ cam25_foco(0.62, 0.30, 1.14, t=2.0)
             favor_iara "De manhã fotografei a cortina. À tarde, a sombra. À noite, descobri meu reflexo nas três."
@@ -106,7 +106,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         show favor_dora alternativo_explicando at planos_pessoa(1145, 1048, 0.62)
         show favor_iara alternativo_explicando at planos_pessoa(1520, 1165, 0.72)
         if favor_historia_valor("varal_chuva", "composicao") == "rodizio":
-            favor_dora "Troquei no horário combinado. As três ficaram juntas."
+            favor_dora "Fiz a troca quando a mãe da Iara chegou. As três ficaram juntas."
             $ favor_escolher("varal_chuva", "etapa_posterior", "troca_realizada")
             $ cam25_foco(0.40, 0.40, 1.10, t=2.4)
             "{i}Na linha do abrigo, as três fotos mostram a mesma janela de Iara: a cortina de manhã, a sombra à tarde e, à noite, o reflexo dela no vidro fechado.{/i}"
@@ -144,7 +144,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         $ cam25_foco(0.78, 0.30, 1.10, t=2.0)
         favor_iara "Mandei fazer algumas cópias. Esta é da janela da tarde; os originais continuam comigo."
         show favor_dora alternativo_reacao at planos_pessoa(1145, 1048, 0.62)
-        favor_dora "E pode olhar sem levar. Ela continua sendo uma oferta."
+        favor_dora "Leva só se quiser."
         # Recua: com o menu aberto, os dois rostos ficam acima das opções.
         $ cam25_foco(0.60, 0.54, 1.03, t=2.0)
         call favor_historia_presente("varal_chuva", "varal_impressao", _("Iara oferece uma impressão pequena, autorizada para uso pessoal. Você pode deixar com ela."))

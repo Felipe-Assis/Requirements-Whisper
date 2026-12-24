@@ -50,7 +50,7 @@ init 999 python in rw_percursos:
             alvos = [a for a in alvos if a != "concurso_joice:relato"]
         piloto.ligar(rota, "primeira", mapa="favores" if conjunto != "visitas" else "prioridade",
             favores=alvos, joice=conjunto in ("D", "E", "G", "H", "I", "J"),
-            forcar=["Aceitar este favor", "Quero conferir uma janela", "Aceitar a lembrança",
+            forcar=["Aceitar este favor", "Quero ver se dá pra marcar", "Aceitar a lembrança",
                     "Aceitar combinar uma visita", "Ajudo. Futebol", "Pode usar meu nome"])
 
     def encerrar():

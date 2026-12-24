@@ -298,7 +298,7 @@ screen cinema_janela_opcao(valor, titulo, descricao, escolha, tam, tam_apoio, la
                     text _("Selecionada") style "cinema_cabine_apoio" size tam_apoio yalign 0.5
             text descricao style "cinema_cabine_apoio" size tam_apoio
 
-# Prévia sem custo: nada é gravado até "Usar nas sessões alternativas".
+# Prévia sem custo: nada é gravado até "Usar em Maré de Estrelas e nas sessões alternativas".
 screen cinema_janela(atual="inteira"):
     modal True
     zorder 110
@@ -375,7 +375,7 @@ screen cinema_janela(atual="inteira"):
                         text __("Quadro {} de {}").format(indice + 1, len(CINEMA_JANELA_QUADROS)) style "cinema_cabine_apoio" size tam_apoio
             hbox:
                 spacing 24
-                textbutton _("Usar nas sessões alternativas"):
+                textbutton _("Usar em Maré de Estrelas e nas sessões alternativas"):
                     style "pal_acao_primaria"
                     text_size tam
                     yminimum 88
@@ -390,6 +390,6 @@ label cinema_janela_conferir:
     call screen cinema_janela(favor_historia_valor("cineclube", "janela", "inteira"))
     if _return in ("inteira", "cheia"):
         $ favor_escolher("cineclube", "janela", _return)
-        favor_celina "Combinado. Nas sessões alternativas eu projeto assim."
+        favor_celina "Combinado. Maré de Estrelas e as sessões alternativas ficam assim."
         favor_celina "A da Rita continua inteira. Foi desse jeito que ela montou e autorizou."
     return

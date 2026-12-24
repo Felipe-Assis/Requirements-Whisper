@@ -6749,7 +6749,7 @@
           "path": "game/story/favores/03_concurso_joice.rpy",
           "line": 217,
           "scope": "label favor_historia_concurso_joice_cena(etapa=\"preparar\")",
-          "text": "call favor_historia_acesso(\"concurso_joice\", _(\"Joice pode consultar uma mesa no ateliê para experimentar um retalho. Só haverá visita se houver janela e autorização até o fim da semana 8.\"))",
+          "text": "call favor_historia_acesso(\"concurso_joice\", _(\"Joice quer ver se tem mesa no ateliê para testar um retalho. A visita só acontece com horário livre e autorização até o fim da semana 8.\"))",
           "declaration": false
         },
         {
@@ -14690,7 +14690,7 @@
           "path": "game/data/namoro.rpy",
           "line": 69,
           "scope": "",
-          "text": "(\"plaquinha\", _(\"O Pingo passou por mim na rua e eu li a plaquinha em voz alta, para testar. O Bento atendeu na outra calçada.\"), [",
+          "text": "(\"plaquinha\", _(\"Lembra do teste da plaquinha do Pingo? O Bento sabia que era teste, tava a dez metros e veio correndo assim mesmo!\"), [",
           "declaration": false
         },
         {
@@ -29686,7 +29686,7 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 25,
+          "line": 26,
           "scope": "label scene_1_quarto",
           "text": "scene bg quarto_manha",
           "declaration": false
@@ -29813,7 +29813,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 25,
+          "line": 26,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -39013,7 +39013,7 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 25,
+          "line": 26,
           "scope": "label scene_1_quarto",
           "text": "scene bg quarto_manha",
           "declaration": false
@@ -39140,7 +39140,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 25,
+          "line": 26,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -39241,7 +39241,7 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 22,
+          "line": 23,
           "scope": "label scene_1_quarto",
           "text": "scene bg quarto_manha_cabeceira",
           "declaration": false
@@ -39256,7 +39256,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 22,
+          "line": 23,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -88708,7 +88708,7 @@
           "path": "game/story/intermissoes/saude/s06.rpy",
           "line": 31,
           "scope": "label im_saude_s6_estudar_sala_reunioes",
-          "text": "\"{i}Na base, a faixa mais larga: unidade. Muitos testes, rápidos e baratos. Como o cálculo da HAD: entra um conjunto de respostas, sai um escore.{/i}\"",
+          "text": "\"{i}Na base, a faixa mais larga: testes de unidade. Muitos, rápidos e baratos. Na HAD, entram as respostas, saem dois escores: ansiedade e depressão.{/i}\"",
           "declaration": false
         },
         {
@@ -95880,7 +95880,7 @@
           "path": "game/logic/co_porta_luz.rpy",
           "line": 230,
           "scope": "def diz(lugar, pose, do_kaua, do_jorge)",
-          "text": "falas.append([\"co_dev serious\", kaua, __(\"O Edson de verdade já falou comigo! Desligou na minha cara.\") if s[\"avisou\"]",
+          "text": "falas.append([\"co_dev serious\", kaua, __(\"O Edson de verdade já falou com a gente! Tava em cima de uma escada e disse que não pediu senha nenhuma.\") if s[\"avisou\"]",
           "declaration": false
         },
         {
@@ -131525,7 +131525,7 @@
           "path": "game/story/favores/06_cineclube.rpy",
           "line": 104,
           "scope": "label favor_historia_cineclube_cena(etapa=\"preparar\")",
-          "text": "favor_ademar \"Ela chegou atrasada nesse dia. No filme, espera comigo para sempre.\"",
+          "text": "favor_ademar \"Ela chegou atrasada nesse dia. No trecho, fica esperando comigo para sempre.\"",
           "declaration": false
         },
         {
@@ -131546,7 +131546,7 @@
           "path": "game/story/favores/06_cineclube.rpy",
           "line": 142,
           "scope": "label favor_historia_cineclube_cena(etapa=\"preparar\")",
-          "text": "favor_ademar \"O relato pode guardar por escrito no seu caderno. Não precisa me fazer famoso.\"",
+          "text": "favor_ademar \"Pode anotar o que eu contei no seu caderno. Não precisa me fazer famoso.\"",
           "declaration": false
         },
         {
@@ -131700,7 +131700,7 @@
           "source": "game/story/favores/06_cineclube.rpy",
           "line": 104,
           "scene": "label favor_historia_cineclube_cena(etapa=\"preparar\")",
-          "dialogue": "favor_ademar \"Ela chegou atrasada nesse dia. No filme, espera comigo para sempre.\"",
+          "dialogue": "favor_ademar \"Ela chegou atrasada nesse dia. No trecho, fica esperando comigo para sempre.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -131736,7 +131736,7 @@
           "source": "game/story/favores/06_cineclube.rpy",
           "line": 142,
           "scene": "label favor_historia_cineclube_cena(etapa=\"preparar\")",
-          "dialogue": "favor_ademar \"O relato pode guardar por escrito no seu caderno. Não precisa me fazer famoso.\"",
+          "dialogue": "favor_ademar \"Pode anotar o que eu contei no seu caderno. Não precisa me fazer famoso.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -132427,7 +132427,7 @@
           "path": "game/story/favores/07_varal.rpy",
           "line": 72,
           "scope": "label favor_historia_varal_chuva_cena(etapa=\"preparar\")",
-          "text": "favor_dora \"Consultei as outras autoras. Eu faço a troca depois que você sair e aviso os horários na entrada.\"",
+          "text": "favor_dora \"Já falei com as outras autoras. Quando sua mãe chegar, eu ponho as três juntas e aviso lá na entrada.\"",
           "declaration": false
         },
         {
@@ -132448,7 +132448,7 @@
           "path": "game/story/favores/07_varal.rpy",
           "line": 109,
           "scope": "label favor_historia_varal_chuva_cena(etapa=\"preparar\")",
-          "text": "favor_dora \"Troquei no horário combinado. As três ficaram juntas.\"",
+          "text": "favor_dora \"Fiz a troca quando a mãe da Iara chegou. As três ficaram juntas.\"",
           "declaration": false
         },
         {
@@ -132483,7 +132483,7 @@
           "path": "game/story/favores/07_varal.rpy",
           "line": 147,
           "scope": "label favor_historia_varal_chuva_cena(etapa=\"preparar\")",
-          "text": "favor_dora \"E pode olhar sem levar. Ela continua sendo uma oferta.\"",
+          "text": "favor_dora \"Leva só se quiser.\"",
           "declaration": false
         },
         {
@@ -132585,7 +132585,7 @@
           "source": "game/story/favores/07_varal.rpy",
           "line": 72,
           "scene": "label favor_historia_varal_chuva_cena(etapa=\"preparar\")",
-          "dialogue": "favor_dora \"Consultei as outras autoras. Eu faço a troca depois que você sair e aviso os horários na entrada.\"",
+          "dialogue": "favor_dora \"Já falei com as outras autoras. Quando sua mãe chegar, eu ponho as três juntas e aviso lá na entrada.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -132621,7 +132621,7 @@
           "source": "game/story/favores/07_varal.rpy",
           "line": 109,
           "scene": "label favor_historia_varal_chuva_cena(etapa=\"preparar\")",
-          "dialogue": "favor_dora \"Troquei no horário combinado. As três ficaram juntas.\"",
+          "dialogue": "favor_dora \"Fiz a troca quando a mãe da Iara chegou. As três ficaram juntas.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -132681,7 +132681,7 @@
           "source": "game/story/favores/07_varal.rpy",
           "line": 147,
           "scene": "label favor_historia_varal_chuva_cena(etapa=\"preparar\")",
-          "dialogue": "favor_dora \"E pode olhar sem levar. Ela continua sendo uma oferta.\"",
+          "dialogue": "favor_dora \"Leva só se quiser.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -134657,7 +134657,7 @@
           "path": "game/story/intermissoes/convivencia.rpy",
           "line": 131,
           "scope": "label convivencia_guto_praca",
-          "text": "favor_guto \"Vou terminar. Só não consigo correr por uma história que estou gostando.\"",
+          "text": "favor_guto \"Vou terminar. Tô gostando da história, aí vou devagar.\"",
           "declaration": false
         },
         {
@@ -136180,7 +136180,7 @@
           "source": "game/story/intermissoes/convivencia.rpy",
           "line": 131,
           "scene": "label convivencia_guto_praca",
-          "dialogue": "favor_guto \"Vou terminar. Só não consigo correr por uma história que estou gostando.\"",
+          "dialogue": "favor_guto \"Vou terminar. Tô gostando da história, aí vou devagar.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -138399,14 +138399,14 @@
           "path": "game/story/favores/05_jantar.rpy",
           "line": 231,
           "scope": "label favor_historia_jantar_cena(etapa=\"preparar\")",
-          "text": "favor_lia \"Os utensílios do preparo já estavam secos no escorredor quando a gente levantou. Deu para sentar sem olhar para a pia.\"",
+          "text": "favor_lia \"Quando a gente levantou, a louça que a gente usou pra cozinhar já tava seca no escorredor. Comi sem ficar de olho na pia.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/05_jantar.rpy",
           "line": 242,
           "scope": "label favor_historia_jantar_cena(etapa=\"preparar\")",
-          "text": "favor_lia \"O pessoal concordou em separar uma prateleira comunitária. Podemos planejar a próxima contribuição, sem mexer nos potes particulares.\"",
+          "text": "favor_lia \"O pessoal topou separar uma prateleira pra todo mundo. Aí a gente combina o que pôr lá sem mexer nos potes dos outros.\"",
           "declaration": false
         },
         {
@@ -138698,7 +138698,7 @@
           "source": "game/story/favores/05_jantar.rpy",
           "line": 231,
           "scene": "label favor_historia_jantar_cena(etapa=\"preparar\")",
-          "dialogue": "favor_lia \"Os utensílios do preparo já estavam secos no escorredor quando a gente levantou. Deu para sentar sem olhar para a pia.\"",
+          "dialogue": "favor_lia \"Quando a gente levantou, a louça que a gente usou pra cozinhar já tava seca no escorredor. Comi sem ficar de olho na pia.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -138710,7 +138710,7 @@
           "source": "game/story/favores/05_jantar.rpy",
           "line": 242,
           "scene": "label favor_historia_jantar_cena(etapa=\"preparar\")",
-          "dialogue": "favor_lia \"O pessoal concordou em separar uma prateleira comunitária. Podemos planejar a próxima contribuição, sem mexer nos potes particulares.\"",
+          "dialogue": "favor_lia \"O pessoal topou separar uma prateleira pra todo mundo. Aí a gente combina o que pôr lá sem mexer nos potes dos outros.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -139485,7 +139485,7 @@
           "path": "game/story/favores/04_feira.rpy",
           "line": 36,
           "scope": "label favor_historia_feira_cena(etapa=\"preparar\")",
-          "text": "favor_nair \"Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar.\"",
+          "text": "favor_nair \"Gostou de alguma coisa ou tá só de olho, meu bem? Senta aí. Tem uma cadeira que ninguém quis carregar.\"",
           "declaration": false
         },
         {
@@ -139506,7 +139506,7 @@
           "path": "game/story/favores/04_feira.rpy",
           "line": 57,
           "scope": "label favor_historia_feira_cena(etapa=\"preparar\")",
-          "text": "favor_nair \"Veio de mãos vazias? Ótimo tamanho de bagagem. Escolha outra lembrança.\"",
+          "text": "favor_nair \"Não trouxe nada pra trocar? Chega mais. Vamos olhar o que tem na mesa.\"",
           "declaration": false
         },
         {
@@ -139681,7 +139681,7 @@
           "path": "game/story/intermissoes/convivencia.rpy",
           "line": 361,
           "scope": "label convivencia_nair_galeria",
-          "text": "favor_nair \"Vou pôr do lado para comparar. Se eu escolher só pela moldura, acabo comprando um lugar para pendurar um lugar.\"",
+          "text": "favor_nair \"Vou pôr do lado para comparar. Vai que eu gosto tanto da moldura que nem reparo mais no desenho.\"",
           "declaration": false
         },
         {
@@ -139771,7 +139771,7 @@
           "source": "game/story/favores/04_feira.rpy",
           "line": 36,
           "scene": "label favor_historia_feira_cena(etapa=\"preparar\")",
-          "dialogue": "favor_nair \"Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar.\"",
+          "dialogue": "favor_nair \"Gostou de alguma coisa ou tá só de olho, meu bem? Senta aí. Tem uma cadeira que ninguém quis carregar.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -139807,7 +139807,7 @@
           "source": "game/story/favores/04_feira.rpy",
           "line": 57,
           "scene": "label favor_historia_feira_cena(etapa=\"preparar\")",
-          "dialogue": "favor_nair \"Veio de mãos vazias? Ótimo tamanho de bagagem. Escolha outra lembrança.\"",
+          "dialogue": "favor_nair \"Não trouxe nada pra trocar? Chega mais. Vamos olhar o que tem na mesa.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -140107,7 +140107,7 @@
           "source": "game/story/intermissoes/convivencia.rpy",
           "line": 361,
           "scene": "label convivencia_nair_galeria",
-          "dialogue": "favor_nair \"Vou pôr do lado para comparar. Se eu escolher só pela moldura, acabo comprando um lugar para pendurar um lugar.\"",
+          "dialogue": "favor_nair \"Vou pôr do lado para comparar. Vai que eu gosto tanto da moldura que nem reparo mais no desenho.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -140891,7 +140891,7 @@
           "path": "game/story/favores/03_concurso_joice.rpy",
           "line": 244,
           "scope": "label favor_historia_concurso_joice_cena(etapa=\"preparar\")",
-          "text": "favor_nina \"Da outra vez eu repeti o braço e a barra puxou de novo. Hoje o retalho faz isso por mim.\"",
+          "text": "favor_nina \"Da outra vez eu levantei o braço e a costura puxou de novo. Hoje o retalho faz isso por mim.\"",
           "declaration": false
         },
         {
@@ -140947,7 +140947,7 @@
           "path": "game/story/intermissoes/convivencia.rpy",
           "line": 61,
           "scope": "label convivencia_nina_cafe",
-          "text": "favor_nina \"Aliás, combinei de repetir o braço uma vez só, devagar, e foi só uma. Hoje o único movimento dele é alcançar a vitrine.\"",
+          "text": "favor_nina \"Aliás, combinei de levantar o braço mais uma vez, devagar. Uma só. Hoje ele só vai até a vitrine.\"",
           "declaration": false
         },
         {
@@ -141010,7 +141010,7 @@
           "path": "game/story/intermissoes/convivencia.rpy",
           "line": 85,
           "scope": "label convivencia_nina_cine",
-          "text": "favor_nina \"Já fui peça de prova uma vez, repetindo o braço devagar. Hoje só quero ser plateia: poltrona boa é a que não puxa costura.\"",
+          "text": "favor_nina \"Já fui peça de prova uma vez, levantando o braço devagar. Hoje só quero ser plateia: poltrona boa é a que não puxa costura.\"",
           "declaration": false
         },
         {
@@ -141194,7 +141194,7 @@
           "source": "game/story/favores/03_concurso_joice.rpy",
           "line": 244,
           "scene": "label favor_historia_concurso_joice_cena(etapa=\"preparar\")",
-          "dialogue": "favor_nina \"Da outra vez eu repeti o braço e a barra puxou de novo. Hoje o retalho faz isso por mim.\"",
+          "dialogue": "favor_nina \"Da outra vez eu levantei o braço e a costura puxou de novo. Hoje o retalho faz isso por mim.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -141290,7 +141290,7 @@
           "source": "game/story/intermissoes/convivencia.rpy",
           "line": 61,
           "scene": "label convivencia_nina_cafe",
-          "dialogue": "favor_nina \"Aliás, combinei de repetir o braço uma vez só, devagar, e foi só uma. Hoje o único movimento dele é alcançar a vitrine.\"",
+          "dialogue": "favor_nina \"Aliás, combinei de levantar o braço mais uma vez, devagar. Uma só. Hoje ele só vai até a vitrine.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -141398,7 +141398,7 @@
           "source": "game/story/intermissoes/convivencia.rpy",
           "line": 85,
           "scene": "label convivencia_nina_cine",
-          "dialogue": "favor_nina \"Já fui peça de prova uma vez, repetindo o braço devagar. Hoje só quero ser plateia: poltrona boa é a que não puxa costura.\"",
+          "dialogue": "favor_nina \"Já fui peça de prova uma vez, levantando o braço devagar. Hoje só quero ser plateia: poltrona boa é a que não puxa costura.\"",
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
@@ -184732,14 +184732,14 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 54,
+          "line": 55,
           "scope": "label scene_1_quarto",
           "text": "show item bloco_de_notas as bloco at objeto_detalhe",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 56,
+          "line": 57,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"bloco_de_notas\")",
           "declaration": false
@@ -184790,7 +184790,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 54,
+          "line": 55,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -184802,7 +184802,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 56,
+          "line": 57,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -185160,35 +185160,35 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 53,
+          "line": 54,
           "scope": "label scene_1_quarto",
           "text": "\"Na mochila, você encontra seu velho bloco de notas e uma caneta azul — essenciais para anotar qualquer insight durante o processo.\"",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 60,
+          "line": 61,
           "scope": "label scene_1_quarto",
           "text": "show item caneta as caneta at objeto_detalhe",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 61,
+          "line": 62,
           "scope": "label scene_1_quarto",
           "text": "\"A caneta não pode faltar. Afinal, ideias importantes vêm sem avisar!\"",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 62,
+          "line": 63,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"caneta\")",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 64,
+          "line": 65,
           "scope": "label scene_1_quarto",
           "text": "hide caneta",
           "declaration": false
@@ -185888,19 +185888,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 53,
-          "scene": "label scene_1_quarto",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 60,
+          "line": 54,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -185936,7 +185924,19 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 64,
+          "line": 63,
+          "scene": "label scene_1_quarto",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
+          "line": 65,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -186581,6 +186581,13 @@
         },
         {
           "path": "game/data/chat_roteiros.rpy",
+          "line": 42,
+          "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
+          "text": "\"st_npc_italo\": (_(\"Já se acostumou a conversar com tanta gente nova?\"), _(\"Tô me acostumando. Ainda confundo prédio com nome de matéria. Mas no celular eu já salvo os nomes.\"), _(\"Vc tb pensa melhor escrevendo? Eu às vezes prefiro. Falando na hora, esqueço o que ia perguntar.\"), _(\"Vou procurar minha sala. Até!\")),",
+          "declaration": false
+        },
+        {
+          "path": "game/data/chat_roteiros.rpy",
           "line": 45,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "\"favor_sergio\": (_(\"Seu celular também é balcão?\"), _(\"É telefone primeiro. Se eu começar a te oferecer um armário sem você pedir, pode me interromper.\"), _(\"Gosto das histórias dos objetos. Mas não preciso vender um para ter conversa.\"), _(\"Vou fechar uma gaveta aqui. Até depois.\")),",
@@ -186597,7 +186604,7 @@
           "path": "game/data/chat_roteiros.rpy",
           "line": 83,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
-          "text": "(_(\"Você gosta de ler no celular?\"), _(\"Gosto de mensagem de gente. Texto comprido eu prefiro poder apoiar e escolher a distância.\"), _(\"E gosto de reler sem uma tela fugir para o lado. Até receita tem sua hora de esperar.\")),",
+          "text": "(_(\"Você gosta de ler no celular?\"), _(\"De mensagem eu gosto. Se o texto é comprido, apoio o celular e leio de mais longe.\"), _(\"E gosto de reler sem uma tela fugir para o lado. Até receita tem sua hora de esperar.\")),",
           "declaration": false
         },
         {
@@ -186616,9 +186623,23 @@
         },
         {
           "path": "game/data/chat_roteiros.rpy",
+          "line": 269,
+          "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
+          "text": "(_(\"O que você faz enquanto espera?\"), _(\"Pego o celular e esqueço até o que eu tava esperando. Era melhor olhar pela janela.\"), _(\"Estou testando não preencher todos os minutos. Sem relatório do teste.\")),",
+          "declaration": false
+        },
+        {
+          "path": "game/data/chat_roteiros.rpy",
           "line": 333,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Como você escolhe o celular?\"), _(\"Pelo que cabe no bolso e aguenta meu uso. Já perdi tempo demais desejando especificação que eu não ia usar.\"), _(\"Celular não precisa conhecer meu currículo. Precisa não morrer antes de eu chegar.\")),",
+          "declaration": false
+        },
+        {
+          "path": "game/data/chat_roteiros.rpy",
+          "line": 668,
+          "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
+          "text": "(_(\"Você consegue assistir a alguma coisa sem multitarefa?\"), _(\"Consigo se largar o celular do outro lado da sala. Se ele fica aqui, eu me distraio antes da abertura.\"), _(\"Quero voltar a lembrar do filme inteiro e não só das mensagens que chegaram no meio.\")),",
           "declaration": false
         },
         {
@@ -187077,13 +187098,6 @@
           "declaration": false
         },
         {
-          "path": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 232,
-          "scope": "label agenda_noite(semana, noite, mesmo_dia=False)",
-          "text": "$ renpy.say(None, __(\"{{i}}Sua agenda mudou desde a última conversa. O acordo anterior continua no notebook; dá para combinar a mudança com {nome} pelo celular.{{/i}}\").format(nome=agenda_mentora_nome()))",
-          "declaration": false
-        },
-        {
           "path": "game/scripts/mechanics/encontro_convite.rpy",
           "line": 97,
           "scope": "screen encontro_cartao(tamanho, pequeno)",
@@ -187470,56 +187484,56 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 43,
+          "line": 44,
           "scope": "label scene_1_quarto",
           "text": "\"Seu celular vibra com uma notificação sobre oportunidades de estágio.\" id scene_1_quarto_7ca58c27",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 44,
+          "line": 45,
           "scope": "label scene_1_quarto",
           "text": "call quarto_pegar(\"celular\") from _quarto_pegar_celular",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 45,
+          "line": 46,
           "scope": "label scene_1_quarto",
           "text": "show item celular as celular at objeto_detalhe",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 46,
+          "line": 47,
           "scope": "label scene_1_quarto",
           "text": "\"Você pega o celular, pensando em como a tecnologia pode ser sua aliada na busca de hoje.\"",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 47,
+          "line": 48,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"celular\")",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 49,
+          "line": 50,
           "scope": "label scene_1_quarto",
           "text": "hide celular",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 117,
+          "line": 118,
           "scope": "label scene_1_quarto",
           "text": "\"O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular.\" id scene_1_quarto_c10a3771",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 197,
+          "line": 198,
           "scope": "label scene_1_quarto_vaga_legado",
           "text": "\"O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com um app de celular.\"",
           "declaration": false
@@ -187668,7 +187682,7 @@
           "path": "game/story/favores/08_campus_avesso.rpy",
           "line": 151,
           "scope": "label favor_historia_campus_avesso_cena(etapa=\"preparar\")",
-          "text": "\"{i}Nenhuma cópia fica no celular nem no mural. Sobra a lembrança dos dois passeios.{/i}\"",
+          "text": "\"{i}Vocês apagam as fotos. Nenhuma cópia fica no celular ou no mural.{/i}\"",
           "declaration": false
         },
         {
@@ -188235,7 +188249,7 @@
           "path": "game/story/intermissoes/startup/s01.rpy",
           "line": 238,
           "scope": "label im_startup_s1_conversar_st_ceo",
-          "text": "\"{i}No terraço, [NOME_ST_CEO] fala para os vasos de manjericão, com o celular na mão marcando o tempo.{/i}\"",
+          "text": "\"{i}No terraço, [NOME_ST_CEO] ensaia para os vasos de manjericão, com o celular marcando o tempo. Você chega na parte em que ele contava moeda no fim do mês.{/i}\"",
           "declaration": false
         },
         {
@@ -188368,7 +188382,7 @@
           "path": "game/story/intermissoes/startup/s05.rpy",
           "line": 257,
           "scope": "label im_startup_s5_observar_bandejao",
-          "text": "\"{i}Você anota no seu caderno, com as palavras dela: “salvou ou não salvou?”. E embaixo, a sua leitura: falta um aviso de “salvo no celular, enviando”.{/i}\"",
+          "text": "\"{i}Você anota “salvou ou não salvou?”. Logo embaixo: “salvo no celular, esperando conexão”.{/i}\"",
           "declaration": false
         },
         {
@@ -188473,7 +188487,7 @@
           "path": "game/story/joice.rpy",
           "line": 216,
           "scope": "label joice_semana_2",
-          "text": "\"{i}O café chega. Joice vira o celular para baixo e testa o encosto com um movimento cauteloso.{/i}\"",
+          "text": "\"{i}O café chega. Joice vira o celular para baixo e se recosta devagar.{/i}\"",
           "declaration": false
         },
         {
@@ -188501,7 +188515,7 @@
           "path": "game/story/joice_celular.rpy",
           "line": 127,
           "scope": "label joice_cel_st_s3",
-          "text": "\"{i}O celular vibra em cima da mesa. É [NOME_JOICE]. [NOME_ST_MOBILE] volta para pegar o carregador bem na hora em que você atende.{/i}\"",
+          "text": "\"{i}O celular vibra em cima da mesa. É [NOME_JOICE]. Você atende no viva-voz bem na hora em que [NOME_ST_MOBILE] volta para pegar o carregador.{/i}\"",
           "declaration": false
         },
         {
@@ -188830,7 +188844,7 @@
           "path": "game/story/rota_startup/st_03_casa_sem1.rpy",
           "line": 35,
           "scope": "label .retorno_legado",
-          "text": "\"{i}Antes que esqueça, você anota no celular: “Sexta, 19h40, dentro do túnel. Sem sinal, toquei Salvar duas vezes. Lanche duplicado, total R$ 14 a mais.”{/i}\"",
+          "text": "\"{i}Você anota no celular: “Sexta, 19h40, no túnel. Sem sinal, toquei Salvar duas vezes. Dois lançamentos de R$ 7. Subiu R$ 14 em vez de R$ 7.”{/i}\"",
           "declaration": false
         },
         {
@@ -188984,7 +188998,7 @@
           "path": "game/story/rota_startup/st_13_arquitetura.rpy",
           "line": 131,
           "scope": "label st_13_arquitetura",
-          "text": "st_techlead \"Agora os dados. O Gasto tem o id que nasce no celular, o valor, a data, a categoria, a origem, que pode ser manual ou banco, quando foi criado e quando foi excluído.\"",
+          "text": "st_techlead \"Agora os dados. Cada Gasto tem o id que nasce no celular, o valor, a data e a categoria. A gente guarda também a origem, manual ou banco, e as datas de criação e de exclusão.\"",
           "declaration": false
         },
         {
@@ -189012,7 +189026,7 @@
           "path": "game/story/rota_startup/st_14_comemoracao.rpy",
           "line": 165,
           "scope": "label st_14_comemoracao",
-          "text": "\"{i}Em casa, você tira o tênis com cheiro de guaraná e se joga na cama. O celular vibra.{/i}\"",
+          "text": "\"{i}Em casa, você tira o tênis e se joga na cama. O celular vibra.{/i}\"",
           "declaration": false
         },
         {
@@ -189683,18 +189697,6 @@
         },
         {
           "status": "referencia_estatica",
-          "source": "game/scripts/mechanics/agenda_semanal.rpy",
-          "line": 232,
-          "scene": "label agenda_noite(semana, noite, mesmo_dia=False)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "agenda_pendente(semana)",
-          "time": "Não resolvido estaticamente",
-          "condition": "if agenda_pendente(semana):",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
           "source": "game/scripts/mechanics/encontro_convite.rpy",
           "line": 97,
           "scene": "screen encontro_cartao(tamanho, pequeno)",
@@ -190356,18 +190358,6 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 43,
-          "scene": "label scene_1_quarto",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
           "line": 44,
           "scene": "label scene_1_quarto",
           "dialogue": null,
@@ -190416,7 +190406,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 49,
+          "line": 48,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -190428,7 +190418,19 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 117,
+          "line": 50,
+          "scene": "label scene_1_quarto",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
+          "line": 118,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -190440,7 +190442,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 197,
+          "line": 198,
           "scene": "label scene_1_quarto_vaga_legado",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -193534,28 +193536,28 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 148,
+          "line": 149,
           "scope": "label scene_1_quarto",
           "text": "show item garrafinha as garrafinha at objeto_detalhe",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 150,
+          "line": 151,
           "scope": "label scene_1_quarto",
           "text": "\"Ah, quase esqueci da minha garrafinha!\"",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 151,
+          "line": 152,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"garrafinha\")",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 153,
+          "line": 154,
           "scope": "label scene_1_quarto",
           "text": "hide garrafinha with dissolve",
           "declaration": false
@@ -193714,19 +193716,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 148,
-          "scene": "label scene_1_quarto",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 150,
+          "line": 149,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -193750,7 +193740,19 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 153,
+          "line": 152,
+          "scene": "label scene_1_quarto",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
+          "line": 154,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -193865,7 +193867,7 @@
           "path": "game/data/chat_roteiros.rpy",
           "line": 317,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
-          "text": "(_(\"O que dá vontade de fazer numa tarde livre?\"), _(\"Sentar num café sem abrir notebook. Só isso já parece uma viagem de rota alternativa.\"), _(\"Se eu começar a montar pauta no guardanapo, pode trocar o guardanapo por um pão.\")),",
+          "text": "(_(\"O que dá vontade de fazer numa tarde livre?\"), _(\"Sentar num café. O notebook fica em casa dessa vez.\"), _(\"Se eu começar a montar pauta no guardanapo, pode trocar o guardanapo por um pão.\")),",
           "declaration": false
         },
         {
@@ -194096,7 +194098,7 @@
           "path": "game/scripts/mechanics/agenda_semanal.rpy",
           "line": 232,
           "scope": "label agenda_noite(semana, noite, mesmo_dia=False)",
-          "text": "$ renpy.say(None, __(\"{{i}}Sua agenda mudou desde a última conversa. O acordo anterior continua no notebook; dá para combinar a mudança com {nome} pelo celular.{{/i}}\").format(nome=agenda_mentora_nome()))",
+          "text": "$ renpy.say(None, __(\"{{i}}Sua agenda mudou. O acordo anterior ainda está no notebook. Você pode rever a reserva na agenda e falar com {nome} na próxima conversa.{{/i}}\").format(nome=agenda_mentora_nome()))",
           "declaration": false
         },
         {
@@ -194332,6 +194334,13 @@
         },
         {
           "path": "game/scripts/mechanics/tutorial_guiado.rpy",
+          "line": 34,
+          "scope": "",
+          "text": "\"texto\": _(\"Na Mochila, nos Contatos ou no notebook, use Esc para fechar a tela atual. Para rever este guia, vá às Preferências.\")},",
+          "declaration": false
+        },
+        {
+          "path": "game/scripts/mechanics/tutorial_guiado.rpy",
           "line": 156,
           "scope": "screen tutorial_rever_botao()",
           "text": "alt _(\"Rever o guia de uso da Mochila, do celular e do notebook. Não altera a partida.\")",
@@ -194339,72 +194348,72 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 33,
+          "line": 34,
           "scope": "label scene_1_quarto",
           "text": "\"Você olha ao redor do quarto, respira fundo e decide começar o dia. Seu notebook está em cima da escrivaninha, quase te chamando.\"",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 34,
+          "line": 35,
           "scope": "label scene_1_quarto",
           "text": "call quarto_pegar(\"notebook\") from _quarto_pegar_notebook",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 35,
+          "line": 36,
           "scope": "label scene_1_quarto",
           "text": "show item notebook_aberto as notebook at objeto_detalhe",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 36,
+          "line": 37,
           "scope": "label scene_1_quarto",
           "text": "\"Você pega o notebook, sentindo o peso da responsabilidade — e da expectativa.\"",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 37,
+          "line": 38,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"notebook\")",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 39,
+          "line": 40,
           "scope": "label scene_1_quarto",
           "text": "hide notebook",
-          "declaration": false
-        },
-        {
-          "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 74,
-          "scope": "label scene_1_quarto",
-          "text": "\"Você liga o notebook, conecta à internet e percebe que precisa atualizar seu currículo antes de começar a busca.\"",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
           "line": 75,
           "scope": "label scene_1_quarto",
+          "text": "\"Você liga o notebook, conecta à internet e percebe que precisa atualizar seu currículo antes de começar a busca.\"",
+          "declaration": false
+        },
+        {
+          "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
+          "line": 76,
+          "scope": "label scene_1_quarto",
           "text": "show item notebook_aberto as notebook at notebook_na_mesa",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 86,
+          "line": 87,
           "scope": "label scene_1_quarto",
           "text": "hide notebook",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 131,
+          "line": 132,
           "scope": "label scene_1_quarto",
-          "text": "\"Você anota todos os detalhes da vaga e finaliza a candidatura pelo notebook.\"",
+          "text": "\"Você anota os detalhes da vaga e manda a candidatura pelo notebook.\"",
           "declaration": false
         },
         {
@@ -194418,7 +194427,7 @@
           "path": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
           "line": 84,
           "scope": "label scene_5_preparacao_entrevista",
-          "text": "developer_requirements \"Aliás, seu notebook já tem um roteiro inicial e o questionário clínico do Instituto. Mas se sentir confiança, pode improvisar e aprofundar onde achar necessário. Escuta ativa é tudo!\"",
+          "text": "developer_requirements \"O roteiro e o questionário do Instituto estão no seu notebook. Se alguma resposta te deixar com dúvida, pergunta mais.\"",
           "declaration": false
         },
         {
@@ -194555,13 +194564,6 @@
           "declaration": false
         },
         {
-          "path": "game/story/act5_implementacao/evolucao_saude.rpy",
-          "line": 32,
-          "scope": "label sa_evo_comparar_fichas",
-          "text": "developer_test \"Virei o notebook pra você: a cópia A recebeu a ficha completa e a cópia B, a ficha sem nome.\"",
-          "declaration": false
-        },
-        {
           "path": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
           "line": 117,
           "scope": "label scene_18_2_codificacao_final",
@@ -194579,7 +194581,7 @@
           "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
           "line": 131,
           "scope": "label scene_18_codificacao_implementacao",
-          "text": "\"{i}Após os ajustes e revisões, você confere a listagem do módulo. O ensaio de cadastro continua no notebook, com os resultados e as pendências que você deixou.{/i}\"",
+          "text": "\"{i}Você abre a lista de pacientes. No notebook ficam os resultados do ensaio de cadastro e o que ainda falta conferir.{/i}\"",
           "declaration": false
         },
         {
@@ -194601,6 +194603,13 @@
           "line": 163,
           "scope": "label scene_18_codificacao_implementacao",
           "text": "\"{i}Passa das três da manhã quando o último teste fica verde. Você fecha o notebook, mas a cabeça não desliga.{/i}\"",
+          "declaration": false
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 208,
+          "scope": "label scene_18_codificacao_implementacao",
+          "text": "\"{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}\"",
           "declaration": false
         },
         {
@@ -194985,7 +194994,7 @@
           "path": "game/story/intermissoes/saude/mentoria_encontros.rpy",
           "line": 34,
           "scope": "label im_saude_mentoria_1",
-          "text": "\"{i}Você anota no notebook, sem nome: 'paciente novo pulou 2 perguntas da HAD por vergonha; escore incompleto não é escore baixo'.{/i}\"",
+          "text": "\"{i}Você anota no notebook, sem nome: '2 perguntas da HAD em branco. Marcar como incompleta. Escore baixo é outra coisa'.{/i}\"",
           "declaration": false
         },
         {
@@ -195312,13 +195321,6 @@
         },
         {
           "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 34,
-          "scope": "label co_12_casa_sem3",
-          "text": "\"{i}Você lembra do exercício sobre reabrir chamado, que ficou pendente na quinta. O rascunho continua guardado no notebook, esperando uma segunda tentativa.{/i}\"",
-          "declaration": false
-        },
-        {
-          "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
           "line": 48,
           "scope": "label co_12_casa_sem3",
           "text": "\"{i}Em casa, você larga a mochila e abre o notebook. Antes de esquecer, escreve na primeira página da semana:{/i}\"",
@@ -195361,30 +195363,9 @@
         },
         {
           "path": "game/story/rota_corporativo/co_ensaio.rpy",
-          "line": 138,
-          "scope": "def co_fila_fala_edson(ids)",
-          "text": "return _(\"A VPN da subestação ficou esperando a impressora. O Wellington ficava sem notebook até as {h}.\").format(h=co_fila_hora(r[\"fim\"][\"48303\"]))",
-          "declaration": false
-        },
-        {
-          "path": "game/story/rota_corporativo/co_ensaio.rpy",
-          "line": 139,
-          "scope": "def co_fila_fala_edson(ids)",
-          "text": "return _(\"A VPN da subestação ainda passa do prazo. O Wellington ficava sem notebook até as {h}.\").format(h=co_fila_hora(r[\"fim\"][\"48303\"]))",
-          "declaration": false
-        },
-        {
-          "path": "game/story/rota_corporativo/co_ensaio.rpy",
           "line": 262,
           "scope": "label co_ensaio_registro",
           "text": "\"{i}Na mesa de [NOME_CO_LEGADO], o registro do ensaio chega em tempo real no notebook. Ao lado, os dois scripts de reversão que ele escreveu.{/i}\"",
-          "declaration": false
-        },
-        {
-          "path": "game/story/rota_corporativo/co_ensaio.rpy",
-          "line": 420,
-          "scope": "label .regra",
-          "text": "co_solicitante \"A VPN da subestação ficou esperando a impressora. O Wellington ficava sem notebook até as 9h45.\"",
           "declaration": false
         },
         {
@@ -196137,8 +196118,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/tutorial_guiado.rpy",
-          "line": 156,
-          "scene": "screen tutorial_rever_botao()",
+          "line": 34,
+          "scene": "Escopo não resolvido",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -196148,9 +196129,9 @@
         },
         {
           "status": "referencia_estatica",
-          "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 33,
-          "scene": "label scene_1_quarto",
+          "source": "game/scripts/mechanics/tutorial_guiado.rpy",
+          "line": 156,
+          "scene": "screen tutorial_rever_botao()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -196209,7 +196190,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 39,
+          "line": 38,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -196221,7 +196202,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 74,
+          "line": 40,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -196245,7 +196226,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 86,
+          "line": 76,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -196257,7 +196238,19 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 131,
+          "line": 87,
+          "scene": "label scene_1_quarto",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
+          "line": 132,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -196520,18 +196513,6 @@
         },
         {
           "status": "referencia_estatica",
-          "source": "game/story/act5_implementacao/evolucao_saude.rpy",
-          "line": 32,
-          "scene": "label sa_evo_comparar_fichas",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "else:",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
           "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
           "line": 117,
           "scene": "label scene_18_2_codificacao_final",
@@ -196600,6 +196581,18 @@
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
           "condition": "if not finalizou_no_escritorio: / menu (tipo=\"trabalho\"):",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 208,
+          "scene": "label scene_18_codificacao_implementacao",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "if finalizou_no_escritorio:",
           "evidence": []
         },
         {
@@ -197817,18 +197810,6 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
-          "line": 34,
-          "scene": "label co_12_casa_sem3",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "else:",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
           "line": 48,
           "scene": "label co_12_casa_sem3",
           "dialogue": null,
@@ -197901,30 +197882,6 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/rota_corporativo/co_ensaio.rpy",
-          "line": 138,
-          "scene": "def co_fila_fala_edson(ids)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "if ids.index(\"48301\") < ids.index(\"48303\"):",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/rota_corporativo/co_ensaio.rpy",
-          "line": 139,
-          "scene": "def co_fila_fala_edson(ids)",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/rota_corporativo/co_ensaio.rpy",
           "line": 262,
           "scene": "label co_ensaio_registro",
           "dialogue": null,
@@ -197932,18 +197889,6 @@
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
           "condition": "if co_ensaio_papel == \"rollback\":",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/rota_corporativo/co_ensaio.rpy",
-          "line": 420,
-          "scene": "label .regra",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "if _co_regra == \"chegada\" and co_fila_simular(\"chegada\")[\"atrasados\"]:",
           "evidence": []
         },
         {
@@ -201170,7 +201115,7 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 25,
+          "line": 26,
           "scope": "label scene_1_quarto",
           "text": "scene bg quarto_manha",
           "declaration": false
@@ -201297,7 +201242,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 25,
+          "line": 26,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -224149,7 +224094,7 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 56,
+          "line": 57,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"bloco_de_notas\")",
           "declaration": false
@@ -224200,7 +224145,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 56,
+          "line": 57,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -224398,7 +224343,7 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 62,
+          "line": 63,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"caneta\")",
           "declaration": false
@@ -224605,7 +224550,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 62,
+          "line": 63,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -224917,14 +224862,14 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 44,
+          "line": 45,
           "scope": "label scene_1_quarto",
           "text": "call quarto_pegar(\"celular\") from _quarto_pegar_celular",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 47,
+          "line": 48,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"celular\")",
           "declaration": false
@@ -225322,7 +225267,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 44,
+          "line": 45,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -225334,7 +225279,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 47,
+          "line": 48,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -225539,7 +225484,7 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 151,
+          "line": 152,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"garrafinha\")",
           "declaration": false
@@ -225674,7 +225619,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 151,
+          "line": 152,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -225746,13 +225691,6 @@
           "line": 98,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"O caderno continua na mochila?\"), _(\"Continua. Tem conta, mapa e uma lista de coisas que eu ainda não achei no mercado.\"), _(\"Não é sistema alternativo de nada. Às vezes eu só preciso não esquecer um número.\")),",
-          "declaration": false
-        },
-        {
-          "path": "game/data/chat_roteiros.rpy",
-          "line": 117,
-          "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
-          "text": "(_(\"E aquela recepção da academia?\"), _(\"Continua sendo lugar de perguntar antes de chegar ao grupo. Pelo telefone não vou prometer vaga que não conferi.\"), _(\"Pode me visitar sem treinar. O banco serve para descansar antes de ser cenário de mochila.\")),",
           "declaration": false
         },
         {
@@ -226156,35 +226094,35 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 53,
+          "line": 54,
           "scope": "label scene_1_quarto",
           "text": "\"Na mochila, você encontra seu velho bloco de notas e uma caneta azul — essenciais para anotar qualquer insight durante o processo.\"",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 139,
+          "line": 140,
           "scope": "label scene_1_quarto",
           "text": "show item mochila as mochila at objeto_detalhe",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 140,
+          "line": 141,
           "scope": "label scene_1_quarto",
-          "text": "\"Você pega sua mochila preferida, pronta para receber todos os itens essenciais.\"",
+          "text": "\"Você abre a sua mochila preferida.\"",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 141,
+          "line": 142,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"mochila\")",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 146,
+          "line": 147,
           "scope": "label scene_1_quarto",
           "text": "hide mochila with dissolve",
           "declaration": false
@@ -227101,19 +227039,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 53,
-          "scene": "label scene_1_quarto",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 139,
+          "line": 54,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -227149,7 +227075,19 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 146,
+          "line": 142,
+          "scene": "label scene_1_quarto",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
+          "line": 147,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -227980,14 +227918,14 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 35,
+          "line": 36,
           "scope": "label scene_1_quarto",
           "text": "show item notebook_aberto as notebook at objeto_detalhe",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 75,
+          "line": 76,
           "scope": "label scene_1_quarto",
           "text": "show item notebook_aberto as notebook at notebook_na_mesa",
           "declaration": false
@@ -228009,7 +227947,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 35,
+          "line": 36,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -228021,7 +227959,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 75,
+          "line": 76,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -229718,14 +229656,14 @@
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 44,
+          "line": 45,
           "scope": "label scene_1_quarto",
           "text": "call quarto_pegar(\"celular\") from _quarto_pegar_celular",
           "declaration": false
         },
         {
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 47,
+          "line": 48,
           "scope": "label scene_1_quarto",
           "text": "$ add_to_inventory(\"celular\")",
           "declaration": false
@@ -230129,7 +230067,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 44,
+          "line": 45,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -230141,7 +230079,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/act1_descoberta/scene_1_quarto.rpy",
-          "line": 47,
+          "line": 48,
           "scene": "label scene_1_quarto",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -231735,7 +231673,7 @@
           "path": "game/data/chat_roteiros.rpy",
           "line": 117,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
-          "text": "(_(\"E aquela recepção da academia?\"), _(\"Continua sendo lugar de perguntar antes de chegar ao grupo. Pelo telefone não vou prometer vaga que não conferi.\"), _(\"Pode me visitar sem treinar. O banco serve para descansar antes de ser cenário de mochila.\")),",
+          "text": "(_(\"E aquela recepção da academia?\"), _(\"Continua sendo lugar de perguntar antes de chegar ao grupo. Pelo telefone não vou prometer vaga que não conferi.\"), _(\"Pode vir só pra conversar. O banco foi comprado pra sentar. A turma das mochilas é que discorda.\")),",
           "declaration": false
         },
         {
@@ -235310,13 +235248,6 @@
           "line": 103,
           "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
           "text": "(_(\"Você consegue olhar sem corrigir?\"), _(\"Consigo. Fico desconfiada quando começo uma visita procurando o que falta em vez do que está diante de mim.\"), _(\"Na optativa eu preciso avaliar. Numa galeria posso simplesmente gostar e continuar andando.\")),",
-          "declaration": false
-        },
-        {
-          "path": "game/data/chat_roteiros.rpy",
-          "line": 107,
-          "scope": "def _chat_assunto(aid, titulo, resposta, continuacao, despedida, **gates)",
-          "text": "(_(\"Como você quer apresentar seu trabalho agora?\"), _(\"Quero mostrar as histórias pequenas também. Gosto da arara, mas não é o meu único endereço.\"), _(\"A pergunta sobre como apresentar continua minha. Conversar aqui não troca a placa da galeria.\")),",
           "declaration": false
         },
         {

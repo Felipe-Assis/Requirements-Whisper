@@ -601,7 +601,7 @@ próxima intermissão):
 | Rota | Cena | Gatilho | Efeito |
 |---|---|---|---|
 | Saúde | `scene_12` | fim da especificação, já de noite | −1 |
-| Saúde | `scene_18` | "Virar a noite e entregar tudo ainda hoje." | −3 e hora extra 60 |
+| Saúde | `scene_18` | "Continuar em casa e terminar de madrugada." | −3 e hora extra 60 |
 | Saúde | `scene_19` | caça a bugs do dia inteiro | −1 |
 | Saúde | `scene_20` | dia de deploy | −2 |
 | Startup | `st_11` | inspeção até 19h30 | −1 |

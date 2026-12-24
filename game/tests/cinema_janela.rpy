@@ -74,7 +74,7 @@ testsuite cinema_janela:
         click "Ver com Celina como a cópia cabe na tela"
         pause until screen "cinema_janela"
         click "Preencher a tela"
-        click "Usar nas sessões alternativas"
+        click "Usar em Maré de Estrelas e nas sessões alternativas"
         advance until "Assistir a Maré de Estrelas"
         assert eval favor_historia_valor("cineclube", "janela") == "cheia"
         run FileSave("rw_cinema_janela", page="cenarios", confirm=False)

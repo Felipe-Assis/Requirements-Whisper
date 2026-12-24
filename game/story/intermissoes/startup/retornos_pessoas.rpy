@@ -3,7 +3,7 @@ label im_startup_retorno_italo:
         return
     show st_npc_italo retorno_neutral at planos_posicao(center_zoom)
     with dissolve
-    "{i}Semanas depois do primeiro teste, [NOME_ST_NPC_ITALO] chega à mesa do clube com outra camiseta e o mesmo caderno. Desta vez ele reconhece você antes de procurar a prima.{/i}"
+    "{i}[NOME_ST_NPC_ITALO] volta à mesa do clube com outra camiseta e o mesmo caderno. Desta vez ele vê você antes de procurar a prima.{/i}"
     st_npc_italo "Voltei. A [NOME_ST_NPC_RAYANE] disse que aqui pode errar de propósito. Na Engenharia ainda não me deram essa opção."
     show st_npc_italo retorno_positive
     "{i}Ele abre o caderno numa lista curta: almoço, ônibus, xerox. Você oferece repetir a tarefa com uma amostra fictícia, sem mostrar seus gastos reais.{/i}"
@@ -20,7 +20,7 @@ label im_startup_retorno_italo:
             show st_npc_italo retorno_neutral
             st_npc_italo "Eu comprei o almoço. Quero guardar quanto foi e conferir quanto já saiu neste mês. Sem adivinhar o nome de cada botão."
     show st_npc_italo retorno_neutral
-    "{i}Você escreve a frase dele ao lado da tarefa antiga. As duas descrevem o mesmo objetivo, com palavras diferentes. A nova conversa é uma observação; não substitui um teste com alguém que nunca usou a versão.{/i}"
+    "{i}Você anota que ele lembrou do botão de mais e das duas tarefas. Falta ver o que alguém faz quando abre o app pela primeira vez.{/i}"
     st_npc_italo "Se quiser testar com outro calouro, eu pergunto se alguém topa. Sem mandar minhas contas para o grupo, combinado?"
     "{i}Você combina pedir autorização antes de qualquer convite ou gravação.{/i}"
     if energia_cansaco():

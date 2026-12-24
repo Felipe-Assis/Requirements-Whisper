@@ -14,7 +14,7 @@ init 6 python:
         "developer_requirements": (_("Como você prefere conversar por aqui?"), _("Pode mandar uma pergunta de cada vez 🙂 Já organizo reunião no trabalho. Pra tomar café com vc não preciso de pauta"), _("Às vezes eu também gosto de conversar sem sair com uma lista de tarefas."), _("Vou buscar um café. A gente se fala!")),
         "developer_coding": (_("Você responde mensagem fora do escritório?"), _("Respondo quando dá. Se eu sumir, provavelmente tô cuidando do jantar. Não é nada com a sua pergunta"), _("Aprendi a não deixar o molho e uma revisão de código esperando atenção ao mesmo tempo."), _("Vou cuidar do jantar. Até depois.")),
         "developer_management": (_("Aqui também precisa marcar reunião?"), _("Por aqui não precisa marcar, não. Só posso demorar um pouco se estiver no meio de outro compromisso."), _("Eu gosto de deixar uma hora sem nome na agenda. Se eu batizar de produtividade, estrago."), _("Vou aproveitar minha pausa. Até!")),
-        "developer_quality": (_("Você sempre gostou de ensinar?"), _("Gosto, principalmente quando a pessoa discorda e me faz uma pergunta boa. Aí eu sei que ela pensou no que eu disse."), _("Também erro explicando. Se meu exemplo atrapalhar, pode avisar."), _("Vamos deixar uma dúvida para amanhã. Boa pausa!")),
+        "developer_quality": (_("Você sempre gostou de ensinar?"), _("Gosto. Quando alguém discorda e faz uma pergunta boa, eu sei que a conversa andou."), _("Também erro explicando. Se meu exemplo atrapalhar, pode avisar."), _("Vamos deixar uma dúvida para amanhã. Boa pausa!")),
         "developer_project": (_("Pode conversar de outra coisa além de arquitetura?"), _("Pode. Tenho opiniões sobre bancos de praça também. Alguns parecem desenhados por quem nunca sentou."), _("Gosto dos que têm sombra e encosto. Minha lista de exigências é bem curta."), _("Vou dar uma volta. Até.")),
         "developer_security": (_("Você é tão calmo fora do trabalho?"), _("Nem sempre. No ônibus cheio eu fico quieto de tão cansado. Aí parece que estou calmo."), _("Depois gosto de caminhar um trecho sem fone. É meu intervalo entre o ônibus e casa."), _("Vou guardar o celular um pouco. Até mais.")),
         "developer_test": (_("Você topa conversa sem cronômetro?"), _("Topo. No escritório às vezes me empolgo em terminar rápido. No celular ninguém precisa disputar tempo."), _("Tem dia em que a melhor resposta demora porque fui fazer outra coisa, não porque encontrei um bug."), _("Vou fazer minha pausa sem medir os minutos. Até!")),
@@ -37,9 +37,9 @@ init 6 python:
         "saude_npc_recepcao": (_("Posso falar com você fora do balcão?"), _("Pode. Aqui eu não estou com uma fila na frente e outra na tela. É outro ritmo."), _("Só não vamos resolver agenda de paciente pelo meu celular pessoal, combinado?"), _("Vou aproveitar meu intervalo. Até.")),
         "saude_npc_ivo": (_("Podemos conversar sem caderno de pesquisa?"), _("Até prefiro. Posso reclamar do meu time sem você ter que anotar nada."), _("E, se meu time ganhar, eu volto aqui para corrigir a reclamação. Não apaga a mensagem antiga."), _("Vou ver se meu time ajuda hoje. Até!")),
         "saude_npc_celia": (_("Você usa bastante mensagem?"), _("Uso quando consigo ler! Pode escrever uma coisa por vez, que eu respondo sem caçar o começo."), _("Áudio eu também gosto. Mas hoje o texto já serve para a gente prosear."), _("Vou descansar os olhos. Até depois!")),
-        "st_npc_joana": (_("Você lê mensagens na velocidade dos livros?"), _("Depende da mensagem. Se for boa, releio. Se for enrolação, nem o leitor no dobro salva."), _("Gosto! Em Letras também tem gente que prefere frase curta. Eu sou prova disso."), _("Minha leitura me espera. Até!")),
+        "st_npc_joana": (_("Você lê mensagens na velocidade dos livros?"), _("Depende da mensagem. Se for boa, releio. Se for enrolação, nem o leitor no dobro salva."), _("Em Letras também tem gente que gosta de frase curta. Eu, por exemplo."), _("Minha leitura me espera. Até!")),
         "st_npc_rayane": (_("Você responde pedalando?"), _("Nem pensar! Paro a bicicleta primeiro. Se eu demorar, devo estar subindo uma ladeira 😅"), _("A tela já é trincada. Não vou acrescentar o resto do celular à coleção."), _("Vou guardar o telefone e seguir. Até!")),
-        "st_npc_italo": (_("Já se acostumou a conversar com tanta gente nova?"), _("Tô me acostumando. Ainda confundo prédio com nome de matéria. Mas pelo menos já salvo o telefone de todo mundo com o nome."), _("Vc tb pensa melhor escrevendo? Eu às vezes prefiro. Falando na hora, esqueço o que ia perguntar."), _("Vou procurar minha sala. Até!")),
+        "st_npc_italo": (_("Já se acostumou a conversar com tanta gente nova?"), _("Tô me acostumando. Ainda confundo prédio com nome de matéria. Mas no celular eu já salvo os nomes."), _("Vc tb pensa melhor escrevendo? Eu às vezes prefiro. Falando na hora, esqueço o que ia perguntar."), _("Vou procurar minha sala. Até!")),
         "favor_helena": (_("Pode conversar fora da optativa?"), _("Pode. Prometo não dar nota para a sua saudação. Nem para a pontuação, se eu conseguir me controlar."), _("Gosto de ouvir o que as pessoas foram ver sem obrigação de fazer relatório depois."), _("Vou sair da mesa um pouco. Até!")),
         "favor_nara": (_("Você também desenha enquanto troca mensagem?"), _("Às vezes. Se sair uma ave no canto do papel, não quer dizer que eu deixei de escutar."), _("Tenho uma coleção de desenhos no verso de listas. Não são encomendas, são desvios."), _("Vou voltar ao meu papel. Até!")),
         "favor_sergio": (_("Seu celular também é balcão?"), _("É telefone primeiro. Se eu começar a te oferecer um armário sem você pedir, pode me interromper."), _("Gosto das histórias dos objetos. Mas não preciso vender um para ter conversa."), _("Vou fechar uma gaveta aqui. Até depois.")),
@@ -53,7 +53,7 @@ init 6 python:
         "favor_celina": (_("Dá para conversar sem testar o projetor?"), _("Dá, sim. Hoje eu queria só conversar sobre um filme sem ter que preparar a sessão."), _("Gosto de ouvir o que ficou depois da sessão, até quando não foi o que eu esperava."), _("Vou guardar os cabos. Até!")),
         "favor_ademar": (_("Podemos conversar sem ensaiar uma fala?"), _("Ainda bem. Prefiro começar a conversar e ver onde o assunto vai dar."), _("Não precisa começar com 'no seu tempo'. Eu também estive na rua hoje."), _("Vou dar uma volta por aqui. Até.")),
         "favor_dora": (_("Você tira folga da montagem?"), _("Tiro. Nesses dias eu consigo olhar uma parede sem calcular quantas obras cabem."), _("Às vezes só quero ver o que outra pessoa colocou e ficar quieta um pouco."), _("Vou olhar o céu antes de pensar no varal. Até.")),
-        "favor_iara": (_("Você olha o mundo sem enquadrar?"), _("Tento, mas às vezes já vi uma linha. Não significa que eu vá pegar a câmera."), _("Tenho um monte de imagens que só ficaram comigo. Não estraga nada não fotografar."), _("Vou abrir a janela de verdade. Até!")),
+        "favor_iara": (_("Você olha o mundo sem enquadrar?"), _("Tento. Às vezes eu reparo num risco de luz e já imagino a foto, mas deixo a câmera na bolsa."), _("Tenho um monte de imagens que só ficaram comigo. Não estraga nada não fotografar."), _("Vou abrir a janela de verdade. Até!")),
         "copa_tomas": (_("Dá para falar sem conferir a reserva do campo?"), _("Dá! Se eu começar a organizar o jogo de novo, me avisa. Às vezes só quero assistir tb"), _("Tem partida que eu acompanho sem saber a classificação. Só pela jogada."), _("Vou procurar uma sombra fora da lateral. Até.")),
         "copa_danilo": (_("Aqui também precisa conferir documento?"), _("Não, seu oi já veio completo. Depois de uma rodada eu gosto de conversar sem separar pilha de papel."), _("Às vezes demoro a responder porque ainda estou guardando tudo. É pausa, não pendência sua."), _("Vou guardar os papéis. Até!")),
         "copa_renato": (_("Mensagem sua sempre vira aviso no grupo?"), _("Esta não. Aprendi a separar uma conversa de um comunicado, pelo menos na minha intenção."), _("Se eu começar a narrar sua resposta como gol, pode pedir silêncio."), _("Vou largar o celular um pouco. Até!")),
@@ -70,7 +70,7 @@ init 6 python:
         ],
         "saude_npc_recepcao": [
             (_("Como você prefere que eu fale com você no ambulatório?"), _("Se tiver gente esperando, pergunta se é uma boa hora. Nem todo silêncio atrás do balcão é intervalo."), _("Por aqui eu respondo depois. Não manda nome de paciente para abreviar a história.")),
-            (_("O que faz depois do expediente?"), _("Gosto de ir à feira antes de voltar. Muda o barulho e ninguém pede que eu encontre uma ficha."), _("Nem sempre. Às vezes compro só fruta. Tem dia que eu só quero sair de trás do balcão e dar uma volta.")),
+            (_("O que faz depois do expediente?"), _("Gosto de ir à feira antes de voltar. Muda o barulho e ninguém pede que eu encontre uma ficha."), _("Nem sempre. Às vezes é só uma fruta. Tem dia que eu só quero sair de trás do balcão.")),
             (_("Você gosta de dias movimentados?"), _("Gosto de conversar. Gosto menos quando chamam correria de animação."), _("Meu intervalo preferido tem cadeira e uma conversa que pode ficar para amanhã.")),
         ],
         "saude_npc_ivo": [
@@ -80,7 +80,7 @@ init 6 python:
         ],
         "saude_npc_celia": [
             (_("O que ajuda na hora de conversar com você?"), _("Não precisa falar como se eu fosse criança. Só deixa eu terminar de ler antes de trocar a tela."), _("Perguntar onde eu parei ajuda mais do que segurar meu dedo e escolher por mim.")),
-            (_("Você gosta de ler no celular?"), _("Gosto de mensagem de gente. Texto comprido eu prefiro poder apoiar e escolher a distância."), _("E gosto de reler sem uma tela fugir para o lado. Até receita tem sua hora de esperar.")),
+            (_("Você gosta de ler no celular?"), _("De mensagem eu gosto. Se o texto é comprido, apoio o celular e leio de mais longe."), _("E gosto de reler sem uma tela fugir para o lado. Até receita tem sua hora de esperar.")),
             (_("Qual é uma pausa boa para você?"), _("Cadeira perto da janela e tempo para terminar uma história. Não uma lista de recomendações."), _("Se tiver alguém para contar o final comigo, melhor. Mas sem contar antes que eu chegue lá.")),
         ],
         "st_npc_joana": [
@@ -104,7 +104,7 @@ init 6 python:
             (_("O que leva para um café?"), _("Um caderno pequeno. Não para trabalhar escondido; para não escrever na margem do guardanapo de alguém."), _("Às vezes não abro. Também gosto quando a conversa ocupa as mãos e o caderno descansa.")),
         ],
         "favor_nara": [
-            (_("Como você quer apresentar seu trabalho agora?"), _("Quero mostrar as histórias pequenas também. Gosto da arara, mas não é o meu único endereço."), _("A pergunta sobre como apresentar continua minha. Conversar aqui não troca a placa da galeria.")),
+            (_("Como você quer apresentar seu trabalho agora?"), _("Quero mostrar as histórias pequenas também. Gosto da arara, mas não é o meu único endereço."), _("Quero que a pessoa olhe a placa e saiba que a arara é minha. E que tem mais história ali. Só não sei ainda como escrever isso.")),
             (_("Por que desenhar casas?"), _("Porque uma janela acesa já inventa metade de uma história. Eu faço perguntas para as que não posso abrir."), _("Não quero explicar quem mora ali. Gosto do tanto que não sei.")),
             (_("Você guarda impressão que sai torta?"), _("Algumas. Tem erro que me irrita na terça e me dá uma ideia na sexta."), _("Não guardo tudo como se fosse descoberta. Senão fico sem espaço para pôr o papel novo.")),
         ],
@@ -114,12 +114,12 @@ init 6 python:
             (_("Você prefere restaurar ou procurar peças?"), _("Procurar me dá surpresa. Restaurar me obriga a ficar com a surpresa até entender."), _("Gosto dos dois. Mas tem tarde em que só quero fechar a loja e olhar outras vitrines.")),
         ],
         "favor_malu": [
-            (_("E aquela recepção da academia?"), _("Continua sendo lugar de perguntar antes de chegar ao grupo. Pelo telefone não vou prometer vaga que não conferi."), _("Pode vir só pra conversar. O banco também serve pra sentar, por mais que o pessoal ache que é pra pôr mochila.")),
+            (_("E aquela recepção da academia?"), _("Continua sendo lugar de perguntar antes de chegar ao grupo. Pelo telefone não vou prometer vaga que não conferi."), _("Pode vir só pra conversar. O banco foi comprado pra sentar. A turma das mochilas é que discorda.")),
             (_("Você passeia na orla para treinar?"), _("Também passeio para ver a água. Se toda volta virar treino, até o descanso ganha uniforme."), _("Gosto de sentar olhando o movimento sem contar repetição nenhuma.")),
             (_("Você se interessa por outra coisa além de exercício?"), _("Por comida, filme e conversa que não começa com 'qual série eu faço'. Sou uma pessoa de interesses vastíssimos."), _("E gosto de ver gente dançando só por gostar da música. Sem minha opinião de instrutor no meio.")),
         ],
         "favor_aline": [
-            (_("O que ficou da manhã de oficinas?"), _("Aprendi a anotar o que a gente conseguiu fazer e o que ficou só nos planos. Senão, daqui a pouco eu tô contando que teve oficina que nem aconteceu."), _("Se quiser rever os combinados, a gente olha lá no Centro. Aqui também posso falar do meu caderno.")),
+            (_("O que ficou da manhã de oficinas?"), _("Aprendi a anotar o que a gente fez e o que ficou no papel. Senão, daqui a pouco eu tô contando de uma oficina que nem aconteceu."), _("Se quiser rever os combinados, a gente olha lá no Centro. Aqui também posso falar do meu caderno.")),
             (_("O que você faz quando não está no Centro?"), _("Gosto de visitar galeria e escolher uma coisa para olhar devagar. Sem calcular quantas pessoas cabem na sala."), _("Hoje eu queria sair sem levar fita adesiva na bolsa. Vamos ver se consigo.")),
             (_("Como seria um caderno só seu?"), _("Amarelo, meio torto, com páginas que eu não precise reservar para ninguém."), _("Não quero transformar todo interesse em oficina. Posso fazer uma capa só porque gostei da cor.")),
         ],
@@ -154,7 +154,7 @@ init 6 python:
             (_("Você consegue só assistir em outro cinema?"), _("No começo olho a luz, o som, a saída. Depois tento devolver o trabalho para quem está trabalhando."), _("Quando consigo esquecer a prancheta imaginária, a sessão fica muito melhor.")),
         ],
         "favor_ademar": [
-            (_("O que é bom combinar antes de uma conversa no cinema?"), _("Se querem que eu fale, gosto de saber. E gosto de poder sentar só para ouvir também."), _("Minha presença não traz uma palestra junto. Às vezes trouxe só vontade de sair de casa.")),
+            (_("O que é bom combinar antes de uma conversa no cinema?"), _("Se querem que eu fale, gosto de saber. E gosto de poder sentar só para ouvir também."), _("Pode. Às vezes eu só quero sair de casa e ouvir a conversa.")),
             (_("O que você reparou na rua hoje?"), _("Num banco que agora pega sombra mais cedo. Mudei meu caminho por causa dele."), _("Não preciso estar comparando com antigamente toda hora. Hoje a sombra já deu assunto.")),
             (_("Que filme você escolheria agora?"), _("Um que eu ainda não conheço. Já tenho lembrança suficiente para levar para a sessão."), _("Se for comédia, melhor ainda. Gosto de rir sem precisar explicar o motivo para a fileira inteira.")),
         ],
@@ -217,7 +217,7 @@ init 6 python:
         "developer_coding": [
             (_("Você cozinha seguindo receita?"), _("Na primeira vez, tento. Na segunda começo a trocar coisa e digo que lembro da primeira."), _("O molho costuma me lembrar de que memória não é medida.")),
             (_("Você gosta de trabalhar em silêncio?"), _("Gosto de poder escolher. Silêncio obrigatório também vira uma forma de barulho."), _("Quando preciso me concentrar, prefiro avisar a parecer que estou ignorando alguém.")),
-            (_("Qual é uma pergunta difícil de responder?"), _("'É só uma alteração pequena?' A pessoa nem me mostrou o que quer mudar. Vai que o meu 'pequeno' é bem diferente do dela?"), _("Se a pessoa aceita esperar enquanto olho, a conversa já começa melhor.")),
+            (_("Qual é uma pergunta difícil de responder?"), _("'É só uma alteração pequena?' Me mostra a alteração primeiro. Pequena pra quem?"), _("Se a pessoa aceita esperar enquanto olho, a conversa já começa melhor.")),
             (_("Como você decide a hora de parar?"), _("Hoje eu tento parar antes de ficar irritado com uma linha inocente."), _("A linha geralmente continua igual amanhã. Eu é que volto diferente.")),
             (_("Você sente falta de algum hábito antigo?"), _("De almoçar longe da mesa. Parece pequeno, mas devolvia o resto da tarde para mim."), _("Estou tentando recuperar sem transformar isso num novo sistema de controle.")),
             (_("Você prefere explicar ou mostrar?"), _("Mostrar e deixar a pessoa mexer. Explicando eu pulo etapas que minhas mãos já decoraram."), _("Quando alguém para num lugar que eu nem vi, descubro o que eu estava omitindo.")),
@@ -230,8 +230,8 @@ init 6 python:
             (_("Qual convite você gosta de receber?"), _("Um que diga o que vai acontecer e deixe eu recusar sem explicar o mês inteiro."), _("Fica muito mais fácil topar outro dia quando o primeiro não vira dívida.")),
             (_("Você consegue mudar um plano sem culpa?"), _("Fica mais fácil quando aviso cedo. Prefiro contar que o plano mudou a esconder isso só pra parecer organizado."), _("O que incomoda é deixar outra pessoa fazendo conta com uma certeza que eu já perdi.")),
             (_("Tem alguma coisa que você não põe no calendário?"), _("A vontade de conversar no corredor. Se eu marcar quinze minutos para espontaneidade, alguém vai rir."), _("Provavelmente eu mesmo. Ainda bem.")),
-            (_("Como você reage a uma semana cheia?"), _("Procuro o que pode sair. Antes eu tentava dar conta de tudo fazendo as coisas mais rápido."), _("Não ganho uma noite extra só porque consegui colorir o calendário.")),
-            (_("O que você gosta de fazer sem coordenar?"), _("Ir a um passeio que outra pessoa escolheu. Mesmo assim, fico me segurando pra não conferir tudo."), _("Aí tento só levar água e fazer companhia.")),
+            (_("Como você reage a uma semana cheia?"), _("Vejo o que dá pra tirar. Antes eu só tentava fazer tudo mais depressa."), _("Não ganho uma noite extra só porque consegui colorir o calendário.")),
+            (_("O que você gosta de fazer sem coordenar?"), _("Ir num passeio que outra pessoa marcou. Dá vontade de conferir tudo mesmo assim."), _("Aí tento só levar água e fazer companhia.")),
             (_("Vai fazer planos para depois?"), _("Vou, mas quero primeiro terminar o que está acontecendo. Também cabe comemorar sem já marcar a próxima coisa."), _("Estas semanas podem acabar sem a nossa conversa ganhar prazo de validade.")),
         ],
         "developer_quality": [
@@ -266,7 +266,7 @@ init 6 python:
         ],
         "developer_test": [
             (_("Você joga para ganhar sempre?"), _("No começo digo que é só por diversão. Estou tentando fazer a segunda metade da frase ser verdade."), _("Tem jogo que fica melhor quando eu paro de calcular e escuto quem está comigo.")),
-            (_("O que você faz enquanto espera?"), _("Abro uma coisa pequena e acabo perdendo a espera. Às vezes era melhor só olhar pela janela."), _("Estou testando não preencher todos os minutos. Sem relatório do teste.")),
+            (_("O que você faz enquanto espera?"), _("Pego o celular e esqueço até o que eu tava esperando. Era melhor olhar pela janela."), _("Estou testando não preencher todos os minutos. Sem relatório do teste.")),
             (_("Você gosta de explicar um jogo novo?"), _("Gosto. O difícil é não explicar as vinte situações que ainda nem apareceram."), _("Uma rodada curta costuma valer mais que minha palestra de abertura.")),
             (_("Tem alguma habilidade em que você é iniciante?"), _("Cozinhar sem procurar o tempo exato de tudo. O fogo aparentemente não leu meu cronômetro."), _("Ainda consigo comer. Meu critério de sucesso está ficando razoável.")),
             (_("Como você lida com uma partida ruim?"), _("Depende do dia. Às vezes preciso levantar antes de chamar azar de conspiração."), _("Voltar depois funciona melhor do que disputar com a cadeira.")),
@@ -302,7 +302,7 @@ init 6 python:
             (_("Você gosta de desenhar em dia de chuva?"), _("Gosto do barulho. Só não gosto quando todo mundo presume que virei produtiva porque fiquei em casa."), _("Às vezes estou só olhando a chuva. Meu caderno aguenta esperar.")),
             (_("Você guarda versões antigas?"), _("Algumas. Ajuda lembrar que a primeira tentativa não tinha a obrigação de já saber o caminho."), _("Não quero um museu de cada risco. Só um jeito de não apagar o começo por vergonha.")),
             (_("Como seria um passeio sem trabalho?"), _("Sem abrir foto para pedir opinião sobre uma peça. Eu queria voltar contando uma coisa que vimos na rua."), _("Se o desenho vier depois, tudo bem. Não precisa pagar pelo passeio.")),
-            (_("Você quer comemorar alguma coisa pequena?"), _("Quero comemorar ter companhia que não me pede uma entrega no fim de toda conversa."), _("A gente pode fazer um lanche. Primeiro combina o dia; a festa não aconteceu só porque eu tive a ideia.")),
+            (_("Você quer comemorar alguma coisa pequena?"), _("Quero comemorar ter companhia que não me pede uma entrega no fim de toda conversa."), _("Um lanche já é festa pra mim. A gente combina o dia.")),
         ],
     }
 
@@ -314,7 +314,7 @@ init 6 python:
             (_("Você gosta de mercados?"), _("Gosto de feira. É um lugar em que a conversa muda completamente o que eu vim fazer."), _("Às vezes saio só com fruta e um conselho que ninguém me pediu para validar.")),
             (_("Qual é seu limite para uma ideia nova?"), _("O espaço que eu tenho depois de escutar quem vai carregá-la. Entusiasmo também ocupa a agenda dos outros."), _("Fora do trabalho vale igual. Não quero transformar meu passeio num plano para dez pessoas.")),
             (_("Você consegue ficar sem responder na hora?"), _("Estou aprendendo. Se eu respondo tudo entre uma coisa e outra, chego ao fim do dia sem ter estado em nenhuma."), _("Gosto de avisar quando volto. Aí a pausa fica combinada em vez de virar sumiço.")),
-            (_("O que dá vontade de fazer numa tarde livre?"), _("Sentar num café sem abrir notebook. Só isso já parece uma viagem de rota alternativa."), _("Se eu começar a montar pauta no guardanapo, pode trocar o guardanapo por um pão.")),
+            (_("O que dá vontade de fazer numa tarde livre?"), _("Sentar num café. O notebook fica em casa dessa vez."), _("Se eu começar a montar pauta no guardanapo, pode trocar o guardanapo por um pão.")),
             (_("O que você quer continuar depois do estágio?"), _("O hábito de conversar antes de chamar uma vontade de plano fechado."), _("E tomar um café sem colocar oito semanas de desempenho dentro da xícara.")),
         ],
         "st_techlead": [
@@ -348,9 +348,9 @@ init 6 python:
             (_("O que você quer levar para depois?"), _("A disposição de ouvir quem aponta um problema sem fazer a pessoa se arrepender de ter falado."), _("E os livros que deixei esperando. Eles não vão abrir incidente.")),
         ],
         "st_ceo": [
-            (_("Você consegue contar uma história sem pitch?"), _("Consigo, mas às vezes preciso começar de novo sem a frase de efeito."), _("Quando a pessoa não está avaliando a empresa, eu posso deixar um detalhe existir sem virar argumento.")),
+            (_("Você consegue contar uma história sem pitch?"), _("Consigo, mas às vezes preciso começar de novo sem a frase de efeito."), _("Se ninguém tá avaliando a empresa, até dá pra contar uma coisa sem explicar por que ela é incrível.")),
             (_("Você era organizado com dinheiro na faculdade?"), _("Organizado é uma palavra forte. Eu só queria saber se a bolsa ia durar até o fim do mês."), _("Ainda gosto de um almoço que não me faça abrir calculadora antes de pedir.")),
-            (_("Qual é uma pausa difícil para você?"), _("A que eu não consigo explicar como útil. Tenho tentado parar de exigir retorno até do café."), _("Se eu sair pra caminhar e chegar em casa com sono, já valeu.")),
+            (_("Qual é uma pausa difícil para você?"), _("A que eu não consigo explicar como útil. Tenho tentado parar de exigir retorno até do café."), _("Se eu voltar da caminhada com sono, já valeu.")),
             (_("Você se perde falando de ideia nova?"), _("Bastante. A novidade às vezes chega na minha cabeça antes do tamanho dela."), _("Gosto quando alguém me interrompe para perguntar quem vai fazer. Fora da reunião também.")),
             (_("Você tem medo de ficar para trás?"), _("Tenho. Se eu não tomar cuidado, tento correr sem decidir para onde."), _("Uma conversa em que posso admitir isso ajuda mais que outra frase de motivação.")),
             (_("Você gosta de contar como começou?"), _("Gosto, mas estou aprendendo a não arrumar a história como se eu soubesse o final desde o começo."), _("Teve muita escolha no escuro. Não quero vender dúvida antiga como visão infalível.")),
@@ -360,7 +360,7 @@ init 6 python:
         "st_estudante": [
             (_("Sua mochila está muito cheia?"), _("Tem um caderno que eu levo por garantia e nunca abro. Ele está fazendo a graduação comigo sem entregar nada."), _("Eu devia tirar, mas vai que justo amanhã... Pronto, perdi de novo.")),
             (_("O que é um almoço bom para você?"), _("O que eu consigo comer sentada antes da próxima aula. Se sobrar tempo para conversar, melhora."), _("Nem sempre dá pra escolher muito. Então eu gosto de almoçar com quem não fica dando palpite no meu prato.")),
-            (_("Você sai com as amigas da república?"), _("Quando o horário coincide. Às vezes o evento é cada uma estudar uma coisa na mesma mesa."), _("O encontro não fica menor porque ninguém gastou para entrar.")),
+            (_("Você sai com as amigas da república?"), _("Quando o horário coincide. Às vezes a gente só senta na mesma mesa e cada uma estuda uma coisa."), _("O encontro não fica menor porque ninguém gastou para entrar.")),
             (_("Qual é a melhor hora do campus?"), _("Entre uma aula e outra, quando eu não estou atrasada. É um intervalo bem específico e raro."), _("Gosto de poder sentar sem já estar contando a caminhada para a próxima sala.")),
             (_("Você guarda dinheiro para alguma coisa?"), _("Guardo para não ter de decidir tudo na pressa no fim do mês. O destino às vezes muda."), _("Não preciso contar o valor para conversar sobre a vontade. Ainda é minha conta.")),
             (_("Você gosta de dar opinião sobre aplicativo?"), _("Gosto quando alguém escuta de verdade. Fica cansativo quando a pergunta já vem com a resposta que esperam."), _("Fora disso, também tenho opinião sobre comida, aula e travesseiro. Campo amplo de pesquisa.")),
@@ -410,7 +410,7 @@ init 6 python:
         "co_supervisora": [
             (_("Como você faz uma pausa na central?"), _("Aviso e saio do alcance da cadeira. Se continuo sentada ali, a pausa vira atendimento sem nome."), _("Também preciso lembrar o resto da equipe de que isso vale para eles.")),
             (_("Você gosta de conversar com gente fora do trabalho?"), _("Gosto quando não precisam que eu resolva alguma coisa antes do oi."), _("Posso até ouvir um problema. Só quero escolher se tenho tempo para entrar nele.")),
-            (_("Qual é um almoço tranquilo?"), _("Um em que eu não precise terminar porque alguém telefonou que já está descendo."), _("Se eu consigo ouvir o fim de uma história na mesa, percebo que a pausa aconteceu.")),
+            (_("Qual é um almoço tranquilo?"), _("Um em que ninguém liga dizendo que já tá descendo antes de eu acabar de comer."), _("Se eu consigo ouvir o fim de uma história na mesa, percebo que a pausa aconteceu.")),
             (_("Você prefere feira ou mercado?"), _("Feira quando posso demorar. Mercado quando preciso resolver o básico e voltar."), _("Não são versões melhor e pior do mesmo passeio. Tem dia que eu preciso de cada um.")),
             (_("Você consegue delegar fora do trabalho?"), _("Estou aprendendo a não perguntar se a pessoa já fez antes de dar tempo de ela fazer."), _("A vontade de conferir acompanha a gente até em escolha de sobremesa.")),
             (_("Que assunto você evitaria numa folga?"), _("Indicador. Se alguém disser 'aproveitamento do fim de semana', vou embora para a cozinha."), _("Não quero medir se descansei direito. Quero descansar.")),
@@ -473,10 +473,10 @@ init 6 python:
             "developer_quality": (_("O checklist de implantação me ajuda a olhar além de uma tela que abriu. Preciso saber o que foi verificado."), _("E quero que a pessoa seguinte encontre a mesma evidência que nós estamos usando.")),
         },
         "st_reg_mvp": {
-            "st_mentora": (_("Quando a gente falou do MVP, a ideia era cortar o escopo pra dar tempo de testar. Não era pra parar de ouvir as pessoas."), _("Quero um começo pequeno o bastante para conferir com gente, antes de multiplicar promessa.")),
+            "st_mentora": (_("Quando a gente falou do MVP, a ideia era cortar o escopo pra dar tempo de ouvir e testar com as pessoas."), _("Quero um começo pequeno o bastante para conferir com gente, antes de multiplicar promessa.")),
             "st_techlead": (_("No escopo inicial eu queria um caminho de dados que o time pudesse entender sem cerimônia."), _("A parte pequena também tem que ter um dono depois que sai da apresentação.")),
             "st_mobile": (_("Na conversa inicial do app, gostei da ideia de voltar rápido para conferir o que a pessoa conseguiu fazer."), _("Rápido para aprender não quer dizer rápido para pular o teste do cancelamento.")),
-            "st_qualidade": (_("Quando falamos do MVP, minha pergunta era como íamos descobrir que alguma coisa melhorou."), _("Às vezes, pra saber se uma mudança pequena ajudou, eu passo um tempão vendo como as pessoas usam o app.")),
+            "st_qualidade": (_("Quando falamos do MVP, minha pergunta era como íamos descobrir que alguma coisa melhorou."), _("Mudança pequena dá trabalho também. Às vezes eu passo um tempão vendo onde o pessoal trava.")),
         },
         "st_reg_elicitacao": {
             "st_mentora": (_("Na entrevista do app, o episódio de gasto trouxe uma conversa bem diferente de uma lista de funcionalidades."), _("Prefiro voltar a esse uso concreto antes de completar uma frase bonita por conta própria.")),
@@ -484,7 +484,7 @@ init 6 python:
             "st_ceo": (_("Na entrevista eu estava olhando para onde o app poderia crescer. É bom ter alguém trazendo a conversa de volta ao uso de agora."), _("Não adianta convencer gente nova a entrar se a pessoa que entrou não consegue fazer o básico.")),
         },
         "st_reg_tipos": {
-            "st_mentora": (_("Organizar as anotações ajudou a perceber o que era comportamento e o que era uma qualidade que ainda precisava de medida."), _("A etiqueta sozinha não responde a pergunta que ficou na frase.")),
+            "st_mentora": (_("Organizar as anotações ajudou a perceber o que era comportamento e o que era uma qualidade que ainda precisava de medida."), _("Botar um nome ajuda. Mas alguém ainda tem que dizer o que vai medir.")),
             "st_qualidade": (_("Na classificação do app, eu queria que 'fácil' deixasse de servir de resposta para tudo."), _("Quando a pessoa precisa lançar um gasto no intervalo da aula, já temos uma situação melhor para discutir.")),
         },
         "st_reg_criterio": {
@@ -496,7 +496,7 @@ init 6 python:
             "st_qualidade": (_("Na inspeção, procurei também o que não estava escrito. O silêncio de um fluxo pode virar surpresa para quem usa."), _("E não precisamos declarar o documento perfeito para reconhecer a revisão que aconteceu.")),
         },
         "st_reg_mudanca": {
-            "st_mentora": (_("Na conversa da mudança, o pedido precisava encontrar a capacidade real antes de ganhar data."), _("Escutar não é prometer tudo. Mas recusar sem entender também não resolve a necessidade.")),
+            "st_mentora": (_("Antes de prometer uma data, a gente precisava ver o que cabia na semana da equipe."), _("Escutar não é prometer tudo. Mas recusar sem entender também não resolve a necessidade.")),
             "st_ceo": (_("Na negociação eu tive de ouvir o que a novidade tirava do trabalho em andamento. O impacto ficou mais claro assim."), _("Ainda posso gostar de uma ideia sem exigir que ela caiba hoje. Estou praticando.")),
         },
         "st_reg_metricas": {
@@ -665,7 +665,7 @@ init 6 python:
         ],
         "st_ceo": [
             (_("Você gosta de cozinhar?"), _("Gosto mais quando não tentei prometer um jantar impressionante. Coisa simples me deixa conversar enquanto faço."), _("Ainda estou aprendendo a não vender o cardápio antes de comprar os ingredientes.")),
-            (_("Você consegue assistir a alguma coisa sem multitarefa?"), _("Consigo quando deixo o telefone do outro lado da sala. Se estiver à mão, eu já me distraio antes da abertura."), _("Quero voltar a lembrar do filme inteiro e não só das mensagens que chegaram no meio.")),
+            (_("Você consegue assistir a alguma coisa sem multitarefa?"), _("Consigo se largar o celular do outro lado da sala. Se ele fica aqui, eu me distraio antes da abertura."), _("Quero voltar a lembrar do filme inteiro e não só das mensagens que chegaram no meio.")),
         ],
         "st_estudante": [
             (_("Você tem um canto preferido para estudar?"), _("Um onde eu consigo apoiar o caderno e deixar a garrafa sem medo de cair. Parece pouco, mas já filtra bastante lugar."), _("Se encontro companhia que respeita uma pausa de silêncio, fico mais tempo.")),
@@ -766,7 +766,7 @@ init 6 python:
         "st_npc_rayane": (_("Passeio também precisa de combinado?"), _("Você consegue parar sem olhar pedidos?"), _("Como teria de ser essa camisa?")),
         "st_npc_italo": (_("Você prefere placa ou companhia?"), _("O que mais vai para esse caderno?"), _("E fora da Engenharia, o que mais você curte?")),
         "favor_helena": (_("O que faz você parar num trabalho?"), _("A visita pode ficar sem parecer?"), _("Você sempre abre o caderno?")),
-        "favor_nara": (_("Conversar por aqui já muda a placa?"), _("Precisa saber quem mora na casa?"), _("Você guarda todas as tentativas?")),
+        "favor_nara": (_("O que você quer que apareça na placa?"), _("Precisa saber quem mora na casa?"), _("Você guarda todas as tentativas?")),
         "favor_sergio": (_("E as marcas do uso?"), _("Tem alguma peça que é só sua?"), _("Você passeia olhando outras vitrines?")),
         "favor_malu": (_("Dá para ir só conversar?"), _("Você descansa sentado também?"), _("Você gosta de ver o pessoal dançar?")),
         "favor_aline": (_("Podemos falar do seu caderno?"), _("Você consegue deixar os materiais em casa?"), _("Precisa virar uma oficina?")),

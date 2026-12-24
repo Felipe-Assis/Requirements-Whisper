@@ -179,7 +179,7 @@ label favor_camisas_procurar:
             copa_danilo "Direto. Eu respeito. Preferia menos, mas respeito."
         "Está escrito Danilo. Deve ser outro Danilo.":
             $ favor_escolher("camisas", "nome_lido", "outro")
-            copa_danilo "Obrigado pela delicadeza. Infelizmente eu só tenho nome repetido no caso dos Joões."
+            copa_danilo "Valeu por tentar. Mas quem tem xará no time é o João."
         "Não. Mas a letra é igual à da sua prancheta.":
             $ favor_escolher("camisas", "nome_lido", "letra")
             copa_danilo "Nunca pensei que a minha caligrafia fosse depor contra mim."
@@ -268,7 +268,7 @@ label favor_camisas_conferir:
     show copa_danilo a_escuta at g1_pe(660, 0.71)
     with corte_de_plano
     $ cam25_foco(0.78, 0.36, z=1.12, t=0, desfoque=0.0)
-    "{i}[NOME_COPA_DANILO] pediu que você viesse no dia da entrega, e que trouxesse a costureira. Quem ajudou a separar os nomes ajuda a entregar as camisas.{/i}"
+    "{i}[NOME_COPA_DANILO] pediu que você e [NOME_JOICE] conferissem os códigos na entrega.{/i}"
     "{i}Você e [NOME_JOICE] carregam a sacola até o abrigo do Aterro. Ela ocupa meio banco. As nove camisas saem dobradas, com o código virado para dentro.{/i}"
     $ cam25_foco(0.42, 0.24, z=1.08, t=2.8)
     copa_danilo "Você chegou, [player_name]. Então eu conto do começo. O sorteio foi ontem. O Bruno segurou o boné. Eu fiquei do outro lado do campo, por precaução."

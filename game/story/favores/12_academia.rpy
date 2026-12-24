@@ -95,7 +95,7 @@ label favor_historia_academia(etapa="preparar"):
             "Teria":
                 favor_malu "Então a página serviu para alguém como você."
             "Eu ia aparecer sem avisar":
-                favor_malu "Eu também. Por isso pus o horário bem grande."
+                favor_malu "Eu também ia. Por isso, embaixo do horário, eu pus que é pra combinar antes."
         $ favor_historia_pessoa("malu", "retorno_thinking", lugar=MALU_BANCO)
         $ cam25_foco(0.57, 0.45, 1.24, t=1.8, desfoque=4)
         favor_malu "A colher foi escolha minha. Confundi a gaveta. Nem toda falha precisa de uma página."

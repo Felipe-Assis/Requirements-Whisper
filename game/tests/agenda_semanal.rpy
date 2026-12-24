@@ -141,7 +141,7 @@ testsuite agenda_semanal:
         pause until screen "choice"
         assert screen "say"
         screenshot rw_insp.cap("pedido_quinta_startup")
-        click "Quero essa opção"
+        click "Quero poder escolher o grupo na quinta"
         advance until screen "agenda_semanal"
         assert eval agenda_estado(2)["quinta_autorizada"] and agenda_estado(2)["reservas"] == {"quinta": "aula"}
         click id "agenda_liberar_quinta"

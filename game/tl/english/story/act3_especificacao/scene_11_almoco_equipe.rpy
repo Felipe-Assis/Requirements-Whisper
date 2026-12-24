@@ -19,10 +19,10 @@ translate english scene_11_almoco_equipe_628add2e:
     "{i}Você pega sua comida e pode escolher onde sentar.{/i}"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:33
-translate english scene_11_almoco_equipe_e0709c3e:
+translate english scene_11_almoco_equipe_bbde140d:
 
-    # developer_coding "Sabia que você ia vir pra cá! Bom ter alguém que gosta de arquitetura no time."
-    developer_coding "Sabia que você ia vir pra cá! Bom ter alguém que gosta de arquitetura no time."
+    # developer_coding "Sabia que você ia sentar aqui! Tem algum padrão de arquitetura que você curte mais?"
+    developer_coding "Sabia que você ia sentar aqui! Tem algum padrão de arquitetura que você curte mais?"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:35
 translate english scene_11_almoco_equipe_85a72038:
@@ -151,10 +151,10 @@ translate english scene_11_almoco_equipe_dc26948f:
     developer_test "Café e risadas também ajudam no rendimento!"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:145
-translate english scene_11_almoco_equipe_cc246955:
+translate english scene_11_almoco_equipe_4cdf45c9:
 
-    # developer_quality "Senta aqui, [player_name]! Depois quero ver suas anotações de bugs, sei que são detalhadas!"
-    developer_quality "Senta aqui, [player_name]! Depois quero ver suas anotações de bugs, sei que são detalhadas!"
+    # developer_quality "Senta aqui, [player_name]! A gente tá contando os bugs mais estranhos que já pegou."
+    developer_quality "Senta aqui, [player_name]! A gente tá contando os bugs mais estranhos que já pegou."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:147
 translate english scene_11_almoco_equipe_7553a6af:

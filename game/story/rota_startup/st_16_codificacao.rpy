@@ -116,9 +116,9 @@ label st_16_codificacao:
         $ _st_antes = st_gastos_dinheiro(_st_comparacao["total_antes"])
         $ _st_depois = st_gastos_dinheiro(_st_comparacao["total_depois"])
         if _st_comparacao["presente"]:
-            st_mobile "Lembra da pergunta da aula? Olha o recibo do seu primeiro teste. Você cancelou e o almoço [_st_alvo] continuou na lista. Deu [_st_antes] antes e [_st_depois] depois."
+            st_mobile "Olha o recibo do primeiro teste. Você cancelou e o almoço [_st_alvo] ficou na lista. Antes, [_st_antes]. Depois, [_st_depois]."
         else:
-            st_mobile "Lembra da pergunta da aula? Olha o recibo do seu primeiro teste. A tela disse que cancelou, mas o almoço [_st_alvo] sumiu da lista. O total passou de [_st_antes] para [_st_depois]."
+            st_mobile "Olha o recibo do seu primeiro teste. A tela disse que cancelou, mas o almoço [_st_alvo] sumiu da lista. O total passou de [_st_antes] para [_st_depois]."
     if _st_concluido:
         st_mobile "Aí sim: na versão antiga, abrir já removia. No candidato, cancelar preservou as quatro linhas; confirmar tirou só AL-18 e desfazer trouxe de volta. Está no rastro."
     else:
@@ -201,7 +201,7 @@ label st_16_codificacao:
 
     show st_mobile digitando at st_lugar("digitando")
     st_mobile "Teu PR tá ótimo, li em dez minutos. Só um comentário: a função se chama tratarExclusao(). Tratar como? Sugiro excluirGasto()."
-    st_mobile "Trocadilho do dia: nome bom poupa comentário. Nome ruim custa reunião."
+    st_mobile "Nome bom poupa comentário. Nome ruim custa reunião."
 
     menu (tipo="conversa"):
         "Como você responde ao review do Davi?"
@@ -325,7 +325,7 @@ label st_16_codificacao:
     $ set_available("all")
 
     "{i}Em casa, você deixa a mochila na cadeira e abre o beta no celular.{/i}"
-    "{i}Há quase cinco semanas, um lanche de R$ 7 apareceu duas vezes dentro de um túnel. Hoje você pediu o teste que impede isso de voltar.{/i}"
+    "{i}Você lembra do lanche de R$ 7 que apareceu duas vezes quando o sinal voltou. Agora tem um teste no PR para conferir isso.{/i}"
     "{i}O resto da semana segue no mesmo ritmo: um cartão de cada vez, um PR pequeno de cada vez.{/i}"
     "{i}Ainda tem gente online. Talvez valha mandar uma mensagem para alguém.{/i}"
 

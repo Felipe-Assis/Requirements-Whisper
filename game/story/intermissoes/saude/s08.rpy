@@ -64,7 +64,7 @@ label im_saude_s8_observar_ambulatorio:
     "{i}Você percebe que ela olha para aquele canto duas vezes. Na segunda, os ombros descem um pouco.{/i}"
     "{i}Chega a escala HAD. O paciente responde rápido, hesita numa pergunta e diz que prefere pular.{/i}"
     doutora_2 "Tudo bem. A gente volta nela outro dia."
-    "{i}Ela tenta concluir. A tela não trava nem apaga nada: só avisa 'Faltam 2 respostas' e oferece salvar como parcial.{/i}"
+    "{i}Ela tenta concluir. As respostas continuam na tela, com o aviso ‘Falta 1 resposta’ e a opção de salvar como parcial.{/i}"
     "{i}A [NOME_DOUTORA_2] sorri para a tela, como quem sorri para um colega que lembrou de uma coisa importante.{/i}"
     "{i}Então vem o único tropeço da manhã. No fim do formulário, o botão Cancelar fica colado no Salvar. O mouse dela para em cima do Cancelar, e ela recua no último segundo.{/i}"
     doutora_2 "Opa. Quase."

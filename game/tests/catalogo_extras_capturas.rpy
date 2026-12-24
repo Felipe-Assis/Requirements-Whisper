@@ -350,7 +350,7 @@ testsuite catalogo_extras_capturas:
         screenshot rw_insp.cap("prova_oferta_lembranca", maior)
         $ rw_ce_nota("prova_oferta_lembranca", "sidequest-prova", "saude", estado="revisão feita; Helena oferece a folha corrigida; aceitar ou deixar com ela", tela="choice", nota_original=favor_historia_valor("prova", "nota_original", None), nota_revisada=favor_historia_valor("prova", "nota_revisada", None), item_folha_prova=bool(favores_itens.get("folha_prova")))
         click "Aceitar a lembrança"
-        advance until eval rw_ce_menu_tem("Quero conferir uma janela")
+        advance until eval rw_ce_menu_tem("Quero ver se dá pra marcar")
         pause 0.3
         screenshot rw_insp.cap("prova_oferta_acesso", maior)
         $ rw_ce_nota("prova_oferta_acesso", "sidequest-prova", "saude", estado="folha aceita; convite para conferir uma janela de visita (só depois, pela agenda)", tela="choice", item_folha_prova=bool(favores_itens.get("folha_prova")), acesso=favor_historia_valor("prova", "acesso", None))

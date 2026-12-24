@@ -58,7 +58,7 @@ label convivencia_nina_cafe:
     $ renpy.dynamic("cv_lembranca")
     $ cv_lembranca = convivencia_lembranca("nina_cafe")
     if cv_lembranca == "repetir":
-        favor_nina "Aliás, combinei de levantar o braço de novo uma vez só, devagar, e foi só uma. Hoje ele só vai até a vitrine."
+        favor_nina "Aliás, combinei de levantar o braço mais uma vez, devagar. Uma só. Hoje ele só vai até a vitrine."
     elif cv_lembranca == "relato":
         favor_nina "Aliás, gostei de só poder contar onde a roupa puxava, sem levantar o braço de novo. Hoje ele só vai até a vitrine."
     favor_nina "E você, conseguiu descansar um pouco essa semana? Pode sentar aqui mesmo sem ter terminado nada."
@@ -128,7 +128,7 @@ label convivencia_guto_praca:
     menu (tipo="conversa"):
         "O que você está lendo?":
             favor_guto "Um romance emprestado. Eu disse que devolvia logo, então tenho evitado a pessoa com muita educação."
-            favor_guto "Vou terminar. Só não quero ler correndo uma história de que estou gostando."
+            favor_guto "Vou terminar. Tô gostando da história, aí vou devagar."
         "Qual vai ser a próxima invenção na cozinha?":
             favor_guto "Quero aprender uma massa que eu possa fazer sem ocupar todas as panelas da casa."
             favor_guto "Receita em que a pia aparece antes do prato principal não me representa esta semana."
@@ -386,11 +386,11 @@ label convivencia_celina_praca:
     $ renpy.dynamic("cv_lembranca")
     $ cv_lembranca = convivencia_lembranca("celina_praca")
     if cv_lembranca == "curta":
-        favor_celina "A sessão curta fechou como o cartaz prometia: doze minutos, o ônibus encerrando, nenhum minuto escondido. Gosto de programa que cumpre o que diz."
+        favor_celina "Doze minutos, o ônibus vira a esquina e pronto. Do jeitinho que tava no cartaz."
     elif cv_lembranca == "comentada":
         favor_celina "Na sessão comentada, o intervalo ficou à mostra: de um lado o filme da Rita, do outro o trecho autorizado depois dos créditos. Eu gosto de programa que não mistura as coisas."
     elif cv_lembranca == "roda":
-        favor_celina "A roda aconteceu, e é isso que está no cartaz. O longa da Rita segue sem cópia e sem data. Como é que eu vou marcar como visto um filme que ninguém viu?"
+        favor_celina "A roda teve, sim. Mas a cópia do longa da Rita ainda não chegou. Como é que eu vou marcar como visto um filme que ninguém viu?"
     favor_celina "Vou ficar mais um pouco aqui. O programa de hoje aceita atraso e ninguém precisa correr para uma cabine."
     return
 

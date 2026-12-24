@@ -122,7 +122,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             if favor_historia_valor("concurso_joice", "observacao") == "repetir":
                 joice "Reduzi os recortes para acompanhar os dois movimentos que observamos: sentar e levantar o braço."
             elif favor_historia_valor("concurso_joice", "observacao") == "relato":
-                joice "Quem provou a peça me mostrou onde a costura puxava. Conferi no desenho e reduzi os recortes ali."
+                joice "Me contaram onde a costura puxava. Olhei no desenho e reduzi os recortes ali."
             else:
                 joice "Reduzi os recortes que mais prendiam."
             $ cam25_foco(0.73, 0.4, z=1.22, t=1.8, desfoque=4.0)
@@ -174,7 +174,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         if favor_historia_valor("concurso_joice", "modalidade") == "acabada":
             joice "O júri elogiou a clareza e pediu mais variedade. Não fiquei entre as premiadas."
         elif favor_historia_valor("concurso_joice", "modalidade") == "prototipo":
-            joice "O júri reconheceu o processo e apontou o acabamento pendente. Não ganhei prêmio."
+            joice "O júri gostou de ver como eu fiz, mas disse que faltava acabamento. Não levei prêmio."
         elif favor_historia_valor("concurso_joice", "modalidade") == "aberta":
             joice "Foi uma mostra sem júri. Conversei bastante com quem parou para olhar."
         $ cam25_sai(2.0)
@@ -214,7 +214,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         $ favor_retornar("concurso_joice", "retorno")
         $ favor_concluir("concurso_joice", "observacao_e_retorno_apresentacao")
         call favor_historia_presente("concurso_joice", "amostra_tecido", _("Joice oferece uma amostra do tecido realmente usado, presa à cópia do recorte simplificado. A peça inteira continua com ela."))
-        call favor_historia_acesso("concurso_joice", _("Joice pode consultar uma mesa no ateliê para experimentar um retalho. Só haverá visita se houver janela e autorização até o fim da semana 8."))
+        call favor_historia_acesso("concurso_joice", _("Joice quer ver se tem mesa no ateliê para testar um retalho. A visita só acontece com horário livre e autorização até o fim da semana 8."))
     elif etapa == "continuidade":
         # As duas do outro lado da mesa; o tecido vem até perto de você.
         $ atelie_corte("mesa")
@@ -241,7 +241,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         favor_nina "Assim eu acompanho sem virar prova outra vez."
         # Nina lembra como foi observada na primeira vez.
         if favor_historia_valor("concurso_joice", "observacao") == "repetir":
-            favor_nina "Da outra vez eu levantei o braço de novo e a barra puxou. Hoje o retalho faz isso por mim."
+            favor_nina "Da outra vez eu levantei o braço e a costura puxou de novo. Hoje o retalho faz isso por mim."
         elif favor_historia_valor("concurso_joice", "observacao") == "relato":
             favor_nina "Da outra vez eu só contei onde puxava. Hoje dá para ver sem eu precisar contar."
         $ cam25_sai(1.8)

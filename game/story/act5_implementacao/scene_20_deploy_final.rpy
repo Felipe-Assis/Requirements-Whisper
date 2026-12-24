@@ -111,7 +111,7 @@ label scene_20_deploy_final:
     with dissolve
     $ set_time(13, 30)
 
-    "{i}De volta à sala, é hora de decidir onde será feito o deploy. [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT] trazem opções para debate.{/i}"
+    "{i}De volta à sala, você ouve as opções de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT] para hospedar e publicar o sistema.{/i}"
 
     scene bg escritorio_tarde_bancada
     show developer_coding mesa serious at sa_lugar(left_zoom)
@@ -123,7 +123,7 @@ label scene_20_deploy_final:
     developer_project "Ou alugar uma instância em nuvem. É mais flexível, mas exige cuidado com escalabilidade, custos e configurações automáticas."
     show developer_ai positive at sa_lugar(center_zoom)
     $ cam25_foco(0.5, 0.34, 1.10)
-    developer_ai "E que tal usar Docker? Garante portabilidade, facilita rollback, e a infra vira código! Posso configurar o pipeline CI/CD se quiserem."
+    developer_ai "E se a gente usar Docker? A imagem que a gente testa é a mesma que vai pra produção. Deu ruim, volta a anterior. Eu monto o CI/CD, se quiserem."
     $ cam25_sai()
     hide developer_ai
 
@@ -169,7 +169,7 @@ label scene_20_deploy_final:
 
     "{i}Tudo pronto... mas um bug crítico aparece no teste final: o sistema trava quando cadastra mais de 1000 pacientes.{/i}"
     show developer_test thinking at sa_lugar(left_zoom)
-    developer_test "Bora debugar rapidinho? Time unido resolve tudo!"
+    developer_test "Segura o deploy. Bora repetir o cadastro? Quero ver onde trava."
     hide developer_test
 
     menu (tipo="trabalho"):
@@ -225,7 +225,7 @@ label scene_20_deploy_final:
     $ cam25_sai(4.0)
     developer_management "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto." id scene_20_deploy_final_ed5d3359
     $ cam25_foco(0.8, 0.36, 1.12)
-    developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software." id scene_20_deploy_final_47662cc5
+    developer_quality "Ainda bem que vocês repetiram aquele cadastro antes de subir." id scene_20_deploy_final_47662cc5
     $ cam25_foco(0.45, 0.36, 1.20)
     if sa_cadastro_aberta and not sa_cadastro_pronto():
         developer_test "A entrega saiu, mas a pendência do cadastro foi junto no relatório. Amanhã a gente mostra as duas coisas, tá?"

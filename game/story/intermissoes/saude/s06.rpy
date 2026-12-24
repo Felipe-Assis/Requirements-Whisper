@@ -28,7 +28,7 @@ label im_saude_s6_estudar_sala_reunioes:
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     "{i}Ele desenha um triângulo grande, divide em três faixas e estende o pincel para você. Não diz nada.{/i}"
     "{i}Você abre no notebook um texto sobre a pirâmide de testes e lê duas vezes antes de levantar.{/i}"
-    "{i}Na base, a faixa mais larga: unidade. Muitos testes, rápidos e baratos. Como o cálculo da HAD: entra um conjunto de respostas, sai um escore.{/i}"
+    "{i}Na base, a faixa mais larga: testes de unidade. Muitos, rápidos e baratos. Na HAD, entram as respostas, saem dois escores: ansiedade e depressão.{/i}"
     "{i}No meio: integração. Menos testes. O cadastro gravando no banco de verdade.{/i}"
     "{i}No topo, estreito: ponta a ponta. Poucos, lentos e frágeis. A médica abrindo o navegador, cadastrando um paciente e conferindo o histórico.{/i}"
     "{i}Você devolve o pincel. [NOME_DEVELOPER_PROJECT] olha o quadro um tempo e só acena com a cabeça.{/i}"

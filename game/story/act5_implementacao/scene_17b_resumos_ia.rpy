@@ -191,7 +191,7 @@ label scene_17b_requisito:
             $ decisao("sa_ia_ok_requisito", False)
             show developer_coding thinking at sa_lugar(right_zoom)
             developer_coding "95%% de quê? Se eu contar por frase, trocar uma vírgula pesa igual a trocar um remédio. E quem confere os outros cinco?"
-        "O resumo é um rascunho, com a origem de cada frase ao lado. Só vale depois que a médica assina." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Frase sem trecho da anotação aparece marcada, e rascunho sem assinatura não entra no prontuário: as duas coisas podem ser testadas, e fica claro quem responde pelo texto.")):
+        "O resumo é rascunho. Ao lado de cada frase, mostrar o trecho de onde ela saiu ou avisar se faltar. Só entra no prontuário com a assinatura da médica." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Frase sem trecho da anotação aparece marcada, e rascunho sem assinatura não entra no prontuário: as duas coisas podem ser testadas, e fica claro quem responde pelo texto.")):
             $ sa_ia_ok_requisito = True
             $ decisao("sa_ia_ok_requisito", True)
 
@@ -200,7 +200,7 @@ label scene_17b_requisito:
         developer_ai "Como foi que a gente achou o erro do adesivo? Foi lendo a anotação ao lado do resumo. E se a tela já mostrasse os dois?"
         menu (tipo="trabalho", questao="sa_ia_ok_requisito"):
             "O que você responde a Lucas?"
-            "Cada frase mostra de que trecho da anotação saiu, e o resumo só entra no prontuário assinado pela médica." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Frase sem trecho da anotação aparece marcada, e rascunho sem assinatura não entra no prontuário: as duas coisas podem ser testadas, e fica claro quem responde pelo texto.")):
+            "Cada frase mostra de onde saiu. Se o trecho faltar, a tela avisa. E o resumo só entra no prontuário depois que a médica assinar." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Frase sem trecho da anotação aparece marcada, e rascunho sem assinatura não entra no prontuário: as duas coisas podem ser testadas, e fica claro quem responde pelo texto.")):
                 $ sa_ia_ok_requisito = True
 
     show developer_coding neutral at sa_lugar(right_zoom)
@@ -208,7 +208,7 @@ label scene_17b_requisito:
     developer_coding "Dois testes. Frase sem origem aparece marcada. Rascunho sem assinatura não entra no prontuário. Esses eu sei escrever."
     doutora_2 "(chamada) E o paciente precisa saber antes que eu uso isso, tá? Se ele não quiser, eu escrevo à mão."
     show developer_ai mesa concentrated at sa_lugar(left_zoom)
-    developer_ai "Anotei junto. E fica registrado no prontuário quando a IA ajudou, com o nome de quem assinou."
+    developer_ai "Anotei junto. No prontuário vai aparecer quando a IA ajudou e quem assinou."
     hide doutora_2
     with dissolve
     $ cam25_sai()

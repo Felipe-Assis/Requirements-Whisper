@@ -65,7 +65,7 @@ label .feedback_plano:
 
     if st_plano_cobertura == len(ST_PLANO_NECESSARIOS):
         show st_mentora neutral at st_lugar("quadro")
-        st_mentora "Confirmar a exclusão, manter o gasto se a pessoa cancelar, e recalcular o total depois de excluir ou sincronizar. É exatamente o que a Bia contou na entrevista."
+        st_mentora "Se a Bia quiser excluir, o app pede confirmação. Se ela cancelar, o gasto fica. E o total recalcula depois da exclusão ou da sincronização."
         st_mentora "Vou mandar o plano pra ela."
         $ advance_minutes(10)
         call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_gestao_67

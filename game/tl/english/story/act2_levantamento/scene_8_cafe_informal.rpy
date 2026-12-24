@@ -85,34 +85,34 @@ translate english scene_8_cafe_informal_b9f6cd68:
     "{i}A conversa esquenta, misturando histórias engraçadas, confissões de bugs e dicas profissionais. O grupo se diverte e aprende junto.{/i}"
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:60
-translate english scene_8_cafe_informal_97a8e5c3:
+translate english scene_8_cafe_informal_5b3bcb7f:
 
-    # developer_test "Aliás, [player_name], você prefere testar seu próprio código ou acha melhor outra pessoa revisar?"
-    developer_test "Aliás, [player_name], você prefere testar seu próprio código ou acha melhor outra pessoa revisar?"
+    # developer_test "Aliás, [player_name], você prefere revisar seu código por conta própria ou já passar pra outra pessoa dar uma olhada?"
+    developer_test "Aliás, [player_name], você prefere revisar seu código por conta própria ou já passar pra outra pessoa dar uma olhada?"
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:67
-translate english scene_8_cafe_informal_d74e0aee:
+translate english scene_8_cafe_informal_16055d33:
 
-    # developer_coding "Ótimo espírito de equipe! Code review bem feito salva projetos inteiros."
-    developer_coding "Ótimo espírito de equipe! Code review bem feito salva projetos inteiros."
+    # developer_coding "Boa. Quem pega o código pela primeira vez às vezes acha o erro que eu já nem vejo."
+    developer_coding "Boa. Quem pega o código pela primeira vez às vezes acha o erro que eu já nem vejo."
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:71
-translate english scene_8_cafe_informal_2461d5db:
+translate english scene_8_cafe_informal_7cded985:
 
-    # developer_test "Isso é importante, mas feedback externo traz visões novas também!"
-    developer_test "Isso é importante, mas feedback externo traz visões novas também!"
+    # developer_test "Ajuda, sim. Aí passa pra alguém: a pessoa vai olhar num lugar que você nem pensou."
+    developer_test "Ajuda, sim. Aí passa pra alguém: a pessoa vai olhar num lugar que você nem pensou."
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:76
-translate english scene_8_cafe_informal_ff22d350:
+translate english scene_8_cafe_informal_f73959c0:
 
-    # developer_coding "Exato! Revisão cruzada e autoanálise fazem um dev crescer rápido."
-    developer_coding "Exato! Revisão cruzada e autoanálise fazem um dev crescer rápido."
+    # developer_coding "É. Eu dou uma olhada primeiro. Depois peço pra alguém pegar do zero."
+    developer_coding "É. Eu dou uma olhada primeiro. Depois peço pra alguém pegar do zero."
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:83
-translate english scene_8_cafe_informal_6ee4828b:
+translate english scene_8_cafe_informal_1556c718:
 
-    # developer_ai "Falando em crescer, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!"
-    developer_ai "Falando em crescer, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!"
+    # developer_ai "E aí, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!"
+    developer_ai "E aí, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!"
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:86
 translate english scene_8_cafe_informal_eccab58c:

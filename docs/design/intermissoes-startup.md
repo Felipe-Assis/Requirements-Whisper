@@ -250,7 +250,7 @@ bandejão da universidade, onde a Bia almoça e estuda.{/i}" Cansaço (vale para
 
 | Label | Custo | Resultado | Conteúdo e falas-chave | Palavras |
 |---|---|---|---|---|
-| `im_startup_s2_ajudar_st_techlead` | 90, −2 | +1,0 Otávio; sem pista | Otávio começa um registro de decisões: uma página por decisão, com contexto, opção escolhida e o que se perde. O jogador passa a limpo três decisões antigas: funções na nuvem em vez de servidor ligado, app que funciona sem internet, React Native. Na terceira ninguém lembra o porquê. "Viu? Decisão sem registro vira lenda." "Daqui a seis meses, pode ser você que vai precisar desse registro." | 300 |
+| `im_startup_s2_ajudar_st_techlead` | 90, −2 | +1,0 Otávio; sem pista | Otávio começa um registro de decisões: uma página por decisão, com contexto, opção escolhida e o que se perde. O jogador passa a limpo três decisões antigas: funções na nuvem em vez de servidor ligado, app que funciona sem internet, React Native. Na terceira ninguém lembra o porquê. "Viu? Decisão sem registro vira lenda." "Guarda essa planta. Daqui a seis meses pode ser você procurando o cano." | 300 |
 | `im_startup_s2_conversar_st_techlead` | 30 | +0,5 Otávio | Otávio pergunta como foi a entrevista, escuta calado e faz uma pergunta só: "Ela disse a hora?" Comenta que história boa tem hora e lugar, e bug também. Prepara a mensagem que ele manda à noite na `st_08`, sem pedir o horário ainda. | 140 |
 | `im_startup_s2_conversar_st_mobile` | 30 | +0,5 Davi | Davi conta o primeiro bug dele em produção: o gasto lançado às 23h50 caía no dia seguinte por causa do fuso. Convida de novo para a partida de sábado. "Mano, o tempo é o pior inimigo do programador. Fuso, relógio e prazo." | 140 |
 | `im_startup_s2_conversar_st_ceo` | 30 | +0,5 Vinícius | Depois da call, Vinícius pergunta, sem jeito, o que a Bia achou dele. Conta da mãe contando moeda no fim do mês. "Eu falo 'tração' porque é a língua do fundo. Mas quando fecho o olho, penso na minha mãe contando moeda." | 150 |
@@ -743,7 +743,7 @@ acontecer até a semana 5 (`ate_semana`).
 ## 7. Caça à ambiguidade (semana 3, `st_09_historias`)
 
 **Momento:** depois da explicação de história e critério, antes da escolha da história. Na `st_09`, logo após a linha
-`$ advance_minutes(20)` que segue `st_mentora "Caso de uso completo, com fluxo principal e todos os desvios, ..."` e antes
+`$ advance_minutes(20)` que segue `st_mentora "Quando o fluxo tem muitos caminhos, a gente escreve o caso de uso completo, ..."` e antes
 de `show st_mentora thinking at left_zoom` / `st_mentora "Rabisquei três versões do cartão no fim de semana. ..."`:
 
 ```renpy
@@ -902,7 +902,7 @@ atualiza ao sair do modo avião (é o C4). Mudanças:
 1. Plano de testes da manhã, depois de `st_qualidade "Fora do triângulo, mas na lista: teste exploratório em modo avião, leitor de tela no botão Excluir e um teste de carga."`:
    ```renpy
        if rast_lacuna_achada("st_rast_exclusao"):
-           st_qualidade "E lembra do C4, que você viu no quadro? Faltou testar o total depois da sincronização. Escrevo esse teste à tarde, depois do exploratório."
+           st_qualidade "E o C4, que você achou no quadro? Falta testar o total depois da sincronização. Escrevo à tarde, depois do exploratório."
    ```
 2. Depois de `st_qualidade "Só atualiza se eu fechar e abrir o app. Para a Bia, é o \"meu total está errado\" de novo."`:
    ```renpy
@@ -915,7 +915,7 @@ atualiza ao sair do modo avião (é o C4). Mudanças:
                $ add_friendship_point("st_qualidade", 0.5)
                "{i}A Lorena tinha acabado de escrever o teste do C4. Ele falha em três segundos, sempre no mesmo passo: a sincronização termina e a tela do total não fica sabendo.{/i}"
                "{i}Às 16h, o total sobe na hora e o teste fica verde. Ele fica no conjunto de testes de vez.{/i}"
-               st_qualidade "Critério com teste é bug com endereço. Sobrou a tarde pro leitor de tela."
+               st_qualidade "Se esse bug voltar, o teste pega. Sobrou a tarde pro leitor de tela."
                $ set_time(18, 30)
    ```
    As três opções atuais continuam e chegam ao mesmo fim.

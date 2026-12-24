@@ -98,7 +98,7 @@ label im_corporativo_s3_conversar_co_solicitante:
     co_solicitante "Olha só. Então vocês já estavam pensando nisso antes de ele perguntar."
     co_solicitante "É por isso que eu gosto de ver tela. No quadro eu concordo com tudo. Na tela eu vejo o que falta."
     $ corp_foco("co_solicitante", 1.18, t=1.8)
-    co_solicitante "Quando tiver o botão, manda outro print. O Wellington vira testador oficial."
+    co_solicitante "Quando der pra testar a reabertura, me avisa. O Wellington vira testador oficial."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -111,7 +111,7 @@ label im_corporativo_s3_observar_central:
     show co_solicitante neutral at corp_pos(1180, 0.54)
     with dissolve
     $ corp_foco(0.50, 1.08)
-    "{i}Hoje o observador não é só você. [NOME_CO_SOLICITANTE] pediu para sentar do lado de dentro da central, ao lado da [NOME_CO_SUPERVISORA].{/i}"
+    "{i}Hoje [NOME_CO_SOLICITANTE] também veio observar. Pediu para sentar na central, ao lado da [NOME_CO_SUPERVISORA].{/i}"
     co_supervisora "Primeira vez que alguém de campo pede para ver isso aqui. Senta. Headset no ouvido, boca fechada."
     $ corp_foco("co_solicitante", 1.10)
     co_solicitante "Fechada. Prometo."

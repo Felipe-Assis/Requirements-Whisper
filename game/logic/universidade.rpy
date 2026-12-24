@@ -98,7 +98,7 @@ init python:
             texto += " " + __("Surpresa: o {id} sumiu da fila. A {quem} ia embora sem o cartaz só porque o pedido tinha a mesma descrição do {outro}.").format(
                 id=sumido["id"], quem=__(sumido["quem"]).lower(), outro=UNIVERSIDADE_FILA_REPETIDO[0])
         if len(a["rodadas"]) > 1:
-            texto += " " + _("Compare as duas colunas: só o desempate mudou.")
+            texto += " " + _("Compare as duas colunas. Veja quem ficou na frente no empate e se algum pedido ficou de fora.")
         a["feedback"] = texto
         if hip:
             universidade_marcar(a, __("Montei minha fila: apostei no {hip} e rodei {regra}.").format(
@@ -267,7 +267,7 @@ init python:
                 universidade_ia_usar(a, valor)
         elif tema == "hierarquia" and acao == "organizar" and valor in a["ordem"]:
             a["ordem"] = [valor] + [i for i in a["ordem"] if i != valor]
-            a["feedback"] = (_("A confirmação apareceu primeiro. Ela ajuda a conferir o clique; os dados da lista ainda precisam ser observados.")
+            a["feedback"] = (_("A área de resposta ficou no topo. Depois de clicar em Guardar, confira também se o lembrete entrou na lista.")
                 if valor == "resposta" else _("A ordem mudou. Tente encontrar a tarefa e a resposta sem procurar por toda a folha."))
             nomes = {"resposta": _("a resposta da ação"), "lista": _("a lista"), "enfeite": _("o enfeite")}
             universidade_marcar(a, __("Tentativa própria: pus {item} no topo da folha.").format(item=__(nomes[valor])), a["feedback"])
@@ -278,7 +278,7 @@ init python:
         elif tema == "criterio" and acao == "defeito":
             a["defeito"] = not a["defeito"]
             a["antes"], a["depois"], a["testado"] = 3, 3, False
-            a["feedback"] = _("Troque a versão da folha e repita o cancelamento. A amostra do projeto não foi tocada.")
+            a["feedback"] = _("Você trocou a versão da folha. Cancele de novo e confira a lista. A amostra do projeto continua igual.")
         elif tema == "criterio" and acao == "cancelar":
             a["testado"] = True
             a["antes"] = 3

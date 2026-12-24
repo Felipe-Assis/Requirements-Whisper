@@ -48,7 +48,7 @@ testsuite sa_cadastro_demonstracao:
         $ bugs_detectados = 1
         $ rw_antes = rw_sa_demo.estado()
         run Jump(rw_teste_fala_interna("scene_18_codificacao_implementacao", "[feedback_coding]"))
-        advance until "você confere a listagem do módulo"
+        advance until "Você abre a lista de pacientes"
         pause until screen "sa_cadastro_demonstracao"
         assert eval rw_sa_demo.tela().scope["tipo"] == "listagem"
         assert eval not any(l["executado"] for l in sa_cadastro_demo_casos())
@@ -65,7 +65,7 @@ testsuite sa_cadastro_demonstracao:
         $ bugs_detectados = 0
         $ rw_antes = rw_sa_demo.estado()
         run Jump(rw_teste_fala_interna("scene_18_codificacao_implementacao", "[feedback_coding]"))
-        advance until "você confere a listagem do módulo"
+        advance until "Você abre a lista de pacientes"
         pause until screen "sa_cadastro_demonstracao"
         $ rw_linhas = sa_cadastro_demo_casos()
         assert eval all(l["executado"] and not l["indevida"] for l in rw_linhas)
@@ -122,7 +122,7 @@ testsuite sa_cadastro_demonstracao_capturas:
         $ feedback_coding = "Teste"
         $ bugs_detectados = 1
         run Jump(rw_teste_fala_interna("scene_18_codificacao_implementacao", "[feedback_coding]"))
-        advance until "você confere a listagem do módulo"
+        advance until "Você abre a lista de pacientes"
         pause 0.5
         screenshot rw_sa_demo.captura("listagem_vazia" + sufixo)
         $ sa_cadastro_ensaiar("duplicata")

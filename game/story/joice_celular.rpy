@@ -124,7 +124,7 @@ label joice_cel_st_s3:
         return
     $ joice_celular["st_s3"] = True
     call chamada_recebida_entrada("joice") from _jc_st_s3
-    "{i}O celular vibra em cima da mesa. É [NOME_JOICE]. [NOME_ST_MOBILE] volta para pegar o carregador bem na hora em que você atende.{/i}"
+    "{i}O celular vibra em cima da mesa. É [NOME_JOICE]. Você atende no viva-voz bem na hora em que [NOME_ST_MOBILE] volta para pegar o carregador.{/i}"
     show joice portrait at retrato_remoto
     show screen chamada_recebida_aviso("joice", atendida=True)
     joice "(no viva-voz) Emergência. Como é que se desfaz um corte?"

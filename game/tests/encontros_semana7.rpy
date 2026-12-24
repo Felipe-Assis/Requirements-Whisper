@@ -98,7 +98,7 @@ testsuite encontros_semana7:
         assert not screen "receita_sonia"
         click expression rw_jv_a
         advance until eval (rw_jv_lido.append(_last_say_what or "") or _last_say_what == "Depois da cena.")
-        assert eval all(any(f in l for l in rw_jv_lido) for f in ("Caldo aos poucos", "‘Se der errado, me chama.’", "porta da geladeira da república"))
+        assert eval all(any(f in l for l in rw_jv_lido) for f in ("Caldo aos poucos", "‘Se der errado, me chama.’", "geladeira da república"))
         assert eval not any(f in l.lower() for l in rw_jv_lido for f in ("arbóreo", "quente", "concha"))
         assert eval rw_jv_avaliacao() == rw_jv["antes"] and rw_jv_disponiveis() == rw_jv["disp"] and not encontros_semana7
         assert eval (game_hour, game_minute) == (13, 30) and not cam_ativo
@@ -167,7 +167,7 @@ testsuite encontros_semana7:
                           ("startup", "evolucao_vinicius_lata", "startup_terraco_noite", ("quanto deu a pizza",), {}),
                           ("corporativo", "evolucao_kaua_salao", "compasso_escritorio_janela_tarde", ("Guarda uma cópia",), {"co_kaua_agenda": "cuidado"}),
                           ("corporativo", "evolucao_kaua_salao", "compasso_escritorio_janela_tarde", ("Reescreve tudo",), {"co_kaua_agenda": "reescrever"}),
-                          ("corporativo", "evolucao_kaua_salao", "compasso_escritorio_janela_tarde", ("Apaga o aviso",), {"co_kaua_agenda": "apagar"})]
+                          ("corporativo", "evolucao_kaua_salao", "compasso_escritorio_janela_tarde", ("Tira a linha",), {"co_kaua_agenda": "apagar"})]
         $ rw_jv = {"rota": caso[0], "label": caso[1], "bg": caso[2], "semana": 4}
         $ rw_jv_opcoes, rw_jv_espera, rw_jv_ap = list(caso[3]), caso[4], repr(aprendizagem)
         run Jump("rw_jv_cena")

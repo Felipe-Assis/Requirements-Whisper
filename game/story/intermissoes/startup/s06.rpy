@@ -69,7 +69,7 @@ label im_startup_s6_ajudar_st_techlead:
     st_techlead "Primeira regra: nada de dado real. A gente gera usuários de mentira, com gastos de mentira."
     "{i}Ele abre um script que cria cinquenta estudantes inventados. Cada um abre o app, lança um gasto e pede a lista.{/i}"
     if pista_tem("st_p_conexoes"):
-        st_techlead "Você lembra da noite da festa. Duzentas pessoas e as conexões em 80%%. Hoje eu quero ver se acontece de novo com menos gente."
+        st_techlead "Lembra da festa? Duzentas pessoas e as conexões em 80%%. Vamos ver se acontece com menos gente."
     else:
         st_techlead "Na noite da festa dos mil, o banco reclamou de uma coisa. Quero ver se ele reclama de novo com menos gente."
     show st_techlead thinking at planos_posicao(right_zoom)
@@ -217,7 +217,7 @@ label im_startup_s6_conversar_st_mentora:
 label im_startup_s6_conversar_st_qualidade:
     show st_qualidade neutral at planos_posicao(right_zoom)
     with dissolve
-    st_qualidade "Oxe, senta aqui, que eu tô organizando as anotações do teste de hoje à tarde com os calouros."
+    st_qualidade "Oxe, senta aqui. Tô juntando as anotações do teste com os calouros."
     "{i}No tablet, cinco colunas, uma por calouro, e uma anotação repetida em quatro delas.{/i}"
     show st_qualidade thinking at planos_posicao(right_zoom)
     st_qualidade "Primeiro, a tarefa: “lance o almoço de hoje”. Segundo, o que aconteceu: quatro de cinco foram no “+” e procuraram onde botar o dinheiro que entrou."
@@ -239,7 +239,7 @@ label im_startup_s6_conversar_st_qualidade:
 label im_startup_s6_ajudar_st_ceo:
     show st_ceo neutral at planos_posicao(right_zoom)
     with dissolve
-    st_ceo "Você veio! Preciso de alguém com cronômetro e coragem. Hoje eu quero tentar fazer o pitch em três minutos."
+    st_ceo "Você veio! Preciso de alguém com cronômetro e coragem. Vou tentar fazer o pitch em três minutos."
     st_ceo "A mentora da aceleradora vai assistir. Ela foi investidora por dez anos. Ninguém sai igual de um ensaio com ela."
     "{i}O auditório do galpão está quase vazio. Na terceira fila, uma mulher de cabelo grisalho e caderno fechado no colo. Você senta duas cadeiras ao lado e prepara o cronômetro.{/i}"
     "{i}Vinícius sobe ao palco. Mil estudantes, festa, curva de cadastros, mercado, concorrentes, a história da mãe e uma lista de tudo o que a GranaGo ainda vai fazer.{/i}"
@@ -267,7 +267,7 @@ label im_startup_s6_ajudar_st_ceo:
 label im_startup_s6_conversar_st_ceo:
     show st_ceo neutral at planos_posicao(right_zoom)
     with dissolve
-    st_ceo "Olha esse palco. Primeira vez que eu subo aqui. No demo day, todas essas cadeiras vão estar ocupadas."
+    st_ceo "Olha esse palco. No demo day, todas essas cadeiras vão estar ocupadas."
     show st_ceo thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.25, 0.36, 1.09, t=3.0)
     st_ceo "Posso te contar um segredo? Eu tenho medo de palco. Muito."

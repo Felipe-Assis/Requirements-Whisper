@@ -98,7 +98,7 @@ init python:
         if fim == "sem_recalculo":
             return __("A linha saiu. O total não mudou.")
         if fim == "completo":
-            return __("Cancelou: o almoço ficou. Confirmou: R$ 80,00.")
+            return __("Ao cancelar, o almoço ficou. Ao confirmar, ele saiu e o total caiu para R$ 80,00.")
         if e["pergunta"]:
             return __("O app pergunta antes. Experimente desistir uma vez, depois confirme.")
         if e["cancelou"]:

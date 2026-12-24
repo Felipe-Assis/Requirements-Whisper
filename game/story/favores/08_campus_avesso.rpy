@@ -107,7 +107,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         $ cg_mostrar("favor_campus_avesso")
         # Os três quadros feitos vão para a mesa, na ordem em que foram fotografados.
         show screen campus_mesa_quadros(fh_quadros)
-        joice "‘O campus que ninguém vê’? Tem alguém que consertou esse banco."
+        joice "‘O campus que ninguém vê’? Tem gente que passa aqui todo dia."
         "{i}Você muda a legenda para ‘O campus que eu passei sem ver’. Ela sorri.{/i}"
         joice "Agora parece você falando."
         hide screen campus_mesa_quadros
@@ -138,7 +138,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             "Mural do campus, sem concurso":
                 $ favor_escolher("campus_avesso", "destino", "mural")
                 joice "Topo mostrar a série assim. Sem lista de classificação."
-                "{i}Mural do campus: [fh_legenda!q]. Sem concurso e sem lista de classificação.{/i}"
+                "{i}Você vê a sequência no mural do campus: [fh_legenda!q].{/i}"
             "Álbum privado, sem exposição":
                 $ favor_escolher("campus_avesso", "destino", "privado")
                 joice "Pode guardar para a gente rever. Não vai para o mural."
@@ -147,8 +147,8 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
                 $ favor_escolher("campus_avesso", "destino", "descartado")
                 $ favor_escolher("campus_avesso", "quadros", ())
                 $ favor_escolher("campus_avesso", "ordem", ())
-                joice "Combinado. Das nossas voltas pelo campus eu vou lembrar mesmo sem as fotos."
-                "{i}Nenhuma cópia fica no celular nem no mural. Sobra a lembrança dos dois passeios.{/i}"
+                joice "Combinado. Vou lembrar das nossas voltas mesmo sem as fotos."
+                "{i}Vocês apagam as fotos. Nenhuma cópia fica no celular ou no mural.{/i}"
         $ favor_retornar("campus_avesso", "selecionar")
         $ favor_concluir("campus_avesso", "dois_passeios_e_destino")
     elif etapa == "retorno":
@@ -204,7 +204,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         with corte_de_plano
         $ fh_camera = favor_emprestar("campus_avesso", "campus_camera", _("Campus"), im_semana_atual)
         if not fh_camera:
-            joice "A câmera não foi liberada para esta janela. Vamos manter a visita pendente."
+            joice "Não liberaram a câmera pra hoje. A gente volta outro dia."
             hide joice
             return False
         $ renpy.dynamic("fh_dest")

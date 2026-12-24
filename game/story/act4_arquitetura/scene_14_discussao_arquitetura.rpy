@@ -181,7 +181,7 @@ label scene_14_discussao_arquitetura:
                 "{i}Prometer tudo sem olhar a capacidade só empurra o problema para a véspera da entrega. Vale pensar de novo.{/i}"
             "Recusar, porque a integração não estava na especificação.":
                 $ decisao("saude_negociacao_escopo", False)
-                doutora_1 "A especificação foi escrita semana passada. A necessidade não some só porque ninguém anotou."
+                doutora_1 "A especificação é da semana passada. E eu continuo copiando número por número à mão. Isso não some só porque ninguém anotou."
                 show developer_coding thinking
                 developer_coding "Ela tem razão. Requisito pode mudar. O que a gente precisa é deixar claro o efeito da mudança e combinar a prioridade."
                 "{i}Recusar sem conversa fecha a porta para uma necessidade real. Vale pensar de novo.{/i}"
@@ -189,7 +189,7 @@ label scene_14_discussao_arquitetura:
                 $ decisao("saude_negociacao_escopo", True)
                 doutora_1 "Tudo bem. Sigo com as planilhas por enquanto, mas quero participar dessa investigação."
                 show developer_coding positive
-                developer_coding "Combinado. Mantemos o que já foi especificado e testado. A integração fica registrada para investigar, sem data prometida."
+                developer_coding "Combinado. A gente mantém o autosave, as escalas e os testes. Anotei a integração pra gente estudar. Data eu ainda não tenho, doutora."
                 "Acordo proposto: a primeira entrega mantém o autosave do histórico e o cálculo das escalas. Na rodada seguinte, a equipe e a [NOME_DOUTORA_1] investigam a integração com o Adeus Cigarro antes de estimar uma data."
                 menu (tipo="negociacao"):
                     "[NOME_DOUTORA_1] e [NOME_DEVELOPER_CODING] conferem o registro."

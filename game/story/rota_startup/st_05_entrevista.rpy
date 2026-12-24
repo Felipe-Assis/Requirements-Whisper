@@ -63,7 +63,7 @@ label st_05_entrevista:
             st_mentora "(baixinho) Essa pergunta oferece duas soluções prontas. A [NOME_ST_ESTUDANTE] escolhe uma e a gente não descobre o que dói."
             menu (tipo="trabalho", questao="st_d05_episodio"):
                 "Como você reformula?"
-                "[NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu?" (ajuda=True, orientacao=_("Um episódio concreto mostra a sequência do gasto e o prejuízo para a estudante. Isso permite investigar a necessidade antes de sugerir uma tela ou pedir apenas uma opinião sobre o aplicativo.")):
+                "[NOME_ST_ESTUDANTE], me conta a última vez em que o app te atrapalhou?" (ajuda=True, orientacao=_("Um episódio concreto mostra a sequência do gasto e o prejuízo para a estudante. Isso permite investigar a necessidade antes de sugerir uma tela ou pedir apenas uma opinião sobre o aplicativo.")):
                     st_estudante "Ah, isso eu conto. Foi semana passada."
 
         "Você usaria mais se a tela tivesse menos botões?":
@@ -73,7 +73,7 @@ label st_05_entrevista:
             st_mentora "(baixinho) Ela pode dizer sim por educação. Menos botões é uma hipótese nossa, não um relato dela."
             menu (tipo="trabalho", questao="st_d05_episodio"):
                 "Como você reformula?"
-                "[NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu?" (ajuda=True, orientacao=_("Um episódio concreto mostra a sequência do gasto e o prejuízo para a estudante. Isso permite investigar a necessidade antes de sugerir uma tela ou pedir apenas uma opinião sobre o aplicativo.")):
+                "[NOME_ST_ESTUDANTE], me conta a última vez em que o app te atrapalhou?" (ajuda=True, orientacao=_("Um episódio concreto mostra a sequência do gasto e o prejuízo para a estudante. Isso permite investigar a necessidade antes de sugerir uma tela ou pedir apenas uma opinião sobre o aplicativo.")):
                     st_estudante "Tá. Então deixa eu contar o que aconteceu semana passada."
 
     $ advance_minutes(10)
@@ -163,7 +163,7 @@ label st_05_entrevista:
             $ add_friendship_point("st_ceo", 1)
             st_estudante "..."
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "Espera. Se a [NOME_ST_ESTUDANTE] sai daqui sem ser ouvida, os 800 do beta continuam desinstalando. E a métrica do [NOME_ST_CEO] cai junto."
+            st_mentora "Espera. Se a gente não ouvir a [NOME_ST_ESTUDANTE], quem mais vai largar o app pelo mesmo motivo? E a retenção, [NOME_ST_CEO]?"
             menu (tipo="trabalho", questao="st_d05_conflito"):
                 "Como você recomeça?"
                 "Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum." (ajuda=True, orientacao=_("Perguntar pelo resultado desejado revela a necessidade por trás de cada proposta. Confiar no total e voltar a usar dá um objetivo comum para comparar prioridades e explicitar o que ficará de fora.")):

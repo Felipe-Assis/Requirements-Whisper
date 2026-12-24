@@ -268,7 +268,7 @@ testsuite epilogo_vivo:
         assert eval not renpy.showing("epi_escuro")
         advance until screen "choice"
         assert eval renpy.showing("epi_escuro")
-        click "Responder a esta vaga (nova partida)"
+        click "Começar nova partida"
         advance until screen "main_menu"
 
     testcase encerrar_por_hoje:

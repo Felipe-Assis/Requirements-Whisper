@@ -46,11 +46,11 @@ label scene_7_avaliacao_requisitos:
         "Como você reage à sugestão de feedback?"
         "Claro, quero sempre melhorar!":
             $ add_friendship_point("developer_quality", 1)
-            developer_quality "É assim que se evolui! Minha dica: quando ouvir um adjetivo como \"rápido\" ou \"fácil\", pergunte o que a pessoa quer conseguir fazer."
+            developer_quality "Se alguém disser que a tela tem que ser \"rápida\" ou \"fácil\", pergunta o que a pessoa precisa fazer nela. Dá pra começar por aí."
         "Acho que fiz o possível, mas aceito críticas.":
-            developer_requirements "Humildade é fundamental nesse processo. Ninguém levanta tudo na primeira rodada, pode ficar em paz."
+            developer_requirements "Ninguém levanta tudo de primeira, pode ficar em paz. Na próxima conversa a gente confirma o que faltou."
         "Só se for algo rápido, o dia foi longo...":
-            developer_quality "Entendo, foi um dia puxado. Depois podemos revisar com calma, sem estresse!"
+            developer_quality "Uma só, então. Quando alguém disser que o sistema tem que ser rápido, pergunta quanto tempo dá pra esperar."
     $ advance_minutes(2)
 
     # O treino é em pé, junto do quadro.
@@ -155,11 +155,11 @@ label scene_7_avaliacao_requisitos:
     show developer_requirements mesa serious at sa_lugar(left_zoom)
     with corte_com_gente
     $ cam25_foco(0.35, 0.34, 1.12, t=5.0)
-    developer_requirements "Se quiser minha ajuda para organizar tudo em formato de documento, estou por aqui. E lembre-se: documentação bem feita é amiga do desenvolvedor!"
+    developer_requirements "Quer ajuda pra montar o documento? A gente lê junto e vê onde quem vai programar ainda teria pergunta."
 
     show developer_quality thinking at sa_lugar(right_zoom)
     $ cam25_sai()
-    developer_quality "Mais tarde podemos revisar a lista inteira juntos. Vai ser bom para todos fixarem os conceitos."
+    developer_quality "Mais tarde a gente passa pela lista inteira. Quero ver o que já dá pra testar."
     $ advance_minutes(2)
 
     hide developer_quality

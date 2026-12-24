@@ -7,10 +7,10 @@ translate english scene_12_especificacao_requisitos_10c63f56:
     "{i}De volta à sala de trabalho, você e [NOME_DEVELOPER_REQUIREMENTS] se preparam para transformar todos os requisitos levantados em uma especificação formal.{/i}"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:12
-translate english scene_12_especificacao_requisitos_498da147:
+translate english scene_12_especificacao_requisitos_077e8629:
 
-    # developer_requirements "Agora é hora de revisar cada requisito com rigor. Antes de documentar, vamos aplicar uma inspeção: identificar informação ausente, ambígua ou estranha. É isso que separa um requisito robusto de um retrabalho futuro!"
-    developer_requirements "Agora é hora de revisar cada requisito com rigor. Antes de documentar, vamos aplicar uma inspeção: identificar informação ausente, ambígua ou estranha. É isso que separa um requisito robusto de um retrabalho futuro!"
+    # developer_requirements "Antes de fechar o documento, vamos inspecionar os requisitos. O que ficou sem resposta? O que dá pra ler de dois jeitos? Tem coisa que parece fora do lugar?"
+    developer_requirements "Antes de fechar o documento, vamos inspecionar os requisitos. O que ficou sem resposta? O que dá pra ler de dois jeitos? Tem coisa que parece fora do lugar?"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:14
 translate english scene_12_especificacao_requisitos_086d8691:
@@ -115,10 +115,10 @@ translate english scene_12_especificacao_requisitos_6e357087:
     "{i}Já escureceu quando vocês terminam. O checklist está completo, e o documento, revisado.{/i}"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:180
-translate english scene_12_especificacao_requisitos_41d423a6:
+translate english scene_12_especificacao_requisitos_4d0f0578:
 
-    # "{i}Colaborar e inspecionar juntos mostrou como cada detalhe faz diferença na Engenharia de Software real.{/i}"
-    "{i}Colaborar e inspecionar juntos mostrou como cada detalhe faz diferença na Engenharia de Software real.{/i}"
+    # "{i}Você salva o checklist junto com o documento revisado para a equipe usar nos testes.{/i}"
+    "{i}Você salva o checklist junto com o documento revisado para a equipe usar nos testes.{/i}"
 
 translate english strings:
 

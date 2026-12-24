@@ -120,7 +120,7 @@ label im_saude_fio_developer_requirements_2:
             show developer_requirements campo_neutral
             developer_requirements "Da pressa, não. Das pessoas, um pouco. Lá eu ouvia a reclamação antes de ela virar documento."
     show developer_requirements campo_positive
-    developer_requirements "Quando alguém chegar reclamando desse jeito, escuta um pouco antes de tentar resolver. Foi assim que eu aprendi."
+    developer_requirements "Quando alguém chegar reclamando assim, escuta primeiro. Foi assim que eu aprendi."
     hide developer_requirements
     return
 
@@ -248,7 +248,7 @@ label im_saude_fio_developer_coding_2:
     # A sexta-feira
     show developer_coding retorno at sa_lugar(center_zoom)
     $ cam25_foco(0.5, 0.32, 1.18, t=0)
-    "{i}De cardigã azul-petróleo e camisa clara, [NOME_DEVELOPER_CODING] apoia a caneca e retoma uma história de outro emprego.{/i}"
+    "{i}De cardigã azul-petróleo e camisa clara, [NOME_DEVELOPER_CODING] apoia a caneca.{/i}"
     $ cam25_sai(3.5)
     developer_coding "Todo mundo aqui já me ouviu dizer 'nada de deploy na sexta à noite'. Sabe de onde veio?"
     developer_coding "Emprego antigo. Sistema de uma rede de farmácias. Sexta, oito da noite, uma mudança 'pequena' no cálculo de desconto."
@@ -556,7 +556,7 @@ label im_saude_fio_developer_security_3:
     menu (tipo="conversa"):
         "Perguntar o que ele aprendeu com as ligações":
             show developer_security serious
-            developer_security "Que eu não fazia ideia do medo que aquilo dava. Uma senhora me perguntou se o patrão dela ia ver. Eu não sabia responder."
+            developer_security "Uma senhora me perguntou se o patrão dela ia ver. Eu não sabia responder."
         "Perguntar o que mudou na empresa depois":
             show developer_security serious
             developer_security "Planilha de paciente parou de sair por e-mail. Devia ter sido sempre assim."
@@ -680,7 +680,7 @@ label im_saude_fio_doutora_2_3:
     # A tela verdinha
     show doutora_2 retorno at sa_lugar(center_zoom)
     "{i}Sem o jaleco, de camisa azul-clara, [NOME_DOUTORA_2] aproveita a pausa fora das consultas para rever os avisos da tela com você.{/i}"
-    doutora_2 "Lembra quando eu pedi a tela verdinha, de brincadeira? Tem uma coisa séria por trás disso."
+    doutora_2 "Lembra da tela verdinha que eu pedi de brincadeira? Pois tem uma história aí."
     show doutora_2 retorno_thinking
     doutora_2 "O Dr. Paulo, aqui do Instituto, é daltônico. Vermelho e verde, para ele, são quase a mesma cor."
     doutora_2 "No sistema antigo, paciente atrasado ficava com o nome em vermelho. Só isso. Nenhum texto."

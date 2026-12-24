@@ -86,7 +86,7 @@ label evolucao_vinicius_despedida:
         st_ceo "Meu caderno. Obrigado. Você ficou segurando com as duas mãos o tempo todo, eu vi do palco."
         st_ceo "Vieram me perguntar quem cortou o pitch. Falei que foi a equipe. A minha mãe achou que foi ela. Os dois estão certos."
     if get_friendship_point("st_ceo") >= 6:
-        st_ceo "Você nunca me aplaudiu antes de perguntar quantos voltam. No começo eu achava ruim. Agora eu sinto falta quando ninguém pergunta."
+        st_ceo "No começo eu só queria mostrar o gráfico subindo. Você vinha com “quantos voltam?”. Hoje, se ninguém pergunta, eu mesmo pergunto."
         $ cam25_sai(1.4)
         if st_pitch_corte:
             show st_ceo caderno_thinking at st_lugar("perto")

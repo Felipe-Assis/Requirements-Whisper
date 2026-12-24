@@ -24,7 +24,7 @@ label favor_historia_catalogo(etapa="preparar"):
         # Dele para a luminária, que é de quem ele está falando.
         $ cam25_foco(0.66, 0.42, 1.12, t=2.4, desfoque=4)
         $ favor_historia_pessoa("sergio", "thinking", lugar=SERGIO_BALCAO)
-        favor_sergio "Vinte anos numa sala, fio novo, e agora querem uma irmã gêmea. Também, do jeito que está na página, parece que tenho outra aqui."
+        favor_sergio "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. Também, olha a página. Até parece que tenho duas."
         $ favor_historia_pessoa("sergio", "neutral", lugar=SERGIO_BALCAO)
         $ cam25_foco(0.42, 0.25, 1.1)
         favor_sergio "Me ajuda por quarenta e cinco minutos? Queria que encontrassem as coisas sem ligar para descobrir que já foram embora."

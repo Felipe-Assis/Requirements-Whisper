@@ -10,7 +10,7 @@ label scene_12_especificacao_requisitos:
     "{i}De volta à sala de trabalho, você e [NOME_DEVELOPER_REQUIREMENTS] se preparam para transformar todos os requisitos levantados em uma especificação formal.{/i}"
 
     show developer_requirements thinking at sa_lugar(left_zoom)
-    developer_requirements "Agora é hora de revisar cada requisito com rigor. Antes de documentar, vamos aplicar uma inspeção: identificar informação ausente, ambígua ou estranha. É isso que separa um requisito robusto de um retrabalho futuro!"
+    developer_requirements "Antes de fechar o documento, vamos inspecionar os requisitos. O que ficou sem resposta? O que dá pra ler de dois jeitos? Tem coisa que parece fora do lugar?"
 
     scene bg escritorio_tarde_quadro
     show developer_requirements thinking at sa_lugar(left_zoom)
@@ -79,7 +79,7 @@ label scene_12_especificacao_requisitos:
             "Registro a dúvida: o que o sistema faz quando o paciente deixa perguntas sem resposta?" (ajuda=True, orientacao=_("Sem uma regra para perguntas não respondidas, duas implementações podem calcular a HAD de maneiras diferentes. Registre essa exceção e confirme a regra antes de definir o cálculo.")):
                 pass
 
-    developer_requirements "Lembra do UC5? Lá combinamos salvar parcial. O requisito precisa dizer isso também: salva parcial, avisa ou bloqueia o envio."
+    developer_requirements "Lembra do UC5? A gente combinou salvar mesmo com pergunta em branco. Agora falta dizer quando sai o escore e o que aparece se faltar resposta."
 
     # EXEMPLO 2: informação ausente (lista e casos fora dela)
     window hide
@@ -266,6 +266,6 @@ label scene_12_especificacao_requisitos:
     $ time_at_least(18, 0)
     $ energia_gastar(1, _("especificação até a noite"))
     "{i}Já escureceu quando vocês terminam. O checklist está completo, e o documento, revisado.{/i}" id scene_12_especificacao_requisitos_6e357087
-    "{i}Colaborar e inspecionar juntos mostrou como cada detalhe faz diferença na Engenharia de Software real.{/i}"
+    "{i}Você salva o checklist junto com o documento revisado para a equipe usar nos testes.{/i}"
 
     return

@@ -153,8 +153,8 @@ label im_corporativo_s6_observar_central:
     "{i}Ele mostra o post-it colado no monitor: onze risquinhos.{/i}"
     $ corp_foco(0.30, 1.12, t=3.2, desfoque=0)
     co_supervisora "Onze desde o almoço. Todo mundo voltou a funcionar. E ninguém sabe por que caiu."
-    "{i}Você lembra da apostila de ITIL do arquivo. Cada ligação é um incidente: algo parou e precisa voltar agora.{/i}"
-    "{i}As onze juntas apontam para outra coisa: uma causa só, que ninguém está procurando, porque todo mundo está ocupado fazendo voltar.{/i}"
+    "{i}Você lembra da apostila de ITIL. Cada queda da VPN é um incidente. O trabalho da central é fazer o acesso voltar.{/i}"
+    "{i}Você olha os onze riscos no post-it. Será que a VPN caiu pelo mesmo motivo nas onze vezes?{/i}"
     show co_supervisora thinking at corp_pos(1070, 0.60) behind co_paulo
     co_supervisora "Minha equipe faz voltar. Isso a gente sabe fazer de olho fechado."
     co_supervisora "Descobrir por que cai não é com a central. Eu abro o problema e mando para a infraestrutura, com os onze números."
@@ -217,7 +217,7 @@ label im_corporativo_s6_conversar_co_legado:
         "\"Troquei. Agora o nome diz o comportamento: resolver sem descrição mantém Em atendimento.\"":
             show co_legado neutral at corp_pos(800, 0.62)
             co_legado "Agora sim. Daqui a cinco anos, alguém vê isso falhar e sabe o que quebrou. Sem me ligar."
-        "\"Ainda não. Faço segunda, antes de qualquer outra coisa.\"":
+        "\"Segunda eu confiro. Se ainda estiver com aquele número, eu troco.\"":
             co_legado "Faz. Teste com nome de número é bilhete sem remetente."
             co_legado "Segunda eu pergunto de novo. Sou velho, mas não esqueço."
     if "co_p_norte" in pistas_usadas:
@@ -279,7 +279,7 @@ label im_corporativo_s6_ajudar_co_qualidade:
         "\"Quem decide parar a carga, e até que horas dá para tentar?\"":
             co_qualidade "Boa. O critério está escrito, mas o nome de quem decide estava só na minha cabeça. Vou pôr no slide."
         "\"O que acontece com a central se o Compasso travar no pico das nove?\"":
-            co_qualidade "Boa. O Compasso só lê. Se travar, a central segue no SGC. Mas eu tenho que dizer isso logo no começo, não no fim."
+            co_qualidade "Boa. Se o Compasso travar, a central ainda atende pelo SGC. Vou abrir a apresentação com isso."
     show co_qualidade thinking at corp_pos(640, 0.66)
     co_qualidade "Agora a parte de perfis. Pergunta."
     "{i}Você pergunta como ela sabe que um atendente não consegue mexer em chamado de outro setor.{/i}"

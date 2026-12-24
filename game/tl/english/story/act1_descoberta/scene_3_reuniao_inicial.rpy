@@ -13,10 +13,10 @@ translate english scene_3_reuniao_inicial_66d4badd:
     "{i}O clima é leve, todos estão curiosos sobre como será trabalhar juntos.{/i}"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:15
-translate english scene_3_reuniao_inicial_718811d3:
+translate english scene_3_reuniao_inicial_be882a99:
 
-    # developer_requirements "Agora que estamos completos, gostaria de explicar o ciclo de desenvolvimento que vamos seguir neste projeto."
-    developer_requirements "Agora que estamos completos, gostaria de explicar o ciclo de desenvolvimento que vamos seguir neste projeto."
+    # developer_requirements "Pronto, chegou todo mundo. Vamos ver como a gente vai tocar o projeto."
+    developer_requirements "Pronto, chegou todo mundo. Vamos ver como a gente vai tocar o projeto."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:16
 translate english scene_3_reuniao_inicial_26212aa3:
@@ -187,10 +187,10 @@ translate english scene_3_reuniao_inicial_5b5f92eb:
     developer_security "Alguém lembra o motivo de envolver segurança desde o início do ciclo?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:127
-translate english scene_3_reuniao_inicial_8fb95922:
+translate english scene_3_reuniao_inicial_bd042caa:
 
-    # developer_security "Perfeito. Prevenção é sempre melhor que remediar depois. É como dizemos no projeto: 'Corrigir bug de segurança no início custa centavos, no fim custa caro!'"
-    developer_security "Perfeito. Prevenção é sempre melhor que remediar depois. É como dizemos no projeto: 'Corrigir bug de segurança no início custa centavos, no fim custa caro!'"
+    # developer_security "Isso. Melhor acertar a regra de acesso agora do que chegar nos testes e ver um perfil abrindo o que não devia."
+    developer_security "Isso. Melhor acertar a regra de acesso agora do que chegar nos testes e ver um perfil abrindo o que não devia."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:130
 translate english scene_3_reuniao_inicial_8d20ff1d:

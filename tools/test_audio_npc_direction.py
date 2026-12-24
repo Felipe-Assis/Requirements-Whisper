@@ -98,7 +98,7 @@ class NpcDirectionTests(unittest.TestCase):
 
     def test_present_actions_do_not_add_a_bark_or_a_key_turn(self):
         cues = load("game/data/audio_sfx_cues.json")
-        pingo = next(c for c in cues if c["text"].startswith("Pingo levanta ao ver"))
+        pingo = next(c for c in cues if c["text"].startswith("Pingo vê a guia"))
         self.assertEqual(pingo["sfx"], "paws")
         key = next(c for c in cues if c["text"].startswith("Você recolhe as aparas"))
         self.assertEqual(key["sfx"], "object_place")

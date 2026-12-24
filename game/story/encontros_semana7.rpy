@@ -82,7 +82,7 @@ label almoco_sonia:
     show saude_npc_recepcao neutral
     "{i}Ela pega o papel de volta e anota o telefone no verso: ‘Se der errado, me chama.’{/i}"
     saude_npc_recepcao "Mas não vai dar errado, tá? Agora come, que o seu está esfriando."
-    "{i}À noite, a receita vai para a porta da geladeira da república, presa por um ímã.{/i}"
+    "{i}Você guarda a receita para prender na geladeira da república à noite.{/i}"
     hide saude_npc_recepcao
     with dissolve
     $ advance_minutes(35)
@@ -99,7 +99,7 @@ label encontro_sonia:
     call mensagem_recebida_entrada("joice") from _encontro_sonia_msg
     show joice portrait at retrato_remoto
     joice "(mensagem) Meu fogão quebrou. Posso cozinhar hoje aí na sua república? Levo os ingredientes e deixo um prato para você."
-    joice "(mensagem) Quero fazer aquele risoto da sua geladeira. A receita que a Sônia, da recepção do ambulatório, escreveu para você no almoço."
+    joice "(mensagem) Quero fazer o risoto da receita que tá na sua geladeira. Aquela que a Sônia, da recepção, escreveu pra você."
     hide joice
     menu (tipo="conversa"):
         "Dizer que pode e ir para lá":
@@ -214,7 +214,7 @@ label encontro_vinicius:
         "{i}Você ainda está na escada do casarão, de mochila nas costas, quando o celular vibra outra vez.{/i}"
     call mensagem_recebida_entrada("st_ceo") from _encontro_vinicius_msg
     show st_ceo portrait at retrato_remoto
-    st_ceo "(mensagem) Ainda está por perto? Estou no coworking, perdendo uma briga para oitenta letras."
+    st_ceo "(mensagem) Tá por perto? Dá um pulo no coworking? Tô perdendo uma briga pra 80 caracteres."
     hide st_ceo
     menu (tipo="conversa"):
         "Voltar e ver a briga de perto":
@@ -239,14 +239,14 @@ label encontro_vinicius:
     "{i}Da porta, você pergunta se isso é um xampu.{/i}"
     show st_ceo neutral at st_lugar("longe")
     $ cam25_foco(0.34, 0.40, 1.20, t=2.2)
-    st_ceo "Oi! É... não. É o texto da loja. Oitenta letras. A pessoa lê isso e decide se instala. E agora eu só consigo ler xampu."
+    st_ceo "Oi! É... não. É o texto da loja. Oitenta caracteres pra convencer alguém a instalar. E agora eu só consigo ler xampu."
     "{i}Você trabalha no GranaGo há sete semanas. Só por esse texto, não saberia dizer o que ele faz.{/i}"
     st_ceo "Se você, que conhece o app, não entendeu, imagina quem nunca viu. Senta! Quer água? Só tem água."
     $ cam25_sai(0)
     scene bg startup_mesa_visita_noite
     show st_ceo mesa at st_lugar("sentada")
     with corte_com_gente
-    st_ceo "E ainda passou do limite. São oitenta e nove letras para não dizer nada."
+    st_ceo "E ainda passou do limite. São oitenta e nove caracteres para não dizer nada."
     hide screen loja_frase
     "{i}Você olha a etiqueta da mochila. Ninguém escreveu ali ‘peça que potencializa a sua jornada’. Está escrito ‘algodão’.{/i}"
     menu (tipo="conversa"):
@@ -281,7 +281,7 @@ label encontro_vinicius:
     $ cam25_sai(1.6)
     menu (tipo="conversa"):
         "Pedir que ele diga de novo, para gravar":
-            st_ceo "‘Um total que está certo.’ Na loja eu ainda preciso dizer de quê, né? Mas gostei de falar assim. Me manda a gravação depois?"
+            st_ceo "‘Um total que está certo.’ Na loja vão perguntar ‘total de quê?’. Mas gostei. Me manda a gravação depois?"
         "Perguntar quem mais podia ler antes de publicar":
             st_ceo "Minha mãe. Se ela perguntar ‘e para que serve?’, eu reescrevo. Ela não tem dó. É a melhor revisora que existe."
     st_ceo "A Tainá ainda lê antes de ir para a loja, eu não publico texto sozinho. Aprendi. Na segunda vez, mas aprendi."

@@ -30,12 +30,12 @@ label im_startup_s8_conversar_st_mobile:
         show st_mobile thinking
         st_mobile "Tá, teve os vinte minutos de lista lenta. Ainda tô digerindo. Mas ninguém perdeu gasto, e isso eu não troco."
         show st_mobile neutral
-    st_mobile "Quando eu entrei aqui, duzentas pessoas usavam o app. De tanto ler as avaliações, eu já sabia o nome de metade delas."
+    st_mobile "Quando eu entrei, duzentas pessoas usavam o app. Eu lia tanta avaliação que já sabia o nome de metade."
     $ cam25_foco(0.62, 0.34, 1.12, t=2.0)
     "{i}Ele mostra o celular: uma mensagem da mãe, com três pontos de exclamação, perguntando se o app dele é o do jornal da faculdade.{/i}"
     st_mobile "Não é do jornal. É do grupo da república da Bia. Mas deixa ela achar que é do jornal."
     $ cam25_sai(1.4)
-    st_mobile "Trocadilho de comemoração: hoje o app não travou, ele trabalhou. Tá, esse foi fraco. Tô com sono demais pra fazer melhor."
+    st_mobile "Hoje o app não travou, trabalhou. Tá, essa foi péssima. Tô com sono demais pra fazer melhor."
     hide st_mobile
     with dissolve
     return
@@ -200,14 +200,14 @@ label im_startup_s8_ajudar_st_ceo:
     "{i}No fim do ensaio, a mentora da aceleradora levanta a mão de novo.{/i}"
     "{i}\"Dos estudantes que entraram há um mês, quantos ainda usam?\"{/i}"
     if pista_tem("st_p_retencao"):
-        st_ceo "Cinquenta e sete por cento voltam toda semana. A coorte dos calouros de hoje eu mostro em trinta dias."
-        "{i}Uma frase, sem festa. A mentora acena e não pergunta mais nada.{/i}"
+        st_ceo "No beta, cinquenta e sete por cento voltam toda semana. Quem entrou há um mês eu ainda preciso separar. Dos calouros de hoje eu te digo em trinta dias."
+        "{i}A mentora acena e baixa a mão.{/i}"
         st_ceo "Viu? Número primeiro. Treinei com o cronômetro, como a gente combinou."
     else:
         show st_ceo thinking
         st_ceo "Então, a gente teve a festa dos mil, depois os cadastros subiram muito, e hoje..."
         "{i}Você mostra o caderno com uma palavra escrita: \"número\". Ele para no meio da frase.{/i}"
-        st_ceo "Cinquenta e sete por cento voltam toda semana."
+        st_ceo "No beta, cinquenta e sete por cento voltam toda semana. Só os de um mês atrás eu ainda não sei."
         "{i}A mentora acena. Vinícius solta o ar devagar.{/i}"
         show st_ceo neutral
         st_ceo "Ela só pergunta isso, né? Sempre a mesma coisa. Então a resposta tem que estar pronta antes da pergunta."

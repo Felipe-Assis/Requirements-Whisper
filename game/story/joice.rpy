@@ -10,9 +10,9 @@ label joice_apresentacao:
         "Ouvir a mensagem de [NOME_JOICE]":
             show screen joice_mensagem_abertura
             with dissolve
-            joice "(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Escolhe pelo que vc quer conhecer, não só pelo nome bonito da vaga."
+            joice "(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer."
             joice "(mensagem) Vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?"
-            "{i}Você responde com um coração e um 'depois te conto'. Não é promessa de acertar tudo. É ter para quem contar.{/i}"
+            "{i}Você responde com um coração e um 'depois te conto'.{/i}"
             hide screen joice_mensagem_abertura
             with dissolve
         "Responder depois e continuar procurando as vagas":
@@ -176,7 +176,7 @@ label joice_semana_1:
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     $ cam25_sai(1.6)
     call joice_levanta from _joice_levanta_s1
-    "{i}Ela separa os desenhos numa pasta. A primeira conversa termina com espaço para a próxima, com vontade de comparar os próximos rascunhos.{/i}"
+    "{i}Ela separa os desenhos numa pasta.{/i}"
     return
 
 
@@ -213,9 +213,9 @@ label joice_semana_2:
             $ joice_escolha = "pausa"
             show expression joice_sprite("positive") as joice at joice_enquadramento()
             if im_local == "joice_cafe":
-                "{i}O café chega. Joice vira o celular para baixo e testa o encosto com um movimento cauteloso.{/i}"
+                "{i}O café chega. Joice vira o celular para baixo e se recosta devagar.{/i}"
             else:
-                "{i}Joice fecha a garrafa e testa o encosto com um movimento cauteloso.{/i}"
+                "{i}Joice fecha a garrafa e se recosta devagar.{/i}"
             if im_semana_atual == 2 and im_local == "joice_cafe" and joice_roupa() == "casual_preto" and 6 <= game_hour < 18:
                 $ g1_escurece("j7_casual_preto")
                 $ cg_mostrar("j7_casual_preto")
@@ -287,7 +287,7 @@ label joice_semana_4:
     show expression joice_sprite("thinking") as joice at joice_enquadramento()
     joice "E você, [player_name]? Como ficou a sua semana? Sobrou um respiro no meio do estágio?"
     menu (tipo="conversa"):
-        "Compartilhar uma situação concreta do estágio":
+        "Falar de como foi a semana no estágio":
             $ joice_escolha = "compartilhar"
             call joice_compartilhar_projeto from _joice_prazos_projeto
         "Admitir que hoje precisa só de companhia":
@@ -352,7 +352,7 @@ label joice_semana_5:
             $ joice_escolha = "ouvir"
             joice "Separei um tecido lindo que não funciona para a peça. Passei tanto tempo escolhendo que quase tentei fingir que funcionava. Vou guardar para outra coisa."
             "{i}Você pergunta se ela quer uma opinião. Ela diz que agora queria só contar. Você guarda a sugestão e escuta.{/i}"
-        "Compartilhar uma preocupação, sem pedir que ela resolva":
+        "Falar do estágio sem pedir uma solução":
             $ joice_escolha = "compartilhar"
             call joice_compartilhar_projeto from _joice_chuva_projeto
         "Propor um intervalo sem assuntos de trabalho":
@@ -433,7 +433,7 @@ label joice_semana_6:
                 "Pedir que conte o que mudou no teste.":
                     joice "A costura puxava. No papel eu só via a forma; com movimento, vi o problema."
             "{i}Você acompanha a explicação. Ela guarda os dois desenhos, sem esconder o primeiro.{/i}"
-        "Compartilhar uma revisão que você viveu no estágio":
+        "Contar o que você precisou rever no estágio":
             $ joice_escolha = "compartilhar"
             call joice_compartilhar_projeto from _joice_revisao_projeto
     show expression joice_sprite("neutral") as joice at joice_enquadramento()
@@ -490,7 +490,7 @@ label joice_semana_7:
             $ joice_escolha = "pausa"
             show expression joice_sprite("positive") as joice at joice_enquadramento()
             joice "Eu também. Até ficar olhando essas folhas fica melhor com você aqui."
-        "Contar uma experiência do estágio, depois perguntar se ela quer mudar de assunto":
+        "Falar do estágio e perguntar se ela quer mudar de assunto":
             $ joice_escolha = "compartilhar"
             call joice_compartilhar_projeto from _joice_passeio_projeto
             joice "Gostei de ouvir. Agora vamos deixar o projeto lá e escolher por onde a gente volta?"
@@ -499,7 +499,7 @@ label joice_semana_7:
         $ cam25_foco(0.62, 0.12, z=1.14, t=3.0, desfoque=0.0)
     if namorando():
         call namoro_palmeiras from _namoro_palmeiras
-    "{i}Vocês ficam mais um pouco olhando as palmeiras. A conversa não precisa de uma conclusão para ter valido o encontro.{/i}"
+    "{i}Vocês ficam mais um pouco olhando as palmeiras.{/i}"
     return
 
 
@@ -538,7 +538,7 @@ label joice_semana_8:
     $ g1_escurece("j5_casa" if im_local == "joice_casa" else "j5_campus")
     $ cg_mostrar("j5_casa" if im_local == "joice_casa" else "j5_campus")
     joice "Eu gosto de ter você por perto. Nos dias de desenho bom e nos dias em que eu só quero guardar tudo numa gaveta."
-    "{i}Vocês brindam com o que há na mesa. Tem coisas para comemorar e coisas ainda difíceis de contar. Há tempo para as duas.{/i}"
+    "{i}Vocês brindam com o que tem na mesa.{/i}"
     $ g1_escurece()
     $ cg_retirar()
     if namorando():
@@ -564,7 +564,7 @@ label joice_compartilhar_projeto:
                 else:
                     joice "Tudo bem. Depois você me mostra com calma."
                 return
-            "Contar uma experiência do estágio":
+            "Falar do estágio sem mostrar a tela":
                 pass
     $ joice_fato = joice_fato_disponivel()
     if joice_fato is None:

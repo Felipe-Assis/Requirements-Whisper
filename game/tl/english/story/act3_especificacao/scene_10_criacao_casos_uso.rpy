@@ -1,10 +1,10 @@
 ﻿# TODO: Translation updated at 2026-06-06 18:51
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:11
-translate english scene_10_criacao_casos_uso_e3bf88ad:
+translate english scene_10_criacao_casos_uso_b1a53850:
 
-    # "{i}O ambiente está silencioso, exceto pelo som de teclados e o aroma do café recém-passado.{/i}"
-    "{i}O ambiente está silencioso, exceto pelo som de teclados e o aroma do café recém-passado.{/i}"
+    # "{i}Você ouve as teclas e sente o cheiro de café passado na hora.{/i}"
+    "{i}Você ouve as teclas e sente o cheiro de café passado na hora.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:16
 translate english scene_10_criacao_casos_uso_f4251f29:
@@ -19,10 +19,10 @@ translate english scene_10_criacao_casos_uso_f329e3f2:
     "{i}Você senta ao lado de [NOME_DEVELOPER_REQUIREMENTS] e abre o notebook. Juntos, começam a mapear os passos do cadastro de pacientes, histórico de saúde e registro de atendimentos.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:22
-translate english scene_10_criacao_casos_uso_44a51f8d:
+translate english scene_10_criacao_casos_uso_a6e8d40a:
 
-    # developer_requirements "Por exemplo, UC1: Cadastro de Paciente. O profissional deve preencher todos os dados de identificação: nome, idade, endereço, profissão, escolaridade, telefone, e por aí vai."
-    developer_requirements "Por exemplo, UC1: Cadastro de Paciente. O profissional deve preencher todos os dados de identificação: nome, idade, endereço, profissão, escolaridade, telefone, e por aí vai."
+    # developer_requirements "Vamos pelo UC1, Cadastro de Paciente. Que dados entram? Nome, idade, endereço, profissão, escolaridade, telefone, por aí vai."
+    developer_requirements "Vamos pelo UC1, Cadastro de Paciente. Que dados entram? Nome, idade, endereço, profissão, escolaridade, telefone, por aí vai."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:23
 translate english scene_10_criacao_casos_uso_423e1e1d:
@@ -73,10 +73,10 @@ translate english scene_10_criacao_casos_uso_9e6fbfed:
     developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:46
-translate english scene_10_criacao_casos_uso_8199aaeb:
+translate english scene_10_criacao_casos_uso_3e1913df:
 
-    # developer_requirements "Ótima observação, [NOME_DEVELOPER_PROJECT]! Essa separação é fundamental para facilitar manutenções e evitar bugs futuros."
-    developer_requirements "Ótima observação, [NOME_DEVELOPER_PROJECT]! Essa separação é fundamental para facilitar manutenções e evitar bugs futuros."
+    # developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]. Assim dá pra mexer na regra sem ter que mexer em como os dados são guardados."
+    developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]. Assim dá pra mexer na regra sem ter que mexer em como os dados são guardados."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:52
 translate english scene_10_criacao_casos_uso_df600a74:
@@ -133,10 +133,10 @@ translate english scene_10_criacao_casos_uso_55b8d95c:
     developer_requirements "Que bom que ela vai ler também. Às vezes a gente escreve pensando num caminho só e nem percebe."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:95
-translate english scene_10_criacao_casos_uso_b0d69e6c:
+translate english scene_10_criacao_casos_uso_46186512:
 
-    # "{i}Com os principais fluxos definidos, revisados e anotados (Cadastro de Paciente, Registro de Histórico, Comorbidades, Escalas, Acompanhamento e Integração), você sente que está ganhando ritmo no projeto.{/i}"
-    "{i}Com os principais fluxos definidos, revisados e anotados (Cadastro de Paciente, Registro de Histórico, Comorbidades, Escalas, Acompanhamento e Integração), você sente que está ganhando ritmo no projeto.{/i}"
+    # "{i}Você salva o rascunho com cadastro, histórico, comorbidades, escalas e acompanhamento. A integração fica para discutir.{/i}"
+    "{i}Você salva o rascunho com cadastro, histórico, comorbidades, escalas e acompanhamento. A integração fica para discutir.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:96
 translate english scene_10_criacao_casos_uso_d955d62a:
