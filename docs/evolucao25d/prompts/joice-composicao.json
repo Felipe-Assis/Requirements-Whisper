@@ -1,0 +1,135 @@
+[
+ {
+  "id": "j11",
+  "candidatas": 2,
+  "refs": [
+   "game/images/cgs/j11.png",
+   "game/images/characters/joice/casa_neutral.png",
+   "game/images/characters/favor_guto/mesa.png"
+  ],
+  "prompt": "Refaça a imagem 1, ilustração 16:9 de visual novel (cel shading, contorno escuro limpo), do ponto de vista de QUEM JOGA, que está sentado à mesa, do lado de cá, e não aparece. As imagens 2 e 3 são as personagens Joice e Guto, para identidade. Mesma cozinha à noite, mesma mesa, mesma luz do abajur, mesmos papéis coloridos, tesoura, cola e pote de canetas. MUDE A COMPOSIÇÃO E O TOM: é um trabalho manual entre amigos, sem clima de romance. Guto fica à esquerda, em sua cadeira, inteiro voltado para o papel vermelho que recorta, testa franzida, ponta da língua para fora, sem olhar para ninguém. Joice fica à direita, mais afastada dele, com um espaço claro de mesa e de parede entre os dois; o corpo dela está de frente para a câmera e ela OLHA DIRETO PARA NÓS, com expressão neutra e atenta, boca fechada, sem sorriso sedutor, sem inclinar a cabeça e SEM a mão no queixo ou no rosto. Uma das mãos dela empurra o tubo de cola sobre a mesa na direção da câmera, oferecendo a cola a quem joga; a outra segura uma flor de papel vermelha pousada na mesa. Ela não olha para Guto. No centro da mesa, a cartolina amarela virada para nós, vazia. MANTENHA a identidade exata: Joice com rosto adulto, olhos amendoados castanhos, lábios da mesma cor e forma, cabelo preto cacheado preso no alto e solto, argolas, colar de coração, cardigã verde de tranças e camiseta creme; Guto com dreads curtos, cavanhaque, brinco e camiseta amarela listrada. Cabeças inteiras dentro do quadro, com folga acima; rostos na metade de cima da imagem. Mãos com cinco dedos. Não mostre mãos nem corpo de quem joga. Sem texto, sem letras, sem outra pessoa.",
+  "destino": "versão corrigida em j11_rosto"
+ },
+ {
+  "id": "camisas",
+  "candidatas": 2,
+  "refs": [
+   "game/images/cgs/favor_camisas.png",
+   "game/images/characters/joice/fita_neutral.png",
+   "game/images/characters/copa_danilo/camisa_maos.png"
+  ],
+  "prompt": "Refaça a imagem 1, ilustração 16:9 de visual novel (cel shading, contorno escuro limpo), do ponto de vista de QUEM JOGA, que conversa com os dois e não aparece. As imagens 2 e 3 são as personagens Joice e Danilo, para identidade. Mesmo ateliê de mercado coberto de tarde, com a máquina de costura, a arara de camisas vinho e o espelho. MUDE A COMPOSIÇÃO E O TOM: a cena é sobre Danilo e a camisa do irmão, sem clima de romance. Danilo está em primeiro plano, à esquerda do centro, de frente para nós, segurando pelos ombros a camisa vinho de gola creme e olhando para ela, sério e um pouco sem graça. Joice está MAIS ATRÁS e bem à direita, do outro lado de uma mesa de corte de madeira, longe dele, em escala menor pela distância, com a fita métrica amarela no pescoço, as duas mãos apoiadas num tecido vinho estendido na mesa, interrompendo o corte para nos ouvir: corpo de frente para a câmera e olhar DIRETO PARA NÓS, expressão neutra e atenta, boca fechada, sem sorriso, sem inclinar a cabeça. Ela não olha para Danilo e não o toca. MANTENHA a identidade exata: Joice com rosto adulto, olhos amendoados castanhos, lábios da mesma cor e forma, cabelo preto cacheado longo, argolas, colar de coração, jaqueta jeans grafite, blusa marrom; Danilo com cabelo crespo curto grisalho-escuro, regata coral e bolsa cinza atravessada. Cabeças inteiras dentro do quadro, com folga acima; rostos na metade de cima da imagem. Mãos com cinco dedos. Sem mãos nem corpo de quem joga. A camisa sem número e sem letras. Sem texto, sem outra pessoa.",
+  "destino": "versão corrigida em camisas_rosto"
+ },
+ {
+  "id": "conta",
+  "candidatas": 2,
+  "refs": [
+   "game/images/cgs/favor_conta_sopa.png",
+   "game/images/characters/joice/campus_neutral.png",
+   "game/images/characters/favor_guto/mesa_thinking.png"
+  ],
+  "prompt": "Refaça a imagem 1, ilustração 16:9 de visual novel (cel shading, contorno escuro limpo), do ponto de vista de QUEM JOGA, que está sentado à mesa, do lado de cá, e não aparece. As imagens 2 e 3 são as personagens Joice e Guto, para identidade. Mesma cozinha de república de tarde, com janela, armários verdes, geladeira e prateleiras; mesma mesa de madeira com a cesta de pães no meio. MUDE A COMPOSIÇÃO E O TOM: três amigos conferem uma conta, sem clima de romance. Guto está sentado à esquerda, de frente para nós, olhando para a própria folha de contas, sem graça, com um lápis na mão e a tigela de sopa ao lado. Joice está sentada na outra ponta da mesa, à direita, bem afastada dele, com a cesta de pães e um espaço largo entre os dois; costas retas, corpo de frente para a câmera e olhar DIRETO PARA NÓS, expressão neutra e atenta, boca fechada, como quem espera a nossa resposta; uma das mãos vira para a câmera uma folha de papel com rabiscos ilegíveis, a outra pousa na mesa. Ela não se inclina para Guto, não olha para ele e não o toca. MANTENHA a identidade exata: Joice com rosto adulto, olhos amendoados castanhos, lábios da mesma cor e forma, cabelo preto cacheado longo, argolas, colar de coração, jaqueta jeans grafite, blusa marrom; Guto com dreads curtos, cavanhaque, brinco e camiseta amarela listrada. Rostos na metade de cima da imagem, cabeças inteiras com folga acima. Mãos com cinco dedos. Sem mãos nem corpo de quem joga. Sem texto legível, sem outra pessoa.",
+  "destino": "versão corrigida em conta_rosto"
+ },
+ {
+  "id": "plaquinha",
+  "candidatas": 2,
+  "refs": [
+   "game/images/cgs/favor_plaquinha.png",
+   "game/images/characters/joice/fita_neutral.png",
+   "game/images/characters/bento/neutral.png"
+  ],
+  "prompt": "Refaça a imagem 1, ilustração 16:9 de visual novel (cel shading, contorno escuro limpo), do ponto de vista de QUEM JOGA, que está agachado na sala, do lado de cá, e não aparece. As imagens 2 e 3 são as personagens Joice e Bento, para identidade. Mesma sala do centro comunitário de tarde, com portão aberto, janelas em arco, mesas e cadeiras coloridas ao fundo, piso de lajotas. MUDE A COMPOSIÇÃO E O TOM: o centro da cena é o cachorro, sem clima de romance entre as duas pessoas. O cachorro caramelo Pingo está deitado no meio, em primeiro plano, olhando para nós com um olho só aberto, com um cadarço azul no pescoço. Bento está sentado no chão à esquerda, de pernas cruzadas, com a mão no dorso do cachorro e olhando só para ele, preocupado. Joice está ajoelhada à direita, junto da cabeça do cachorro, separada de Bento por todo o corpo do animal; segura a fita métrica amarela em volta do pescoço de Pingo e levanta o rosto PARA NÓS, olhando direto para a câmera, expressão neutra e atenta, boca fechada, como quem espera que a gente anote a medida. Ela não olha para Bento e não o toca; Bento não olha para ela. MANTENHA a identidade exata: Joice com rosto adulto, olhos amendoados castanhos, lábios da mesma cor e forma, cabelo preto cacheado longo, argolas, colar de coração, jaqueta jeans grafite, blusa marrom, jeans e tênis claros; Bento com cabelo raspado, óculos redondos, camisa coral aberta sobre camiseta vinho, bermuda verde. Rostos na metade de cima da imagem, cabeças inteiras com folga acima. Mãos com cinco dedos. Sem mãos nem corpo de quem joga. Sem texto, sem outra pessoa.",
+  "destino": "favor_plaquinha"
+ },
+ {
+  "id": "mesa_conta_neutral",
+  "candidatas": 2,
+  "refs": [
+   "game/images/characters/joice/mesa_caring.png",
+   "game/images/characters/joice/campus_neutral.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, a personagem Joice sentada atrás de uma mesa que não é desenhada (a figura termina na cintura). Mude SOMENTE os braços e a expressão: ela NÃO apoia mais o queixo nem o rosto na mão, e o lápis some. Costas retas, cabeça reta, sem inclinar. As duas mãos seguram, na altura do peito, uma folha de papel creme lisa, vista por trás, sem nada escrito. O rosto está de frente para nós e ela olha DIRETO PARA A CÂMERA, com expressão neutra e atenta de quem escuta uma amiga ou um amigo: sobrancelhas relaxadas, boca fechada em repouso, sem sorriso sedutor. MANTENHA IGUAL a imagem 1: a figura no mesmo lugar e no mesmo tamanho dentro da folha, terminando na mesma altura, o rosto adulto delicado, as sobrancelhas finas, os olhos amendoados castanhos com cílios, os lábios com a mesma cor e forma, os cachos finos com fios de brilho cinza, as argolas, o colar de coração, a jaqueta jeans grafite, a blusa marrom, o jeans, as unhas e o contorno fino. A imagem 2 é a mesma personagem de pé, para conferir rosto e proporção. Duas mãos, cinco dedos em cada. Fundo inteiro magenta puro e liso #FF00FF, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536.",
+  "destino": "joice/mesa_conta_neutral"
+ },
+ {
+  "id": "j11_rosto",
+  "candidatas": 2,
+  "refs": [
+   "arte/j11/out.png",
+   "refs/rosto_casa.png",
+   "game/images/cgs/j11.png"
+  ],
+  "prompt": "EDIÇÃO mínima da imagem 1, ilustração 16:9 de visual novel. Mude SOMENTE O ROSTO de Joice, a moça à direita, para que seja a MESMA pessoa da imagem 2 (o rosto dela em detalhe) e da imagem 3: rosto mais curto e arredondado, queixo suave, sobrancelhas mais finas e relaxadas, olhos castanhos amendoados de tamanho natural, nariz pequeno em traço curto, lábios com a cor e a forma da imagem 2. Ela continua de frente, cabeça reta, olhando DIRETO PARA A CÂMERA, com expressão neutra e gentil de quem oferece ajuda: boca fechada em repouso, sem cara de brava, sem sorriso sedutor. TODO O RESTO fica igual, traço por traço: Guto recortando o papel, os corpos, os cabelos, as roupas, a cola, a flor, a cartolina amarela, a cozinha, a luz e o enquadramento. Sem texto.",
+  "destino": "j11"
+ },
+ {
+  "id": "mesa_conta_positive",
+  "candidatas": 1,
+  "refs": [
+   "arte/mesa_conta_neutral/candidata-2/out.png",
+   "game/images/characters/joice/campus_neutral.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, a personagem Joice atrás de uma mesa que não é desenhada. Mude SOMENTE a expressão do rosto: sorriso leve e amigável de boca fechada, cantos da boca um pouco para cima, sobrancelhas relaxadas, olhando DIRETO PARA A CÂMERA; simpática com quem está na frente, sem malícia e sem piscar. Lábios com a mesma cor, forma e largura. TODO O RESTO fica igual, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da folha, a cabeça reta, o cabelo, as mãos, a folha creme, a jaqueta, o colar, o contorno fino e as cores. A imagem 2 serve só para conferir o rosto. Fundo inteiro magenta puro e liso #FF00FF, sem halo. Sem texto. Imagem vertical 1024x1536.",
+  "destino": "joice/mesa_conta_positive"
+ },
+ {
+  "id": "conta_rosto",
+  "candidatas": 2,
+  "refs": [
+   "arte/conta/candidata-2/out.png",
+   "refs/rosto_mesa.png"
+  ],
+  "prompt": "EDIÇÃO mínima da imagem 1, ilustração 16:9 de visual novel. Mude SOMENTE O ROSTO de Joice, a moça à direita, para que seja a MESMA pessoa da imagem 2 (o rosto dela em detalhe): rosto mais curto e arredondado, queixo suave, sobrancelhas mais finas, retas e relaxadas, olhos castanhos amendoados bem abertos, nariz pequeno em traço curto, lábios com a cor e a forma da imagem 2. Ela continua de frente, cabeça reta, olhando DIRETO PARA A CÂMERA, com expressão neutra e atenta: boca fechada em repouso, sem cara de brava, sem sorriso sedutor. TODO O RESTO fica igual, traço por traço: Guto lendo a folha, os corpos, os cabelos, as roupas, as folhas rabiscadas, as tigelas, a cesta de pães, a mesa, a cozinha, a luz e o enquadramento. Sem texto.",
+  "destino": "favor_conta_sopa"
+ },
+ {
+  "id": "camisas_rosto",
+  "candidatas": 2,
+  "refs": [
+   "arte/camisas/out.png",
+   "refs/rosto_mesa.png"
+  ],
+  "prompt": "EDIÇÃO mínima da imagem 1, ilustração 16:9 de visual novel. Mude SOMENTE O ROSTO de Joice, a moça à direita, atrás da mesa de corte, para que seja a MESMA pessoa da imagem 2 (o rosto dela em detalhe): rosto mais curto e arredondado, queixo suave, sobrancelhas mais finas, retas e relaxadas, olhos castanhos amendoados, nariz pequeno em traço curto, lábios com a cor e a forma da imagem 2. O rosto dela continua do mesmo tamanho pequeno, de frente, cabeça reta, olhando DIRETO PARA A CÂMERA, com expressão neutra e atenta de quem escuta: boca fechada em repouso, sem cara de brava, sem sorriso sedutor. TODO O RESTO fica igual, traço por traço: Danilo segurando a camisa, os corpos, os cabelos, as roupas, a fita métrica, a mesa, a arara, a máquina, o espelho, o mercado, a luz e o enquadramento. Sem texto.",
+  "destino": "favor_camisas"
+ },
+ {
+  "id": "conta_noite",
+  "candidatas": 1,
+  "refs": [
+   "arte/conta_rosto/out.png",
+   "game/images/cgs/favor_conta_sopa_noite.png"
+  ],
+  "prompt": "EDIÇÃO DE LUZ da imagem 1, ilustração 16:9 de visual novel: a MESMA cena, agora À NOITE. A imagem 2 é outra ilustração do mesmo lugar à noite e serve só para copiar a luz e as cores: céu escuro na janela, sem raios de sol na mesa, luz quente das lâmpadas da cozinha. Não copie as pessoas nem as poses da imagem 2. TODO O DESENHO da imagem 1 fica igual, traço por traço: Guto lendo a folha e Joice mostrando a dela, os rostos, as expressões, a direção dos olhares, os corpos, as mãos, os cabelos, as roupas, os objetos e o enquadramento. Joice continua olhando DIRETO PARA A CÂMERA, com a boca fechada e expressão neutra. Rostos bem legíveis, sem escurecer demais. Sem texto.",
+  "destino": "favor_conta_sopa_noite"
+ },
+ {
+  "id": "camisas_noite",
+  "candidatas": 1,
+  "refs": [
+   "arte/camisas_rosto/out.png",
+   "game/images/cgs/favor_camisas_noite.png"
+  ],
+  "prompt": "EDIÇÃO DE LUZ da imagem 1, ilustração 16:9 de visual novel: a MESMA cena, agora À NOITE. A imagem 2 é outra ilustração do mesmo lugar à noite e serve só para copiar a luz e as cores: escuro lá fora pelas vidraças, sem sol no chão, luz quente da luminária pendente. Não copie as pessoas nem as poses da imagem 2. TODO O DESENHO da imagem 1 fica igual, traço por traço: Danilo segurando a camisa e Joice atrás da mesa de corte, os rostos, as expressões, a direção dos olhares, os corpos, as mãos, os cabelos, as roupas, os objetos e o enquadramento. Joice continua olhando DIRETO PARA A CÂMERA, com a boca fechada e expressão neutra. Rostos bem legíveis, sem escurecer demais. Sem texto.",
+  "destino": "favor_camisas_noite"
+ },
+ {
+  "id": "plaquinha_noite",
+  "candidatas": 1,
+  "refs": [
+   "arte/plaquinha/out.png",
+   "game/images/cgs/favor_plaquinha_noite.png"
+  ],
+  "prompt": "EDIÇÃO DE LUZ da imagem 1, ilustração 16:9 de visual novel: a MESMA cena, agora À NOITE. A imagem 2 é outra ilustração do mesmo lugar à noite e serve só para copiar a luz e as cores: escuro lá fora, sem sol, luz quente das luminárias. Não copie as pessoas nem as poses da imagem 2. TODO O DESENHO da imagem 1 fica igual, traço por traço: Bento olhando para o cachorro Pingo e Joice ao lado, os rostos, as expressões, a direção dos olhares, os corpos, as mãos, os cabelos, as roupas, os objetos e o enquadramento. Joice continua olhando DIRETO PARA A CÂMERA, com a boca fechada e expressão neutra. Rostos bem legíveis, sem escurecer demais. Sem texto.",
+  "destino": "favor_plaquinha_noite"
+ },
+ {
+  "id": "rostos-mesa-conta",
+  "destino": "rostos/joice__mesa_conta_*",
+  "refs": [
+   "tools/rostos/folha.py"
+  ],
+  "prompt": "Edite a imagem anexada: uma folha 1024x1536 com cabeças de personagens de visual novel numa grade de 2 colunas por 3 linhas, uma cabeça por célula de 512x512. Em CADA cabeça mude SOMENTE duas coisas: (1) os dois olhos fechados naturalmente, como no meio de um piscar: pálpebra lisa na cor da pele e um traço escuro curvo de cílios na altura da pálpebra de baixo, sem íris nem branco do olho; (2) a boca: a boca entreaberta de quem está falando, no meio de uma sílaba numa conversa calma, COM OS DOIS LÁBIOS DESENHADOS: o lábio de cima e o lábio de baixo continuam cheios, com a mesma cor de batom, o mesmo brilho, a mesma espessura e a mesma largura que têm na imagem, contornando a abertura inteira. Eles só se afastam um pouco. A abertura é pequena; dentro dela, vinho médio (nunca preto) com a ponta dos dentes de cima e um pouco da língua rosada. O ar do rosto é o mesmo: quem está sério, pensativo ou preocupado continua assim, com os cantos da boca como estavam, sem virar sorriso; quem sorri continua sorrindo, na mesma posição da boca original. Barba, bigode, óculos, mão no queixo e brincos ficam exatamente como estão, por cima ou em volta. Sobrancelhas, nariz, contorno do rosto, cabelo, orelhas, roupa, fundo cinza liso e linhas da grade idênticos: mesma posição, mesmo tamanho, mesmas cores e mesmo traço de cada cabeça dentro da sua célula. Não recentre, não redimensione, não acrescente halo, contorno claro, sombra ou texto. Células vazias continuam vazias. Saída em 1024x1536."
+ }
+]

@@ -499,8 +499,19 @@ testsuite temas_restantes:
                 advance until "Eu sou o Guto"
                 pause 0.6
                 screenshot rw_insp.cap("cartaz_cena_0_apresentacao")
+            # Guto e quem joga começam sozinhos; Joice só entra depois de ser chamada.
+            advance until screen "choice"
+            assert eval renpy.showing("favor_guto") and not renpy.showing("joice")
+            click "Está bonito. E essa folha"
+            advance until screen "choice"
+            assert eval not renpy.showing("joice")
+            screenshot rw_insp.cap("cartaz_cena_1_sozinhos")
+            click "Chamar Joice"
+            advance until screen "choice"
+            click "Joice, este é o Guto"
             advance until "Está bonito, Guto"
             pause 0.8
+            assert eval guto_joice_apresentados and renpy.get_attributes("joice") == ("casa_neutral",)
             screenshot rw_insp.cap("cartaz_cena_1")
             advance until screen "choice"
             if eval rota == "saude":
@@ -512,7 +523,7 @@ testsuite temas_restantes:
             screenshot rw_insp.cap("cartaz_cena_2_ilustracao")
             advance until screen "mj_tela"
             click id "mj_pular"
-            advance until "Os dois terminam sozinhos"
+            advance until "Guto cola o que falta"
         else:
             click "Responder que hoje"
         advance until "Fim do trecho."

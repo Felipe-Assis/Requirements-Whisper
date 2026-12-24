@@ -92,6 +92,20 @@ testsuite g1_planos:
         assert eval tuple(renpy.get_attributes("bg") or ()) == rw_g1_antes and not cam_ativo
         assert eval not any(renpy.showing(t) for t in FAVORES_TAGS_CENA)
 
+    testcase joice_no_assento_em_save_antigo:
+        python hide:
+            store.im_semana_atual, store.im_local, store.joice_lugar = 5, "joice_casa", "sofa"
+            renpy.scene()
+            renpy.show("bg joice_sofa_vela")
+            renpy.show("joice desenha_neutral", at_list=[planos_pessoa(720, 873, 0.62), jc_na_vela])
+            assert joice_sofa_save_antigo in config.start_interact_callbacks
+            joice_sofa_save_antigo()
+            lugares = renpy.get_at_list("joice", layer="master")
+            assert len(lugares) == 2 and lugares[0].context.context == {"x": 700, "y": 668, "z": 0.49}
+            assert renpy.get_attributes("joice") == ("desenha_neutral",)
+            joice_sentar()
+            renpy.hide("joice")
+
     testcase joice_sentada:
         parameter caso = [(2, "joice_cafe", "cafe", "Agora me conta"), (3, "joice_casa", "tapete", "Estou tentando fazer uma pe"),
                           (5, "joice_casa", "sofa", "Não quero passar esse"), (6, "joice_casa", "tapete", "Eu tinha medo de simplificar")]

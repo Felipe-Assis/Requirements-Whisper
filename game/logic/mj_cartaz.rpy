@@ -245,7 +245,7 @@ init python:
         "var": "mj_cartaz", "nova": cart_nova, "crit": cart_crit, "dica": cart_dica, "solta": cart_solta, "toca": cart_clica, "clica": cart_clica,
         "comeca": cart_comeca, "colar": cart_colar, "mover": cart_mover, "girar": cart_girar, "crescer": cart_crescer, "tirar": cart_tirar,
         "pintar": cart_pintar, "pendurar": cart_pendurar, "fim": cart_fim, "registra": cart_registra,
-        "decisao": None, "ajudante": ("joice casa_thinking", NOME_JOICE), "sair": _("Deixar com os dois"),
+        "decisao": None, "ajudante": ("joice casa_neutral", NOME_JOICE), "sair": _("Deixar que Guto termine"),
         "abre": {"pose": "favor_guto explicando", "onde": _("Cozinha da república, à noite."), "titulo": _("O cartaz da sopa"),
-                 "historia": _("Guto pediu a uma IA um cartaz com flores do jeito da Joice. Ficou bonito, mas ela reconheceu o próprio traço e não viu o próprio nome. Agora os dois vão refazer à mão."),
+                 "historia": _("Guto pediu a uma IA flores iguais às do desenho que Joice deu a você. Ficou bonito, mas ela reconheceu o próprio traço e não viu o próprio nome. Agora vocês três vão refazer à mão."),
                  "faca": _("O texto já está escrito. Você cola os recortes em volta e pendura. O lugar e a cor são gosto seu. O que não pode faltar está na lista.")}}
