@@ -141,3 +141,5 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - `guia-visual` (`8c221480`): a página usa as fotos novas do cartaz, da lanterna, da conta, das camisas e da plaquinha, e não aponta mais para arquivos fora do repositório.
 - `audio-identidade` (`373421d4`): alarme mais baixo, sons da mochila e da porta, um som por gesto nos jogos da colagem, do fio e do celular, e 66 bancos de interjeições. As amostras de música ficaram fora.
 - Espera de 5 s em teste não basta com a máquina ocupada: em `advance until`, usar `timeout 30`. Quando o teste cai, a tela de erro do Ren'Py não fecha sozinha e segura a vaga de jogo; a fila precisa encerrar o processo.
+- `romance-finais` entrou até `9756fddb`: a nota de decisões usa o total de cada rota, o álbum recebe cada final só depois da cena, e a noite do sim fica na tela até a entrega do desenho.
+- Nos guias, as contagens de fala dos cartões do elenco são conferidas com o CSV gerado. Depois de juntar cenas, atualize `integral.html` e rode `tools/check_game_guide.py --check`.

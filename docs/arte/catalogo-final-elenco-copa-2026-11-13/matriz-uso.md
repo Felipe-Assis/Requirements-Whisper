@@ -1379,7 +1379,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/bg/praca_feira_ocupada.png | cenário / praca_campus | bg favor_praca_feira_ocupada, praca_feira_ocupada | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_feira_ocupada_noite.png | cenário / praca_campus | bg favor_praca_feira_ocupada_noite, praca_feira_ocupada_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_manha.png | cenário / praca_campus | bg favor_praca_manha, praca_manha | seletor dinâmico identificado |  |
-| game/images/favores/bg/praca_noite.png | objeto /  | bg favor_praca_noite | seletor dinâmico identificado |  |
+| game/images/favores/bg/praca_noite.png | objeto / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | bg favor_praca_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/praca_tarde.png | cenário / praca_campus | bg favor_praca_noite, bg favor_praca_tarde, praca_tarde | seletor dinâmico identificado |  |
 | game/images/favores/bg/republica_cozinha_noite.png | cenário / republica | bg favor_republica_cozinha_noite, republica_cozinha_noite | seletor dinâmico identificado |  |
 | game/images/favores/bg/republica_cozinha_tarde.png | cenário / republica | bg favor_republica_cozinha, republica_cozinha_tarde | seletor dinâmico identificado |  |

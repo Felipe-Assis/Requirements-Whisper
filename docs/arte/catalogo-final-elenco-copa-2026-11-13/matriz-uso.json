@@ -2180,7 +2180,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 109,
+          "line": 110,
           "scope": "",
           "text": "(\"camisas\", _(\"Posso falar uma coisa? O time do Danilo ficou esperando a lista das camisas. Eu inventei que era suspense.\")),",
           "declaration": false
@@ -3160,7 +3160,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 106,
+          "line": 107,
           "scope": "",
           "text": "(\"campus_avesso\", _(\"Posso falar uma coisa? As fotos do campus ficaram pela metade. Eu passei no banco outro dia e ele estava lá, esperando.\")),",
           "declaration": false
@@ -6331,14 +6331,14 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 207,
+          "line": 205,
           "scope": "",
           "text": "\"j2_cafe\": \"foto_joice\", \"j2_cafe_noite\": \"foto_joice\", \"j3\": \"concurso_joice\",",
           "declaration": false
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 103,
+          "line": 104,
           "scope": "",
           "text": "(\"concurso_joice\", _(\"Posso falar uma coisa? Você tinha ficado de me ajudar a ver a peça andando. Eu acabei vendo sozinha, com o celular apoiado num vaso.\")),",
           "declaration": false
@@ -7463,7 +7463,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 108,
+          "line": 109,
           "scope": "",
           "text": "(\"conta_sopa\", _(\"Posso falar uma coisa? O Guto me perguntou da conta da sopa. Eu disse que você ia voltar. Ele guardou um lugar na mesa, com guardanapo e tudo.\")),",
           "declaration": false
@@ -8463,7 +8463,7 @@
         },
         {
           "path": "game/logic/finais.rpy",
-          "line": 37,
+          "line": 39,
           "scope": "def finais_favores()",
           "text": "return [f for f in FAVORES if f != \"convite_joice\" and favor_estado(f)[\"concluido\"]]",
           "declaration": false
@@ -8491,14 +8491,14 @@
         },
         {
           "path": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 84,
+          "line": 88,
           "scope": "screen encontro_cartao(tamanho, pequeno)",
           "text": "add FAVORES[\"convite_joice\"][\"icone\"]:",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 86,
+          "line": 90,
           "scope": "screen encontro_cartao(tamanho, pequeno)",
           "text": "alt __(FAVORES[\"convite_joice\"][\"alt\"])",
           "declaration": false
@@ -8512,8 +8512,8 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 179,
-          "scope": "label encontro_joice",
+          "line": 316,
+          "scope": "label encontro_sim(roupa, lembrancas)",
           "text": "$ favor_entregar(\"convite_joice\", \"convite_desenho\")",
           "declaration": false
         }
@@ -8545,7 +8545,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 37,
+          "line": 39,
           "scene": "def finais_favores()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8593,7 +8593,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 84,
+          "line": 88,
           "scene": "screen encontro_cartao(tamanho, pequeno)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8605,7 +8605,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 86,
+          "line": 90,
           "scene": "screen encontro_cartao(tamanho, pequeno)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8629,13 +8629,13 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 179,
-          "scene": "label encontro_joice",
+          "line": 316,
+          "scene": "label encontro_sim(roupa, lembrancas)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "if ej_fim == \"namoro\":",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
           "evidence": []
         },
         {
@@ -8747,7 +8747,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 208,
+          "line": 206,
           "scope": "",
           "text": "\"copa_aterro_revisao\": \"copa_aterro\", \"copa_aterro_revisao_noite\": \"copa_aterro\"}",
           "declaration": false
@@ -10170,21 +10170,21 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 206,
+          "line": 204,
           "scope": "",
           "text": "FINAIS_FOTOS_FAVOR = {\"j1_seco\": \"jardim_joice\", \"j1_chuva\": \"jardim_joice\", \"j2_orla\": \"foto_joice\",",
           "declaration": false
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 207,
+          "line": 205,
           "scope": "",
           "text": "\"j2_cafe\": \"foto_joice\", \"j2_cafe_noite\": \"foto_joice\", \"j3\": \"concurso_joice\",",
           "declaration": false
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 107,
+          "line": 108,
           "scope": "",
           "text": "(\"foto_joice\", _(\"Posso falar uma coisa? A gente começou a escolher um retrato meu e não voltou no assunto. A moldura está virada para a parede.\")),",
           "declaration": false
@@ -10268,7 +10268,7 @@
         },
         {
           "path": "game/logic/finais.rpy",
-          "line": 234,
+          "line": 242,
           "scope": "def finais_foto_dados(cid)",
           "text": "semanas, titulo = favor_estado(\"foto_joice\")[\"semanas\"], _(\"O gato do jardim\")",
           "declaration": false
@@ -10827,7 +10827,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 234,
+          "line": 242,
           "scene": "def finais_foto_dados(cid)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -12519,7 +12519,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 147,
+          "line": 148,
           "scope": "",
           "text": "\"mostra\": (_(\"{i}Dois desenhos dela dividem a parede com os de outras pessoas. Ela para a três passos e finge que está lendo a placa.{/i}\"),",
           "declaration": false
@@ -13362,7 +13362,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 105,
+          "line": 106,
           "scope": "",
           "text": "(\"pagina_joice\", _(\"Posso falar uma coisa? A página dos desenhos parou no meio. Eu abro, vejo a foto torta e fecho. Achei que a gente ia terminar.\")),",
           "declaration": false
@@ -13789,7 +13789,7 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 85,
+          "line": 103,
           "scope": "label encontro_joice",
           "text": "$ ej_escolha = finais_txt(ENCONTRO_CORES[favor_estado(\"pagina_joice\")[\"escolhas\"][\"cor_sua\"]])",
           "declaration": false
@@ -14506,7 +14506,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 85,
+          "line": 103,
           "scene": "label encontro_joice",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -14605,7 +14605,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 110,
+          "line": 111,
           "scope": "",
           "text": "(\"plaquinha\", _(\"Posso falar uma coisa? O Pingo ainda está com a coleira sem plaquinha. O Bento escreveu o telefone num papel e colou com fita.\")),",
           "declaration": false
@@ -18021,9 +18021,9 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 104,
+          "line": 105,
           "scope": "",
-          "text": "(\"versoes_joice\", _(\"Posso falar uma coisa? A gente ia testar juntos se a cópia dos desenhos voltava. Eu não testei. Fiquei olhando para o botão.\")),",
+          "text": "(\"versoes_joice\", _(\"Posso falar uma coisa? A gente ia testar se a cópia dos desenhos voltava. Eu não testei. Fiquei olhando para o botão.\")),",
           "declaration": false
         },
         {
@@ -19217,21 +19217,21 @@
         },
         {
           "path": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 63,
-          "scope": "screen encontro_faixa()",
+          "line": 66,
+          "scope": "screen encontro_faixa(disponivel=True)",
           "text": "add \"gui/finais/coracao.png\" xysize (34, 34) yalign 0.5",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 120,
+          "line": 124,
           "scope": "screen encontro_convite(chamada=False)",
           "text": "add \"gui/finais/coracao.png\" xysize (54, 54) yalign 0.5",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 283,
+          "line": 288,
           "scope": "screen retro_quadro_pessoas()",
           "text": "add \"gui/finais/coracao.png\" pos (404, 8) zoom 0.6",
           "declaration": false
@@ -19270,8 +19270,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 63,
-          "scene": "screen encontro_faixa()",
+          "line": 66,
+          "scene": "screen encontro_faixa(disponivel=True)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -19282,7 +19282,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 120,
+          "line": 124,
           "scene": "screen encontro_convite(chamada=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -19294,7 +19294,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 283,
+          "line": 288,
           "scene": "screen retro_quadro_pessoas()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -19322,7 +19322,7 @@
       "references": [
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 358,
+          "line": 363,
           "scope": "screen retro_quadro_ranking()",
           "text": "add Transform(\"gui/finais/faixa.png\", matrixcolor=TintMatrix(r[\"cor\"])) at (retro_abre if retro_movimento() else retro_parado) align (0.5, 0.5)",
           "declaration": false
@@ -19344,7 +19344,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 358,
+          "line": 363,
           "scene": "screen retro_quadro_ranking()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -21322,14 +21322,14 @@
       "references": [
         {
           "path": "game/logic/finais.rpy",
-          "line": 50,
+          "line": 53,
           "scope": "def finais_extras(rota)",
           "text": "ids = [a[\"id\"] for a in conquistas_extra_obtidas(rota) if a[\"id\"] != \"namoro_joice_conq\"]",
           "declaration": false
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 265,
+          "line": 271,
           "scope": "def encontro_etapas_texto()",
           "text": "ROUTES[_rota].setdefault(\"conquistas_extra\", []).append({\"id\": \"namoro_joice_conq\", \"var\": \"namoro_joice_conq\",",
           "declaration": false
@@ -21344,7 +21344,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 50,
+          "line": 53,
           "scene": "def finais_extras(rota)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -21356,7 +21356,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 265,
+          "line": 271,
           "scene": "def encontro_etapas_texto()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -22380,14 +22380,14 @@
       "references": [
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 205,
+          "line": 210,
           "scope": "screen retro_quadro_conquistas()",
           "text": "add Transform(\"gui/finais/medalha.png\", xysize=(118, 118), matrixcolor=TintMatrix(a[\"cor\"]) * BrightnessMatrix(0.08))",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 208,
+          "line": 213,
           "scope": "screen retro_quadro_conquistas()",
           "text": "add Transform(\"gui/finais/medalha.png\", xysize=(118, 118), matrixcolor=TintMatrix(\"#2a343c\"), alpha=0.9)",
           "declaration": false
@@ -22402,7 +22402,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 205,
+          "line": 210,
           "scene": "screen retro_quadro_conquistas()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -22414,7 +22414,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 208,
+          "line": 213,
           "scene": "screen retro_quadro_conquistas()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -22711,7 +22711,7 @@
         },
         {
           "path": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 109,
+          "line": 113,
           "scope": "screen encontro_convite(chamada=False)",
           "text": "key \"game_menu\" action fechar",
           "declaration": false
@@ -22753,14 +22753,14 @@
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 452,
+          "line": 457,
           "scope": "screen resumo_rota(consulta=False, inicio=\"semanas\")",
           "text": "key \"game_menu\" action fechar",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 531,
+          "line": 536,
           "scope": "screen finais_album()",
           "text": "key \"game_menu\" action Hide(\"finais_album\")",
           "declaration": false
@@ -23312,7 +23312,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 109,
+          "line": 113,
           "scene": "screen encontro_convite(chamada=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -23384,7 +23384,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 452,
+          "line": 457,
           "scene": "screen resumo_rota(consulta=False, inicio=\"semanas\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -23396,7 +23396,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 531,
+          "line": 536,
           "scene": "screen finais_album()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -24636,7 +24636,7 @@
         },
         {
           "path": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 109,
+          "line": 113,
           "scope": "screen encontro_convite(chamada=False)",
           "text": "key \"game_menu\" action fechar",
           "declaration": false
@@ -24678,14 +24678,14 @@
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 452,
+          "line": 457,
           "scope": "screen resumo_rota(consulta=False, inicio=\"semanas\")",
           "text": "key \"game_menu\" action fechar",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 531,
+          "line": 536,
           "scope": "screen finais_album()",
           "text": "key \"game_menu\" action Hide(\"finais_album\")",
           "declaration": false
@@ -25249,7 +25249,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 109,
+          "line": 113,
           "scene": "screen encontro_convite(chamada=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25321,7 +25321,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 452,
+          "line": 457,
           "scene": "screen resumo_rota(consulta=False, inicio=\"semanas\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -25333,7 +25333,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 531,
+          "line": 536,
           "scene": "screen finais_album()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -26648,7 +26648,7 @@
         },
         {
           "path": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 109,
+          "line": 113,
           "scope": "screen encontro_convite(chamada=False)",
           "text": "key \"game_menu\" action fechar",
           "declaration": false
@@ -26690,14 +26690,14 @@
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 452,
+          "line": 457,
           "scope": "screen resumo_rota(consulta=False, inicio=\"semanas\")",
           "text": "key \"game_menu\" action fechar",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 531,
+          "line": 536,
           "scope": "screen finais_album()",
           "text": "key \"game_menu\" action Hide(\"finais_album\")",
           "declaration": false
@@ -27261,7 +27261,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 109,
+          "line": 113,
           "scene": "screen encontro_convite(chamada=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27333,7 +27333,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 452,
+          "line": 457,
           "scene": "screen resumo_rota(consulta=False, inicio=\"semanas\")",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -27345,7 +27345,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 531,
+          "line": 536,
           "scene": "screen finais_album()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29591,7 +29591,7 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 311,
+          "line": 344,
           "scope": "label namoro_bom_dia",
           "text": "scene bg quarto_manha",
           "declaration": false
@@ -29721,7 +29721,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 311,
+          "line": 344,
           "scene": "label namoro_bom_dia",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -29915,14 +29915,14 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 38,
-          "scope": "label encontro_oferecer",
+          "line": 49,
+          "scope": "label encontro_oferecer(ultima=False)",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 373,
+          "line": 409,
           "scope": "label namoro_apoio_entrega",
           "text": "scene bg quarto_noite",
           "declaration": false
@@ -30356,8 +30356,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 38,
-          "scene": "label encontro_oferecer",
+          "line": 49,
+          "scene": "label encontro_oferecer(ultima=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -30368,7 +30368,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 373,
+          "line": 409,
           "scene": "label namoro_apoio_entrega",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -34969,14 +34969,14 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 27,
+          "line": 26,
           "scope": "label finais_desfecho",
           "text": "scene bg compasso_escritorio_tarde_ocupado",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 352,
+          "line": 388,
           "scope": "label namoro_equipe",
           "text": "scene bg compasso_escritorio_tarde_ocupado",
           "declaration": false
@@ -35053,7 +35053,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 27,
+          "line": 26,
           "scene": "label finais_desfecho",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -35065,7 +35065,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 352,
+          "line": 388,
           "scene": "label namoro_equipe",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -37324,14 +37324,14 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 21,
+          "line": 20,
           "scope": "label finais_desfecho",
           "text": "scene bg escritorio_interior_tarde_ocupado",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 346,
+          "line": 382,
           "scope": "label namoro_equipe",
           "text": "scene bg escritorio_interior_tarde_ocupado",
           "declaration": false
@@ -37632,7 +37632,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 21,
+          "line": 20,
           "scene": "label finais_desfecho",
           "dialogue": null,
           "route": "fd_rota == \"saude\"",
@@ -37644,7 +37644,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 346,
+          "line": 382,
           "scene": "label namoro_equipe",
           "dialogue": null,
           "route": "ne_rota == \"saude\"",
@@ -38899,7 +38899,7 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 311,
+          "line": 344,
           "scope": "label namoro_bom_dia",
           "text": "scene bg quarto_manha",
           "declaration": false
@@ -39029,7 +39029,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 311,
+          "line": 344,
           "scene": "label namoro_bom_dia",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -44412,14 +44412,14 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 24,
+          "line": 23,
           "scope": "label finais_desfecho",
           "text": "scene bg startup_coworking_tarde",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 349,
+          "line": 385,
           "scope": "label namoro_equipe",
           "text": "scene bg startup_coworking_tarde",
           "declaration": false
@@ -44515,7 +44515,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 24,
+          "line": 23,
           "scene": "label finais_desfecho",
           "dialogue": null,
           "route": "fd_rota == \"startup\"",
@@ -44527,7 +44527,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 349,
+          "line": 385,
           "scene": "label namoro_equipe",
           "dialogue": null,
           "route": "ne_rota == \"startup\"",
@@ -47117,7 +47117,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 191,
+          "line": 189,
           "scope": "",
           "text": "\"c1\": (1, _(\"O SGC na primeira manhã\"), 0),",
           "declaration": false
@@ -47241,7 +47241,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 192,
+          "line": 190,
           "scope": "",
           "text": "\"c2\": (4, _(\"A comemoração da equipe\"), 0),",
           "declaration": false
@@ -47365,7 +47365,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 194,
+          "line": 192,
           "scope": "",
           "text": "\"c3\": (8, _(\"A implantação\"), 0),",
           "declaration": false
@@ -47486,7 +47486,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 193,
+          "line": 191,
           "scope": "",
           "text": "\"c4\": (6, _(\"A manhã do incidente\"), 0),",
           "declaration": false
@@ -47569,7 +47569,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 208,
+          "line": 206,
           "scope": "",
           "text": "\"copa_aterro_revisao\": \"copa_aterro\", \"copa_aterro_revisao_noite\": \"copa_aterro\"}",
           "declaration": false
@@ -47676,7 +47676,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 208,
+          "line": 206,
           "scope": "",
           "text": "\"copa_aterro_revisao\": \"copa_aterro\", \"copa_aterro_revisao_noite\": \"copa_aterro\"}",
           "declaration": false
@@ -48181,22 +48181,22 @@
         },
         {
           "path": "game/logic/finais.rpy",
-          "line": 226,
+          "line": 234,
           "scope": "def finais_foto_dados(cid)",
           "text": "or (cid.startswith(\"encontro_sim\") and e[\"fim\"] == \"namoro\")), None)",
           "declaration": false
         },
         {
           "path": "game/logic/finais.rpy",
-          "line": 228,
+          "line": 236,
           "scope": "def finais_foto_dados(cid)",
           "text": "legenda = _(\"O começo do namoro\") if cid.startswith(\"encontro_sim\") else ENCONTRO_PROGRAMAS[encontro[\"programa\"]][\"titulo\"]",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 277,
-          "scope": "label encontro_sim(roupa)",
+          "line": 298,
+          "scope": "label encontro_sim(roupa, lembrancas)",
           "text": "$ es_cg = {\"celebracao\": \"encontro_sim_cinema\", \"casa\": \"encontro_sim_casa\"}.get(roupa, \"encontro_sim\")",
           "declaration": false
         }
@@ -48216,7 +48216,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 226,
+          "line": 234,
           "scene": "def finais_foto_dados(cid)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -48228,7 +48228,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 228,
+          "line": 236,
           "scene": "def finais_foto_dados(cid)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -48240,8 +48240,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 277,
-          "scene": "label encontro_sim(roupa)",
+          "line": 298,
+          "scene": "label encontro_sim(roupa, lembrancas)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -48295,8 +48295,8 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 277,
-          "scope": "label encontro_sim(roupa)",
+          "line": 298,
+          "scope": "label encontro_sim(roupa, lembrancas)",
           "text": "$ es_cg = {\"celebracao\": \"encontro_sim_cinema\", \"casa\": \"encontro_sim_casa\"}.get(roupa, \"encontro_sim\")",
           "declaration": false
         }
@@ -48316,8 +48316,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 277,
-          "scene": "label encontro_sim(roupa)",
+          "line": 298,
+          "scene": "label encontro_sim(roupa, lembrancas)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -48371,8 +48371,8 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 277,
-          "scope": "label encontro_sim(roupa)",
+          "line": 298,
+          "scope": "label encontro_sim(roupa, lembrancas)",
           "text": "$ es_cg = {\"celebracao\": \"encontro_sim_cinema\", \"casa\": \"encontro_sim_casa\"}.get(roupa, \"encontro_sim\")",
           "declaration": false
         }
@@ -48392,8 +48392,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 277,
-          "scene": "label encontro_sim(roupa)",
+          "line": 298,
+          "scene": "label encontro_sim(roupa, lembrancas)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -48447,7 +48447,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 202,
+          "line": 200,
           "scope": "",
           "text": "\"encontro_sonia\": (7, _(\"Uma conversa com [NOME_SAUDE_NPC_RECEPCAO]\"), 2),",
           "declaration": false
@@ -51421,7 +51421,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 201,
+          "line": 199,
           "scope": "",
           "text": "\"j10_praia\": (7, _(\"O passeio com [NOME_JOICE]\"), 1),",
           "declaration": false
@@ -51549,7 +51549,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 200,
+          "line": 198,
           "scope": "",
           "text": "\"j11\": (6, _(\"O cartaz da sopa\"), 1),",
           "declaration": false
@@ -51635,7 +51635,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 206,
+          "line": 204,
           "scope": "",
           "text": "FINAIS_FOTOS_FAVOR = {\"j1_seco\": \"jardim_joice\", \"j1_chuva\": \"jardim_joice\", \"j2_orla\": \"foto_joice\",",
           "declaration": false
@@ -51740,7 +51740,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 206,
+          "line": 204,
           "scope": "",
           "text": "FINAIS_FOTOS_FAVOR = {\"j1_seco\": \"jardim_joice\", \"j1_chuva\": \"jardim_joice\", \"j2_orla\": \"foto_joice\",",
           "declaration": false
@@ -51845,7 +51845,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 207,
+          "line": 205,
           "scope": "",
           "text": "\"j2_cafe\": \"foto_joice\", \"j2_cafe_noite\": \"foto_joice\", \"j3\": \"concurso_joice\",",
           "declaration": false
@@ -51995,7 +51995,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 207,
+          "line": 205,
           "scope": "",
           "text": "\"j2_cafe\": \"foto_joice\", \"j2_cafe_noite\": \"foto_joice\", \"j3\": \"concurso_joice\",",
           "declaration": false
@@ -52145,7 +52145,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 206,
+          "line": 204,
           "scope": "",
           "text": "FINAIS_FOTOS_FAVOR = {\"j1_seco\": \"jardim_joice\", \"j1_chuva\": \"jardim_joice\", \"j2_orla\": \"foto_joice\",",
           "declaration": false
@@ -52295,7 +52295,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 207,
+          "line": 205,
           "scope": "",
           "text": "\"j2_cafe\": \"foto_joice\", \"j2_cafe_noite\": \"foto_joice\", \"j3\": \"concurso_joice\",",
           "declaration": false
@@ -52426,7 +52426,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 204,
+          "line": 202,
           "scope": "",
           "text": "\"j5_campus\": (8, _(\"A comemoração com [NOME_JOICE]\"), 1),",
           "declaration": false
@@ -52531,7 +52531,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 203,
+          "line": 201,
           "scope": "",
           "text": "\"j5_casa\": (8, _(\"A comemoração com [NOME_JOICE]\"), 1),",
           "declaration": false
@@ -52636,7 +52636,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 195,
+          "line": 193,
           "scope": "",
           "text": "\"j6_campus\": (1, _(\"[NOME_JOICE], na mesa do campus\"), 1),",
           "declaration": false
@@ -52748,7 +52748,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 196,
+          "line": 194,
           "scope": "",
           "text": "\"j7_casual_preto\": (2, _(\"Um café com [NOME_JOICE]\"), 1),",
           "declaration": false
@@ -52879,7 +52879,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 197,
+          "line": 195,
           "scope": "",
           "text": "\"j8_chuva\": (5, _(\"Chuva na casa de [NOME_JOICE]\"), 1),",
           "declaration": false
@@ -53010,7 +53010,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 198,
+          "line": 196,
           "scope": "",
           "text": "\"j9_casa\": (6, _(\"Os desenhos espalhados\"), 1),",
           "declaration": false
@@ -53141,7 +53141,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 199,
+          "line": 197,
           "scope": "",
           "text": "\"j9_casa_noite\": (6, _(\"Os desenhos espalhados\"), 1),",
           "declaration": false
@@ -53272,7 +53272,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 183,
+          "line": 181,
           "scope": "",
           "text": "\"s1\": (1, _(\"O primeiro dia no prédio do projeto\"), 0),",
           "declaration": false
@@ -53396,7 +53396,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 184,
+          "line": 182,
           "scope": "",
           "text": "\"s4\": (4, _(\"O aniversário surpresa\"), 0),",
           "declaration": false
@@ -53539,7 +53539,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 185,
+          "line": 183,
           "scope": "",
           "text": "\"s6\": (8, _(\"A avaliação final\"), 0),",
           "declaration": false
@@ -53660,7 +53660,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 190,
+          "line": 188,
           "scope": "",
           "text": "\"st_vinicius_palco\": (8, _(\"[NOME_ST_CEO] no palco\"), 2),",
           "declaration": false
@@ -53746,7 +53746,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 182,
+          "line": 180,
           "scope": "",
           "text": "\"t1\": (1, _(\"A manhã em que tudo começou\"), 1),",
           "declaration": false
@@ -54003,7 +54003,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 186,
+          "line": 184,
           "scope": "",
           "text": "\"u1\": (1, _(\"A chegada ao casarão\"), 0),",
           "declaration": false
@@ -54127,7 +54127,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 187,
+          "line": 185,
           "scope": "",
           "text": "\"u2\": (2, _(\"A entrevista com estudantes\"), 0),",
           "declaration": false
@@ -54251,7 +54251,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 189,
+          "line": 187,
           "scope": "",
           "text": "\"u5\": (8, _(\"O lançamento\"), 0),",
           "declaration": false
@@ -54372,7 +54372,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 188,
+          "line": 186,
           "scope": "",
           "text": "\"u6\": (6, _(\"As duas noites do [NOME_ST_CEO]\"), 0),",
           "declaration": false
@@ -56098,21 +56098,21 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 22,
+          "line": 21,
           "scope": "label finais_desfecho",
           "text": "show developer_requirements neutral at sa_lugar(right_zoom)",
           "declaration": false
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 25,
+          "line": 24,
           "scope": "label finais_desfecho",
           "text": "show st_mentora neutral at st_lugar(\"perto\")",
           "declaration": false
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 28,
+          "line": 27,
           "scope": "label finais_desfecho",
           "text": "show co_mentora neutral at corp_pos(1180, 0.62)",
           "declaration": false
@@ -56567,21 +56567,21 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 347,
+          "line": 383,
           "scope": "label namoro_equipe",
           "text": "show developer_requirements neutral at sa_lugar(right_zoom)",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 350,
+          "line": 386,
           "scope": "label namoro_equipe",
           "text": "show st_mentora neutral at st_lugar(\"perto\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 353,
+          "line": 389,
           "scope": "label namoro_equipe",
           "text": "show co_mentora neutral at corp_pos(1180, 0.62)",
           "declaration": false
@@ -62619,7 +62619,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 22,
+          "line": 21,
           "scene": "label finais_desfecho",
           "dialogue": null,
           "route": "fd_rota == \"saude\"",
@@ -62631,7 +62631,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 25,
+          "line": 24,
           "scene": "label finais_desfecho",
           "dialogue": null,
           "route": "fd_rota == \"startup\"",
@@ -62643,7 +62643,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 28,
+          "line": 27,
           "scene": "label finais_desfecho",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -63423,7 +63423,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 347,
+          "line": 383,
           "scene": "label namoro_equipe",
           "dialogue": null,
           "route": "ne_rota == \"saude\"",
@@ -63435,7 +63435,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 350,
+          "line": 386,
           "scene": "label namoro_equipe",
           "dialogue": null,
           "route": "ne_rota == \"startup\"",
@@ -63447,7 +63447,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 353,
+          "line": 389,
           "scene": "label namoro_equipe",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -72155,21 +72155,21 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 92,
+          "line": 94,
           "scope": "label finais_pose_feliz(rota)",
           "text": "show developer_requirements positive",
           "declaration": false
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 94,
+          "line": 96,
           "scope": "label finais_pose_feliz(rota)",
           "text": "show st_mentora positive",
           "declaration": false
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 96,
+          "line": 98,
           "scope": "label finais_pose_feliz(rota)",
           "text": "show co_mentora positive",
           "declaration": false
@@ -74256,7 +74256,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 92,
+          "line": 94,
           "scene": "label finais_pose_feliz(rota)",
           "dialogue": null,
           "route": "rota == \"saude\"",
@@ -74268,7 +74268,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 94,
+          "line": 96,
           "scene": "label finais_pose_feliz(rota)",
           "dialogue": null,
           "route": "rota == \"startup\"",
@@ -74280,7 +74280,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 96,
+          "line": 98,
           "scene": "label finais_pose_feliz(rota)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -88110,35 +88110,35 @@
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 52,
+          "line": 53,
           "scope": "def retro_fundo()",
           "text": "base = foto_montada(*(jc_foto_de(cid) + (1920,)))",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 54,
+          "line": 55,
           "scope": "def retro_fundo()",
           "text": "base = EPI_QUARTO if cid == \"quarto\" else CGS[cid][\"arquivo\"]",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 55,
+          "line": 56,
           "scope": "def retro_fundo()",
           "text": "return Transform(base, fit=\"cover\", xysize=(1920, 1080), blur=26, matrixcolor=BrightnessMatrix(-0.42) * SaturationMatrix(0.7))",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 60,
+          "line": 61,
           "scope": "def retro_foto(cid, largura, altura)",
           "text": "base = EPI_QUARTO if cid == \"quarto\" else cg_composta(cid) if CGS[cid].get(\"monitor\") else CGS[cid][\"arquivo\"]",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 61,
+          "line": 62,
           "scope": "def retro_foto(cid, largura, altura)",
           "text": "return Transform(base, fit=\"cover\", xysize=(largura, altura))",
           "declaration": false
@@ -89249,7 +89249,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 52,
+          "line": 53,
           "scene": "def retro_fundo()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -89261,7 +89261,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 54,
+          "line": 55,
           "scene": "def retro_fundo()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -89273,7 +89273,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 55,
+          "line": 56,
           "scene": "def retro_fundo()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -89285,7 +89285,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 60,
+          "line": 61,
           "scene": "def retro_foto(cid, largura, altura)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -89297,7 +89297,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 61,
+          "line": 62,
           "scene": "def retro_foto(cid, largura, altura)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -91080,7 +91080,7 @@
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 281,
+          "line": 286,
           "scope": "screen retro_quadro_pessoas()",
           "text": "add Transform(AMIGOS_DATA[cid][\"portrait\"], fit=\"contain\", xysize=(237, 196)) align (0.5, 1.0)",
           "declaration": false
@@ -91290,21 +91290,21 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 50,
-          "scope": "label encontro_oferecer",
+          "line": 61,
+          "scope": "label encontro_oferecer(ultima=False)",
           "text": "show joice portrait at retrato_remoto",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 315,
+          "line": 348,
           "scope": "label namoro_bom_dia",
           "text": "show joice portrait at retrato_remoto",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 377,
+          "line": 413,
           "scope": "label namoro_apoio_entrega",
           "text": "show joice portrait at retrato_remoto",
           "declaration": false
@@ -91691,7 +91691,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 281,
+          "line": 286,
           "scene": "screen retro_quadro_pessoas()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -92051,8 +92051,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 50,
-          "scene": "label encontro_oferecer",
+          "line": 61,
+          "scene": "label encontro_oferecer(ultima=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -92063,7 +92063,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 315,
+          "line": 348,
           "scene": "label namoro_bom_dia",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -92075,7 +92075,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 377,
+          "line": 413,
           "scene": "label namoro_apoio_entrega",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -104341,21 +104341,21 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 28,
+          "line": 27,
           "scope": "label finais_desfecho",
           "text": "show co_mentora neutral at corp_pos(1180, 0.62)",
           "declaration": false
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 96,
+          "line": 98,
           "scope": "label finais_pose_feliz(rota)",
           "text": "show co_mentora positive",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 353,
+          "line": 389,
           "scope": "label namoro_equipe",
           "text": "show co_mentora neutral at corp_pos(1180, 0.62)",
           "declaration": false
@@ -104797,7 +104797,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 28,
+          "line": 27,
           "scene": "label finais_desfecho",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -104809,7 +104809,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 96,
+          "line": 98,
           "scene": "label finais_pose_feliz(rota)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -104821,7 +104821,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 353,
+          "line": 389,
           "scene": "label namoro_equipe",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -122644,7 +122644,7 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 92,
+          "line": 94,
           "scope": "label finais_pose_feliz(rota)",
           "text": "show developer_requirements positive",
           "declaration": false
@@ -123555,7 +123555,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 92,
+          "line": 94,
           "scene": "label finais_pose_feliz(rota)",
           "dialogue": null,
           "route": "rota == \"saude\"",
@@ -125176,14 +125176,14 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 22,
+          "line": 21,
           "scope": "label finais_desfecho",
           "text": "show developer_requirements neutral at sa_lugar(right_zoom)",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 347,
+          "line": 383,
           "scope": "label namoro_equipe",
           "text": "show developer_requirements neutral at sa_lugar(right_zoom)",
           "declaration": false
@@ -125302,7 +125302,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 22,
+          "line": 21,
           "scene": "label finais_desfecho",
           "dialogue": null,
           "route": "fd_rota == \"saude\"",
@@ -125314,7 +125314,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 347,
+          "line": 383,
           "scene": "label namoro_equipe",
           "dialogue": null,
           "route": "ne_rota == \"saude\"",
@@ -147011,14 +147011,14 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 134,
+          "line": 136,
           "scope": "label finais_fim_de_tarde(vida)",
           "text": "show joice passeio_positive at g1_pe(980, 0.62)",
           "declaration": false
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 148,
+          "line": 150,
           "scope": "label finais_fim_de_tarde(vida)",
           "text": "show joice passeio_positive at g1_pe(980, 0.62)",
           "declaration": false
@@ -147039,7 +147039,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 134,
+          "line": 136,
           "scene": "label finais_fim_de_tarde(vida)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -147051,7 +147051,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 148,
+          "line": 150,
           "scene": "label finais_fim_de_tarde(vida)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -147256,21 +147256,21 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 50,
-          "scope": "label encontro_oferecer",
+          "line": 61,
+          "scope": "label encontro_oferecer(ultima=False)",
           "text": "show joice portrait at retrato_remoto",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 315,
+          "line": 348,
           "scope": "label namoro_bom_dia",
           "text": "show joice portrait at retrato_remoto",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 377,
+          "line": 413,
           "scope": "label namoro_apoio_entrega",
           "text": "show joice portrait at retrato_remoto",
           "declaration": false
@@ -147495,8 +147495,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 50,
-          "scene": "label encontro_oferecer",
+          "line": 61,
+          "scene": "label encontro_oferecer(ultima=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -147507,7 +147507,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 315,
+          "line": 348,
           "scene": "label namoro_bom_dia",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -147519,7 +147519,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 377,
+          "line": 413,
           "scene": "label namoro_apoio_entrega",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -154353,21 +154353,21 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 25,
+          "line": 24,
           "scope": "label finais_desfecho",
           "text": "show st_mentora neutral at st_lugar(\"perto\")",
           "declaration": false
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 94,
+          "line": 96,
           "scope": "label finais_pose_feliz(rota)",
           "text": "show st_mentora positive",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 350,
+          "line": 386,
           "scope": "label namoro_equipe",
           "text": "show st_mentora neutral at st_lugar(\"perto\")",
           "declaration": false
@@ -154835,7 +154835,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 25,
+          "line": 24,
           "scene": "label finais_desfecho",
           "dialogue": null,
           "route": "fd_rota == \"startup\"",
@@ -154847,7 +154847,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 94,
+          "line": 96,
           "scene": "label finais_pose_feliz(rota)",
           "dialogue": null,
           "route": "rota == \"startup\"",
@@ -154859,7 +154859,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 350,
+          "line": 386,
           "scene": "label namoro_equipe",
           "dialogue": null,
           "route": "ne_rota == \"startup\"",
@@ -174444,14 +174444,14 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 115,
+          "line": 117,
           "scope": "label finais_fim_de_tarde(vida)",
           "text": "show npc_roommate base_positive at center_zoom",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 323,
+          "line": 359,
           "scope": "label namoro_bom_dia",
           "text": "show npc_roommate base_positive at center_zoom",
           "declaration": false
@@ -174473,7 +174473,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 115,
+          "line": 117,
           "scene": "label finais_fim_de_tarde(vida)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -174485,7 +174485,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 323,
+          "line": 359,
           "scene": "label namoro_bom_dia",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -182892,7 +182892,7 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 218,
+          "line": 242,
           "scope": "label encontro_lugar(programa, roupa)",
           "text": "scene bg joice_casa_tarde",
           "declaration": false
@@ -182928,7 +182928,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 218,
+          "line": 242,
           "scene": "label encontro_lugar(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -184825,7 +184825,7 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 81,
+          "line": 99,
           "scope": "label encontro_joice",
           "text": "joice \"Antes de tudo: sua caneta. Eu ando com ela no bolso desde aquele dia. Virou meio amuleto.\"",
           "declaration": false
@@ -185608,7 +185608,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 81,
+          "line": 99,
           "scene": "label encontro_joice",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -186218,14 +186218,14 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 46,
+          "line": 44,
           "scope": "",
-          "text": "\"resumo\": _(\"Vocês dois começam o próximo capítulo no mesmo banco da praça.\"), \"pista\": _(\"Começa com um convite pelo celular.\")},",
+          "text": "\"resumo\": _(\"Você e [NOME_JOICE] começam o próximo capítulo no mesmo banco da praça.\"), \"pista\": _(\"Começa com um convite pelo celular.\")},",
           "declaration": false
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 152,
+          "line": 150,
           "scope": "",
           "text": "\"st_vc_trava\": _(\"a trava da lista no celular\"),",
           "declaration": false
@@ -186386,7 +186386,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 103,
+          "line": 104,
           "scope": "",
           "text": "(\"concurso_joice\", _(\"Posso falar uma coisa? Você tinha ficado de me ajudar a ver a peça andando. Eu acabei vendo sozinha, com o celular apoiado num vaso.\")),",
           "declaration": false
@@ -186435,7 +186435,7 @@
         },
         {
           "path": "game/logic/finais.rpy",
-          "line": 204,
+          "line": 212,
           "scope": "def finais_sugestoes(rota=None)",
           "text": "textos[\"amizades\"] = finais_txt(_(\"Passe mais tempo com {nome}: uma conversa no intervalo ou uma resposta no celular já aproxima.\"), nome=finais_txt(AMIGOS_DATA[distante][\"name\"]))",
           "declaration": false
@@ -186574,6 +186574,13 @@
           "declaration": false
         },
         {
+          "path": "game/logic/namoro.rpy",
+          "line": 247,
+          "scope": "def namoro_mensagem(resposta=None)",
+          "text": "\"\"\"Leva para a conversa do celular a mensagem que Joice acabou de mandar na cena e a resposta do jogador.\"\"\"",
+          "declaration": false
+        },
+        {
           "path": "game/logic/rede.rpy",
           "line": 29,
           "scope": "",
@@ -186666,14 +186673,14 @@
         },
         {
           "path": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 93,
+          "line": 97,
           "scope": "screen encontro_cartao(tamanho, pequeno)",
           "text": "text _(\"Conversas pelo celular, encontros da semana, favores com ela e histórias do estágio que você conta aproximam vocês. É opcional e não muda o projeto.\") style \"nb_documento_meta\" size pequeno",
           "declaration": false
         },
         {
           "path": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 95,
+          "line": 99,
           "scope": "screen encontro_cartao(tamanho, pequeno)",
           "text": "text _(\"Dá para chamar Joice para um encontro pela conversa com ela, no celular. É opcional e não muda o projeto.\") style \"nb_documento_texto\" size tamanho",
           "declaration": false
@@ -187380,42 +187387,42 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 40,
-          "scope": "label encontro_oferecer",
+          "line": 51,
+          "scope": "label encontro_oferecer(ultima=False)",
           "text": "\"{i}A conversa com [NOME_JOICE] está aberta no celular. Você já escreveu e apagou a mesma frase duas vezes.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 57,
-          "scope": "label encontro_oferecer",
+          "line": 78,
+          "scope": "label encontro_adiar(ultima)",
+          "text": "\"{i}Você guarda o celular. O convite fica para depois destas oito semanas.{/i}\"",
+          "declaration": false
+        },
+        {
+          "path": "game/story/favores/22_um_convite.rpy",
+          "line": 80,
+          "scope": "label encontro_adiar(ultima)",
           "text": "\"{i}Você guarda o celular. O convite continua na conversa com ela, para quando der vontade.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 59,
-          "scope": "label encontro_oferecer",
-          "text": "\"{i}Você guarda o celular. O convite continua na conversa com ela, para quando der vontade.{/i}\"",
-          "declaration": false
-        },
-        {
-          "path": "game/story/favores/22_um_convite.rpy",
-          "line": 163,
+          "line": 189,
           "scope": "label encontro_joice",
           "text": "joice \"A gente ainda se conhece pouco fora do celular. Me chama para mais um? Eu escolho a comida, você escolhe o resto.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 313,
+          "line": 346,
           "scope": "label namoro_bom_dia",
           "text": "\"{i}O celular acende antes do despertador.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 326,
+          "line": 362,
           "scope": "label namoro_bom_dia",
           "text": "npc_roommate \"Você está sorrindo para o celular às sete da manhã. Ou é meme, ou é a [NOME_JOICE].\"",
           "declaration": false
@@ -188869,7 +188876,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 204,
+          "line": 212,
           "scene": "def finais_sugestoes(rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -189108,6 +189115,18 @@
         },
         {
           "status": "referencia_estatica",
+          "source": "game/logic/namoro.rpy",
+          "line": 247,
+          "scene": "def namoro_mensagem(resposta=None)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
           "source": "game/logic/rede.rpy",
           "line": 29,
           "scene": "Escopo não resolvido",
@@ -189265,7 +189284,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 93,
+          "line": 97,
           "scene": "screen encontro_cartao(tamanho, pequeno)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -189277,7 +189296,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/encontro_convite.rpy",
-          "line": 95,
+          "line": 99,
           "scene": "screen encontro_cartao(tamanho, pequeno)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -190489,8 +190508,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 40,
-          "scene": "label encontro_oferecer",
+          "line": 51,
+          "scene": "label encontro_oferecer(ultima=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -190501,8 +190520,20 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 57,
-          "scene": "label encontro_oferecer",
+          "line": 78,
+          "scene": "label encontro_adiar(ultima)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "if ultima:",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/favores/22_um_convite.rpy",
+          "line": 80,
+          "scene": "label encontro_adiar(ultima)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -190513,19 +190544,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 59,
-          "scene": "label encontro_oferecer",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/favores/22_um_convite.rpy",
-          "line": 163,
+          "line": 189,
           "scene": "label encontro_joice",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -190537,7 +190556,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 313,
+          "line": 346,
           "scene": "label namoro_bom_dia",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -190549,7 +190568,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 326,
+          "line": 362,
           "scene": "label namoro_bom_dia",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -193586,21 +193605,21 @@
         },
         {
           "path": "game/logic/finais.rpy",
-          "line": 69,
+          "line": 77,
           "scope": "def finais_pontos(rota=None)",
           "text": "\"notebook\": 10.0 * descobertos / total_reg if total_reg else 0.0,",
           "declaration": false
         },
         {
           "path": "game/logic/finais.rpy",
-          "line": 194,
+          "line": 202,
           "scope": "def finais_sugestoes(rota=None)",
           "text": "textos[\"decisoes\"] = finais_txt(_(\"Antes de responder, consulte o notebook e as pistas da semana. Na próxima, comece por {decisao}.\"), decisao=finais_decisao_nome(com[0]))",
           "declaration": false
         },
         {
           "path": "game/logic/finais.rpy",
-          "line": 199,
+          "line": 207,
           "scope": "def finais_sugestoes(rota=None)",
           "text": "textos[\"notebook\"] = finais_txt(_(\"Complete o notebook. Falta, por exemplo, o registro “{titulo}”.\"), titulo=__(faltam[0][\"title\"]))",
           "declaration": false
@@ -193649,7 +193668,7 @@
         },
         {
           "path": "game/logic/namoro.rpy",
-          "line": 250,
+          "line": 256,
           "scope": "def encontro_etapas_texto()",
           "text": "\"\"\"Linhas do cartão no notebook.\"\"\"",
           "declaration": false
@@ -194321,14 +194340,14 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 375,
+          "line": 411,
           "scope": "label namoro_apoio_entrega",
           "text": "\"{i}Falta uma semana para a entrega. A tela do notebook está fechada, e você continua olhando para ela.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 379,
+          "line": 415,
           "scope": "label namoro_apoio_entrega",
           "text": "joice \"(mensagem) Oi, meu bem. Aposto que vc tá encarando o notebook fechado\"",
           "declaration": false
@@ -195166,7 +195185,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 69,
+          "line": 77,
           "scene": "def finais_pontos(rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -195178,7 +195197,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 194,
+          "line": 202,
           "scene": "def finais_sugestoes(rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -195190,7 +195209,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 199,
+          "line": 207,
           "scene": "def finais_sugestoes(rota=None)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -195274,7 +195293,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/namoro.rpy",
-          "line": 250,
+          "line": 256,
           "scene": "def encontro_etapas_texto()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -196426,7 +196445,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 375,
+          "line": 411,
           "scene": "label namoro_apoio_entrega",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -196438,7 +196457,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 379,
+          "line": 415,
           "scene": "label namoro_apoio_entrega",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -200753,7 +200772,7 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 311,
+          "line": 344,
           "scope": "label namoro_bom_dia",
           "text": "scene bg quarto_manha",
           "declaration": false
@@ -200883,7 +200902,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 311,
+          "line": 344,
           "scene": "label namoro_bom_dia",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -201098,14 +201117,14 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 38,
-          "scope": "label encontro_oferecer",
+          "line": 49,
+          "scope": "label encontro_oferecer(ultima=False)",
           "text": "scene bg quarto_noite",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 373,
+          "line": 409,
           "scope": "label namoro_apoio_entrega",
           "text": "scene bg quarto_noite",
           "declaration": false
@@ -201539,8 +201558,8 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 38,
-          "scene": "label encontro_oferecer",
+          "line": 49,
+          "scene": "label encontro_oferecer(ultima=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -201551,7 +201570,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 373,
+          "line": 409,
           "scene": "label namoro_apoio_entrega",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -209508,7 +209527,7 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 215,
+          "line": 239,
           "scope": "label encontro_lugar(programa, roupa)",
           "text": "scene bg favor_cine_foyer",
           "declaration": false
@@ -209649,7 +209668,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 215,
+          "line": 239,
           "scene": "label encontro_lugar(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -209991,7 +210010,7 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 258,
+          "line": 282,
           "scope": "label encontro_atividade(programa, roupa)",
           "text": "scene bg favor_cine_sala_escura",
           "declaration": false
@@ -210036,7 +210055,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 258,
+          "line": 282,
           "scene": "label encontro_atividade(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -211085,7 +211104,7 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 221,
+          "line": 245,
           "scope": "label encontro_lugar(programa, roupa)",
           "text": "scene bg favor_galeria_corredor",
           "declaration": false
@@ -211118,7 +211137,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 221,
+          "line": 245,
           "scene": "label encontro_lugar(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -211206,7 +211225,7 @@
         },
         {
           "path": "game/data/finais.rpy",
-          "line": 206,
+          "line": 204,
           "scope": "",
           "text": "FINAIS_FOTOS_FAVOR = {\"j1_seco\": \"jardim_joice\", \"j1_chuva\": \"jardim_joice\", \"j2_orla\": \"foto_joice\",",
           "declaration": false
@@ -211248,7 +211267,7 @@
         },
         {
           "path": "game/logic/finais.rpy",
-          "line": 233,
+          "line": 241,
           "scope": "def finais_foto_dados(cid)",
           "text": "if fid == \"jardim_joice\":",
           "declaration": false
@@ -211350,7 +211369,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 233,
+          "line": 241,
           "scene": "def finais_foto_dados(cid)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -211964,7 +211983,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 132,
+          "line": 133,
           "scope": "",
           "text": "\"orla_noite\": (_(\"{i}Vocês sentam perto do muro, fora do vento. Ela acende a vela, protege a chama com o caderno e vira a parede de pedra num palco.{/i}\"),",
           "declaration": false
@@ -211985,21 +212004,21 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 211,
+          "line": 235,
           "scope": "label encontro_lugar(programa, roupa)",
           "text": "elif programa == \"orla_noite\":",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 212,
+          "line": 236,
           "scope": "label encontro_lugar(programa, roupa)",
           "text": "scene bg favor_orla_noite",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 233,
+          "line": 257,
           "scope": "label encontro_chegada(programa)",
           "text": "elif programa == \"orla_noite\":",
           "declaration": false
@@ -212032,7 +212051,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 211,
+          "line": 235,
           "scene": "label encontro_lugar(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -212044,7 +212063,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 212,
+          "line": 236,
           "scene": "label encontro_lugar(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -212056,7 +212075,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 233,
+          "line": 257,
           "scene": "label encontro_chegada(programa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -212136,14 +212155,14 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 209,
+          "line": 233,
           "scope": "label encontro_lugar(programa, roupa)",
           "text": "scene bg favor_orla_tarde",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 212,
+          "line": 236,
           "scope": "label encontro_lugar(programa, roupa)",
           "text": "scene bg favor_orla_noite",
           "declaration": false
@@ -212169,7 +212188,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 209,
+          "line": 233,
           "scene": "label encontro_lugar(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -212181,7 +212200,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 212,
+          "line": 236,
           "scene": "label encontro_lugar(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -214135,7 +214154,7 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 204,
+          "line": 227,
           "scope": "label encontro_lugar(programa, roupa)",
           "text": "scene bg favor_praca_manha",
           "declaration": false
@@ -214156,7 +214175,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 204,
+          "line": 227,
           "scene": "label encontro_lugar(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -214190,7 +214209,17 @@
       "aliases": [
         "bg favor_praca_noite"
       ],
-      "localities": [],
+      "localities": [
+        "casa_joice",
+        "casarao",
+        "cineclube",
+        "galeria",
+        "orla",
+        "praca_campus",
+        "predio_projeto",
+        "republica",
+        "torre_vertice"
+      ],
       "kind": "objeto",
       "archived": false,
       "use_status": "seletor dinâmico; alcance descrito",
@@ -214208,6 +214237,13 @@
           "scope": "",
           "text": "\"favor_praca_manha\": (262, 1272), \"favor_praca_tarde\": (262, 1272), \"favor_praca_noite\": (262, 1272),",
           "declaration": false
+        },
+        {
+          "path": "game/story/favores/22_um_convite.rpy",
+          "line": 303,
+          "scope": "label encontro_sim(roupa, lembrancas)",
+          "text": "scene bg favor_praca_noite",
+          "declaration": false
         }
       ],
       "dynamic": [
@@ -214222,6 +214258,18 @@
       "pending": "",
       "decision": "Manter consumidor e condições existentes; correções específicas documentadas.",
       "occurrences": [
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/favores/22_um_convite.rpy",
+          "line": 303,
+          "scene": "label encontro_sim(roupa, lembrancas)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "else:",
+          "evidence": []
+        },
         {
           "status": "referencia_estatica",
           "source": "game/data/favores_historias.rpy",
@@ -214307,16 +214355,23 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 127,
+          "line": 129,
           "scope": "label finais_fim_de_tarde(vida)",
           "text": "scene bg favor_praca_tarde",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 206,
+          "line": 229,
           "scope": "label encontro_lugar(programa, roupa)",
           "text": "scene bg favor_praca_tarde",
+          "declaration": false
+        },
+        {
+          "path": "game/story/favores/22_um_convite.rpy",
+          "line": 303,
+          "scope": "label encontro_sim(roupa, lembrancas)",
+          "text": "scene bg favor_praca_noite",
           "declaration": false
         }
       ],
@@ -214362,7 +214417,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 127,
+          "line": 129,
           "scene": "label finais_fim_de_tarde(vida)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -214374,13 +214429,25 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 206,
+          "line": 229,
           "scene": "label encontro_lugar(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
           "condition": "if programa == \"praca\": / else:",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/favores/22_um_convite.rpy",
+          "line": 303,
+          "scene": "label encontro_sim(roupa, lembrancas)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "else:",
           "evidence": []
         },
         {
@@ -214479,7 +214546,7 @@
         },
         {
           "path": "game/story/epilogue/desfecho.rpy",
-          "line": 109,
+          "line": 111,
           "scope": "label finais_fim_de_tarde(vida)",
           "text": "scene bg favor_republica_cozinha_noite",
           "declaration": false
@@ -214536,7 +214603,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/epilogue/desfecho.rpy",
-          "line": 109,
+          "line": 111,
           "scene": "label finais_fim_de_tarde(vida)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -217369,15 +217436,15 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 179,
-          "scope": "label encontro_joice",
+          "line": 316,
+          "scope": "label encontro_sim(roupa, lembrancas)",
           "text": "$ favor_entregar(\"convite_joice\", \"convite_desenho\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 180,
-          "scope": "label encontro_joice",
+          "line": 317,
+          "scope": "label encontro_sim(roupa, lembrancas)",
           "text": "if favor_item_destino(\"convite_desenho\", \"quarto\"):",
           "declaration": false
         }
@@ -217397,25 +217464,25 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 179,
-          "scene": "label encontro_joice",
+          "line": 316,
+          "scene": "label encontro_sim(roupa, lembrancas)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "if ej_fim == \"namoro\":",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
           "evidence": []
         },
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 180,
-          "scene": "label encontro_joice",
+          "line": 317,
+          "scene": "label encontro_sim(roupa, lembrancas)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "if ej_fim == \"namoro\":",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
           "evidence": []
         },
         {
@@ -225861,15 +225928,15 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 181,
-          "scope": "label encontro_joice",
+          "line": 318,
+          "scope": "label encontro_sim(roupa, lembrancas)",
           "text": "\"{i}O desenho vai para a parede do seu quarto. Também dá para levar na mochila.{/i}\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 183,
-          "scope": "label encontro_joice",
+          "line": 320,
+          "scope": "label encontro_sim(roupa, lembrancas)",
           "text": "\"{i}O desenho fica na mochila, entre duas folhas, até sobrar um lugar na parede do quarto.{/i}\"",
           "declaration": false
         },
@@ -226951,25 +227018,25 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 181,
-          "scene": "label encontro_joice",
+          "line": 318,
+          "scene": "label encontro_sim(roupa, lembrancas)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "if ej_fim == \"namoro\": / if favor_item_destino(\"convite_desenho\", \"quarto\"):",
+          "condition": "if favor_item_destino(\"convite_desenho\", \"quarto\"):",
           "evidence": []
         },
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 183,
-          "scene": "label encontro_joice",
+          "line": 320,
+          "scene": "label encontro_sim(roupa, lembrancas)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "if ej_fim == \"namoro\": / else:",
+          "condition": "else:",
           "evidence": []
         },
         {
@@ -228142,7 +228209,7 @@
         },
         {
           "path": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 68,
+          "line": 69,
           "scope": "def retro_icone(a, cena=False)",
           "text": "return a.get(\"icone\") or (\"images/mapa/icones/cafe.png\" if cena else HUD_ROTA_MARCA[current_route()][0])",
           "declaration": false
@@ -228537,7 +228604,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/scripts/mechanics/finais_tela.rpy",
-          "line": 68,
+          "line": 69,
           "scene": "def retro_icone(a, cena=False)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -236006,7 +236073,7 @@
         },
         {
           "path": "game/data/namoro.rpy",
-          "line": 127,
+          "line": 128,
           "scope": "",
           "text": "\"orla\": (_(\"{i}O sol já está baixo. Ela tira a sandália e anda na beira, onde a água quase alcança.{/i}\"),",
           "declaration": false
@@ -236041,21 +236108,21 @@
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 208,
+          "line": 232,
           "scope": "label encontro_lugar(programa, roupa)",
           "text": "elif programa == \"orla\":",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 230,
+          "line": 254,
           "scope": "label encontro_chegada(programa)",
           "text": "elif programa == \"orla\":",
           "declaration": false
         },
         {
           "path": "game/story/favores/22_um_convite.rpy",
-          "line": 234,
+          "line": 258,
           "scope": "label encontro_chegada(programa)",
           "text": "\"{i}A orla à noite tem mais barulho de mar e menos gente. [NOME_JOICE] acena debaixo do poste, como se você pudesse não ver.{/i}\"",
           "declaration": false
@@ -236152,7 +236219,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 208,
+          "line": 232,
           "scene": "label encontro_lugar(programa, roupa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -236164,7 +236231,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 230,
+          "line": 254,
           "scene": "label encontro_chegada(programa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -236176,7 +236243,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/22_um_convite.rpy",
-          "line": 234,
+          "line": 258,
           "scene": "label encontro_chegada(programa)",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -238653,7 +238720,7 @@
         },
         {
           "path": "game/logic/finais.rpy",
-          "line": 14,
+          "line": 15,
           "scope": "",
           "text": "FINAIS_ACOES_PASSEIO = (\"visita_publica\", \"oficina\", \"convivencia\", \"praia_curta\", \"praia_descanso\", \"grupo\")",
           "declaration": false
@@ -238922,7 +238989,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/logic/finais.rpy",
-          "line": 14,
+          "line": 15,
           "scene": "Escopo não resolvido",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
