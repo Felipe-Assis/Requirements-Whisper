@@ -447,7 +447,8 @@ def final():
 def pagina():
     textos = CURADORIA["textos"]
     capa = webp(RAIZ / "game/gui/main_menu_cidade_2026.png", "capa.webp", 1920, 84)
-    menu = "".join(f'<li><a href="#{i}">{n}</a></li>' for i, n in CAPITULOS)
+    menu = '<li><a href="novidades.html">O que há de novo</a></li>'
+    menu += "".join(f'<li><a href="#{i}">{n}</a></li>' for i, n in CAPITULOS)
     corpo = abertura() + campanha() + cidade() + elenco() + joice() + favores() + objetos() + atividades() + final()
     return f'''<!doctype html>
 <!-- Gerado por tools/guia/montar.py. Edite tools/guia/curadoria e gere de novo. -->
@@ -467,7 +468,7 @@ def pagina():
 <main>
 <section class="capa" id="topo">{img(capa, "Joice e Emily conversam numa varanda florida, com a cidade e a baía ao fundo", carregar="eager")}
 <div><h1>The Requirements <span>Whisperer</span></h1><p>{t(textos['capa'])}</p>
-<p class="acoes"><a class="botao" href="#abertura">Começar a história</a> <a class="botao claro" href="{ITCH}">Jogar no navegador</a></p></div></section>
+<p class="acoes"><a class="botao" href="#abertura">Começar a história</a> <a class="botao claro" href="novidades.html">O que há de novo</a> <a class="botao claro" href="{ITCH}">Jogar no navegador</a></p></div></section>
 {corpo}
 </main>
 <footer class="rodape"><p>{t(textos['rodape'])}</p><ul><li><a href="integral.html">Atlas completo</a></li><li><a href="interacoes.html">Interações</a></li>
