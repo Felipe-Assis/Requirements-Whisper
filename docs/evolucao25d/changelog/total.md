@@ -147,3 +147,4 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - `audio-identidade` (`2ecc731d`): cinco temas de favor em três versões; na chegada toca a música do lugar.
 - `rede`: o save guarda o começo da interação. O teste salvava antes de ela fechar e perdia a camada recém-ligada.
 - `finais_telas` às vezes lia o menu recém-clicado como se fosse o próximo. O teste espera o menu sair antes de avançar.
+- `visual-final` entrou até `5cc5710f`: contraplano do quarto na abertura, colega de retorno com olhos e boca vivos, faixa da Aline refeita e rótulos do mapa da rede separados. A ilustração do despertar sai antes da troca de cena, na mesma transição, como pede `tools/test_cgs.py`.

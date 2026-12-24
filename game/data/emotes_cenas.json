@@ -636,6 +636,78 @@
    "emote": "frustracao",
    "text": "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo. Dessa vez eu não liguei. Vim pessoalmente.",
    "reason": "Relata que a VPN voltou a parar o trabalho do tecnico."
+  },
+  {
+   "source": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy:33",
+   "speaker": "developer_ai",
+   "character": "developer_ai",
+   "emote": "preocupacao",
+   "text": "Que bom! E qual você usou? ... Espera. O que você colou lá, exatamente?",
+   "reason": "Pergunta o que foi colado no chat de IA."
+  },
+  {
+   "source": "game/story/rota_startup/st_16b_duas_noites.rpy:23",
+   "speaker": "st_ceo",
+   "character": "st_ceo",
+   "emote": "alegria",
+   "text": "Boa tarde, pessoal! Para tudo rapidinho, que eu preciso mostrar uma coisa. Eu programei!",
+   "reason": "Anuncia que programou o próprio app."
+  },
+  {
+   "source": "game/story/rota_startup/st_16b_duas_noites.rpy:59",
+   "speaker": "st_ceo",
+   "character": "st_ceo",
+   "emote": "surpresa",
+   "text": "Como assim, vendo?",
+   "reason": "Descobre que o telefone dos inscritos está à vista."
+  },
+  {
+   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:47",
+   "speaker": "co_dev",
+   "character": "co_dev",
+   "emote": "preocupacao",
+   "text": "Chegou cedo. Que bom. Olha isso e me diz que eu estou lendo errado.",
+   "reason": "Pede outra leitura do download suspeito."
+  },
+  {
+   "source": "game/story/favores/19_camisas.rpy:328",
+   "speaker": "joice",
+   "character": "joice",
+   "emote": "riso",
+   "text": "A3, grande, número 17. Serviu! Olha só. Uma pessoa inteira dentro de uma linha.",
+   "reason": "Reconhece a pessoa pela linha da tabela."
+  },
+  {
+   "source": "game/story/favores/22_um_convite.rpy:368",
+   "speaker": "npc_roommate",
+   "character": "npc_roommate",
+   "emote": "alegria",
+   "text": "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas.",
+   "reason": "Comemora com o discurso pronto."
+  },
+  {
+   "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:68",
+   "speaker": "developer_test",
+   "character": "developer_test",
+   "emote": "alegria",
+   "text": "Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!",
+   "reason": "Comemora o primeiro bug achado pelo teste."
+  },
+  {
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:102",
+   "speaker": "developer_test",
+   "character": "developer_test",
+   "emote": "riso",
+   "text": "Só não derruba no notebook, hein! (risos)",
+   "reason": "Brinca sobre o café no notebook (risos)."
+  },
+  {
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:226",
+   "speaker": "developer_management",
+   "character": "developer_management",
+   "emote": "alegria",
+   "text": "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda.",
+   "reason": "Anuncia o deploy concluído."
   }
  ]
 }

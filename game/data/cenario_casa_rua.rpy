@@ -10,7 +10,7 @@ init 1 python:
         "limpo": bg_cobrir("images/bg/planos/quarto_manha_limpo.webp", largura=1672, altura=941),
         "chega": (0.0, 0.0, 1.16),
     }
-    # O quarto visto por trás da cabeceira: perspectiva alternativa, fora das cenas por enquanto.
+    # O quarto visto por trás da cabeceira: contraplano da abertura (scene_1_quarto).
     CENARIO_FRENTE["quarto_manha_cabeceira"] = {
         "arquivo": "images/frente/quarto_manha_cabeceira.webp", "perto": 320.0, "desfoque": 0.0,
         "meio": "images/frente/quarto_manha_cabeceira_meio.webp", "meio_perto": -150.0,

@@ -567,8 +567,8 @@ narracao;narracao;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_corporati
 narracao;narracao;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_saude;2;39, 42
 narracao;narracao;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_startup;2;55, 56
 narracao;narracao;game/scripts/mechanics/universidade.rpy;universidade_aula_aberta;6;114, 121, 125, 128, 130, 132
-narracao;narracao;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto;33;13, 17, 25, 28, 35, 38, 45, 47, 53, 62, 66, 81, 87, 100, 107, 108, 109, 110, 112, 113, 114, 116, 117, 118, 123, 127, 129, 132, 136, 142, 147, 151, 155
-narracao;narracao;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto_vaga_legado;10;187, 188, 189, 190, 193, 194, 195, 198, 199, 200
+narracao;narracao;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto;33;13, 17, 34, 37, 44, 47, 54, 56, 62, 71, 75, 90, 96, 109, 116, 117, 118, 119, 121, 122, 123, 125, 126, 127, 132, 136, 138, 141, 145, 151, 156, 160, 164
+narracao;narracao;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto_vaga_legado;10;196, 197, 198, 199, 202, 203, 204, 207, 208, 209
 narracao;narracao;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;6;8, 17, 34, 142, 144, 145
 narracao;narracao;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;5;11, 16, 142, 143, 172
 narracao;narracao;game/story/act1_descoberta/scene_4_retorno_casa.rpy;scene_4_retorno_casa;18;7, 18, 19, 33, 40, 52, 59, 64, 69, 74, 83, 89, 90, 91, 94, 95, 101, 108
@@ -623,7 +623,7 @@ narracao;narracao;game/story/favores/09_foto_joice.rpy;favor_jardim_joice_cena;4
 narracao;narracao;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;4;13, 14, 21, 139
 narracao;narracao;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;6;17, 23, 63, 75, 95, 121
 narracao;narracao;game/story/favores/12_academia.rpy;favor_historia_academia;6;21, 29, 78, 112, 118, 122
-narracao;narracao;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;9;15, 16, 22, 37, 49, 74, 86, 129, 141
+narracao;narracao;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;9;14, 16, 22, 37, 49, 74, 86, 129, 141
 narracao;narracao;game/story/favores/14_animais.rpy;favor_historia_animais_cena;6;35, 52, 132, 143, 147, 151
 narracao;narracao;game/story/favores/15_epilogo.rpy;favores_historias_epilogo;5;23, 33, 40, 42, 44
 narracao;narracao;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;9;39, 40, 58, 59, 80, 85, 92, 107, 116
@@ -1063,8 +1063,8 @@ npc_roommate;Character;game/story/momentos_curtos.rpy;momento_mudei_de_numero;7;
 npc_roommate;Character;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;3;37, 44, 47
 npc_roommate;Character;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1.chegou;2;86, 92
 pergunta_menu;interface;game/scripts/mechanics/agenda_semanal.rpy;agenda_conversa;1;132
-pergunta_menu;interface;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto_curriculo_legado;1;170
-pergunta_menu;interface;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto_vaga_legado;1;184
+pergunta_menu;interface;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto_curriculo_legado;1;179
+pergunta_menu;interface;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto_vaga_legado;1;193
 pergunta_menu;interface;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;3;52, 120, 153
 pergunta_menu;interface;game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy;scene_5_preparacao_entrevista;2;51, 63
 pergunta_menu;interface;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;6;36, 51, 89, 111, 125, 138

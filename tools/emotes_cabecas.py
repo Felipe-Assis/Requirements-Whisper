@@ -19,7 +19,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "game/data/emotes_cabecas.json"
 FAVOR_PESSOAS = ("aline", "bento", "helena", "malu", "nara", "sergio")
-DECL = re.compile(r'^\s*image\s+(\w+)\s+([\w ]+?)\s*=\s*"(images/characters/[^"]+\.png)"', re.M)
+DECL = re.compile(r'^\s*image\s+(\w+)\s+([\w ]+?)\s*=\s*"(images/(?:characters/|evolucao/figurinos/npc_roommate_)[^"]+\.png)"', re.M)
 
 
 def measure(path):

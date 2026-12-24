@@ -26,12 +26,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_1_quarto_curriculo_legado` · linha 171 | Feminino | `player_gender = "Feminino"` |
-| `scene_1_quarto_curriculo_legado` · linha 173 | Masculino | `player_gender = "Masculino"` |
-| `scene_1_quarto_curriculo_legado` · linha 175 | Outro | `player_gender = "Outro"` |
-| `scene_1_quarto_vaga_legado` · linha 185 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
-| `scene_1_quarto_vaga_legado` · linha 191 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
-| `scene_1_quarto_vaga_legado` · linha 196 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
+| `scene_1_quarto_curriculo_legado` · linha 180 | Feminino | `player_gender = "Feminino"` |
+| `scene_1_quarto_curriculo_legado` · linha 182 | Masculino | `player_gender = "Masculino"` |
+| `scene_1_quarto_curriculo_legado` · linha 184 | Outro | `player_gender = "Outro"` |
+| `scene_1_quarto_vaga_legado` · linha 194 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
+| `scene_1_quarto_vaga_legado` · linha 200 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
+| `scene_1_quarto_vaga_legado` · linha 205 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
 
 </details>
 
@@ -43,11 +43,11 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 85 | `scene_1_quarto` | `if not epi_lembranca()` |
-| 106 | `scene_1_quarto` | `if _return == "saude"` |
-| 111 | `scene_1_quarto` | `elif _return == "startup"` |
-| 115 | `scene_1_quarto` | `elif _return == "corporativo"` |
-| 119 | `scene_1_quarto` | `else` |
+| 94 | `scene_1_quarto` | `if not epi_lembranca()` |
+| 115 | `scene_1_quarto` | `if _return == "saude"` |
+| 120 | `scene_1_quarto` | `elif _return == "startup"` |
+| 124 | `scene_1_quarto` | `elif _return == "corporativo"` |
+| 128 | `scene_1_quarto` | `else` |
 
 </details>
 
@@ -63,16 +63,18 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 10 | `play sound "audio/local/sfx/alarm_clock.ogg" volume .20` |
 | 11 | `play music music_home_dreamy fadein 1.5` |
 | 12 | `$ cg_mostrar("t1")` |
-| 27 | `show item notebook_aberto as notebook at objeto_detalhe` |
-| 37 | `show item celular as celular at objeto_detalhe` |
-| 46 | `show item bloco_de_notas as bloco at objeto_detalhe` |
-| 52 | `show item caneta as caneta at objeto_detalhe` |
-| 67 | `show item notebook_aberto as notebook at notebook_na_mesa` |
-| 82 | `play sound "audio/effects/computer_typing.ogg"` |
-| 124 | `play sound "audio/effects/computer_typing.ogg"` |
-| 131 | `show item mochila as mochila at objeto_detalhe` |
-| 140 | `show item garrafinha as garrafinha at objeto_detalhe` |
-| 154 | `scene black with fade` |
+| 23 | `scene bg quarto_manha_cabeceira` |
+| 26 | `scene bg quarto_manha` |
+| 36 | `show item notebook_aberto as notebook at objeto_detalhe` |
+| 46 | `show item celular as celular at objeto_detalhe` |
+| 55 | `show item bloco_de_notas as bloco at objeto_detalhe` |
+| 61 | `show item caneta as caneta at objeto_detalhe` |
+| 76 | `show item notebook_aberto as notebook at notebook_na_mesa` |
+| 91 | `play sound "audio/effects/computer_typing.ogg"` |
+| 133 | `play sound "audio/effects/computer_typing.ogg"` |
+| 140 | `show item mochila as mochila at objeto_detalhe` |
+| 149 | `show item garrafinha as garrafinha at objeto_detalhe` |
+| 163 | `scene black with fade` |
 
 </details>
 
@@ -84,14 +86,14 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 26 | `scene_1_quarto` | `call quarto_pegar("notebook") from _quarto_pegar_notebook` |
-| 36 | `scene_1_quarto` | `call quarto_pegar("celular") from _quarto_pegar_celular` |
-| 72 | `scene_1_quarto` | `call curriculo_preencher from _scene_1_curriculo` |
-| 99 | `scene_1_quarto` | `call joice_apresentacao from _joice_antes_vagas` |
-| 105 | `scene_1_quarto` | `call portal_vagas_candidatura from _scene_1_portal_vagas` |
-| 120 | `scene_1_quarto` | `call scene_1_quarto_vaga_legado from _scene_1_vaga_legado` |
-| 128 | `scene_1_quarto` | `call convite_candidatura from _scene_1_convite` |
-| 135 | `scene_1_quarto` | `call tutorial_guiado from _scene_1_guia` |
+| 35 | `scene_1_quarto` | `call quarto_pegar("notebook") from _quarto_pegar_notebook` |
+| 45 | `scene_1_quarto` | `call quarto_pegar("celular") from _quarto_pegar_celular` |
+| 81 | `scene_1_quarto` | `call curriculo_preencher from _scene_1_curriculo` |
+| 108 | `scene_1_quarto` | `call joice_apresentacao from _joice_antes_vagas` |
+| 114 | `scene_1_quarto` | `call portal_vagas_candidatura from _scene_1_portal_vagas` |
+| 129 | `scene_1_quarto` | `call scene_1_quarto_vaga_legado from _scene_1_vaga_legado` |
+| 137 | `scene_1_quarto` | `call convite_candidatura from _scene_1_convite` |
+| 144 | `scene_1_quarto` | `call tutorial_guiado from _scene_1_guia` |
 
 </details>
 

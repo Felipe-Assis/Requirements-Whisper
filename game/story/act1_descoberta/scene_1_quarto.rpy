@@ -16,8 +16,17 @@ label scene_1_quarto:
     stop sound fadeout .2
     "Ainda com sono, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!" id scene_1_quarto_7db988bd
     $ advance_minutes(1)
-    $ cg_retirar()
-    pause 0.6
+    # Contraplano curto, visto da cabeceira. Os objetos do quarto têm posição fixa e ficam fora do corte.
+    hide screen quarto_ambiente
+    window hide
+    $ cg_retirar(animar=False, restaurar=False)
+    scene bg quarto_manha_cabeceira
+    with cg_transicao()
+    pause 2.4
+    scene bg quarto_manha
+    show screen quarto_ambiente
+    with dissolve
+    window auto
 
     $ show_clock = True
 
