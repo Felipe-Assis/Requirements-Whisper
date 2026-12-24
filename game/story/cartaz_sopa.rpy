@@ -6,6 +6,8 @@
 
 # Guto e Joice se conhecem por quem joga, aqui ou em "A conta que não fecha", o que vier antes.
 default guto_joice_apresentados = False
+# Só para saves feitos no meio da cena antiga, em que os dois já estavam na cozinha.
+default cartaz_ja_se_conhecem = True
 
 init python:
     def guto_conhece_joice():
@@ -53,6 +55,8 @@ label .cozinha:
     if not cartaz_conhece_guto:
         favor_guto "Oi! Você é [player_name], né? Eu sou o Guto. Faço a sopa de quinta aqui na cozinha, para quem aparecer."
     "{i}O cartaz está aberto em cima da pia. Tem flores grandes, folhas tortas e o horário da sopa.{/i}"
+    # Num save da cena antiga, ela já estaria aqui.
+    hide joice
     show favor_guto explicando at planos_pessoa(1130, 1190, 0.76)
     favor_guto "Sabe aquele desenho que você prendeu na geladeira? Pedi para a IA fazer flores iguais. Era uma homenagem."
     menu (tipo="conversa"):
