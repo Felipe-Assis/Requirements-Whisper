@@ -13,9 +13,9 @@ As contagens não incluem todo texto de telas, tabelas de dados ou funções aux
 <!-- guide:campaign:start -->
 | Conjunto | Arquivos | Falas estáticas | Alternativas estáticas |
 | --- | --- | --- | --- |
-| Saúde · campanha própria | 24 | 930 | 160 |
-| Startup · campanha própria | 20 | 1131 | 124 |
-| Corporativo · campanha própria | 21 | 1094 | 141 |
+| Saúde · campanha própria | 24 | 907 | 160 |
+| Startup · campanha própria | 20 | 1132 | 124 |
+| Corporativo · campanha própria | 21 | 1097 | 141 |
 | Saúde · intermissões próprias | 11 | 833 | 88 |
 | Startup · intermissões próprias | 10 | 942 | 21 |
 | Corporativo · intermissões próprias | 9 | 937 | 5 |
@@ -57,9 +57,9 @@ As três rotas possuem oito registros centrais. As conquistas centrais diferem: 
 | Conhecer antes de levar | 3 | 80 | 36 | 15 | retorno |
 | Final, agora vai | 3 | 105 | 71 | 11 | retorno |
 | Uma página para os desenhos | 7 | 230 | 127 | 32 | robo |
-| A conta que não fecha | 3 | 90 | 118 | 42 | retorno |
-| Dois camisas 10 | 3 | 90 | 107 | 30 | retorno |
-| A plaquinha do Pingo | 3 | 90 | 98 | 30 | retorno |
+| A conta que não fecha | 3 | 90 | 131 | 47 | retorno |
+| Dois camisas 10 | 3 | 90 | 116 | 35 | retorno |
+| A plaquinha do Pingo | 3 | 90 | 109 | 35 | retorno |
 <!-- guide:favors:end -->
 
 Etapas e minutos vêm de `_FAVOR_ETAPAS_HISTORIAS` em [favores_historias.rpy](../../game/data/favores_historias.rpy). Os minutos somam os custos declarados de todas as etapas-base, incluindo continuidade, e **não** incluem viagens, etapas extras, ações da bancada ou variantes. Não são tempo mínimo até a conclusão nem duração de leitura. Falas e alternativas pertencem ao arquivo principal da história; escolhas de telas e helpers comuns ficam fora.
