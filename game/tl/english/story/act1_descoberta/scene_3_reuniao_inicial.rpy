@@ -168,12 +168,6 @@ translate english scene_3_reuniao_inicial_a3b9d649:
     # developer_coding "Ótimo, sempre que quiser, pode me chamar para revisar o código juntos."
     developer_coding "Ótimo, sempre que quiser, pode me chamar para revisar o código juntos."
 
-# game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:105
-translate english scene_3_reuniao_inicial_9b5e1d50:
-
-    # developer_requirements "Adoro pessoas organizadas! No início, anotar tudo faz diferença."
-    developer_requirements "Adoro pessoas organizadas! No início, anotar tudo faz diferença."
-
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:109
 translate english scene_3_reuniao_inicial_ea30fffe:
 

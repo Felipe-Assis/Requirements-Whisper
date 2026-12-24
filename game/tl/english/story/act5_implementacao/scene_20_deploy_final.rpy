@@ -192,12 +192,6 @@ translate english scene_20_deploy_final_9fcc3b35:
     # "{i}A equipe vê a mensagem: 'Deploy realizado com sucesso! Parabéns!' — O sistema está oficialmente no ar, com monitoramento ativo e checklist final arquivado.{/i}"
     "{i}A equipe vê a mensagem: 'Deploy realizado com sucesso! Parabéns!' — O sistema está oficialmente no ar, com monitoramento ativo e checklist final arquivado.{/i}"
 
-# game/story/act5_implementacao/scene_20_deploy_final.rpy:163
-translate english scene_20_deploy_final_cc2cd9f5:
-
-    # developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
-    developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
-
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:164
 translate english scene_20_deploy_final_47662cc5:
 

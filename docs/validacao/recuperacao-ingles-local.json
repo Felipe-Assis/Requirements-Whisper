@@ -984,7 +984,7 @@
     {
       "path": "story/act1_descoberta/scene_3_reuniao_inicial.rpy",
       "legacy_id": "scene_3_reuniao_inicial_9b5e1d50",
-      "current_id": "scene_3_reuniao_inicial_9b5e1d50",
+      "current_id": "scene_3_reuniao_inicial_94edb7e6",
       "status": "mantido"
     },
     {
@@ -4522,7 +4522,7 @@
     {
       "path": "story/act5_implementacao/scene_20_deploy_final.rpy",
       "legacy_id": "scene_20_deploy_final_cc2cd9f5",
-      "current_id": "scene_20_deploy_final_cc2cd9f5",
+      "current_id": "scene_20_deploy_final_ed5d3359",
       "status": "mantido"
     },
     {
