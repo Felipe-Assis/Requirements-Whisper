@@ -93,6 +93,8 @@ init 30 python in rw_finais:
                 store.inventario.append(a["inv"])
         joice_apresentar()
         store.amizade_joice = 4.0
+        # Sem isto, o chamado das tintas abre antes da despedida, que é o que se confere aqui.
+        store.tintas_feita = True
         store.cg_vistas = {"saude": ["t1", "s1", "s4", "s6"], "startup": ["t1", "u1", "u2", "u6", "u5"],
             "corporativo": ["t1", "c1", "c2", "c4", "c3"]}[rota] + ["j7_casual_preto", "j8_chuva", "j10_praia"]
 
