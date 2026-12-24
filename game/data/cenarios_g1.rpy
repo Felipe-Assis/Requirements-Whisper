@@ -198,7 +198,8 @@ init 7 python:
             renpy.hide("joice")
             renpy.show(pose, at_list=[joice_enquadramento() if a else t for a, t in zip(antigo, antes)])
 
-    config.after_load_callbacks.append(joice_sofa_save_antigo)
+    # Ao carregar, a cena ainda não voltou; na primeira interação, já.
+    config.start_interact_callbacks.insert(0, joice_sofa_save_antigo)
 
     def joice_aproxima():
         """O momento em que a conversa pesa: mais perto, com o fundo fora de foco."""

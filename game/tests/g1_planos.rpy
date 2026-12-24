@@ -98,6 +98,7 @@ testsuite g1_planos:
             renpy.scene()
             renpy.show("bg joice_sofa_vela")
             renpy.show("joice desenha_neutral", at_list=[planos_pessoa(720, 873, 0.62), jc_na_vela])
+            assert joice_sofa_save_antigo in config.start_interact_callbacks
             joice_sofa_save_antigo()
             lugares = renpy.get_at_list("joice", layer="master")
             assert len(lugares) == 2 and lugares[0].context.context == {"x": 700, "y": 668, "z": 0.49}
