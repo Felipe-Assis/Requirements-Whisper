@@ -28,7 +28,8 @@ image co_dev retorno = "images/evolucao/figurinos/co_dev_retorno.png"
 image co_qualidade retorno = "images/evolucao/figurinos/co_qualidade_retorno.png"
 image co_supervisora retorno = "images/evolucao/figurinos/co_supervisora_retorno.png"
 image co_solicitante retorno = "images/evolucao/figurinos/co_solicitante_retorno.png"
-image npc_roommate retorno = "images/evolucao/figurinos/npc_roommate_retorno.png"
+# O bocejo original fica em npc_roommate_retorno.png; este é o mesmo desenho com os olhos abertos, para piscar e falar.
+image npc_roommate retorno = "images/evolucao/figurinos/npc_roommate_retorno_desperto.png"
 
 # As seis novas pessoas têm expressões próprias nas duas roupas.
 image saude_npc_recepcao retorno_neutral = "images/characters/saude_npc_recepcao/retorno_neutral.png"

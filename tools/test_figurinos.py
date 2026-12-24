@@ -132,6 +132,9 @@ class FigurinosTests(unittest.TestCase):
                 sources.add(row["generated_source"])
                 current = ("images/evolucao/harmonizacao/bia_retorno_neutral.png" if row["id"] == "st_estudante"
                            else "images/evolucao/figurinos/" + row["id"] + "_retorno.png")
+                # O retorno do colega usa o bocejo com os olhos abertos, para ter rosto vivo.
+                if row["id"] == "npc_roommate":
+                    current = current.replace("_retorno.png", "_retorno_desperto.png")
                 self.assertEqual(current, REGISTERED[row["id"], "retorno"])
 
     def test_original_poses_are_still_declared_and_used_elsewhere(self):
