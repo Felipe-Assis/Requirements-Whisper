@@ -61,6 +61,7 @@ label co_16b_incidente:
     # Minijogo opcional: quem deixa com a equipe ouve a mesma hora contada (co_16b_contencao).
     call co_minijogo_porta_luz from _co_16b_porta_luz
 
+    $ rw_audio_direct("contido")
     # 7h50: a conta parou. Falta ouvir o dono dela.
     $ set_time(7, 50)
     $ cam25_corta()

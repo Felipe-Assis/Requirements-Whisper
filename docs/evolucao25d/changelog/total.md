@@ -143,3 +143,5 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - Espera de 5 s em teste não basta com a máquina ocupada: em `advance until`, usar `timeout 30`. Quando o teste cai, a tela de erro do Ren'Py não fecha sozinha e segura a vaga de jogo; a fila precisa encerrar o processo.
 - `romance-finais` entrou até `9756fddb`: a nota de decisões usa o total de cada rota, o álbum recebe cada final só depois da cena, e a noite do sim fica na tela até a entrega do desenho.
 - Nos guias, as contagens de fala dos cartões do elenco são conferidas com o CSV gerado. Depois de juntar cenas, atualize `integral.html` e rode `tools/check_game_guide.py --check`.
+- `audio-identidade` (`d4cf08e9`): sete temas em três versões e o uso das trilhas anteriores por cena. Conflito em `encontro_sim`: ficou a cena do `romance-finais` com o tema da Joice.
+- `finais_telas` às vezes lia o menu recém-clicado como se fosse o próximo. O teste espera o menu sair antes de avançar.

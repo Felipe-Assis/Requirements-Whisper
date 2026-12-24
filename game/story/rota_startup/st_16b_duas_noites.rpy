@@ -54,6 +54,7 @@ label st_16b_duas_noites:
         "Antes eu ia querer saber o que ele faz com o meu telefone":
             st_ceo "Ele guarda para mandar o aviso. Acho que é só isso. Boa pergunta, eu não fui olhar."
     $ cam25_foco(0.42, 0.36, 1.12, t=1.8)
+    $ rw_audio_direct("problema")
     st_mobile "Eu gostei. Já me inscrevi. Só que... Vinícius, eu estou vendo o telefone da Bia."
     st_ceo "Como assim, vendo?"
     st_mobile "Aqui, ó. O dela e o de todo mundo. É só apertar em \"Quem se inscreveu\"."
@@ -71,6 +72,7 @@ label st_16b_duas_noites:
     call st_16b_lista from _st_16b_lista
 
     # Minijogo opcional: a cópia de teste, com nomes inventados.
+    $ rw_audio_direct("recuperacao")
     $ set_time(14, 20)
     st_mobile "O app de verdade já saiu do ar. Fiz uma cópia só com nome inventado. Quer achar o que deu errado?"
     call minijogo("celular") from _st_16b_celular

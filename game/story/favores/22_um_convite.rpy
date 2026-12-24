@@ -294,7 +294,8 @@ label encontro_atividade(programa, roupa):
     return
 
 label encontro_sim(roupa, lembrancas):
-    $ renpy.dynamic("es_cg")
+    $ renpy.dynamic("es_cg", "rw_audio_story")
+    $ rw_audio_story = "encontro_sim"
     $ es_cg = {"celebracao": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(roupa, "encontro_sim")
     if cg_disponivel(es_cg):
         # A roupa do quadro é a do encontro.

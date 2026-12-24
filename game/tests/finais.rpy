@@ -354,6 +354,8 @@ testsuite finais_telas:
         else:
             click "Aceitar na hora"
         if eval caso == "cheio":
+            # Num quadro lento, o menu que acabou de ser clicado ainda está na tela.
+            pause until eval not renpy.get_screen("choice") timeout 30
             advance until screen "choice" timeout 30
             if eval rw_finais.CAPTURA:
                 pause 0.6

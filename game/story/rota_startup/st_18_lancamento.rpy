@@ -247,6 +247,7 @@ label st_18_lancamento:
     $ advance_minutes(25)
     show bg demo_day_coxia at demoday_luz(0.62)
     with (Dissolve(0.6) if im_animacoes_ligadas() else None)
+    $ rw_audio_direct("palco")
     "{i}As luzes baixam. Vinícius sobe ao palco.{/i}"
 
     # Da coxia: ele no palco, de frente para a plateia escura.

@@ -131,7 +131,6 @@ label cenario_laboratorio_rede:
 # Devolve "nao" (recusou), "parou" (saiu no meio) ou "fim".
 label rede_jogar:
     $ renpy.dynamic("rw_audio_activity")
-    $ rw_audio_activity = "servidores"
     window hide
     call screen rede_escolha
     if _return == "sair":
@@ -143,6 +142,7 @@ label rede_jogar:
         $ rede_comeca(_return)
 
 label rede_laco:
+    $ rw_audio_activity = "rede_calma" if rede["fim"] else ("rede_agitada" if rede["sala"] >= 3 else "rede_media")
     call screen rede_tela
     if isinstance(_return, tuple) and _return[0] == "sair":
         jump rede_sair

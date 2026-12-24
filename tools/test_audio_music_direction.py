@@ -29,6 +29,44 @@ def rules():
 
 
 class MusicDirectionTests(unittest.TestCase):
+    def test_themes_follow_story_moments_across_camera_changes(self):
+        ns = rules()
+        resolve = ns['rw_audio_resolve']
+        music = ns['RW_AUDIO_ASSETS']['music']
+        for bg in ('bg compasso_escritorio_manha', 'bg compasso_escritorio_telas_manha'):
+            for moment, key in [('problema', 'incidente_agitada'), ('contido', 'incidente_media'),
+                                ('recuperacao', 'incidente_calma')]:
+                self.assertEqual(resolve(bg, 'corporativo', 'co_16b_incidente', moment=moment)[0], music[key])
+        for bg in ('bg demo_day_auditorio', 'bg demo_day_coxia'):
+            self.assertEqual(resolve(bg, 'startup', 'st_18_lancamento', moment='palco')[0], music['taina_agitada'])
+        self.assertEqual(resolve('bg joice_sofa_chuva', 'saude', 'joice_semana_5')[0], music['joice_chuva'])
+        for key in ('joice', 'joice_noite'):
+            self.assertEqual(resolve('bg joice_casa_tarde', 'saude', 'escolha_' + key)[0], music[key])
+        for bg in ('bg joice_sofa_apagao', 'bg joice_sofa_vela'):
+            track, _, rain = resolve(bg, 'saude', 'joice_semana_5_apagao')
+            self.assertEqual(track, music['joice_calma'])
+            self.assertEqual(rain, ns['RW_AUDIO_ASSETS']['ambience']['chuva_janela'])
+
+    def test_every_original_mp3_has_a_secondary_scene(self):
+        ns = rules()
+        data = ns['RW_AUDIO']
+        heard = set()
+        for label, cue in data['secondary_music'].items():
+            route = 'startup' if label.startswith('st_') else 'corporativo' if label.startswith('co_') else 'saude'
+            bg = next(b for b in data['bindings'] if b.startswith(cue['bg']))
+            track = ns['rw_audio_resolve'](bg, route, label, moment=cue['moment'])[0]
+            self.assertEqual(track, cue['path'])
+            heard.add(track)
+        self.assertEqual(heard, set(data['legacy_music']))
+
+    def test_disclosure_silence_and_investigation(self):
+        ns = rules()
+        resolve = ns['rw_audio_resolve']
+        args = ('bg escritorio_interior_tarde_ocupado', 'saude', 'scene_17b_resumos_ia')
+        self.assertIsNone(resolve(*args, moment='revelacao')[0])
+        self.assertEqual(resolve(*args, moment='investigacao', activity=True)[0],
+                         ns['RW_AUDIO_ASSETS']['music']['emily_agitada'])
+
     def test_story_identity_crosses_rooms_without_changing_free_visits(self):
         ns = rules(); f = ns['rw_audio_resolve']; m = ns['RW_AUDIO_ASSETS']['music']
         for route in ('saude', 'startup', 'corporativo'):

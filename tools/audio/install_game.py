@@ -74,7 +74,8 @@ def install():
     manifest_path = REPO/'game/data/audio_local.json'
     if not manifest_path.is_file():
         raise FileNotFoundError(f'Recupere {manifest_path} do Git antes de instalar o áudio.')
-    scenario_bindings = json.loads(manifest_path.read_text(encoding='utf-8'))['bindings']
+    previous = json.loads(manifest_path.read_text(encoding='utf-8'))
+    scenario_bindings = previous['bindings']
     records=[json.loads(p.read_text(encoding='utf-8')) for root in (ROOT,ROOT/'revisao-fluxo-20261111') for p in (root/'metadata').glob('*.json')]
     music_plan = REPO/'docs/design/audio-trilhas-situacoes-jobs.json'
     if music_plan.exists():
@@ -124,6 +125,17 @@ def install():
     plan=json.loads((REPO/'docs/design/audio-producao-jobs.json').read_text(encoding='utf-8'))
     literal_speakers={v['name']:v['id'] for v in plan['voices']}
     manifest={'assets':paths,'voices':voices,'bindings':bindings,'legacy_sfx':legacy,'legacy_music':legacy_music,'literal_speakers':literal_speakers,'files':files}
+    # Os temas aprovados ficam no Git, fora dos lotes de produção originais.
+    manifest['secondary_music'] = previous['secondary_music']
+    manifest['music_trim'] = previous['music_trim']
+    delivered = {f['path']: f for f in previous['files']}
+    for key, path in previous['assets']['music'].items():
+        if key.endswith(('_calma', '_media', '_agitada')):
+            record = delivered[path]
+            if hashlib.sha256((REPO / 'game' / path).read_bytes()).hexdigest() != record['sha256']:
+                raise ValueError(f'Tema alterado fora do manifesto: {path}')
+            paths['music'][key] = path
+            files.append(record)
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'installed':len(files),'bytes':sum((REPO/'game'/f['path']).stat().st_size for f in files),
                       'families':{k:len(v) for k,v in paths.items()},'voices':len(voices),'scenarios':len(bindings)}))
