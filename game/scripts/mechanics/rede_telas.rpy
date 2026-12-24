@@ -219,7 +219,8 @@ screen rede_ficha_painel(duas):
                         text REDE_FICHA[estado] style "rede_texto" bold True size rede_t(19):
                             color ("#2a0610" if estado == "vazou" else "#ffc9d0" if estado == "copiada" else "#ffe2a0" if estado in ("voltou", "protegida") else "#cfe3e6")
                     text __("mat. {m}  CPF •••.•••-00").format(m=mat) style "rede_mono" size rede_t(17) yalign 1.0
-        text ("> " + rede_log()) style "rede_mono" color "#a5e8da" size rede_t(19) substitute False
+        # No passo a passo a lista é baixa: um registro em duas linhas sairia da tela.
+        text ("> " + rede_log()) style "rede_mono" color "#a5e8da" size rede_t(17 if duas else 19) substitute False
 
 
 screen rede_voz(px, py, lx, ly):

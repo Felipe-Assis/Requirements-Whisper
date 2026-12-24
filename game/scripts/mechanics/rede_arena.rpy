@@ -722,7 +722,8 @@ init 1 python:
                     self.letras(rv, nome, x, y + 80, 25)
                 if sala == 2 and s["papeis"]:
                     self.poe(rv, "papel", 1010, 450, escala=1.2)
-                    self.letras(rv, _("a própria ficha"), 1010, 502, 24)
+                    # Acima do papel: embaixo dele, as contas paradas cobriam o começo do texto.
+                    self.letras(rv, _("a própria ficha"), 1010, 392, 24)
             for k, x, y in rede_camadas_da_sala():
                 self.botao(rv, w, k, x, y)
             if sala == 3 and s["registro"]:
@@ -796,7 +797,9 @@ init 1 python:
                     # No passo a passo, o painel ao lado já diz o que falta.
                     self.letras(rv, REDE_FALTA[falta][0], x, y + (93 if maior else 91), 21)
             else:
-                self.letras(rv, REDE_CURTO[k], x, y + 66, 27, "luz" if ligada else "texto")
+                # No mapa menor com texto maior, "Encerrar sessões" encostaria em "Papéis": sai um pouco para o lado.
+                lado = 60 if k == "sessao" and maior and self.largura <= 896 else 0
+                self.letras(rv, REDE_CURTO[k], x + lado, y + 66, 27, "luz" if ligada else "texto")
 
         def pessoa(self, rv, w, p, sala):
             self.poe(rv, "gente", p.x, p.y, alfa=.4 if p.fora else 1.0)
