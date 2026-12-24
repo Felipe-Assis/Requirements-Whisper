@@ -83,7 +83,7 @@ init 5 python:
     FAVORES_BLOCOS = ("principal", "legado")
     # "Um convite" é combinado pelo celular (logic/namoro.rpy) e não ocupa lugar no mapa.
     FAVORES_ORDEM = [f for f in FAVORES if f != "convite_joice"]
-    FAVORES_COM_JOICE = ("concurso_joice", "campus_avesso", "foto_joice", "versoes_joice", "pagina_joice", "conta_sopa", "camisas", "plaquinha")
+    FAVORES_COM_JOICE = ("concurso_joice", "campus_avesso", "foto_joice", "versoes_joice", "pagina_joice", "camisas", "plaquinha")
     # A continuidade destes dois é uma conversa ("achou um canto para o presente?"), não uma visita
     # reservada: as histórias não oferecem reserva e é ali que o presente vai para o quarto ou a mochila.
     FAVORES_CONTINUIDADE_CONVERSA = ("varal_chuva", "foto_joice")
@@ -338,7 +338,7 @@ init 5 python:
         "favor_bento": {"nome": NOME_FAVOR_BENTO, "arquivo": "images/characters/bento/neutral.png", "favores": ("animais", "plaquinha")},
         "favor_nina": {"nome": NOME_FAVOR_NINA, "arquivo": "images/characters/favor_nina/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("concurso_joice",), "etapas": ("preparar", "continuidade")},
         "favor_nair": {"nome": NOME_FAVOR_NAIR, "arquivo": "images/characters/favor_nair/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("feira",)},
-        "favor_lia": {"nome": NOME_FAVOR_LIA, "arquivo": "images/characters/favor_lia/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("jantar",)},
+        "favor_lia": {"nome": NOME_FAVOR_LIA, "arquivo": "images/characters/favor_lia/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("jantar", "conta_sopa")},
         "favor_guto": {"nome": NOME_FAVOR_GUTO, "arquivo": "images/characters/favor_guto/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("jantar", "conta_sopa")},
         "favor_ademar": {"nome": NOME_FAVOR_ADEMAR, "arquivo": "images/characters/favor_ademar/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("cineclube",), "etapas": ("preparar", "evento", "retorno")},
         "favor_dora": {"nome": NOME_FAVOR_DORA, "arquivo": "images/characters/favor_dora/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("varal_chuva",)},

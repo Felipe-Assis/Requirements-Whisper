@@ -1,0 +1,122 @@
+[
+ {
+  "id": "sopa_lia",
+  "refs": [
+   "game/images/cgs/favor_conta_sopa.png",
+   "game/images/characters/favor_lia/portrait.png",
+   "game/images/characters/favor_lia/neutral.png",
+   "game/images/characters/favor_guto/mesa.png",
+   "game/images/characters/favor_guto/portrait.png"
+  ],
+  "prompt": "Edite a ilustração da primeira imagem anexa (cena de visual novel). Mantenha exatamente o mesmo traço, a mesma cozinha, o mesmo enquadramento e ângulo de câmera, a mesma mesa de madeira, a janela, os armários, a luz de fim de tarde e a cesta de pão no centro. O homem (Guto: dreadlocks curtos, barba, camiseta amarela listrada) continua idêntico, sentado à esquerda, escrevendo a lápis numa folha. Substitua a mulher da direita (cabelo cacheado preto, jaqueta jeans) por Lia, sentada na mesma cadeira, segurando a folha da conta com uma mão e a outra apoiada na mesa, com expressão atenta e direta, de sobrancelha levemente erguida. Remova completamente a mulher original. Lia é a personagem das referências 2 e 3: cabelo castanho ondulado com uma trança lateral longa sobre o ombro, argolas douradas, camiseta vermelho-terracota e avental bege. Copie fielmente o rosto, o cabelo e a roupa dela. Uma tigela de sopa diante de cada um. O jogador não aparece: nenhuma outra pessoa, nenhuma mão extra. Cada pessoa com exatamente duas mãos de cinco dedos, sentada atrás da mesa em cadeira de madeira. Folhas com rabiscos ilegíveis, sem texto legível, sem letras, sem marca d'água. Formato 16:9."
+ },
+ {
+  "id": "sopa_lia_joice_previa",
+  "refs": [
+   "game/images/cgs/favor_conta_sopa.png",
+   "game/images/characters/favor_lia/portrait.png",
+   "game/images/characters/favor_lia/neutral.png",
+   "game/images/characters/joice/portrait.png",
+   "game/images/characters/favor_guto/portrait.png"
+  ],
+  "prompt": "Edite a ilustração da primeira imagem anexa (cena de visual novel). Mantenha exatamente o mesmo traço, a mesma cozinha, o mesmo enquadramento e ângulo de câmera, a mesma mesa de madeira, a janela, os armários, a luz de fim de tarde e a cesta de pão no centro. O homem (Guto: dreadlocks curtos, barba, camiseta amarela listrada) continua idêntico, sentado à esquerda, escrevendo a lápis numa folha. Agora são três pessoas à mesa: Guto à esquerda, Lia no meio (atrás da cesta de pão, um pouco mais ao fundo, sem ser escondida) e a mulher da direita da imagem original (Joice, referência 4: cabelo cacheado preto longo, jaqueta jeans escura, gola marrom, colar de coração) exatamente como está, segurando a folha. Lia é a personagem das referências 2 e 3: cabelo castanho ondulado com uma trança lateral longa sobre o ombro, argolas douradas, camiseta vermelho-terracota e avental bege. Copie fielmente o rosto, o cabelo e a roupa dela. Lia está sentada em uma terceira cadeira, com os antebraços na mesa, olhando para Guto. Uma tigela de sopa diante de cada um dos três. O jogador não aparece: nenhuma outra pessoa, nenhuma mão extra. Cada pessoa com exatamente duas mãos de cinco dedos, sentada atrás da mesa em cadeira de madeira. Folhas com rabiscos ilegíveis, sem texto legível, sem letras, sem marca d'água. Formato 16:9."
+ },
+ {
+  "id": "cartaz_rafa_previa",
+  "refs": [
+   "game/images/cgs/j11.png",
+   "game/images/characters/amigo/mesa.png",
+   "game/images/characters/amigo/neutral.png",
+   "game/images/characters/amigo/portrait.png"
+  ],
+  "prompt": "Edite a ilustração da primeira imagem anexa (cena de visual novel). Mantenha exatamente o mesmo traço, a mesma cozinha à noite, o mesmo enquadramento e câmera, a mesma mesa, a luminária, os papéis coloridos, o pote de canetas e a cartolina amarela em branco no centro. O homem da esquerda (dreadlocks, camiseta amarela listrada, cortando papel vermelho) e a mulher da direita (cabelo cacheado preto, cardigã verde, empurrando o tubo de cola para a frente) continuam idênticos, no mesmo lugar e na mesma pose. Acrescente um terceiro personagem, Rafa, o rapaz das referências 2, 3 e 4: cabelo preto ondulado e bagunçado, fones grandes pendurados no pescoço, camiseta azul-acinzentada com escudo de futebol. Copie fielmente rosto, cabelo e roupa. Ele está sentado numa cadeira de madeira no meio, atrás da mesa, um pouco mais ao fundo que os outros dois e sem encobri-los nem cobrir a cartolina, recortando com uma tesoura um pedaço de papel verde, com meio sorriso provocador. O jogador não aparece: nenhuma outra pessoa nem mão extra. Cada pessoa com exatamente duas mãos de cinco dedos. Sem texto, letras ou marca d'água. Formato 16:9."
+ },
+ {
+  "id": "sopa_lia_noite",
+  "refs": [
+   "sopa_lia",
+   "game/images/cgs/favor_conta_sopa_noite.png"
+  ],
+  "prompt": "EDIÇÃO DE LUZ da imagem 1, ilustração 16:9 de visual novel: a MESMA cena, agora À NOITE. A imagem 2 é outra ilustração do mesmo lugar à noite e serve só para copiar a luz e as cores: céu escuro na janela, prédios com janelas acesas, sem raios de sol na mesa, luz quente das lâmpadas da cozinha. Não copie as pessoas nem as poses da imagem 2. TODO O DESENHO da imagem 1 fica igual, traço por traço: as mesmas pessoas nos mesmos lugares, os rostos, as expressões, a direção dos olhares, os corpos, as mãos, os cabelos, as roupas, as folhas, as tigelas, a cesta de pães e o enquadramento. Rostos bem legíveis, sem escurecer demais. Sem texto."
+ },
+ {
+  "id": "sopa_lia_joice",
+  "refs": [
+   "sopa_lia_joice_previa",
+   "game/images/cgs/favor_conta_sopa.png",
+   "game/images/characters/favor_lia/portrait.png"
+  ],
+  "prompt": "EDIÇÃO mínima da imagem 1, ilustração 16:9 de visual novel. Mude SOMENTE a cabeça de Lia, a moça do meio, de trança castanha e avental: ela não sorri mais nem inclina a cabeça para Guto. Cabeça reta, de frente para nós, olhos virados DIRETO PARA A CÂMERA, uma sobrancelha levemente erguida, boca fechada, com a expressão atenta de quem fez uma pergunta séria e espera a resposta. Mesmo rosto, cabelo, trança e argolas da imagem 3. TODO O RESTO fica igual, traço por traço: Guto à esquerda lendo a folha com o lápis, Joice à direita (cabelo cacheado preto, jaqueta jeans), séria, olhando para a câmera e mostrando a folha, os corpos, as mãos, as três tigelas, a cesta de pães, a cozinha, a luz e o enquadramento. A imagem 2 serve para conferir Guto e Joice. Traço de visual novel em cel shading com contorno escuro limpo, igual ao da imagem 1. Cada pessoa com exatamente duas mãos de cinco dedos; tesouras seguradas pelas argolas. Tudo o que está sobre a mesa toca o tampo e tem sombra de contato. Quem joga não aparece: nenhuma mão nem corpo a mais. Sem clima de romance: ninguém troca olhares demorados. Sem texto legível, sem letras, sem marca d'água. Formato 16:9."
+ },
+ {
+  "id": "sopa_lia_joice_noite",
+  "refs": [
+   "sopa_lia_joice",
+   "game/images/cgs/favor_conta_sopa_noite.png"
+  ],
+  "prompt": "EDIÇÃO DE LUZ da imagem 1, ilustração 16:9 de visual novel: a MESMA cena, agora À NOITE. A imagem 2 é outra ilustração do mesmo lugar à noite e serve só para copiar a luz e as cores: céu escuro na janela, prédios com janelas acesas, sem raios de sol na mesa, luz quente das lâmpadas da cozinha. Não copie as pessoas nem as poses da imagem 2. TODO O DESENHO da imagem 1 fica igual, traço por traço: as mesmas pessoas nos mesmos lugares, os rostos, as expressões, a direção dos olhares, os corpos, as mãos, os cabelos, as roupas, as folhas, as tigelas, a cesta de pães e o enquadramento. Rostos bem legíveis, sem escurecer demais. Sem texto."
+ },
+ {
+  "id": "sopa_lia_folha",
+  "refs": [
+   "sopa_lia_joice",
+   "game/images/characters/favor_lia/portrait.png",
+   "game/images/characters/joice/portrait.png",
+   "game/images/cgs/favor_conta_sopa.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, ilustração 16:9 de visual novel. Mude SOMENTE quem está com a folha da conta. Lia, a moça do meio (trança castanha sobre o ombro, argolas douradas, camiseta terracota e avental creme), agora segura com uma mão a folha que estava com a moça da direita: a folha fica de pé ao lado do rosto dela, à direita dela na imagem, virada para nós, sem cobrir o rosto dela nem o de ninguém; o outro antebraço continua apoiado na mesa. O rosto de Lia fica igual: cabeça reta, olhos direto para a câmera, uma sobrancelha levemente erguida, boca fechada. Joice, a moça da direita (cabelo cacheado preto, jaqueta jeans escura, gola marrom, colar de coração), NÃO segura folha nenhuma: os dois antebraços estão apoiados na mesa, atrás da tigela, e com uma mão ela segura uma fatia de pão perto da tigela. O rosto de Joice fica igual: séria e atenta, olhando para a câmera. TODO O RESTO fica igual, traço por traço: Guto à esquerda (dreads curtos, camiseta amarela listrada) lendo e escrevendo a lápis na folha dele, as três tigelas de sopa, a cesta de pães no centro, a cozinha, a luz de fim de tarde e o enquadramento. As imagens 2 e 3 servem para conferir os rostos de Lia e de Joice. A imagem 4 mostra Lia segurando a mesma folha em outra ilustração, só como referência do gesto. Traço de visual novel em cel shading com contorno escuro limpo, igual ao da imagem 1. São exatamente duas folhas na cena: a de Guto e a de Lia. Cada pessoa com exatamente duas mãos de cinco dedos. Tudo o que está sobre a mesa toca o tampo e tem sombra de contato. Quem joga não aparece: nenhuma mão nem corpo a mais. Sem clima de romance: ninguém troca olhares demorados. Rabiscos ilegíveis nas folhas, sem letras, sem marca d'água. Formato 16:9."
+ },
+ {
+  "id": "sopa_lia_folha_noite",
+  "refs": [
+   "sopa_lia_folha",
+   "game/images/cgs/favor_conta_sopa_noite.png"
+  ],
+  "prompt": "EDIÇÃO DE LUZ da imagem 1, ilustração 16:9 de visual novel: a MESMA cena, agora À NOITE. A imagem 2 é outra ilustração do mesmo lugar à noite e serve só para copiar a luz e as cores: céu escuro na janela, prédios com janelas acesas, sem raios de sol na mesa, luz quente das lâmpadas da cozinha. Não copie as pessoas nem as poses da imagem 2. TODO O DESENHO da imagem 1 fica igual, traço por traço: as mesmas pessoas nos mesmos lugares, os rostos, as expressões, a direção dos olhares, os corpos, as mãos, os cabelos, as roupas, as folhas, as tigelas, a cesta de pães e o enquadramento. Rostos bem legíveis, sem escurecer demais. Sem texto. As unhas de Lia continuam sem esmalte."
+ },
+ {
+  "id": "cartaz_rafa",
+  "refs": [
+   "cartaz_rafa_previa",
+   "game/images/cgs/j11.png",
+   "game/images/characters/amigo/portrait.png"
+  ],
+  "prompt": "EDIÇÃO mínima da imagem 1, ilustração 16:9 de visual novel. Mude SOMENTE a cabeça de Rafa (cabelo preto ondulado e bagunçado, fones grandes pendurados no pescoço, camiseta azul-acinzentada com escudo de futebol), o rapaz do meio: ele não olha mais para o lado. A cabeça baixa um pouco e os olhos ficam presos no papel verde que ele recorta, com meio sorriso de quem se diverte com o próprio corte torto. Mesmo rosto e cabelo da imagem 3. TODO O RESTO fica igual, traço por traço: Guto à esquerda, de camiseta amarela listrada, recortando o papel vermelho com a ponta da língua para fora; Joice à direita, de cardigã verde, olhando para a câmera e empurrando o tubo de cola na nossa direção; a cartolina amarela vazia, os papéis, o pote de canetas, a cozinha à noite e o enquadramento. A imagem 2 serve para conferir Guto e Joice. Traço de visual novel em cel shading com contorno escuro limpo, igual ao da imagem 1. Cada pessoa com exatamente duas mãos de cinco dedos; tesouras seguradas pelas argolas. Tudo o que está sobre a mesa toca o tampo e tem sombra de contato. Quem joga não aparece: nenhuma mão nem corpo a mais. Sem clima de romance: ninguém troca olhares demorados. Sem texto legível, sem letras, sem marca d'água. Formato 16:9."
+ },
+ {
+  "id": "cartaz_lia",
+  "refs": [
+   "game/images/cgs/j11.png",
+   "game/images/characters/favor_lia/neutral.png",
+   "game/images/characters/favor_lia/portrait.png"
+  ],
+  "prompt": "Edite a imagem 1, ilustração 16:9 de visual novel. Mantenha exatamente a mesma cozinha à noite, o mesmo enquadramento e câmera, a mesma mesa, a luminária, os papéis coloridos, o pote de canetas e a cartolina amarela vazia no centro. Guto, à esquerda (dreads curtos, camiseta amarela listrada, recortando papel vermelho com a ponta da língua para fora), e Joice, à direita (cabelo cacheado preto, cardigã verde, olhando para a câmera e empurrando o tubo de cola na nossa direção), continuam idênticos, no mesmo lugar e na mesma pose. Acrescente uma terceira pessoa, Lia (cabelo castanho ondulado com uma trança lateral longa sobre o ombro, argolas douradas, camiseta vermelho-terracota e avental creme), a personagem das imagens 2 e 3: copie fielmente rosto, cabelo e roupa. Ela está sentada numa cadeira de madeira no meio, atrás da mesa, um pouco mais ao fundo que os outros dois, sem encobri-los e sem cobrir a cartolina. Com as duas mãos, dobra uma tira de papel verde, concentrada, olhando para o papel, boca fechada. Traço de visual novel em cel shading com contorno escuro limpo, igual ao da imagem 1. Cada pessoa com exatamente duas mãos de cinco dedos; tesouras seguradas pelas argolas. Tudo o que está sobre a mesa toca o tampo e tem sombra de contato. Quem joga não aparece: nenhuma mão nem corpo a mais. Sem clima de romance: ninguém troca olhares demorados. Sem texto legível, sem letras, sem marca d'água. Formato 16:9."
+ },
+ {
+  "id": "cartaz_rafa_lia",
+  "refs": [
+   "cartaz_rafa",
+   "game/images/characters/favor_lia/neutral.png",
+   "game/images/characters/favor_lia/portrait.png",
+   "game/images/cgs/j11.png"
+  ],
+  "prompt": "Edite a imagem 1, ilustração 16:9 de visual novel, para caber mais uma pessoa. Mesma cozinha à noite, mesma câmera, mesma mesa, luminária, papéis coloridos, pote de canetas e cartolina amarela vazia no centro. Agora são QUATRO pessoas do outro lado da mesa, da esquerda para a direita: Guto (dreads curtos, camiseta amarela listrada, recortando papel vermelho com a ponta da língua para fora), igual, na ponta esquerda; Rafa (cabelo preto ondulado e bagunçado, fones grandes pendurados no pescoço, camiseta azul-acinzentada com escudo de futebol), igual, um pouco mais à esquerda e mais ao fundo do que está, recortando papel verde e olhando para o papel; Lia (cabelo castanho ondulado com uma trança lateral longa sobre o ombro, argolas douradas, camiseta vermelho-terracota e avental creme), a personagem das imagens 2 e 3, copiada fielmente, sentada ao lado de Rafa, também um pouco mais ao fundo, dobrando com as duas mãos uma tira de papel verde e olhando para o papel, boca fechada; e Joice (cabelo cacheado preto, cardigã verde, camiseta creme, colar de coração), igual, na ponta direita, olhando para a câmera e empurrando o tubo de cola na nossa direção, com a flor vermelha na outra mão. Rafa e Lia ficam em escala um pouco menor, pela distância. As quatro cabeças aparecem inteiras, com espaço entre elas, e ninguém encobre o rosto de ninguém. A imagem 4 serve para conferir Guto e Joice. Traço de visual novel em cel shading com contorno escuro limpo, igual ao da imagem 1. Cada pessoa com exatamente duas mãos de cinco dedos; tesouras seguradas pelas argolas. Tudo o que está sobre a mesa toca o tampo e tem sombra de contato. Quem joga não aparece: nenhuma mão nem corpo a mais. Sem clima de romance: ninguém troca olhares demorados. Sem texto legível, sem letras, sem marca d'água. Formato 16:9."
+ },
+ {
+  "id": "lia_mesa_conta_neutral",
+  "refs": [
+   "game/images/characters/favor_lia/neutral.png",
+   "game/images/characters/favor_lia/portrait.png",
+   "game/images/characters/joice/mesa_conta_neutral.png"
+  ],
+  "prompt": "Sprite de visual novel de Lia (cabelo castanho ondulado com uma trança lateral longa sobre o ombro, argolas douradas, camiseta vermelho-terracota e avental creme), a MESMA personagem das imagens 1 e 2: mesmo rosto, cabelo, trança, argolas, roupa, proporção, traço e cores. Ela está sentada atrás de uma mesa que NÃO é desenhada: só a parte de cima do corpo aparece e a figura termina reta na cintura. A imagem 3 é outra personagem e serve SOMENTE para o enquadramento: Lia ocupa o mesmo lugar e o mesmo tamanho dentro da folha, com o topo do cabelo perto da borda de cima, a cabeça da mesma altura e a figura cortada reta na mesma altura da folha; a metade de baixo da folha fica vazia. Costas retas, braços cruzados na frente do avental, com as mãos visíveis e apoiadas nos braços. Cabeça reta, de frente, olhando DIRETO PARA A CÂMERA, uma sobrancelha levemente erguida, boca fechada, expressão atenta e franca de quem espera a resposta. Não desenhe cadeira, mesa, folha de papel nem objeto. Duas mãos, cinco dedos em cada. Fundo inteiro magenta puro e liso #FF00FF, sem halo e sem reflexo magenta na figura. Sem texto. Imagem vertical 1024x1536."
+ },
+ {
+  "id": "lia_mesa_conta_positive",
+  "refs": [
+   "lia_mesa_conta_neutral",
+   "game/images/characters/favor_lia/portrait.png"
+  ],
+  "prompt": "EDIÇÃO da imagem 1, a personagem Lia atrás de uma mesa que não é desenhada. Mude SOMENTE a expressão do rosto: sorriso leve e amigável de boca fechada, cantos da boca um pouco para cima, sobrancelhas relaxadas, olhando DIRETO PARA A CÂMERA; simpática com quem está na frente, sem malícia e sem piscar. TODO O RESTO fica igual, traço por traço: a figura no mesmo lugar e no mesmo tamanho dentro da folha, a cabeça reta, o cabelo, a trança, os braços cruzados, as mãos, o avental, o contorno e as cores. A imagem 2 serve só para conferir o rosto. Fundo inteiro magenta puro e liso #FF00FF, sem halo. Sem texto. Imagem vertical 1024x1536."
+ }
+]

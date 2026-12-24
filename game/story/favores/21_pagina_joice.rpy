@@ -227,7 +227,10 @@ label pagina_joice_bilhetes:
     with corte_g1
     "{i}[NOME_JOICE] chega abraçada ao caderno. Ele está cheio de papeizinhos soltos entre as folhas.{/i}"
     joice "Venderam! As cópias venderam! Foi tanta gente que eu anotei tudo em bilhete."
-    joice "O Guto, que eu conheci na cozinha da sua república, ficou cuidando da banca na hora da minha aula."
+    if guto_conhece_joice():
+        joice "O Guto, que eu conheci na cozinha da sua república, ficou cuidando da banca na hora da minha aula."
+    else:
+        joice "O Guto, aquele que faz a sopa de quinta aí na sua república, comprou uma cópia e ficou cuidando da banca na hora da minha aula."
     $ guto_joice_apresentados = True
     show favor_guto explicando at g1_vem(180, 0.50, 520, 0.68)
     with g2_entra

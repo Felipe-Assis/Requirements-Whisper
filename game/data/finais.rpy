@@ -196,6 +196,9 @@ init -1 python:
         "j9_casa": (6, _("Os desenhos espalhados"), 1),
         "j9_casa_noite": (6, _("Os desenhos espalhados"), 1),
         "j11": (6, _("O cartaz da sopa"), 1),
+        "j11_rafa": (6, _("O cartaz da sopa"), 1),
+        "j11_lia": (6, _("O cartaz da sopa"), 1),
+        "j11_rafa_lia": (6, _("O cartaz da sopa"), 1),
         "j10_praia": (7, _("O passeio com [NOME_JOICE]"), 1),
         "encontro_sonia": (7, _("Uma conversa com [NOME_SAUDE_NPC_RECEPCAO]"), 2),
         "j5_casa": (8, _("A comemoração com [NOME_JOICE]"), 1),
@@ -203,4 +206,5 @@ init -1 python:
     }
     FINAIS_FOTOS_FAVOR = {"j1_seco": "jardim_joice", "j1_chuva": "jardim_joice", "j2_orla": "foto_joice",
         "j2_cafe": "foto_joice", "j2_cafe_noite": "foto_joice", "j3": "concurso_joice",
-        "copa_aterro_revisao": "copa_aterro", "copa_aterro_revisao_noite": "copa_aterro"}
+        "copa_aterro_revisao": "copa_aterro", "copa_aterro_revisao_noite": "copa_aterro",
+        "favor_conta_sopa_joice": "conta_sopa", "favor_conta_sopa_joice_noite": "conta_sopa"}

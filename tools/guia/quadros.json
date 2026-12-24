@@ -3592,34 +3592,34 @@
  },
  "favor-conta_sopa-1": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 291,
+  "linha": 331,
   "hora": "12:40",
   "quem": null,
   "fala": "Uma panela enorme seca de cabeça para baixo. Guto encara o notebook como quem espera um pedido de desculpas.",
   "cena": {
+   "trio_objeto": "",
    "bg": "favor_republica_cozinha",
-   "servico_local": "",
    "favor_guto": "neutral",
-   "trio_objeto": ""
+   "servico_local": ""
   },
   "percurso": "favores-h"
  },
  "favor-conta_sopa-2": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 354,
+  "linha": 394,
   "hora": "12:40",
   "quem": null,
   "fala": "Você divide por oito no canto do papel: 60. A planilha continua dizendo 50.",
   "cena": {
+   "bg": "favor_cozinha_mesa_g3",
    "cenario_meio": "",
-   "favor_guto": "mesa_thinking",
-   "bg": "favor_cozinha_mesa_g3"
+   "favor_guto": "mesa_thinking"
   },
   "percurso": "favores-h"
  },
  "favor-conta_sopa-3": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 377,
+  "linha": 417,
   "hora": "12:40",
   "quem": "Guto",
   "fala": "A planilha cobrava 50, e era 60. Eu completei. Setenta a mais por mês. São 210.",
@@ -3631,45 +3631,48 @@
  },
  "favor-conta_sopa-4": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 482,
+  "linha": 668,
   "hora": "18:15",
   "quem": null,
   "fala": "As quatro linhas estão dentro da soma. No pão, em vez de um número, está escrito: 60 reais.",
   "cena": {
-   "bg": "favor_cozinha_mesa_g3_noite",
+   "favor_lia": "mesa_conta_neutral",
    "npc_roommate": "neutral",
-   "cenario_meio": "",
    "favor_guto": "mesa_thinking",
+   "bg": "favor_cozinha_mesa_g3_noite",
+   "cenario_meio": "",
    "joice": "mesa_conta_neutral"
   },
   "percurso": "favores-h"
  },
  "favor-conta_sopa-5": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 534,
+  "linha": 733,
   "hora": "18:15",
   "quem": "Guto",
   "fala": "Ela reclamou! Olha, ficou vermelha! Que orgulho.",
   "cena": {
-   "bg": "favor_cozinha_mesa_g3_noite",
+   "favor_lia": "mesa_conta_positive",
    "npc_roommate": "neutral",
-   "cenario_meio": "",
    "favor_guto": "mesa_positive",
+   "bg": "favor_cozinha_mesa_g3_noite",
+   "cenario_meio": "",
    "joice": "mesa_conta_positive"
   },
   "percurso": "favores-h"
  },
  "favor-conta_sopa-6": {
   "arquivo": "game/story/favores/18_conta_sopa.rpy",
-  "linha": 615,
+  "linha": 840,
   "hora": "16:50",
   "quem": "Guto",
   "fala": "Fiz uma coisa ontem. Liguei para a minha avó e perguntei se ela jantou. Não se deu. Se ela jantou.",
   "cena": {
-   "bg": "favor_republica_cozinha",
    "servico_local": "",
-   "trio_objeto": "",
+   "favor_lia": "alternativo_neutral",
    "favor_guto": "alternativo_neutral",
+   "trio_objeto": "",
+   "bg": "favor_republica_cozinha",
    "joice": "campus_neutral"
   },
   "percurso": "favores-h"
@@ -3753,22 +3756,22 @@
  },
  "favor-camisas-2": {
   "arquivo": "game/story/favores/19_camisas.rpy",
-  "linha": 169,
+  "linha": 170,
   "hora": "13:40",
   "quem": null,
   "fala": "Danilo Moura arruma a prancheta, que já estava reta.",
   "cena": {
-   "bg": "atelie_mesa_camisas",
    "servico_local": "",
-   "cenario_meio": "",
    "copa_danilo": "a_papel",
+   "bg": "atelie_mesa_camisas",
+   "cenario_meio": "",
    "joice": "fita_neutral"
   },
   "percurso": "favores-h"
  },
  "favor-camisas-3": {
   "arquivo": "game/story/favores/19_camisas.rpy",
-  "linha": 188,
+  "linha": 190,
   "hora": "13:40",
   "quem": "Danilo Moura",
   "fala": "Era a camisa do meu irmão. Ele jogava aqui, antes de se mudar para o Norte. Eu ficava na grade segurando a garrafa de água.",
@@ -3780,35 +3783,36 @@
  },
  "favor-camisas-4": {
   "arquivo": "game/story/favores/19_camisas.rpy",
-  "linha": 370,
+  "linha": 372,
   "hora": "19:00",
   "quem": null,
   "fala": "Você chama. No gramado, duas cabeças se viram ao mesmo tempo.",
   "cena": {
-   "bg": "favor_aterro_abrigo_noite",
    "servico_local": "",
-   "joao_goleiro": "verde",
-   "trio_objeto": "",
    "planos_sombra": "p270_955 p660_1152 p1080_1049 p1530_955",
+   "trio_objeto": "",
+   "joao_goleiro": "verde",
+   "joao_atrasado": "correndo",
    "copa_danilo": "a_papel",
+   "bg": "favor_aterro_abrigo_noite",
    "trio_objeto_b": "",
-   "joice": "campus_neutral",
-   "joao_atrasado": "correndo"
+   "joice": "campus_neutral"
   },
   "percurso": "favores-h"
  },
  "favor-camisas-5": {
   "arquivo": "game/story/favores/19_camisas.rpy",
-  "linha": 349,
+  "linha": 351,
   "hora": "19:00",
   "quem": "Danilo Moura",
   "fala": "Sobre o ombro, vou dizer que é a camisa. A camisa vai dizer que é o ombro.",
   "cena": {
-   "bg": "favor_aterro_abrigo_noite",
    "servico_local": "",
-   "trio_objeto": "",
+   "vn_emotes": "",
    "planos_sombra": "p780_1152 p1290_1105",
+   "trio_objeto": "",
    "copa_danilo": "camisa23_neutral",
+   "bg": "favor_aterro_abrigo_noite",
    "trio_objeto_b": "",
    "joice": "campus_neutral"
   },
@@ -3816,15 +3820,15 @@
  },
  "favor-camisas-6": {
   "arquivo": "game/story/favores/19_camisas.rpy",
-  "linha": 420,
+  "linha": 422,
   "hora": "17:20",
   "quem": "Danilo Moura",
   "fala": "Sabe o que eu mais gostava naquela grade? Ele vinha buscar a água e perguntava o que eu tinha visto do jogo. Eu tinha uns nove anos. Respondia com lista.",
   "cena": {
-   "bg": "atelie_livre",
    "servico_local": "",
    "planos_sombra": "p700_1114 p1240_1053",
    "copa_danilo": "a_escuta",
+   "bg": "atelie_livre",
    "joice": "fita_neutral"
   },
   "percurso": "favores-h"
@@ -3836,10 +3840,10 @@
   "quem": null,
   "fala": "Na sala, Pingo dorme de lado. Em volta do pescoço, no lugar da coleira, há um cadarço azul.",
   "cena": {
-   "cenario_meio": "",
    "favor_pessoa": "",
-   "favor_animal": "pingo_cadarco",
-   "bg": "animais_sala"
+   "bg": "animais_sala",
+   "cenario_meio": "",
+   "favor_animal": "pingo_cadarco"
   },
   "percurso": "favores-h"
  },
@@ -3850,16 +3854,16 @@
   "quem": "Bento",
   "fala": "Pingo. Bento. Rua da Ladeira, número, apartamento. Celular. Trabalho das oito às cinco. Tem medo de guarda-chuva, não gosta que mexam na pata esquerda, toma remédio às sete.",
   "cena": {
-   "bg": "animais_sala",
    "favor_pessoa": "",
-   "favor_animal": "pingo_cadarco",
-   "cenario_meio": ""
+   "bg": "animais_sala",
+   "cenario_meio": "",
+   "favor_animal": "pingo_cadarco"
   },
   "percurso": "favores-h"
  },
  "favor-plaquinha-3": {
   "arquivo": "game/story/favores/20_plaquinha.rpy",
-  "linha": 166,
+  "linha": 168,
   "hora": "17:20",
   "quem": null,
   "fala": "Joice passa a fita no pescoço do Pingo e dita a medida para você anotar. Ele abre um olho, aprova e volta a dormir.",
@@ -3871,45 +3875,45 @@
  },
  "favor-plaquinha-4": {
   "arquivo": "game/story/favores/20_plaquinha.rpy",
-  "linha": 292,
+  "linha": 294,
   "hora": "17:50",
   "quem": null,
   "fala": "Na frente, dá para ler: Pingo, um telefone, tenho medo de guarda-chuva. No verso, a câmera encontra o código e abre a página. A página diz: não encontrada.",
   "cena": {
-   "bg": "pontes_calcada",
    "favor_animal": "pingo_sentado",
+   "planos_sombra": "p430_618",
    "trio_objeto": "",
    "favor_pessoa": "",
-   "planos_sombra": "p430_618"
+   "bg": "pontes_calcada"
   },
   "percurso": "favores-h"
  },
  "favor-plaquinha-5": {
   "arquivo": "game/story/favores/20_plaquinha.rpy",
-  "linha": 360,
+  "linha": 362,
   "hora": "17:50",
   "quem": null,
   "fala": "São dez metros. Bento vem correndo assim mesmo.",
   "cena": {
    "favor_animal": "pingo_sentado",
-   "bg": "pontes_rua",
-   "favor_pessoa": "",
    "planos_sombra": "p760_1253 p1010_1020 p1130_1223",
+   "favor_pessoa": "",
+   "bg": "pontes_rua",
    "joice": "campus_neutral"
   },
   "percurso": "favores-h"
  },
  "favor-plaquinha-6": {
   "arquivo": "game/story/favores/20_plaquinha.rpy",
-  "linha": 381,
+  "linha": 383,
   "hora": "10:50",
   "quem": null,
   "fala": "Você olha para baixo. Pingo está ali, inteiro, com o queixo no seu tênis. Joice, que veio com você, confere a costura de longe.",
   "cena": {
    "favor_animal": "pingo_deitado",
+   "favor_pessoa": "",
    "bg": "animais_sala",
    "cenario_meio": "",
-   "favor_pessoa": "",
    "joice": "campus_neutral"
   },
   "percurso": "favores-h"

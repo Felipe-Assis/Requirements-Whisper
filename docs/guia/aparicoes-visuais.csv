@@ -441,23 +441,26 @@ developer_management;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;
 developer_requirements;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_foto;204;;show por tag literal;show developer_requirements enthusiastic at planos_pessoa(830, 1072, 0.585)
 developer_coding;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_foto;205;;show por tag literal;show developer_coding neutral at planos_pessoa(1330, 1072, 0.585)
 developer_coding;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_foto;218;;show por tag literal;show developer_coding corrida at foto_vem(1330, 1072, 0.585)
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa;35;;show por tag literal;show favor_guto portrait at retrato_remoto
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;52;;show por tag literal;show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;60;;show por tag literal;show favor_guto explicando at planos_pessoa(1130, 1190, 0.76)
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;65;;show por tag literal;show favor_guto reacao at planos_pessoa(1130, 1190, 0.76)
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;67;;show por tag literal;show favor_guto reacao at planos_pessoa(1130, 1190, 0.76)
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;76;;show por tag literal;show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)
-joice;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;84;;show por tag literal;show joice portrait at retrato_remoto
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;96;;show por tag literal;show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)
-joice;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;97;;show por tag literal;show joice casa_neutral at planos_pessoa(640, 1190, 0.76)
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;114;;show por tag literal;show favor_guto reacao at planos_pessoa(1310, 1190, 0.76)
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;124;;show por tag literal;show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;127;;show por tag literal;show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;131;;show por tag literal;show favor_guto explicando at planos_pessoa(1310, 1190, 0.76)
-joice;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;142;;show por tag literal;show joice casa_neutral at planos_pessoa(640, 1190, 0.76)
-favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;143;;show por tag literal;show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)
-npc_roommate;game/story/cartaz_sopa.rpy;cartaz_sopa_convite_rafa;164;;show por tag literal;show npc_roommate portrait at retrato_remoto
-joice;game/story/cartaz_sopa.rpy;cartaz_sopa_convite_joice;190;;show por tag literal;show joice portrait at retrato_remoto
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa;40;;show por tag literal;show favor_guto portrait at retrato_remoto
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;57;;show por tag literal;show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;63;;show por tag literal;show favor_guto explicando at planos_pessoa(1130, 1190, 0.76)
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;68;;show por tag literal;show favor_guto reacao at planos_pessoa(1130, 1190, 0.76)
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;70;;show por tag literal;show favor_guto reacao at planos_pessoa(1130, 1190, 0.76)
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;81;;show por tag literal;show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)
+joice;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;91;;show por tag literal;show joice portrait at retrato_remoto
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;109;;show por tag literal;show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)
+joice;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;110;;show por tag literal;show joice casa_neutral at planos_pessoa(640, 1190, 0.76)
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;127;;show por tag literal;show favor_guto reacao at planos_pessoa(1310, 1190, 0.76)
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;137;;show por tag literal;show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;140;;show por tag literal;show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;144;;show por tag literal;show favor_guto explicando at planos_pessoa(1310, 1190, 0.76)
+npc_roommate;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;177;"if ""rafa"" in cartaz_ajuda";show por tag literal;show npc_roommate neutral at planos_pessoa(980, 960, 0.60)
+favor_lia;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;179;"if ""lia"" in cartaz_ajuda";show por tag literal;show favor_lia neutral at planos_pessoa(1640, 960, 0.58)
+joice;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;180;;show por tag literal;show joice casa_neutral at planos_pessoa(640, 1190, 0.76)
+favor_guto;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;181;;show por tag literal;show favor_guto neutral at planos_pessoa(1310, 1190, 0.76)
+npc_roommate;game/story/cartaz_sopa.rpy;cartaz_sopa_ajuda;216;"if ""rafa"" in cartaz_ajuda";show por tag literal;show npc_roommate neutral at planos_pessoa(980, 960, 0.60)
+favor_lia;game/story/cartaz_sopa.rpy;cartaz_sopa_ajuda;225;"if ""lia"" in cartaz_ajuda";show por tag literal;show favor_lia neutral at planos_pessoa(1640, 960, 0.58)
+npc_roommate;game/story/cartaz_sopa.rpy;cartaz_sopa_convite_rafa;240;;show por tag literal;show npc_roommate portrait at retrato_remoto
 saude_npc_recepcao;game/story/encontros_semana7.rpy;almoco_sonia;50;;show por tag literal;show saude_npc_recepcao neutral at refeitorio_meio
 saude_npc_recepcao;game/story/encontros_semana7.rpy;almoco_sonia;56;;show por tag literal;show saude_npc_recepcao neutral at sa_lugar(right_zoom)
 saude_npc_recepcao;game/story/encontros_semana7.rpy;almoco_sonia;59;;show por tag literal;show saude_npc_recepcao thinking
@@ -686,26 +689,33 @@ joice;game/story/favores/17_versoes_joice.rpy;favor_versoes_joice_recados;167;;s
 joice;game/story/favores/17_versoes_joice.rpy;favor_versoes_joice_recados;172;;show por tag literal;show joice escrivaninha_thinking
 joice;game/story/favores/17_versoes_joice.rpy;favor_versoes_joice_recados;191;;show por tag literal;show joice escrivaninha_neutral
 joice;game/story/favores/17_versoes_joice.rpy;favor_versoes_joice_recados;202;;show por tag literal;show joice escrivaninha_positive
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;287;;show por tag literal;show favor_guto neutral at g1_pe(1330, 0.80)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;300;;show por tag literal;show favor_guto reacao at g1_pe(1330, 0.80)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;306;;show por tag literal;show favor_guto explicando at g1_pe(1330, 0.80)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;308;;show por tag literal;show favor_guto neutral at g1_pe(1330, 0.80)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;311;;show por tag literal;show favor_guto reacao at g1_pe(1330, 0.80)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;313;;show por tag literal;show favor_guto neutral at g1_pe(1330, 0.80)
-joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_chamar;437;;show por tag literal;show joice portrait at retrato_remoto
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;464;;show por tag literal;show favor_guto explicando at g1_pe(620, 0.80)
-npc_roommate;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;465;;show por tag literal;show npc_roommate neutral at g1_pe(1120, 0.57)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;470;;show por tag literal;show favor_guto reacao at g1_pe(620, 0.80)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;568;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
-joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;569;;show por tag literal;show joice campus_neutral at g1_pe(890, 0.74)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;575;;show por tag literal;show favor_guto alternativo_explicando at g1_pe(1360, 0.62)
-joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;587;;show por tag literal;show joice campus_thinking at g1_pe(890, 0.74)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;595;;show por tag literal;show favor_guto alternativo_reacao at g1_pe(1360, 0.62)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;601;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
-joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;602;;show por tag literal;show joice campus_neutral at g1_pe(890, 0.74)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;613;;show por tag literal;show favor_guto alternativo_explicando at g1_pe(1360, 0.62)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;615;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
-joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;619;;show por tag literal;show joice campus_neutral at g1_pe(890, 0.74)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;327;;show por tag literal;show favor_guto neutral at g1_pe(1330, 0.80)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;340;;show por tag literal;show favor_guto reacao at g1_pe(1330, 0.80)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;346;;show por tag literal;show favor_guto explicando at g1_pe(1330, 0.80)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;348;;show por tag literal;show favor_guto neutral at g1_pe(1330, 0.80)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;351;;show por tag literal;show favor_guto reacao at g1_pe(1330, 0.80)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_procurar;353;;show por tag literal;show favor_guto neutral at g1_pe(1330, 0.80)
+favor_lia;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_chamar;500;;show por tag literal;"show favor_lia neutral at sopa_lugar(""rafa"")"
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_chamar_joice;546;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_chamar_joice;560;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_caminho;597;;show por tag literal;show joice campus_neutral at planos_pessoa(1130, 1240, 0.78)
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_caminho;615;;show por tag literal;show joice campus_laugh at planos_pessoa(1130, 1240, 0.78)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;631;;show por tag literal;show favor_guto explicando at g1_pe(620, 0.80)
+npc_roommate;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;632;;show por tag literal;show npc_roommate neutral at g1_pe(1120, 0.57)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;644;;show por tag literal;show favor_guto reacao at g1_pe(620, 0.80)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;769;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1270, 0.62)
+favor_lia;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;770;;show por tag literal;show favor_lia alternativo_neutral at g1_pe(1640, 0.58)
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;772;if sopa_joice_aqui;show por tag literal;show joice campus_neutral at g1_pe(870, 0.74)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;789;;show por tag literal;show favor_guto alternativo_explicando at g1_pe(1270, 0.62)
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;802;if sopa_joice_aqui;show por tag literal;show joice campus_thinking at g1_pe(870, 0.74)
+favor_lia;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;806;else;show por tag literal;show favor_lia alternativo_reacao at g1_pe(1640, 0.58)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;814;;show por tag literal;show favor_guto alternativo_reacao at g1_pe(1270, 0.62)
+favor_lia;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;819;;show por tag literal;show favor_lia alternativo_explicando at g1_pe(1640, 0.58)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;822;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1270, 0.62)
+favor_lia;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;823;;show por tag literal;show favor_lia alternativo_neutral at g1_pe(1640, 0.58)
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;825;if sopa_joice_aqui;show por tag literal;show joice campus_neutral at g1_pe(870, 0.74)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;836;;show por tag literal;show favor_guto alternativo_explicando at g1_pe(1270, 0.62)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;838;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1270, 0.62)
 copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;96;;show por tag literal;show copa_danilo a_pendencia at g1_pe(760, 0.70)
 copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;112;;show por tag literal;show copa_danilo a_papel at g1_pe(760, 0.70)
 copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;127;;show por tag literal;show copa_danilo a_pendencia at g1_pe(1010, 0.76)
@@ -762,20 +772,20 @@ joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_cor;171;;show por tag 
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_cor;188;;show por tag literal;show joice escrivaninha_neutral
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_cor;207;;show por tag literal;show joice escrivaninha_positive
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;226;;show por tag literal;show joice campus_thinking at g1_pe(1130, 0.64)
-favor_guto;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;232;;show por tag literal;show favor_guto explicando at g1_vem(180, 0.50, 520, 0.68)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;239;;show por tag literal;show joice mesa_neutral at campus_enquadramento()
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;247;;show por tag literal;show joice mesa_thinking at campus_enquadramento()
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;262;;show por tag literal;show joice mesa_positive at campus_enquadramento()
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;271;;show por tag literal;show joice notebook_neutral at g1_vem(420, 0.40, 800, 0.52)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;277;;show por tag literal;show joice lab_neutral at planos_pessoa(470, 1330, 0.80)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;296;;show por tag literal;show joice lab_thinking
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;303;;show por tag literal;show joice lab_positive
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;322;;show por tag literal;show joice casa_thinking at g1_pe(1330, 0.66)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;328;;show por tag literal;show joice escrivaninha_thinking at planos_pessoa(*JOICE_ESCRIVANINHA)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;351;"if _return == ""volta""";show por tag literal;show joice escrivaninha_positive
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;353;;show por tag literal;show joice escrivaninha_positive
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;370;;show por tag literal;show joice quadro_neutral at planos_pessoa(560, 1143, 0.42)
-joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;403;;show por tag literal;show joice quadro_positive
+favor_guto;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;235;;show por tag literal;show favor_guto explicando at g1_vem(180, 0.50, 520, 0.68)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;242;;show por tag literal;show joice mesa_neutral at campus_enquadramento()
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;250;;show por tag literal;show joice mesa_thinking at campus_enquadramento()
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_bilhetes;265;;show por tag literal;show joice mesa_positive at campus_enquadramento()
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;274;;show por tag literal;show joice notebook_neutral at g1_vem(420, 0.40, 800, 0.52)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;280;;show por tag literal;show joice lab_neutral at planos_pessoa(470, 1330, 0.80)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;299;;show por tag literal;show joice lab_thinking
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_painel;306;;show por tag literal;show joice lab_positive
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;325;;show por tag literal;show joice casa_thinking at g1_pe(1330, 0.66)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;331;;show por tag literal;show joice escrivaninha_thinking at planos_pessoa(*JOICE_ESCRIVANINHA)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;354;"if _return == ""volta""";show por tag literal;show joice escrivaninha_positive
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;356;;show por tag literal;show joice escrivaninha_positive
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;373;;show por tag literal;show joice quadro_neutral at planos_pessoa(560, 1143, 0.42)
+joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;406;;show por tag literal;show joice quadro_positive
 joice;game/story/favores/22_um_convite.rpy;encontro_oferecer;61;if encontro_marcado;show por tag literal;show joice portrait at retrato_remoto
 joice;game/story/favores/22_um_convite.rpy;namoro_bom_dia;352;;show por tag literal;show joice portrait at retrato_remoto
 npc_roommate;game/story/favores/22_um_convite.rpy;namoro_bom_dia;363;;show por tag literal;show npc_roommate base_positive at center_zoom

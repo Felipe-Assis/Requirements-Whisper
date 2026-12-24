@@ -33,6 +33,18 @@ init python in rw_tr:
         foco = store.renpy.display.focus
         foco.change_focus([f for f in foco.focus_list if getattr(f.widget, "drag_name", None) == peca][0])
 
+    def vinculos(sopa, jantar, tarefa="mesa"):
+        """Deixa feitos os favores que trazem Rafa (segunda visita da sopa) e Lia (jantar) ao cartaz."""
+        if sopa:
+            store.favor_iniciar("conta_sopa")
+            store.favor_retornar("conta_sopa", "preparar")
+            store.favor_retornar("conta_sopa", "retorno")
+        if jantar:
+            store.favor_iniciar("jantar")
+            store.favor_escolher("jantar", "tarefa", tarefa)
+            store.favor_retornar("jantar", "preparar")
+            store.favor_concluir("jantar", "prato")
+
     def rota(nome, semana=6):
         store.chosen_job = nome
         store.im_semana_atual = semana
@@ -487,9 +499,14 @@ testsuite temas_restantes:
         assert eval "st_extra_prototipo" in registros and registros_contagem() == rw_antes
 
     testcase cartaz_cena:
-        parameter (rota, vai, conhece) = [("saude", True, True), ("startup", True, False), ("corporativo", True, False), ("corporativo", False, True), ("saude", False, False)]
+        # Rafa vem se fez o convite ou se já esteve na segunda visita da sopa; Lia, se o jantar foi feito.
+        parameter (rota, vai, conhece, ajuda) = [("saude", True, True, []), ("startup", True, False, ["rafa"]), ("saude", True, True, ["rafa"]),
+            ("startup", True, True, ["lia"]), ("corporativo", True, True, ["rafa", "lia"]), ("corporativo", False, True, []), ("saude", False, False, [])]
         $ contato_favor_guto = conhece
         $ rw_tr.rota(rota)
+        # A sopa feita sem Joice não apresenta Guto a ela: a apresentação continua acontecendo aqui.
+        $ rw_tr.vinculos(conhece and "rafa" in ajuda, "lia" in ajuda)
+        assert eval not guto_conhece_joice()
         $ rw_antes = len(aprendizagem)
         run Call("rw_tr_sub", "momentos_da_semana", 6)
         advance until screen "choice"
@@ -518,28 +535,70 @@ testsuite temas_restantes:
                 click "Que me perguntassem"
             else:
                 click "Com o meu nome"
+            if eval ajuda:
+                if eval "rafa" in ajuda:
+                    # Quem fez o convite fala do convite; quem viveu a segunda visita da sopa fala da planilha.
+                    advance until eval ("hoje não tem planilha" if conhece else "eu te chamei para falar") in _last_say_what
+                advance until eval ("Rafa puxa a terceira" if ajuda == ["rafa"] else "Hoje eu faço os caules") in _last_say_what
+                pause 0.6
+                assert eval bool(renpy.showing("npc_roommate")) == ("rafa" in ajuda) and bool(renpy.showing("favor_lia")) == ("lia" in ajuda)
+                screenshot rw_insp.cap("cartaz_cena_2_chegam_" + "_".join(ajuda))
+            else:
+                advance until "Hoje somos só nós três"
             advance until "Vocês espalham papel"
             pause 0.8
-            screenshot rw_insp.cap("cartaz_cena_2_ilustracao")
+            assert eval cg_ativa == "_".join(["j11"] + ajuda) and lia_joice_apresentadas == ("lia" in ajuda)
+            assert eval not any(renpy.showing(t) for t in ("joice", "favor_guto", "npc_roommate", "favor_lia"))
+            screenshot rw_insp.cap("cartaz_cena_3_ilustracao_" + "_".join(ajuda))
+            if eval len(ajuda) == 2:
+                advance until "A minha folha você cola meio escondida"
             advance until screen "mj_tela"
             click id "mj_pular"
             advance until "Guto cola o que falta"
+            pause 0.6
+            assert eval bool(renpy.showing("npc_roommate")) == ("rafa" in ajuda) and bool(renpy.showing("favor_lia")) == ("lia" in ajuda)
+            screenshot rw_insp.cap("cartaz_cena_4_fim_" + "_".join(ajuda))
         else:
             click "Responder que hoje"
         advance until "Fim do trecho."
         assert eval cartaz_sopa_visto and len(aprendizagem) == rw_antes and cartaz_sopa_pronto is None
         assert eval len([a for a in conquistas_extra() if a["id"] == "conq_dois_nomes"]) == 1
 
-    testcase cartaz_convite_de_save_antigo:
-        # Quem salvou no convite de Joice ainda tem estes rótulos na pilha.
-        assert eval all(renpy.has_label(r) for r in ("_cartaz_sopa_convite_joice", "_cartaz_sopa_mensagem_joice"))
+    # O cartaz lembra de como Joice foi chamada para a sopa e do que quem joga fez no jantar.
+    testcase cartaz_lembra_do_que_quem_joga_fez:
+        parameter (convite, recado, tarefa, guto, mensagem, lia) = [
+            ("vago", "Chamar Joice", "lavar", "A que você chamou com urgência", "dessa vez vc explicou", "No jantar você lavou a louça"),
+            ("vago", "Mandar uma foto", "mesa", "A que você chamou com urgência", "hoje nem legenda tem", "No jantar você pôs a mesa"),
+            ("claro", "Mandar uma foto", "mesa", "Eu conheço a Joice", "Ué. Essa folha é minha??", "No jantar você pôs a mesa"),
+            ("nenhum", "Chamar Joice", "lavar", "O desenho tem dona?", "Ué. Essa folha é minha??", "No jantar você lavou a louça")]
+        $ contato_favor_guto = True
         $ rw_tr.rota("saude")
-        $ cartaz_conhece_guto = False
-        run Call("rw_tr_sub", "cartaz_sopa_convite_antigo")
+        $ rw_tr.vinculos(True, True, tarefa)
+        $ favor_escolher("conta_sopa", "convite_joice", convite)
+        $ guto_joice_apresentados = convite == "claro"
+        run Call("rw_tr_sub", "momentos_da_semana", 6)
         advance until screen "choice"
         click "Ir até a cozinha"
-        advance until "O cartaz está aberto"
-        assert eval renpy.showing("favor_guto") and not renpy.showing("joice")
+        advance until screen "choice"
+        click "Está bonito. E essa folha"
+        advance until eval guto in _last_say_what
+        advance until screen "choice"
+        if eval recado == "Chamar Joice":
+            click "Chamar Joice"
+        else:
+            click "Mandar uma foto"
+        advance until eval mensagem in _last_say_what
+        if eval convite == "claro":
+            advance until "de chinelo e sem pão"
+        else:
+            advance until screen "choice"
+            click "Joice, este é o Guto"
+        advance until screen "choice"
+        click "Que me perguntassem"
+        advance until eval lia in _last_say_what
+        advance until screen "mj_tela"
+        click id "mj_pular"
+        advance until "Fim do trecho."
 
     testcase momentos_em_toda_rota:
         parameter rota = ["saude", "startup", "corporativo"]

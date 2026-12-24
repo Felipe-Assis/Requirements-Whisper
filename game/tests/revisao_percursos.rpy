@@ -51,7 +51,9 @@ init 999 python in rw_percursos:
         piloto.ligar(rota, "primeira", mapa="favores" if conjunto != "visitas" else "prioridade",
             favores=alvos, joice=conjunto in ("D", "E", "G", "H", "I", "J"),
             forcar=["Aceitar este favor", "Quero conferir uma janela", "Aceitar a lembrança",
-                    "Aceitar combinar uma visita", "Ajudo. Futebol", "Pode usar meu nome"])
+                    "Aceitar combinar uma visita", "Ajudo. Futebol", "Pode usar meu nome",
+                    # Joice só na segunda visita da sopa: o guia mostra a mesa com e sem ela.
+                    "Quem olha de fora ajuda"])
 
     def encerrar():
         global ativo
