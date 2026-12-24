@@ -101,17 +101,17 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_conta_sopa_conferir` · linha 504 | Deixar só o Guto mexer na planilha | `favor_escolher("conta_sopa", "trava", "so_guto")`; `sopa_mesa_pose(None, "mesa_conta_neutral")`; `sopa_mesa_pose("mesa_thinking", None)`; `trio_tela("planilha_sopa", "trava")` |
 | `favor_conta_sopa_conferir` · linha 518 | Com jeito. Primeiro o erro mais bobo. | `favor_escolher("conta_sopa", "testa", "jeito")` |
 | `favor_conta_sopa_conferir` · linha 521 | Com raiva. Se é para cair, que caia agora. | `favor_escolher("conta_sopa", "testa", "raiva")` |
-| `favor_conta_sopa_conferir` · linha 545 | Ervilha. Com o botijão cheio, desta vez. | `favor_escolher("conta_sopa", "sopa", "ervilha")` |
-| `favor_conta_sopa_conferir` · linha 548 | Abóbora com gengibre. | `favor_escolher("conta_sopa", "sopa", "abobora")` |
-| `favor_conta_sopa_conferir` · linha 552 | A do queijo que você cortou. | `favor_escolher("conta_sopa", "sopa", "queijo")` |
-| `favor_conta_sopa_regras` · linha 577 | A regra numa frase, com um exemplo de conta | `favor_escolher("conta_sopa", "regra", "exemplo")`; `trio_tela("planilha_sopa", "exemplo")`; `cam25_foco(0.52, 0.26, z=1.06, t=1.8)` |
-| `favor_conta_sopa_regras` · linha 582 | A fórmula explicada, célula por célula | `favor_escolher("conta_sopa", "regra", "formula")`; `trio_tela("planilha_sopa", "formula_regra")`; `cam25_foco(0.44, 0.24, z=1.08, t=1.8)`; `trio_tela("planilha_sopa", "exemplo")` |
-| `favor_conta_sopa_regras` · linha 590 | ‘Em caso de dúvida, falar com o Guto’ | `favor_escolher("conta_sopa", "regra", "perguntar")`; `trio_tela("planilha_sopa", "perguntar")`; `cam25_foco(0.56, 0.26, z=1.08, t=1.8)`; `trio_tela("planilha_sopa", "exemplo")` |
-| `favor_conta_sopa_regras` · linha 604 | Tem. Critério de aceitação: a regra, com um exemplo que dá para conferir. | `favor_escolher("conta_sopa", "nome", "direto")` |
-| `favor_conta_sopa_regras` · linha 607 | Tem um nome comprido. Mas é isso mesmo: combinar antes como saber se está certo. | `favor_escolher("conta_sopa", "nome", "explicado")` |
-| `favor_conta_sopa_regras` · linha 621 | Tenho. Acho que ligo hoje. | `favor_escolher("conta_sopa", "ligacao", "hoje")` |
-| `favor_conta_sopa_regras` · linha 624 | Liguei ontem. Falamos uma hora sobre nada. | `favor_escolher("conta_sopa", "ligacao", "ontem")` |
-| `favor_conta_sopa_regras` · linha 627 | Mandei uma figurinha. Conta? | `favor_escolher("conta_sopa", "ligacao", "figurinha")` |
+| `favor_conta_sopa_conferir` · linha 547 | Ervilha. Com o botijão cheio, desta vez. | `favor_escolher("conta_sopa", "sopa", "ervilha")` |
+| `favor_conta_sopa_conferir` · linha 550 | Abóbora com gengibre. | `favor_escolher("conta_sopa", "sopa", "abobora")` |
+| `favor_conta_sopa_conferir` · linha 554 | A do queijo que você cortou. | `favor_escolher("conta_sopa", "sopa", "queijo")` |
+| `favor_conta_sopa_regras` · linha 579 | A regra numa frase, com um exemplo de conta | `favor_escolher("conta_sopa", "regra", "exemplo")`; `trio_tela("planilha_sopa", "exemplo")`; `cam25_foco(0.52, 0.26, z=1.06, t=1.8)` |
+| `favor_conta_sopa_regras` · linha 584 | A fórmula explicada, célula por célula | `favor_escolher("conta_sopa", "regra", "formula")`; `trio_tela("planilha_sopa", "formula_regra")`; `cam25_foco(0.44, 0.24, z=1.08, t=1.8)`; `trio_tela("planilha_sopa", "exemplo")` |
+| `favor_conta_sopa_regras` · linha 592 | ‘Em caso de dúvida, falar com o Guto’ | `favor_escolher("conta_sopa", "regra", "perguntar")`; `trio_tela("planilha_sopa", "perguntar")`; `cam25_foco(0.56, 0.26, z=1.08, t=1.8)`; `trio_tela("planilha_sopa", "exemplo")` |
+| `favor_conta_sopa_regras` · linha 606 | Tem. Critério de aceitação: a regra, com um exemplo que dá para conferir. | `favor_escolher("conta_sopa", "nome", "direto")` |
+| `favor_conta_sopa_regras` · linha 609 | Tem um nome comprido. Mas é isso mesmo: combinar antes como saber se está certo. | `favor_escolher("conta_sopa", "nome", "explicado")` |
+| `favor_conta_sopa_regras` · linha 623 | Tenho. Acho que ligo hoje. | `favor_escolher("conta_sopa", "ligacao", "hoje")` |
+| `favor_conta_sopa_regras` · linha 626 | Liguei ontem. Falamos uma hora sobre nada. | `favor_escolher("conta_sopa", "ligacao", "ontem")` |
+| `favor_conta_sopa_regras` · linha 629 | Mandei uma figurinha. Conta? | `favor_escolher("conta_sopa", "ligacao", "figurinha")` |
 
 </details>
 
@@ -148,7 +148,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 316 | `favor_conta_sopa_procurar` | `if not _return` |
 | 445 | `favor_conta_sopa_chamar` | `if guto_conhece_joice()` |
 | 448 | `favor_conta_sopa_chamar` | `else` |
-| 529 | `favor_conta_sopa_conferir` | `if not _return` |
+| 530 | `favor_conta_sopa_conferir` | `if not _return` |
 
 </details>
 
@@ -170,16 +170,18 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 464 | `show favor_guto explicando at g1_pe(620, 0.80)` |
 | 465 | `show npc_roommate neutral at g1_pe(1120, 0.57)` |
 | 470 | `show favor_guto reacao at g1_pe(620, 0.80)` |
-| 566 | `show favor_guto alternativo_neutral at g1_pe(1360, 0.62)` |
-| 567 | `show joice campus_neutral at g1_pe(890, 0.74)` |
-| 573 | `show favor_guto alternativo_explicando at g1_pe(1360, 0.62)` |
-| 585 | `show joice campus_thinking at g1_pe(890, 0.74)` |
-| 593 | `show favor_guto alternativo_reacao at g1_pe(1360, 0.62)` |
-| 599 | `show favor_guto alternativo_neutral at g1_pe(1360, 0.62)` |
-| 600 | `show joice campus_neutral at g1_pe(890, 0.74)` |
-| 611 | `show favor_guto alternativo_explicando at g1_pe(1360, 0.62)` |
-| 613 | `show favor_guto alternativo_neutral at g1_pe(1360, 0.62)` |
-| 617 | `show joice campus_neutral at g1_pe(890, 0.74)` |
+| 525 | `$ rw_audio_direct("climax")` |
+| 540 | `$ rw_audio_direct("calma")` |
+| 568 | `show favor_guto alternativo_neutral at g1_pe(1360, 0.62)` |
+| 569 | `show joice campus_neutral at g1_pe(890, 0.74)` |
+| 575 | `show favor_guto alternativo_explicando at g1_pe(1360, 0.62)` |
+| 587 | `show joice campus_thinking at g1_pe(890, 0.74)` |
+| 595 | `show favor_guto alternativo_reacao at g1_pe(1360, 0.62)` |
+| 601 | `show favor_guto alternativo_neutral at g1_pe(1360, 0.62)` |
+| 602 | `show joice campus_neutral at g1_pe(890, 0.74)` |
+| 613 | `show favor_guto alternativo_explicando at g1_pe(1360, 0.62)` |
+| 615 | `show favor_guto alternativo_neutral at g1_pe(1360, 0.62)` |
+| 619 | `show joice campus_neutral at g1_pe(890, 0.74)` |
 
 </details>
 
@@ -199,9 +201,9 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 315 | `favor_conta_sopa_procurar` | `call favor_historia_convite("conta_sopa") from _favor_conta_sopa_convite` |
 | 374 | `favor_conta_sopa_procurar` | `call favor_conta_sopa_chamar from _favor_conta_sopa_chamar` |
 | 436 | `favor_conta_sopa_chamar` | `call mensagem_recebida_entrada("joice") from _favor_conta_sopa_mensagem` |
-| 525 | `favor_conta_sopa_conferir` | `call screen sopa_quebrar(_("Quebrar a planilha"), opcoes=[(True, _("Testar os três jeitos"), "")])` |
-| 557 | `favor_conta_sopa_conferir` | `call favor_historia_presente("conta_sopa", "guto_conta_lapis", _("Guto entrega uma cópia da conta feita a lápis, com o 60 sublinhado duas vezes. No canto há uma mancha de sopa. Atrás, escreveu: prova de que não era o queijo.")) from _favor_conta_sopa_presente` |
-| 558 | `favor_conta_sopa_conferir` | `call favor_historia_acesso("conta_sopa", _("Ele quer escrever a regra de quem falta e pergunta se você passaria na cozinha outro dia. A conta já fecha sem isso.")) from _favor_conta_sopa_acesso` |
+| 526 | `favor_conta_sopa_conferir` | `call screen sopa_quebrar(_("Quebrar a planilha"), opcoes=[(True, _("Testar os três jeitos"), "")])` |
+| 559 | `favor_conta_sopa_conferir` | `call favor_historia_presente("conta_sopa", "guto_conta_lapis", _("Guto entrega uma cópia da conta feita a lápis, com o 60 sublinhado duas vezes. No canto há uma mancha de sopa. Atrás, escreveu: prova de que não era o queijo.")) from _favor_conta_sopa_presente` |
+| 560 | `favor_conta_sopa_conferir` | `call favor_historia_acesso("conta_sopa", _("Ele quer escrever a regra de quem falta e pergunta se você passaria na cozinha outro dia. A conta já fecha sem isso.")) from _favor_conta_sopa_acesso` |
 
 </details>
 

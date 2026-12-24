@@ -76,6 +76,16 @@ music;valeria_agitada;game/audio/local/music/valeria_agitada.ogg;True
 music;rede_calma;game/audio/local/music/rede_calma.ogg;True
 music;rede_media;game/audio/local/music/rede_media.ogg;True
 music;rede_agitada;game/audio/local/music/rede_agitada.ogg;True
+music;favor_animais_media;game/audio/local/music/favor_animais_media.ogg;True
+music;favor_animais_agitada;game/audio/local/music/favor_animais_agitada.ogg;True
+music;favor_jantar_media;game/audio/local/music/favor_jantar_media.ogg;True
+music;favor_jantar_agitada;game/audio/local/music/favor_jantar_agitada.ogg;True
+music;favor_cineclube_media;game/audio/local/music/favor_cineclube_media.ogg;True
+music;favor_cineclube_agitada;game/audio/local/music/favor_cineclube_agitada.ogg;True
+music;favor_helena_media;game/audio/local/music/favor_helena_media.ogg;True
+music;favor_helena_agitada;game/audio/local/music/favor_helena_agitada.ogg;True
+music;favor_campeonato_calma;game/audio/local/music/favor_campeonato_calma.ogg;True
+music;favor_campeonato_agitada;game/audio/local/music/favor_campeonato_agitada.ogg;True
 ambience;academia;game/audio/local/ambience/academia.ogg;True
 ambience;academia_recepcao;game/audio/local/ambience/academia_recepcao.ogg;True
 ambience;after_rain_shelter;game/audio/local/ambience/after_rain_shelter.ogg;True

@@ -65,13 +65,13 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_convite` · linha 204 | Aceitar este favor | `favor_iniciar(favor_id)`; `favor_escolher(favor_id, "convite", "aceito")`; `return True` |
-| `favor_historia_convite` · linha 208 | Conferir a agenda e decidir depois | `favor_escolher(favor_id, "convite", "adiado")`; `return False` |
-| `favor_historia_convite` · linha 212 | Recusar este favor | `favor_escolher(favor_id, "convite", "recusado")`; `return False` |
-| `favor_historia_presente` · linha 220 | Aceitar a lembrança | `favor_entregar(favor_id, item_id)`; `favor_escolher(favor_id, "presente_" + item_id, True)` |
-| `favor_historia_presente` · linha 223 | Agradecer e deixar com quem ofereceu | `favor_escolher(favor_id, "presente_" + item_id, False)` |
-| `favor_historia_acesso` · linha 231 | Quero conferir uma janela para essa visita | `favor_escolher(favor_id, "acesso", True)` |
-| `favor_historia_acesso` · linha 234 | Prefiro ficar com o encontro de hoje | `favor_escolher(favor_id, "acesso", False)` |
+| `favor_historia_convite` · linha 205 | Aceitar este favor | `favor_iniciar(favor_id)`; `favor_escolher(favor_id, "convite", "aceito")`; `return True` |
+| `favor_historia_convite` · linha 210 | Conferir a agenda e decidir depois | `favor_escolher(favor_id, "convite", "adiado")`; `return False` |
+| `favor_historia_convite` · linha 214 | Recusar este favor | `favor_escolher(favor_id, "convite", "recusado")`; `return False` |
+| `favor_historia_presente` · linha 222 | Aceitar a lembrança | `favor_entregar(favor_id, item_id)`; `favor_escolher(favor_id, "presente_" + item_id, True)` |
+| `favor_historia_presente` · linha 225 | Agradecer e deixar com quem ofereceu | `favor_escolher(favor_id, "presente_" + item_id, False)` |
+| `favor_historia_acesso` · linha 233 | Quero conferir uma janela para essa visita | `favor_escolher(favor_id, "acesso", True)` |
+| `favor_historia_acesso` · linha 236 | Prefiro ficar com o encontro de hoje | `favor_escolher(favor_id, "acesso", False)` |
 
 </details>
 
@@ -111,6 +111,19 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 178 | `` | `else` |
 | 181 | `` | `if opcoes` |
 | 201 | `favor_historia_convite` | `if favor_id in favores_aceitos` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 202 | `$ rw_audio_direct("atividade")` |
+| 208 | `$ rw_audio_direct("atividade")` |
 
 </details>
 

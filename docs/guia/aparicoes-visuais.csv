@@ -538,39 +538,39 @@ favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;69;"if eta
 favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;90;"if etapa == ""preparar""";show por tag literal;show favor_lia explicando at jantar_lia_fogao
 favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;93;"if etapa == ""preparar""";show por tag literal;show favor_guto explicando at jantar_guto(0)
 favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;95;"if etapa == ""preparar""";show por tag literal;show favor_lia reacao at jantar_lia_fogao
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;107;"if etapa == ""preparar""";show por tag literal;show favor_lia neutral at jantar_lia_fogao
-favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;108;"if etapa == ""preparar""";show por tag literal;show favor_guto reacao at jantar_guto(18)
-npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;109;"if etapa == ""preparar""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
-favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;188;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_neutral at jantar_guto_pia(29)
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;189;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_neutral at jantar_lia_perto
-npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;197;"elif etapa == ""retorno""; if favor_historia_valor(""jantar"", ""panela"") == ""emprestada""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
-npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;221;"elif etapa == ""retorno""; elif favor_historia_valor(""jantar"", ""cardapio"") == ""turnos""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
-favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;231;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_explicando at jantar_guto_pia(19)
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;240;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_explicando at jantar_lia_perto
-favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;250;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_reacao at jantar_guto_pia(14)
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;252;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_reacao at jantar_lia_perto
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;259;"elif etapa == ""continuidade""";show por tag literal;show favor_lia alternativo_neutral at jantar_lia_fogao
-npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;269;"elif etapa == ""continuidade""; if favor_historia_valor(""jantar"", ""panela"") == ""devolvida""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
-npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;275;"elif etapa == ""continuidade""; elif favor_historia_valor(""jantar"", ""panela"") == ""emprestada""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;108;"if etapa == ""preparar""";show por tag literal;show favor_lia neutral at jantar_lia_fogao
+favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;109;"if etapa == ""preparar""";show por tag literal;show favor_guto reacao at jantar_guto(18)
+npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;110;"if etapa == ""preparar""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
+favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;189;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_neutral at jantar_guto_pia(29)
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;190;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_neutral at jantar_lia_perto
+npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;198;"elif etapa == ""retorno""; if favor_historia_valor(""jantar"", ""panela"") == ""emprestada""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
+npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;222;"elif etapa == ""retorno""; elif favor_historia_valor(""jantar"", ""cardapio"") == ""turnos""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
+favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;232;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_explicando at jantar_guto_pia(19)
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;241;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_explicando at jantar_lia_perto
+favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;251;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_reacao at jantar_guto_pia(14)
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;253;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_reacao at jantar_lia_perto
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;260;"elif etapa == ""continuidade""";show por tag literal;show favor_lia alternativo_neutral at jantar_lia_fogao
+npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;270;"elif etapa == ""continuidade""; if favor_historia_valor(""jantar"", ""panela"") == ""devolvida""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
+npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;276;"elif etapa == ""continuidade""; elif favor_historia_valor(""jantar"", ""panela"") == ""emprestada""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
 favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;30;"if etapa == ""preparar""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""acolher"", lugar=CINE_CELINA_PERTO)"
 favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;52;"if etapa == ""preparar""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""conferir"", lugar=CINE_CELINA_PERTO)"
 favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;53;"if etapa == ""preparar""";show por tag literal;show favor_ademar neutral at CINE_ADEMAR_PORTA
 favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;60;"if etapa == ""preparar""";show por tag literal;show favor_ademar explicando at CINE_ADEMAR_PORTA
 favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;62;"if etapa == ""preparar""";show por tag literal;show favor_ademar reacao at CINE_ADEMAR_PORTA
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;72;"if etapa == ""preparar""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""explicar"", lugar=CINE_CELINA_PERTO)"
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;80;"elif etapa == ""evento""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""acolher"", lugar=CINE_CELINA_CORREDOR)"
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;81;"elif etapa == ""evento""";show por tag literal;show favor_ademar alternativo_neutral at CINE_ADEMAR_FRENTE
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;88;"elif etapa == ""evento""; if favor_historia_valor(""cineclube"", ""formato"") == ""comentada""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""conferir"", lugar=CINE_CELINA_CORREDOR)"
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;100;"elif etapa == ""evento""; if favor_historia_valor(""cineclube"", ""formato"") == ""comentada""";show por tag literal;show favor_ademar alternativo_explicando at CINE_ADEMAR_FRENTE
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;106;"elif etapa == ""evento""; elif favor_historia_valor(""cineclube"", ""formato"") == ""roda""";show por tag literal;show favor_ademar poltrona at CINE_ADEMAR_SENTADO
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;113;"elif etapa == ""evento""; else";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""conferir"", lugar=CINE_CELINA_CORREDOR)"
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;122;"elif etapa == ""evento""; else";show por tag literal;show favor_ademar poltrona at CINE_ADEMAR_SENTADO
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;127;"elif etapa == ""evento""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""acolher"", lugar=CINE_CELINA_CORREDOR)"
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;140;"elif etapa == ""evento""";show por tag literal;show favor_ademar alternativo_reacao at CINE_ADEMAR_FRENTE
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;160;"elif etapa == ""retorno""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""explicar"", lugar=CINE_CELINA_CARTAZ)"
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;202;"elif etapa == ""continuidade""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""conferir"", lugar=CINE_CELINA_CABINE)"
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;212;"elif etapa == ""continuidade""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""conferir"", lugar=CINE_CELINA_CABINE)"
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;215;"elif etapa == ""continuidade""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""explicar"", lugar=CINE_CELINA_CABINE)"
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;73;"if etapa == ""preparar""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""explicar"", lugar=CINE_CELINA_PERTO)"
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;81;"elif etapa == ""evento""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""acolher"", lugar=CINE_CELINA_CORREDOR)"
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;82;"elif etapa == ""evento""";show por tag literal;show favor_ademar alternativo_neutral at CINE_ADEMAR_FRENTE
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;89;"elif etapa == ""evento""; if favor_historia_valor(""cineclube"", ""formato"") == ""comentada""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""conferir"", lugar=CINE_CELINA_CORREDOR)"
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;101;"elif etapa == ""evento""; if favor_historia_valor(""cineclube"", ""formato"") == ""comentada""";show por tag literal;show favor_ademar alternativo_explicando at CINE_ADEMAR_FRENTE
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;107;"elif etapa == ""evento""; elif favor_historia_valor(""cineclube"", ""formato"") == ""roda""";show por tag literal;show favor_ademar poltrona at CINE_ADEMAR_SENTADO
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;114;"elif etapa == ""evento""; else";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""conferir"", lugar=CINE_CELINA_CORREDOR)"
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;123;"elif etapa == ""evento""; else";show por tag literal;show favor_ademar poltrona at CINE_ADEMAR_SENTADO
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;128;"elif etapa == ""evento""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""acolher"", lugar=CINE_CELINA_CORREDOR)"
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;141;"elif etapa == ""evento""";show por tag literal;show favor_ademar alternativo_reacao at CINE_ADEMAR_FRENTE
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;161;"elif etapa == ""retorno""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""explicar"", lugar=CINE_CELINA_CARTAZ)"
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;203;"elif etapa == ""continuidade""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""conferir"", lugar=CINE_CELINA_CABINE)"
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;213;"elif etapa == ""continuidade""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""conferir"", lugar=CINE_CELINA_CABINE)"
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;216;"elif etapa == ""continuidade""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""explicar"", lugar=CINE_CELINA_CABINE)"
 favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;15;"if etapa == ""preparar""";show por tag literal;show favor_iara envelope at planos_pessoa(1330, 1012, 0.56)
 favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;16;"if etapa == ""preparar""";show por tag literal;show favor_dora agachada at planos_pessoa(600, 935, 0.37)
 favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;25;"if etapa == ""preparar""";show por tag literal;show favor_dora explicando at planos_pessoa(560, 1068, 0.62)
@@ -652,24 +652,24 @@ copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;37;;show 
 copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;46;;show por tag literal;show copa_renato a_sentado at planos_pessoa(320, 850, 0.36)
 copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;47;;show por tag literal;show copa_danilo a_papel at planos_pessoa(1525, 1085, 0.61)
 copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;48;;show por tag literal;show copa_tomas a_prancheta at planos_pessoa(1765, 1285, 0.80) zorder 42
-copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;86;;show por tag literal;show copa_danilo a_escuta at planos_pessoa(1525, 1085, 0.61)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;121;;show por tag literal;show copa_renato a_anotando at planos_pessoa(290, 1080, 0.60)
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;122;;show por tag literal;show copa_tomas a_comparando at planos_pessoa(1060, 1050, 0.58)
-copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;123;;show por tag literal;show copa_danilo a_pendencia at planos_pessoa(1765, 1290, 0.80) zorder 42
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;139;;show por tag literal;show copa_tomas a_aberto at planos_pessoa(1020, 1050, 0.58)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;141;;show por tag literal;show copa_renato a_narrando at planos_pessoa(290, 1080, 0.60)
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;150;;show por tag literal;show copa_tomas a_comparando at planos_pessoa(1525, 1050, 0.58)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;233;;show por tag literal;show copa_renato b_celular at planos_pessoa(1090, 1012, 0.56)
-copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;234;;show por tag literal;show copa_danilo b_diferencas at planos_pessoa(1530, 1105, 0.66)
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;235;;show por tag literal;show copa_tomas b_reserva at planos_pessoa(610, 1190, 0.75)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;253;;show por tag literal;show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
-copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;266;;show por tag literal;show copa_danilo b_escuta at planos_pessoa(1530, 1105, 0.66)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;297;"while copa_estado()[""publica""] < 2; elif _copa_acao in (""recebimento"", ""delegar""); if copa_estado()[""recebimentos""].get(""D"") == ""pendente""";show por tag literal;show copa_renato b_celular at planos_pessoa(1150, 758, 0.29)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;303;"while copa_estado()[""publica""] < 2; elif _copa_acao in (""recebimento"", ""delegar""); if copa_estado()[""recebimentos""].get(""D"") == ""pendente""";show por tag literal;show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
-copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;326;;show por tag literal;show copa_danilo b_copia at planos_pessoa(830, 1068, 0.62)
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;327;;show por tag literal;show copa_tomas b_sentado at g2_tomas_banco
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;328;;show por tag literal;show copa_renato b_seta at planos_pessoa(420, 1162, 0.72)
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;371;;show por tag literal;show copa_tomas b_cartao at planos_pessoa(1570, 1087, 0.64)
+copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;87;;show por tag literal;show copa_danilo a_escuta at planos_pessoa(1525, 1085, 0.61)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;122;;show por tag literal;show copa_renato a_anotando at planos_pessoa(290, 1080, 0.60)
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;123;;show por tag literal;show copa_tomas a_comparando at planos_pessoa(1060, 1050, 0.58)
+copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;124;;show por tag literal;show copa_danilo a_pendencia at planos_pessoa(1765, 1290, 0.80) zorder 42
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;140;;show por tag literal;show copa_tomas a_aberto at planos_pessoa(1020, 1050, 0.58)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;142;;show por tag literal;show copa_renato a_narrando at planos_pessoa(290, 1080, 0.60)
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;151;;show por tag literal;show copa_tomas a_comparando at planos_pessoa(1525, 1050, 0.58)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;234;;show por tag literal;show copa_renato b_celular at planos_pessoa(1090, 1012, 0.56)
+copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;235;;show por tag literal;show copa_danilo b_diferencas at planos_pessoa(1530, 1105, 0.66)
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;236;;show por tag literal;show copa_tomas b_reserva at planos_pessoa(610, 1190, 0.75)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;254;;show por tag literal;show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
+copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;267;;show por tag literal;show copa_danilo b_escuta at planos_pessoa(1530, 1105, 0.66)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;298;"while copa_estado()[""publica""] < 2; elif _copa_acao in (""recebimento"", ""delegar""); if copa_estado()[""recebimentos""].get(""D"") == ""pendente""";show por tag literal;show copa_renato b_celular at planos_pessoa(1150, 758, 0.29)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;304;"while copa_estado()[""publica""] < 2; elif _copa_acao in (""recebimento"", ""delegar""); if copa_estado()[""recebimentos""].get(""D"") == ""pendente""";show por tag literal;show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
+copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;327;;show por tag literal;show copa_danilo b_copia at planos_pessoa(830, 1068, 0.62)
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;328;;show por tag literal;show copa_tomas b_sentado at g2_tomas_banco
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;329;;show por tag literal;show copa_renato b_seta at planos_pessoa(420, 1162, 0.72)
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;372;;show por tag literal;show copa_tomas b_cartao at planos_pessoa(1570, 1087, 0.64)
 joice;game/story/favores/17_versoes_joice.rpy;favor_versoes_joice_recuperar;26;;show por tag literal;show joice notebook_neutral at g1_vem(620, 0.46, 960, 0.70)
 joice;game/story/favores/17_versoes_joice.rpy;favor_versoes_joice_recuperar;42;;show por tag literal;show joice notebook_neutral at g1_vem(420, 0.40, 800, 0.52)
 joice;game/story/favores/17_versoes_joice.rpy;favor_versoes_joice_recuperar;48;;show por tag literal;show joice lab_neutral at planos_pessoa(470, 1330, 0.80)
@@ -696,58 +696,58 @@ joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_chamar;437;;show por
 favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;464;;show por tag literal;show favor_guto explicando at g1_pe(620, 0.80)
 npc_roommate;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;465;;show por tag literal;show npc_roommate neutral at g1_pe(1120, 0.57)
 favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_conferir;470;;show por tag literal;show favor_guto reacao at g1_pe(620, 0.80)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;566;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
-joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;567;;show por tag literal;show joice campus_neutral at g1_pe(890, 0.74)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;573;;show por tag literal;show favor_guto alternativo_explicando at g1_pe(1360, 0.62)
-joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;585;;show por tag literal;show joice campus_thinking at g1_pe(890, 0.74)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;593;;show por tag literal;show favor_guto alternativo_reacao at g1_pe(1360, 0.62)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;599;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
-joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;600;;show por tag literal;show joice campus_neutral at g1_pe(890, 0.74)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;611;;show por tag literal;show favor_guto alternativo_explicando at g1_pe(1360, 0.62)
-favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;613;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
-joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;617;;show por tag literal;show joice campus_neutral at g1_pe(890, 0.74)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;568;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;569;;show por tag literal;show joice campus_neutral at g1_pe(890, 0.74)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;575;;show por tag literal;show favor_guto alternativo_explicando at g1_pe(1360, 0.62)
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;587;;show por tag literal;show joice campus_thinking at g1_pe(890, 0.74)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;595;;show por tag literal;show favor_guto alternativo_reacao at g1_pe(1360, 0.62)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;601;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;602;;show por tag literal;show joice campus_neutral at g1_pe(890, 0.74)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;613;;show por tag literal;show favor_guto alternativo_explicando at g1_pe(1360, 0.62)
+favor_guto;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;615;;show por tag literal;show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
+joice;game/story/favores/18_conta_sopa.rpy;favor_conta_sopa_regras;619;;show por tag literal;show joice campus_neutral at g1_pe(890, 0.74)
 copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;96;;show por tag literal;show copa_danilo a_pendencia at g1_pe(760, 0.70)
 copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;112;;show por tag literal;show copa_danilo a_papel at g1_pe(760, 0.70)
 copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;127;;show por tag literal;show copa_danilo a_pendencia at g1_pe(1010, 0.76)
 copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;134;;show por tag literal;show copa_danilo a_escuta at g1_pe(1010, 0.76)
 copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;153;;show por tag literal;show copa_danilo a_pendencia at g1_pe(1010, 0.76)
 copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;165;;show por tag literal;show copa_danilo a_papel at g1_pe(1010, 0.76)
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;172;;show por tag literal;show copa_danilo a_escuta at g1_pe(1010, 0.76)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_procurar;196;;show por tag literal;show joice fita_neutral at g1_pe(1330, 0.60)
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;197;;show por tag literal;show copa_danilo camisa_maos at g1_pe(640, 0.74)
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_quem_costura;229;;show por tag literal;show copa_danilo a_pendencia at g1_pe(1010, 0.76)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_quem_costura;244;;show por tag literal;show joice portrait at retrato_remoto
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_quem_costura;247;;show por tag literal;show copa_danilo a_escuta at g1_pe(1010, 0.76)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_quem_costura;248;;show por tag literal;show joice fita_neutral at g1_pe(1590, 0.72)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;265;;show por tag literal;show joice campus_neutral at g1_pe(1080, 0.60)
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;266;;show por tag literal;show copa_danilo a_escuta at g1_pe(660, 0.71)
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;289;;show por tag literal;show copa_danilo a_papel at g1_pe(660, 0.71)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;290;;show por tag literal;show joice campus_neutral at g1_pe(1080, 0.60)
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;294;;show por tag literal;show copa_danilo a_pendencia at g1_pe(660, 0.71)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;296;;show por tag literal;show joice campus_thinking at g1_pe(1080, 0.60)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;318;;show por tag literal;show joice campus_neutral at g1_pe(1080, 0.60)
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;319;;show por tag literal;show copa_danilo a_papel at g1_pe(660, 0.71)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;325;;show por tag literal;show joice campus_laugh at g1_pe(1080, 0.60)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;334;;show por tag literal;show joice campus_neutral at g1_pe(1290, 0.66)
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;335;;show por tag literal;show copa_danilo camisa23_neutral at g1_pe(780, 0.71)
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;352;;show por tag literal;show copa_danilo camisa23_positive at g1_pe(780, 0.71)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_chamar;371;;show por tag literal;show joice campus_laugh at g1_pe(1080, 0.60)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_chamar;373;;show por tag literal;show joice campus_neutral at g1_pe(1080, 0.60)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_chamar;384;;show por tag literal;show joice campus_laugh at g1_pe(1080, 0.60)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_chamar;386;;show por tag literal;show joice campus_neutral at g1_pe(1080, 0.60)
-joice;game/story/favores/19_camisas.rpy;favor_camisas_sobra;402;;show por tag literal;show joice fita_neutral at g1_pe(1240, 0.66)
-copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_sobra;403;;show por tag literal;show copa_danilo a_escuta at g1_pe(700, 0.72)
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_procurar;173;;show por tag literal;show joice fita_neutral at g1_pe(1590, 0.62)
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_coleira;229;;show por tag literal;show joice portrait at retrato_remoto
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_coleira;233;;show por tag literal;show joice fita_neutral at g1_pe(1590, 0.62)
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;263;;show por tag literal;show joice campus_neutral at g1_pe(1400, 0.58)
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;280;;show por tag literal;show joice campus_neutral at g1_pe(1130, 0.58)
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;297;;show por tag literal;show joice campus_neutral at g1_pe(1130, 0.58)
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;302;;show por tag literal;show joice campus_thinking at g1_pe(1130, 0.58)
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;324;;show por tag literal;show joice campus_neutral at g1_pe(1130, 0.58)
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;357;;show por tag literal;show joice campus_neutral at g1_pe(1130, 0.58)
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_folheto;376;;show por tag literal;show joice campus_neutral at g1_pe(1060, 0.62)
-joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_folheto;396;;show por tag literal;show joice campus_positive at g1_pe(1060, 0.62)
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;173;;show por tag literal;show copa_danilo a_escuta at g1_pe(1010, 0.76)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_procurar;198;;show por tag literal;show joice fita_neutral at g1_pe(1330, 0.60)
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_procurar;199;;show por tag literal;show copa_danilo camisa_maos at g1_pe(640, 0.74)
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_quem_costura;231;;show por tag literal;show copa_danilo a_pendencia at g1_pe(1010, 0.76)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_quem_costura;246;;show por tag literal;show joice portrait at retrato_remoto
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_quem_costura;249;;show por tag literal;show copa_danilo a_escuta at g1_pe(1010, 0.76)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_quem_costura;250;;show por tag literal;show joice fita_neutral at g1_pe(1590, 0.72)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;267;;show por tag literal;show joice campus_neutral at g1_pe(1080, 0.60)
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;268;;show por tag literal;show copa_danilo a_escuta at g1_pe(660, 0.71)
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;291;;show por tag literal;show copa_danilo a_papel at g1_pe(660, 0.71)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;292;;show por tag literal;show joice campus_neutral at g1_pe(1080, 0.60)
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;296;;show por tag literal;show copa_danilo a_pendencia at g1_pe(660, 0.71)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;298;;show por tag literal;show joice campus_thinking at g1_pe(1080, 0.60)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;320;;show por tag literal;show joice campus_neutral at g1_pe(1080, 0.60)
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;321;;show por tag literal;show copa_danilo a_papel at g1_pe(660, 0.71)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;327;;show por tag literal;show joice campus_laugh at g1_pe(1080, 0.60)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_conferir;336;;show por tag literal;show joice campus_neutral at g1_pe(1290, 0.66)
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;337;;show por tag literal;show copa_danilo camisa23_neutral at g1_pe(780, 0.71)
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_conferir;354;;show por tag literal;show copa_danilo camisa23_positive at g1_pe(780, 0.71)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_chamar;373;;show por tag literal;show joice campus_laugh at g1_pe(1080, 0.60)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_chamar;375;;show por tag literal;show joice campus_neutral at g1_pe(1080, 0.60)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_chamar;386;;show por tag literal;show joice campus_laugh at g1_pe(1080, 0.60)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_chamar;388;;show por tag literal;show joice campus_neutral at g1_pe(1080, 0.60)
+joice;game/story/favores/19_camisas.rpy;favor_camisas_sobra;404;;show por tag literal;show joice fita_neutral at g1_pe(1240, 0.66)
+copa_danilo;game/story/favores/19_camisas.rpy;favor_camisas_sobra;405;;show por tag literal;show copa_danilo a_escuta at g1_pe(700, 0.72)
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_procurar;175;;show por tag literal;show joice fita_neutral at g1_pe(1590, 0.62)
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_coleira;231;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_coleira;235;;show por tag literal;show joice fita_neutral at g1_pe(1590, 0.62)
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;265;;show por tag literal;show joice campus_neutral at g1_pe(1400, 0.58)
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;282;;show por tag literal;show joice campus_neutral at g1_pe(1130, 0.58)
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;299;;show por tag literal;show joice campus_neutral at g1_pe(1130, 0.58)
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;304;;show por tag literal;show joice campus_thinking at g1_pe(1130, 0.58)
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;326;;show por tag literal;show joice campus_neutral at g1_pe(1130, 0.58)
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_conferir;359;;show por tag literal;show joice campus_neutral at g1_pe(1130, 0.58)
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_folheto;378;;show por tag literal;show joice campus_neutral at g1_pe(1060, 0.62)
+joice;game/story/favores/20_plaquinha.rpy;favor_plaquinha_folheto;398;;show por tag literal;show joice campus_positive at g1_pe(1060, 0.62)
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_sombra;61;;show por tag literal;show joice notebook_neutral at g1_vem(620, 0.46, 960, 0.70)
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_sombra;74;;show por tag literal;show joice mesa_neutral at campus_enquadramento()
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_sombra;80;;show por tag literal;show joice mesa_positive at campus_enquadramento()
@@ -777,12 +777,12 @@ joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;353;;show por tag
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;370;;show por tag literal;show joice quadro_neutral at planos_pessoa(560, 1143, 0.42)
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;403;;show por tag literal;show joice quadro_positive
 joice;game/story/favores/22_um_convite.rpy;encontro_oferecer;61;if encontro_marcado;show por tag literal;show joice portrait at retrato_remoto
-joice;game/story/favores/22_um_convite.rpy;namoro_bom_dia;349;;show por tag literal;show joice portrait at retrato_remoto
-npc_roommate;game/story/favores/22_um_convite.rpy;namoro_bom_dia;360;;show por tag literal;show npc_roommate base_positive at center_zoom
-developer_requirements;game/story/favores/22_um_convite.rpy;namoro_equipe;384;"if ne_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
-st_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;387;"elif ne_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
-co_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;390;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
-joice;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;414;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/22_um_convite.rpy;namoro_bom_dia;352;;show por tag literal;show joice portrait at retrato_remoto
+npc_roommate;game/story/favores/22_um_convite.rpy;namoro_bom_dia;363;;show por tag literal;show npc_roommate base_positive at center_zoom
+developer_requirements;game/story/favores/22_um_convite.rpy;namoro_equipe;387;"if ne_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
+st_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;390;"elif ne_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
+co_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;393;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
+joice;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;417;;show por tag literal;show joice portrait at retrato_remoto
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;36;;show por tag literal;show developer_quality positive at g2_oficina_corredor
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;46;;show por tag literal;show developer_quality positive at g2_oficina_perto
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;52;;show por tag literal;show developer_quality thinking
