@@ -134,7 +134,7 @@ label favor_plaquinha_procurar:
     favor_bento "Lendo assim, isso não é uma plaquinha. É uma toalha de mesa."
     favor_bento "Foi por isso que eu pus o recado, [player_name]. Fico achando que o que eu tirar vai ser justo o que ia fazer falta."
     "{i}Você relê a lista pensando em quem acabou de achar o Pingo na rua.{/i}"
-    menu (tipo="conversa"):
+    menu (tipo="conversa", coluna=(560, 760)):
         favor_bento "Se fosse você que achasse o Pingo, o que precisava estar escrito aí?"
         "Pingo, um telefone e ‘tenho medo de guarda-chuva’. O resto só para quem ligar":
             $ favor_escolher("plaquinha", "gravar", "minimo")
@@ -175,7 +175,7 @@ label favor_plaquinha_procurar:
     show joice fita_neutral at g1_pe(1590, 0.62)
     with corte_g1
     $ g2_cam25_animal(0.52, 0.32, 1.10, t=2.6)
-    menu (tipo="conversa"):
+    menu (tipo="conversa", coluna=(560, 760)):
         favor_bento "Se fosse hoje, e eu ligasse para você no meio da chuva, seria incômodo?"
         "Não seria. Da próxima vez, me liga.":
             $ favor_escolher("plaquinha", "avisar", "liga")
@@ -265,7 +265,7 @@ label favor_plaquinha_conferir:
     show joice campus_neutral at g1_pe(1400, 0.58)
     with g2_entra
     $ g2_cam25_animal(0.52, 0.46, 1.08, t=2.8)
-    menu (tipo="conversa"):
+    menu (tipo="conversa", coluna=(330, 620)):
         favor_bento "[player_name], hoje o papel principal é seu. Você já achou um cachorro na rua?"
         "Já. Ele me seguiu até em casa.":
             $ favor_escolher("plaquinha", "achou", "sim")
@@ -304,7 +304,7 @@ label favor_plaquinha_conferir:
     show joice campus_thinking at g1_pe(1130, 0.58)
     joice "Mudou o endereço. O metal continua procurando o antigo."
     favor_bento "Então eu gravei um caminho e troquei a casa de lugar. Com o cachorro dentro."
-    menu (tipo="conversa"):
+    menu (tipo="conversa", coluna=(330, 620)):
         favor_bento "Como você resolveria isso sem ter que gravar outra plaquinha?"
         "Fixar um endereço que nunca muda, e deixar que ele leve à página da vez":
             $ favor_escolher("plaquinha", "endereco", "fixo")
@@ -387,7 +387,7 @@ label favor_plaquinha_folheto:
     favor_bento "Que fechado podia. Passei o telefone para perto dele, por educação. Ele respirou."
     $ g2_cam25_animal(0.22, 0.40, 1.14, t=2.4)
     favor_bento "Agora sim, o folheto que você veio ver. Tirei ‘mantenha a calma’. Eu escrevi isso há três anos. Quem escreveu nunca tinha perdido ninguém na chuva."
-    menu (tipo="conversa"):
+    menu (tipo="conversa", coluna=(1590, 620)):
         favor_bento "Você passou por isso comigo. O que você poria no lugar?"
         "‘Escolha hoje três pessoas para avisar’":
             $ favor_escolher("plaquinha", "folheto", "tres")
@@ -400,7 +400,7 @@ label favor_plaquinha_folheto:
     joice "Eu faço dez coleiras com o furo do lado certo. O Pátio Animal paga o couro, eu pago a paciência."
     $ g2_cam25_animal(0.30, 0.42, 1.08, t=2.2)
     favor_bento "Isso de pedir ajuda pega, [player_name]. Ontem pedi açúcar à Marta. Eu nem tomo café doce. Só queria treinar."
-    menu (tipo="conversa"):
+    menu (tipo="conversa", coluna=(1590, 620)):
         joice "E você? Já pediu ajuda para alguém esta semana?"
         "Pedi. Doeu menos do que eu esperava.":
             $ favor_escolher("plaquinha", "pediu", "sim")
