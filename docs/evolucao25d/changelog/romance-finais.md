@@ -15,6 +15,7 @@ Branch `romance-finais`, worktree próprio. Regras em [Ranking e finais](../../g
 | `c7794837` | Fundo da retrospectiva mais escuro e a pizza da startup |
 | `57cd7454` | Semana em que a afinidade chega a 10, medida por rota |
 | `d8956c8a` | Teste do desenho na parede do quarto |
+| `6ce1cdd3` e seguintes | Pergunta da equipe junto das respostas, testes e este registro |
 
 ## Arquivos compartilhados tocados
 
@@ -24,17 +25,20 @@ Na junção, `story/joice.rpy` pode bater com `joice-composicao`: ficam as duas 
 
 ## Testado
 
-Lint limpo, 745 testes Python e, no jogo: `finais`, `finais_telas`, `namoro`, `namoro_lugares`, epílogo, conquistas, contatos, chat, celular, Joice (três suítes), encontros da semana 7, autosave, interface, retomada, favores (três suítes), quarto, `cgs`, rotas, mecânicas, faixa do HUD, intermissões, laço de amizade e elenco. O piloto automático fez seis campanhas completas, duas por rota, sem erro nem cena faltando.
+Lint limpo, 745 testes Python e, no jogo: `finais`, `finais_telas`, `namoro`, `namoro_lugares`, epílogo, conquistas, contatos, chat, celular, Joice (três suítes), encontros da semana 7, autosave, interface, retomada, favores (três suítes), quarto, `cgs`, rotas, mecânicas, faixa do HUD, intermissões, laço de amizade, elenco, inspeção e `ponta_a_ponta`. O piloto automático fez seis campanhas completas, duas por rota, sem erro nem cena faltando.
 
 `direcao_cena` falha em `demo_day_telao_e_despedida` e `saude_volta_de_onibus`: o teste não responde a escolhas que já existiam em `evolucao_vinicius.rpy` e `scene_21_avaliacao_final.rpy`. Este lote não mexe nesses arquivos nem na suíte.
 
+`favores_campanha` foi interrompida por durar quase uma hora: passaram o jantar nas três rotas e os conjuntos A a D da saúde.
+
 ## Sem verificar
 
-Som de ouvido; ritmo das animações por uma pessoa; saves gravados em versões anteriores, abertos de verdade (há só o teste sem os campos novos); tradução para o inglês; junção com `joice-composicao`.
+O resto de `favores_campanha` (saúde E a K, startup e corporativo); som de ouvido; ritmo das animações por uma pessoa; saves gravados em versões anteriores, abertos de verdade (há só o teste sem os campos novos); tradução para o inglês; junção com `joice-composicao`.
 
 ## Aprendizados
 
-- `renpy.display_menu` depois de uma fala comum mostra a caixa vazia. Repetir a fala com `renpy.say(..., interact=False)` antes do menu, ou pôr a fala dentro do `menu`.
+- `assert eval` pode avaliar a expressão mais de uma vez. Função que muda estado vai numa linha `$`, e o `assert` só lê.
+- `renpy.display_menu` depois de uma fala comum mostra a caixa vazia. Repetir a fala com `renpy.say(..., interact=False)` antes do menu, ou pôr a fala dentro do `menu`. A instrução `menu` sem legenda esconde a caixa mesmo com a fala repetida.
 - `grid min(3, n) (n + 2) // 3` é lido como uma chamada só. Calcular colunas e linhas em `$` antes.
 - `hbox` com `box_wrap` espalha a última linha incompleta. Para medalhas em colunas, `grid` com `allow_underfull`.
 - Uma conversa por cena e meio ponto por encontro não levam a 10 antes da semana 5. Medir com o piloto antes de escolher um limiar.

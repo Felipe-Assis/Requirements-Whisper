@@ -322,7 +322,7 @@ testsuite namoro:
         pause until screen "say"
         assert eval any("convite_desenho" in str(peca[0]) for peca in favor_quarto_desenho())
         if eval rw_namoro.CAPTURA:
-            pause 1.0
+            pause 8.0  # os avisos da coluna somem
             screenshot rw_insp.cap("nm_quarto")
 
     # Save anterior: sem as variáveis novas, o celular e a semana seguem como antes.
