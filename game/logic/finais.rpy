@@ -6,7 +6,8 @@
 # em qualquer save, inclusive os de antes deste arquivo. O namoro não entra no ranking.
 # Tabelas e textos: data/finais.rpy. Limiares e simulação: docs/guia/ranking-e-finais.md.
 
-# Finais e faixas já vistos neste aparelho: {"carreira": [ids], "vida": [ids], "faixas": {rota: letra}}.
+# Finais e faixas já vistos neste aparelho: {"carreira": [ids], "vida": [ids],
+# "rotas": {id: rota em que o final apareceu}, "faixas": {rota: letra}}.
 default persistent.rw_finais = None
 
 init python:
@@ -26,10 +27,11 @@ init python:
 
     # ---------------- leitura da partida ----------------
 
+    FINAIS_PREFIXOS = {"saude": ("saude", "sa_"), "startup": ("st_",), "corporativo": ("co_",)}
+
     def finais_decisoes(rota):
         """(ids sem apoio, ids com revisão) da rota, na ordem em que foram respondidos."""
-        prefixos = {"saude": ("saude", "sa_"), "startup": ("st_",), "corporativo": ("co_",)}[rota]
-        feitas = [(d, v) for d, v in store.aprendizagem.items() if d.startswith(prefixos)]
+        feitas = [(d, v) for d, v in store.aprendizagem.items() if d.startswith(FINAIS_PREFIXOS[rota])]
         return [d for d, v in feitas if v], [d for d, v in feitas if not v]
 
     def finais_favores():
@@ -40,9 +42,10 @@ init python:
         """Encontros e lugares diferentes. Voltar ao mesmo lugar não soma de novo."""
         lugares = set()
         for reg in store.im_feitas.get(rota, {}).values():
-            for _poi, acao, alvo in reg.get("acoes", []):
+            for poi, acao, alvo in reg.get("acoes", []):
                 if acao in FINAIS_ACOES_PASSEIO:
-                    lugares.add((acao, alvo))
+                    # Ficar e descansar na areia são a mesma praia.
+                    lugares.add(("praia", poi) if acao.startswith("praia_") else (acao, alvo))
         return len(lugares) + len(store.joice_encontros) + len(getattr(store, "encontros_semana7", {}))
 
     def finais_extras(rota):
@@ -52,11 +55,16 @@ init python:
 
     # ---------------- pontos ----------------
 
+    def finais_pontos_decisoes(rota, sozinho, revistas):
+        """Valem as melhores respostas, até o número de decisões nomeadas da rota: responder mais nunca tira ponto."""
+        meta = len([d for d in FINAIS_DECISOES if d.startswith(FINAIS_PREFIXOS[rota])])
+        sozinho = min(sozinho, meta)
+        return 25.0 * (sozinho + 0.7 * min(revistas, meta - sozinho)) / meta
+
     def finais_pontos(rota=None):
         """{parte: pontos} com frações; a soma vai de 0 a 100."""
         rota = rota or current_route()
         sem, com = finais_decisoes(rota)
-        respostas = len(sem) + len(com)
         descobertos, total_reg = registros_contagem(rota)
         confirmadas, pendentes = resumo_escritas()
         plano = [p for p in store.planejamentos.values() if p.get("total")]
@@ -65,7 +73,7 @@ init python:
         favores = len(finais_favores())
         return {
             "entrega": float(FINAIS_ENTREGA_PONTOS[projeto_avaliar(rota)["status"]]),
-            "decisoes": 25.0 * (len(sem) + 0.7 * len(com)) / max(respostas, FINAIS_DECISOES_MINIMO),
+            "decisoes": finais_pontos_decisoes(rota, len(sem), len(com)),
             "notebook": 10.0 * descobertos / total_reg if total_reg else 0.0,
             "escrita": escrita + 2.5 * min(1.0, cobertura),
             "amizades": 15.0 * min(1.0, projeto_relacoes(rota)["pontos"] / FINAIS_AMIZADE_META[rota]),
@@ -278,19 +286,22 @@ init python:
             dado = {}
         return {"carreira": [i for i in dado.get("carreira", ()) if i in FINAIS_CARREIRA],
                 "vida": [i for i in dado.get("vida", ()) if i in FINAIS_VIDA],
+                "rotas": {i: r for i, r in (dado.get("rotas") or {}).items() if r in ROUTES},
                 "faixas": {r: l for r, l in (dado.get("faixas") or {}).items() if r in ROUTES and l in FINAIS_LETRAS}}
 
-    def finais_registrar(rota=None):
-        """Guarda o final desta partida no álbum. A faixa fica com a melhor de cada rota."""
-        rota = rota or current_route()
+    def finais_registrar(chave, fid=None):
+        """Guarda no álbum o que acabou de aparecer: um final ("carreira" ou "vida") ou a melhor letra da rota ("faixas")."""
+        rota = current_route()
         album = finais_album()
-        for chave, valor in (("carreira", finais_carreira(rota)), ("vida", finais_vida(rota))):
-            if valor not in album[chave]:
-                album[chave].append(valor)
-        letra = finais_ranking(rota)["letra"]
-        antiga = album["faixas"].get(rota)
-        if antiga is None or FINAIS_LETRAS.index(letra) < FINAIS_LETRAS.index(antiga):
-            album["faixas"][rota] = letra
+        if chave == "faixas":
+            fid = finais_ranking(rota)["letra"]
+            antiga = album["faixas"].get(rota)
+            if antiga is None or FINAIS_LETRAS.index(fid) < FINAIS_LETRAS.index(antiga):
+                album["faixas"][rota] = fid
+        else:
+            if fid not in album[chave]:
+                album[chave].append(fid)
+            album["rotas"].setdefault(fid, rota)
         persistent.rw_finais = album
         renpy.save_persistent()
 

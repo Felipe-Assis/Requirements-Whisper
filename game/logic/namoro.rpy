@@ -243,6 +243,12 @@ init 7 python:
             favor_concluir("convite_joice", fim)
         return True
 
+    def namoro_mensagem(resposta=None):
+        """Leva para a conversa do celular a mensagem que Joice acabou de mandar na cena e a resposta do jogador."""
+        chat_guardar("joice", "assistant", store._last_say_what.split(") ", 1)[-1])
+        if resposta:
+            chat_guardar("joice", "user", __(resposta))
+
     def namoro_desde_texto():
         return __("juntos desde a semana {n}").format(n=store.namoro_semana)
 

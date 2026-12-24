@@ -13,7 +13,6 @@ label finais_desfecho:
     $ fd_carreira, fd_vida = finais_carreira(), finais_vida()
     $ fd_a, fd_b = [finais_txt(f) for f in FINAIS_FALAS[fd_carreira][fd_rota]]
     $ fd_frases = finais_citacoes()
-    $ finais_registrar()
     $ fd_relogio = show_clock
     $ show_clock = False
     $ cam25_corta()
@@ -69,8 +68,11 @@ label finais_desfecho:
         $ fd_frase, fd_frases = fd_frases[0], fd_frases[1:]
         "{i}[fd_frase]{/i}"
     $ cg_retirar()
+    # O álbum só recebe cada final depois da cena dele; a letra, ao aparecer na retrospectiva.
+    $ finais_registrar("carreira", fd_carreira)
 
     call finais_fim_de_tarde(fd_vida) from _finais_fim_de_tarde
+    $ finais_registrar("vida", fd_vida)
     window hide
     $ retro_tocar("semanas")
     call screen resumo_rota

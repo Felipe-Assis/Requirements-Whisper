@@ -9,11 +9,11 @@ O ranking lê o que a partida guardou e não concede nada durante o jogo. **O na
 | Parte | Máximo | Conta |
 |---|---:|---|
 | Entrega | 30 | consistente 30, pendente 18, em revisão 8, sem demonstração 0 |
-| Decisões | 25 | 1 por decisão sem apoio e 0,7 com revisão guiada, sobre o total respondido (mínimo de 8 respostas no divisor) |
+| Decisões | 25 | 1 por decisão sem apoio e 0,7 com revisão guiada, sobre as decisões da rota (15 na saúde, 30 na startup, 24 no corporativo). Contam as melhores respostas, então responder a mais uma nunca reduz a nota |
 | Notebook | 10 | proporção dos 8 registros |
 | Escrita e planejamento | 5 | 2,5 pela escrita confirmada (1 se pendente) e 2,5 pela cobertura do plano |
 | Amizades na equipe | 15 | soma das amizades sobre a meta: 32 na saúde, que tem oito pessoas, e 28 nas outras |
-| Vida fora do estágio | 10 | 2 por favor concluído e 1 por passeio ou encontro diferente |
+| Vida fora do estágio | 10 | 2 por favor concluído e 1 por passeio ou encontro diferente; ficar e descansar na areia são o mesmo passeio |
 | Cenas e jogos extras | 5 | 1 por conquista extra e 0,5 por registro extra; a conquista do namoro não conta |
 
 | Letra | A partir de | Condição |
@@ -29,7 +29,7 @@ As seis letras são alcançadas nas três rotas pela suíte `finais`, com a banc
 
 ## Finais
 
-O final de carreira e o de vida são independentes, então há 16 combinações. O álbum guarda os oito em `persistent.rw_finais`.
+O final de carreira e o de vida são independentes, então há 16 combinações. O álbum guarda os oito em `persistent.rw_finais`: cada final entra só depois da cena dele, com a rota em que apareceu, e o cartão usa a arte dessa rota. A melhor letra entra quando aparece na retrospectiva.
 
 | Carreira | Quando |
 |---|---|

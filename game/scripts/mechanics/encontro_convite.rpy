@@ -33,6 +33,9 @@ init python:
             a=amizade_fmt(get_friendship_point("joice")), f=amizade_fmt(encontro_falta()))
 
     def encontro_mandar(programa, hora, objeto, chamada):
+        # A conversa aberta só para leitura não envia. A oferta do fim de semana não passa por ela.
+        if not chamada and not chat_roteiro_acessivel("joice"):
+            return
         if not encontro_marcar(programa, hora, objeto):
             return
         rw_audio_ui("fb_confirmacao")
@@ -43,12 +46,12 @@ init python:
 
 
 # Linha fixa no topo da conversa com Joice.
-screen encontro_faixa():
+screen encontro_faixa(disponivel=True):
     $ situacao = encontro_situacao()
     $ tam = 25 if texto_maior_ativo() else 20
     fixed:
         xysize (784, 64)
-        if situacao == "pode":
+        if situacao == "pode" and disponivel:
             textbutton _("♥ Convidar para um encontro"):
                 style "encontro_botao"
                 text_size tam + 2
@@ -65,6 +68,7 @@ screen encontro_faixa():
                 text (namoro_desde_texto().capitalize() if situacao == "namoro"
                       else __("Encontro marcado: {p}, {h}.").format(p=__(ENCONTRO_PROGRAMAS[marcado["programa"]]["titulo"]).lower(), h=__(ENCONTRO_HORAS[marcado["hora"]][0]).lower()) if situacao == "marcado"
                       else encontro_falta_texto() if situacao == "fechado"
+                      else __("O convite volta quando ela puder responder.") if situacao == "pode"
                       else __("Vocês combinaram: amizade, sem sumir.")):
                     style "nb_dica"
                     size tam
@@ -150,7 +154,7 @@ screen encontro_convite(chamada=False):
                                     if porque:
                                         text porque.capitalize() style "encontro_opcao_text" size tam - 4 italic True substitute False
                     if len(programas) < 4:
-                        text _("O que vocês viverem juntos abre outros programas.") style "nb_dica" size tam - 2
+                        text _("O que vocês viverem abre outros programas.") style "nb_dica" size tam - 2
                     if programa:
                         text _("Quando?") style "nb_secao" size tam + 4
                         hbox:

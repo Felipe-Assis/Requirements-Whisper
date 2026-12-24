@@ -161,7 +161,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                             action Return()
 
                     if chat_contato_ativo == "joice" and encontro_situacao():
-                        use encontro_faixa
+                        use encontro_faixa(contato_disponivel)
 
                     viewport:
                         style "chat_log_viewport"

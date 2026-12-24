@@ -17,20 +17,31 @@ label encontro_do_fim_de_semana(semana):
         call encontro_oferecer from _encontro_oferecer_semana
     if encontro_marcado:
         call encontro_joice from _encontro_joice_semana
+        # Quem começa a namorar na semana 7 também recebe o apoio de antes da entrega.
+        if semana == 7 and namorando():
+            call namoro_fim_de_semana(semana) from _namoro_fim_de_semana_encontro
     elif namorando():
         call namoro_fim_de_semana(semana) from _namoro_fim_de_semana
     return
 
 # Última ocasião: antes de o epílogo começar a se despedir.
 label encontro_antes_do_fim:
+    $ renpy.dynamic("ef_antes")
+    $ ef_antes = len(encontros_feitos)
     $ joice_pontos_acertar()
     if encontro_situacao() == "pode":
-        call encontro_oferecer from _encontro_oferecer_fim
+        call encontro_oferecer(ultima=True) from _encontro_oferecer_fim
     if encontro_marcado:
         call encontro_joice from _encontro_joice_fim
+    # Se o primeiro encontro ficou para cá e pediu mais um, ele ainda acontece antes da despedida.
+    if len(encontros_feitos) > ef_antes and encontro_situacao() == "pode":
+        "{i}A semana seguinte passa sem prazo. As mensagens dela continuam chegando.{/i}"
+        call encontro_oferecer(ultima=True) from _encontro_oferecer_fim_segundo
+        if encontro_marcado:
+            call encontro_joice from _encontro_joice_fim_segundo
     return
 
-label encontro_oferecer:
+label encontro_oferecer(ultima=False):
     $ renpy.dynamic("eo_relogio")
     $ eo_relogio = show_clock
     $ show_clock = False
@@ -54,12 +65,19 @@ label encontro_oferecer:
                     joice "(mensagem) Pera. Um encontro ENCONTRO? 😅 Topo!"
                 hide joice
             else:
-                "{i}Você guarda o celular. O convite continua na conversa com ela, para quando der vontade.{/i}"
+                call encontro_adiar(ultima) from _encontro_adiar_tela
         "Deixar para outra hora":
-            "{i}Você guarda o celular. O convite continua na conversa com ela, para quando der vontade.{/i}"
+            call encontro_adiar(ultima) from _encontro_adiar_menu
     scene black
     with dissolve
     $ show_clock = eo_relogio
+    return
+
+label encontro_adiar(ultima):
+    if ultima:
+        "{i}Você guarda o celular. O convite fica para depois destas oito semanas.{/i}"
+    else:
+        "{i}Você guarda o celular. O convite continua na conversa com ela, para quando der vontade.{/i}"
     return
 
 label encontro_joice:
@@ -157,7 +175,15 @@ label encontro_joice:
         "Gosto de ser seu par de amizade.":
             $ ej_fim = "par"
     if ej_fim == "namoro":
-        call encontro_sim(ej_roupa) from _encontro_sim
+        joice "Então tá."
+        joice "Pera. 'Então tá' é uma resposta horrível. Sim. Quero. Muito."
+        "{i}Ninguém quer ser a primeira pessoa a ir embora. Já é noite quando vocês param embaixo de um poste, a meio caminho de tudo.{/i}"
+        # Uma ilustração não atravessa label (cg_guarda_de_label): esta sai para o escuro, e o dia sai junto.
+        $ g1_escurece()
+        $ cam25_sai(0)
+        scene black
+        $ cg_retirar()
+        call encontro_sim(ej_roupa, ej_lembrancas) from _encontro_sim
     elif ej_fim == "calma":
         joice "Eu gosto dessa ideia. E quero chegar nela sem pular página."
         joice "A gente ainda se conhece pouco fora do celular. Me chama para mais um? Eu escolho a comida, você escolhe o resto."
@@ -174,19 +200,16 @@ label encontro_joice:
         $ ej_fim = "amizade"
         joice "Par de amizade. Gostei. Tem carteirinha?"
         joice "Eu também gosto da gente assim. E olha: hoje continua valendo como um dia ótimo."
-    $ encontro_encerrar(ej_fim, ej_lembrancas)
-    if ej_fim == "namoro":
-        $ favor_entregar("convite_joice", "convite_desenho")
-        if favor_item_destino("convite_desenho", "quarto"):
-            "{i}O desenho vai para a parede do seu quarto. Também dá para levar na mochila.{/i}"
-        else:
-            "{i}O desenho fica na mochila, entre duas folhas, até sobrar um lugar na parede do quarto.{/i}"
+    if ej_fim != "namoro":
+        $ encontro_encerrar(ej_fim, ej_lembrancas)
     $ g1_escurece()
-    $ cg_retirar()
     $ cam25_sai(0)
-    hide joice
-    scene black
-    with dissolve
+    if cg_ativa:
+        scene black
+        $ cg_retirar()
+    else:
+        scene black
+        with dissolve
     $ game_hour, game_minute, show_clock = ej_hora
     $ set_available("all")
     $ disponivel_joice = True
@@ -204,7 +227,8 @@ label encontro_lugar(programa, roupa):
             scene bg favor_praca_manha
         else:
             scene bg favor_praca_tarde
-        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1240, 0.34, 980, 0.62)])
+        # Mais perto do que nos outros lugares: no plano aberto da praça, a lista de respostas cobre o rosto.
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_chega(1240, 864, 0.34, 980, 1425, 0.86) if persistent.vida_movimento else planos_pessoa(980, 1425, 0.86)])
     elif programa == "orla":
         scene bg favor_orla_tarde
         $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_vem(1230, 0.36, 930, 0.70)])
@@ -269,16 +293,16 @@ label encontro_atividade(programa, roupa):
     joice "[_return]"
     return
 
-label encontro_sim(roupa):
+label encontro_sim(roupa, lembrancas):
     $ renpy.dynamic("es_cg")
-    joice "Então tá."
-    joice "Pera. 'Então tá' é uma resposta horrível. Sim. Quero. Muito."
-    "{i}Ninguém quer ser a primeira pessoa a ir embora. Já é noite quando vocês param embaixo de um poste, a meio caminho de tudo.{/i}"
     $ es_cg = {"celebracao": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(roupa, "encontro_sim")
     if cg_disponivel(es_cg):
         # A roupa do quadro é a do encontro.
-        $ g1_escurece(es_cg)
         $ cg_mostrar(es_cg)
+    else:
+        scene bg favor_praca_noite
+        $ renpy.show("joice " + roupa + "_neutral", at_list=[g1_pe(980, 0.62)])
+        with dissolve
     "{i}Ela chega perto, pergunta com os olhos e espera. O beijo é curto e um pouco torto.{/i}"
     joice "Errei o ângulo. Eu, que vivo de ângulo."
     menu (tipo="conversa"):
@@ -288,6 +312,15 @@ label encontro_sim(roupa):
             joice "Ai. Essa eu vou ter que desenhar."
     "{i}Antes de se despedir, ela tira do bolso uma folha de caderno dobrada e entrega.{/i}"
     joice "Fiz enquanto você não olhava. É a gente. Minha mão tremeu nessa linha, e eu não vou consertar."
+    $ encontro_encerrar("namoro", lembrancas)
+    $ favor_entregar("convite_joice", "convite_desenho")
+    if favor_item_destino("convite_desenho", "quarto"):
+        "{i}O desenho vai para a parede do seu quarto. Também dá para levar na mochila.{/i}"
+    else:
+        "{i}O desenho fica na mochila, entre duas folhas, até sobrar um lugar na parede do quarto.{/i}"
+    $ g1_escurece()
+    $ cg_retirar()
+    hide joice
     return
 
 
@@ -316,9 +349,12 @@ label namoro_bom_dia:
     menu (tipo="conversa"):
         joice "(mensagem) Bom diaaa 💛 Sonhei que vc tinha três mangas"
         "Bom dia. E servia bem?":
+            $ namoro_mensagem(_("Bom dia. E servia bem?"))
             joice "(mensagem) Servia sim. Fiquei com inveja 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
         "Bom dia. Dormi pensando em você.":
+            $ namoro_mensagem(_("Bom dia. Dormi pensando em você."))
             joice "(mensagem) Para, que eu tô no ônibus e fiquei rindo sozinha 😅 A moça do lado sorriu tb. Agora é de nós três"
+    $ namoro_mensagem()
     hide joice
     show npc_roommate base_positive at center_zoom
     with dissolve
@@ -378,10 +414,14 @@ label namoro_apoio_entrega:
     menu (tipo="conversa"):
         joice "(mensagem) Oi, meu bem. Aposto que vc tá encarando o notebook fechado"
         "Como você sabe?":
+            $ namoro_mensagem(_("Como você sabe?"))
             joice "(mensagem) Pq eu tô encarando o tecido dobrado 😅 Fecha o olho 1 min. Eu fecho daqui tb"
         "Estou com medo de dar errado.":
+            $ namoro_mensagem(_("Estou com medo de dar errado."))
             joice "(mensagem) Se der errado, vc conserta e me conta. Se der certo, me conta tb. Eu fico nas duas 💛"
+    $ namoro_mensagem()
     joice "(mensagem) Vc fez um monte de coisa nessas semanas. Dorme. Amanhã a tela ainda vai estar lá, msm sem vc vigiando"
+    $ namoro_mensagem()
     hide joice
     with dissolve
     scene black
@@ -397,7 +437,7 @@ label namoro_palmeiras:
         "Dar a mão antes de responder":
             joice "Isso foi um sim muito bem desenhado."
         "Pode. Eu gosto que você pergunte.":
-            joice "Então eu vou perguntar até a gente ficar velhinho. Pera. Falei alto?"
+            joice "Então eu vou perguntar até a gente ter cabelo branco. Pera. Falei alto?"
     return
 
 label namoro_brinde:

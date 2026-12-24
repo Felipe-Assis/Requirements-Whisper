@@ -98,10 +98,11 @@ init -1 python:
             (_("Quer me mandar mensagem daqui?"), _("Quero. Pera. Pronto, mandei um oi. Agora estamos em casa."), 2)]),
     ]
 
+    # Onde há três respostas, cada uma tem até 40 letras: em duas linhas, a lista cobre o rosto dela.
     # Pendência: (id, fala). O jogador pode reparar ali mesmo; a primeira que valer entra na conversa.
     ENCONTRO_PENDENCIAS = [
         ("concurso_joice", _("Posso falar uma coisa? Você tinha ficado de me ajudar a ver a peça andando. Eu acabei vendo sozinha, com o celular apoiado num vaso.")),
-        ("versoes_joice", _("Posso falar uma coisa? A gente ia testar juntos se a cópia dos desenhos voltava. Eu não testei. Fiquei olhando para o botão.")),
+        ("versoes_joice", _("Posso falar uma coisa? A gente ia testar se a cópia dos desenhos voltava. Eu não testei. Fiquei olhando para o botão.")),
         ("pagina_joice", _("Posso falar uma coisa? A página dos desenhos parou no meio. Eu abro, vejo a foto torta e fecho. Achei que a gente ia terminar.")),
         ("campus_avesso", _("Posso falar uma coisa? As fotos do campus ficaram pela metade. Eu passei no banco outro dia e ele estava lá, esperando.")),
         ("foto_joice", _("Posso falar uma coisa? A gente começou a escolher um retrato meu e não voltou no assunto. A moldura está virada para a parede.")),
@@ -112,8 +113,8 @@ init -1 python:
         ("sumiu", _("Você some um pouco, sabia? A gente se fala por mensagem e, quando eu digo 'vem', vira semana que vem.")),
     ]
     ENCONTRO_REPARAR = [
-        (_("Desculpa. Eu prometi e não voltei. Vamos resolver isso nesta semana?"), _("Vamos. Obrigada por não inventar desculpa. Eu já tinha até escolhido uma para você."), 2, True),
-        (_("Eu me enrolei com o estágio e devia ter te avisado."), _("Entendi. Da próxima, manda um 'me enrolei'. Eu aceito mensagem de duas palavras."), 1, True),
+        (_("Desculpa. Eu prometi e não voltei."), _("Obrigada por não inventar desculpa. Eu já tinha até escolhido uma para você."), 2, True),
+        (_("Eu me enrolei e devia ter te avisado."), _("Entendi. Da próxima, manda um 'me enrolei'. Eu aceito mensagem de duas palavras."), 1, True),
         (_("Podemos falar disso outro dia?"), _("Podemos. Só queria tirar do bolso. Pronto, tirei."), 0, False),
     ]
 
@@ -121,8 +122,8 @@ init -1 python:
     ENCONTRO_ATIVIDADES = {
         "praca": (_("{i}Ela arranca duas folhas do caderno e explica a regra: cada um desenha o outro sem olhar para o papel.{/i}"),
                   _("Não vale espiar. E não vale consertar depois."), [
-                      (_("Olhar para ela o tempo todo, como manda a regra"), _("Você nem piscou. Olha isso, me deu três olhos. Eu estou ótima."), 2),
-                      (_("Desenhar primeiro o cabelo, que é a parte difícil"), _("Começou pelo cabelo! Que coragem. Virou uma nuvem com brinco. Vou guardar."), 2),
+                      (_("Olhar só para ela, como manda a regra"), _("Você nem piscou. Olha isso, me deu três olhos. Eu estou ótima."), 2),
+                      (_("Começar pelo cabelo, a parte difícil"), _("Começou pelo cabelo! Que coragem. Virou uma nuvem com brinco. Vou guardar."), 2),
                       (_("Espiar o papel só um pouquinho"), _("Eu vi! Trapaça registrada. O nariz ficou bom demais para ser honesto."), 1)]),
         "orla": (_("{i}O sol já está baixo. Ela tira a sandália e anda na beira, onde a água quase alcança.{/i}"),
                  _("Quem se molhar primeiro paga o milho."), [
@@ -141,13 +142,13 @@ init -1 python:
                        (_("Dizer que você perdeu a cena"), _("Era a cena do beijo. Eu conto depois. Ou não."), 1)]),
         "casa": (_("{i}Ela abre no tapete um caderno sem etiqueta. São desenhos que não viraram peça, nem página, nem trabalho.{/i}"),
                  _("Esse quase ninguém vê. Não estão prontos. É por isso que eu gosto deles."), [
-                     (_("Virar as páginas devagar e perguntar de uma"), _("Essa é a janela da casa da minha avó. Você parou logo nela. Que olho."), 2),
+                     (_("Virar as páginas e perguntar de uma"), _("Essa é a janela da casa da minha avó. Você parou logo nela. Que olho."), 2),
                      (_("Dizer qual você penduraria na parede"), _("Esse? Eu ia arrancar esse. Tá. Agora ele fica."), 2),
                      (_("Sugerir que ela publique na página"), _("Hoje não. Hoje eles são só da gente."), 1)]),
         "mostra": (_("{i}Dois desenhos dela dividem a parede com os de outras pessoas. Ela para a três passos e finge que está lendo a placa.{/i}"),
                    _("Finge que não me conhece e fala o que vê. Sem 'bonito'."), [
-                       (_("Descrever o que o desenho faz você sentir"), _("Pera. Fala de novo, mais devagar. Eu quero lembrar dessa na próxima vez que eu quiser rasgar um."), 2),
-                       (_("Perguntar para 'a moça ao lado' se ela conhece a artista"), _("Conheço de vista. Dizem que ela é ótima e chega atrasada."), 2),
+                       (_("Dizer o que o desenho faz você sentir"), _("Pera. Fala de novo, mais devagar. Eu quero lembrar dessa na próxima vez que eu quiser rasgar um."), 2),
+                       (_("Perguntar à 'moça' se conhece a artista"), _("Conheço de vista. Dizem que ela é ótima e chega atrasada."), 2),
                        (_("Dizer que é bonito"), _("Eu disse sem 'bonito'! Mas você falou com uma cara tão boa que vou aceitar."), 1)]),
     }
 

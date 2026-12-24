@@ -496,15 +496,15 @@ co_dev;game/story/encontros_semana7.rpy;encontro_kaua;334;;show por tag literal;
 co_dev;game/story/encontros_semana7.rpy;encontro_kaua;355;;show por tag literal;show co_dev mesa_thinking at visita_mesa_espelho(470, 120, 0.58)
 co_dev;game/story/encontros_semana7.rpy;encontro_kaua;363;;show por tag literal;show co_dev mesa_serious at visita_mesa_espelho(470, 120, 0.58)
 co_dev;game/story/encontros_semana7.rpy;encontro_kaua;378;;show por tag literal;show co_dev mesa_neutral at visita_mesa_espelho(470, 120, 0.58)
-developer_requirements;game/story/epilogue/desfecho.rpy;finais_desfecho;22;"if fd_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
-st_mentora;game/story/epilogue/desfecho.rpy;finais_desfecho;25;"elif fd_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
-co_mentora;game/story/epilogue/desfecho.rpy;finais_desfecho;28;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
-developer_requirements;game/story/epilogue/desfecho.rpy;finais_pose_feliz;92;"if rota == ""saude""";show por tag literal;show developer_requirements positive
-st_mentora;game/story/epilogue/desfecho.rpy;finais_pose_feliz;94;"elif rota == ""startup""";show por tag literal;show st_mentora positive
-co_mentora;game/story/epilogue/desfecho.rpy;finais_pose_feliz;96;else;show por tag literal;show co_mentora positive
-npc_roommate;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;115;"if vida == ""turma""; else";show por tag literal;show npc_roommate base_positive at center_zoom
-joice;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;134;"if vida == ""joice_namoro""; else";show por tag literal;show joice passeio_positive at g1_pe(980, 0.62)
-joice;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;148;"else; else";show por tag literal;show joice passeio_positive at g1_pe(980, 0.62)
+developer_requirements;game/story/epilogue/desfecho.rpy;finais_desfecho;21;"if fd_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
+st_mentora;game/story/epilogue/desfecho.rpy;finais_desfecho;24;"elif fd_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
+co_mentora;game/story/epilogue/desfecho.rpy;finais_desfecho;27;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
+developer_requirements;game/story/epilogue/desfecho.rpy;finais_pose_feliz;94;"if rota == ""saude""";show por tag literal;show developer_requirements positive
+st_mentora;game/story/epilogue/desfecho.rpy;finais_pose_feliz;96;"elif rota == ""startup""";show por tag literal;show st_mentora positive
+co_mentora;game/story/epilogue/desfecho.rpy;finais_pose_feliz;98;else;show por tag literal;show co_mentora positive
+npc_roommate;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;117;"if vida == ""turma""; else";show por tag literal;show npc_roommate base_positive at center_zoom
+joice;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;136;"if vida == ""joice_namoro""; else";show por tag literal;show joice passeio_positive at g1_pe(980, 0.62)
+joice;game/story/epilogue/desfecho.rpy;finais_fim_de_tarde;150;"else; else";show por tag literal;show joice passeio_positive at g1_pe(980, 0.62)
 joice;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;21;"if etapa == ""preparar""";expression / tag declarada;"show expression favor_joice_imagem(""thinking"") as joice at g1_pe(1260, 0.74)"
 favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;36;"if etapa == ""preparar""";show por tag literal;show favor_nina neutral at g1_pe(560, 0.72)
 joice;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;37;"if etapa == ""preparar""";expression / tag declarada;"show expression favor_joice_imagem(""neutral"") as joice at g1_pe(1440, 0.62)"
@@ -776,13 +776,13 @@ joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;351;"if _return =
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_robo;353;;show por tag literal;show joice escrivaninha_positive
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;370;;show por tag literal;show joice quadro_neutral at planos_pessoa(560, 1143, 0.42)
 joice;game/story/favores/21_pagina_joice.rpy;pagina_joice_tulipas;403;;show por tag literal;show joice quadro_positive
-joice;game/story/favores/22_um_convite.rpy;encontro_oferecer;50;if encontro_marcado;show por tag literal;show joice portrait at retrato_remoto
-joice;game/story/favores/22_um_convite.rpy;namoro_bom_dia;315;;show por tag literal;show joice portrait at retrato_remoto
-npc_roommate;game/story/favores/22_um_convite.rpy;namoro_bom_dia;323;;show por tag literal;show npc_roommate base_positive at center_zoom
-developer_requirements;game/story/favores/22_um_convite.rpy;namoro_equipe;347;"if ne_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
-st_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;350;"elif ne_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
-co_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;353;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
-joice;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;377;;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/22_um_convite.rpy;encontro_oferecer;61;if encontro_marcado;show por tag literal;show joice portrait at retrato_remoto
+joice;game/story/favores/22_um_convite.rpy;namoro_bom_dia;348;;show por tag literal;show joice portrait at retrato_remoto
+npc_roommate;game/story/favores/22_um_convite.rpy;namoro_bom_dia;359;;show por tag literal;show npc_roommate base_positive at center_zoom
+developer_requirements;game/story/favores/22_um_convite.rpy;namoro_equipe;383;"if ne_rota == ""saude""";show por tag literal;show developer_requirements neutral at sa_lugar(right_zoom)
+st_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;386;"elif ne_rota == ""startup""";show por tag literal;"show st_mentora neutral at st_lugar(""perto"")"
+co_mentora;game/story/favores/22_um_convite.rpy;namoro_equipe;389;else;show por tag literal;show co_mentora neutral at corp_pos(1180, 0.62)
+joice;game/story/favores/22_um_convite.rpy;namoro_apoio_entrega;413;;show por tag literal;show joice portrait at retrato_remoto
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;36;;show por tag literal;show developer_quality positive at g2_oficina_corredor
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;46;;show por tag literal;show developer_quality positive at g2_oficina_perto
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;52;;show por tag literal;show developer_quality thinking

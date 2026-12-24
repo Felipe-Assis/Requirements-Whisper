@@ -258,6 +258,6 @@
     "sfx": "door_enter",
     "volume": 0.38,
     "reason": "Joice abre a porta de casa antes da campainha.",
-    "source": "game/story/favores/22_um_convite.rpy:240"
+    "source": "game/story/favores/22_um_convite.rpy:264"
   }
 ]
