@@ -5,7 +5,7 @@
 Lê tools/guia/novidades.json, os changelogs de docs/evolucao25d, a arte acrescentada desde
 a base (git) e as pastas `entrega` em X:/dev-tmp/requirements-whisper (--fontes). As fotos
 viram WebP menor em docs/catalogo/novidades/. Se uma pasta de entrega já foi apagada, ficam
-as fotos importadas antes. As gravações grandes não são copiadas: a página aponta o arquivo.
+as fotos importadas antes.
 """
 
 import argparse
@@ -146,18 +146,9 @@ def galeria_item(item, fontes, cenas):
             return "Antes e depois"
         if item["sec"] == "profundidade":
             return legenda(re.sub(r"-[12]$", "", nome.replace("-", "_") if nome.startswith("antes_depois") else nome), cenas)
-        limpo = legenda(re.sub(r"^[\d_-]+|[-_]\d+$", "", nome), cenas)
-        return limpo if len(limpo) > 3 else f"{item['titulo']}, foto {int(f.stem[:2])}"
+        limpo = legenda(re.sub(r"^[\d_-]+|[-_]\d+$|\d*-depois$", "", nome), cenas)
+        return limpo if len(limpo) > 4 else f"{item['titulo']}, foto {int(f.stem[:2])}"
     return "".join(figura(f, texto(f)) for f in feitas)
-
-
-def gravacoes(item, fontes, cenas):
-    achados = achar(fontes, item.get("videos", []))
-    if not achados:
-        return ""
-    links = "".join(f'<li><a href="{p.resolve().as_uri()}">{t(legenda(p.stem, cenas))}</a></li>' for p in achados)
-    return (f'<details class="gravacoes"><summary>Gravações do jogo ({len(achados)})</summary>'
-            f'<p>Arquivos temporários neste computador; somem quando a pasta de entrega for apagada.</p><ul>{links}</ul></details>')
 
 
 def juntado(arquivo, branch=None):
@@ -202,7 +193,7 @@ def artigo(item, fontes, cenas):
     return (f'<article id="{item["id"]}"><header><h3>{t(item["titulo"])}{selo}</h3>'
             f'<p class="onde">{t(item["onde"])}</p></header><p>{t(item["texto"])}</p>'
             f'<p><strong>Como chegar:</strong> {t(item["como"])}</p>{tabela}'
-            f'<div class="fotos{" grandes" if item.get("grande") else ""}">{fotos}</div>{gravacoes(item, fontes, cenas)}</article>')
+            f'<div class="fotos{" grandes" if item.get("grande") else ""}">{fotos}</div></article>')
 
 
 def arte_nova(base):
@@ -316,8 +307,7 @@ summary{cursor:pointer;font-weight:700;padding:.6rem 0}
 table{border-collapse:collapse;font-size:1rem;width:100%}
 th,td{border:1px solid #9cc4bc;padding:.35rem .6rem;text-align:left;vertical-align:top}
 td:first-child{white-space:nowrap}
-.gravacoes ul,.caixa ul{list-style:disc;padding-left:1.25rem}
-.gravacoes ul{columns:18rem}
+.caixa ul{list-style:disc;padding-left:1.25rem}
 h3 small{font:400 1rem Atkinson,sans-serif}
 dialog.ampliada img{max-width:92vw;max-height:80vh}
 """

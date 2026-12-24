@@ -11,6 +11,5 @@ Branch `guia-visual`, criada de `evolucao-total` em `b994f1ae`.
 ## Sem verificar
 
 - A tabela da fase 2 da cidade viva só aparece depois que ela for commitada na branch dela.
-- As gravações são links para os arquivos em X:, que somem quando as pastas de entrega forem apagadas.
 - As cenas novas ainda não entraram nos capítulos do guia antigo, só na página nova.
 - Navegadores além do Edge e tela de celular de verdade.
