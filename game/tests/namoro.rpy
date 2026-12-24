@@ -216,7 +216,12 @@ testsuite namoro:
         pause 0.2
         click id "encontro_mandar"
         pause until not screen "encontro_convite"
-        advance until eval any("amizade" in c for c in rw_namoro_menu())
+        advance until screen "choice"
+        click "Desculpa. Eu prometi e não voltei."
+        advance until screen "choice"
+        click "Olhar só para ela"
+        advance until screen "choice"
+        assert eval any("par de amizade" in c for c in rw_namoro_menu())
         assert eval not any("mais um encontro" in c for c in rw_namoro_menu())
         click "Gosto de ser seu par de amizade."
         advance until "Fim do teste da última ocasião."
@@ -470,7 +475,6 @@ testsuite namoro:
 # Os seis lugares, da chegada à ilustração do "sim": roupa, hora e quadro combinam.
 testsuite namoro_lugares:
     before testcase:
-        $ del cg_guarda_disparos[:]
         python hide:
             import renpy.test.testsettings as ts
             ts._test.timeout = 45
@@ -496,6 +500,7 @@ testsuite namoro_lugares:
         $ renpy.pop_call()
         run Jump("rw_namoro_encontro")
         pause until eval renpy.showing("joice")
+        $ del cg_guarda_disparos[:]  # a cena de abertura do jogo foi cortada pelo salto
         pause 1.6
         if eval rw_namoro.CAPTURA:
             screenshot rw_insp.cap("nm_lugar_" + programa)
@@ -546,8 +551,9 @@ testsuite namoro_lugares:
         advance until screen "choice"
         click id "choice_opcao_0"
         advance until eval any("prometi e não voltei" in c for c in rw_namoro_menu())
+        pause 0.3
         # Cada resposta cabe em uma linha; duas linhas subiriam a lista até o rosto.
-        assert eval all(renpy.get_widget("choice", "choice_texto_%d" % i).size[1] < (84 if maior else 66) for i in range(3))
+        assert eval all(len(renpy.get_widget("choice", "choice_texto_%d" % i).get_layout().lines) == 1 for i in range(3))
         pause 3.2  # ela termina de chegar
         if eval rw_namoro.CAPTURA:
             screenshot rw_insp.cap("nm_pendencia_" + programa, maior)
