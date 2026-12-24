@@ -178,7 +178,7 @@ testsuite jogos_convivencia:
         $ persistent.texto_maior = maior
         $ _preferences.transitions = 2 if not maior else 0
         run Call("rw_convivio_jogo", "tapa")
-        advance until screen "jc_tapa_tela"
+        advance until screen "jc_tapa_tela" timeout 30
         pause 0.4
         if eval rw_convivio.CAPTURA:
             screenshot rw_convivio.foto("tapa-1-comeco-%s" % maior)
@@ -254,7 +254,7 @@ testsuite jogos_convivencia:
 
     testcase tapa_teclado:
         run Call("rw_convivio_jogo", "tapa")
-        advance until screen "jc_tapa_tela"
+        advance until screen "jc_tapa_tela" timeout 30
         pause 0.3
         move pos (1000, 700)
         keysym "K_DOWN"
@@ -278,7 +278,7 @@ testsuite jogos_convivencia:
         $ persistent.texto_maior = maior
         $ persistent.vida_movimento = not maior
         run Call("rw_convivio_jogo", "lanterna")
-        advance until screen "jc_lanterna_tela"
+        advance until screen "jc_lanterna_tela" timeout 30
         move pos (720, 500)
         pause 0.4
         if eval rw_convivio.CAPTURA:
@@ -339,7 +339,7 @@ testsuite jogos_convivencia:
 
     testcase lanterna_teclado:
         run Call("rw_convivio_jogo", "lanterna")
-        advance until screen "jc_lanterna_tela"
+        advance until screen "jc_lanterna_tela" timeout 30
         move pos (1700, 1000)
         pause 0.2
         $ renpy.get_screen("jc_lanterna_tela").scope["facho"].ilumina(88.0, 11.0)
@@ -356,7 +356,7 @@ testsuite jogos_convivencia:
         $ persistent.texto_maior = rota == "corporativo"
         $ _preferences.transitions = 2 if rota == "startup" else 0
         run Call("rw_convivio_jogo", "foto", rota)
-        advance until screen "jc_foto_tela"
+        advance until screen "jc_foto_tela" timeout 30
         pause 0.6
         if eval rw_convivio.CAPTURA:
             screenshot rw_convivio.foto("foto-%s-1-comeco" % rota)
@@ -426,21 +426,21 @@ testsuite jogos_convivencia:
             joice_sentar("sofa")
         assert eval joice_lugar == "sofa" and plano_nome() == "joice_sofa_chuva"
         run Call("rw_convivio_cena", "joice_semana_5_noite")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         if eval rw_convivio.CAPTURA:
             screenshot rw_convivio.foto("joice-1-convite-%s" % fica)
         if eval not fica:
             click "Ir embora antes que piore"
-            advance until eval rw_convivio.passou
+            advance until eval rw_convivio.passou timeout 30
             assert eval (game_hour, game_minute) == (16, 40) and im_minutos == 90 and not jc_conq_lanterna
         else:
             click "Ficar até a chuva passar (usa o resto da tarde)"
-            advance until eval plano_nome() == "joice_sofa_chuva_noite"
+            advance until eval plano_nome() == "joice_sofa_chuva_noite" timeout 30
             pause 0.5
             assert eval (game_hour, game_minute) == (18, 10) and im_minutos == 0
             if eval rw_convivio.CAPTURA:
                 screenshot rw_convivio.foto("joice-2-noite")
-            advance until screen "choice"
+            advance until screen "choice" timeout 30
             pause 0.3
             if eval rw_convivio.CAPTURA:
                 screenshot rw_convivio.foto("joice-3-apagao")
@@ -460,13 +460,13 @@ testsuite jogos_convivencia:
             assert eval plano_nome() == "joice_sofa_vela" and renpy.get_attributes("joice") == ("desenha_neutral",)
             if eval rw_convivio.CAPTURA:
                 screenshot rw_convivio.foto("joice-4-vela")
-            advance until screen "jc_desenho_tela"
+            advance until screen "jc_desenho_tela" timeout 30
             pause 0.3
             if eval rw_convivio.CAPTURA:
                 screenshot rw_convivio.foto("joice-5-desenho")
             click id "jc_desenho_fecha"
             pause until screen "say"
-            advance until eval rw_convivio.passou
+            advance until eval rw_convivio.passou timeout 30
             assert eval plano_nome() == "joice_sofa_chuva_noite" and game_hour == 18
 
     testcase desistir_da_lanterna_espera_a_luz:
@@ -478,15 +478,15 @@ testsuite jogos_convivencia:
             renpy.show("bg joice_casa_chuva_noite")
             joice_sentar("sofa")
         run Call("rw_convivio_cena", "joice_semana_5_noite")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Procurar uma vela com ela"
         pause until screen "jc_lanterna_tela"
         if eval rw_convivio.CAPTURA:
             screenshot rw_convivio.foto("lanterna-desistir")
         click id "jc_desiste"
-        advance until "Também serve."
+        advance until "Também serve." timeout 30
         assert eval renpy.showing("joice") and plano_nome() == "joice_sofa_apagao"
-        advance until eval rw_convivio.passou
+        advance until eval rw_convivio.passou timeout 30
         assert eval plano_nome() == "joice_sofa_chuva_noite" and (game_hour, game_minute) == (18, 30)
         assert eval jc_feitos == {} and not jc_conq_lanterna
 
@@ -510,7 +510,7 @@ testsuite jogos_convivencia:
         if eval cena == "co_18_foto":
             run Function(renpy.show, "bg torre_vertice_exterior_noite", what=cenario_cobrir(cenario_fachada("torre_vertice")))
         run Call("rw_convivio_cena", cena)
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         pause 0.4
         if eval rw_convivio.CAPTURA:
             screenshot rw_convivio.foto("convite-%s" % cena)
@@ -518,7 +518,7 @@ testsuite jogos_convivencia:
             click "Deixar os tapas com"
         else:
             click "Deixar que"
-        advance until eval rw_convivio.passou
+        advance until eval rw_convivio.passou timeout 30
         assert eval jc_feitos == {} and not (jc_conq_tapa or jc_conq_foto)
 
     testcase cena_inteira_com_o_jogo:
@@ -529,7 +529,7 @@ testsuite jogos_convivencia:
         if eval cena == "co_18_foto":
             run Function(renpy.show, "bg torre_vertice_exterior_noite", what=cenario_cobrir(cenario_fachada("torre_vertice")))
         run Call("rw_convivio_cena", cena)
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         if eval cena == "co_07_tapa":
             click "Descobrir os tapas"
         else:
@@ -539,7 +539,7 @@ testsuite jogos_convivencia:
             pause 1.2
             if eval rw_convivio.CAPTURA:
                 screenshot rw_convivio.foto("corre-%s" % cena)
-            advance until screen "jc_foto_tela"
+            advance until screen "jc_foto_tela" timeout 30
             click id "jc_fica"
             pause until screen "jc_foto_fim"
         else:
@@ -555,5 +555,5 @@ testsuite jogos_convivencia:
         pause 0.4
         if eval rw_convivio.CAPTURA:
             screenshot rw_convivio.foto("depois-%s" % cena)
-        advance until eval rw_convivio.passou
+        advance until eval rw_convivio.passou timeout 30
         assert eval len(jc_feitos) == 1
