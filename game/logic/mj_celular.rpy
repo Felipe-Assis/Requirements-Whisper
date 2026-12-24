@@ -140,6 +140,7 @@ init python:
             mj_diz(s, cel_f(p, "neutral", __("O celular já está comigo.")))
             return
         s["dono"], s["vis"] = p, None
+        rw_audio_sfx("phone_pick")
         mj_diz(s, cel_f(p, "neutral", {"vini": __("Deixa comigo. Esse eu conheço."), "davi": __("Eu me inscrevi ontem. Deixa eu ver."),
                                        "otavio": __("Eu não me inscrevi. Faz de conta que alguém me mandou o link.")}[p]))
         s["ecos"].append(__("Agora quem aperta é {nome}.").format(nome=__(CEL_GENTE[p][1])))

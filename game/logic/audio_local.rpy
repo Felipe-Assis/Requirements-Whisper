@@ -677,7 +677,7 @@ init 20 python:
     CONTATO_EVENTOS.append(rw_audio_contact)
     INVENTARIO_EVENTOS.append(rw_audio_item)
     for _rw_cid in RW_AUDIO["voices"]:
-        _rw_obj = getattr(store, _rw_cid, None)
+        _rw_obj = getattr(store, "favor_colega" if _rw_cid == "colega_optativa" else _rw_cid, None)
         if isinstance(_rw_obj, renpy.character.ADVCharacter):
             _rw_obj.cb_args["rw_audio_character"] = _rw_cid
             _rw_obj.voice_tag = _rw_cid

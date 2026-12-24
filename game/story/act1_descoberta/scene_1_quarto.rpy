@@ -7,7 +7,7 @@ label scene_1_quarto:
     show screen quarto_ambiente
     with fade
 
-    play sound "audio/local/sfx/alarm_clock.ogg" volume .55
+    play sound "audio/local/sfx/alarm_clock.ogg" volume .20
     play music music_home_dreamy fadein 1.5
     $ cg_mostrar("t1")
     "BIP BIP BIP... O som do alarme ecoa pelo quarto iluminado pela manhã."

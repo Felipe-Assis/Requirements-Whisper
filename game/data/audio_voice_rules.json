@@ -42,7 +42,7 @@
   "rules": [
     {
       "id": "concordancia_abertura",
-      "pattern": "^(?:Isso[!,.]|Isso mesmo|Exato|Exatamente|Perfeito|Fechou|Fechado|Combinado|Justo[!,.]|Verdade[!,.]|Pois é|Beleza|Claro[!,.]|Com certeza|Tá bom|Tá certo)",
+      "pattern": "^(?:Pronto\\. Campo reservado|Sobre isso a gente tem\\.|Isso[!,.]|Isso mesmo|Exato|Exatamente|Perfeito|Fechou|Fechado|Combinado|Justo[!,.]|Verdade[!,.]|Pois é|Beleza|Claro[!,.]|Com certeza|Tá bom|Tá certo)",
       "reactions": [
         "concordancia",
         "concordancia_aham"
@@ -51,7 +51,7 @@
     },
     {
       "id": "percepcao_abertura",
-      "pattern": "^(?:Entendi|Saquei|Faz sentido|Agora entendi|Agora sim|Ahh+|Ahn)\\b",
+      "pattern": "^(?:Tá, o pudim eu não testei|Agora eu sei o que perguntar|Entendi|Saquei|Faz sentido|Agora entendi|Agora sim|Ahh+|Ahn)\\b",
       "reactions": [
         "percepcao"
       ],
@@ -59,7 +59,7 @@
     },
     {
       "id": "duvida_abertura",
-      "pattern": "^(?:Hmm+|Hm+|Humm+|Deixa eu ver|Peraí|Pera aí|Espera aí|Será que|Talvez)\\b",
+      "pattern": "^(?:Antes disso, qual dos dois sábados|Hmm+|Hm+|Humm+|Deixa eu ver|Peraí|Pera aí|Espera aí|Será que|Talvez)\\b",
       "reactions": [
         "duvida"
       ],
@@ -67,7 +67,7 @@
     },
     {
       "id": "surpresa_abertura",
-      "pattern": "^(?:(?:Nossa|Eita|Opa|Caramba|Uau|Puxa|Não acredito)\\b|Sério\\?)",
+      "pattern": "^(?:Tinha até número de página!|(?:Nossa|Eita|Opa|Caramba|Uau|Puxa|Não acredito)\\b|Sério\\?)",
       "reactions": [
         "surpresa"
       ],
@@ -97,6 +97,14 @@
         "suspiro"
       ],
       "reason": "Suspiro indicado na rubrica da fala."
+    },
+    {
+      "id": "humor_copa",
+      "pattern": "^(?:Tem gente que ensaiou se inscrever|O cabide vazio também)",
+      "reactions": [
+        "risadinha"
+      ],
+      "reason": "Danilo brinca com a inscrição no cartaz de ensaio e com o cabide decepcionado."
     }
   ]
 }

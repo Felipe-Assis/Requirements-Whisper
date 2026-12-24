@@ -67,8 +67,8 @@ class AudioLocalSelectionTests(unittest.TestCase):
         import hashlib
         root=Path(__file__).resolve().parents[1]
         data=json.loads((root/'game/data/audio_local.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(data['voices']),59)
-        self.assertEqual(sum(map(len,data['voices'].values())),767)
+        self.assertEqual(len(data['voices']),66)
+        self.assertEqual(sum(map(len,data['voices'].values())),810)
         for f in data['files']:
             self.assertTrue(f['path'].startswith('audio/local/'))
             self.assertEqual(hashlib.sha256((root/'game'/f['path']).read_bytes()).hexdigest(),f['sha256'])

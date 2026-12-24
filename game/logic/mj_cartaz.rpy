@@ -99,6 +99,7 @@ init python:
         x, y = xy or (CART_CASA[k] if nova else antes[:2])
         x, y = cart_limite(k, x, y, antes[3])
         s["pos"][k] = [x, y, antes[2], antes[3]]
+        rw_audio_sfx("paper_handle")
         s["ordem"] = [i for i in s["ordem"] if i != k] + [k]
         s["ultima"] = k
         falas = [cart_f(q, p, __(t)) for q, p, t in CART_FALAS[k]] if nova else []
