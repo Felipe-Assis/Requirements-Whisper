@@ -441,7 +441,7 @@ label favor_conta_sopa_chamar:
     $ sopa_mesa("mesa", "mesa_conta_neutral")
     with corte_g1
     $ cam25_foco(0.62, 0.32, z=1.06, t=2.2)
-    "{i}Dez minutos depois, [NOME_JOICE] entra com um saco de pão e puxa a cadeira do seu lado.{/i}"
+    "{i}Dez minutos depois, [NOME_JOICE] deixa um saco de pão na pia, pega a folha da conta e puxa a cadeira do seu lado.{/i}"
     if guto_conhece_joice():
         joice "Oi, [player_name]. Oi, Guto. Quem é que eu tenho que não poupar?"
         favor_guto "Eu. Senta. É uma história curta e cara."
