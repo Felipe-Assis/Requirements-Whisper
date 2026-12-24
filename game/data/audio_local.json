@@ -1531,6 +1531,18 @@
       "route_music": {},
       "layers": []
     },
+    "bg ponto_noite": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade_noite.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg ponto_noite_onibus": {
+      "music": "audio/local/music/cidade.ogg",
+      "ambience": "audio/local/ambience/cidade_noite.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg transito_tarde": {
       "music": "audio/local/music/cidade.ogg",
       "ambience": "audio/local/ambience/cidade.ogg",
