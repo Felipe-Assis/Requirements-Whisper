@@ -3622,7 +3622,7 @@
   "linha": 417,
   "hora": "12:40",
   "quem": "Guto",
-  "fala": "A planilha cobrava 50, e era 60. Eu completei. Setenta a mais por mês. São 210.",
+  "fala": "Então. Era para cobrar 60 de cada um, e eu cobrei 50. O resto eu botei. Setenta por mês, três meses... 210.",
   "cena": {
    "bg": "favor_cozinha_mesa_g3",
    "cenario_meio": ""
@@ -3666,7 +3666,7 @@
   "linha": 840,
   "hora": "16:50",
   "quem": "Guto",
-  "fala": "Fiz uma coisa ontem. Liguei para a minha avó e perguntei se ela jantou. Não se deu. Se ela jantou.",
+  "fala": "Ontem eu liguei para a minha avó. Em vez de perguntar se a comida deu, perguntei se ela tinha jantado.",
   "cena": {
    "servico_local": "",
    "favor_lia": "alternativo_neutral",

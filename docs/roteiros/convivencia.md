@@ -324,8 +324,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `cartaz_sopa` · linha 69 | Você perguntou para a Joice antes? | Resposta: favor_guto "Não perguntei para ninguém. Perguntei para a máquina." |
 | `cartaz_sopa` · linha 84 | Chamar Joice para ver o cartaz de perto | `cartaz_foto = False` |
 | `cartaz_sopa` · linha 87 | Mandar uma foto e deixar que ela decida se vem | `cartaz_foto = True` |
-| `cartaz_sopa` · `else` · linha 118 | Joice, este é o Guto. O cartaz é dele. | Resposta: favor_guto "Prazer. O cartaz é meu. A folha, pelo visto, não." |
-| `cartaz_sopa` · `else` · linha 120 | Guto, esta é a Joice. A folha é dela. | Resposta: favor_guto "Prazer, Joice. Então era com você que eu tinha que ter falado." |
+| `cartaz_sopa` · `else` · linha 118 | Joice, esse é o Guto. O cartaz é dele. | Resposta: favor_guto "Prazer! Eu fiz o cartaz, mas pelo visto a folha eu peguei de você." |
+| `cartaz_sopa` · `else` · linha 120 | Guto, essa é a Joice. A folha é dela. | Resposta: favor_guto "Prazer, Joice. Então era com você que eu tinha que ter falado." |
 | `cartaz_sopa` · linha 135 | Que me perguntassem antes | Resposta: joice "É. Uma mensagem já bastava. Eu ia dizer que sim e ainda ia mandar foto." |
 | `cartaz_sopa` · linha 139 | Com o meu nome no canto, eu já ficaria feliz | Resposta: favor_guto "Isso eu resolvo já. Cadê a caneta?" |
 | `cartaz_sopa_convite_rafa` · linha 245 | Ir até a cozinha ver o cartaz | `return True` |

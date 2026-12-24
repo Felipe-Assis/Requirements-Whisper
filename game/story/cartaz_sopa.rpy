@@ -70,14 +70,14 @@ label .cozinha:
             show favor_guto reacao at planos_pessoa(1130, 1190, 0.76)
             favor_guto "Não perguntei para ninguém. Perguntei para a máquina."
     if cartaz_ja_se_conhecem:
-        favor_guto "É da Joice? Eu conheço a Joice e não reconheci a flor. Ficou pior."
+        favor_guto "É da Joice? Eu conheço a Joice e nem percebi! Pior ainda."
     elif favor_historia_valor("conta_sopa", "convite_joice") == "vago":
-        favor_guto "Joice? A que você chamou com urgência e estava na aula? Eu achei que o desenho tinha vindo com o ímã."
+        favor_guto "Joice? Aquela do ‘é urgente’, que estava indo para a aula? Eu achei que o desenho tinha vindo com o ímã."
     else:
         favor_guto "Joice? O desenho tem dona? Achei que tinha vindo com o ímã."
     "{i}Você conta que ela desenhou aquilo para você, numa folha de caderno.{/i}"
     $ cam25_foco(0.60, 0.34, 1.14, t=2.0)
-    favor_guto "Então eu copiei a flor de uma pessoa e nem sabia que tinha pessoa. Não quero pendurar isso sem falar com ela."
+    favor_guto "Então eu copiei a flor de alguém e nem sabia. Não vou pendurar isso sem falar com ela."
     show favor_guto neutral at planos_pessoa(1130, 1190, 0.76)
     menu (tipo="conversa"):
         favor_guto "Você me ajuda? Eu não sei nem como começar."
@@ -115,18 +115,18 @@ label .cozinha:
     else:
         menu (tipo="conversa"):
             joice "Oi, [player_name]. Vim de chinelo mesmo. Cadê a folha?"
-            "Joice, este é o Guto. O cartaz é dele.":
-                favor_guto "Prazer. O cartaz é meu. A folha, pelo visto, não."
-            "Guto, esta é a Joice. A folha é dela.":
+            "Joice, esse é o Guto. O cartaz é dele.":
+                favor_guto "Prazer! Eu fiz o cartaz, mas pelo visto a folha eu peguei de você."
+            "Guto, essa é a Joice. A folha é dela.":
                 favor_guto "Prazer, Joice. Então era com você que eu tinha que ter falado."
     $ guto_joice_apresentados = True
     $ cam25_foco(0.36, 0.34, 1.14, t=2.0)
     joice "Está bonito, Guto. E é a minha folha torta mesmo, ó."
     joice "Sabe por que ela é torta? Porque eu erro essa curva. Faz anos que eu tento acertar."
-    joice "A folha está aqui, e o meu nome não está. Pera, não é que eu queira meu nome em tudo. Mas dava para perguntar. [player_name] sabia onde me achar."
+    joice "Só não tem o meu nome. Pera, não é que eu queira meu nome em tudo. Mas dava para perguntar, né? [player_name] sabia onde me achar."
     show favor_guto reacao at planos_pessoa(1310, 1190, 0.76)
     $ cam25_foco(0.64, 0.34, 1.14, t=2.0)
-    favor_guto "Eu quis fazer surpresa. Nem pensei que a IA aprendeu isso com o desenho dos outros. E aí eu ainda dei o seu para ela copiar."
+    favor_guto "Eu quis fazer surpresa. Nem pensei que a IA aprendeu isso com o desenho dos outros. E eu ainda fui lá e dei o seu para ela copiar."
     favor_guto "Então esse eu não penduro. Desculpa, Joice."
     $ cam25_sai()
     favor_guto "E você, [player_name]? Se o desenho fosse seu, o que você ia querer?"
@@ -186,9 +186,9 @@ label .cozinha:
     else:
         "{i}Guto cola o que falta, e você prende o cartaz na porta do armário. No canto de baixo, com duas letras diferentes, está escrito: Joice e Guto.{/i}"
     if "rafa" in cartaz_ajuda:
-        npc_roommate "Meu nome não vai, não. Eu só cortei. Quem fez são vocês."
+        npc_roommate "Meu nome não precisa, não. Eu só cortei. Quem fez foram vocês."
     if "lia" in cartaz_ajuda:
-        favor_lia "O meu também não. Eu dobro papel e volto a ler."
+        favor_lia "O meu não precisa. Eu só dobrei uns caules, e já vou voltar para o meu livro."
     favor_guto "Da próxima vez eu pergunto antes. Mesmo se for surpresa."
     joice "Aí deixa de ser surpresa."
     favor_guto "É, essa parte eu ainda não resolvi. Obrigado, [player_name]. Sozinho eu tinha pendurado."
@@ -219,7 +219,7 @@ label cartaz_sopa_ajuda:
             npc_roommate "[player_name], hoje não tem planilha, né? Então eu ajudo."
             favor_guto "Só papel. Aqui você pode escrever ‘reais’ à vontade."
         else:
-            npc_roommate "[player_name], eu te chamei para falar que o outro tava bom. Retiro metade. Me dá essa tesoura."
+            npc_roommate "[player_name], sabe quando eu falei que o outro tava bom? Retiro metade. Me dá essa tesoura."
         "{i}Rafa puxa a terceira cadeira e pega a outra tesoura.{/i}"
     if "lia" in cartaz_ajuda:
         show favor_lia neutral at planos_pessoa(1640, 960, 0.58)

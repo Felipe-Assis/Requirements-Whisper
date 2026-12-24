@@ -1511,7 +1511,7 @@
   },
   {
     "character": "favor_guto",
-    "text": "O queijo! Ele era inocente esse tempo todo. Quinta ele volta, com pedido de desculpas.",
+    "text": "O queijo! Coitado, era inocente esse tempo todo. Quinta ele volta, e eu ainda peço desculpa.",
     "reaction": "risada_contida",
     "reason": "Festeja a volta do queijo.",
     "source": "game/story/favores/18_conta_sopa.rpy:754"
@@ -1525,14 +1525,14 @@
   },
   {
     "character": "joice",
-    "text": "E você? Tem alguém para quem está devendo uma ligação dessas?",
+    "text": "E você, [player_name]? Tem alguém para quem você está devendo uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
     "source": "game/story/favores/18_conta_sopa.rpy:845"
   },
   {
     "character": "npc_roommate",
-    "text": "O que tem de errado? Está em português.",
+    "text": "Ué, o que tem de errado? Está em português.",
     "reaction": "duvida",
     "reason": "Rafa não vê o problema.",
     "source": "game/story/favores/18_conta_sopa.rpy:670"
@@ -1546,7 +1546,7 @@
   },
   {
     "character": "favor_lia",
-    "text": "Se está escrito, ninguém me pergunta. Gostei, [player_name].",
+    "text": "Se está escrito, ninguém vem me perguntar. Gostei, [player_name].",
     "reaction": "concordancia",
     "reason": "Aprova a regra escrita.",
     "source": "game/story/favores/18_conta_sopa.rpy:820"
@@ -1560,7 +1560,7 @@
   },
   {
     "character": "joice",
-    "text": "Quebrar de propósito, com autorização? Quero ver. Você testa com jeito ou com raiva?",
+    "text": "Quebrar de propósito e ninguém briga? Quero ver. Você testa com jeito ou com raiva?",
     "reaction": "risadinha",
     "reason": "Topa a brincadeira na hora.",
     "source": "game/story/favores/18_conta_sopa.rpy:706"
