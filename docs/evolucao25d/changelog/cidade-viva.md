@@ -92,7 +92,7 @@ alguém, texto maior com as narrações novas, tradução para o inglês, versã
 
 ## O que entrou na fase 2
 
-Base: `evolucao-total` em `b994f1ae`. Nenhuma fala, cena ou ilustração antiga saiu ou mudou de texto. "Sem clique" quer
+Nenhuma fala, cena ou ilustração antiga saiu ou mudou de texto. "Sem clique" quer
 dizer que só o fundo mudou, por baixo de uma narração que já existia.
 
 | Rota | Onde | Passagem | Cliques a mais |
@@ -129,7 +129,30 @@ Arquivos compartilhados alterados: `game/logic/intermissao.rpy` (`im_preparar_va
 tabela e os três índices de linhas citadas (`audio_sfx_cues.json`, `audio_voice_cues.json`, `emotes_cenas.json`), só o
 número da linha.
 
-@@VERIF@@
+## Verificação da fase 2
+
+Base final `6d2dab9b`. As linhas com horário anterior rodaram em `b994f1ae` ou `03758c78`, antes do último rebase.
+
+- Lint sem erro. As duas traduções órfãs são de `scene_3` e `scene_20`, que esta branch não toca.
+- Na base final: `cidade_viva` 33/33 (cartão, chuva do mapa, 10 passagens com e sem movimento, compra do bolo),
+  `retornos_continuidade` 61/61, `cronologia_semanal` 19/19, fotos 18/18.
+- Antes do último rebase: `fachadas_transporte` 144/144, `intermissoes` 47/47, `agenda_semanal` 61, `rotas` 8, `audio_local`,
+  `audio_direction`, `audio_saidas`, `audio_cenarios`, `mapa_presenca`, `terraco_diurno`, `seis_pontos_espaciais`,
+  `revisao_aprendizagem`, `objetos_uso`, `cidade_compasso`, todos sem falha.
+- Saves de antes das passagens (`cidade_save_antigo.rpy`, criados em `4798c5c9`): 7/7. Salvo na primeira fala da cena, a passagem
+  aparece uma vez; salvo adiante, nada volta.
+- Python: linhas citadas, cronologia, presença do elenco e documentos da história.
+
+Falhas que já existiam sem esta branch, conferidas em `b994f1ae`: `direcao_cena` (3), `fachadas_progresso`
+(`retorno_para_casa_sem_custo_extra`) e `tools.audio.test_bindings` (quatro fundos sem vínculo de áudio).
+
+Sem causa provada: em três rodadas o clique em "Pular o tempo livre" se perdeu no teste (uma em `cronologia_semanal`, duas
+em `retornos_continuidade`), sempre na tela `im_abertura_cartao`, que não mudou aqui. A base pura passou nas duas rodadas de
+comparação; esta branch passou depois, sem mudança no trecho. Se voltar, comece por aí.
+
+Não verificado: partida completa no piloto automático nas três rotas (fica para a bateria do integrador), a chegada com chuva
+da `scene_18` e a volta ao trabalho vistas na história, som ouvido por alguém, texto maior, tradução das falas novas,
+versão web e revisão independente.
 
 ## Lições
 
@@ -142,3 +165,8 @@ número da linha.
 - O teste de "todo trajeto tem plano em toda hora" achou a falta de um ônibus noturno sem chuva, que as fotos não mostravam.
 - Inserir linha em cena desloca as falas citadas pelos índices de som e emoção, e o lint não avisa. Depois de mexer em
   cena, rode `python tools/linhas_citadas.py --corrige`.
+- Passagem no meio de uma cena tira todo mundo da tela: ao voltar, recoloque cada personagem que estava lá. A compra do
+  bolo sumia com Lucas, e só a foto de antes e depois mostrou.
+- `renpy.showing` devolve `None` quando não há ninguém; compare com `bool(...)`.
+- Se a janela abre com Shift pressionado, o motor entra no modo sem placa de vídeo. Nas duas travas de
+  `cronologia_semanal` o log parou em "Initializing sw renderer"; dê limite de tempo curto às suítes.

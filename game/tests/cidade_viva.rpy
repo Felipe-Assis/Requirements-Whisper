@@ -164,12 +164,17 @@ testsuite cidade_viva:
         $ persistent.im_pular = True
         run Jump("scene_15_aniversario_surpresa")
         advance until screen "choice"
-        click id ("choice_opcao_%d" % opcao)
+        $ inventario = []
+        if eval opcao == 0:
+            click id "choice_opcao_0"
+        else:
+            click id "choice_opcao_1"
         advance until eval cidade_vistos and cidade_vistos[-1].startswith("campus")
         assert eval not renpy.showing("developer_requirements")
         advance until screen "choice"
         assert eval renpy.showing("bg escritorio_interior_tarde_ocupado") and renpy.showing("developer_requirements")
-        assert eval renpy.showing("developer_ai") == (opcao == 0)
+        assert eval inventario[0] == ("bolo" if opcao == 0 else "docinhos")
+        assert eval bool(renpy.showing("developer_ai")) == (opcao == 0)
         $ persistent.im_pular = False
 
 # Fotos para olhar: RW_EV_DIR recebe os PNG; RW_CV_IDS escolhe os planos e
