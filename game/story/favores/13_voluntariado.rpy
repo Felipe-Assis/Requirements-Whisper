@@ -11,8 +11,8 @@ label favor_historia_voluntariado(etapa="preparar"):
     $ set_available("all")
     $ cenario_servico_mostrar()
     if etapa == "preparar":
-        $ favor_historia_pessoa("aline", "faixa", lugar=ALINE_FAIXA)
         "{i}Pela janela da sala comunitária do Centro Pontes, o começo da ladeira e um varal de casa. Uma pessoa devolve lápis, agradece e segue.{/i}"
+        $ favor_historia_pessoa("aline", "faixa", lugar=ALINE_FAIXA)
         "{i}Aline, que organiza as oficinas, prende uma faixa com o cotovelo.{/i}"
         $ cam25_foco(0.52, 0.35, 1.12, t=2.2)
         favor_aline "Me alcança a fita, por favor? Estou com as duas mãos ocupadas aqui."
