@@ -180498,7 +180498,7 @@
           "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
           "line": 35,
           "scope": "label scene_1_quarto",
-          "text": "\"Em cima do criado-mudo, seu celular vibra com uma notificação sobre oportunidades de estágio.\"",
+          "text": "\"Seu celular vibra com uma notificação sobre oportunidades de estágio.\" id scene_1_quarto_7ca58c27",
           "declaration": false
         },
         {
