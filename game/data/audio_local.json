@@ -56,7 +56,28 @@
       "favor_academia": "audio/local/music/favor_academia.ogg",
       "favor_voluntariado": "audio/local/music/favor_voluntariado.ogg",
       "favor_animais": "audio/local/music/favor_animais.ogg",
-      "favor_campeonato": "audio/local/music/favor_campeonato.ogg"
+      "favor_campeonato": "audio/local/music/favor_campeonato.ogg",
+      "joice_calma": "audio/local/music/joice_calma.ogg",
+      "joice_media": "audio/local/music/joice_media.ogg",
+      "joice_agitada": "audio/local/music/joice_agitada.ogg",
+      "jogador_calma": "audio/local/music/jogador_calma.ogg",
+      "jogador_media": "audio/local/music/jogador_media.ogg",
+      "jogador_agitada": "audio/local/music/jogador_agitada.ogg",
+      "incidente_calma": "audio/local/music/incidente_calma.ogg",
+      "incidente_media": "audio/local/music/incidente_media.ogg",
+      "incidente_agitada": "audio/local/music/incidente_agitada.ogg",
+      "emily_calma": "audio/local/music/emily_calma.ogg",
+      "emily_media": "audio/local/music/emily_media.ogg",
+      "emily_agitada": "audio/local/music/emily_agitada.ogg",
+      "taina_calma": "audio/local/music/taina_calma.ogg",
+      "taina_media": "audio/local/music/taina_media.ogg",
+      "taina_agitada": "audio/local/music/taina_agitada.ogg",
+      "valeria_calma": "audio/local/music/valeria_calma.ogg",
+      "valeria_media": "audio/local/music/valeria_media.ogg",
+      "valeria_agitada": "audio/local/music/valeria_agitada.ogg",
+      "rede_calma": "audio/local/music/rede_calma.ogg",
+      "rede_media": "audio/local/music/rede_media.ogg",
+      "rede_agitada": "audio/local/music/rede_agitada.ogg"
     },
     "ambience": {
       "academia": "audio/local/ambience/academia.ogg",
@@ -9760,6 +9781,132 @@
       "sha256": "921a00179e7ff4604fa38f36886c8d581dbc9fdebc2c234326edc21145558b7d",
       "source_id": "casting__st_techlead__a",
       "reference_sha256": "9ce6edef04c1b12a95bcb2959f52b0f06f328a461f3fa04809194bc7deef571c"
+    },
+    {
+      "path": "audio/local/music/joice_calma.ogg",
+      "sha256": "ade5288f192405247410eb9bfe1f9e7aeaeb379f5fe6768394c4de66bc6d6f64",
+      "source_id": "music__joice_calma",
+      "reference_sha256": "806d63b00f14f443bb676e7d22c9633e334bd98e5b8b65c25ffa2bfda151adfd"
+    },
+    {
+      "path": "audio/local/music/joice_media.ogg",
+      "sha256": "ae7b79d41d231b53be31c72f67d6e8236212a26eec4a74cf8ab37ae863ab29ae",
+      "source_id": "music__joice_media",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/joice_agitada.ogg",
+      "sha256": "e4862606a55c4252823495fa9b5bf9abbae3030eb836eb08d0de7911f559408e",
+      "source_id": "music__joice_agitada",
+      "reference_sha256": "b90b2bd9d50b3f8716e2b13175b883aba331f5d156ab635bdabc25447559fbc8"
+    },
+    {
+      "path": "audio/local/music/jogador_calma.ogg",
+      "sha256": "8f68179a35b2315cb6167458116321765b198883e2e3c347312a2e09f5f68441",
+      "source_id": "music__jogador_calma",
+      "reference_sha256": "1552d8a0fd36e4b2c6faa0a8df554564ab61841104ec8564b6e201968728d4dd"
+    },
+    {
+      "path": "audio/local/music/jogador_media.ogg",
+      "sha256": "977a829d8a12d07c45774419aa20c679b0d6f822cb5611cb1fd6c7a4c538c70f",
+      "source_id": "music__jogador_media",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/jogador_agitada.ogg",
+      "sha256": "f138c9a85cb3916867698e5a5bda5e2a0862a284b837b9691b4c944eb5ee49f5",
+      "source_id": "music__jogador_agitada",
+      "reference_sha256": "024df95f60cc6c5a53e722b8957894f29a3df0c98b995b96781d7a37cf5b430b"
+    },
+    {
+      "path": "audio/local/music/incidente_calma.ogg",
+      "sha256": "720463dbdb9212c00efe5ce507fbd1f46267b3f5a1510ac828e029f533afdd62",
+      "source_id": "music__incidente_calma",
+      "reference_sha256": "e95e3727db6806de44dee7325d751674106005e493731b06f2c4fa576f850786"
+    },
+    {
+      "path": "audio/local/music/incidente_media.ogg",
+      "sha256": "6a306b253ef6ff3c659613c22d55c2dd7ac2714b7ae0da4d8ab4d607268a9c50",
+      "source_id": "music__incidente_media",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/incidente_agitada.ogg",
+      "sha256": "290e0310c270ec796647396f8dfb17fc85f731f7432b35cf073037674a5e4b32",
+      "source_id": "music__incidente_agitada",
+      "reference_sha256": "a38207adb2a5611593a3ec7e4a007e10f677500eaa15006aac4f0fe54e6662a4"
+    },
+    {
+      "path": "audio/local/music/emily_calma.ogg",
+      "sha256": "84808a7aa81ff264b4a284da45f13255c4a5adab2a9e7a950e127832cd720b3c",
+      "source_id": "music__emily_calma",
+      "reference_sha256": "f80df932c1044f4bca9811e96b57a55893c67f35924d29dfd798947ee49d26a4"
+    },
+    {
+      "path": "audio/local/music/emily_media.ogg",
+      "sha256": "95017118739cd9a42707618705580ceae59f0d44150e542a6969b97492ebed9c",
+      "source_id": "music__emily_media",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/emily_agitada.ogg",
+      "sha256": "a0af1d87958862b361bc695eedb02c94b85728bbc43d518733898df522cbee3d",
+      "source_id": "music__emily_agitada",
+      "reference_sha256": "968ad229eba370bcbd48eddd76ff164b235314e160b78b58f86c2726ab6327ba"
+    },
+    {
+      "path": "audio/local/music/taina_calma.ogg",
+      "sha256": "70b649c40aea559687876a5c18c6531e1f25601a45547bfcdccf28a3bbc8a16b",
+      "source_id": "music__taina_calma",
+      "reference_sha256": "cbadd737e8efb70b1b13c18d34830297e512e13f77d29c919d62c49b2fa74fb2"
+    },
+    {
+      "path": "audio/local/music/taina_media.ogg",
+      "sha256": "3ec42077a3722fc72d1c8f868f1f1ae70949f0b0204275c5324bc44c220b1c88",
+      "source_id": "music__taina_media",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/taina_agitada.ogg",
+      "sha256": "c17da733f78f7839ab7d667335cf572c01520ebb17a09f8a2f838abdd33c7b40",
+      "source_id": "music__taina_agitada",
+      "reference_sha256": "5f9c1657135b1ba868dd6602f43646b271478006b041e781e7a91d0e1351f35a"
+    },
+    {
+      "path": "audio/local/music/valeria_calma.ogg",
+      "sha256": "73586d2b838cd837ef97ed65c897f8a31b8933636caa71d6d19df4aa547a2abc",
+      "source_id": "music__valeria_calma",
+      "reference_sha256": "106d5ba0f4d099f28a32caddba957c5f83fa4221135aff0d9c2932c70937d065"
+    },
+    {
+      "path": "audio/local/music/valeria_media.ogg",
+      "sha256": "dd43578bcc0b4b682b52b0464df77741833fdc53eec56755926855cc4bccff72",
+      "source_id": "music__valeria_media",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/valeria_agitada.ogg",
+      "sha256": "8b4cf53150f936e3e0f00a2b67ebe6bdd6e7099c4b0d35e630fefa601c904735",
+      "source_id": "music__valeria_agitada",
+      "reference_sha256": "662befb5938ac8d5bc821f004e16041c842afc0d2dcb9f215e629b5ae8788107"
+    },
+    {
+      "path": "audio/local/music/rede_calma.ogg",
+      "sha256": "8dfa35c0d7dcd14c7f073cf2da5e49632317bcbd6b52f8ada2d1069855d118d2",
+      "source_id": "music__rede_calma",
+      "reference_sha256": "d7c3f13affbcbec7cbf05fcdeab31e67a0be0a91f24d013e87548ce8e4499744"
+    },
+    {
+      "path": "audio/local/music/rede_media.ogg",
+      "sha256": "c1a7fcab0a1fb30ed265e75d7c383a3920b89e922ed38bbe79889333c7b7550a",
+      "source_id": "music__rede_media",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/rede_agitada.ogg",
+      "sha256": "da23c1a34edc8d7a8535be203756373f00144888213b80e03ab7760ce0d731f0",
+      "source_id": "music__rede_agitada",
+      "reference_sha256": "6186745cac261719e8757122822c11ef8b7b9fc0ff1fa7ab5f1859ec61c05848"
     }
   ],
   "voice_variants": {
@@ -10160,5 +10307,84 @@
       "pilot": "fb_fim_dia"
     }
   },
-  "voice_variants_ativas": false
+  "voice_variants_ativas": false,
+  "secondary_music": {
+    "scene_11_almoco_equipe": {
+      "bg": "bg refeitorio",
+      "moment": null,
+      "path": "audio/music/coffe_break_friendly - Ziggy - A Poem for You.mp3",
+      "gain": 0.22
+    },
+    "co_07_cafe": {
+      "bg": "bg copa_torre",
+      "moment": null,
+      "path": "audio/music/coffe_break_friendly_energized - This Will Work Out.mp3",
+      "gain": 0.135
+    },
+    "st_08_casa_sem2": {
+      "bg": "bg quarto",
+      "moment": null,
+      "path": "audio/music/home_dreamy - Ian Post - Closer.mp3",
+      "gain": 0.12
+    },
+    "co_12_casa_sem3": {
+      "bg": "bg quarto",
+      "moment": null,
+      "path": "audio/music/home_reflecting - Kyle Preston - Crossing.mp3",
+      "gain": 0.14
+    },
+    "co_09_historias": {
+      "bg": "bg compasso_escritorio",
+      "moment": null,
+      "path": "audio/music/office_concentrated - Ziv Moran - Elastic Vibe.mp3",
+      "gain": 0.11
+    },
+    "scene_18_2_codificacao_final": {
+      "bg": "bg escritorio_interior",
+      "moment": null,
+      "path": "audio/music/office_concentrated _2- Opening.mp3",
+      "gain": 0.09
+    },
+    "st_06_classificacao": {
+      "bg": "bg startup_coworking",
+      "moment": "foco",
+      "path": "audio/music/office_focused - Evgeny Bardyuzha - Stay Focused.mp3",
+      "gain": 0.12
+    },
+    "co_11_inspecao": {
+      "bg": "bg compasso_escritorio",
+      "moment": "foco",
+      "path": "audio/music/office_focused_2 - Evgeny Bardyuzha - Stay Focused.mp3",
+      "gain": 0.12
+    },
+    "co_01_chegada": {
+      "bg": "bg cafe_torre",
+      "moment": null,
+      "path": "audio/music/office_motivated - Evert Z - Polaroid Pictures.mp3",
+      "gain": 0.13
+    },
+    "st_04_preparacao": {
+      "bg": "bg startup_coworking",
+      "moment": null,
+      "path": "audio/music/office_relaxed - Peter Spacey - Tech No Ledge.mp3",
+      "gain": 0.11
+    },
+    "scene_4_retorno_casa": {
+      "bg": "bg transito",
+      "moment": null,
+      "path": "audio/music/streets_focused - Moving On As Long as in the Heart Remix - Instrumental version.mp3",
+      "gain": 0.09
+    }
+  },
+  "music_trim": {
+    "audio/local/music/joice_calma.ogg": 0.501,
+    "audio/local/music/joice_media.ogg": 0.661,
+    "audio/local/music/joice_agitada.ogg": 0.49,
+    "audio/local/music/jogador_calma.ogg": 0.531,
+    "audio/local/music/jogador_media.ogg": 0.668,
+    "audio/local/music/jogador_agitada.ogg": 0.661,
+    "audio/local/music/incidente_calma.ogg": 0.661,
+    "audio/local/music/incidente_media.ogg": 0.447,
+    "audio/local/music/incidente_agitada.ogg": 0.653
+  }
 }

@@ -27,6 +27,29 @@ testsuite audio_direction:
         # O nome pode estar só na fila durante o fade de entrada do menu.
         pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"]["saude_escuta"] and (renpy.music.get_pos() or 0) > .1 timeout 6
 
+    testcase porta_luz_preserva_incidente_e_reduz_na_ajuda:
+        $ chosen_job = "corporativo"
+        $ rw_audio_label = "co_16b_incidente"
+        run Function(renpy.show, "bg compasso_escritorio_telas_manha")
+        run Function(rw_audio_direct, "problema")
+        run Function(next(cb for cb in config.label_callbacks if getattr(cb, "__name__", "") == "rw_audio_label"), "co_minijogo_porta_luz", False)
+        $ co_porta = co_porta_nova()
+        run Function(rw_audio_tick)
+        pause until eval renpy.music.get_loop() == [RW_AUDIO_ASSETS["music"]["rede_calma"]] timeout 4
+        $ co_porta["fase"] = "jogo"
+        run Function(rw_audio_tick)
+        pause until eval renpy.music.get_loop() == [RW_AUDIO_ASSETS["music"]["rede_media"]] timeout 4
+        $ co_porta["rodada"] = 3
+        run Function(rw_audio_tick)
+        pause until eval renpy.music.get_loop() == [RW_AUDIO_ASSETS["music"]["rede_agitada"]] timeout 4
+        $ co_porta["dica"] = 1
+        run Function(rw_audio_tick)
+        pause until eval renpy.music.get_loop() == [RW_AUDIO_ASSETS["music"]["rede_calma"]] timeout 4
+        $ co_porta = {}
+        run Function(rw_audio_tick)
+        pause until eval renpy.music.get_loop() == [RW_AUDIO_ASSETS["music"]["incidente_agitada"]] timeout 4
+        assert eval rw_audio_label == "co_16b_incidente"
+
     testcase foco_com_identidade_da_rota:
         parameter route = ["saude", "startup", "corporativo"]
         $ chosen_job = route

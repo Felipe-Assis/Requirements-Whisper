@@ -26,6 +26,7 @@ label joice_semana_5_noite:
     joice "Eu gosto da minha casa com esse barulho. Parece que a cidade está fritando alguma coisa."
     # A luz acaba: a figura sai antes de a sala mudar, para não aparecer dobrada.
     $ cam25_sai(0)
+    $ rw_audio_story = "joice_semana_5_apagao"
     $ rw_audio_ui("epilogo_interruptor")
     scene bg joice_sofa_apagao
     show expression joice_sprite("thinking") as joice at joice_enquadramento(), jc_no_escuro

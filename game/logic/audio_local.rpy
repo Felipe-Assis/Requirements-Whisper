@@ -345,6 +345,11 @@ init 20 python:
             return
         if name == "creditos_finais" or name.startswith(("scene_", "st_", "co_", "im_", "agenda_", "favor_", "joice_")):
             owner = name.split(".", 1)[0]
+            # Subrotinas do incidente continuam na mesma fase até a próxima deixa.
+            if owner.startswith("co_16b_") or owner == "co_minijogo_porta_luz":
+                owner = "co_16b_incidente"
+            elif owner.startswith("st_16b_"):
+                owner = "st_16b_duas_noites"
             if owner != store.rw_audio_label and owner.startswith(("scene_", "st_", "co_", "favor_historia_")):
                 store.rw_audio_moment = None
             store.rw_audio_label = owner
@@ -379,19 +384,82 @@ init 20 python:
     def rw_audio_direction(bg, route, label, moment=None, activity=False):
         # Atividade com tema próprio: rw_audio_activity traz o nome da música.
         if isinstance(activity, str):
-            return activity, .4, 1.
+            return activity, .22 if activity.startswith("rede_") else .4, 1.
         label = label.split(".", 1)[0]
-        office = (bg or "").startswith(("bg escritorio_interior", "bg startup_coworking", "bg startup_sala", "bg sala_reunioes", "bg compasso_escritorio", "bg casarao_reuniao", "bg torre_reuniao"))
+        bg = bg or ""
+        office = bg.startswith(("bg escritorio_interior", "bg startup_coworking", "bg startup_sala", "bg sala_reunioes", "bg compasso_escritorio", "bg casarao_reuniao", "bg torre_reuniao"))
         if label == "co_14_comemoracao" and bg in ("bg escritorio_interior_festa", "bg compasso_escritorio_festa") and moment == "silencio":
             return None, 0., .8
-        if label in ("st_18_lancamento", "co_16b_incidente", "co_18_implantacao_avaliacao") and office and moment == "problema":
-            return route + "_tensao", .38, 1.2
+        # O momento pertence à cena inteira, inclusive nos planos de detalhe.
+        if label == "scene_17b_resumos_ia":
+            if activity:
+                return "emily_agitada", .31, 1.2
+            if moment == "revelacao":
+                return None, 0., .8
+            return "emily_calma", .35, 1.5
+        if label == "st_16b_duas_noites":
+            if activity:
+                return "startup_tensao", .34, 1.2
+            if moment == "problema":
+                return "incidente_media", .32, 1.
+            return "taina_calma", .38, 1.5
+        if label == "co_16b_incidente":
+            if bg == "bg cidade_metro_entrada_manha":
+                return "metro", .37, 1.2
+            if moment == "problema":
+                return "incidente_agitada", .28, 1.
+            if moment == "contido":
+                return "incidente_media", .32, 1.2
+            if moment == "recuperacao":
+                return "incidente_calma", .34, 1.6
+            return "valeria_agitada", .34, 1.2
         if activity and route in ("saude", "startup", "corporativo"):
             return route + "_foco", .4, 1.
+        # Os MP3 da primeira edição têm masters mais altos. O ganho é por faixa.
+        secondary = RW_AUDIO["secondary_music"].get(label)
+        if secondary and bg.startswith(secondary["bg"]) and moment == secondary["moment"]:
+            return secondary["path"], secondary["gain"], 1.4
+        if label in ("scene_9_retorno_casa_sem2", "scene_13_retorno_casa_sem3") and bg.startswith("bg transito"):
+            return "onibus", .38, 1.2
+        if label == "scene_1_quarto" and bg.startswith("bg quarto_"):
+            return "jogador_media", .41, 1.5
+        if label in ("scene_2_escritorio", "st_01_chegada", "co_01_chegada") and office:
+            return "jogador_agitada", .40, 1.5
+        if (label.startswith("scene_epilogo") and bg != "bg creditos") or (
+                label in ("scene_4_retorno_casa", "st_03_casa_sem1", "co_03_casa_sem1") and bg.startswith("bg quarto_")):
+            return "jogador_calma", .38, 1.8
+        if label in ("escolha_joice", "escolha_joice_noite"):
+            return label.removeprefix("escolha_"), .42, 1.2
+        if label == "joice_semana_5" and bg.startswith(("bg joice_casa_chuva", "bg joice_sofa_chuva")):
+            return "joice_chuva", .32, 1.5
+        if label.startswith("joice_semana_"):
+            if label.startswith("joice_semana_5"):
+                return "joice_calma", .29, 1.8
+            if label == "joice_semana_8":
+                return "joice_agitada", .30, 1.3
+            return "joice_media", .40, 1.5
+        if label == "encontro_sim" and not bg.startswith("bg favor_cine_sala"):
+            return "joice_calma", .32, 1.8
+        if label in ("scene_3_reuniao_inicial", "scene_16_reuniao_gerenciamento") and office:
+            return "emily_media", .4, 1.5
+        if label == "scene_6_entrevista_stakeholders" and bg.startswith("bg escritorio_medica"):
+            return "emily_calma", .35, 1.5
+        if label in ("st_02_reuniao_ciclo", "st_15_gestao") and office:
+            return "taina_media", .4, 1.5
+        if label == "st_18_lancamento" and bg.startswith("bg demo_day_"):
+            if moment == "palco":
+                return "taina_agitada", .34, 1.5
+            if moment == "resultado":
+                return "epilogo_reflexivo", .38, 1.8
+            return "startup_apresentacao", .44, 1.5
+        if label == "co_05_entrevista" and office:
+            return "valeria_calma", .36, 1.5
+        if label in ("co_02_ciclo_legado", "co_15_gestao") and office:
+            return "valeria_media", .40, 1.5
+        if label == "co_17_testes_seguranca" and bg.startswith("bg central_atendimento"):
+            return "valeria_agitada", .34, 1.2
         if moment == "social" and office:
             return {"saude": "saude_escritorio", "startup": "startup", "corporativo": "corporativo"}.get(route, "saude_escritorio"), .55, 1.5
-        if label == "st_18_lancamento" and bg == "bg demo_day_auditorio":
-            return ("epilogo_reflexivo", .38, 1.8) if moment == "resultado" else ("startup_apresentacao", .44, 1.5)
         if label == "co_18_implantacao_avaliacao" and bg in ("bg central_atendimento_tarde", "bg torre_vertice_exterior_noite"):
             return "epilogo_reflexivo", .38, 1.8
         if label == "scene_21_avaliacao_final" and bg == "bg escritorio_medica":
@@ -464,8 +532,6 @@ init 20 python:
             music = RW_AUDIO_ASSETS["music"]["saude_escuta"]
         if bg.startswith("bg campus_") and "noite" in bg:
             music = RW_AUDIO_ASSETS["music"].get("campus_noite", music)
-        if label.startswith("scene_epilogo") and bg != "bg creditos":
-            music = RW_AUDIO_ASSETS["music"]["epilogo_reflexivo"]
         if bg == "bg demo_day_auditorio":
             music = RW_AUDIO_ASSETS["music"]["startup_apresentacao"]
         if bg in ("bg escritorio_interior_festa", "bg compasso_escritorio_festa"):
@@ -475,8 +541,12 @@ init 20 python:
         family, gain, transition = rw_audio_direction(bg, route, label, moment, activity)
         if family is None:
             music = None
+        elif family in RW_AUDIO["legacy_music"]:
+            music = family
         elif family:
             music = RW_AUDIO_ASSETS["music"][family]
+        if family == "favor_animais" and stage == "retorno":
+            music = RW_AUDIO_ASSETS["music"]["patio_animal"]
         if label.startswith("favor_historia_prova") and stage == "evento":
             music = None
         if label.startswith("favor_historia_varal_chuva") or "favor_aterro_abrigo" in bg:
@@ -532,6 +602,12 @@ init 20 python:
         stage = getattr(store, "etapa", None)
         cinema = favor_historia_valor("cineclube", "formato")
         activity = getattr(store, "rw_audio_activity", False)
+        porta = getattr(store, "co_porta", None)
+        if porta and label == "co_16b_incidente":
+            if porta["fase"] == "jogo" and not porta["dica"]:
+                activity = "rede_agitada" if porta["rodada"] >= 3 else "rede_media"
+            else:
+                activity = "rede_calma"
         projection = getattr(store, "rw_audio_projection", False)
         context = (bg, route, label, stage, cinema, moment, activity, projection)
         resolved = rw_audio_resolve(bg, route, label, stage, cinema, moment, activity, projection)
@@ -548,6 +624,11 @@ init 20 python:
             silence_broken = music is None and bool(renpy.music.get_loop(channel="music"))
             if changed or replace_legacy or manual_changed or silence_broken:
                 family, gain, transition = rw_audio_direction(bg, route, label, moment, activity)
+                if family in RW_AUDIO["legacy_music"] and music != family:
+                    gain = .4
+                # Compensa os masters aprovados sem recodificá-los, mesmo no tocador.
+                if music:
+                    gain *= RW_AUDIO.get("music_trim", {}).get(music, 1.)
                 store.rw_audio_music_gain = gain
                 if music:
                     rw_audio_music_play(music, transition=transition)

@@ -78,7 +78,7 @@ class AudioLocalSelectionTests(unittest.TestCase):
         self.assertEqual(f('bg demo_day_auditorio','startup','im_intermissao.fim')[0],a['music']['startup_apresentacao'])
         self.assertEqual(f('bg escritorio_interior_festa','saude','im_intermissao.fim')[1],a['ambience']['office_gathering'])
         self.assertEqual(f('bg escritorio_interior_manha','saude','scene_10_criacao_casos_uso')[0],a['music']['saude_foco'])
-        self.assertEqual(f('bg escritorio_interior_manha','saude','scene_2_escritorio')[0],a['music']['saude_escritorio'])
+        self.assertEqual(f('bg escritorio_interior_manha','saude','scene_2_escritorio')[0],a['music']['jogador_agitada'])
 
     def test_directed_cues_keep_their_real_text_owner_and_audio(self):
         root=Path(__file__).resolve().parents[1]

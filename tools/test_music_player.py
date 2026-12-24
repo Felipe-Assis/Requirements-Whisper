@@ -183,7 +183,7 @@ class MusicPlayerTests(unittest.TestCase):
         music = json.loads((ROOT / 'game/data/audio_local.json').read_text(encoding='utf-8'))['assets']['music']
         d = data()
         keys = [k for k in music if k != 'menu']
-        self.assertEqual(len(keys), 55)
+        self.assertEqual(len(keys), 76)
         sem_lugar = [k for k in keys if k not in d['RW_PLAYER_FAMILIA_DE']]
         self.assertEqual(sorted(sem_lugar), ['epilogo_reflexivo', 'patio_animal'])
         self.assertEqual(set(d['RW_PLAYER_FAMILIA_DE'].values()) - set(d['RW_PLAYER_FAMILIAS']), set())

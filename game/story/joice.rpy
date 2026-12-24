@@ -33,6 +33,8 @@ label joice_encontro:
     if not joice_encontro_disponivel():
         return
     $ renpy.dynamic("joice_escolha", "joice_fato", "joice_visita_local")
+    $ renpy.dynamic("rw_audio_story")
+    $ rw_audio_story = "joice_semana_%s" % im_semana_atual
     $ joice_visita_local = im_local
     $ joice_escolha = "conversar"
     $ disponivel_joice = False
@@ -441,8 +443,10 @@ label joice_semana_6:
     joice "Quer escolher uma música antes de ir? Agora essa é a decisão mais difícil da mesa."
     menu (tipo="conversa"):
         "Uma calma":
+            $ rw_audio_story = "escolha_joice_noite"
             joice "Boa. Hoje o dia já fez barulho demais."
         "Uma para cantar junto":
+            $ rw_audio_story = "escolha_joice"
             joice "Então canta mesmo, hein? Eu começo errado, e você me corrige."
     if im_local == "joice_casa":
         "{i}Vocês ouvem até o fim, e ela acompanha você até a porta.{/i}"

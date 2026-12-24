@@ -28,6 +28,7 @@ label scene_17b_resumos_ia:
     show doutora_2 portrait at retrato_remoto
     with dissolve
     $ cam25_sai()
+    $ rw_audio_direct("revelacao")
     doutora_2 "(chamada) Posso contar uma coisa e vocês não ficam bravos comigo? Fiz os resumos do grupo de quarta num chat de IA, viu? Catorze, em dez minutos. Eu costumo levar a noite inteira."
     developer_ai "Que bom! E qual você usou? ... Espera. O que você colou lá, exatamente?"
     doutora_2 "(chamada) A anotação. Ela toda."
@@ -59,6 +60,7 @@ label scene_17b_resumos_ia:
     with dissolve
 
     # Minijogo opcional. Quem prefere não jogar ouve o mesmo teste contado.
+    $ rw_audio_direct("investigacao")
     call minijogo("fio") from _sa_17b_fio
     if _return == "equipe":
         call scene_17b_teste_contado from _sa_17b_teste_contado

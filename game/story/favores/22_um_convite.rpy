@@ -270,7 +270,8 @@ label encontro_atividade(programa, roupa):
     return
 
 label encontro_sim(roupa):
-    $ renpy.dynamic("es_cg")
+    $ renpy.dynamic("es_cg", "rw_audio_story")
+    $ rw_audio_story = "encontro_sim"
     joice "Então tá."
     joice "Pera. 'Então tá' é uma resposta horrível. Sim. Quero. Muito."
     "{i}Ninguém quer ser a primeira pessoa a ir embora. Já é noite quando vocês param embaixo de um poste, a meio caminho de tudo.{/i}"
