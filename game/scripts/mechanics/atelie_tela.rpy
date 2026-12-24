@@ -10,7 +10,7 @@ init python:
         m = atelie_mao()
         m.update(obra=obra, em_branco=atelie_nova(obra), aba="tinta", desafio="livre", parte=None, tipo="marcador", letra=None, titulo="", comparar=0, fala=None, feita=False)
         # A tigela começa com a cor que o jogador disse a Joice.
-        sua = favor_historia_valor("pagina_joice", "cor_sua")
+        sua = joice_cor()
         m["cor"] = tintas_tom(sua) if sua else m["cor"]
         return m
 
