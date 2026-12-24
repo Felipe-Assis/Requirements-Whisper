@@ -71,7 +71,7 @@ label st_16b_duas_noites:
     call st_16b_lista from _st_16b_lista
 
     # Minijogo opcional: a cópia de teste, com nomes inventados.
-    $ set_time(10, 20)
+    $ set_time(14, 20)
     st_mobile "O app de verdade já saiu do ar. Fiz uma cópia só com nome inventado. Quer achar o que deu errado?"
     call minijogo("celular") from _st_16b_celular
     if _return == "equipe":
@@ -136,7 +136,7 @@ label st_16b_teste_contado:
 
 # Decisão 2: o que fazer com o código.
 label st_16b_codigo:
-    $ set_time(11, 0)
+    $ set_time(14, 50)
     $ cam25_corta()
     scene bg startup_coworking_janela
     show st_mobile sentado at st_lugar("digitando")

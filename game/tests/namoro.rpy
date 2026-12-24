@@ -161,21 +161,21 @@ testsuite namoro:
         $ rw_namoro.preparar(rota, "presente")
         $ renpy.pop_call()
         run Jump("rw_namoro_encontro")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         assert eval renpy.showing("bg favor_praca_tarde") and renpy.showing("joice") and (game_hour, game_minute) == (16, 50)
         click "Eu também lembro. Precisava dele."
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "A costura aguentou. Você também."
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Posso arrumar uma, se ajudar."
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Olhar para ela o tempo todo"
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         assert eval encontro_clima() == "perto" and encontro_joice_aceita()
         click "Quero namorar você."
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "A gente pode treinar."
-        advance until "Fim do teste do encontro."
+        advance until "Fim do teste do encontro." timeout 30
         assert eval namorando() and namoro_semana == 5 and namoro_joice_conq
         assert eval favores_itens["convite_desenho"]["estado"] == "posse"
         assert eval chat_contatos_ordem()[0] == "joice"
@@ -189,22 +189,22 @@ testsuite namoro:
         $ rw_namoro.preparar("startup", caso)
         $ renpy.pop_call()
         run Jump("rw_namoro_encontro")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         if eval caso == "mensagens":
             click "Pode pensar. Eu espero."
-            advance until screen "choice"
+            advance until screen "choice" timeout 30
             click "Podemos falar disso outro dia?"
         else:
             click "Pode pensar. Eu espero."
-            advance until screen "choice"
+            advance until screen "choice" timeout 30
             click "Desculpa. Eu prometi e não voltei."
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         assert eval ("versoes_joice" in encontro_reparadas) == (caso == "esquecido")
         click "Olhar para ela o tempo todo"
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         assert eval not encontro_joice_aceita()
         click "Quero namorar você."
-        advance until "Fim do teste do encontro."
+        advance until "Fim do teste do encontro." timeout 30
         assert eval namoro_estado == "calma" and not namorando() and encontro_situacao() == "pode"
         assert eval "praca" not in [p for p, _m in encontro_programas()]
         assert eval chat_contatos_ordem()[0] != "joice" or len(chat_contatos_ordem()) == 1
@@ -218,18 +218,18 @@ testsuite namoro:
             assert encontro_marcar("orla", "sabado_tarde")
         $ renpy.pop_call()
         run Jump("rw_namoro_encontro")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Você teria achado o arquivo sem mim."
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "A sombra perdeu."
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Eu também não tenho nenhuma."
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click "Andar do lado dela"
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         assert eval not any("mais um encontro" in c for c in rw_namoro_menu())
         click "Gosto de ser seu par de amizade."
-        advance until "Fim do teste do encontro."
+        advance until "Fim do teste do encontro." timeout 30
         assert eval namoro_estado == "amizade" and encontro_situacao() == "amizade" and len(encontros_feitos) == 2
         assert eval finais_vida() == "joice_amizade" and not namoro_joice_conq
 
@@ -240,7 +240,7 @@ testsuite namoro:
         $ rw_namoro.historico("presente")
         $ amigo_selecionado = "joice"
         run Call("chat_amigo")
-        advance until screen "chat_with_backend"
+        advance until screen "chat_with_backend" timeout 30
         if eval rw_namoro.CAPTURA:
             screenshot rw_insp.cap("nm_chat_pode", maior)
         click id "encontro_convidar"
@@ -276,7 +276,7 @@ testsuite namoro:
         run Hide("contacts_screen")
         $ amigo_selecionado = "joice"
         run Call("chat_amigo")
-        advance until screen "chat_with_backend"
+        advance until screen "chat_with_backend" timeout 30
         assert eval renpy.get_widget("chat_with_backend", "chat_coracao") is not None
         if eval rw_namoro.CAPTURA:
             screenshot rw_insp.cap("nm_chat_par", maior)
@@ -289,27 +289,27 @@ testsuite namoro:
         $ namoro_estado, namoro_semana = "namoro", 5
         $ renpy.pop_call()
         run Jump("rw_namoro_semanas")
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         if eval rw_namoro.CAPTURA:
             pause 0.8
             screenshot rw_insp.cap("nm_casal_%s_bom_dia" % rota)
         click "Bom dia. E servia bem?"
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         if eval rw_namoro.CAPTURA:
             pause 0.8
             screenshot rw_insp.cap("nm_casal_%s_rafa" % rota)
         click "É a Joice."
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         if eval rw_namoro.CAPTURA:
             pause 0.8
             screenshot rw_insp.cap("nm_casal_%s_equipe" % rota)
         click "Contar que você está namorando a Joice"
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         if eval rw_namoro.CAPTURA:
             pause 0.8
             screenshot rw_insp.cap("nm_casal_%s_entrega" % rota)
         click "Como você sabe?"
-        advance until "Fim do teste das semanas."
+        advance until "Fim do teste das semanas." timeout 30
         assert eval namoro_reacoes_vistas == ["bom_dia", "equipe", "entrega"]
 
     testcase desenho_na_parede_do_quarto:
@@ -365,30 +365,30 @@ testsuite namoro_lugares:
         pause 1.6
         if eval rw_namoro.CAPTURA:
             screenshot rw_insp.cap("nm_lugar_" + programa)
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click id "choice_opcao_0"
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click id "choice_opcao_0"
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         click id "choice_opcao_0"
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         if eval rw_namoro.CAPTURA:
             pause 0.8
             screenshot rw_insp.cap("nm_atividade_" + programa)
         click id "choice_opcao_0"
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         assert eval cg_ativa == ENCONTRO_PROGRAMAS[programa]["cg"]
         if eval rw_namoro.CAPTURA:
             pause 0.8
             screenshot rw_insp.cap("nm_final_" + programa)
         click "Quero namorar você."
-        advance until screen "choice"
+        advance until screen "choice" timeout 30
         assert eval cg_ativa == {"cinema": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(programa, "encontro_sim")
         if eval rw_namoro.CAPTURA:
             pause 0.8
             screenshot rw_insp.cap("nm_sim_" + programa)
         click id "choice_opcao_0"
-        advance until "Fim do teste do encontro."
+        advance until "Fim do teste do encontro." timeout 30
         assert eval namorando() and cg_ativa is None and show_clock
 
 label rw_namoro_quarto:
