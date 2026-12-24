@@ -77,7 +77,17 @@
       "valeria_agitada": "audio/local/music/valeria_agitada.ogg",
       "rede_calma": "audio/local/music/rede_calma.ogg",
       "rede_media": "audio/local/music/rede_media.ogg",
-      "rede_agitada": "audio/local/music/rede_agitada.ogg"
+      "rede_agitada": "audio/local/music/rede_agitada.ogg",
+      "favor_animais_media": "audio/local/music/favor_animais_media.ogg",
+      "favor_animais_agitada": "audio/local/music/favor_animais_agitada.ogg",
+      "favor_jantar_media": "audio/local/music/favor_jantar_media.ogg",
+      "favor_jantar_agitada": "audio/local/music/favor_jantar_agitada.ogg",
+      "favor_cineclube_media": "audio/local/music/favor_cineclube_media.ogg",
+      "favor_cineclube_agitada": "audio/local/music/favor_cineclube_agitada.ogg",
+      "favor_helena_media": "audio/local/music/favor_helena_media.ogg",
+      "favor_helena_agitada": "audio/local/music/favor_helena_agitada.ogg",
+      "favor_campeonato_calma": "audio/local/music/favor_campeonato_calma.ogg",
+      "favor_campeonato_agitada": "audio/local/music/favor_campeonato_agitada.ogg"
     },
     "ambience": {
       "academia": "audio/local/ambience/academia.ogg",
@@ -9907,6 +9917,66 @@
       "sha256": "da23c1a34edc8d7a8535be203756373f00144888213b80e03ab7760ce0d731f0",
       "source_id": "music__rede_agitada",
       "reference_sha256": "6186745cac261719e8757122822c11ef8b7b9fc0ff1fa7ab5f1859ec61c05848"
+    },
+    {
+      "path": "audio/local/music/favor_animais_media.ogg",
+      "sha256": "854e6b6f0a817a08f2d806c102746928628b203cf507e18fc8c285ecb259218e",
+      "source_id": "music__favor_animais_media",
+      "reference_sha256": "c0b40b30e297f94188dd3bdd0d803fd6b6e35e364042168af0f8206aeaa5741a"
+    },
+    {
+      "path": "audio/local/music/favor_animais_agitada.ogg",
+      "sha256": "488519c22b13f9325b0f0a97d67f4fc9ca9b8c362994eaa77cbb77dfcf738700",
+      "source_id": "music__favor_animais_agitada",
+      "reference_sha256": "a018647db6d813796b2cb5960c495bf3a01ac7fc231d5881cbb0c2f06963179c"
+    },
+    {
+      "path": "audio/local/music/favor_jantar_media.ogg",
+      "sha256": "e29aa435abf322db46a09dd9b4482069c8487452ceddc5e576058ad737fe1149",
+      "source_id": "music__favor_jantar_media",
+      "reference_sha256": "d383b636621fda34e9480c4fec7e10b153d7b92568d43eeb391a6ec4c4847a14"
+    },
+    {
+      "path": "audio/local/music/favor_jantar_agitada.ogg",
+      "sha256": "303bb050a1ed0650d3c9acae971fad174b48996c1f415ba8678699f3f62923fa",
+      "source_id": "music__favor_jantar_agitada",
+      "reference_sha256": "ebb9b604485840829b05a50d67ffa91aa1d45751e84b3897e41fecc97d9fdc60"
+    },
+    {
+      "path": "audio/local/music/favor_cineclube_media.ogg",
+      "sha256": "003635ce2a554de5cef8733ccfce9fd7ac3fc90dbb77fae1068d08e869580202",
+      "source_id": "music__favor_cineclube_media",
+      "reference_sha256": "244cfb0a989f164e81c86d9ea1ca583cddcb0c2d4da6a0b3324efc3c2cba5cb1"
+    },
+    {
+      "path": "audio/local/music/favor_cineclube_agitada.ogg",
+      "sha256": "39445433150de32c5b50f2a0ce9c8c0633bc19424177f97dfc0d9f7fb4ff0550",
+      "source_id": "music__favor_cineclube_agitada",
+      "reference_sha256": "2168d488b9642a75f0d846c4abd2b902bde2e7da354c6a836ac9057ccc570937"
+    },
+    {
+      "path": "audio/local/music/favor_helena_media.ogg",
+      "sha256": "8f83d8451242b04271de508f7c978acb02fa4705be412637352d5e2ea063906f",
+      "source_id": "music__favor_helena_media",
+      "reference_sha256": "2b50883fc5117c2164305b115ff2f20456eebb590dbc3cd625f4f3e71c0362af"
+    },
+    {
+      "path": "audio/local/music/favor_helena_agitada.ogg",
+      "sha256": "e896361c936535723d9b7f92182de89c0ba059c17f4f96ad42d3121811db5142",
+      "source_id": "music__favor_helena_agitada",
+      "reference_sha256": "136355afc70a0aa799bb79bfc3e6f2d457a1fa15ad4910199bdf580f7eac205d"
+    },
+    {
+      "path": "audio/local/music/favor_campeonato_calma.ogg",
+      "sha256": "61899ac69f5ff2bf43652e1fe5334961b63dfe15b70cd623a96bf97637cf4561",
+      "source_id": "music__favor_campeonato_calma",
+      "reference_sha256": "5a4c1ad4910d7db7adf1cc64e1d36a6fc68638ae88678793f977f04a5bd47bf5"
+    },
+    {
+      "path": "audio/local/music/favor_campeonato_agitada.ogg",
+      "sha256": "7be31e743032b004226a60c9c84d6b9b685af54a5902290c1223783cd98e8d49",
+      "source_id": "music__favor_campeonato_agitada",
+      "reference_sha256": "26dc51f71abc35f02c97288aaacadbbf814699717c896fd265a3293f08740c17"
     }
   ],
   "voice_variants": {

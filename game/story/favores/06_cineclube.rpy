@@ -62,6 +62,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         show favor_ademar reacao at CINE_ADEMAR_PORTA
         favor_ademar "Assim venho sem ensaiar uma fala que ninguém pediu."
         $ cam25_sai()
+        $ rw_audio_direct("climax")
         call screen favor_folha(_("Qual sessão podemos anunciar?"), [(_("Cópia disponível"), _("A curta é uma montagem completa de Rita. A longa não foi recebida.")), (_("Conversa de Ademar"), _("Ele aceita conversar se for combinado antes; não quer surpresa diante do público."))], [("curta", _("Exibir a curta com aviso antes da sessão"), _("Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador.")), ("comentada", _("Pedir autorização para um trecho separado"), _("Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme.")), ("roda", _("Fazer uma roda de relatos"), _("Roda realizada; exibição longa ainda sem data. Fotografia da rua não é final de filme."))], origem=_("Cartaz em preparação · nenhuma mensagem externa"), imagem=favor_historia_asset("cine_cartaz", "artefatos"))
         if _return is False:
             favor_celina "Então o cartaz espera. Não anuncio nada antes de decidir."

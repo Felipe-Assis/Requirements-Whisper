@@ -64,6 +64,7 @@ label favor_historia_animais_cena(etapa="preparar"):
             favor_bento "Nessa foto dá pra ver o que ela está fazendo. Vamos usar essa primeiro? A do focinho pode vir depois."
         else:
             favor_bento "A pessoa sabe que pode chegar com dúvida. A primeira conversa já é uma coisa inteira."
+        $ rw_audio_direct("climax")
         menu (tipo="conversa"):
             "Jujuba espera a bola com uma pessoa conhecida":
                 $ favor_escolher("animais", "legenda", "bola")
@@ -75,6 +76,7 @@ label favor_historia_animais_cena(etapa="preparar"):
         if _return is False:
             favor_bento "Tudo bem. Eu guardo este e a gente revisa outro dia."
             return False
+        $ rw_audio_direct("calma")
         $ favor_escolher("animais", "apresentacao_revisada", True)
         $ g2_bento("positive")
         $ g2_cam25_animal(0.74, 0.32, 1.10, t=1.6)

@@ -101,6 +101,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
         hide favor_guto
         hide npc_roommate
         with None
+        $ rw_audio_direct("climax")
         $ cg_mostrar("favor_jantar")
         favor_lia "Quero comer com vocês. Não ficar aqui ouvindo vocês comerem."
         $ cg_retirar(animar=False)

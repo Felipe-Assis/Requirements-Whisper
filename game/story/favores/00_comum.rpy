@@ -199,11 +199,13 @@ screen favor_folha(titulo, cartoes, opcoes=(), origem="", imagem=None, interface
 
 label favor_historia_convite(favor_id):
     if favor_id in favores_aceitos:
+        $ rw_audio_direct("atividade")
         return True
     menu (tipo="conversa"):
         "Aceitar este favor":
             $ favor_iniciar(favor_id)
             $ favor_escolher(favor_id, "convite", "aceito")
+            $ rw_audio_direct("atividade")
             return True
         "Conferir a agenda e decidir depois":
             $ favor_escolher(favor_id, "convite", "adiado")

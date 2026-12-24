@@ -71,29 +71,57 @@ class MusicDirectionTests(unittest.TestCase):
         ns = rules(); f = ns['rw_audio_resolve']; m = ns['RW_AUDIO_ASSETS']['music']
         for route in ('saude', 'startup', 'corporativo'):
             for bg in ('bg campus_sala_dia', 'bg favor_mercado_salao', 'bg favor_orla_tarde'):
-                for story in ('concurso_joice', 'campus_avesso', 'foto_joice'):
+                for story in ('concurso_joice', 'versoes_joice', 'pagina_joice', 'foto_joice'):
                     with self.subTest(route=route, bg=bg, story=story):
-                        self.assertEqual(f(bg, route, 'favor_historia_' + story)[0], m.get('favor_joice', 'audio/local/music/favor_joice.ogg'))
+                        self.assertEqual(f(bg, route, 'favor_historia_' + story)[0], m['joice_media'])
             bg = 'bg favor_pontes_sala_plantao'
-            self.assertEqual(f(bg, route, 'favor_historia_animais')[0], m.get('favor_animais', 'audio/local/music/favor_animais.ogg'))
+            self.assertEqual(f(bg, route, 'favor_historia_animais')[0], m['favor_animais_media'])
             self.assertEqual(f(bg, route, 'favor_historia_voluntariado')[0], m.get('favor_voluntariado', 'audio/local/music/favor_voluntariado.ogg'))
             self.assertEqual(f(bg, route, 'im_intermissao')[0], m['pontes'])
 
-    def test_fifteen_stories_have_twelve_selected_families_without_changing_places(self):
+    def test_story_families_keep_the_original_campus_avesso_theme(self):
         ns = rules(); f = ns['rw_audio_direction']
         families = {}
         for story in ('mostra', 'prova', 'concurso_joice', 'campus_avesso', 'foto_joice',
                       'feira', 'jantar', 'cineclube', 'varal_chuva', 'portfolio', 'catalogo',
                       'academia', 'voluntariado', 'animais', 'copa_aterro'):
             family = f('bg campus_sala_dia', 'saude', 'favor_historia_' + story)[0]
-            self.assertTrue(family.startswith('favor_'), (story, family))
+            self.assertTrue(family.startswith(('favor_', 'joice_')), (story, family))
             families[story] = family
-        self.assertEqual(len(set(families.values())), 12)
+        self.assertEqual(len(set(families.values())), 13)
         self.assertEqual(families['mostra'], families['prova'])
-        self.assertEqual(families['concurso_joice'], families['campus_avesso'])
+        self.assertEqual(families['campus_avesso'], 'favor_joice')
         self.assertEqual(families['concurso_joice'], families['foto_joice'])
         data = ns['RW_AUDIO']
         self.assertEqual(data['bindings']['bg favor_mercado_salao']['music'], data['assets']['music']['feira'])
+
+    def test_arrival_acceptance_climax_and_return(self):
+        ns = rules()
+        music = ns['RW_AUDIO_ASSETS']['music']
+        for story, base in [('mostra', 'helena'), ('prova', 'helena'), ('jantar', 'jantar'),
+                            ('conta_sopa', 'jantar'), ('cineclube', 'cineclube'), ('animais', 'animais'),
+                            ('plaquinha', 'animais'), ('camisas', 'campeonato'), ('copa_aterro', 'campeonato')]:
+            with self.subTest(story=story):
+                key = 'favor_' + base
+                stage = 'combinar' if story == 'copa_aterro' else 'preparar'
+                args = ('bg campus_sala_noite', 'saude', 'favor_historia_' + story)
+                resolve = ns['rw_audio_resolve']
+                self.assertEqual(resolve(*args, stage)[0], music['patio_animal' if story == 'animais' else 'campus_noite'])
+                self.assertEqual(resolve(*args, stage, moment='atividade')[0],
+                                 music[key if base == 'campeonato' else key + '_media'])
+                self.assertEqual(resolve(*args, stage, moment='climax')[0], music[key + '_agitada'])
+                self.assertEqual(resolve(*args, 'retorno')[0],
+                                 music[key + '_calma' if base == 'campeonato' else key])
+        for story, stage, key in [('conta_sopa', 'retorno', 'favor_jantar'),
+                                  ('animais', 'preparar', 'favor_animais'),
+                                  ('plaquinha', 'preparar', 'favor_animais'),
+                                  ('camisas', 'preparar', 'favor_campeonato')]:
+            args = ('bg favor_orla_tarde', 'saude', 'favor_historia_' + story, stage)
+            self.assertEqual(resolve(*args, moment='climax')[0], music[key + '_agitada'])
+            self.assertEqual(resolve(*args, moment='calma')[0],
+                             music[key + '_calma' if story == 'camisas' else key])
+        self.assertIsNone(resolve('bg campus_sala_dia', 'saude', 'favor_historia_prova', 'evento')[0])
+        self.assertEqual(resolve('bg favor_orla_tarde', 'saude', 'encontro_atividade')[0], music['joice_media'])
 
     def test_joice_story_gain_is_contextual_and_garden_stays_independent(self):
         ns = rules(); d = ns['rw_audio_direction']; f = ns['rw_audio_resolve']

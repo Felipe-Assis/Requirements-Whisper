@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-24 10:35 -03 | ctx_c1ec0b54beb5 | GPT-6.3-Astra Medium | — | base d4cf08e9 | audio-identidade local, dez variações para cinco temas de favores, música do lugar na chegada e tema de Joice nos encontros.
 2026-12-24 10:19 -03 | ctx_3dae38b8a475 | GPT-6.3-Astra Medium | — | base 373421d4 | audio-identidade local, 21 loops de sete temas, usos das 67 trilhas anteriores e transições de cena.
 2026-12-23 19:05 -03 | ctx_dff20f2bc674 | GPT-6.3-Astra Medium | — | base 4798c5c9 | gerador-imagem local: geração por sessão com candidatas e conferência de PNG. Comparação de apoio e sombra sem API paga.
 2026-12-23 04:03 -03 | Claude Code (coordenação) | Sonnet 5.6; integração Opus 5.6 High; revisão Sonnet 5.6; imagens Codex | — | e6563980..eca00260 | Integrada na main local, sem push: rostos vivos, planos e câmera 2.5D nas nove cenas aprovadas, figurantes redesenhados e correções de save antigo. Lint limpo na main.
