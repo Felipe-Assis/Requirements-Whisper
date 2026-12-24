@@ -786,6 +786,7 @@ init 999 python in autopiloto:
         elif store.rw_jogos.piloto():
             # Shiu!, a lâmpada e a sombra: a equipe resolve, uma jogada por vez.
             tela, valor = store.rw_jogos.piloto()
+            _tela(tela)
         elif store.rw_convivio.piloto():
             # O tapa, a lanterna e a foto: a equipe ajuda, uma jogada por vez.
             tela, valor = store.rw_convivio.piloto()
