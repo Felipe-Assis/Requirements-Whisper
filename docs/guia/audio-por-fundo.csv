@@ -242,3 +242,8 @@ bg atelie_livre_camisas_noite;audio/local/music/joice_noite.ogg;audio/local/ambi
 bg atelie_mesa_camisas_noite;audio/local/music/joice_noite.ogg;audio/local/ambience/mercado_atelie.ogg;{};[]
 bg pontes_calcada;audio/local/music/pontes.ogg;audio/local/ambience/pontes.ogg;{};[]
 bg pontes_calcada_noite;audio/local/music/pontes.ogg;audio/local/ambience/pontes_noite.ogg;{};[]
+bg quarto_manha_cabeceira;audio/local/music/casa.ogg;audio/local/ambience/casa.ogg;{};[]
+bg refeitorio_almoco_sonia;audio/local/music/refeitorio.ogg;audio/local/ambience/refeitorio.ogg;{};[]
+bg startup_mesa_visita_noite;audio/local/music/startup.ogg;audio/local/ambience/startup_noite.ogg;{};[]
+bg cafe_torre_mesa_noite;audio/local/music/cafe.ogg;audio/local/ambience/cafe.ogg;{};[]
+bg cozinha_risoto_noite;audio/local/music/republica.ogg;audio/local/ambience/republica_noite.ogg;{};[]

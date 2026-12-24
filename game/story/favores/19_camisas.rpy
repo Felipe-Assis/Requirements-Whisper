@@ -1,4 +1,4 @@
-# "Dois camisas 10": Danilo, Joice e a lista de uniformes das Amendoeiras.
+# "Dois camisas 10": Danilo, a lista de uniformes das Amendoeiras e, no meio, Joice, que quem joga chama.
 # O corpo está em favor_historia_camisas_cena; este envelope limpa a cena em qualquer
 # saída. As decisões ficam nas escolhas do favor e nunca entram na avaliação do estágio.
 
@@ -93,11 +93,10 @@ label favor_historia_camisas_cena(etapa="preparar"):
 label favor_camisas_procurar:
     # A câmera abre na arara e só depois chega a quem conta.
     $ atelie_corte("livre_camisas")
-    show joice fita_neutral at g1_pe(1560, 0.56)
     show copa_danilo a_pendencia at g1_pe(760, 0.70)
     with corte_de_plano
     $ cam25_foco(0.64, 0.36, z=1.18, t=0, desfoque=0.0)
-    "{i}[NOME_JOICE] encaminhou para você uma mensagem de [NOME_COPA_DANILO]: ‘Preciso de alguém de fora que saiba ler uma lista. Não é urgente. É um pouco urgente.’{/i}"
+    "{i}O recado de [NOME_COPA_DANILO] estava no mural do Mercado: ‘Preciso de alguém de fora que saiba ler uma lista. Não é urgente. É um pouco urgente.’ Você respondeu.{/i}"
     "{i}No ateliê do Mercado, oito camisas cor de vinho esperam na arara. Ele conta de novo, com a caneta no ar.{/i}"
     $ cam25_foco(0.42, 0.26, z=1.10, t=2.8)
     menu (tipo="conversa"):
@@ -115,8 +114,7 @@ label favor_camisas_procurar:
         copa_danilo "Você já me conhece com prancheta. Hoje eu sou cliente. É uma posição muito mais desconfortável."
     else:
         copa_danilo "Prazer, [NOME_COPA_DANILO]. Jogo nas Amendoeiras e ajudo a organizar a Copa do Aterro. Hoje eu sou só o cliente preocupado."
-    $ cam25_foco(0.74, 0.30, z=1.10, t=2.2)
-    joice "Oi, que bom que você veio. Eu fiz a lista, conferi e cortei. Oito linhas, oito camisas. A minha conta fecha. É o time dele que não cabe nela."
+    copa_danilo "A costureira seguiu a minha lista. Oito linhas, oito camisas. A conta dela fecha. É o meu time que não cabe nela."
     $ cam25_foco(0.50, 0.28, z=1.05, t=2.0)
     copa_danilo "[player_name], precisamos de quarenta e cinco minutos e de alguém que não seja parente de nenhum jogador. Você serve nos dois critérios?"
     call favor_historia_convite("camisas") from _favor_camisas_convite
@@ -127,17 +125,16 @@ label favor_camisas_procurar:
     # Corta para a mesa, com a lista ao lado.
     $ atelie_corte("mesa_camisas")
     show copa_danilo a_pendencia at g1_pe(1010, 0.76)
-    show joice fita_neutral at g1_pe(1560, 0.80)
     with corte_de_plano
     $ trio_tela("lista_camisas", "oito")
     $ cam25_foco(0.62, 0.30, z=1.06, t=2.4)
-    joice "Olha você também: Bruno, Ruan, Ícaro, João, Léo, Vitor, Téo e o Danilo. Cada nome com número e tamanho."
-    copa_danilo "João é médio, camisa 7."
-    joice "João é grande. Você me mandou mensagem corrigindo, e eu corrigi."
+    "{i}Você lê em voz alta: Bruno, Ruan, Ícaro, João, Léo, Vitor, Téo e Danilo. Cada nome com número e tamanho. O João é grande, camisa 7.{/i}"
+    copa_danilo "O João é médio. Camisa 7, tamanho médio."
+    "{i}Na margem há um recado com a letra dele: ‘João é grande. Favor corrigir.’{/i}"
     show copa_danilo a_escuta at g1_pe(1010, 0.76)
     copa_danilo "Eu mandei o tamanho do outro João."
     $ cam25_foco(0.60, 0.44, z=1.12, t=2.6)
-    "{i}Silêncio. A fita métrica escorrega da mesa e ninguém se abaixa para pegar. Você pergunta se os dois estão falando do mesmo João.{/i}"
+    "{i}Silêncio. A caneta rola até a beira da mesa, e ele não se abaixa para pegar. Você pergunta se é sempre o mesmo João.{/i}"
     copa_danilo "Não. Você tem razão, são dois. O João goleiro e o João que se atrasa. No campo ninguém confunde. Um deles está sempre chegando."
     $ trio_tela("lista_camisas", "sobrepos")
     $ cam25_foco(0.44, 0.34, z=1.06, t=2.0)
@@ -162,8 +159,9 @@ label favor_camisas_procurar:
             copa_danilo "João Silva. E o outro é... João Silva. Eles também acham engraçado. Eu já não acho."
             "{i}Sobrenome diminui a chance de repetir, mas não garante. Vocês criam um código curto por camisa, que não quer dizer nada e por isso não precisa mudar.{/i}"
     $ trio_tela("lista_camisas", "codigo")
-    $ cam25_foco(0.80, 0.28, z=1.10, t=2.0)
-    joice "A1 até A9. Eu bordo na barra, por dentro. Ninguém vê, e eu nunca mais costuro uma pessoa em cima da outra."
+    call favor_camisas_quem_costura from _favor_camisas_quem_costura
+    $ cam25_foco(0.74, 0.28, z=1.08, t=2.0)
+    joice "Eu corto a que falta e bordo o código na barra, por dentro. Ninguém vê, e ninguém mais é costurado em cima do outro."
     show copa_danilo a_papel at g1_pe(1010, 0.76)
     $ cam25_foco(0.56, 0.30, z=1.08, t=1.8)
     copa_danilo "Agora são nove linhas. Os dois Joões existem. Um deles vai ficar emocionado quando chegar."
@@ -226,6 +224,41 @@ label favor_camisas_procurar:
     return True
 
 
+# Falta quem corte a nona camisa e borde os códigos: Danilo pergunta, e quem joga chama Joice.
+label favor_camisas_quem_costura:
+    show copa_danilo a_pendencia at g1_pe(1010, 0.76)
+    $ cam25_foco(0.52, 0.28, z=1.06, t=2.0)
+    copa_danilo "A1 até A9. Só que o código precisa ir na camisa, e ainda falta uma camisa. A costureira viajou ontem. Deixou beijos e a máquina."
+    menu (tipo="conversa"):
+        copa_danilo "Você conhece alguém que costure e não tenha medo de time de futebol?"
+        "Joice. Ela gosta de costura que ninguém vê.":
+            $ favor_escolher("camisas", "chamou_joice", "costura")
+            copa_danilo "Costura que ninguém vê. É exatamente o cargo."
+        "Joice. Ela desmancha a mesma barra até acertar.":
+            $ favor_escolher("camisas", "chamou_joice", "barra")
+            copa_danilo "Alguém que confere. Já me sinto menos sozinho."
+        "Joice. Digo que é urgente?":
+            $ favor_escolher("camisas", "chamou_joice", "urgente")
+            copa_danilo "Não. Diz que não é urgente. É um pouco urgente."
+    call mensagem_recebida_entrada("joice") from _favor_camisas_mensagem
+    show joice portrait at retrato_remoto
+    joice "(mensagem) Camisa de time? Nunca fiz! Tô indo. Guarda um retalho pra mim"
+    hide joice
+    show copa_danilo a_escuta at g1_pe(1010, 0.76)
+    show joice fita_neutral at g1_pe(1590, 0.72)
+    with surge_g1
+    $ cam25_foco(0.72, 0.28, z=1.06, t=2.0)
+    menu (tipo="conversa"):
+        joice "Oi, [player_name]! Vim com a fita no pescoço. Quem é o cliente?"
+        "Joice, este é o Danilo. Ele cuida da lista do time.":
+            $ favor_escolher("camisas", "apresentou", "danilo")
+            copa_danilo "Prazer. Da lista e dos problemas da lista."
+        "Danilo, esta é a Joice. Pode deixar a camisa com ela.":
+            $ favor_escolher("camisas", "apresentou", "joice")
+            copa_danilo "Prazer, Joice. São nove camisas, dois Joões e nenhum drama. Quase nenhum."
+    return
+
+
 label favor_camisas_conferir:
     $ trio_objeto("images/planos_g2/pessoas/banco_vazio.webp", 1650, 905, 500, tag="trio_objeto_b")
     $ trio_objeto("sacola_camisas.webp", 1645, 736, 250, giro=-3)
@@ -233,8 +266,8 @@ label favor_camisas_conferir:
     show copa_danilo a_escuta at g1_pe(660, 0.71)
     with corte_de_plano
     $ cam25_foco(0.78, 0.36, z=1.12, t=0, desfoque=0.0)
-    "{i}[NOME_COPA_DANILO] pediu que você viesse no dia da entrega: quem ajudou a separar os nomes ajuda a entregar as camisas.{/i}"
-    "{i}No abrigo do Aterro, a sacola de [NOME_JOICE] ocupa meio banco. As nove camisas saem dobradas, com o código virado para dentro.{/i}"
+    "{i}[NOME_COPA_DANILO] pediu que você viesse no dia da entrega, e que trouxesse a costureira. Quem ajudou a separar os nomes ajuda a entregar as camisas.{/i}"
+    "{i}Você e [NOME_JOICE] carregam a sacola até o abrigo do Aterro. Ela ocupa meio banco. As nove camisas saem dobradas, com o código virado para dentro.{/i}"
     $ cam25_foco(0.42, 0.24, z=1.08, t=2.8)
     copa_danilo "Você chegou, [player_name]. Então eu conto do começo. O sorteio foi ontem. O Bruno segurou o boné. Eu fiquei do outro lado do campo, por precaução."
     if favor_historia_valor("camisas", "conversa") == "contar":
@@ -370,8 +403,8 @@ label favor_camisas_sobra:
     show copa_danilo a_escuta at g1_pe(700, 0.72)
     with corte_de_plano
     $ cam25_foco(0.50, 0.30, z=1.05, t=4.0)
-    "{i}Você combinou de passar no ateliê para dar uma opinião. A mesa está quase vazia. Sobrou um pedaço de pano cor de vinho, dobrado com cuidado demais para um resto.{/i}"
-    joice "[player_name], ainda bem que você chegou. Esse pano dá mais uma, e ele está há vinte minutos me falando de economia de tecido."
+    "{i}Você combinou de passar no ateliê para dar uma opinião, e [NOME_JOICE] veio junto buscar a tesoura. A mesa está quase vazia. Sobrou um pedaço de pano cor de vinho, dobrado com cuidado demais para um resto.{/i}"
+    joice "[player_name], olha isso. Esse pano dá mais uma. E ele acaba de me dizer que é economia de tecido."
     copa_danilo "É também economia de tecido. Mas foi por causa da outra parte que eu pedi para você vir, [player_name]."
     copa_danilo "Pensei em fazer uma 10. Não para jogar. Para mandar ao meu irmão. Mas aí existem duas 10, e eu passei três semanas explicando que não pode."
     menu (tipo="conversa"):

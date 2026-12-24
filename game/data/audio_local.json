@@ -2679,6 +2679,36 @@
       "ambience": "audio/local/ambience/pontes_noite.ogg",
       "route_music": {},
       "layers": []
+    },
+    "bg quarto_manha_cabeceira": {
+      "music": "audio/local/music/casa.ogg",
+      "ambience": "audio/local/ambience/casa.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg refeitorio_almoco_sonia": {
+      "music": "audio/local/music/refeitorio.ogg",
+      "ambience": "audio/local/ambience/refeitorio.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg startup_mesa_visita_noite": {
+      "music": "audio/local/music/startup.ogg",
+      "ambience": "audio/local/ambience/startup_noite.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg cafe_torre_mesa_noite": {
+      "music": "audio/local/music/cafe.ogg",
+      "ambience": "audio/local/ambience/cafe.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg cozinha_risoto_noite": {
+      "music": "audio/local/music/republica.ogg",
+      "ambience": "audio/local/ambience/republica_noite.ogg",
+      "route_music": {},
+      "layers": []
     }
   },
   "legacy_sfx": {

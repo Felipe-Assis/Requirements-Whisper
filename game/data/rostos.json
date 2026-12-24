@@ -8517,5 +8517,37 @@
     197
    ]
   }
+ },
+ "images/characters/joice/mesa_conta_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__mesa_conta_neutral__olhos.webp",
+   "pos": [
+    427,
+    187
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__mesa_conta_neutral__boca.webp",
+   "pos": [
+    492,
+    270
+   ]
+  }
+ },
+ "images/characters/joice/mesa_conta_positive.png": {
+  "olhos": {
+   "arquivo": "images/rostos/joice__mesa_conta_positive__olhos.webp",
+   "pos": [
+    427,
+    188
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/joice__mesa_conta_positive__boca.webp",
+   "pos": [
+    462,
+    270
+   ]
+  }
  }
 }

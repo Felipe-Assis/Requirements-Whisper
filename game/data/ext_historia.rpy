@@ -45,12 +45,6 @@ init 3 python:
         meio="images/planos/startup_mesa_visita_meio_noite.webp")
     CENARIO_FRENTE["startup_mesa_visita_noite"] = CENARIO_FRENTE["startup_coworking_mesa_noite"]
 
-init 21 python:
-    RW_AUDIO["bindings"]["bg refeitorio_almoco_sonia"] = RW_AUDIO["bindings"]["bg refeitorio_tarde_ocupado"]
-    RW_AUDIO["bindings"]["bg startup_mesa_visita_noite"] = RW_AUDIO["bindings"]["bg startup_coworking_noite"]
-    RW_AUDIO["bindings"]["bg cafe_torre_mesa_noite"] = RW_AUDIO["bindings"]["bg cafe_torre_terreo_noite"]
-    RW_AUDIO["bindings"]["bg cozinha_risoto_noite"] = RW_AUDIO["bindings"]["bg favor_republica_cozinha_noite"]
-
 transform visita_foco(x, y, z, b):
     subpixel True
     xanchor 0.5 xpos x

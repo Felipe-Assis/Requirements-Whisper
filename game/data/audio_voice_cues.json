@@ -1523,56 +1523,56 @@
     "text": "O gás! Eu criei essa linha depois, quando o botijão acabou no meio da sopa de ervilha. Pus embaixo, para não bagunçar.",
     "reaction": "surpresa",
     "reason": "Descobre a linha esquecida.",
-    "source": "game/story/favores/18_conta_sopa.rpy:370"
+    "source": "game/story/favores/18_conta_sopa.rpy:368"
   },
   {
     "character": "favor_guto",
     "text": "O queijo! Ele era inocente esse tempo todo. Quinta ele volta, com pedido de desculpas.",
     "reaction": "risada_contida",
     "reason": "Festeja a volta do queijo.",
-    "source": "game/story/favores/18_conta_sopa.rpy:518"
+    "source": "game/story/favores/18_conta_sopa.rpy:562"
   },
   {
     "character": "favor_guto",
     "text": "Ela reclamou! Olha, ficou vermelha! Que orgulho.",
     "reaction": "risada_curta",
     "reason": "Festeja o aviso da planilha.",
-    "source": "game/story/favores/18_conta_sopa.rpy:498"
+    "source": "game/story/favores/18_conta_sopa.rpy:542"
   },
   {
     "character": "joice",
     "text": "E você? Tem alguém para quem está devendo uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
-    "source": "game/story/favores/18_conta_sopa.rpy:583"
+    "source": "game/story/favores/18_conta_sopa.rpy:628"
   },
   {
     "character": "npc_roommate",
     "text": "O que tem de errado? Está em português.",
     "reaction": "duvida",
     "reason": "Rafa não vê o problema.",
-    "source": "game/story/favores/18_conta_sopa.rpy:448"
+    "source": "game/story/favores/18_conta_sopa.rpy:492"
   },
   {
     "character": "joice",
     "text": "Está escrito enorme, Danilo.",
     "reaction": "risadinha",
     "reason": "Provoca com carinho.",
-    "source": "game/story/favores/19_camisas.rpy:192"
+    "source": "game/story/favores/19_camisas.rpy:190"
   },
   {
     "character": "joice",
     "text": "Dois! Na lista eu já sabia. Ao vivo é muito melhor.",
     "reaction": "risada_curta",
     "reason": "A pose é de riso quando os dois correm.",
-    "source": "game/story/favores/19_camisas.rpy:339"
+    "source": "game/story/favores/19_camisas.rpy:372"
   },
   {
     "character": "joice",
     "text": "A3, grande, número 17. Serviu! Olha só. Uma pessoa inteira dentro de uma linha.",
     "reaction": "risadinha",
     "reason": "A pose é de riso ao ver a camisa servir.",
-    "source": "game/story/favores/19_camisas.rpy:293"
+    "source": "game/story/favores/19_camisas.rpy:326"
   },
   {
     "character": "favor_bento",
@@ -1582,31 +1582,31 @@
     "source": "game/story/favores/20_plaquinha.rpy:114"
   },
   {
-    "character": "joice",
-    "text": "Isso não é uma plaquinha. É uma toalha de mesa.",
+    "character": "favor_bento",
+    "text": "Lendo assim, isso não é uma plaquinha. É uma toalha de mesa.",
     "reaction": "risadinha",
-    "reason": "Brinca com o tamanho da lista.",
-    "source": "game/story/favores/20_plaquinha.rpy:137"
+    "reason": "Ri do tamanho da própria lista.",
+    "source": "game/story/favores/20_plaquinha.rpy:134"
   },
   {
     "character": "favor_bento",
     "text": "Mas ontem abria!",
     "reaction": "surpresa",
     "reason": "A página sumiu.",
-    "source": "game/story/favores/20_plaquinha.rpy:263"
+    "source": "game/story/favores/20_plaquinha.rpy:300"
   },
   {
     "character": "favor_bento",
     "text": "Ele é meu. Fica com ele, por favor? Eu estou... eu estou chegando.",
     "reaction": "suspiro",
     "reason": "Alívio de quem recebe a ligação.",
-    "source": "game/story/favores/20_plaquinha.rpy:316"
+    "source": "game/story/favores/20_plaquinha.rpy:353"
   },
   {
     "character": "favor_bento",
     "text": "Olha aí. Fugiu e voltou. Todo dia ele treina também.",
     "reaction": "risadinha",
     "reason": "Fecha a história rindo do Pingo.",
-    "source": "game/story/favores/20_plaquinha.rpy:377"
+    "source": "game/story/favores/20_plaquinha.rpy:414"
   }
 ]

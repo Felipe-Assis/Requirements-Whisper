@@ -144,7 +144,8 @@ init 7 python:
         "cafe": ("mesa_cafe", "cafe_esquina_", "casual_preto", 1075, 1010, 0.52, (0.57, 0.36, 1.24)),
         # Afastado: o tapete e as pernas cruzadas ficam acima da caixa de fala, também com texto maior.
         "tapete": (None, "joice_chao_", "casa", 850, 658, 0.40, (0.45, 0.56, 1.0)),
-        "sofa": (None, "joice_sofa_", "chuva", 720, 873, 0.62, (0.40, 0.34, 1.05)),
+        # Quadril e meias em cima da almofada, sem passar da borda da frente; a sombra vai no fundo.
+        "sofa": (None, "joice_sofa_", "chuva", 700, 668, 0.49, (0.38, 0.28, 1.08)),
     }
 
     def joice_sentar(lugar=None):
@@ -184,6 +185,26 @@ init 7 python:
         if (plano_nome() or "").startswith("campus_sala_quadro"):
             return g1_pe(980, 0.74)
         return campus_enquadramento()
+
+    def joice_sofa_save_antigo():
+        """Save feito com ela na frente do sofá: ao carregar, vai para o assento."""
+        if store.joice_lugar != "sofa" or not renpy.showing("joice", layer="master"):
+            return
+        antes = renpy.get_at_list("joice", layer="master") or []
+        antigo = [getattr(getattr(t, "context", None), "context", {}) == {"x": 720, "y": 873, "z": 0.62} for t in antes]
+        if any(antigo):
+            pose, figura = ("joice",) + (renpy.get_attributes("joice", layer="master") or ()), None
+            if len(pose) == 1:
+                # `show expression ... as joice` não guarda a pose: a figura está dentro dos `at` da cena.
+                figura = renpy.game.context().scene_lists.get_displayable_by_tag("master", "joice")
+                for _ in antes:
+                    figura = figura.child
+            # Sem tirar antes, ela herdaria o zoom antigo.
+            renpy.hide("joice")
+            renpy.show(pose, what=figura, at_list=[joice_enquadramento() if a else t for a, t in zip(antigo, antes)])
+
+    # Ao carregar, a cena ainda não voltou; na primeira interação, já.
+    config.start_interact_callbacks.insert(0, joice_sofa_save_antigo)
 
     def joice_aproxima():
         """O momento em que a conversa pesa: mais perto, com o fundo fora de foco."""

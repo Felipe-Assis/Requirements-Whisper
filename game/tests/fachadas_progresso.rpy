@@ -73,10 +73,12 @@ testsuite fachadas_progresso:
         $ im_local = "campus_sala"
         $ set_time(19, 0)
         $ _preferences.transitions = 0
-        $ rw_fachada_antes = (game_hour, game_minute, energia_diaria)
+        $ rw_fachada_antes = (im_registro_bloco()["minutos_usados"], energia_diaria)
         run Jump("rw_fachada_casa")
         pause until screen "cenario_endereco"
         assert eval cn_fachada.endswith("republica_exterior_noite.png")
         keysym "K_RETURN"
         advance until "Retorno à casa concluído."
-        assert eval rw_fachada_antes == (game_hour, game_minute, energia_diaria)
+        # O relógio anda com o trajeto; o tempo livre e a energia, não.
+        assert eval rw_fachada_antes == (im_registro_bloco()["minutos_usados"], energia_diaria)
+        assert eval (game_hour, game_minute) > (19, 0)
