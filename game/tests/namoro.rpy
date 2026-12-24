@@ -34,7 +34,7 @@ init 30 python in rw_namoro:
             concluir("conta_sopa", 5)
             store.joice_convite_casa = True
             store.jc_feitos = {"lanterna": store.chosen_job}
-            store.caneta_gestos = {"joice"}
+            store.caneta_gestos, store.item_caneta = {"joice"}, True
             store.joice_encontros = {s: {"rota": store.chosen_job, "escolha": e, "local": "campus"}
                                      for s, e in ((1, "ouvir"), (2, "ouvir"), (3, "abraco"), (4, "pausa"))}
         elif caso == "esquecido":
@@ -310,6 +310,61 @@ testsuite namoro:
                     delattr(store, nome)
             assert encontro_situacao() == "fechado" and not namorando()
             assert joice_pontos_acertar() == 1.5 and store.amizade_joice == 4.5
+
+# Os seis lugares, da chegada à ilustração do "sim": roupa, hora e quadro combinam.
+testsuite namoro_lugares:
+    before testcase:
+        python hide:
+            renpy._rw_nm_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions)
+            _preferences.text_cps = 0
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    after testcase:
+        python hide:
+            persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._rw_nm_prefs
+            del renpy._rw_nm_prefs
+
+    testcase do_lugar_ao_sim:
+        parameter programa = ["praca", "orla", "orla_noite", "cinema", "casa", "mostra"]
+        $ rw_namoro.base("saude")
+        $ rw_namoro.historico("presente")
+        $ rw_namoro.concluir("cineclube", 5)
+        $ encontro_marcado = {"programa": programa, "hora": ENCONTRO_PROGRAMAS[programa]["horas"][0], "objeto": "nada", "semana": 5}
+        $ renpy.pop_call()
+        run Jump("rw_namoro_encontro")
+        pause until eval renpy.showing("joice")
+        pause 1.6
+        if eval rw_namoro.CAPTURA:
+            screenshot rw_insp.cap("nm_lugar_" + programa)
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_atividade_" + programa)
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        assert eval cg_ativa == ENCONTRO_PROGRAMAS[programa]["cg"]
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_final_" + programa)
+        click "Quero namorar você."
+        advance until screen "choice"
+        assert eval cg_ativa == {"cinema": "encontro_sim_cinema", "casa": "encontro_sim_casa"}.get(programa, "encontro_sim")
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_sim_" + programa)
+        click id "choice_opcao_0"
+        advance until "Fim do teste do encontro."
+        assert eval namorando() and cg_ativa is None and show_clock
 
 label rw_namoro_semanas:
     call encontro_do_fim_de_semana(5) from _rw_namoro_s5

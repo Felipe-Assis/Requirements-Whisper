@@ -16,6 +16,7 @@ cine_cartao_programa;Cartão e programa da sessão;proprio;cine_cartao_programa;
 varal_impressao;Impressão da janela da tarde · Iara;proprio;varal_impressoes;artefatos;game/data/favores_historias.rpy
 campus_suporte_fotos;Suporte de papel para três imagens;proprio;campus_suporte_fotos;;game/data/favores_historias.rpy
 campus_camera;Câmera da oficina do campus;emprestimo;campus_camera;;game/data/favores_historias.rpy
+convite_desenho;Desenho que Joice fez de vocês;proprio;convite_desenho;;game/data/favores_historias.rpy
 foto_joice_moldura;Moldura com retrato privado autorizado;proprio;foto_joice_moldura;;game/data/favores_historias.rpy
 foto_joice_bilhete;Bilhete de Joice sobre o passeio;proprio;foto_joice_bilhete;;game/data/favores_historias.rpy
 jardim_tigela;Tigela para entregar no jardim;transferencia;jardim_tigela;;game/data/favores_historias.rpy

@@ -95,7 +95,8 @@ label encontro_joice:
         if ej_n == 0:
             $ cam25_foco(0.52, 0.28, z=1.10, t=2.4)
         $ ej_fala = finais_txt(ej_fala)
-        joice "[ej_fala]"
+        # A fala fica na caixa enquanto o menu está aberto.
+        $ renpy.say(joice, "[ej_fala]", interact=False)
         call encontro_responder(ej_respostas) from _encontro_responder_lembranca
         $ renpy.show("joice " + ej_roupa + "_positive")
         joice "[_return]"
@@ -106,7 +107,7 @@ label encontro_joice:
     if ej_pendencia:
         $ ej_fala = finais_txt(dict(ENCONTRO_PENDENCIAS)[ej_pendencia])
         $ renpy.show("joice " + ej_roupa + "_thinking")
-        joice "[ej_fala]"
+        $ renpy.say(joice, "[ej_fala]", interact=False)
         $ ej_escolha = renpy.display_menu([(finais_txt(t), i) for i, (t, _f, _p, _r) in enumerate(ENCONTRO_REPARAR)], _kwargs={"tipo": "conversa"})
         $ encontro_somar(ENCONTRO_REPARAR[ej_escolha][2])
         if ENCONTRO_REPARAR[ej_escolha][3]:
@@ -116,8 +117,8 @@ label encontro_joice:
         joice "[ej_fala]"
     else:
         $ renpy.show("joice " + ej_roupa + "_neutral")
-        joice "Fiquei procurando uma coisa para reclamar de você, por educação. Não achei. Que situação."
         menu (tipo="conversa"):
+            joice "Fiquei procurando uma coisa para reclamar de você, por educação. Não achei. Que situação."
             "Posso arrumar uma, se ajudar.":
                 $ encontro_somar(2)
                 joice "Arruma, vai. Uma pequena. De bolso."
@@ -262,7 +263,7 @@ label encontro_atividade(programa, roupa):
         $ cam25_foco(0.5, 0.36, z=1.05, t=2.6)
     "[ea_narra]"
     $ renpy.show("joice " + roupa + "_neutral")
-    joice "[ea_fala]"
+    $ renpy.say(joice, "[ea_fala]", interact=False)
     call encontro_responder(ea_respostas) from _encontro_responder_atividade
     $ renpy.show("joice " + roupa + "_positive")
     joice "[_return]"
@@ -312,8 +313,8 @@ label namoro_bom_dia:
     "{i}O celular acende antes do despertador.{/i}"
     call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem
     show joice portrait at retrato_remoto
-    joice "(mensagem) Bom diaaa 💛 Sonhei que vc tinha três mangas"
     menu (tipo="conversa"):
+        joice "(mensagem) Bom diaaa 💛 Sonhei que vc tinha três mangas"
         "Bom dia. E servia bem?":
             joice "(mensagem) Servia sim. Fiquei com inveja 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
         "Bom dia. Dormi pensando em você.":
@@ -321,8 +322,8 @@ label namoro_bom_dia:
     hide joice
     show npc_roommate base_positive at center_zoom
     with dissolve
-    npc_roommate "Você está sorrindo para o celular às sete da manhã. Ou é meme, ou é a [NOME_JOICE]."
     menu (tipo="conversa"):
+        npc_roommate "Você está sorrindo para o celular às sete da manhã. Ou é meme, ou é a [NOME_JOICE]."
         "É a [NOME_JOICE].":
             npc_roommate "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas."
         "É um meme da [NOME_JOICE].":
@@ -376,8 +377,8 @@ label namoro_apoio_entrega:
     "{i}Falta uma semana para a entrega. A tela do notebook está fechada, e você continua olhando para ela.{/i}"
     call mensagem_recebida_entrada("joice") from _namoro_apoio_mensagem
     show joice portrait at retrato_remoto
-    joice "(mensagem) Oi, meu bem. Aposto que vc tá encarando o notebook fechado"
     menu (tipo="conversa"):
+        joice "(mensagem) Oi, meu bem. Aposto que vc tá encarando o notebook fechado"
         "Como você sabe?":
             joice "(mensagem) Pq eu tô encarando o tecido dobrado 😅 Fecha o olho 1 min. Eu fecho daqui tb"
         "Estou com medo de dar errado.":
@@ -393,8 +394,8 @@ label namoro_apoio_entrega:
 
 # Trechos somados aos encontros das semanas 7 e 8 (story/joice.rpy); a cena de sempre continua igual.
 label namoro_palmeiras:
-    joice "Posso te dar a mão? Eu sei que posso. É que eu gosto de perguntar."
     menu (tipo="conversa"):
+        joice "Posso te dar a mão? Eu sei que posso. É que eu gosto de perguntar."
         "Dar a mão antes de responder":
             joice "Isso foi um sim muito bem desenhado."
         "Pode. Eu gosto que você pergunte.":
@@ -402,8 +403,8 @@ label namoro_palmeiras:
     return
 
 label namoro_brinde:
-    joice "Tem mais um brinde. Esse é só nosso: a quem mandou o convite."
     menu (tipo="conversa"):
+        joice "Tem mais um brinde. Esse é só nosso: a quem mandou o convite."
         "A quem respondeu 'topo'.":
             joice "Eu digitei 'topo' em meio segundo. Depois fingi que tinha pensado."
         "À linha torta do seu desenho.":

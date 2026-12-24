@@ -136,7 +136,7 @@ transform retro_abre:
 
 transform retro_barra(v):
     crop (0.0, 0.0, 0.0, 1.0)
-    pause 0.5
+    pause 2.4
     easeout 0.8 crop (0.0, 0.0, v, 1.0)
 
 style retro_papel is frame:
@@ -152,8 +152,10 @@ style retro_tinta is text:
 
 screen retro_semanas():
     $ fotos = finais_fotos()
-    grid 3 2:
-        align (0.5, 0.5)
+    $ colunas = min(3, len(fotos))
+    $ linhas = (len(fotos) + 2) // 3
+    grid colunas linhas:
+        align (0.5, 0.45)
         xspacing 54
         yspacing 34
         allow_underfull True
@@ -171,10 +173,11 @@ screen retro_semanas():
 screen retro_quadro_conquistas():
     $ conquistas = retro_conquistas()
     $ n_obtidas = sum(1 for a in conquistas if a["ok"])
+    $ linhas = (len(conquistas) + 8) // 9
     vbox:
         xalign 0.5
         spacing 14
-        text __("{n} descobertas. As outras silhuetas esperam por uma próxima partida.").format(n=n_obtidas):
+        text (__("{n} descobertas. As outras silhuetas esperam por uma próxima partida.").format(n=n_obtidas) if n_obtidas > 1 else __("Uma descoberta. As outras silhuetas esperam por uma próxima partida.") if n_obtidas else __("As silhuetas esperam por uma próxima partida.")):
             size epi_tam(26)
             color "#d8d0bd"
             xalign 0.5
@@ -189,10 +192,9 @@ screen retro_quadro_conquistas():
             scrollbars "vertical"
             vscrollbar_unscrollable "hide"
             style_prefix "nb"
-            hbox:
-                box_wrap True
-                xsize 1660
-                box_wrap_spacing 16
+            grid 9 linhas:
+                yspacing 16
+                allow_underfull True
                 for i, a in enumerate(conquistas):
                     fixed at retro_entra(i, 0.07):
                         xysize (184, 196 + (24 if texto_maior_ativo() else 0))
@@ -374,7 +376,8 @@ screen retro_quadro_ranking():
         xalign 0.5
         ypos 366
         spacing 28
-        frame at retro_entra(4, 0.2):
+        # A ilustração e a faixa aparecem sozinhas antes dos quadros.
+        frame at retro_entra(1, 2.0):
             style "retro_papel"
             background Solid("#efe6d2f5")
             padding (28, 22)
@@ -394,7 +397,7 @@ screen retro_quadro_ranking():
                             add Solid("#1d2a3026")
                             if v:
                                 add Solid(r["cor"], xysize=(700, 12)) at (retro_barra(v / maximo) if retro_movimento() else Transform(crop=(0.0, 0.0, v / maximo, 1.0)))
-        frame at retro_entra(5, 0.2):
+        frame at retro_entra(1, 2.2):
             style "retro_papel"
             background Solid("#efe6d2f5")
             padding (30, 22)

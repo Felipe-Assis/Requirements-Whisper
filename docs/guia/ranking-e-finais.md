@@ -45,3 +45,6 @@ O final de carreira e o de vida são independentes, então há 16 combinações.
 | A turma | 75% da meta de amizades da equipe e dois favores concluídos |
 | Foco no trabalho | nenhum dos anteriores |
 
+## O convite
+
+O encontro com Joice está em [Um convite](../roteiros/favores/22-um-convite.md).

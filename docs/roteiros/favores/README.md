@@ -1,6 +1,6 @@
 # Histórias opcionais da cidade
 
-Os 20 favores são histórias implementadas, disponíveis nas três rotas. São opcionais: participar muda encontros, objetos, registros e aparência do mundo; não aprova automaticamente a entrega do estágio. O jardim de Joice é um arco paralelo, documentado junto ao retrato.
+Os 20 favores do mapa são histórias implementadas, disponíveis nas três rotas. São opcionais: participar muda encontros, objetos, registros e aparência do mundo; não aprova automaticamente a entrega do estágio. O jardim de Joice é um arco paralelo, documentado junto ao retrato.
 
 | História | ID | Arco |
 |---|---|---|
@@ -24,6 +24,7 @@ Os 20 favores são histórias implementadas, disponíveis nas três rotas. São 
 | [Dois camisas 10](19-camisas.md) | `camisas` | 3 etapas principais |
 | [A plaquinha do Pingo](20-plaquinha.md) | `plaquinha` | 3 etapas principais |
 | [Uma página para os desenhos](21-pagina-joice.md) | `pagina_joice` | 7 etapas principais |
+| [Um convite](22-um-convite.md) | `convite_joice` | encontro pelo celular, fora do mapa; até 2 |
 
 ## Como entrar e acompanhar
 

@@ -23,6 +23,7 @@ Este guia descreve o conteúdo implementado. Os planos e as pesquisas em outras 
 | Entender a pressão real da energia | [Diagnóstico de energia](energia.md) |
 | Entender trilha, ambiência, vozes e efeitos | [Direção de áudio](audio.md) |
 | Comparar o detalhamento entre partes | [Cobertura e balanceamento](balanceamento.md) |
+| Entender o ranking, os finais e a retrospectiva | [Ranking e finais](ranking-e-finais.md) |
 | Expandir uma campanha ou criar uma variação | [Contrato de expansão](expansao.md) |
 
 ## Como ler as matrizes

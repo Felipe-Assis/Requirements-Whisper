@@ -49,7 +49,7 @@ screen encontro_faixa():
     fixed:
         xysize (784, 64)
         if situacao == "pode":
-            textbutton _("Convidar para um encontro"):
+            textbutton _("♥ Convidar para um encontro"):
                 style "encontro_botao"
                 text_size tam + 2
                 align (0.5, 0.5)
@@ -111,17 +111,17 @@ screen encontro_convite(chamada=False):
     frame:
         style "nb_painel"
         align (0.5, 0.5)
-        padding (44, 30)
-        xsize 1500
+        padding (44, 24)
+        xsize 1800
         vbox:
-            spacing 18
+            spacing 14
             hbox:
                 spacing 18
                 add "gui/finais/coracao.png" xysize (54, 54) yalign 0.5
                 text _("Um convite para Joice") style "nb_titulo" size 40 yalign 0.5
             viewport:
-                xsize 1412
-                ysize 730
+                xsize 1712
+                ysize 780
                 id "encontro_rolagem"
                 style_prefix "nb"
                 mousewheel True
@@ -139,7 +139,7 @@ screen encontro_convite(chamada=False):
                             $ p = ENCONTRO_PROGRAMAS[pid]
                             button:
                                 style "encontro_opcao"
-                                xsize 676
+                                xsize 546
                                 id ("encontro_programa_" + pid)
                                 selected (programa == pid)
                                 action [SetScreenVariable("programa", pid), SetScreenVariable("hora", next((h for h, m in encontro_horas(pid) if m is None), None))]
@@ -178,7 +178,7 @@ screen encontro_convite(chamada=False):
                                         text (("✓ " if objeto == oid else "") + __(ENCONTRO_OBJETOS[oid][0])) style "encontro_opcao_text" size tam substitute False
             hbox:
                 spacing 24
-                xalign 1.0
+                xalign 0.5
                 textbutton _("Agora não"):
                     style "nb_botao"
                     id "encontro_cancelar"

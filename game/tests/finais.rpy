@@ -229,8 +229,14 @@ testsuite finais:
             assert [f["semana"] for f in fotos] == sorted(f["semana"] for f in fotos) and len(fotos) == 6
             assert "c1" in [f["cid"] for f in fotos] and "t1" not in [f["cid"] for f in fotos], fotos
             # Toda ilustração do jogo tem semana e legenda, para nenhuma lembrança ficar de fora.
-            faltam = [c for c in CGS if not c.startswith(("final_", "rw_")) and finais_foto_dados(c) is None]
+            do_encontro = [c for c in CGS if CGS[c]["momento"] in ("encontro_joice", "encontro_sim")]
+            faltam = [c for c in CGS if c not in do_encontro and not c.startswith(("final_", "rw_")) and finais_foto_dados(c) is None]
             assert not faltam, faltam
+            for programa, dados in ENCONTRO_PROGRAMAS.items():
+                store.encontros_feitos = [{"programa": programa, "semana": 5, "fim": "namoro"}]
+                assert finais_foto_dados(dados["cg"])[:2] == (5, finais_txt(dados["titulo"])), programa
+                assert finais_foto_dados("encontro_sim")[0] == 5
+            store.encontros_feitos = []
 
     testcase album_guarda_finais_e_melhor_faixa:
         python hide:
@@ -330,7 +336,7 @@ testsuite finais_telas:
         assert eval renpy.get_widget("resumo_rota", "retro_letra").text[0] == finais_ranking()["letra"]
         assert eval "não certifica domínio" in renpy.get_widget("resumo_rota", "retro_aviso").text[0]
         if eval rw_finais.CAPTURA:
-            pause 2.6
+            pause 4.2
             screenshot rw_insp.cap("fin_%s_%s_6" % (rota, caso), parado)
         click id "retro_album"
         pause until screen "finais_album"
