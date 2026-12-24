@@ -80,7 +80,7 @@ label .cozinha:
             "{i}Você escreve que Guto fez um cartaz e que ela precisa ver uma coisa.{/i}"
         "Mandar uma foto e deixar que ela decida se vem":
             "{i}Você manda a foto do cartaz, sem explicar. Os três pontinhos aparecem, somem e aparecem de novo.{/i}"
-    call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice
+    call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice_chega
     show joice portrait at retrato_remoto
     with dissolve
     joice "(mensagem) Ué. Essa folha é minha?? Tô indo aí"
@@ -172,6 +172,32 @@ label cartaz_sopa_convite_rafa:
         "Responder que hoje você vai dormir cedo":
             npc_roommate "(mensagem) Blz. Então ele vai ter q acreditar em mim"
             hide npc_roommate
+            scene black
+            with dissolve
+            return False
+
+
+# Só para saves feitos quando o convite vinha de Joice: o jogo novo não passa por aqui, mas esses saves guardam
+# estes três rótulos na pilha. Ela não diz mais que já está na cozinha, porque agora quem joga é quem a chama.
+label cartaz_sopa_convite_antigo:
+    call cartaz_sopa_convite_joice from _cartaz_sopa_convite_joice
+    if not _return:
+        return
+    jump cartaz_sopa.cozinha
+
+label cartaz_sopa_convite_joice:
+    call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice
+    show joice portrait at retrato_remoto
+    with dissolve
+    joice "(mensagem) Oii, sabe o Guto, aquele meu amigo q cozinha pra todo mundo? Ele tá aí na cozinha da república"
+    joice "(mensagem) Fez um cartaz pra sopa de quinta e quer a opinião de mais alguém. Vc passa lá? 😅"
+    menu (tipo="conversa"):
+        "Ir até a cozinha ver o cartaz":
+            hide joice
+            return True
+        "Responder que hoje você vai dormir cedo":
+            joice "(mensagem) Blz, descansa! Quinta tem sopa, aparece"
+            hide joice
             scene black
             with dissolve
             return False

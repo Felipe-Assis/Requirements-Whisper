@@ -530,6 +530,17 @@ testsuite temas_restantes:
         assert eval cartaz_sopa_visto and len(aprendizagem) == rw_antes and cartaz_sopa_pronto is None
         assert eval len([a for a in conquistas_extra() if a["id"] == "conq_dois_nomes"]) == 1
 
+    testcase cartaz_convite_de_save_antigo:
+        # Quem salvou no convite de Joice ainda tem estes rótulos na pilha.
+        assert eval all(renpy.has_label(r) for r in ("_cartaz_sopa_convite_joice", "_cartaz_sopa_mensagem_joice"))
+        $ rw_tr.rota("saude")
+        $ cartaz_conhece_guto = False
+        run Call("rw_tr_sub", "cartaz_sopa_convite_antigo")
+        advance until screen "choice"
+        click "Ir até a cozinha"
+        advance until "O cartaz está aberto"
+        assert eval renpy.showing("favor_guto") and not renpy.showing("joice")
+
     testcase momentos_em_toda_rota:
         parameter rota = ["saude", "startup", "corporativo"]
         parameter maior = [False, True]
