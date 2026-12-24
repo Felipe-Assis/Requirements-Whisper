@@ -93,7 +93,7 @@
         "opcoes": [
           {"texto": "Desculpe o atraso, o ônibus demorou demais.", "efeito": "Emily diz que sem problema e a conversa segue."},
           {"texto": "Fiquei revisando as perguntas no caminho para não fazer feio na entrevista!", "efeito": "Emily elogia a iniciativa e a amizade com ela sobe um ponto."},
-          {"texto": "Quase perdi a hora, mas prometo que foi só hoje!", "efeito": "Emily pede que isso não vire rotina."}
+          {"texto": "Me atrasei. Prometo que foi só hoje!", "efeito": "Emily pede que isso não vire rotina."}
         ]
       },
       "cobre": []
@@ -497,7 +497,7 @@
       "escolha": {
         "pergunta": "Os relatórios de pesquisa da Dra. Michelle exportam dados de pacientes. O que o time faz?",
         "opcoes": [
-          {"texto": "Anonimiza os dados antes da exportação: sem nome, CPF ou contato.", "efeito": "Vale 2 pontos na autoavaliação."},
+          {"texto": "Anonimiza antes de exportar: tira nome, CPF e contato e confere se ainda dá pra identificar alguém pelos outros dados.", "efeito": "Vale 2 pontos na autoavaliação."},
           {"texto": "Coloca senha no arquivo exportado.", "efeito": "Vale 1 ponto, e o jogo avisa que é uma meia solução."},
           {"texto": "Exporta tudo; quem recebe é médica e sabe o que faz.", "efeito": "Não pontua e abre uma revisão guiada."}
         ]

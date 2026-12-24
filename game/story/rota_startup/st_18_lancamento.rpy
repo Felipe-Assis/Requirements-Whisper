@@ -36,7 +36,7 @@ label st_18_lancamento:
     menu (tipo="trabalho", questao="st_d18_rollout"):
         "Como liberar a 1.0?"
 
-        "Enviar às lojas com antecedência, liberar aos poucos (10%%, depois 50%%, depois 100%%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
+        "Com a 1.0 já enviada, esperar a aprovação das lojas. Ligar a exclusão nova por feature flag, aos poucos (10%%, 50%%, 100%%), e acompanhar falhas e tempo de abertura da lista." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
             $ st_decidir("st_d18_rollout", True)
             show st_techlead neutral at st_lugar("canto")
             st_techlead "Isso. Se der problema com 10%%, atinge poucos, a gente desliga a novidade e respira."
@@ -91,15 +91,15 @@ label st_18_lancamento:
         st_qualidade "Oxe, mas já está lá! Configurações, Minha conta, Excluir conta. A gente fez semana passada por causa da pergunta da Bia."
         st_techlead "Mando o passo a passo com as telas. Às vezes o revisor só não achou."
         $ show_clock = False
-        "{i}Às 16h, a loja do Google aprova. Às 17h, a 1.0 chega a 10%% dos estudantes.{/i}"
+        "{i}Às 16h, a loja do Google aprova. Às 17h, a 1.0 começa a sair e a exclusão nova é ligada para 10%% de quem já atualizou.{/i}"
     else:
         st_techlead "Está quase. A tela existe desde que a gente revisou o que acontece quando a Bia apaga a conta. Falta o atalho no menu e o texto com o prazo."
         st_mobile "Meio dia de ajuste. Dá tempo."
         $ show_clock = False
-        "{i}Davi termina o ajuste no fim da tarde. A loja do Google aprova na terça cedo, e a 1.0 chega a 10%% dos estudantes logo depois.{/i}"
+        "{i}Davi termina o ajuste no fim da tarde. A loja do Google aprova na terça cedo. A 1.0 começa a sair logo depois, com a exclusão nova ligada para 10%% de quem atualiza.{/i}"
 
     $ cam25_sai(1.4)
-    "{i}Na terça, o painel fica limpo: nenhuma falha nova, a lista abrindo em menos de 2 segundos. Metade dos estudantes recebe a 1.0 à tarde, e o restante na quarta às 8h.{/i}"
+    "{i}Na terça, você olha o painel: nenhuma falha nova, lista abrindo em menos de 2 segundos. À tarde, a exclusão nova chega à metade de quem usa a 1.0. Quarta, às 8h, chega ao resto.{/i}"
 
     hide st_mentora
     hide st_mobile
@@ -318,7 +318,7 @@ label st_18_lancamento:
     window auto
     $ _st_entrega = projeto_entrega("startup")
     $ _st_primeiro_modulo = ST_INTERFACE_MODULOS[_st_entrega["configuracao"]["ordem"][0]] if _st_entrega else _("nenhum módulo demonstrado")
-    st_estudante "A tela começa por [_st_primeiro_modulo]. Vou procurar o almoço e conferir o total. Quero ver como ficou."
+    st_estudante "Vou abrir a prévia. Se der pra ver os gastos, vou procurar o almoço e conferir o total."
     window hide
     call screen st_produto_previa
     window auto
@@ -360,13 +360,13 @@ label st_18_lancamento:
     $ rw_audio_direct("resultado")
     $ _st_status = projeto_avaliar("startup")["status"]
     if _st_status == "consistente":
-        st_mentora "Cancelar, confirmar e desfazer passaram na amostra da revisão demonstrada. Essa é a conclusão que o relatório sustenta."
+        st_mentora "Na versão que a gente mostrou, testamos cancelar, confirmar e desfazer. Os três passaram."
     elif _st_status == "revisao":
         st_mentora "A demonstração tem uma falha crítica. Primeiro corrigimos a operação que perde ou altera um lançamento; depois repetimos os casos."
     elif _st_status == "pendente":
-        st_mentora "A demonstração ficou com pendências. O próximo ciclo começa pelos casos sem comprovação, sem prometer que já passaram."
+        st_mentora "Tem caso que a gente ainda precisa conferir. É por aí que a gente começa na próxima rodada."
     else:
-        st_mentora "A oficina não entrou na demonstração. O painel registra esse limite, separado do relato da Bia sobre o app."
+        st_mentora "A oficina ficou fora da demo. Tá no painel. A Bia contou como foi usar o app."
     # Retomada do caso da reserva (semana 6) e do que veio da aula: estudo, ensaio e lançamento são coisas diferentes.
     $ _st_reserva = st_reserva_resumo()
     if _st_reserva["estado"] == "concluido":
@@ -444,7 +444,7 @@ label st_18_lancamento:
 
     "{i}Em casa, você abre o app e olha a lista do mês. Cada gasto aparece uma vez.{/i}"
     $ cam25_foco(0.60, 0.46, 1.10, t=6.0)
-    "{i}Sete semanas atrás, um lanche de R$ 7 apareceu duas vezes num túnel. Hoje, a estudante que mais sofreu com isso subiu num palco para contar que agora confia no total.{/i}"
+    "{i}Sete semanas atrás, um lanche de R$ 7 apareceu duas vezes depois do túnel. Hoje você ouviu a Bia contar no palco que já consegue conferir o total.{/i}"
     "{i}Você pensa no caminho: a queixa virou requisito, o requisito virou teste, o teste virou uma versão nas lojas. Ninguém pulou etapa. Só fez cada uma menor.{/i}"
     $ cam25_sai(1.4)
     "{i}O celular não para de vibrar no grupo da equipe. Talvez valha responder alguém.{/i}"

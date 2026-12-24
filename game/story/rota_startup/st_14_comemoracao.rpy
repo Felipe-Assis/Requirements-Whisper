@@ -162,13 +162,13 @@ label st_14_comemoracao:
 
     if jl_feitos.get("lampada"):
         "{i}Você põe a lâmpada queimada na mesa, ao lado do notebook. Era a número [jl_feitos['lampada']['numero']] de dezesseis.{/i}"
-    "{i}Em casa, você tira o tênis com cheiro de guaraná e se joga na cama. O celular vibra.{/i}"
+    "{i}Em casa, você tira o tênis e se joga na cama. O celular vibra.{/i}"
     call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135
     show st_estudante portrait at retrato_remoto
     st_estudante "(mensagem) Égua, mil! Metade da minha república tá lá agora. Tipo assim: não me façam passar vergonha, hein?"
     hide st_estudante
 
-    "{i}Você ri olhando a tela. Mil pessoas confiaram no app o bastante para baixar. A pergunta de Lorena continua na sua cabeça: quantas vão voltar?{/i}"
+    "{i}Você ri. Mais de mil cadastros. Quantos vão voltar? A pergunta da Lorena ficou com você.{/i}"
     "{i}Talvez valha mandar uma mensagem para alguém da equipe antes de dormir.{/i}"
 
     call screen contacts_screen

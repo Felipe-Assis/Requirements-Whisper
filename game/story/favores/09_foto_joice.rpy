@@ -132,7 +132,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             else:
                 joice "Gosto do silêncio desse pedaço. Não precisou combinar com os desenhos."
         if favor_historia_valor("foto_joice", "copia"):
-            joice "Posso te dar uma moldura pequena com esta foto. Autorizo esta impressão para você guardar em particular. Ou um bilhete, se preferir."
+            joice "Quer uma moldurinha com essa foto? É pra ficar só com você. Se preferir, te dou um bilhete."
             menu (tipo="conversa"):
                 "Aceitar a moldura com impressão privada autorizada":
                     $ favor_escolher("foto_joice", "impressao_autorizada", True)
@@ -142,10 +142,10 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 "Preferir o bilhete":
                     $ favor_entregar("foto_joice", "foto_joice_bilhete")
                     $ favor_escolher("foto_joice", "presente", "bilhete")
-                    joice "Então vai o bilhete. A foto fica comigo."
+                    joice "Então vai o bilhete. A moldura fica comigo."
                 "Agradecer e recusar o presente":
                     $ favor_escolher("foto_joice", "presente", None)
-                    joice "A impressão fica comigo. Nenhuma foto sai daqui."
+                    joice "Tudo bem. A impressão fica comigo."
         else:
             call favor_historia_presente("foto_joice", "foto_joice_bilhete", _("Joice oferece um bilhete: ‘Obrigada pela tarde. Gostei de não precisar mostrar trabalho.’ Não há retrato anexado."))
             $ favor_escolher("foto_joice", "presente", "bilhete" if favor_historia_valor("foto_joice", "presente_foto_joice_bilhete") else None)

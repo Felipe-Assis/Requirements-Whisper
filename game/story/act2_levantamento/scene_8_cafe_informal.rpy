@@ -69,23 +69,23 @@ label scene_8_cafe_informal:
 
     # Segunda rodada de diálogo - o grupo propõe perguntas ao jogador
     show developer_test cafe thinking at cafe_lugar
-    developer_test "Aliás, [player_name], você prefere testar seu próprio código ou acha melhor outra pessoa revisar?"
+    developer_test "Aliás, [player_name], você prefere revisar seu código por conta própria ou já passar pra outra pessoa dar uma olhada?"
 
     menu (tipo="conversa"):
         "Como você responde?"
         "Gosto de revisar o código dos outros e receber revisão também.":
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe neutral at cafe_lugar
-            developer_coding "Ótimo espírito de equipe! Code review bem feito salva projetos inteiros."
+            developer_coding "Boa. Quem pega o código pela primeira vez às vezes acha o erro que eu já nem vejo."
         "Prefiro revisar meu próprio código, me faz aprender com os próprios erros.":
             $ add_friendship_point("developer_test", 1)
             show developer_test cafe confident at cafe_lugar
-            developer_test "Isso é importante, mas feedback externo traz visões novas também!"
+            developer_test "Ajuda, sim. Aí passa pra alguém: a pessoa vai olhar num lugar que você nem pensou."
         "O ideal é combinar os dois, né?":
             $ add_friendship_point("developer_test", 1)
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe neutral at cafe_lugar
-            developer_coding "Exato! Revisão cruzada e autoanálise fazem um dev crescer rápido."
+            developer_coding "É. Eu dou uma olhada primeiro. Depois peço pra alguém pegar do zero."
 
     $ advance_minutes(6)
     with dissolve
@@ -94,7 +94,7 @@ label scene_8_cafe_informal:
     "{i}[NOME_DEVELOPER_AI] entra na copa para encher a garrafa e pega o fim da conversa.{/i}"
     show developer_ai cafe positive at cafe_lugar behind developer_coding
     with dissolve
-    developer_ai "Falando em crescer, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!"
+    developer_ai "E aí, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!"
     "{i}[NOME_DEVELOPER_CODING] promete pensar. [NOME_DEVELOPER_AI] ri e volta para a sala.{/i}"
     hide developer_ai with dissolve
 

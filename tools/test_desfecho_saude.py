@@ -30,7 +30,7 @@ class DesfechoSaudeTests(unittest.TestCase):
 
     def test_elogio_ao_trabalho_junto_independe_do_resultado_tecnico(self):
         esperada = falas_tecnologia('consistente', 'Teamwork')
-        self.assertIn('trabalharam juntos', esperada)
+        self.assertIn('dividiram o trabalho', esperada)
         for status in ('pendente', 'revisao', 'nao_avaliado'):
             self.assertEqual(esperada, falas_tecnologia(status, 'Teamwork'))
 

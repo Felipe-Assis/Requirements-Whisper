@@ -63,7 +63,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         favor_ademar "Assim venho sem ensaiar uma fala que ninguém pediu."
         $ cam25_sai()
         $ rw_audio_direct("climax")
-        call screen favor_folha(_("Qual sessão podemos anunciar?"), [(_("Cópia disponível"), _("A curta é uma montagem completa de Rita. A longa não foi recebida.")), (_("Conversa de Ademar"), _("Ele aceita conversar se for combinado antes; não quer surpresa diante do público."))], [("curta", _("Exibir a curta com aviso antes da sessão"), _("Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador.")), ("comentada", _("Pedir autorização para um trecho separado"), _("Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme.")), ("roda", _("Fazer uma roda de relatos"), _("Roda realizada; exibição longa ainda sem data. Fotografia da rua não é final de filme."))], origem=_("Cartaz em preparação · nenhuma mensagem externa"), imagem=favor_historia_asset("cine_cartaz", "artefatos"))
+        call screen favor_folha(_("Qual sessão podemos anunciar?"), [(_("Cópia disponível"), _("A curta é uma montagem completa de Rita. A longa não foi recebida.")), (_("Conversa de Ademar"), _("Ele aceita conversar se for combinado antes; não quer surpresa diante do público."))], [("curta", _("Exibir a curta com aviso antes da sessão"), _("Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador.")), ("comentada", _("Pedir autorização para um trecho separado"), _("Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme.")), ("roda", _("Fazer uma roda de relatos"), _("A roda entra no programa. O longa continua sem data. A foto da rua vai com legenda de foto."))], origem=_("Cartaz em preparação · nenhuma mensagem externa"), imagem=favor_historia_asset("cine_cartaz", "artefatos"))
         if _return is False:
             favor_celina "Então o cartaz espera. Não anuncio nada antes de decidir."
             $ localidades_conteudo_limpar()
@@ -101,7 +101,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
             show favor_ademar alternativo_explicando at CINE_ADEMAR_FRENTE
             with corte_de_plano
             $ cam25_foco(0.35, 0.3, 1.1, t=2.4)
-            favor_ademar "Ela chegou atrasada nesse dia. No filme, espera comigo para sempre."
+            favor_ademar "Ela chegou atrasada nesse dia. No trecho, fica esperando comigo para sempre."
         elif favor_historia_valor("cineclube", "formato") == "roda":
             "{i}A roda de relatos acontece entre as fileiras. A foto da rua circula, identificada como fotografia; o projetor fica desligado.{/i}"
             show favor_ademar poltrona at CINE_ADEMAR_SENTADO
@@ -139,7 +139,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
                 $ favor_escolher("cineclube", "foto", "cadeiras")
                 "{i}Ela espera a sala esvaziar e fotografa as cadeiras.{/i}"
         show favor_ademar alternativo_reacao at CINE_ADEMAR_FRENTE
-        favor_ademar "O relato pode guardar por escrito no seu caderno. Não precisa me fazer famoso."
+        favor_ademar "Pode anotar o que eu contei no seu caderno. Não precisa me fazer famoso."
         menu (tipo="conversa"):
             "Guardar a transcrição autorizada":
                 $ favor_escolher("cineclube", "relato_guardado", True)

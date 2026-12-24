@@ -89,7 +89,7 @@ label co_18_implantacao_avaliacao:
     $ corp_foco("co_qualidade", 1.20, t=1.6, desfoque=4.0)
     co_qualidade "Critério de parada: zero registro corrompido. Não deu zero."
     if co_ensaio_reversao:
-        co_qualidade "O registro do ensaio dizia: filiais só por amostra, sem Belém. A janela achou o que a amostra não leu."
+        co_qualidade "Lembra do ensaio? Só tinha algumas filiais. Esse caso passou longe dele."
     co_qualidade "[player_name], faltam menos de duas horas de janela. Fala o que você faria."
 
     # Pista de ajudar a Ingrid no ensaio (semana 7). Fora da contagem.
@@ -114,7 +114,7 @@ label co_18_implantacao_avaliacao:
         "Seguir assim; quase ninguém consulta chamado antigo.":
             $ co_erro("co_ok_janela")
             play sound "audio/effects/phone_rining.ogg"
-            "{i}O telefone em viva-voz toca. É a [NOME_CO_SUPERVISORA], que ouviu tudo pela linha aberta.{/i}"
+            "{i}O telefone no viva-voz dá sinal. É a [NOME_CO_SUPERVISORA], que ouviu tudo pela linha aberta.{/i}"
             co_supervisora "(telefone) A auditoria interna consulta. E o critério que aprovamos no CAB diz zero registro corrompido."
 
     if not co_ok_janela:
@@ -135,7 +135,7 @@ label co_18_implantacao_avaliacao:
     $ corp_foco("co_qualidade", 1.14)
     co_qualidade "Registrando. Não é incidente: nada parou, ninguém ficou sem serviço. É problema: tem uma causa para investigar com calma."
     $ corp_foco("co_legado", 1.14)
-    co_legado "Rodando o script de reversão do passo quatro. O mesmo que a gente testou no ensaio."
+    co_legado "Vou desfazer a carga do passo quatro. Confere o roteiro da RFC comigo?"
     # Leitura do registro do ensaio, sem escolha: o que cada reversão mostrou na quarta.
     $ cam25_sai()
     call co_janela_registro_monitor from _co18_janela_registro_monitor
@@ -177,7 +177,7 @@ label co_18_implantacao_avaliacao:
             $ corp_foco("co_mentora", 1.14)
             co_mentora "Texto curto e sem sigla: o que entrou, o que ficou para depois e quando."
             $ cam25_sai()
-            "{i}Vocês escrevem juntos: \"O Compasso entra hoje com consulta e bloqueio. As descrições antigas entram numa próxima janela. Nenhum dado foi perdido.\"{/i}"
+            "{i}Vocês escrevem: \"Consulta e bloqueio entram nesta madrugada. A carga das descrições antigas foi desfeita e fica para outra janela. Estamos conferindo o registro.\"{/i}"
             "{i}Enquanto isso, [NOME_CO_DEV] respira fundo e volta para o terminal.{/i}"
             hide co_mentora
             with dissolve
@@ -201,7 +201,7 @@ label co_18_implantacao_avaliacao:
     show co_legado neutral at corp_pos(1080, 0.56)
     with dissolve
     if co_ensaio_reversao == "pausa":
-        co_legado "Rotina das 72 h religada às 4h10. Já está fechando as senhas que venceram."
+        co_legado "Religuei a rotina das 72 h. Agora vamos conferir o que ficou na fila durante a pausa."
     $ corp_foco("co_qualidade", 1.10)
     co_qualidade "Mudança dentro da janela. Registro fechado às 4h15. Se não está registrado, não aconteceu. Está registrado."
     $ corp_foco("co_legado", 1.12)
@@ -227,7 +227,7 @@ label co_18_implantacao_avaliacao:
     $ cam25_sai()
     "{i}[NOME_CO_MENTORA] se senta e deixa a ponta da mesa para você. Você abre o relatório e começa pelo que aconteceu, não pelo que foi feito.{/i}"
     $ corp_foco("co_supervisora", 1.12, t=2.0)
-    co_supervisora "Número é comigo. Ligação de cobrança de andamento era 18\% da central. Em dois dias de Compasso, caiu para 11\%."
+    co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Em dois dias de Compasso, caiu pra 11\%."
     co_supervisora "Em dois dias. Minha equipe percebeu antes do relatório."
     $ corp_foco("co_solicitante", 1.14)
     co_solicitante "Fala! Minha vez. Sábado à tarde, o notebook do Wellington voltou a perder a VPN."
@@ -265,11 +265,11 @@ label co_18_implantacao_avaliacao:
         co_supervisora "Os sete casos da cópia demonstrada passaram. A resolução preservou os outros chamados, e as três tentativas de acesso foram negadas."
         co_mentora "A carga histórica da janela continua em outro registro. Não estamos aprovando toda a produção com essa amostra."
     elif _co_status == "revisao":
-        co_supervisora "Há uma falha crítica observada na demonstração. Precisamos revisar o acesso, o chamado alterado ou a preservação do histórico antes de aprovar."
+        co_supervisora "Apareceu uma falha crítica. Antes de aprovar, vamos rever o acesso, qual chamado mudou e se o histórico ficou no lugar."
     elif _co_status == "pendente":
-        co_supervisora "A demonstração ainda tem casos sem comprovação nesta revisão. Registrem o que falta, com quem vai conferir."
+        co_supervisora "Ainda tem caso que a gente não conseguiu comprovar aqui. Anotem o que falta e quem vai conferir."
     else:
-        co_supervisora "A bancada não tem revisão incorporada à demonstração. O relato da janela não substitui essa evidência."
+        co_supervisora "Ninguém trouxe a revisão da bancada pra demonstração. O relato da janela não cobre isso."
     $ _co_despedida = projeto_epilogo_texto("corporativo")
     "[_co_despedida]"
 

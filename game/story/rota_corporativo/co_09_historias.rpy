@@ -168,7 +168,7 @@ label co_09_historias:
     hide screen co_cartao_chamado
     show co_mentora neutral at corp_pos(660, 0.56)
     with dissolve
-    co_mentora "Ficou bonito, [NOME_CO_DEV]. Manda um print para o [NOME_CO_SOLICITANTE] ainda hoje. Ele prefere testar a imaginar."
+    co_mentora "Ficou bonito, [NOME_CO_DEV]. Manda um print pro [NOME_CO_SOLICITANTE] hoje. Pergunta se ele acha ali o que faltou no dia do Wellington."
     co_mentora "Só lembra: protótipo serve para conversar. Ele mostra a ideia e ajuda a achar o que falta. Não vai para produção."
 
     show co_dev mesa_thinking at corp_mesa(1000, 375, 0.44)

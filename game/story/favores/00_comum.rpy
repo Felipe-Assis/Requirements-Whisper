@@ -224,15 +224,15 @@ label favor_historia_presente(favor_id, item_id, descricao):
             $ favor_escolher(favor_id, "presente_" + item_id, True)
         "Agradecer e deixar com quem ofereceu":
             $ favor_escolher(favor_id, "presente_" + item_id, False)
-            "{i}A lembrança fica com quem a ofereceu. O encontro continua sendo de vocês.{/i}"
+            "{i}A lembrança fica com quem a ofereceu.{/i}"
     return
 
 label favor_historia_acesso(favor_id, descricao):
     "[descricao!t]"
     menu (tipo="conversa"):
-        "Quero conferir uma janela para essa visita":
+        "Quero ver se dá pra marcar a visita":
             $ favor_escolher(favor_id, "acesso", True)
-            "{i}Vocês deixam o pedido anotado. A visita só acontece depois de confirmar horário e presença na agenda.{/i}"
+            "{i}Vocês anotam o pedido. Falta confirmar o horário e se a pessoa vai estar lá.{/i}"
         "Prefiro ficar com o encontro de hoje":
             $ favor_escolher(favor_id, "acesso", False)
     return

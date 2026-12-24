@@ -65,7 +65,7 @@ label .feedback_plano:
 
     if st_plano_cobertura == len(ST_PLANO_NECESSARIOS):
         show st_mentora neutral at st_lugar("quadro")
-        st_mentora "Confirmar a exclusão, manter o gasto se a pessoa cancelar, e recalcular o total depois de excluir ou sincronizar. É exatamente o que a Bia contou na entrevista."
+        st_mentora "Se a Bia quiser excluir, o app pede confirmação. Se ela cancelar, o gasto fica. E o total recalcula depois da exclusão ou da sincronização."
         st_mentora "Vou mandar o plano pra ela."
         $ advance_minutes(10)
         call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_gestao_67
@@ -262,7 +262,7 @@ label .feedback_plano:
         "“Com honestidade: a ansiedade aparece, mas o plano ajudou.”":
             $ add_friendship_point("st_mentora", 1)
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "Obrigada por falar. Ansiedade dita em voz alta vira ajuste."
+            st_mentora "Obrigada por falar. Agora a gente pode ver o que dá pra mudar."
             st_mentora "E se apertar, me chama. Prefiro tirar um item do plano a perder alguém do time."
 
         "“Tudo tranquilo!”":

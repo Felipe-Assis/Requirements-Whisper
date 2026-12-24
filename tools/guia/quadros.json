@@ -43,7 +43,7 @@
   "linha": 141,
   "hora": "07:29",
   "quem": null,
-  "fala": "Você pega sua mochila preferida, pronta para receber todos os itens essenciais.",
+  "fala": "Você abre a sua mochila preferida.",
   "cena": {
    "bg": "quarto_manha",
    "mochila": "mochila"
@@ -723,7 +723,7 @@
   "linha": 158,
   "hora": "11:25",
   "quem": "Jorge",
-  "fala": "Isso aí tem história. Em 2008 o SGC rodava num servidor bege que a gente chamava de Tia Neide. Fazia barulho de liquidificador.",
+  "fala": "Isso aí tem história. Em 2008 o SGC rodava num servidor bege que depois a gente apelidou de Tia Neide. Fazia barulho de liquidificador.",
   "cena": {
    "cena_olhar_adereco": "",
    "planos_sombra": "p800_1020",
@@ -1104,7 +1104,7 @@
   "linha": 135,
   "hora": "15:15",
   "quem": "Ingrid",
-  "fala": "Desejo também. Registrado, sem data. Desejo não é lixo, é fila de espera.",
+  "fala": "Desejo também. Anota aí. A gente volta nisso depois, sem marcar data.",
   "cena": {
    "co_mentora": "neutral",
    "quadro_corp": "colunas_3",
@@ -1186,7 +1186,7 @@
   "linha": 83,
   "hora": "15:45",
   "quem": "Kauã",
-  "fala": "Ou seja: em vez de demolir o prédio, a gente vai construindo do lado e mudando os moradores aos poucos.",
+  "fala": "Tipo pôr a consulta no Compasso primeiro? A central continua no SGC enquanto isso?",
   "cena": {
    "vn_emotes": "",
    "bg": "copa_torre_maquina",
@@ -1507,7 +1507,7 @@
   "linha": 201,
   "hora": "18:15",
   "quem": "Ingrid",
-  "fala": "É isso. Inspeção não é caça ao erro de alguém. É o documento sendo lido por mais olhos antes de virar código.",
+  "fala": "Pois é. Cada um reparou numa coisa. Melhor descobrir agora, antes de começar a programar.",
   "cena": {
    "co_mentora": "neutral",
    "bg": "compasso_escritorio_janela_noite",
@@ -2498,7 +2498,7 @@
   "linha": 165,
   "hora": "18:05",
   "quem": "Helena Duarte",
-  "fala": "Vamos pegar sua pergunta sobre o fechamento. Quem poderia responder?",
+  "fala": "Você perguntou do prazo e de quem recebe o aviso. Quem sabe responder?",
   "cena": {
    "servico_local": "",
    "favor_pessoa": "",
@@ -2640,7 +2640,7 @@
   "linha": 36,
   "hora": "12:00",
   "quem": "Dona Nair",
-  "fala": "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar.",
+  "fala": "Gostou de alguma coisa ou tá só de olho, meu bem? Senta aí. Tem uma cadeira que ninguém quis carregar.",
   "cena": {
    "feira_coisas": "feira_porta_retrato feira_luminaria feira_radio feira_caixa_costura feira_caderno_receitas feira_camera feira_mesa",
    "bg": "feira_mesa",
@@ -2977,7 +2977,7 @@
   "linha": 110,
   "hora": "18:35",
   "quem": "Joice",
-  "fala": "‘O campus que ninguém vê’? Tem alguém que consertou esse banco.",
+  "fala": "‘O campus que ninguém vê’? Tem gente que passa aqui todo dia.",
   "cena": {
    "bg": "campus_sala_noite",
    "servico_local": "",
@@ -4149,7 +4149,7 @@
   "linha": 45,
   "hora": "13:50",
   "quem": "César",
-  "fala": "Oi! Que bom ter você aqui! Sou apaixonado por desafios de teste e validação. Não se assuste se me ver codando e automatizando até o café!",
+  "fala": "Oi! Que bom ter você aqui! Adoro um teste difícil. Não se assuste se me vir automatizando até o café!",
   "cena": {
    "developer_requirements": "enthusiastic",
    "bg": "escritorio_interior_tarde",
@@ -4216,7 +4216,7 @@
   "linha": 24,
   "hora": "14:44",
   "quem": "Emily",
-  "fala": "Agora que estamos completos, gostaria de explicar o ciclo de desenvolvimento que vamos seguir neste projeto.",
+  "fala": "Pronto, chegou todo mundo. Vamos ver como a gente vai tocar o projeto.",
   "cena": {
    "developer_ai": "mesa positive",
    "developer_requirements": "enthusiastic",
@@ -4658,7 +4658,7 @@
   "linha": 97,
   "hora": "14:46",
   "quem": "Lucas",
-  "fala": "Falando em crescer, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!",
+  "fala": "E aí, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!",
   "cena": {
    "developer_ai": "cafe positive",
    "developer_test": "cafe thinking",
@@ -4872,7 +4872,7 @@
   "linha": 53,
   "hora": "13:24",
   "quem": "Joseph",
-  "fala": "Sabia que você ia vir pra cá! Bom ter alguém que gosta de arquitetura no time.",
+  "fala": "Sabia que você ia sentar aqui! Tem algum padrão de arquitetura que você curte mais?",
   "cena": {
    "developer_project": "thinking",
    "bg": "refeitorio_tarde_perto",
@@ -4912,7 +4912,7 @@
   "linha": 13,
   "hora": "14:00",
   "quem": "Emily",
-  "fala": "Agora é hora de revisar cada requisito com rigor. Antes de documentar, vamos aplicar uma inspeção: identificar informação ausente, ambígua ou estranha. É isso que separa um requisito robusto de um retrabalho futuro!",
+  "fala": "Antes de fechar o documento, vamos inspecionar os requisitos. O que ficou sem resposta? O que dá pra ler de dois jeitos? Tem coisa que parece fora do lugar?",
   "cena": {
    "developer_requirements": "thinking",
    "planos_sombra": "p540_1304",
@@ -5313,7 +5313,7 @@
   "linha": 128,
   "hora": "09:08",
   "quem": "Emily",
-  "fala": "Isso! As duas vagas foram para o que as doutoras pediram primeiro. Ninguém perde histórico no plantão e a HAD sai pronta.",
+  "fala": "Isso! Uma vaga pro autosave do histórico, outra pro cálculo da HAD. Se faltar resposta, o sistema avisa.",
   "cena": {
    "planos_sombra": "p730_905 p1290_1340",
    "developer_management": "serious",
@@ -5363,7 +5363,7 @@
   "linha": 110,
   "hora": "15:13",
   "quem": "Daiana",
-  "fala": "Ótimo! Sempre recomendo ler sobre as métricas ISO/IEC 25010: manutenibilidade, funcionalidade, usabilidade, eficiência, confiabilidade, portabilidade e segurança.",
+  "fala": "Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade.",
   "cena": {
    "planos_sombra": "p1120_1222",
    "bg": "escritorio_interior_tarde_ocupado",
@@ -5671,7 +5671,7 @@
   "linha": 98,
   "hora": "12:50",
   "quem": "Lucas",
-  "fala": "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
+  "fala": "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
   "cena": {
    "developer_ai": "cafe positive",
    "bg": "empresa_cafe_tarde_balcao"
@@ -5722,7 +5722,7 @@
   "linha": 226,
   "hora": "13:38",
   "quem": "Robert",
-  "fala": "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda.",
+  "fala": "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto.",
   "cena": {
    "planos_sombra": "p340_1468 p640_1194 p880_1112 p1110_1167 p1450_1441",
    "bg": "escritorio_interior_tarde_ocupado",
@@ -6684,7 +6684,7 @@
   "linha": 13,
   "hora": "19:10",
   "quem": null,
-  "fala": "Sexta à noite. Em casa, você lembra de uma frase da Lorena: \"dá para testar e passar com o total errado\".",
+  "fala": "Sexta à noite. Em casa, você volta ao RF05. Dá para passar no teste de exclusão e deixar o total errado.",
   "cena": {
    "bg": "quarto_noite"
   },
@@ -7134,7 +7134,7 @@
   "linha": 204,
   "hora": "16:10",
   "quem": null,
-  "fala": "Na lista de pedidos aparece uma linha nova: \"Avisar quando a bolsa cair. Pedido de 212 pessoas\".",
+  "fala": "Na lista de pedidos, você lê: \"Aviso da bolsa. 212 inscrições no protótipo\".",
   "cena": {
    "bg": "startup_coworking_manha",
    "planos_sombra": "p600_1100 p990_1111",

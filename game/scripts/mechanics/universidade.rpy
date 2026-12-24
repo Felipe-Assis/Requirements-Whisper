@@ -84,7 +84,7 @@ init python:
                 c = universidade_ia_conferencia(a["uso"])
                 ultimo = c["posicoes_urgentes"][-1]
                 if c["minutos_alarmes"]:
-                    return __("Pela {s}, o último urgente sai em {p}º, após {m} min; os alarmes custam {f} min.").format(
+                    return __("Pela {s}, o último chamado urgente é conferido em {p}º, depois de {m} min. Os alarmes falsos tomam {f} min.").format(
                         s=a["uso"].upper(), p=ultimo, m=c["minutos_ultimo_urgente"], f=c["minutos_alarmes"])
                 return __("Pela {s}, o último urgente só é conferido em {p}º, depois de {m} min.").format(
                     s=a["uso"].upper(), p=ultimo, m=c["minutos_ultimo_urgente"])

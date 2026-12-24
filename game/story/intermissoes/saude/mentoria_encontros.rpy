@@ -31,7 +31,7 @@ label im_saude_mentoria_1:
     show doutora_2 serious at clinica_enquadramento(right_zoom)
     doutora_2 "O problema é depois. Com duas em branco, o escore não fecha. Eu não sei se ele está no limite ou longe dele."
     doutora_2 "E o papel não me avisa de nada. Daqui a três meses, alguém pega essa folha e acha que o escore é baixo, quando na verdade está faltando resposta."
-    "{i}Você anota no notebook, sem nome: 'paciente novo pulou 2 perguntas da HAD por vergonha; escore incompleto não é escore baixo'.{/i}"
+    "{i}Você anota no notebook, sem nome: '2 perguntas da HAD em branco. Marcar como incompleta. Escore baixo é outra coisa'.{/i}"
     doutora_2 "Isso. Anota o que aconteceu, não quem. Ele confiou em deixar você na sala."
     $ cam25_foco(0.5, 0.32, 1.18)
     "{i}E percebe uma coisa que a entrevista não contou: o usuário pula, hesita, contorna. Ninguém descreve isso quando fala do próprio trabalho, porque nem nota que faz.{/i}"
@@ -69,7 +69,7 @@ label im_saude_mentoria_2:
     doutora_2 "Viu o que eu fiz com as fichas?"
     "{i}Você diz que ela passou quase tanto tempo procurando números quanto conversando com ele.{/i}"
     doutora_2 "Exato. E olha que ele é organizado e veio em todos os retornos."
-    doutora_2 "Recaída não é fracasso, é dado. O sistema precisa me mostrar a história, não só a última foto."
+    doutora_2 "O Seu Ivo teve uma recaída. Isso não apaga o que ele já conseguiu. Se eu só vir o número de hoje, como é que eu vou comparar?"
     "{i}Você pergunta se um gráfico da evolução do consumo resolveria.{/i}"
     doutora_2 "Gráfico fica bonito em relatório. Aqui eu preciso de outra coisa: abrir a ficha e ver, numa linha, o que mudou desde a última consulta."
     doutora_2 "Cigarro, estágio, remédio, o que aconteceu na vida. O resto eu converso."
@@ -172,7 +172,7 @@ label im_saude_mentoria_4:
     doutora_2 "Quando eu digito, eu paro de perguntar. Quando eu paro de perguntar, ele para de contar."
     doutora_2 "Cada minuto que eu olho a tela é um minuto que eu não olho para ele. E é olhando que eu percebo quando alguém está para desistir."
     "{i}Você percebe o que tem nas mãos: não uma opinião sobre o sistema, mas um número. 'O cadastro é lento' qualquer um diz. 'Seis de quinze minutos na tela' dá para medir de novo depois.{/i}"
-    "{i}E lembra de uma das reescritas da semana dos casos de uso: registrar um retorno sem mudanças em até três minutos. Agora dá para conferir se o número faz sentido.{/i}"
+    "{i}Você lembra dos três minutos para registrar um retorno sem mudanças. Falta cronometrar só essa parte.{/i}"
     doutora_2 "Faz isso de novo quando o sistema novo estiver no ar? Quero ver esse seis virar três."
     $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Você anota: tempo de tarefa medido antes. Medir depois do mesmo jeito, com a mesma médica e o mesmo tipo de consulta.{/i}"

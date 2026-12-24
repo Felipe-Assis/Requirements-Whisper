@@ -155,7 +155,7 @@ label co_01_chegada:
             $ add_friendship_point("co_legado", 1)
             show co_legado thinking at planos_posicao(center_zoom)
             with dissolve
-            co_legado "Isso aí tem história. Em 2008 o SGC rodava num servidor bege que a gente chamava de Tia Neide. Fazia barulho de liquidificador."
+            co_legado "Isso aí tem história. Em 2008 o SGC rodava num servidor bege que depois a gente apelidou de Tia Neide. Fazia barulho de liquidificador."
             co_legado "No dia do lançamento, às dez da manhã, a central já tinha aberto quinhentos chamados. A Tia Neide esquentou tanto que eu levei um ventilador de casa."
             co_legado "Por que Tia Neide? Não pergunte. Essa história fica para quando você tiver crachá definitivo."
             hide co_legado

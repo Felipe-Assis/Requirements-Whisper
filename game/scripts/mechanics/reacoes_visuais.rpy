@@ -39,7 +39,7 @@ label vn_reacao_saude:
     "{i}[NOME_DEVELOPER_REQUIREMENTS] gira o notebook para você. [NOME_DEVELOPER_QUALITY] acompanha a frase e confirma com a cabeça.{/i}"
     show developer_quality positive
     with None
-    "{i}Agora eu consigo enxergar a entrada e o resultado na mesma frase. É por aí que alguém vai conferir o cálculo.{/i}"
+    "{i}Aqui dá para ver o que entra no cálculo e qual resultado tem que sair. Já dá para montar um teste.{/i}"
     hide screen vn_folha
     hide screen vn_sinal_releitura
     with vn_reacao_suave

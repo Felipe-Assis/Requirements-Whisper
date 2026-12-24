@@ -56,7 +56,7 @@ label im_saude_s4_conversar_doutora_1:
     doutora_1 "[player_name]. Pode sentar. Só não mexe nessa pilha, que ela está em ordem. Na minha ordem."
     doutora_1 "Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Não foi o melhor momento."
     if s14_acordo_escopo == "base_primeiro":
-        doutora_1 "Fiquei chateada, confesso. Mas pensei à noite e o autosave é mais urgente mesmo. A [NOME_DOUTORA_2] perde histórico toda semana."
+        doutora_1 "Fiquei chateada, confesso. Mas pensei à noite e o autosave é mais urgente mesmo. A [NOME_DOUTORA_2] perde formulário toda semana."
     elif s14_acordo_escopo == "investigar_agora":
         doutora_1 "Obrigada por não prometer o que ninguém sabia se dava. Prefiro esperar uns dias pela investigação a descobrir o problema na véspera."
     else:

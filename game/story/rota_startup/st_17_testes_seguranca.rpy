@@ -26,7 +26,7 @@ label st_17_testes_seguranca:
         if st_oficina_gastos.get("concluido") and st_gastos_pronto():
             st_qualidade "O rastro da sua bancada continua válido: cancelar, confirmar por ID e desfazer. Ele cobre a amostra; hoje ampliamos para rede, carga e segurança."
         else:
-            st_qualidade "Anotei a pendência da sua bancada de exclusão. Antes de dizer que ela passou, precisamos repetir os três casos na revisão atual. Isso fica separado dos testes do PR."
+            st_qualidade "Anotei o que falta na sua bancada de exclusão. Tem que rodar os três casos nessa versão antes de dizer que passou. Os testes do PR ficam à parte."
     if energia_cansaco():
         st_qualidade "Oxe, cansaço dá pra ver de longe. Primeiro: água. Segundo: começamos pelo que é rápido. Terceiro: ninguém fica depois das seis."
     show st_qualidade sentada at st_lugar("lado")
@@ -36,8 +36,8 @@ label st_17_testes_seguranca:
     st_qualidade "Terceiro, o topo: poucos testes de ponta a ponta no celular. São lentos e quebram à toa, então ficam só os caminhos que não podem falhar."
     st_qualidade "Fora do triângulo, mas na lista: teste exploratório em modo avião, leitor de tela no botão Excluir e um teste de carga."
     if rast_lacuna_achada("st_rast_exclusao"):
-        st_qualidade "E o teste do C4, o total depois da sincronização, que você achou sem teste no quadro. Escrevo à tarde, depois do exploratório."
-    st_qualidade "Esse último é seu. Quarta que vem o semestre começa e os calouros chegam. Como a gente testa o pico?"
+        st_qualidade "E o C4, que você achou no quadro? Falta testar o total depois da sincronização. Escrevo à tarde, depois do exploratório."
+    st_qualidade "O teste de carga é seu. Quarta que vem o semestre começa e os calouros chegam. Como a gente testa o pico?"
     call pista_lembrar("st_p_conexoes") from _pl_st17_carga
 
     menu (tipo="trabalho", questao="st_d17_carga"):
@@ -257,7 +257,7 @@ label st_17_testes_seguranca:
             $ add_friendship_point("st_qualidade", 0.5)
             "{i}A Lorena tinha acabado de escrever o teste do C4. Ele falha em três segundos, sempre no mesmo passo: a sincronização termina e a tela do total não fica sabendo.{/i}"
             "{i}Às 16h, o total sobe na hora e o teste fica verde. Ele fica no conjunto de testes de vez.{/i}"
-            st_qualidade "Critério com teste é bug com endereço. Sobrou a tarde pro leitor de tela."
+            st_qualidade "Se esse bug voltar, o teste pega. Sobrou a tarde pro leitor de tela."
             $ set_time(18, 30)
 
         "Peço os logs ao Otávio e conferimos também o relatório de falhas que mandava o e-mail" (tipo="pista") if pista_tem("st_p_logs"):

@@ -42,7 +42,7 @@ label scene_17_tarde_estudos_tecnicos:
             $ acertos_quiz += 1
             "Exato! Revisão colaborativa aumenta a qualidade."
         "Adicionar comentários bonitos no código.":
-            "Nem sempre... O foco é melhorar o entendimento e a segurança."
+            "No code review, outra pessoa lê o que mudou e aponta o que precisa de ajuste. Comentário pode fazer parte disso."
         "Testar a performance do sistema.":
             "Não exatamente! Isso é importante, mas não é code review."
 
@@ -58,12 +58,12 @@ label scene_17_tarde_estudos_tecnicos:
                     $ acertos_extra += 1
                     "Correto! TDD orienta o desenvolvimento pela validação constante."
                 "Testar apenas depois de tudo pronto.":
-                    "Errado! O ideal é testar o tempo todo."
+                    "Errado! No TDD, primeiro você escreve o teste. Depois, o código pra passar nele."
                 "É um relatório de bugs.":
                     "Não, TDD é uma prática de programação orientada a testes."
 
             menu (tipo="trabalho", questao="scene_17_tarde_estudos_tecnicos_questao_4"):
-                "Qual métrica mede a facilidade de manter o software ao longo do tempo?"
+                "Qual característica de qualidade diz quão fácil é manter o software com o tempo?"
                 "Manutenibilidade." (ajuda=True, orientacao=_("Manutenibilidade trata do esforço para compreender, corrigir e evoluir o software. Eficiência mede uso de recursos; portabilidade trata da mudança de ambiente.")):
                     $ acertos_extra += 1
                     "Correto! Manutenibilidade está entre os fatores de qualidade ISO."
@@ -107,7 +107,7 @@ label scene_17_tarde_estudos_tecnicos:
         "Gostaria de aprofundar algum tema?"
         "Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software.":
             show developer_quality positive at sa_lugar(right_zoom)
-            developer_quality "Ótimo! Sempre recomendo ler sobre as métricas ISO/IEC 25010: manutenibilidade, funcionalidade, usabilidade, eficiência, confiabilidade, portabilidade e segurança."
+            developer_quality "Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade."
             developer_quality "Se quiser, tenho um template de checklist para revisar requisitos e código. Vou te enviar por e-mail!"
             $ add_friendship_point("developer_quality", 1)
             $ inventario.append("checklist_qualidade")

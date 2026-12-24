@@ -278,7 +278,7 @@
    "speaker": "favor_sergio",
    "character": "favor_sergio",
    "emote": "frustracao",
-   "text": "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. A página diz que tem. Ela diz muita coisa. Era pequena quando chegou.",
+   "text": "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. Também, olha a página. Até parece que tenho duas.",
    "reason": "Página promete peça que já não existe ('irmã gêmea')."
   },
   {
@@ -466,7 +466,7 @@
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "surpresa",
-   "text": "Dá para testar e passar com o total errado. É exatamente o problema que a Bia contou.",
+   "text": "Dá para testar e passar com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou.",
    "reason": "Percebe que o teste pode passar com o total errado."
   },
   {
@@ -706,7 +706,7 @@
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "alegria",
-   "text": "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda.",
+   "text": "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto.",
    "reason": "Anuncia o deploy concluído."
   }
  ]

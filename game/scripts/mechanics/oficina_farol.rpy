@@ -254,9 +254,9 @@ label co_oficina_resolucao:
     if co_farol_testes_prontos():
         co_dev "Os quatro casos desta versão passaram. A alteração ficou no chamado escolhido e a RN-07 ganhou texto e autor sistema. Vou anexar esse ensaio para a Ingrid."
     elif not co_farol_reproduzido:
-        co_dev "Guardei os resultados que você tem. Falta executar o fechamento antigo para comparar; o anexo conserva essa pendência e os casos que ainda faltarem. A revisão do PR continua agora."
+        co_dev "Guardei os resultados. Falta rodar o fechamento antigo pra comparar. Vou anotar isso e os outros casos que faltam no anexo. Agora vamos pro PR."
     else:
-        co_dev "Guardei o que você executou. Ainda há casos sem comprovação nesta versão; o anexo vai mostrar a pendência. A revisão do PR continua agora."
+        co_dev "Guardei os testes que você rodou. Vou pôr no anexo o que falta testar nessa versão. Agora vamos pro PR."
     return
 
 label co_oficina_perfis:
@@ -272,7 +272,7 @@ label co_oficina_perfis:
     window auto
     $ rw_audio_activity = rw_audio_activity_before
     if all(co_farol_testes.get(caso) == "passou" for caso, titulo in CO_FAROL_PERFIS):
-        co_qualidade "Nesta versão, as três tentativas foram negadas na operação e registradas. Isso é evidência da bancada; a regressão da RFC ainda tem seu próprio roteiro."
+        co_qualidade "Barrado nas três, e as três ficaram no registro. Mas isso é aqui na bancada. A regressão da RFC ainda tem o roteiro dela."
     else:
         co_qualidade "A bancada ainda tem uma permissão sem prova ou permitida indevidamente. Registrei isso no anexo. Vamos continuar a revisão da RFC."
     return
@@ -292,5 +292,5 @@ label co_oficina_reabertura:
         co_solicitante "Voltou Em atendimento, e a solução anterior ficou guardada. Agora a central tem o motivo para investigar."
         co_supervisora "É o retorno de uso que eu preciso. Guardar o relato não significa que alguém já corrigiu a VPN. A equipe vai conferir com você."
     else:
-        co_supervisora "A amostra ficou sem reabertura registrada. O relato do uso continua no roteiro; o anexo vai mostrar o que ainda falta ensaiar."
+        co_supervisora "Dessa vez nenhum chamado foi reaberto. O que o [NOME_CO_SOLICITANTE] contou fica no roteiro, e no anexo a gente vê o que falta testar."
     return

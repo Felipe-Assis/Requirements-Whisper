@@ -128,7 +128,7 @@ label st_13_arquitetura:
     $ cam25_foco(0.28, 0.45, 1.10, t=2.0)
     "{i}Otávio apaga metade do quadro e desenha quatro caixas. Em cima de cada uma, um nome: Estudante, Gasto, Categoria, Consentimento.{/i}"
     show st_techlead thinking at st_lugar("vidro")
-    st_techlead "Agora os dados. O Gasto tem o id que nasce no celular, o valor, a data, a categoria, a origem, que pode ser manual ou banco, quando foi criado e quando foi excluído."
+    st_techlead "Agora os dados. Cada Gasto tem o id que nasce no celular, o valor, a data e a categoria. A gente guarda também a origem, manual ou banco, e as datas de criação e de exclusão."
     $ cam25_sai()
     st_techlead "Antes de seguir, uma pergunta que parece boba. Como a gente guarda o valor?"
 
@@ -265,7 +265,7 @@ label st_13_negociacao:
         st_ceo "Então no demo day eu mostro a Bia confiando no total e o consentimento como próximo passo. Gostei. Dá pra contar essa história."
     else:
         st_ceo "Então o Otávio me traz uma resposta em uma semana e eu ajusto a conversa com o fundo. Combinado."
-    st_ceo "E, [player_name]: se eu estiver pedindo coisa demais, me fala com o impacto, como hoje. Eu escuto."
+    st_ceo "E, [player_name], se eu estiver pedindo coisa demais, me mostra o que vai atrasar, como hoje. Eu escuto."
 
     $ registrar("st_reg_mudanca")
 

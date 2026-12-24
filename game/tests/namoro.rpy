@@ -263,7 +263,7 @@ testsuite namoro:
         click id "encontro_mandar"
         pause until not screen "encontro_convite"
         advance until screen "choice" timeout 30
-        click "Desculpa. Eu prometi e não voltei."
+        click "Desculpa por ter deixado isso no ar."
         advance until screen "choice" timeout 30
         click "Olhar só para ela"
         advance until screen "choice" timeout 30
@@ -390,7 +390,7 @@ testsuite namoro:
         else:
             click "Pode pensar. Eu espero."
             advance until screen "choice" timeout 30
-            click "Desculpa. Eu prometi e não voltei."
+            click "Desculpa por ter deixado isso no ar."
         advance until screen "choice" timeout 30
         assert eval ("versoes_joice" in encontro_reparadas) == (caso == "esquecido")
         click "Olhar só para ela"
@@ -855,7 +855,7 @@ testsuite namoro_lugares:
         run Jump("rw_namoro_encontro")
         advance until screen "choice" timeout 30
         click id "choice_opcao_0"
-        advance until eval any("prometi e não voltei" in c for c in rw_namoro_menu()) timeout 30
+        advance until eval any("ter deixado isso no ar" in c for c in rw_namoro_menu()) timeout 30
         pause 0.3
         # Cada resposta cabe em uma linha; duas linhas subiriam a lista até o rosto.
         assert eval all(len(renpy.get_widget("choice", "choice_texto_%d" % i).get_layout().lines) == 1 for i in range(3))

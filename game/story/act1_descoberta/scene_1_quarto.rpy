@@ -129,16 +129,16 @@ label scene_1_quarto:
         call scene_1_quarto_vaga_legado from _scene_1_vaga_legado
     $ advance_minutes(4)
 
-    "Você anota todos os detalhes da vaga e finaliza a candidatura pelo notebook."
+    "Você anota os detalhes da vaga e manda a candidatura pelo notebook."
     play sound "audio/effects/computer_typing.ogg"
     $ advance_minutes(1)
 
     "Pouco depois, uma resposta chega à sua caixa de entrada."
     call convite_candidatura from _scene_1_convite
-    "Depois de ler, você sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio." id scene_1_quarto_a31140ae
+    "Você termina de ler o convite e começa a separar o que vai levar." id scene_1_quarto_a31140ae
     # Adicionando a mochila agora, como gesto simbólico de se preparar para sair
     show item mochila as mochila at objeto_detalhe
-    "Você pega sua mochila preferida, pronta para receber todos os itens essenciais."
+    "Você abre a sua mochila preferida."
     $ add_to_inventory("mochila")
     # Guia pulável pelas telas reais; pode ser revisto nas Preferências.
     call tutorial_guiado from _scene_1_guia
@@ -157,7 +157,7 @@ label scene_1_quarto:
     $ advance_minutes(2)
 
     stop music fadeout 1.5
-    "Tudo pronto. Agora é só sair a tempo para o convite." id scene_1_quarto_1cfa7337
+    "Tudo pronto. Agora é só sair no horário combinado." id scene_1_quarto_1cfa7337
     pause 0.8
     hide screen quarto_ambiente
     scene black with fade

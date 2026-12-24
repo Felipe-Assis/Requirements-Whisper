@@ -446,9 +446,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `st_05_entrevista` · linha 54 | [NOME_ST_ESTUDANTE], você pode contar a última vez em que o app te atrapalhou? | `st_decidir("st_d05_episodio", True)`; `add_friendship_point("st_estudante", 1)` |
 | `st_05_entrevista` · linha 59 | Qual funcionalidade você mais quer: modo escuro ou medalhas? | `st_decidir("st_d05_episodio", False)` |
-| `st_05_entrevista` · linha 66 | [NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu? | Resposta: st_estudante "Ah, isso eu conto. Foi semana passada." |
+| `st_05_entrevista` · linha 66 | [NOME_ST_ESTUDANTE], me conta a última vez em que o app te atrapalhou? | Resposta: st_estudante "Ah, isso eu conto. Foi semana passada." |
 | `st_05_entrevista` · linha 69 | Você usaria mais se a tela tivesse menos botões? | `st_decidir("st_d05_episodio", False)` |
-| `st_05_entrevista` · linha 76 | [NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu? | Resposta: st_estudante "Tá. Então deixa eu contar o que aconteceu semana passada." |
+| `st_05_entrevista` · linha 76 | [NOME_ST_ESTUDANTE], me conta a última vez em que o app te atrapalhou? | Resposta: st_estudante "Tá. Então deixa eu contar o que aconteceu semana passada." |
 | `st_05_entrevista` · linha 103 | Pergunto o que ela precisa conseguir fazer naquela situação. | `st_decidir("st_d05_ambiguidade", True)` |
 | `st_05_entrevista` · linha 109 | Anoto "o app deve ser fácil" e deixo o time decidir. | `st_decidir("st_d05_ambiguidade", False)` |
 | `st_05_entrevista` · linha 115 | O que precisa acontecer para o problema que você contou não se repetir? | Resposta: st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora." |
@@ -538,7 +538,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `st_06_classificacao` · linha 48 | Não funcional, porque é sobre a qualidade do total. | `st_decidir("st_d06_funcional", False)` |
 | `st_06_classificacao` · linha 54 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Funcional, então. Aí o teste é executar: excluir, confirmar e conferir se o gasto saiu e o total mudou." |
 | `st_06_classificacao` · linha 57 | Ideia a validar. | `st_decidir("st_d06_funcional", False)` |
-| `st_06_classificacao` · linha 63 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Funcional. Ideia a validar é para o que ninguém contou ainda. Esse a [NOME_ST_ESTUDANTE] contou com valor e tudo." |
+| `st_06_classificacao` · linha 63 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Funcional. A [NOME_ST_ESTUDANTE] contou o que aconteceu, com valor e tudo. Ideia a validar é pro que ninguém contou ainda." |
 | `st_06_classificacao` · linha 75 | Não funcional, e precisa de número: abrir em até 2 segundos em 95% das vezes, num celular de entrada com 4G. | `st_decidir("st_d06_nao_funcional", True)` |
 | `st_06_classificacao` · linha 80 | Funcional, porque fala da lista. | `st_decidir("st_d06_nao_funcional", False)` |
 | `st_06_classificacao` · linha 86 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Não funcional. E escreve o número junto: até 2 segundos em 95% das vezes, num celular de entrada com 4G. Sem número, não tem como medir." |
@@ -1778,7 +1778,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `st_18_lancamento` · linha 39 | Enviar às lojas com antecedência, liberar aos poucos (10%, depois 50%, depois 100%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista. | `st_decidir("st_d18_rollout", True)` |
+| `st_18_lancamento` · linha 39 | Com a 1.0 já enviada, esperar a aprovação das lojas. Ligar a exclusão nova por feature flag, aos poucos (10%, 50%, 100%), e acompanhar falhas e tempo de abertura da lista. | `st_decidir("st_d18_rollout", True)` |
 | `st_18_lancamento` · linha 45 | Liberar para 100% hoje à noite, de uma vez, para os números subirem antes do demo day. | `st_decidir("st_d18_rollout", False)` |
 | `st_18_lancamento` · linha 51 | Esperar o demo day passar para lançar com calma. | `st_decidir("st_d18_rollout", False)` |
 | `st_18_lancamento` · `if not st_d18_rollout` · linha 65 | Libero em etapas, com a novidade desligável e o painel aberto. | Resposta: st_mentora "Isso. Dez por cento hoje, metade amanhã, todo mundo na quarta cedo, se o painel deixar." |
@@ -1954,7 +1954,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
 | `im_startup_mentoria_2` · linha 97 | "O que você acha?" | Resposta: st_npc_rayane "Acho que é arrastando. Tô arrastando... não vai." |
-| `im_startup_mentoria_2` · linha 101 | Apontar o lugar certo na tela | Resposta: st_npc_rayane "Ah, tá. Pronto." |
+| `im_startup_mentoria_2` · linha 101 | Apontar para a tela | Resposta: st_npc_rayane "Aqui? Ah, tá. Vou tentar." |
 
 </details>
 
@@ -2386,7 +2386,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_startup_s4_conversar_st_ceo` · linha 56 | Ajudo a deixar o texto mais simples. | Resposta: "{i}Você troca “confiam na GranaGo para cuidar do dinheiro” por “mil estudantes já entraram na GranaGo”. Entrar é fato; confiar ainda precisa de número.{/i}" |
+| `im_startup_s4_conversar_st_ceo` · linha 56 | Ajudo a deixar o texto mais simples. | Resposta: "{i}Você corta a parte da confiança e deixa “mil estudantes se cadastraram na GranaGo”. É isso que o painel conta.{/i}" |
 | `im_startup_s4_conversar_st_ceo` · linha 59 | Pergunto quantos desses mil voltam a usar. | Resposta: st_ceo "Mil! ..." |
 
 </details>

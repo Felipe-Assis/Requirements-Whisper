@@ -19,10 +19,10 @@ translate english scene_11_almoco_equipe_628add2e:
     "{i}Você pega sua comida e pode escolher onde sentar.{/i}"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:33
-translate english scene_11_almoco_equipe_e0709c3e:
+translate english scene_11_almoco_equipe_bbde140d:
 
-    # developer_coding "Sabia que você ia vir pra cá! Bom ter alguém que gosta de arquitetura no time."
-    developer_coding "Sabia que você ia vir pra cá! Bom ter alguém que gosta de arquitetura no time."
+    # developer_coding "Sabia que você ia sentar aqui! Tem algum padrão de arquitetura que você curte mais?"
+    developer_coding "Sabia que você ia sentar aqui! Tem algum padrão de arquitetura que você curte mais?"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:35
 translate english scene_11_almoco_equipe_85a72038:
@@ -37,10 +37,10 @@ translate english scene_11_almoco_equipe_4ba203d9:
     developer_coding "Ótima escolha! Simplicidade e previsibilidade nunca decepcionam."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:46
-translate english scene_11_almoco_equipe_efc49ac0:
+translate english scene_11_almoco_equipe_39b2a22b:
 
-    # developer_project "MVC resolve muito! Mas gosto que você analisa as opções antes de decidir."
-    developer_project "MVC resolve muito! Mas gosto que você analisa as opções antes de decidir."
+    # developer_project "MVC resolve muita coisa! Só vale comparar com as outras opções antes de decidir."
+    developer_project "MVC resolve muita coisa! Só vale comparar com as outras opções antes de decidir."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:49
 translate english scene_11_almoco_equipe_edbf58a1:
@@ -151,10 +151,10 @@ translate english scene_11_almoco_equipe_dc26948f:
     developer_test "Café e risadas também ajudam no rendimento!"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:145
-translate english scene_11_almoco_equipe_cc246955:
+translate english scene_11_almoco_equipe_4cdf45c9:
 
-    # developer_quality "Senta aqui, [player_name]! Depois quero ver suas anotações de bugs, sei que são detalhadas!"
-    developer_quality "Senta aqui, [player_name]! Depois quero ver suas anotações de bugs, sei que são detalhadas!"
+    # developer_quality "Senta aqui, [player_name]! A gente tá contando os bugs mais estranhos que já pegou."
+    developer_quality "Senta aqui, [player_name]! A gente tá contando os bugs mais estranhos que já pegou."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:147
 translate english scene_11_almoco_equipe_7553a6af:
@@ -217,10 +217,10 @@ translate english scene_11_almoco_equipe_7836dc50:
     developer_requirements "Compartilhe esses exemplos no grupo depois, assim todos aprendem juntos."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:196
-translate english scene_11_almoco_equipe_4dc8033f:
+translate english scene_11_almoco_equipe_9e2eb012:
 
-    # developer_requirements "Lembrem de passar na sala depois! Se alguém tiver ideias que queira testar, a porta está aberta. Equipe colaborativa é tudo."
-    developer_requirements "Lembrem de passar na sala depois! Se alguém tiver ideias que queira testar, a porta está aberta. Equipe colaborativa é tudo."
+    # developer_requirements "Passem lá na sala depois! Se alguém quiser testar uma ideia, a porta tá aberta."
+    developer_requirements "Passem lá na sala depois! Se alguém quiser testar uma ideia, a porta tá aberta."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:198
 translate english scene_11_almoco_equipe_71c0e36c:

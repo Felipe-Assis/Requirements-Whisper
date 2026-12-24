@@ -25,22 +25,22 @@ translate english scene_2_escritorio_d94e3c95:
     "{i}Ela leva você até o meio da sala, entre computadores, quadros brancos e post-its.{/i}"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:35
-translate english scene_2_escritorio_631e25db:
+translate english scene_2_escritorio_d2cdf8d6:
 
-    # developer_requirements "Esse é o [NOME_DEVELOPER_TEST], nosso expert em testes!"
-    developer_requirements "Esse é o [NOME_DEVELOPER_TEST], nosso expert em testes!"
+    # developer_requirements "Esse é o [NOME_DEVELOPER_TEST], dos testes. Se tiver defeito, ele acha."
+    developer_requirements "Esse é o [NOME_DEVELOPER_TEST], dos testes. Se tiver defeito, ele acha."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:37
-translate english scene_2_escritorio_9016d278:
+translate english scene_2_escritorio_44d329aa:
 
-    # developer_requirements "Aqui temos o [NOME_DEVELOPER_CODING], referência em desenvolvimento backend."
-    developer_requirements "Aqui temos o [NOME_DEVELOPER_CODING], referência em desenvolvimento backend."
+    # developer_requirements "Esse é o [NOME_DEVELOPER_CODING]. Ele cuida do backend."
+    developer_requirements "Esse é o [NOME_DEVELOPER_CODING]. Ele cuida do backend."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:46
-translate english scene_2_escritorio_8ea38668:
+translate english scene_2_escritorio_0b1ddfd9:
 
-    # developer_coding "Prazer, sou criterioso com código limpo e funcionalidade bem feita. Você vai me ver bastante atento aos detalhes, principalmente nas integrações do sistema ByeByeFumo com o app móvel."
-    developer_coding "Prazer, sou criterioso com código limpo e funcionalidade bem feita. Você vai me ver bastante atento aos detalhes, principalmente nas integrações do sistema ByeByeFumo com o app móvel."
+    # developer_coding "Prazer! Eu sou meio chato com código limpo. Quando você pegar uma tarefa do ByeByeFumo, a gente revisa junto."
+    developer_coding "Prazer! Eu sou meio chato com código limpo. Quando você pegar uma tarefa do ByeByeFumo, a gente revisa junto."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:53
 translate english scene_2_escritorio_f9aefd61:
@@ -49,10 +49,10 @@ translate english scene_2_escritorio_f9aefd61:
     developer_requirements "Esse é o [NOME_DEVELOPER_MANAGEMENT], nosso gerente de projeto."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:55
-translate english scene_2_escritorio_b19c0e64:
+translate english scene_2_escritorio_e4da3218:
 
-    # developer_management "Olá! Pode contar comigo para alinhar prazos, organizar documentação e garantir que ninguém perca a daily!"
-    developer_management "Olá! Pode contar comigo para alinhar prazos, organizar documentação e garantir que ninguém perca a daily!"
+    # developer_management "Olá! Dúvida de prazo, documento sumido, fala comigo. E comigo por perto ninguém perde a daily!"
+    developer_management "Olá! Dúvida de prazo, documento sumido, fala comigo. E comigo por perto ninguém perde a daily!"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:63
 translate english scene_2_escritorio_cc8efd37:
@@ -103,16 +103,16 @@ translate english scene_2_escritorio_a933aa93:
     developer_security "Oi, eu cuido da segurança. A gente usa checklist, logs e criptografia pra proteger os seus dados e os dos pacientes."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:100
-translate english scene_2_escritorio_5bb61226:
+translate english scene_2_escritorio_11a07df2:
 
-    # developer_requirements "O time todo está animado com o projeto! Vamos desenvolver um sistema inovador para acompanhamento de pacientes, baseado nos formulários do NETT e focado em saúde pulmonar."
-    developer_requirements "O time todo está animado com o projeto! Vamos desenvolver um sistema inovador para acompanhamento de pacientes, baseado nos formulários do NETT e focado em saúde pulmonar."
+    # developer_requirements "O pessoal tá animado com esse projeto! É um sistema pra acompanhar pacientes de saúde pulmonar, e a gente vai partir dos formulários do NETT."
+    developer_requirements "O pessoal tá animado com esse projeto! É um sistema pra acompanhar pacientes de saúde pulmonar, e a gente vai partir dos formulários do NETT."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:101
-translate english scene_2_escritorio_e7c43069:
+translate english scene_2_escritorio_ab6cd9bd:
 
-    # developer_requirements "Logo você vai participar de reuniões e poderá dar sugestões. O segredo aqui é colaboração, curiosidade e organização!"
-    developer_requirements "Logo você vai participar de reuniões e poderá dar sugestões. O segredo aqui é colaboração, curiosidade e organização!"
+    # developer_requirements "Logo você vai participar das reuniões também. Se tiver alguma ideia, pode falar, viu?"
+    developer_requirements "Logo você vai participar das reuniões também. Se tiver alguma ideia, pode falar, viu?"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:105
 translate english scene_2_escritorio_abed9258:

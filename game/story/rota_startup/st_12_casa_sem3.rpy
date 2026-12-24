@@ -10,7 +10,7 @@ label st_12_casa_sem3:
         play music music_home_reflecting fadein 1.5
         scene bg quarto_noite
         with (fade if im_animacoes_ligadas() else None)
-        "{i}Sexta à noite. Em casa, você lembra de uma frase da Lorena: \"dá para testar e passar com o total errado\".{/i}"
+        "{i}Sexta à noite. Em casa, você volta ao RF05. Dá para passar no teste de exclusão e deixar o total errado.{/i}"
         "{i}Um requisito pode parecer certo, passar no teste e ainda assim deixar a Bia achando que perdeu dinheiro. Tudo depende do que está escrito.{/i}"
         $ advance_minutes(15)
         "{i}Você abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}"
@@ -23,7 +23,7 @@ label st_12_casa_sem3:
 
         "{i}Sexta à noite. O ônibus anda devagar pela praia de Botafogo, e as luzes dos prédios tremem no vidro.{/i}"
         $ cam25_foco(0.30, 0.40, 1.08, t=8.0, desfoque=0.8)
-        "{i}Uma frase da Lorena não sai da cabeça: \"dá para testar e passar com o total errado\".{/i}"
+        "{i}No ônibus, você volta ao RF05. Dá para passar no teste de exclusão e deixar o total errado.{/i}"
         "{i}Um requisito pode parecer certo, passar no teste e ainda assim deixar a Bia achando que perdeu dinheiro. Tudo depende do que está escrito.{/i}"
         $ cam25_sai(1.4)
         "{i}Quando o ônibus entra no túnel, você nem tenta lançar a passagem. Melhor esperar o sinal voltar. A Bia faz isso há meses.{/i}"
@@ -59,7 +59,7 @@ label st_12_casa_sem3:
                 call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita
                 $ st_sincronizar_escrita()
                 if st_escrita_concluida:
-                    "{i}Pronto. Com calma e sem ninguém olhando, as frases saíram mais fáceis do que na quarta.{/i}"
+                    "{i}Você salva o requisito e o critério para mostrar à Tainá.{/i}"
                     "{i}Uma dúvida fica: e se a Bia corrigir um gasto de um mês que já fechou? Você anota para perguntar na segunda.{/i}"
                 else:
                     "{i}Ainda não fechou, mas o rascunho está mais perto. Segunda você mostra para a Tainá do jeito que está.{/i}"

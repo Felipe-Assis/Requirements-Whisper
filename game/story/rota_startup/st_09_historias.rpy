@@ -27,7 +27,7 @@ label st_09_historias:
     show st_mobile neutral at st_lugar("vidro")
     with dissolve
     st_mobile "E é com eles que eu não invento moda. Bom dia, gente!"
-    st_mentora "Caso de uso completo, com fluxo principal e todos os desvios, a gente só escreve quando o fluxo tem muitos caminhos. Para excluir um gasto, história e critério dão conta."
+    st_mentora "Quando o fluxo tem muitos caminhos, a gente escreve o caso de uso completo, com os desvios. Pra excluir um gasto, a história e os critérios dão conta."
     $ advance_minutes(20)
 
     # Caça à ambiguidade (docs/design/intermissoes-startup.md, seção 7).
@@ -150,7 +150,7 @@ label st_09_historias:
         "O gasto some, mas o total só atualiza quando ela reabrir a tela.":
             $ st_decidir("st_d09_limite", False)
             show st_mentora serious at st_lugar("atras")
-            st_mentora "Cancelar é desistir. Se o gasto some mesmo assim, a confirmação vira enfeite. E o total desatualizado é a queixa número um das avaliações."
+            st_mentora "Cancelar é desistir. Se o gasto some mesmo assim, a confirmação vira enfeite. E o total errado é a queixa que mais apareceu nas avaliações."
             menu (tipo="trabalho", questao="st_d09_limite"):
                 "Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia." (ajuda=True, orientacao=_("Cancelar é diferente de confirmar a exclusão: o lançamento e o total devem permanecer iguais. Registrar esse caso e confirmá-lo com a estudante evita apagar dados quando ela desistir.")):
                     pass
@@ -176,7 +176,7 @@ label st_09_historias:
         "Manter a disposição atual.":
             pass
     $ _st_primeiro_modulo = ST_INTERFACE_MODULOS[st_interface_ordem[0]]
-    st_mentora "Vamos pedir duas coisas: achar o almoço e conferir o total. A tela começa por [_st_primeiro_modulo]. Isso é uma escolha para experimentar, não uma medida de facilidade."
+    st_mentora "Vamos pedir pra Bia achar o almoço e conferir o total. A tela abre em [_st_primeiro_modulo]. Vamos ver se ajuda?"
 
     show st_mobile sentado at st_lugar("digitando")
     st_mobile "Pergunta chata, mas alguém tem que fazer: e se ela excluir sem internet? No ônibus, no túnel?"

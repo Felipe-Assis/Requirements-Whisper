@@ -40,18 +40,18 @@ label scene_2_escritorio:
 
         # developer_test - animado/eficiente
         show developer_test enthusiastic at chegada_a(1120, 0.52)
-        developer_requirements "Esse é o [NOME_DEVELOPER_TEST], nosso expert em testes!"
+        developer_requirements "Esse é o [NOME_DEVELOPER_TEST], dos testes. Se tiver defeito, ele acha."
         $ add_contact("developer_test")
-        developer_test "Oi! Que bom ter você aqui! Sou apaixonado por desafios de teste e validação. Não se assuste se me ver codando e automatizando até o café!"
+        developer_test "Oi! Que bom ter você aqui! Adoro um teste difícil. Não se assuste se me vir automatizando até o café!"
         $ add_friendship_point("developer_test")
         pause 0.4
         hide developer_test with dissolve
 
         # developer_coding - experiente/sério
         show developer_coding serious at chegada_a(1010, 0.40)
-        developer_requirements "Aqui temos o [NOME_DEVELOPER_CODING], referência em desenvolvimento backend."
+        developer_requirements "Esse é o [NOME_DEVELOPER_CODING]. Ele cuida do backend."
         $ add_contact("developer_coding")
-        developer_coding "Prazer, sou criterioso com código limpo e funcionalidade bem feita. Você vai me ver bastante atento aos detalhes, principalmente nas integrações do sistema ByeByeFumo com o app móvel."
+        developer_coding "Prazer! Eu sou meio chato com código limpo. Quando você pegar uma tarefa do ByeByeFumo, a gente revisa junto."
         $ add_friendship_point("developer_coding")
         pause 0.4
         hide developer_coding with dissolve
@@ -60,7 +60,7 @@ label scene_2_escritorio:
         show developer_management thinking at chegada_a(1300, 0.70)
         developer_requirements "Esse é o [NOME_DEVELOPER_MANAGEMENT], nosso gerente de projeto."
         $ add_contact("developer_management")
-        developer_management "Olá! Pode contar comigo para alinhar prazos, organizar documentação e garantir que ninguém perca a daily!"
+        developer_management "Olá! Dúvida de prazo, documento sumido, fala comigo. E comigo por perto ninguém perde a daily!"
         $ add_friendship_point("developer_management")
         pause 0.4
         hide developer_management with dissolve
@@ -114,8 +114,8 @@ label scene_2_escritorio:
         $ cam25_foco(0.2, 0.5, z=1.08, t=0)
         with Dissolve(0.3)
         $ cam25_foco(0.8, 0.5, z=1.08, t=6.0, desfoque=3.0)
-        developer_requirements "O time todo está animado com o projeto! Vamos desenvolver um sistema inovador para acompanhamento de pacientes, baseado nos formulários do NETT e focado em saúde pulmonar."
-        developer_requirements "Logo você vai participar de reuniões e poderá dar sugestões. O segredo aqui é colaboração, curiosidade e organização!"
+        developer_requirements "O pessoal tá animado com esse projeto! É um sistema pra acompanhar pacientes de saúde pulmonar, e a gente vai partir dos formulários do NETT."
+        developer_requirements "Logo você vai participar das reuniões também. Se tiver alguma ideia, pode falar, viu?"
         $ advance_minutes(4)
         # De volta ao plano aberto: ela aponta o quadro e a estante.
         hide developer_quality

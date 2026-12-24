@@ -25,10 +25,10 @@ translate english scene_15_aniversario_surpresa_f41995c2:
     developer_ai "Se cada um trouxer um docinho, já vira festa! Alguém consegue buscar refrigerante?"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:17
-translate english scene_15_aniversario_surpresa_36c15a2f:
+translate english scene_15_aniversario_surpresa_9e25f8ae:
 
-    # "{i}Você decide assumir a liderança da surpresa. Pode escolher o que organizar:{/i}"
-    "{i}Você decide assumir a liderança da surpresa. Pode escolher o que organizar:{/i}"
+    # "{i}Você decide ajudar com a surpresa.{/i}"
+    "{i}Você decide ajudar com a surpresa.{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:25
 translate english scene_15_aniversario_surpresa_80875d3c:
@@ -37,10 +37,10 @@ translate english scene_15_aniversario_surpresa_80875d3c:
     developer_quality "Genial, [player_name]! Bolo é o mais importante, todo mundo vai adorar."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:32
-translate english scene_15_aniversario_surpresa_82727ea8:
+translate english scene_15_aniversario_surpresa_168b2fee:
 
-    # developer_ai "Gostei! Gente unida até no pix, festa colaborativa é sucesso."
-    developer_ai "Gostei! Gente unida até no pix, festa colaborativa é sucesso."
+    # developer_ai "Gostei! Até no Pix a equipe trabalha junto."
+    developer_ai "Gostei! Até no Pix a equipe trabalha junto."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:40
 translate english scene_15_aniversario_surpresa_63a0e290:

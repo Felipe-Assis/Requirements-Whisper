@@ -67,7 +67,7 @@ label im_saude_s3_estudar_sala_reunioes:
     "{i}Você explica: o cálculo da HAD soma pontos e devolve dois escores. Ele não precisa saber em que tabela a resposta está guardada.{/i}"
     "{i}Se um dia o banco mudar, o cálculo continua igual. E dá para testar o cálculo sem banco nenhum, só com as respostas.{/i}"
     show developer_requirements enthusiastic
-    developer_requirements "Ah. Então era isso a 'dependência circular'. Se o cálculo conhece a tabela e a tabela chama o cálculo, ninguém mexe em um sem quebrar o outro."
+    developer_requirements "Ah, tá. Então era isso a 'dependência circular'. Se o cálculo conhece a tabela e a tabela chama o cálculo, eu não mexo num sem quebrar o outro."
     developer_requirements "Escreve do jeito que você me explicou, com as escalas. Ficou melhor que o livro."
     hide developer_requirements
     "{i}Você resume tudo no notebook, com o exemplo da HAD no meio.{/i}"
@@ -98,7 +98,7 @@ label im_saude_s3_observar_ambulatorio:
             "{i}Você cronometra: onze minutos para refazer o que tinha levado quinze. Com a sala de espera cheia.{/i}"
     "{i}Quando o paciente sai, ela fecha a porta e se encosta nela.{/i}"
     doutora_2 "Viu? É disso que eu falava."
-    doutora_2 "Não é a internet que cai. Internet cai em qualquer lugar. É o sistema que não guarda nada até eu clicar em salvar, lá no fim."
+    doutora_2 "Internet cai em qualquer lugar. Só que aqui eu perco tudo se cair antes de eu clicar em salvar, lá no fim."
     "{i}No caderno, você escreve: 'Paciente A, consulta de retorno. A conexão caiu aos 15 minutos, o formulário se perdeu e foi refeito com o paciente esperando.'{/i}"
     $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Ela se inclina para ler.{/i}"

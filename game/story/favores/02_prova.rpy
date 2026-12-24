@@ -133,7 +133,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · fica entre você e Helena; não altera a avaliação do estágio.")), (_("Anotação de Helena"), favor_prova_anotacao(favor_historia_valor("prova", "resposta_1"), favor_historia_valor("prova", "resposta_2")))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_prova_folha("devolvida"), tema="prova")
         if favor_historia_valor("prova", "nota_original", 0) >= 10:
             # Com a nota cheia não há o que completar: oferecer a revisão seria prometer uma melhora que não existe.
-            favor_helena "Não sobrou ponto para completar. Suas duas respostas já mostram o que verificar e o que ainda falta confirmar."
+            favor_helena "Nota cheia, não sobrou ponto pra completar. As duas respostas já dizem o que conferir e o que falta confirmar."
         else:
             menu (tipo="conversa"):
                 "Completar a resposta com verificação e pergunta explícita":
@@ -146,7 +146,7 @@ label favor_historia_prova_cena(etapa="preparar"):
                     "{i}Na folha, a revisão fica ao lado da primeira: [fh_nota_antes] de 10 de um lado, 10 de 10 do outro. Nada foi apagado.{/i}"
                     $ renpy.hide("prova_folha")
                 "Guardar a primeira versão para pensar depois":
-                    favor_helena "Pode. Não precisa resolver tudo sentando aqui."
+                    favor_helena "Pode. Não precisa resolver tudo agora."
         $ favor_retornar("prova", "retorno")
         $ favor_concluir("prova", "entrega_e_devolutiva")
         call favor_historia_presente("prova", "folha_prova", _("Helena oferece a folha corrigida, com sua primeira resposta e a revisão, quando feita, ao lado."))
@@ -162,7 +162,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         elif favor_historia_valor("prova", "resposta_2") == "hipotese":
             favor_helena "Vamos pegar sua hipótese do fechamento. Quem poderia confirmar?"
         else:
-            favor_helena "Vamos pegar sua pergunta sobre o fechamento. Quem poderia responder?"
+            favor_helena "Você perguntou do prazo e de quem recebe o aviso. Quem sabe responder?"
         menu (tipo="conversa"):
             "Quem fecha a sala no fim do dia":
                 favor_helena "Boa, [player_name]. Essa pessoa sabe a hora sem olhar a regra."

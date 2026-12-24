@@ -28,7 +28,7 @@ testsuite preservacao_integracao:
         assert eval autopiloto.relatorio()["motivo"] == "ok"
         assert eval autopiloto.relatorio()["cenas_faltando"] == []
         assert eval any(c.startswith("Deixar para finalizar pela manhã") for l, c in autopiloto.relatorio()["escolhas"])
-        assert eval not any(c.startswith("Virar a noite") for l, c in autopiloto.relatorio()["escolhas"])
+        assert eval not any("terminar de madrugada" in c for l, c in autopiloto.relatorio()["escolhas"])
         assert eval "scene_18_2_codificacao_final" in autopiloto.ap.labels
         assert eval "mindfulness_dev" in inventario
         assert eval set(revisoes_realizadas) == {"função", "validação"}

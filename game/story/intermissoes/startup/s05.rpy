@@ -117,7 +117,7 @@ label im_startup_s5_ajudar_st_mobile:
     show st_mobile neutral at planos_posicao(left_zoom)
     st_mobile "Agora a fila. Olha só: o app marca o gasto como “enviando” e, se fecha no meio, nunca desmarca."
     "{i}Vocês escrevem juntos a correção: ao abrir, o app procura o que ficou preso e tenta de novo. Você fecha o app à força mais três vezes. O café sobe nas três.{/i}"
-    st_mobile "Fechou! Fila destravada. Trocadilho do dia: quem trava a fila é a fila."
+    st_mobile "Fechou! Agora pode fechar o app que a fila anda."
     hide st_mobile
     with dissolve
     return
@@ -175,7 +175,7 @@ label im_startup_s5_estudar_sala_vidro:
     "{i}O gráfico de retenção da manhã ainda está aberto no telão: uma linha só, de todo mundo, parada em 22%%.{/i}"
     "{i}Você exporta os dados e separa as pessoas pela semana em que entraram. Quem chegou com a festa dos mil ganha uma linha só dela.{/i}"
     "{i}As turmas antigas caem nas primeiras semanas e depois se firmam, baixas mas estáveis. A turma da festa só tem três dias e já caiu rápido: muita gente instalou na sexta e não lançou mais nada.{/i}"
-    "{i}No gráfico de cadastros, essa turma era só um pico bonito. Separada, ela mostra quem já foi embora.{/i}"
+    "{i}No gráfico de cadastros, essa turma era só aquele pico bonito. Separada, dá para ver quem já foi embora.{/i}"
     if energia_cansaco():
         "{i}Os números começam a dançar na tela. Você para, bebe água e confere a conta de novo, devagar. Ela fecha.{/i}"
     "{i}No canto da folha, você escreve a regra antes de esquecer: primeiro defina a ação que importa e a janela. Depois, separe por quando a pessoa chegou.{/i}"
@@ -222,7 +222,7 @@ label im_startup_s5_conversar_st_estudante:
     $ cam25_sai(2.6)
     show st_estudante neutral at planos_posicao(left_zoom)
     st_estudante "Talvez seja por isso que eles vão me entender. Eu sei onde a gente se perde."
-    st_estudante "Vou começar pelo dinheiro. Derivada é quanto o saldo muda por dia. Todo mundo entende saldo."
+    st_estudante "Vou começar pelo dinheiro. Quanto o saldo caiu hoje? E se amanhã cair mais rápido? Pronto, já tão falando de derivada."
     hide st_estudante
     with dissolve
     return
@@ -254,7 +254,7 @@ label im_startup_s5_observar_bandejao:
     with dissolve
     $ cam25_sai(1.0)
     "{i}Ela tira uma caneta da mochila e escreve “café 3,50” no canto do caderno. Exatamente o que a Bia faz com o caderno de capa de flores.{/i}"
-    "{i}Você anota no seu caderno, com as palavras dela: “salvou ou não salvou?”. E embaixo, a sua leitura: falta um aviso de “salvo no celular, enviando”.{/i}"
+    "{i}Você anota “salvou ou não salvou?”. Logo embaixo: “salvo no celular, esperando conexão”.{/i}"
     "{i}Não é um bug. O app fez a coisa certa. Ele só não contou para ninguém.{/i}"
     hide st_npc_rayane
     return

@@ -31,7 +31,7 @@ label im_saude_s2_ajudar_developer_coding:
     developer_coding "Pensa em alguém que chega daqui a seis meses, numa sexta à tarde, sem ninguém por perto. Essa pessoa lê isso e faz o quê?"
     menu:
         "Tentar rodar o projeto do zero, seguindo só o que escreveu":
-            "{i}Você abre uma pasta vazia e segue o próprio texto. Trava na segunda linha: que dependências? Instaladas onde?{/i}"
+            "{i}Você abre uma pasta vazia e já trava no primeiro passo: que dependências? Instaladas onde?{/i}"
             developer_coding "Viu? Você escreveu de memória. E a memória pula justamente o passo que parece óbvio para quem já sabe."
         "Pedir para [NOME_DEVELOPER_CODING] rodar do zero enquanto você anota cada passo":
             "{i}Ele apaga a pasta, clona tudo de novo e vai devagar. Você anota cada passo, até o que parece bobo.{/i}"

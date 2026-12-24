@@ -133,22 +133,22 @@ translate english scene_1_quarto_7d20153b:
     "Talvez seja uma boa forma de entender a rotina e os processos de equipes grandes."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:131
-translate english scene_1_quarto_d4e9639c:
+translate english scene_1_quarto_cde42a2c:
 
-    # "Você anota todos os detalhes da vaga e finaliza a candidatura pelo notebook."
-    "Você anota todos os detalhes da vaga e finaliza a candidatura pelo notebook."
+    # "Você anota os detalhes da vaga e manda a candidatura pelo notebook."
+    "Você anota os detalhes da vaga e manda a candidatura pelo notebook."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:135
 translate english scene_1_quarto_a31140ae:
 
-    # "Depois de ler, você sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio."
-    "Depois de ler, você sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio."
+    # "Você termina de ler o convite e começa a separar o que vai levar."
+    "Você termina de ler o convite e começa a separar o que vai levar."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:138
-translate english scene_1_quarto_ed422a09:
+translate english scene_1_quarto_609a9abe:
 
-    # "Você pega sua mochila preferida, pronta para receber todos os itens essenciais."
-    "Você pega sua mochila preferida, pronta para receber todos os itens essenciais."
+    # "Você abre a sua mochila preferida."
+    "Você abre a sua mochila preferida."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:151
 translate english scene_1_quarto_33a1a6a3:
@@ -165,8 +165,8 @@ translate english scene_1_quarto_dfd7546f:
 # game/story/act1_descoberta/scene_1_quarto.rpy:165
 translate english scene_1_quarto_1cfa7337:
 
-    # "Tudo pronto. Agora é só sair a tempo para o convite."
-    "Tudo pronto. Agora é só sair a tempo para o convite."
+    # "Tudo pronto. Agora é só sair no horário combinado."
+    "Tudo pronto. Agora é só sair no horário combinado."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:168
 translate english scene_1_quarto_a20cefa7:

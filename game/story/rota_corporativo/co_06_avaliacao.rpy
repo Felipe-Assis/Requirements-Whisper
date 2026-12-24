@@ -107,7 +107,7 @@ label co_06_avaliacao:
         "Requisito funcional do Compasso.":
             $ co_erro("co_ok_class_restricao")
             show co_qualidade serious at corp_pos(1010, 0.62)
-            co_qualidade "Não descreve nada que o usuário faz. Limita como a gente pode construir. Funcional sem usuário é sinal de coluna errada."
+            co_qualidade "Isso limita onde a gente pode mexer. Consultar um chamado, por exemplo, é coisa que o Compasso faz. Aí sim vai na coluna funcional."
 
         "Desejo da equipe de qualidade.":
             $ co_erro("co_ok_class_restricao")
@@ -132,12 +132,12 @@ label co_06_avaliacao:
     $ corp_foco("co_mentora", 1.14)
     co_mentora "E o aviso pelo WhatsApp do [NOME_CO_SOLICITANTE]? Tem necessidade real por trás, mas ainda não sabemos custo nem regra."
     $ corp_foco("co_qualidade", 1.14)
-    co_qualidade "Desejo também. Registrado, sem data. Desejo não é lixo, é fila de espera."
+    co_qualidade "Desejo também. Anota aí. A gente volta nisso depois, sem marcar data."
 
     show quadro_corp colunas_4 at corp_tela
     with dissolve
     $ corp_foco(0.30, 1.16, t=2.0, y=0.4, desfoque=0)
-    co_qualidade "O motivo das colunas: cada tipo se verifica de um jeito. Funcional, com teste de função. Não funcional, com teste de carga."
+    co_qualidade "As colunas servem pra isto: cada tipo se confere de um jeito. Funcional, a gente testa se a consulta funciona. Não funcional, tipo os três segundos no pico, vai pro teste de carga."
     co_qualidade "Restrição, com revisão de arquitetura. Desejo, com conversa com quem pediu."
     $ cam25_sai()
     $ rw_audio_direct("social")
@@ -161,7 +161,7 @@ label co_06_avaliacao:
 
         "Classificação parece burocracia.":
             show co_qualidade thinking at corp_pos(1010, 0.62)
-            co_qualidade "Parece. Mas lembra do 3 s no pico? Na coluna errada, ninguém marca teste de carga. Cada coluna vira um tipo de teste."
+            co_qualidade "Parece. Mas lembra dos 3 s no pico? Se a gente põe esse item na coluna errada, o teste de carga nem entra no plano."
 
     $ co_registrar("co_reg_classificacao")
 

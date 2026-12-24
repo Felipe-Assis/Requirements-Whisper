@@ -30,7 +30,7 @@ label sa_oficina_cadastro:
     if sa_cadastro_provisorio_confirmado():
         developer_requirements "No fluxo alternativo que discutimos, o CPF pode ficar pendente. Nome, data de nascimento e nome da mãe continuam obrigatórios. Vamos conferir isso na cópia."
     else:
-        developer_requirements "A alternativa sem CPF ainda precisa de confirmação clínica. Deixe essa dúvida registrada; não invente uma regra só para o teste ficar verde."
+        developer_requirements "Ainda falta confirmar com a clínica se o CPF pode ficar em branco. Anota a dúvida. A gente não vai inventar regra só pro teste ficar verde."
     hide developer_requirements
     developer_coding "Você pode trocar a ordem das três etapas. Veja se a ficha chegou a ser gravada antes de uma recusa. Cada teste parte da mesma cópia."
     $ rw_audio_activity = True
@@ -44,11 +44,11 @@ label sa_oficina_cadastro:
         window auto
     $ rw_audio_activity = rw_audio_activity_before
     if sa_cadastro_pronto():
-        developer_test "Conferi seu rastro: cadastro novo entrou uma vez; os casos recusados preservaram as fichas anteriores. Essa evidência é da bancada. Os testes do módulo continuam no nosso checklist."
+        developer_test "Conferi o registro. A ficha nova entrou uma vez só, e as recusas não mexeram nas antigas. Mas isso foi na bancada. Os testes do módulo ainda tão na lista."
     elif any(r["indevida"] for r in sa_cadastro_resultados.values() if sa_cadastro_evidencia_atual(r)):
-        developer_test "Ficou uma ficha na cópia mesmo depois da recusa. Guardei a pendência: a ordem precisa ser revista antes de aprovar esse comportamento."
+        developer_test "O sistema recusou a ficha, mas ela ficou na cópia. Anotei onde foi gravada. Vamos rever a ordem dos passos."
     else:
-        developer_test "O ensaio ficou com pendências registradas. Podemos seguir a revisão do módulo e voltar a elas, sem tratar a bancada como entrega aprovada."
+        developer_test "Anotei o que ficou pendente no ensaio. Dá pra continuar revisando o módulo, mas a bancada ainda não passou."
     return
 
 label sa_cadastro_ajuda(reabrir=False):

@@ -348,7 +348,7 @@ cada uma com uma resposta dela, sem efeito além da fala. No fim ela te dá um c
 pessoa falou. Resumo você faz depois." Não vira item; é só fala.
 
 **Observar S8 "O sistema novo no ambulatório" (só cena, ~350, +0,5 Nathalia):** a [NOME_DOUTORA_2] usa o ByeByeFumo
-com um paciente de verdade. No canto da tela, "Salvo às 10:42". A HAD avisa "Faltam 2 respostas"; ela sorri. Um
+com um paciente de verdade. No canto da tela, "Salvo às 10:42". A HAD avisa "Falta 1 resposta"; ela sorri. Um
 atrito: o botão Cancelar fica colado no Salvar e ela quase clica errado. Você anota para a avaliação da tarde (é a
 mesma sugestão que aparece na `scene_21`). Fecho: "Na primeira semana você ouviu como deveria ser. Hoje viu como é."
 
@@ -420,7 +420,7 @@ efeito além da fala.
 | | 3 O guarda-chuva | Segura a pressão da diretoria do Instituto para o time não sentir. | "Prazo apertado eu negocio. Gente esgotada eu não consigo consertar." |
 | Daiana `developer_quality` | 1 Professora | Foi professora de matemática antes de QA; checklist é o jeito dela de ensinar. | "Checklist é aula para quem está com pressa." |
 | | 2 O pudim | Conta o melhor bug para ganhar o pudim: um sistema aceitou 30 de fevereiro por dois anos. | "Ninguém tinha escrito que não podia." |
-| | 3 Qualidade não é fase | Por que ela entra nas reuniões desde a entrevista. | "Qualidade não é a última etapa. É o jeito de fazer todas." |
+| | 3 Qualidade não é fase | Por que ela entra nas reuniões desde a entrevista. | "Hoje eu prefiro perguntar logo no começo, enquanto ainda dá pra mudar." |
 | Heitor `developer_project` | 1 O guardanapo | Desenha o modelo de dados num guardanapo, quase sem falar. | "Paciente tem muitos atendimentos. Atendimento tem um paciente. O resto é detalhe." |
 | | 2 Versionar o histórico | Por que prontuário não se sobrescreve: cada mudança é uma versão nova. | "Em prontuário, apagar é mentir sobre o passado." |
 | | 3 Falar pouco | Jogava xadrez; pensa antes de mexer. | "Cada palavra que eu digo numa reunião vira tarefa de alguém." |
@@ -514,7 +514,7 @@ Opções atuais ficam; o menu ganha `(tipo="trabalho")` e uma quarta opção:
             else:
                 developer_security "Então corrigir o perfil não basta. Se a recepção continuar com a senha da doutora, o histórico abre para a pessoa errada e a trilha registra a médica."
             developer_security "A correção tem duas partes: um login para cada pessoa da recepção, com agenda e cadastro, e uma conversa com a [NOME_DOUTORA_2] sobre senha emprestada."
-            "{i}Vocês escrevem juntos a mensagem para a [NOME_DOUTORA_2]: sem culpa, com o motivo. A correção passa a cobrir a causa, não só o sintoma.{/i}"
+            "{i}Vocês escrevem juntos para a [NOME_DOUTORA_2], sem culpar ninguém: cada pessoa da recepção vai ter login próprio, com agenda e cadastro.{/i}"
             $ add_friendship_point("developer_security", 0.5)
             hide developer_security
 ```
@@ -800,7 +800,7 @@ Só narrativa: `bugs_encontrados`, `vulnerabilidades` e `s19_pontos_maturidade` 
 ```renpy
     if rast_lacuna_achada("saude_rast_acesso"):
         show developer_test confident at right_zoom2
-        developer_test "Uma boa notícia no meio dos bugs: a recepção abrindo o histórico de saúde nem chegou até hoje. O teste do quadro falhou na pipeline semana passada e o [NOME_DEVELOPER_CODING] corrigiu no mesmo dia."
+        developer_test "Boa notícia! Lembra do teste do quadro? Pegou a recepção abrindo o histórico inteiro. O [NOME_DEVELOPER_CODING] corrigiu no mesmo dia."
         hide developer_test
     else:
         show developer_security serious at right_zoom
@@ -826,7 +826,7 @@ O menu seguinte ("falha crítica") recebe a opção da pista `saude_p_papeis` (4
 | Cena | Ponto exato | Linha | Efeito |
 |---|---|---|---|
 | `scene_12` | no bloco final, depois de `$ advance_minutes(18)` e antes de `"{i}Fim de tarde, sensação de dever cumprido...{/i}"` | `$ energia_gastar(1, _("especificação até a noite"))` | −1 |
-| `scene_18` | ao lado de `$ energia_diaria = 1` (opção "Virar a noite e entregar tudo ainda hoje.") | `$ energia_gastar(3, _("virou a noite"))` e `$ im_hora_extra_somar(60)` | −3 e −60 min na S7 |
+| `scene_18` | ao lado de `$ energia_diaria = 1` (opção "Continuar em casa e terminar de madrugada.") | `$ energia_gastar(3, _("virou a noite"))` e `$ im_hora_extra_somar(60)` | −3 e −60 min na S7 |
 | `scene_19` | depois do menu "Enfrenta dificuldade para corrigir uma falha crítica", antes do gancho da S7 | `$ energia_gastar(1, _("dia inteiro caçando bugs"))` | −1 |
 | `scene_20` | no bloco final, depois de `$ advance_minutes(29)` e antes de `"{i}Ao cair da noite, a equipe celebra...{/i}"` | `$ energia_gastar(2, _("dia de deploy"))` | −2 |
 

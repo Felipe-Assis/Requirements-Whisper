@@ -55,7 +55,7 @@ Joice: “Era aqui que eu queria que o olho chegasse. Onde o seu parou?”
 
 **Gancho:** `joice_semana_2`, ramo “Ficar um pouco sem discutir trabalho”, depois de `joice_escolha = pausa`; apenas café e casual_preto para a CG. Antecipar nesse ramo a chegada do café e ajustar a frase final para não fazê-lo chegar duas vezes. Nos outros ramos, chegada continua no final.
 
-Narrador: “O café chega. Joice vira o celular para baixo e testa o encosto com um movimento cauteloso.”
+Narrador: “O café chega. Joice vira o celular para baixo e se recosta devagar.”
 **Entrar `j7_casual_preto`.**
 Joice: “Essa cadeira é confortável ou a gente está com medo de levantar?”
 Narrador: “Ela se inclina um pouco, escuta o rangido e ri antes que você responda.”

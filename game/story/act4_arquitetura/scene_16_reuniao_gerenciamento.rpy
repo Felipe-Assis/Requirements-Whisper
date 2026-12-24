@@ -44,10 +44,10 @@ label scene_16_reuniao_gerenciamento:
             show developer_requirements serious at sa_lugar(right_zoom)
             developer_requirements "Ótima percepção! Melhor revisar tarefas pendentes e entender os gargalos antes que virem problema maior."
             show developer_management serious at sa_lugar(left_zoom)
-            developer_management "Podemos revisar entregáveis e negociar prazos, se necessário. Transparência é tudo."
+            developer_management "Vamos ver o que ainda falta entregar. Se alguma coisa não couber no prazo, a gente conversa sobre a data."
         "Sinto que tem muito retrabalho ou dúvida sobre o que priorizar.":
             show developer_requirements thinking at sa_lugar(right_zoom)
-            developer_requirements "Talvez falte clareza nos critérios de pronto. Podemos revisar juntos as definições de done?"
+            developer_requirements "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto."
             show developer_management serious at sa_lugar(left_zoom)
             developer_management "Se a documentação ou a comunicação não estiver clara, vale dedicar um tempo para alinhar tudo."
 
@@ -58,9 +58,9 @@ label scene_16_reuniao_gerenciamento:
         "Como você responde sobre o prazo?"
         "Sim, algumas tarefas estão demorando mais do que o previsto.":
             show developer_coding thinking at sa_lugar(right_zoom2)
-            developer_coding "A complexidade aumentou, vale dividir tarefas ou renegociar datas."
+            developer_coding "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas. Pra outras, acho que vamos ter de mudar a data."
             show developer_management thinking at sa_lugar(left_zoom)
-            developer_management "É papel da liderança escutar e ajustar expectativas. Vamos adaptar juntos."
+            developer_management "Me diz quais estão passando do prazo. A gente vê o que dá pra dividir e qual data precisa mudar."
         "Ainda está sob controle, mas precisamos de atenção redobrada.":
             show developer_ai positive at sa_lugar(left_zoom_2)
             developer_ai "Se quiserem, posso ajudar automatizando alertas de progresso ou pendências."
@@ -70,7 +70,7 @@ label scene_16_reuniao_gerenciamento:
             show developer_test enthusiastic at sa_lugar(right_zoom2)
             developer_test "Gosto desse espírito! Se quiserem me passar mais cenários de teste, eu topo."
             show developer_management serious at sa_lugar(left_zoom)
-            developer_management "Cuidado só para não sacrificar a qualidade pelo ritmo. Equilíbrio é o segredo."
+            developer_management "Só cuidado pra não encurtar tanto o prazo que falte tempo pra testar."
 
     # Limpa gerentes para nova rodada
     hide developer_management
@@ -125,11 +125,11 @@ label scene_16_reuniao_gerenciamento:
 
     if _return == 2:
         show developer_requirements mesa positive at sa_lugar(left_zoom)
-        developer_requirements "Isso! As duas vagas foram para o que as doutoras pediram primeiro. Ninguém perde histórico no plantão e a HAD sai pronta."
+        developer_requirements "Isso! Uma vaga pro autosave do histórico, outra pro cálculo da HAD. Se faltar resposta, o sistema avisa."
         developer_management "E o resto não some: fica no backlog, com o motivo anotado."
     elif _return == 1:
         show developer_requirements mesa serious at sa_lugar(left_zoom)
-        developer_requirements "Uma das dores confirmadas ficou de fora. Se a [NOME_DOUTORA_2] perder um histórico de novo, vai ser difícil explicar por que o extra entrou antes."
+        developer_requirements "Uma das duas ficou de fora. O que a gente diz pra [NOME_DOUTORA_2] quando ela perguntar por que o extra passou na frente?"
         developer_management "Extra pode ter valor, mas a vaga vai primeiro para o que já foi confirmado."
     else:
         show developer_requirements mesa serious at sa_lugar(left_zoom)
@@ -182,7 +182,7 @@ label scene_16_reuniao_gerenciamento:
     show developer_requirements positive at sa_lugar(left_zoom)
     show developer_management thinking at sa_lugar(right_zoom)
     $ cam25_foco(0.5, 0.36, 1.12, t=6.0)
-    developer_requirements "Gostei das ideias de hoje. Cronograma atualizado, riscos mapeados e time motivado."
+    developer_requirements "Fechamos o cronograma. Vou anotar o que entra primeiro e o que a gente combinou fazer se der problema."
     developer_management "Vamos manter esse ritmo. Se alguma coisa travar, me chama que eu vejo com quem a gente pode resolver."
     hide developer_management
     hide developer_requirements

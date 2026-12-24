@@ -56,7 +56,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `joice_apresentacao` · linha 10 | Ouvir a mensagem de [NOME_JOICE] | Resposta: joice "(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Escolhe pelo que vc quer conhecer, não só pelo nome bonito da vaga." |
+| `joice_apresentacao` · linha 10 | Ouvir a mensagem de [NOME_JOICE] | Resposta: joice "(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer." |
 | `joice_apresentacao` · linha 18 | Responder depois e continuar procurando as vagas | Resposta: "{i}Você deixa o áudio separado para ouvir com calma. O campus continua sendo um lugar para conversar quando houver tempo.{/i}" |
 | `joice_encontro` · `if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7)` · linha 91 | Aceitar combinar uma visita quando ela estiver em casa | `joice_convite_casa = True` |
 | `joice_encontro` · `if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7)` · linha 94 | Preferir os encontros no campus e no café | `joice_prefere_fora = True` |
@@ -74,32 +74,32 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `joice_semana_2` · linha 233 | Eu também precisava sentar. | Resposta: joice "Então fica. Não precisa inventar assunto." |
 | `joice_semana_3` · linha 263 | Oferecer ajuda para anotar os movimentos | `joice_escolha = "estudar"`; `favor_aceitar("concurso_joice")` |
 | `joice_semana_3` · linha 269 | Ouvir por que essa peça importa para ela | `joice_escolha = "ouvir"` |
-| `joice_semana_4` · linha 290 | Compartilhar uma situação concreta do estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_prazos_projeto` |
+| `joice_semana_4` · linha 290 | Falar de como foi a semana no estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_prazos_projeto` |
 | `joice_semana_4` · linha 293 | Admitir que hoje precisa só de companhia | `joice_escolha = "pausa"`; `joice_aproxima()`; `joice_escolha = "abraco"`; `joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"`; `campus_corte("quadro")`; `cam25_foco(0.51, 0.06, z=1.10, t=2.4, desfoque=6.0)`; `campus_corte("mesa")`; `joice_escolha = "companhia"` |
 | `joice_semana_4` · linha 299 | Aceitar um abraço | `joice_escolha = "abraco"`; `joice_de_pe = campus_na_mesa() and joice_roupa() == "campus"`; `campus_corte("quadro")`; `cam25_foco(0.51, 0.06, z=1.10, t=2.4, desfoque=6.0)`; `campus_corte("mesa")` |
 | `joice_semana_4` · linha 314 | Preferir só a companhia | `joice_escolha = "companhia"` |
 | `joice_semana_4` · linha 317 | Perguntar como ela escolheu o que adiar | `joice_escolha = "ouvir"` |
 | `joice_semana_5` · linha 351 | Ouvir a frustração dela | `joice_escolha = "ouvir"` |
-| `joice_semana_5` · linha 355 | Compartilhar uma preocupação, sem pedir que ela resolva | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_chuva_projeto` |
+| `joice_semana_5` · linha 355 | Falar do estágio sem pedir uma solução | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_chuva_projeto` |
 | `joice_semana_5` · linha 358 | Propor um intervalo sem assuntos de trabalho | `joice_escolha = "pausa"`; `joice_janela()`; `g1_escurece("j8_chuva")`; `joice_camera()`; `g1_escurece()` |
 | `joice_semana_5` · linha 376 | Serve para guardar preocupação. | Resposta: joice "Só se tiver fundo. Hoje eu trouxe bastante." |
 | `joice_semana_5` · linha 378 | Eu levaria um lanche. | Resposta: joice "Prioridade correta. A minha ia sair com fome e uma ideia ruim." |
 | `joice_semana_6` · linha 416 | Pedir que ela conte a decisão que deu mais trabalho | `joice_escolha = "ouvir"`; `g1_escurece("j9_casa_noite" if time_period() == "noite" else "j9_casa")`; `g1_escurece()` |
 | `joice_semana_6` · linha 431 | Guardar as duas lado a lado. | Resposta: joice "Sim. Não quero que pareça que comecei sabendo." |
 | `joice_semana_6` · linha 433 | Pedir que conte o que mudou no teste. | Resposta: joice "A costura puxava. No papel eu só via a forma; com movimento, vi o problema." |
-| `joice_semana_6` · linha 436 | Compartilhar uma revisão que você viveu no estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_revisao_projeto` |
+| `joice_semana_6` · linha 436 | Contar o que você precisou rever no estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_revisao_projeto` |
 | `joice_semana_6` · linha 445 | Uma calma | Resposta: joice "Boa. Hoje o dia já fez barulho demais." |
 | `joice_semana_6` · linha 448 | Uma para cantar junto | Resposta: joice "Então canta mesmo, hein? Eu começo errado, e você me corrige." |
 | `joice_semana_7` · linha 479 | Perguntar uma coisa que não tenha relação com trabalho | `joice_escolha = "passear"` |
 | `joice_semana_7` · linha 485 | Perto do mar, sem hora para voltar | Resposta: joice "Vou junto. Eu levo a canga, e você escolhe onde tem sombra." |
 | `joice_semana_7` · linha 487 | Em casa, sem ninguém me chamar | Resposta: joice "Também vale. Nesse dia eu nem mando mensagem. Mando no dia seguinte." |
 | `joice_semana_7` · linha 489 | Dizer que você gosta da companhia mesmo sem novidades | `joice_escolha = "pausa"` |
-| `joice_semana_7` · linha 493 | Contar uma experiência do estágio, depois perguntar se ela quer mudar de assunto | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_passeio_projeto` |
+| `joice_semana_7` · linha 493 | Falar do estágio e perguntar se ela quer mudar de assunto | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_passeio_projeto` |
 | `joice_semana_8` · linha 516 | Comemorar o trabalho dela e perguntar qual desenho ela vai guardar | `joice_escolha = "celebrar"` |
 | `joice_semana_8` · linha 519 | Contar uma experiência que ficou com você | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_celebracao_projeto` |
 | `joice_semana_8` · linha 522 | Dizer que ainda está organizando o que sente | `joice_escolha = "pausa"` |
 | `joice_compartilhar_projeto` · `if joice_previa is not None` · linha 554 | Mostrar uma cópia da interface | `call screen joice_previa_projeto(joice_previa)`; `joice_comentario = joice_previa_comentario(joice_previa)`; `return` |
-| `joice_compartilhar_projeto` · `if joice_previa is not None` · linha 567 | Contar uma experiência do estágio | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `joice_compartilhar_projeto` · `if joice_previa is not None` · linha 567 | Falar do estágio sem mostrar a tela | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `joice_compartilhar_projeto` · `if joice_fato is None` · linha 574 | Errar na frente de todo mundo | Resposta: joice "Esse eu conheço. Eu erro primeiro na frente do manequim, que não comenta." |
 | `joice_compartilhar_projeto` · `if joice_fato is None` · linha 576 | Não saber o que perguntar | Resposta: joice "Então pergunta isso: ‘o que eu devia estar perguntando?’ Já me salvou numa aula." |
 | `joice_compartilhar_projeto` · linha 592 | Dizer que eu não sabia | Resposta: joice "Eu ensaio essa frase no espelho. Na hora sai outra coisa." |
@@ -325,7 +325,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `joice_semana_5_noite` · `if not (plano_nome() or "").endswith("_noite")` · linha 11 | Ficar até a chuva passar (usa o resto da tarde) | `cam25_sai(0)`; `jc_espera_a_noite()`; `joice_sentar()`; `joice_sentar("sofa")`; `joice_camera()` |
+| `joice_semana_5_noite` · `if not (plano_nome() or "").endswith("_noite")` · linha 11 | Esperar a chuva aliviar aqui (usa o resto da tarde) | `cam25_sai(0)`; `jc_espera_a_noite()`; `joice_sentar()`; `joice_sentar("sofa")`; `joice_camera()` |
 | `joice_semana_5_noite` · `if not (plano_nome() or "").endswith("_noite")` · linha 23 | Ir embora antes que piore | `return` |
 | `joice_semana_5_noite` · linha 37 | Procurar uma vela com ela | `call jc_lanterna_jogo from _jc_joice_lanterna`; `jump joice_espera_a_luz` |
 | `joice_semana_5_noite` · linha 46 | Esperar a luz voltar no sofá | `jc_passa_tempo(20)`; `return` |
@@ -412,8 +412,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `joice_projeto_saude` · linha 153 | Ficar em casa hoje | `return` |
 | `joice_projeto_saude` · linha 182 | A idade, o bairro e a data ainda apontam para alguém | Resposta: developer_test "Isso. O nome sai e a pessoa fica." |
 | `joice_projeto_saude` · linha 184 | Daria para trocar o bairro também | Resposta: developer_test "E aí eu troco a idade, o trabalho, a data da consulta... Se esquecer um, ainda dá para achar a pessoa." |
-| `joice_projeto_saude` · linha 203 | Alguém que trocou de telefone três vezes | Resposta: developer_test "E qual dos três vale? Ninguém me disse. Anotado!" |
-| `joice_projeto_saude` · linha 206 | Alguém que veio com a neta e esqueceu o documento | Resposta: developer_test "Sem documento e com outra pessoa respondendo por ela. Dois casos. Anotado!" |
+| `joice_projeto_saude` · linha 203 | Alguém que trocou de telefone três vezes | Resposta: developer_test "E qual é o telefone atual? Ninguém me disse. Anotado!" |
+| `joice_projeto_saude` · linha 206 | Alguém que veio com a neta e esqueceu o documento | Resposta: developer_test "Sem documento. E veio com a neta. Dois casos. Anotado!" |
 | `joice_projeto_corporativo` · linha 236 | Descer para um café | Resposta: "{i}Você arruma a mochila e desce até o térreo.{/i}" |
 | `joice_projeto_corporativo` · linha 238 | Deixar para outro dia | `return` |
 | `joice_projeto_corporativo` · linha 269 | O que foi feito | Resposta: co_solicitante "Isso! Trocou cabo, escreve ‘troquei o cabo’." |

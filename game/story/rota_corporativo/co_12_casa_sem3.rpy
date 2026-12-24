@@ -29,9 +29,9 @@ label co_12_casa_sem3:
     if co_escrita_status == "rascunho":
         $ narrator(__("Requisito: ") + co_escrita_requisito)
         $ narrator(__("Critério: ") + co_escrita_criterio)
-        "{i}Algumas palavras você trocaria. Mas a ideia está lá: quem reabre, por quê, e o que a pessoa vê depois. Falta conferir se o [NOME_CO_SOLICITANTE] entende o texto do mesmo jeito.{/i}"
+        "{i}Você relê o rascunho de olho em três coisas: quem pode reabrir, o que precisa informar e o que aparece depois. Falta ver se [NOME_CO_SOLICITANTE] lê do mesmo jeito.{/i}"
     else:
-        "{i}Você lembra do exercício sobre reabrir chamado, que ficou pendente na quinta. O rascunho continua guardado no notebook, esperando uma segunda tentativa.{/i}"
+        "{i}O exercício de reabrir chamado ficou pendente na quinta. Você ainda pode rascunhar a regra.{/i}"
         "{i}Sem pressa. Pendência registrada não se perde.{/i}"
 
     if im_retorno_apresentado(3):

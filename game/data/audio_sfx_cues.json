@@ -245,7 +245,7 @@
   {
     "character": null,
     "actor": "pingo",
-    "text": "Pingo levanta ao ver Bento com a guia e caminha até a porta. O passeio começa na rua de acesso do centro.",
+    "text": "Pingo vê a guia na mão de Bento e já vai para a porta.",
     "sfx": "paws",
     "volume": 0.3,
     "reason": "Passos atuais de Pingo até a porta; não inventar latido nem passeio concluído antes da escolha.",

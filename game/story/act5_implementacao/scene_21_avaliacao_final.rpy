@@ -22,11 +22,11 @@ label scene_21_avaliacao_final:
     if sa_cadastro_aberta:
         show developer_requirements thinking at sa_lugar(right_zoom2)
         if sa_cadastro_pronto():
-            developer_requirements "Lembra da ficha que era gravada antes do aviso? Sua sequência e os cinco casos ficaram no caderno. Quero mostrar como você chegou à correção, não só a tela pronta."
+            developer_requirements "Lembra dos cinco casos? Sua sequência tá no caderno. Vou mostrar quais fichas entraram na cópia e por que as recusadas ficaram de fora."
         elif sa_cadastro_provisorio_confirmado():
-            developer_requirements "Separei as pendências da sua bancada. Na apresentação, vamos mostrar o que foi conferido e o que ainda precisa ser repetido. Isso também faz parte da entrega."
+            developer_requirements "Separei o que ficou pendente na sua bancada. Na apresentação, a gente mostra o que já conferiu e o que ainda precisa testar de novo."
         else:
-            developer_requirements "A alternativa sem CPF ficou como pergunta aberta na sua bancada. Vou levar essa dúvida à equipe clínica junto com o seu rastro de testes."
+            developer_requirements "Ficou a pergunta sobre o cadastro sem CPF. Vou levar a dúvida e suas anotações dos testes pra equipe clínica."
         hide developer_requirements
 
     # Tempo livre da semana 8 (manhã até o almoço). A música da cena volta
@@ -74,7 +74,7 @@ label scene_21_avaliacao_final:
 
     # Apresentação: decisões técnicas e flags
     if "docker" in inventario or "badge_devops" in inventario:
-        "{i}Você destaca a adoção de novas tecnologias que facilitam o uso e a manutenção do sistema, mesmo que explique de maneira simples para os presentes.{/i}" id scene_21_avaliacao_final_9ba9ca26
+        "{i}Você conta como a equipe preparou o pacote e automatizou a publicação. Na próxima atualização, dá para repetir os mesmos passos.{/i}" id scene_21_avaliacao_final_9ba9ca26
         $ resultado_tech = "DevOps"
     elif "badge_team_work" in inventario:
         "{i}Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia.{/i}" id scene_21_avaliacao_final_41772c7a
@@ -96,13 +96,13 @@ label scene_21_avaliacao_final:
         doutora_2 "Os cinco casos estão registrados. Isso ajuda a revisar esse fluxo; os outros módulos têm seus próprios testes."
     elif _sa_avaliacao["status"] == "revisao":
         doutora_1 "Há uma falha crítica observada na cópia. Não vamos aprovar esse cadastro enquanto ela permanecer."
-        doutora_2 "Separem a correção e repitam os casos. A entrega guarda o que vimos hoje."
+        doutora_2 "Separem essa correção e rodem os casos de novo. No relatório, deixem o que a gente viu hoje."
     elif _sa_avaliacao["status"] == "pendente":
         doutora_1 "A demonstração tem pendências. Vamos conferir os casos que faltam antes de concluir sobre esse fluxo."
-        doutora_2 "Uma pergunta ainda sem resposta continua como pergunta no documento."
+        doutora_2 "As perguntas que faltam responder ficam no documento. A gente confirma depois."
     else:
         doutora_1 "Não temos uma revisão da bancada incorporada à demonstração. Não posso avaliar esses casos só pelos slides."
-        doutora_2 "Vamos manter esse limite visível no relatório."
+        doutora_2 "Então vamos escrever no relatório que esses casos ficaram sem avaliação."
 
     $ cam25_sai()
     # Volta ao acordo de escopo da scene_14 (integração com o Adeus Cigarro).
@@ -118,7 +118,7 @@ label scene_21_avaliacao_final:
         else:
             doutora_2 "Primeiro quero conferir esse cadastro com vocês, antes de levar a revisão para o plantão."
     elif resultado_tech == "Teamwork":
-        doutora_2 "Dá pra ver que vocês trabalharam juntos mesmo. Todo mundo ficou envolvido, e isso deixa o sistema com a cara do nosso Instituto."
+        doutora_2 "Gostei de ver como vocês dividiram o trabalho. Na próxima revisão, me chamem pra ver o que muda no plantão."
         doutora_1 "Quando a equipe conversa de verdade com a gente, todo mundo ganha."
     else:
         if _sa_avaliacao["status"] == "consistente":
@@ -168,7 +168,7 @@ label scene_21_avaliacao_final:
     if amizade_total >= 50:
         hide developer_test
         show developer_management enthusiastic at consulta_atras(1250) behind doutora_1, doutora_2
-        developer_management "Orgulho de ver como você evoluiu como profissional e colega. O time é a prova de que colaboração faz a diferença!"
+        developer_management "Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!"
         hide developer_management
 
     # Padding: clima de celebração e encerramento da reunião

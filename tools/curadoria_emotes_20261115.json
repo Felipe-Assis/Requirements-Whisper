@@ -244,7 +244,7 @@
    "character": "favor_sergio",
    "emote": "frustracao",
    "reason": "Página promete peça que já não existe ('irmã gêmea').",
-   "text": "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. A página diz que tem. Ela diz muita coisa. Era pequena quando chegou."
+   "text": "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. Também, olha a página. Até parece que tenho duas."
   },
   {
    "source": "game/story/favores/11_catalogo.rpy",
@@ -409,7 +409,7 @@
    "character": "st_qualidade",
    "emote": "surpresa",
    "reason": "Percebe que o teste pode passar com o total errado.",
-   "text": "Dá para testar e passar com o total errado. É exatamente o problema que a Bia contou."
+   "text": "Dá para testar e passar com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou."
   },
   {
    "source": "game/story/rota_corporativo/co_01_chegada.rpy",
@@ -619,7 +619,7 @@
    "character": "developer_management",
    "emote": "alegria",
    "reason": "Anuncia o deploy concluído.",
-   "text": "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
+   "text": "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto."
   }
  ],
  "removidos_revisao_20261114": [

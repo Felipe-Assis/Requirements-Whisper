@@ -26,7 +26,7 @@ label finais_desfecho:
         scene bg compasso_escritorio_tarde_ocupado
         show co_mentora neutral at corp_pos(1180, 0.62)
     with fade
-    "{i}No dia seguinte, você volta só para devolver o crachá.{/i}"
+    "{i}Você volta à empresa só para devolver o crachá.{/i}"
     call finais_fala(fd_rota, fd_a) from _finais_fala_a
     if fd_carreira in ("convite", "renovado"):
         call finais_pose_feliz(fd_rota) from _finais_pose_a
@@ -141,7 +141,7 @@ label finais_fim_de_tarde(vida):
                 joice "Eu desenhei enquanto você falava. Ficou com cara de quem descansou. Demorou oito semanas."
             "Dizer que antes você quer só ficar ali":
                 joice "Pode. A gente começa pelo silêncio. O resto do mundo espera cinco minutos."
-        joice "Semana que vem eu apresento um desenho, e você começa uma coisa nova. A gente compara os medos depois?"
+        joice "Semana que vem eu apresento um desenho. Depois a gente compara os medos? Eu conto o meu e você conta o seu."
     else:
         "{i}[NOME_JOICE] acena do banco da praça. Trouxe o caderno, dois lápis e um pacote de biscoito já aberto.{/i}"
         if ft_cg:

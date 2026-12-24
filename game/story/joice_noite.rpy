@@ -8,7 +8,7 @@ label joice_semana_5_noite:
         show expression joice_sprite("neutral") as joice at joice_enquadramento()
         joice "A chuva apertou. Se quiser esperar passar aqui, tem manta e tem biscoito de polvilho."
         menu (tipo="conversa"):
-            "Ficar até a chuva passar (usa o resto da tarde)":
+            "Esperar a chuva aliviar aqui (usa o resto da tarde)":
                 "{i}A tarde vai embora sem avisar. Vocês dividem o biscoito, discutem se nuvem tem lado e, quando você olha de novo, já é noite.{/i}"
                 hide joice
                 with dissolve
@@ -59,7 +59,7 @@ label joice_semana_5_noite:
     with dissolve
     $ cam25_foco(0.42, 0.34, z=1.10, t=3.0)
     "{i}[NOME_JOICE] ajeita os joelhos, apoia o caderno neles e começa a riscar. Ela olha para a sala, olha para você. Para o papel, quase nunca.{/i}"
-    joice "Não mexe. Não é você que eu estou desenhando, é a arara. Mas você está segurando a luz com a cara."
+    joice "Não mexe. Tô desenhando a arara. Sua cara tá fazendo a sombra."
     joice "No claro eu apago tudo. No escuro não dá para ver o erro, então ele fica. Acho que gosto mais assim."
     $ cam25_sai(1.6)
     "{i}Ela vira o caderno. A sala saiu torta, a vela saiu bonita, e a arara está de visita.{/i}"

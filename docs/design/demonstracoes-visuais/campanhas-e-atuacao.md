@@ -346,7 +346,7 @@ Resultados que a pessoa pode encontrar com os dados atuais:
 
 > **Rosângela:** Quatro chamados, um atendente. Monta a manhã.
 > *(a pessoa põe a impressora primeiro)*
-> **Edson:** A VPN da subestação ficou esperando a impressora. O Wellington ficava sem notebook até as 9h45.
+> **Edson:** A VPN da subestação ficou esperando a impressora. O Wellington ficaria sem VPN até as 9h45.
 > *(a pessoa troca a VPN para a primeira vaga)*
 > **Rosângela:** Agora todo mundo cabe. Repara que a regra não mudou. Mudou o desempate.
 

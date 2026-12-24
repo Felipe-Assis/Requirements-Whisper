@@ -62,7 +62,7 @@ testsuite evolucao_favores_01_05:
     # ---------------------------------------------------------------- Mostra dos três minutos
 
     testcase mostra_evento_crédito_pendente_e_agradecimento_do_papel:
-        parameter caso = [("apresentar", "Obrigada pela apresentação"), ("montagem", "Obrigada por ficar na montagem")]
+        parameter caso = [("apresentar", "Obrigada pela apresentação"), ("montagem", "Obrigada pela montagem")]
         $ rw_ef_preparar("mostra", "evento", 4, {"papel": caso[0], "credito": "coletivo_nomes_pendentes", "ordem": "problema"})
         run Jump("rw_ef_chamar")
         advance until screen "favor_folha"
@@ -155,13 +155,13 @@ testsuite evolucao_favores_01_05:
         run Jump("rw_ef_chamar")
         advance until screen "favor_folha"
         click id "favor_voltar"
-        advance until "Não sobrou ponto para completar"
+        advance until "não sobrou ponto pra completar"
         assert eval not favor_historia_valor("prova", "nota_revisada")
         advance until screen "choice"
         assert eval rw_ef_menu_tem("Aceitar a lembrança")
 
     testcase prova_continuidade_trata_hipótese_e_pergunta_cada_uma_do_seu_jeito:
-        parameter caso = [("hipotese", "sua hipótese do fechamento"), ("ambiguidade", "sua pergunta sobre o fechamento"), ("regra", "de onde veio aquele horário")]
+        parameter caso = [("hipotese", "sua hipótese do fechamento"), ("ambiguidade", "Você perguntou do prazo"), ("regra", "de onde veio aquele horário")]
         $ rw_ef_preparar("prova", "continuidade", 7, {"resposta_1": "registro_verificacao", "resposta_2": caso[0]})
         run Jump("rw_ef_chamar")
         advance until eval caso[1] in (_last_say_what or "")
@@ -172,16 +172,16 @@ testsuite evolucao_favores_01_05:
     # ---------------------------------------------------------------- Bonita quando se move (concurso de Joice)
 
     testcase concurso_evento_versao_acabada_cita_o_que_nina_mostrou:
-        parameter caso = [("repetir", "sentar e levantar o braço"), ("relato", "o relato de quem provou apontou, conferindo no desenho"), (None, "os recortes que mais prendiam")]
+        parameter caso = [("repetir", "sentar e levantar o braço"), ("relato", "onde a costura puxava. Olhei no desenho"), (None, "os recortes que mais prendiam")]
         $ rw_ef_preparar("concurso_joice", "evento", 7, {"modalidade": "acabada", "observacao": caso[0]})
         run Jump("rw_ef_chamar")
         advance until screen "choice"
         click id "choice_opcao_0"
-        advance until "Reduzi os recortes"
+        advance until eval caso[1] in (_last_say_what or "")
         assert eval caso[1] in (_last_say_what or "")
 
     testcase concurso_evento_mostra_aberta_explica_pela_observação:
-        parameter caso = [("repetir", "e a costura puxou"), ("relato", "contou onde puxava e eu conferi no desenho")]
+        parameter caso = [("repetir", "a costura puxava quando"), ("relato", "contou onde puxava e eu conferi no desenho")]
         $ rw_ef_preparar("concurso_joice", "evento", 7, {"modalidade": "aberta", "observacao": caso[0]})
         run Jump("rw_ef_chamar")
         advance until screen "choice"
@@ -190,7 +190,7 @@ testsuite evolucao_favores_01_05:
         advance until eval caso[1] in (_last_say_what or "")
 
     testcase concurso_relato_é_o_que_joice_contou_do_resultado:
-        parameter caso = [("acabada", "pediu mais variedade"), ("prototipo", "acabamento pendente"), ("aberta", "mostra sem júri")]
+        parameter caso = [("acabada", "pediu mais variedade"), ("prototipo", "disse que faltava acabamento"), ("aberta", "mostra sem júri")]
         $ rw_ef_preparar("concurso_joice", "relato", 8, {"modalidade": caso[0], "observacao": "repetir"})
         run Jump("rw_ef_chamar")
         advance until screen "choice"
@@ -209,7 +209,7 @@ testsuite evolucao_favores_01_05:
         pause until eval caso[3] in (_last_say_what or "")
 
     testcase concurso_continuidade_nina_lembra_como_foi_observada:
-        parameter caso = [("repetir", "Da outra vez eu repeti o braço"), ("relato", "Da outra vez eu só contei onde puxava")]
+        parameter caso = [("repetir", "Da outra vez eu levantei o braço"), ("relato", "Da outra vez eu só contei onde puxava")]
         $ rw_ef_preparar("concurso_joice", "continuidade", 8, {"observacao": caso[0]})
         run Jump("rw_ef_chamar")
         advance until screen "choice"
@@ -271,7 +271,7 @@ testsuite evolucao_favores_01_05:
     # ---------------------------------------------------------------- Jantar para sete, panelas para três
 
     testcase jantar_retorno_a_tarefa_deixa_mesa_ou_pia_diferentes:
-        parameter caso = [("mesa", "Ninguém esbarrou em cadeira"), ("lavar", "Os utensílios do preparo já estavam secos")]
+        parameter caso = [("mesa", "Ninguém esbarrou em cadeira"), ("lavar", "já tava seca no escorredor")]
         $ rw_ef_preparar("jantar", "retorno", 6, {"cardapio": "prato", "tarefa": caso[0], "panela": "ficou"})
         run Jump("rw_ef_chamar")
         advance until eval caso[1] in (_last_say_what or "")
@@ -295,7 +295,7 @@ testsuite evolucao_favores_01_05:
         advance until screen "choice"
         click "Pôr a mesa mantendo a passagem livre"
         advance until eval rw_ef_menu_tem("Aceitar a lembrança")
-        assert eval "arroz com legumes e a salada" in rw_ef_fala()
+        assert eval "arroz com legumes, com as quantidades" in rw_ef_fala()
         click "Agradecer e deixar com quem ofereceu"
         advance until eval rw_ef_menu_tem("Assumir a devolução da panela, se houver prazo possível")
         click "Assumir a devolução da panela, se houver prazo possível"

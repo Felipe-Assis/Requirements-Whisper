@@ -139,13 +139,13 @@ testsuite oficina_trocado:
             advance until "AL-18 sumiu da lista"
             assert "R$ 100,00 para R$ 80,00"
         if eval percurso == "sucesso":
-            advance until "AL-18 continuou na lista"
-            assert "R$ 100,00 antes e R$ 100,00 depois"
+            advance until "AL-18 ficou na lista"
+            assert "Antes, R$ 100,00. Depois, R$ 100,00"
             run FileSave("rw_st16_depois", confirm=False)
             pause 0.3
             $ universidade_caderno.clear()
             run FileLoad("rw_st16_depois", confirm=False)
-            pause until "AL-18 continuou na lista"
+            pause until "AL-18 ficou na lista"
             assert eval universidade_estado_tema("criterio") == "aplicada"
         if eval percurso in ("ausente", "guardada"):
             pause until "Aí sim"

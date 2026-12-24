@@ -202,17 +202,17 @@ label joice_projeto_saude:
     menu (tipo="conversa"):
         "Alguém que trocou de telefone três vezes":
             show developer_test retorno_thinking at g1_pe(1320, 0.48)
-            developer_test "E qual dos três vale? Ninguém me disse. Anotado!"
+            developer_test "E qual é o telefone atual? Ninguém me disse. Anotado!"
         "Alguém que veio com a neta e esqueceu o documento":
             show developer_test retorno_thinking at g1_pe(1320, 0.48)
-            developer_test "Sem documento e com outra pessoa respondendo por ela. Dois casos. Anotado!"
+            developer_test "Sem documento. E veio com a neta. Dois casos. Anotado!"
     show joice campus_neutral
     $ cam25_foco(0.42, 0.34, z=1.24, t=2.4)
     joice "E uma moça que parou de fumar, voltou e parou de novo. Ela não quer explicar isso em voz alta na recepção."
     "{i}[NOME_DEVELOPER_TEST] para de digitar por um instante.{/i}"
     show developer_test retorno at g1_pe(1320, 0.48)
     $ cam25_foco(0.64, 0.34, z=1.24, t=2.0)
-    developer_test "Duas datas de parada na mesma pessoa. Eu só tinha pensado em quem acerta de primeira."
+    developer_test "Duas datas de parada. Eu só tinha pensado em quem para de primeira."
     "{i}Ele anota no alto da lista: ‘pessoas inventadas, nenhuma saiu da clínica’. Se o caso faz sentido no atendimento, quem confirma são as doutoras. [NOME_JOICE] ajudou sem ver nenhuma tela do sistema.{/i}"
     show developer_test retorno_positive at g1_pe(1320, 0.48)
     developer_test "Depois eu conto se a Dona Amparo conseguiu se cadastrar."

@@ -35,7 +35,7 @@ init python:
     # o jogo não guarda o que cada pessoa viveu com você para ser citado.
     EPI_MENSAGENS_10 = (
         _("Foi bom dividir estas oito semanas com você. Quando quiser conversar, este número continua aqui."),
-        _("Guardei seu contato na primeira página. Me conta depois como vai ser o próximo passo?"),
+        _("Me conta depois o que você resolveu fazer. Quero saber."),
         _("Sem pressa para responder. Só queria dizer que fez diferença ter você por perto."),
     )
     EPI_MENSAGEM_PERTO = _("Oito semanas passaram rápido. Quando quiser contar como foram para você, eu leio com calma.")

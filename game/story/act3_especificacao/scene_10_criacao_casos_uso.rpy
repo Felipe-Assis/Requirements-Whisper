@@ -14,7 +14,7 @@ label scene_10_criacao_casos_uso:
         "{i}Quinta-feira da semana 3. Depois do grupo de estudos de terça, você volta ao escritório. Hoje a equipe vai escrever os casos de uso e revisar a especificação.{/i}"
     else:
         "{i}Quinta-feira da semana 3. Você chega cedo ao escritório para escrever os primeiros casos de uso e revisar a especificação com a equipe.{/i}"
-    "{i}O ambiente está silencioso, exceto pelo som de teclados e o aroma do café recém-passado.{/i}"
+    "{i}Você ouve as teclas e sente o cheiro de café passado na hora.{/i}"
     with dissolve
 
     show developer_requirements thinking at sa_lugar(left_zoom)
@@ -35,7 +35,7 @@ label scene_10_criacao_casos_uso:
     show developer_requirements mesa positive at sa_lugar(left_zoom)
     with corte_com_gente
     $ cam25_foco(0.42, 0.34, 1.12)
-    developer_requirements "Por exemplo, UC1: Cadastro de Paciente. O profissional deve preencher todos os dados de identificação: nome, idade, endereço, profissão, escolaridade, telefone, e por aí vai."
+    developer_requirements "Vamos pelo UC1, Cadastro de Paciente. Que dados entram? Nome, idade, endereço, profissão, escolaridade, telefone, por aí vai."
     developer_requirements "O sistema precisa garantir que campos obrigatórios estejam destacados e facilitar o preenchimento — puxando informações anteriores, quando houver."
     $ cam25_sai()
     $ advance_minutes(7)
@@ -61,7 +61,7 @@ label scene_10_criacao_casos_uso:
     developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios." id scene_10_criacao_casos_uso_9e6fbfed
     hide developer_project
     show developer_requirements mesa neutral
-    developer_requirements "Ótima observação, [NOME_DEVELOPER_PROJECT]! Essa separação é fundamental para facilitar manutenções e evitar bugs futuros."
+    developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]. Assim dá pra mexer na regra sem ter que mexer em como os dados são guardados."
     $ advance_minutes(2)
 
     # Entrada de developer_ai (presencial, curioso)
@@ -81,7 +81,7 @@ label scene_10_criacao_casos_uso:
     $ cam25_sai()
     developer_test "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes."
     show developer_requirements mesa thinking
-    developer_requirements "Colaboração fundamental, [NOME_DEVELOPER_TEST]. Documentar fluxos alternativos e exceções evita falhas depois. Já vou separar para você revisar!"
+    developer_requirements "Boa, [NOME_DEVELOPER_TEST]! Já vou separar os fluxos alternativos e as exceções pra você revisar."
     hide developer_test
 
     $ advance_minutes(110)
@@ -114,7 +114,7 @@ label scene_10_criacao_casos_uso:
     hide developer_quality
     show developer_requirements mesa enthusiastic
     $ cam25_foco(0.35, 0.32, 1.18, t=4.0)
-    developer_requirements "Equipe colaborativa faz toda a diferença. Essa revisão em dupla vai garantir um material de qualidade!"
+    developer_requirements "Que bom que ela vai ler também. Às vezes a gente escreve pensando num caminho só e nem percebe."
     $ cam25_sai(0)
 
     hide developer_requirements
@@ -123,7 +123,7 @@ label scene_10_criacao_casos_uso:
     scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ advance_minutes(15)
-    "{i}Com os principais fluxos definidos, revisados e anotados (Cadastro de Paciente, Registro de Histórico, Comorbidades, Escalas, Acompanhamento e Integração), você sente que está ganhando ritmo no projeto.{/i}"
+    "{i}Você salva o rascunho com cadastro, histórico, comorbidades, escalas e acompanhamento. A integração fica para discutir.{/i}"
     "{i}As colaborações estão fluindo cada vez melhor e, a cada etapa, o sistema vai ganhando forma nos detalhes.{/i}"
     $ registrar("saude_reg_casos_uso")
     call joice_cel_sa_s3 from _jc_gancho_sa_s3

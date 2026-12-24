@@ -7,10 +7,10 @@ translate english scene_19_testes_seguranca_b9444834:
     "{i}Novo dia. O clima no escritório é diferente: hoje o foco é testar o sistema, validar requisitos e reforçar a segurança da informação.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:14
-translate english scene_19_testes_seguranca_54cfc8d3:
+translate english scene_19_testes_seguranca_bc7ac67a:
 
-    # developer_quality "Vamos começar pelo checklist de qualidade. Lembre-se: um sistema pode funcionar, mas só é confiável se passar nos testes."
-    developer_quality "Vamos começar pelo checklist de qualidade. Lembre-se: um sistema pode funcionar, mas só é confiável se passar nos testes."
+    # developer_quality "Abre o checklist comigo. Antes de dar o ok, vamos ver o que aconteceu em cada teste."
+    developer_quality "Abre o checklist comigo. Antes de dar o ok, vamos ver o que aconteceu em cada teste."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:15
 translate english scene_19_testes_seguranca_da51d96a:
@@ -49,10 +49,10 @@ translate english scene_19_testes_seguranca_4fa433cf:
     developer_security "Essencial! Encontrou campo vulnerável a SQL Injection. Anote para mitigar imediatamente!"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:73
-translate english scene_19_testes_seguranca_3a3f7be4:
+translate english scene_19_testes_seguranca_91a8a086:
 
-    # developer_quality "Cobertura acima de 80%% é o ideal. Me chama se precisar gerar relatório."
-    developer_quality "Cobertura acima de 80%% é o ideal. Me chama se precisar gerar relatório."
+    # developer_quality "Passou de 80%%. Agora abre a parte dos relatórios comigo. Quero ver o que ficou sem teste."
+    developer_quality "Passou de 80%%. Agora abre a parte dos relatórios comigo. Quero ver o que ficou sem teste."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:79
 translate english scene_19_testes_seguranca_b0adc981:
@@ -79,10 +79,10 @@ translate english scene_19_testes_seguranca_d606a842:
     "{i}Antes da reunião de fechamento, [NOME_DEVELOPER_SECURITY] sugere uma autoavaliação rápida usando o modelo de maturidade de privacidade e segurança.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:100
-translate english scene_19_testes_seguranca_6081e4c5:
+translate english scene_19_testes_seguranca_ae69a02b:
 
-    # developer_quality "Nossa avaliação ficou em [maturidade_percentual]%% — Nível [nivel_maturidade]. Isso mostra como evoluímos desde o início!"
-    developer_quality "Nossa avaliação ficou em [maturidade_percentual]%% — Nível [nivel_maturidade]. Isso mostra como evoluímos desde o início!"
+    # developer_quality "Deu [maturidade_percentual]%%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
+    developer_quality "Deu [maturidade_percentual]%%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:125
 translate english scene_19_testes_seguranca_26108af3:
@@ -115,10 +115,10 @@ translate english scene_19_testes_seguranca_5c92d38c:
     "{i}Você encontra boas práticas, mas percebe que colaboração interna acelera ainda mais a solução.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:151
-translate english scene_19_testes_seguranca_2eb3c004:
+translate english scene_19_testes_seguranca_ba6bae72:
 
-    # "{i}Fim do expediente: todos comemoram os bugs corrigidos, e a confiança na segurança do sistema cresce. A equipe aprende que maturidade não é só pontuação: é cultura de melhoria contínua e colaboração.{/i}"
-    "{i}Fim do expediente: todos comemoram os bugs corrigidos, e a confiança na segurança do sistema cresce. A equipe aprende que maturidade não é só pontuação: é cultura de melhoria contínua e colaboração.{/i}"
+    # "{i}No fim do expediente, você guarda no checklist os resultados e o que falta testar.{/i}"
+    "{i}No fim do expediente, você guarda no checklist os resultados e o que falta testar.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:155
 translate english scene_19_testes_seguranca_24702855:

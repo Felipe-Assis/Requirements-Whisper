@@ -85,7 +85,7 @@ label npc_retornos_oferecer(op):
             menu:
                 "Conversar com [NOME_SAUDE_NPC_IVO] antes de sair":
                     call im_saude_retorno_ivo from _npc_retorno_ivo
-                "Seguir com a observação que você já anotou":
+                "Encerrar a observação por aqui":
                     pass
         elif npc_retorno_cid == "saude_npc_celia":
             menu:
@@ -97,6 +97,6 @@ label npc_retornos_oferecer(op):
             menu:
                 "Rever as tarefas com [NOME_ST_NPC_ITALO]":
                     call im_startup_retorno_italo from _npc_retorno_italo
-                "Seguir com a observação que você já anotou":
+                "Encerrar a observação por aqui":
                     pass
     return

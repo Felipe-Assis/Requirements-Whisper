@@ -201,7 +201,7 @@ label st_16b_fim:
     $ im_registrar_extra("st_extra_prototipo")
     st_mentora "E o aviso da bolsa eu ponho na lista de pedidos. Não entra na 1.0, mas alguém ia pedir isso mais cedo ou mais tarde."
     $ cam25_sai()
-    "{i}Na lista de pedidos aparece uma linha nova: \"Avisar quando a bolsa cair. Pedido de 212 pessoas\".{/i}"
+    "{i}Na lista de pedidos, você lê: \"Aviso da bolsa. 212 inscrições no protótipo\".{/i}"
     "{i}Antes das seis, a mensagem sai para as 212 pessoas. O resto da sexta é só responder.{/i}"
     hide st_mentora
     hide st_ceo

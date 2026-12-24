@@ -33,8 +33,8 @@ translate english scene_21_avaliacao_final_797abea0:
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:55
 translate english scene_21_avaliacao_final_9ba9ca26:
 
-    # "{i}Você destaca a adoção de novas tecnologias que facilitam o uso e a manutenção do sistema, mesmo que explique de maneira simples para os presentes.{/i}"
-    "{i}Você destaca a adoção de novas tecnologias que facilitam o uso e a manutenção do sistema, mesmo que explique de maneira simples para os presentes.{/i}"
+    # "{i}Você conta como a equipe preparou o pacote e automatizou a publicação. Na próxima atualização, dá para repetir os mesmos passos.{/i}"
+    "{i}Você conta como a equipe preparou o pacote e automatizou a publicação. Na próxima atualização, dá para repetir os mesmos passos.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:58
 translate english scene_21_avaliacao_final_41772c7a:
@@ -49,10 +49,10 @@ translate english scene_21_avaliacao_final_f4669367:
     "{i}Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:81
-translate english scene_21_avaliacao_final_987a0348:
+translate english scene_21_avaliacao_final_ba675c9d:
 
-    # doutora_2 "Dá pra ver que vocês trabalharam juntos mesmo. Todo mundo ficou envolvido, e isso deixa o sistema com a cara do nosso Instituto."
-    doutora_2 "Dá pra ver que vocês trabalharam juntos mesmo. Todo mundo ficou envolvido, e isso deixa o sistema com a cara do nosso Instituto."
+    # doutora_2 "Gostei de ver como vocês dividiram o trabalho. Na próxima revisão, me chamem pra ver o que muda no plantão."
+    doutora_2 "Gostei de ver como vocês dividiram o trabalho. Na próxima revisão, me chamem pra ver o que muda no plantão."
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:82
 translate english scene_21_avaliacao_final_9de1cc6b:
@@ -67,10 +67,10 @@ translate english scene_21_avaliacao_final_4094140e:
     doutora_1 "Organização e escuta são as melhores partes desse projeto."
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:125
-translate english scene_21_avaliacao_final_1a2d14d7:
+translate english scene_21_avaliacao_final_4c0b02e0:
 
-    # developer_management "Orgulho de ver como você evoluiu como profissional e colega. O time é a prova de que colaboração faz a diferença!"
-    developer_management "Orgulho de ver como você evoluiu como profissional e colega. O time é a prova de que colaboração faz a diferença!"
+    # developer_management "Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!"
+    developer_management "Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:133
 translate english scene_21_avaliacao_final_7f178c2b:

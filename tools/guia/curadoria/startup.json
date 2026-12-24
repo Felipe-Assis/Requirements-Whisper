@@ -1085,7 +1085,7 @@
         "pergunta": "Como liberar a 1.0?",
         "opcoes": [
           {
-            "texto": "Enviar às lojas com antecedência, liberar aos poucos (10%, depois 50%, depois 100%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista.",
+            "texto": "Com a 1.0 já enviada, esperar a aprovação das lojas. Ligar a exclusão nova por feature flag, aos poucos (10%, 50%, 100%), e acompanhar falhas e tempo de abertura da lista.",
             "efeito": "Otávio diz que, se der problema com 10%, atinge poucos e dá para desligar a novidade. Davi lembra que a flag desliga a exclusão nova sem mandar outra versão."
           },
           {

@@ -21,7 +21,7 @@ label co_08_casa_sem2:
         play sound "audio/effects/bus.ogg"
         "{i}O ônibus sai do centro devagar, preso no trânsito de sexta. Você encosta a cabeça na janela.{/i}"
         "{i}Uma rotina de 2013 fechando chamados sozinha. Um manual que ainda fala de um estado extinto. Um técnico parado um dia inteiro na base, esperando uma resposta que já existia.{/i}"
-        "{i}Nada disso estava em documento nenhum. Estava nos dados, no código e na cabeça das pessoas.{/i}"
+        "{i}O manual estava desatualizado. O resto só apareceu nos chamados, no código e na conversa com quem usa o SGC.{/i}"
         if not im_retorno_apresentado(2):
             $ advance_minutes(50)
             call cenario_chegada("republica", forcar=True) from _co_s2_casa_legada
@@ -42,7 +42,7 @@ label co_08_casa_sem2:
     window hide
     call screen av_documento_tela(anotacoes_documento("co_doc_anotacoes_sem2"))
     window show
-    "{i}Você sublinha uma frase da [NOME_CO_MENTORA]: \"Quando duas fontes discordam, aí tem pergunta boa.\"{/i}"
+    "{i}Você sublinha uma pergunta no caderno: quando os chamados dizem uma coisa e quem atende diz outra, quem está certo?{/i}"
     scene bg quarto_noite
     with corte_de_plano
     $ advance_minutes(20)

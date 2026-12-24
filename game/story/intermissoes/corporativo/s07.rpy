@@ -50,7 +50,7 @@ label im_corporativo_s7_conversar_co_dev:
     elif co_senha_relato == "grupo":
         co_dev "E depois da senha de 2012 eu leio cada linha do repositório com lupa. Ainda bem que a [NOME_CO_QUALIDADE] segurou aquele post a tempo."
     else:
-        co_dev "Pelo menos a senha de 2012 já está no cofre. Um pesadelo a menos."
+        co_dev "Pelo menos a gente trocou a senha de 2012. A nova já está no cofre. Um pesadelo a menos."
     if energia_cansaco():
         co_dev "Você também está com cara de quem sonhou com script. Bora os dois dormir cedo hoje?"
     else:
@@ -87,7 +87,7 @@ label im_corporativo_s7_conversar_co_supervisora:
 label im_corporativo_s7_observar_central:
     "{i}Meio da tarde na central. A fila está baixa, e metade das cadeiras gira para o lado da janela na pausa.{/i}"
     "{i}Neusa não gira. Ela abriu a homologação do Compasso numa aba e treina sozinha, chamado por chamado.{/i}"
-    "{i}Você puxa uma cadeira ao lado, como da primeira vez, e observa sem interromper.{/i}"
+    "{i}Você puxa uma cadeira ao lado da Neusa e acompanha em silêncio.{/i}"
     $ corp_plano("central_atendimento_baia")
     show co_neusa baia at corp_tela
     with corte_de_plano
@@ -123,7 +123,7 @@ label im_corporativo_s7_conversar_co_mentora:
     with dissolve
     $ corp_foco(0.57, 1.14)
     "{i}[NOME_CO_MENTORA] está no balcão do café com um pão de queijo e o tablet fechado. É a primeira vez na semana que ela não está digitando.{/i}"
-    co_mentora "CAB aprovado. Senta. Hoje eu me dou dez minutos de comemoração."
+    co_mentora "O CAB aprovou. Senta. Hoje eu me dou dez minutos de comemoração."
     $ cam25_sai(1.6)
     co_mentora "Sabe a minha primeira janela? 2011. Troca de versão do banco do SGC."
     co_mentora "Começamos à meia-noite. Às três, deu erro. Ninguém tinha combinado quando parar."
@@ -132,7 +132,7 @@ label im_corporativo_s7_conversar_co_mentora:
     co_mentora "Em 2011 a gente não tinha plano de volta. Tinha café e fé. Não recomendo."
     co_mentora "Deu certo no fim. Mas ninguém lembra direito como. Isso me incomoda até hoje."
     $ corp_foco("co_mentora", 1.20, t=1.8)
-    co_mentora "Por isso eu sou chata com roteiro e a [NOME_CO_QUALIDADE] é chata com registro. Juntas, a equipe dorme."
+    co_mentora "Por isso eu sou chata com roteiro e a [NOME_CO_QUALIDADE] é chata com registro. Assim a equipe toda dorme."
     show co_mentora neutral at corp_pos(1120, 0.55)
     if energia_cansaco():
         co_mentora "E você está com cara de quem não dormiu a semana inteira. Hoje, casa cedo. Na sexta da janela eu quero você aqui com sono em dia."
@@ -275,7 +275,7 @@ label im_corporativo_s7_ajudar_co_qualidade:
     show co_qualidade thinking at corp_pos(700, 0.62)
     co_qualidade "Quarenta. Numa janela de quatro horas, isso é um sexto da noite."
     co_qualidade "Segunda volta: só a carga do histórico. O script de reversão do passo quatro, que o [NOME_CO_DEV] escreveu junto com a carga."
-    co_qualidade "Antes, eu rodo a carga de novo na cópia, para ter o que desfazer."
+    co_qualidade "Na cópia eu ponho de volta a publicação, a camada e a regra. Aí rodo a carga de novo pra ter o que desfazer."
     "{i}A carga roda. Depois, o script de reversão. Você aperta o cronômetro.{/i}"
     "{i}A tabela de histórico volta ao estado de antes. O resto continua no lugar: a camada, a regra, a tela de consulta.{/i}"
     "{i}[co_volta_min!c] minutos.{/i}"

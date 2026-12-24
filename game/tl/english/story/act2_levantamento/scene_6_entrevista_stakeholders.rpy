@@ -7,10 +7,10 @@ translate english scene_6_entrevista_stakeholders_82d7e283:
     doutora_1 "Prazer, [player_name]. Espero que estejam prontos para ouvir, porque já passamos por muitos sistemas problemáticos..."
 
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:23
-translate english scene_6_entrevista_stakeholders_0469e565:
+translate english scene_6_entrevista_stakeholders_54a8e8ce:
 
-    # developer_requirements "Boa solução! Vamos equilibrar essas demandas no levantamento, pensando em fluxos práticos para cada perfil de usuário."
-    developer_requirements "Boa solução! Vamos equilibrar essas demandas no levantamento, pensando em fluxos práticos para cada perfil de usuário."
+    # developer_requirements "Boa. Vou anotar os avisos que fazem falta no plantão e os relatórios que a doutora leva pra diretoria."
+    developer_requirements "Boa. Vou anotar os avisos que fazem falta no plantão e os relatórios que a doutora leva pra diretoria."
 
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:69
 translate english scene_6_entrevista_stakeholders_98166f72:

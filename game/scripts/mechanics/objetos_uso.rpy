@@ -51,7 +51,7 @@ screen objeto_uso(item_id):
                         sensitive pode_reabastecer_garrafinha()
                         action Function(ui_manter_tela, rw_audio_use, reabastecer_garrafinha, "water_fill")
                 if not garrafinha_cheia and not pode_reabastecer_garrafinha():
-                    text _("Para reabastecer, visite o café ou a copa durante o tempo livre.") style "nb_dica"
+                    text _("Dá para encher a garrafa no café, quando está aberto, ou na casa da Joice, durante a visita.") style "nb_dica"
             textbutton _("Voltar à mochila (Esc ou I)"):
                 style "nb_botao"
                 id "objeto_voltar"

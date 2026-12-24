@@ -109,8 +109,8 @@ label im_saude_s5_ajudar_developer_security:
     developer_security "Eu ando para pensar. Lá em cima, com o monitor na frente, eu tiro conclusão rápido demais."
     developer_security "Me ajuda com uma coisa que eu vi no log de acesso do sistema antigo? Eu conto de memória. Sem nome de paciente."
     "{i}Vocês sentam num banco à sombra. Ele desenha uma linha do tempo com o dedo na palma da mão.{/i}"
-    developer_security "Terça. 7h02: a [NOME_DOUTORA_2] entra no sistema pelo computador da recepção e abre a agenda do dia."
-    developer_security "7h05: ela registra a evolução de um paciente. Pelo computador do plantão. No outro prédio."
+    developer_security "Terça, 7h02. O login da [NOME_DOUTORA_2] abre a agenda no computador da recepção."
+    developer_security "7h05. O mesmo login registra uma evolução no computador do plantão. No outro prédio."
     "{i}Três minutos. Não dá para atravessar a praça, subir dois andares e ligar outro computador em três minutos.{/i}"
     developer_security "Pois é. Ou a doutora tem uma irmã gêmea, ou não era ela na recepção."
     "{i}Você pergunta se o perfil da recepção consegue abrir a agenda.{/i}"
@@ -122,7 +122,7 @@ label im_saude_s5_ajudar_developer_security:
     developer_security "Senha emprestada não é maldade. É sinal de que o perfil de alguém não deixa trabalhar."
     menu (tipo="conversa"):
         "Perguntar se isso não é caso de advertência":
-            developer_security "Se eu brigo com a recepção, amanhã ela pega outra senha. Se eu conserto o perfil, ela não precisa mais de senha nenhuma."
+            developer_security "Se eu brigo com a recepção, amanhã ela pega outra senha. Se eu conserto o perfil, ela pode usar a dela."
         "Perguntar o que ele vai fazer agora":
             developer_security "Nada com pressa. Log a gente lê duas vezes antes de apontar para alguém."
             developer_security "Primeiro eu anoto o que vi, do jeito que estava. Depois isso entra na revisão dos papéis de acesso."

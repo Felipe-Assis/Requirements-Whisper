@@ -43,10 +43,10 @@ translate english scene_17_tarde_estudos_tecnicos_ffbce705:
     "Exato! Revisão colaborativa aumenta a qualidade."
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:43
-translate english scene_17_tarde_estudos_tecnicos_1550d4f0:
+translate english scene_17_tarde_estudos_tecnicos_dfdcf6a1:
 
-    # "Nem sempre... O foco é melhorar o entendimento e a segurança."
-    "Nem sempre... O foco é melhorar o entendimento e a segurança."
+    # "No code review, outra pessoa lê o que mudou e aponta o que precisa de ajuste. Comentário pode fazer parte disso."
+    "No code review, outra pessoa lê o que mudou e aponta o que precisa de ajuste. Comentário pode fazer parte disso."
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:45
 translate english scene_17_tarde_estudos_tecnicos_dbb49ae0:
@@ -67,10 +67,10 @@ translate english scene_17_tarde_estudos_tecnicos_69c29a96:
     "Correto! TDD orienta o desenvolvimento pela validação constante."
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:59
-translate english scene_17_tarde_estudos_tecnicos_38e7b243:
+translate english scene_17_tarde_estudos_tecnicos_b848c4e5:
 
-    # "Errado! O ideal é testar o tempo todo."
-    "Errado! O ideal é testar o tempo todo."
+    # "Errado! No TDD, primeiro você escreve o teste. Depois, o código pra passar nele."
+    "Errado! No TDD, primeiro você escreve o teste. Depois, o código pra passar nele."
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:61
 translate english scene_17_tarde_estudos_tecnicos_4fc6cb75:
@@ -139,10 +139,10 @@ translate english scene_17_tarde_estudos_tecnicos_7f557928:
     "Valeu o esforço! O importante é nunca parar de aprender."
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:107
-translate english scene_17_tarde_estudos_tecnicos_343058da:
+translate english scene_17_tarde_estudos_tecnicos_354b2bf4:
 
-    # developer_quality "Ótimo! Sempre recomendo ler sobre as métricas ISO/IEC 25010: manutenibilidade, funcionalidade, usabilidade, eficiência, confiabilidade, portabilidade e segurança."
-    developer_quality "Ótimo! Sempre recomendo ler sobre as métricas ISO/IEC 25010: manutenibilidade, funcionalidade, usabilidade, eficiência, confiabilidade, portabilidade e segurança."
+    # developer_quality "Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade."
+    developer_quality "Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade."
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:108
 translate english scene_17_tarde_estudos_tecnicos_c4cf07e1:
@@ -249,8 +249,8 @@ translate english strings:
     new "É um relatório de bugs."
 
     # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:63
-    old "Qual métrica mede a facilidade de manter o software ao longo do tempo?"
-    new "Qual métrica mede a facilidade de manter o software ao longo do tempo?"
+    old "Qual característica de qualidade diz quão fácil é manter o software com o tempo?"
+    new "Qual característica de qualidade diz quão fácil é manter o software com o tempo?"
 
     # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:63
     old "Manutenibilidade."

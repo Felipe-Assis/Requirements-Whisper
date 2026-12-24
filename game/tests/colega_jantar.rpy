@@ -100,7 +100,7 @@ testsuite colega_jantar:
             advance until eval colega_fala in (_last_say_what or "")
         advance until screen "choice"
         click "Pôr a mesa mantendo a passagem livre"
-        advance until "Uma hora, você falou."
+        advance until "Uma hora, lembra?"
         assert eval rw_colega_fala_ok() and renpy.showing("favor_lia mesa")
         # Em dois momentos, Guto e o colega servem de pé; nos outros cardápios os três estão sentados.
         assert eval renpy.showing("favor_guto mesa") == renpy.showing("npc_roommate jantar") == (caso[0] != "turnos")
@@ -134,7 +134,7 @@ testsuite colega_jantar:
         click "Devolver a panela limpa"
         advance until "O segundo grupo veio depois que você saiu."
         assert eval rw_colega_fala_ok() and rw_colega_com("favor_lia", "favor_guto")
-        advance until "O pessoal concordou em separar uma prateleira"
+        advance until "O pessoal topou separar uma prateleira"
         assert eval renpy.get_say_image_tag() == "favor_lia" and rw_colega_com("favor_lia", "favor_guto")
         advance until screen "choice"
         click "Café"

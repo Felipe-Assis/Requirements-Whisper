@@ -117,7 +117,7 @@ label cenario_laboratorio_rede:
         favor_helena "O painel continua ligado com o que aconteceu naquela noite. Pode refazer do seu jeito."
     else:
         $ cam25_foco(0.36, 0.32, 1.08, t=2.0)
-        favor_helena "Guardei no painel aquela noite. Alguém de fora usou a senha de Rafa e de mais 41 pessoas para levar fichas do Portal do Aluno."
+        favor_helena "Tá tudo no painel. [NOME_NPC_ROOMMATE] e mais 41 pessoas digitaram a senha numa página falsa. Alguém usou essas senhas pra levar fichas do Portal do Aluno."
         favor_helena "{b}Você é a seta.{/b} Seu tiro de luz afasta o invasor por um momento. Quem segura são as camadas. {b}Feche a saída.{/b}"
         $ cam25_sai(0)
     call rede_jogar from _rede_jogar_laboratorio

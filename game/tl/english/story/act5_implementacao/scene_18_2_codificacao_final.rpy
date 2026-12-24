@@ -55,10 +55,10 @@ translate english scene_18_2_codificacao_final_84108b3b:
     "✔ Função refatorada"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:57
-translate english scene_18_2_codificacao_final_8d1d7cbe:
+translate english scene_18_2_codificacao_final_3135b056:
 
-    # "✖ Função refatorada"
-    "✖ Função refatorada"
+    # "✖ Falta refatorar a função"
+    "✖ Falta refatorar a função"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:59
 translate english scene_18_2_codificacao_final_be5149d4:
@@ -67,10 +67,10 @@ translate english scene_18_2_codificacao_final_be5149d4:
     "✔ Validação implementada"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:61
-translate english scene_18_2_codificacao_final_21b8237c:
+translate english scene_18_2_codificacao_final_9b188b93:
 
-    # "✖ Validação implementada"
-    "✖ Validação implementada"
+    # "✖ Falta implementar a validação"
+    "✖ Falta implementar a validação"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:63
 translate english scene_18_2_codificacao_final_fa65ab9e:
@@ -79,10 +79,10 @@ translate english scene_18_2_codificacao_final_fa65ab9e:
     "✔ Documentação revisada"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:65
-translate english scene_18_2_codificacao_final_e66e0aa8:
+translate english scene_18_2_codificacao_final_bbdadc8a:
 
-    # "✖ Documentação revisada"
-    "✖ Documentação revisada"
+    # "✖ Falta revisar a documentação"
+    "✖ Falta revisar a documentação"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:70
 translate english scene_18_2_codificacao_final_868ff451:
@@ -103,10 +103,10 @@ translate english scene_18_2_codificacao_final_c9f47bee:
     developer_test positive "Assim todo mundo aprende com a solução!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:83
-translate english scene_18_2_codificacao_final_73ef8b07:
+translate english scene_18_2_codificacao_final_450b0087:
 
-    # developer_coding positive "Transparência na revisão é fundamental. Isso é maturidade técnica!"
-    developer_coding positive "Transparência na revisão é fundamental. Isso é maturidade técnica!"
+    # developer_coding positive "Boa. Quando eu for revisar o código, já vou saber por que você fez assim."
+    developer_coding positive "Boa. Quando eu for revisar o código, já vou saber por que você fez assim."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:87
 translate english scene_18_2_codificacao_final_6b52789d:
@@ -127,10 +127,10 @@ translate english scene_18_2_codificacao_final_0a0f3538:
     "Você concluiu 2 revisões essenciais!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:102
-translate english scene_18_2_codificacao_final_c4f27bd9:
+translate english scene_18_2_codificacao_final_c68f74f6:
 
-    # "Seu código ficou robusto, limpo e seguro!"
-    "Seu código ficou robusto, limpo e seguro!"
+    # "Você refatorou a função e colocou a validação no campo."
+    "Você refatorou a função e colocou a validação no campo."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:105
 translate english scene_18_2_codificacao_final_b1a74adf:

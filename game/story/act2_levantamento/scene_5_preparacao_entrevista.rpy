@@ -53,8 +53,8 @@ label scene_5_preparacao_entrevista:
             developer_requirements "Sem problemas! Acontece com todo mundo. O importante é estar aqui agora."
         "Fiquei revisando as perguntas no caminho para não fazer feio na entrevista!":
             $ add_friendship_point("developer_requirements", 1)
-            developer_requirements "Ótimo! Proatividade faz toda diferença nessas horas. Mostra compromisso de verdade."
-        "Quase perdi a hora, mas prometo que foi só hoje!":
+            developer_requirements "Ah, então já chegou com as perguntas na ponta da língua!"
+        "Me atrasei. Prometo que foi só hoje!":
             developer_requirements "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?"
     $ advance_minutes(3)
 
@@ -77,11 +77,11 @@ label scene_5_preparacao_entrevista:
     scene bg escritorio_manha_bancada
     show developer_requirements mesa enthusiastic at sa_lugar(left_zoom)
     with corte_com_gente
-    developer_requirements "Hoje você vai participar da entrevista com duas stakeholders: a [NOME_DOUTORA_1] e a [NOME_DOUTORA_2], médicas do Instituto que usam o sistema atual todos os dias."
-    developer_requirements "Prepare perguntas que ajudem a entender tanto as necessidades técnicas quanto o dia a dia delas. Lembre-se: o objetivo é captar dores reais, não só o que o sistema deveria fazer."
+    developer_requirements "Hoje você vem comigo entrevistar a [NOME_DOUTORA_1] e a [NOME_DOUTORA_2]. As duas são médicas do Instituto e usam o sistema todo dia."
+    developer_requirements "Pede pra elas contarem como é um dia de atendimento. Onde o sistema ajuda? Em que hora atrapalha?"
     $ cam25_foco(0.40, 0.34, 1.16)
     developer_requirements "Perguntas abertas ajudam a extrair mais detalhes. Peça exemplos de situações reais, anote pontos-chave e não tenha medo de perguntar sobre o cotidiano — muitas vezes surgem requisitos importantes fora do roteiro!"
-    developer_requirements "Aliás, seu notebook já tem um roteiro inicial e o questionário clínico do Instituto. Mas se sentir confiança, pode improvisar e aprofundar onde achar necessário. Escuta ativa é tudo!"
+    developer_requirements "O roteiro e o questionário do Instituto estão no seu notebook. Se alguma resposta te deixar com dúvida, pergunta mais."
     $ advance_minutes(5)
     $ cam25_sai()
 

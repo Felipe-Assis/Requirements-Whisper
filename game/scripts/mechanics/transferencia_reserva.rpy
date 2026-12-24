@@ -62,7 +62,7 @@ label st_reserva_transferencia:
                     st_qualidade "Cancelar é voltar ao que havia antes."
                 "Nos dois, o aviso na tela basta. Não preciso olhar a lista.":
                     $ st_reserva_registrar_relacao(False)
-                    st_qualidade "A tela dizia Cancelado nas duas versões. Só a lista e a reserva mostraram quem estava certo."
+                    st_qualidade "O aviso dizia “Cancelado”. E a lista? E a agenda da sala? É lá que dá pra ver se ficou tudo como antes."
                     st_qualidade "Cancelar é voltar ao que havia antes."
         else:
             st_qualidade "Leva essa para outros lugares: Cancelar não é só fechar a pergunta. É voltar ao que havia antes e conferir a lista, não só o aviso."

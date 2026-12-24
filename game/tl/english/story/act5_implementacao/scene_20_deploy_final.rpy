@@ -9,8 +9,8 @@ translate english scene_20_deploy_final_4cc5659b:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:14
 translate english scene_20_deploy_final_ed5d3359:
 
-    # developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
-    developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
+    # developer_management "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto."
+    developer_management "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:17
 translate english scene_20_deploy_final_8869f259:
@@ -91,10 +91,10 @@ translate english scene_20_deploy_final_b144b1db:
     "{i}Checagem registrada. A equipe faz uma pausa para o café.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:75
-translate english scene_20_deploy_final_f6af636c:
+translate english scene_20_deploy_final_6743a943:
 
-    # developer_ai "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
-    developer_ai "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
+    # developer_ai "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
+    developer_ai "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:77
 translate english scene_20_deploy_final_28a54cd7:
@@ -115,10 +115,10 @@ translate english scene_20_deploy_final_efa32944:
     "{i}Entre goles e risadas, o time revisita aprendizados: boas práticas, comunicação, bugs superados, amizade e memes dos erros.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:91
-translate english scene_20_deploy_final_00b2504c:
+translate english scene_20_deploy_final_c3cc995a:
 
-    # "{i}De volta à sala, é hora de decidir onde será feito o deploy. [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT] trazem opções para debate.{/i}"
-    "{i}De volta à sala, é hora de decidir onde será feito o deploy. [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT] trazem opções para debate.{/i}"
+    # "{i}De volta à sala, você ouve as opções de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT] para hospedar e publicar o sistema.{/i}"
+    "{i}De volta à sala, você ouve as opções de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT] para hospedar e publicar o sistema.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:95
 translate english scene_20_deploy_final_dd92849d:
@@ -133,10 +133,10 @@ translate english scene_20_deploy_final_993011f4:
     developer_project "Ou alugar uma instância em nuvem. É mais flexível, mas exige cuidado com escalabilidade, custos e configurações automáticas."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:98
-translate english scene_20_deploy_final_25e3ed56:
+translate english scene_20_deploy_final_b2fefcae:
 
-    # developer_ai "E que tal usar Docker? Garante portabilidade, facilita rollback, e a infra vira código! Posso configurar o pipeline CI/CD se quiserem."
-    developer_ai "E que tal usar Docker? Garante portabilidade, facilita rollback, e a infra vira código! Posso configurar o pipeline CI/CD se quiserem."
+    # developer_ai "E se a gente usar Docker? A imagem que a gente testa é a mesma que vai pra produção. Deu ruim, volta a anterior. Eu monto o CI/CD, se quiserem."
+    developer_ai "E se a gente usar Docker? A imagem que a gente testa é a mesma que vai pra produção. Deu ruim, volta a anterior. Eu monto o CI/CD, se quiserem."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:105
 translate english scene_20_deploy_final_4f598485:
@@ -163,10 +163,10 @@ translate english scene_20_deploy_final_dfb059b2:
     "{i}O time troca olhares e sorri, sentindo a pressão e a responsabilidade do momento. Hora de unir forças para o grande push final!{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:131
-translate english scene_20_deploy_final_f3b24dca:
+translate english scene_20_deploy_final_bf019d48:
 
-    # developer_test "Bora debugar rapidinho? Time unido resolve tudo!"
-    developer_test "Bora debugar rapidinho? Time unido resolve tudo!"
+    # developer_test "Segura o deploy. Bora repetir o cadastro? Quero ver onde trava."
+    developer_test "Segura o deploy. Bora repetir o cadastro? Quero ver onde trava."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:140
 translate english scene_20_deploy_final_c071a2dd:
@@ -195,8 +195,8 @@ translate english scene_20_deploy_final_9fcc3b35:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:164
 translate english scene_20_deploy_final_47662cc5:
 
-    # developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software."
-    developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software."
+    # developer_quality "Ainda bem que vocês repetiram aquele cadastro antes de subir."
+    developer_quality "Ainda bem que vocês repetiram aquele cadastro antes de subir."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:165
 translate english scene_20_deploy_final_4ac0fcac:

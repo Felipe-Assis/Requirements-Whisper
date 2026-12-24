@@ -55,10 +55,10 @@ translate english scene_18_codificacao_implementacao_726b4f37:
     developer_coding "Excelente padrão! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, o prazo não perdoa."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:55
-translate english scene_18_codificacao_implementacao_dd580a49:
+translate english scene_18_codificacao_implementacao_f65dfe32:
 
-    # developer_test "Testar código assim é uma alegria. Quase não achei falhas!"
-    developer_test "Testar código assim é uma alegria. Quase não achei falhas!"
+    # developer_test "Testar código assim é uma alegria. Os que eu rodei passaram!"
+    developer_test "Testar código assim é uma alegria. Os que eu rodei passaram!"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:62
 translate english scene_18_codificacao_implementacao_3bc4bd61:
@@ -129,8 +129,8 @@ translate english scene_18_codificacao_implementacao_8afc532b:
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:106
 translate english scene_18_codificacao_implementacao_64b18b31:
 
-    # developer_quality "Gostei do seu código, [player_name]. Ficou limpo e bem testado. Eu escrevi um teste diferente pra esse caso. Quer comparar?"
-    developer_quality "Gostei do seu código, [player_name]. Ficou limpo e bem testado. Eu escrevi um teste diferente pra esse caso. Quer comparar?"
+    # developer_quality "Escrevi mais um teste pro cadastro, [player_name]. Roda comigo? Quero comparar com os primeiros resultados."
+    developer_quality "Escrevi mais um teste pro cadastro, [player_name]. Roda comigo? Quero comparar com os primeiros resultados."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:136
 translate english scene_18_codificacao_implementacao_586fc5c5:
@@ -169,10 +169,10 @@ translate english scene_18_codificacao_implementacao_78ea3e49:
     "{i}• Parabéns! Ganhou o selo 'Código sem Bugs' no inventário.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:153
-translate english scene_18_codificacao_implementacao_012640b2:
+translate english scene_18_codificacao_implementacao_631f441e:
 
-    # "{i}Em casa, você relembra como aplicar conceitos avançados de programação, testabilidade e boas práticas mudou o resultado do projeto.{/i}"
-    "{i}Em casa, você relembra como aplicar conceitos avançados de programação, testabilidade e boas práticas mudou o resultado do projeto.{/i}"
+    # "{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}"
+    "{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:162
 translate english scene_18_codificacao_implementacao_e285b47b:
@@ -219,8 +219,8 @@ translate english strings:
     new "Como prefere lidar com o trabalho restante?"
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:120
-    old "Virar a noite e entregar tudo ainda hoje."
-    new "Virar a noite e entregar tudo ainda hoje."
+    old "Continuar em casa e terminar de madrugada."
+    new "Continuar em casa e terminar de madrugada."
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:120
     old "Deixar para finalizar pela manhã, descansando e evitando erros por cansaço."

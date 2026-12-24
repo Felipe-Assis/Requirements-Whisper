@@ -649,7 +649,7 @@ Combinações que cabem em 120 min: observar + conversar; ajudar + conversar; es
 - *Conversar com Jorge* · `im_corporativo_s6_conversar_co_legado` · 120 palavras.
   Comenta o fuso do Norte provado na segunda: dez anos de desconfiança e uma manhã de teste. Pergunta se o jogador
   trocou o nome do `teste_fechamento_2`.
-  Fala-chave: Jorge "Dez anos todo mundo desconfiando. Bastou um teste com nome decente."
+  Fala-chave: Jorge "Esse tempo todo a gente desconfiando. Bastou um teste com nome decente."
 - *Estudar* · `co_extra_caracterizacao` · `im_corporativo_s6_estudar_arquivo` · 130 palavras.
   O jogador relê os testes de segunda e reescreve, num papel, o roteiro de como escrever um teste de caracterização.
 

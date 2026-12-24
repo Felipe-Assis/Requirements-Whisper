@@ -70,7 +70,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_historia_convite` · linha 214 | Recusar este favor | `favor_escolher(favor_id, "convite", "recusado")`; `return False` |
 | `favor_historia_presente` · linha 222 | Aceitar a lembrança | `favor_entregar(favor_id, item_id)`; `favor_escolher(favor_id, "presente_" + item_id, True)` |
 | `favor_historia_presente` · linha 225 | Agradecer e deixar com quem ofereceu | `favor_escolher(favor_id, "presente_" + item_id, False)` |
-| `favor_historia_acesso` · linha 233 | Quero conferir uma janela para essa visita | `favor_escolher(favor_id, "acesso", True)` |
+| `favor_historia_acesso` · linha 233 | Quero ver se dá pra marcar a visita | `favor_escolher(favor_id, "acesso", True)` |
 | `favor_historia_acesso` · linha 236 | Prefiro ficar com o encontro de hoje | `favor_escolher(favor_id, "acesso", False)` |
 
 </details>

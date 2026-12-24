@@ -49,7 +49,7 @@ label co_10_almoco:
         $ corp_foco("co_qualidade", 1.14)
         co_qualidade "Eu sou a desconfiada. Ele é o veterano. Divisão justa."
         $ corp_foco("co_legado", 1.12)
-        co_legado "O estrogonofe de quarta nunca falhou desde 2008. Único sistema da empresa sem incidente registrado."
+        co_legado "O estrogonofe nunca falhou desde 2008. Único sistema da empresa sem incidente registrado."
         co_qualidade "Porque ninguém abriu chamado. Não quer dizer que não houve incidente."
 
         $ cam25_sai()

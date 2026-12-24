@@ -122,7 +122,7 @@ label im_startup_s3_conversar_st_estudante:
     $ cam25_sai(2.6)
     show st_estudante thinking at planos_posicao(right_zoom)
     st_estudante "Tipo assim: a bolsa caiu faz vinte dias. Eram R$ 600. Hoje eu tenho R$ 120."
-    st_estudante "Égua, derivada é só quanto o saldo muda por dia. No meu caso, muda pra baixo. Isso eu entendo bem."
+    st_estudante "Égua, derivada é só quanto o saldo tá mudando agora, em reais por dia. No meu caso, muda pra baixo. Isso eu entendo bem."
     st_estudante "Caiu R$ 480 em vinte dias: menos R$ 24 por dia, em média. Se começa a cair mais rápido, a derivada fica mais negativa. E eu me preocupo."
     show st_estudante neutral at planos_posicao(right_zoom)
     st_estudante "Os calouros entendem na hora. Dinheiro ensina Cálculo melhor que muito livro."
@@ -134,7 +134,7 @@ label im_startup_s3_conversar_st_estudante:
 label im_startup_s3_observar_bandejao:
     show st_qualidade neutral at planos_posicao(left_zoom)
     with dissolve
-    st_qualidade "Hoje ela estuda no subsolo e chamou a gente para descer junto. Mesma regra da outra vez: olhar, anotar, não ajudar."
+    st_qualidade "A [NOME_ST_ESTUDANTE] chamou a gente pra descer. Como da outra vez: olha, anota e deixa ela mexer sozinha."
     hide st_qualidade
     with dissolve
     "{i}A escada desce para uma sala de luz fria, com mesas compridas e um ar-condicionado barulhento. No meio da escada, o 4G do seu celular some.{/i}"

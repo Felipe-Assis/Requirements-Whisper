@@ -11,9 +11,9 @@
 label im_corporativo_abertura_8:
     $ im_mostrar_local({"poi": im_local})
     with dissolve
-    "{i}A semana 8 passou entre o treinamento da central e a conferência do roteiro.{/i}"
+    "{i}O treinamento da central ficou para trás. Esta semana foi de conferir e reconferir o roteiro.{/i}"
     "{i}Sexta, seis da tarde. O andar esvazia, as luzes do corredor vão apagando, e a baia do Compasso continua acesa.{/i}"
-    "{i}Até as nove, o tempo é seu. Às onze e meia, a janela.{/i}"
+    "{i}Até as nove, o tempo é seu. A equipe se reúne às onze e meia. A janela abre à meia-noite.{/i}"
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
@@ -40,7 +40,7 @@ label im_corporativo_s8_conversar_co_dev:
     co_dev "Duas grandes. Meia calabresa, meia marguerita. E uma de frango com catupiry para o [NOME_CO_LEGADO], que finge que não gosta."
     co_dev "Chega às onze. Fria à meia-noite. Tradição de sala de guerra, segundo a [NOME_CO_QUALIDADE]."
     $ corp_foco(0.30, 1.14, t=3.2, desfoque=0)
-    "{i}Ele desliga e volta para o script. Você reconhece a tela: é a mesma de ontem, e a de anteontem.{/i}"
+    "{i}Ele desliga e volta ao script da carga. O cursor está parado no meio de uma linha.{/i}"
     show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)
     co_dev "Quinta vez. Eu sei. Cada vez eu acho uma vírgula que podia estar em outro lugar, e não mudo nada."
     co_dev "O ensaio passou. A reversão está testada. O roteiro está impresso."
@@ -86,7 +86,7 @@ label im_corporativo_s8_observar_central:
     "{i}Noite no terceiro andar. Metade das luzes está apagada. O turno da noite tem doze pessoas e um painel de fila que quase ninguém olha.{/i}"
     "{i}Você senta numa baia vazia e observa uma hora de atendimento: VPN de quem trabalha de casa, uma impressora, duas senhas.{/i}"
     "{i}Na baia da janela, um atendente pergunta baixinho para a colega: \"Esse Compasso começa hoje mesmo?\"{/i}"
-    "{i}Ninguém aqui viu os modelos de descrição. O treinamento da noite seria por vídeo, na sexta passada. A VPN caiu duas vezes, e a [NOME_CO_SUPERVISORA] não conseguiu remarcar.{/i}"
+    "{i}Ninguém aqui viu os modelos de descrição. O treinamento da noite ia ser por vídeo, na sexta passada, mas a VPN caiu duas vezes e não deu para remarcar.{/i}"
     "{i}Um supervisor da noite, de colete e caneca térmica, para do seu lado. Ele não sabe seu nome, mas reconhece o crachá.{/i}"
     "Supervisor da noite" "Você é da equipe do Compasso, né?"
     "Supervisor da noite" "Esse Compasso muda o quê para a gente?"

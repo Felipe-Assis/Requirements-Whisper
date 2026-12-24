@@ -122,7 +122,7 @@ label favor_historia_animais_cena(etapa="preparar"):
             favor_bento "A foto ficou a cara da despedida. Ele dormiu até eu guardar os folhetos."
         else:
             $ g2_cam25_animal(0.28, 0.54, 1.16, t=2.4)
-            favor_bento "Pingo dormiu enquanto guardava tudo. A pausa venceu."
+            favor_bento "Pingo dormiu enquanto eu guardava tudo. A pausa venceu."
         # A cadeira vai para perto da almofada, longe dos folhetos.
         $ g2_corte()
         $ g2_animal("pingo_deitado", 520, 736, 0.22)
@@ -140,7 +140,7 @@ label favor_historia_animais_cena(etapa="preparar"):
         favor_bento "O horário está combinado. Agora falta perguntar para o único que não usa agenda."
         call convivencia_trocar_contato("favor_bento")
         $ g2_cam25_animal(0.42, 0.50, 1.11, t=2.4)
-        "{i}Pingo levanta ao ver Bento com a guia e caminha até a porta. O passeio começa na rua de acesso do centro.{/i}"
+        "{i}Pingo vê a guia na mão de Bento e já vai para a porta.{/i}"
         menu (tipo="conversa"):
             "Caminhar junto, deixando Bento segurar a guia":
                 call g2_passeio_na_rua from _g2_passeio_na_rua

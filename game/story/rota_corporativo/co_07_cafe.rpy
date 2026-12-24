@@ -80,7 +80,7 @@ label co_07_cafe:
     co_legado "Anos depois, a árvore velha some lá dentro e a figueira fica de pé sozinha. Ninguém derrubou nada num dia só."
     $ corp_foco("co_dev", 1.12)
     show co_dev thinking at corp_pos(560, 0.76)
-    co_dev "Ou seja: em vez de demolir o prédio, a gente vai construindo do lado e mudando os moradores aos poucos."
+    co_dev "Tipo pôr a consulta no Compasso primeiro? A central continua no SGC enquanto isso?"
     co_legado "Isso. E com a central atendendo o tempo todo, que ninguém aqui pode parar."
     $ cam25_sai()
 

@@ -17,7 +17,7 @@ label rw_cafes_antes_cafe:
     developer_test "E quem sabe a gente não aproveita para falar de bugs e de memes também?"
     "{i}Você se senta ao lado deles, pegando uma caneca de café. O papo começa leve e descontraído.{/i}"
     show developer_ai positive at center_zoom
-    developer_ai "Falando em crescer, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!"
+    developer_ai "E aí, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!"
     return
 
 label rw_cafes_antes_refeitorio:
@@ -80,7 +80,7 @@ testsuite cenas_cafes:
         advance until "Organização é tudo"
         pause 0.6
         $ me_foto("cafe-4")
-        advance until "prefere testar"
+        advance until "prefere revisar"
         advance until screen "choice"
         click "O ideal é combinar"
         advance until "hackathon"

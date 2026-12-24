@@ -17,7 +17,7 @@ label scene_15_aniversario_surpresa:
     show developer_ai positive at sa_lugar(right_zoom)
     developer_ai "Se cada um trouxer um docinho, já vira festa! Alguém consegue buscar refrigerante?"
 
-    "{i}Você decide assumir a liderança da surpresa. Pode escolher o que organizar:{/i}"
+    "{i}Você decide ajudar com a surpresa.{/i}"
     menu (tipo="conversa"):
         "Como você contribui para o aniversário surpresa?"
         "Fico responsável por comprar o bolo na padaria.":
@@ -40,7 +40,7 @@ label scene_15_aniversario_surpresa:
             $ add_friendship_point("developer_security", 1)
             $ add_friendship_point("developer_ai", 1)
             show developer_ai enthusiastic at sa_lugar(right_zoom)
-            developer_ai "Gostei! Gente unida até no pix, festa colaborativa é sucesso."
+            developer_ai "Gostei! Até no Pix a equipe trabalha junto."
             $ inventario.append("docinhos")
             $ inventario.append("salgadinhos")
             hide developer_ai with dissolve

@@ -48,12 +48,12 @@ testsuite ponta_a_ponta:
     # Saúde pelas últimas opções, com o ramo raro da scene_18: abordagem
     # inovadora (fica tarde) e virar a noite, em vez de descansar.
     testcase saude_virar_a_noite:
-        $ autopiloto.ligar("saude", "ultima", forcar=["Virar a noite"])
+        $ autopiloto.ligar("saude", "ultima", forcar=["terminar de madrugada"])
         run Start()
         pause until eval autopiloto.terminou() timeout 600
         assert eval autopiloto.relatorio()["motivo"] == "ok"
         assert eval autopiloto.relatorio()["cenas_faltando"] == []
-        assert eval any(c.startswith("Virar a noite") for l, c in autopiloto.relatorio()["escolhas"])
+        assert eval any("terminar de madrugada" in c for l, c in autopiloto.relatorio()["escolhas"])
         assert eval "scene_18_2_codificacao_final" not in autopiloto.ap.labels
         assert eval autopiloto.relatorio()["final_cena"] == autopiloto.relatorio()["final_rota"]
         assert eval autopiloto.relatorio()["erros"] == [] and autopiloto.relatorio()["imagens_ausentes"] == []

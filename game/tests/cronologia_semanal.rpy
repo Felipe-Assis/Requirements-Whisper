@@ -110,7 +110,7 @@ testsuite cronologia_semanal:
         else:
             advance until "Davi termina o ajuste no fim da tarde"
         assert eval not show_clock
-        advance until "o restante na quarta às 8h"
+        advance until "Quarta, às 8h, chega ao resto"
         assert eval not show_clock
         advance until "Quarta-feira, meio-dia"
         assert eval show_clock and (game_hour, game_minute) == (12, 0) and renpy.showing("bg startup_coworking_tarde")

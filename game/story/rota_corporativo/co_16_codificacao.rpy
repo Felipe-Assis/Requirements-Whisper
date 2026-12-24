@@ -80,7 +80,7 @@ label co_16_codificacao:
     with dissolve
     show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)
 
-    "{i}Você e [NOME_CO_DEV] fazem pair. Um escreve o teste, o outro lê em voz alta o que ele promete.{/i}"
+    "{i}Você e [NOME_CO_DEV] fazem pair. Quando um escreve o teste, quem está do lado lê em voz alta o que ele confere.{/i}"
     $ corp_foco("co_dev", 1.12, t=2.0)
     co_dev "Primeiro teste: chamado de Reset de senha, aberto há 72 h, sem retorno do solicitante. O SGC resolve sozinho e deixa a Solução vazia."
     co_dev "Passou. Acabamos de documentar o defeito mais famoso do prédio."
@@ -115,7 +115,7 @@ label co_16_codificacao:
     $ cam25_sai()
     co_dev "Se não está registrado, não aconteceu. Falei igual à [NOME_CO_QUALIDADE]. Não conta para ela."
 
-    "{i}Com a rede pronta, a mudança cabe em poucas linhas: sem descrição, o chamado continua Em atendimento; na rotina das 72 h, entra o texto padrão e o autor \"sistema\".{/i}"
+    "{i}Com os testes escritos, a mudança cabe em poucas linhas. Sem descrição, o chamado continua Em atendimento. Na rotina das 72 h, entram o texto padrão e o autor \"sistema\".{/i}"
 
     call co_oficina_resolucao from _co16_oficina_resolucao
     call screen artefatos_vivos_tela(rota="corporativo", em_cena=True)
@@ -149,7 +149,7 @@ label co_16_codificacao:
     with dissolve
     $ cam25_sai()
     "{i}Na homologação, o Compasso mostra o chamado 48213: linha do tempo, nome do atendente, caixa de solução registrada e o botão Reabrir chamado.{/i}"
-    "{i}O título do pull request diz: \"Exibir estado e solução; desabilitar Resolver com descrição vazia.\" Todos os testes estão verdes.{/i}"
+    "{i}O título do pull request diz: \"Exibir estado e solução; desabilitar Resolver com descrição vazia.\" Os testes desse pull request estão verdes.{/i}"
     hide screen co_cartao_chamado
     with dissolve
 
@@ -280,6 +280,6 @@ label co_16_codificacao:
     pause 1.0
     window show
 
-    "Fim da Semana 6\n\nAprendizado: no legado, primeiro você prende uma rede, depois você mexe."
+    "Fim da Semana 6\n\nAprendizado: no legado, primeiro você testa o que o código faz hoje. Depois você mexe."
 
     return

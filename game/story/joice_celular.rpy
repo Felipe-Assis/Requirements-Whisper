@@ -124,7 +124,7 @@ label joice_cel_st_s3:
         return
     $ joice_celular["st_s3"] = True
     call chamada_recebida_entrada("joice") from _jc_st_s3
-    "{i}O celular vibra em cima da mesa. É [NOME_JOICE]. [NOME_ST_MOBILE] volta para pegar o carregador bem na hora em que você atende.{/i}"
+    "{i}O celular vibra em cima da mesa. É [NOME_JOICE]. Você atende no viva-voz bem na hora em que [NOME_ST_MOBILE] volta para pegar o carregador.{/i}"
     show joice portrait at retrato_remoto
     show screen chamada_recebida_aviso("joice", atendida=True)
     joice "(no viva-voz) Emergência. Como é que se desfaz um corte?"
@@ -161,7 +161,7 @@ label joice_cel_st_s4:
     call mensagem_recebida_entrada("joice") from _jc_st_s4
     show joice portrait at retrato_remoto
     "{i}Na hora do almoço aparece ‘mensagem apagada’. Depois outra. Na terceira, ela desiste de apagar.{/i}"
-    joice "(mensagem) Dividi um metro de fita em três. Deu 33,3. Cortei 33, 33 e 33. Faz dez minutos que tô tentando decidir qual das três vai levar o centímetro que sobrou"
+    joice "(mensagem) Dividi um metro de fita em três. Deu 33,3. Marquei 33, 33 e 33. Faz dez minutos que tô tentando decidir qual das três vai levar o centímetro que sobrou"
     menu (tipo="conversa"):
         "É de um dos três, e você anota de qual":
             joice "(mensagem) Tá. Vou escolher um antes que eles briguem 😅"

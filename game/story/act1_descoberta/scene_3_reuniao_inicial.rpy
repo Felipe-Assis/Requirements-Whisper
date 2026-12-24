@@ -21,9 +21,9 @@ label scene_3_reuniao_inicial:
     show developer_requirements enthusiastic at reuniao_de_pe
     show developer_ai mesa positive at reuniao_perto
     with corte_com_gente
-    developer_requirements "Agora que estamos completos, gostaria de explicar o ciclo de desenvolvimento que vamos seguir neste projeto."
-    developer_requirements "Já ouviram falar do ciclo de vida do desenvolvimento de software? É fundamental para mantermos tudo organizado e eficiente."
-    developer_ai "Eu sempre digo: entender o ciclo faz toda diferença para inovar sem perder o controle!"
+    developer_requirements "Pronto, chegou todo mundo. Vamos ver como a gente vai tocar o projeto."
+    developer_requirements "Você já ouviu falar do ciclo de vida do desenvolvimento de software?"
+    developer_ai "Eu gosto de saber em que hora dá pra testar uma ideia nova sem atrasar o resto."
     $ advance_minutes(4)
 
     hide developer_ai
@@ -138,7 +138,7 @@ label scene_3_reuniao_inicial:
     # Mini-evento social: developer_quality sugere um café rápido para relaxar
     show developer_quality mesa positive at reuniao_perto
     with dissolve
-    developer_quality "Antes de continuarmos, que tal um café? Troca de ideia descontraída faz bem para o time."
+    developer_quality "Antes de continuar, alguém quer café?"
     "{i}O grupo ri e concorda, criando clima acolhedor. Você se sente cada vez mais parte da equipe.{/i}"
     "{i}Alguém traz a garrafa térmica, e as xícaras circulam pela mesa. A reunião continua com o café servido.{/i}"
     hide developer_quality
@@ -153,7 +153,7 @@ label scene_3_reuniao_inicial:
         "Como você responde?"
         "Para evitar vulnerabilidades desde o começo.":
             $ add_friendship_point("developer_security", 1)
-            developer_security "Perfeito. Prevenção é sempre melhor que remediar depois. É como dizemos no projeto: 'Corrigir bug de segurança no início custa centavos, no fim custa caro!'"
+            developer_security "Isso. Melhor acertar a regra de acesso agora do que chegar nos testes e ver um perfil abrindo o que não devia."
         "Porque consertar bug de segurança no fim sai caro.":
             $ add_friendship_point("developer_security", 1)
             developer_security "Exatamente, [player_name]! Custa tempo, dinheiro e reputação. Por isso no ByeByeFumo já planejamos criptografia e controle de acesso desde a arquitetura."

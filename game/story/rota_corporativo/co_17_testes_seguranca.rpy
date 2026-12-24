@@ -69,7 +69,7 @@ label co_17_testes_seguranca:
             $ co_erro("co_ok_rbac")
             show co_qualidade serious at corp_pos(1010, 0.64)
             co_qualidade "Prova que funciona para quem pode tudo. Não prova que alguém é impedido."
-            co_qualidade "Se um atendente conseguir abrir a trilha, a auditoria da [NOME_CO_SUPERVISORA] perde o valor."
+            co_qualidade "E se um atendente conseguir abrir a trilha? Com o administrador você nunca ia descobrir."
 
         "Esconder os botões de quem não tem permissão.":
             $ co_erro("co_ok_rbac")
@@ -100,7 +100,7 @@ label co_17_testes_seguranca:
     # caminhos chegam ao mesmo ponto e nada muda em decisões ou conquistas.
     if rast_lacuna_achada("co_rast_farol"):
         "{i}O teste que nasceu do quadro já está na suíte. Na segunda rodada, com a correção no servidor, ele passa: pela URL, o atendente recebe acesso negado, e a tentativa aparece na trilha.{/i}"
-        co_qualidade "Elo fechado: requisito, critério e teste. É assim que eu gosto de achar bug: uma semana antes, no quadro."
+        co_qualidade "Lembra do buraco no quadro? Agora tá fechado: requisito, critério e teste. É assim que eu gosto de achar bug, uma semana antes."
     else:
         "{i}Antes do almoço, [NOME_CO_QUALIDADE] tenta por conta própria os endereços diretos das ações. Com o perfil atendente, ela cola a URL da reabertura de um chamado de outro setor. A reabertura acontece.{/i}"
         co_qualidade "Abre o quadro de rastreabilidade da semana passada."

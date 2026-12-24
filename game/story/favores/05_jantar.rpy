@@ -154,18 +154,18 @@ label favor_historia_jantar_cena(etapa="preparar"):
         favor_lia "Posso pedir que lave a tábua?"
         favor_guto "Muito mais concreto."
         $ cam25_sai()
-        npc_roommate "Uma hora, você falou. Sua parte terminou; pode ir no horário."
+        npc_roommate "Uma hora, lembra? Você já fez sua parte. Pode ir."
         $ favor_escolher("jantar", "tarefa_encerrada", True)
         $ favor_retornar("jantar", "preparar")
         $ favor_concluir("jantar", "refeicao_e_tarefa")
         # A receita descreve o que a refeição teve de verdade: só o confirmado, sem inventar prato.
         $ renpy.dynamic("fh_receita_texto")
         if favor_historia_valor("jantar", "cardapio") == "partes":
-            $ fh_receita_texto = _("Lia oferece a receita do que foi servido, só com o que ficou confirmado: pão, fruta e a salada que já estava pronta. A receita não produz ingredientes.")
+            $ fh_receita_texto = _("Lia oferece a receita com o que foi servido: pão, fruta e a salada que já estava pronta.")
         elif favor_historia_valor("jantar", "cardapio") == "turnos":
-            $ fh_receita_texto = _("Lia oferece a receita do que foi servido, com quantidades, a salada já pronta anotada e a ordem dos dois momentos. A receita não produz ingredientes.")
+            $ fh_receita_texto = _("Lia oferece a receita com as quantidades e a ordem dos dois turnos. Ela anotou que a salada já estava pronta.")
         else:
-            $ fh_receita_texto = _("Lia oferece a receita do que foi servido: arroz com legumes e a salada já pronta, com as quantidades. A receita não produz ingredientes.")
+            $ fh_receita_texto = _("Lia oferece a receita do arroz com legumes, com as quantidades e uma nota sobre a salada que já estava pronta.")
         call favor_historia_presente("jantar", "jantar_receita", fh_receita_texto)
         menu (tipo="conversa"):
             "Deixar a panela lavada na cozinha":
@@ -228,7 +228,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
         if favor_historia_valor("jantar", "tarefa") == "mesa":
             favor_lia "Ninguém esbarrou em cadeira para chegar na pia. A mesa ficou onde precisava."
         elif favor_historia_valor("jantar", "tarefa") == "lavar":
-            favor_lia "Os utensílios do preparo já estavam secos no escorredor quando a gente levantou. Deu para sentar sem olhar para a pia."
+            favor_lia "Quando a gente levantou, a louça que a gente usou pra cozinhar já tava seca no escorredor. Comi sem ficar de olho na pia."
         show favor_guto alternativo_explicando at jantar_guto_pia(19)
         $ cam25_foco(0.4, 0.3, 1.1)
         if favor_historia_valor("jantar", "cardapio") == "turnos":
@@ -239,7 +239,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
             favor_guto "Um prato só já deu trabalho. Preciso contar também quem prepara."
         $ cam25_sai()
         show favor_lia alternativo_explicando at jantar_lia_perto
-        favor_lia "O pessoal concordou em separar uma prateleira comunitária. Podemos planejar a próxima contribuição, sem mexer nos potes particulares."
+        favor_lia "O pessoal topou separar uma prateleira pra todo mundo. Aí a gente combina o que pôr lá sem mexer nos potes dos outros."
         favor_lia "O que você poria nessa prateleira, [player_name]?"
         menu (tipo="conversa"):
             "Arroz":

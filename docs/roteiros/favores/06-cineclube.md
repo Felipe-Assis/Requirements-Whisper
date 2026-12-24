@@ -78,7 +78,7 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 |---|---|---|---|
 | 66 | `curta` | Exibir a curta com aviso antes da sessão | Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador. |
 | 66 | `comentada` | Pedir autorização para um trecho separado | Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme. |
-| 66 | `roda` | Fazer uma roda de relatos | Roda realizada; exibição longa ainda sem data. Fotografia da rua não é final de filme. |
+| 66 | `roda` | Fazer uma roda de relatos | A roda entra no programa. O longa continua sem data. A foto da rua vai com legenda de foto. |
 
 </details>
 
@@ -163,7 +163,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 36 | `favor_historia_cineclube_cena` | `call favor_historia_convite("cineclube")` |
 | 42 | `favor_historia_cineclube_cena` | `call screen favor_folha(_("Quando a rua acorda"), [(_("Quatro quadros da cópia recebida"), _("Portão levantando. Mãos estendendo uma toalha. Banca de frutas. Ônibus vazio virando a esquina.")), (_("Fim da cópia"), _("A projeção escurece depois do ônibus. Duração: 12 minutos."))], origem=_("Filme ficcional do cineclube · leitura sem espera real"), imagem=favor_historia_asset("cine_quadros_filme", "artefatos"))` |
 | 55 | `favor_historia_cineclube_cena` | `call convivencia_trocar_contato("favor_ademar")` |
-| 66 | `favor_historia_cineclube_cena` | `call screen favor_folha(_("Qual sessão podemos anunciar?"), [(_("Cópia disponível"), _("A curta é uma montagem completa de Rita. A longa não foi recebida.")), (_("Conversa de Ademar"), _("Ele aceita conversar se for combinado antes; não quer surpresa diante do público."))], [("curta", _("Exibir a curta com aviso antes da sessão"), _("Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador.")), ("comentada", _("Pedir autorização para um trecho separado"), _("Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme.")), ("roda", _("Fazer uma roda de relatos"), _("Roda realizada; exibição longa ainda sem data. Fotografia da rua não é final de filme."))], origem=_("Cartaz em preparação · nenhuma mensagem externa"), imagem=favor_historia_asset("cine_cartaz", "artefatos"))` |
+| 66 | `favor_historia_cineclube_cena` | `call screen favor_folha(_("Qual sessão podemos anunciar?"), [(_("Cópia disponível"), _("A curta é uma montagem completa de Rita. A longa não foi recebida.")), (_("Conversa de Ademar"), _("Ele aceita conversar se for combinado antes; não quer surpresa diante do público."))], [("curta", _("Exibir a curta com aviso antes da sessão"), _("Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador.")), ("comentada", _("Pedir autorização para um trecho separado"), _("Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme.")), ("roda", _("Fazer uma roda de relatos"), _("A roda entra no programa. O longa continua sem data. A foto da rua vai com legenda de foto."))], origem=_("Cartaz em preparação · nenhuma mensagem externa"), imagem=favor_historia_asset("cine_cartaz", "artefatos"))` |
 | 86 | `favor_historia_cineclube_cena` | `call convivencia_trocar_contato("favor_ademar")` |
 | 92 | `favor_historia_cineclube_cena` | `call convivencia_trocar_contato("favor_celina")` |
 | 97 | `favor_historia_cineclube_cena` | `call cinema_curta(publico=True)` |

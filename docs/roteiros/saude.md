@@ -302,7 +302,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `scene_5_preparacao_entrevista` · linha 52 | Desculpe o atraso, o ônibus demorou demais. | Resposta: developer_requirements "Sem problemas! Acontece com todo mundo. O importante é estar aqui agora." |
 | `scene_5_preparacao_entrevista` · linha 54 | Fiquei revisando as perguntas no caminho para não fazer feio na entrevista! | `add_friendship_point("developer_requirements", 1)` |
-| `scene_5_preparacao_entrevista` · linha 57 | Quase perdi a hora, mas prometo que foi só hoje! | Resposta: developer_requirements "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?" |
+| `scene_5_preparacao_entrevista` · linha 57 | Me atrasei. Prometo que foi só hoje! | Resposta: developer_requirements "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?" |
 | `scene_5_preparacao_entrevista` · linha 64 | Sim, pego dois cafés e ofereço um para ela. | `add_friendship_point("developer_requirements", 1)` |
 | `scene_5_preparacao_entrevista` · linha 68 | Só pego para mim, preciso acordar! | Resposta: "{i}Você pega seu café e sente o calor da xícara ajudar a despertar.{/i}" id scene_5_preparacao_entrevista_cdde4bbd |
 | `scene_5_preparacao_entrevista` · linha 70 | Prefiro não tomar café agora. | Resposta: "{i}Você decide esperar mais um pouco antes de tomar café.{/i}" id scene_5_preparacao_entrevista_d796b2f2 |
@@ -465,8 +465,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
 | `scene_7_avaliacao_requisitos` · linha 47 | Claro, quero sempre melhorar! | `add_friendship_point("developer_quality", 1)` |
-| `scene_7_avaliacao_requisitos` · linha 50 | Acho que fiz o possível, mas aceito críticas. | Resposta: developer_requirements "Humildade é fundamental nesse processo. Ninguém levanta tudo na primeira rodada, pode ficar em paz." |
-| `scene_7_avaliacao_requisitos` · linha 52 | Só se for algo rápido, o dia foi longo... | Resposta: developer_quality "Entendo, foi um dia puxado. Depois podemos revisar com calma, sem estresse!" |
+| `scene_7_avaliacao_requisitos` · linha 50 | Acho que fiz o possível, mas aceito críticas. | Resposta: developer_requirements "Ninguém levanta tudo de primeira, pode ficar em paz. Na próxima conversa a gente confirma o que faltou." |
+| `scene_7_avaliacao_requisitos` · linha 52 | Só se for algo rápido, o dia foi longo... | Resposta: developer_quality "Uma só, então. Quando alguém disser que o sistema tem que ser rápido, pergunta quanto tempo dá pra esperar." |
 | `scene_7_avaliacao_requisitos` · linha 74 | Requisito não funcional. | `decisao("saude_d7_carga_tabagica", False)` |
 | `scene_7_avaliacao_requisitos` · linha 78 | Requisito funcional. | `decisao("saude_d7_carga_tabagica", True)` |
 | `scene_7_avaliacao_requisitos` · linha 82 | Desejo da médica. | `decisao("saude_d7_carga_tabagica", False)` |
@@ -1363,8 +1363,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `scene_16_reuniao_gerenciamento` · linha 38 | Acho que estamos no ritmo certo, entregando com qualidade. | Resposta: developer_requirements "Bom ouvir isso! Mas lembrem de sempre registrar obstáculos — mesmo pequenos, podem virar bola de neve." |
 | `scene_16_reuniao_gerenciamento` · linha 43 | Acredito que estamos ficando um pouco para trás no cronograma. | Resposta: developer_requirements "Ótima percepção! Melhor revisar tarefas pendentes e entender os gargalos antes que virem problema maior." |
-| `scene_16_reuniao_gerenciamento` · linha 48 | Sinto que tem muito retrabalho ou dúvida sobre o que priorizar. | Resposta: developer_requirements "Talvez falte clareza nos critérios de pronto. Podemos revisar juntos as definições de done?" |
-| `scene_16_reuniao_gerenciamento` · linha 59 | Sim, algumas tarefas estão demorando mais do que o previsto. | Resposta: developer_coding "A complexidade aumentou, vale dividir tarefas ou renegociar datas." |
+| `scene_16_reuniao_gerenciamento` · linha 48 | Sinto que tem muito retrabalho ou dúvida sobre o que priorizar. | Resposta: developer_requirements "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto." |
+| `scene_16_reuniao_gerenciamento` · linha 59 | Sim, algumas tarefas estão demorando mais do que o previsto. | Resposta: developer_coding "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas. Pra outras, acho que vamos ter de mudar a data." |
 | `scene_16_reuniao_gerenciamento` · linha 64 | Ainda está sob controle, mas precisamos de atenção redobrada. | Resposta: developer_ai "Se quiserem, posso ajudar automatizando alertas de progresso ou pendências." |
 | `scene_16_reuniao_gerenciamento` · linha 69 | Acho que alguns prazos estão folgados demais, dá para desafiar mais o time. | Resposta: developer_test "Gosto desse espírito! Se quiserem me passar mais cenários de teste, eu topo." |
 | `scene_16_reuniao_gerenciamento` · linha 93 | Priorizar tarefas de maior impacto, mesmo que sejam mais complexas. | `flag_prioridade = "impacto"` |
@@ -1491,11 +1491,11 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_17_tarde_estudos_tecnicos` · linha 34 | Deve ser bonito e agradar a equipe. | Resposta: "Errado! O importante é ser testável e objetivo." |
 | `scene_17_tarde_estudos_tecnicos` · linha 36 | Serve só para a documentação ficar mais completa. | Resposta: "Errado! O objetivo é garantir que o requisito seja atendido." |
 | `scene_17_tarde_estudos_tecnicos` · linha 41 | Revisão do código por um colega para identificar melhorias e evitar bugs. | `acertos_quiz += 1` |
-| `scene_17_tarde_estudos_tecnicos` · linha 44 | Adicionar comentários bonitos no código. | Resposta: "Nem sempre... O foco é melhorar o entendimento e a segurança." |
+| `scene_17_tarde_estudos_tecnicos` · linha 44 | Adicionar comentários bonitos no código. | Resposta: "No code review, outra pessoa lê o que mudou e aponta o que precisa de ajuste. Comentário pode fazer parte disso." |
 | `scene_17_tarde_estudos_tecnicos` · linha 46 | Testar a performance do sistema. | Resposta: "Não exatamente! Isso é importante, mas não é code review." |
 | `scene_17_tarde_estudos_tecnicos` · linha 53 | Sim, quero responder mais perguntas! | `acertos_extra = 0`; `acertos_extra += 1` |
 | `scene_17_tarde_estudos_tecnicos` · linha 57 | Desenvolver testes antes do código de produção. | `acertos_extra += 1` |
-| `scene_17_tarde_estudos_tecnicos` · linha 60 | Testar apenas depois de tudo pronto. | Resposta: "Errado! O ideal é testar o tempo todo." |
+| `scene_17_tarde_estudos_tecnicos` · linha 60 | Testar apenas depois de tudo pronto. | Resposta: "Errado! No TDD, primeiro você escreve o teste. Depois, o código pra passar nele." |
 | `scene_17_tarde_estudos_tecnicos` · linha 62 | É um relatório de bugs. | Resposta: "Não, TDD é uma prática de programação orientada a testes." |
 | `scene_17_tarde_estudos_tecnicos` · linha 67 | Manutenibilidade. | `acertos_extra += 1` |
 | `scene_17_tarde_estudos_tecnicos` · linha 70 | Eficiência. | Resposta: "Eficiência é sobre performance, não manutenção." |
@@ -1582,11 +1582,11 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_18_codificacao_implementacao` · linha 47 | Implementar rápido, mas sem muitos comentários e testes. | `tempo_gasto += 2`; `bugs_detectados += 2`; `feedback_coding = "Desempenho foi bom, mas a qualidade deixou a desejar. Prepare-se para corrigir bugs depois!"` |
+| `scene_18_codificacao_implementacao` · linha 47 | Implementar rápido, mas sem muitos comentários e testes. | `tempo_gasto += 2`; `bugs_detectados += 2`; `feedback_coding = "A primeira versão saiu rápido. Os testes pegaram duas falhas."` |
 | `scene_18_codificacao_implementacao` · linha 57 | Seguir à risca as boas práticas: testes, documentação, padrão, mas demora mais. | `tempo_gasto += 3`; `bugs_detectados += 0`; `feedback_coding = "Trabalho impecável, mas demorou além do previsto. O prazo ficou apertado!"` |
 | `scene_18_codificacao_implementacao` · linha 67 | Buscar ajuda do time, fazer pair programming por notebook/telefone. | `tempo_gasto += 2`; `bugs_detectados += 1`; `feedback_coding = "Colaboração rendeu bons resultados, mas ainda restam detalhes para revisar."` |
 | `scene_18_codificacao_implementacao` · linha 84 | Tentar uma solução super inovadora, mas mais arriscada e difícil de manter. | `tempo_gasto += 4`; `bugs_detectados += 2`; `feedback_coding = "Ideia criativa! Mas o código ficou difícil de entender e corrigir."` |
-| `scene_18_codificacao_implementacao` · `if not finalizou_no_escritorio` · linha 153 | Virar a noite e entregar tudo ainda hoje. | `call cidade_passagem("fachada", "republica", chuva=True) from _cv_sa_virada`; `energia_diaria = 1`; `energia_gastar(3, _("virou a noite"))`; `im_hora_extra_somar(60)` |
+| `scene_18_codificacao_implementacao` · `if not finalizou_no_escritorio` · linha 153 | Continuar em casa e terminar de madrugada. | `call cidade_passagem("fachada", "republica", chuva=True) from _cv_sa_virada`; `energia_diaria = 1`; `energia_gastar(3, _("virou a noite"))`; `im_hora_extra_somar(60)` |
 | `scene_18_codificacao_implementacao` · `if not finalizou_no_escritorio` · linha 167 | Deixar para finalizar pela manhã, descansando e evitando erros por cansaço. | `call scene_18_2_codificacao_final from _scene_18_2_codificacao_final`; `return` |
 
 </details>
@@ -1805,7 +1805,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_19_testes_seguranca` · `while revisoes < 4; visível se "cobertura" in checklist_opcoes` · linha 97 | Cobertura de código | `testes_realizados.append("cobertura")`; `checklist_opcoes.remove("cobertura")` |
 | `scene_19_testes_seguranca` · `while revisoes < 4; visível se "autenticacao" in checklist_opcoes` · linha 105 | Testes de autenticação | `testes_realizados.append("autenticacao")`; `checklist_opcoes.remove("autenticacao")` |
 | `scene_19_testes_seguranca` · `while revisoes < 4; visível se "logs" in checklist_opcoes or "backup" in checklist_opcoes` · linha 113 | Verificação de logs e backups | `testes_realizados.append("logs")`; `checklist_opcoes.remove("logs")`; `testes_realizados.append("backup")`; `checklist_opcoes.remove("backup")` |
-| `scene_19_testes_seguranca` · linha 149 | Anonimiza os dados antes da exportação: sem nome, CPF ou contato. | `s19_pontos_maturidade += 2` |
+| `scene_19_testes_seguranca` · linha 149 | Anonimiza antes de exportar: tira nome, CPF e contato e confere se ainda dá pra identificar alguém pelos outros dados. | `s19_pontos_maturidade += 2` |
 | `scene_19_testes_seguranca` · linha 152 | Coloca senha no arquivo exportado. | `s19_pontos_maturidade += 1` |
 | `scene_19_testes_seguranca` · linha 155 | Exporta tudo; quem recebe é médica e sabe o que faz. | Resposta: developer_security "Confiar na pessoa não protege o arquivo. Planilha se perde, vai para e-mail errado, fica em pendrive." |
 | `scene_19_testes_seguranca` · linha 160 | Pelo log de auditoria: usuário, data, campo e valor anterior. | `s19_pontos_maturidade += 2` |
@@ -2203,10 +2203,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `im_saude_fio_developer_project_3` · linha 483 | Perguntar se ele joga muito | Resposta: developer_project "Jogava. Campeonato, na adolescência. Hoje é só uma partida por semana, por correspondência." |
 | `im_saude_fio_developer_project_3` · linha 485 | Perguntar de quem é a vez | Resposta: developer_project "Minha. Há três dias." |
 | `im_saude_fio_developer_security_1` · linha 514 | Perguntar o que devia ter sido feito | Resposta: developer_security "Primeiro isolar e copiar tudo. Depois investigar. Só no fim, limpar. A ordem importa." |
-| `im_saude_fio_developer_security_1` · linha 517 | Perguntar se a invasão se repetiu | Resposta: developer_security "Três semanas depois. Pelo mesmo lugar." |
+| `im_saude_fio_developer_security_1` · linha 517 | Perguntar se a invasão se repetiu | Resposta: developer_security "Sim. Três semanas depois." |
 | `im_saude_fio_developer_security_2` · linha 534 | Perguntar se dá para comparar com o trabalho dele | Resposta: developer_security "Dá. Permissão de acesso cresce igual. Alguém precisa de acesso por uma semana, e ninguém tira depois." |
 | `im_saude_fio_developer_security_2` · linha 537 | Perguntar se ele não fica com pena de cortar | Resposta: developer_security "No começo, sim. Mas o galho que eu não corto rouba força do resto. Com acesso esquecido é a mesma coisa." |
-| `im_saude_fio_developer_security_3` · linha 557 | Perguntar o que ele aprendeu com as ligações | Resposta: developer_security "Que dado tem voz. Uma senhora me perguntou se o patrão dela ia ver. Eu não sabia responder." |
+| `im_saude_fio_developer_security_3` · linha 557 | Perguntar o que ele aprendeu com as ligações | Resposta: developer_security "Uma senhora me perguntou se o patrão dela ia ver. Eu não sabia responder." |
 | `im_saude_fio_developer_security_3` · linha 560 | Perguntar o que mudou na empresa depois | Resposta: developer_security "Planilha de paciente parou de sair por e-mail. Devia ter sido sempre assim." |
 | `im_saude_fio_developer_test_1` · linha 576 | Perguntar como se acha caso de teste correndo | Resposta: developer_test "Correndo a cabeça fica solta. Aí eu imagino alguém usando o sistema e penso no contrário do que essa pessoa devia fazer." |
 | `im_saude_fio_developer_test_1` · linha 579 | Perguntar se ele não prefere dormir mais | Resposta: developer_test "Prefiro! Mas o meu cérebro pensa melhor depois do quinto quilômetro. Antes disso é só sofrimento." |
@@ -2567,7 +2567,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_saude_s2_ajudar_developer_coding` · linha 33 | Tentar rodar o projeto do zero, seguindo só o que escreveu | Resposta: "{i}Você abre uma pasta vazia e segue o próprio texto. Trava na segunda linha: que dependências? Instaladas onde?{/i}" |
+| `im_saude_s2_ajudar_developer_coding` · linha 33 | Tentar rodar o projeto do zero, seguindo só o que escreveu | Resposta: "{i}Você abre uma pasta vazia e já trava no primeiro passo: que dependências? Instaladas onde?{/i}" |
 | `im_saude_s2_ajudar_developer_coding` · linha 36 | Pedir para [NOME_DEVELOPER_CODING] rodar do zero enquanto você anota cada passo | Resposta: "{i}Ele apaga a pasta, clona tudo de novo e vai devagar. Você anota cada passo, até o que parece bobo.{/i}" |
 | `im_saude_s2_observar_ambulatorio` · linha 96 | Perguntar à Sônia o que acontece com esses papéis | Resposta: saude_npc_recepcao "Quando dá, eu cadastro no fim do dia. Quando não dá... eles ficam aí. Uns caem atrás da mesa." |
 | `im_saude_s2_observar_ambulatorio` · linha 99 | Só observar e anotar | Resposta: "{i}Você anota sem interromper. Sônia tira o papel mais antigo, olha, suspira e prende de novo no mesmo lugar.{/i}" |
@@ -2777,7 +2777,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `im_saude_ajudar_developer_coding` · linha 46 | Perguntar se não é melhor desligar a rotina agora | Resposta: developer_coding "Com a entrega chegando, sem saber o que ela segura em pé? Nada de mexer no escuro." |
 | `im_saude_ajudar_developer_coding` · linha 49 | Perguntar o que ele vai fazer com isso | Resposta: developer_coding "Anotar. Com o gráfico, a rotina e o horário. Do jeito que a gente achou, não do jeito que eu vou lembrar daqui a um mês." |
-| `im_saude_s5_ajudar_developer_security` · linha 124 | Perguntar se isso não é caso de advertência | Resposta: developer_security "Se eu brigo com a recepção, amanhã ela pega outra senha. Se eu conserto o perfil, ela não precisa mais de senha nenhuma." |
+| `im_saude_s5_ajudar_developer_security` · linha 124 | Perguntar se isso não é caso de advertência | Resposta: developer_security "Se eu brigo com a recepção, amanhã ela pega outra senha. Se eu conserto o perfil, ela pode usar a dela." |
 | `im_saude_s5_ajudar_developer_security` · linha 126 | Perguntar o que ele vai fazer agora | Resposta: developer_security "Nada com pressa. Log a gente lê duas vezes antes de apontar para alguém." |
 
 </details>
@@ -3190,8 +3190,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_17b_hoje` · `if not sa_ia_ok_hoje` · linha 169 | Parar, contar à encarregada de dados o que já foi enviado e pedir à direção um ambiente aprovado. | `sa_ia_ok_hoje = True` |
 | `scene_17b_requisito` · linha 187 | Mostrar em cima do texto o aviso "gerado por IA, pode conter erros". | `decisao("sa_ia_ok_requisito", False)` |
 | `scene_17b_requisito` · linha 190 | Exigir que 95% dos resumos estejam certos. | `decisao("sa_ia_ok_requisito", False)` |
-| `scene_17b_requisito` · linha 194 | O resumo é um rascunho, com a origem de cada frase ao lado. Só vale depois que a médica assina. | `sa_ia_ok_requisito = True`; `decisao("sa_ia_ok_requisito", True)` |
-| `scene_17b_requisito` · `if not sa_ia_ok_requisito` · linha 203 | Cada frase mostra de que trecho da anotação saiu, e o resumo só entra no prontuário assinado pela médica. | `sa_ia_ok_requisito = True` |
+| `scene_17b_requisito` · linha 194 | O resumo é rascunho. Ao lado de cada frase, mostrar o trecho de onde ela saiu ou avisar se faltar. Só entra no prontuário com a assinatura da médica. | `sa_ia_ok_requisito = True`; `decisao("sa_ia_ok_requisito", True)` |
+| `scene_17b_requisito` · `if not sa_ia_ok_requisito` · linha 203 | Cada frase mostra de onde saiu. Se o trecho faltar, a tela avisa. E o resumo só entra no prontuário depois que a médica assinar. | `sa_ia_ok_requisito = True` |
 
 </details>
 

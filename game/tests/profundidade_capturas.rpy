@@ -63,7 +63,7 @@ testsuite profundidade_capturas:
             pause until eval not renpy._cam25_gravador.restante
             $ renpy._cam25_gravador.termina()
             $ renpy.hide_screen("ev_trava")
-            advance until "O time todo está animado"
+            advance until "O pessoal tá animado"
             $ renpy.show_screen("ev_trava")
             $ renpy._cam25_gravador.inicia(_ev_os.environ["RW_EV_DIR"], "escritorio-2")
             $ renpy._cam25_gravador.fala(90)
@@ -86,10 +86,10 @@ testsuite profundidade_capturas:
             advance until "Oi! Que bom ter você aqui!"
             pause 1.2
             $ ev_foto("escritorio-03-cesar")
-            advance until "Prazer, sou criterioso"
+            advance until "Prazer! Eu sou meio chato"
             pause 1.2
             $ ev_foto("escritorio-04-joseph")
-            advance until "Olá! Pode contar comigo"
+            advance until "Olá! Dúvida de prazo"
             pause 1.2
             $ ev_foto("escritorio-05-gerente")
             advance until "Oi! Testes, documentação"
@@ -98,7 +98,7 @@ testsuite profundidade_capturas:
             advance until "E aí! Eu trabalho com IA"
             pause 2.0
             $ ev_foto("escritorio-07-lucas")
-            advance until "O time todo está animado"
+            advance until "O pessoal tá animado"
             pause 0.8
             $ ev_foto("escritorio-08-corte-perto")
             pause 6.0

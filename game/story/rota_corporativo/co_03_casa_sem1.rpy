@@ -42,7 +42,7 @@ label co_03_casa_sem1:
     show npc_roommate base_thinking at compasso_posicao(right_zoom)
     with corte_com_gente
     npc_roommate "De madrugada? Que horror."
-    "\"Lá, uma mudança de três linhas já zerou um relatório da diretoria. O formulário até parece pouco.\""
+    "\"Uma mudança pequena no fechamento já zerou um relatório da diretoria. O formulário até parece pouco.\""
     show npc_roommate base_positive
     npc_roommate "Tá, me convenceu. Mas se pedirem formulário pra fazer café, você me avisa."
     hide npc_roommate

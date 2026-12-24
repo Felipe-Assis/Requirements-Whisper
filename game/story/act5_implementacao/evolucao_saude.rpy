@@ -7,7 +7,7 @@ label sa_evo_comparar_fichas:
 
     show developer_test thinking at sa_lugar(right_zoom)
     with dissolve
-    developer_test "Antes de fechar o módulo, vamos passar duas fichas novas numa cópia do cadastro. Já deixei duas fichas lá pra gente comparar."
+    developer_test "Vamos testar duas fichas novas antes de fechar o módulo, cada uma numa cópia do cadastro. Já deixei duas fichas em cada cópia pra gente comparar."
     developer_test "A ficha A veio completa. A ficha B veio com o nome em branco. Com a sequência que está na bancada agora, o que sobra no cadastro depois da ficha B?"
 
     menu (tipo="trabalho"):
@@ -29,7 +29,7 @@ label sa_evo_comparar_fichas:
     if renpy.is_skipping():
         developer_test "Na cópia da ficha B, o cadastro foi de [_sa_antes] para [_sa_depois] fichas."
     else:
-        developer_test "Virei o notebook pra você: a cópia A recebeu a ficha completa e a cópia B, a ficha sem nome."
+        developer_test "Olha aqui. Na cópia A, tentei cadastrar a ficha completa. Na B, a ficha sem nome."
         window hide
         call screen sa_evo_notebook(_sa_cmp, sa_evo_comparacao["previsao"])
         window auto

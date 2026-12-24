@@ -48,7 +48,7 @@ label st_06_classificacao:
         "Não funcional, porque é sobre a qualidade do total.":
             $ st_decidir("st_d06_funcional", False)
             show st_qualidade serious at st_lugar("perto")
-            st_qualidade "Ele descreve uma ação e um resultado. Se fosse não funcional, eu mediria tempo ou carga, e não teria como testar a exclusão."
+            st_qualidade "Quando você exclui, o gasto some e o total muda. Eu testo fazendo isso. Se fosse não funcional, eu ia medir tempo, ou quanta gente o app aguenta."
             menu (tipo="trabalho", questao="st_d06_funcional"):
                 "O que você faz com o post-it?"
                 "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Excluir com confirmação e atualizar o total são ações executadas pelo aplicativo. É funcional: o teste precisa confirmar a exclusão e observar a lista e o novo total.")):
@@ -62,7 +62,7 @@ label st_06_classificacao:
                 "O que você faz com o post-it?"
                 "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Excluir com confirmação e atualizar o total são ações executadas pelo aplicativo. É funcional: o teste precisa confirmar a exclusão e observar a lista e o novo total.")):
                     show st_qualidade neutral at st_lugar("perto")
-                    st_qualidade "Funcional. Ideia a validar é para o que ninguém contou ainda. Esse a [NOME_ST_ESTUDANTE] contou com valor e tudo."
+                    st_qualidade "Funcional. A [NOME_ST_ESTUDANTE] contou o que aconteceu, com valor e tudo. Ideia a validar é pro que ninguém contou ainda."
 
     $ quadro_cena_mostrar("st06", 1)
     $ advance_minutes(25)

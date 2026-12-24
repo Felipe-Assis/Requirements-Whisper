@@ -67,15 +67,15 @@ label scene_18_2_codificacao_final:
     if "função" in revisoes_realizadas:
         "✔ Função refatorada"
     else:
-        "✖ Função refatorada"
+        "✖ Falta refatorar a função"
     if "validação" in revisoes_realizadas:
         "✔ Validação implementada"
     else:
-        "✖ Validação implementada"
+        "✖ Falta implementar a validação"
     if "documentação" in revisoes_realizadas:
         "✔ Documentação revisada"
     else:
-        "✖ Documentação revisada"
+        "✖ Falta revisar a documentação"
     pause 0.7
 
     # Feedback de outro NPC para dinâmica
@@ -99,7 +99,7 @@ label scene_18_2_codificacao_final:
             $ entrega_pr = "demo"
         "Comenta no pull request e detalha as decisões tomadas.":
             show developer_coding mesa positive at sa_lugar(left_zoom)
-            developer_coding "Transparência na revisão é fundamental. Isso é maturidade técnica!"
+            developer_coding "Boa. Quando eu for revisar o código, já vou saber por que você fez assim."
             $ add_friendship_point("developer_coding", 1)
             $ entrega_pr = "pr"
         "Entrega direto, mas deixa um recado avisando no grupo.":
@@ -123,7 +123,7 @@ label scene_18_2_codificacao_final:
     if len(revisoes_realizadas) - revisoes_realizadas.count("automacao") == 2:
         "Você concluiu 2 revisões essenciais!"
         if "função" in revisoes_realizadas and "validação" in revisoes_realizadas:
-            "Seu código ficou robusto, limpo e seguro!"
+            "Você refatorou a função e colocou a validação no campo."
             $ inventario.append("badge_codigo_limpo")
             # Com a função refatorada e a validação no lugar, os bugs de ontem
             # foram corrigidos: o caminho do descanso também chega ao selo.

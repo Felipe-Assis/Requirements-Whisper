@@ -35,7 +35,7 @@ label evolucao_kaua_salao:
             co_dev "Bora! Eu faria isso em... Espera. Sábado ela tem quatorze clientes marcados. Dentro do que eu ia jogar fora."
             "{i}Ele fica olhando para a tela. A agenda feia é também a única cópia da semana dela.{/i}"
             co_dev "Tá. Primeiro uma cópia. Depois um teste da terça. A reescrita que espere, como a outra."
-        "Apaga o aviso e vê o que acontece":
+        "Tira a linha que ele mandou deixar e vê o que acontece":
             $ co_kaua_agenda = "apagar"
             show co_dev celular at corp_pos(700, 0.72)
             show screen salao_antigo("sem_terca")

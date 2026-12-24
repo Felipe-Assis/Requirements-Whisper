@@ -286,7 +286,7 @@ testsuite evolucao_favores_06_10:
         if eval destino == "privado":
             assert eval rw_ev.disse("nada no mural")
         if eval destino == "mural":
-            assert eval rw_ev.disse("sem lista de classificação")
+            assert eval rw_ev.disse("no mural do campus")
 
     testcase campus_retorno_retirar_da_exposicao_vira_album_privado:
         $ favor_iniciar("campus_avesso")
@@ -384,7 +384,7 @@ testsuite evolucao_favores_06_10:
         elif eval decisao == "Preferir o bilhete":
             assert eval favor_historia_valor("foto_joice", "presente") == "bilhete"
             assert eval not favor_historia_valor("foto_joice", "impressao_autorizada", False)
-            assert eval rw_ev.disse("A foto fica comigo")
+            assert eval rw_ev.disse("A moldura fica comigo")
         else:
             assert eval favor_historia_valor("foto_joice", "presente") is None
             assert eval rw_ev.disse("A impressão fica comigo")
@@ -485,4 +485,4 @@ testsuite evolucao_favores_06_10:
             assert eval rw_ev.disse("a página diz que tem continuação")
         else:
             assert eval favor_historia_valor("portfolio", "historia_sequencia") is False
-            assert eval rw_ev.disse("do jeito que você e eu revisamos")
+            assert eval rw_ev.disse("do jeito que a gente leu junto")
