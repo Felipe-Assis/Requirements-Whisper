@@ -34,12 +34,12 @@ testsuite g1_planos:
         run Jump("rw_g1_favor")
         advance until "A caneta falha"
         assert eval plano_nome() == caso[1] and renpy.showing("favor_pessoa")
-        advance until "Dois casos curtos"
+        advance until "dois casos curtos"
         assert eval cam_ativo
         run FileSave("rw_g1", confirm=False)
-        advance until "Tem limite de mesa"
+        advance until "A mesa é pequena"
         run FileLoad("rw_g1", confirm=False)
-        pause until "Dois casos curtos"
+        pause until "dois casos curtos"
         assert eval plano_nome() == caso[1] and renpy.showing("campus_quadro_texto") and cam_ativo
         run Rollback()
         pause until "A caneta falha"
@@ -54,7 +54,7 @@ testsuite g1_planos:
     # Cada caso: rótulo, etapa, semana, lugar, hora, fala, fundo e o que a cena põe na tela.
     testcase plano_volta_do_save:
         parameter caso = [
-            ("favor_historia_mostra", "preparar", 3, "campus_sala", 15, "Semana que vem, na Mar", "campus_sala_quadro", ("favor_pessoa",)),
+            ("favor_historia_mostra", "preparar", 3, "campus_sala", 15, "Semana que vem, na Aceleradora", "campus_sala_quadro", ("favor_pessoa",)),
             ("favor_historia_mostra", "evento", 4, "startup_aceleradora", 15, "Ainda temos os cart", "mostra_palco", ("favor_pessoa", "mostra_cartoes")),
             ("favor_historia_concurso_joice", "preparar", 4, "favor_mercado_atelie", 15, "Quero levar aquela", "atelie_livre", ("joice", "concurso_objeto")),
             ("favor_historia_concurso_joice", "relato", 8, "campus_sala", 19, "Levei os dois desenhos", "campus_sala_quadro_noite", ("joice",)),
@@ -93,16 +93,30 @@ testsuite g1_planos:
         assert eval not any(renpy.showing(t) for t in FAVORES_TAGS_CENA)
 
     testcase joice_no_assento_em_save_antigo:
+        # Na cena da lanterna o save não guarda o nome da pose: ela entrou por `show expression`.
+        parameter com_pose = [True, False]
+        $ renpy.rw_g1_pose = com_pose
         python hide:
             store.im_semana_atual, store.im_local, store.joice_lugar = 5, "joice_casa", "sofa"
             renpy.scene()
             renpy.show("bg joice_sofa_vela")
-            renpy.show("joice desenha_neutral", at_list=[planos_pessoa(720, 873, 0.62), jc_na_vela])
+            onde = [planos_pessoa(720, 873, 0.62), jc_na_vela]
+            if renpy.rw_g1_pose:
+                renpy.show("joice desenha_neutral", at_list=onde)
+            else:
+                renpy.show("joice", what=ImageReference("joice desenha_neutral"), at_list=onde)
+            def figura():
+                d = renpy.game.context().scene_lists.get_displayable_by_tag("master", "joice")
+                while getattr(d, "child", None) is not None:
+                    d = d.child
+                return d
+            antes = figura()
             assert joice_sofa_save_antigo in config.start_interact_callbacks
             joice_sofa_save_antigo()
             lugares = renpy.get_at_list("joice", layer="master")
             assert len(lugares) == 2 and lugares[0].context.context == {"x": 700, "y": 668, "z": 0.49}
-            assert renpy.get_attributes("joice") == ("desenha_neutral",)
+            assert renpy.get_attributes("joice") == (("desenha_neutral",) if renpy.rw_g1_pose else ())
+            assert type(figura()) is type(antes) and (renpy.rw_g1_pose or figura() == antes)
             joice_sentar()
             renpy.hide("joice")
 

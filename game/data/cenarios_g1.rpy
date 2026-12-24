@@ -193,10 +193,15 @@ init 7 python:
         antes = renpy.get_at_list("joice", layer="master") or []
         antigo = [getattr(getattr(t, "context", None), "context", {}) == {"x": 720, "y": 873, "z": 0.62} for t in antes]
         if any(antigo):
-            pose = ("joice",) + renpy.get_attributes("joice", layer="master")
+            pose, figura = ("joice",) + (renpy.get_attributes("joice", layer="master") or ()), None
+            if len(pose) == 1:
+                # `show expression ... as joice` não guarda a pose: a figura está dentro dos `at` da cena.
+                figura = renpy.game.context().scene_lists.get_displayable_by_tag("master", "joice")
+                for _ in antes:
+                    figura = figura.child
             # Sem tirar antes, ela herdaria o zoom antigo.
             renpy.hide("joice")
-            renpy.show(pose, at_list=[joice_enquadramento() if a else t for a, t in zip(antigo, antes)])
+            renpy.show(pose, what=figura, at_list=[joice_enquadramento() if a else t for a, t in zip(antigo, antes)])
 
     # Ao carregar, a cena ainda não voltou; na primeira interação, já.
     config.start_interact_callbacks.insert(0, joice_sofa_save_antigo)
