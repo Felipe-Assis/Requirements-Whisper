@@ -137,3 +137,19 @@ Em 23/12/2026, `RostoVivo` ganhou `formas` no `__init__` e um save anterior caiu
 ## `--savedir` não isola as preferências: `game/saves` também é lido
 
 Em 23/12/2026, `celular_feedback` e `emotes_personagens` passavam na cópia usada o dia todo e falhavam (3 e 5 casos) em worktree limpo, já na `main`. O motor junta o `persistent` de `game/saves`, e suítes anteriores tinham deixado as transições desligadas. Com elas ligadas, `pause until screen "say"` vale antes da primeira fala da abertura; o `Jump` sai sem ponto de retorno, e carregar ou voltar cai no começo. `game/tests/global.rpy` agora fixa as transições antes de cada caso. Apague `game/saves` da cópia antes de cada suíte para o resultado valer.
+
+## Posição com vírgula em `pos` vira fração da tela
+
+Em 23/12/2026, a sombra de vários objetos apareceu ao lado deles: `pos=(1.8, 4)` coloca o x em 180% do contêiner. No Ren'Py, `float` em posição é fração; use `int` ou `absolute(1.8)`.
+
+## `blur` corta reto na borda do desenho
+
+Em 23/12/2026, sombras desfocadas terminavam numa linha reta. O desfoque não passa da caixa do displayable: ponha folga em volta, num `Fixed` maior, antes de aplicar `blur` (ver `objeto_apoiado`).
+
+## O mesmo fundo 3:2 cai em alturas diferentes na tela
+
+Em 23/12/2026, os objetos da galeria ficaram 100 px acima do lugar. `bg_cobrir` corta no centro, `fit="cover"` dentro de tela alinha no topo e o mesmo `fit="cover"` em `scene` alinha embaixo. Meça a posição numa captura do lugar onde o objeto aparece.
+
+## Conferir uma variante do fundo não vale pelas outras
+
+Em 23/12/2026, objetos aprovados de dia foram reprovados pelo dono à noite. Meça a base contra o contorno do tampo e olhe todas as horas, a chuva e os estados depois das escolhas: `tools/test_tampos.py` faz a medida e falha se surgir um fundo não conferido.
