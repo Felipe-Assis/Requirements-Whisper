@@ -78,7 +78,8 @@ init python:
         s["mov"] += 1  # muda a posição pedida: o drag só obedece à tela quando ela muda
         if not mj_pronta(jogo):
             mj_agir(jogo, MJ[jogo]["solta"], peca, lugar, xy)
-            rw_audio_sfx("paper_handle")
+            if jogo != "cartaz" and not (jogo == "fio" and peca in FIO_FRASES) and not (jogo == "celular" and peca == "celular"):
+                rw_audio_sfx("paper_handle")
 
     def mj_tocar(jogo, lugar):
         """Clique ou Enter num lugar: recebe a peça escolhida, ou alguém explica o lugar."""

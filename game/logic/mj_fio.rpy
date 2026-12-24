@@ -218,6 +218,7 @@ init python:
             mj_diz(s, _fio_f("doutora_2", "thinking", __("Está na anotação, sim. Procura mais um pouco.") if k == "nada" else __("Não é essa. Essa anotação fala de outra coisa.")))
             return
         s["fios"][p] = k
+        rw_audio_sfx("cable_connect")
         falas = [{"goma": _fio_f("doutora_2", "positive", __("Isso. A dose está certa.")),
                   "adesivo": _fio_f("doutora_2", "serious", __("Veio daqui, sim. Só que eu escrevi que suspendi!")),
                   "faltou": _fio_f("doutora_2", "neutral", __("Certo. Ele faltou uma vez, e eu remarquei.")),

@@ -776,14 +776,6 @@
     "curation": "e7-20261114"
   },
   {
-    "character": "developer_test",
-    "text": "Eu já rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!",
-    "reaction": "risada_contida",
-    "reason": "Conta um perrengue próprio (base errada).",
-    "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:62",
-    "curation": "e7-20261114"
-  },
-  {
     "character": "developer_coding",
     "text": "O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!",
     "reaction": "risadinha",
@@ -805,14 +797,6 @@
     "reaction": "risadinha",
     "reason": "Recebe o protagonista na mesa com bom humor.",
     "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:53",
-    "curation": "e7-20261114"
-  },
-  {
-    "character": "developer_quality",
-    "text": "Desculpa me intrometer, mas se precisarem de checklist de revisão de arquitetura, só avisar!",
-    "reaction": "risada_contida",
-    "reason": "Pede desculpa por se intrometer na conversa.",
-    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:72",
     "curation": "e7-20261114"
   },
   {
@@ -1410,8 +1394,8 @@
   {
     "character": "neusa",
     "text": "Não é para o treinamento de amanhã. É para eu não passar vergonha na frente do Paulo.",
-    "reaction": "risada_contida",
-    "reason": "Não quer passar vergonha na frente do Paulo.",
+    "reaction": "suspiro",
+    "reason": "Neusa teme passar vergonha diante de Paulo.",
     "source": "game/story/intermissoes/corporativo/s07.rpy:94",
     "curation": "e7-20261114"
   },
