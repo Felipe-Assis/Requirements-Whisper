@@ -107,7 +107,7 @@ init python:
         ("sala_vidro", _DT_A, r"sala de vidro", ""),
         ("servidores", _DT_A, r"sala de servidores", ""),
         ("sala_reunioes", _DT_A, r"sala de reuniões", ""),
-        ("campus_sala", _DT_A, r"sala de estudo", ""),
+        ("campus_sala", _DT_A, r"sala (?:de estudo|do campus)", ""),
         ("arquivo", _DT_A, r"sala do arquivo", ""),
         ("sala_cab", _DT_A, r"sala do CAB", ""),
         ("baia", _DT_A, r"baia do Compasso", ""),
