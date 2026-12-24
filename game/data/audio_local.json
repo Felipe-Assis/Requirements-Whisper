@@ -57,6 +57,8 @@
       "favor_voluntariado": "audio/local/music/favor_voluntariado.ogg",
       "favor_animais": "audio/local/music/favor_animais.ogg",
       "favor_campeonato": "audio/local/music/favor_campeonato.ogg",
+      "joice_ponto": "audio/local/music/joice_ponto.ogg",
+      "joice_valsa": "audio/local/music/joice_valsa.ogg",
       "joice_calma": "audio/local/music/joice_calma.ogg",
       "joice_media": "audio/local/music/joice_media.ogg",
       "joice_agitada": "audio/local/music/joice_agitada.ogg",
@@ -9793,6 +9795,18 @@
       "reference_sha256": "9ce6edef04c1b12a95bcb2959f52b0f06f328a461f3fa04809194bc7deef571c"
     },
     {
+      "path": "audio/local/music/joice_ponto.ogg",
+      "sha256": "2e12b672a2552c46786ed386e2089e43d14427fced5b237e2de321325e372d57",
+      "source_id": "music__joice_ponto",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/joice_valsa.ogg",
+      "sha256": "3cd66f7d3b3a31cf67f54fbf2d19f1229f395d029c529ffe07102f49162a6cb8",
+      "source_id": "music__joice_valsa",
+      "reference_sha256": null
+    },
+    {
       "path": "audio/local/music/joice_calma.ogg",
       "sha256": "ade5288f192405247410eb9bfe1f9e7aeaeb379f5fe6768394c4de66bc6d6f64",
       "source_id": "music__joice_calma",
@@ -10447,6 +10461,8 @@
     }
   },
   "music_trim": {
+    "audio/local/music/joice_ponto.ogg": 0.742,
+    "audio/local/music/joice_valsa.ogg": 0.579,
     "audio/local/music/joice_calma.ogg": 0.501,
     "audio/local/music/joice_media.ogg": 0.661,
     "audio/local/music/joice_agitada.ogg": 0.49,

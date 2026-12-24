@@ -146,6 +146,11 @@ init 30 python in rw_namoro:
         for l, fala, respostas in ENCONTRO_LEMBRANCAS:
             assert finais_txt(fala) and all(finais_txt(t) and finais_txt(f) and 0 <= p <= 2 for t, f, p in respostas), l
 
+    def tema():
+        """Chave da música que está em laço agora; None é silêncio."""
+        laco = renpy.music.get_loop(channel="music")
+        return next((k for k, v in RW_AUDIO_ASSETS["music"].items() if laco == [v]), None)
+
 init 999 python:
     def rw_namoro_menu():
         tela = renpy.get_screen("choice")
@@ -160,6 +165,22 @@ label rw_namoro_semana7:
     call encontro_do_fim_de_semana(7) from _rw_namoro_semana7
     "Fim do teste da semana 7."
     return
+
+# O ponto e a ligação sozinhos, com o "sim" já dado. rw_ponto_caso: programa, roupa, perdeu a cena, última ocasião.
+default rw_ponto_caso = ("praca", "passeio", False, False)
+
+label rw_namoro_ponto:
+    $ encontro_marcar("orla", "sabado_tarde")
+    $ encontro_encerrar("namoro", [])
+    $ game_hour, game_minute = 21, 10
+    call encontro_ponto(*rw_ponto_caso) from _rw_namoro_ponto
+    $ rw_namoro_beijou = _return
+    "Fim do teste do ponto."
+    call encontro_ligacao(rw_ponto_caso[0], 5, rw_namoro_beijou, rw_ponto_caso[3]) from _rw_namoro_ligacao
+    "Fim do teste da ligação."
+    return
+
+default rw_namoro_beijou = None
 
 label rw_namoro_encontro:
     call encontro_joice from _rw_namoro_encontro
@@ -278,7 +299,23 @@ testsuite namoro:
         advance until screen "choice" timeout 30
         click "Quero namorar você."
         advance until screen "choice" timeout 30
-        click "A gente pode treinar."
+        # O desenho, o ônibus e a deixa, só de mãos dadas; depois a ligação de quem espera.
+        click "Posso ficar com ele?"
+        advance until screen "choice" timeout 30
+        click "Fica. Pega o próximo."
+        advance until screen "choice" timeout 30
+        click "Ainda não. Fica aqui comigo."
+        advance until screen "choice" timeout 30
+        assert eval not [c for c in cg_vistas if c.startswith("beijo_")] and ponto_joice_conq
+        click "Deixar o celular do lado e esperar"
+        advance until screen "choice" timeout 30
+        click "Acabei de entrar."
+        advance until screen "choice" timeout 30
+        click "Hoje foi muito bom."
+        advance until eval "não abre esse notebook" in _last_say_what timeout 30
+        advance until screen "choice" timeout 30
+        click "Boa noite, Joice."
+        advance until eval "Meia hora depois" in _last_say_what timeout 30
         advance until screen "choice" timeout 30
         assert eval namorando() and namoro_semana == 7
         click "Estou com medo de dar errado."
@@ -307,9 +344,30 @@ testsuite namoro:
         assert eval encontro_clima() == "perto" and encontro_joice_aceita()
         click "Quero namorar você."
         advance until screen "choice" timeout 30
-        click "A gente pode treinar."
+        click "Minha boca é torta assim?"
+        advance until screen "choice" timeout 30
+        assert eval renpy.showing("bg ponto_noite_onibus") and (game_hour, game_minute) == (21, 10)
+        click "Você quer ir nesse?"
+        advance until screen "choice" timeout 30
+        assert eval any("Ainda não" in c for c in rw_namoro_menu()) and not ponto_joice_conq
+        click "Chegar mais perto e esperar por ela"
+        advance until screen "choice" timeout 60
+        click "Para mim, ficou no lugar certo."
+        advance until screen "choice" timeout 30
+        click "Está."
+        advance until screen "choice" timeout 30
+        assert eval (game_hour, game_minute) == (21, 50) and not disponivel_joice
+        click "Ligar para Joice"
+        advance until screen "choice" timeout 30
+        click "Já tava com saudade."
+        advance until screen "choice" timeout 30
+        click "Eu também vim rindo no ônibus."
+        advance until screen "choice" timeout 30
+        click "Desliga você primeiro."
         advance until "Fim do teste do encontro." timeout 30
-        assert eval namorando() and namoro_semana == 5 and namoro_joice_conq
+        assert eval cg_vistas[-2:] == ["beijo_passeio", "beijo_passeio_abertos"] and cg_ativa is None
+        assert eval namorando() and namoro_semana == 5 and namoro_joice_conq and ponto_joice_conq
+        assert eval disponivel_joice and _skipping and not renpy.get_screen("chamada_recebida_aviso")
         assert eval favores_itens["convite_desenho"]["estado"] == "posse"
         assert eval chat_contatos_ordem()[0] == "joice"
         assert eval finais_vida() == "joice_namoro"
@@ -339,6 +397,7 @@ testsuite namoro:
         click "Quero namorar você."
         advance until "Fim do teste do encontro." timeout 30
         assert eval namoro_estado == "calma" and not namorando() and encontro_situacao() == "pode"
+        assert eval not ponto_joice_conq
         assert eval "praca" not in [p for p, _m in encontro_programas()]
         assert eval chat_contatos_ordem()[0] != "joice" or len(chat_contatos_ordem()) == 1
 
@@ -364,7 +423,7 @@ testsuite namoro:
         click "Gosto de ser seu par de amizade."
         advance until "Fim do teste do encontro." timeout 30
         assert eval namoro_estado == "amizade" and encontro_situacao() == "amizade" and len(encontros_feitos) == 2
-        assert eval finais_vida() == "joice_amizade" and not namoro_joice_conq
+        assert eval finais_vida() == "joice_amizade" and not namoro_joice_conq and not ponto_joice_conq
 
     testcase convite_pelo_celular:
         parameter maior = [False, True]
@@ -495,6 +554,171 @@ testsuite namoro:
             assert encontro_situacao() == "fechado" and not namorando()
             assert joice_pontos_acertar() == 1.5 and store.amizade_joice == 4.5
 
+# O ponto de ônibus sozinho: os três jeitos de responder à deixa, quem liga, e o beijo que não se pula.
+testsuite namoro_ponto:
+    before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
+            renpy._rw_nm_prefs = (persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps, _preferences.transitions, _preferences.skip_unseen)
+            _preferences.text_cps = 0
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ rw_namoro.base("saude")
+        $ renpy.pop_call()
+
+    after testcase:
+        python hide:
+            persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps, _preferences.transitions, _preferences.skip_unseen = renpy._rw_nm_prefs
+            del renpy._rw_nm_prefs
+            renpy.config.skipping = None
+            renpy.unlink_save("beijo-rw_beijo")
+
+    testcase cada_resposta_e_quem_liga:
+        parameter resposta = ["Posso te beijar?", "Chegar mais perto e esperar por ela", "Ainda não. Fica aqui comigo."]
+        parameter liga = [True, False]
+        run Jump("rw_namoro_ponto")
+        advance until screen "choice" timeout 30
+        # Só o salto do teste, que corta a cena de abertura, pode acionar a guarda.
+        assert eval all(n == "rw_namoro_ponto" for n in cg_guarda_disparos)
+        $ del cg_guarda_disparos[:]
+        assert eval rw_namoro.tema() is None
+        click id "choice_opcao_0"
+        advance until screen "choice" timeout 30
+        assert eval rw_namoro.tema() == "joice_ponto"
+        click expression resposta
+        if eval not resposta.startswith("Ainda"):
+            advance until eval "beijo curto" in _last_say_what timeout 60
+            assert eval cg_ativa == "beijo_passeio" and rw_namoro.tema() == "joice_valsa"
+            advance until screen "choice" timeout 30
+            click "A gente pode treinar."
+            advance until screen "choice" timeout 30
+            click "Está."
+        else:
+            advance until eval "vergonha mesmo" in _last_say_what timeout 30
+            assert eval rw_namoro.tema() == "joice_ponto" and not renpy.get_showing_tags("cg")
+        advance until "Fim do teste do ponto." timeout 30
+        assert eval rw_namoro_beijou == (not resposta.startswith("Ainda")) and _skipping and cg_ativa is None
+        advance until screen "choice" timeout 30
+        assert eval ponto_joice_conq and rw_namoro.tema() is None
+        click expression ("Ligar para Joice" if liga else "Deixar o celular do lado e esperar")
+        advance until eval "no telefone" in _last_say_what timeout 30
+        assert eval ("Eu ia te ligar" if liga else "Chegou?") in _last_say_what
+        advance until screen "choice" timeout 30
+        assert eval not renpy.get_screen("chamada_recebida_aviso")
+        click id "choice_opcao_1"
+        advance until eval "no ponto e foi" in _last_say_what or "Passei do meu ponto" in _last_say_what timeout 30
+        assert eval ("Passei" in _last_say_what) == rw_namoro_beijou and rw_namoro.tema() == "joice_calma"
+        advance until screen "choice" timeout 30
+        click id "choice_opcao_1"
+        advance until eval "não quero saber de estágio" in _last_say_what timeout 30
+        advance until screen "choice" timeout 30
+        click id "choice_opcao_1"
+        advance until "Fim do teste da ligação." timeout 30
+        assert eval cg_guarda_disparos == [] and not renpy.showing("joice")
+
+    # O que muda no texto: a cena que se perdeu no cinema, a última ocasião e o segundo encontro.
+    testcase falas_que_dependem_da_historia:
+        parameter caso = ["cinema", "ultima", "segundo"]
+        if eval caso == "segundo":
+            $ encontro_marcar("praca", "sabado_tarde")
+            $ encontro_encerrar("calma", [])
+        $ rw_ponto_caso = ("cinema", "celebracao", True, False) if caso == "cinema" else ("praca", "passeio", False, caso == "ultima")
+        run Jump("rw_namoro_ponto")
+        if eval caso == "ultima":
+            advance until eval "Acabou o estágio" in _last_say_what timeout 30
+        if eval caso == "segundo":
+            advance until eval "raiva de mim" in _last_say_what timeout 30
+        advance until screen "choice" timeout 30
+        click id "choice_opcao_0"
+        advance until screen "choice" timeout 30
+        click id "choice_opcao_0"
+        advance until screen "choice" timeout 60
+        click id "choice_opcao_0"
+        if eval caso == "cinema":
+            advance until eval "a cena que você perdeu" in _last_say_what timeout 30
+            assert eval "beijo_cinema_abertos" in cg_vistas
+        advance until screen "choice" timeout 30
+        assert eval rw_namoro_menu() == ["Está."]
+
+    # Três respostas sobre a fala: cada uma em uma linha, abaixo do rosto dela.
+    testcase a_deixa_mostra_o_rosto:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        run Jump("rw_namoro_ponto")
+        advance until screen "choice" timeout 30
+        click id "choice_opcao_0"
+        advance until screen "choice" timeout 30
+        assert eval all(len(renpy.get_widget("choice", "choice_texto_%d" % i).get_layout().lines) == 1 for i in range(3))
+        if eval rw_namoro.CAPTURA:
+            pause 3.2
+            screenshot rw_insp.cap("nm_deixa", maior)
+        click id "choice_opcao_1"
+        advance until screen "choice" timeout 60
+        assert eval renpy.showing("joice passeio_positive")
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_treinar", maior)
+
+    # Pulo rápido ligado e cliques seguidos: o beijo ainda dura os seus segundos, e o pulo volta depois.
+    testcase o_beijo_nao_se_pula:
+        parameter movimento = [True, False]
+        $ persistent.vida_movimento = movimento
+        $ _preferences.skip_unseen = True
+        run Jump("rw_namoro_ponto")
+        advance until screen "choice" timeout 30
+        click id "choice_opcao_0"
+        advance until screen "choice" timeout 30
+        click "Chegar mais perto e esperar por ela"
+        run Skip(fast=True)
+        pause until eval cg_ativa == "beijo_passeio" timeout 20
+        $ renpy._rw_beijo_t = __import__("time").time()
+        assert eval not renpy.config.skipping and not _skipping and not Skip(fast=True).get_sensitive()
+        advance until eval "beijo curto" in _last_say_what timeout 60
+        assert eval 2.5 < __import__("time").time() - renpy._rw_beijo_t < 8
+        advance until eval "Errei o" in _last_say_what timeout 30
+        assert eval _skipping and cg_ativa == "beijo_passeio_abertos"
+        advance until screen "choice" timeout 30
+        assert eval cg_ativa is None
+
+    # Salvar dentro da pausa, carregar, e voltar uma fala com a ilustração aberta.
+    testcase salvar_carregar_e_voltar_no_beijo:
+        run Jump("rw_namoro_ponto")
+        advance until screen "choice" timeout 30
+        click id "choice_opcao_0"
+        advance until screen "choice" timeout 30
+        click "Posso te beijar?"
+        advance until eval cg_ativa == "beijo_passeio" timeout 30
+        pause 1.2
+        run FileSave("rw_beijo", page="beijo", confirm=False)
+        advance until screen "choice" timeout 30
+        assert eval cg_ativa is None and _skipping
+        run FileLoad("rw_beijo", page="beijo", confirm=False)
+        pause until eval cg_ativa == "beijo_passeio" and renpy.showing("cg_beijo_passeio", layer="cg") timeout 20
+        pause 0.3
+        assert eval not _skipping
+        advance until eval "Errei o" in _last_say_what timeout 30
+        assert eval cg_ativa == "beijo_passeio_abertos" and _skipping
+        run Rollback()
+        pause until eval "beijo curto" in _last_say_what timeout 20
+        assert eval cg_ativa == "beijo_passeio" and not renpy.showing("cg_beijo_passeio_abertos", layer="cg")
+        run Rollback()
+        pause until eval cg_ativa is None timeout 20
+        assert eval _skipping and renpy.showing("joice")
+
+    # A escolha da ilustração passa por uma função só, e toda lembrança tem fala no ponto.
+    testcase dados_do_ponto:
+        python hide:
+            for roupa in ("passeio", "celebracao", "casa", "roupa_nova"):
+                for abertos in (False, True):
+                    assert cg_disponivel(beijo_cg(roupa, abertos)), (roupa, abertos)
+            assert beijo_cg("roupa_nova") == "beijo_passeio"
+            assert set(ENCONTRO_PONTO_FALAS) == set(ENCONTRO_PROGRAMAS)
+            assert set(ENCONTRO_PONTO_LEMBRANCAS) == {l for l, _f, _r in ENCONTRO_LEMBRANCAS}
+
 # Os seis lugares, da chegada à ilustração do "sim": roupa, hora e quadro combinam.
 testsuite namoro_lugares:
     before testcase:
@@ -559,6 +783,59 @@ testsuite namoro_lugares:
         if eval rw_namoro.CAPTURA:
             pause 0.5
             screenshot rw_insp.cap("nm_desenho_" + programa)
+        advance until eval "O ponto está vazio" in _last_say_what timeout 30
+        assert eval cg_ativa is None and renpy.showing("bg ponto_noite") and renpy.showing("joice")
+        assert eval (game_hour, game_minute) == ((22, 20) if programa == "cinema" else (21, 10))
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_ponto_" + programa)
+        advance until screen "choice" timeout 30
+        assert eval renpy.showing("bg ponto_noite_onibus") and rw_namoro_menu()[0] == ("Vou no próximo." if programa == "casa" else "Fica. Pega o próximo.")
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_onibus_" + programa)
+        click id "choice_opcao_0"
+        advance until screen "choice" timeout 30
+        if eval rw_namoro.CAPTURA:
+            pause 3.2
+            screenshot rw_insp.cap("nm_deixa_" + programa)
+        click "Posso te beijar?"
+        advance until eval "beijo curto" in _last_say_what timeout 60
+        assert eval cg_ativa == {"cinema": "beijo_cinema", "casa": "beijo_casa"}.get(programa, "beijo_passeio")
+        if eval rw_namoro.CAPTURA:
+            screenshot rw_insp.cap("nm_beijo_" + programa)
+        advance until eval "Errei o" in _last_say_what timeout 30
+        assert eval cg_ativa == {"cinema": "beijo_cinema", "casa": "beijo_casa"}.get(programa, "beijo_passeio") + "_abertos"
+        if eval rw_namoro.CAPTURA:
+            screenshot rw_insp.cap("nm_beijo_abertos_" + programa)
+        advance until screen "choice" timeout 30
+        assert eval cg_ativa is None and renpy.showing("joice") and renpy.showing("bg ponto_noite")
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_treinar_" + programa)
+        click id "choice_opcao_0"
+        advance until screen "choice" timeout 30
+        click "Está."
+        advance until eval "esquina" in _last_say_what timeout 30
+        advance until screen "choice" timeout 30
+        if eval rw_namoro.CAPTURA:
+            pause 0.8
+            screenshot rw_insp.cap("nm_quarto_" + programa)
+        click id "choice_opcao_0"
+        advance until eval "no telefone" in _last_say_what timeout 30
+        assert eval renpy.showing("bg quarto_noite") and renpy.get_screen("chamada_recebida_aviso")
+        if eval rw_namoro.CAPTURA:
+            pause 0.4
+            screenshot rw_insp.cap("nm_ligacao_" + programa)
+        advance until screen "choice" timeout 30
+        if eval rw_namoro.CAPTURA:
+            pause 0.4
+            screenshot rw_insp.cap("nm_ligacao_menu_" + programa)
+        click id "choice_opcao_0"
+        advance until screen "choice" timeout 30
+        click id "choice_opcao_0"
+        advance until screen "choice" timeout 30
+        click id "choice_opcao_0"
         advance until "Fim do teste do encontro." timeout 30
         assert eval namorando() and cg_ativa is None and show_clock
         assert eval cg_guarda_disparos == []

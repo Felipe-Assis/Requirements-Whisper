@@ -83,6 +83,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/finais/icones/pagina_painel_conq.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/finais/icones/pagina_robo_conq.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/finais/icones/pagina_volta_conq.svg | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/gui/finais/icones/ponto_joice_conq.svg | interface / casa_joice, galeria, orla, praca_campus |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/finais/icones/rede_concluida.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/finais/icones/sa_conq_fio.svg | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/finais/icones/selo_codigo_sem_bugs.svg | interface / predio_projeto, republica, torre_vertice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -255,6 +256,8 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/bg/planos/escritorio_chegada_mesa.webp | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/mostra_palco.webp | objeto / torre_vertice | bg mostra_palco | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/mostra_palco_frente.webp | objeto / torre_vertice |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/bg/planos/ponto_noite.webp | objeto / casa_joice | bg ponto_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/planos/ponto_noite_onibus.webp | objeto / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | bg ponto_noite_onibus | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/quarto_manha.webp | objeto / casa_joice, casarao, cineclube, galeria, orla, praca_campus, predio_projeto, republica, torre_vertice | bg quarto_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/quarto_manha_cabeceira.webp | objeto / torre_vertice | bg quarto_manha_cabeceira | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/planos/quarto_manha_cabeceira_limpo.webp | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -328,6 +331,12 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/brands/byebyefumo_icon.png | objeto /  | byebyefumo_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/brands/compasso_icon.png | objeto /  | compasso_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/brands/granago_icon.png | objeto /  | granago_icon | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/cgs/beijo_casa.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_casa_abertos.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_cinema.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_cinema_abertos.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_passeio.png | CG /  |  | seletor dinâmico identificado |  |
+| game/images/cgs/beijo_passeio_abertos.png | CG /  |  | seletor dinâmico identificado |  |
 | game/images/cgs/c1.png | CG / torre_vertice | c1, cg_c1 | seletor dinâmico identificado |  |
 | game/images/cgs/c2.png | CG / torre_vertice | c2, cg_c2 | seletor dinâmico identificado |  |
 | game/images/cgs/c3.png | CG / torre_vertice | c3, cg_c3 | seletor dinâmico identificado |  |
@@ -1524,6 +1533,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/mapa/icones/descansando.png | mapa / cafe_esquina, predio_projeto, torre_vertice | descansando | seletor dinâmico identificado |  |
 | game/images/mapa/icones/estudando.png | mapa / bandejao, mercado, praca_campus, predio_projeto, republica | estudando | seletor dinâmico identificado |  |
 | game/images/mapa/icones/observando.png | mapa / cafe_esquina, predio_projeto, torre_vertice | observando | seletor dinâmico identificado |  |
+| game/images/mapa/icones/onibus_ponto.png | mapa /  |  | seletor dinâmico identificado |  |
 | game/images/mapa/icones/programando.png | mapa / cafe_esquina, predio_projeto, torre_vertice | programando | seletor dinâmico identificado |  |
 | game/images/mapa/icones/reuniao.png | mapa /  | reuniao | seletor dinâmico identificado |  |
 | game/images/mapa/lugares/academia.png | mapa / academia | academia | seletor dinâmico identificado |  |

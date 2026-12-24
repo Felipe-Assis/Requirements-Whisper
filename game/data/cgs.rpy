@@ -84,6 +84,13 @@ init -2 python:
         "encontro_sim": {"momento": "encontro_sim"},
         "encontro_sim_cinema": {"momento": "encontro_sim"},
         "encontro_sim_casa": {"momento": "encontro_sim"},
+        # O beijo no ponto: "entrada" abre a ilustração mais devagar, em segundos.
+        "beijo_passeio": {"momento": "encontro_ponto", "entrada": 0.9},
+        "beijo_passeio_abertos": {"momento": "encontro_ponto"},
+        "beijo_cinema": {"momento": "encontro_ponto", "entrada": 0.9},
+        "beijo_cinema_abertos": {"momento": "encontro_ponto"},
+        "beijo_casa": {"momento": "encontro_ponto", "entrada": 0.9},
+        "beijo_casa_abertos": {"momento": "encontro_ponto"},
         "final_equipe_saude": {"momento": "finais_desfecho"},
         "final_equipe_startup": {"momento": "finais_desfecho"},
         "final_equipe_corporativo": {"momento": "finais_desfecho"},
@@ -100,6 +107,11 @@ init -2 python:
     def cg_cobrir(arquivo):
         # Mesmo papel do bg_cobrir: a imagem cobre a tela inteira, centralizada.
         return Transform(arquivo, fit="cover", xysize=(config.screen_width, config.screen_height))
+
+    def cg_que_chega(cid, movimento):
+        # Com movimento reduzido, a mesma imagem fica parada.
+        imagem = cg_cobrir(CGS[cid]["arquivo"])
+        return ConditionSwitch("persistent.vida_movimento", At(imagem, movimento), "True", imagem)
 
     def cg_composta(cid):
         # C1: a CG com o artefato original do SGC dentro do retângulo do monitor.
@@ -120,6 +132,15 @@ init -2 python:
                       xysize=(round(w * escala), round(h * escala)),
                       xpos=round(x * escala - corte_x), ypos=round(y * escala - corte_y)),
             xysize=(larg, alt))
+
+# Termina antes de o texto voltar, para o quadro seguinte começar no mesmo tamanho.
+transform cg_aproxima:
+    subpixel True
+    align (0.5, 0.5) zoom 1.0
+    ease 4.0 zoom 1.04
+
+transform cg_perto:
+    align (0.5, 0.5) zoom 1.04
 
 image cg_copa_aterro_revisao = cg_cobrir(CGS["copa_aterro_revisao"]["arquivo"])
 image cg_copa_aterro_revisao_noite = cg_cobrir(CGS["copa_aterro_revisao_noite"]["arquivo"])
@@ -191,6 +212,12 @@ image cg_encontro_mostra = cg_cobrir(CGS["encontro_mostra"]["arquivo"])
 image cg_encontro_sim = cg_cobrir(CGS["encontro_sim"]["arquivo"])
 image cg_encontro_sim_cinema = cg_cobrir(CGS["encontro_sim_cinema"]["arquivo"])
 image cg_encontro_sim_casa = cg_cobrir(CGS["encontro_sim_casa"]["arquivo"])
+image cg_beijo_passeio = cg_que_chega("beijo_passeio", cg_aproxima)
+image cg_beijo_passeio_abertos = cg_que_chega("beijo_passeio_abertos", cg_perto)
+image cg_beijo_cinema = cg_que_chega("beijo_cinema", cg_aproxima)
+image cg_beijo_cinema_abertos = cg_que_chega("beijo_cinema_abertos", cg_perto)
+image cg_beijo_casa = cg_que_chega("beijo_casa", cg_aproxima)
+image cg_beijo_casa_abertos = cg_que_chega("beijo_casa_abertos", cg_perto)
 image cg_final_equipe_saude = cg_cobrir(CGS["final_equipe_saude"]["arquivo"])
 image cg_final_equipe_startup = cg_cobrir(CGS["final_equipe_startup"]["arquivo"])
 image cg_final_equipe_corporativo = cg_cobrir(CGS["final_equipe_corporativo"]["arquivo"])

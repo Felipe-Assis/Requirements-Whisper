@@ -36,6 +36,9 @@ image bg cozinha_noite = bg_cobrir("images/bg/cozinha_noite.png")
 image bg transito_manha = bg_cobrir("images/bg/transito_manha.png")
 image bg transito_tarde = bg_cobrir("images/bg/transito_tarde.png")
 image bg transito_noite = bg_cobrir("images/bg/planos/transito_noite.webp", largura=1672, altura=941)
+# O mesmo ponto, sem fila: vazio e com o ônibus parado (encontro_ponto, em 22_um_convite.rpy).
+image bg ponto_noite = bg_cobrir("images/bg/planos/ponto_noite.webp", largura=1672, altura=941)
+image bg ponto_noite_onibus = bg_cobrir("images/bg/planos/ponto_noite_onibus.webp", largura=1672, altura=941)
 
 image bg sala_reunioes_manha = bg_cobrir("images/bg/sala_reunioes_manha.png")
 image bg sala_reunioes_tarde = bg_cobrir("images/bg/sala_reunioes_tarde.png")

@@ -1210,6 +1210,7 @@
       "texto": [
         "Você escreveu e apagou a mesma frase duas vezes. Quando a mensagem sai, Joice responde com um “Topo!” e um emoji nervoso.",
         "No encontro, ela lembra coisas que vocês viveram, cobra o que ficou pendente e propõe um desenho sem olhar para o papel. No fim, vocês conversam sobre o que querem. Dá para namorar, marcar outro encontro ou ficar na amizade.",
+        "Se der namoro, a noite ainda passa pelo ponto de ônibus, e um de vocês liga ao chegar em casa.",
         "O encontro cabe no fim de semana e não gasta tempo livre nem energia."
       ],
       "quadros": [
@@ -1228,6 +1229,14 @@
         {
           "quadro": "convite/00019",
           "legenda": "A frase ensaiada sumiu. Sobrou a sincera."
+        },
+        {
+          "quadro": "suites/nm_onibus.png",
+          "legenda": "Se der namoro, o ônibus dela chega cedo demais. Dá para deixar passar."
+        },
+        {
+          "quadro": "suites/nm_beijo.png",
+          "legenda": "O beijo só acontece se você quiser. Ficar de mãos dadas também vale."
         },
         {
           "quadro": "suites/nm_contatos.png",

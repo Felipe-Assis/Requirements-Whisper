@@ -159,6 +159,38 @@ init -1 python:
         "calma": [_("Eu me diverti. E ainda estou descobrindo você, sabe?"), _("Não queria fingir que já cheguei na última página.")],
     }
 
+    # O ponto de ônibus, depois do "sim": uma fala pelo programa do dia.
+    ENCONTRO_PONTO_FALAS = {
+        "praca": _("Vou botar o desenho que você fez de mim na geladeira. Ninguém tira."),
+        "orla": _("Tem areia na minha sandália até agora."),
+        "orla_noite": _("Meu caderno ficou cheirando a vela. Adorei."),
+        "cinema": _("Ainda tô pensando naquele casaco. Não era da época, tô te falando."),
+        "casa": _("Vim te trazer no ponto de chinelo. Olha o nível."),
+        "mostra": _("Eu li aquela plaquinha umas seis vezes, de nervoso. Não sei o que tava escrito."),
+    }
+    # Enquanto o próximo ônibus não vem: a primeira lembrança que ainda não entrou em nenhum encontro.
+    ENCONTRO_PONTO_LEMBRANCAS = {
+        "lanterna": _("Sabe aquela noite sem luz lá em casa? Eu quase te beijei. Aí fiquei falando da arara."),
+        "abraco": _("Lembra daquele abraço? Fui embora pensando nele."),
+        "concurso_foi": _("No dia do concurso eu te procurei antes de olhar a peça. Você nem viu."),
+        "concurso_relato": _("Você quis saber até do botão da peça. Ninguém pergunta do botão."),
+        "versoes": _("No dia que o desenho encolheu eu ia chorar. Aí você ficou."),
+        "pagina": _("Quando alguém compra um desenho, eu já penso em te contar."),
+        "sopa": _("Eu ia na sopa do Guto por sua causa, tá? A sopa também é boa."),
+        "camisas": _("Tem um fio torto na 23 do Danilo. Foi porque chegou mensagem sua bem na hora."),
+        "plaquinha": _("Se eu contar pro Bento que a gente tá junto, até o Pingo vai ficar sabendo."),
+        "campus": _("Das fotos do campus, a minha preferida é a torta. Você sabe qual."),
+        "foto": _("Aquele retrato que a gente fez tá do lado da minha cama. Pronto, falei."),
+        "gato": _("Preciso contar pro gato do jardim. Ele vai bocejar na minha cara."),
+        "bagunca": _("Na primeira semana você quis saber do meu desenho. Não foi ‘que lindo’ e tchau."),
+        "mensagem_prazo": _("Ensaiei o que eu ia te dizer hoje, igual àquela mensagem do prazo. Não usei nada."),
+        "silencio": _("Gosto que com você eu posso ficar quieta."),
+        "estagio": _("Naquele dia que você me contou do estágio, eu fui embora pensando nisso. Mentira. Em você."),
+        "mensagens": _("Eu apago umas três mensagens antes de te mandar uma. Agora você sabe."),
+    }
+    # Ilustração do beijo pela roupa do encontro. Roupa nova: uma linha aqui e os dois quadros em CGS.
+    BEIJO_CGS = {"passeio": "beijo_passeio", "celebracao": "beijo_cinema", "casa": "beijo_casa"}
+
     # Mensagens e reações de quem está namorando. Uma por fim de semana, na ordem.
     NAMORO_REACOES = {
         "saude": ("developer_requirements", [_("Você está cantarolando desde cedo. Alguma novidade?"), _("Eu sabia! Quer dizer, não sabia. Mas fiquei feliz. Ela gosta de café?")]),

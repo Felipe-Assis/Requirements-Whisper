@@ -59,6 +59,17 @@ class MusicDirectionTests(unittest.TestCase):
             heard.add(track)
         self.assertEqual(heard, set(data['legacy_music']))
 
+    def test_ponto_changes_from_theme_to_waltz_at_the_kiss(self):
+        ns = rules(); f = ns['rw_audio_resolve']; m = ns['RW_AUDIO_ASSETS']['music']
+        # Os dois fundos do ponto usam a rua à noite; ver RW_AUDIO_PLANOS em cenas_saude.rpy.
+        ouvir = lambda bg, label, moment: f(bg, 'saude', label, moment=moment)[0]
+        self.assertIsNone(ouvir('bg transito_noite', 'encontro_ponto', 'rua'))
+        self.assertEqual(ouvir('bg transito_noite', 'encontro_ponto', 'espera'), m['joice_ponto'])
+        self.assertEqual(ouvir('bg transito_noite', 'encontro_ponto', 'beijo'), m['joice_valsa'])
+        self.assertIsNone(ouvir('bg transito_noite', 'encontro_ponto', 'despedida'))
+        self.assertIsNone(ouvir('bg quarto_noite', 'encontro_ligacao', 'chegada'))
+        self.assertEqual(ouvir('bg quarto_noite', 'encontro_ligacao', 'conversa'), m['joice_calma'])
+
     def test_disclosure_silence_and_investigation(self):
         ns = rules()
         resolve = ns['rw_audio_resolve']

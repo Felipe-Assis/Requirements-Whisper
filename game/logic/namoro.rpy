@@ -9,6 +9,8 @@
 default namoro_estado = None  # None, "calma" (cabe mais um encontro), "amizade" ou "namoro"
 default namoro_semana = None
 default namoro_joice_conq = False
+# O ônibus que vocês deixaram passar: vale com beijo ou de mãos dadas.
+default ponto_joice_conq = False
 default namoro_reacoes_vistas = []
 # {"programa", "hora", "objeto", "semana"} do convite aceito; None sem encontro marcado.
 default encontro_marcado = None
@@ -248,6 +250,23 @@ init 7 python:
             favor_concluir("convite_joice", fim)
         return True
 
+    # ---------------- o ponto de ônibus ----------------
+
+    def encontro_ponto_lembranca():
+        """A lembrança da espera; None se os encontros já usaram todas."""
+        possiveis = encontro_lembrancas_possiveis()
+        return next((ENCONTRO_PONTO_LEMBRANCAS[l] for l in ENCONTRO_PONTO_LEMBRANCAS if l in possiveis), None)
+
+    def beijo_cg(roupa, abertos=False):
+        """Único lugar que escolhe a ilustração do beijo: pela roupa e pelos olhos dela."""
+        return BEIJO_CGS.get(roupa, "beijo_passeio") + ("_abertos" if abertos else "")
+
+    def beijo_pausa(segundos):
+        """Pausa que o clique e o pulo não encurtam. Desliga o pulo aqui porque um save feito no meio volta com ele ligado."""
+        renpy.stop_skipping()
+        store._skipping = False
+        renpy.pause(segundos, hard=True)
+
     def namoro_mensagem(resposta=None):
         """Leva para a conversa do celular a mensagem que Joice acabou de mandar na cena e a resposta do jogador."""
         chat_guardar("joice", "assistant", store._last_say_what.split(") ", 1)[-1])
@@ -275,6 +294,9 @@ init 7 python:
     for _rota in ROUTES:
         ROUTES[_rota].setdefault("conquistas_extra", []).append({"id": "namoro_joice_conq", "var": "namoro_joice_conq",
             "title": _("Sem pular página"), "desc": _("Você e Joice começaram a namorar."), "cena": True})
+        ROUTES[_rota]["conquistas_extra"].append({"id": "ponto_joice_conq", "var": "ponto_joice_conq",
+            "title": _("Deixa esse passar"), "desc": _("Você e Joice perderam o ônibus de propósito."), "cena": True,
+            "icone": "images/mapa/icones/onibus_ponto.png"})
 
     def _namoro_apos_carregar():
         if store.joice_conhecida:

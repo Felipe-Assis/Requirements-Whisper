@@ -103,6 +103,12 @@ label chamada_recebida_entrada(cid):
     show screen chamada_recebida_aviso(cid)
     return
 
+# Quem joga é que liga: toca do outro lado, e o aparelho daqui não vibra.
+label chamada_feita_entrada(cid):
+    $ rw_audio_sfx("phone_ring_soft")
+    show screen chamada_recebida_aviso(cid, ligando=True)
+    return
+
 transform chamada_brr_vibra:
     xoffset 0
     linear 0.05 xoffset -5
@@ -111,7 +117,8 @@ transform chamada_brr_vibra:
     linear 0.05 xoffset 3
     linear 0.05 xoffset 0
 
-screen chamada_recebida_aviso(cid, atendida=False):
+# particular: ligação só entre os dois, com o celular no ouvido.
+screen chamada_recebida_aviso(cid, atendida=False, ligando=False, particular=False):
     zorder 140
     $ nome = __(AMIGOS_DATA.get(cid, {}).get("name", cid))
     frame:
@@ -125,9 +132,9 @@ screen chamada_recebida_aviso(cid, atendida=False):
             vbox:
                 yalign 0.5
                 spacing 2
-                text _("Chamada de [nome]") style "hud_texto" size hud_tam(28)
-                text (_("No viva-voz da sala") if atendida else _("Chamando…")) style "hud_dica" size hud_tam(22)
-            if not atendida:
+                text (_("Ligando para [nome]") if ligando else _("Em ligação com [nome]") if particular else _("Chamada de [nome]")) style "hud_texto" size hud_tam(28)
+                text (_("Viva-voz desligado") if particular else _("No viva-voz da sala") if atendida else _("Chamando…")) style "hud_dica" size hud_tam(22)
+            if not atendida and not ligando:
                 if hud_movimento():
                     text _("brr") style "hud_texto" size hud_tam(34) italic True yalign 0.5 at chamada_brr_vibra
                 else:

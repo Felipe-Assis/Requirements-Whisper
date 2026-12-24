@@ -1,0 +1,117 @@
+{
+ "sobre": "O beijo no ponto (story/favores/22_um_convite.rpy). Pedidos de tools/arte/gerar_codex.py. Os quadros de olhos abertos não são gerados: tools/arte/beijo_abertos.py põe o rosto aprovado sobre o quadro de olhos fechados.",
+ "tarefas": [
+  {
+   "id": "a",
+   "prompt": "Ilustração de momento (CG) de visual novel, 16:9, câmera em primeira pessoa. Referência 1: mesma personagem, mesmo traço, mesma paleta noturna âmbar e azul, mesmo acabamento de contorno e sombra: siga este estilo. Referência 2: rosto de Joice, identidade obrigatória. Referência 3: roupa dela. Referência 4: o lugar, um ponto de ônibus do Rio à noite, com abrigo de metal cinza, calçada de pedra portuguesa em ondas, sobrado com buganvília e toldo amarelo do outro lado da rua. Joice é uma mulher adulta de vinte e poucos anos, pele morena quente, cabelo cacheado preto, longo, volumoso e solto, sobrancelhas marcadas, argolas prateadas, vestido ocre de gola halter com pingente prateado de coração na alça. Copie fielmente rosto, cabelo, brincos e roupa. COMPOSIÇÃO A, bem de perto: Joice de frente para a câmera, em pé, já inclinada para a frente para beijar quem olha. O rosto dela, levemente inclinado para o lado, ocupa o centro do quadro e cerca de dois terços da altura, perto o bastante para se ver os cílios. Aparecem só o rosto, os cachos e o começo dos ombros; nenhuma mão no quadro. Luz âmbar do poste no contorno dos cachos de um lado, luz fria da rua do outro. Atrás dela, muito desfocados, a borda do abrigo do ponto e as duas lanternas vermelhas de um ônibus que já vai longe, com círculos de luz macios. As duas pálpebras estão totalmente fechadas, desenhadas como duas curvas de cílios relaxadas, sem íris visível. Bochechas e ponta do nariz coradas, com um rubor suave e visível. Expressão terna, tranquila e um pouco tímida. Lábios fechados e relaxados, no começo de um sorriso. O clima é delicado e romântico, nada sensual: vestido fechado e composto, sem ênfase no corpo; o rosto é o centro. Só existe Joice na imagem. Quem olha é a câmera: não mostre outra pessoa em primeiro plano, nem mão, braço, ombro, cabelo, sombra ou reflexo de quem olha. No fundo, a rua vazia e desfocada, sem gente na calçada. Rosto inteiro, da testa ao queixo, dentro dos dois terços de cima do quadro, porque uma caixa de texto cobre o quarto de baixo; nada importante embaixo. Sem texto legível, sem letreiro, sem número de linha, sem marca d'água, sem coração flutuando, sem brilho mágico. Anatomia correta.",
+   "refs": [
+    "game/images/cgs/encontro_sim.png",
+    "game/images/characters/joice/portrait.png",
+    "game/images/characters/joice/passeio_positive.png",
+    "quadro noturno do ponto que o jogo já tinha"
+   ],
+   "tamanho": "1672x941",
+   "qualidade": "alta",
+   "destino": null,
+   "nota": "primeira amostra da composição A; serviu de base para a2"
+  },
+  {
+   "id": "a2",
+   "prompt": "Edite a primeira imagem anexa, uma ilustração de momento de visual novel. Mantenha idênticos o traço, a personagem, o cabelo, os brincos, o vestido, o enquadramento, a inclinação da cabeça, as pálpebras fechadas, o rubor, o fundo e as luzes. As outras imagens são referência de identidade e estilo de Joice, mulher adulta de vinte e poucos anos. Mude só duas coisas. 1) Remova por completo o painel escuro com borda dourada que cobre a parte de baixo e pinte o que está atrás dele: a continuação natural dos cachos, dos ombros, do vestido ocre fechado de gola halter com o pingente prateado de coração, da calçada de pedra portuguesa e do banco do ponto. 2) A boca é a de quem está no instante exato antes de um beijo leve: lábios fechados, macios, só um pouco projetados para a frente, sem sorriso aberto e sem bico exagerado. Queixo levemente erguido na direção de quem olha. O rosto continua terno, tranquilo e um pouco tímido, nada sensual. Rosto dela um pouco mais perto da câmera, sem cortar a testa nem o queixo. Sem texto, sem outras pessoas, sem mãos no quadro. Nenhuma interface: sem caixa de diálogo, sem moldura, sem barra, sem faixa escura; a pintura continua limpa até a borda de baixo.",
+   "refs": [
+    "amostra a",
+    "game/images/cgs/encontro_sim.png",
+    "game/images/characters/joice/portrait.png",
+    "game/images/characters/joice/passeio_positive.png"
+   ],
+   "tamanho": "1672x941",
+   "qualidade": "alta",
+   "destino": null,
+   "nota": "amostra de olhos fechados aprovada na proposta; a rua aparecia dos dois lados"
+  },
+  {
+   "id": "a3",
+   "refs": [
+    "amostra a2",
+    "game/images/characters/joice/portrait.png",
+    "game/images/cgs/encontro_sim.png"
+   ],
+   "tamanho": "1672x941",
+   "qualidade": "alta",
+   "prompt": "Edite a primeira imagem anexa, uma ilustração de momento de visual novel. É o segundo quadro da mesma cena, um instante depois de um beijo leve. Mantenha idênticos o enquadramento, a inclinação da cabeça, o cabelo, os brincos, o vestido, o fundo, as luzes e o traço. As outras duas imagens são referência do rosto de Joice, mulher adulta de vinte e poucos anos. Mude só a expressão: os olhos castanhos agora estão abertos, olhando para a câmera, brilhando um pouco, e ela segura uma risada tímida, com um sorriso pequeno de lábios quase fechados. O rubor das bochechas e do nariz fica um pouco mais forte. Expressão doce e sem graça, nada sensual. Sem outras pessoas, sem mãos no quadro, sem texto, sem caixa de diálogo, sem moldura.",
+   "destino": null,
+   "nota": "amostra de olhos abertos aprovada; o miolo do rosto dela está nos três quadros beijo_*_abertos.png"
+  },
+  {
+   "id": "ponto_vazio",
+   "refs": [
+    "quadro noturno do ponto que o jogo já tinha"
+   ],
+   "prompt": "Edite a imagem anexa, cenário de visual novel. Remova todas as pessoas da calçada e do banco e remova o ônibus e os carros. Pinte o que estava atrás delas: rua vazia, calçada de pedra portuguesa em ondas contínuas, banco vazio do abrigo, fachadas. Tudo o mais fica idêntico: árvores, abrigo, sobrado, toldo amarelo, postes, morro ao fundo. A padaria do outro lado continua de porta baixada. É fim de noite e não há ninguém na rua. Mesmo traço de contorno escuro, mesma paleta noturna âmbar e azul, mesma câmera e mesmo horizonte. Sem texto legível, sem número de linha, sem letreiro, sem marca d'água, sem interface.",
+   "tamanho": "1672x941",
+   "destino": "game/images/bg/planos/ponto_noite.webp"
+  },
+  {
+   "id": "ponto_onibus",
+   "depends": "ponto_vazio",
+   "refs": [
+    "quadro noturno do ponto que o jogo já tinha"
+   ],
+   "prompt": "Edite a primeira imagem anexa, cenário de visual novel, um ponto de ônibus vazio à noite. Acrescente um único ônibus urbano branco e azul, do mesmo modelo que aparece na segunda imagem, já bem perto, encostando no ponto pela faixa junto à calçada, com faróis e janelas acesos. Ele vem da esquerda do quadro para o abrigo, em perspectiva correta com a rua, com as rodas no asfalto e sem invadir a calçada. O letreiro da frente está aceso e em branco. Dentro, só o motorista em silhueta e poucos lugares ocupados, indistintos. Nenhuma pessoa na calçada nem no banco. O resto da imagem fica idêntico. Mesmo traço de contorno escuro, mesma paleta noturna âmbar e azul, mesma câmera e mesmo horizonte. Sem texto legível, sem número de linha, sem letreiro, sem marca d'água, sem interface.",
+   "tamanho": "1672x941",
+   "destino": "game/images/bg/planos/ponto_noite_onibus.webp"
+  },
+  {
+   "id": "fechados_passeio",
+   "candidatas": 3,
+   "refs": [
+    "amostra a2.png",
+    "amostra ponto_vazio.png",
+    "game/images/characters/joice/portrait.png"
+   ],
+   "tamanho": "1672x941",
+   "qualidade": "alta",
+   "prompt": "Edite a primeira imagem anexa, uma ilustração de momento de visual novel. Mantenha IDÊNTICA a personagem inteira: Joice, mulher adulta de 29 anos, com o mesmo rosto inclinado, pálpebras fechadas, cílios, rubor nas bochechas e no nariz, boca, cachos, argolas prateadas, ombros, vestido ocre de gola halter com pingente de coração, mesma posição, mesmo tamanho e mesma luz âmbar no contorno dos cachos. Mantenha o traço, a paleta noturna e o desfoque do fundo. Mude SOMENTE o fundo, para corrigir um erro de lugar: hoje o asfalto aparece dos dois lados da calçada. A segunda imagem mostra o lugar certo: um ponto de ônibus na calçada, UMA rua só, e o sobrado com buganvília e toldo amarelo do outro lado dela. A câmera olha ao longo da calçada. LADO ESQUERDO do quadro, atrás dos cachos: a única rua, com o asfalto e as faixas, e do outro lado dela o sobrado com buganvília e toldo amarelo sobre uma porta de enrolar fechada, como já está. LADO DIREITO do quadro: só calçada. Apague todo o asfalto, as faixas, o meio-fio e o ônibus que aparecem à direita, atrás do abrigo, e pinte no lugar a mesma calçada de pedra portuguesa em ondas, contínua, até uma grade baixa de jardim com árvores e postes acesos ao fundo. O abrigo de metal cinza com o banco de madeira continua à direita, em pé sobre essa calçada. O ônibus que foi embora aparece pequeno e muito desfocado na rua da ESQUERDA, visto de trás, com duas lanternas vermelhas, no espaço livre entre a borda esquerda do quadro e os cachos. O Cristo iluminado no morro continua ao fundo. Nenhuma pessoa no fundo. Sem texto, sem letreiro, sem caixa de diálogo, sem moldura, sem barra; pintura limpa até as bordas. A terceira imagem é só referência do rosto dela.",
+   "destino": "game/images/cgs/beijo_passeio.png",
+   "nota": "corrige a rua e vale como base das outras roupas; escolhida a 1ª de 3"
+  },
+  {
+   "id": "fechados_cinema",
+   "depends": "fechados_passeio",
+   "refs": [
+    "game/images/cgs/encontro_sim_cinema.png",
+    "game/images/characters/joice/celebracao_neutral.png"
+   ],
+   "tamanho": "1672x941",
+   "qualidade": "alta",
+   "prompt": "Edite a primeira imagem anexa, uma ilustração de momento de visual novel. Mantenha idênticos: o rosto de Joice, mulher adulta de 29 anos, com a mesma inclinação, as pálpebras fechadas, os cílios, as sobrancelhas, o rubor nas bochechas e no nariz, a boca, as argolas prateadas, a posição e o tamanho do rosto no quadro, o traço, as luzes e o fundo do ponto de ônibus (rua única só do lado esquerdo com o sobrado do outro lado e o ônibus pequeno indo embora; do lado direito só calçada de pedra portuguesa, abrigo com banco, grade e árvores). Mude SOMENTE a roupa e o penteado, copiando da segunda e da terceira imagens: vestido vinho de um ombro só, com a grande flor de tecido no ombro que aparece do lado esquerdo do quadro, colar prateado fino com pingente de coração, e o cabelo cacheado preto preso num coque alto e volumoso, com cachos finos soltos dos dois lados do rosto. Onde o cabelo solto deixar de cobrir o fundo, continue a mesma rua, a calçada e o céu noturno, desfocados. Roupa composta, sem ênfase no corpo. Nenhuma mão, nenhuma folha de papel, nenhuma outra pessoa. Sem texto, sem caixa de diálogo, sem moldura.",
+   "destino": "game/images/cgs/beijo_cinema.png"
+  },
+  {
+   "id": "fechados_casa",
+   "depends": "fechados_passeio",
+   "refs": [
+    "game/images/cgs/encontro_sim_casa.png",
+    "game/images/characters/joice/casa_neutral.png"
+   ],
+   "tamanho": "1672x941",
+   "qualidade": "alta",
+   "prompt": "Edite a primeira imagem anexa, uma ilustração de momento de visual novel. Mantenha idênticos: o rosto de Joice, mulher adulta de 29 anos, com a mesma inclinação, as pálpebras fechadas, os cílios, as sobrancelhas, o rubor nas bochechas e no nariz, a boca, os cachos soltos, as argolas prateadas, a posição e o tamanho dela no quadro, o traço, as luzes e o fundo do ponto de ônibus (rua única só do lado esquerdo com o sobrado do outro lado e o ônibus pequeno indo embora; do lado direito só calçada de pedra portuguesa, abrigo com banco, grade e árvores). Mude SOMENTE a roupa, copiando da segunda e da terceira imagens: camiseta clara cor de creme de gola redonda, cardigã verde-sálvia de tricô com tranças, aberto por cima, cobrindo os dois ombros, e colar prateado fino com pingente de coração por cima da camiseta. Nenhuma mão, nenhuma folha de papel, nenhuma outra pessoa. Sem texto, sem caixa de diálogo, sem moldura.",
+   "destino": "game/images/cgs/beijo_casa.png"
+  },
+  {
+   "id": "icone_onibus",
+   "candidatas": 2,
+   "espacial": false,
+   "refs": [
+    "game/images/mapa/icones/cafe.png",
+    "game/images/mapa/icones/descansando.png"
+   ],
+   "tamanho": "1024x1024",
+   "qualidade": "alta",
+   "prompt": "Ícone de conquista de jogo, quadrado, no mesmo traço das duas imagens de referência: contorno escuro com leve textura de lápis, cores suaves chapadas, sombra mínima, objeto único centralizado. Desenho: a traseira de um ônibus urbano branco com faixa azul indo embora, com a janela traseira acesa em âmbar e as duas lanternas vermelhas acesas; à esquerda dele, em primeiro plano, um poste fino de parada de ônibus cuja placa tem forma de coração cor-de-rosa. Formas simples e grandes, que se leiam em 48 px. Fundo totalmente transparente. Sem texto, sem número, sem letras, sem moldura, sem pessoas.",
+   "destino": "game/images/mapa/icones/onibus_ponto.png",
+   "nota": "escolhida a 2ª de 2"
+  }
+ ]
+}

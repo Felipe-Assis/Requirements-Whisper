@@ -140,6 +140,8 @@ ICONES = {
     "conq_dois_nomes": folha(PAPEL, 18, 8, 60, 80) + p("M30 34h36c0 14-6 20-18 20S30 48 30 34Z", OCRE) + l("M42 26c-4-4 3-6 0-10M54 26c-4-4 3-6 0-10", CINZA, 4) + l("M28 66h16M52 66h16", ROSA, 6) + l("M36 77h24", CINZA, 4),
     "rede_concluida": c(48, 48, 34, MAR) + l("M24 48h48M48 14c-18 20-18 48 0 68M48 14c18 20 18 48 0 68", AZUL, 4) + cadeado(66, 58),
     "namoro_joice_conq": r(10, 22, 76, 56, VINHO) + r(15, 18, 33, 54, PAPEL, 2) + r(48, 18, 33, 54, PAPEL, 2) + l("M48 20v52", CREME, 3) + coracao(48, 42, 0.75),
+    # O ônibus indo embora e o coração no ponto.
+    "ponto_joice_conq": r(34, 18, 54, 46, OCRE, 8) + r(41, 27, 17, 16, PAPEL, 3) + r(63, 27, 17, 16, PAPEL, 3) + l("M38 52h46", AMAR, 5) + c(48, 67, 8, TINTA) + c(75, 67, 8, TINTA) + coracao(19, 62, 0.62),
 }
 
 if __name__ == "__main__":

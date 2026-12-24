@@ -1360,6 +1360,14 @@
      "title": "Sem pular página",
      "desc": "Você e Joice começaram a namorar.",
      "cena": true
+    },
+    {
+     "id": "ponto_joice_conq",
+     "var": "ponto_joice_conq",
+     "title": "Deixa esse passar",
+     "desc": "Você e Joice perderam o ônibus de propósito.",
+     "cena": true,
+     "icone": "images/mapa/icones/onibus_ponto.png"
     }
    ],
    "rastreabilidade": {
@@ -2945,6 +2953,14 @@
      "title": "Sem pular página",
      "desc": "Você e Joice começaram a namorar.",
      "cena": true
+    },
+    {
+     "id": "ponto_joice_conq",
+     "var": "ponto_joice_conq",
+     "title": "Deixa esse passar",
+     "desc": "Você e Joice perderam o ônibus de propósito.",
+     "cena": true,
+     "icone": "images/mapa/icones/onibus_ponto.png"
     }
    ],
    "rastreabilidade": {
@@ -4347,6 +4363,14 @@
      "title": "Sem pular página",
      "desc": "Você e Joice começaram a namorar.",
      "cena": true
+    },
+    {
+     "id": "ponto_joice_conq",
+     "var": "ponto_joice_conq",
+     "title": "Deixa esse passar",
+     "desc": "Você e Joice perderam o ônibus de propósito.",
+     "cena": true,
+     "icone": "images/mapa/icones/onibus_ponto.png"
     }
    ],
    "rastreabilidade": {
@@ -6553,6 +6577,45 @@
    "ocultar": [],
    "noite": false,
    "arquivo": "images/cgs/encontro_sim_casa.png"
+  },
+  "beijo_passeio": {
+   "momento": "encontro_ponto",
+   "entrada": 0.9,
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_passeio.png"
+  },
+  "beijo_passeio_abertos": {
+   "momento": "encontro_ponto",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_passeio_abertos.png"
+  },
+  "beijo_cinema": {
+   "momento": "encontro_ponto",
+   "entrada": 0.9,
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_cinema.png"
+  },
+  "beijo_cinema_abertos": {
+   "momento": "encontro_ponto",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_cinema_abertos.png"
+  },
+  "beijo_casa": {
+   "momento": "encontro_ponto",
+   "entrada": 0.9,
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_casa.png"
+  },
+  "beijo_casa_abertos": {
+   "momento": "encontro_ponto",
+   "ocultar": [],
+   "noite": false,
+   "arquivo": "images/cgs/beijo_casa_abertos.png"
   },
   "final_equipe_saude": {
    "momento": "finais_desfecho",
