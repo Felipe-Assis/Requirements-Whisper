@@ -32,7 +32,7 @@ label scene_1_quarto:
     with dissolve
 
     # Pega o celular
-    "Em cima do criado-mudo, seu celular vibra com uma notificação sobre oportunidades de estágio."
+    "Seu celular vibra com uma notificação sobre oportunidades de estágio." id scene_1_quarto_7ca58c27
     call quarto_pegar("celular") from _quarto_pegar_celular
     show item celular as celular at objeto_detalhe
     "Você pega o celular, pensando em como a tecnologia pode ser sua aliada na busca de hoje."

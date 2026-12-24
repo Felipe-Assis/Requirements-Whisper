@@ -40,7 +40,7 @@ testsuite casa_rua_capturas:
         pause 0.6
         $ ev_foto("quarto-2-notebook")
         click id "quarto_pegar"
-        advance until "Em cima do criado-mudo"
+        advance until "Seu celular vibra"
         pause 0.6
         $ ev_foto("quarto-3-celular-fala")
         advance until screen "quarto_objetos"

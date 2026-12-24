@@ -27,8 +27,8 @@ translate english scene_1_quarto_dd73cbeb:
 # game/story/act1_descoberta/scene_1_quarto.rpy:33
 translate english scene_1_quarto_7ca58c27:
 
-    # "Em cima do criado-mudo, seu celular vibra com uma notificação sobre oportunidades de estágio."
-    "Em cima do criado-mudo, seu celular vibra com uma notificação sobre oportunidades de estágio."
+    # "Seu celular vibra com uma notificação sobre oportunidades de estágio."
+    "Seu celular vibra com uma notificação sobre oportunidades de estágio."
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:35
 translate english scene_1_quarto_b4f7e085:
