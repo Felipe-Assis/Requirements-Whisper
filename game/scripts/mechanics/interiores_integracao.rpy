@@ -1,8 +1,8 @@
 init python:
     INTERIOR_OBJETOS = {
-        "saude_ficha": {"arquivo": "images/evolucao/interiores/saude_prancheta.png", "tamanho": (250, 80), "pos": (495, 752)},
-        "trocado_roteiro": {"arquivo": "images/evolucao/interiores/trocado_pasta_recibo.png", "tamanho": (240, 60), "pos": (460, 678)},
-        "farol_atendimento": {"arquivo": "images/evolucao/interiores/farol_terminal.png", "tamanho": (160, 100), "pos": (80, 697)},
+        "saude_ficha": {"arquivo": "images/evolucao/interiores/saude_prancheta.png", "tamanho": (188, 60), "pos": (626, 752)},
+        "trocado_roteiro": {"arquivo": "images/evolucao/interiores/trocado_pasta_recibo.png", "tamanho": (208, 52), "pos": (430, 702)},
+        "farol_atendimento": {"arquivo": "images/evolucao/interiores/farol_terminal.png", "tamanho": (136, 85), "pos": (88, 711)},
     }
 
     def interior_objeto_imagem(evidencia, foco=False):

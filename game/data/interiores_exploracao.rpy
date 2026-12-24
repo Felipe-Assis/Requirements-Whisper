@@ -75,13 +75,13 @@ init 2 python:
     INTERIOR_EXPLORACAO_APOIO = {
         "escritorio_medica_mesa": {"lado": -1, "bloco": (335, 884, 150, 66), "garrafa": (1010, 822, 74, 192)},
         "saude_consultorio_mesa_noite": {"lado": -1, "bloco": (335, 884, 150, 66), "garrafa": (1010, 822, 74, 192)},
-        "startup_sala_vidro": {"lado": -1, "bloco": (800, 716, 118, 40), "caneta": (935, 700, 78, 20)},
-        "central_atendimento": {"lado": -1, "bloco": (560, 802, 112, 34), "garrafa": (470, 786, 44, 116)},
+        "startup_sala_vidro": {"lado": -1, "bloco": (930, 710, 96, 34), "caneta": (785, 690, 70, 16)},
+        "central_atendimento": {"lado": -1, "bloco": (554, 798, 100, 28), "garrafa": (468, 786, 40, 106)},
         "campus_sala": {"lado": -1, "mural": (1070, 954, 320, 96), "bloco": (520, 930, 215, 105), "garrafa": (545, 806, 86, 222)},
-        "empresa_cafe": {"lado": 1, "garrafa": (795, 590, 46, 120), "bloco": (890, 603, 96, 25), "caneta": (1010, 596, 58, 13)},
-        "cafe_esquina": {"lado": -1, "painel": 40, "garrafa": (1235, 598, 42, 108), "bloco": (1330, 622, 116, 36), "caneta": (1440, 612, 66, 16)},
-        "cafe_torre_terreo": {"lado": 1, "painel": 40, "garrafa": (1455, 553, 30, 78), "bloco": (1530, 560, 80, 15), "caneta": (1605, 556, 46, 10)},
-        "joice_casa": {"lado": 1, "joice_caderno": (900, 680, 190, 44), "referencias_cores": (1050, 672, 40, 44), "garrafa": (760, 650, 44, 116)},
+        "empresa_cafe": {"lado": 1, "garrafa": (795, 594, 40, 104), "bloco": (866, 588, 70, 11), "caneta": (928, 584, 34, 6)},
+        "cafe_esquina": {"lado": -1, "painel": 40, "garrafa": (1235, 598, 42, 108), "bloco": (1330, 620, 112, 34), "caneta": (1440, 612, 66, 16)},
+        "cafe_torre_terreo": {"lado": 1, "painel": 40, "garrafa": (1455, 553, 30, 78), "bloco": (1530, 558, 72, 11), "caneta": (1605, 555, 40, 7)},
+        "joice_casa": {"lado": 1, "joice_caderno": (920, 672, 165, 38), "referencias_cores": (1040, 670, 34, 36), "garrafa": (790, 656, 40, 106)},
     }
 
     # Objetos para olhar dentro de uma cena da campanha, sem abrir o mapa. Coordenadas na
@@ -115,7 +115,7 @@ init 2 python:
         {"tipo": "rotulo", "pos": (416, 427), "texto": _("sáb 22 · rede"), "cor": "#28241d", "tam": 20},
         {"tipo": "rotulo", "pos": (388, 452), "texto": _("plano de volta funcionou · I."), "cor": "#2f5aa8", "tam": 17},
     ]
-    _CENA_PLACA_CO = {"tipo": "nota", "rect": (930, 728, 116, 34), "cor": "#f4f1ea",
+    _CENA_PLACA_CO = {"tipo": "nota", "rect": (930, 756, 116, 34), "cor": "#f4f1ea",
                       "texto": _("[player_name]\nestágio · 12º andar"), "giro": -12, "tam": 20}
     # A mesma plaquinha na arte do plano aberto.
     _CENA_PLACA_CO_ABERTO = {"tipo": "nota", "rect": (1192, 668, 82, 22), "cor": "#f4f1ea",
@@ -134,7 +134,7 @@ init 2 python:
             "escala": 1.0, "corte": (0, 0),
             "ordem": ["quadro", "postit", "pastas"],
             # Desenhado no fundo durante toda a cena, já sem texto (escala da sala).
-            "adereco": _CENA_QUADRO_SAUDE + [{"tipo": "nota", "rect": (752, 598, 28, 21), "cor": "#f2d65c", "giro": -16}],
+            "adereco": _CENA_QUADRO_SAUDE + [{"tipo": "nota", "rect": (748, 625, 30, 13), "cor": "#f2d65c", "giro": -16}],
             "adereco_feito": _CENA_QUADRO_SAUDE + [_CENA_POSTIT_QUADRO],
             "adereco_gesto": "colar",
             "objetos": {
@@ -148,7 +148,7 @@ init 2 python:
                 "postit": {
                     "nome": _("Post-it no chão"), "nome_feito": _("Post-it da reunião"),
                     # Colado, faz parte do quadro: sai da sala como ponto próprio e fica na lista.
-                    "area": (738, 582, 56, 52), "area_feito": None,
+                    "area": (734, 604, 58, 52), "area_feito": None,
                     "zoom": (691, 558, 150, 100), "zoom_feito": (222, 324, 225, 150),
                     "desenho": [{"tipo": "nota", "rect": (714, 568, 104, 78), "cor": "#f2d65c", "texto": _CENA_POSTIT_TEXTO, "giro": -6, "tam": 30}],
                     "desenho_feito": _CENA_QUADRO_SAUDE + [_CENA_POSTIT_QUADRO], "apos": "colar",
@@ -223,7 +223,7 @@ init 2 python:
                     "texto": _("Quatro sábados por mês, três em vermelho: são as janelas em que alguma mudança sobe para produção. Um deles está cinza, com um X. Embaixo, na letra da Ingrid: “voltou · plano de volta funcionou”."),
                 },
                 "mesa": {
-                    "nome": _("Sua mesa"), "area": (900, 696, 176, 96), "zoom": (838, 640, 300, 190),
+                    "nome": _("Sua mesa"), "area": (900, 696, 176, 120), "zoom": (838, 640, 300, 190),
                     "desenho": [_CENA_PLACA_CO], "desenho_feito": [dict(_CENA_PLACA_CO, giro=0)], "apos": "endireitar",
                     "gesto": {"id": "endireitar", "botao": _("Endireitar a plaquinha")},
                     "texto": _("A mesa perto da janela tem uma plaquinha dobrada com seu nome, impressa às pressas junto com o crachá. Ficou torta, meio caída para o lado do monitor."),

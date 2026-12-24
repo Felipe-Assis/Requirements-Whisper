@@ -333,16 +333,16 @@ init 2 python:
     G2_FEIRA_COISAS = (
         ("feira_porta_retrato", 1357, 413),
         ("feira_luminaria", 1153, 361),
-        ("feira_radio", 853, 403),
+        ("feira_radio", 853, 421),
         ("feira_caixa_costura", 1623, 415),
         ("feira_caderno_receitas", 903, 656),
         ("feira_camera", 1419, 627),
     )
     # Onde a base do que ficou em troca assenta, e o tamanho: papel e tecido ficam deitados no tampo.
-    G2_FEIRA_VAGAS = {"feira_porta_retrato": (1480, 632), "feira_caixa_costura": (1745, 622)}
+    G2_FEIRA_VAGAS = {"feira_porta_retrato": (1356, 652), "feira_caixa_costura": (1745, 640)}
     G2_FEIRA_TROCAS = {
-        "passe_colaborador": (190, 62), "amostra_tecido": (200, 62), "nara_zine": (130, 54),
-        "campus_suporte_fotos": (190, 124),
+        "passe_colaborador": (144, 42), "amostra_tecido": (146, 40), "nara_zine": (112, 42),
+        "campus_suporte_fotos": (150, 98),
     }
 
     def g2_feira_na_mesa():

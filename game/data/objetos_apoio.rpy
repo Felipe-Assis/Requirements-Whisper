@@ -45,7 +45,7 @@ init python:
 
     def objeto_tom():
         """Luz de lâmpada sobre a arte dos objetos, que foi pintada de dia."""
-        return TintMatrix("#e2cec4") if time_period() == "noite" else None
+        return TintMatrix("#eaceb0") if time_period() == "noite" else None
 
     def objeto_apoiado(caminho, largura, altura=None, brilho=0.0, lado=1, tom=None):
         """O desenho no tamanho pedido, com a sombra de contato. Não ocupa mais que o próprio desenho:
@@ -63,7 +63,11 @@ init python:
         # O contorno escurecido, um pouco abaixo, segue pés e bases inclinados.
         contorno = Transform(caminho, crop=area, xysize=(largura, altura), matrixcolor=TintMatrix("#000000"))
         desce = max(2, min(8, int(largura * 0.03)))
-        partes = [Transform(contorno, blur=max(1.5, desce * 0.8), alpha=0.5, pos=(absolute(lado * desce * 0.6), desce), subpixel=True)]
+        # A folga em volta evita que o desfoque termine em linha reta na borda do desenho.
+        folga = desce * 3
+        contorno = Fixed(Transform(contorno, pos=(folga, folga)), xysize=(largura + 2 * folga, altura + 2 * folga))
+        partes = [Transform(contorno, blur=max(1.5, desce * 0.8), alpha=0.5, subpixel=True,
+                            pos=(absolute(lado * desce * 0.6 - folga), desce - folga))]
         if sombra != "deitado":
             base, desvio, giro = sombra
             sw = largura * base * 1.3

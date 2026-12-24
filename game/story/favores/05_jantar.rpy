@@ -184,7 +184,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
     elif etapa == "retorno":
         # A panela veio com você: só está na mesinha se ficou emprestada, e some quando é devolvida.
         if favor_historia_valor("jantar", "panela") == "emprestada":
-            $ g3_objeto("jantar_panela_funda", 195, 645, 165)
+            $ g3_objeto("jantar_panela_funda", 214, 632, 122)
         show favor_guto alternativo_neutral at jantar_guto_pia(29)
         show favor_lia alternativo_neutral at jantar_lia_perto
         with dissolve

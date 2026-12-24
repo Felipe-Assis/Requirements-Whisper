@@ -283,7 +283,7 @@ label favor_historia_conta_sopa_cena(etapa="preparar"):
 
 
 label favor_conta_sopa_procurar:
-    $ trio_objeto("panela_secando.webp", 150, 640, 168)
+    $ trio_objeto("panela_secando.webp", 216, 630, 96)
     show favor_guto neutral at g1_pe(1330, 0.80)
     with corte_de_plano
     $ cam25_foco(0.22, 0.46, z=1.12, t=0, desfoque=0.0)
@@ -310,7 +310,7 @@ label favor_conta_sopa_procurar:
     "{i}Você pergunta há quanto tempo.{/i}"
     show favor_guto reacao at g1_pe(1330, 0.80)
     favor_guto "Três meses. No primeiro, achei que eu tinha exagerado no queijo. No segundo, cortei o queijo. No terceiro, comecei a desconfiar dela."
-    $ trio_objeto("jardim_tigela.png", 300, 636, 82, tag="trio_objeto_b")
+    $ trio_objeto("jardim_tigela.png", 322, 612, 60, tag="trio_objeto_b")
     show joice campus_neutral at g1_vem(1010, 0.44, 880, 0.57)
     with surge_g1
     $ cam25_foco(0.52, 0.28, z=1.06, t=2.2)
@@ -526,7 +526,7 @@ label favor_conta_sopa_conferir:
 
 label favor_conta_sopa_regras:
     # De pé, no meio da arrumação: a panela seca outra vez, e Guto perto da pia.
-    $ trio_objeto("panela_secando.webp", 150, 640, 168)
+    $ trio_objeto("panela_secando.webp", 216, 630, 96)
     show favor_guto alternativo_neutral at g1_pe(1360, 0.62)
     show joice campus_neutral at g1_pe(890, 0.74)
     with corte_de_plano

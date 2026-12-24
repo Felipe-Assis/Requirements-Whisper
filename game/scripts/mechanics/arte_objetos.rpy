@@ -25,8 +25,8 @@ transform objeto_detalhe:
 init python:
     # fundo em cena (nome da imagem "bg ...") -> (xpos, ypos, zoom) da base do laptop
     NOTEBOOK_ANCORAS = {
-        "bg escritorio_interior_tarde_ocupado": (1186, 628, 0.12),
-        "bg cozinha_noite": (800, 576, 0.19),
+        "bg escritorio_interior_tarde_ocupado": (1191, 610, 0.09),
+        "bg cozinha_noite": (800, 545, 0.13),
         "bg quarto_manha": (1335, 481, 0.17),
     }
     NOTEBOOK_ANCORA_PADRAO = (1712, 602, 0.25)
