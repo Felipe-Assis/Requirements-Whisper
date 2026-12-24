@@ -34,7 +34,7 @@
    "character": "developer_test",
    "emote": "constrangimento",
    "reason": "Conta que rodou limpeza na base errada.",
-   "text": "Um dia rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!"
+   "text": "Eu já rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!"
   },
   {
    "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
@@ -209,7 +209,7 @@
    "character": "favor_helena",
    "emote": "constrangimento",
    "reason": "A caixa da atividade 'desmente' o anúncio pequeno que ela fez.",
-   "text": "Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe."
+   "text": "[player_name], que bom que você passou. Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe."
   },
   {
    "source": "game/story/favores/01_mostra.rpy",
@@ -251,7 +251,7 @@
    "character": "favor_sergio",
    "emote": "alegria",
    "reason": "Trocou a página sozinho pela primeira vez.",
-   "text": "Foi embora. E olha: troquei sozinho."
+   "text": "Foi embora. E olha, [player_name]: troquei sozinho."
   },
   {
    "source": "game/story/intermissoes/convivencia.rpy",
@@ -430,7 +430,7 @@
    "character": "co_dev",
    "emote": "constrangimento",
    "reason": "Confessa ter trabalhado no prototipo no domingo.",
-   "text": "Lembra do protótipo que eu te mostrei no primeiro dia? Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo."
+   "text": "Tenho um protótipo da tela de consulta desde antes de você chegar. Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo."
   },
   {
    "source": "game/story/rota_corporativo/co_10_almoco.rpy",
@@ -557,6 +557,69 @@
    "emote": "frustracao",
    "reason": "Relata que a VPN voltou a parar o trabalho do tecnico.",
    "text": "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo. Dessa vez eu não liguei. Vim pessoalmente."
+  },
+  {
+   "source": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
+   "character": "developer_ai",
+   "emote": "preocupacao",
+   "reason": "Pergunta o que foi colado no chat de IA.",
+   "text": "Que bom! E qual você usou? ... Espera. O que você colou lá, exatamente?"
+  },
+  {
+   "source": "game/story/rota_startup/st_16b_duas_noites.rpy",
+   "character": "st_ceo",
+   "emote": "alegria",
+   "reason": "Anuncia que programou o próprio app.",
+   "text": "Boa tarde, pessoal! Para tudo rapidinho, que eu preciso mostrar uma coisa. Eu programei!"
+  },
+  {
+   "source": "game/story/rota_startup/st_16b_duas_noites.rpy",
+   "character": "st_ceo",
+   "emote": "surpresa",
+   "reason": "Descobre que o telefone dos inscritos está à vista.",
+   "text": "Como assim, vendo?"
+  },
+  {
+   "source": "game/story/rota_corporativo/co_16b_incidente.rpy",
+   "character": "co_dev",
+   "emote": "preocupacao",
+   "reason": "Pede outra leitura do download suspeito.",
+   "text": "Chegou cedo. Que bom. Olha isso e me diz que eu estou lendo errado."
+  },
+  {
+   "source": "game/story/favores/19_camisas.rpy",
+   "character": "joice",
+   "emote": "riso",
+   "reason": "Reconhece a pessoa pela linha da tabela.",
+   "text": "A3, grande, número 17. Serviu! Olha só. Uma pessoa inteira dentro de uma linha."
+  },
+  {
+   "source": "game/story/favores/22_um_convite.rpy",
+   "character": "npc_roommate",
+   "emote": "alegria",
+   "reason": "Comemora com o discurso pronto.",
+   "text": "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas."
+  },
+  {
+   "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+   "character": "developer_test",
+   "emote": "alegria",
+   "reason": "Comemora o primeiro bug achado pelo teste.",
+   "text": "Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!"
+  },
+  {
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+   "character": "developer_test",
+   "emote": "riso",
+   "reason": "Brinca sobre o café no notebook (risos).",
+   "text": "Só não derruba no notebook, hein! (risos)"
+  },
+  {
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+   "character": "developer_management",
+   "emote": "alegria",
+   "reason": "Anuncia o deploy concluído.",
+   "text": "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
   }
  ],
  "removidos_revisao_20261114": [
