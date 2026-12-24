@@ -36,9 +36,9 @@ Não tem rosto, sprite nem mãos na arte. Os outros falam com a pessoa, pelo nom
 
 | Etapa | Por que está ali | Perguntas a quem joga |
 |---|---|---|
-| `preparar` | Rafa contou que você entende de sistema, e Guto mandou chamar | Uma planilha pode não gostar de uma pessoa? · Por onde a gente começa? · Como eu peço ajuda para a Lia? · É coisa de ouvir ou de fazer? (Lia, se ainda não conhece você) · Cabe mais uma pessoa de fora? · Quem é que eu tenho que não poupar? (Joice) · Já pagou por todo mundo e não contou? (Lia ou Joice) · E para os sete, como é que eu conto? |
-| `retorno` | Guto chamou de novo: você já conhece o histórico | Que cara é essa? Vai para uma festa ou para uma prova? (Joice, na entrada) · O que você mudaria aqui? · Testa com jeito ou com raiva? (Lia ou Joice) · Qual sopa eu faço? |
-| `continuidade` | Você combinou de ajudar com a regra de quem falta | O que você poria no ‘Leia antes’? · No seu estágio isso tem nome? · Tem alguém esperando uma ligação dessas? (Lia ou Joice) |
+| `preparar` | Rafa contou que você entende de sistema, e Guto mandou chamar | Uma planilha pode não gostar de uma pessoa? · Por onde a gente começa? · Como eu peço ajuda para a Lia? · É para ouvir ou para fazer? (Lia, se ainda não conhece você) · Quer chamar mais alguém de fora? · Com quem é que eu tenho que ser sincera? (Joice) · Já pagou por todo mundo e não contou? (Lia ou Joice) · E para os sete, como é que eu conto? |
+| `retorno` | Guto chamou de novo: você já conhece a peça | Que cara é essa? Está indo para uma festa ou para uma prova? (Joice, na entrada) · O que você mudaria aqui? · Testa com jeito ou com raiva? (Lia ou Joice) · Qual sopa eu faço? |
+| `continuidade` | Você combinou de ajudar com a regra de quem falta | O que a gente põe no ‘Leia antes’? · No seu estágio isso tem nome? · Tem alguém esperando uma ligação dessas? (Lia ou Joice) |
 
 Cada resposta tem reação própria e nenhuma tem punição.
 
@@ -59,9 +59,9 @@ Nada se perde sem ela: a conta, o presente e o desfecho são os mesmos. A presen
 | Onde | O que muda | Fala |
 |---|---|---|
 | `preparar`, Lia chega | Sua tarefa no jantar | "Pode ficar aí, hoje não tem louça para você" · "Hoje você não precisa pôr a mesa" |
-| `retorno`, entrada | Como você chamou Joice da primeira vez | "Da outra vez era urgente, e era a conta de uma sopa" · "você me chamou para ouvir uma conta, e eu saí de lá refazendo as minhas" · "Pão quentinho, sente só" |
-| `retorno`, Guto | Sua resposta sobre pagar por todo mundo | "eu cobrei com a sua figurinha" · "Eu já tinha escrito ‘não foi nada’. Apaguei" · "ficou de me responder uma coisa longe da panela" |
-| `retorno`, mesa | Joice esteve na primeira visita e voltou, ou não | Lia: "A mesma mesa da outra vez" · "Sem a Joice, o pão é o do armário" |
+| `retorno`, entrada | Como você chamou Joice da primeira vez | "você me deu o maior susto, e era a conta da sopa" · "eu saí daquela conta do Guto e fui refazer as minhas" · "Pão quentinho, sente só" |
+| `retorno`, Guto | Sua resposta sobre pagar por todo mundo | "eu cobrei com a sua figurinha" · "Eu já tinha escrito ‘não foi nada’. Apaguei" · "você ainda não contou se já pagou por todo mundo" |
+| `retorno`, mesa | Joice esteve na primeira visita e voltou, ou não | Lia: "Igual da outra vez, então" · "Hoje não tem Joice, então o pão é o do armário" |
 | `continuidade`, Guto | A sopa que você pediu | A ervilha, a abóbora ou o queijo |
 
 Quem joga apresenta Guto e Joice uma vez só, aqui ou em "O cartaz da sopa" (`guto_conhece_joice()`). Lia e Joice também se apresentam uma vez (`sopa_apresenta_lia`).
@@ -100,13 +100,13 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_conta_sopa_procurar` · linha 335 | Não. Mas ela pode obedecer a uma conta errada sem reclamar. | `favor_escolher("conta_sopa", "planilha", "obedece")` |
+| `favor_conta_sopa_procurar` · linha 335 | Não. Mas ela faz conta errada sem reclamar. | `favor_escolher("conta_sopa", "planilha", "obedece")` |
 | `favor_conta_sopa_procurar` · linha 338 | Depende. O que você fez para ela? | `favor_escolher("conta_sopa", "planilha", "culpa")` |
 | `favor_conta_sopa_procurar` · linha 342 | A do meu estágio com certeza não gosta de mim. | `favor_escolher("conta_sopa", "planilha", "estagio")` |
 | `favor_conta_sopa_procurar` · linha 370 | Escolher um mês e fazer a conta no papel, para comparar | `favor_escolher("conta_sopa", "comeco", "papel")`; `sopa_mesa_pose("mesa_positive")` |
 | `favor_conta_sopa_procurar` · linha 374 | Escrever o valor certo por cima do resultado | `favor_escolher("conta_sopa", "comeco", "por_cima")`; `trio_tela("planilha_sopa", "por_cima")`; `sopa_mesa_pose("mesa_thinking")`; `trio_tela("planilha_sopa", "erro")` |
 | `favor_conta_sopa_procurar` · linha 382 | Apagar tudo e montar uma planilha nova | `favor_escolher("conta_sopa", "comeco", "nova")`; `trio_tela("planilha_sopa", "nova")`; `sopa_mesa_pose("mesa")`; `trio_tela("planilha_sopa", "erro")` |
-| `favor_conta_sopa_procurar` · linha 408 | Então quem completava a diferença? | `favor_escolher("conta_sopa", "pergunta", "quem")` |
+| `favor_conta_sopa_procurar` · linha 408 | Três meses completando do seu bolso? | `favor_escolher("conta_sopa", "pergunta", "quem")` |
 | `favor_conta_sopa_procurar` · linha 411 | Por que você não contou para ninguém? | `favor_escolher("conta_sopa", "pergunta", "motivo")` |
 | `favor_conta_sopa_procurar` · `if sopa_joice_aqui` · linha 427 | Já. E ainda disse que não tinha sido nada. | `favor_escolher("conta_sopa", "pagou", "sim")` |
 | `favor_conta_sopa_procurar` · `if sopa_joice_aqui` · linha 432 | Não. Eu cobro no mesmo dia, com figurinha. | `favor_escolher("conta_sopa", "pagou", "cobro")` |
@@ -114,18 +114,18 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_conta_sopa_procurar` · `else` · linha 441 | Já. E ainda disse que não tinha sido nada. | `favor_escolher("conta_sopa", "pagou", "sim")` |
 | `favor_conta_sopa_procurar` · `else` · linha 445 | Não. Eu cobro no mesmo dia, com figurinha. | `favor_escolher("conta_sopa", "pagou", "cobro")` |
 | `favor_conta_sopa_procurar` · `else` · linha 448 | Prefiro responder longe da panela. | `favor_escolher("conta_sopa", "pagou", "depois")` |
-| `favor_conta_sopa_procurar` · linha 461 | Do mesmo jeito. Eles precisam saber, com o número. | `favor_escolher("conta_sopa", "acerto", "grupo")` |
+| `favor_conta_sopa_procurar` · linha 461 | Do jeito que você contou agora. Com o número e tudo. | `favor_escolher("conta_sopa", "acerto", "grupo")` |
 | `favor_conta_sopa_procurar` · linha 464 | Por mensagem. Se quiser, eu escrevo com você. | `favor_escolher("conta_sopa", "acerto", "mensagem")` |
 | `favor_conta_sopa_chamar` · linha 491 | Promete que ela não vai precisar cozinhar. | `favor_escolher("conta_sopa", "chamou", "sem_panela")` |
-| `favor_conta_sopa_chamar` · linha 494 | Pede a verdade, sem enrolar. | `favor_escolher("conta_sopa", "chamou", "verdade")` |
+| `favor_conta_sopa_chamar` · linha 494 | Vai direto, sem enrolar. | `favor_escolher("conta_sopa", "chamou", "verdade")` |
 | `favor_conta_sopa_chamar` · linha 497 | Chama. Mas quem conta é você. | `favor_escolher("conta_sopa", "chamou", "voce_conta")` |
-| `favor_conta_sopa_chamar` · `else` · linha 522 | De ouvir. O Guto tem uma conta para contar. | `favor_escolher("conta_sopa", "apresentou", "ouvir")` |
-| `favor_conta_sopa_chamar` · `else` · linha 525 | De fazer conta. A faca fica na gaveta. | `favor_escolher("conta_sopa", "apresentou", "conta")` |
+| `favor_conta_sopa_chamar` · `else` · linha 522 | Para ouvir. O Guto precisa te contar uma coisa. | `favor_escolher("conta_sopa", "apresentou", "ouvir")` |
+| `favor_conta_sopa_chamar` · `else` · linha 525 | Para fazer conta. A faca pode ficar na gaveta. | `favor_escolher("conta_sopa", "apresentou", "conta")` |
 | `favor_conta_sopa_chamar_joice` · linha 543 | Escrever para Joice: ‘Corre aqui na cozinha, é urgente’ | `favor_escolher("conta_sopa", "convite_joice", "vago")`; `call mensagem_recebida_entrada("joice") from _favor_conta_sopa_mensagem_vago`; `return` |
 | `favor_conta_sopa_chamar_joice` · linha 553 | Escrever para Joice que Guto quer ensaiar uma conversa difícil e precisa de alguém sincero | `favor_escolher("conta_sopa", "convite_joice", "claro")` |
 | `favor_conta_sopa_chamar_joice` · linha 555 | Ficar só vocês três | `favor_escolher("conta_sopa", "convite_joice", "nenhum")`; `return` |
-| `favor_conta_sopa_chamar_joice` · `else` · linha 576 | Joice, este é o Guto. Ele faz a sopa de quinta. | Resposta: favor_guto "Prazer. Eu faço a sopa e, pelo visto, também pago." |
-| `favor_conta_sopa_chamar_joice` · `else` · linha 578 | Guto, esta é a Joice. Pode contar. | Resposta: favor_guto "Prazer, Joice. Senta. É uma história curta e cara." |
+| `favor_conta_sopa_chamar_joice` · `else` · linha 576 | Joice, esse é o Guto. Ele faz a sopa de quinta. | Resposta: favor_guto "Prazer. Eu faço a sopa e, pelo visto, também pago." |
+| `favor_conta_sopa_chamar_joice` · `else` · linha 578 | Guto, essa é a Joice. Pode contar. | Resposta: favor_guto "Prazer, Joice. Senta. É uma história curta e cara." |
 | `favor_conta_sopa_caminho` · linha 610 | Nem queira saber. É um problema enorme. | `favor_escolher("conta_sopa", "encontro_joice", "vago")` |
 | `favor_conta_sopa_caminho` · linha 613 | O Guto me chamou por causa da planilha da sopa. Quer vir? Quem olha de fora ajuda. | `favor_escolher("conta_sopa", "encontro_joice", "claro")`; `sopa_chega_joice("retorno")` |
 | `favor_conta_sopa_caminho` · linha 618 | Vou ali na cozinha e já volto. Boa aula! | `favor_escolher("conta_sopa", "encontro_joice", "nenhum")` |
@@ -142,8 +142,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_conta_sopa_regras` · linha 793 | A regra numa frase, com um exemplo de conta | `favor_escolher("conta_sopa", "regra", "exemplo")`; `trio_tela("planilha_sopa", "exemplo")`; `cam25_foco(0.52, 0.26, z=1.06, t=1.8)` |
 | `favor_conta_sopa_regras` · linha 798 | A fórmula explicada, célula por célula | `favor_escolher("conta_sopa", "regra", "formula")`; `trio_tela("planilha_sopa", "formula_regra")`; `cam25_foco(0.44, 0.24, z=1.08, t=1.8)`; `cam25_foco(0.74, 0.24, z=1.08, t=1.8)`; `trio_tela("planilha_sopa", "exemplo")` |
 | `favor_conta_sopa_regras` · linha 811 | ‘Em caso de dúvida, falar com o Guto’ | `favor_escolher("conta_sopa", "regra", "perguntar")`; `trio_tela("planilha_sopa", "perguntar")`; `cam25_foco(0.56, 0.26, z=1.08, t=1.8)`; `trio_tela("planilha_sopa", "exemplo")` |
-| `favor_conta_sopa_regras` · linha 829 | Tem. Critério de aceitação: a regra, com um exemplo que dá para conferir. | `favor_escolher("conta_sopa", "nome", "direto")` |
-| `favor_conta_sopa_regras` · linha 832 | Tem um nome comprido. Mas é isso mesmo: combinar antes como saber se está certo. | `favor_escolher("conta_sopa", "nome", "explicado")` |
+| `favor_conta_sopa_regras` · linha 829 | Tem, critério de aceitação. É a regra com um exemplo que dá para conferir. | `favor_escolher("conta_sopa", "nome", "direto")` |
+| `favor_conta_sopa_regras` · linha 832 | Tem, um nome comprido. Mas é isso aí: combinar antes como a gente vai saber se deu certo. | `favor_escolher("conta_sopa", "nome", "explicado")` |
 | `favor_conta_sopa_regras` · `if sopa_joice_aqui` · linha 846 | Tenho. Acho que ligo hoje. | `favor_escolher("conta_sopa", "ligacao", "hoje")` |
 | `favor_conta_sopa_regras` · `if sopa_joice_aqui` · linha 849 | Liguei ontem. Falamos uma hora sobre nada. | `favor_escolher("conta_sopa", "ligacao", "ontem")` |
 | `favor_conta_sopa_regras` · `if sopa_joice_aqui` · linha 852 | Mandei uma figurinha. Conta? | `favor_escolher("conta_sopa", "ligacao", "figurinha")` |

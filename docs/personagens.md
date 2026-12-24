@@ -242,7 +242,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 
 - “Não me deixa fechar isso. Tenho a impressão de que, se eu fechar, piora.” (evo-final · game/story/favores/17_versoes_joice.rpy:29)
 - “(mensagem) Eu nunca abri. E só anoto gasto quando já me arrependi dele. Sirvo?” (evo-final · game/story/joice_projetos.rpy:33)
-- “Quebrar de propósito, com autorização? Quero ver. Você testa com jeito ou com raiva?” (ext-favores · game/story/favores/18_conta_sopa.rpy:706)
+- “Quebrar de propósito e ninguém briga? Quero ver. Você testa com jeito ou com raiva?” (ext-favores · game/story/favores/18_conta_sopa.rpy:706)
 - “(áudio) Aí a caloura perguntou: e se a linha arrebentar no dois? Eu ia dizer que não arrebenta. Arrebentou enquanto eu falava.” (ext-celular · game/story/joice_celular.rpy:42)
 - “(mensagem) Avisei que tem alfinete. Ela disse que toma cuidado ao sentar.” (ext-celular · game/story/joice_celular.rpy:205)
 

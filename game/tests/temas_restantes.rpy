@@ -525,7 +525,7 @@ testsuite temas_restantes:
             screenshot rw_insp.cap("cartaz_cena_1_sozinhos")
             click "Chamar Joice"
             advance until screen "choice"
-            click "Joice, este é o Guto"
+            click "Joice, esse é o Guto"
             advance until "Está bonito, Guto"
             pause 0.8
             assert eval guto_joice_apresentados and renpy.get_attributes("joice") == ("casa_neutral",)
@@ -538,7 +538,7 @@ testsuite temas_restantes:
             if eval ajuda:
                 if eval "rafa" in ajuda:
                     # Quem fez o convite fala do convite; quem viveu a segunda visita da sopa fala da planilha.
-                    advance until eval ("hoje não tem planilha" if conhece else "eu te chamei para falar") in _last_say_what
+                    advance until eval ("hoje não tem planilha" if conhece else "sabe quando eu falei") in _last_say_what
                 advance until eval ("Rafa puxa a terceira" if ajuda == ["rafa"] else "Hoje eu faço os caules") in _last_say_what
                 pause 0.6
                 assert eval bool(renpy.showing("npc_roommate")) == ("rafa" in ajuda) and bool(renpy.showing("favor_lia")) == ("lia" in ajuda)
@@ -567,8 +567,8 @@ testsuite temas_restantes:
     # O cartaz lembra de como Joice foi chamada para a sopa e do que quem joga fez no jantar.
     testcase cartaz_lembra_do_que_quem_joga_fez:
         parameter (convite, recado, tarefa, guto, mensagem, lia) = [
-            ("vago", "Chamar Joice", "lavar", "A que você chamou com urgência", "dessa vez vc explicou", "No jantar você lavou a louça"),
-            ("vago", "Mandar uma foto", "mesa", "A que você chamou com urgência", "hoje nem legenda tem", "No jantar você pôs a mesa"),
+            ("vago", "Chamar Joice", "lavar", "Aquela do ‘é urgente’", "dessa vez vc explicou", "No jantar você lavou a louça"),
+            ("vago", "Mandar uma foto", "mesa", "Aquela do ‘é urgente’", "hoje nem legenda tem", "No jantar você pôs a mesa"),
             ("claro", "Mandar uma foto", "mesa", "Eu conheço a Joice", "Ué. Essa folha é minha??", "No jantar você pôs a mesa"),
             ("nenhum", "Chamar Joice", "lavar", "O desenho tem dona?", "Ué. Essa folha é minha??", "No jantar você lavou a louça")]
         $ contato_favor_guto = True
@@ -592,7 +592,7 @@ testsuite temas_restantes:
             advance until "de chinelo e sem pão"
         else:
             advance until screen "choice"
-            click "Joice, este é o Guto"
+            click "Joice, esse é o Guto"
         advance until screen "choice"
         click "Que me perguntassem"
         advance until eval lia in _last_say_what

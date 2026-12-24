@@ -152,9 +152,9 @@ testsuite favores_joice_trio:
             ("conta_sopa", "preparar", 4, "Escolher um mês", "comeco", "papel", "Então eu dito"),
             ("conta_sopa", "preparar", 4, "Escrever o valor certo", "comeco", "por_cima", "Então eu dito"),
             ("conta_sopa", "preparar", 4, "Apagar tudo", "comeco", "nova", "Então eu dito"),
-            ("conta_sopa", "retorno", 5, "Aceitar só número", "trava", "validar", "Agora alguém"),
-            ("conta_sopa", "retorno", 5, "Pedir no grupo", "trava", "aviso", "Agora alguém"),
-            ("conta_sopa", "retorno", 5, "Deixar só o Guto", "trava", "so_guto", "Agora alguém"),
+            ("conta_sopa", "retorno", 5, "Aceitar só número", "trava", "validar", "Agora quem não fez"),
+            ("conta_sopa", "retorno", 5, "Pedir no grupo", "trava", "aviso", "Agora quem não fez"),
+            ("conta_sopa", "retorno", 5, "Deixar só o Guto", "trava", "so_guto", "Agora quem não fez"),
             ("conta_sopa", "continuidade", 6, "A regra numa frase", "regra", "exemplo", "No seu estágio"),
             ("conta_sopa", "continuidade", 6, "A fórmula explicada", "regra", "formula", "No seu estágio"),
             ("conta_sopa", "continuidade", 6, "Em caso de dúvida", "regra", "perguntar", "No seu estágio"),
@@ -192,16 +192,16 @@ testsuite favores_joice_trio:
         parameter caso = [
             ("preparar", 4, "Já. E ainda disse", "pagou", "sim", ("joice", "Somos três, então"), ("favor_lia", "Três no clube")),
             ("preparar", 4, "Não. Eu cobro", "pagou", "cobro", ("favor_guto", "Com figurinha!"), ("favor_guto", "Com figurinha!")),
-            ("preparar", 4, "Prefiro responder longe", "pagou", "depois", ("joice", "Resposta aceita"), ("favor_lia", "Pergunta na cozinha")),
-            ("preparar", 4, "Do mesmo jeito", "acerto", "grupo", ("favor_guto", "Trinta reais"), ("favor_guto", "Trinta reais")),
+            ("preparar", 4, "Prefiro responder longe", "pagou", "depois", ("joice", "A panela também não precisa"), ("favor_lia", "Era pergunta, não era intimação")),
+            ("preparar", 4, "Do jeito que você contou", "acerto", "grupo", ("favor_guto", "Trinta reais"), ("favor_guto", "Trinta reais")),
             ("preparar", 4, "Por mensagem", "acerto", "mensagem", ("favor_guto", "Escreve comigo"), ("favor_guto", "Escreve comigo")),
-            ("retorno", 5, "Deixar só o Guto", "trava", "so_guto", ("joice", "quem vai perceber?"), ("favor_lia", "quem fica sabendo?")),
-            ("retorno", 5, "Com jeito", "testa", "jeito", ("joice", "É o pior tipo"), ("favor_lia", "O pior tipo")),
+            ("retorno", 5, "Deixar só o Guto", "trava", "so_guto", ("joice", "quem é que vai perceber?"), ("favor_lia", "quem é que vai ser avisado?")),
+            ("retorno", 5, "Com jeito", "testa", "jeito", ("joice", "esse é o pior tipo"), ("favor_lia", "É o pior tipo")),
             ("retorno", 5, "Com raiva", "testa", "raiva", ("favor_guto", "Vai com calma"), ("favor_guto", "Vai com calma")),
-            ("continuidade", 6, "A fórmula explicada", "regra", "formula", ("joice", "continuo sem saber quem paga"), ("favor_lia", "Quem paga continua em segredo")),
+            ("continuidade", 6, "A fórmula explicada", "regra", "formula", ("joice", "continuo sem saber quem paga"), ("favor_lia", "quem paga, que é bom, nada")),
             ("continuidade", 6, "Tenho. Acho que ligo", "ligacao", "hoje", ("favor_guto", "Pergunta o que a pessoa comeu"), ("favor_guto", "Pergunta o que a pessoa comeu")),
-            ("continuidade", 6, "Liguei ontem", "ligacao", "ontem", ("joice", "Uma hora sobre nada"), ("favor_lia", "Uma hora sobre nada")),
-            ("continuidade", 6, "Mandei uma figurinha", "ligacao", "figurinha", ("favor_guto", "Conta como entrada"), ("favor_guto", "Conta como entrada")),
+            ("continuidade", 6, "Liguei ontem", "ligacao", "ontem", ("joice", "essas são as melhores"), ("favor_lia", "Uma hora? Bom sinal")),
+            ("continuidade", 6, "Mandei uma figurinha", "ligacao", "figurinha", ("favor_guto", "Conta como entradinha"), ("favor_guto", "Conta como entradinha")),
         ]
         $ rw_tr_texto, rw_tr_chave, rw_tr_valor = caso[2:5]
         $ rw_tr_quem, rw_tr_fala = caso[5] if com_joice else caso[6]
@@ -227,14 +227,14 @@ testsuite favores_joice_trio:
             ("preparar", 4, {"jantar": {"tarefa": "lavar"}}, False, "favor_lia", "hoje não tem louça para você"),
             ("preparar", 4, {"jantar": {"tarefa": "mesa"}}, False, "favor_lia", "Hoje você não precisa pôr a mesa"),
             ("preparar", 4, {}, False, "favor_lia", "Guto, quem foi que não avisaram"),
-            ("retorno", 5, {"conta_sopa": {"convite_joice": "vago"}}, True, "joice", "Da outra vez era urgente"),
-            ("retorno", 5, {"conta_sopa": {"convite_joice": "claro", "joice_preparar": True}}, True, "joice", "saí de lá refazendo as minhas"),
+            ("retorno", 5, {"conta_sopa": {"convite_joice": "vago"}}, True, "joice", "me deu o maior susto"),
+            ("retorno", 5, {"conta_sopa": {"convite_joice": "claro", "joice_preparar": True}}, True, "joice", "fui refazer as minhas"),
             ("retorno", 5, {"conta_sopa": {"convite_joice": "nenhum"}}, True, "joice", "Pão quentinho"),
             ("retorno", 5, {"conta_sopa": {"pagou": "cobro"}}, False, "favor_guto", "E eu cobrei com a sua figurinha"),
             ("retorno", 5, {"conta_sopa": {"pagou": "sim"}}, False, "favor_guto", "Lembrei de você na hora de mandar"),
-            ("retorno", 5, {"conta_sopa": {"pagou": "depois"}}, False, "favor_guto", "longe da panela"),
-            ("retorno", 5, {"conta_sopa": {"joice_preparar": True}}, True, "favor_lia", "A mesma mesa da outra vez"),
-            ("retorno", 5, {"conta_sopa": {"joice_preparar": True}}, False, "favor_lia", "Sem a Joice, o pão é o do armário"),
+            ("retorno", 5, {"conta_sopa": {"pagou": "depois"}}, False, "favor_guto", "ainda não contou se já pagou"),
+            ("retorno", 5, {"conta_sopa": {"joice_preparar": True}}, True, "favor_lia", "Igual da outra vez"),
+            ("retorno", 5, {"conta_sopa": {"joice_preparar": True}}, False, "favor_lia", "Hoje não tem Joice"),
             ("continuidade", 6, {"conta_sopa": {"sopa": "ervilha"}}, False, "favor_guto", "A sua ervilha acabou"),
             ("continuidade", 6, {"conta_sopa": {"sopa": "abobora"}}, False, "favor_guto", "A sua abóbora acabou"),
             ("continuidade", 6, {"conta_sopa": {"sopa": "queijo"}}, False, "favor_guto", "o queijo foi primeiro"),
@@ -317,14 +317,14 @@ testsuite favores_joice_trio:
         assert eval renpy.showing("favor_lia") and renpy.showing("favor_guto") and bool(renpy.showing("joice")) == rw_tr_vem1
         pause 0.4
         screenshot rw_insp.cap("sopa_1_mesa_%s_%d" % (rw_tr_vem1, hora))
-        advance until eval "A planilha cobrava 50" in (_last_say_what or "")
+        advance until eval "Era para cobrar 60" in (_last_say_what or "")
         pause 0.4
         assert eval cg_ativa == "favor_conta_sopa" + ("_joice" if rw_tr_vem1 else "") + ("_noite" if hora == 19 else "")
         assert eval not any(renpy.showing(t) for t in ("favor_lia", "favor_guto", "joice"))
         advance until "Depois da cena."
         assert eval rw_tr_limpo() and sopa_com_joice("preparar") == rw_tr_vem1 == guto_conhece_joice() == lia_joice_apresentadas
         assert eval any("Vim direto" in fala for _q, fala, _n in rw_tr_menu.vistos) == rw_tr_vem1
-        assert eval any("Cabe mais uma pessoa" in fala for _q, fala, _n in rw_tr_menu.vistos) == rw_tr_conhece
+        assert eval any("mais alguém de fora" in fala for _q, fala, _n in rw_tr_menu.vistos) == rw_tr_conhece
         assert eval any("Lia, divido o fogão" in fala for _q, fala, _n in rw_tr_menu.vistos) == (hora == 19) and chat_pessoa_conhecida("favor_lia")
         assert eval amizade_joice == 2.0 + 0.5 * rw_tr_vem1
 
@@ -336,7 +336,7 @@ testsuite favores_joice_trio:
             assert eval renpy.showing("joice") and "republica_porta" in " ".join(renpy.get_attributes("bg"))
             pause 0.6
             screenshot rw_insp.cap("sopa_2_entrada_%d" % hora)
-        advance until eval "O que tem de errado" in (_last_say_what or "")
+        advance until eval "o que tem de errado" in (_last_say_what or "")
         assert eval renpy.showing("favor_lia") and renpy.showing("npc_roommate") and bool(renpy.showing("joice")) == rw_tr_vem2
         pause 0.4
         screenshot rw_insp.cap("sopa_2_mesa_%s_%d" % (rw_tr_vem2, hora))
@@ -482,7 +482,7 @@ testsuite favores_joice_trio:
         parameter caso = [
             ("conta_sopa", "preparar", 4, 15, "Achei que quem faz panelinha", "favor_cozinha_mesa_g3", ("favor_guto",), "planilha_sopa"),
             ("conta_sopa", "preparar", 4, 15, "Nenhuma entrava em braço", "favor_cozinha_mesa_g3", ("favor_guto", "favor_lia", "joice"), None),
-            ("conta_sopa", "retorno", 5, 19, "Para você, é um valor", "favor_cozinha_mesa_g3_noite", ("favor_guto", "favor_lia", "joice", "npc_roommate"), "planilha_sopa"),
+            ("conta_sopa", "retorno", 5, 19, "Para você isso é um valor", "favor_cozinha_mesa_g3_noite", ("favor_guto", "favor_lia", "joice", "npc_roommate"), "planilha_sopa"),
             ("camisas", "preparar", 4, 19, "Eu mandei o tamanho", "atelie_mesa_camisas_noite", ("copa_danilo",), "lista_camisas"),
             ("camisas", "preparar", 4, 19, "Eu corto a que falta", "atelie_mesa_camisas_noite", ("copa_danilo", "joice"), "lista_camisas"),
             ("camisas", "continuidade", 6, 15, "É também economia", "atelie_livre", ("copa_danilo", "joice"), None),
