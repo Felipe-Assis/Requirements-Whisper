@@ -70,7 +70,7 @@ label scene_16_reuniao_gerenciamento:
             show developer_test enthusiastic at sa_lugar(right_zoom2)
             developer_test "Gosto desse espírito! Se quiserem me passar mais cenários de teste, eu topo."
             show developer_management serious at sa_lugar(left_zoom)
-            developer_management "Cuidado só para não sacrificar a qualidade pelo ritmo. Equilíbrio é o segredo."
+            developer_management "Só cuidado pra não encurtar tanto o prazo que falte tempo pra testar."
 
     # Limpa gerentes para nova rodada
     hide developer_management
@@ -129,7 +129,7 @@ label scene_16_reuniao_gerenciamento:
         developer_management "E o resto não some: fica no backlog, com o motivo anotado."
     elif _return == 1:
         show developer_requirements mesa serious at sa_lugar(left_zoom)
-        developer_requirements "Uma das dores confirmadas ficou de fora. Se a [NOME_DOUTORA_2] perder um histórico de novo, vai ser difícil explicar por que o extra entrou antes."
+        developer_requirements "Uma das duas necessidades ficou de fora. Como a gente explica pra [NOME_DOUTORA_2] que um extra passou na frente do que elas pediram na entrevista?"
         developer_management "Extra pode ter valor, mas a vaga vai primeiro para o que já foi confirmado."
     else:
         show developer_requirements mesa serious at sa_lugar(left_zoom)

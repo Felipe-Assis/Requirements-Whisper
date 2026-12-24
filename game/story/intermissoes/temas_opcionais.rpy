@@ -67,7 +67,7 @@ label im_startup_s7_conselho:
     show st_estudante thinking at planos_posicao(left_zoom)
     $ cam25_foco(0.40, 0.34, 1.06, t=2.0)
     st_estudante "Tipo assim, ela mandou eu cortar o ônibus. Égua, e eu vou como?"
-    st_mobile "A pé ela não sabe que é uma hora e meia. Ela só viu que era o maior gasto."
+    st_mobile "Ela não sabe que a pé eu levo uma hora e meia. Só viu que o ônibus era o maior gasto."
     st_estudante "E aqui ela diz que eu gasto muito com almoço. São quatro e cinquenta, no bandejão!"
     show st_mobile thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.60, 0.34, 1.06, t=2.0)

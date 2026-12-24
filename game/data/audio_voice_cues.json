@@ -701,7 +701,7 @@
   },
   {
     "character": "joice",
-    "text": "Combinado. O passeio continua tendo acontecido.",
+    "text": "Combinado. Das nossas voltas pelo campus eu vou lembrar mesmo sem as fotos.",
     "reaction": "concordancia_aham",
     "reason": "Aceita descartar as imagens sem apagar o valor do passeio.",
     "source": "game/story/favores/08_campus_avesso.rpy:150"
@@ -1009,7 +1009,7 @@
   },
   {
     "character": "doutora_2",
-    "text": "Lembra quando eu pedi a tela verdinha, de brincadeira? Tenho um lado sério dessa piada.",
+    "text": "Lembra quando eu pedi a tela verdinha, de brincadeira? Tem uma coisa séria por trás disso.",
     "reaction": "risadinha",
     "reason": "Retoma a brincadeira da tela verdinha.",
     "source": "game/story/intermissoes/saude/comum.rpy:683",
@@ -1041,7 +1041,7 @@
   },
   {
     "character": "developer_ai",
-    "text": "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
+    "text": "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
     "reaction": "risadinha",
     "reason": "Promete só falar de IA na pausa.",
     "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:98",
@@ -1193,7 +1193,7 @@
   },
   {
     "character": "st_qualidade",
-    "text": "Senta, senta. Olha essa: \"o app me julgou pelo café\". Cinco palavras, e eu dei risada sozinha aqui na mesa.",
+    "text": "Senta, senta. Olha essa: \"o app me julgou pelo café\". Seis palavras, e eu dei risada sozinha aqui na mesa.",
     "reaction": "risada_curta",
     "reason": "Conta que deu risada sozinha com a avaliação.",
     "source": "game/story/intermissoes/startup/s01.rpy:217",

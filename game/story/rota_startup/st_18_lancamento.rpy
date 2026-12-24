@@ -360,13 +360,13 @@ label st_18_lancamento:
     $ rw_audio_direct("resultado")
     $ _st_status = projeto_avaliar("startup")["status"]
     if _st_status == "consistente":
-        st_mentora "Cancelar, confirmar e desfazer passaram na amostra da revisão demonstrada. Essa é a conclusão que o relatório sustenta."
+        st_mentora "Na versão que a gente mostrou, testamos cancelar, confirmar e desfazer. Os três passaram. É isso que dá pra afirmar com essa amostra."
     elif _st_status == "revisao":
         st_mentora "A demonstração tem uma falha crítica. Primeiro corrigimos a operação que perde ou altera um lançamento; depois repetimos os casos."
     elif _st_status == "pendente":
         st_mentora "A demonstração ficou com pendências. O próximo ciclo começa pelos casos sem comprovação, sem prometer que já passaram."
     else:
-        st_mentora "A oficina não entrou na demonstração. O painel registra esse limite, separado do relato da Bia sobre o app."
+        st_mentora "A oficina ficou fora da demonstração. A gente anotou isso no painel. O que a Bia contou foi a experiência dela com o app."
     # Retomada do caso da reserva (semana 6) e do que veio da aula: estudo, ensaio e lançamento são coisas diferentes.
     $ _st_reserva = st_reserva_resumo()
     if _st_reserva["estado"] == "concluido":

@@ -117,7 +117,7 @@ label im_startup_s5_ajudar_st_mobile:
     show st_mobile neutral at planos_posicao(left_zoom)
     st_mobile "Agora a fila. Olha só: o app marca o gasto como “enviando” e, se fecha no meio, nunca desmarca."
     "{i}Vocês escrevem juntos a correção: ao abrir, o app procura o que ficou preso e tenta de novo. Você fecha o app à força mais três vezes. O café sobe nas três.{/i}"
-    st_mobile "Fechou! Fila destravada. Trocadilho do dia: quem trava a fila é a fila."
+    st_mobile "Fechou! Agora pode fechar o app que a fila anda."
     hide st_mobile
     with dissolve
     return

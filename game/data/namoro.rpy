@@ -51,10 +51,10 @@ init -1 python:
         ("concurso_foi", _("Quando a peça entrou no salão, eu procurei você antes de olhar para ela. Depois é que eu fui ver se a costura tinha aguentado."), [
             (_("A costura aguentou. Você também."), _("Pera. Deixa eu guardar essa frase. Pronto, guardei."), 2),
             (_("Meu coração estava mais rápido que o seu."), _("Impossível. O meu tinha hora marcada para sair pela boca."), 2)]),
-        ("concurso_relato", _("No dia da apresentação você não foi, mas quis ouvir tudo depois. Fez pergunta até do botão."), [
+        ("concurso_relato", _("No dia da apresentação você não foi, mas quis ouvir tudo depois. Eu levei até os dois desenhos, lembra?"), [
             (_("Eu queria ter estado lá."), _("Eu sei. Contar para você depois foi quase um segundo desfile."), 2),
-            (_("O botão era importante."), _("Era! Finalmente alguém entende."), 2)]),
-        ("versoes", _("Lembra do desenho que encolheu? Eu ainda abro a cópia de vez em quando. Não para conferir. Para lembrar que você ficou até ela voltar."), [
+            (_("O desenho antigo era importante."), _("Era! Finalmente alguém entende."), 2)]),
+        ("versoes", _("Lembra do desenho que encolheu? Eu ainda abro a cópia de vez em quando. Não pra conferir. Pra lembrar que você ficou comigo até a gente recuperar o desenho."), [
             (_("Você teria achado o arquivo sem mim."), _("Teria. Chorando. Com você, foi rindo."), 2),
             (_("E a cópia continua funcionando?"), _("Testei hoje cedo. Quem testa cópia antes de um encontro? Eu. Oi."), 2)]),
         ("pagina", _("Ontem uma moça comprou um desenho pela página e escreveu 'achei você fácil'. Fácil! Eu lembrei da gente brigando com a sombra na foto."), [
@@ -65,12 +65,12 @@ init -1 python:
             (_("Você teve mais paciência do que a planilha merecia."), _("Eu só não gritei porque a cozinha tinha eco."), 1)]),
         ("camisas", _("Eu vi o Danilo com a 23 na quinta. Ele explicou a conta da metade de dez para uma pessoa no ônibus. A pessoa desceu."), [
             (_("Desceu convencida?"), _("Desceu antes do ponto dela, eu acho."), 2),
-            (_("Você que costurou aquela camisa inteira?"), _("Inteira. Tem um fio torto no ombro que só eu sei onde está. Agora você também."), 2)]),
+            (_("Foi você que bordou o código na camisa dele?"), _("Fui! A6, por dentro da barra. Tem um pontinho torto que só eu sei onde está. Agora você também."), 2)]),
         ("plaquinha", _("O Pingo passou por mim na rua e eu li a plaquinha em voz alta, para testar. O Bento atendeu na outra calçada."), [
             (_("Funciona até sem telefone."), _("É o melhor sistema que a gente já fez. Tem latido de confirmação."), 2),
-            (_("Seu nome está na lista da geladeira também?"), _("Está. O seu veio primeiro. Reparei, e não vou fingir que não."), 2)]),
+            (_("Você viu a cara do Bento quando o telefone tocou?"), _("Vi. Eu sabia que era só um teste e mesmo assim quase chorei."), 2)]),
         ("campus", _("Tem um banco no campus que eu só vejo por causa das nossas fotos. Antes ele era só um lugar para largar a pasta."), [
-            (_("A melhor foi a que saiu torta."), _("Foi! Torta de propósito, a gente combinou de dizer."), 2),
+            (_("Depois daquele dia eu também reparo no remendo."), _("Pois é! Alguém consertou aquele banco e eu levei esse tempo todo pra notar."), 2),
             (_("Você acha ângulo em tudo."), _("Vício. Estou achando um agora. Fica aí."), 2)]),
         ("foto", _("Aquele retrato que a gente fez ficou comigo. É a única foto em que eu não estou segurando um trabalho."), [
             (_("Você estava à vontade."), _("Estava. Eu fico, com você. É até suspeito."), 2),
@@ -115,7 +115,7 @@ init -1 python:
     ENCONTRO_REPARAR = [
         (_("Desculpa. Eu prometi e não voltei."), _("Obrigada por não inventar desculpa. Eu já tinha até escolhido uma para você."), 2, True),
         (_("Eu me enrolei e devia ter te avisado."), _("Entendi. Da próxima, manda um 'me enrolei'. Eu aceito mensagem de duas palavras."), 1, True),
-        (_("Podemos falar disso outro dia?"), _("Podemos. Só queria tirar do bolso. Pronto, tirei."), 0, False),
+        (_("Podemos falar disso outro dia?"), _("Podemos. Eu só precisava te dizer isso. Pronto, falei."), 0, False),
     ]
 
     # O que vocês fazem no terceiro momento: (narração, fala, respostas).
@@ -162,6 +162,6 @@ init -1 python:
     # Mensagens e reações de quem está namorando. Uma por fim de semana, na ordem.
     NAMORO_REACOES = {
         "saude": ("developer_requirements", [_("Você está cantarolando desde cedo. Alguma novidade?"), _("Eu sabia! Quer dizer, não sabia. Mas fiquei feliz. Ela gosta de café?")]),
-        "startup": ("st_mentora", [_("Você entregou o cartão antes do prazo e sorriu para uma reunião. O que houve?"), _("Ah! Que notícia boa. Bora manter esse sorriso, que ele não atrasa entrega nenhuma.")]),
+        "startup": ("st_mentora", [_("Você entregou o cartão antes do prazo e até sorriu na reunião. O que houve?"), _("Ah! Que notícia boa. Bora manter esse sorriso, que ele não atrasa entrega nenhuma.")]),
         "corporativo": ("co_mentora", [_("Consta aqui que você assobiou no elevador. Vai querer registrar o motivo?"), _("Namoro. Entendi. Esse chamado eu fecho como resolvido, com satisfação alta.")]),
     }

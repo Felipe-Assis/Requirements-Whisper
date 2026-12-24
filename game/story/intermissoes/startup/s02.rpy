@@ -49,7 +49,7 @@ label im_startup_s2_ajudar_st_techlead:
     st_techlead "Provavelmente foi uma boa escolha. Mas hoje ninguém sabe dizer por quê. Então ninguém sabe dizer quando ela deixa de ser boa."
     "{i}Vocês escrevem a terceira página assim mesmo, com o contexto marcado: \"a reconstruir\".{/i}"
     st_techlead "Obrigado. Isso aqui não é burocracia, é obra com planta. Quem vier reformar sabe onde passa o cano."
-    st_techlead "Registro de decisão é carta pro você de daqui a seis meses."
+    st_techlead "Daqui a seis meses, pode ser você que vai precisar desse registro."
     hide st_techlead
     with dissolve
     return

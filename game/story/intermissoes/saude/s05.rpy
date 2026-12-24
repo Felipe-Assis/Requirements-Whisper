@@ -122,7 +122,7 @@ label im_saude_s5_ajudar_developer_security:
     developer_security "Senha emprestada não é maldade. É sinal de que o perfil de alguém não deixa trabalhar."
     menu (tipo="conversa"):
         "Perguntar se isso não é caso de advertência":
-            developer_security "Se eu brigo com a recepção, amanhã ela pega outra senha. Se eu conserto o perfil, ela não precisa mais de senha nenhuma."
+            developer_security "Se eu brigo com a recepção, amanhã ela pega outra senha. Se eu conserto o perfil, ela pode usar a dela."
         "Perguntar o que ele vai fazer agora":
             developer_security "Nada com pressa. Log a gente lê duas vezes antes de apontar para alguém."
             developer_security "Primeiro eu anoto o que vi, do jeito que estava. Depois isso entra na revisão dos papéis de acesso."

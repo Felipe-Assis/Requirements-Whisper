@@ -99,7 +99,7 @@ label scene_18_2_codificacao_final:
             $ entrega_pr = "demo"
         "Comenta no pull request e detalha as decisões tomadas.":
             show developer_coding mesa positive at sa_lugar(left_zoom)
-            developer_coding "Transparência na revisão é fundamental. Isso é maturidade técnica!"
+            developer_coding "Boa. Quando eu for revisar o código, já vou saber por que você fez assim."
             $ add_friendship_point("developer_coding", 1)
             $ entrega_pr = "pr"
         "Entrega direto, mas deixa um recado avisando no grupo.":

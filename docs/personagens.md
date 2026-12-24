@@ -75,7 +75,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 
 **No texto** — Trabalha com IA e procura parceria para experimentar ideias.
 
-- “Eu sempre digo: entender o ciclo faz toda diferença para inovar sem perder o controle!” (main · game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:20)
+- “Eu gosto de saber em que hora dá pra testar uma ideia nova sem atrasar o resto.” (main · game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:20)
 - “Piada digna de deploy em sexta-feira à noite!” (main · game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:122)
 - “Posso te mostrar uma ideia? Promete não rir.” (main · game/story/intermissoes/saude/comum.rpy:149)
 - “Próxima vez eu chamo você para ensaiar com a gente. Você faz pergunta de quem não sabe nada, e isso ajuda muito.” (main · game/story/intermissoes/saude/comum.rpy:202)
@@ -105,7 +105,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 
 **No texto** — Modelagem e banco de dados. Discute com a equipe o que se perde ao apagar um prontuário.
 
-- “MVC resolve muito! Mas gosto que você analisa as opções antes de decidir.” (main · game/story/act3_especificacao/scene_11_almoco_equipe.rpy:66)
+- “MVC resolve muita coisa! Só vale comparar com as outras opções antes de decidir.” (main · game/story/act3_especificacao/scene_11_almoco_equipe.rpy:66)
 - “Se o servidor caísse amanhã, os exames anexados sumiam. Incluí a pasta e agendei um teste de restauração por mês.” (main · game/story/act5_implementacao/scene_20_deploy_final.rpy:78)
 - “Se alguém perguntar daqui a um ano 'o que a médica sabia naquele dia?', a resposta tem que existir.” (main · game/story/intermissoes/saude/comum.rpy:434)
 - “Os dados. Paciente cadastrado no dia do deploy não pode sumir na volta.” (main · game/story/intermissoes/saude/s07.rpy:96)
@@ -646,7 +646,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 **No texto** — Atende na loja e precisa manter o catálogo de peças únicas.
 
 - “A verde está reservada. Não, não tenho uma igualzinha escondida.” (main · game/story/favores/11_catalogo.rpy:8)
-- “Fica na gaveta, separado. Na página que as pessoas abrem, a luminária segue com aquele ‘Comprar’ de cinco letras.” (main · game/story/favores/11_catalogo.rpy:43)
+- “Fica na gaveta, separado. Na página que as pessoas abrem, a luminária segue com aquele ‘Comprar’ de sete letras.” (main · game/story/favores/11_catalogo.rpy:43)
 - “Reservei a bancada. Hoje vamos experimentar uma dobradiça de demonstração; as ferramentas ficam aqui.” (main · game/story/favores/11_catalogo.rpy:78)
 - “Não comprei nada ainda. Estou fazendo a parte mais demorada, que é escolher uma só.” (main · game/story/intermissoes/convivencia.rpy:223)
 

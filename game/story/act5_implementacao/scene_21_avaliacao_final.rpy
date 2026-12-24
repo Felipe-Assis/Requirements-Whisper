@@ -99,7 +99,7 @@ label scene_21_avaliacao_final:
         doutora_2 "Separem a correção e repitam os casos. A entrega guarda o que vimos hoje."
     elif _sa_avaliacao["status"] == "pendente":
         doutora_1 "A demonstração tem pendências. Vamos conferir os casos que faltam antes de concluir sobre esse fluxo."
-        doutora_2 "Uma pergunta ainda sem resposta continua como pergunta no documento."
+        doutora_2 "O que a gente ainda não sabe fica marcado no documento pra confirmar depois."
     else:
         doutora_1 "Não temos uma revisão da bancada incorporada à demonstração. Não posso avaliar esses casos só pelos slides."
         doutora_2 "Vamos manter esse limite visível no relatório."
@@ -168,7 +168,7 @@ label scene_21_avaliacao_final:
     if amizade_total >= 50:
         hide developer_test
         show developer_management enthusiastic at consulta_atras(1250) behind doutora_1, doutora_2
-        developer_management "Orgulho de ver como você evoluiu como profissional e colega. O time é a prova de que colaboração faz a diferença!"
+        developer_management "Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!"
         hide developer_management
 
     # Padding: clima de celebração e encerramento da reunião

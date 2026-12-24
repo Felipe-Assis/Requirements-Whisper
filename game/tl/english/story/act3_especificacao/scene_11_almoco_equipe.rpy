@@ -37,10 +37,10 @@ translate english scene_11_almoco_equipe_4ba203d9:
     developer_coding "Ótima escolha! Simplicidade e previsibilidade nunca decepcionam."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:46
-translate english scene_11_almoco_equipe_efc49ac0:
+translate english scene_11_almoco_equipe_39b2a22b:
 
-    # developer_project "MVC resolve muito! Mas gosto que você analisa as opções antes de decidir."
-    developer_project "MVC resolve muito! Mas gosto que você analisa as opções antes de decidir."
+    # developer_project "MVC resolve muita coisa! Só vale comparar com as outras opções antes de decidir."
+    developer_project "MVC resolve muita coisa! Só vale comparar com as outras opções antes de decidir."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:49
 translate english scene_11_almoco_equipe_edbf58a1:
@@ -217,10 +217,10 @@ translate english scene_11_almoco_equipe_7836dc50:
     developer_requirements "Compartilhe esses exemplos no grupo depois, assim todos aprendem juntos."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:196
-translate english scene_11_almoco_equipe_4dc8033f:
+translate english scene_11_almoco_equipe_9e2eb012:
 
-    # developer_requirements "Lembrem de passar na sala depois! Se alguém tiver ideias que queira testar, a porta está aberta. Equipe colaborativa é tudo."
-    developer_requirements "Lembrem de passar na sala depois! Se alguém tiver ideias que queira testar, a porta está aberta. Equipe colaborativa é tudo."
+    # developer_requirements "Passem lá na sala depois! Se alguém quiser testar uma ideia, a porta tá aberta."
+    developer_requirements "Passem lá na sala depois! Se alguém quiser testar uma ideia, a porta tá aberta."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:198
 translate english scene_11_almoco_equipe_71c0e36c:

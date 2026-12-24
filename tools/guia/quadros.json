@@ -1104,7 +1104,7 @@
   "linha": 135,
   "hora": "15:15",
   "quem": "Ingrid",
-  "fala": "Desejo também. Registrado, sem data. Desejo não é lixo, é fila de espera.",
+  "fala": "Desejo também. Fica anotado pra discutir depois, sem data por enquanto.",
   "cena": {
    "co_mentora": "neutral",
    "quadro_corp": "colunas_3",
@@ -1507,7 +1507,7 @@
   "linha": 201,
   "hora": "18:15",
   "quem": "Ingrid",
-  "fala": "É isso. Inspeção não é caça ao erro de alguém. É o documento sendo lido por mais olhos antes de virar código.",
+  "fala": "Pois é. Cada um reparou numa coisa. Melhor descobrir agora, antes de começar a programar.",
   "cena": {
    "co_mentora": "neutral",
    "bg": "compasso_escritorio_janela_noite",
@@ -2640,7 +2640,7 @@
   "linha": 36,
   "hora": "12:00",
   "quem": "Dona Nair",
-  "fala": "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar.",
+  "fala": "Gostou de alguma coisa ou tá só de olho? Se quiser, senta aí. Tem uma cadeira que ninguém quis carregar.",
   "cena": {
    "feira_coisas": "feira_porta_retrato feira_luminaria feira_radio feira_caixa_costura feira_caderno_receitas feira_camera feira_mesa",
    "bg": "feira_mesa",
@@ -4117,7 +4117,7 @@
   "linha": 45,
   "hora": "13:50",
   "quem": "César",
-  "fala": "Oi! Que bom ter você aqui! Sou apaixonado por desafios de teste e validação. Não se assuste se me ver codando e automatizando até o café!",
+  "fala": "Oi! Que bom ter você aqui! Adoro um teste difícil. Não se assuste se me vir automatizando até o café!",
   "cena": {
    "developer_requirements": "enthusiastic",
    "bg": "escritorio_interior_tarde",
@@ -5639,7 +5639,7 @@
   "linha": 98,
   "hora": "12:50",
   "quem": "Lucas",
-  "fala": "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
+  "fala": "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
   "cena": {
    "developer_ai": "cafe positive",
    "bg": "empresa_cafe_tarde_balcao"
@@ -5690,7 +5690,7 @@
   "linha": 226,
   "hora": "13:38",
   "quem": "Robert",
-  "fala": "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda.",
+  "fala": "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto.",
   "cena": {
    "planos_sombra": "p340_1468 p640_1194 p880_1112 p1110_1167 p1450_1441",
    "bg": "escritorio_interior_tarde_ocupado",

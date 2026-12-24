@@ -122,7 +122,7 @@ label favor_historia_animais_cena(etapa="preparar"):
             favor_bento "A foto ficou a cara da despedida. Ele dormiu até eu guardar os folhetos."
         else:
             $ g2_cam25_animal(0.28, 0.54, 1.16, t=2.4)
-            favor_bento "Pingo dormiu enquanto guardava tudo. A pausa venceu."
+            favor_bento "Pingo dormiu enquanto eu guardava tudo. A pausa venceu."
         # A cadeira vai para perto da almofada, longe dos folhetos.
         $ g2_corte()
         $ g2_animal("pingo_deitado", 520, 736, 0.22)

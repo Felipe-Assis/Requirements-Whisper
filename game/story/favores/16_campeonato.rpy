@@ -342,7 +342,7 @@ label copa_encontro_retorno:
     if copa_estado()["politica"] == "ordem_completos":
         copa_danilo "Um time perguntou por que estava na espera. Mostrei quando o pedido ficou completo e a mesma regra para os quatro. Não virou favorito por ser meu conhecido."
     else:
-        copa_danilo "O quinto time viu o registro do sorteio. Não ficou feliz por esperar, mas não precisou adivinhar quem eu favoreci. A próxima vaga segue o combinado."
+        copa_danilo "O quinto time viu o registro do sorteio. Não ficou feliz por esperar, mas entendeu como a gente chegou ao resultado. A próxima vaga segue o combinado."
     if copa_estado()["formato"] == "comparacao_curta":
         copa_renato "Li o antes e depois para quem estava sem internet. A pessoa repetiu os horários e parei de explicar."
     else:
@@ -372,7 +372,7 @@ label copa_encontro_retorno:
     show copa_tomas b_cartao at planos_pessoa(1570, 1087, 0.64)
     with g2_entra
     $ cam25_foco(0.78, 0.34, 1.10, t=2.2)
-    copa_tomas "Fiz cópias pequenas do calendário. Uma pode ir com você. Não vale como passe de jogador. Já tentei mostrar para a trave e ela não respondeu."
+    copa_tomas "Fiz cópias pequenas do calendário. Quer uma? Só não vale como passe de jogador, hein?"
     menu (tipo="conversa"):
         "Aceitar o cartão.":
             $ favor_entregar("copa_aterro", "copa_cartao")

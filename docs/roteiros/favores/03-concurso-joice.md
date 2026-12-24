@@ -69,7 +69,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("concurso_joice", "presenca_evento")` · linha 195 | Que você falou depressa, mas bem | Resposta: joice "Depressa eu sei. Do ‘bem’ eu vou me lembrar." |
 | `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("concurso_joice", "presenca_evento")` · linha 197 | Que ainda falta acabamento | Resposta: joice "Falta. Pelo menos agora eu sei onde." |
 | `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; else` · linha 202 | Demoro para gostar | Resposta: joice "Que alívio. Achei que fosse defeito meu." |
-| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; else` · linha 204 | Gosto logo e me arrependo depois | Resposta: joice "Eu faço na ordem contrária. Juntando as duas, dá uma pessoa tranquila." |
+| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; else` · linha 204 | Gosto logo e me arrependo depois | Resposta: joice "Eu faço ao contrário. Se a gente tirar a média, dá uma pessoa tranquila." |
 | `favor_historia_concurso_joice_cena` · `elif etapa == "continuidade"` · linha 235 | A de cima | Resposta: favor_nina "Também acho. É a que eu ia querer vestir." |
 | `favor_historia_concurso_joice_cena` · `elif etapa == "continuidade"` · linha 237 | A de baixo | Resposta: favor_nina "Com o pano parado, sim. Agora levanta um pouco a ponta. Viu?" |
 

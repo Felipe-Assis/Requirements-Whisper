@@ -209,7 +209,7 @@ label im_corporativo_s6_conversar_co_legado:
     with dissolve
     $ corp_foco(0.44, 1.12)
     co_legado "Achei. A reclamação da supervisora de Manaus. Ela circulou o número e mandou por malote."
-    co_legado "Dez anos todo mundo desconfiando. Bastou um teste com nome decente."
+    co_legado "Esse tempo todo a gente desconfiando. Bastou um teste com nome decente."
     show co_legado thinking at corp_pos(800, 0.62)
     co_legado "E por falar em nome decente. Trocou o nome do teste_fechamento_2?"
     $ cam25_sai()
@@ -299,7 +299,7 @@ label im_corporativo_s6_ajudar_co_qualidade:
         co_qualidade "Por causa daquela tarde, a seção ganhou uma linha: os testes de perfil vão ser planejados com o que vimos no SGC aberto do lado."
         co_qualidade "Como planejar, a gente decide segunda. Hoje eu só não quero esquecer."
     show co_qualidade neutral at corp_pos(640, 0.66)
-    co_qualidade "Mais uma. Pergunta de novo, mais chato. O CAB não vai ser mais gentil que você."
+    co_qualidade "Mais uma. Agora faz uma pergunta bem chata. O CAB não vai ser mais gentil que você."
     "{i}Você pergunta o que acontece se o CAB disser não. Ela respira fundo.{/i}"
     co_qualidade "Aí a gente vai para a janela seguinte, com o motivo registrado. Perder a janela é ruim. Subir sem aprovação é pior."
     if energia_cansaco():

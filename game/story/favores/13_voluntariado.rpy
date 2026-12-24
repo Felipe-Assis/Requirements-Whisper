@@ -48,7 +48,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         favor_aline "Vou confirmar a função de Rosa com as palavras que ela usou."
         "{i}No celular de Aline chega a resposta de Rosa: apoio de montagem e recolhimento, como combinado.{/i}"
         $ cam25_foco(0.68, 0.35, 1.16, t=1.8, desfoque=4)
-        favor_aline "Marcou o quadradinho? Agora eu sei o que perguntar."
+        favor_aline "A Rosa ajuda a montar e a guardar. E as mesas, como a gente arruma?"
         $ cam25_sai()
         menu (tipo="conversa"):
             "Uma mesa comprida, ferramentas no centro":
@@ -63,7 +63,7 @@ label favor_historia_voluntariado(etapa="preparar"):
                 $ favor_escolher("voluntariado", "calendario_aprovado", True)
                 $ favor_retornar("voluntariado", "preparar")
                 $ favor_historia_pessoa("aline", "positive", lugar=ALINE_PERTO)
-                favor_aline "Obrigada, [player_name]. Consigo olhar para sábado sem fazer conta com o ombro. Depois te conto o que aconteceu."
+                favor_aline "Obrigada, [player_name]. Agora dá pra pensar em sábado sem ter que refazer as contas toda hora. Depois te conto como foi."
             "Deixar como rascunho, sem substituir o aviso":
                 favor_aline "Certo. O cartaz antigo fica, e a Rosa eu aviso quando a gente fechar."
                 $ localidades_conteudo_limpar()

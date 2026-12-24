@@ -58,7 +58,7 @@ label convivencia_nina_cafe:
     $ renpy.dynamic("cv_lembranca")
     $ cv_lembranca = convivencia_lembranca("nina_cafe")
     if cv_lembranca == "repetir":
-        favor_nina "Aliás, combinei de repetir o braço uma vez só, devagar, e foi só uma. Hoje o único movimento dele é alcançar a vitrine."
+        favor_nina "Aliás, combinei de levantar o braço de novo uma vez só, devagar, e foi só uma. Hoje ele só vai até a vitrine."
     elif cv_lembranca == "relato":
         favor_nina "Aliás, gostei de só poder contar onde a roupa puxava, sem levantar o braço de novo. Hoje ele só vai até a vitrine."
     favor_nina "E você, conseguiu descansar um pouco essa semana? Pode sentar aqui mesmo sem ter terminado nada."
@@ -82,7 +82,7 @@ label convivencia_nina_cine:
     $ renpy.dynamic("cv_lembranca")
     $ cv_lembranca = convivencia_lembranca("nina_cine")
     if cv_lembranca == "repetir":
-        favor_nina "Já fui peça de prova uma vez, repetindo o braço devagar. Hoje só quero ser plateia: poltrona boa é a que não puxa costura."
+        favor_nina "Já fui peça de prova uma vez, levantando o braço devagar. Hoje só quero ser plateia: poltrona boa é a que não puxa costura."
     elif cv_lembranca == "relato":
         favor_nina "Já tive minha rodada de contar onde a roupa puxava. Hoje só quero ser plateia e não apontar nada para ninguém."
     favor_nina "Ainda vou conferir o horário antes de comprar. Ter vontade de ir e ter ingresso são duas etapas diferentes."
@@ -128,7 +128,7 @@ label convivencia_guto_praca:
     menu (tipo="conversa"):
         "O que você está lendo?":
             favor_guto "Um romance emprestado. Eu disse que devolvia logo, então tenho evitado a pessoa com muita educação."
-            favor_guto "Vou terminar. Só não consigo correr por uma história que estou gostando."
+            favor_guto "Vou terminar. Só não quero ler correndo uma história de que estou gostando."
         "Qual vai ser a próxima invenção na cozinha?":
             favor_guto "Quero aprender uma massa que eu possa fazer sem ocupar todas as panelas da casa."
             favor_guto "Receita em que a pia aparece antes do prato principal não me representa esta semana."
@@ -358,7 +358,7 @@ label convivencia_nair_galeria:
     $ g2_passeio_camera("nair_galeria", 1)
     menu (tipo="conversa"):
         "Uma moldura clara deixaria o desenho aparecer":
-            favor_nair "Vou pôr do lado para comparar. Se eu escolher só pela moldura, acabo comprando um lugar para pendurar um lugar."
+            favor_nair "Vou pôr do lado para comparar. Vai que eu gosto tanto da moldura que nem reparo mais no desenho."
         "Onde ele vai ficar?":
             favor_nair "Perto da cadeira em que tomo café. É onde tenho tempo de olhar. Não vou enfeitar só a passagem."
     $ g2_passeio_camera("nair_galeria", 2)
@@ -390,7 +390,7 @@ label convivencia_celina_praca:
     elif cv_lembranca == "comentada":
         favor_celina "Na sessão comentada, o intervalo ficou à mostra: de um lado o filme da Rita, do outro o trecho autorizado depois dos créditos. Eu gosto de programa que não mistura as coisas."
     elif cv_lembranca == "roda":
-        favor_celina "A roda aconteceu, e é isso que está no cartaz. A longa da Rita segue sem cópia e sem data. Não marco como assistida o que ninguém viu."
+        favor_celina "A roda aconteceu, e é isso que está no cartaz. O longa da Rita segue sem cópia e sem data. Como é que eu vou marcar como visto um filme que ninguém viu?"
     favor_celina "Vou ficar mais um pouco aqui. O programa de hoje aceita atraso e ninguém precisa correr para uma cabine."
     return
 

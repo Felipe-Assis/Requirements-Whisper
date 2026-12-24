@@ -250,7 +250,7 @@ bandejão da universidade, onde a Bia almoça e estuda.{/i}" Cansaço (vale para
 
 | Label | Custo | Resultado | Conteúdo e falas-chave | Palavras |
 |---|---|---|---|---|
-| `im_startup_s2_ajudar_st_techlead` | 90, −2 | +1,0 Otávio; sem pista | Otávio começa um registro de decisões: uma página por decisão, com contexto, opção escolhida e o que se perde. O jogador passa a limpo três decisões antigas: funções na nuvem em vez de servidor ligado, app que funciona sem internet, React Native. Na terceira ninguém lembra o porquê. "Viu? Decisão sem registro vira lenda." "Registro de decisão é carta pro você de daqui a seis meses." | 300 |
+| `im_startup_s2_ajudar_st_techlead` | 90, −2 | +1,0 Otávio; sem pista | Otávio começa um registro de decisões: uma página por decisão, com contexto, opção escolhida e o que se perde. O jogador passa a limpo três decisões antigas: funções na nuvem em vez de servidor ligado, app que funciona sem internet, React Native. Na terceira ninguém lembra o porquê. "Viu? Decisão sem registro vira lenda." "Daqui a seis meses, pode ser você que vai precisar desse registro." | 300 |
 | `im_startup_s2_conversar_st_techlead` | 30 | +0,5 Otávio | Otávio pergunta como foi a entrevista, escuta calado e faz uma pergunta só: "Ela disse a hora?" Comenta que história boa tem hora e lugar, e bug também. Prepara a mensagem que ele manda à noite na `st_08`, sem pedir o horário ainda. | 140 |
 | `im_startup_s2_conversar_st_mobile` | 30 | +0,5 Davi | Davi conta o primeiro bug dele em produção: o gasto lançado às 23h50 caía no dia seguinte por causa do fuso. Convida de novo para a partida de sábado. "Mano, o tempo é o pior inimigo do programador. Fuso, relógio e prazo." | 140 |
 | `im_startup_s2_conversar_st_ceo` | 30 | +0,5 Vinícius | Depois da call, Vinícius pergunta, sem jeito, o que a Bia achou dele. Conta da mãe contando moeda no fim do mês. "Eu falo 'tração' porque é a língua do fundo. Mas quando fecho o olho, penso na minha mãe contando moeda." | 150 |
@@ -430,7 +430,7 @@ Hoje à tarde a 1.0 vai para as lojas. Duas horas e meia de almoço pela frente.
 |---|---|---|---|---|
 | `im_startup_s7_conversar_st_techlead` | 30 | +0,5 Otávio | Otávio conta o causo de 2009 inteiro (a `st_18` volta a ele): numa sexta às seis, tudo junto, banco novo, tela nova e cobrança nova; às sete caiu e às onze ele ainda estava lá, sozinho. "Por isso: nada na sexta, nada tudo junto." | 160 |
 | `im_startup_s7_ajudar_st_mobile` | 90, −2 | +1,0 Davi; pista `st_p_loja` (se ainda não tem) | O jogador preenche com o Davi o formulário de segurança de dados das lojas (o que o app coleta, para quê, como apaga) e confere o link da política de privacidade. No histórico, a última versão levou dois dias em revisão. "Envia hoje e reza. Brincadeira: envia hoje e acompanha." | 300 |
-| `im_startup_s7_conversar_st_mobile` | 30 | +0,5 Davi | Davi está nervoso com o envio. Trocadilho: "Se a loja rejeitar, a gente não se loja. Desculpa, saiu." | 130 |
+| `im_startup_s7_conversar_st_mobile` | 30 | +0,5 Davi | Davi está nervoso com o envio. Trocadilho: "Se a loja rejeitar, quem vai precisar de aprovação sou eu. Desculpa, saiu." | 130 |
 | `im_startup_s7_estudar_sala_vidro` | 60, −1 | extra `st_extra_rollout` | Enquanto o Davi preenche formulário, o jogador lê como funciona a liberação em etapas em cada loja. | 140 |
 | `im_startup_s7_conversar_st_mentora` | 30 | +0,5 Tainá | Tainá reescreve em linguagem simples o texto da tela de exclusão de conta e pede que o jogador leia em voz alta. "Se você lê em voz alta e tropeça, a Bia também tropeça." | 150 |
 | `im_startup_s7_conversar_st_estudante` | 30 | +0,5 Bia | Bia agradece a resposta sobre apagar a conta (a mensagem da manhã). "A Rayane quase chorou de alívio. Ela achava que o app ia guardar tudo pra sempre." | 140 |
@@ -578,7 +578,7 @@ Cada texto descreve o que o jogador viu, não a resposta da decisão (revisão p
 | `st_p_tunel` | S3 observar bandejão | `st_13_arquitetura.rpy` / `st_13_arquitetura` | 1 | Depois de `st_techlead "Então, [player_name]. Como você evitaria o gasto duplicado?"` e antes do `menu:` "Como evitar o gasto duplicado?": `call pista_lembrar("st_p_tunel") from _pl_st13_idempotencia` |
 | `st_p_bolsa` | S4 observar bandejão | `st_15_gestao.rpy` / `st_15_gestao` | 1 | Depois de `st_ceo "O gráfico de cadastros é lindo, né? ... qual número a gente leva?"` e antes do `menu:` "Que métrica Vinícius deve mostrar no demo day?": `call pista_lembrar("st_p_bolsa") from _pl_st15_metrica` |
 | `st_p_leitor` | mentoria 3 | `st_16_codificacao.rpy` / `st_16_codificacao` | 2 | Opção nova no menu "Como você responde ao review do Davi?" (abaixo) e fala alterada da Lorena |
-| `st_p_conexoes` | S5 ou S6 ajudar Otávio | `st_17_testes_seguranca.rpy` / `st_17_testes_seguranca` | 1 | Depois de `st_qualidade "Esse último é seu. Quarta que vem o semestre começa e os calouros chegam. Como a gente testa o pico?"` e antes do `menu:` "Como testar o pico do início do semestre?": `call pista_lembrar("st_p_conexoes") from _pl_st17_carga` |
+| `st_p_conexoes` | S5 ou S6 ajudar Otávio | `st_17_testes_seguranca.rpy` / `st_17_testes_seguranca` | 1 | Depois de `st_qualidade "O teste de carga é seu. Quarta que vem o semestre começa e os calouros chegam. Como a gente testa o pico?"` e antes do `menu:` "Como testar o pico do início do semestre?": `call pista_lembrar("st_p_conexoes") from _pl_st17_carga` |
 | `st_p_logs` | S5 ajudar Davi | `st_17_testes_seguranca.rpy` | 2 | Opção nova no menu "Como você ataca o bug do modo avião?" (abaixo) |
 | `st_p_loja` | S6 ou S7 ajudar Davi | `st_18_lancamento.rpy` / `st_18_lancamento` | 1 | Depois de `st_techlead "E na quinta tem demo day. ... como você soltaria essa versão?"` e antes do `menu:` "Como liberar a 1.0?": `call pista_lembrar("st_p_loja") from _pl_st18_rollout` |
 | `st_p_retencao` | S6, S7 ou S8 ajudar Vinícius | `st_18_lancamento.rpy` | 2 | Opção nova no menu "Antes do pitch, quem você ajuda?" e uma fala nova no pitch (abaixo) |
@@ -902,7 +902,7 @@ atualiza ao sair do modo avião (é o C4). Mudanças:
 1. Plano de testes da manhã, depois de `st_qualidade "Fora do triângulo, mas na lista: teste exploratório em modo avião, leitor de tela no botão Excluir e um teste de carga."`:
    ```renpy
        if rast_lacuna_achada("st_rast_exclusao"):
-           st_qualidade "E o teste do C4, o total depois da sincronização, que você achou sem teste no quadro. Escrevo à tarde, depois do exploratório."
+           st_qualidade "E lembra do C4, que você viu no quadro? Faltou testar o total depois da sincronização. Escrevo esse teste à tarde, depois do exploratório."
    ```
 2. Depois de `st_qualidade "Só atualiza se eu fechar e abrir o app. Para a Bia, é o \"meu total está errado\" de novo."`:
    ```renpy

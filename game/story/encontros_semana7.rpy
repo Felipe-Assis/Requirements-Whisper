@@ -281,7 +281,7 @@ label encontro_vinicius:
     $ cam25_sai(1.6)
     menu (tipo="conversa"):
         "Pedir que ele diga de novo, para gravar":
-            st_ceo "‘Um total que está certo.’ Não cabe na loja, mas gostei de dizer isso. Me manda a gravação depois?"
+            st_ceo "‘Um total que está certo.’ Na loja eu ainda preciso dizer de quê, né? Mas gostei de falar assim. Me manda a gravação depois?"
         "Perguntar quem mais podia ler antes de publicar":
             st_ceo "Minha mãe. Se ela perguntar ‘e para que serve?’, eu reescrevo. Ela não tem dó. É a melhor revisora que existe."
     st_ceo "A Tainá ainda lê antes de ir para a loja, eu não publico texto sozinho. Aprendi. Na segunda vez, mas aprendi."

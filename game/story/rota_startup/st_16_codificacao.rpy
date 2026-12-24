@@ -57,7 +57,7 @@ label st_16_codificacao:
             $ st_escolher_abordagem("rapida")
             show st_techlead serious at st_lugar("atras")
             st_techlead "E se a sincronização chegar depois da exclusão? Isso você só vê testando de propósito, não clicando no celular de alguém."
-            st_techlead "A Lorena vai achar que o total não recalcula depois da sincronização. São dois dias de volta, na semana mais apertada."
+            st_techlead "Se a Lorena descobrir só depois que o total não atualiza quando sincroniza, são dois dias de retrabalho. Logo na semana mais apertada."
 
         "Aproveito para reescrever a tela de gastos com uma biblioteca nova de animações.":
             $ st_escolher_abordagem("reescrever")
@@ -296,7 +296,7 @@ label st_16_codificacao:
     if st_abordagem_primeira == "teste_pr":
         st_mobile "Os testes da manhã já tinham pegado o cancelamento antes de chegar na Lorena. Sobrou tempo até pra eu errar o meu log."
     else:
-        st_techlead "A gente perdeu meio dia de manhã, mas os testes cobraram de volta: a Lorena não achou nada para devolver."
+        st_techlead "A gente perdeu meio dia de manhã, mas ganhou tempo com os testes. A Lorena não achou nada pra devolver."
 
     $ cam25_sai()
     st_techlead "Ninguém fez nada heroico hoje. Foi teste, PR pequeno e revisão. É assim que dá certo."

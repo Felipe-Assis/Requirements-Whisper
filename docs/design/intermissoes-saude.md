@@ -420,7 +420,7 @@ efeito além da fala.
 | | 3 O guarda-chuva | Segura a pressão da diretoria do Instituto para o time não sentir. | "Prazo apertado eu negocio. Gente esgotada eu não consigo consertar." |
 | Daiana `developer_quality` | 1 Professora | Foi professora de matemática antes de QA; checklist é o jeito dela de ensinar. | "Checklist é aula para quem está com pressa." |
 | | 2 O pudim | Conta o melhor bug para ganhar o pudim: um sistema aceitou 30 de fevereiro por dois anos. | "Ninguém tinha escrito que não podia." |
-| | 3 Qualidade não é fase | Por que ela entra nas reuniões desde a entrevista. | "Qualidade não é a última etapa. É o jeito de fazer todas." |
+| | 3 Qualidade não é fase | Por que ela entra nas reuniões desde a entrevista. | "Hoje eu prefiro perguntar logo no começo, enquanto ainda dá pra mudar." |
 | Heitor `developer_project` | 1 O guardanapo | Desenha o modelo de dados num guardanapo, quase sem falar. | "Paciente tem muitos atendimentos. Atendimento tem um paciente. O resto é detalhe." |
 | | 2 Versionar o histórico | Por que prontuário não se sobrescreve: cada mudança é uma versão nova. | "Em prontuário, apagar é mentir sobre o passado." |
 | | 3 Falar pouco | Jogava xadrez; pensa antes de mexer. | "Cada palavra que eu digo numa reunião vira tarefa de alguém." |

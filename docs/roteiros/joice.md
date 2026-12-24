@@ -412,8 +412,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `joice_projeto_saude` · linha 153 | Ficar em casa hoje | `return` |
 | `joice_projeto_saude` · linha 182 | A idade, o bairro e a data ainda apontam para alguém | Resposta: developer_test "Isso. O nome sai e a pessoa fica." |
 | `joice_projeto_saude` · linha 184 | Daria para trocar o bairro também | Resposta: developer_test "E aí eu troco a idade, o trabalho, a data da consulta... Se esquecer um, ainda dá para achar a pessoa." |
-| `joice_projeto_saude` · linha 203 | Alguém que trocou de telefone três vezes | Resposta: developer_test "E qual dos três vale? Ninguém me disse. Anotado!" |
-| `joice_projeto_saude` · linha 206 | Alguém que veio com a neta e esqueceu o documento | Resposta: developer_test "Sem documento e com outra pessoa respondendo por ela. Dois casos. Anotado!" |
+| `joice_projeto_saude` · linha 203 | Alguém que trocou de telefone três vezes | Resposta: developer_test "E qual é o telefone atual? Ninguém me disse. Anotado!" |
+| `joice_projeto_saude` · linha 206 | Alguém que veio com a neta e esqueceu o documento | Resposta: developer_test "Sem documento e com acompanhante. Dois casos. Anotado!" |
 | `joice_projeto_corporativo` · linha 236 | Descer para um café | Resposta: "{i}Você arruma a mochila e desce até o térreo.{/i}" |
 | `joice_projeto_corporativo` · linha 238 | Deixar para outro dia | `return` |
 | `joice_projeto_corporativo` · linha 269 | O que foi feito | Resposta: co_solicitante "Isso! Trocou cabo, escreve ‘troquei o cabo’." |

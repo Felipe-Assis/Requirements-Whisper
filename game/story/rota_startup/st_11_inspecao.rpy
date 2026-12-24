@@ -81,7 +81,7 @@ label st_11_inspecao:
         "Redundante com o RF04, que fala de editar gasto.":
             $ st_decidir("st_d11_ausente", False)
             show st_qualidade sentada at st_lugar("sentada")
-            st_qualidade "Editar e excluir são ações diferentes, com riscos diferentes. Um errado muda o valor; o outro some com o gasto."
+            st_qualidade "Editar e excluir são ações diferentes, com riscos diferentes. Se eu errar na edição, mudo o valor. Se eu errar na exclusão, o gasto some."
             menu (tipo="trabalho", questao="st_d11_ausente"):
                 "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("A frase omite confirmação, cancelamento e recálculo do total, que fazem parte da necessidade combinada. Explicitar esses resultados impede uma exclusão que pareça concluída mas deixe o total errado.")):
                     pass
@@ -152,7 +152,7 @@ label st_11_inspecao:
     $ cam25_foco(0.68, 0.35, 1.10, t=2.0)
     show st_mentora thinking at st_lugar("atras")
     st_mentora "Agora uma coisa diferente. A Bia mandou um pedido novo hoje de manhã."
-    st_mentora "Ela lançou o bandejão como R$ 45 em vez de R$ 4,50 e não conseguiu corrigir. Teve que apagar e lançar de novo."
+    st_mentora "Ela lançou o bandejão como R$ 45 em vez de R$ 4,50 e não conseguiu corrigir. Queria poder acertar o valor sem ter que apagar e lançar de novo."
     st_mentora "Quero que você escreva o requisito e o critério de aceitação. Por conta própria, do seu jeito. Depois a gente lê junto."
     st_mentora "Quando terminar, confere quatro pontos. Fica claro quem age? A condição que limita a ação está escrita?"
     st_mentora "O critério tem dados iniciais e um resultado que dá para observar? E tem algo que deve ser recusado, como valor zero ou negativo?"

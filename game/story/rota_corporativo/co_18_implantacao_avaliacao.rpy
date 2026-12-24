@@ -89,7 +89,7 @@ label co_18_implantacao_avaliacao:
     $ corp_foco("co_qualidade", 1.20, t=1.6, desfoque=4.0)
     co_qualidade "Critério de parada: zero registro corrompido. Não deu zero."
     if co_ensaio_reversao:
-        co_qualidade "O registro do ensaio dizia: filiais só por amostra, sem Belém. A janela achou o que a amostra não leu."
+        co_qualidade "Olha o registro do ensaio. A gente testou só algumas filiais e Belém ficou de fora. Agora apareceu o problema."
     co_qualidade "[player_name], faltam menos de duas horas de janela. Fala o que você faria."
 
     # Pista de ajudar a Ingrid no ensaio (semana 7). Fora da contagem.
@@ -201,7 +201,7 @@ label co_18_implantacao_avaliacao:
     show co_legado neutral at corp_pos(1080, 0.56)
     with dissolve
     if co_ensaio_reversao == "pausa":
-        co_legado "Rotina das 72 h religada às 4h10. Já está fechando as senhas que venceram."
+        co_legado "Religuei a rotina das 72 h. Agora vamos conferir o que ficou na fila durante a pausa."
     $ corp_foco("co_qualidade", 1.10)
     co_qualidade "Mudança dentro da janela. Registro fechado às 4h15. Se não está registrado, não aconteceu. Está registrado."
     $ corp_foco("co_legado", 1.12)
@@ -227,7 +227,7 @@ label co_18_implantacao_avaliacao:
     $ cam25_sai()
     "{i}[NOME_CO_MENTORA] se senta e deixa a ponta da mesa para você. Você abre o relatório e começa pelo que aconteceu, não pelo que foi feito.{/i}"
     $ corp_foco("co_supervisora", 1.12, t=2.0)
-    co_supervisora "Número é comigo. Ligação de cobrança de andamento era 18\% da central. Em dois dias de Compasso, caiu para 11\%."
+    co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Em dois dias de Compasso, caiu pra 11\%."
     co_supervisora "Em dois dias. Minha equipe percebeu antes do relatório."
     $ corp_foco("co_solicitante", 1.14)
     co_solicitante "Fala! Minha vez. Sábado à tarde, o notebook do Wellington voltou a perder a VPN."

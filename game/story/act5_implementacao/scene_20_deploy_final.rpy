@@ -95,7 +95,7 @@ label scene_20_deploy_final:
     $ time_at_least(12, 50)
 
     show developer_ai cafe positive at cafe_lugar
-    developer_ai "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
+    developer_ai "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
     show developer_quality cafe positive at cafe_lugar
     developer_quality "Café de deploy é tradição! E sempre junto de checklist!"
     show developer_test cafe enthusiastic at cafe_lugar
@@ -223,7 +223,7 @@ label scene_20_deploy_final:
     $ cam25_foco(0.5, 0.36, 1.18, t=0)
     with corte_com_gente
     $ cam25_sai(4.0)
-    developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda." id scene_20_deploy_final_ed5d3359
+    developer_management "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto." id scene_20_deploy_final_ed5d3359
     $ cam25_foco(0.8, 0.36, 1.12)
     developer_quality "Vocês cuidaram da qualidade até o fim. É assim que se faz Engenharia de Software." id scene_20_deploy_final_47662cc5
     $ cam25_foco(0.45, 0.36, 1.20)

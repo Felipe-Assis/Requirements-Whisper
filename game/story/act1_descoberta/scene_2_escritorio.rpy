@@ -42,7 +42,7 @@ label scene_2_escritorio:
         show developer_test enthusiastic at chegada_a(1120, 0.52)
         developer_requirements "Esse é o [NOME_DEVELOPER_TEST], nosso expert em testes!"
         $ add_contact("developer_test")
-        developer_test "Oi! Que bom ter você aqui! Sou apaixonado por desafios de teste e validação. Não se assuste se me ver codando e automatizando até o café!"
+        developer_test "Oi! Que bom ter você aqui! Adoro um teste difícil. Não se assuste se me vir automatizando até o café!"
         $ add_friendship_point("developer_test")
         pause 0.4
         hide developer_test with dissolve
@@ -51,7 +51,7 @@ label scene_2_escritorio:
         show developer_coding serious at chegada_a(1010, 0.40)
         developer_requirements "Aqui temos o [NOME_DEVELOPER_CODING], referência em desenvolvimento backend."
         $ add_contact("developer_coding")
-        developer_coding "Prazer, sou criterioso com código limpo e funcionalidade bem feita. Você vai me ver bastante atento aos detalhes, principalmente nas integrações do sistema ByeByeFumo com o app móvel."
+        developer_coding "Prazer! Eu sou meio chato com código limpo. Você vai ver isso quando a gente integrar o ByeByeFumo com o app."
         $ add_friendship_point("developer_coding")
         pause 0.4
         hide developer_coding with dissolve
@@ -115,7 +115,7 @@ label scene_2_escritorio:
         with Dissolve(0.3)
         $ cam25_foco(0.8, 0.5, z=1.08, t=6.0, desfoque=3.0)
         developer_requirements "O time todo está animado com o projeto! Vamos desenvolver um sistema inovador para acompanhamento de pacientes, baseado nos formulários do NETT e focado em saúde pulmonar."
-        developer_requirements "Logo você vai participar de reuniões e poderá dar sugestões. O segredo aqui é colaboração, curiosidade e organização!"
+        developer_requirements "Logo você vai participar das reuniões também. Se tiver alguma ideia, pode falar, viu?"
         $ advance_minutes(4)
         # De volta ao plano aberto: ela aponta o quadro e a estante.
         hide developer_quality

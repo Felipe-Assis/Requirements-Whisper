@@ -59,7 +59,7 @@ label joice_semana_5_noite:
     with dissolve
     $ cam25_foco(0.42, 0.34, z=1.10, t=3.0)
     "{i}[NOME_JOICE] ajeita os joelhos, apoia o caderno neles e começa a riscar. Ela olha para a sala, olha para você. Para o papel, quase nunca.{/i}"
-    joice "Não mexe. Não é você que eu estou desenhando, é a arara. Mas você está segurando a luz com a cara."
+    joice "Não se mexe. Eu tô desenhando a arara, mas, se você sair daí, a sombra muda."
     joice "No claro eu apago tudo. No escuro não dá para ver o erro, então ele fica. Acho que gosto mais assim."
     $ cam25_sai(1.6)
     "{i}Ela vira o caderno. A sala saiu torta, a vela saiu bonita, e a arara está de visita.{/i}"

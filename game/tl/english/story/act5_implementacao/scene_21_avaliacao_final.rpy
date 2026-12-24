@@ -67,10 +67,10 @@ translate english scene_21_avaliacao_final_4094140e:
     doutora_1 "Organização e escuta são as melhores partes desse projeto."
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:125
-translate english scene_21_avaliacao_final_1a2d14d7:
+translate english scene_21_avaliacao_final_4c0b02e0:
 
-    # developer_management "Orgulho de ver como você evoluiu como profissional e colega. O time é a prova de que colaboração faz a diferença!"
-    developer_management "Orgulho de ver como você evoluiu como profissional e colega. O time é a prova de que colaboração faz a diferença!"
+    # developer_management "Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!"
+    developer_management "Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:133
 translate english scene_21_avaliacao_final_7f178c2b:

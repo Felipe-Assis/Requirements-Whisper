@@ -2203,10 +2203,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `im_saude_fio_developer_project_3` · linha 483 | Perguntar se ele joga muito | Resposta: developer_project "Jogava. Campeonato, na adolescência. Hoje é só uma partida por semana, por correspondência." |
 | `im_saude_fio_developer_project_3` · linha 485 | Perguntar de quem é a vez | Resposta: developer_project "Minha. Há três dias." |
 | `im_saude_fio_developer_security_1` · linha 514 | Perguntar o que devia ter sido feito | Resposta: developer_security "Primeiro isolar e copiar tudo. Depois investigar. Só no fim, limpar. A ordem importa." |
-| `im_saude_fio_developer_security_1` · linha 517 | Perguntar se a invasão se repetiu | Resposta: developer_security "Três semanas depois. Pelo mesmo lugar." |
+| `im_saude_fio_developer_security_1` · linha 517 | Perguntar se a invasão se repetiu | Resposta: developer_security "Sim. Três semanas depois." |
 | `im_saude_fio_developer_security_2` · linha 534 | Perguntar se dá para comparar com o trabalho dele | Resposta: developer_security "Dá. Permissão de acesso cresce igual. Alguém precisa de acesso por uma semana, e ninguém tira depois." |
 | `im_saude_fio_developer_security_2` · linha 537 | Perguntar se ele não fica com pena de cortar | Resposta: developer_security "No começo, sim. Mas o galho que eu não corto rouba força do resto. Com acesso esquecido é a mesma coisa." |
-| `im_saude_fio_developer_security_3` · linha 557 | Perguntar o que ele aprendeu com as ligações | Resposta: developer_security "Que dado tem voz. Uma senhora me perguntou se o patrão dela ia ver. Eu não sabia responder." |
+| `im_saude_fio_developer_security_3` · linha 557 | Perguntar o que ele aprendeu com as ligações | Resposta: developer_security "Que eu não fazia ideia do medo que aquilo dava. Uma senhora me perguntou se o patrão dela ia ver. Eu não sabia responder." |
 | `im_saude_fio_developer_security_3` · linha 560 | Perguntar o que mudou na empresa depois | Resposta: developer_security "Planilha de paciente parou de sair por e-mail. Devia ter sido sempre assim." |
 | `im_saude_fio_developer_test_1` · linha 576 | Perguntar como se acha caso de teste correndo | Resposta: developer_test "Correndo a cabeça fica solta. Aí eu imagino alguém usando o sistema e penso no contrário do que essa pessoa devia fazer." |
 | `im_saude_fio_developer_test_1` · linha 579 | Perguntar se ele não prefere dormir mais | Resposta: developer_test "Prefiro! Mas o meu cérebro pensa melhor depois do quinto quilômetro. Antes disso é só sofrimento." |
@@ -2777,7 +2777,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `im_saude_ajudar_developer_coding` · linha 46 | Perguntar se não é melhor desligar a rotina agora | Resposta: developer_coding "Com a entrega chegando, sem saber o que ela segura em pé? Nada de mexer no escuro." |
 | `im_saude_ajudar_developer_coding` · linha 49 | Perguntar o que ele vai fazer com isso | Resposta: developer_coding "Anotar. Com o gráfico, a rotina e o horário. Do jeito que a gente achou, não do jeito que eu vou lembrar daqui a um mês." |
-| `im_saude_s5_ajudar_developer_security` · linha 124 | Perguntar se isso não é caso de advertência | Resposta: developer_security "Se eu brigo com a recepção, amanhã ela pega outra senha. Se eu conserto o perfil, ela não precisa mais de senha nenhuma." |
+| `im_saude_s5_ajudar_developer_security` · linha 124 | Perguntar se isso não é caso de advertência | Resposta: developer_security "Se eu brigo com a recepção, amanhã ela pega outra senha. Se eu conserto o perfil, ela pode usar a dela." |
 | `im_saude_s5_ajudar_developer_security` · linha 126 | Perguntar o que ele vai fazer agora | Resposta: developer_security "Nada com pressa. Log a gente lê duas vezes antes de apontar para alguém." |
 
 </details>

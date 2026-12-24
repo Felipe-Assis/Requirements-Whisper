@@ -159,7 +159,7 @@ label co_11_inspecao:
     $ cam25_sai()
     show co_mentora mesa_neutral at corp_mesa(585, 225, 0.34)
     co_mentora "Agora uma escrita sua. O [NOME_CO_SOLICITANTE] pediu para reabrir chamado quando a solução não funciona. Escreve o requisito e um critério de aceitação."
-    co_mentora "Depois você mesmo revisa com quatro perguntas: quem age, sob quais condições, que resultado dá para observar e que caso deve ser recusado."
+    co_mentora "Depois você revisa com quatro perguntas: quem age, sob quais condições, que resultado dá para observar e que caso deve ser recusado."
     "O jogo não corrige o texto. Ele guarda o que você escrever e a sua autoavaliação."
 
     hide co_mentora
@@ -198,7 +198,7 @@ label co_11_inspecao:
         "Como você reage à inspeção?"
         "Agradeço o olhar crítico. Achei coisa que eu não veria por conta própria.":
             $ add_friendship_point("co_qualidade", 1)
-            co_qualidade "É isso. Inspeção não é caça ao erro de alguém. É o documento sendo lido por mais olhos antes de virar código."
+            co_qualidade "Pois é. Cada um reparou numa coisa. Melhor descobrir agora, antes de começar a programar."
         "Sinto insegurança com tanto detalhe. Será que um dia acerto tudo?":
             $ add_friendship_point("co_mentora", 1)
             show co_mentora serious at corp_pos(700, 0.60)

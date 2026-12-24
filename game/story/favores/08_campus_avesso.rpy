@@ -147,7 +147,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
                 $ favor_escolher("campus_avesso", "destino", "descartado")
                 $ favor_escolher("campus_avesso", "quadros", ())
                 $ favor_escolher("campus_avesso", "ordem", ())
-                joice "Combinado. O passeio continua tendo acontecido."
+                joice "Combinado. Das nossas voltas pelo campus eu vou lembrar mesmo sem as fotos."
                 "{i}Nenhuma cópia fica no celular nem no mural. Sobra a lembrança dos dois passeios.{/i}"
         $ favor_retornar("campus_avesso", "selecionar")
         $ favor_concluir("campus_avesso", "dois_passeios_e_destino")

@@ -88,7 +88,7 @@ label im_startup_s7_conversar_st_mobile:
     st_mobile "E se a loja rejeitar?"
     show st_mobile neutral
     $ cam25_foco(0.50, 0.34, 1.14, t=1.8, desfoque=3.0)
-    st_mobile "Se a loja rejeitar, a gente não se loja."
+    st_mobile "Se a loja rejeitar, quem vai precisar de aprovação sou eu."
     st_mobile "...Desculpa. Saiu."
     "{i}Você ri mesmo assim. Ele também, e os ombros dele descem um pouco.{/i}"
     st_mobile "Fechou. Se rejeitar, a gente lê o motivo, corrige e manda de novo. Nervoso, mas com plano."
@@ -240,7 +240,7 @@ label im_startup_s7_ajudar_st_ceo:
     st_ceo "Valeu de verdade. Investidor nenhum me diz onde eu enrolo. Você disse em um minuto!"
     if energia_cansaco():
         "{i}Você sente o peso da manhã nos ombros. Vinícius repara.{/i}"
-        st_ceo "Vai comer alguma coisa. Pitch eu ensaio no espelho; cansaço não se ensaia."
+        st_ceo "Vai comer alguma coisa. O resto eu ensaio no espelho."
     hide st_ceo
     with dissolve
     $ cam25_sai(1.4)

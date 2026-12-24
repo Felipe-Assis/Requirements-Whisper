@@ -359,7 +359,7 @@ label co_acompanhamento_cena:
     elif co_ensaio_reversao == "restauracao":
         co_supervisora "A trilha de sábado tem um buraco entre 1h e 2h: nove senhas fechadas sem dizer por quem. Em 2021 eu gastei uma semana de planilha com isso. Desta vez [NOME_CO_LEGADO] já me mandou a lista."
     elif co_ensaio_reversao == "pausa":
-        co_supervisora "Doze senhas passaram das 72 h e ficaram abertas na fila até as cinco, com a rotina pausada. Meu pessoal fechou duas à mão e eu deixei o resto. Foi combinado, mas conta como custo."
+        co_supervisora "Doze chamados de senha passaram das 72 h durante a pausa. Meu pessoal fechou dois à mão. O resto ficou na fila até as cinco. Foi combinado, mas conta como custo."
 
     if co_ensaio_reversao:
         co_qualidade "Fica em aberto, cada coisa com dono."
@@ -478,7 +478,7 @@ label .fim_fila:
     $ _co_t = co_triagem_comparar()
     co_supervisora "Segunda história. A central testou duas sugestões automáticas de triagem numa amostra de oito chamados, três deles urgentes."
     "{i}A sugestão A marcou como urgente só o servidor da diretoria. A sugestão B marcou os três urgentes e mais dois: a newsletter com URGENTE no assunto e o pedido com \"crítico\" na descrição.{/i}"
-    co_supervisora "As duas acertaram seis de oito. Só que as seis de A deixam a folha e a VPN na fila normal. As seis de B têm dois alarmes falsos."
+    co_supervisora "As duas acertaram seis de oito. A deixou a folha e a VPN na fila normal. B deu dois alarmes falsos."
 
     menu (tipo="trabalho"):
         "Qual sugestão orienta a fila de segunda?"

@@ -97,10 +97,10 @@ translate english scene_12_especificacao_requisitos_21a4c94c:
     developer_quality "Revisar é chato, mas um requisito mal especificado causa problemas por meses!"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:165
-translate english scene_12_especificacao_requisitos_c8890153:
+translate english scene_12_especificacao_requisitos_57d34577:
 
-    # developer_requirements "Ótimo trabalho, [player_name]! Revisar, inspecionar e documentar faz toda a diferença para o sucesso do projeto."
-    developer_requirements "Ótimo trabalho, [player_name]! Revisar, inspecionar e documentar faz toda a diferença para o sucesso do projeto."
+    # developer_requirements "Ótimo trabalho, [player_name]! Ainda bem que a gente parou pra ler tudo de novo."
+    developer_requirements "Ótimo trabalho, [player_name]! Ainda bem que a gente parou pra ler tudo de novo."
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:172
 translate english scene_12_especificacao_requisitos_01edfd10:

@@ -30,12 +30,12 @@ label im_startup_s8_conversar_st_mobile:
         show st_mobile thinking
         st_mobile "Tá, teve os vinte minutos de lista lenta. Ainda tô digerindo. Mas ninguém perdeu gasto, e isso eu não troco."
         show st_mobile neutral
-    st_mobile "Quando eu entrei aqui, o app tinha duzentas pessoas. Eu conhecia metade pelo nome da avaliação."
+    st_mobile "Quando eu entrei aqui, duzentas pessoas usavam o app. De tanto ler as avaliações, eu já sabia o nome de metade delas."
     $ cam25_foco(0.62, 0.34, 1.12, t=2.0)
     "{i}Ele mostra o celular: uma mensagem da mãe, com três pontos de exclamação, perguntando se o app dele é o do jornal da faculdade.{/i}"
     st_mobile "Não é do jornal. É do grupo da república da Bia. Mas deixa ela achar que é do jornal."
     $ cam25_sai(1.4)
-    st_mobile "Trocadilho de comemoração: hoje o app não travou, ele trabalhou. Tá, esse foi fraco. Tô sem sono pra fazer melhor."
+    st_mobile "Trocadilho de comemoração: hoje o app não travou, ele trabalhou. Tá, esse foi fraco. Tô com sono demais pra fazer melhor."
     hide st_mobile
     with dissolve
     return
@@ -162,7 +162,7 @@ label im_startup_s8_conversar_st_qualidade:
     st_qualidade "Oi! Chegou a hora boa: as primeiras avaliações da 1.0."
     st_qualidade "Nota 4,6 nas últimas cinquenta. Cinquenta! Na semana passada eu comemorava quando chegavam três."
     show st_qualidade thinking
-    st_qualidade "Cadê a evidência? Tá aqui. E ninguém falou de total errado. Nenhuma."
+    st_qualidade "Cadê a evidência? Tá aqui. Das cinquenta, nenhuma falou de total errado."
     if not st_d17_carga:
         st_qualidade "Três falam de lista lenta na hora do almoço. Justo. Foram vinte minutos, e eu estaria brava também."
     else:

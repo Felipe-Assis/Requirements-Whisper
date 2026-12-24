@@ -205,7 +205,7 @@ label st_05_entrevista:
     st_estudante "Anota meu número. Se precisar conferir alguma coisa, me chama."
     $ add_contact("st_estudante")
     show st_ceo mesa at st_lugar("apoio")
-    st_ceo "O meu também, [player_name]! Se eu estiver pedindo coisa demais, me fala com o impacto. Eu escuto."
+    st_ceo "O meu também, [player_name]! Se eu estiver pedindo coisa demais, me diz o que vai atrasar. Eu escuto."
     $ add_contact("st_ceo")
 
     "{i}Bia põe a mochila nas costas e sai. Vinícius vai logo depois, já com o telefone na mão.{/i}"

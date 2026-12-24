@@ -202,10 +202,10 @@ label joice_projeto_saude:
     menu (tipo="conversa"):
         "Alguém que trocou de telefone três vezes":
             show developer_test retorno_thinking at g1_pe(1320, 0.48)
-            developer_test "E qual dos três vale? Ninguém me disse. Anotado!"
+            developer_test "E qual é o telefone atual? Ninguém me disse. Anotado!"
         "Alguém que veio com a neta e esqueceu o documento":
             show developer_test retorno_thinking at g1_pe(1320, 0.48)
-            developer_test "Sem documento e com outra pessoa respondendo por ela. Dois casos. Anotado!"
+            developer_test "Sem documento e com acompanhante. Dois casos. Anotado!"
     show joice campus_neutral
     $ cam25_foco(0.42, 0.34, z=1.24, t=2.4)
     joice "E uma moça que parou de fumar, voltou e parou de novo. Ela não quer explicar isso em voz alta na recepção."

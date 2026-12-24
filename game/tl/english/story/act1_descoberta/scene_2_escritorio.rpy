@@ -37,10 +37,10 @@ translate english scene_2_escritorio_9016d278:
     developer_requirements "Aqui temos o [NOME_DEVELOPER_CODING], referência em desenvolvimento backend."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:46
-translate english scene_2_escritorio_8ea38668:
+translate english scene_2_escritorio_b8cf6cf5:
 
-    # developer_coding "Prazer, sou criterioso com código limpo e funcionalidade bem feita. Você vai me ver bastante atento aos detalhes, principalmente nas integrações do sistema ByeByeFumo com o app móvel."
-    developer_coding "Prazer, sou criterioso com código limpo e funcionalidade bem feita. Você vai me ver bastante atento aos detalhes, principalmente nas integrações do sistema ByeByeFumo com o app móvel."
+    # developer_coding "Prazer! Eu sou meio chato com código limpo. Você vai ver isso quando a gente integrar o ByeByeFumo com o app."
+    developer_coding "Prazer! Eu sou meio chato com código limpo. Você vai ver isso quando a gente integrar o ByeByeFumo com o app."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:53
 translate english scene_2_escritorio_f9aefd61:
@@ -109,10 +109,10 @@ translate english scene_2_escritorio_5bb61226:
     developer_requirements "O time todo está animado com o projeto! Vamos desenvolver um sistema inovador para acompanhamento de pacientes, baseado nos formulários do NETT e focado em saúde pulmonar."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:101
-translate english scene_2_escritorio_e7c43069:
+translate english scene_2_escritorio_ab6cd9bd:
 
-    # developer_requirements "Logo você vai participar de reuniões e poderá dar sugestões. O segredo aqui é colaboração, curiosidade e organização!"
-    developer_requirements "Logo você vai participar de reuniões e poderá dar sugestões. O segredo aqui é colaboração, curiosidade e organização!"
+    # developer_requirements "Logo você vai participar das reuniões também. Se tiver alguma ideia, pode falar, viu?"
+    developer_requirements "Logo você vai participar das reuniões também. Se tiver alguma ideia, pode falar, viu?"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:105
 translate english scene_2_escritorio_abed9258:

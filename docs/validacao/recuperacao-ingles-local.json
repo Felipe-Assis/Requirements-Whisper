@@ -701,8 +701,23 @@
     {
       "path": "story/act1_descoberta/scene_2_escritorio.rpy",
       "legacy_id": "scene_2_escritorio_8ea38668",
-      "current_id": "scene_2_escritorio_8ea38668",
-      "status": "mantido"
+      "current_id": "scene_2_escritorio_b8cf6cf5",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_2_escritorio_8ea38668"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_2_escritorio_b8cf6cf5"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act1_descoberta/scene_2_escritorio.rpy."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_2_escritorio.rpy",
@@ -773,8 +788,23 @@
     {
       "path": "story/act1_descoberta/scene_2_escritorio.rpy",
       "legacy_id": "scene_2_escritorio_e7c43069",
-      "current_id": "scene_2_escritorio_e7c43069",
-      "status": "mantido"
+      "current_id": "scene_2_escritorio_ab6cd9bd",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_2_escritorio_e7c43069"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_2_escritorio_ab6cd9bd"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act1_descoberta/scene_2_escritorio.rpy."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_2_escritorio.rpy",
@@ -829,14 +859,44 @@
     {
       "path": "story/act1_descoberta/scene_3_reuniao_inicial.rpy",
       "legacy_id": "scene_3_reuniao_inicial_092f9039",
-      "current_id": "scene_3_reuniao_inicial_092f9039",
-      "status": "mantido"
+      "current_id": "scene_3_reuniao_inicial_26212aa3",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_3_reuniao_inicial_092f9039"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_3_reuniao_inicial_26212aa3"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_3_reuniao_inicial.rpy",
       "legacy_id": "scene_3_reuniao_inicial_dce4fcbd",
-      "current_id": "scene_3_reuniao_inicial_dce4fcbd",
-      "status": "mantido"
+      "current_id": "scene_3_reuniao_inicial_b64e8aeb",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_3_reuniao_inicial_dce4fcbd"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_3_reuniao_inicial_b64e8aeb"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_3_reuniao_inicial.rpy",
@@ -996,8 +1056,23 @@
     {
       "path": "story/act1_descoberta/scene_3_reuniao_inicial.rpy",
       "legacy_id": "scene_3_reuniao_inicial_659af5cf",
-      "current_id": "scene_3_reuniao_inicial_659af5cf",
-      "status": "mantido"
+      "current_id": "scene_3_reuniao_inicial_afb8f12e",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_3_reuniao_inicial_659af5cf"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_3_reuniao_inicial_afb8f12e"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_3_reuniao_inicial.rpy",
@@ -1266,8 +1341,23 @@
     {
       "path": "story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
       "legacy_id": "scene_5_preparacao_entrevista_b823202c",
-      "current_id": "scene_5_preparacao_entrevista_b823202c",
-      "status": "mantido"
+      "current_id": "scene_5_preparacao_entrevista_064fc2a5",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_5_preparacao_entrevista_b823202c"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_5_preparacao_entrevista_064fc2a5"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy."
+        }
+      ]
     },
     {
       "path": "story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
@@ -1894,8 +1984,23 @@
     {
       "path": "story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
       "legacy_id": "scene_10_criacao_casos_uso_3e0557b9",
-      "current_id": "scene_10_criacao_casos_uso_3e0557b9",
-      "status": "mantido"
+      "current_id": "scene_10_criacao_casos_uso_cbc9d2fc",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_10_criacao_casos_uso_3e0557b9"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_10_criacao_casos_uso_cbc9d2fc"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act3_especificacao/scene_10_criacao_casos_uso.rpy."
+        }
+      ]
     },
     {
       "path": "story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
@@ -1930,8 +2035,23 @@
     {
       "path": "story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
       "legacy_id": "scene_10_criacao_casos_uso_ffc97dd4",
-      "current_id": "scene_10_criacao_casos_uso_ffc97dd4",
-      "status": "mantido"
+      "current_id": "scene_10_criacao_casos_uso_55b8d95c",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_10_criacao_casos_uso_ffc97dd4"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_10_criacao_casos_uso_55b8d95c"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act3_especificacao/scene_10_criacao_casos_uso.rpy."
+        }
+      ]
     },
     {
       "path": "story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
@@ -1984,8 +2104,23 @@
     {
       "path": "story/act3_especificacao/scene_11_almoco_equipe.rpy",
       "legacy_id": "scene_11_almoco_equipe_efc49ac0",
-      "current_id": "scene_11_almoco_equipe_efc49ac0",
-      "status": "mantido"
+      "current_id": "scene_11_almoco_equipe_39b2a22b",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_11_almoco_equipe_efc49ac0"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_11_almoco_equipe_39b2a22b"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act3_especificacao/scene_11_almoco_equipe.rpy."
+        }
+      ]
     },
     {
       "path": "story/act3_especificacao/scene_11_almoco_equipe.rpy",
@@ -2174,8 +2309,23 @@
     {
       "path": "story/act3_especificacao/scene_11_almoco_equipe.rpy",
       "legacy_id": "scene_11_almoco_equipe_4dc8033f",
-      "current_id": "scene_11_almoco_equipe_4dc8033f",
-      "status": "mantido"
+      "current_id": "scene_11_almoco_equipe_9e2eb012",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_11_almoco_equipe_4dc8033f"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_11_almoco_equipe_9e2eb012"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act3_especificacao/scene_11_almoco_equipe.rpy."
+        }
+      ]
     },
     {
       "path": "story/act3_especificacao/scene_11_almoco_equipe.rpy",
@@ -2474,8 +2624,23 @@
     {
       "path": "story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
       "legacy_id": "scene_12_especificacao_requisitos_c8890153",
-      "current_id": "scene_12_especificacao_requisitos_c8890153",
-      "status": "mantido"
+      "current_id": "scene_12_especificacao_requisitos_57d34577",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_12_especificacao_requisitos_c8890153"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_12_especificacao_requisitos_57d34577"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act3_especificacao/scene_12_especificacao_requisitos.rpy."
+        }
+      ]
     },
     {
       "path": "story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
@@ -3084,8 +3249,23 @@
     {
       "path": "story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
       "legacy_id": "scene_16_reuniao_gerenciamento_53c428d2",
-      "current_id": "scene_16_reuniao_gerenciamento_53c428d2",
-      "status": "mantido"
+      "current_id": "scene_16_reuniao_gerenciamento_cb567fab",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_16_reuniao_gerenciamento_53c428d2"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_16_reuniao_gerenciamento_cb567fab"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy."
+        }
+      ]
     },
     {
       "path": "story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
@@ -3595,8 +3775,23 @@
     {
       "path": "story/act5_implementacao/scene_18_2_codificacao_final.rpy",
       "legacy_id": "scene_18_2_codificacao_final_98bbef7c",
-      "current_id": "scene_18_2_codificacao_final_73ef8b07",
-      "status": "reatribuido_texto_falante_identicos"
+      "current_id": "scene_18_2_codificacao_final_450b0087",
+      "status": "reatribuido_texto_falante_identicos",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "reatribuido_texto_falante_identicos",
+            "current_id": "scene_18_2_codificacao_final_73ef8b07"
+          },
+          "para": {
+            "status": "reatribuido_texto_falante_identicos",
+            "current_id": "scene_18_2_codificacao_final_450b0087"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act5_implementacao/scene_18_2_codificacao_final.rpy."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_18_2_codificacao_final.rpy",
@@ -4400,8 +4595,23 @@
     {
       "path": "story/act5_implementacao/scene_20_deploy_final.rpy",
       "legacy_id": "scene_20_deploy_final_f6af636c",
-      "current_id": "scene_20_deploy_final_f6af636c",
-      "status": "mantido"
+      "current_id": "scene_20_deploy_final_6743a943",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_20_deploy_final_f6af636c"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_20_deploy_final_6743a943"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act5_implementacao/scene_20_deploy_final.rpy."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_20_deploy_final.rpy",
@@ -4834,8 +5044,23 @@
     {
       "path": "story/act5_implementacao/scene_21_avaliacao_final.rpy",
       "legacy_id": "scene_21_avaliacao_final_1a2d14d7",
-      "current_id": "scene_21_avaliacao_final_1a2d14d7",
-      "status": "mantido"
+      "current_id": "scene_21_avaliacao_final_4c0b02e0",
+      "status": "mantido",
+      "historico": [
+        {
+          "data": "2026-12-24",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_21_avaliacao_final_1a2d14d7"
+          },
+          "para": {
+            "status": "mantido",
+            "current_id": "scene_21_avaliacao_final_4c0b02e0"
+          },
+          "motivo": "Revisão de naturalidade do diálogo aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
+          "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act5_implementacao/scene_21_avaliacao_final.rpy."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_21_avaliacao_final.rpy",
@@ -4981,5 +5206,5 @@
       "status": "mantido"
     }
   ],
-  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado. Em 2026-11-19, três falas substituídas na abertura e no epílogo foram arquivadas. O histórico de cada entrada identifica a frase sucessora. Em 2026-12-12, quatro blocos retirados em bba6983f foram classificados como arquivados. Os textos originais continuam em files."
+  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado. Em 2026-11-19, três falas substituídas na abertura e no epílogo foram arquivadas. O histórico de cada entrada identifica a frase sucessora. Em 2026-12-12, quatro blocos retirados em bba6983f foram classificados como arquivados. Os textos originais continuam em files. Em 2026-12-24, a revisão de naturalidade dos diálogos trocou o ID de 15 blocos mantidos; o histórico de cada entrada guarda o anterior."
 }

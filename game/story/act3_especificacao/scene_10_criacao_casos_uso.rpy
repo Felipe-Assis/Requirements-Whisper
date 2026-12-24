@@ -81,7 +81,7 @@ label scene_10_criacao_casos_uso:
     $ cam25_sai()
     developer_test "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes."
     show developer_requirements mesa thinking
-    developer_requirements "Colaboração fundamental, [NOME_DEVELOPER_TEST]. Documentar fluxos alternativos e exceções evita falhas depois. Já vou separar para você revisar!"
+    developer_requirements "Boa, [NOME_DEVELOPER_TEST]! Já vou separar os fluxos alternativos e as exceções pra você revisar."
     hide developer_test
 
     $ advance_minutes(110)
@@ -114,7 +114,7 @@ label scene_10_criacao_casos_uso:
     hide developer_quality
     show developer_requirements mesa enthusiastic
     $ cam25_foco(0.35, 0.32, 1.18, t=4.0)
-    developer_requirements "Equipe colaborativa faz toda a diferença. Essa revisão em dupla vai garantir um material de qualidade!"
+    developer_requirements "Que bom que ela vai ler também. Às vezes a gente escreve pensando num caminho só e nem percebe."
     $ cam25_sai(0)
 
     hide developer_requirements

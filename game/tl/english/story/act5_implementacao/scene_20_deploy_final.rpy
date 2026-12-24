@@ -9,8 +9,8 @@ translate english scene_20_deploy_final_4cc5659b:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:14
 translate english scene_20_deploy_final_ed5d3359:
 
-    # developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
-    developer_management "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
+    # developer_management "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto."
+    developer_management "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:17
 translate english scene_20_deploy_final_8869f259:
@@ -91,10 +91,10 @@ translate english scene_20_deploy_final_b144b1db:
     "{i}Checagem registrada. A equipe faz uma pausa para o café.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:75
-translate english scene_20_deploy_final_f6af636c:
+translate english scene_20_deploy_final_6743a943:
 
-    # developer_ai "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
-    developer_ai "E aí, alguém afim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
+    # developer_ai "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
+    developer_ai "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:77
 translate english scene_20_deploy_final_28a54cd7:

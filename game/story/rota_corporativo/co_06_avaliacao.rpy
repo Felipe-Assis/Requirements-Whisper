@@ -132,7 +132,7 @@ label co_06_avaliacao:
     $ corp_foco("co_mentora", 1.14)
     co_mentora "E o aviso pelo WhatsApp do [NOME_CO_SOLICITANTE]? Tem necessidade real por trás, mas ainda não sabemos custo nem regra."
     $ corp_foco("co_qualidade", 1.14)
-    co_qualidade "Desejo também. Registrado, sem data. Desejo não é lixo, é fila de espera."
+    co_qualidade "Desejo também. Fica anotado pra discutir depois, sem data por enquanto."
 
     show quadro_corp colunas_4 at corp_tela
     with dissolve

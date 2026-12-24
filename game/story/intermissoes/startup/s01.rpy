@@ -214,7 +214,7 @@ label im_startup_s1_conversar_st_qualidade:
     show st_qualidade neutral at planos_posicao(right_zoom)
     with dissolve
     "{i}[NOME_ST_QUALIDADE] lê avaliações no celular, com um café pela metade e um caderninho de capa azul aberto ao lado.{/i}"
-    st_qualidade "Senta, senta. Olha essa: \"o app me julgou pelo café\". Cinco palavras, e eu dei risada sozinha aqui na mesa."
+    st_qualidade "Senta, senta. Olha essa: \"o app me julgou pelo café\". Seis palavras, e eu dei risada sozinha aqui na mesa."
     st_qualidade "Eu guardo as mais estranhas nesse caderninho. Já são vinte e três."
     show st_qualidade thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.36, 1.07, t=5.0)

@@ -103,10 +103,10 @@ translate english scene_18_2_codificacao_final_c9f47bee:
     developer_test positive "Assim todo mundo aprende com a solução!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:83
-translate english scene_18_2_codificacao_final_73ef8b07:
+translate english scene_18_2_codificacao_final_450b0087:
 
-    # developer_coding positive "Transparência na revisão é fundamental. Isso é maturidade técnica!"
-    developer_coding positive "Transparência na revisão é fundamental. Isso é maturidade técnica!"
+    # developer_coding positive "Boa. Quando eu for revisar o código, já vou saber por que você fez assim."
+    developer_coding positive "Boa. Quando eu for revisar o código, já vou saber por que você fez assim."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:87
 translate english scene_18_2_codificacao_final_6b52789d:

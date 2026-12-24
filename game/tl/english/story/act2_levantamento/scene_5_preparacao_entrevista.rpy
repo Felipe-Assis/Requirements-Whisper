@@ -73,10 +73,10 @@ translate english scene_5_preparacao_entrevista_d796b2f2:
     "{i}Você decide esperar mais um pouco antes de tomar café.{/i}"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:69
-translate english scene_5_preparacao_entrevista_b823202c:
+translate english scene_5_preparacao_entrevista_064fc2a5:
 
-    # developer_requirements "Aliás, seu notebook já tem um roteiro inicial e o questionário clínico do Instituto. Mas se sentir confiança, pode improvisar e aprofundar onde achar necessário. Escuta ativa é tudo!"
-    developer_requirements "Aliás, seu notebook já tem um roteiro inicial e o questionário clínico do Instituto. Mas se sentir confiança, pode improvisar e aprofundar onde achar necessário. Escuta ativa é tudo!"
+    # developer_requirements "O roteiro e o questionário clínico do Instituto já estão no seu notebook. Se uma resposta chamar sua atenção, pode sair do roteiro e perguntar mais."
+    developer_requirements "O roteiro e o questionário clínico do Instituto já estão no seu notebook. Se uma resposta chamar sua atenção, pode sair do roteiro e perguntar mais."
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:75
 translate english scene_5_preparacao_entrevista_35608a35:

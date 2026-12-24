@@ -226,7 +226,7 @@ label scene_12_especificacao_requisitos:
 
     show developer_requirements mesa positive
     $ cam25_foco(0.35, 0.32, 1.16, t=4.0)
-    developer_requirements "Ótimo trabalho, [player_name]! Revisar, inspecionar e documentar faz toda a diferença para o sucesso do projeto."
+    developer_requirements "Ótimo trabalho, [player_name]! Ainda bem que a gente parou pra ler tudo de novo."
     $ cam25_sai()
 
     hide developer_requirements

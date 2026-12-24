@@ -122,7 +122,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             if favor_historia_valor("concurso_joice", "observacao") == "repetir":
                 joice "Reduzi os recortes para acompanhar os dois movimentos que observamos: sentar e levantar o braço."
             elif favor_historia_valor("concurso_joice", "observacao") == "relato":
-                joice "Reduzi os recortes que o relato de quem provou apontou, conferindo no desenho."
+                joice "Quem provou a peça me mostrou onde a costura puxava. Conferi no desenho e reduzi os recortes ali."
             else:
                 joice "Reduzi os recortes que mais prendiam."
             $ cam25_foco(0.73, 0.4, z=1.22, t=1.8, desfoque=4.0)
@@ -146,7 +146,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             $ cam25_foco(0.55, 0.25, z=1.1, t=1.4)
             joice "Finalmente uma resposta perigosa."
             if favor_historia_valor("concurso_joice", "observacao") == "repetir":
-                joice "Foi por causa de um movimento que observamos: sentar e levantar o braço, e a costura puxou."
+                joice "Na prova, a costura puxava quando a pessoa sentava ou levantava o braço. Por isso tirei aquela linha."
             elif favor_historia_valor("concurso_joice", "observacao") == "relato":
                 joice "Foi por um relato de quem provou a peça: contou onde puxava e eu conferi no desenho."
             $ favor_escolher("concurso_joice", "resultado", "mostra_sem_juri")
@@ -174,7 +174,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         if favor_historia_valor("concurso_joice", "modalidade") == "acabada":
             joice "O júri elogiou a clareza e pediu mais variedade. Não fiquei entre as premiadas."
         elif favor_historia_valor("concurso_joice", "modalidade") == "prototipo":
-            joice "O júri reconheceu o processo e apontou o acabamento pendente. Também sem prêmio."
+            joice "O júri reconheceu o processo e apontou o acabamento pendente. Não ganhei prêmio."
         elif favor_historia_valor("concurso_joice", "modalidade") == "aberta":
             joice "Foi uma mostra sem júri. Conversei bastante com quem parou para olhar."
         $ cam25_sai(2.0)
@@ -202,7 +202,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
                 "Demoro para gostar":
                     joice "Que alívio. Achei que fosse defeito meu."
                 "Gosto logo e me arrependo depois":
-                    joice "Eu faço na ordem contrária. Juntando as duas, dá uma pessoa tranquila."
+                    joice "Eu faço ao contrário. Se a gente tirar a média, dá uma pessoa tranquila."
         if favor_historia_valor("concurso_joice", "modalidade") == "aberta":
             joice "Ainda fiquei curiosa com o concurso. Posso ficar curiosa e ter gostado de ir assim."
         else:
@@ -241,7 +241,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         favor_nina "Assim eu acompanho sem virar prova outra vez."
         # Nina lembra como foi observada na primeira vez.
         if favor_historia_valor("concurso_joice", "observacao") == "repetir":
-            favor_nina "Da outra vez eu repeti o braço e a barra puxou de novo. Hoje o retalho faz isso por mim."
+            favor_nina "Da outra vez eu levantei o braço de novo e a barra puxou. Hoje o retalho faz isso por mim."
         elif favor_historia_valor("concurso_joice", "observacao") == "relato":
             favor_nina "Da outra vez eu só contei onde puxava. Hoje dá para ver sem eu precisar contar."
         $ cam25_sai(1.8)

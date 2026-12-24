@@ -69,7 +69,7 @@ label im_saude_mentoria_2:
     doutora_2 "Viu o que eu fiz com as fichas?"
     "{i}Você diz que ela passou quase tanto tempo procurando números quanto conversando com ele.{/i}"
     doutora_2 "Exato. E olha que ele é organizado e veio em todos os retornos."
-    doutora_2 "Recaída não é fracasso, é dado. O sistema precisa me mostrar a história, não só a última foto."
+    doutora_2 "O Seu Ivo teve uma recaída. Isso não apaga o que ele já conseguiu. Se eu só vir o número de hoje, como é que eu vou comparar?"
     "{i}Você pergunta se um gráfico da evolução do consumo resolveria.{/i}"
     doutora_2 "Gráfico fica bonito em relatório. Aqui eu preciso de outra coisa: abrir a ficha e ver, numa linha, o que mudou desde a última consulta."
     doutora_2 "Cigarro, estágio, remédio, o que aconteceu na vida. O resto eu converso."

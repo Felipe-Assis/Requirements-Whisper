@@ -19,16 +19,16 @@ translate english scene_3_reuniao_inicial_718811d3:
     developer_requirements "Agora que estamos completos, gostaria de explicar o ciclo de desenvolvimento que vamos seguir neste projeto."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:16
-translate english scene_3_reuniao_inicial_092f9039:
+translate english scene_3_reuniao_inicial_26212aa3:
 
-    # developer_requirements "Já ouviram falar do ciclo de vida do desenvolvimento de software? É fundamental para mantermos tudo organizado e eficiente."
-    developer_requirements "Já ouviram falar do ciclo de vida do desenvolvimento de software? É fundamental para mantermos tudo organizado e eficiente."
+    # developer_requirements "Você já ouviu falar do ciclo de vida do desenvolvimento de software?"
+    developer_requirements "Você já ouviu falar do ciclo de vida do desenvolvimento de software?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:17
-translate english scene_3_reuniao_inicial_dce4fcbd:
+translate english scene_3_reuniao_inicial_b64e8aeb:
 
-    # developer_ai "Eu sempre digo: entender o ciclo faz toda diferença para inovar sem perder o controle!"
-    developer_ai "Eu sempre digo: entender o ciclo faz toda diferença para inovar sem perder o controle!"
+    # developer_ai "Eu gosto de saber em que hora dá pra testar uma ideia nova sem atrasar o resto."
+    developer_ai "Eu gosto de saber em que hora dá pra testar uma ideia nova sem atrasar o resto."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:22
 translate english scene_3_reuniao_inicial_94edb7e6:
@@ -175,10 +175,10 @@ translate english scene_3_reuniao_inicial_ea30fffe:
     developer_test "Gostei da atitude! Aqui a gente aprende junto, errando e acertando."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:115
-translate english scene_3_reuniao_inicial_659af5cf:
+translate english scene_3_reuniao_inicial_afb8f12e:
 
-    # developer_quality "Antes de continuarmos, que tal um café? Troca de ideia descontraída faz bem para o time."
-    developer_quality "Antes de continuarmos, que tal um café? Troca de ideia descontraída faz bem para o time."
+    # developer_quality "Antes de continuar, alguém quer café?"
+    developer_quality "Antes de continuar, alguém quer café?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:116
 translate english scene_3_reuniao_inicial_5b5f92eb:

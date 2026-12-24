@@ -172,16 +172,16 @@ testsuite evolucao_favores_01_05:
     # ---------------------------------------------------------------- Bonita quando se move (concurso de Joice)
 
     testcase concurso_evento_versao_acabada_cita_o_que_nina_mostrou:
-        parameter caso = [("repetir", "sentar e levantar o braço"), ("relato", "o relato de quem provou apontou, conferindo no desenho"), (None, "os recortes que mais prendiam")]
+        parameter caso = [("repetir", "sentar e levantar o braço"), ("relato", "me mostrou onde a costura puxava. Conferi no desenho"), (None, "os recortes que mais prendiam")]
         $ rw_ef_preparar("concurso_joice", "evento", 7, {"modalidade": "acabada", "observacao": caso[0]})
         run Jump("rw_ef_chamar")
         advance until screen "choice"
         click id "choice_opcao_0"
-        advance until "Reduzi os recortes"
+        advance until eval caso[1] in (_last_say_what or "")
         assert eval caso[1] in (_last_say_what or "")
 
     testcase concurso_evento_mostra_aberta_explica_pela_observação:
-        parameter caso = [("repetir", "e a costura puxou"), ("relato", "contou onde puxava e eu conferi no desenho")]
+        parameter caso = [("repetir", "a costura puxava quando"), ("relato", "contou onde puxava e eu conferi no desenho")]
         $ rw_ef_preparar("concurso_joice", "evento", 7, {"modalidade": "aberta", "observacao": caso[0]})
         run Jump("rw_ef_chamar")
         advance until screen "choice"
@@ -209,7 +209,7 @@ testsuite evolucao_favores_01_05:
         pause until eval caso[3] in (_last_say_what or "")
 
     testcase concurso_continuidade_nina_lembra_como_foi_observada:
-        parameter caso = [("repetir", "Da outra vez eu repeti o braço"), ("relato", "Da outra vez eu só contei onde puxava")]
+        parameter caso = [("repetir", "Da outra vez eu levantei o braço"), ("relato", "Da outra vez eu só contei onde puxava")]
         $ rw_ef_preparar("concurso_joice", "continuidade", 8, {"observacao": caso[0]})
         run Jump("rw_ef_chamar")
         advance until screen "choice"

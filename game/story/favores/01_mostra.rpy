@@ -156,7 +156,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
         elif favor_historia_valor("mostra", "formato") == "mesa":
             favor_helena "Na foto, dá para ver o semicírculo que vocês fizeram em volta da mesa."
         elif favor_historia_valor("mostra", "formato") == "dupla":
-            favor_helena "Na foto ficaram nossos dois lugares de fala e os cartões entre eles."
+            favor_helena "Na foto dá pra ver onde cada um ficou, com os cartões no meio."
         else:
             favor_helena "Na foto, os três cartões aparecem em cima da mesa, na ordem em que vocês os deixaram."
         # A legenda segue o que foi confirmado: sem confirmação de nomes, continua coletiva.

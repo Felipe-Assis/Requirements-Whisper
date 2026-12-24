@@ -244,7 +244,7 @@
    "character": "favor_sergio",
    "emote": "frustracao",
    "reason": "Página promete peça que já não existe ('irmã gêmea').",
-   "text": "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. A página diz que tem. Ela diz muita coisa. Era pequena quando chegou."
+   "text": "Vinte anos numa sala, fio novo, e agora querem uma irmã gêmea. Também, do jeito que está na página, parece que tenho outra aqui."
   },
   {
    "source": "game/story/favores/11_catalogo.rpy",
@@ -619,7 +619,7 @@
    "character": "developer_management",
    "emote": "alegria",
    "reason": "Anuncia o deploy concluído.",
-   "text": "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda."
+   "text": "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto."
   }
  ],
  "removidos_revisao_20261114": [

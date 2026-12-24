@@ -21,7 +21,7 @@ label im_saude_retorno_ivo:
     "{i}Você explica que suas anotações não têm nome nem história pessoal. O que ficou foi o problema de procurar a informação entre várias fichas.{/i}"
     saude_npc_ivo "Aí está certo. Anota o trabalho que deu, não a minha vida."
     if energia_cansaco():
-        saude_npc_ivo "Pode guardar esse caderno. Sua cara está pedindo o mesmo ônibus que eu."
+        saude_npc_ivo "Pode guardar esse caderno. Você também já tá querendo pegar o ônibus, né?"
     show saude_npc_ivo retorno_positive
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     saude_npc_ivo "Quando você voltar, pode cumprimentar. Não precisa estar trabalhando toda vez."

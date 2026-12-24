@@ -3,7 +3,7 @@ label rw_avatar_isolamento:
     favor_nair "Pode olhar. Só tem um detalhe com o rádio. Ele funciona, mas nem sempre pega a estação que a gente quer."
     "Um instante de silêncio na praça."
     $ cg_mostrar("favor_feira")
-    favor_nair "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar."
+    favor_nair "Gostou de alguma coisa ou tá só de olho? Se quiser, senta aí. Tem uma cadeira que ninguém quis carregar."
     $ cg_retirar()
     call screen favor_folha(_("Consulta de teste"), [(_("Objeto"), _("Consulta sem personagem falando."))])
     call screen contacts_screen

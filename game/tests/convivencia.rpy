@@ -468,7 +468,7 @@ testsuite convivencia:
         run Jump("rw_cv_encontro")
         advance until screen "choice"
         click "Você também gosta de costurar para si?"
-        advance until "Aliás, combinei de repetir o braço uma vez só, devagar, e foi só uma. Hoje o único movimento dele é alcançar a vitrine."
+        advance until "Aliás, combinei de levantar o braço de novo uma vez só, devagar, e foi só uma. Hoje ele só vai até a vitrine."
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
         advance until "Fim do reencontro."
@@ -505,7 +505,7 @@ testsuite convivencia:
         run Jump("rw_cv_encontro")
         advance until screen "choice"
         click "Você também gosta de costurar para si?"
-        advance until "Aliás, combinei de repetir o braço uma vez só, devagar, e foi só uma. Hoje o único movimento dele é alcançar a vitrine."
+        advance until "Aliás, combinei de levantar o braço de novo uma vez só, devagar, e foi só uma. Hoje ele só vai até a vitrine."
         assert eval not convivencia_assuntos
         advance until screen "choice"
         assert eval list(convivencia_assuntos) == ["nina_cafe"]
@@ -556,7 +556,7 @@ testsuite convivencia:
         run Jump("rw_cv_encontro")
         advance until screen "choice"
         click "Você consegue assistir a um filme sem trabalhar?"
-        advance until "A roda aconteceu, e é isso que está no cartaz. A longa da Rita segue sem cópia e sem data. Não marco como assistida o que ninguém viu."
+        advance until "A roda aconteceu, e é isso que está no cartaz. O longa da Rita segue sem cópia e sem data. Como é que eu vou marcar como visto um filme que ninguém viu?"
         advance until screen "choice"
         click "Deixar a troca de contato para outra ocasião"
         advance until "Fim do reencontro."

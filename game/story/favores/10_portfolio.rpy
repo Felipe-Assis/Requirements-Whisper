@@ -98,7 +98,7 @@ label favor_historia_portfolio(etapa="preparar"):
             favor_nara "Perguntaram se a janela existia. Contei da sombra sem começar pedindo desculpa por ser pequeno."
             call convivencia_trocar_contato("favor_nara")
         else:
-            favor_nara "Uma pessoa quis saber por que guardei a impressão torta. Ela tinha uma receita de bolo inteira sobre isso."
+            favor_nara "Uma pessoa quis saber por que guardei a impressão torta. Já veio com uma lista de dicas."
         $ favor_historia_pessoa("nara", "retorno_thinking", lugar=NARA_FRENTE)
         if favor_historia_valor("portfolio", "amostra") == 1:
             favor_nara "A amostra deixou curiosidade pelo ritmo. Acrescentei que o caderno tem uma história contínua."

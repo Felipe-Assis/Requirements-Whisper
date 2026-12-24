@@ -120,7 +120,7 @@ label im_saude_fio_developer_requirements_2:
             show developer_requirements campo_neutral
             developer_requirements "Da pressa, não. Das pessoas, um pouco. Lá eu ouvia a reclamação antes de ela virar documento."
     show developer_requirements campo_positive
-    developer_requirements "Quando você estiver diante de um usuário bravo, lembra disso. A raiva é um mapa. Só precisa de alguém que saiba ler."
+    developer_requirements "Quando alguém chegar reclamando desse jeito, escuta um pouco antes de tentar resolver. Foi assim que eu aprendi."
     hide developer_requirements
     return
 
@@ -423,7 +423,7 @@ label im_saude_fio_developer_quality_3:
         "Perguntar se a equipe estranhou no começo":
             show developer_quality positive
             developer_quality "Estranhou. Até o primeiro mês sem bug grave em produção. Depois, começaram a me chamar."
-    developer_quality "Qualidade não é a última etapa. É o jeito de fazer todas."
+    developer_quality "Hoje eu prefiro perguntar logo no começo, enquanto ainda dá pra mudar."
     hide developer_quality
     return
 
@@ -516,7 +516,7 @@ label im_saude_fio_developer_security_1:
             developer_security "Primeiro isolar e copiar tudo. Depois investigar. Só no fim, limpar. A ordem importa."
         "Perguntar se a invasão se repetiu":
             show developer_security serious
-            developer_security "Três semanas depois. Pelo mesmo lugar."
+            developer_security "Sim. Três semanas depois."
     developer_security "Em incidente, quem corre apaga a prova."
     hide developer_security
     return
@@ -556,7 +556,7 @@ label im_saude_fio_developer_security_3:
     menu (tipo="conversa"):
         "Perguntar o que ele aprendeu com as ligações":
             show developer_security serious
-            developer_security "Que dado tem voz. Uma senhora me perguntou se o patrão dela ia ver. Eu não sabia responder."
+            developer_security "Que eu não fazia ideia do medo que aquilo dava. Uma senhora me perguntou se o patrão dela ia ver. Eu não sabia responder."
         "Perguntar o que mudou na empresa depois":
             show developer_security serious
             developer_security "Planilha de paciente parou de sair por e-mail. Devia ter sido sempre assim."
@@ -582,7 +582,7 @@ label im_saude_fio_developer_test_1:
     show developer_test thinking
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     developer_test "Hoje foi: e se a médica abrir o mesmo paciente em duas abas e salvar nas duas? Qual vale?"
-    developer_test "Ninguém pensou nisso ainda. Agora tem um teste com o nome dela."
+    developer_test "Ninguém tinha pensado nisso. Agora tem um teste pras duas abas."
     show developer_test enthusiastic
     $ cam25_sai()
     developer_test "Correndo eu penso: e se o usuário fizer o contrário?"
@@ -680,7 +680,7 @@ label im_saude_fio_doutora_2_3:
     # A tela verdinha
     show doutora_2 retorno at sa_lugar(center_zoom)
     "{i}Sem o jaleco, de camisa azul-clara, [NOME_DOUTORA_2] aproveita a pausa fora das consultas para rever os avisos da tela com você.{/i}"
-    doutora_2 "Lembra quando eu pedi a tela verdinha, de brincadeira? Tenho um lado sério dessa piada."
+    doutora_2 "Lembra quando eu pedi a tela verdinha, de brincadeira? Tem uma coisa séria por trás disso."
     show doutora_2 retorno_thinking
     doutora_2 "O Dr. Paulo, aqui do Instituto, é daltônico. Vermelho e verde, para ele, são quase a mesma cor."
     doutora_2 "No sistema antigo, paciente atrasado ficava com o nome em vermelho. Só isso. Nenhum texto."

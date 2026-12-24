@@ -36,8 +36,8 @@ label st_17_testes_seguranca:
     st_qualidade "Terceiro, o topo: poucos testes de ponta a ponta no celular. São lentos e quebram à toa, então ficam só os caminhos que não podem falhar."
     st_qualidade "Fora do triângulo, mas na lista: teste exploratório em modo avião, leitor de tela no botão Excluir e um teste de carga."
     if rast_lacuna_achada("st_rast_exclusao"):
-        st_qualidade "E o teste do C4, o total depois da sincronização, que você achou sem teste no quadro. Escrevo à tarde, depois do exploratório."
-    st_qualidade "Esse último é seu. Quarta que vem o semestre começa e os calouros chegam. Como a gente testa o pico?"
+        st_qualidade "E lembra do C4, que você viu no quadro? Faltou testar o total depois da sincronização. Escrevo esse teste à tarde, depois do exploratório."
+    st_qualidade "O teste de carga é seu. Quarta que vem o semestre começa e os calouros chegam. Como a gente testa o pico?"
     call pista_lembrar("st_p_conexoes") from _pl_st17_carga
 
     menu (tipo="trabalho", questao="st_d17_carga"):

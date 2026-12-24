@@ -24,7 +24,7 @@ label favor_historia_catalogo(etapa="preparar"):
         # Dele para a luminária, que é de quem ele está falando.
         $ cam25_foco(0.66, 0.42, 1.12, t=2.4, desfoque=4)
         $ favor_historia_pessoa("sergio", "thinking", lugar=SERGIO_BALCAO)
-        favor_sergio "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. A página diz que tem. Ela diz muita coisa. Era pequena quando chegou."
+        favor_sergio "Vinte anos numa sala, fio novo, e agora querem uma irmã gêmea. Também, do jeito que está na página, parece que tenho outra aqui."
         $ favor_historia_pessoa("sergio", "neutral", lugar=SERGIO_BALCAO)
         $ cam25_foco(0.42, 0.25, 1.1)
         favor_sergio "Me ajuda por quarenta e cinco minutos? Queria que encontrassem as coisas sem ligar para descobrir que já foram embora."
@@ -35,7 +35,7 @@ label favor_historia_catalogo(etapa="preparar"):
             $ g3_fecha(fh_cena_antes)
             return False
         call screen favor_folha(_("Três objetos, três condições"), [(_("Luminária verde"), _("Reservada até sexta. Fio trocado por Rosa; cúpula original com marca visível.")), (_("Caixa de costura"), _("Disponível para consulta. Fecho reparado e risco visível na tampa.")), (_("Vaso azul"), _("Exemplo já entregue. A foto mostra um reparo feito; não uma peça em estoque."))], origem=_("Informações confirmadas por Sérgio"), imagem=favor_historia_asset("sergio_cartoes", "artefatos"))
-        favor_sergio "O botão diz ‘Comprar’. Temos uma mentira de cinco letras. Ninguém compra por essa página, sempre combina comigo."
+        favor_sergio "O botão diz ‘Comprar’. Temos uma mentira de sete letras. Ninguém compra por essa página, sempre combina comigo."
         favor_sergio "Fiz duas páginas. As duas dizem a verdade; só não dizem na mesma ordem."
         call screen catalogo_paginas(_("Duas maneiras de abrir a loja"), [(_("Ações reais"), _("Caixa: perguntar sobre a peça. Luminária: perguntar sobre a reserva, sem guardar lugar. Vaso: conhecer o reparo."))], [("catalogo", _("Abrir pelo que pode ser consultado agora"), _("Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra.")), ("vitrine", _("Manter peças e histórias com estados ao lado"), _("Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue."))], origem=_("Página local · sem checkout nem publicação"))
         if _return is False:
@@ -64,7 +64,7 @@ label favor_historia_catalogo(etapa="preparar"):
                 $ favor_escolher("catalogo", "aprovado", True)
                 $ favor_retornar("catalogo", "preparar")
             "Guardar apenas o rascunho":
-                favor_sergio "Fica na gaveta, separado. Na página que as pessoas abrem, a luminária segue com aquele ‘Comprar’ de cinco letras."
+                favor_sergio "Fica na gaveta, separado. Na página que as pessoas abrem, a luminária segue com aquele ‘Comprar’ de sete letras."
                 $ g3_fecha(fh_cena_antes)
                 return False
     elif etapa == "retorno":

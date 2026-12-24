@@ -123,7 +123,7 @@ label im_corporativo_s7_conversar_co_mentora:
     with dissolve
     $ corp_foco(0.57, 1.14)
     "{i}[NOME_CO_MENTORA] está no balcão do café com um pão de queijo e o tablet fechado. É a primeira vez na semana que ela não está digitando.{/i}"
-    co_mentora "CAB aprovado. Senta. Hoje eu me dou dez minutos de comemoração."
+    co_mentora "O CAB aprovou. Senta. Hoje eu me dou dez minutos de comemoração."
     $ cam25_sai(1.6)
     co_mentora "Sabe a minha primeira janela? 2011. Troca de versão do banco do SGC."
     co_mentora "Começamos à meia-noite. Às três, deu erro. Ninguém tinha combinado quando parar."
@@ -132,7 +132,7 @@ label im_corporativo_s7_conversar_co_mentora:
     co_mentora "Em 2011 a gente não tinha plano de volta. Tinha café e fé. Não recomendo."
     co_mentora "Deu certo no fim. Mas ninguém lembra direito como. Isso me incomoda até hoje."
     $ corp_foco("co_mentora", 1.20, t=1.8)
-    co_mentora "Por isso eu sou chata com roteiro e a [NOME_CO_QUALIDADE] é chata com registro. Juntas, a equipe dorme."
+    co_mentora "Por isso eu sou chata com roteiro e a [NOME_CO_QUALIDADE] é chata com registro. Assim a equipe toda dorme."
     show co_mentora neutral at corp_pos(1120, 0.55)
     if energia_cansaco():
         co_mentora "E você está com cara de quem não dormiu a semana inteira. Hoje, casa cedo. Na sexta da janela eu quero você aqui com sono em dia."

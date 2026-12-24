@@ -91,10 +91,10 @@ translate english scene_10_criacao_casos_uso_8eecc5a4:
     developer_test "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:62
-translate english scene_10_criacao_casos_uso_3e0557b9:
+translate english scene_10_criacao_casos_uso_cbc9d2fc:
 
-    # developer_requirements "Colaboração fundamental, [NOME_DEVELOPER_TEST]. Documentar fluxos alternativos e exceções evita falhas depois. Já vou separar para você revisar!"
-    developer_requirements "Colaboração fundamental, [NOME_DEVELOPER_TEST]. Documentar fluxos alternativos e exceções evita falhas depois. Já vou separar para você revisar!"
+    # developer_requirements "Boa, [NOME_DEVELOPER_TEST]! Já vou separar os fluxos alternativos e as exceções pra você revisar."
+    developer_requirements "Boa, [NOME_DEVELOPER_TEST]! Já vou separar os fluxos alternativos e as exceções pra você revisar."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:66
 translate english scene_10_criacao_casos_uso_371b87d2:
@@ -127,10 +127,10 @@ translate english scene_10_criacao_casos_uso_8fde23fd:
     developer_quality "(mensagem pelo chat) Assim que terminar, me manda esses casos de uso! Vou revisar antes de documentarmos tudo oficialmente. Ah, capriche nos fluxos alternativos e exceções!"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:86
-translate english scene_10_criacao_casos_uso_ffc97dd4:
+translate english scene_10_criacao_casos_uso_55b8d95c:
 
-    # developer_requirements "Equipe colaborativa faz toda a diferença. Essa revisão em dupla vai garantir um material de qualidade!"
-    developer_requirements "Equipe colaborativa faz toda a diferença. Essa revisão em dupla vai garantir um material de qualidade!"
+    # developer_requirements "Que bom que ela vai ler também. Às vezes a gente escreve pensando num caminho só e nem percebe."
+    developer_requirements "Que bom que ela vai ler também. Às vezes a gente escreve pensando num caminho só e nem percebe."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:95
 translate english scene_10_criacao_casos_uso_b0d69e6c:

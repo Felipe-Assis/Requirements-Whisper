@@ -63,7 +63,7 @@ label scene_11_almoco_equipe:
                     # Extra: developer_project reage se amizade alta
                     if get_friendship_point("developer_project") >= 4:
                         show developer_project positive at refeitorio_meio
-                        developer_project "MVC resolve muito! Mas gosto que você analisa as opções antes de decidir."
+                        developer_project "MVC resolve muita coisa! Só vale comparar com as outras opções antes de decidir."
                     else:
                         show developer_project serious at refeitorio_meio
                         developer_project "MVC é seguro, mas se precisar escalar, pense em algo mais modular também."
@@ -221,7 +221,7 @@ label scene_11_almoco_equipe:
     # Após a conversa principal, todos fazem pequenas interações cruzadas para dar mais vida ao almoço:
     show developer_requirements positive at refeitorio_perto
     if get_friendship_point("developer_requirements") >= 4:
-        developer_requirements "Lembrem de passar na sala depois! Se alguém tiver ideias que queira testar, a porta está aberta. Equipe colaborativa é tudo."
+        developer_requirements "Passem lá na sala depois! Se alguém quiser testar uma ideia, a porta tá aberta."
     else:
         developer_requirements "Não esqueçam: depois do almoço a gente fecha a especificação. Quero ouvir as ideias que surgiram aqui." id scene_11_almoco_equipe_71c0e36c
     show developer_ai thinking at refeitorio_meio

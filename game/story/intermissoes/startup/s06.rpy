@@ -69,9 +69,9 @@ label im_startup_s6_ajudar_st_techlead:
     st_techlead "Primeira regra: nada de dado real. A gente gera usuários de mentira, com gastos de mentira."
     "{i}Ele abre um script que cria cinquenta estudantes inventados. Cada um abre o app, lança um gasto e pede a lista.{/i}"
     if pista_tem("st_p_conexoes"):
-        st_techlead "Você lembra da noite da festa. Duzentas pessoas e as conexões em 80%%. Hoje eu quero ver isso acontecer de propósito, em pequeno."
+        st_techlead "Você lembra da noite da festa. Duzentas pessoas e as conexões em 80%%. Hoje eu quero ver se acontece de novo com menos gente."
     else:
-        st_techlead "Na noite da festa dos mil, o banco reclamou de uma coisa. Hoje eu quero ver se ele reclama de novo, de propósito e em pequeno."
+        st_techlead "Na noite da festa dos mil, o banco reclamou de uma coisa. Quero ver se ele reclama de novo com menos gente."
     show st_techlead thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.10, t=2.2)
     st_techlead "Fica de olho nas conexões abertas do banco. Eu cuido do resto."
@@ -99,7 +99,7 @@ label im_startup_s6_conversar_st_techlead:
     show st_techlead thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.36, 1.07, t=5.0)
     st_techlead "Não publico na sexta e não fico depois das nove. As duas regras nasceram na mesma noite."
-    st_techlead "Aquela sexta de 2009. Publiquei às seis da tarde, caiu às sete, e eu fiquei até de madrugada consertando sozinho. Errei mais consertando do que no erro original."
+    st_techlead "Aquela sexta de 2009. Publiquei às seis da tarde, caiu às sete, e eu fiquei até de madrugada consertando sozinho. Tentando corrigir, fiz mais estrago ainda."
     show st_techlead neutral at planos_posicao(right_zoom)
     st_techlead "Cabeça cansada não conserta nada. Só cria trabalho para a cabeça descansada do dia seguinte."
     hide st_techlead
@@ -217,7 +217,7 @@ label im_startup_s6_conversar_st_mentora:
 label im_startup_s6_conversar_st_qualidade:
     show st_qualidade neutral at planos_posicao(right_zoom)
     with dissolve
-    st_qualidade "Oxe, senta aqui, que eu tô organizando o teste de hoje à tarde com os calouros."
+    st_qualidade "Oxe, senta aqui, que eu tô organizando as anotações do teste de hoje à tarde com os calouros."
     "{i}No tablet, cinco colunas, uma por calouro, e uma anotação repetida em quatro delas.{/i}"
     show st_qualidade thinking at planos_posicao(right_zoom)
     st_qualidade "Primeiro, a tarefa: “lance o almoço de hoje”. Segundo, o que aconteceu: quatro de cinco foram no “+” e procuraram onde botar o dinheiro que entrou."
@@ -239,7 +239,7 @@ label im_startup_s6_conversar_st_qualidade:
 label im_startup_s6_ajudar_st_ceo:
     show st_ceo neutral at planos_posicao(right_zoom)
     with dissolve
-    st_ceo "Você veio! Preciso de alguém com cronômetro e coragem. O pitch tem que caber em três minutos."
+    st_ceo "Você veio! Preciso de alguém com cronômetro e coragem. Hoje eu quero tentar fazer o pitch em três minutos."
     st_ceo "A mentora da aceleradora vai assistir. Ela foi investidora por dez anos. Ninguém sai igual de um ensaio com ela."
     "{i}O auditório do galpão está quase vazio. Na terceira fila, uma mulher de cabelo grisalho e caderno fechado no colo. Você senta duas cadeiras ao lado e prepara o cronômetro.{/i}"
     "{i}Vinícius sobe ao palco. Mil estudantes, festa, curva de cadastros, mercado, concorrentes, a história da mãe e uma lista de tudo o que a GranaGo ainda vai fazer.{/i}"

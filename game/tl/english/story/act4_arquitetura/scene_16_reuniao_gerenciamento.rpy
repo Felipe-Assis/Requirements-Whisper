@@ -97,10 +97,10 @@ translate english scene_16_reuniao_gerenciamento_f13fa2e8:
     developer_test "Gosto desse espírito! Se quiserem me passar mais cenários de teste, eu topo."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:60
-translate english scene_16_reuniao_gerenciamento_53c428d2:
+translate english scene_16_reuniao_gerenciamento_cb567fab:
 
-    # developer_management "Cuidado só para não sacrificar a qualidade pelo ritmo. Equilíbrio é o segredo."
-    developer_management "Cuidado só para não sacrificar a qualidade pelo ritmo. Equilíbrio é o segredo."
+    # developer_management "Só cuidado pra não encurtar tanto o prazo que falte tempo pra testar."
+    developer_management "Só cuidado pra não encurtar tanto o prazo que falte tempo pra testar."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:69
 translate english scene_16_reuniao_gerenciamento_dfb9f2e5:

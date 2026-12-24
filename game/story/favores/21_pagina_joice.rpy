@@ -247,7 +247,7 @@ label pagina_joice_bilhetes:
     show joice mesa_thinking at campus_enquadramento()
     $ cam25_foco(0.56, 0.32, z=1.14, t=2.0)
     joice "Saiu cópia em dobro, tem dinheiro sem nome na caixa, e um rapaz, o Tomás, cansou de esperar e comprou outra coisa."
-    joice "E ninguém fez nada de errado. Todo mundo anotou direitinho! Já aconteceu isso com você?"
+    joice "E olha que a gente achou que tinha anotado tudo direitinho! Já aconteceu isso com você?"
     menu (tipo="conversa"):
         "Já perdi um papel que era importante":
             $ favor_escolher("pagina_joice", "bilhete_seu", "perdi")

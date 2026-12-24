@@ -52,7 +52,7 @@ label co_16b_incidente:
 
     hide co_dev
     $ cg_mostrar("c4")
-    co_dev "Meu dedo está no botão de desligar o servidor. Fala alguma coisa antes que eu seja rápido."
+    co_dev "Meu dedo está no botão de desligar o servidor. Fala alguma coisa antes que eu aperte."
     co_legado "(telefone) Tira o dedo, menino. O registro de hoje ainda não foi copiado. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro."
     co_dev "Então eu fico olhando ele levar tudo?"
     co_legado "(telefone) Não. Fecha a porta e deixa a luz acesa."
@@ -170,7 +170,7 @@ label co_16b_chamado:
     co_legado "Então ninguém sabe como a central conferiu quem era. Nem a gente, nem quem atendeu vai lembrar direito."
     $ cam25_foco(0.54, y=0.36, z=1.18)
     co_dev "O alerta tocou às 4h20. Foi para uma caixa de e-mail que ninguém abre de madrugada. E já procurei: teve outra senha trocada por telefone esta noite. Bloqueei também."
-    co_dev "Quem atendeu a ligação do Edson?"
+    co_dev "Quem atendeu a pessoa que se passou pelo Edson?"
     show co_supervisora neutral at corp_ponta(760)
     $ cam25_foco(0.40, y=0.36, z=1.20, t=2.0)
     co_supervisora "Quem atendeu fez o que eu cobro: rápido. Então a pergunta é para mim."

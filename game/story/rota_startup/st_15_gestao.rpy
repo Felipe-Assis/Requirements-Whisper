@@ -262,7 +262,7 @@ label .feedback_plano:
         "“Com honestidade: a ansiedade aparece, mas o plano ajudou.”":
             $ add_friendship_point("st_mentora", 1)
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "Obrigada por falar. Ansiedade dita em voz alta vira ajuste."
+            st_mentora "Obrigada por falar. Agora a gente pode ver o que dá pra mudar."
             st_mentora "E se apertar, me chama. Prefiro tirar um item do plano a perder alguém do time."
 
         "“Tudo tranquilo!”":
