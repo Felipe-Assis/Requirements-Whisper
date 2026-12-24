@@ -9,19 +9,19 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/00102",
+          "quadro": "saude/00101",
           "legenda": "O mapa no fim da tarde, com as pessoas que você pode encontrar agora."
         },
         {
-          "quadro": "saude/00095",
+          "quadro": "saude/00094",
           "legenda": "Antes do mapa, o que há de novo na semana."
         },
         {
-          "quadro": "saude/00114",
+          "quadro": "saude/00113",
           "legenda": "Na sala de reuniões, Robert tem meia hora para conversar."
         },
         {
-          "quadro": "saude/00144",
+          "quadro": "saude/00143",
           "legenda": "No fim, o que você fez e o que ficou para outra vez."
         }
       ]
@@ -35,11 +35,11 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/00421",
+          "quadro": "saude/00420",
           "legenda": "Três palavras que pareciam claras e não eram."
         },
         {
-          "quadro": "saude/00425",
+          "quadro": "saude/00424",
           "legenda": "O mesmo pedido, agora com números e condições."
         }
       ]
@@ -74,7 +74,7 @@
           "legenda": "Tudo parece importante. Só dois cartões entram."
         },
         {
-          "quadro": "saude/00853",
+          "quadro": "saude/00851",
           "legenda": "Em outra equipe, o plano fechado e o que ficou de fora."
         }
       ]
@@ -100,7 +100,7 @@
           "legenda": "GranaGo: o celular ficou sem sinal no meio do envio."
         },
         {
-          "quadro": "saude/01064",
+          "quadro": "saude/01062",
           "legenda": "ByeByeFumo: a ordem das conferências muda o que fica gravado."
         },
         {
@@ -121,7 +121,7 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/00918",
+          "quadro": "saude/00916",
           "legenda": "O quadro começa com as ligações em aberto."
         },
         {
@@ -139,7 +139,7 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/00157",
+          "quadro": "saude/00156",
           "legenda": "No fim da primeira semana, os contatos já têm rosto e amizade."
         },
         {
@@ -322,15 +322,15 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/00796",
+          "quadro": "saude/00794",
           "legenda": "A sala de cima, com César, Lucas, Daiana, o bolo, os balões e a caixa de som."
         },
         {
-          "quadro": "saude/00797",
+          "quadro": "saude/00795",
           "legenda": "A luz apaga. Ninguém respira."
         },
         {
-          "quadro": "saude/00798",
+          "quadro": "saude/00796",
           "legenda": "A foto da festa ganha uma legenda nova."
         }
       ]
@@ -385,11 +385,11 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/01549",
+          "quadro": "saude/01547",
           "legenda": "Vinte e quatro tentativas de uma foto só."
         },
         {
-          "quadro": "saude/01550",
+          "quadro": "saude/01548",
           "legenda": "A escolhida pode ir para o mural do quarto."
         }
       ]
@@ -403,15 +403,15 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/01385",
+          "quadro": "saude/01383",
           "legenda": "Helena explica o painel no laboratório."
         },
         {
-          "quadro": "saude/01386",
+          "quadro": "saude/01384",
           "legenda": "Dá para jogar com pressa ou sem relógio."
         },
         {
-          "quadro": "saude/01387",
+          "quadro": "saude/01385",
           "legenda": "Na porta, cada camada mostra o que barra e o que deixa passar."
         }
       ]

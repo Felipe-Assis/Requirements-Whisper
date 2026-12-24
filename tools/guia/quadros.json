@@ -8,19 +8,26 @@
  },
  "abertura-scene_1_quarto-2": {
   "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
-  "hora": "07:05",
+  "hora": "07:03",
   "quem": null,
   "fala": null,
   "cena": {}
  },
  "abertura-scene_1_quarto-3": {
   "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
-  "hora": "",
+  "hora": "07:05",
   "quem": null,
   "fala": null,
   "cena": {}
  },
  "abertura-scene_1_quarto-4": {
+  "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "abertura-scene_1_quarto-5": {
   "arquivo": "game/scripts/mechanics/portal_vagas.rpy",
   "linha": 529,
   "hora": "07:29",
@@ -31,27 +38,27 @@
   },
   "percurso": "saude"
  },
- "abertura-scene_1_quarto-5": {
+ "abertura-scene_1_quarto-6": {
   "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
-  "linha": 132,
+  "linha": 141,
   "hora": "07:29",
   "quem": null,
   "fala": "Você pega sua mochila preferida, pronta para receber todos os itens essenciais.",
   "cena": {
-   "mochila": "mochila",
-   "bg": "quarto_manha"
+   "bg": "quarto_manha",
+   "mochila": "mochila"
   },
   "percurso": "saude"
  },
- "abertura-scene_1_quarto-6": {
+ "abertura-scene_1_quarto-7": {
   "arquivo": "game/story/act1_descoberta/scene_1_quarto.rpy",
-  "linha": 142,
+  "linha": 151,
   "hora": "07:29",
   "quem": null,
   "fala": "Ah, quase esqueci da minha garrafinha!",
   "cena": {
-   "garrafinha": "garrafinha",
-   "bg": "quarto_manha"
+   "bg": "quarto_manha",
+   "garrafinha": "garrafinha"
   },
   "percurso": "saude"
  },
@@ -84,9 +91,9 @@
   "quem": null,
   "fala": null,
   "cena": {
+   "bg": "sala_reunioes_mesa_tarde",
    "servico_local": "",
-   "vn_emotes": "",
-   "bg": "sala_reunioes_mesa_tarde"
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -108,8 +115,8 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "planos_sombra": "p540_1304",
    "developer_requirements": "thinking",
+   "planos_sombra": "p540_1304",
    "bg": "escritorio_interior_manha_ocupado"
   },
   "percurso": "saude"
@@ -121,8 +128,8 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "planos_sombra": "p540_1304",
    "developer_requirements": "thinking",
+   "planos_sombra": "p540_1304",
    "bg": "escritorio_interior_manha_ocupado"
   },
   "percurso": "saude"
@@ -134,9 +141,9 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "cenario_meio": "",
    "bg": "startup_coworking_mesa_tarde",
-   "vn_emotes": ""
+   "vn_emotes": "",
+   "cenario_meio": ""
   },
   "percurso": "startup"
  },
@@ -147,9 +154,9 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "cenario_meio": "",
    "bg": "startup_coworking_mesa_tarde",
-   "vn_emotes": ""
+   "vn_emotes": "",
+   "cenario_meio": ""
   },
   "percurso": "startup"
  },
@@ -173,9 +180,9 @@
   "fala": null,
   "cena": {
    "planos_sombra": "p730_905 p1290_1340",
+   "developer_management": "serious",
    "developer_requirements": "mesa thinking",
-   "bg": "escritorio_manha_bancada",
-   "developer_management": "serious"
+   "bg": "escritorio_manha_bancada"
   },
   "percurso": "saude"
  },
@@ -198,10 +205,10 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "cenario_meio": "",
    "bg": "startup_coworking_janela",
-   "st_mobile": "sentado",
-   "st_mentora": "neutral"
+   "st_mentora": "neutral",
+   "cenario_meio": "",
+   "st_mobile": "sentado"
   },
   "percurso": "startup"
  },
@@ -213,10 +220,10 @@
   "fala": null,
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
-   "bg": "startup_coworking_parede",
    "st_mobile": "thinking",
-   "st_techlead": "serious",
-   "quadro_cena": ""
+   "quadro_cena": "",
+   "bg": "startup_coworking_parede",
+   "st_techlead": "serious"
   },
   "percurso": "startup"
  },
@@ -229,8 +236,8 @@
   "cena": {
    "developer_test": "thinking",
    "planos_sombra": "p730_905 p1290_1340",
-   "developer_coding": "mesa serious",
-   "bg": "escritorio_manha_bancada"
+   "bg": "escritorio_manha_bancada",
+   "developer_coding": "mesa serious"
   },
   "percurso": "saude"
  },
@@ -243,8 +250,8 @@
   "cena": {
    "vn_emotes": "",
    "co_dev": "mesa_thinking",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_manha"
+   "bg": "compasso_escritorio_telas_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -255,12 +262,12 @@
   "quem": null,
   "fala": null,
   "cena": {
+   "bg": "central_atendimento_tarde",
+   "co_solicitante": "neutral",
+   "co_dev": "neutral",
    "planos_sombra": "p640_1020 p930_950 p1220_980",
    "servico_local": "",
-   "co_dev": "neutral",
-   "co_supervisora": "neutral",
-   "bg": "central_atendimento_tarde",
-   "co_solicitante": "neutral"
+   "co_supervisora": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -271,9 +278,9 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "developer_test": "mesa enthusiastic",
    "planos_sombra": "p730_905",
-   "bg": "escritorio_tarde_bancada"
+   "bg": "escritorio_tarde_bancada",
+   "developer_test": "mesa enthusiastic"
   },
   "percurso": "saude"
  },
@@ -286,8 +293,8 @@
   "cena": {
    "vn_emotes": "",
    "co_dev": "mesa_neutral",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_manha"
+   "bg": "compasso_escritorio_telas_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -421,8 +428,8 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_manha"
+   "bg": "compasso_escritorio_telas_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -433,6 +440,7 @@
   "quem": "Jorge",
   "fala": "(telefone) Tira o dedo, menino. O registro de hoje ainda não foi copiado. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro.",
   "cena": {
+   "vn_emotes": "",
    "bg": "compasso_escritorio_manha"
   },
   "percurso": "corporativo"
@@ -591,7 +599,7 @@
  },
  "atividade-rede-2": {
   "arquivo": "game/story/interiores/rede.rpy",
-  "linha": 136,
+  "linha": 135,
   "hora": "22:00",
   "quem": null,
   "fala": null,
@@ -673,11 +681,11 @@
   "quem": "Valéria",
   "fala": "Este é o Jorge Takeda. Ele está no SGC, o Sistema de Gestão de Chamados, desde o começo.",
   "cena": {
-   "planos_sombra": "p580_1020 p1040_1020",
    "co_mentora": "chegada",
    "cena_olhar_adereco": "",
-   "co_legado": "chegada",
-   "bg": "compasso_escritorio_aberto"
+   "bg": "compasso_escritorio_aberto",
+   "planos_sombra": "p580_1020 p1040_1020",
+   "co_legado": "chegada"
   },
   "percurso": "corporativo"
  },
@@ -689,8 +697,8 @@
   "fala": "A tela é cinza, com abas em degradê azul e botões em relevo. A tabela de chamados tem uma letra tão pequena que você chega mais perto.",
   "cena": {
    "cena_olhar_adereco": "",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_chegada"
+   "bg": "compasso_escritorio_chegada",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -702,11 +710,11 @@
   "fala": "Ingrid não diz nada. Só aponta com a caneta para um calendário grande na parede, cheio de sábados marcados em vermelho e siglas escritas à mão.",
   "cena": {
    "co_mentora": "neutral",
-   "cenario_meio": "",
    "cena_olhar_adereco": "",
-   "co_qualidade": "thinking",
+   "bg": "compasso_escritorio_chegada",
    "co_legado": "thinking",
-   "bg": "compasso_escritorio_chegada"
+   "cenario_meio": "",
+   "co_qualidade": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -717,10 +725,10 @@
   "quem": "Jorge",
   "fala": "Isso aí tem história. Em 2008 o SGC rodava num servidor bege que a gente chamava de Tia Neide. Fazia barulho de liquidificador.",
   "cena": {
-   "planos_sombra": "p800_1020",
    "cena_olhar_adereco": "",
-   "co_legado": "thinking",
-   "bg": "compasso_escritorio_aberto"
+   "planos_sombra": "p800_1020",
+   "bg": "compasso_escritorio_aberto",
+   "co_legado": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -732,8 +740,8 @@
   "fala": "Na faculdade, o ciclo de vida costuma começar do zero: levantar, especificar, projetar, codificar, testar, implantar.",
   "cena": {
    "planos_sombra": "p650_1079",
-   "co_mentora": "neutral",
-   "bg": "torre_reuniao_dia"
+   "bg": "torre_reuniao_dia",
+   "co_mentora": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -745,10 +753,10 @@
   "fala": "Minha parte. A gente usa um pedaço do ITIL, um conjunto de boas práticas para operar serviços de TI. Só o pedaço útil.",
   "cena": {
    "co_mentora": "neutral",
-   "cenario_meio": "",
-   "co_qualidade": "ilha_neutral",
+   "bg": "torre_reuniao_ilha",
    "co_legado": "ilha_neutral",
-   "bg": "torre_reuniao_ilha"
+   "cenario_meio": "",
+   "co_qualidade": "ilha_neutral"
   },
   "percurso": "corporativo"
  },
@@ -760,11 +768,11 @@
   "fala": "Posso ser sincero? Tanto processo pra mexer num sistema de 2008... Era mais fácil reescrever tudo em microsserviços. Começa limpo, sem herança.",
   "cena": {
    "co_mentora": "neutral",
+   "bg": "torre_reuniao_ilha",
    "co_dev": "neutral",
-   "cenario_meio": "",
-   "co_qualidade": "ilha_neutral",
    "co_legado": "ilha_neutral",
-   "bg": "torre_reuniao_ilha"
+   "cenario_meio": "",
+   "co_qualidade": "ilha_neutral"
   },
   "percurso": "corporativo"
  },
@@ -776,11 +784,11 @@
   "fala": "Isso aí tem história, Kauã. Em 2016 a diretoria aprovou uma reescrita. Equipe nova, tecnologia nova, apresentação bonita.",
   "cena": {
    "co_mentora": "neutral",
+   "bg": "torre_reuniao_ilha",
    "co_dev": "neutral",
-   "cenario_meio": "",
-   "co_qualidade": "ilha_neutral",
    "co_legado": "ilha_serious",
-   "bg": "torre_reuniao_ilha"
+   "cenario_meio": "",
+   "co_qualidade": "ilha_neutral"
   },
   "percurso": "corporativo"
  },
@@ -792,11 +800,11 @@
   "fala": "Antes de mexer no SGC, qual é o primeiro passo?",
   "cena": {
    "co_mentora": "neutral",
+   "bg": "torre_reuniao_ilha",
    "co_dev": "neutral",
-   "cenario_meio": "",
-   "co_qualidade": "ilha_thinking",
    "co_legado": "ilha_serious",
-   "bg": "torre_reuniao_ilha"
+   "cenario_meio": "",
+   "co_qualidade": "ilha_thinking"
   },
   "percurso": "corporativo"
  },
@@ -807,9 +815,9 @@
   "quem": "Jorge",
   "fala": "Pessoal, a Tia Neide. Rodou o SGC sozinha por anos. Hoje guarda uma réplica do banco, só para consulta.",
   "cena": {
+   "bg": "sala_servidores_neide",
    "cenario_meio": "",
-   "co_legado": "apoiado",
-   "bg": "sala_servidores_neide"
+   "co_legado": "apoiado"
   },
   "percurso": "corporativo"
  },
@@ -820,8 +828,8 @@
   "quem": "Rafa",
   "fala": "E aí, Ana! Primeira semana em empresa grande. Conta: é só reunião mesmo?",
   "cena": {
-   "npc_roommate": "mesa",
-   "bg": "cozinha_noite_mesa"
+   "bg": "cozinha_noite_mesa",
+   "npc_roommate": "mesa"
   },
   "percurso": "corporativo"
  },
@@ -876,8 +884,8 @@
   "quem": null,
   "fala": "No monitor, o SGC abre o chamado 48213. Estado: Resolvido. Campo Solução: vazio.",
   "cena": {
-   "tela_sgc": "",
-   "bg": "compasso_escritorio_chegada"
+   "bg": "compasso_escritorio_chegada",
+   "tela_sgc": ""
   },
   "percurso": "corporativo"
  },
@@ -889,9 +897,9 @@
   "fala": "Onde buscar o comportamento real do SGC antes da entrevista?",
   "cena": {
    "co_mentora": "neutral",
+   "bg": "compasso_escritorio_chegada",
    "cenario_meio": "",
-   "co_legado": "neutral",
-   "bg": "compasso_escritorio_chegada"
+   "co_legado": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -902,8 +910,8 @@
   "quem": null,
   "fala": "A central ocupa o andar inteiro. Neusa, atendente há doze anos, puxa duas cadeiras para vocês.",
   "cena": {
-   "servico_local": "",
-   "bg": "central_atendimento_manha"
+   "bg": "central_atendimento_manha",
+   "servico_local": ""
   },
   "percurso": "corporativo"
  },
@@ -914,9 +922,9 @@
   "quem": null,
   "fala": "Ele puxa uma pasta encadernada em espiral: \"SGC_manual_v3_FINAL_revisado2.doc\", impresso em 2011.",
   "cena": {
+   "bg": "sala_arquivo_mesa",
    "cenario_meio": "perto",
-   "co_legado": "thinking",
-   "bg": "sala_arquivo_mesa"
+   "co_legado": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -928,9 +936,9 @@
   "fala": "Não é gente. É a TRG_FECHA_SENHA_72H. Uma rotina do banco.",
   "cena": {
    "co_mentora": "thinking",
+   "bg": "sala_arquivo_mesa",
    "cenario_meio": "perto",
-   "co_legado": "serious",
-   "bg": "sala_arquivo_mesa"
+   "co_legado": "serious"
   },
   "percurso": "corporativo"
  },
@@ -942,9 +950,9 @@
   "fala": "O que você faz?",
   "cena": {
    "co_mentora": "thinking",
+   "bg": "sala_arquivo_mesa",
    "cenario_meio": "",
-   "co_legado": "serious",
-   "bg": "sala_arquivo_mesa"
+   "co_legado": "serious"
   },
   "percurso": "corporativo"
  },
@@ -955,8 +963,8 @@
   "quem": null,
   "fala": "Rosângela chega primeiro, com o headset no pescoço e o relatório de SLA impresso e dobrado na mão.",
   "cena": {
-   "bg": "torre_reuniao_dia",
    "co_mentora": "neutral",
+   "bg": "torre_reuniao_dia",
    "co_supervisora": "neutral"
   },
   "percurso": "corporativo"
@@ -968,10 +976,10 @@
   "quem": "Edson",
   "fala": "Fala, pessoal! Desculpa o colete. Vim direto de uma subestação em Nova Iguaçu.",
   "cena": {
-   "co_supervisora": "neutral",
-   "co_mentora": "neutral",
    "co_solicitante": "neutral",
-   "bg": "torre_reuniao_dia"
+   "bg": "torre_reuniao_dia",
+   "co_supervisora": "neutral",
+   "co_mentora": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -982,10 +990,10 @@
   "quem": null,
   "fala": "Como você abre a conversa?",
   "cena": {
-   "co_supervisora": "mesa_neutral",
-   "co_mentora": "neutral",
    "co_solicitante": "mesa_neutral",
-   "bg": "torre_reuniao_mesa"
+   "bg": "torre_reuniao_mesa",
+   "co_supervisora": "mesa_neutral",
+   "co_mentora": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -996,10 +1004,10 @@
   "quem": "Edson",
   "fala": "Semana passada. O notebook do Wellington, um técnico meu, ficou sem VPN. Sem VPN ele não baixa as ordens de serviço.",
   "cena": {
-   "co_supervisora": "mesa_neutral",
-   "co_mentora": "neutral",
    "co_solicitante": "mesa_thinking",
-   "bg": "torre_reuniao_mesa"
+   "bg": "torre_reuniao_mesa",
+   "co_supervisora": "mesa_neutral",
+   "co_mentora": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1011,10 +1019,10 @@
   "fala": "Rosângela e Edson puxam para lados opostos. Como você conduz?",
   "cena": {
    "co_mentora": "neutral",
-   "co_supervisora": "mesa_thinking",
+   "vn_emotes": "",
    "bg": "torre_reuniao_mesa",
    "co_solicitante": "mesa_neutral",
-   "vn_emotes": ""
+   "co_supervisora": "mesa_thinking"
   },
   "percurso": "corporativo"
  },
@@ -1026,10 +1034,10 @@
   "fala": "Cobrança de andamento... 18%. Quase uma em cada cinco ligações.",
   "cena": {
    "co_mentora": "neutral",
-   "co_supervisora": "mesa_thinking",
+   "vn_emotes": "",
    "bg": "torre_reuniao_mesa",
    "co_solicitante": "mesa_neutral",
-   "vn_emotes": ""
+   "co_supervisora": "mesa_thinking"
   },
   "percurso": "corporativo"
  },
@@ -1041,8 +1049,8 @@
   "fala": "Vamos por partes. Quero comentar o que você fez ontem, não só o que a gente ouviu.",
   "cena": {
    "co_mentora": "mesa_thinking",
-   "cenario_meio": "perto",
-   "bg": "compasso_escritorio_telas_tarde"
+   "bg": "compasso_escritorio_telas_tarde",
+   "cenario_meio": "perto"
   },
   "percurso": "corporativo"
  },
@@ -1054,9 +1062,9 @@
   "fala": "Ingrid puxa uma cadeira, tablet na mão.",
   "cena": {
    "co_mentora": "mesa_thinking",
-   "co_qualidade": "mesa_neutral",
+   "bg": "compasso_escritorio_telas_tarde",
    "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_tarde"
+   "co_qualidade": "mesa_neutral"
   },
   "percurso": "corporativo"
  },
@@ -1067,11 +1075,11 @@
   "quem": null,
   "fala": "Que tipo de requisito é esse?",
   "cena": {
-   "planos_sombra": "p1010_1195 p1480_1045",
    "co_mentora": "neutral",
-   "co_qualidade": "thinking",
+   "quadro_corp": "colunas_1",
    "bg": "compasso_escritorio_quadro_tarde",
-   "quadro_corp": "colunas_1"
+   "planos_sombra": "p1010_1195 p1480_1045",
+   "co_qualidade": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -1082,12 +1090,12 @@
   "quem": null,
   "fala": "Que tipo de requisito é esse?",
   "cena": {
-   "planos_sombra": "p1010_1195 p1480_1045",
    "co_mentora": "neutral",
-   "co_qualidade": "thinking",
-   "bg": "compasso_escritorio_quadro_tarde",
    "quadro_corp": "colunas_2",
-   "vn_emotes": ""
+   "vn_emotes": "",
+   "bg": "compasso_escritorio_quadro_tarde",
+   "planos_sombra": "p1010_1195 p1480_1045",
+   "co_qualidade": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -1098,12 +1106,12 @@
   "quem": "Ingrid",
   "fala": "Desejo também. Registrado, sem data. Desejo não é lixo, é fila de espera.",
   "cena": {
-   "planos_sombra": "p1010_1195 p1480_1045",
    "co_mentora": "neutral",
-   "co_qualidade": "thinking",
-   "bg": "compasso_escritorio_quadro_tarde",
    "quadro_corp": "colunas_3",
-   "vn_emotes": ""
+   "vn_emotes": "",
+   "bg": "compasso_escritorio_quadro_tarde",
+   "planos_sombra": "p1010_1195 p1480_1045",
+   "co_qualidade": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -1137,9 +1145,9 @@
   "fala": "Kauã vira o celular. Na tela, um trecho de código antigo com um comentário em letras maiúsculas: \"NAO MEXER - JT 2010\".",
   "cena": {
    "co_dev": "celular",
+   "bg": "copa_torre_maquina",
    "cenario_meio": "perto",
-   "co_legado": "neutral",
-   "bg": "copa_torre_maquina"
+   "co_legado": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1150,11 +1158,11 @@
   "quem": "Jorge",
   "fala": "Culpado. Sexta à noite, 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
   "cena": {
-   "co_dev": "celular",
-   "cenario_meio": "perto",
-   "co_legado": "thinking",
+   "vn_emotes": "",
    "bg": "copa_torre_maquina",
-   "vn_emotes": ""
+   "co_dev": "celular",
+   "co_legado": "thinking",
+   "cenario_meio": "perto"
   },
   "percurso": "corporativo"
  },
@@ -1165,11 +1173,11 @@
   "quem": null,
   "fala": "Sobre o que você puxa assunto?",
   "cena": {
-   "co_dev": "celular",
-   "cenario_meio": "",
-   "co_legado": "thinking",
+   "vn_emotes": "",
    "bg": "copa_torre_maquina",
-   "vn_emotes": ""
+   "co_dev": "celular",
+   "co_legado": "thinking",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1180,11 +1188,11 @@
   "quem": "Kauã",
   "fala": "Ou seja: em vez de demolir o prédio, a gente vai construindo do lado e mudando os moradores aos poucos.",
   "cena": {
-   "co_dev": "thinking",
-   "cenario_meio": "perto",
-   "co_legado": "neutral",
+   "vn_emotes": "",
    "bg": "copa_torre_maquina",
-   "vn_emotes": ""
+   "co_dev": "thinking",
+   "co_legado": "neutral",
+   "cenario_meio": "perto"
   },
   "percurso": "corporativo"
  },
@@ -1195,10 +1203,10 @@
   "quem": "Kauã",
   "fala": "Vou pedir para tombarem aquele comentário. Patrimônio histórico do Grupo Vértice.",
   "cena": {
-   "planos_sombra": "p620_840 p1000_1000",
    "co_dev": "neutral",
-   "co_legado": "neutral",
-   "bg": "copa_torre_tarde"
+   "planos_sombra": "p620_840 p1000_1000",
+   "bg": "copa_torre_tarde",
+   "co_legado": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1268,8 +1276,8 @@
   "cena": {
    "co_mentora": "mesa_neutral",
    "tela_sgc": "",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_janela_manha"
+   "bg": "compasso_escritorio_janela_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1282,8 +1290,8 @@
   "cena": {
    "co_mentora": "mesa_neutral",
    "co_dev": "neutral",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_janela_manha"
+   "bg": "compasso_escritorio_janela_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1296,8 +1304,8 @@
   "cena": {
    "co_mentora": "mesa_neutral",
    "co_dev": "mesa_thinking",
-   "cenario_meio": "perto",
-   "bg": "compasso_escritorio_janela_manha"
+   "bg": "compasso_escritorio_janela_manha",
+   "cenario_meio": "perto"
   },
   "percurso": "corporativo"
  },
@@ -1310,8 +1318,8 @@
   "cena": {
    "co_mentora": "mesa_thinking",
    "co_dev": "mesa_thinking",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_janela_manha"
+   "bg": "compasso_escritorio_janela_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1324,8 +1332,8 @@
   "cena": {
    "co_mentora": "mesa_neutral",
    "co_dev": "mesa_thinking",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_janela_manha"
+   "bg": "compasso_escritorio_janela_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1338,8 +1346,8 @@
   "cena": {
    "vn_emotes": "",
    "co_dev": "mesa_neutral",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_tarde"
+   "bg": "compasso_escritorio_telas_tarde",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1350,8 +1358,8 @@
   "quem": null,
   "fala": "Terça-feira, meio-dia e meia. O refeitório do Grupo Vértice ocupa um andar inteiro: filas de bandejas, cheiro de feijão e centenas de conversas ao mesmo tempo.",
   "cena": {
-   "servico_local": "",
-   "bg": "refeitorio_torre_tarde_ocupado"
+   "bg": "refeitorio_torre_tarde_ocupado",
+   "servico_local": ""
   },
   "percurso": "corporativo"
  },
@@ -1362,13 +1370,13 @@
   "quem": null,
   "fala": "Onde você senta?",
   "cena": {
+   "co_mentora": "neutral",
+   "bg": "refeitorio_torre_tarde_ocupado",
+   "co_dev": "neutral",
    "planos_sombra": "p560_966 p790_913 p1215_798 p1330_766",
    "servico_local": "",
-   "co_mentora": "neutral",
-   "co_dev": "neutral",
-   "co_qualidade": "neutral",
    "co_legado": "neutral",
-   "bg": "refeitorio_torre_tarde_ocupado"
+   "co_qualidade": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1379,10 +1387,10 @@
   "quem": "Jorge",
   "fala": "Senta aí, Ana. Esta é a mesa dos veteranos e dos desconfiados.",
   "cena": {
-   "co_qualidade": "mesa_neutral",
+   "bg": "refeitorio_torre_mesa",
    "cenario_meio": "perto",
-   "co_legado": "mesa_neutral",
-   "bg": "refeitorio_torre_mesa"
+   "co_qualidade": "mesa_neutral",
+   "co_legado": "mesa_neutral"
   },
   "percurso": "corporativo"
  },
@@ -1393,10 +1401,10 @@
   "quem": null,
   "fala": "Que assunto você puxa?",
   "cena": {
-   "co_qualidade": "mesa_neutral",
+   "bg": "refeitorio_torre_mesa",
    "cenario_meio": "",
-   "co_legado": "mesa_neutral",
-   "bg": "refeitorio_torre_mesa"
+   "co_qualidade": "mesa_neutral",
+   "co_legado": "mesa_neutral"
   },
   "percurso": "corporativo"
  },
@@ -1407,10 +1415,10 @@
   "quem": "Ingrid",
   "fala": "Uma sexta de 2019. Uma mudança pequena no fechamento subiu às cinco da tarde, sem plano de volta.",
   "cena": {
-   "co_qualidade": "mesa_serious",
+   "bg": "refeitorio_torre_mesa",
    "cenario_meio": "",
-   "co_legado": "mesa_neutral",
-   "bg": "refeitorio_torre_mesa"
+   "co_qualidade": "mesa_serious",
+   "co_legado": "mesa_neutral"
   },
   "percurso": "corporativo"
  },
@@ -1422,8 +1430,8 @@
   "fala": "Ana, quer ver o PL/SQL da rotina das 72 h? Isso aí tem história, e o código conta metade dela. A outra metade eu conto.",
   "cena": {
    "planos_sombra": "p820_1145",
-   "co_legado": "neutral",
-   "bg": "compasso_escritorio_tarde_ocupado"
+   "bg": "compasso_escritorio_tarde_ocupado",
+   "co_legado": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1434,9 +1442,9 @@
   "quem": "Ingrid",
   "fala": "Boas-vindas à parte que todo mundo diz que é chata. E que mais economiza retrabalho.",
   "cena": {
-   "co_qualidade": "neutral",
+   "bg": "compasso_escritorio_janela_tarde",
    "cenario_meio": "",
-   "bg": "compasso_escritorio_janela_tarde"
+   "co_qualidade": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1448,9 +1456,9 @@
   "fala": null,
   "cena": {
    "co_mentora": "mesa_neutral",
-   "co_qualidade": "thinking",
+   "bg": "compasso_escritorio_janela_tarde",
    "cenario_meio": "",
-   "bg": "compasso_escritorio_janela_tarde"
+   "co_qualidade": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -1462,9 +1470,9 @@
   "fala": "O que fazer com RF-03 e RN-07?",
   "cena": {
    "co_mentora": "mesa_neutral",
-   "co_qualidade": "serious",
+   "bg": "compasso_escritorio_janela_tarde",
    "cenario_meio": "",
-   "bg": "compasso_escritorio_janela_tarde"
+   "co_qualidade": "serious"
   },
   "percurso": "corporativo"
  },
@@ -1489,8 +1497,8 @@
   "fala": null,
   "cena": {
    "vn_emotes": "",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_janela_tarde"
+   "bg": "compasso_escritorio_janela_tarde",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1502,9 +1510,9 @@
   "fala": "É isso. Inspeção não é caça ao erro de alguém. É o documento sendo lido por mais olhos antes de virar código.",
   "cena": {
    "co_mentora": "neutral",
-   "co_qualidade": "mesa_neutral",
+   "bg": "compasso_escritorio_janela_noite",
    "cenario_meio": "",
-   "bg": "compasso_escritorio_janela_noite"
+   "co_qualidade": "mesa_neutral"
   },
   "percurso": "corporativo"
  },
@@ -1537,8 +1545,8 @@
   "quem": null,
   "fala": "Como você responde ao Jorge?",
   "cena": {
-   "co_legado": "portrait",
-   "bg": "quarto_noite_mesa"
+   "bg": "quarto_noite_mesa",
+   "co_legado": "portrait"
   },
   "percurso": "corporativo"
  },
@@ -1549,8 +1557,8 @@
   "quem": "Jorge",
   "fala": "(mensagem) O de gravata era o gerente do projeto. Hoje dá aula de violão. Os dois de camiseta preta eram os DBAs. Um deles batizou a Tia Neide.",
   "cena": {
-   "co_legado": "portrait",
-   "bg": "quarto_noite_mesa"
+   "bg": "quarto_noite_mesa",
+   "co_legado": "portrait"
   },
   "percurso": "corporativo"
  },
@@ -1586,11 +1594,11 @@
   "fala": "Qual estratégia para o Compasso?",
   "cena": {
    "co_mentora": "neutral",
+   "bg": "torre_reuniao_ilha",
    "co_dev": "neutral",
-   "cenario_meio": "",
-   "co_qualidade": "ilha_neutral",
    "co_legado": "ilha_thinking",
-   "bg": "torre_reuniao_ilha"
+   "cenario_meio": "",
+   "co_qualidade": "ilha_neutral"
   },
   "percurso": "corporativo"
  },
@@ -1601,8 +1609,8 @@
   "quem": null,
   "fala": "Valéria projeta o diagrama. À esquerda, o SGC com o JSF e o Oracle. No meio, a camada anticorrupção e a API de chamados. À direita, o módulo Compasso.",
   "cena": {
-   "co_diagrama": "",
-   "bg": "torre_reuniao_dia"
+   "bg": "torre_reuniao_dia",
+   "co_diagrama": ""
   },
   "percurso": "corporativo"
  },
@@ -1613,10 +1621,10 @@
   "quem": "Kauã",
   "fala": "Passei o domingo desenhando aquilo. Eu entendi o motivo, de verdade. Mas dá uma pena.",
   "cena": {
-   "planos_sombra": "p430_1008 p820_1114",
    "co_dev": "serious",
-   "co_legado": "neutral",
-   "bg": "torre_reuniao_dia"
+   "planos_sombra": "p430_1008 p820_1114",
+   "bg": "torre_reuniao_dia",
+   "co_legado": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1627,10 +1635,10 @@
   "quem": null,
   "fala": "Como você conduz o pedido do WhatsApp?",
   "cena": {
-   "co_dev": "mesa_thinking",
-   "cenario_meio": "",
    "co_solicitante": "thinking",
-   "bg": "compasso_escritorio_telas_tarde"
+   "co_dev": "mesa_thinking",
+   "bg": "compasso_escritorio_telas_tarde",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1641,10 +1649,10 @@
   "quem": "Edson",
   "fala": "Fechado. Pela primeira vez alguém me explica o porquê em vez de só dizer não.",
   "cena": {
-   "co_dev": "mesa_thinking",
-   "cenario_meio": "perto",
    "co_solicitante": "neutral",
-   "bg": "compasso_escritorio_telas_tarde"
+   "co_dev": "mesa_thinking",
+   "bg": "compasso_escritorio_telas_tarde",
+   "cenario_meio": "perto"
   },
   "percurso": "corporativo"
  },
@@ -1656,8 +1664,8 @@
   "fala": "Ana, olha isso. A intranet diz que o Jorge completa 25 anos de Grupo Vértice hoje.",
   "cena": {
    "planos_sombra": "p620_1295",
-   "co_mentora": "thinking",
-   "bg": "compasso_escritorio_tarde_ocupado"
+   "bg": "compasso_escritorio_tarde_ocupado",
+   "co_mentora": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -1668,12 +1676,12 @@
   "quem": "Kauã",
   "fala": "Eu desenho a tela cinza, você confere se as abas em degradê estão certas. Fidelidade histórica!",
   "cena": {
-   "planos_sombra": "p620_1295 p930_1045 p1190_1120",
    "co_mentora": "thinking",
-   "co_dev": "neutral",
-   "co_qualidade": "neutral",
+   "vn_emotes": "",
    "bg": "compasso_escritorio_tarde_ocupado",
-   "vn_emotes": ""
+   "co_dev": "neutral",
+   "planos_sombra": "p620_1295 p930_1045 p1190_1120",
+   "co_qualidade": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1696,10 +1704,10 @@
   "fala": "Eu sei. Está tudo aqui na cabeça, e isso é um risco. Eu mesmo devia ter resolvido antes.",
   "cena": {
    "co_mentora": "serious",
-   "cenario_meio": "perto",
-   "co_qualidade": "thinking",
+   "bg": "compasso_escritorio_festa_bolo",
    "co_legado": "serious",
-   "bg": "compasso_escritorio_festa_bolo"
+   "cenario_meio": "perto",
+   "co_qualidade": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -1711,10 +1719,10 @@
   "fala": "Que homenagem você propõe?",
   "cena": {
    "co_mentora": "serious",
-   "cenario_meio": "",
-   "co_qualidade": "thinking",
+   "bg": "compasso_escritorio_festa_bolo",
    "co_legado": "serious",
-   "bg": "compasso_escritorio_festa_bolo"
+   "cenario_meio": "",
+   "co_qualidade": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -1726,11 +1734,11 @@
   "fala": "Hora do bolo! E ninguém corta a parte da Solução vazia, que é patrimônio.",
   "cena": {
    "co_mentora": "serious",
+   "bg": "compasso_escritorio_festa_bolo",
    "co_dev": "neutral",
-   "cenario_meio": "perto",
-   "co_qualidade": "thinking",
    "co_legado": "neutral",
-   "bg": "compasso_escritorio_festa_bolo"
+   "cenario_meio": "perto",
+   "co_qualidade": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -1742,8 +1750,8 @@
   "fala": "Vamos por partes. A janela reservada para nós é no sábado da semana 8, das 0h às 4h.",
   "cena": {
    "planos_sombra": "p700_1097",
-   "co_mentora": "neutral",
-   "bg": "torre_reuniao_dia"
+   "bg": "torre_reuniao_dia",
+   "co_mentora": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1755,9 +1763,9 @@
   "fala": "Achei os dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. O jurídico pediu 20 dias.",
   "cena": {
    "co_mentora": "neutral",
-   "co_qualidade": "mesa_serious",
    "co_dev": "mesa_thinking",
-   "bg": "torre_reuniao_mesa"
+   "bg": "torre_reuniao_mesa",
+   "co_qualidade": "mesa_serious"
   },
   "percurso": "corporativo"
  },
@@ -1769,9 +1777,9 @@
   "fala": null,
   "cena": {
    "co_mentora": "neutral",
-   "co_qualidade": "mesa_serious",
    "co_dev": "mesa_thinking",
-   "bg": "torre_reuniao_mesa"
+   "bg": "torre_reuniao_mesa",
+   "co_qualidade": "mesa_serious"
   },
   "percurso": "corporativo"
  },
@@ -1783,10 +1791,10 @@
   "fala": "Como tratar o risco da carga do histórico?",
   "cena": {
    "co_mentora": "thinking",
-   "cenario_meio": "",
-   "co_qualidade": "ilha_neutral",
+   "bg": "torre_reuniao_ilha",
    "co_legado": "ilha_serious",
-   "bg": "torre_reuniao_ilha"
+   "cenario_meio": "",
+   "co_qualidade": "ilha_neutral"
   },
   "percurso": "corporativo"
  },
@@ -1797,9 +1805,9 @@
   "quem": null,
   "fala": "Ingrid projeta o registro do ensaio na parede. Além da carga, há duas linhas que ninguém pediu na segunda: a reversão testada de dois jeitos.",
   "cena": {
-   "co_qualidade": "neutral",
+   "bg": "compasso_escritorio_telas_noite",
    "cenario_meio": "perto",
-   "bg": "compasso_escritorio_telas_noite"
+   "co_qualidade": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1810,9 +1818,9 @@
   "quem": null,
   "fala": "Qual reversão vai no roteiro?",
   "cena": {
-   "co_qualidade": "neutral",
+   "bg": "compasso_escritorio_telas_noite",
    "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_noite"
+   "co_qualidade": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1823,11 +1831,11 @@
   "quem": "Jorge",
   "fala": "Bom dia, Ana. Hoje você mexe no coração do fechamento. Sem pressão.",
   "cena": {
-   "planos_sombra": "p1050_1245 p1460_1070",
-   "co_dev": "neutral",
-   "co_legado": "neutral",
+   "quadro_corp": "equipe_0",
    "bg": "compasso_escritorio_quadro_manha",
-   "quadro_corp": "equipe_0"
+   "co_dev": "neutral",
+   "planos_sombra": "p1050_1245 p1460_1070",
+   "co_legado": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -1839,9 +1847,9 @@
   "fala": "Como começar a mudança?",
   "cena": {
    "co_dev": "mesa_neutral",
+   "bg": "compasso_escritorio_telas_manha",
    "cenario_meio": "",
-   "co_legado": "thinking",
-   "bg": "compasso_escritorio_telas_manha"
+   "co_legado": "thinking"
   },
   "percurso": "corporativo"
  },
@@ -1852,11 +1860,11 @@
   "quem": "Jorge",
   "fala": "A hora do Norte. Em 2015 a gente riu, prometeu olhar e não registrou nada.",
   "cena": {
-   "co_dev": "mesa_thinking",
-   "cenario_meio": "",
-   "co_legado": "neutral",
+   "vn_emotes": "",
    "bg": "compasso_escritorio_telas_manha",
-   "vn_emotes": ""
+   "co_dev": "mesa_thinking",
+   "co_legado": "neutral",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1869,8 +1877,8 @@
   "cena": {
    "vn_emotes": "",
    "co_dev": "mesa_thinking",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_manha"
+   "bg": "compasso_escritorio_telas_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1883,8 +1891,8 @@
   "cena": {
    "vn_emotes": "",
    "co_dev": "mesa_neutral",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_manha"
+   "bg": "compasso_escritorio_telas_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1896,8 +1904,8 @@
   "fala": "Na homologação, o Compasso mostra o chamado 48213: linha do tempo, nome do atendente, caixa de solução registrada e o botão Reabrir chamado.",
   "cena": {
    "co_dev": "mesa_neutral",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_tarde"
+   "bg": "compasso_escritorio_telas_tarde",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1909,8 +1917,8 @@
   "fala": "Que comentário você faz no pull request?",
   "cena": {
    "co_dev": "mesa_neutral",
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_tarde"
+   "bg": "compasso_escritorio_telas_tarde",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -1933,9 +1941,10 @@
   "quem": null,
   "fala": "A conta de Edson está baixando a agenda de contatos da empresa. Quatro mil nomes desde as 3h40.",
   "cena": {
-   "planos_sombra": "p1080_1195",
+   "vn_emotes": "",
    "co_dev": "serious",
-   "bg": "compasso_escritorio_manha"
+   "bg": "compasso_escritorio_manha",
+   "planos_sombra": "p1080_1195"
   },
   "percurso": "corporativo"
  },
@@ -1946,6 +1955,7 @@
   "quem": "Jorge",
   "fala": "(telefone) Tira o dedo, menino. O registro de hoje ainda não foi copiado. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro.",
   "cena": {
+   "vn_emotes": "",
    "bg": "compasso_escritorio_manha"
   },
   "percurso": "corporativo"
@@ -1957,62 +1967,62 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_manha"
+   "bg": "compasso_escritorio_telas_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
  "corporativo-co_16b_incidente-4": {
   "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
-  "linha": 75,
+  "linha": 76,
   "hora": "07:50",
   "quem": "Edson",
   "fala": "(telefone) Fala! Disseram que eu estou roubando a empresa. Eu estou numa subestação, com um sanduíche na mão.",
   "cena": {
-   "co_dev": "mesa_neutral",
-   "cenario_meio": "",
    "co_solicitante": "campo",
-   "bg": "compasso_escritorio_telas_manha"
+   "co_dev": "mesa_neutral",
+   "bg": "compasso_escritorio_telas_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
  "corporativo-co_16b_incidente-5": {
   "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
-  "linha": 199,
+  "linha": 200,
   "hora": "08:10",
   "quem": "Valéria",
   "fala": "A conta está fechada, mas a agenda saiu. O que eu digo, e para quem?",
   "cena": {
    "co_mentora": "neutral",
-   "co_qualidade": "mesa_neutral",
    "co_dev": "mesa_serious",
-   "bg": "torre_reuniao_mesa"
+   "bg": "torre_reuniao_mesa",
+   "co_qualidade": "mesa_neutral"
   },
   "percurso": "corporativo"
  },
  "corporativo-co_16b_incidente-6": {
   "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
-  "linha": 275,
+  "linha": 276,
   "hora": "14:00",
   "quem": null,
   "fala": "Que regra vale para trocar senha por telefone?",
   "cena": {
-   "co_supervisora": "thinking",
    "co_dev": "serious",
+   "bg": "central_atendimento_baia",
    "cenario_meio": "",
-   "bg": "central_atendimento_baia"
+   "co_supervisora": "thinking"
   },
   "percurso": "corporativo"
  },
  "corporativo-co_16b_incidente-7": {
   "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
-  "linha": 310,
+  "linha": 311,
   "hora": "14:00",
   "quem": null,
   "fala": "Kauã monta o estado novo na homologação. Sem confirmação, o chamado espera em \"aguardando confirmação\", com hora marcada para chamar o plantão.",
   "cena": {
-   "cenario_meio": "",
-   "bg": "central_atendimento_baia"
+   "bg": "central_atendimento_baia",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -2023,11 +2033,11 @@
   "quem": "Ingrid",
   "fala": "Bom dia. Plano de testes, versão final. Seis blocos.",
   "cena": {
-   "planos_sombra": "p1010_1220 p1480_1045",
-   "co_dev": "neutral",
-   "co_qualidade": "quadro",
+   "quadro_corp": "testes_0",
    "bg": "compasso_escritorio_quadro_manha",
-   "quadro_corp": "testes_0"
+   "co_dev": "neutral",
+   "planos_sombra": "p1010_1220 p1480_1045",
+   "co_qualidade": "quadro"
   },
   "percurso": "corporativo"
  },
@@ -2038,8 +2048,8 @@
   "quem": null,
   "fala": "Ingrid abre a tela da trilha de auditoria. Ao lado do registro, a matriz indica quais perfis podem consultar a trilha e de quais setores.",
   "cena": {
-   "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_manha"
+   "bg": "compasso_escritorio_telas_manha",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -2050,10 +2060,10 @@
   "quem": "Ingrid",
   "fala": "Respira. Ninguém copia, ninguém posta print. A gente decide como relatar.",
   "cena": {
-   "co_qualidade": "serious",
    "co_dev": "mesa_serious",
+   "bg": "compasso_escritorio_telas_manha",
    "cenario_meio": "perto",
-   "bg": "compasso_escritorio_telas_manha"
+   "co_qualidade": "serious"
   },
   "percurso": "corporativo"
  },
@@ -2064,10 +2074,10 @@
   "quem": null,
   "fala": "Como você relata a senha no repositório?",
   "cena": {
-   "co_qualidade": "serious",
    "co_dev": "mesa_serious",
+   "bg": "compasso_escritorio_telas_manha",
    "cenario_meio": "",
-   "bg": "compasso_escritorio_telas_manha"
+   "co_qualidade": "serious"
   },
   "percurso": "corporativo"
  },
@@ -2078,11 +2088,11 @@
   "quem": "Rosângela",
   "fala": "Tenho quarenta minutos. Depois disso, minha equipe volta para a fila. Vamos ver esse Compasso.",
   "cena": {
+   "bg": "central_atendimento_tarde",
    "planos_sombra": "p870_980 p1090_900",
-   "servico_local": "",
    "co_supervisora": "neutral",
-   "co_qualidade": "neutral",
-   "bg": "central_atendimento_tarde"
+   "servico_local": "",
+   "co_qualidade": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -2093,11 +2103,11 @@
   "quem": "Rosângela",
   "fala": "Vinte segundos. Isso cabe no meu TMA. Paulo, de novo, agora com o modelo de VPN.",
   "cena": {
-   "cenario_meio": "",
+   "bg": "central_atendimento_baia",
    "co_supervisora": "thinking",
-   "co_qualidade": "neutral",
    "co_neusa": "baia",
-   "bg": "central_atendimento_baia"
+   "cenario_meio": "",
+   "co_qualidade": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -2108,11 +2118,11 @@
   "quem": "Rosângela",
   "fala": "Isso aqui. Na auditoria interna de 2021, passei uma semana montando planilha para explicar quem fechou o quê.",
   "cena": {
-   "cenario_meio": "",
+   "bg": "central_atendimento_baia",
    "co_supervisora": "thinking",
-   "co_qualidade": "neutral",
    "co_neusa": "baia",
-   "bg": "central_atendimento_baia"
+   "cenario_meio": "",
+   "co_qualidade": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -2123,10 +2133,10 @@
   "quem": "Ingrid",
   "fala": "Aprovada. Janela de sábado, da meia-noite às quatro.",
   "cena": {
-   "planos_sombra": "p700_1245 p1190_1070",
-   "co_qualidade": "neutral",
    "co_dev": "neutral",
-   "bg": "compasso_escritorio_manha_ocupado"
+   "planos_sombra": "p700_1245 p1190_1070",
+   "bg": "compasso_escritorio_manha_ocupado",
+   "co_qualidade": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -2148,8 +2158,8 @@
   "quem": null,
   "fala": "Meia-noite e cinco. Na sala de servidores, você confere o backup com Jorge. No canto, o rack bege da Tia Neide pisca, como quem também está de plantão.",
   "cena": {
-   "cenario_meio": "perto",
-   "bg": "sala_servidores_neide"
+   "bg": "sala_servidores_neide",
+   "cenario_meio": "perto"
   },
   "percurso": "corporativo"
  },
@@ -2160,11 +2170,11 @@
   "quem": "Ingrid",
   "fala": "Critério de parada: zero registro corrompido. Não deu zero.",
   "cena": {
+   "bg": "compasso_escritorio_telas_noite",
    "co_dev": "mesa_serious",
-   "cenario_meio": "perto",
-   "co_qualidade": "serious",
    "co_legado": "serious",
-   "bg": "compasso_escritorio_telas_noite"
+   "cenario_meio": "perto",
+   "co_qualidade": "serious"
   },
   "percurso": "corporativo"
  },
@@ -2175,11 +2185,11 @@
   "quem": null,
   "fala": "Faltam menos de duas horas de janela. O que fazer?",
   "cena": {
+   "bg": "compasso_escritorio_telas_noite",
    "co_dev": "mesa_serious",
-   "cenario_meio": "",
-   "co_qualidade": "serious",
    "co_legado": "serious",
-   "bg": "compasso_escritorio_telas_noite"
+   "cenario_meio": "",
+   "co_qualidade": "serious"
   },
   "percurso": "corporativo"
  },
@@ -2190,10 +2200,10 @@
   "quem": "Kauã",
   "fala": "Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso.",
   "cena": {
-   "planos_sombra": "p1130_1120",
    "vn_emotes": "",
    "co_dev": "serious",
-   "bg": "compasso_escritorio_noite_ocupado"
+   "bg": "compasso_escritorio_noite_ocupado",
+   "planos_sombra": "p1130_1120"
   },
   "percurso": "corporativo"
  },
@@ -2204,11 +2214,11 @@
   "quem": "Ingrid",
   "fala": "Mudança dentro da janela. Registro fechado às 4h15. Se não está registrado, não aconteceu. Está registrado.",
   "cena": {
-   "planos_sombra": "p640_1270 p1080_1120",
-   "co_qualidade": "neutral",
-   "co_legado": "neutral",
+   "vn_emotes": "",
    "bg": "compasso_escritorio_noite_ocupado",
-   "vn_emotes": ""
+   "planos_sombra": "p640_1270 p1080_1120",
+   "co_legado": "neutral",
+   "co_qualidade": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -2219,12 +2229,12 @@
   "quem": "Rosângela",
   "fala": "Número é comigo. Ligação de cobrança de andamento era 18% da central. Em dois dias de Compasso, caiu para 11%.",
   "cena": {
+   "co_mentora": "neutral",
+   "bg": "central_atendimento_tarde",
+   "co_solicitante": "neutral",
    "planos_sombra": "p640_1020 p930_960 p1220_980",
    "servico_local": "",
-   "co_mentora": "neutral",
-   "co_supervisora": "neutral",
-   "bg": "central_atendimento_tarde",
-   "co_solicitante": "neutral"
+   "co_supervisora": "neutral"
   },
   "percurso": "corporativo"
  },
@@ -2235,8 +2245,8 @@
   "quem": null,
   "fala": "Na tela, o chamado do Wellington aparece de volta Em atendimento. A solução anterior continua guardada no histórico.",
   "cena": {
-   "cenario_meio": "",
-   "bg": "central_atendimento_baia"
+   "bg": "central_atendimento_baia",
+   "cenario_meio": ""
   },
   "percurso": "corporativo"
  },
@@ -2336,10 +2346,10 @@
   "quem": null,
   "fala": "Não cabe. Ela tenta mais uma vez, depois aceita que vai ter de sentar de lado.",
   "cena": {
-   "favor_pessoa": "",
+   "servico_local": "",
    "planos_sombra": "p850_1180",
    "bg": "campus_sala_quadro",
-   "servico_local": ""
+   "favor_pessoa": ""
   },
   "percurso": "favores-a"
  },
@@ -2350,11 +2360,11 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "favor_pessoa": "",
    "planos_sombra": "p850_1180",
-   "servico_local": "",
+   "favor_pessoa": "",
    "bg": "campus_sala_quadro",
-   "vn_emotes": ""
+   "vn_emotes": "",
+   "servico_local": ""
   },
   "percurso": "favores-a"
  },
@@ -2365,8 +2375,8 @@
   "quem": null,
   "fala": "A persiana emperra. Na projeção, a seta fina parece uma marca da parede. Os cartões continuam legíveis na mesa.",
   "cena": {
-   "favor_pessoa": "",
    "mostra_cartoes": "",
+   "favor_pessoa": "",
    "bg": "mostra_auditorio"
   },
   "percurso": "favores-a"
@@ -2378,10 +2388,10 @@
   "quem": null,
   "fala": "Você chama o público para perto. Duas pessoas ficam no fundo; você separa os cartões ampliados para elas.",
   "cena": {
-   "favor_pessoa": "",
    "mostra_cartoes": "",
    "planos_sombra": "p610_1277",
-   "bg": "mostra_palco"
+   "bg": "mostra_palco",
+   "favor_pessoa": ""
   },
   "percurso": "favores-a"
  },
@@ -2392,11 +2402,11 @@
   "quem": "Helena Duarte",
   "fala": "Trouxe a pergunta que sobrou. Quer conversar ou guardar?",
   "cena": {
-   "favor_pessoa": "",
    "campus_mural": "",
    "planos_sombra": "p780_1037",
-   "servico_local": "",
-   "bg": "campus_sala_quadro"
+   "favor_pessoa": "",
+   "bg": "campus_sala_quadro",
+   "servico_local": ""
   },
   "percurso": "favores-a"
  },
@@ -2407,10 +2417,10 @@
   "quem": null,
   "fala": "Você desloca a base até o primeiro cartão deixar de esconder o segundo.",
   "cena": {
-   "favor_pessoa": "",
    "mostra_cartoes": "",
    "planos_sombra": "p610_1277",
-   "bg": "mostra_palco"
+   "bg": "mostra_palco",
+   "favor_pessoa": ""
   },
   "percurso": "favores-a"
  },
@@ -2422,10 +2432,10 @@
   "fala": "Helena Duarte, professora da sua optativa de Projeto e Sociedade, escreve o aviso da prova no quadro. A caneta falha em ‘COM CONSULTA’, e ela termina a palavra com outra cor.",
   "cena": {
    "campus_quadro_texto": "",
-   "planos_sombra": "p1010_987",
    "favor_pessoa": "",
-   "servico_local": "",
-   "bg": "campus_sala_quadro"
+   "planos_sombra": "p1010_987",
+   "bg": "campus_sala_quadro",
+   "servico_local": ""
   },
   "percurso": "favores-a"
  },
@@ -2436,9 +2446,9 @@
   "quem": null,
   "fala": null,
   "cena": {
+   "servico_local": "",
    "colega_optativa": "neutral",
-   "bg": "campus_sala_estudo",
-   "servico_local": ""
+   "bg": "campus_sala_estudo"
   },
   "percurso": "favores-a"
  },
@@ -2449,8 +2459,8 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "campus_sala_estudo",
    "vn_emotes": ""
   },
@@ -2463,8 +2473,8 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "campus_sala_estudo",
    "vn_emotes": ""
   },
@@ -2477,8 +2487,8 @@
   "quem": "Helena Duarte",
   "fala": "‘Faltou contexto no enunciado.’ Essa observação é sobre meu texto, não sobre você.",
   "cena": {
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "campus_sala_estudo"
   },
   "percurso": "favores-a"
@@ -2490,8 +2500,8 @@
   "quem": "Helena Duarte",
   "fala": "Vamos pegar sua pergunta sobre o fechamento. Quem poderia responder?",
   "cena": {
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "campus_sala_noite",
    "cenario_meio": ""
   },
@@ -2590,10 +2600,10 @@
   "quem": null,
   "fala": "É dia de feira de trocas na Praça das Palmeiras. Numa das mesas, uma etiqueta ficou torta. Dona Nair, a dona das peças, endireita, olha e resolve deixar.",
   "cena": {
-   "planos_sombra": "p1240_731",
-   "favor_nair": "neutral",
    "servico_local": "",
-   "bg": "favor_praca_feira_ocupada"
+   "planos_sombra": "p1240_731",
+   "bg": "favor_praca_feira_ocupada",
+   "favor_nair": "neutral"
   },
   "percurso": "favores-b"
  },
@@ -2605,9 +2615,9 @@
   "fala": "Tem uma hora para passear? Não precisa levar nada para a visita valer.",
   "cena": {
    "feira_coisas": "feira_porta_retrato feira_luminaria feira_radio feira_caixa_costura feira_caderno_receitas feira_camera feira_mesa",
-   "favor_nair": "explicando",
+   "bg": "feira_mesa",
    "cenario_meio": "",
-   "bg": "feira_mesa"
+   "favor_nair": "explicando"
   },
   "percurso": "favores-b"
  },
@@ -2619,9 +2629,9 @@
   "fala": null,
   "cena": {
    "feira_coisas": "feira_porta_retrato feira_luminaria feira_radio feira_caixa_costura feira_caderno_receitas feira_camera feira_mesa",
-   "favor_nair": "explicando",
+   "bg": "feira_mesa",
    "cenario_meio": "",
-   "bg": "feira_mesa"
+   "favor_nair": "explicando"
   },
   "percurso": "favores-b"
  },
@@ -2633,8 +2643,8 @@
   "fala": "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar.",
   "cena": {
    "feira_coisas": "feira_porta_retrato feira_luminaria feira_radio feira_caixa_costura feira_caderno_receitas feira_camera feira_mesa",
-   "cenario_meio": "",
-   "bg": "feira_mesa"
+   "bg": "feira_mesa",
+   "cenario_meio": ""
   },
   "percurso": "favores-b"
  },
@@ -2646,9 +2656,9 @@
   "fala": null,
   "cena": {
    "feira_coisas": "feira_porta_retrato feira_luminaria feira_radio feira_caixa_costura feira_caderno_receitas feira_camera feira_mesa",
-   "favor_nair": "reacao",
+   "bg": "feira_mesa",
    "cenario_meio": "",
-   "bg": "feira_mesa"
+   "favor_nair": "reacao"
   },
   "percurso": "favores-b"
  },
@@ -2660,9 +2670,9 @@
   "fala": "Chegou, Ana. Hoje deixei espaço na mesa para conferir as devoluções.",
   "cena": {
    "feira_coisas": "feira_porta_retrato feira_radio feira_caixa_costura feira_caderno_receitas feira_camera feira_mesa",
-   "favor_nair": "alternativo_neutral",
+   "bg": "feira_mesa",
    "cenario_meio": "",
-   "bg": "feira_mesa"
+   "favor_nair": "alternativo_neutral"
   },
   "percurso": "favores-b"
  },
@@ -2687,10 +2697,10 @@
   "fala": "Como assim sete?",
   "cena": {
    "favor_guto": "neutral",
-   "servico_local": "",
-   "npc_roommate": "neutral",
+   "bg": "favor_republica_cozinha",
    "favor_lia": "neutral",
-   "bg": "favor_republica_cozinha"
+   "servico_local": "",
+   "npc_roommate": "neutral"
   },
   "percurso": "favores-a"
  },
@@ -2702,10 +2712,10 @@
   "fala": "Eu combinei macarrão para três. Para sete, vai ser macarrão com lembrança de molho.",
   "cena": {
    "favor_guto": "neutral",
-   "servico_local": "",
-   "npc_roommate": "neutral",
+   "bg": "favor_republica_cozinha",
    "favor_lia": "explicando",
-   "bg": "favor_republica_cozinha"
+   "servico_local": "",
+   "npc_roommate": "neutral"
   },
   "percurso": "favores-a"
  },
@@ -2717,16 +2727,16 @@
   "fala": null,
   "cena": {
    "favor_guto": "explicando",
-   "servico_local": "",
-   "npc_roommate": "neutral",
+   "bg": "favor_republica_cozinha",
    "favor_lia": "reacao",
-   "bg": "favor_republica_cozinha"
+   "servico_local": "",
+   "npc_roommate": "neutral"
   },
   "percurso": "favores-a"
  },
  "favor-jantar-5": {
   "arquivo": "game/story/favores/05_jantar.rpy",
-  "linha": 105,
+  "linha": 106,
   "hora": "16:40",
   "quem": "Lia",
   "fala": "Quero comer com vocês. Não ficar aqui ouvindo vocês comerem.",
@@ -2738,16 +2748,16 @@
  },
  "favor-jantar-6": {
   "arquivo": "game/story/favores/05_jantar.rpy",
-  "linha": 143,
+  "linha": 144,
   "hora": "16:40",
   "quem": null,
   "fala": "Você distribui os pratos. Uma pessoa testa a passagem até a pia antes de todo mundo sentar.",
   "cena": {
    "favor_guto": "reacao",
-   "servico_local": "",
-   "npc_roommate": "neutral",
+   "bg": "favor_republica_cozinha",
    "favor_lia": "neutral",
-   "bg": "favor_republica_cozinha"
+   "servico_local": "",
+   "npc_roommate": "neutral"
   },
   "percurso": "favores-a"
  },
@@ -2758,10 +2768,10 @@
   "quem": "Celina",
   "fala": "Chegou na hora de eu fingir que está tudo pronto. Quer conferir a sessão comigo? Hoje são quarenta e cinco minutos; a sessão leva uma hora, em outro dia.",
   "cena": {
-   "foyer_cartaz": "",
    "bg": "favor_cine_foyer",
    "celina": "",
-   "servico_local": ""
+   "servico_local": "",
+   "foyer_cartaz": ""
   },
   "percurso": "favores-c"
  },
@@ -2772,10 +2782,10 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "foyer_cartaz": "",
    "bg": "favor_cine_foyer",
    "celina": "",
-   "servico_local": ""
+   "servico_local": "",
+   "foyer_cartaz": ""
   },
   "percurso": "favores-c"
  },
@@ -2786,52 +2796,52 @@
   "quem": "Celina",
   "fala": "Ué. Acabou. Eu lembrava de outra última cena.",
   "cena": {
-   "foyer_cartaz": "",
    "bg": "favor_cine_foyer",
-   "servico_local": ""
+   "servico_local": "",
+   "foyer_cartaz": ""
   },
   "percurso": "favores-c"
  },
  "favor-cineclube-4": {
   "arquivo": "game/story/favores/06_cineclube.rpy",
-  "linha": 65,
+  "linha": 66,
   "hora": "15:10",
   "quem": null,
   "fala": null,
   "cena": {
-   "bg": "favor_cine_foyer",
    "foyer_cartaz": "",
-   "celina": "",
+   "bg": "favor_cine_foyer",
    "favor_ademar": "reacao",
+   "celina": "",
    "servico_local": ""
   },
   "percurso": "favores-c"
  },
  "favor-cineclube-5": {
   "arquivo": "game/story/favores/06_cineclube.rpy",
-  "linha": 84,
+  "linha": 85,
   "hora": "15:10",
   "quem": "Seu Ademar",
   "fala": "Conferi o programa antes de sair. Agora sei para que conversa eu vim.",
   "cena": {
-   "favor_ademar": "alternativo_neutral",
    "bg": "favor_cine_plateia_g3",
    "celina": "",
-   "servico_local": ""
+   "servico_local": "",
+   "favor_ademar": "alternativo_neutral"
   },
   "percurso": "favores-c"
  },
  "favor-cineclube-6": {
   "arquivo": "game/story/favores/06_cineclube.rpy",
-  "linha": 168,
+  "linha": 169,
   "hora": "14:10",
   "quem": "Celina",
   "fala": "Guardei o programa que você ajudou a corrigir. Da próxima confiro a duração antes de ligar o projetor.",
   "cena": {
-   "foyer_cartaz": "",
    "bg": "favor_cine_foyer",
    "celina": "",
-   "servico_local": ""
+   "servico_local": "",
+   "foyer_cartaz": ""
   },
   "percurso": "favores-c"
  },
@@ -2842,12 +2852,12 @@
   "quem": null,
   "fala": "A chuva forte já passou. No abrigo do Aterro, Dora, que organiza a mostra de varal, retira uma etiqueta molhada. Iara, uma das autoras, mantém um envelope seco sob o braço.",
   "cena": {
-   "servico_local": "",
-   "favor_dora": "agachada",
-   "favor_iara": "envelope",
    "planos_sombra": "p600_935 p1330_1012",
-   "varal_exposicao": "",
-   "bg": "favor_aterro_abrigo"
+   "bg": "favor_aterro_abrigo",
+   "servico_local": "",
+   "favor_iara": "envelope",
+   "favor_dora": "agachada",
+   "varal_exposicao": ""
   },
   "percurso": "favores-b"
  },
@@ -2869,11 +2879,11 @@
   "quem": null,
   "fala": "Iara abre o envelope sobre o banco. Na corda, três pregadores continuam livres.",
   "cena": {
+   "planos_sombra": "p1240_1025 p1580_1118",
+   "bg": "varal_corda",
    "favor_dora": "neutral",
    "favor_iara": "explicando",
-   "planos_sombra": "p1240_1025 p1580_1118",
-   "varal_exposicao": "corda",
-   "bg": "varal_corda"
+   "varal_exposicao": "corda"
   },
   "percurso": "favores-b"
  },
@@ -2884,11 +2894,11 @@
   "quem": null,
   "fala": null,
   "cena": {
+   "planos_sombra": "p1240_1025 p1580_1118",
+   "bg": "varal_corda",
    "favor_dora": "neutral",
    "favor_iara": "reacao",
-   "planos_sombra": "p1240_1025 p1580_1118",
-   "varal_exposicao": "corda",
-   "bg": "varal_corda"
+   "varal_exposicao": "corda"
   },
   "percurso": "favores-b"
  },
@@ -2899,11 +2909,11 @@
   "quem": null,
   "fala": "Na linha do abrigo, as três fotos mostram a mesma janela de Iara: a cortina de manhã, a sombra à tarde e, à noite, o reflexo dela no vidro fechado.",
   "cena": {
-   "favor_iara": "alternativo_explicando",
-   "favor_dora": "alternativo_explicando",
    "planos_sombra": "p1145_1048 p1520_1165",
-   "varal_exposicao": "corda",
-   "bg": "varal_corda_noite"
+   "bg": "varal_corda_noite",
+   "favor_dora": "alternativo_explicando",
+   "favor_iara": "alternativo_explicando",
+   "varal_exposicao": "corda"
   },
   "percurso": "favores-b"
  },
@@ -2914,11 +2924,11 @@
   "quem": "Iara",
   "fala": "Achou um canto para a janela da tarde? Na minha parede faz companhia para a janela de verdade.",
   "cena": {
+   "planos_sombra": "p1540_1330",
+   "bg": "favor_aterro_abrigo_exposicao",
    "servico_local": "",
    "favor_iara": "alternativo_neutral",
-   "planos_sombra": "p1540_1330",
-   "varal_exposicao": "",
-   "bg": "favor_aterro_abrigo_exposicao"
+   "varal_exposicao": ""
   },
   "percurso": "favores-b"
  },
@@ -3094,8 +3104,8 @@
   "fala": "Nara, ilustradora, está meio escondida atrás da própria banca, com um caderno dobrado na mão e tinta violeta na unha.",
   "cena": {
    "g3_objeto": "",
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "favor_galeria_corredor"
   },
   "percurso": "favores-b"
@@ -3108,8 +3118,8 @@
   "fala": null,
   "cena": {
    "g3_objeto": "",
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "favor_galeria_corredor"
   },
   "percurso": "favores-b"
@@ -3135,8 +3145,8 @@
   "fala": null,
   "cena": {
    "g3_objeto": "",
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "favor_galeria_corredor"
   },
   "percurso": "favores-b"
@@ -3148,11 +3158,11 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "servico_local": "",
-   "favor_pessoa": "",
    "g3_objeto": "",
+   "favor_pessoa": "",
+   "bg": "favor_galeria_corredor",
    "vn_emotes": "",
-   "bg": "favor_galeria_corredor"
+   "servico_local": ""
   },
   "percurso": "favores-b"
  },
@@ -3163,11 +3173,11 @@
   "quem": "Nara",
   "fala": "Acrescentei. Agora a página diz que tem continuação, e a última continua no caderno.",
   "cena": {
-   "servico_local": "",
-   "g3_objeto_b": "",
-   "favor_pessoa": "",
    "g3_objeto": "",
-   "bg": "favor_galeria_corredor"
+   "favor_pessoa": "",
+   "bg": "favor_galeria_corredor",
+   "servico_local": "",
+   "g3_objeto_b": ""
   },
   "percurso": "favores-b"
  },
@@ -3178,10 +3188,10 @@
   "quem": null,
   "fala": "No balcão da Galeria Estação, o telefone toca. Sérgio, que conserta e vende peças usadas, tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.",
   "cena": {
-   "favor_pessoa": "",
    "servico_local": "",
-   "cenario_meio": "",
-   "bg": "favor_galeria_balcao_g3"
+   "favor_pessoa": "",
+   "bg": "favor_galeria_balcao_g3",
+   "cenario_meio": ""
   },
   "percurso": "favores-b"
  },
@@ -3192,12 +3202,12 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "servico_local": "",
+   "g3_objeto": "",
    "cenario_meio": "",
    "favor_pessoa": "",
-   "g3_objeto": "",
+   "bg": "favor_galeria_balcao_g3",
    "vn_emotes": "",
-   "bg": "favor_galeria_balcao_g3"
+   "servico_local": ""
   },
   "percurso": "favores-b"
  },
@@ -3208,12 +3218,12 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "servico_local": "",
+   "g3_objeto": "",
    "cenario_meio": "",
    "favor_pessoa": "",
-   "g3_objeto": "",
+   "bg": "favor_galeria_balcao_g3",
    "vn_emotes": "",
-   "bg": "favor_galeria_balcao_g3"
+   "servico_local": ""
   },
   "percurso": "favores-b"
  },
@@ -3224,12 +3234,12 @@
   "quem": "Sérgio",
   "fala": "A caixa continua na abertura. A luminária foi para ‘Peças que passaram por aqui’.",
   "cena": {
-   "servico_local": "",
    "cenario_meio": "",
    "favor_pessoa": "",
-   "catalogo_expositor": "",
+   "bg": "favor_galeria_balcao_g3",
    "vn_emotes": "",
-   "bg": "favor_galeria_balcao_g3"
+   "servico_local": "",
+   "catalogo_expositor": ""
   },
   "percurso": "favores-b"
  },
@@ -3240,11 +3250,11 @@
   "quem": null,
   "fala": "Na caixa, a descrição nova diz ‘risco pequeno’. Você pergunta: pequeno quanto?",
   "cena": {
-   "servico_local": "",
    "cenario_meio": "",
-   "catalogo_expositor": "",
+   "bg": "favor_galeria_balcao_g3",
    "vn_emotes": "",
-   "bg": "favor_galeria_balcao_g3"
+   "servico_local": "",
+   "catalogo_expositor": ""
   },
   "percurso": "favores-b"
  },
@@ -3255,8 +3265,8 @@
   "quem": "Sérgio",
   "fala": "Reservei a bancada. Hoje vamos experimentar uma dobradiça de demonstração; as ferramentas ficam aqui.",
   "cena": {
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "favor_galeria_oficina_g3"
   },
   "percurso": "favores-b"
@@ -3268,8 +3278,8 @@
   "quem": null,
   "fala": "Na recepção da academia Passo Livre, Antônio, que conduz o grupo da turma aberta, muda uma tachinha de lugar. A folha do mural fica ainda mais torta.",
   "cena": {
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "favor_academia_recepcao_tarde",
    "g3_movel": ""
   },
@@ -3282,8 +3292,8 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "favor_academia_recepcao_tarde"
   },
   "percurso": "favores-b"
@@ -3307,8 +3317,8 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "favor_pessoa": "",
    "servico_local": "",
+   "favor_pessoa": "",
    "bg": "favor_academia_recepcao_tarde"
   },
   "percurso": "favores-b"
@@ -3320,10 +3330,10 @@
   "quem": null,
   "fala": "Antônio está sentado no banco com um pote e uma colher pequena demais. Levanta o pote como cumprimento.",
   "cena": {
-   "favor_pessoa": "",
    "servico_local": "",
-   "bg": "favor_academia_recepcao_tarde",
-   "favor_banco": ""
+   "favor_banco": "",
+   "favor_pessoa": "",
+   "bg": "favor_academia_recepcao_tarde"
   },
   "percurso": "favores-b"
  },
@@ -3334,23 +3344,22 @@
   "quem": "Antônio",
   "fala": "Que bom que você veio, Ana. Pode deixar a mochila no gancho. Este horário é para você conhecer o grupo.",
   "cena": {
-   "g3_grupo": "academia",
-   "favor_pessoa": "",
    "servico_local": "",
-   "bg": "favor_academia_estudio_noite"
+   "favor_pessoa": "",
+   "bg": "favor_academia_estudio_noite",
+   "g3_grupo": "academia"
   },
   "percurso": "favores-b"
  },
  "favor-voluntariado-1": {
   "arquivo": "game/story/favores/13_voluntariado.rpy",
-  "linha": 15,
+  "linha": 14,
   "hora": "13:20",
   "quem": null,
   "fala": "Pela janela da sala comunitária do Centro Pontes, o começo da ladeira e um varal de casa. Uma pessoa devolve lápis, agradece e segue.",
   "cena": {
-   "favor_pessoa": "",
-   "bg": "favor_pontes_sala_janela",
-   "servico_local": ""
+   "servico_local": "",
+   "bg": "favor_pontes_sala_janela"
   },
   "percurso": "favores-c"
  },
@@ -3362,8 +3371,8 @@
   "fala": null,
   "cena": {
    "favor_pessoa": "",
-   "bg": "favor_pontes_sala_janela",
-   "servico_local": ""
+   "servico_local": "",
+   "bg": "favor_pontes_sala_janela"
   },
   "percurso": "favores-c"
  },
@@ -3374,8 +3383,8 @@
   "quem": null,
   "fala": "Ela retira a fita do cartão vazio e o vira para usar como rascunho.",
   "cena": {
-   "bg": "favor_pontes_sala_janela",
-   "servico_local": ""
+   "servico_local": "",
+   "bg": "favor_pontes_sala_janela"
   },
   "percurso": "favores-c"
  },
@@ -3387,8 +3396,8 @@
   "fala": null,
   "cena": {
    "favor_pessoa": "",
-   "bg": "favor_pontes_sala_janela",
-   "servico_local": ""
+   "servico_local": "",
+   "bg": "favor_pontes_sala_janela"
   },
   "percurso": "favores-c"
  },
@@ -3400,8 +3409,8 @@
   "fala": null,
   "cena": {
    "favor_pessoa": "",
-   "bg": "favor_pontes_sala_janela",
-   "servico_local": ""
+   "servico_local": "",
+   "bg": "favor_pontes_sala_janela"
   },
   "percurso": "favores-c"
  },
@@ -3413,8 +3422,8 @@
   "fala": "Esta sala está reservada para a gente agora. Continuo no centro durante a sessão. A chave volta ao balcão antes da saída.",
   "cena": {
    "favor_pessoa": "",
-   "bg": "favor_pontes_sala_fazer",
-   "servico_local": ""
+   "servico_local": "",
+   "bg": "favor_pontes_sala_fazer"
   },
   "percurso": "favores-c"
  },
@@ -3426,9 +3435,9 @@
   "fala": "No plantão do Pátio Animal, Bento endireita os folhetos. Pingo, seu cão caramelo, dorme fora da passagem. Uma orelha se mexe quando a cadeira range.",
   "cena": {
    "favor_pessoa": "",
+   "bg": "animais_sala",
    "favor_animal": "pingo_deitado",
-   "cenario_meio": "",
-   "bg": "animais_sala"
+   "cenario_meio": ""
   },
   "percurso": "favores-c"
  },
@@ -3440,9 +3449,9 @@
   "fala": null,
   "cena": {
    "favor_pessoa": "",
+   "bg": "animais_sala",
    "favor_animal": "pingo_deitado",
-   "cenario_meio": "",
-   "bg": "animais_sala"
+   "cenario_meio": ""
   },
   "percurso": "favores-c"
  },
@@ -3453,8 +3462,8 @@
   "quem": null,
   "fala": "Pingo estica a pata. Bento recua a cadeira para deixar espaço e só então continua.",
   "cena": {
-   "cenario_meio": "",
-   "bg": "animais_sala"
+   "bg": "animais_sala",
+   "cenario_meio": ""
   },
   "percurso": "favores-c"
  },
@@ -3466,29 +3475,29 @@
   "fala": null,
   "cena": {
    "favor_pessoa": "",
+   "bg": "animais_sala",
    "favor_animal": "pingo_deitado",
-   "cenario_meio": "",
-   "bg": "animais_sala"
+   "cenario_meio": ""
   },
   "percurso": "favores-c"
  },
  "favor-animais-5": {
   "arquivo": "game/story/favores/14_animais.rpy",
-  "linha": 74,
+  "linha": 75,
   "hora": "14:05",
   "quem": null,
   "fala": null,
   "cena": {
    "favor_pessoa": "",
+   "bg": "animais_sala",
    "favor_animal": "pingo_deitado",
-   "cenario_meio": "",
-   "bg": "animais_sala"
+   "cenario_meio": ""
   },
   "percurso": "favores-c"
  },
  "favor-animais-6": {
   "arquivo": "game/story/favores/14_animais.rpy",
-  "linha": 145,
+  "linha": 147,
   "hora": "17:15",
   "quem": null,
   "fala": "Pingo para no mesmo canto duas vezes. Bento espera antes de seguir.",
@@ -3672,8 +3681,8 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "favor_animal": "pingo_deitado",
    "servico_local": "",
+   "favor_animal": "pingo_deitado",
    "bg": "favor_pontes_entrada_noite",
    "joice": "quadro_positive"
   },
@@ -3721,10 +3730,10 @@
   "fala": "Cento e oitenta.",
   "cena": {
    "favor_animal": "pingo_deitado",
-   "joice": "quadro_neutral",
+   "bg": "favor_pontes_entrada_noite",
    "servico_local": "",
    "favor_pessoa": "",
-   "bg": "favor_pontes_entrada_noite"
+   "joice": "quadro_neutral"
   },
   "percurso": "favores-i"
  },
@@ -4097,9 +4106,9 @@
   "quem": "Emily",
   "fala": "Olá! Você deve ser Ana, certo? Que bom ter você no nosso time!",
   "cena": {
-   "cena_olhar_adereco": "",
    "developer_requirements": "recepcao",
-   "bg": "escritorio_interior_tarde"
+   "bg": "escritorio_interior_tarde",
+   "cena_olhar_adereco": ""
   },
   "percurso": "saude"
  },
@@ -4110,10 +4119,10 @@
   "quem": "César",
   "fala": "Oi! Que bom ter você aqui! Sou apaixonado por desafios de teste e validação. Não se assuste se me ver codando e automatizando até o café!",
   "cena": {
-   "cena_olhar_adereco": "",
-   "developer_test": "enthusiastic",
    "developer_requirements": "enthusiastic",
-   "bg": "escritorio_interior_tarde"
+   "bg": "escritorio_interior_tarde",
+   "developer_test": "enthusiastic",
+   "cena_olhar_adereco": ""
   },
   "percurso": "saude"
  },
@@ -4124,9 +4133,9 @@
   "quem": "Emily",
   "fala": "Aqui, Heitor, responsável pela arquitetura do sistema e banco de dados.",
   "cena": {
-   "cena_olhar_adereco": "",
    "developer_project": "serious",
-   "bg": "escritorio_interior_tarde"
+   "bg": "escritorio_interior_tarde",
+   "cena_olhar_adereco": ""
   },
   "percurso": "saude"
  },
@@ -4137,9 +4146,9 @@
   "quem": "Daiana",
   "fala": "Oi! Testes, documentação, requisitos... Se quiser conversar sobre qualidade ou aprender algo novo, pode me procurar!",
   "cena": {
-   "cena_olhar_adereco": "",
    "developer_requirements": "neutral",
    "bg": "escritorio_interior_tarde",
+   "cena_olhar_adereco": "",
    "developer_quality": "positive"
   },
   "percurso": "saude"
@@ -4151,10 +4160,10 @@
   "quem": "Lucas",
   "fala": "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama. Quero ver se dá pra testar aqui!",
   "cena": {
-   "cena_olhar_adereco": "",
    "developer_ai": "positive",
    "developer_requirements": "neutral",
-   "bg": "escritorio_interior_tarde"
+   "bg": "escritorio_interior_tarde",
+   "cena_olhar_adereco": ""
   },
   "percurso": "saude"
  },
@@ -4165,8 +4174,8 @@
   "quem": null,
   "fala": "Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto.",
   "cena": {
-   "polo_pauta": "",
-   "bg": "sala_reunioes_tarde"
+   "bg": "sala_reunioes_tarde",
+   "polo_pauta": ""
   },
   "percurso": "saude"
  },
@@ -4190,9 +4199,9 @@
   "quem": null,
   "fala": "Você deseja perguntar algo?",
   "cena": {
+   "developer_management": "mesa thinking",
    "developer_requirements": "enthusiastic",
-   "bg": "sala_reunioes_mesa_tarde",
-   "developer_management": "mesa thinking"
+   "bg": "sala_reunioes_mesa_tarde"
   },
   "percurso": "saude"
  },
@@ -4229,9 +4238,9 @@
   "quem": "Robert",
   "fala": "Pois é. Ninguém mexe nela. E toda semana alguém usa a mesma palavra com sentido diferente.",
   "cena": {
-   "servico_local": "",
+   "developer_management": "serious",
    "bg": "sala_reunioes_mesa_tarde",
-   "developer_management": "serious"
+   "servico_local": ""
   },
   "percurso": "saude"
  },
@@ -4334,8 +4343,8 @@
   "cena": {
    "planos_sombra": "p540_1304",
    "developer_requirements": "thinking",
-   "vn_emotes": "",
-   "bg": "escritorio_interior_manha_ocupado"
+   "bg": "escritorio_interior_manha_ocupado",
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -4348,8 +4357,8 @@
   "cena": {
    "planos_sombra": "p540_1304",
    "developer_requirements": "thinking",
-   "vn_emotes": "",
-   "bg": "escritorio_interior_manha_ocupado"
+   "bg": "escritorio_interior_manha_ocupado",
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -4362,8 +4371,8 @@
   "cena": {
    "planos_sombra": "p540_1304",
    "developer_requirements": "thinking",
-   "vn_emotes": "",
-   "bg": "escritorio_interior_manha_ocupado"
+   "bg": "escritorio_interior_manha_ocupado",
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -4387,8 +4396,8 @@
   "quem": null,
   "fala": "No Instituto, uma secretária leva você e Emily até a sala das médicas: estantes cheias de pastas, duas mesas cobertas de papéis e uma janela que dá para o jardim.",
   "cena": {
-   "saude_entrevista": "",
-   "bg": "escritorio_medica"
+   "bg": "escritorio_medica",
+   "saude_entrevista": ""
   },
   "percurso": "saude"
  },
@@ -4399,10 +4408,10 @@
   "quem": "Emily",
   "fala": "Doutoras, quero apresentar Ana, que acabou de entrar na nossa equipe de desenvolvimento. Hoje a ideia é ouvir vocês.",
   "cena": {
-   "doutora_1": "mesa neutral",
-   "doutora_2": "mesa neutral",
+   "bg": "escritorio_medica_mesa",
    "developer_requirements": "entrevista neutral",
-   "bg": "escritorio_medica_mesa"
+   "doutora_2": "mesa neutral",
+   "doutora_1": "mesa neutral"
   },
   "percurso": "saude"
  },
@@ -4413,10 +4422,10 @@
   "quem": null,
   "fala": "Como você começa a entrevista?",
   "cena": {
-   "doutora_1": "mesa neutral",
-   "doutora_2": "mesa neutral",
+   "bg": "escritorio_medica_mesa",
    "developer_requirements": "entrevista neutral",
-   "bg": "escritorio_medica_mesa"
+   "doutora_2": "mesa neutral",
+   "doutora_1": "mesa neutral"
   },
   "percurso": "saude"
  },
@@ -4427,10 +4436,10 @@
   "quem": "Dra. Nathalia",
   "fala": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
   "cena": {
-   "doutora_1": "mesa neutral",
-   "doutora_2": "mesa neutral",
+   "bg": "escritorio_medica_mesa",
    "developer_requirements": "entrevista thinking",
-   "bg": "escritorio_medica_mesa"
+   "doutora_2": "mesa neutral",
+   "doutora_1": "mesa neutral"
   },
   "percurso": "saude"
  },
@@ -4441,11 +4450,11 @@
   "quem": null,
   "fala": "Sua opinião pode influenciar o foco dos requisitos.",
   "cena": {
-   "vn_emotes": "",
-   "doutora_1": "mesa neutral",
+   "bg": "escritorio_medica_mesa",
    "doutora_2": "mesa neutral",
+   "doutora_1": "mesa neutral",
    "developer_requirements": "entrevista thinking",
-   "bg": "escritorio_medica_mesa"
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -4456,11 +4465,11 @@
   "quem": null,
   "fala": "O que fazer com a palavra \"prático\"?",
   "cena": {
-   "vn_emotes": "",
-   "doutora_1": "mesa neutral",
+   "bg": "escritorio_medica_mesa",
    "doutora_2": "mesa neutral",
+   "doutora_1": "mesa neutral",
    "developer_requirements": "entrevista enthusiastic",
-   "bg": "escritorio_medica_mesa"
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -4471,11 +4480,11 @@
   "quem": "Dra. Nathalia",
   "fala": "Exatamente! Pode contar comigo também, Ana. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
   "cena": {
-   "vn_emotes": "",
-   "doutora_1": "neutral",
+   "bg": "escritorio_medica_mesa",
    "doutora_2": "positive",
+   "doutora_1": "neutral",
    "developer_requirements": "entrevista enthusiastic",
-   "bg": "escritorio_medica_mesa"
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -4539,11 +4548,11 @@
   "quem": null,
   "fala": "3 de 3 · Como você classifica esse item?",
   "cena": {
-   "developer_requirements": "neutral",
-   "vn_emotes": "",
-   "developer_quality": "thinking",
    "planos_sombra": "p850_1288 p1590_1496",
-   "bg": "escritorio_tarde_quadro"
+   "bg": "escritorio_tarde_quadro",
+   "developer_quality": "thinking",
+   "developer_requirements": "neutral",
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -4554,11 +4563,11 @@
   "quem": null,
   "fala": "Vocês riem juntos ao perceber que a lista de requisitos só cresce, mas a equipe está animada com o progresso.",
   "cena": {
-   "developer_requirements": "enthusiastic",
-   "vn_emotes": "",
-   "developer_quality": "thinking",
    "planos_sombra": "p850_1288 p1590_1496",
-   "bg": "escritorio_tarde_quadro"
+   "bg": "escritorio_tarde_quadro",
+   "developer_quality": "thinking",
+   "developer_requirements": "enthusiastic",
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -4580,9 +4589,9 @@
   "quem": "Joseph",
   "fala": "Ei, Ana, vem sentar com a gente! Precisamos de um intervalo para recarregar as ideias.",
   "cena": {
+   "bg": "empresa_cafe_tarde",
    "developer_test": "enthusiastic",
-   "developer_coding": "neutral",
-   "bg": "empresa_cafe_tarde"
+   "developer_coding": "neutral"
   },
   "percurso": "saude"
  },
@@ -4594,8 +4603,8 @@
   "fala": "Sobre o que você quer conversar?",
   "cena": {
    "developer_test": "cafe enthusiastic",
-   "developer_coding": "cafe neutral",
-   "bg": "empresa_cafe_tarde_balcao"
+   "bg": "empresa_cafe_tarde_balcao",
+   "developer_coding": "cafe neutral"
   },
   "percurso": "saude"
  },
@@ -4607,8 +4616,8 @@
   "fala": "Aliás, Ana, você prefere testar seu próprio código ou acha melhor outra pessoa revisar?",
   "cena": {
    "developer_test": "cafe thinking",
-   "developer_coding": "cafe serious",
-   "bg": "empresa_cafe_tarde_balcao"
+   "bg": "empresa_cafe_tarde_balcao",
+   "developer_coding": "cafe serious"
   },
   "percurso": "saude"
  },
@@ -4619,10 +4628,10 @@
   "quem": "Lucas",
   "fala": "Falando em crescer, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!",
   "cena": {
-   "developer_test": "cafe thinking",
    "developer_ai": "cafe positive",
-   "developer_coding": "cafe neutral",
-   "bg": "empresa_cafe_tarde_balcao"
+   "developer_test": "cafe thinking",
+   "bg": "empresa_cafe_tarde_balcao",
+   "developer_coding": "cafe neutral"
   },
   "percurso": "saude"
  },
@@ -4644,8 +4653,8 @@
   "quem": null,
   "fala": "Na volta, você relembrou as conversas com as profissionais e os pontos levantados na entrevista.",
   "cena": {
-   "servico_local": "",
-   "bg": "fachada_instituto_noite"
+   "bg": "fachada_instituto_noite",
+   "servico_local": ""
   },
   "percurso": "saude"
  },
@@ -4656,8 +4665,8 @@
   "quem": null,
   "fala": "A sala de espera do ambulatório tem cadeiras azuis, um bebedouro e uma televisão sem som. Você se senta perto do balcão da recepção, com o caderno no colo.",
   "cena": {
-   "servico_local": "",
-   "bg": ""
+   "bg": "",
+   "servico_local": ""
   },
   "percurso": "saude"
  },
@@ -4668,9 +4677,9 @@
   "quem": "Sônia",
   "fala": "Quando dá, eu cadastro no fim do dia. Quando não dá... eles ficam aí. Uns caem atrás da mesa.",
   "cena": {
+   "bg": "",
    "servico_local": "",
-   "saude_npc_recepcao": "",
-   "bg": ""
+   "saude_npc_recepcao": ""
   },
   "percurso": "saude"
  },
@@ -4681,9 +4690,9 @@
   "quem": null,
   "fala": "No caderno, você escreve: 'Paciente sem documento: a recepção anota no papel e o cadastro fica para depois. Três papéis no monitor.' Sem o nome de ninguém.",
   "cena": {
+   "bg": "",
    "servico_local": "",
-   "saude_npc_recepcao": "",
-   "bg": ""
+   "saude_npc_recepcao": ""
   },
   "percurso": "saude"
  },
@@ -4727,8 +4736,8 @@
   "quem": "Emily",
   "fala": "Bom dia, Ana! Que tal começarmos pelos fluxos mais comuns do usuário? Pense em como o profissional de saúde interage com o sistema logo ao chegar para o atendimento.",
   "cena": {
-   "planos_sombra": "p540_1304",
    "developer_requirements": "thinking",
+   "planos_sombra": "p540_1304",
    "bg": "escritorio_interior_manha_ocupado"
   },
   "percurso": "saude"
@@ -4767,8 +4776,8 @@
   "fala": "Durante a pausa, sobre o que você quer conversar com Emily?",
   "cena": {
    "developer_requirements": "mesa neutral",
-   "vn_emotes": "",
-   "bg": "escritorio_manha_bancada"
+   "bg": "escritorio_manha_bancada",
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -4780,8 +4789,8 @@
   "fala": "(mensagem pelo chat) Assim que terminar, me manda esses casos de uso! Vou revisar antes de documentarmos tudo oficialmente. Ah, capriche nos fluxos alternativos e exceções!",
   "cena": {
    "developer_requirements": "mesa serious",
-   "vn_emotes": "",
    "bg": "escritorio_manha_bancada",
+   "vn_emotes": "",
    "developer_quality": "portrait"
   },
   "percurso": "saude"
@@ -4793,9 +4802,9 @@
   "quem": null,
   "fala": "O relógio marca o início da tarde. A equipe se reúne no refeitório para o almoço. As mesas estão cheias de bandejas, risadas e conversas paralelas.",
   "cena": {
-   "cena_olhar_adereco": "",
+   "bg": "refeitorio_tarde_ocupado",
    "servico_local": "",
-   "bg": "refeitorio_tarde_ocupado"
+   "cena_olhar_adereco": ""
   },
   "percurso": "saude"
  },
@@ -4807,8 +4816,8 @@
   "fala": "Sem pressa, Ana. Ainda dá tempo, se aquele relógio da cozinha estiver certo. E confere se a placa fala de pudim!",
   "cena": {
    "cena_olhar_adereco": "",
-   "servico_local": "",
    "bg": "refeitorio_tarde_ocupado",
+   "servico_local": "",
    "developer_quality": "positive"
   },
   "percurso": "saude"
@@ -4820,9 +4829,9 @@
   "quem": null,
   "fala": "Você pode escolher com quem iniciar a conversa:",
   "cena": {
-   "cena_olhar_adereco": "",
+   "bg": "refeitorio_tarde_ocupado",
    "servico_local": "",
-   "bg": "refeitorio_tarde_ocupado"
+   "cena_olhar_adereco": ""
   },
   "percurso": "saude"
  },
@@ -4834,9 +4843,9 @@
   "fala": "Sabia que você ia vir pra cá! Bom ter alguém que gosta de arquitetura no time.",
   "cena": {
    "developer_project": "thinking",
+   "bg": "refeitorio_tarde_perto",
    "servico_local": "",
-   "developer_coding": "serious",
-   "bg": "refeitorio_tarde_perto"
+   "developer_coding": "serious"
   },
   "percurso": "saude"
  },
@@ -4847,11 +4856,11 @@
   "quem": "Daiana",
   "fala": "Desculpa me intrometer, mas se precisarem de checklist de revisão de arquitetura, só avisar!",
   "cena": {
-   "bg": "refeitorio_tarde_perto",
-   "developer_quality": "positive",
    "developer_project": "serious",
+   "bg": "refeitorio_tarde_perto",
    "servico_local": "",
-   "developer_coding": "thinking"
+   "developer_coding": "thinking",
+   "developer_quality": "positive"
   },
   "percurso": "saude"
  },
@@ -4873,8 +4882,8 @@
   "quem": "Emily",
   "fala": "Agora é hora de revisar cada requisito com rigor. Antes de documentar, vamos aplicar uma inspeção: identificar informação ausente, ambígua ou estranha. É isso que separa um requisito robusto de um retrabalho futuro!",
   "cena": {
-   "planos_sombra": "p540_1304",
    "developer_requirements": "thinking",
+   "planos_sombra": "p540_1304",
    "bg": "escritorio_interior_tarde_ocupado"
   },
   "percurso": "saude"
@@ -4886,8 +4895,8 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "planos_sombra": "p850_1288",
    "developer_requirements": "thinking",
+   "planos_sombra": "p850_1288",
    "bg": "escritorio_tarde_quadro"
   },
   "percurso": "saude"
@@ -4973,9 +4982,9 @@
   "quem": null,
   "fala": "A Dra. Nathalia te recebe na porta do consultório, na ala antiga do Instituto.",
   "cena": {
+   "bg": "",
    "doutora_2": "neutral",
-   "servico_local": "",
-   "bg": ""
+   "servico_local": ""
   },
   "percurso": "saude"
  },
@@ -4986,10 +4995,10 @@
   "quem": null,
   "fala": null,
   "cena": {
+   "bg": "",
    "doutora_2": "serious",
    "servico_local": "",
-   "vn_emotes": "",
-   "bg": ""
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -5022,8 +5031,8 @@
   "quem": null,
   "fala": "Na segunda-feira que abre a semana 4, a equipe se reúne no escritório para desenhar a arquitetura do sistema. No quadro branco já aparecem as primeiras caixas.",
   "cena": {
-   "quadro_cena": "",
-   "bg": "escritorio_interior_manha_ocupado"
+   "bg": "escritorio_interior_manha_ocupado",
+   "quadro_cena": ""
   },
   "percurso": "saude"
  },
@@ -5034,12 +5043,12 @@
   "quem": null,
   "fala": "A conversa esquenta. No quadro, caixas e setas ligam cadastro, prontuário, escalas e relatórios, enquanto os argumentos se multiplicam.",
   "cena": {
-   "quadro_cena": "",
-   "developer_test": "enthusiastic",
    "developer_project": "serious",
-   "bg": "escritorio_manha_quadro",
    "planos_sombra": "p850_1288 p1080_1106 p1590_1496",
-   "developer_coding": "neutral"
+   "bg": "escritorio_manha_quadro",
+   "developer_coding": "neutral",
+   "quadro_cena": "",
+   "developer_test": "enthusiastic"
   },
   "percurso": "saude"
  },
@@ -5050,13 +5059,13 @@
   "quem": null,
   "fala": "Qual abordagem você sugere?",
   "cena": {
-   "developer_ai": "positive",
-   "quadro_cena": "",
-   "developer_test": "thinking",
    "developer_project": "thinking",
-   "bg": "escritorio_manha_quadro",
    "planos_sombra": "p850_1288 p1080_1106 p1280_1158 p1590_1496",
-   "developer_coding": "serious"
+   "bg": "escritorio_manha_quadro",
+   "developer_ai": "positive",
+   "developer_coding": "serious",
+   "quadro_cena": "",
+   "developer_test": "thinking"
   },
   "percurso": "saude"
  },
@@ -5067,13 +5076,13 @@
   "quem": "Heitor",
   "fala": "E vamos detalhar no banco: índices para CPF, datas de exame e campo ativo para facilitar buscas rápidas. Versionamento de registros é essencial para histórico clínico!",
   "cena": {
-   "developer_ai": "positive",
-   "quadro_cena": "",
-   "developer_test": "confident",
    "developer_project": "thinking",
-   "bg": "escritorio_manha_quadro",
    "planos_sombra": "p850_1288 p1080_1106 p1280_1158 p1590_1496",
-   "developer_coding": "serious"
+   "bg": "escritorio_manha_quadro",
+   "developer_ai": "positive",
+   "developer_coding": "serious",
+   "quadro_cena": "",
+   "developer_test": "confident"
   },
   "percurso": "saude"
  },
@@ -5084,11 +5093,11 @@
   "quem": "Dra. Michelle",
   "fala": "Boa tarde, pessoal. Vou ser rápida, que tenho ambulatório daqui a pouco.",
   "cena": {
-   "quadro_cena": "",
-   "doutora_1": "telao neutral",
-   "bg": "escritorio_tarde_quadro",
    "planos_sombra": "p1700_1522",
-   "developer_coding": "serious"
+   "bg": "escritorio_tarde_quadro",
+   "developer_coding": "serious",
+   "doutora_1": "telao neutral",
+   "quadro_cena": ""
   },
   "percurso": "saude"
  },
@@ -5099,10 +5108,10 @@
   "quem": null,
   "fala": "Como você conduz o pedido da Dra. Michelle?",
   "cena": {
-   "doutora_1": "telao serious",
-   "developer_coding": "serious",
+   "bg": "escritorio_tarde_quadro",
    "quadro_cena": "",
-   "bg": "escritorio_tarde_quadro"
+   "developer_coding": "serious",
+   "doutora_1": "telao serious"
   },
   "percurso": "saude"
  },
@@ -5113,10 +5122,10 @@
   "quem": "Joseph",
   "fala": "Com o efeito e a prioridade anotados, a equipe sabe o que está assumindo.",
   "cena": {
-   "doutora_1": "telao serious",
-   "developer_coding": "neutral",
+   "bg": "escritorio_tarde_quadro",
    "quadro_cena": "",
-   "bg": "escritorio_tarde_quadro"
+   "developer_coding": "neutral",
+   "doutora_1": "telao serious"
   },
   "percurso": "saude"
  },
@@ -5177,13 +5186,13 @@
   "quem": "Lucas",
   "fala": "Parabéns, Mateus!",
   "cena": {
-   "developer_ai": "positive",
-   "developer_security": "serious",
-   "developer_test": "enthusiastic",
-   "developer_quality": "positive",
-   "bg": "escritorio_festa_bolo",
    "planos_sombra": "p880_1036 p1100_1036 p1390_1166 p1690_1400",
-   "developer_coding": "positive"
+   "bg": "escritorio_festa_bolo",
+   "developer_security": "serious",
+   "developer_ai": "positive",
+   "developer_coding": "positive",
+   "developer_quality": "positive",
+   "developer_test": "enthusiastic"
   },
   "percurso": "saude"
  },
@@ -5219,9 +5228,9 @@
   "fala": "Vamos revisar nosso cronograma e discutir riscos do projeto. Gerenciar bem o tempo e priorizar as tarefas é tão importante quanto codar.",
   "cena": {
    "planos_sombra": "p850_1288 p1590_1496",
+   "developer_management": "serious",
    "developer_requirements": "thinking",
-   "bg": "escritorio_manha_quadro",
-   "developer_management": "serious"
+   "bg": "escritorio_manha_quadro"
   },
   "percurso": "saude"
  },
@@ -5233,9 +5242,9 @@
   "fala": "Uma mudança desde a reunião de arquitetura: a integração com o Adeus Cigarro entrou no cronograma como investigação na próxima rodada, como combinamos com a Dra. Michelle. Sem data prometida.",
   "cena": {
    "planos_sombra": "p850_1288 p1590_1496",
+   "developer_management": "serious",
    "developer_requirements": "thinking",
-   "bg": "escritorio_manha_quadro",
-   "developer_management": "serious"
+   "bg": "escritorio_manha_quadro"
   },
   "percurso": "saude"
  },
@@ -5247,9 +5256,9 @@
   "fala": "Como você avalia o progresso do time?",
   "cena": {
    "planos_sombra": "p850_1288 p1590_1496",
+   "developer_management": "thinking",
    "developer_requirements": "thinking",
-   "bg": "escritorio_manha_quadro",
-   "developer_management": "thinking"
+   "bg": "escritorio_manha_quadro"
   },
   "percurso": "saude"
  },
@@ -5261,9 +5270,9 @@
   "fala": "Agora vamos ao concreto. Para a primeira entrega, a equipe tem capacidade para dois itens. Só dois.",
   "cena": {
    "planos_sombra": "p730_905 p1290_1340",
+   "developer_management": "serious",
    "developer_requirements": "mesa thinking",
-   "bg": "escritorio_manha_bancada",
-   "developer_management": "serious"
+   "bg": "escritorio_manha_bancada"
   },
   "percurso": "saude"
  },
@@ -5275,9 +5284,9 @@
   "fala": "Isso! As duas vagas foram para o que as doutoras pediram primeiro. Ninguém perde histórico no plantão e a HAD sai pronta.",
   "cena": {
    "planos_sombra": "p730_905 p1290_1340",
+   "developer_management": "serious",
    "developer_requirements": "mesa positive",
-   "bg": "escritorio_manha_bancada",
-   "developer_management": "serious"
+   "bg": "escritorio_manha_bancada"
   },
   "percurso": "saude"
  },
@@ -5337,9 +5346,9 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "developer_test": "mesa enthusiastic",
    "planos_sombra": "p730_905",
-   "bg": "escritorio_tarde_bancada"
+   "bg": "escritorio_tarde_bancada",
+   "developer_test": "mesa enthusiastic"
   },
   "percurso": "saude"
  },
@@ -5350,38 +5359,39 @@
   "quem": null,
   "fala": "Quatro da tarde no ambulatório. A sala de espera está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha.",
   "cena": {
-   "servico_local": "",
-   "bg": ""
+   "bg": "",
+   "servico_local": ""
   },
   "percurso": "saude"
  },
  "saude-scene_17b_resumos_ia-1": {
   "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
-  "linha": 31,
+  "linha": 32,
   "hora": "14:10",
   "quem": "Dra. Nathalia",
   "fala": "(chamada) Posso contar uma coisa e vocês não ficam bravos comigo? Fiz os resumos do grupo de quarta num chat de IA, viu? Catorze, em dez minutos. Eu costumo levar a noite inteira.",
   "cena": {
+   "planos_sombra": "p730_905 p1290_1340",
+   "bg": "escritorio_tarde_bancada",
    "developer_ai": "mesa positive",
    "doutora_2": "portrait",
-   "bg": "escritorio_tarde_bancada",
-   "planos_sombra": "p730_905 p1290_1340",
    "developer_coding": "neutral"
   },
   "percurso": "saude"
  },
  "saude-scene_17b_resumos_ia-2": {
   "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
-  "linha": 38,
+  "linha": 39,
   "hora": "14:10",
   "quem": "Joseph",
   "fala": "Com o nome das pessoas?",
   "cena": {
+   "planos_sombra": "p730_905 p1290_1340",
+   "bg": "escritorio_tarde_bancada",
    "developer_ai": "mesa serious",
    "doutora_2": "portrait",
-   "bg": "escritorio_tarde_bancada",
-   "planos_sombra": "p730_905 p1290_1340",
-   "developer_coding": "serious"
+   "developer_coding": "serious",
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -5392,53 +5402,54 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "developer_coding": "serious",
-   "developer_ai": "mesa serious",
    "planos_sombra": "p730_905 p1290_1340",
-   "bg": "escritorio_tarde_bancada"
+   "bg": "escritorio_tarde_bancada",
+   "developer_ai": "mesa serious",
+   "developer_coding": "serious",
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
  "saude-scene_17b_resumos_ia-4": {
   "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
-  "linha": 128,
+  "linha": 130,
   "hora": "14:10",
   "quem": null,
   "fala": null,
   "cena": {
-   "developer_coding": "neutral",
    "developer_ai": "mesa positive",
    "planos_sombra": "p730_905 p1290_1340",
-   "bg": "escritorio_tarde_bancada"
+   "bg": "escritorio_tarde_bancada",
+   "developer_coding": "neutral"
   },
   "percurso": "saude"
  },
  "saude-scene_17b_resumos_ia-5": {
   "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
-  "linha": 143,
+  "linha": 145,
   "hora": "14:10",
   "quem": "Lucas",
   "fala": "E aí, Ana? O que você diz para ela fazer hoje?",
   "cena": {
+   "planos_sombra": "p730_905 p1290_1340",
+   "bg": "escritorio_tarde_bancada",
    "developer_ai": "mesa serious",
    "doutora_2": "portrait",
-   "bg": "escritorio_tarde_bancada",
-   "planos_sombra": "p730_905 p1290_1340",
    "developer_coding": "neutral"
   },
   "percurso": "saude"
  },
  "saude-scene_17b_resumos_ia-6": {
   "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
-  "linha": 78,
+  "linha": 80,
   "hora": "16:20",
   "quem": "Lucas",
   "fala": "Entrou na lista de pedidos futuros. Não muda a entrega deste mês, mas agora está escrito.",
   "cena": {
-   "developer_coding": "neutral",
    "developer_ai": "positive",
    "planos_sombra": "p540_1304 p1120_1222",
-   "bg": "escritorio_interior_tarde_ocupado"
+   "bg": "escritorio_interior_tarde_ocupado",
+   "developer_coding": "neutral"
   },
   "percurso": "saude"
  },
@@ -5462,8 +5473,8 @@
   "cena": {
    "developer_test": "enthusiastic",
    "planos_sombra": "p730_905 p1290_1340",
-   "developer_coding": "mesa serious",
-   "bg": "escritorio_manha_bancada"
+   "bg": "escritorio_manha_bancada",
+   "developer_coding": "mesa serious"
   },
   "percurso": "saude"
  },
@@ -5476,8 +5487,8 @@
   "cena": {
    "developer_test": "confident",
    "planos_sombra": "p730_905 p1290_1340",
-   "developer_coding": "mesa serious",
-   "bg": "escritorio_manha_bancada"
+   "bg": "escritorio_manha_bancada",
+   "developer_coding": "mesa serious"
   },
   "percurso": "saude"
  },
@@ -5490,8 +5501,8 @@
   "cena": {
    "developer_test": "confident",
    "planos_sombra": "p730_905 p1290_1340",
-   "developer_coding": "mesa serious",
-   "bg": "escritorio_manha_bancada"
+   "bg": "escritorio_manha_bancada",
+   "developer_coding": "mesa serious"
   },
   "percurso": "saude"
  },
@@ -5502,8 +5513,8 @@
   "quem": null,
   "fala": "Você atravessa a praça até o Instituto. A Dra. Nathalia tem uma consulta de retorno e deixa você assistir do canto, com a permissão da paciente.",
   "cena": {
-   "servico_local": "",
-   "bg": ""
+   "bg": "",
+   "servico_local": ""
   },
   "percurso": "saude"
  },
@@ -5554,7 +5565,8 @@
   "cena": {
    "developer_security": "serious",
    "planos_sombra": "p1290_1340",
-   "bg": "escritorio_manha_bancada"
+   "bg": "escritorio_manha_bancada",
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -5567,7 +5579,8 @@
   "cena": {
    "developer_security": "serious",
    "planos_sombra": "p1290_1340",
-   "bg": "escritorio_manha_bancada"
+   "bg": "escritorio_manha_bancada",
+   "vn_emotes": ""
   },
   "percurso": "saude"
  },
@@ -5578,8 +5591,8 @@
   "quem": null,
   "fala": "Você atravessa a praça até o Instituto. Na sala das médicas, a Dra. Michelle está debruçada sobre o notebook, com uma pilha de fichas de um lado e um café frio do outro.",
   "cena": {
-   "servico_local": "",
-   "bg": "escritorio_medica_mesa"
+   "bg": "escritorio_medica_mesa",
+   "servico_local": ""
   },
   "percurso": "saude"
  },
@@ -5591,9 +5604,9 @@
   "fala": "Na mesa da equipe, César encara um gráfico que sobe, sobe, sobe e cai a zero sempre no mesmo ponto.",
   "cena": {
    "developer_test": "thinking",
-   "servico_local": "",
    "planos_sombra": "p1120_1222",
-   "bg": "escritorio_interior_tarde_ocupado"
+   "bg": "escritorio_interior_tarde_ocupado",
+   "servico_local": ""
   },
   "percurso": "saude"
  },
@@ -5615,9 +5628,9 @@
   "quem": null,
   "fala": "Documentação está atualizada e fácil de acessar?",
   "cena": {
+   "developer_management": "serious",
    "planos_sombra": "p540_1304",
-   "bg": "escritorio_interior_manha_ocupado",
-   "developer_management": "serious"
+   "bg": "escritorio_interior_manha_ocupado"
   },
   "percurso": "saude"
  },
@@ -5642,8 +5655,8 @@
   "cena": {
    "developer_project": "thinking",
    "planos_sombra": "p730_905 p1290_1340",
-   "developer_coding": "mesa serious",
-   "bg": "escritorio_tarde_bancada"
+   "bg": "escritorio_tarde_bancada",
+   "developer_coding": "mesa serious"
   },
   "percurso": "saude"
  },
@@ -5654,8 +5667,8 @@
   "quem": "Emily",
   "fala": "(no viva-voz) Pode ficar tranquila, Dra. Michelle! A equipe está conferindo tudo, logo estará no ar!",
   "cena": {
-   "developer_project": "thinking",
    "planos_sombra": "p640_1522 p1290_1340",
+   "developer_project": "thinking",
    "developer_requirements": "positive",
    "bg": "escritorio_tarde_bancada"
   },
@@ -5679,13 +5692,14 @@
   "quem": "Robert",
   "fala": "Parabéns, equipe! Deploy concluído. Cliente feliz, usuários protegidos, e aprendizados para a vida toda.",
   "cena": {
-   "developer_ai": "positive",
-   "developer_test": "positive",
-   "developer_quality": "positive",
-   "bg": "escritorio_interior_tarde_ocupado",
    "planos_sombra": "p340_1468 p640_1194 p880_1112 p1110_1167 p1450_1441",
+   "bg": "escritorio_interior_tarde_ocupado",
+   "developer_management": "thinking",
+   "developer_ai": "positive",
    "developer_coding": "neutral",
-   "developer_management": "thinking"
+   "developer_quality": "positive",
+   "vn_emotes": "",
+   "developer_test": "positive"
   },
   "percurso": "saude"
  },
@@ -5707,9 +5721,9 @@
   "quem": "Robert",
   "fala": "Pessoal, caprichem na apresentação. É nossa chance de mostrar o valor do nosso trabalho ao Instituto!",
   "cena": {
+   "developer_management": "serious",
    "planos_sombra": "p540_1304",
-   "bg": "escritorio_interior_manha_ocupado",
-   "developer_management": "serious"
+   "bg": "escritorio_interior_manha_ocupado"
   },
   "percurso": "saude"
  },
@@ -5720,9 +5734,9 @@
   "quem": "Robert",
   "fala": "A apresentação está pronta. Até o almoço, cada um faz o que precisa.",
   "cena": {
+   "developer_management": "serious",
    "planos_sombra": "p540_1304",
-   "bg": "escritorio_interior_manha_ocupado",
-   "developer_management": "serious"
+   "bg": "escritorio_interior_manha_ocupado"
   },
   "percurso": "saude"
  },
@@ -5733,8 +5747,8 @@
   "quem": null,
   "fala": "Você atravessa a praça das palmeiras até o Instituto. Hoje não é dia de entrevista nem de teste: é dia de consulta comum.",
   "cena": {
-   "servico_local": "",
-   "bg": ""
+   "bg": "",
+   "servico_local": ""
   },
   "percurso": "saude"
  },
@@ -5746,9 +5760,9 @@
   "fala": "Emily fecha o notebook quando você chega. Ao lado do teclado há um caderno pequeno, de capa verde.",
   "cena": {
    "planos_sombra": "p540_1304",
-   "servico_local": "",
    "developer_requirements": "neutral",
-   "bg": "escritorio_interior_manha_ocupado"
+   "bg": "escritorio_interior_manha_ocupado",
+   "servico_local": ""
   },
   "percurso": "saude"
  },
@@ -5759,9 +5773,9 @@
   "quem": "Emily",
   "fala": "Agora vai. Hoje à tarde as doutoras vão falar, e você vai querer anotar cada palavra.",
   "cena": {
-   "servico_local": "",
    "developer_requirements": "enthusiastic",
-   "bg": "escritorio_interior_manha_ocupado"
+   "bg": "escritorio_interior_manha_ocupado",
+   "servico_local": ""
   },
   "percurso": "saude"
  },
@@ -5783,10 +5797,10 @@
   "quem": "Otávio",
   "fala": "Prazer, Ana. Cuido da API, da infraestrutura e de tudo que guarda dado de alguém.",
   "cena": {
-   "st_mentora": "neutral",
-   "planos_sombra": "p520_1020 p870_1020",
    "bg": "startup_coworking_aberto",
-   "st_techlead": "neutral"
+   "st_techlead": "neutral",
+   "st_mentora": "neutral",
+   "planos_sombra": "p520_1020 p870_1020"
   },
   "percurso": "startup"
  },
@@ -5797,10 +5811,10 @@
   "quem": "Lorena",
   "fala": "Oi, Ana, prazer. Desculpa a cara, tô no meio de uma avaliação de uma estrela.",
   "cena": {
-   "st_qualidade": "thinking",
-   "cenario_meio": "",
    "bg": "startup_coworking_chegada",
-   "st_mentora": "neutral"
+   "st_mentora": "neutral",
+   "cenario_meio": "",
+   "st_qualidade": "thinking"
   },
   "percurso": "startup"
  },
@@ -5811,11 +5825,11 @@
   "quem": null,
   "fala": "Na tela da esquerda, a lista de outubro: almoço, bandejão, ônibus, café. Cada item com um ícone de categoria. No topo, o total do mês em destaque.",
   "cena": {
-   "st_mentora": "neutral",
-   "st_tela_app": "",
-   "bg": "startup_coworking_chegada",
+   "st_mobile": "thinking",
    "vn_emotes": "",
-   "st_mobile": "thinking"
+   "st_tela_app": "",
+   "st_mentora": "neutral",
+   "bg": "startup_coworking_chegada"
   },
   "percurso": "startup"
  },
@@ -5826,9 +5840,9 @@
   "quem": "Tainá",
   "fala": "Hoje são 800 estudantes no beta. A nota nas lojas está em 3,4.",
   "cena": {
-   "st_mentora": "thinking",
    "bg": "startup_coworking_chegada",
    "vn_emotes": "",
+   "st_mentora": "thinking",
    "st_painel": ""
   },
   "percurso": "startup"
@@ -5840,12 +5854,12 @@
   "quem": "Tainá",
   "fala": "E você, Ana? O que mais chamou sua atenção até agora?",
   "cena": {
-   "st_mentora": "neutral",
-   "bg": "startup_coworking_chegada",
-   "vn_emotes": "",
-   "cenario_meio": "",
    "coworking_conteudo": "",
-   "st_mobile": "neutral"
+   "st_mobile": "neutral",
+   "cenario_meio": "",
+   "vn_emotes": "",
+   "st_mentora": "neutral",
+   "bg": "startup_coworking_chegada"
   },
   "percurso": "startup"
  },
@@ -5867,8 +5881,8 @@
   "quem": "Vinícius",
   "fala": "Pessoal, dois minutos, prometo! Ana, né? Vinícius, CEO. Boas-vindas à revolução do trocado!",
   "cena": {
-   "st_ceo": "neutral",
-   "bg": "casarao_reuniao_dia"
+   "bg": "casarao_reuniao_dia",
+   "st_ceo": "neutral"
   },
   "percurso": "startup"
  },
@@ -5880,8 +5894,8 @@
   "fala": "Esse é o nosso quadro. Cinco colunas: descoberta, pronto para desenvolver, fazendo, revisão e pronto.",
   "cena": {
    "st_kanban": "",
-   "bg": "casarao_reuniao_quadro",
-   "quadro_cena": ""
+   "quadro_cena": "",
+   "bg": "casarao_reuniao_quadro"
   },
   "percurso": "startup"
  },
@@ -5892,11 +5906,11 @@
   "quem": "Otávio",
   "fala": "Deixa eu pôr um pé no freio. Startup tem fama de pular etapa: especificação nunca, teste depois.",
   "cena": {
+   "cenario_meio": "",
+   "quadro_cena": "",
    "st_mentora": "neutral",
    "bg": "casarao_reuniao_quadro",
-   "cenario_meio": "",
-   "st_techlead": "sentado",
-   "quadro_cena": ""
+   "st_techlead": "sentado"
   },
   "percurso": "startup"
  },
@@ -5907,12 +5921,12 @@
   "quem": "Lorena",
   "fala": "E o ciclo só termina quando a gente mede.",
   "cena": {
-   "st_mentora": "neutral",
-   "bg": "casarao_reuniao_quadro",
-   "st_qualidade": "neutral",
    "cenario_meio": "",
-   "st_techlead": "sentado",
-   "quadro_cena": ""
+   "quadro_cena": "",
+   "st_mentora": "neutral",
+   "st_qualidade": "neutral",
+   "bg": "casarao_reuniao_quadro",
+   "st_techlead": "sentado"
   },
   "percurso": "startup"
  },
@@ -5923,12 +5937,12 @@
   "quem": "Tainá",
   "fala": "Para a equipe, o que é um MVP?",
   "cena": {
-   "st_mentora": "neutral",
-   "bg": "casarao_reuniao_quadro",
-   "st_qualidade": "neutral",
    "cenario_meio": "",
-   "st_techlead": "sentado",
-   "quadro_cena": ""
+   "quadro_cena": "",
+   "st_mentora": "neutral",
+   "st_qualidade": "neutral",
+   "bg": "casarao_reuniao_quadro",
+   "st_techlead": "sentado"
   },
   "percurso": "startup"
  },
@@ -5995,8 +6009,8 @@
   "quem": "Rafa",
   "fala": "Por isso eu controlo tudo numa planilha. App nenhum acerta. Na planilha, se der errado, pelo menos o erro é meu.",
   "cena": {
-   "npc_roommate": "retorno_positive",
-   "bg": "cozinha_noite_mesa"
+   "bg": "cozinha_noite_mesa",
+   "npc_roommate": "retorno_positive"
   },
   "percurso": "startup"
  },
@@ -6007,9 +6021,9 @@
   "quem": null,
   "fala": "Segunda-feira, semana 2. O coworking ainda está meio vazio. Tem cheiro de café passado e alguém encostando a bicicleta perto do sofá.",
   "cena": {
-   "st_qualidade": "postit",
+   "bg": "startup_coworking_manha",
    "planos_sombra": "p660_951",
-   "bg": "startup_coworking_manha"
+   "st_qualidade": "postit"
   },
   "percurso": "startup"
  },
@@ -6020,10 +6034,10 @@
   "quem": "Lorena",
   "fala": "Bom dia, Ana! Juntei tudo o que o beta mandou até agora: avaliações da loja e mensagens do suporte. São 37.",
   "cena": {
-   "st_qualidade": "postit",
-   "planos_sombra": "p760_1176",
    "bg": "startup_coworking_parede",
-   "quadro_cena": ""
+   "planos_sombra": "p760_1176",
+   "quadro_cena": "",
+   "st_qualidade": "postit"
   },
   "percurso": "startup"
  },
@@ -6035,10 +6049,10 @@
   "fala": "Cada fonte mostra um pedaço. A avaliação diz o que irritou. A métrica diz quantos foram embora. A conversa diz por quê.",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
+   "quadro_cena": "",
    "st_mentora": "thinking",
-   "bg": "startup_coworking_parede",
    "st_qualidade": "postit",
-   "quadro_cena": ""
+   "bg": "startup_coworking_parede"
   },
   "percurso": "startup"
  },
@@ -6050,10 +6064,10 @@
   "fala": "Oxe! Aconteceu com você também? Então é mais uma evidência. E com horário e lugar, que é o que quase nenhuma avaliação traz.",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
+   "quadro_cena": "",
    "st_mentora": "thinking",
-   "bg": "startup_coworking_parede",
    "st_qualidade": "neutral",
-   "quadro_cena": ""
+   "bg": "startup_coworking_parede"
   },
   "percurso": "startup"
  },
@@ -6064,10 +6078,10 @@
   "quem": null,
   "fala": "Como você prepara o roteiro?",
   "cena": {
-   "st_qualidade": "thinking",
-   "cenario_meio": "",
    "bg": "startup_coworking_chegada",
-   "st_mentora": "sentada"
+   "st_mentora": "sentada",
+   "cenario_meio": "",
+   "st_qualidade": "thinking"
   },
   "percurso": "startup"
  },
@@ -6101,11 +6115,11 @@
   "quem": null,
   "fala": "Vinícius entra logo atrás, terminando uma ligação no fone sem fio.",
   "cena": {
-   "st_mentora": "sentada",
-   "bg": "casarao_reuniao_mesa",
    "st_estudante": "sentada",
    "cenario_meio": "",
-   "st_ceo": "neutral"
+   "st_ceo": "neutral",
+   "st_mentora": "sentada",
+   "bg": "casarao_reuniao_mesa"
   },
   "percurso": "startup"
  },
@@ -6116,11 +6130,11 @@
   "quem": "Bia",
   "fala": "Tipo assim: eu estava no ônibus, voltando do campus. Lancei o almoço, R$ 20, que foi o prato feito do restaurante perto do bloco.",
   "cena": {
-   "st_mentora": "sentada",
-   "bg": "casarao_reuniao_mesa",
    "st_estudante": "sentada",
    "cenario_meio": "",
-   "st_ceo": "neutral"
+   "st_ceo": "neutral",
+   "st_mentora": "sentada",
+   "bg": "casarao_reuniao_mesa"
   },
   "percurso": "startup"
  },
@@ -6131,12 +6145,12 @@
   "quem": "Vinícius",
   "fala": "Concordo que tem que funcionar. Mas, pra mim, fácil de verdade é nem precisar lançar nada!",
   "cena": {
-   "st_mentora": "sentada",
-   "bg": "casarao_reuniao_mesa",
-   "vn_emotes": "",
    "st_estudante": "sentada",
    "cenario_meio": "",
-   "st_ceo": "mesa"
+   "vn_emotes": "",
+   "st_ceo": "mesa",
+   "st_mentora": "sentada",
+   "bg": "casarao_reuniao_mesa"
   },
   "percurso": "startup"
  },
@@ -6147,12 +6161,12 @@
   "quem": null,
   "fala": "Como você conduz a discordância?",
   "cena": {
-   "st_mentora": "sentada",
-   "bg": "casarao_reuniao_mesa",
-   "vn_emotes": "",
    "st_estudante": "sentada",
    "cenario_meio": "",
-   "st_ceo": "mesa"
+   "vn_emotes": "",
+   "st_ceo": "mesa",
+   "st_mentora": "sentada",
+   "bg": "casarao_reuniao_mesa"
   },
   "percurso": "startup"
  },
@@ -6175,10 +6189,10 @@
   "fala": "E tem um motivo prático para separar, Ana. Cada tipo vira um teste diferente.",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
+   "quadro_cena": "",
    "st_mentora": "thinking",
-   "bg": "startup_coworking_parede",
    "st_qualidade": "neutral",
-   "quadro_cena": ""
+   "bg": "startup_coworking_parede"
   },
   "percurso": "startup"
  },
@@ -6190,10 +6204,10 @@
   "fala": "Onde ele entra?",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
+   "quadro_cena": "",
    "st_mentora": "thinking",
-   "bg": "startup_coworking_parede",
    "st_qualidade": "neutral",
-   "quadro_cena": ""
+   "bg": "startup_coworking_parede"
   },
   "percurso": "startup"
  },
@@ -6204,9 +6218,9 @@
   "quem": "Lorena",
   "fala": "Estou lendo suas anotações da entrevista. Estão boas. Só uma coisa aqui me pegou.",
   "cena": {
-   "st_qualidade": "sentada",
+   "bg": "startup_coworking_mesa_tarde",
    "cenario_meio": "",
-   "bg": "startup_coworking_mesa_tarde"
+   "st_qualidade": "sentada"
   },
   "percurso": "startup"
  },
@@ -6217,9 +6231,9 @@
   "quem": "Lorena",
   "fala": "Claro. Eu volto ao que ela contou e escrevo só o que dá para ver acontecendo.",
   "cena": {
-   "st_qualidade": "sentada",
+   "bg": "startup_coworking_mesa_tarde",
    "cenario_meio": "",
-   "bg": "startup_coworking_mesa_tarde"
+   "st_qualidade": "sentada"
   },
   "percurso": "startup"
  },
@@ -6231,10 +6245,10 @@
   "fala": "Olha que bonito. De um lado, o que é necessidade confirmada. Do outro, o que ainda é aposta.",
   "cena": {
    "planos_sombra": "p1080_1176 p1420_1451",
+   "quadro_cena": "",
    "st_mentora": "neutral",
-   "bg": "startup_coworking_parede_tarde",
    "st_qualidade": "positive",
-   "quadro_cena": ""
+   "bg": "startup_coworking_parede_tarde"
   },
   "percurso": "startup"
  },
@@ -6256,9 +6270,9 @@
   "quem": null,
   "fala": "Vocês sentam numa mesinha perto da janela. Três cafés, uma cesta de pão de queijo e um celular de teste que Davi não larga nem aqui.",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "cafe_casarao_mesinha",
+   "cenario_meio": "",
+   "st_qualidade": "sentada",
    "st_mobile": "sentado"
   },
   "percurso": "startup"
@@ -6270,9 +6284,9 @@
   "quem": null,
   "fala": "Sobre o que você puxa conversa?",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "cafe_casarao_mesinha",
+   "cenario_meio": "",
+   "st_qualidade": "sentada",
    "st_mobile": "sentado"
   },
   "percurso": "startup"
@@ -6284,9 +6298,9 @@
   "quem": "Davi",
   "fala": "Pô, foi aos 17. Uma calculadora de nota: você botava as provas e ela dizia quanto faltava para passar.",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "cafe_casarao_mesinha",
+   "cenario_meio": "",
+   "st_qualidade": "sentada",
    "st_mobile": "sentado"
   },
   "percurso": "startup"
@@ -6298,9 +6312,9 @@
   "quem": "Davi",
   "fala": "Outra coisa que aprendi aqui: testo também no celular mais barato da loja. É nele que os engasgos aparecem primeiro.",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "cafe_casarao_mesinha",
+   "cenario_meio": "",
+   "st_qualidade": "sentada",
    "st_mobile": "sentado"
   },
   "percurso": "startup"
@@ -6323,8 +6337,8 @@
   "quem": null,
   "fala": "Ela vai até o balcão da lanchonete e volta com um suco. Na mesa, começa a lançar: R$ 6. Antes de salvar, a amiga empurra uma nota para ela: \"Esse é por minha conta.\"",
   "cena": {
-   "st_estudante": "neutral",
    "bg": "bandejao_universitario_tarde_ocupado",
+   "st_estudante": "neutral",
    "servico_local": ""
   },
   "percurso": "startup"
@@ -6336,10 +6350,10 @@
   "quem": "Bia",
   "fala": "Ah. Nem percebi que fiz isso.",
   "cena": {
-   "st_estudante": "thinking",
-   "st_qualidade": "neutral",
    "bg": "bandejao_universitario_tarde_ocupado",
-   "servico_local": ""
+   "st_estudante": "thinking",
+   "servico_local": "",
+   "st_qualidade": "neutral"
   },
   "percurso": "startup"
  },
@@ -6350,8 +6364,8 @@
   "quem": null,
   "fala": "Chega uma foto: um caderno de papel com capa de flores, cada página dividida em data, gasto e valor. Bandejão, R$ 4,50. Ônibus, R$ 4,30. Xerox, R$ 3.",
   "cena": {
-   "st_estudante": "portrait",
-   "bg": "quarto_noite"
+   "bg": "quarto_noite",
+   "st_estudante": "portrait"
   },
   "percurso": "startup"
  },
@@ -6397,10 +6411,10 @@
   "fala": "E é com eles que eu não invento moda. Bom dia, gente!",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
-   "st_mentora": "neutral",
-   "bg": "startup_coworking_parede",
    "st_mobile": "neutral",
-   "quadro_cena": ""
+   "quadro_cena": "",
+   "st_mentora": "neutral",
+   "bg": "startup_coworking_parede"
   },
   "percurso": "startup"
  },
@@ -6412,11 +6426,11 @@
   "fala": "Qual história vai para o cartão?",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
-   "st_mentora": "thinking",
-   "bg": "startup_coworking_parede",
-   "vn_emotes": "",
    "st_mobile": "neutral",
-   "quadro_cena": ""
+   "vn_emotes": "",
+   "quadro_cena": "",
+   "st_mentora": "thinking",
+   "bg": "startup_coworking_parede"
   },
   "percurso": "startup"
  },
@@ -6427,10 +6441,10 @@
   "quem": null,
   "fala": "Na tela da esquerda, a lista de outubro: total de R$ 100, o almoço de R$ 20, o bandejão, o ônibus, o café.",
   "cena": {
-   "bg": "startup_coworking_janela",
    "st_prototipo": "",
-   "st_mobile": "sentado",
-   "st_mentora": "neutral"
+   "st_mentora": "neutral",
+   "bg": "startup_coworking_janela",
+   "st_mobile": "sentado"
   },
   "percurso": "startup"
  },
@@ -6441,11 +6455,11 @@
   "quem": "Bia",
   "fala": "(mensagem) Égua, ficou bonito! Mas tipo assim: e se eu tocar em Excluir e depois cancelar? Às vezes eu toco errado no ônibus.",
   "cena": {
-   "st_mentora": "neutral",
-   "bg": "startup_coworking_janela",
    "st_estudante": "portrait",
+   "st_mobile": "sentado",
    "cenario_meio": "",
-   "st_mobile": "sentado"
+   "st_mentora": "neutral",
+   "bg": "startup_coworking_janela"
   },
   "percurso": "startup"
  },
@@ -6457,10 +6471,10 @@
   "fala": "Bom trabalho, Ana. Do post-it ao cartão pronto numa manhã.",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
-   "st_mentora": "neutral",
-   "bg": "startup_coworking_parede",
    "st_mobile": "neutral",
-   "quadro_cena": ""
+   "quadro_cena": "",
+   "st_mentora": "neutral",
+   "bg": "startup_coworking_parede"
   },
   "percurso": "startup"
  },
@@ -6484,8 +6498,8 @@
   "fala": "Chegou na hora, Ana! Pega um prato antes que o Davi repita pela terceira vez.",
   "cena": {
    "bg": "copa_casarao_almoco",
-   "cenario_meio": "",
-   "st_mentora": "neutral"
+   "st_mentora": "neutral",
+   "cenario_meio": ""
   },
   "percurso": "startup"
  },
@@ -6496,8 +6510,8 @@
   "quem": null,
   "fala": "Onde você senta?",
   "cena": {
-   "cenario_meio": "",
-   "bg": "copa_casarao_almoco"
+   "bg": "copa_casarao_almoco",
+   "cenario_meio": ""
   },
   "percurso": "startup"
  },
@@ -6508,11 +6522,11 @@
   "quem": "Otávio",
   "fala": "Veja bem: em 2004 eu ajudei a construir um internet banking por SMS. O cliente mandava \"SALDO\" e recebia o saldo de volta.",
   "cena": {
-   "st_mentora": "sentada",
-   "bg": "copa_casarao_mesa",
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "st_mobile": "sentado",
+   "cenario_meio": "",
+   "st_mentora": "sentada",
+   "st_qualidade": "sentada",
+   "bg": "copa_casarao_mesa",
    "st_techlead": "sentado"
   },
   "percurso": "startup"
@@ -6524,13 +6538,13 @@
   "quem": "Vinícius",
   "fala": "Time! Não posso ficar, só vim pegar farofa.",
   "cena": {
-   "st_mentora": "sentada",
-   "bg": "copa_casarao_mesa",
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "st_mobile": "sentado",
-   "st_techlead": "sentado",
-   "st_ceo": "neutral"
+   "cenario_meio": "",
+   "st_ceo": "neutral",
+   "st_mentora": "sentada",
+   "st_qualidade": "sentada",
+   "bg": "copa_casarao_mesa",
+   "st_techlead": "sentado"
   },
   "percurso": "startup"
  },
@@ -6541,11 +6555,11 @@
   "quem": "Lorena",
   "fala": "Primeiro, o total certo. Segundo, gente voltando. Terceiro, aí sim, o fundo.",
   "cena": {
-   "st_mentora": "sentada",
-   "bg": "copa_casarao_mesa",
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "st_mobile": "sentado",
+   "cenario_meio": "",
+   "st_mentora": "sentada",
+   "st_qualidade": "sentada",
+   "bg": "copa_casarao_mesa",
    "st_techlead": "sentado"
   },
   "percurso": "startup"
@@ -6568,10 +6582,10 @@
   "quem": "Lorena",
   "fala": "Checklist curto, quatro perguntas. Primeiro: falta alguma coisa? Segundo: dá para entender de dois jeitos?",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "startup_coworking_mesa_tarde",
-   "st_mentora": "neutral"
+   "st_mentora": "neutral",
+   "cenario_meio": "",
+   "st_qualidade": "sentada"
   },
   "percurso": "startup"
  },
@@ -6582,10 +6596,10 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "startup_coworking_mesa_tarde",
-   "st_mentora": "neutral"
+   "st_mentora": "neutral",
+   "cenario_meio": "",
+   "st_qualidade": "sentada"
   },
   "percurso": "startup"
  },
@@ -6596,11 +6610,11 @@
   "quem": null,
   "fala": "O que há de errado com o RF08 e o RNF02?",
   "cena": {
-   "st_mentora": "neutral",
-   "bg": "startup_coworking_mesa_tarde",
+   "cenario_meio": "",
    "vn_emotes": "",
+   "st_mentora": "neutral",
    "st_qualidade": "sentada",
-   "cenario_meio": ""
+   "bg": "startup_coworking_mesa_tarde"
   },
   "percurso": "startup"
  },
@@ -6611,11 +6625,11 @@
   "quem": "Otávio",
   "fala": "(mensagem) Veja bem: dado que você não guarda não vaza. Marca o RF08 como bloqueado. Semana que vem a gente define finalidade e prazo.",
   "cena": {
-   "st_mentora": "neutral",
-   "bg": "startup_coworking_mesa_tarde",
-   "vn_emotes": "",
-   "st_qualidade": "sentada",
    "cenario_meio": "",
+   "vn_emotes": "",
+   "st_mentora": "neutral",
+   "st_qualidade": "sentada",
+   "bg": "startup_coworking_mesa_tarde",
    "st_techlead": "portrait"
   },
   "percurso": "startup"
@@ -6627,9 +6641,9 @@
   "quem": "Lorena",
   "fala": "Por hoje é isso. Amanhã o Davi recebe uma especificação que dá para testar linha por linha.",
   "cena": {
-   "st_qualidade": "neutral",
+   "bg": "startup_coworking_noite",
    "planos_sombra": "p600_1100",
-   "bg": "startup_coworking_noite"
+   "st_qualidade": "neutral"
   },
   "percurso": "startup"
  },
@@ -6662,8 +6676,8 @@
   "quem": "Lorena",
   "fala": "(mensagem no grupo) Colei o checklist no monitor. Primeiro: falta algo? Segundo: dá para entender de dois jeitos? Terceiro: contradiz outra regra? Quarto: dá para testar?",
   "cena": {
-   "st_qualidade": "portrait",
-   "bg": "quarto_noite_mesa"
+   "bg": "quarto_noite_mesa",
+   "st_qualidade": "portrait"
   },
   "percurso": "startup"
  },
@@ -6697,9 +6711,9 @@
   "quem": "Otávio",
   "fala": "Veja bem. Começa no celular. O app guarda cada lançamento num banco local, dentro do aparelho. Por isso a Bia consegue lançar o bandejão mesmo sem sinal.",
   "cena": {
-   "st_diagrama": "",
    "bg": "startup_coworking_parede",
-   "quadro_cena": ""
+   "quadro_cena": "",
+   "st_diagrama": ""
   },
   "percurso": "startup"
  },
@@ -6711,10 +6725,10 @@
   "fala": "Então, Ana. Como você evitaria o gasto duplicado?",
   "cena": {
    "planos_sombra": "p760_1176 p1420_1451",
-   "bg": "startup_coworking_parede",
    "st_mobile": "thinking",
-   "st_techlead": "serious",
-   "quadro_cena": ""
+   "quadro_cena": "",
+   "bg": "startup_coworking_parede",
+   "st_techlead": "serious"
   },
   "percurso": "startup"
  },
@@ -6725,8 +6739,8 @@
   "quem": "Vinícius",
   "fala": "Time! Acabei de sair da reunião com o fundo. Eles amaram a história da Bia!",
   "cena": {
-   "st_ceo": "neutral",
-   "bg": "startup_coworking_tarde"
+   "bg": "startup_coworking_tarde",
+   "st_ceo": "neutral"
   },
   "percurso": "startup"
  },
@@ -6737,11 +6751,11 @@
   "quem": null,
   "fala": "Como você conduz o pedido do Vinícius?",
   "cena": {
-   "st_mentora": "thinking",
-   "bg": "startup_coworking_mesa_tarde",
-   "cenario_meio": "",
    "st_mobile": "sentado",
-   "st_ceo": "mesa"
+   "cenario_meio": "",
+   "st_ceo": "mesa",
+   "st_mentora": "thinking",
+   "bg": "startup_coworking_mesa_tarde"
   },
   "percurso": "startup"
  },
@@ -6752,11 +6766,11 @@
   "quem": "Tainá",
   "fala": "Fechado. Vou escrever no documento quem pediu, o que foi combinado e por quê. Daqui a um mês ninguém vai lembrar da conversa, mas vai lembrar do registro.",
   "cena": {
-   "st_mentora": "neutral",
-   "bg": "startup_coworking_mesa_tarde",
-   "cenario_meio": "",
    "st_mobile": "sentado",
-   "st_ceo": "neutral"
+   "cenario_meio": "",
+   "st_ceo": "neutral",
+   "st_mentora": "neutral",
+   "bg": "startup_coworking_mesa_tarde"
   },
   "percurso": "startup"
  },
@@ -6778,9 +6792,9 @@
   "quem": "Vinícius",
   "fala": "Mil! Mil estudantes, gente! Três meses atrás eram oitenta, e metade era primo de alguém aqui.",
   "cena": {
-   "st_ceo": "neutral",
+   "bg": "startup_terraco_noite",
    "planos_sombra": "p640_1374",
-   "bg": "startup_terraco_noite"
+   "st_ceo": "neutral"
   },
   "percurso": "startup"
  },
@@ -6792,12 +6806,12 @@
   "fala": "Tô feliz, juro. Mas mil cadastros não quer dizer mil pessoas usando. Cadê a evidência de que elas voltam?",
   "cena": {
    "planos_sombra": "p760_1354 p1330_1444 p1590_902 p1790_868",
-   "bg": "startup_terraco_mureta",
-   "vn_emotes": "",
-   "st_qualidade": "thinking",
    "st_mobile": "neutral",
-   "st_techlead": "mureta",
-   "st_ceo": "neutral"
+   "vn_emotes": "",
+   "st_ceo": "neutral",
+   "st_qualidade": "thinking",
+   "bg": "startup_terraco_mureta",
+   "st_techlead": "mureta"
   },
   "percurso": "startup"
  },
@@ -6808,9 +6822,9 @@
   "quem": null,
   "fala": "O que você diz no brinde?",
   "cena": {
-   "st_ceo": "neutral",
+   "bg": "startup_terraco_noite",
    "planos_sombra": "p640_1374",
-   "bg": "startup_terraco_noite"
+   "st_ceo": "neutral"
   },
   "percurso": "startup"
  },
@@ -6821,9 +6835,9 @@
   "quem": "Otávio",
   "fala": "Startup cansa, viu. Dá vontade de provar alguma coisa virando a noite.",
   "cena": {
-   "planos_sombra": "p760_1354",
    "bg": "startup_terraco_mureta",
-   "st_techlead": "mureta"
+   "st_techlead": "mureta",
+   "planos_sombra": "p760_1354"
   },
   "percurso": "startup"
  },
@@ -6846,8 +6860,8 @@
   "quem": "Tainá",
   "fala": "A importação ficou como investigação, como combinamos: não ocupa vaga. O protótipo do consentimento é coisa de uma tarde.",
   "cena": {
-   "cenario_meio": "",
-   "bg": "casarao_reuniao_quadro"
+   "bg": "casarao_reuniao_quadro",
+   "cenario_meio": ""
   },
   "percurso": "startup"
  },
@@ -6858,10 +6872,10 @@
   "quem": null,
   "fala": null,
   "cena": {
-   "cenario_meio": "",
    "bg": "casarao_reuniao_quadro",
-   "st_mobile": "neutral",
-   "st_mentora": "neutral"
+   "st_mentora": "neutral",
+   "cenario_meio": "",
+   "st_mobile": "neutral"
   },
   "percurso": "startup"
  },
@@ -6884,10 +6898,10 @@
   "quem": null,
   "fala": "Que métrica Vinícius deve mostrar no demo day?",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "casarao_reuniao_mesa",
-   "st_ceo": "mesa"
+   "cenario_meio": "",
+   "st_ceo": "mesa",
+   "st_qualidade": "sentada"
   },
   "percurso": "startup"
  },
@@ -6898,10 +6912,10 @@
   "quem": null,
   "fala": "Como você responde à Tainá?",
   "cena": {
-   "cenario_meio": "",
    "bg": "startup_coworking_mesa_tarde",
+   "st_mentora": "sentada",
    "coworking_conteudo": "",
-   "st_mentora": "sentada"
+   "cenario_meio": ""
   },
   "percurso": "startup"
  },
@@ -6923,8 +6937,8 @@
   "quem": null,
   "fala": "Na tela da esquerda, a lista do mês: total de R$ 100,00 e o almoço de R$ 20,00 no topo. Na da direita, a caixa que pergunta \"Excluir Almoço, R$ 20,00?\", com os botões Cancelar e Excluir.",
   "cena": {
-   "tela_app": "",
-   "bg": "startup_coworking_janela"
+   "bg": "startup_coworking_janela",
+   "tela_app": ""
   },
   "percurso": "startup"
  },
@@ -6935,10 +6949,10 @@
   "quem": null,
   "fala": "Como você implementa o cartão?",
   "cena": {
-   "cenario_meio": "",
    "bg": "startup_coworking_janela",
-   "st_mobile": "sentado",
-   "st_techlead": "thinking"
+   "st_techlead": "thinking",
+   "cenario_meio": "",
+   "st_mobile": "sentado"
   },
   "percurso": "startup"
  },
@@ -6962,10 +6976,10 @@
   "quem": "Davi",
   "fala": "Seu PR tá na minha fila. Mas antes: abri o meu, da fila de sincronização. Cada lançamento sai do celular com um id único, e o servidor ignora repetição.",
   "cena": {
-   "cenario_meio": "",
    "bg": "startup_coworking_janela_tarde",
-   "st_mobile": "sentado",
-   "st_techlead": "neutral"
+   "st_techlead": "neutral",
+   "cenario_meio": "",
+   "st_mobile": "sentado"
   },
   "percurso": "startup"
  },
@@ -6976,10 +6990,10 @@
   "quem": null,
   "fala": "Que comentário você deixa no PR do Davi?",
   "cena": {
-   "cenario_meio": "",
    "bg": "startup_coworking_janela_tarde",
-   "st_mobile": "sentado",
-   "st_techlead": "thinking"
+   "st_techlead": "thinking",
+   "cenario_meio": "",
+   "st_mobile": "sentado"
   },
   "percurso": "startup"
  },
@@ -6990,8 +7004,8 @@
   "quem": "Lorena",
   "fala": "Cheguei! Tava no primeiro teste de usabilidade com os calouros. O segundo é sexta, e tem cadeira para você.",
   "cena": {
-   "st_qualidade": "neutral",
-   "bg": "startup_coworking_tarde"
+   "bg": "startup_coworking_tarde",
+   "st_qualidade": "neutral"
   },
   "percurso": "startup"
  },
@@ -7002,10 +7016,10 @@
   "quem": "Lorena",
   "fala": "Excluí o almoço de R$ 20 com a rede lenta: o total foi para R$ 80. Toquei em Excluir e cancelei: o almoço ficou e o total ficou em R$ 100.",
   "cena": {
-   "bg": "startup_coworking_mesa_noite",
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "st_mobile": "sentado",
+   "cenario_meio": "",
+   "st_qualidade": "sentada",
+   "bg": "startup_coworking_mesa_noite",
    "st_techlead": "neutral"
   },
   "percurso": "startup"
@@ -7017,79 +7031,82 @@
   "quem": "Vinícius",
   "fala": "Duas noites, meu! Eu descrevia, a IA escrevia, eu testava. O nome é \"Caiu?\". Ele avisa quando a bolsa cai na conta.",
   "cena": {
-   "cenario_meio": "",
-   "bg": "startup_coworking_janela"
+   "bg": "startup_coworking_janela",
+   "cenario_meio": ""
   },
   "percurso": "startup"
  },
  "startup-st_16b_duas_noites-2": {
   "arquivo": "game/story/rota_startup/st_16b_duas_noites.rpy",
-  "linha": 59,
+  "linha": 60,
   "hora": "14:00",
   "quem": "Davi",
   "fala": "Aqui, ó. O dela e o de todo mundo. É só apertar em \"Quem se inscreveu\".",
   "cena": {
-   "st_ceo": "notebook",
+   "st_mobile": "sentado",
    "cenario_meio": "",
-   "bg": "startup_coworking_janela",
-   "st_mobile": "sentado"
+   "vn_emotes": "",
+   "st_ceo": "notebook",
+   "bg": "startup_coworking_janela"
   },
   "percurso": "startup"
  },
  "startup-st_16b_duas_noites-3": {
   "arquivo": "game/story/rota_startup/st_16b_duas_noites.rpy",
-  "linha": 68,
+  "linha": 69,
   "hora": "14:00",
   "quem": null,
   "fala": "Vinícius olha o número no alto da tela. São duzentos e doze inscritos.",
   "cena": {
-   "bg": "startup_coworking_janela",
-   "cenario_meio": "",
    "st_mobile": "sentado",
-   "st_techlead": "thinking",
-   "st_ceo": "notebook_serio"
+   "cenario_meio": "",
+   "vn_emotes": "",
+   "st_ceo": "notebook_serio",
+   "bg": "startup_coworking_janela",
+   "st_techlead": "thinking"
   },
   "percurso": "startup"
  },
  "startup-st_16b_duas_noites-4": {
   "arquivo": "game/story/rota_startup/st_16b_duas_noites.rpy",
-  "linha": 87,
+  "linha": 89,
   "hora": "14:00",
   "quem": "Otávio",
   "fala": "A lista está aberta para quem tiver o link. O que você faria agora, Ana?",
   "cena": {
-   "bg": "startup_coworking_janela",
-   "cenario_meio": "",
    "st_mobile": "sentado",
-   "st_techlead": "thinking",
-   "st_ceo": "notebook_serio"
+   "cenario_meio": "",
+   "vn_emotes": "",
+   "st_ceo": "notebook_serio",
+   "bg": "startup_coworking_janela",
+   "st_techlead": "thinking"
   },
   "percurso": "startup"
  },
  "startup-st_16b_duas_noites-5": {
   "arquivo": "game/story/rota_startup/st_16b_duas_noites.rpy",
-  "linha": 194,
+  "linha": 196,
   "hora": "16:10",
   "quem": "Vinícius",
   "fala": "Que o telefone delas ficou aberto desde quarta à noite. Que já fechou. E que, se alguém ligar falando da bolsa, não sou eu.",
   "cena": {
-   "st_ceo": "thinking",
-   "planos_sombra": "p600_1100 p990_1111",
    "bg": "startup_coworking_manha",
+   "planos_sombra": "p600_1100 p990_1111",
+   "st_ceo": "thinking",
    "st_mentora": "neutral"
   },
   "percurso": "startup"
  },
  "startup-st_16b_duas_noites-6": {
   "arquivo": "game/story/rota_startup/st_16b_duas_noites.rpy",
-  "linha": 202,
+  "linha": 204,
   "hora": "16:10",
   "quem": null,
   "fala": "Na lista de pedidos aparece uma linha nova: \"Avisar quando a bolsa cair. Pedido de 212 pessoas\".",
   "cena": {
-   "st_ceo": "neutral",
-   "planos_sombra": "p600_1100 p990_1111",
    "bg": "startup_coworking_manha",
+   "planos_sombra": "p600_1100 p990_1111",
+   "st_ceo": "neutral",
    "st_mentora": "neutral"
   },
   "percurso": "startup"
@@ -7112,10 +7129,10 @@
   "quem": "Lorena",
   "fala": "Segundo, o meio: alguns testes de integração, com o app falando com a API de verdade. É onde aparece o id repetido chegando duas vezes.",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "startup_coworking_chegada",
-   "st_techlead": "sentado"
+   "st_techlead": "sentado",
+   "cenario_meio": "",
+   "st_qualidade": "sentada"
   },
   "percurso": "startup"
  },
@@ -7126,10 +7143,10 @@
   "quem": null,
   "fala": "Como testar o pico do início do semestre?",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "startup_coworking_chegada",
-   "st_techlead": "sentado"
+   "st_techlead": "sentado",
+   "cenario_meio": "",
+   "st_qualidade": "sentada"
   },
   "percurso": "startup"
  },
@@ -7140,10 +7157,10 @@
   "quem": "Otávio",
   "fala": "Limite de conexões. Exatamente o que eu temia. Melhor descobrir hoje do que na quarta que vem.",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "startup_coworking_chegada",
-   "st_techlead": "sentado"
+   "st_techlead": "sentado",
+   "cenario_meio": "",
+   "st_qualidade": "sentada"
   },
   "percurso": "startup"
  },
@@ -7154,10 +7171,10 @@
   "quem": null,
   "fala": "Onde guardar o token de acesso da importação bancária?",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "startup_coworking_chegada",
-   "st_techlead": "neutral"
+   "st_techlead": "neutral",
+   "cenario_meio": "",
+   "st_qualidade": "sentada"
   },
   "percurso": "startup"
  },
@@ -7168,10 +7185,10 @@
   "quem": "Bia",
   "fala": "(mensagem) Oi! Tipo assim: uma amiga da república perguntou e eu fiquei sem saber. Se eu apagar minha conta, meus gastos somem mesmo?",
   "cena": {
-   "bg": "startup_coworking_chegada",
    "st_estudante": "portrait",
-   "st_qualidade": "sentada",
    "cenario_meio": "",
+   "st_qualidade": "sentada",
+   "bg": "startup_coworking_chegada",
    "st_techlead": "neutral"
   },
   "percurso": "startup"
@@ -7183,8 +7200,8 @@
   "quem": "Bia",
   "fala": "Senta aqui, dá pra ver a fila inteira daqui. É o melhor camarote do campus.",
   "cena": {
-   "st_estudante": "neutral",
    "bg": "bandejao_universitario_tarde_ocupado",
+   "st_estudante": "neutral",
    "servico_local": ""
   },
   "percurso": "startup"
@@ -7196,10 +7213,10 @@
   "quem": "Lorena",
   "fala": "Achei uma. Lancei o bandejão, R$ 4,50, em modo avião. Liguei a rede. O gasto aparece na lista, mas o total continua o de antes.",
   "cena": {
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "bg": "startup_coworking_janela_tarde",
-   "vn_emotes": ""
+   "vn_emotes": "",
+   "cenario_meio": "",
+   "st_qualidade": "sentada"
   },
   "percurso": "startup"
  },
@@ -7222,9 +7239,9 @@
   "fala": "Como liberar a 1.0?",
   "cena": {
    "planos_sombra": "p510_1043 p750_1363 p990_1111",
+   "st_mobile": "neutral",
    "st_mentora": "neutral",
    "bg": "startup_coworking_manha",
-   "st_mobile": "neutral",
    "st_techlead": "neutral"
   },
   "percurso": "startup"
@@ -7236,10 +7253,10 @@
   "quem": "Lorena",
   "fala": "Oxe, mas já está lá! Configurações, Minha conta, Excluir conta. A gente fez semana passada por causa da pergunta da Bia.",
   "cena": {
-   "bg": "startup_coworking_chegada",
-   "st_qualidade": "sentada",
-   "cenario_meio": "",
    "st_mobile": "sentado",
+   "cenario_meio": "",
+   "st_qualidade": "sentada",
+   "bg": "startup_coworking_chegada",
    "st_techlead": "neutral"
   },
   "percurso": "startup"
@@ -7274,38 +7291,38 @@
   "quem": "Vinícius",
   "fala": "Time! Faltam vinte minutos. Somos a quarta startup. Eu tô ótimo. Tô ótimo, né?",
   "cena": {
-   "bg": "demo_day_auditorio",
    "st_estudante": "neutral",
    "cenario_meio": "",
+   "st_ceo": "neutral",
    "demoday_slide": "",
-   "st_ceo": "neutral"
+   "bg": "demo_day_auditorio"
   },
   "percurso": "startup"
  },
  "startup-st_18_lancamento-7": {
   "arquivo": "game/story/rota_startup/st_18_lancamento.rpy",
-  "linha": 270,
+  "linha": 271,
   "hora": "15:25",
   "quem": "Vinícius",
   "fala": "O que importa é quem volta. Desde que a correção do lançamento duplicado chegou ao beta, a retenção semanal subiu de 41% para 57%. E 312 estudantes fecharam o último mês com o total conferido.",
   "cena": {
-   "st_ceo": "neutral",
-   "cenario_meio": "",
+   "demoday_slide": "",
    "bg": "demo_day_auditorio",
-   "demoday_slide": ""
+   "cenario_meio": "",
+   "st_ceo": "neutral"
   },
   "percurso": "startup"
  },
  "startup-st_18_lancamento-8": {
   "arquivo": "game/story/rota_startup/st_18_lancamento.rpy",
-  "linha": 302,
+  "linha": 303,
   "hora": "15:25",
   "quem": "Bia",
   "fala": "Oi. Eu sou a Bia, faço Engenharia Ambiental e sou bolsista.",
   "cena": {
    "demoday_slide": "",
-   "st_estudante": "neutral",
    "bg": "demo_day_coxia",
+   "st_estudante": "neutral",
    "st_ceo": "neutral"
   },
   "percurso": "startup"

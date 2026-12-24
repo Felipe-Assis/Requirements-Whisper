@@ -30,6 +30,12 @@
       ],
       "quadros": [
         {
+          "quadro": "suites/quarto_contraplano.png",
+          "legenda": "O primeiro olhar do dia, ainda da cama: a janela aberta, a escrivaninha e as roupas penduradas.",
+          "hora": "07:03",
+          "roteiro": "game/story/act1_descoberta/scene_1_quarto.rpy"
+        },
+        {
           "quadro": "capturas-integracao/quarto_notebook.png",
           "legenda": "O notebook espera na escrivaninha. Um clique e ele vai para a mochila.",
           "hora": "07:03",

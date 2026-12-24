@@ -35,12 +35,12 @@
         "Daiana sugere um café para quebrar o gelo. Mateus pergunta por que a segurança precisa estar na conversa desde o começo, e a turma olha para você esperando uma resposta."
       ],
       "quadros": [
-        {"quadro": "saude/00061", "legenda": "Todo mundo se acomoda na sala de reuniões do projeto."},
-        {"quadro": "saude/00063", "legenda": "Emily apresenta as seis etapas que o projeto vai percorrer."},
-        {"quadro": "saude/00074", "legenda": "É a sua vez de fazer perguntas ao time."},
-        {"quadro": "saude/00077", "legenda": "Heitor mostra o desenho do banco de dados que está montando."},
-        {"quadro": "saude/00092", "legenda": "Mateus quer saber por que a segurança importa desde o início."},
-        {"quadro": "saude/00106", "legenda": "Depois da reunião, Robert abre o glossário da equipe com três termos."}
+        {"quadro": "saude/00060", "legenda": "Todo mundo se acomoda na sala de reuniões do projeto."},
+        {"quadro": "saude/00062", "legenda": "Emily apresenta as seis etapas que o projeto vai percorrer."},
+        {"quadro": "saude/00073", "legenda": "É a sua vez de fazer perguntas ao time."},
+        {"quadro": "saude/00076", "legenda": "Heitor mostra o desenho do banco de dados que está montando."},
+        {"quadro": "saude/00091", "legenda": "Mateus quer saber por que a segurança importa desde o início."},
+        {"quadro": "saude/00105", "legenda": "Depois da reunião, Robert abre o glossário da equipe com três termos."}
       ],
       "escolha": {
         "pergunta": "Você deseja perguntar algo?",
@@ -60,12 +60,12 @@
         "Na cozinha, Rafa mexe em uma panela e pergunta como foi o estágio."
       ],
       "quadros": [
-        {"quadro": "saude/00145", "legenda": "O quarto da república, já de noite, depois do primeiro dia."},
-        {"quadro": "saude/00148", "legenda": "O caderno de anotações aparece na tela."},
-        {"quadro": "saude/00150", "legenda": "As anotações da primeira semana ficam registradas no notebook."},
-        {"quadro": "saude/00154", "legenda": "Emily manda uma mensagem e oferece ajuda."},
-        {"quadro": "saude/00157", "legenda": "A lista de contatos mostra quem do time você já conhece."},
-        {"quadro": "saude/00160", "legenda": "Na cozinha, Rafa quer saber do seu dia."}
+        {"quadro": "saude/00144", "legenda": "O quarto da república, já de noite, depois do primeiro dia."},
+        {"quadro": "saude/00147", "legenda": "O caderno de anotações aparece na tela."},
+        {"quadro": "saude/00149", "legenda": "As anotações da primeira semana ficam registradas no notebook."},
+        {"quadro": "saude/00153", "legenda": "Emily manda uma mensagem e oferece ajuda."},
+        {"quadro": "saude/00156", "legenda": "A lista de contatos mostra quem do time você já conhece."},
+        {"quadro": "saude/00159", "legenda": "Na cozinha, Rafa quer saber do seu dia."}
       ],
       "objetos": [
         {"arte": "evolucao/objetos/notebook", "nome": "Notebook"},
@@ -81,12 +81,12 @@
         "Um café ajuda a segurar a pressa, e você pode levar um para ela também."
       ],
       "quadros": [
-        {"quadro": "saude/00187", "legenda": "O dia começa corrido, no ponto de ônibus."},
-        {"quadro": "saude/00187", "legenda": "Você chega ao escritório e Emily já está de pé."},
-        {"quadro": "saude/00190", "legenda": "Ela olha o relógio, mas dá a chance de você explicar."},
-        {"quadro": "saude/00191", "legenda": "É hora de decidir o que dizer sobre o atraso."},
-        {"quadro": "saude/00195", "legenda": "Com o roteiro aberto, vocês ensaiam a conversa."},
-        {"quadro": "saude/00197", "legenda": "A saída para o Instituto se aproxima."}
+        {"quadro": "saude/00186", "legenda": "O dia começa corrido, no ponto de ônibus."},
+        {"quadro": "saude/00186", "legenda": "Você chega ao escritório e Emily já está de pé."},
+        {"quadro": "saude/00189", "legenda": "Ela olha o relógio, mas dá a chance de você explicar."},
+        {"quadro": "saude/00190", "legenda": "É hora de decidir o que dizer sobre o atraso."},
+        {"quadro": "saude/00194", "legenda": "Com o roteiro aberto, vocês ensaiam a conversa."},
+        {"quadro": "saude/00196", "legenda": "A saída para o Instituto se aproxima."}
       ],
       "escolha": {
         "pergunta": "Como você responde?",
@@ -106,13 +106,13 @@
         "As melhores respostas vêm de histórias: Nathalia perdeu o histórico de um paciente quando o sistema travou, e Michelle encontrou dados alterados sem registro de quem mexeu. A palavra \"prático\" pede cuidado, e você precisa descobrir o que ela quer dizer na prática."
       ],
       "quadros": [
-        {"quadro": "saude/00204", "legenda": "As doutoras recebem você e Emily na sala do ambulatório."},
-        {"quadro": "saude/00206", "legenda": "Você abre a conversa com a primeira pergunta."},
-        {"quadro": "saude/00210", "legenda": "Como começar a entrevista é a primeira decisão."},
-        {"quadro": "saude/00213", "legenda": "Nathalia conta o que aconteceu quando o sistema travou."},
-        {"quadro": "saude/00227", "legenda": "As duas doutoras divergem sobre o que deve vir primeiro."},
-        {"quadro": "saude/00231", "legenda": "\"Prático\" aparece de novo, e é preciso destrinchar."},
-        {"quadro": "saude/00249", "legenda": "No fim, Emily comenta como a conversa foi."}
+        {"quadro": "saude/00203", "legenda": "As doutoras recebem você e Emily na sala do ambulatório."},
+        {"quadro": "saude/00205", "legenda": "Você abre a conversa com a primeira pergunta."},
+        {"quadro": "saude/00209", "legenda": "Como começar a entrevista é a primeira decisão."},
+        {"quadro": "saude/00212", "legenda": "Nathalia conta o que aconteceu quando o sistema travou."},
+        {"quadro": "saude/00226", "legenda": "As duas doutoras divergem sobre o que deve vir primeiro."},
+        {"quadro": "saude/00230", "legenda": "\"Prático\" aparece de novo, e é preciso destrinchar."},
+        {"quadro": "saude/00248", "legenda": "No fim, Emily comenta como a conversa foi."}
       ],
       "escolha": {
         "pergunta": "Como você começa a entrevista?",
@@ -132,12 +132,12 @@
         "Depois vem o jogo da classificação: cada frase da lista é função do sistema, qualidade esperada ou só um desejo que ainda precisa ser confirmado."
       ],
       "quadros": [
-        {"quadro": "saude/00253", "legenda": "Emily pede o resumo da entrevista para olhar com calma."},
-        {"quadro": "saude/00257", "legenda": "Daiana chega com café e uma sugestão de feedback."},
-        {"quadro": "saude/00263", "legenda": "Cada frase do resumo vira um item para classificar."},
-        {"quadro": "saude/00265", "legenda": "A primeira frase pede para calcular a carga tabágica."},
-        {"quadro": "saude/00277", "legenda": "Abrir o prontuário em menos de dois segundos vale que tipo de pedido?"},
-        {"quadro": "saude/00283", "legenda": "No fim, as duas fecham a lista com você."}
+        {"quadro": "saude/00252", "legenda": "Emily pede o resumo da entrevista para olhar com calma."},
+        {"quadro": "saude/00256", "legenda": "Daiana chega com café e uma sugestão de feedback."},
+        {"quadro": "saude/00262", "legenda": "Cada frase do resumo vira um item para classificar."},
+        {"quadro": "saude/00264", "legenda": "A primeira frase pede para calcular a carga tabágica."},
+        {"quadro": "saude/00276", "legenda": "Abrir o prontuário em menos de dois segundos vale que tipo de pedido?"},
+        {"quadro": "saude/00282", "legenda": "No fim, as duas fecham a lista com você."}
       ],
       "escolha": {
         "pergunta": "Como você reage à sugestão de feedback?",
@@ -157,12 +157,12 @@
         "Depois, a conversa vira para revisão de código: quem prefere revisar o dos outros, quem prefere o próprio."
       ],
       "quadros": [
-        {"quadro": "saude/00293", "legenda": "A pausa para o café reúne parte do time."},
-        {"quadro": "saude/00295", "legenda": "Joseph e César se aproximam com a caneca na mão."},
-        {"quadro": "saude/00298", "legenda": "Cinco assuntos possíveis para puxar a conversa."},
-        {"quadro": "saude/00302", "legenda": "César conta o que mais gosta no trabalho."},
-        {"quadro": "saude/00306", "legenda": "A discussão passa para revisão de código."},
-        {"quadro": "saude/00309", "legenda": "Todos voltam para as mesas depois do café."}
+        {"quadro": "saude/00292", "legenda": "A pausa para o café reúne parte do time."},
+        {"quadro": "saude/00294", "legenda": "Joseph e César se aproximam com a caneca na mão."},
+        {"quadro": "saude/00297", "legenda": "Cinco assuntos possíveis para puxar a conversa."},
+        {"quadro": "saude/00301", "legenda": "César conta o que mais gosta no trabalho."},
+        {"quadro": "saude/00305", "legenda": "A discussão passa para revisão de código."},
+        {"quadro": "saude/00308", "legenda": "Todos voltam para as mesas depois do café."}
       ],
       "escolha": {
         "pergunta": "Sobre o que você quer conversar?",
@@ -184,12 +184,12 @@
         "À noite, no quarto, você passa o que viu para o caderno e percebe quantas coisas a entrevista não mostrou. As doutoras agora aparecem na lista de contatos."
       ],
       "quadros": [
-        {"quadro": "saude/00371", "legenda": "A fachada do Instituto no fim da tarde."},
-        {"quadro": "saude/00339", "legenda": "A sala de espera do ambulatório com a recepção ao fundo."},
-        {"quadro": "saude/00352", "legenda": "Sônia anota em um papel o nome de quem chega sem documento."},
-        {"quadro": "saude/00358", "legenda": "Papéis amarelados ficam presos ao redor do monitor."},
-        {"quadro": "saude/00375", "legenda": "As anotações da entrevista ganham espaço no caderno."},
-        {"quadro": "saude/00400", "legenda": "Michelle e Nathalia entram na lista de contatos."}
+        {"quadro": "saude/00370", "legenda": "A fachada do Instituto no fim da tarde."},
+        {"quadro": "saude/00338", "legenda": "A sala de espera do ambulatório com a recepção ao fundo."},
+        {"quadro": "saude/00351", "legenda": "Sônia anota em um papel o nome de quem chega sem documento."},
+        {"quadro": "saude/00357", "legenda": "Papéis amarelados ficam presos ao redor do monitor."},
+        {"quadro": "saude/00374", "legenda": "As anotações da entrevista ganham espaço no caderno."},
+        {"quadro": "saude/00399", "legenda": "Michelle e Nathalia entram na lista de contatos."}
       ],
       "objetos": [
         {"arte": "evolucao/objetos/notebook", "nome": "Notebook"}
@@ -204,12 +204,12 @@
         "Heitor manda mensagem avisando para evitar dependência circular, e a pausa vira conversa sobre projetos antigos."
       ],
       "quadros": [
-        {"quadro": "saude/00416", "legenda": "Quinta-feira cedo, o escritório quase em silêncio."},
-        {"quadro": "saude/00418", "legenda": "Emily propõe começar pelos fluxos mais comuns."},
-        {"quadro": "saude/00430", "legenda": "O cadastro de pacientes vira o primeiro caso de uso."},
-        {"quadro": "saude/00437", "legenda": "Heitor avisa pelo chat sobre dependência circular."},
-        {"quadro": "saude/00444", "legenda": "Na pausa, você escolhe um assunto para puxar."},
-        {"quadro": "saude/00446", "legenda": "Emily conta como um sistema antigo travou um cadastro."}
+        {"quadro": "saude/00415", "legenda": "Quinta-feira cedo, o escritório quase em silêncio."},
+        {"quadro": "saude/00417", "legenda": "Emily propõe começar pelos fluxos mais comuns."},
+        {"quadro": "saude/00429", "legenda": "O cadastro de pacientes vira o primeiro caso de uso."},
+        {"quadro": "saude/00436", "legenda": "Heitor avisa pelo chat sobre dependência circular."},
+        {"quadro": "saude/00443", "legenda": "Na pausa, você escolhe um assunto para puxar."},
+        {"quadro": "saude/00445", "legenda": "Emily conta como um sistema antigo travou um cadastro."}
       ],
       "objetos": [
         {"arte": "evolucao/objetos/notebook", "nome": "Notebook"}
@@ -233,12 +233,12 @@
         "Ninguém está de plantão: é conversa solta, daquelas em que aparece o jeito de cada pessoa."
       ],
       "quadros": [
-        {"quadro": "saude/00457", "legenda": "O refeitório cheio na hora do almoço."},
-        {"quadro": "saude/00460", "legenda": "O time se espalha pelas mesas com as bandejas."},
-        {"quadro": "saude/00462", "legenda": "Você escolhe com quem sentar."},
-        {"quadro": "saude/00463", "legenda": "Joseph e Heitor discutem padrões de código."},
-        {"quadro": "saude/00467", "legenda": "A mesa de Daiana e Mateus fala de segurança no dia a dia."},
-        {"quadro": "saude/00474", "legenda": "O almoço termina e todo mundo volta ao trabalho."}
+        {"quadro": "saude/00456", "legenda": "O refeitório cheio na hora do almoço."},
+        {"quadro": "saude/00459", "legenda": "O time se espalha pelas mesas com as bandejas."},
+        {"quadro": "saude/00461", "legenda": "Você escolhe com quem sentar."},
+        {"quadro": "saude/00462", "legenda": "Joseph e Heitor discutem padrões de código."},
+        {"quadro": "saude/00466", "legenda": "A mesa de Daiana e Mateus fala de segurança no dia a dia."},
+        {"quadro": "saude/00473", "legenda": "O almoço termina e todo mundo volta ao trabalho."}
       ],
       "escolha": {
         "pergunta": "Você pode escolher com quem iniciar a conversa:",
@@ -258,13 +258,13 @@
         "Daiana entra na revisão e Nathalia manda uma mensagem sobre retornos esquecidos. Emily pede que você escreva um requisito e um critério de aceitação, e o jogo não avalia o texto: só ajuda a conferir."
       ],
       "quadros": [
-        {"quadro": "saude/00476", "legenda": "Todo mundo na sala para a inspeção dos requisitos."},
-        {"quadro": "saude/00479", "legenda": "O checklist lista falta, ambiguidade, contradição e repetição."},
-        {"quadro": "saude/00491", "legenda": "O primeiro requisito é sobre a escala HAD."},
-        {"quadro": "saude/00501", "legenda": "Outro documento traz a escala de Fagerström."},
-        {"quadro": "saude/00507", "legenda": "A ficha de revisão junta o que cada um achou."},
-        {"quadro": "saude/00516", "legenda": "Daiana entra na reunião para reforçar a revisão."},
-        {"quadro": "saude/00528", "legenda": "Emily pede que você escreva um requisito com critério de aceitação."}
+        {"quadro": "saude/00475", "legenda": "Todo mundo na sala para a inspeção dos requisitos."},
+        {"quadro": "saude/00478", "legenda": "O checklist lista falta, ambiguidade, contradição e repetição."},
+        {"quadro": "saude/00490", "legenda": "O primeiro requisito é sobre a escala HAD."},
+        {"quadro": "saude/00499", "legenda": "Outro documento traz a escala de Fagerström."},
+        {"quadro": "saude/00505", "legenda": "A ficha de revisão junta o que cada um achou."},
+        {"quadro": "saude/00514", "legenda": "Daiana entra na reunião para reforçar a revisão."},
+        {"quadro": "saude/00526", "legenda": "Emily pede que você escreva um requisito com critério de aceitação."}
       ],
       "escolha": {
         "pergunta": "1 de 4 · Qual problema pesa mais neste requisito?",
@@ -284,11 +284,11 @@
         "A noite fecha com mensagens no grupo da equipe e a lista de contatos."
       ],
       "quadros": [
-        {"quadro": "saude/00605", "legenda": "O quadro de avisos do quarto, com a nota da revisão."},
-        {"quadro": "saude/00576", "legenda": "Sexta à tarde, você observa uma consulta de Nathalia."},
-        {"quadro": "saude/00588", "legenda": "O formulário perdeu os campos preenchidos e o paciente recomeça."},
-        {"quadro": "saude/00614", "legenda": "À noite, o caderno recebe o que você viu."},
-        {"quadro": "saude/00626", "legenda": "A lista de contatos fecha a semana."}
+        {"quadro": "saude/00603", "legenda": "O quadro de avisos do quarto, com a nota da revisão."},
+        {"quadro": "saude/00574", "legenda": "Sexta à tarde, você observa uma consulta de Nathalia."},
+        {"quadro": "saude/00586", "legenda": "O formulário perdeu os campos preenchidos e o paciente recomeça."},
+        {"quadro": "saude/00612", "legenda": "À noite, o caderno recebe o que você viu."},
+        {"quadro": "saude/00624", "legenda": "A lista de contatos fecha a semana."}
       ],
       "objetos": [
         {"arte": "evolucao/objetos/notebook", "nome": "Notebook"}
@@ -303,13 +303,13 @@
         "Na videochamada, Dra. Michelle pede uma integração com o Adeus Cigarro que não estava na especificação. Joseph avisa que encaixá-la significa cortar testes do salvamento automático, e é você quem conduz o acordo."
       ],
       "quadros": [
-        {"quadro": "saude/00641", "legenda": "A discussão de arquitetura começa de manhã."},
-        {"quadro": "saude/00645", "legenda": "O quadro mostra as tabelas do banco de dados."},
-        {"quadro": "saude/00656", "legenda": "Você precisa escolher uma abordagem para a equipe."},
-        {"quadro": "saude/00662", "legenda": "Heitor explica o índice por CPF."},
-        {"quadro": "saude/00667", "legenda": "Dra. Michelle aparece na videochamada com um pedido novo."},
-        {"quadro": "saude/00677", "legenda": "É preciso decidir como conduzir a negociação."},
-        {"quadro": "saude/00686", "legenda": "O acordo fecha com uma entrega primeiro e investigação depois."}
+        {"quadro": "saude/00639", "legenda": "A discussão de arquitetura começa de manhã."},
+        {"quadro": "saude/00643", "legenda": "O quadro mostra as tabelas do banco de dados."},
+        {"quadro": "saude/00654", "legenda": "Você precisa escolher uma abordagem para a equipe."},
+        {"quadro": "saude/00660", "legenda": "Heitor explica o índice por CPF."},
+        {"quadro": "saude/00665", "legenda": "Dra. Michelle aparece na videochamada com um pedido novo."},
+        {"quadro": "saude/00675", "legenda": "É preciso decidir como conduzir a negociação."},
+        {"quadro": "saude/00684", "legenda": "O acordo fecha com uma entrega primeiro e investigação depois."}
       ],
       "escolha": {
         "pergunta": "Qual abordagem você sugere?",
@@ -329,12 +329,12 @@
         "Na hora H, todo mundo se esconde e a sala fica enfeitada. Resta decidir o que dizer ao aniversariante."
       ],
       "quadros": [
-        {"quadro": "saude/00777", "legenda": "Sexta, o time combina a surpresa pelo chat."},
-        {"quadro": "saude/00716", "legenda": "Antes, na sala de espera, você tinha visto Michelle preencher o formulário duas vezes."},
-        {"quadro": "saude/00782", "legenda": "Cada pessoa assume uma parte da festa."},
-        {"quadro": "saude/00784", "legenda": "Você escolhe o que levar para a festa."},
-        {"quadro": "saude/00803", "legenda": "A sala enfeitada espera o aniversariante."},
-        {"quadro": "saude/00809", "legenda": "Chega a hora de parabenizar Mateus."}
+        {"quadro": "saude/00775", "legenda": "Sexta, o time combina a surpresa pelo chat."},
+        {"quadro": "saude/00714", "legenda": "Antes, na sala de espera, você tinha visto Michelle preencher o formulário duas vezes."},
+        {"quadro": "saude/00780", "legenda": "Cada pessoa assume uma parte da festa."},
+        {"quadro": "saude/00782", "legenda": "Você escolhe o que levar para a festa."},
+        {"quadro": "saude/00801", "legenda": "A sala enfeitada espera o aniversariante."},
+        {"quadro": "saude/00807", "legenda": "Chega a hora de parabenizar Mateus."}
       ],
       "escolha": {
         "pergunta": "Como você contribui para o aniversário surpresa?",
@@ -354,13 +354,13 @@
         "O resto vai para o backlog com o motivo anotado, e a integração com o Adeus Cigarro entra como investigação na próxima rodada. Você opina sobre ritmo, prazo, organização e riscos."
       ],
       "quadros": [
-        {"quadro": "saude/00830", "legenda": "Robert abre a reunião com o cronograma na tela."},
-        {"quadro": "saude/00831", "legenda": "Cada pessoa apresenta como anda a sua parte."},
-        {"quadro": "saude/00834", "legenda": "Robert pede uma avaliação do ritmo do time."},
-        {"quadro": "saude/00836", "legenda": "Você precisa dizer como enxerga o progresso."},
-        {"quadro": "saude/00848", "legenda": "O time só consegue assumir duas entregas por vez."},
-        {"quadro": "saude/00854", "legenda": "O quadro do plano mostra o que fica fora."},
-        {"quadro": "saude/00878", "legenda": "A reunião fecha com um plano que todos entendem."}
+        {"quadro": "saude/00828", "legenda": "Robert abre a reunião com o cronograma na tela."},
+        {"quadro": "saude/00829", "legenda": "Cada pessoa apresenta como anda a sua parte."},
+        {"quadro": "saude/00832", "legenda": "Robert pede uma avaliação do ritmo do time."},
+        {"quadro": "saude/00834", "legenda": "Você precisa dizer como enxerga o progresso."},
+        {"quadro": "saude/00846", "legenda": "O time só consegue assumir duas entregas por vez."},
+        {"quadro": "saude/00852", "legenda": "O quadro do plano mostra o que fica fora."},
+        {"quadro": "saude/00876", "legenda": "A reunião fecha com um plano que todos entendem."}
       ],
       "escolha": {
         "pergunta": "Como você avalia o progresso do time?",
@@ -380,11 +380,11 @@
         "Antes de fechar, César chama você para montar o quadro de rastreabilidade: cada critério ligado ao requisito de onde veio e ao teste que o cobre. Um deles fica sem teste."
       ],
       "quadros": [
-        {"quadro": "saude/00893", "legenda": "Tarde no escritório, com o notebook aberto no quiz."},
-        {"quadro": "saude/00898", "legenda": "A pergunta sobre o critério de aceitação aparece na tela."},
-        {"quadro": "saude/00914", "legenda": "O resumo dos estudos fecha a rodada de perguntas."},
-        {"quadro": "saude/00920", "legenda": "César abre o quadro de rastreabilidade."},
-        {"quadro": "saude/00951", "legenda": "No ambulatório, Sônia mostra um cartão de prioridades."}
+        {"quadro": "saude/00891", "legenda": "Tarde no escritório, com o notebook aberto no quiz."},
+        {"quadro": "saude/00896", "legenda": "A pergunta sobre o critério de aceitação aparece na tela."},
+        {"quadro": "saude/00912", "legenda": "O resumo dos estudos fecha a rodada de perguntas."},
+        {"quadro": "saude/00918", "legenda": "César abre o quadro de rastreabilidade."},
+        {"quadro": "saude/00949", "legenda": "No ambulatório, Sônia mostra um cartão de prioridades."}
       ],
       "objetos": [
         {"arte": "evolucao/objetos/notebook", "nome": "Notebook"}
@@ -411,27 +411,27 @@
       ],
       "quadros": [
         {
-          "quadro": "saude/01008",
+          "quadro": "saude/01006",
           "legenda": "A Dra. Nathalia conta a novidade pela chamada."
         },
         {
-          "quadro": "saude/01012",
+          "quadro": "saude/01010",
           "legenda": "Joseph faz a pergunta que muda o assunto."
         },
         {
-          "quadro": "saude/01024",
+          "quadro": "saude/01022",
           "legenda": "Na ficha inventada, tapar o nome não basta."
         },
         {
-          "quadro": "saude/01026",
+          "quadro": "saude/01024",
           "legenda": "Antes de comparar ferramentas, para onde vai o texto?"
         },
         {
-          "quadro": "saude/01031",
+          "quadro": "saude/01029",
           "legenda": "Ela tem grupo às cinco e precisa de uma resposta para hoje."
         },
         {
-          "quadro": "saude/01045",
+          "quadro": "saude/01043",
           "legenda": "O pedido entra na lista, sem mudar a entrega do mês."
         }
       ],
@@ -461,12 +461,12 @@
         "Perto do fim, Nathalia relata um erro de salvamento com uma mensagem que só tem um botão OK. A mensagem de erro também é requisito. Na manhã seguinte, o código passa por revisão."
       ],
       "quadros": [
-        {"quadro": "saude/01052", "legenda": "O dia de codificação começa com café e notebook."},
-        {"quadro": "saude/01054", "legenda": "Joseph e César passam pela sua mesa."},
-        {"quadro": "saude/01056", "legenda": "A ficha de exemplo mostra um paciente fictício."},
-        {"quadro": "saude/01059", "legenda": "Você escolhe como vai programar o módulo."},
-        {"quadro": "saude/01116", "legenda": "Nathalia relata um erro de salvamento."},
-        {"quadro": "saude/01144", "legenda": "O módulo de cadastro está pronto para revisão."}
+        {"quadro": "saude/01050", "legenda": "O dia de codificação começa com café e notebook."},
+        {"quadro": "saude/01052", "legenda": "Joseph e César passam pela sua mesa."},
+        {"quadro": "saude/01054", "legenda": "A ficha de exemplo mostra um paciente fictício."},
+        {"quadro": "saude/01057", "legenda": "Você escolhe como vai programar o módulo."},
+        {"quadro": "saude/01114", "legenda": "Nathalia relata um erro de salvamento."},
+        {"quadro": "saude/01142", "legenda": "O módulo de cadastro está pronto para revisão."}
       ],
       "escolha": {
         "pergunta": "Escolha sua abordagem:",
@@ -487,12 +487,12 @@
         "Depois vem a autoavaliação de maturidade, com perguntas sobre exportar dados, alterações de prontuário e vazamento de informações."
       ],
       "quadros": [
-        {"quadro": "saude/01231", "legenda": "A sala de servidores serve de base para os testes."},
-        {"quadro": "saude/01234", "legenda": "A ficha lista os pontos a testar."},
-        {"quadro": "saude/01244", "legenda": "Você escolhe por onde começar."},
-        {"quadro": "saude/01251", "legenda": "Uma pergunta sobre exportar dados de pacientes."},
-        {"quadro": "saude/01270", "legenda": "A planilha \"anonimizada\" de Michelle ainda tem telefone."},
-        {"quadro": "saude/01304", "legenda": "César explica por que o teste de resistência parou de madrugada."}
+        {"quadro": "saude/01229", "legenda": "A sala de servidores serve de base para os testes."},
+        {"quadro": "saude/01232", "legenda": "A ficha lista os pontos a testar."},
+        {"quadro": "saude/01242", "legenda": "Você escolhe por onde começar."},
+        {"quadro": "saude/01249", "legenda": "Uma pergunta sobre exportar dados de pacientes."},
+        {"quadro": "saude/01268", "legenda": "A planilha \"anonimizada\" de Michelle ainda tem telefone."},
+        {"quadro": "saude/01302", "legenda": "César explica por que o teste de resistência parou de madrugada."}
       ],
       "escolha": {
         "pergunta": "Os relatórios de pesquisa da Dra. Michelle exportam dados de pacientes. O que o time faz?",
@@ -512,13 +512,13 @@
         "No meio do deploy, o sistema trava ao cadastrar mais de mil pacientes. Você escolhe como lidar com o bug crítico antes de a clínica depender dele."
       ],
       "quadros": [
-        {"quadro": "saude/01393", "legenda": "O último dia começa com o checklist de entrega."},
-        {"quadro": "saude/01400", "legenda": "Cada item do checklist exige uma resposta sua."},
-        {"quadro": "saude/01409", "legenda": "Na copa, a equipe discute onde o sistema vai rodar."},
-        {"quadro": "saude/01417", "legenda": "A estratégia de deploy precisa ser escolhida."},
-        {"quadro": "saude/01420", "legenda": "Emily liga para saber como está a entrega."},
-        {"quadro": "saude/01424", "legenda": "O sistema trava com mais de mil cadastros."},
-        {"quadro": "saude/01428", "legenda": "O time se reúne para comemorar o que deu certo."}
+        {"quadro": "saude/01391", "legenda": "O último dia começa com o checklist de entrega."},
+        {"quadro": "saude/01398", "legenda": "Cada item do checklist exige uma resposta sua."},
+        {"quadro": "saude/01407", "legenda": "Na copa, a equipe discute onde o sistema vai rodar."},
+        {"quadro": "saude/01415", "legenda": "A estratégia de deploy precisa ser escolhida."},
+        {"quadro": "saude/01418", "legenda": "Emily liga para saber como está a entrega."},
+        {"quadro": "saude/01422", "legenda": "O sistema trava com mais de mil cadastros."},
+        {"quadro": "saude/01426", "legenda": "O time se reúne para comemorar o que deu certo."}
       ],
       "objetos": [
         {"arte": "evolucao/objetos/celular", "nome": "Celular"}
@@ -542,12 +542,12 @@
         "Emily entrega um caderno de capa verde e faz uma única pergunta sobre as oito semanas."
       ],
       "quadros": [
-        {"quadro": "saude/01447", "legenda": "O último dia no prédio, com a equipe reunida."},
-        {"quadro": "saude/01448", "legenda": "Robert abre a reunião de fechamento."},
-        {"quadro": "saude/01452", "legenda": "Robert comenta o que o time aprendeu com você."},
-        {"quadro": "saude/01455", "legenda": "Nathalia faz a primeira consulta no sistema novo."},
-        {"quadro": "saude/01478", "legenda": "Emily chega com um caderno de capa verde."},
-        {"quadro": "saude/01489", "legenda": "Ela pergunta o que você leva destas oito semanas."}
+        {"quadro": "saude/01445", "legenda": "O último dia no prédio, com a equipe reunida."},
+        {"quadro": "saude/01446", "legenda": "Robert abre a reunião de fechamento."},
+        {"quadro": "saude/01450", "legenda": "Robert comenta o que o time aprendeu com você."},
+        {"quadro": "saude/01453", "legenda": "Nathalia faz a primeira consulta no sistema novo."},
+        {"quadro": "saude/01476", "legenda": "Emily chega com um caderno de capa verde."},
+        {"quadro": "saude/01487", "legenda": "Ela pergunta o que você leva destas oito semanas."}
       ],
       "cobre": []
     }
