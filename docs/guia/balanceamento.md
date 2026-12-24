@@ -57,7 +57,7 @@ As três rotas possuem oito registros centrais. As conquistas centrais diferem: 
 | Conhecer antes de levar | 3 | 80 | 36 | 15 | retorno |
 | Final, agora vai | 3 | 105 | 71 | 11 | retorno |
 | Uma página para os desenhos | 7 | 230 | 127 | 32 | robo |
-| A conta que não fecha | 3 | 90 | 132 | 47 | retorno |
+| A conta que não fecha | 3 | 90 | 131 | 47 | retorno |
 | Dois camisas 10 | 3 | 90 | 116 | 35 | retorno |
 | A plaquinha do Pingo | 3 | 90 | 109 | 35 | retorno |
 <!-- guide:favors:end -->

@@ -1523,35 +1523,35 @@
     "text": "O gás! Eu criei essa linha depois, quando o botijão acabou no meio da sopa de ervilha. Pus embaixo, para não bagunçar.",
     "reaction": "surpresa",
     "reason": "Descobre a linha esquecida.",
-    "source": "game/story/favores/18_conta_sopa.rpy:368"
+    "source": "game/story/favores/18_conta_sopa.rpy:360"
   },
   {
     "character": "favor_guto",
     "text": "O queijo! Ele era inocente esse tempo todo. Quinta ele volta, com pedido de desculpas.",
     "reaction": "risada_contida",
     "reason": "Festeja a volta do queijo.",
-    "source": "game/story/favores/18_conta_sopa.rpy:562"
+    "source": "game/story/favores/18_conta_sopa.rpy:554"
   },
   {
     "character": "favor_guto",
     "text": "Ela reclamou! Olha, ficou vermelha! Que orgulho.",
     "reaction": "risada_curta",
     "reason": "Festeja o aviso da planilha.",
-    "source": "game/story/favores/18_conta_sopa.rpy:542"
+    "source": "game/story/favores/18_conta_sopa.rpy:534"
   },
   {
     "character": "joice",
     "text": "E você? Tem alguém para quem está devendo uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
-    "source": "game/story/favores/18_conta_sopa.rpy:628"
+    "source": "game/story/favores/18_conta_sopa.rpy:620"
   },
   {
     "character": "npc_roommate",
     "text": "O que tem de errado? Está em português.",
     "reaction": "duvida",
     "reason": "Rafa não vê o problema.",
-    "source": "game/story/favores/18_conta_sopa.rpy:492"
+    "source": "game/story/favores/18_conta_sopa.rpy:484"
   },
   {
     "character": "joice",

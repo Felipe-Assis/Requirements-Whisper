@@ -1359,7 +1359,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/favores/objetos/jantar_panela_funda.png | objeto / republica | jantar_panela_funda | seletor dinâmico identificado |  |
 | game/images/favores/objetos/jantar_prateleira_comunitaria.png | objeto / republica | jantar_prateleira_comunitaria | seletor dinâmico identificado |  |
 | game/images/favores/objetos/jantar_travessa_arroz.png | objeto / republica |  | seletor dinâmico identificado |  |
-| game/images/favores/objetos/jardim_tigela.png | objeto / cafe_esquina, casa_joice, republica | jardim_tigela | seletor dinâmico identificado |  |
+| game/images/favores/objetos/jardim_tigela.png | objeto / cafe_esquina, casa_joice | jardim_tigela | seletor dinâmico identificado |  |
 | game/images/favores/objetos/manequim_joice.webp | objeto / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/images/favores/objetos/manequim_peca.png | objeto /  | manequim_peca | seletor dinâmico identificado |  |
 | game/images/favores/objetos/mao_celular.webp | objeto /  |  | seletor dinâmico identificado |  |

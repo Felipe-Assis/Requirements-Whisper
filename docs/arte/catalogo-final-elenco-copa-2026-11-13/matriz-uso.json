@@ -7306,273 +7306,273 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 323,
+          "line": 315,
           "scope": "label favor_conta_sopa_procurar",
           "text": "call favor_historia_convite(\"conta_sopa\") from _favor_conta_sopa_convite",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 339,
+          "line": 331,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"comeco\", \"papel\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 343,
+          "line": 335,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"comeco\", \"por_cima\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 351,
+          "line": 343,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"comeco\", \"nova\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 377,
+          "line": 369,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"pergunta\", \"quem\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 380,
+          "line": 372,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"pergunta\", \"motivo\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 392,
+          "line": 384,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"pagou\", \"sim\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 396,
+          "line": 388,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"pagou\", \"cobro\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 399,
+          "line": 391,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"pagou\", \"depois\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 410,
+          "line": 402,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"acerto\", \"grupo\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 413,
+          "line": 405,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"acerto\", \"mensagem\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 423,
+          "line": 415,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_retornar(\"conta_sopa\", \"preparar\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 436,
+          "line": 428,
           "scope": "label favor_conta_sopa_chamar",
           "text": "$ favor_escolher(\"conta_sopa\", \"chamou\", \"mangas\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 439,
+          "line": 431,
           "scope": "label favor_conta_sopa_chamar",
           "text": "$ favor_escolher(\"conta_sopa\", \"chamou\", \"verdade\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 442,
+          "line": 434,
           "scope": "label favor_conta_sopa_chamar",
           "text": "$ favor_escolher(\"conta_sopa\", \"chamou\", \"voce_conta\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 460,
+          "line": 452,
           "scope": "label favor_conta_sopa_chamar",
           "text": "$ favor_escolher(\"conta_sopa\", \"apresentou\", \"guto\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 463,
+          "line": 455,
           "scope": "label favor_conta_sopa_chamar",
           "text": "$ favor_escolher(\"conta_sopa\", \"apresentou\", \"joice\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 500,
+          "line": 492,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_escolher(\"conta_sopa\", \"trava\", \"validar\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 505,
+          "line": 497,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_escolher(\"conta_sopa\", \"trava\", \"aviso\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 513,
+          "line": 505,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_escolher(\"conta_sopa\", \"trava\", \"so_guto\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 527,
+          "line": 519,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_escolher(\"conta_sopa\", \"testa\", \"jeito\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 530,
+          "line": 522,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_escolher(\"conta_sopa\", \"testa\", \"raiva\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 535,
+          "line": 527,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_escolher(\"conta_sopa\", \"quebrou\", bool(_return))",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 554,
+          "line": 546,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_escolher(\"conta_sopa\", \"sopa\", \"ervilha\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 557,
+          "line": 549,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_escolher(\"conta_sopa\", \"sopa\", \"abobora\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 561,
+          "line": 553,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_escolher(\"conta_sopa\", \"sopa\", \"queijo\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 563,
+          "line": 555,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_retornar(\"conta_sopa\", \"retorno\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 564,
+          "line": 556,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_concluir(\"conta_sopa\", \"conta_conferida\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 565,
+          "line": 557,
           "scope": "label favor_conta_sopa_conferir",
           "text": "call favor_historia_presente(\"conta_sopa\", \"guto_conta_lapis\", _(\"Guto entrega uma cópia da conta feita a lápis, com o 60 sublinhado duas vezes. No canto há uma mancha de sopa. Atrás, escreveu: prova de que não era o queijo.\")) from _favor_conta_sopa_presente",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 566,
+          "line": 558,
           "scope": "label favor_conta_sopa_conferir",
           "text": "call favor_historia_acesso(\"conta_sopa\", _(\"Ele quer escrever a regra de quem falta e pergunta se você passaria na cozinha outro dia. A conta já fecha sem isso.\")) from _favor_conta_sopa_acesso",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 586,
+          "line": 578,
           "scope": "label favor_conta_sopa_regras",
           "text": "$ favor_escolher(\"conta_sopa\", \"regra\", \"exemplo\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 591,
+          "line": 583,
           "scope": "label favor_conta_sopa_regras",
           "text": "$ favor_escolher(\"conta_sopa\", \"regra\", \"formula\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 599,
+          "line": 591,
           "scope": "label favor_conta_sopa_regras",
           "text": "$ favor_escolher(\"conta_sopa\", \"regra\", \"perguntar\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 613,
+          "line": 605,
           "scope": "label favor_conta_sopa_regras",
           "text": "$ favor_escolher(\"conta_sopa\", \"nome\", \"direto\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 616,
+          "line": 608,
           "scope": "label favor_conta_sopa_regras",
           "text": "$ favor_escolher(\"conta_sopa\", \"nome\", \"explicado\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 630,
+          "line": 622,
           "scope": "label favor_conta_sopa_regras",
           "text": "$ favor_escolher(\"conta_sopa\", \"ligacao\", \"hoje\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 633,
+          "line": 625,
           "scope": "label favor_conta_sopa_regras",
           "text": "$ favor_escolher(\"conta_sopa\", \"ligacao\", \"ontem\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 636,
+          "line": 628,
           "scope": "label favor_conta_sopa_regras",
           "text": "$ favor_escolher(\"conta_sopa\", \"ligacao\", \"figurinha\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 640,
+          "line": 632,
           "scope": "label favor_conta_sopa_regras",
           "text": "$ favor_retornar(\"conta_sopa\", \"continuidade\")",
           "declaration": false
@@ -7677,7 +7677,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 323,
+          "line": 315,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7689,7 +7689,19 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 339,
+          "line": 331,
+          "scene": "label favor_conta_sopa_procurar",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "menu (tipo=\"conversa\"):",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/favores/18_conta_sopa.rpy",
+          "line": 335,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7713,7 +7725,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 351,
+          "line": 369,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7725,7 +7737,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 377,
+          "line": 372,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7737,7 +7749,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 380,
+          "line": 384,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7749,7 +7761,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 392,
+          "line": 388,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7761,7 +7773,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 396,
+          "line": 391,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7773,7 +7785,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 399,
+          "line": 402,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7785,7 +7797,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 410,
+          "line": 405,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7797,19 +7809,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 413,
-          "scene": "label favor_conta_sopa_procurar",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 423,
+          "line": 415,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7821,7 +7821,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 436,
+          "line": 428,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7833,7 +7833,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 439,
+          "line": 431,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7845,7 +7845,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 442,
+          "line": 434,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7857,7 +7857,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 460,
+          "line": 452,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7869,7 +7869,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 463,
+          "line": 455,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7881,7 +7881,19 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 500,
+          "line": 492,
+          "scene": "label favor_conta_sopa_conferir",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "menu (tipo=\"conversa\"):",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/favores/18_conta_sopa.rpy",
+          "line": 497,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7905,7 +7917,19 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 513,
+          "line": 519,
+          "scene": "label favor_conta_sopa_conferir",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "menu (tipo=\"conversa\"):",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/favores/18_conta_sopa.rpy",
+          "line": 522,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7923,13 +7947,13 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
           "evidence": []
         },
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 530,
+          "line": 546,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7941,7 +7965,31 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 535,
+          "line": 549,
+          "scene": "label favor_conta_sopa_conferir",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "menu (tipo=\"conversa\"):",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/favores/18_conta_sopa.rpy",
+          "line": 553,
+          "scene": "label favor_conta_sopa_conferir",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "menu (tipo=\"conversa\"):",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/favores/18_conta_sopa.rpy",
+          "line": 555,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -7953,13 +8001,13 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 554,
+          "line": 556,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
           "evidence": []
         },
         {
@@ -7971,73 +8019,37 @@
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/favores/18_conta_sopa.rpy",
+          "line": 558,
+          "scene": "label favor_conta_sopa_conferir",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/story/favores/18_conta_sopa.rpy",
+          "line": 578,
+          "scene": "label favor_conta_sopa_regras",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
           "condition": "menu (tipo=\"conversa\"):",
           "evidence": []
         },
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 561,
-          "scene": "label favor_conta_sopa_conferir",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 563,
-          "scene": "label favor_conta_sopa_conferir",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 564,
-          "scene": "label favor_conta_sopa_conferir",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 565,
-          "scene": "label favor_conta_sopa_conferir",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 566,
-          "scene": "label favor_conta_sopa_conferir",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 586,
+          "line": 583,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8061,7 +8073,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 599,
+          "line": 605,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8073,7 +8085,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 613,
+          "line": 608,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8085,7 +8097,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 616,
+          "line": 622,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8097,7 +8109,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 630,
+          "line": 625,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8109,7 +8121,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 633,
+          "line": 628,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -8121,19 +8133,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 636,
-          "scene": "label favor_conta_sopa_regras",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "menu (tipo=\"conversa\"):",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 640,
+          "line": 632,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -44321,7 +44321,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 384,
+          "line": 376,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ trio_cg(\"favor_conta_sopa\")",
           "declaration": false
@@ -44342,7 +44342,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 384,
+          "line": 376,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -50799,14 +50799,14 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 321,
+          "line": 313,
           "scope": "label favor_conta_sopa_procurar",
           "text": "show favor_guto neutral at g1_pe(1330, 0.80)",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 473,
+          "line": 465,
           "scope": "label favor_conta_sopa_conferir",
           "text": "show npc_roommate neutral at g1_pe(1120, 0.57)",
           "declaration": false
@@ -57553,7 +57553,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 321,
+          "line": 313,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -57565,7 +57565,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 473,
+          "line": 465,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -82499,7 +82499,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 473,
+          "line": 465,
           "scope": "label favor_conta_sopa_conferir",
           "text": "show npc_roommate neutral at g1_pe(1120, 0.57)",
           "declaration": false
@@ -83778,7 +83778,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 473,
+          "line": 465,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -84327,7 +84327,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 473,
+          "line": 465,
           "scope": "label favor_conta_sopa_conferir",
           "text": "show npc_roommate neutral at g1_pe(1120, 0.57)",
           "declaration": false
@@ -84438,7 +84438,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 473,
+          "line": 465,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -85311,7 +85311,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 445,
+          "line": 437,
           "scope": "label favor_conta_sopa_chamar",
           "text": "show joice portrait at retrato_remoto",
           "declaration": false
@@ -86024,7 +86024,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 445,
+          "line": 437,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -126460,14 +126460,14 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 581,
+          "line": 573,
           "scope": "label favor_conta_sopa_regras",
           "text": "show favor_guto alternativo_explicando at g1_pe(1360, 0.62)",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 619,
+          "line": 611,
           "scope": "label favor_conta_sopa_regras",
           "text": "show favor_guto alternativo_explicando at g1_pe(1360, 0.62)",
           "declaration": false
@@ -126494,7 +126494,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 581,
+          "line": 573,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -126506,7 +126506,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 619,
+          "line": 611,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -126576,21 +126576,21 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 574,
+          "line": 566,
           "scope": "label favor_conta_sopa_regras",
           "text": "show favor_guto alternativo_neutral at g1_pe(1360, 0.62)",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 607,
+          "line": 599,
           "scope": "label favor_conta_sopa_regras",
           "text": "show favor_guto alternativo_neutral at g1_pe(1360, 0.62)",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 621,
+          "line": 613,
           "scope": "label favor_conta_sopa_regras",
           "text": "show favor_guto alternativo_neutral at g1_pe(1360, 0.62)",
           "declaration": false
@@ -126617,7 +126617,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 574,
+          "line": 566,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -126629,7 +126629,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 607,
+          "line": 599,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -126641,7 +126641,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 621,
+          "line": 613,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -126711,7 +126711,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 601,
+          "line": 593,
           "scope": "label favor_conta_sopa_regras",
           "text": "show favor_guto alternativo_reacao at g1_pe(1360, 0.62)",
           "declaration": false
@@ -126738,7 +126738,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 601,
+          "line": 593,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -126836,7 +126836,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 472,
+          "line": 464,
           "scope": "label favor_conta_sopa_conferir",
           "text": "show favor_guto explicando at g1_pe(620, 0.80)",
           "declaration": false
@@ -126918,7 +126918,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 472,
+          "line": 464,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -127185,7 +127185,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 321,
+          "line": 313,
           "scope": "label favor_conta_sopa_procurar",
           "text": "show favor_guto neutral at g1_pe(1330, 0.80)",
           "declaration": false
@@ -127320,7 +127320,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 321,
+          "line": 313,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -127712,476 +127712,476 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 322,
+          "line": 314,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Você tem uns quarenta e cinco minutos para olhar isso comigo? Se não der, eu completo de novo. Já peguei prática.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 325,
+          "line": 317,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Tranquilo. A planilha não vai a lugar nenhum. O meu dinheiro é que vai.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 333,
+          "line": 325,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Olha. Mercado, feira, pão e gás. Ela soma tudo, divide por oito e manda cobrar 50.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 335,
+          "line": 327,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Fui eu que fiz. Tem até uma panelinha no cabeçalho. Achei que quem faz panelinha não erra conta.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 337,
+          "line": 329,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Quem entende disso aqui é você. Por onde a gente começa?\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 341,
+          "line": 333,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"No papel. Com o computador ligado do lado. Ela vai ficar ofendida.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 347,
+          "line": 339,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Consertei um mês. Se a cenoura subir amanhã, o 60 continua ali, com a maior cara de certo.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 355,
+          "line": 347,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Ficou mais bonita e erra igual. Eu copiei a fórmula da antiga. Ninguém tinha me dito que ela era suspeita.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 360,
+          "line": 352,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Então eu dito. Mercado, 260. Feira, 80. Pão, 60. Gás, 80. Dá 480.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 368,
+          "line": 360,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"O gás! Eu criei essa linha depois, quando o botijão acabou no meio da sopa de ervilha. Pus embaixo, para não bagunçar.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 370,
+          "line": 362,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Então ela nunca somou. Você achou em dez minutos, e eu levei três meses. Ela não piscou, não ficou vermelha. Só me deixou pagar.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 375,
+          "line": 367,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Pode perguntar, [player_name]. Eu sei que vem pergunta.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 378,
+          "line": 370,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Uma pessoa. De camiseta listrada, geralmente.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 381,
+          "line": 373,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Porque aí virava assunto. E o assunto ia ser eu.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 385,
+          "line": 377,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"A planilha cobrava 50, e era 60. Eu completei. Setenta a mais por mês. São 210.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 387,
+          "line": 379,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Não. Eu que convido todo mundo. Achei que era o preço de convidar.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 388,
+          "line": 380,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Lá em casa era assim. Minha avó punha mais um prato e dizia que dava. Descobri depois que, quando dava, era ela que comia menos.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 394,
+          "line": 386,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Eu levo a sopa. Dividida por três. No papel.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 397,
+          "line": 389,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Com figurinha! Você é um exemplo para esta cozinha. Me manda a figurinha.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 401,
+          "line": 393,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Minha avó fazia essa conta, e eu copiei a fórmula dela também. Outra que ninguém tinha conferido.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 408,
+          "line": 400,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"E agora? Se fosse você, contava para eles?\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 411,
+          "line": 403,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Trinta reais de cada um. Escrito assim parece pequeno. Sozinho comigo parecia enorme.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 414,
+          "line": 406,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Escreve comigo. Se eu escrever sozinho, sai um pedido de desculpas e no fim eu ofereço sobremesa.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 419,
+          "line": 411,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Vou deixar uma linha vazia dentro da soma. É a linha do que eu ainda vou esquecer.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 422,
+          "line": 414,
           "scope": "label favor_conta_sopa_procurar",
           "text": "favor_guto \"Vou guardar o papel. É a primeira conta desta casa que alguém conferiu comigo. Obrigado, de verdade.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 432,
+          "line": 424,
           "scope": "label favor_conta_sopa_chamar",
           "text": "favor_guto \"Agora eu preciso contar isso para os sete. E eu começo a pedir desculpa antes de chegar no número.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 434,
+          "line": 426,
           "scope": "label favor_conta_sopa_chamar",
           "text": "favor_guto \"Queria treinar com alguém que não me deve nada e não tenha dó. Quem você chamaria?\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 437,
+          "line": 429,
           "scope": "label favor_conta_sopa_chamar",
           "text": "favor_guto \"Doze? Então ela não vai rir de mim. Chama.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 440,
+          "line": 432,
           "scope": "label favor_conta_sopa_chamar",
           "text": "favor_guto \"Sem cena. Eu já faço a minha parte.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 443,
+          "line": 435,
           "scope": "label favor_conta_sopa_chamar",
           "text": "favor_guto \"Combinado. Se eu começar a falar de queijo, me cutuca.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 448,
+          "line": 440,
           "scope": "label favor_conta_sopa_chamar",
           "text": "favor_guto \"Diz que sim. Pão é sempre sim.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 455,
+          "line": 447,
           "scope": "label favor_conta_sopa_chamar",
           "text": "favor_guto \"Eu. Senta. É uma história curta e cara.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 461,
+          "line": 453,
           "scope": "label favor_conta_sopa_chamar",
           "text": "favor_guto \"Prazer. Eu faço a sopa e, pelo visto, também pago.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 464,
+          "line": 456,
           "scope": "label favor_conta_sopa_chamar",
           "text": "favor_guto \"Prazer, Joice. Senta. É uma história curta e cara.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 476,
+          "line": 468,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"[player_name], entra. Eu te chamei porque ela aprontou de novo, e você já conhece o histórico.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 477,
+          "line": 469,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"A parte boa: todo mundo pagou os trinta. O Rafa pagou com uma figurinha chorando, mas pagou.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 480,
+          "line": 472,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Aí eu liberei a planilha para cada um lançar o que comprou. Moderno. Durou quatro dias.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 488,
+          "line": 480,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"O total deu 52,50. Eu fiz no papel antes, como você me ensinou. É 60. Percebi sem ajuda, pode anotar.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 494,
+          "line": 486,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Para você, é um valor. Para ela, é um bilhete. Ela leu, achou simpático e não somou.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 496,
+          "line": 488,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Podia. Ela tem esse defeito.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 498,
+          "line": 490,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"O que você mudaria aqui, para isso não depender do humor de quem digita?\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 503,
+          "line": 495,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Ela recusa na hora e ainda conta quantas somou. Virou uma planilha com personalidade.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 509,
+          "line": 501,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"O pior é que digitou mesmo.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 514,
+          "line": 506,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Funciona. Eu não escrevo reais.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 518,
+          "line": 510,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Ninguém. Eu completo do bolso e não conto. Já vi essa temporada.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 531,
+          "line": 523,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Vai com calma, ela acabou de ser consertada. Eu ainda estou apegado.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 542,
+          "line": 534,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Ela reclamou! Olha, ficou vermelha! Que orgulho.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 546,
+          "line": 538,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Então a conta do papel não era só para achar o erro. Serve toda vez que alguém mexer.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 549,
+          "line": 541,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Vou pôr na geladeira. Ao lado do ímã do dentista, que também só serve quando dói.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 552,
+          "line": 544,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Falta o mais importante. Quinta tem lugar para você. Qual sopa eu faço?\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 555,
+          "line": 547,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Ervilha. Vou comprar o gás antes da ervilha. Aprendi a ordem.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 559,
+          "line": 551,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"Você paga com figurinha, Rafa. Abóbora com gengibre.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 562,
+          "line": 554,
           "scope": "label favor_conta_sopa_conferir",
           "text": "favor_guto \"O queijo! Ele era inocente esse tempo todo. Quinta ele volta, com pedido de desculpas.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 579,
+          "line": 571,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"[player_name], você disse que me ajudava com a regra de quem falta. Chegou na hora. A sopa acabou, e a discussão, não.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 580,
+          "line": 572,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Caso novo. Duas pessoas não vêm este mês. Uma avisou no domingo. A outra avisou na quinta, com a sopa no prato.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 582,
+          "line": 574,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Combinamos entre todos: quem avisa até terça não paga aquele mês. Agora falta escrever, antes que cada um lembre de um jeito.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 584,
+          "line": 576,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"O que você poria na aba ‘Leia antes’? Se eu escrever sozinho, vira carta.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 589,
+          "line": 581,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Avisou até terça, não paga. Total de 480 com seis pessoas, 80 cada. Pronto. Do jeito que você falou, minha avó entenderia.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 603,
+          "line": 595,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Meu telefone tocou onze vezes no jantar de um prato só. Eu atendi todas. Queimei o alho.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 611,
+          "line": 603,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"No seu estágio isso tem nome?\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 614,
+          "line": 606,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Saiu inteiro, sem gaguejar. Dá para ver que você fala isso todo dia.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 617,
+          "line": 609,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Fala o nome comprido. Eu gosto de impressionar o Rafa.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 620,
+          "line": 612,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Critério de aceitação. Vou usar quando alguém disser que lavou a panela.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 623,
+          "line": 615,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Fiz uma coisa ontem. Liguei para a minha avó e perguntei se ela jantou. Não se deu. Se ela jantou.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 624,
+          "line": 616,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Ela riu e disse que sim. Aí eu perguntei o quê. Ela demorou para responder.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 631,
+          "line": 623,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Pergunta o que a pessoa comeu. É na segunda pergunta que ela conta.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 637,
+          "line": 629,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Conta como entrada. O prato principal é a ligação.\"",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 639,
+          "line": 631,
           "scope": "label favor_conta_sopa_regras",
           "text": "favor_guto \"Domingo eu vou lá. Levo a sopa pronta e conto os pratos antes. E quinta, [player_name], eu conto o seu.\"",
           "declaration": false
@@ -128875,7 +128875,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 322,
+          "line": 314,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Você tem uns quarenta e cinco minutos para olhar isso comigo? Se não der, eu completo de novo. Já peguei prática.\"",
           "route": "Não resolvida estaticamente",
@@ -128887,7 +128887,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 325,
+          "line": 317,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Tranquilo. A planilha não vai a lugar nenhum. O meu dinheiro é que vai.\"",
           "route": "Não resolvida estaticamente",
@@ -128899,7 +128899,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 333,
+          "line": 325,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Olha. Mercado, feira, pão e gás. Ela soma tudo, divide por oito e manda cobrar 50.\"",
           "route": "Não resolvida estaticamente",
@@ -128911,7 +128911,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 335,
+          "line": 327,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Fui eu que fiz. Tem até uma panelinha no cabeçalho. Achei que quem faz panelinha não erra conta.\"",
           "route": "Não resolvida estaticamente",
@@ -128923,7 +128923,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 337,
+          "line": 329,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Quem entende disso aqui é você. Por onde a gente começa?\"",
           "route": "Não resolvida estaticamente",
@@ -128935,7 +128935,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 341,
+          "line": 333,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"No papel. Com o computador ligado do lado. Ela vai ficar ofendida.\"",
           "route": "Não resolvida estaticamente",
@@ -128947,7 +128947,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 347,
+          "line": 339,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Consertei um mês. Se a cenoura subir amanhã, o 60 continua ali, com a maior cara de certo.\"",
           "route": "Não resolvida estaticamente",
@@ -128959,7 +128959,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 355,
+          "line": 347,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Ficou mais bonita e erra igual. Eu copiei a fórmula da antiga. Ninguém tinha me dito que ela era suspeita.\"",
           "route": "Não resolvida estaticamente",
@@ -128971,7 +128971,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 360,
+          "line": 352,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Então eu dito. Mercado, 260. Feira, 80. Pão, 60. Gás, 80. Dá 480.\"",
           "route": "Não resolvida estaticamente",
@@ -128983,7 +128983,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 368,
+          "line": 360,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"O gás! Eu criei essa linha depois, quando o botijão acabou no meio da sopa de ervilha. Pus embaixo, para não bagunçar.\"",
           "route": "Não resolvida estaticamente",
@@ -128995,7 +128995,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 370,
+          "line": 362,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Então ela nunca somou. Você achou em dez minutos, e eu levei três meses. Ela não piscou, não ficou vermelha. Só me deixou pagar.\"",
           "route": "Não resolvida estaticamente",
@@ -129007,7 +129007,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 375,
+          "line": 367,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Pode perguntar, [player_name]. Eu sei que vem pergunta.\"",
           "route": "Não resolvida estaticamente",
@@ -129019,7 +129019,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 378,
+          "line": 370,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Uma pessoa. De camiseta listrada, geralmente.\"",
           "route": "Não resolvida estaticamente",
@@ -129031,7 +129031,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 381,
+          "line": 373,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Porque aí virava assunto. E o assunto ia ser eu.\"",
           "route": "Não resolvida estaticamente",
@@ -129043,7 +129043,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 385,
+          "line": 377,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"A planilha cobrava 50, e era 60. Eu completei. Setenta a mais por mês. São 210.\"",
           "route": "Não resolvida estaticamente",
@@ -129055,7 +129055,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 387,
+          "line": 379,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Não. Eu que convido todo mundo. Achei que era o preço de convidar.\"",
           "route": "Não resolvida estaticamente",
@@ -129067,7 +129067,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 388,
+          "line": 380,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Lá em casa era assim. Minha avó punha mais um prato e dizia que dava. Descobri depois que, quando dava, era ela que comia menos.\"",
           "route": "Não resolvida estaticamente",
@@ -129079,7 +129079,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 394,
+          "line": 386,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Eu levo a sopa. Dividida por três. No papel.\"",
           "route": "Não resolvida estaticamente",
@@ -129091,7 +129091,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 397,
+          "line": 389,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Com figurinha! Você é um exemplo para esta cozinha. Me manda a figurinha.\"",
           "route": "Não resolvida estaticamente",
@@ -129103,7 +129103,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 401,
+          "line": 393,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Minha avó fazia essa conta, e eu copiei a fórmula dela também. Outra que ninguém tinha conferido.\"",
           "route": "Não resolvida estaticamente",
@@ -129115,7 +129115,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 408,
+          "line": 400,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"E agora? Se fosse você, contava para eles?\"",
           "route": "Não resolvida estaticamente",
@@ -129127,7 +129127,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 411,
+          "line": 403,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Trinta reais de cada um. Escrito assim parece pequeno. Sozinho comigo parecia enorme.\"",
           "route": "Não resolvida estaticamente",
@@ -129139,7 +129139,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 414,
+          "line": 406,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Escreve comigo. Se eu escrever sozinho, sai um pedido de desculpas e no fim eu ofereço sobremesa.\"",
           "route": "Não resolvida estaticamente",
@@ -129151,7 +129151,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 419,
+          "line": 411,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Vou deixar uma linha vazia dentro da soma. É a linha do que eu ainda vou esquecer.\"",
           "route": "Não resolvida estaticamente",
@@ -129163,7 +129163,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 422,
+          "line": 414,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": "favor_guto \"Vou guardar o papel. É a primeira conta desta casa que alguém conferiu comigo. Obrigado, de verdade.\"",
           "route": "Não resolvida estaticamente",
@@ -129175,7 +129175,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 432,
+          "line": 424,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": "favor_guto \"Agora eu preciso contar isso para os sete. E eu começo a pedir desculpa antes de chegar no número.\"",
           "route": "Não resolvida estaticamente",
@@ -129187,7 +129187,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 434,
+          "line": 426,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": "favor_guto \"Queria treinar com alguém que não me deve nada e não tenha dó. Quem você chamaria?\"",
           "route": "Não resolvida estaticamente",
@@ -129199,7 +129199,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 437,
+          "line": 429,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": "favor_guto \"Doze? Então ela não vai rir de mim. Chama.\"",
           "route": "Não resolvida estaticamente",
@@ -129211,7 +129211,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 440,
+          "line": 432,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": "favor_guto \"Sem cena. Eu já faço a minha parte.\"",
           "route": "Não resolvida estaticamente",
@@ -129223,7 +129223,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 443,
+          "line": 435,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": "favor_guto \"Combinado. Se eu começar a falar de queijo, me cutuca.\"",
           "route": "Não resolvida estaticamente",
@@ -129235,7 +129235,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 448,
+          "line": 440,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": "favor_guto \"Diz que sim. Pão é sempre sim.\"",
           "route": "Não resolvida estaticamente",
@@ -129247,7 +129247,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 455,
+          "line": 447,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": "favor_guto \"Eu. Senta. É uma história curta e cara.\"",
           "route": "Não resolvida estaticamente",
@@ -129259,7 +129259,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 461,
+          "line": 453,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": "favor_guto \"Prazer. Eu faço a sopa e, pelo visto, também pago.\"",
           "route": "Não resolvida estaticamente",
@@ -129271,7 +129271,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 464,
+          "line": 456,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": "favor_guto \"Prazer, Joice. Senta. É uma história curta e cara.\"",
           "route": "Não resolvida estaticamente",
@@ -129283,7 +129283,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 476,
+          "line": 468,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"[player_name], entra. Eu te chamei porque ela aprontou de novo, e você já conhece o histórico.\"",
           "route": "Não resolvida estaticamente",
@@ -129295,7 +129295,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 477,
+          "line": 469,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"A parte boa: todo mundo pagou os trinta. O Rafa pagou com uma figurinha chorando, mas pagou.\"",
           "route": "Não resolvida estaticamente",
@@ -129307,7 +129307,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 480,
+          "line": 472,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Aí eu liberei a planilha para cada um lançar o que comprou. Moderno. Durou quatro dias.\"",
           "route": "Não resolvida estaticamente",
@@ -129319,7 +129319,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 488,
+          "line": 480,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"O total deu 52,50. Eu fiz no papel antes, como você me ensinou. É 60. Percebi sem ajuda, pode anotar.\"",
           "route": "Não resolvida estaticamente",
@@ -129331,7 +129331,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 494,
+          "line": 486,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Para você, é um valor. Para ela, é um bilhete. Ela leu, achou simpático e não somou.\"",
           "route": "Não resolvida estaticamente",
@@ -129343,7 +129343,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 496,
+          "line": 488,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Podia. Ela tem esse defeito.\"",
           "route": "Não resolvida estaticamente",
@@ -129355,7 +129355,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 498,
+          "line": 490,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"O que você mudaria aqui, para isso não depender do humor de quem digita?\"",
           "route": "Não resolvida estaticamente",
@@ -129367,7 +129367,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 503,
+          "line": 495,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Ela recusa na hora e ainda conta quantas somou. Virou uma planilha com personalidade.\"",
           "route": "Não resolvida estaticamente",
@@ -129379,7 +129379,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 509,
+          "line": 501,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"O pior é que digitou mesmo.\"",
           "route": "Não resolvida estaticamente",
@@ -129391,7 +129391,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 514,
+          "line": 506,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Funciona. Eu não escrevo reais.\"",
           "route": "Não resolvida estaticamente",
@@ -129403,7 +129403,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 518,
+          "line": 510,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Ninguém. Eu completo do bolso e não conto. Já vi essa temporada.\"",
           "route": "Não resolvida estaticamente",
@@ -129415,7 +129415,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 531,
+          "line": 523,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Vai com calma, ela acabou de ser consertada. Eu ainda estou apegado.\"",
           "route": "Não resolvida estaticamente",
@@ -129427,7 +129427,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 542,
+          "line": 534,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Ela reclamou! Olha, ficou vermelha! Que orgulho.\"",
           "route": "Não resolvida estaticamente",
@@ -129439,7 +129439,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 546,
+          "line": 538,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Então a conta do papel não era só para achar o erro. Serve toda vez que alguém mexer.\"",
           "route": "Não resolvida estaticamente",
@@ -129451,7 +129451,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 549,
+          "line": 541,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Vou pôr na geladeira. Ao lado do ímã do dentista, que também só serve quando dói.\"",
           "route": "Não resolvida estaticamente",
@@ -129463,7 +129463,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 552,
+          "line": 544,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Falta o mais importante. Quinta tem lugar para você. Qual sopa eu faço?\"",
           "route": "Não resolvida estaticamente",
@@ -129475,7 +129475,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 555,
+          "line": 547,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Ervilha. Vou comprar o gás antes da ervilha. Aprendi a ordem.\"",
           "route": "Não resolvida estaticamente",
@@ -129487,7 +129487,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 559,
+          "line": 551,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"Você paga com figurinha, Rafa. Abóbora com gengibre.\"",
           "route": "Não resolvida estaticamente",
@@ -129499,7 +129499,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 562,
+          "line": 554,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": "favor_guto \"O queijo! Ele era inocente esse tempo todo. Quinta ele volta, com pedido de desculpas.\"",
           "route": "Não resolvida estaticamente",
@@ -129511,7 +129511,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 579,
+          "line": 571,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"[player_name], você disse que me ajudava com a regra de quem falta. Chegou na hora. A sopa acabou, e a discussão, não.\"",
           "route": "Não resolvida estaticamente",
@@ -129523,7 +129523,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 580,
+          "line": 572,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Caso novo. Duas pessoas não vêm este mês. Uma avisou no domingo. A outra avisou na quinta, com a sopa no prato.\"",
           "route": "Não resolvida estaticamente",
@@ -129535,7 +129535,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 582,
+          "line": 574,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Combinamos entre todos: quem avisa até terça não paga aquele mês. Agora falta escrever, antes que cada um lembre de um jeito.\"",
           "route": "Não resolvida estaticamente",
@@ -129547,7 +129547,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 584,
+          "line": 576,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"O que você poria na aba ‘Leia antes’? Se eu escrever sozinho, vira carta.\"",
           "route": "Não resolvida estaticamente",
@@ -129559,7 +129559,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 589,
+          "line": 581,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Avisou até terça, não paga. Total de 480 com seis pessoas, 80 cada. Pronto. Do jeito que você falou, minha avó entenderia.\"",
           "route": "Não resolvida estaticamente",
@@ -129571,7 +129571,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 603,
+          "line": 595,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Meu telefone tocou onze vezes no jantar de um prato só. Eu atendi todas. Queimei o alho.\"",
           "route": "Não resolvida estaticamente",
@@ -129583,7 +129583,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 611,
+          "line": 603,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"No seu estágio isso tem nome?\"",
           "route": "Não resolvida estaticamente",
@@ -129595,7 +129595,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 614,
+          "line": 606,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Saiu inteiro, sem gaguejar. Dá para ver que você fala isso todo dia.\"",
           "route": "Não resolvida estaticamente",
@@ -129607,7 +129607,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 617,
+          "line": 609,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Fala o nome comprido. Eu gosto de impressionar o Rafa.\"",
           "route": "Não resolvida estaticamente",
@@ -129619,7 +129619,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 620,
+          "line": 612,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Critério de aceitação. Vou usar quando alguém disser que lavou a panela.\"",
           "route": "Não resolvida estaticamente",
@@ -129631,7 +129631,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 623,
+          "line": 615,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Fiz uma coisa ontem. Liguei para a minha avó e perguntei se ela jantou. Não se deu. Se ela jantou.\"",
           "route": "Não resolvida estaticamente",
@@ -129643,7 +129643,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 624,
+          "line": 616,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Ela riu e disse que sim. Aí eu perguntei o quê. Ela demorou para responder.\"",
           "route": "Não resolvida estaticamente",
@@ -129655,7 +129655,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 631,
+          "line": 623,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Pergunta o que a pessoa comeu. É na segunda pergunta que ela conta.\"",
           "route": "Não resolvida estaticamente",
@@ -129667,7 +129667,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 637,
+          "line": 629,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Conta como entrada. O prato principal é a ligação.\"",
           "route": "Não resolvida estaticamente",
@@ -129679,7 +129679,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 639,
+          "line": 631,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": "favor_guto \"Domingo eu vou lá. Levo a sopa pronta e conto os pratos antes. E quinta, [player_name], eu conto o seu.\"",
           "route": "Não resolvida estaticamente",
@@ -130048,7 +130048,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 478,
+          "line": 470,
           "scope": "label favor_conta_sopa_conferir",
           "text": "show favor_guto reacao at g1_pe(620, 0.80)",
           "declaration": false
@@ -130135,7 +130135,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 478,
+          "line": 470,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -136858,28 +136858,21 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 315,
-          "scope": "label favor_conta_sopa_procurar",
-          "text": "show joice campus_neutral at g1_vem(1010, 0.44, 880, 0.57)",
-          "declaration": false
-        },
-        {
-          "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 575,
+          "line": 567,
           "scope": "label favor_conta_sopa_regras",
           "text": "show joice campus_neutral at g1_pe(890, 0.74)",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 608,
+          "line": 600,
           "scope": "label favor_conta_sopa_regras",
           "text": "show joice campus_neutral at g1_pe(890, 0.74)",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 625,
+          "line": 617,
           "scope": "label favor_conta_sopa_regras",
           "text": "show joice campus_neutral at g1_pe(890, 0.74)",
           "declaration": false
@@ -137071,19 +137064,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 315,
-          "scene": "label favor_conta_sopa_procurar",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 575,
+          "line": 567,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -137095,7 +137076,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 608,
+          "line": 600,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -137107,7 +137088,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 625,
+          "line": 617,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -137545,7 +137526,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 593,
+          "line": 585,
           "scope": "label favor_conta_sopa_regras",
           "text": "show joice campus_thinking at g1_pe(890, 0.74)",
           "declaration": false
@@ -137622,7 +137603,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 593,
+          "line": 585,
           "scene": "label favor_conta_sopa_regras",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -141058,7 +141039,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 445,
+          "line": 437,
           "scope": "label favor_conta_sopa_chamar",
           "text": "show joice portrait at retrato_remoto",
           "declaration": false
@@ -141261,7 +141242,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 445,
+          "line": 437,
           "scene": "label favor_conta_sopa_chamar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -180774,14 +180755,14 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 506,
+          "line": 498,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ trio_tela(\"planilha_sopa\", \"celular\")",
           "declaration": false
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 507,
+          "line": 499,
           "scope": "label favor_conta_sopa_conferir",
           "text": "\"{i}O aviso vai para o grupo. Rafa responde com um polegar e, para testar, lança o pão pelo celular: 60,00 (já paguei).{/i}\"",
           "declaration": false
@@ -183731,7 +183712,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 506,
+          "line": 498,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -183743,7 +183724,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 507,
+          "line": 499,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -211532,7 +211513,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 565,
+          "line": 557,
           "scope": "label favor_conta_sopa_conferir",
           "text": "call favor_historia_presente(\"conta_sopa\", \"guto_conta_lapis\", _(\"Guto entrega uma cópia da conta feita a lápis, com o 60 sublinhado duas vezes. No canto há uma mancha de sopa. Atrás, escreveu: prova de que não era o queijo.\")) from _favor_conta_sopa_presente",
           "declaration": false
@@ -211553,7 +211534,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 565,
+          "line": 557,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -212261,8 +212242,7 @@
       ],
       "localities": [
         "cafe_esquina",
-        "casa_joice",
-        "republica"
+        "casa_joice"
       ],
       "kind": "objeto",
       "archived": false,
@@ -212302,13 +212282,6 @@
           "scope": "label favor_jardim_joice_cena(etapa=\"conhecer\")",
           "text": "$ favor_devolver(\"foto_joice\", \"jardim_tigela\")",
           "declaration": false
-        },
-        {
-          "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 314,
-          "scope": "label favor_conta_sopa_procurar",
-          "text": "$ trio_objeto(\"jardim_tigela.png\", 322, 612, 60, tag=\"trio_objeto_b\")",
-          "declaration": false
         }
       ],
       "dynamic": [
@@ -212345,18 +212318,6 @@
           "week": "Não resolvida estaticamente",
           "time": "Não resolvido estaticamente",
           "condition": "elif etapa == \"tigela\": / menu (tipo=\"conversa\"): / if fh_tigela:",
-          "evidence": []
-        },
-        {
-          "status": "referencia_estatica",
-          "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 314,
-          "scene": "label favor_conta_sopa_procurar",
-          "dialogue": null,
-          "route": "Não resolvida estaticamente",
-          "week": "Não resolvida estaticamente",
-          "time": "Não resolvido estaticamente",
-          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
           "evidence": []
         },
         {
@@ -217096,7 +217057,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 506,
+          "line": 498,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ trio_tela(\"planilha_sopa\", \"celular\")",
           "declaration": false
@@ -217509,7 +217470,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 506,
+          "line": 498,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -221819,7 +221780,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 506,
+          "line": 498,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ trio_tela(\"planilha_sopa\", \"celular\")",
           "declaration": false
@@ -222238,7 +222199,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 506,
+          "line": 498,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -231231,7 +231192,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 410,
+          "line": 402,
           "scope": "label favor_conta_sopa_procurar",
           "text": "$ favor_escolher(\"conta_sopa\", \"acerto\", \"grupo\")",
           "declaration": false
@@ -231596,7 +231557,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 410,
+          "line": 402,
           "scene": "label favor_conta_sopa_procurar",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
@@ -232054,7 +232015,7 @@
         },
         {
           "path": "game/story/favores/18_conta_sopa.rpy",
-          "line": 505,
+          "line": 497,
           "scope": "label favor_conta_sopa_conferir",
           "text": "$ favor_escolher(\"conta_sopa\", \"trava\", \"aviso\")",
           "declaration": false
@@ -232469,7 +232430,7 @@
         {
           "status": "referencia_estatica",
           "source": "game/story/favores/18_conta_sopa.rpy",
-          "line": 505,
+          "line": 497,
           "scene": "label favor_conta_sopa_conferir",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
