@@ -29,6 +29,7 @@ init 21 python in rw_destaque:
         ("No ateliê do Mercado, depois no foyer e na sala de fazer.", ["ateliê do Mercado", "foyer", "sala de fazer"]),
         ("O terraço do Davi e o casarão da Lorena.", ["terraço", "Davi", "casarão", "Lorena"]),
         ("Uma recepção da equipe. A cozinha da Bia.", ["Bia"]),
+        ("Na entrada da república, você encontra a Joice.", ["república", "Joice"]),
         # Não são a pessoa nem o lugar.
         ("Ele lia a Biazinha e o Davison em Lorenax.", []),
         ("Jogo na Copa do Aterro e nas Amendoeiras.", []),

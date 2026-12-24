@@ -78,7 +78,7 @@ init python:
         ("pontes", "", r"Centro (?:Comunitário )?Pontes", ""),
         ("cineclube", "", r"Cineclube do Centro", ""),
         ("cineclube", r"(?:[Ss]aguão do|[Nn]o) ", r"[Cc]ineclube", ""),
-        ("republica", r"(?:[Àà]|[Nn]a|[Cc]ozinha da|[Gg]eladeira da|[Ff]rente da|[Pp]orta da)(?: sua)? ", r"[Rr]epública", ""),
+        ("republica", r"(?:[Àà]|[Nn]a|[Cc]ozinha da|[Gg]eladeira da|[Ff]rente da|[Pp]orta da|[Ee]ntrada da)(?: sua)? ", r"[Rr]epública", ""),
         ("favor_quarto", "", r"[Ss]eu quarto", r"(?! (?:dia|andar|encontro|time|passo|lugar))"),
         ("casa_joice", "", r"[Cc]asa d[ea] Joice", ""),
         ("predio_projeto", "", r"[Pp]rédio (?:da equipe|do projeto)|Polo de Tecnologia", ""),
