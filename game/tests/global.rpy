@@ -2,12 +2,19 @@
 # (build.classify em options.rpy). Use uma cópia sem game/saves nem cache.
 # Aponte RENPY_PATH_TO_SAVES para o temporário antes de iniciar o SDK.
 #   & "<sdk>\lib\py3-windows-x86_64\python.exe" "<sdk>\renpy.py" "<cópia>" test --savedir "<temporário>/saves" --report-detailed
-# O motor escuta o controle ligado ao PC também nas janelas de teste: quem jogava outra coisa ao lado
-# abria o menu ou escondia a janela no meio de uma suíte. Em teste e no autopiloto, nenhum é usado.
+# As janelas de teste ignoram o que acontece fora delas. O motor escuta o controle ligado ao PC mesmo
+# em segundo plano, e quem jogava outra coisa ao lado abria o menu no meio de uma suíte; e, a cada
+# aviso de foco perdido, solta o botão que o teste está clicando. Só vale em teste e no autopiloto.
 init python:
     import os
+
+    def rw_teste_sem_foco():
+        import renpy.pygame as pygame
+        pygame.event.set_blocked(pygame.ACTIVEEVENT)
+
     if renpy.game.args.command == "test" or os.environ.get("RW_AUTOPILOTO"):
         config.controller_blocklist = [""]
+        config.display_start_callbacks.append(rw_teste_sem_foco)
 
 testsuite global:
     before testcase:
