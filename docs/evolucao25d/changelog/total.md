@@ -4,6 +4,15 @@ Conjunto com tudo o que foi aprovado depois de `evolucao25d-final` (`fcbe0cea`).
 
 | Quando (-03) | SHA | O que mudou |
 |---|---|---|
+| 2026-12-24 | `626db5b0` | Volte a contar os jogos lúdicos no relatório do piloto automático |
+| 2026-12-24 | `7a6b5935` | Acerte o relógio ao sair da arena em saves que já tinham pago a entrada |
+| 2026-12-24 | `accd8932` | Mantenha a pose de Joice ao levar saves antigos para o sofá e atualize as falas dos testes de planos |
+| 2026-12-24 | `5b231114` | Devolva o retorno do convite de Joice aos saves antigos do cartaz |
+| 2026-12-24 | `9b3fcf31` | Faça Bento reconhecer Joice da encomenda das tulipas quando a plaquinha vem depois |
+| 2026-12-24 | `fe997d87` | Junte a composição e as chegadas de Joice, de joice-composicao |
+| 2026-12-24 | `9eea12d0` | Atualize os testes do Demo Day, da foto da equipe e da volta para casa |
+| 2026-12-24 | `67d7d643` | Ponha no manifesto de áudio os cinco fundos novos que faltavam |
+| 2026-12-23 | `21925764` | Junte os deslocamentos e as chegadas da cidade viva |
 | 2026-12-23 | `181fbdac` | Junte as bocas refeitas na segunda conferência dos rostos |
 | 2026-12-23 | `c32a40c9` | Atualize testes que não esperavam o menu, a fala ou o clique |
 | 2026-12-23 | `d36ef76c` | Desligue o recorte de imagens quando o jogo desenha sem placa de vídeo |
@@ -104,3 +113,12 @@ Os 7 achados da auditoria de mapa sobre `e9d5a527`. Testes em `game/tests/mapa_p
 - `click` seguido de `advance until screen "choice"` pode encontrar o menu que ainda está saindo. Esperar antes uma fala da cena seguinte.
 
 - Mudar uma fala quebra as listas que a citam: rodar `tools/linhas_citadas.py`, atualizar o texto em `audio_voice_cues.json`, `audio_sfx_cues.json` e `emotes_cenas.json`, e procurar a fala antiga em `game/tests/`.
+
+## Segunda revisão e auditoria de regressão
+
+- Junções: `cidade-viva` (`d88b90c5`) e `joice-composicao` (`95852842`). Em `rostos.json`, ficaram as 518 poses do conjunto e as duas novas da mesa da sopa.
+- Saves antigos: o convite do cartaz voltou a ter os três rótulos que ficam na pilha (conferido com um save criado em `b994f1ae`), Joice mantém a pose ao ir para o sofá e o relógio da arena anda uma vez só.
+- Não refeito, por decisão do dono: a apresentação de Joice e Guto pode se repetir em save antigo de quem deixou a colagem com os dois. É só uma flag que não existia.
+- `direcao_cena`, `fachadas_progresso` e `g1_planos` procuravam falas, menus ou horários que o conjunto mudou de propósito. Os testes foram atualizados.
+- As dez falas de `dialogos/ajustes.csv` com redação diferente foram conferidas: nenhuma se perdeu. Varal, sopa (3), entrevistas (2) e risoto (2) mudaram com a reescrita posterior das cenas; as de Mateus e Vinícius entraram, com pequeno acréscimo ou divididas.
+- Clique perdido em teste: `pause until screen X` logo depois de `FileLoad` passa com a tela de antes. Espere um valor que só o save traz.
