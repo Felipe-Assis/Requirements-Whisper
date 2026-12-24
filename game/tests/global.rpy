@@ -2,6 +2,13 @@
 # (build.classify em options.rpy). Use uma cópia sem game/saves nem cache.
 # Aponte RENPY_PATH_TO_SAVES para o temporário antes de iniciar o SDK.
 #   & "<sdk>\lib\py3-windows-x86_64\python.exe" "<sdk>\renpy.py" "<cópia>" test --savedir "<temporário>/saves" --report-detailed
+# O motor escuta o controle ligado ao PC também nas janelas de teste: quem jogava outra coisa ao lado
+# abria o menu ou escondia a janela no meio de uma suíte. Em teste e no autopiloto, nenhum é usado.
+init python:
+    import os
+    if renpy.game.args.command == "test" or os.environ.get("RW_AUTOPILOTO"):
+        config.controller_blocklist = [""]
+
 testsuite global:
     before testcase:
         # Numa instalação nova as transições vêm ligadas, e a tela da fala aparece antes de a primeira

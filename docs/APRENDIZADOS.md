@@ -169,3 +169,7 @@ Em 24/12/2026, `sopa_com_e_sem_joice` gravava a mesma imagem em casos parametriz
 ## Os testes de `tools/audio` rodam à parte, com outro Python
 
 Em 24/12/2026, os fundos do ponto de ônibus entraram sem ligação em `game/data/audio_local.json`. O som tocava, porque `RW_AUDIO_PLANOS` em `game/ui/styles/cenas_saude.rpy` emprestava o da rua, e só `tools/audio/test_bindings.py` acusou. `python -m unittest discover -s tools` não entra nessa pasta, e o Python comum não tem `soundfile` nem `pyloudnorm`. Rode também `X:/audio-local/repos/chatterbox/.venv/Scripts/python.exe -m unittest discover -s tools/audio`.
+
+## O controle ligado ao PC também mexe nas janelas de teste
+
+Em 24/12/2026, sete suítes falharam enquanto outro jogo era jogado na mesma máquina: umas pararam na tela de carregar, outras no modo que esconde a janela. O Ren'Py inicia todo controle conectado, e o botão apertado no outro jogo chegava aos testes. `game/tests/global.rpy` agora bloqueia os controles com o comando `test` e no autopiloto. Quando a falha citar `screen_load_save.rpym` ou `00keymap.rpy` sem o teste ter aberto essas telas, procure `controller:` no `log.txt` antes de culpar a cena.
