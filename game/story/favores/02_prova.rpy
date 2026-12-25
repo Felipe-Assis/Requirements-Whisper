@@ -187,13 +187,10 @@ label favor_historia_prova_cena(etapa="preparar"):
 
 # A folha acompanha a prova: em branco para resolver, com as respostas a lápis ao entregar e corrigida só
 # quando Helena devolve. Depois da revisão, a corrigida e a revisada ficam lado a lado.
-# Acima da caixa de fala também com texto maior.
-# À direita da planta do primeiro plano, que cobriria o papel.
-transform prova_folha_mesa:
-    xpos 400
-    ypos 50
-
+# Deitadas na mesa, entre a planta do primeiro plano e a caneca, no tamanho de uma página do livro aberto.
 init python:
+    config.tag_layer["prova_folha"] = "meio"
+    FAVOR_PROVA_MESA = (((560, 660), (695, 658), (684, 720), (528, 723)), ((410, 663), (545, 661), (512, 723), (378, 726)))
     FAVOR_PROVA_FOLHAS = {
         "branco": ("folha_prova_em_branco",),
         "entregue": ("folha_prova_respostas",),
@@ -216,9 +213,10 @@ init python:
         folha = favor_prova_folha(momento)
         if folha is None:
             return
-        pecas = folha if isinstance(folha, tuple) else (folha,)
-        caixa = HBox(*[Transform(c, xysize=(420, 580), fit="contain") for c in pecas], spacing=24)
-        renpy.show("prova_folha", what=caixa, at_list=[prova_folha_mesa])
+        # A mais recente fica junto da caneca.
+        pecas = folha[::-1] if isinstance(folha, tuple) else (folha,)
+        renpy.show("prova_folha", what=Fixed(*[localidade_material_projetado(Transform(c, xysize=(420, 580)), quad, (1920, 1080))
+                                               for c, quad in zip(pecas, FAVOR_PROVA_MESA)]))
 
     def favor_prova_anotacao(primeira, segunda):
         """Anotação de Helena na folha devolvida: o que cada resposta entregue fez. Sem resposta registrada, não comenta."""

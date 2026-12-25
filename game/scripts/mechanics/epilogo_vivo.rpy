@@ -264,10 +264,10 @@ screen epilogo_quarto():
     # Foto presa nesta partida, no canto livre do mural de cortiça.
     if epi_mural_cg:
         frame:
-            pos (262, 236)
+            pos (308, 252)
             background Solid("#efe6d2")
-            padding (8, 8)
-            add epi_foto(epi_mural_cg, 210, 118)
+            padding (6, 6)
+            add epi_foto(epi_mural_cg, 164, 92)
 
     # Notebook e celular nos mesmos lugares da manhã da abertura. A tela do celular está acesa.
     add Transform(quarto_objeto_imagem("notebook"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12)):
@@ -277,8 +277,14 @@ screen epilogo_quarto():
 
     # A lâmpada queimada do varal da festa (st_14), com o número dela, no canto livre da escrivaninha.
     if jl_feitos.get("lampada"):
-        add Transform(jl_img("lampada_queimada"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12), rotate=78, ysize=46, fit="contain") pos (1342, 577) anchor (0.5, 0.5)
-        text str(jl_feitos["lampada"]["numero"]) size 22 color "#f4eee3" outlines [(2, "#0f1a22", 0, 0)] anchor (0.5, 0.5) pos (1296, 577)
+        add Transform(jl_img("lampada_queimada"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12), rotate=78, ysize=46, fit="contain") pos (1346, 570) anchor (0.5, 0.5)
+        # O número fica numa etiqueta de papel, encostada no bocal.
+        frame:
+            background Solid("#c7b695")
+            padding (7, 1)
+            anchor (0.0, 0.5)
+            pos (1366, 572)
+            text str(jl_feitos["lampada"]["numero"]) size 18 color "#253e43"
 
     textbutton _("Notebook"):
         style "epi_etiqueta"
