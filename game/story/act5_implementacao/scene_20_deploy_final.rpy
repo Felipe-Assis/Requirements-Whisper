@@ -150,10 +150,8 @@ label scene_20_deploy_final:
     # Intervenção divertida: ligação do stakeholder (mensagem no celular)
     # Quem liga é a doutora; a colega está na sala e atende no viva-voz.
     hide developer_coding
-    show item celular as celular_deploy at objeto_detalhe
     call chamada_recebida_entrada("doutora_1") from _feedback_scene_20_deploy_final_140
     "{i}Seu celular vibra: é a [NOME_DOUTORA_1], ansiosa, querendo saber do deploy.{/i}"
-    hide celular_deploy
     show screen chamada_recebida_aviso("doutora_1", atendida=True)
     show developer_requirements positive at sa_lugar(left_zoom, 640, 0.84)
     developer_requirements "(no viva-voz) Pode ficar tranquila, [NOME_DOUTORA_1]! A equipe está conferindo tudo, logo estará no ar!"

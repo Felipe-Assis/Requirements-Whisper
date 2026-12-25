@@ -51,7 +51,8 @@ transform cam25_volta(t):
 
 # O fundo e o que é desenhado sobre ele numa imagem do tamanho da tela: os dois
 # recuam juntos. Fora daqui, um objeto se move com os personagens.
-define CAM25_NO_FUNDO = ("bg", "cena_olhar_adereco", "quadro_cena")
+define CAM25_NO_FUNDO = ("bg", "cena_olhar_adereco", "quadro_cena", "coworking_conteudo",
+                         "polo_pauta", "saude_entrevista", "campus_aula_material")
 
 init python:
 
@@ -113,7 +114,7 @@ init python:
             cam_mostra([])
         px, py, pz = cam25_posicao(x, y, z)
         renpy.show_layer_at([cam25_move(px, py, pz, t=t)], layer="master", camera=True)
-        frente_camera25(px, py, pz, t)
+        frente_camera25(px, py, pz, t, prof, desfoque)
         cam25_mostra_fundo(cam25_fundo(prof, desfoque, t))
         store.cam_ativo = store.cam25_camera = True
 
@@ -126,7 +127,7 @@ init python:
             cam25_corta()
         elif store.cam_ativo:
             renpy.show_layer_at([cam25_volta(t)], layer="master", camera=True)
-            for camada in ("meio", "frente"):
+            for camada in ("quarto", "meio", "frente"):
                 renpy.show_layer_at([frente_volta(t)], layer=camada, camera=True)
             cam25_mostra_fundo(cam25_fundo_volta(t))
         store.cam_ativo = False

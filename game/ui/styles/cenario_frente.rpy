@@ -39,6 +39,8 @@ init python:
 init -1 python:
     renpy.add_layer("frente", above="master", menu_clear=True, sticky=False)
     renpy.add_layer("meio", above="master", menu_clear=True, sticky=False)
+    # O que está pousado ou preso no fundo do quarto (tela favores_quarto_ambiente): anda com o fundo.
+    renpy.add_layer("quarto", above="meio", menu_clear=True, sticky=False)
 
 transform frente_move(x, y, z, b, t):
     subpixel True
@@ -114,12 +116,13 @@ init python:
 
     config.start_interact_callbacks.append(frente_sincroniza)
 
-    def frente_camera25(px, py, pz, t):
+    def frente_camera25(px, py, pz, t, prof=1200.0, desfoque=0.0):
         """Acompanha cam25_move (deslocamento e distância da câmera, em pixels)
         com a mesma projeção do motor, para um plano mais próximo."""
         dados = CENARIO_FRENTE.get(frente_cenario(), {"perto": 250.0, "desfoque": 0.0})
         d = config.perspective[1]
-        for camada, perto, b in (("frente", dados["perto"], dados["desfoque"]), ("meio", dados.get("meio_perto", 0.0), None)):
+        for camada, perto, b in (("frente", dados["perto"], dados["desfoque"]), ("meio", dados.get("meio_perto", 0.0), None),
+                                ("quarto", -prof, desfoque)):
             ate = d - perto + pz
             renpy.show_layer_at([frente_move(-px * d / ate, -py * d / ate, (ate - pz) / ate, b, t)],
                                 layer=camada, camera=True)

@@ -195,7 +195,7 @@ label joice_semana_2:
     else:
         show expression joice_sprite("thinking") as joice at joice_enquadramento()
     if joice_lugar:
-        $ cam25_foco(0.62, 0.5, z=1.32, t=1.8, desfoque=5.0)
+        $ cam25_foco(0.53, 0.5, z=1.32, t=1.8, desfoque=5.0)
     "{i}Você ri. Ela deixa o celular virado para baixo.{/i}"
     $ joice_camera()
     joice "Agora me conta: quer falar do estágio, quer me ouvir reclamar do meu prazo ou quer dividir o silêncio um pouquinho?"

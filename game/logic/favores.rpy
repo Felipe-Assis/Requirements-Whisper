@@ -230,7 +230,9 @@ init python:
         usados = {r.get("slot") for i, r in _favor_itens().items()
                   if r.get("destino") == "quarto" and r["estado"] == "posse" and FAVORES_QUARTO_TIPO.get(i) == tipo}
         livres = [n for n in range(len(FAVORES_QUARTO_SLOTS[tipo])) if n not in usados]
-        return livres[0] if livres else None
+        # Papel mais alto que largo cobriria a lista do mural: vai para a parede livre.
+        w, h = FAVORES_QUARTO_TAM.get(item_id, (150, 110))
+        return (livres[-1] if h > w else livres[0]) if livres else None
 
     def favor_item_destino(item_id, destino):
         """Mover entre mochila e quarto troca o lugar do mesmo objeto; nunca cria outro."""

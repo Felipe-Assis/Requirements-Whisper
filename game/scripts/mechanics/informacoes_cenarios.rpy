@@ -133,10 +133,11 @@ init python:
         # Marca e projetor apagado cobrem a tela inteira, inclusive a borda azul pintada.
         quad = (((618, 198), (1296, 198), (1296, 549), (618, 549)) if etapa == "dados"
                 else ((608, 185), (1300, 185), (1300, 556), (608, 556)))
+        tamanho = (1536, 1024)
         if renpy.showing("bg demo_day_coxia"):
-            quad = ST_COXIA_TELAO
+            quad, tamanho = ST_COXIA_TELAO, (1920, 1080)
         atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "demoday_slide")]
-        renpy.show("demoday_slide", what=localidade_material_projetado(material, quad), behind=atores)
+        renpy.show("demoday_slide", what=localidade_material_projetado(material, quad, tamanho), behind=atores)
 
     def demoday_slide_mostrar():
         demoday_telao("dados")

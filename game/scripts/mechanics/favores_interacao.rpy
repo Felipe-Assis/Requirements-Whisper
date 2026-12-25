@@ -128,7 +128,8 @@ screen favor_portas_overlay():
 
 # Objetos que você deixou à vista no quarto, em qualquer cena que mostre o quarto.
 screen favores_quarto_ambiente():
-    zorder -1
+    # Camada própria: a câmera leva os objetos junto com o fundo.
+    layer "quarto"
     if favor_quarto_visivel() and not cg_ativa:
         $ mural = quarto_mural_progresso()
         if mural:
