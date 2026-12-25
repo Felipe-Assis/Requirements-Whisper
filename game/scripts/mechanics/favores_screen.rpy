@@ -65,8 +65,8 @@ screen favores_lista():
     $ jardim = favor_jardim_dados()
     $ tamanho = 34 if texto_maior_ativo() else 28
     $ pequeno = 28 if texto_maior_ativo() else 23
-    if encontro_situacao() in ("fechado", "pode") and get_friendship_point("joice") >= 4:
-        use encontro_cartao(tamanho, pequeno)
+    if encontro_situacao() == "pode":
+        use encontro_cartao(tamanho)
     if not cartoes and not jardim:
         text _("Você ainda não combinou nenhum favor.") style "nb_texto" size tamanho
         text _("Quando aceitar ajudar alguém, o combinado fica guardado aqui.") style "nb_dica"

@@ -160,14 +160,14 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                             id "chat_fechar"
                             action Return()
 
-                    if chat_contato_ativo == "joice" and encontro_situacao():
+                    if chat_contato_ativo == "joice" and encontro_situacao() not in (None, "fechado"):
                         use encontro_faixa(contato_disponivel)
 
                     viewport:
                         style "chat_log_viewport"
                         style_prefix "nb"
                         id "chat_log"
-                        ysize ((390 if maior else 420) - (76 if chat_contato_ativo == "joice" and encontro_situacao() else 0))
+                        ysize ((390 if maior else 420) - (76 if chat_contato_ativo == "joice" and encontro_situacao() not in (None, "fechado") else 0))
                         yadjustment chat_adj
                         draggable True
                         mousewheel True

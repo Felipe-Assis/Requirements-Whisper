@@ -54,7 +54,6 @@ init 30 python in rw_namoro:
     def teste_dez_abre(rota):
         base(rota, semana=2, pontos=9.5)
         assert encontro_situacao() == "fechado" and encontro_falta() == 0.5
-        assert "9,5 de 10" in encontro_falta_texto() and "0,5" in encontro_falta_texto(), encontro_falta_texto()
         assert not encontro_marcar("praca", "sabado_tarde") and store.encontro_marcado is None
         add_friendship_point("joice", 0.5)
         for semana in range(1, 9):
@@ -475,6 +474,20 @@ testsuite namoro:
         $ disponivel_joice = True
         $ renpy.restart_interaction()
         pause until eval renpy.get_widget("chat_with_backend", "encontro_convidar") is not None
+        keysym "K_ESCAPE"
+        pause until not screen "chat_with_backend"
+
+    # Antes da afinidade fechar, a conversa não anuncia o encontro: é surpresa.
+    testcase convite_e_surpresa:
+        $ rw_namoro.base("saude", pontos=3.0)
+        $ chat_guardar("joice", "assistant", "Oi!")
+        $ disponivel_joice = True
+        $ amigo_selecionado = "joice"
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend" timeout 30
+        assert eval encontro_situacao() == "fechado"
+        assert eval renpy.get_widget("chat_with_backend", "encontro_estado") is None
+        assert eval renpy.get_widget("chat_with_backend", "encontro_convidar") is None
         keysym "K_ESCAPE"
         pause until not screen "chat_with_backend"
 

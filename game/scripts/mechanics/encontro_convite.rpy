@@ -1,6 +1,6 @@
 # encontro_convite.rpy
 # -------------------------------
-# O CONVITE NO CELULAR: quanto falta, onde, quando e o que levar
+# O CONVITE NO CELULAR: onde, quando e o que levar. Antes de abrir, nada o anuncia: é surpresa.
 # -------------------------------
 
 style encontro_botao is chat_assunto_button:
@@ -28,10 +28,6 @@ style encontro_opcao_text is nb_texto:
     insensitive_color "#8f9aa2"
 
 init python:
-    def encontro_falta_texto():
-        return __("Afinidade {a} de 10. Faltam {f} para poder marcar um encontro.").format(
-            a=amizade_fmt(get_friendship_point("joice")), f=amizade_fmt(encontro_falta()))
-
     def encontro_mandar(programa, hora, objeto, chamada):
         # A conversa aberta só para leitura não envia. A oferta do fim de semana não passa por ela.
         if not chamada and not chat_roteiro_acessivel("joice"):
@@ -67,7 +63,6 @@ screen encontro_faixa(disponivel=True):
                 $ marcado = encontro_marcado
                 text (namoro_desde_texto().capitalize() if situacao == "namoro"
                       else __("Encontro marcado: {p}, {h}.").format(p=__(ENCONTRO_PROGRAMAS[marcado["programa"]]["titulo"]).lower(), h=__(ENCONTRO_HORAS[marcado["hora"]][0]).lower()) if situacao == "marcado"
-                      else encontro_falta_texto() if situacao == "fechado"
                       else __("O convite volta quando ela puder responder.") if situacao == "pode"
                       else __("Vocês combinaram: amizade, sem sumir.")):
                     style "nb_dica"
@@ -79,8 +74,8 @@ screen encontro_faixa(disponivel=True):
                     substitute False
 
 
-# No notebook, antes de o convite existir.
-screen encontro_cartao(tamanho, pequeno):
+# No notebook, quando o convite já abriu e ainda não foi feito.
+screen encontro_cartao(tamanho):
     frame:
         style "nb_documento"
         hbox:
@@ -92,11 +87,7 @@ screen encontro_cartao(tamanho, pequeno):
                 spacing 10
                 xsize 1140
                 text _("Um convite") style "nb_documento_titulo"
-                if encontro_falta():
-                    text encontro_falta_texto() style "nb_documento_texto" size tamanho id "encontro_falta" substitute False
-                    text _("Conversas pelo celular, encontros da semana, favores com ela e histórias do estágio que você conta aproximam vocês. É opcional e não muda o projeto.") style "nb_documento_meta" size pequeno
-                else:
-                    text _("Dá para chamar Joice para um encontro pela conversa com ela, no celular. É opcional e não muda o projeto.") style "nb_documento_texto" size tamanho
+                text _("Dá para chamar Joice para um encontro pela conversa com ela, no celular. É opcional e não muda o projeto.") style "nb_documento_texto" size tamanho
 
 
 screen encontro_convite(chamada=False):
