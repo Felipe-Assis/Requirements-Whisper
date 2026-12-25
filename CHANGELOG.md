@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-24 23:21 -03 | Claude Code (coordenação) | Opus 5.6 (implementou) | — | 9407fd88 | Main local, sem push: objetos do quarto, coworking, coxia e café presos ao cenário; recorte solto do celular retirado do deploy. Três casos seguem em correção.
 2026-12-24 22:06 -03 | Claude Code (coordenação) | Sonnet 5.6 | — | bb5e617a | Main local, sem push: a ilustração do despertar é retirada antes de pegar os objetos do quarto (eles apareciam soltos sobre ela). Causa do caminho não reproduzida.
 2026-12-24 21:11 -03 | Claude Code (coordenação) | Sonnet 5.6; agentes Opus 5.6 e Sonnet 5.6; diálogos revistos por GPT-6.3-Astra/GPT-6.2-Sol; imagens Codex | — | f7dc74fe..148e67ca | Integrada na main local, sem push: sopa e cartaz com presenças opcionais, destaque de nomes e lugares, três rodadas de diálogos, beijo no ponto de ônibus, cor das tintas que escolhe a roupa, menus fora dos rostos e correção de continuar/encerrar no celular. Lint limpo; 240 suítes, 18 partidas automáticas (3 em modo seguro).
 2026-12-24 17:19 -03 | subagente do beijo no ponto | Opus 5.6; imagens Codex | — | base 935fea32 | beijo-ponto local, sem push: cena do ponto de ônibus com o beijo opcional, ligação depois, duas músicas, seis ilustrações, conquista e idade de Joice (29) nos documentos.
