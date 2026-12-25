@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-25 14:16 -03 | Claude Code (coordenação) | Sonnet 5.6 | — | 8ce6bb6c | Main local, sem push: o convite para o encontro vira surpresa; conversa e favores não mostram mais a afinidade que falta.
 2026-12-24 23:33 -03 | Claude Code (coordenação) | Opus 5.6 e Sonnet 5.6 | — | 49876105..7750cff0 | Main local, sem push: folhas da prova na mesa, foto do mural, lembranças da cama, etiqueta da lâmpada e suporte de fotos apoiado na escrivaninha.
 2026-12-24 23:21 -03 | Claude Code (coordenação) | Opus 5.6 (implementou) | — | 9407fd88 | Main local, sem push: objetos do quarto, coworking, coxia e café presos ao cenário; recorte solto do celular retirado do deploy. Três casos seguem em correção.
 2026-12-24 22:06 -03 | Claude Code (coordenação) | Sonnet 5.6 | — | bb5e617a | Main local, sem push: a ilustração do despertar é retirada antes de pegar os objetos do quarto (eles apareciam soltos sobre ela). Causa do caminho não reproduzida.
