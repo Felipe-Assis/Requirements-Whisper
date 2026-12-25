@@ -4,6 +4,10 @@ label rw_quarto_repetir:
     "Objeto já guardado."
     return
 
+label rw_quarto_celular:
+    call quarto_pegar("celular")
+    return
+
 testsuite quarto_interativo:
     before testcase:
         if not screen "main_menu":
@@ -51,3 +55,13 @@ testsuite quarto_interativo:
         click id "quarto_pegar"
         advance until screen "quarto_objetos"
         assert eval item_notebook and not item_celular
+
+    testcase ilustracao_sobrando_sai_antes_de_pegar:
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until screen "quarto_objetos"
+        # A arte na camada, sem o marcador: não pode ficar por baixo dos objetos.
+        $ renpy.show("cg_t1", layer="cg")
+        run Jump("rw_quarto_celular")
+        pause until screen "quarto_objetos"
+        assert eval not renpy.get_showing_tags("cg")

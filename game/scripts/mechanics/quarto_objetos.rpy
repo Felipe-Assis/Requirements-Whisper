@@ -43,6 +43,8 @@ init python:
 label quarto_pegar(alvo):
     if alvo not in QUARTO_OBJETOS or getattr(store, "item_" + alvo, False):
         return
+    # Os objetos são desenhados sobre o fundo: uma ilustração que tenha sobrado os deixaria soltos no ar.
+    $ cg_retirar(animar=False, restaurar=False)
     hide screen quarto_ambiente
     window hide
     call screen quarto_objetos(alvo)

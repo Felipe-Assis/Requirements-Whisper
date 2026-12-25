@@ -83,7 +83,8 @@ init python:
     def cg_retirar(animar=True, restaurar=True):
         # Faça antes qualquer troca de sprite que deva aparecer na saída: a
         # transição dissolve direto para o estado final da cena.
-        if not store.cg_ativa:
+        # A camada também conta: a arte pode ficar nela sem o marcador.
+        if not store.cg_ativa and not renpy.get_showing_tags("cg"):
             return
         renpy.scene(layer="cg")
         store.cg_ativa = None
