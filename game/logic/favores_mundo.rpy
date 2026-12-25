@@ -593,8 +593,9 @@ init 6 python:
     def favor_quarto_lugar(item_id, n):
         """(posição, tamanho) do objeto no quarto."""
         w, h = FAVORES_QUARTO_TAM.get(item_id, (150, 110))
-        x, y, escala = FAVORES_QUARTO_SLOTS[FAVORES_QUARTO_TIPO[item_id]][n][:3]
-        deitado = (FAVORES_QUARTO_SLOTS[FAVORES_QUARTO_TIPO[item_id]][n][3:] or (1.0,))[0]
+        slot = FAVORES_QUARTO_FIXO.get(item_id) or FAVORES_QUARTO_SLOTS[FAVORES_QUARTO_TIPO[item_id]][n]
+        x, y, escala = slot[:3]
+        deitado = (slot[3:] or (1.0,))[0]
         return (x, y), (int(w * escala), int(h * escala * deitado))
 
     def favor_quarto_desenho():

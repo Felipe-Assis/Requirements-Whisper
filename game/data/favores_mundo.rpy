@@ -319,6 +319,8 @@ init 5 python:
     # (x do centro, y do pé, escala; na mesa, também a altura do objeto deitado, em fração) sobre a imagem do quarto em 1920x1080, manhã e noite.
     # Mesa: ao lado do travesseiro, criado-mudo e colcha, longe de quem fica em pé no centro.
     # Parede: o canto direito do mural é da foto do epílogo. Na escrivaninha, a cadeira e o notebook tomam o lugar.
+    # Cavalete em pé: guarda a vaga de parede, mas é desenhado apoiado na escrivaninha.
+    FAVORES_QUARTO_FIXO = {"campus_suporte_fotos": (1300, 578, 0.55)}
     FAVORES_QUARTO_SLOTS = {
         "mesa": [(785, 655, 0.55, 0.42), (292, 670, 0.38, 0.26), (715, 712, 0.5, 0.42)],
         "parede": [(225, 355, 1.0), (1650, 205, 1.0), (405, 355, 1.0), (1630, 430, 1.0)],

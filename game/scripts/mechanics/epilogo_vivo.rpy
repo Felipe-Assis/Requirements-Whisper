@@ -277,13 +277,13 @@ screen epilogo_quarto():
 
     # A lâmpada queimada do varal da festa (st_14), com o número dela, no canto livre da escrivaninha.
     if jl_feitos.get("lampada"):
-        add Transform(jl_img("lampada_queimada"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12), rotate=78, ysize=46, fit="contain") pos (1346, 570) anchor (0.5, 0.5)
+        add Transform(jl_img("lampada_queimada"), matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12), rotate=78, ysize=46, fit="contain") pos (1362, 584) anchor (0.5, 0.5)
         # O número fica numa etiqueta de papel, encostada no bocal.
         frame:
             background Solid("#c7b695")
             padding (7, 1)
             anchor (0.0, 0.5)
-            pos (1366, 572)
+            pos (1380, 586)
             text str(jl_feitos["lampada"]["numero"]) size 18 color "#253e43"
 
     textbutton _("Notebook"):
