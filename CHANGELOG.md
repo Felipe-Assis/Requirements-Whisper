@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-24 21:11 -03 | Claude Code (coordenação) | Sonnet 5.6; agentes Opus 5.6 e Sonnet 5.6; diálogos revistos por GPT-6.3-Astra/GPT-6.2-Sol; imagens Codex | — | f7dc74fe..148e67ca | Integrada na main local, sem push: sopa e cartaz com presenças opcionais, destaque de nomes e lugares, três rodadas de diálogos, beijo no ponto de ônibus, cor das tintas que escolhe a roupa, menus fora dos rostos e correção de continuar/encerrar no celular. Lint limpo; 240 suítes, 18 partidas automáticas (3 em modo seguro).
 2026-12-24 17:19 -03 | subagente do beijo no ponto | Opus 5.6; imagens Codex | — | base 935fea32 | beijo-ponto local, sem push: cena do ponto de ônibus com o beijo opcional, ligação depois, duas músicas, seis ilustrações, conquista e idade de Joice (29) nos documentos.
 2026-12-24 13:30 -03 | Claude Code (coordenação) | Sonnet 5.6; agentes Opus 5.6 e Sonnet 5.6; revisão e música GPT-6.3-Astra; imagens Codex | — | dd2e5aac..f7dc74fe | Integrada na main local, sem push: favores, Joice, encontro, finais e ranking, temas de IA e segurança, minijogos, trilhas e correção da queda sem placa de vídeo.
 2026-12-24 10:35 -03 | ctx_c1ec0b54beb5 | GPT-6.3-Astra Medium | — | base d4cf08e9 | audio-identidade local, dez variações para cinco temas de favores, música do lugar na chegada e tema de Joice nos encontros.
