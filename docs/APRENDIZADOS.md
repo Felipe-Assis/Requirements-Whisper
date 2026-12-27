@@ -173,3 +173,7 @@ Em 24/12/2026, os fundos do ponto de ônibus entraram sem ligação em `game/dat
 ## O controle ligado ao PC também mexe nas janelas de teste
 
 Em 24/12/2026, quatro suítes falharam enquanto outro jogo era jogado na mesma máquina: umas pararam na tela de carregar, outras no modo que esconde a janela. O Ren'Py inicia todo controle conectado, e o botão apertado no outro jogo chegava aos testes. `game/tests/global.rpy` agora bloqueia os controles com o comando `test` e no autopiloto. O mesmo trecho ignora os avisos de foco da janela: a cada foco perdido, o motor soltava o botão que o teste estava clicando, e menus ficavam sem resposta. Quando a falha citar `screen_load_save.rpym` ou `00keymap.rpy` sem o teste ter aberto essas telas, procure `controller:` no `log.txt` antes de culpar a cena.
+
+## Pose gerada pode sair com mão a mais
+
+Em 27/12/2026, o dono achou a Valéria com três mãos nas três poses sentadas (`co_mentora/mesa_*.png`), já dentro do jogo. Conferir só a cena não basta: depois de gerar poses, monte folhas com todas lado a lado e conte mãos e braços. Para corrigir, edite só o trecho errado e cole sobre o original, sem mexer no rosto nem no canal alfa, senão o piscar e a boca desalinham.
