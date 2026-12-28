@@ -1,0 +1,34 @@
+# Revisão independente das propostas
+
+28/12/2026 · Orca — GPT-6.2-Sol, esforço médio, conforme o despacho · versão 1.8.2 (`23a2d497`). Leitura estática do roteiro, telas e SDK 8.5.3, com captura existente. Piloto, tempo de leitura e comportamento em execução ficaram sem revalidação.
+
+## Defeitos
+
+- **D1 — verdadeiro.** Sem entrega, os casos ficam vazios e o texto usa o tamanho dessa coleção como quantidade a testar. `game/logic/avaliacao_projeto.rpy:20–27`, `game/logic/evolucao_saude.rpy:105–121`.
+- **D2 — verdadeiro.** Painel filtra `saude`, desfecho inclui também `sa_`. 18/21 são números da captura, dependentes da partida. `game/logic/avaliacao_projeto.rpy:78–86`, `game/logic/finais.rpy:31–36`.
+- **D3 — verdadeiro.** O botão extravasa na captura do quadro genérico, preparado com dados GranaGo e ID artificial. A Startup usa outro quadro na campanha. Conferir Saúde e Compasso. `game/tests/inspecao.rpy:29–30,118–135`, `game/scripts/mechanics/learning_activities.rpy:574–599,679–692`.
+- **D4 — verdadeiro.** Escolhas e marcos compartilham o anel de dez slots. Dez **gravações concluídas** expulsam o marco. Chamadas durante rollback ou gravação em curso podem ser ignoradas. `game/logic/autosave_marcos.rpy:5–7,26–45`, SDK `config.py:328,579`, `exports/menuexports.py:169–170`, `loadsave.py:246–263,325–336`.
+- **D5 — verdadeiro.** Emily fala antes de abrir o primeiro mapa. A energia aparece no mapa e passa ao HUD após encerrar. `game/story/intermissoes/saude/s01.rpy:9–15`, `game/scripts/mechanics/intermissao_fluxo.rpy:49–53`, `game/scripts/mechanics/mapa_screen.rpy:562–565,1125–1129`, `game/logic/intermissao.rpy:488`.
+- **D6 — verdadeiro no menu.** O convite genérico depende da conversa anterior para identificar o favor. `game/story/favores/00_comum.rpy:200–216`.
+- **D7 — parcial.** Falta indicar a condição pendente junto ao botão. O texto já pede rodar a versão anterior e a seção Antes informa quando falta evidência. `game/scripts/mechanics/oficina_trocado.rpy:248–287`, `game/logic/oficina_trocado.rpy:164–180`.
+- **D8 — verdadeiro.** O convite mistura prédio da equipe e Instituto, que têm pontos próprios. `game/scripts/mechanics/portal_vagas.rpy:48–50`, `game/data/mapa_cidade.rpy:51–60`.
+- **D9 — verdadeiro.** O prazo da orientação carece de regra de reabertura. As 72 h regem o fechamento automático da RN-07. `game/scripts/mechanics/learning_activities.rpy:27`, `game/logic/oficina_farol.rpy:21–45,87–97`.
+- **D10 — verdadeiro no código.** A seleção é visual. O rótulo falado não inclui estado atual. `game/scripts/mechanics/notebook_screen.rpy:244–256`.
+- **D11 — verdadeiro como problema de redação.** O cabeçalho mostra “sem fatos compartilhados registrados” no ramo sem fatos. `game/logic/chat_contexto.rpy:55–62`.
+
+## Propostas
+
+1. **M para o lote, P para piloto local.** Confirmados 148 menus com `ajuda=True`, 78 de opção única e 70 com alternativas. Em Saúde/comum, Startup e Corporativo, posições 1ª/2ª/3ª dão 8/4/6, 22/2/2 e 5/11/7. Há três menus com várias adequadas. Em caracteres literais, 56/67 são estritamente mais longas, mais um empate. Normalizando escapes de exibição, 57/67, mais um empate. A tela mantém a ordem (`game/screens.rpy:368`). Preservar IDs, primeira tentativa, apoio e rollback. O alvo de um terço cabe nas perguntas de três alternativas.
+2. **M.** Promessas confirmadas. GranaGo já retoma a escrita na mesma semana e o notebook recupera ambos os textos depois. Falta a devolutiva narrativa tardia. Tratar rascunho, vazio e revisão sem apagar a versão anterior. Reusar o editor de toque já verificado em dezembro (`docs/validacao/revisao-2026-12-12.md:124`). `st_11_inspecao.rpy:174–176`, `st_12_casa_sem3.rpy:3`, `scene_12_especificacao_requisitos.rpy:253–257`, `game/logic/correspondencia.rpy:175–191`.
+3. **G.** A publicação ficcional precede a demo nas duas rotas. A entrega também pesa na avaliação e no final. Separar candidato, liberado e recuo. Testar entrega ausente, falha, save e rollback. `st_18_lancamento.rpy:94–149,317–369`, `scene_20_deploy_final.rpy:211`, `scene_21_avaliacao_final.rpy:69`, `game/logic/finais.rpy:97–119`.
+4. **P/M.** Carregar já mostra o nome quando disponível. A Agenda já mostra semana, motivo e próxima oportunidade. Acrescentar situação da cena e verificar a estimativa semanal. `game/screens.rpy:930–936`, `game/logic/intermissao.rpy:1241`, `agenda_semanal.rpy:19–24`.
+5. **M.** A reunião da Saúde já explica elicitação e intercala escolhas (`scene_3_reuniao_inicial.rpy:34–58,86–108`). A chegada Startup já tem menu na linha 147. Os 40/30 blocos são do percurso medido pela coordenação. O trecho estático foi contado como 41/30 na auditoria anterior. Dar feedback e saída clara ao caso novo.
+6. **P/M.** A ajuda clínica acopla confirmação e ensaio (`oficina_saude.rpy` da tela, 54–65). Compasso tem três chamados, um candidato à RN-07, fixo em 72 h. Testar 71/72/73 e invalidar evidências ao trocar a amostra (`game/logic/oficina_farol.rpy:28–45,141–143`).
+7. **G no escopo integral.** Escolhas e ações da lista do mapa já ampliam (`game/screens.rpy:390–404`, `mapa_screen.rpy:852–853`). Delimitar o contraste ao par foco/seleção. O bloqueio global da variante pequena apontado em novembro já saiu (`game/screens.rpy:19–20`). Verificar teclado, auto-leitura, toque, tradução e textos longos.
+8. **M.** São aparições opcionais, inclusive reencontros (`game/story/intermissoes/convivencia.rpy:124–144`). O inventário registra 122 falas de Danilo. Quantidade de exclusões segue sem medida. Cobrir horário, trajeto, adiamento e retorno.
+9. **P/M.** Já há explicações em fala e glossário opcional (`scene_3_reuniao_inicial.rpy:34`, `intermissoes_saude.rpy:145–146`). O novo é consultar no trecho. Prever tradução, foco e avanço da fala.
+10. **M.** Há documentos e retrospectiva, sem folha para entrega. Os 30 pontos sociais somam amizades, vida e extras (`finais.rpy:68–84`). Textos só por escolha explícita. O formato de impressão ou exportação define o esforço.
+11. **M.** Portal carece de marca. A retrospectiva já cita evidências (`finais_tela.rpy:346,431`). O álbum guarda rota por final (`finais.rpy:290–311`). A carta pede vínculo explícito com partida anterior. 8% é estimativa de sobreposição.
+12. **P para favores, M para presença.** Favor já tem título da etapa e estados (`favores_mundo.rpy:544–570`). Contato já explica que permite reler (`contacts_screen.rpy:61–84`). Só divulgar localização conhecida e distinguir agenda da semana de presença agora. Cobrir etapa bloqueada, janela expirada e surpresa.
+
+**GranaGo.** A arte `game/images/artifacts/st_app_gastos.png` exibe R$ 100,00. Os quatro gastos totalizam R$ 33,80, diferença de R$ 66,20. Alinhar arte e fala preservando o teste R$ 100 → R$ 80 (`st_16_codificacao.rpy:34–38`). A amostra da oficina soma R$ 100 corretamente (`game/logic/oficina_trocado.rpy:10–16`).
