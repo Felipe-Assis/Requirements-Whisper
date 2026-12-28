@@ -112,8 +112,8 @@
 |---|---|---|
 | D1 | Sem entrega, Joseph diz "Os 0 casos de cadastro" | `game/logic/evolucao_saude.rpy:120-121`; visto em captura |
 | D2 | O painel da Saúde conta 18 decisões e o desfecho, 21 | `game/logic/avaliacao_projeto.rpy:80` contra `game/logic/finais.rpy:33`; visto em captura |
-| D3 | "Conferir este plano" sai do painel no quadro usado por Saúde e Corporativo (a Startup usa outro); conferir em partida | `game/scripts/mechanics/learning_activities.rpy:579-700`; visto em captura |
-| D4 | Salvamentos automáticos das escolhas dividem os 10 espaços com os marcos de semana; dez gravações novas apagam o marco | `game/logic/autosave_marcos.rpy:6`; padrão do Ren'Py |
+| D3 | "Conferir este plano" aparece cortado, metade fora do painel, no quadro usado por Saúde e Corporativo (a Startup usa outro); conferir em partida | `game/scripts/mechanics/learning_activities.rpy:579-700`; visto em captura |
+| D4 | O Ren'Py salva a cada escolha (`config.autosave_on_choice`, ligado por padrão), e esses salvamentos dividem os 10 espaços com os marcos de semana; dez gravações novas apagam o marco | `game/logic/autosave_marcos.rpy:6`; padrão do Ren'Py |
 | D5 | Emily manda olhar a energia, que ainda não está na tela | `game/logic/intermissao.rpy:488`; visto em captura |
 | D6 | Menu "Aceitar este favor" sem dizer qual | `game/story/favores/00_comum.rpy:204`; visto em captura |
 | D7 | GranaGo: os três casos passam e o botão segue "Guardar pendente"; o texto da bancada pede a versão anterior, mas nada junto ao botão diz que é isso que falta | `game/logic/oficina_trocado.rpy:129-135,172-180` |
@@ -122,6 +122,8 @@
 | D10 | Aba atual do notebook não é anunciada na leitura em voz | `game/scripts/mechanics/notebook_screen.rpy:244-256` |
 | D11 | Cabeçalho do celular com texto de sistema | `game/logic/chat_contexto.rpy:61` |
 | D12 | Protótipo da GranaGo mostra total de R$ 100,00, mas os quatro gastos somam R$ 33,80 | `game/images/artifacts/st_app_gastos.png`; `st_16_codificacao.rpy:34-38` |
+
+Capturas dos defeitos: [zero casos](capturas/zero-casos.jpg), [21 decisões](capturas/decisoes-21.jpg), [botão cortado](capturas/plano.jpg) e [menu longo](capturas/menu-longo.jpg).
 
 ## Ordem que eu seguiria
 

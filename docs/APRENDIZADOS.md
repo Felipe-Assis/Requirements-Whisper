@@ -177,3 +177,7 @@ Em 24/12/2026, quatro suítes falharam enquanto outro jogo era jogado na mesma m
 ## Pose gerada pode sair com mão a mais
 
 Em 27/12/2026, o dono achou a Valéria com três mãos nas três poses sentadas (`co_mentora/mesa_*.png`), já dentro do jogo. Conferir só a cena não basta: depois de gerar poses, monte folhas com todas lado a lado e conte mãos e braços. Para corrigir, edite só o trecho errado e cole sobre o original, sem mexer no rosto nem no canal alfa, senão o piscar e a boca desalinham.
+
+## Proposta sem contexto não se aprova
+
+Em 28/12/2026, o dono não entendeu as imagens de "como poderia ser" da varredura do jogo: o "hoje" e a proposta mostravam cenas diferentes, sem rota, semana nem quem era a pessoa. Toda proposta visual mostra o mesmo assunto antes e depois, diz onde e com quem, e segue a escolha do quadro anterior. Antes de entregar, peça a um leitor que nunca viu o material para contar de volta o que entendeu; foi assim que apareceram os quadros que ainda confundiam.
