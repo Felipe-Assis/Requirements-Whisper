@@ -2,7 +2,10 @@
 
 Versão 1.8.2 (`23a2d497`), Windows. **Nada foi implementado**; a escolha é do dono do jogo.
 
-- [index.html](index.html): segunda rodada, com cada proposta contada em cenas, custo de voz, tamanho do jogo e votação. Comece por aqui.
+- [index.html](index.html): terceira rodada, com as telas propostas para clicar, comportamento, custo e votação. Comece por aqui.
+- [propostas-rodada-3.md](propostas-rodada-3.md): o mesmo conteúdo em texto. `prototipos/` tem o código das telas e `telas/`, as imagens.
+- [achados/rodada-3/](achados/rodada-3/): levantamentos no código, [modelos de vídeo atuais](achados/rodada-3/video-modelos-atuais.md), [leitura das personas](achados/rodada-3/clareza-personas.md) e [revisão de fatos](achados/rodada-3/revisao-fatos.md).
+- [rodada-2.html](rodada-2.html): segunda rodada, com cenas ilustradas, custo de voz e tamanho do jogo.
 - [propostas-rodada-2.md](propostas-rodada-2.md): as 17 propostas em texto.
 - [propostas.md](propostas.md): primeira rodada, com arquivos, linhas e os defeitos D1 a D12.
 - [achados/](achados/): material de origem da primeira rodada.
@@ -13,3 +16,5 @@ Versão 1.8.2 (`23a2d497`), Windows. **Nada foi implementado**; a escolha é do 
 - `quadros/`, `capturas/` e `vozes/`: imagens e amostras usadas na página.
 
 Modelos: personas e pesquisa de voz em Claude Sonnet 5.6 (médio); pareceres em GPT-6.3-Astra (médio); auditoria, ferramentas, referências e revisão em GPT-6.2-Sol (médio), execuções separadas; medições, síntese e página em Claude Opus 5.6.
+
+Terceira rodada: levantamentos e revisão de fatos em GPT-6.2-Sol (médio); pesquisa de vídeo e quatro personas em Claude Sonnet 5.6 (médio); protótipos, síntese e página em Claude Opus 5.6.
