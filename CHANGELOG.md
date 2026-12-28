@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-28 13:40 -03 | Claude Code (coordenação) | Opus 5.6; personas Sonnet 5.6; parecer GPT-6.3-Astra; auditoria e revisão GPT-6.2-Sol | — | 6e6e368a | Main local, sem push: varredura com dez personas simuladas e doze propostas de evolução em docs/evolucao-2026-12-28. Nenhuma mudança no jogo.
 2026-12-27 18:15 -03 | Claude Code (coordenação) | Sonnet 5.6; imagem Codex | — | ef386575 | Main local, sem push: retirada a terceira mão da Valéria nas três poses sentadas; as 423 poses do elenco foram revistas em folhas de contato.
 2026-12-25 14:16 -03 | Claude Code (coordenação) | Sonnet 5.6 | — | 8ce6bb6c | Main local, sem push: o convite para o encontro vira surpresa; conversa e favores não mostram mais a afinidade que falta.
 2026-12-24 23:33 -03 | Claude Code (coordenação) | Opus 5.6 e Sonnet 5.6 | — | 49876105..7750cff0 | Main local, sem push: folhas da prova na mesa, foto do mural, lembranças da cama, etiqueta da lâmpada e suporte de fotos apoiado na escrivaninha.
