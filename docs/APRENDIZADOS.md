@@ -197,3 +197,7 @@ Em 29/12/2026, o PC reiniciou durante um download. O cache do Hugging Face dava 
 ## Protótipo embutido precisa ser testado na página final
 
 Em 29/12/2026, um protótipo correto quando aberto sozinho ficou espremido na página de propostas, porque usava `main` e `section` e herdou margens da página. A primeira comparação de capturas deu "0 diferentes" porque as duas já tinham o defeito. Use classes próprias no protótipo, teste dentro da página que vai para o dono e confirme que o teste acusa o defeito quando ele é recolocado.
+
+## Leia as instruções do modelo de voz antes de dirigir a fala
+
+Em 29/12/2026, as falas geradas no Higgs Audio v3 saíram lentas e picotadas. Havia uma marca de pausa entre quase todas as frases, e cada uma vale meio segundo ou mais. Além disso, uma marca de emoção no meio apagava a velocidade e a expressividade pedidas no começo, porque o grupo novo substitui o anterior inteiro. Parte do problema era o texto, com frases curtas cortadas por ponto. Leia a documentação do fabricante, repita o conjunto de marcas quando mudar a emoção e escreva a fala para ser dita. Gerar as cinco tentativas em um lote foi várias vezes mais rápido do que uma por vez. Detalhes em [voz da rodada 7](evolucao-2026-12-28/achados/rodada-7/voz.md).

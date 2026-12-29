@@ -1,6 +1,6 @@
 # Plano de implementação da evolução
 
-**Situação em 29/12/2026: planejado. Nada começou em `game/`.** A execução só começa depois do ok do dono na [página da sexta rodada](../evolucao-2026-12-28/index.html).
+**Situação em 29/12/2026: planejado. Nada começou em `game/`.** A execução só começa depois do ok do dono na [página da sétima rodada](../evolucao-2026-12-28/index.html).
 
 Este plano diz em que ordem fazer, quem faz, em quais arquivos, como saber que ficou pronto e como voltar atrás. Ele não repete o que já está escrito em outro lugar:
 
@@ -36,7 +36,7 @@ Se este plano e `decisoes.md` divergirem, vale `decisoes.md`, e o plano é corri
 6. **Fechamento da onda** na versão junta: o portão descrito abaixo, um commit local por entrega, linha no `CHANGELOG.md`, lições em `docs/APRENDIZADOS.md`, pastas de trabalho e temporários removidos.
 7. **Sem push e sem publicação.** Cada um depende de pedido do dono.
 
-O dono vê o jogo ao fim de cada onda, com um roteiro curto do que abrir. Se a próxima onda espera ou não por ele, vale o que ele escolher em "Posso começar?" na página da rodada 6. Sem escolha, a coordenação espera.
+O dono vê o jogo ao fim de cada onda, com um roteiro curto do que abrir. Se a próxima onda espera ou não por ele, vale o que ele escolher em "Posso começar?" na página da rodada 7. Sem escolha, a coordenação espera.
 
 ### Portão de cada onda
 
@@ -65,19 +65,27 @@ O preparo da cópia, a lista de suítes por área, os comandos de build e a conf
 
 Cada entrega é um commit separado na `main` local, então desfazer é `git revert` dela. Antes da onda 0, criar a branch `backup/antes-da-evolucao`. Efeitos de movimento e voz têm chave desligável, e o arquivo de dados de cada catálogo permite retirar um item sem mexer no resto.
 
-## O que espera o voto da rodada 6
+## O que espera o voto da rodada 7
 
-Estes itens foram aprovados com pedido de ajuste. A versão ajustada só entra com o voto dele. A onda anda sem eles.
+A rodada 6 fechou quase tudo (ver `votos.md`). O que segue foi aprovado com um ajuste, e só o ajuste espera. A onda anda sem ele.
 
 | Código | O que espera | Se ele não aprovar |
 |---|---|---|
-| M02, M05 | Ritmo novo das chegadas, telas acesas, vapor | As seis chegadas entram como na rodada 5, que ele aprovou; telas e vapor ficam fora |
-| C07 | Os quatro momentos de cada produto | 0A cria os dados; 2D espera nova proposta. C06, J01 e J09 usam só o que a história já diz |
-| C09 | Desenho dos outros aplicativos | 2E espera; os aplicativos de hoje continuam |
-| H04 | Ligação para casa | Sai da 3E |
-| H05 | Curta do estágio | Sai da 3D; J04, J11 e H08 seguem |
-| H10 | Revisão das falas | 1C faz H01, H02 e H03; a revisão geral espera |
-| V02 | Voz | 4B e 4C esperam |
+| M05 | Conteúdo das telas por lugar e luz para a frente do aparelho. **Nenhum fundo é redesenhado** | As telas ficam apagadas como hoje; chegadas, vapor e folhas entram |
+| C07 | Em que cenas o teste animado aparece | Os aplicativos entram como na R6; o teste animado fica só no caderno, para quem quiser ver |
+| C09 | Celular que a pessoa arruma | Ordem fixa; os aplicativos entram |
+| H04 | Foto do contato, áudio da semana 2 e resposta da semana 8 | A ligação entra com a letra "V" no lugar da foto |
+| H11 | A cena em que a ficha volta | Sai da 3B |
+| H03 | Qual fala das doutoras ganha a pausa | A Saúde fica sem pausa |
+| T05 | A tela única com a fala dentro | Entra só o resumo, sem fala |
+| V02 | Voz no Higgs | 4B e 4C esperam |
+| H10 | Falas para serem ditas em voz alta, com "tá" e "pra" na tela | Vale a revisão da rodada 6; a voz diz o que está na tela |
+
+Se ele aprovar, três pontos mudam nas ondas abaixo:
+
+- **C07.** A peça comum do teste animado (palpite, passos, velocidade, versão sem movimento) nasce na 1D, em arquivo próprio. 3A, 3B e 3C só a usam, nas cenas listadas em [celular.md](../evolucao-2026-12-28/achados/rodada-7/celular.md).
+- **C09.** A arrumação do celular vira o terceiro dado que atravessa partidas, com teste de zerar e revisão da 3D. A posição de cada aplicativo entra no contrato da 0A. Um aviso novo não muda ninguém de lugar.
+- **H10.** As falas de [falas-para-falar.md](../evolucao-2026-12-28/achados/rodada-7/falas-para-falar.md) entram na 1C, antes de qualquer gravação. `audio_voice_cues.json` e `emotes_cenas.json` casam pela frase exata e mudam junto; `prof_reuniao_capturas.rpy` espera um texto antigo da `co_05`.
 
 ## Ondas
 
@@ -138,7 +146,7 @@ Aceite: coerência com a hora e o clima da cena; nada treme em rosto, letreiro o
 **1B. Telas do sistema.** Dona única, nesta onda, de `game/screens.rpy`, e também de `chat_screen.rpy` e `learning_activities.rpy`, onde entra a pausa do movimento (M06). Inclui as quatro páginas de Preferências, Salvar e Carregar por assunto e semana, Onde eu parei, controles de voz e movimento, e a palavra difícil que se toca.
 Aceite: verde do GranaGo e ícones presentes; Preferências sem rolagem com texto normal; Texto maior desligado por padrão; carregar abre a cena certa e a tela de retomada uma única vez. Suítes: `interface`, `retomada_interface`, `plano_retomada`, `paletas_interface`, `teclado_toque`, `rolagem_toque`, `dispositivos`, `destaque_nomes`, `localizacao`.
 
-**1C. História e texto.** Dona dos arquivos de `game/story/` nesta onda, `interiores/cenarios_novos.rpy` incluído. Coloca nas cenas o que as outras pedem: efeitos da 1A, termos marcados de J10 (1B) e a entrada das bancadas em `co_16_codificacao.rpy` (1D). Ordem: a foto da blusa (H01), as onze falas (H02), as três pausas (H03), as quatro pontas soltas da tabela abaixo e depois a revisão H10 em três lotes, um por rota, usando a lista de antes e depois e o guia. O dono deu liberdade para reescrever, "desde que seja natural e humano": a fala pode mudar inteira, mas fato, efeito de escolha e voz da pessoa não. O que já soa natural fica.
+**1C. História e texto.** Dona dos arquivos de `game/story/` nesta onda, `interiores/cenarios_novos.rpy` incluído. Coloca nas cenas o que as outras pedem: efeitos da 1A, termos marcados de J10 (1B) e a entrada das bancadas em `co_16_codificacao.rpy` (1D). Ordem: a foto da blusa (H01), as onze falas (H02), as quatro pausas (H03, com a das doutoras), as quatro pontas soltas da tabela abaixo e depois a revisão H10 em três lotes, um por rota, usando a lista de antes e depois e o guia. O dono deu liberdade para reescrever, "desde que seja natural e humano": a fala pode mudar inteira, mas fato, efeito de escolha e voz da pessoa não. O que já soa natural fica.
 Aceite: nenhuma escolha muda de efeito; `id` preservado; ninguém sabe o que ainda não podia saber; as traduções correspondentes revistas. Suítes: `temas_restantes`, `joice_celular`, `revisao_percursos`, `revisao_aprendizagem`, `localizacao`, `traducao_abertura`, `narracao_continuidade`, `rotas`.
 
 **1D. Bancadas.** Dona de `oficina_trocado.rpy`, `oficina_farol.rpy`, `oficina_saude.rpy` e dos testes delas. A régua mostra 71h59, 72h00 e 72h01 e a hora equivalente em Manaus. As três cópias do Kauã: uma fecha cedo, uma na hora certa e uma tarde. Os valores da imagem do GranaGo passam a vir dos dados da 0A. A imagem do chamado 48213 passa a mostrar a VPN do Wellington, aberta pelo Edson, como na história.
@@ -154,7 +162,7 @@ Suítes: `oficina_trocado`, `oficina_farol`, `oficina_saude`, `st_fluxo_duplicad
 | Ficha sem CPF na semana 8 | 1C | Uma linha diz quem da clínica confirmou a regra |
 | A imagem do GranaGo soma errado; a do 48213 fala de rede | 1D | As imagens batem com os dados e com a história |
 | Duas músicas ainda dizem "Trocado" | 0B | O tocador diz GranaGo |
-| O rascunho da Saúde nunca aparece funcionando | 3B, **se ele quiser a cena** | A ficha interrompida volta com o que já tinha sido digitado |
+| O rascunho da Saúde nunca aparece funcionando (H11; ele pediu a cena na R6) | 3B | A ficha interrompida volta com o que já tinha sido digitado |
 
 ### Onda 2. Celular, notebook e cidade
 
@@ -183,10 +191,10 @@ Cada rota tem um só dono das suas cenas. Isso evita que plantão, exercícios e
 | Frente | Códigos | Quem faz | Revisão | Tam. |
 |---|---|---|---|---|
 | 3A Startup | J01, J03, J06, J09, J12, C06, parte de J05 e J14 | Claude Opus 5.6 High | Sol High na versão do aplicativo e na liberação; Sonnet no resto | G |
-| 3B Saúde | J02, parte de J05 e J14 | Claude Opus 5.6 High | Sol Medium; ficha sempre fictícia | M |
+| 3B Saúde | J02, H11, parte de J05 e J14 | Claude Opus 5.6 High | Sol Medium; ficha sempre fictícia | M |
 | 3C Corporativo | J13, parte de J05 e J14 | Claude Opus 5.6 High | Sol Medium | M |
 | 3D Fim do jogo e quarto | J04, J11, H05, H08, leitura de J14 | Claude Opus 5.6 High | Sol High no que atravessa partidas; Sonnet no resto | G |
-| 3E Cenas comuns | C08, H04, H09 | Claude Opus 5.6 High | Sonnet Medium | M |
+| 3E Cenas comuns | C08, H04 (com o áudio da semana 2 e a resposta da semana 8), H09 | Claude Opus 5.6 High | Sonnet Medium | M |
 
 Donos: 3A, 3B e 3C, cada uma só da sua pasta de rota e da sua bancada. 3D, de `epilogo_vivo.rpy`, `finais_tela.rpy`, `logic/finais.rpy`, `story/epilogue/` e `quarto_objetos.rpy`. 3E, só de arquivos novos; o encaixe nas rotas é feito pelo dono da rota. J06 e J13 ganham telas próprias, para ninguém disputar `learning_activities.rpy`.
 
@@ -226,10 +234,7 @@ Nada disto bloqueia a onda 0. Cada linha tem um padrão, usado se não houver re
 | Pergunta | Afeta | Padrão |
 |---|---|---|
 | Qual voz serve? | V01 a V04 | Sem voz aprovada, a onda 4 entrega só versões e créditos |
-| "Onde eu parei" junta com a fala do colega da R3? | T05 | Uma tela só, com a fala dentro dela |
 | O correio de trabalho do notebook continua separado das conversas? | C03, C10 | Continua, em pasta própria |
-| A divisão do que vive em cada aparelho está boa? | C11 | A da tabela de `decisoes.md` |
-| Uma pausa também na Saúde? | H03 | Entrevista das doutoras, só com aprovação |
 
 ## Riscos que pedem atenção
 

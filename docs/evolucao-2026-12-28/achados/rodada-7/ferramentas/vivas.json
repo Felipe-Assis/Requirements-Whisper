@@ -1,0 +1,30 @@
+{
+"co_supervisora": [
+"X:/dev-tmp/requirements-whisper/evolucao-r7-20261229/voz_v1/g-c1-2.wav",
+"Dezoito por cento é gente cobrando andamento, quase uma em cada cinco. Isso é fila, é retrabalho... Olha, eu nunca tinha visto por esse lado."
+],
+"co_solicitante": [
+"X:/dev-tmp/requirements-whisper/evolucao-r7-20261229/voz_v1/g-c2-1.wav",
+"Então! Se a pessoa consegue ver o que foi feito, ela não precisa ligar. E a sua fila diminui, né?"
+],
+"doutora_2": [
+"X:/dev-tmp/requirements-whisper/evolucao-r7-20261229/voz_v1/g-s2-0.wav",
+"Perdi tudo! Tive que perguntar tudo de novo pra ele, com a sala de espera cheia. E o sistema nem avisa o que é obrigatório, viu? Você só descobre na hora de salvar."
+],
+"doutora_1": [
+"X:/dev-tmp/requirements-whisper/evolucao-r7-20261229/voz_v1/g-s4-1.wav",
+"Fiquei dois dias conferindo ficha de papel pra acertar a conta. Dois dias!"
+],
+"st_estudante": [
+"X:/dev-tmp/requirements-whisper/evolucao-r7-20261229/voz_v1/g-t2-4.wav",
+"Aí a internet caiu, ficou aquela rodinha girando, girando, e eu toquei em salvar de novo."
+],
+"st_ceo": [
+"X:/dev-tmp/requirements-whisper/evolucao-r7-20261229/voz_v1/g-t4-1.wav",
+"Eu quero que o pessoal volte, né? Que use no segundo mês, no terceiro..."
+],
+"st_mentora": [
+"X:/dev-tmp/requirements-whisper/evolucao-r7-20261229/voz_v1/g-t5-0.wav",
+"Peraí, então vocês dois querem a mesma coisa: estudante que confia no total e volta a usar."
+]
+}

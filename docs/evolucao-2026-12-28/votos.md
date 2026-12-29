@@ -177,3 +177,24 @@ Sobre o que já foi aprovado: "E voce pode manter as coisas que ja aprovamos dos
 Sobre o Higgs Audio v3, depois de saber que a licença limita o uso comercial: "Mas meu caso é pesquisa mesmo"
 
 Sobre os modelos de voz a testar: "Pode usar esse o MOSS"
+
+## Rodada 6, 29/12/2026
+
+> Feedback para mais uma rodada de brainstorming, inspeção e evolução:
+>
+> - Chegadas mais vivas: Aprovo. Eu gostei de todos, só tenho dúvidas sobre a parte das telas. Você vai precisar redesenhar todos os backgrounds? Tive a impressao q o background da sala estava meio diferente. Ou apenas colocar telas animadas sobre os dispositivos que ja existem? Pode adicionar mais variedades de telas e tentar telas que façam sentido dado o contexto? O glow effect está legal mas talvez um pouquinho forte demais (não a intensidade em si mas a direção do glow ~ se é q dá pra controlar isso).
+> - Os aplicativos que evoluem: Aprovo com mudanças. Feedback: Eu gostei muito! e principalmente do teste animado, isso vai entrar no jogo também? Ter o teste animado além do usuário interagir sozinho?
+> - Os outros aplicativos: Aprovo com mudanças. Eu gostei dos apps. mas a disposição vai ser sempre essa? Poderia permitir customizar a ordem e exibição dos apps no smartphone, faz sentido? Sao apenas esses apps? copa do aterro, cotnas, portal do aluno, joice, tocador, vagas e wiki?
+> - Ligação para casa: Aprovo com mudanças. Mas pq a foto da avó é um mamão? nao gostei muito.
+> - O curta do estágio: Aprovo
+> - Falas mais humanas: Aprovo. Gostei da direção das falas, acho q de modo geral melhorou.
+> - As vozes: Quase: vale insistir nesse caminho. Falas: Vinícius 05 F, Tainá 06 F, Vinícius 07 F, Bia 08 F, Dra. Nathalia 01 F, Dra. Nathalia 02 F, Dra. Michelle 03 C, Rosângela 09 F, Edson 10 C, Rosângela 11 F, Rosângela 12 F. Quase. Eu gostei do F, acho que em geral tem pausas melhores mas em alguns casos as falas estão muito lentas (acho que acaba exagerando nas pausas). Exemplo de falas lentas do F: Dra. Michelle e Dra. Nathalia. Exemplo de falas ótimas do modelo F: Bia. Especialmente quando ela fala "Égua", achei bem expressivo. Vale a pena ver a conexão entre uma frase e outra. me parece que alguns modelos tão uma pausa e não falam de forma fluia quando tem um ponto finall (full stop . ) E utilize mais as intonações como no caso da Bia.
+> - Portal de vagas: Mantém o ícone, como aprovei. Pode manter o ícone para a pessoa poder relembrar a decisão tomada e ficar como lembrete para uma nova gameplay do q ela poderia vivenciar
+> - Planilha no celular: Lança um valor; a fórmula só no notebook
+> - Wiki da central: Também no celular, só para ler
+> - Liberação do GranaGo: Segura em 1 a cada 10 até o plantão
+> - A ficha que volta: Escrever uma cena curta em que a ficha volta
+> - Uma pausa na Saúde: Uma também na entrevista das doutoras
+> - Onde eu parei: Uma tela só, com a fala dentro
+> - Extras da ligação: Áudio da vó na semana 2, sobre o mamoeiro, Poder responder ao recado da semana 8
+> - Começar a implementar: Quero mais uma rodada antes

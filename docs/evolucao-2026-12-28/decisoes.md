@@ -1,10 +1,10 @@
 # Registro de decisões da evolução
 
-Atualizado em 29/12/2026, depois dos votos da rodada 5. Junta as cinco rodadas num lugar só. **Leia este arquivo antes das páginas:** cada página mostra só a rodada dela. As palavras originais do dono estão em [votos.md](votos.md).
+Atualizado em 29/12/2026, depois dos votos da rodada 6. Junta as seis rodadas num lugar só. **Leia este arquivo antes das páginas:** cada página mostra só a rodada dela. As palavras originais do dono estão em [votos.md](votos.md).
 
 Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que ainda faltam mostrar), **guardado** (boa ideia, sem aprovação) ou **fora**. Os códigos são estáveis: não renumere. "R3" quer dizer rodada 3. Quando duas rodadas divergem, a regra final está em "Vale hoje", e o que ela substituiu fica anotado.
 
-**A implementação só começa depois da rodada 6 e do plano de orquestração**, com o ok do dono (R5: "Quero mais uma rodada antes"). O plano fica em [docs/plans](../plans/2026-12-29-evolucao-implementacao.md).
+**A implementação só começa com o ok do dono.** Na R5 e na R6 ele respondeu "Quero mais uma rodada antes". A R7 traz os ajustes que ele pediu. O plano fica em [docs/plans](../plans/2026-12-29-evolucao-implementacao.md).
 
 Nada disto está no jogo ainda. Só `CLAUDE.md` e `AGENTS.md` mudaram, no commit `e6694f3d`.
 
@@ -37,7 +37,7 @@ Nada disto está no jogo ainda. Só `CLAUDE.md` e `AGENTS.md` mudaram, no commit
 
 | Código | Item | Situação | Vale hoje | Protótipo |
 |---|---|---|---|---|
-| J01 | Plantão da GranaGo | aprovado, R2 e R3 | A versão publicada na semana 6 chega à Bia na quarta da semana 8. A liberação fica em 1 a cada 10 até o plantão. Versão A e versão B têm problemas diferentes. | `plantao.js` |
+| J01 | Plantão da GranaGo | aprovado, R2 e R3 | A versão publicada na semana 6 chega à Bia na quarta da semana 8. A liberação fica em 1 a cada 10 até o plantão (confirmado na R6). Versão A e versão B têm problemas diferentes. | `plantao.js` |
 | J02 | Uma tarde no balcão da clínica | aprovado, R2 e R3 | Sexta da semana 2, às 16h, com Sônia e Seu Ivo. Era manhã na R2. Sem relógio. Quem só quer observar fica com a cena de hoje. A conversa da semana 3 sobre a ficha perdida muda. | `balcao.js` |
 | J03 | A semana acontece mesmo sem você | aprovado, R2 a R4 | Sábado da semana 4, 15h, Danilo ou Guto. Continua o corte "Enquanto isso" e a conversa de domingo. A R4 **acrescentou** a foto torta e o áudio curto pelo celular. Começa pela Startup. | `sabado.js` |
 | J04 | Três empresas, um problema só | aprovado, R2 e R3 | Depois de duas rotas concluídas. Um caso, na versão curta da R3. A cena não finge lembrar amizades de outra partida. | `empresas.js` |
@@ -63,11 +63,11 @@ Nada disto está no jogo ainda. Só `CLAUDE.md` e `AGENTS.md` mudaram, no commit
 | C04 | Mensagens que chegam sozinhas | aprovado, R4 e R5 | Até três pessoais por semana. Nada vence. Quem está na sala não manda. A semana 8 da Startup e a do Corporativo ganham uma cada. Nunca avisar ponto, conquista ou cobrança. | `papo5` |
 | C05 | Mapa em tela cheia | aprovado, R4 e R5 | Um toque abre o mapa do jogo. Viaja só no tempo livre; no trabalho, consulta. | `mapa5` |
 | C06 | O GranaGo no seu celular, com o Rafa | aprovado, R2 e R3 | Terça da semana 6, à noite. Lança, exclui, cancela. O defeito depende da versão escolhida. Quem conserta em casa atende o plantão com a versão B. | `celular.js` |
-| C07 | Aplicativo que evolui | **ajustar**, R5 | Quatro momentos por empresa. O começo precisa bater com o roteiro. Pode mudar função e organização, não só acabamento. | `fases5`, `fases6` (R6, aguarda voto) |
+| C07 | Aplicativo que evolui | aprovado, R6; **ajuste** do teste animado aguarda voto na R7 | Quatro momentos por empresa. O começo bate com o roteiro. Pode mudar função e organização, não só acabamento. O que ele mais gostou foi o **teste animado**, e ele quer que entre no jogo, além de a pessoa mexer sozinha. | `fases6`; entrada no jogo em `teste7` (R7) |
 | C08 | O aplicativo da outra rota | aprovado, R4 e R5 | Cena curta e opcional. Na Saúde e no Corporativo, o Rafa mostra o GranaGo. Na Startup, a página pública do ByeByeFumo ou uma notícia do Compasso, que é interno e não tem demonstração. Uma linha no notebook, sem prêmio e sem convite a trocar de rota. | `vizinho5` |
-| C09 | Outros aplicativos da história | **ajustar**, R5 | Portal do Aluno, vagas, tocador, Copa, planilha, página da Joice. Aparecem quando a história os apresenta. Precisam do mesmo cuidado dos aplicativos das empresas, que **continuam**. | `apps5`, `apps6` (R6, aguarda voto) |
+| C09 | Outros aplicativos da história | aprovado, R6; **ajuste** da tela inicial aguarda voto na R7 | Portal do Aluno, Vagas, tocador, Copa, Contas, página da Joice e wiki. Aparecem quando a história os apresenta. Os aplicativos das empresas **continuam**. **Vagas mantém o ícone o jogo todo**, para relembrar a decisão e lembrar o que uma nova partida poderia viver. **Contas no celular lança um valor; a fórmula só no notebook.** Ele quer poder mudar a ordem e o que aparece no celular. | `apps6`; tela que se arruma em `celular7` (R7) |
 | C10 | Notebook como mesa | aprovado, R4 | Pastas, foto, bilhete, "Para continuar" e quem ensinou cada registro. Reabre onde a pessoa estava. | `aparelhos4.js` (`notebook4`) |
-| C11 | O que vive em cada aparelho | proposta em resposta à pergunta da R4, sem voto próprio | SGC e wiki só no notebook. Conversas, planilha e páginas nos dois. Mapa, contatos e agenda no celular. | texto da R5 |
+| C11 | O que vive em cada aparelho | decidido, R6 | SGC só no notebook. **A wiki da central também abre no celular, só para ler.** Conversas, planilha e páginas nos dois; no celular a planilha só lança valor. Mapa, contatos e agenda no celular. | texto da R5, votos da R6 |
 | C12 | No lugar de uma rede social | aprovado, R5 | Uma linha embaixo do nome nos contatos, papel novo no mural do campus, fotos no grupo da equipe. | texto da R5 |
 | C13 | Aonde eu vou agora? | aprovado, R3 | O favor diz lugar, pessoas e prazo, e abre o mapa ali. Convite surpresa não ganha dica. | `aonde.js` |
 
@@ -79,17 +79,17 @@ Nada disto está no jogo ainda. Só `CLAUDE.md` e `AGENTS.md` mudaram, no commit
 | T02 | Telas do sistema com a cara do jogo | aprovado, R3 | Preferências em quatro páginas, Carregar, Salvar e bancadas com o painel do notebook. Meio do caminho entre o novo e o atual, com ícones e o verde. | `cara.js` |
 | T03 | Desligar voz e movimento | aprovado, R4 | Voz das cenas (desligada), Reações curtas (ligadas), Movimento na tela (no lugar de "Movimento dos personagens"). Botão de teste em cada um (está no texto da R4; o protótipo não mostra). | `aparelhos4.js` (`prefs4`) |
 | T04 | Carregar que explica | aprovado, R2 e R3 | Semana, assunto e o que ficou em aberto. Automáticos em aba própria. | `volta.js` |
-| T05 | Onde eu parei | aprovado, R5 | Tela curta ao retomar: o que você acabou de fazer, o que ficou no meio, o que vem agora. Pode ser desligada. **Decisão da coordenação, a confirmar:** juntar com a fala do colega que ele aprovou na R3 (depois de três dias ou mais), sem perder a fala. | `ideias5.js` (`volta5`) |
+| T05 | Onde eu parei | aprovado, R5 e R6 | **Uma tela só, com a fala do colega dentro.** Tela curta ao retomar: o que você acabou de fazer, o que ficou no meio, o que vem agora. A fala aparece para quem volta depois de três dias ou mais. Pode ser desligada. | `volta5`; versão com a fala em `parei7` (R7) |
 
 ## Movimento
 
 | Código | Item | Situação | Vale hoje |
 |---|---|---|---|
 | M01 | Oito cenas vivas | aprovado, R4 | Ônibus na chuva, casarão, terraço, república, servidores, quarto, escritório da Saúde e comemoração. |
-| M02 | Seis chegadas | aprovado, R5; **ajustar** as discretas | Torre, fachada da Saúde, Mercado, Cineclube, Café da esquina e Copa da Torre. Algumas podem ser mais dinâmicas. Versão nova em `vivo6.js` (R6, aguarda voto). |
+| M02 | Seis chegadas | aprovado, R5 e R6 | Torre, fachada da Saúde, Mercado, Cineclube, Café da esquina e Copa da Torre, no ritmo da R6. "Eu gostei de todos." Protótipo: `vivo6.js`. |
 | M03 | Doze momentos da história | aprovado, R4 | Varal de chuva, reunião do incidente, ônibus parado, última mesa acesa, quem está filmando, ônibus da tarde, conversa no terraço, mural do campus, jardim da Joice, etiqueta no servidor, chegada na Saúde e a foto da blusa (era a terceira manga). Tempos no [parecer](achados/rodada-4/parecer-movimento.md). |
 | M04 | Próximos lugares | direção pedida na R4; a lista não foi votada | Sala dos servidores, Galeria Estação, Academia Passo Livre, Centro Pontes, auditório, janela do Compasso, Café da Saúde e praça da despedida. |
-| M05 | Sinais que ele quer ver | **ajustar**, R5 | Vapor do café, brilho de telas cujo conteúdo muda (como as luzes do servidor), nuvens, folhas caindo e árvores. Versão nova em `vivo6.js` (R6, aguarda voto). |
+| M05 | Sinais que ele quer ver | aprovado, R6; as telas têm **ajuste** que aguarda voto na R7 | Vapor do café, telas cujo conteúdo muda, nuvens, folhas caindo e árvores. Para as telas: **não redesenhar os fundos**, pôr conteúdo sobre os aparelhos que já existem; mais variedade, coerente com o lugar e o momento; luz para a frente da tela, não para todo lado. Protótipo: `vivo6.js`; telas em `vivo7.js` (R7). |
 | M06 | Quando para | aprovado, R4 | Escolha, mensagem, atividade e número para comparar param o fundo com suavidade. Avançar corta qualquer movimento. A hora muda com a história. |
 | M07 | O que não fazer | aprovado, R4 | Fundo que segue o mouse, vento na pintura inteira, uma pose virando outra com a câmera andando. |
 
@@ -98,7 +98,7 @@ Nada disto está no jogo ainda. Só `CLAUDE.md` e `AGENTS.md` mudaram, no commit
 | Código | Item | Situação | Vale hoje |
 |---|---|---|---|
 | V01 | Voz em cenas importantes das três rotas | aprovado, R2 a R4 | Primeiro lote de até duas cenas por rota. Cena inteira ou nada. Fala com o nome da pessoa fica só em texto. Botão Repetir fala. |
-| V02 | Programa de voz | **ajustar**, R5 | A B (VoxCPM2) foi melhor que a anterior e que a A, mas **nenhuma serve ainda**. Metas dele: menos robótica, pausas, entonação e inflexão no diálogo, coerência com as interjeições atuais, aceitar instruções, qualidade perto do ElevenLabs. Pergunta aberta: qual é o melhor modelo? Qwen3-TTS fora: puxa para Portugal. Na R6 ele autorizou testar Higgs Audio v3 e MOSS, e disse que o projeto é pesquisa. Quatro versões novas (C a F) aguardam a escuta dele; ver [voz.md](achados/rodada-6/voz.md). ElevenLabs é só referência de qualidade: não há recursos lá. |
+| V02 | Programa de voz | **ajustar**, R6: "Quase: vale insistir nesse caminho" | O caminho é o **Higgs Audio v3** (versão F), escolhido em 9 das 11 falas; na Michelle 03 e no Edson 10 ele preferiu o VoxCPM2 (C). Pedidos: **menos pausa e menos lentidão** (Michelle e Nathalia), **frases ligadas**, sem parar a cada ponto final, e **mais entonação, como a da Bia** no "Égua". Metas que continuam: menos robótica, inflexão no diálogo, coerente com as interjeições atuais, aceitar instruções, qualidade perto do ElevenLabs. Fora: Qwen3-TTS, que puxa para Portugal. ElevenLabs é só referência: não há recursos lá. O projeto é pesquisa; o Higgs pede crédito visível e nova conferência da licença antes de qualquer venda. Amostras em `vozes/rodada-6/` e `vozes/rodada-7/`; ver [voz.md](achados/rodada-6/voz.md) e [a rodada 7](achados/rodada-7/voz.md). |
 | V03 | A ligação inteira | aprovado, R4 | Incidente do Corporativo, com Kauã e Jorge. É uma das três primeiras. |
 | V04 | Ordem de gravação | decidido por mim a pedido dele, R4 | Entrevista na Saúde, entrevista da Bia e incidente. **Só depois dos textos fechados.** |
 
@@ -108,14 +108,15 @@ Nada disto está no jogo ainda. Só `CLAUDE.md` e `AGENTS.md` mudaram, no commit
 |---|---|---|---|---|
 | H01 | A blusa no lugar da terceira manga | aprovado, R5 | Semana 1, com a foto, as mensagens, o sonho da Joice e os testes. O nome interno fica. | `blusa5` |
 | H02 | Onze falas com IA | aprovado, R5 | Tabela completa na [rodada 5](propostas-rodada-5.md#outras-cenas-com-ia). O fato de cada cena fica. | texto da R5 |
-| H03 | Pausas | aprovado, R4 e R5 | "Caiu?", aposentadoria do Jorge, entrevista da Bia (silêncio como escolha) e incidente. Saúde ainda sem pausa escolhida. | `silencio5` |
-| H04 | Ligação para casa | **ajustar**, R4 e R5 | Boa ideia, mas precisa parecer menos forçada e ir mais fundo. | `casa5`, `casa6` (R6, aguarda voto) |
-| H05 | Curta do estágio | **ajustar**, R2 a R5 | Três lembranças, doze segundos, sem vídeo de IA. Uma imagem fica na parede, outra pode ser salva ou mandada a alguém. O coração aparece na foto depois. Trocar "A foto fica". Quem terminou duas rotas vê os dois curtas. | `curta4`, `curta5`, `curta6` (R6, aguarda voto) |
+| H03 | Pausas | aprovado, R4, R5 e R6 | "Caiu?", aposentadoria do Jorge, entrevista da Bia (silêncio como escolha), incidente e **uma na entrevista das doutoras**. | `silencio5`; Saúde em `pausa7` (R7) |
+| H04 | Ligação para casa | aprovado, R6, com mudança que aguarda voto na R7 | A avó tem um problema e quer saber se é "o seu sistema". **A foto do contato não é o mamão.** Entram os dois extras: **áudio dela na semana 2 sobre o mamoeiro** e **poder responder ao recado da semana 8**. | `casa6`; foto, áudio e resposta em `vo7` (R7) |
+| H05 | Curta do estágio | aprovado, R6 | Três lembranças, doze segundos, sem vídeo de IA. Uma imagem fica na parede, outra pode ser salva ou mandada a alguém. O coração aparece na foto depois. Quem terminou duas rotas vê os dois curtas. | `curta6` |
 | H06 | Livro do estágio | aprovado, R4 e R5 | Marca no Histórico, com nota opcional no notebook. | `frases5` |
 | H07 | Tem exceção? | aprovado, R5 | A exceção aparece junto do registro. | `volta5` |
 | H08 | Tocar nas coisas do quarto | aprovado, R5 | No fim do dia, caneca ou bilhete respondem com uma frase. Sem contador. | texto da R5 |
 | H09 | Print com o dedo | aprovado, R5 | Riscar uma captura para mostrar um problema à equipe. | texto da R5 |
-| H10 | Revisão de chavões e localização | aprovado, R5 | Roteiro e propostas, com diretriz escrita ou um "humanizer". O [guia](achados/rodada-6/guia-de-texto.md) e a [lista de antes e depois](achados/rodada-6/textos-antes-e-depois.md) aguardam voto. Na R6: "pode ter um pouco mais de liberdade, desde que seja natural e humano". | texto da R6 |
+| H10 | Revisão de chavões e localização | aprovado, R5 e R6 | Roteiro e propostas, seguindo o [guia](achados/rodada-6/guia-de-texto.md) e a [lista de antes e depois](achados/rodada-6/textos-antes-e-depois.md). R6: "Gostei da direção das falas, acho q de modo geral melhorou." Liberdade para reescrever, desde que soe natural e humano. Depois ele pediu falas que soem bem **ditas em voz alta**, como brasileiros de verdade, com sotaque só onde a história dá motivo: [falas para falar](achados/rodada-7/falas-para-falar.md), que aguarda voto na R7. | texto da R6 e da R7 |
+| H11 | A ficha que volta | decidido, R6; a cena aguarda voto na R7 | Uma cena curta na Saúde em que o rascunho automático devolve o que já tinha sido digitado. Ficha sempre fictícia ou de teste. | `ficha7` (R7) |
 
 ## Defeitos e entrega
 
@@ -156,6 +157,7 @@ Vem das partes "Como se comporta" das rodadas 3 a 5. Quem implementa precisa cum
 - **V01 Voz.** Avançar ou pular corta a voz. No automático, o jogo espera a fala. Voltar e carregar ficam em silêncio. A reação curta não toca junto. Uma referência por pessoa, volume igual, som da sala contínuo. O texto fica sempre na tela.
 - **V03 Ligação inteira.** O fundo e o som param enquanto todos esperam. Com a voz desligada, a cena fica como hoje.
 - **H03 Pausas.** O sinal de continuar fica na tela. Na entrevista da Bia, o silêncio às vezes não rende, e a Tainá retoma. Sem pausa em sala vazia ou tela com números.
+- **C09 Vagas.** O ícone fica o jogo todo. Depois da semana 1, mostra a decisão tomada e as outras vagas, como lembrete do que outra partida poderia viver.
 - **H04 Ligação para casa.** Uma vez por partida, dá para não atender, e há retorno no recado do final. Motivo dele: "descrever a atividade é algo q realmente mt gente tem dificuldade".
 - **H05 Curta.** Só ilustrações vistas; com menos de três, fica menor. A pessoa pode pôr uma frase sua embaixo. Movimento desligado mostra imagens paradas. Nunca obrigatório, sem ponto de amizade e sem final novo. Mandar é para uma pessoa só, que você conheceu.
 - **H06 Livro.** A nota na margem é opcional: uma pronta ou escrita.

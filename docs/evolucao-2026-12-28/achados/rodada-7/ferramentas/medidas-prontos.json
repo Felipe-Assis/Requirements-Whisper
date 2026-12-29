@@ -1,0 +1,167 @@
+{
+"01_doutora_2f": {
+"ritmo": 4.17,
+"pausa": 0.38,
+"tom": 3.63
+},
+"s1g": {
+"ritmo": 4.3,
+"pausa": 0.45,
+"tom": 5.14
+},
+"s1h": {
+"ritmo": 4.58,
+"pausa": 0.38,
+"tom": 3.6
+},
+"02_doutora_2f": {
+"ritmo": 4.35,
+"pausa": 0.83,
+"tom": 3.7
+},
+"s2g": {
+"ritmo": 5.1,
+"pausa": 0.42,
+"tom": 2.69
+},
+"s2h": {
+"ritmo": 5.07,
+"pausa": 0.42,
+"tom": 2.21
+},
+"03_doutora_1f": {
+"ritmo": 4.19,
+"pausa": 0.7,
+"tom": 4.97
+},
+"s3g": {
+"ritmo": 5.44,
+"pausa": 0.42,
+"tom": 3.8
+},
+"s3h": {
+"ritmo": 5.29,
+"pausa": 0.42,
+"tom": 3.06
+},
+"08_st_estudantef": {
+"ritmo": 5.14,
+"pausa": 0.54,
+"tom": 3.43
+},
+"t3g": {
+"ritmo": 5.5,
+"pausa": 0.29,
+"tom": 3.97
+},
+"t3h": {
+"ritmo": 4.99,
+"pausa": 0.26,
+"tom": 3.97
+},
+"05_st_ceof": {
+"ritmo": 4.08,
+"pausa": 0.58,
+"tom": 2.98
+},
+"t4g": {
+"ritmo": 4.85,
+"pausa": 0.42,
+"tom": 2.81
+},
+"t4h": {
+"ritmo": 4.76,
+"pausa": 0.32,
+"tom": 2.67
+},
+"06_st_mentoraf": {
+"ritmo": 4.2,
+"pausa": 0.58,
+"tom": 4.11
+},
+"t5g": {
+"ritmo": 4.58,
+"pausa": 0.38,
+"tom": 2.99
+},
+"t5h": {
+"ritmo": 5.27,
+"pausa": 0.32,
+"tom": 4.19
+},
+"07_st_ceof": {
+"ritmo": 4.33,
+"pausa": 0.86,
+"tom": 2.44
+},
+"t6g": {
+"ritmo": 3.96,
+"pausa": 0.51,
+"tom": 3.54
+},
+"t6h": {
+"ritmo": 4.5,
+"pausa": 0.42,
+"tom": 5.71
+},
+"09_co_supervisoraf": {
+"ritmo": 4.17,
+"pausa": 0.86,
+"tom": 2.14
+},
+"c2g": {
+"ritmo": 4.52,
+"pausa": 0.45,
+"tom": 4.72
+},
+"c2h": {
+"ritmo": 4.84,
+"pausa": 0.22,
+"tom": 4.86
+},
+"10_co_solicitantef": {
+"ritmo": 4.97,
+"pausa": 0.67,
+"tom": 4.71
+},
+"c3g": {
+"ritmo": 5.1,
+"pausa": 0.38,
+"tom": 6.29
+},
+"c3h": {
+"ritmo": 5.56,
+"pausa": 0.29,
+"tom": 6.21
+},
+"11_co_supervisoraf": {
+"ritmo": 4.08,
+"pausa": 0.8,
+"tom": 3.21
+},
+"c4g": {
+"ritmo": 4.59,
+"pausa": 0.29,
+"tom": 3.26
+},
+"c4h": {
+"ritmo": 4.18,
+"pausa": 0.35,
+"tom": 3.51
+},
+"12_co_supervisoraf": {
+"ritmo": 3.82,
+"pausa": 0.83,
+"tom": 2.61
+},
+"c6g": {
+"ritmo": 5.27,
+"pausa": 0.29,
+"tom": 3.73
+},
+"c6h": {
+"ritmo": 5.17,
+"pausa": 0.35,
+"tom": 3.06
+}
+}
