@@ -72,4 +72,4 @@ São cerca de 91.500 palavras, de 9 a 10 horas de áudio pela conta da coordena�
 
 ## Refazer
 
-`falas8.py` grava a fila, `hig8.py` gera, `mede8.py` mede, `monta8.py` escolhe e monta, `voz8.py` escreve a parte da página. As vozes novas vêm de `vo_desenho.py`, `michelle_desenho.py` e `jorge_desenho.py`. Higgs e VoxCPM2 não cabem juntos na placa de 16 GB.
+`falas8.py` grava a fila, `hig8.py` gera, `mede8.py` mede, `semelhanca.py` compara duas vozes, `monta8.py` escolhe e monta, `voz8.py` escreve a parte da página. As vozes novas vêm de `vo_desenho.py`, `michelle_desenho.py` e `jorge_desenho.py`. Higgs e VoxCPM2 não cabem juntos na placa de 16 GB.
