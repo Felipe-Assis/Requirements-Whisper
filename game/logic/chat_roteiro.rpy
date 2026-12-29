@@ -182,6 +182,5 @@ init python:
                               "resposta": __(mensagens[1]), "amizade": escolha_id is not None}
         store.chat_roteiro_progresso[cid] = estado
         chat_guardar(cid, "user", __(mensagens[0]))
-        store.chat_mode_status = _("Conversa pelo celular")
         renpy.restart_interaction()
         return True

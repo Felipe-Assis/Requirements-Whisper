@@ -53,13 +53,16 @@ init python:
         return max(marcos + feitas + [1])
 
     def chat_contexto_resumo():
-        if store.amigo_selecionado == "joice":
+        cid = store.amigo_selecionado
+        if cid == "joice":
             return joice_chat_resumo()
-        if store.amigo_selecionado in globals().get("CONTATOS_CIDADE", {}):
-            return _("Conversa pessoal · histórico deste contato")
-        fatos = chat_contexto_publico(store.amigo_selecionado)["fatos"]
-        tema = fatos[-1]["titulo"] if fatos else _("sem fatos compartilhados registrados")
-        return __(route_data()["produto"]) + " · " + tema
+        if cid not in route_contacts_order():
+            return ""
+        fatos = chat_contexto_publico(cid)["fatos"]
+        if fatos:
+            return __(route_data()["produto"]) + " · " + fatos[-1]["titulo"]
+        empresa = _("ISR-UG") if current_route() == "saude" else __(route_data()["empresa"])
+        return _("{empresa} · conversa com {nome}").format(empresa=empresa, nome=__(AMIGOS_DATA[cid]["name"]))
 
     def chat_resposta_local(cid, mensagem):
         if cid == "joice":
@@ -113,7 +116,7 @@ init python:
         chat_fechar()
         store.chat_contato_ativo = cid
         store.chat_history = store.chat_historicos.setdefault(cid, [])
-        store.chat_mode_status = _("Conversa pelo celular")
+        store.chat_mode_status = ""
 
     def chat_fechar():
         store.chat_despediu = False
@@ -130,4 +133,4 @@ init python:
                 store.chat_historicos[cid] = list(store.chat_history)
             store.chat_contato_ativo = cid
             store.chat_history = store.chat_historicos.setdefault(cid, [])
-            store.chat_mode_status = _("Conversa pelo celular")
+            store.chat_mode_status = ""
