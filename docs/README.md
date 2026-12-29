@@ -50,7 +50,7 @@ Para expansões, preserve os identificadores de labels e variáveis salvas. Acre
 - [Como gerar o guia visual](../tools/guia/LEIA-ME.md): captura das cenas, textos e montagem da página.
 - O [guia de manutenção](guia/expansao.md#persistência-e-continuidade) descreve a persistência no Ren’Py e a ordem de inicialização. A [verificação de compatibilidade](validacao/compatibilidade-saves.md) registra os testes com saves antigos.
 
-`CLAUDE.md`, `AGENTS.md` e as convenções dos agentes orientam manutenção. Algumas contagens e descrições históricas nesses arquivos antecedem a cidade e as três rotas; para o conteúdo atual, prevalecem o código e o guia acima.
+`CLAUDE.md`, `AGENTS.md` e as convenções dos agentes orientam manutenção. Para o conteúdo atual, prevalecem o código e o guia acima.
 
 ## Arquivo de produção
 

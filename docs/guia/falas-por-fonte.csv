@@ -241,7 +241,7 @@ developer_ai;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;sc
 developer_ai;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;3;59, 60, 156
 developer_ai;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;2;73, 180
 developer_ai;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;2;119, 243
-developer_ai;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;5;98, 126, 142, 186, 234
+developer_ai;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;5;98, 126, 142, 184, 232
 developer_ai;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;6;47, 48, 49, 52, 54, 55
 developer_ai;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_ai_1;7;157, 160, 164, 167, 169, 170, 172
 developer_ai;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_ai_2;7;180, 181, 183, 187, 190, 193, 195
@@ -265,7 +265,7 @@ developer_coding;Character;game/story/act5_implementacao/scene_17b_resumos_ia.rp
 developer_coding;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;4;18, 41, 94, 102
 developer_coding;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;6;24, 53, 63, 80, 90, 118
 developer_coding;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;1;239
-developer_coding;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;4;121, 134, 179, 203
+developer_coding;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;4;121, 134, 177, 201
 developer_coding;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;1;159
 developer_coding;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_foto;1;211
 developer_coding;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;9;22, 25, 27, 28, 30, 31, 32, 35, 37
@@ -281,7 +281,7 @@ developer_management;Character;game/story/act1_descoberta/scene_3_reuniao_inicia
 developer_management;Character;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;1;28
 developer_management;Character;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;24;19, 21, 29, 31, 35, 42, 47, 52, 56, 63, 68, 73, 97, 103, 109, 116, 120, 129, 133, 137, 155, 161, 167, 186
 developer_management;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;1;15
-developer_management;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;3;16, 19, 226
+developer_management;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;3;16, 19, 224
 developer_management;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;3;16, 18, 171
 developer_management;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_management_1;7;300, 301, 303, 307, 310, 311, 313
 developer_management;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_management_2;5;322, 326, 329, 331, 334
@@ -297,7 +297,7 @@ developer_project;Character;game/story/act3_especificacao/scene_10_criacao_casos
 developer_project;Character;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;5;66, 69, 78, 81, 145
 developer_project;Character;game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy;scene_14_discussao_arquitetura;7;26, 49, 62, 82, 96, 115, 147
 developer_project;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;1;58
-developer_project;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;6;71, 75, 84, 123, 138, 187
+developer_project;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;6;71, 75, 84, 123, 138, 185
 developer_project;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_project_1;5;444, 447, 448, 450, 452
 developer_project;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_project_2;6;460, 464, 467, 470, 471, 472
 developer_project;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_project_3;5;484, 487, 489, 491, 492
@@ -320,7 +320,7 @@ developer_quality;Character;game/story/act4_arquitetura/scene_17_tarde_estudos_t
 developer_quality;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;2;53, 152
 developer_quality;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;2;75, 176
 developer_quality;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;7;22, 28, 30, 76, 103, 198, 201
-developer_quality;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;6;22, 40, 44, 100, 194, 228
+developer_quality;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;6;22, 40, 44, 100, 192, 226
 developer_quality;Character;game/story/interiores/cidade_aberta.rpy;cidade_oficina;6;38, 40, 42, 54, 59, 62
 developer_quality;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_quality_1;7;365, 366, 370, 373, 376, 378, 380
 developer_quality;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_quality_2;8;390, 391, 393, 396, 400, 403, 404, 406
@@ -340,7 +340,7 @@ developer_requirements;Character;game/story/act3_especificacao/scene_13_retorno_
 developer_requirements;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;2;16, 84
 developer_requirements;Character;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;15;23, 40, 45, 50, 98, 104, 110, 118, 128, 132, 136, 156, 162, 168, 185
 developer_requirements;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;1;85
-developer_requirements;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;1;159
+developer_requirements;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;1;157
 developer_requirements;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;8;25, 27, 29, 59, 145, 147, 149, 151
 developer_requirements;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_foto;2;209, 225
 developer_requirements;Character;game/story/epilogue/desfecho.rpy;finais_fala;1;85
@@ -381,7 +381,7 @@ developer_test;Character;game/story/act5_implementacao/evolucao_saude.rpy;sa_evo
 developer_test;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;4;21, 47, 96, 107
 developer_test;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;7;28, 56, 66, 83, 93, 123, 127
 developer_test;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;8;39, 41, 43, 68, 126, 220, 228, 230
-developer_test;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;7;57, 61, 102, 172, 205, 231, 233
+developer_test;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;7;57, 61, 102, 170, 203, 229, 231
 developer_test;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;2;163, 165
 developer_test;Character;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_companhia;1;101
 developer_test;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;4;39, 42, 44, 45
@@ -610,7 +610,7 @@ narracao;narracao;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;scene_1
 narracao;narracao;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;25;11, 27, 28, 66, 68, 70, 72, 74, 76, 78, 117, 122, 124, 126, 132, 135, 138, 141, 145, 146, 166, 167, 176, 177, 183
 narracao;narracao;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;24;10, 11, 33, 38, 105, 108, 111, 131, 150, 161, 163, 168, 184, 187, 188, 189, 191, 199, 208, 210, 216, 217, 225, 226
 narracao;narracao;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;16;14, 47, 102, 111, 128, 135, 182, 214, 246, 255, 259, 270, 274, 278, 286, 292
-narracao;narracao;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;28;12, 29, 30, 31, 46, 51, 63, 65, 77, 82, 90, 107, 114, 147, 155, 163, 170, 181, 190, 196, 197, 206, 209, 213, 247, 248, 249, 256
+narracao;narracao;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;28;12, 29, 30, 31, 46, 51, 63, 65, 77, 82, 90, 107, 114, 147, 154, 161, 168, 179, 188, 194, 195, 204, 207, 211, 245, 246, 247, 254
 narracao;narracao;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;16;13, 20, 41, 47, 51, 64, 77, 80, 83, 132, 176, 182, 186, 192, 193, 194
 narracao;narracao;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_foto;3;208, 219, 224
 narracao;narracao;game/story/cartaz_sopa.rpy;cartaz_sopa;1;33
@@ -1112,7 +1112,7 @@ pergunta_menu;interface;game/story/act5_implementacao/scene_17b_resumos_ia.rpy;s
 pergunta_menu;interface;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;2;36, 91
 pergunta_menu;interface;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;2;46, 152
 pergunta_menu;interface;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;5;62, 148, 159, 170, 236
-pergunta_menu;interface;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;5;37, 54, 68, 131, 176
+pergunta_menu;interface;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;5;37, 54, 68, 131, 174
 pergunta_menu;interface;game/story/cartaz_sopa.rpy;cartaz_sopa.cozinha;1;134
 pergunta_menu;interface;game/story/encontros_semana7.rpy;almoco_sonia;1;77
 pergunta_menu;interface;game/story/encontros_semana7.rpy;encontro_kaua;1;339

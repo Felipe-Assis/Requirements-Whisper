@@ -232,3 +232,38 @@ Sobre os modelos de voz a testar: "Pode usar esse o MOSS"
 > - Começar a implementar: Quero mais uma rodada antes
 >
 > Passe por mais uma rodada de orquestracao, coletando dados e aprimorando e documentando.
+
+## Rodada 8, 29/12/2026
+
+Antes dos votos, ele escreveu: "Estamos quase la, acredito que mais uma rodada e ficara bom. E para confirmar, vc esta propondo gerar falas apenas para algumas partes do jogo certo? E pelo o q entendi os favores nao tem falas?" E no fim: "Pode orquestrar usando claude e openai".
+
+> - As vozes: Quase: vale insistir nesse caminho. Falas: Dra. Nathalia s1 K, Dra. Nathalia s2 K, Dra. Michelle s3 K, voz nova, Dra. Michelle s4 K, voz nova, Bia t1 K, Bia t2 K, Bia t3 K, Vinícius t4 K, Tainá t5 K, Vinícius t6 K, Vinícius t7 K, Rosângela c1 K, Rosângela c2 K, Edson c3 K, Rosângela c4 K, Edson c5 J, Rosângela c6 K, Rafa r1 Nenhuma, Rafa r2 J, Davi d1 K, Vinícius v1 J, Vinícius v2 Nenhuma, César z1 J. Acredito que o K ficou bom. Mas em algumas falas com a do Edson, faltou consistencia entre as falas:
+> - Então! Se a pessoa consegue ver o que foi feito, ela não precisa ligar. E a sua fila diminui, né?
+> - Fechado! Três linhas já é melhor que nada!
+> Digo, o timbre da voz parece diferente. Uma coisa muito importante é ter o blueprint para gerar mais falas com as mesmas vozes para os personagens depois e garantir consistencia entao documente tudo para poder recriar.
+>
+> As duas vozes "J" da Michelle ficaram estranhas, em uma delas ela parece irritada. A entonação do K ficou melhor, mas a voz parece mais de uma pessoa humilde e menos profissional como se esperaria de uma médica
+> - A voz da Michelle: A nova (K). A (K) com alguns ajustes para ser mais calma.
+> - Vozes mais velhas: Sim, todas. Sim, bom para distinguir um personagem do outro e melhorar a imersão.
+> - As falas do jogo inteiro: Aprovo
+> - Exclamações: Está boa
+> - O que não fechava na história: Pode usar todos
+> - O celular: Aprovo
+> - A câmera: Aprovo
+> - Suas fotos: Ficam só na partida em que foram tiradas
+> - O joguinho: Aprovo. Cheguei ate 1275, foi facil mas esta bom assim.
+> Poderia ate ter outro jogo ou outra atividade no celular.
+> Algo simples como space invaders ou pong.
+> Gostei muito mesmo
+> - O gosto do Rafa: Pode. Pode ser, pode integrar outros joguinhos na historia. Pode ser assunto opcional, pode ser coisa para compartilhar nas conversas, etc.
+> Pode ser legal ver recordes de outras pessoas, seja criativo.
+> - As ligações: Aprovo com mudanças. Olha, as ideias são boas mas muitas falas aqui não estão consistentes com as outras geradas (A segunda fala do vinicius por exemplo).
+> - Quantas ligações: Cinco está bom
+> - A voz da Vó: Primeira
+> - O áudio e a ligação da Vó: Aprovo. Está quase lá mas faltou um pouco mais de afeto na fala para uma avó e mais entonação na pergunta.
+> - O telefone vibra ou toca?: Vibra. Concordo com sua sugestao
+> - Escutar o Jorge sem ele saber: Pode
+> - Joguinho no trabalho: Pode, gastando a pausa
+> - Começar a implementar: sem resposta
+
+Durante a rodada 9, ele escreveu: "Veja se as descricoes dos audios estao coerentes com a doc dos personagens, documente tudo, revise documentacao, garanta consistencia, etc".

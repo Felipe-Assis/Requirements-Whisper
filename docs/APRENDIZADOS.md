@@ -217,3 +217,15 @@ Em 29/12/2026, o dono recusou três vozes da Vó porque não soavam idosas. Um m
 ## Alongar letras não dá ênfase na voz
 
 Em 29/12/2026, "Éééégua" e "Huuum" fizeram o Higgs errar a palavra nas oito tentativas. O que funcionou foi `<|style:shouting|>` só no trecho de impacto, com ponto de exclamação, e outro grupo de marcas para o resto da frase.
+
+## Cada pessoa tem uma gravação de referência só
+
+Em 29/12/2026, o dono ouviu duas falas do Edson e achou que eram pessoas diferentes. Cada fala da rodada 8 partia de uma referência diferente (a gravação do elenco, uma tomada aprovada, outra tomada). Toda fala de uma pessoa sai da mesma matriz, guardada em `docs/evolucao-2026-12-28/vozes/blueprint/matrizes/`. A matriz sozinha não bastou: com `elation` as duas falas seguiam em 0,896 de semelhança; com `amusement` foram a 0,945. Para medir a constância, compare áudios com o mesmo tratamento: o filtro de telefone sozinho derruba a semelhança.
+
+## Descreva a voz a partir da ficha, sem inventar biografia
+
+Em 29/12/2026, sete descrições de voz contradiziam os personagens: Dora virou professora aposentada e trêmula, Seu Ivo virou resmungão, e os três da Copa trocaram de tom entre si. O dono pediu a conferência, e sete vozes foram refeitas. Antes de gerar, abra `docs/personagens.md` e a ficha, copie de lá e marque como parâmetro de som o que for escolha sua. Profissão, luto e temperamento não se deduzem do papel na cena.
+
+## Três VoxCPM2 na mesma placa ficam mais lentos que um
+
+Em 29/12/2026, dois processos do VoxCPM2 ocuparam 13 a 14 GB dos 16 e andaram bem. O terceiro encheu a placa, e todos ficaram cerca de dez vezes mais lentos. No máximo dois.

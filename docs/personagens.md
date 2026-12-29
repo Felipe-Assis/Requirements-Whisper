@@ -14,6 +14,15 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 - **Jorge e Mateus**: origem fica para depois.
 - Cinco mudanças de texto aprovadas: entrevistas de Tainá e Valéria, lembrança de Vinícius, conversa de Dona Nair no celular, Daiana e Lucas na revisão de código, Ítalo respondendo no tempo dele.
 
+## Voz gravada
+
+Este arquivo manda nos fatos: quem é a pessoa, de onde é, o que sabe e como fala. O som de cada voz está em dois lugares, que seguem daqui:
+
+- [Fichas de voz](evolucao-2026-12-28/achados/rodada-9/fichas-de-voz.md): idade aparente, tom, jeito de falar e o que evitar.
+- [Elenco gravado](evolucao-2026-12-28/vozes/blueprint/README.md): a gravação de referência de cada pessoa, como foi criada e como gerar uma fala nova.
+
+A idade usada para desenhar uma voz não é a idade da história. Se um fato mudar aqui, confira a ficha e o elenco no mesmo dia.
+
 ## Onde as vozes se confundem
 
 - Tainá e Valéria reagem quase palavra por palavra ao mesmo erro. “(baixinho) Trocou um adjetivo por dois. O resultado esperado continua sem nome.” (main · game/story/rota_startup/st_05_entrevista.rpy:107) e “Trocamos um adjetivo por dois. O resultado que ele espera continua sem nome.” (main · game/story/rota_corporativo/co_05_entrevista.rpy:100). Tainá pode pedir o teste no aplicativo. Valéria pode pedir que a equipe diga o que o solicitante espera.
@@ -326,7 +335,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 
 **Evitar** — “Não tenho opinião sobre a apresentação.”
 
-**Rio** — médio, “pessoal”, “rapidinho”. **Celular** — bora, vcs, 🚀 pontual no grupo.
+**Campinas** — paulista discreto, “meu”, “pessoal”, “rapidinho”, um ou dois traços por fala. **Celular** — bora, vcs, 🚀 pontual no grupo.
 
 ## Bia
 

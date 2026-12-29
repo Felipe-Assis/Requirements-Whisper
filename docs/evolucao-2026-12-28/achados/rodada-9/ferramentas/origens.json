@@ -1,0 +1,98 @@
+{
+ "favor_nair": {
+  "descricao": "Elderly Brazilian woman from Bahia, 68 years old, warm husky voice, slow musical northeastern accent, chatty and kind, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 3,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa favor_nair, descrição 0, semente 3; CFG 2.0, 10 passos."
+ },
+ "neusa": {
+  "descricao": "Brazilian woman, 60 years old, veteran call center attendant, slightly raspy mature voice, brisk, practical and good-humored, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 3,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa neusa, descrição 0, semente 3; CFG 2.0, 10 passos."
+ },
+ "favor_dora": {
+  "descricao": "Brazilian woman, 60 years old, organizes a neighborhood art show, low compact textured mature voice, brisk, practical and composed, direct, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 2,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa favor_dora, descrição 2, semente 2; CFG 2.0, 10 passos."
+ },
+ "favor_celina": {
+  "descricao": "Brazilian woman, 61 years old, film projectionist, medium-pitched clear fine-grained mature voice, precise, measured, modest dry humor, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 1,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa favor_celina, descrição 2, semente 1; CFG 2.0, 10 passos."
+ },
+ "copa_danilo": {
+  "descricao": "Young Brazilian man, 27 years old, youthful low voice, relaxed and direct, light irony, friendly, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 4,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa copa_danilo, descrição 3, semente 4; CFG 2.0, 10 passos."
+ },
+ "copa_renato": {
+  "descricao": "Young Brazilian man, 26 years old, youthful medium-high voice, dry and quick, deadpan and playful, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 1,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa copa_renato, descrição 3, semente 1; CFG 2.0, 10 passos."
+ },
+ "copa_tomas": {
+  "descricao": "Brazilian man, 30 years old, medium-pitched open resonant voice, medium measured pace, friendly, apologetic organizer humor, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 5,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa copa_tomas, descrição 2, semente 5; CFG 2.0, 10 passos."
+ },
+ "favor_ademar": {
+  "descricao": "Elderly Brazilian man, 72 years old, retired, warm slightly hoarse aged voice, slow, tender and witty, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 2,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa favor_ademar, descrição 0, semente 2; CFG 2.0, 10 passos."
+ },
+ "saude_npc_ivo": {
+  "descricao": "Elderly Brazilian man, 70 years old, low soft woody aged voice, spaced pauses, gentle quiet humor, tender, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 3,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa saude_npc_ivo, descrição 2, semente 3; CFG 2.0, 10 passos."
+ },
+ "saude_npc_celia": {
+  "descricao": "Brazilian woman, 63 years old, medium-low aged voice with a focused bright edge, short pointed questions, ironic, playful and resolute, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 4,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa saude_npc_celia, descrição 2, semente 4; CFG 2.0, 10 passos."
+ },
+ "st_techlead": {
+  "descricao": "Brazilian man, 51 years old, veteran software engineer, low warm resonant voice, patient, ironic and precise, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 5,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa st_techlead, descrição 0, semente 5; CFG 2.0, 10 passos."
+ },
+ "developer_project": {
+  "descricao": "Brazilian man, 40 years old, database architect, low dry monotone male voice, very calm, formal and brief, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 4,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa developer_project, descrição 0, semente 4; CFG 2.0, 10 passos."
+ },
+ "doutora_1_b": {
+  "descricao": "Brazilian woman, 48 years old, senior physician and researcher, educated and articulate, calm, composed and reassuring, smooth low-pitched voice, clear diction, unhurried, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 3,
+  "registro": "achados/rodada-9/ferramentas/desenha.py, pessoa doutora_1, descrição 0, semente 3; CFG 2.0, 10 passos."
+ },
+ "doutora_1": {
+  "descricao": "Brazilian woman doctor, about 50 years old, low-pitched contralto voice, dark warm timbre, composed and firm, slightly annoyed, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 3,
+  "registro": "achados/rodada-8/ferramentas/michelle_desenho.py, descrição p, semente 3; CFG 2.0, 10 passos."
+ },
+ "vo": {
+  "descricao": "An 82-year-old Brazilian great-grandmother. Frail, thin, raspy elderly voice with grainy texture and subtle breathy tremor. Slow, warm, amused. Speaks Brazilian Portuguese.",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 2,
+  "registro": "achados/rodada-8/ferramentas/vo_desenho.py vox, descrição a, semente 2."
+ },
+ "co_legado": {
+  "descricao": "Brazilian man in his late sixties, deep gravelly aged voice, dry humor, calm and unhurried, quiet and close to the microphone, natural conversation, Brazilian Portuguese",
+  "modelo": "openbmb/VoxCPM2",
+  "semente": 6,
+  "registro": "achados/rodada-8/ferramentas/jorge_desenho.py, semente 6."
+ }
+}

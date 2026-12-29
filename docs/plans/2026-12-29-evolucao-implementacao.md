@@ -1,6 +1,6 @@
 # Plano de implementação da evolução
 
-**Situação em 29/12/2026: planejado. Nada começou em `game/`.** A execução só começa depois do ok do dono na [página da oitava rodada](../evolucao-2026-12-28/index.html).
+**Situação em 29/12/2026: planejado. Nada começou em `game/`.** A execução só começa depois do ok do dono na [página da nona rodada](../evolucao-2026-12-28/index.html).
 
 Este plano diz em que ordem fazer, quem faz, em quais arquivos, como saber que ficou pronto e como voltar atrás. Ele não repete o que já está escrito em outro lugar:
 
@@ -10,6 +10,8 @@ Este plano diz em que ordem fazer, quem faz, em quais arquivos, como saber que f
 | O que o dono disse, com as palavras dele | [votos.md](../evolucao-2026-12-28/votos.md) |
 | Onde encaixa no código, que estado cria, que teste cobre | [mapa-tecnico.md](../evolucao-2026-12-28/achados/rodada-6/mapa-tecnico.md) |
 | O que cada produto tem em cada semana | [linha-do-tempo-produtos.md](../evolucao-2026-12-28/achados/rodada-6/linha-do-tempo-produtos.md) |
+| Quem é cada pessoa e como a voz dela soa | [personagens.md](../personagens.md) nos fatos, [fichas de voz](../evolucao-2026-12-28/achados/rodada-9/fichas-de-voz.md) no som |
+| Como gerar uma fala gravada | [blueprint das vozes](../evolucao-2026-12-28/vozes/blueprint/README.md) |
 | Como escrever as falas | [guia-de-texto.md](../evolucao-2026-12-28/achados/rodada-6/guia-de-texto.md) |
 | Como deve parecer e se comportar | os protótipos citados em cada linha de `decisoes.md` |
 
@@ -36,7 +38,7 @@ Se este plano e `decisoes.md` divergirem, vale `decisoes.md`, e o plano é corri
 6. **Fechamento da onda** na versão junta: o portão descrito abaixo, um commit local por entrega, linha no `CHANGELOG.md`, lições em `docs/APRENDIZADOS.md`, pastas de trabalho e temporários removidos.
 7. **Sem push e sem publicação.** Cada um depende de pedido do dono.
 
-O dono vê o jogo ao fim de cada onda, com um roteiro curto do que abrir. Se a próxima onda espera ou não por ele, vale o que ele escolher em "Posso começar?" na página da rodada 7. Sem escolha, a coordenação espera.
+O dono vê o jogo ao fim de cada onda, com um roteiro curto do que abrir. Se a próxima onda espera ou não por ele, vale o que ele escolher em "Posso começar?" na página da rodada mais nova. Sem escolha, a coordenação espera.
 
 ### Portão de cada onda
 
@@ -74,20 +76,24 @@ Valem nas ondas:
 - **C07.** A peça comum do teste animado (palpite, passos, velocidade, versão sem movimento) nasce na 1D, em arquivo próprio. 3A, 3B e 3C só a usam, nas cenas listadas em [celular.md da R7](../evolucao-2026-12-28/achados/rodada-7/celular.md).
 - **C09.** A arrumação do celular é o terceiro dado que atravessa partidas, com teste de zerar e revisão da 3D. A posição de cada aplicativo entra no contrato da 0A. Um aviso novo não muda ninguém de lugar.
 
-## O que espera o voto da rodada 8
+## O que a rodada 8 fechou
 
-A onda anda sem estes itens. Nenhum bloqueia a onda 0.
+- **H10.** As falas do jogo inteiro, em `achados/rodada-8/falas/`, estão aprovadas, com as exclamações como estão. Entram junto com a revisão da R6, frente por frente.
+- **H13.** Os 31 consertos entram todos.
+- **C09, C14, C16.** Celular, câmera e tempo aprovados. As fotos valem só na partida em que foram tiradas: vão no save, não no `persistent`.
+- **C15.** Cabe Mais Um aprovado como está, sem ficar mais difícil. No trabalho, a rodada gasta a pausa.
+- **H12.** Até cinco ligações por partida. O telefone vibra, e dá para ligar o toque em Preferências (1B). Escutar o Jorge sem ele saber fica.
+- **H04.** Texto da Vó aprovado, com a primeira voz.
+
+## O que espera o voto da rodada 9
+
+Nenhum destes itens bloqueia as ondas 0 e 1.
 
 | Código | O que espera | Se ele não aprovar |
 |---|---|---|
-| H10 | As falas do jogo inteiro, em `achados/rodada-8/falas/` | A direção já está aprovada para o jogo todo: refaço o texto e mostro de novo. Até lá, entram as três cenas da R7 |
-| H13 | Os 31 consertos de [incoerencias.md](../evolucao-2026-12-28/achados/rodada-8/incoerencias.md) | Cada um é aplicado ou deixado à parte |
-| H12 | As ligações de outras pessoas | Fica só a da Vó. Chamadas recentes, já aprovadas na R7, entram do mesmo jeito |
-| H04 | Voz e texto novos da Vó | Entra só em texto |
-| C09, C16 | O desenho do quadro que some e a tabela única do tempo. **O quadro sumir e o tempo embaixo da hora já estão aprovados** | Muda o jeito, não a ideia |
-| C14 | O desenho da câmera, os filtros e o álbum. **A câmera em Fotos já está aprovada** | Redesenho antes da 2F |
-| C15 | O joguinho, e o Rafa gostar dele | Sai; nada depende dele |
-| V02 | Voz no Higgs, versões J e K | 4B e 4C esperam |
+| V02, V05 | As matrizes de voz e as vozes novas das pessoas mais velhas | 4B e 4C esperam; o resto do jogo segue |
+| H04, H12 | Só a voz das ligações. Os textos já estão aprovados | Entram em texto |
+| C17 | Frescobol, Xô, Pombo!, a tabela de recordes e os dez fatos novos | Fica só o Cabe Mais Um, com Rafa e Léo |
 
 ## Ondas
 
@@ -136,8 +142,8 @@ Os outros defeitos vão com quem mexe na tela: D7 e D12 na 1D, D10 na 2B.
 
 | Frente | Códigos | Quem faz | Revisão | Tam. |
 |---|---|---|---|---|
-| 1A Movimento | M01, M02, M03, M05, M06, M07; M04 como segundo lote | Claude Opus 5.6 High | Sol High na pausa do movimento (M06), que toca escolha e bancada; Sonnet Medium no resto; coordenação nas capturas e no ritmo | G |
-| 1B Telas do sistema | T01, T02, T03, T04, T05, J10 | Claude Opus 5.6 High | Sol High no Carregar e na retomada; Sonnet no resto | G |
+| 1A Movimento | M01, M02, M03, M05, M06, M07; M04 como terceiro lote, depois que o dono vir os dois primeiros | Claude Opus 5.6 High | Sol High na pausa do movimento (M06), que toca escolha e bancada; Sonnet Medium no resto; coordenação nas capturas e no ritmo | G |
+| 1B Telas do sistema | T01, T02, T03 (com a opção de toque do telefone, H12), T04, T05, J10 | Claude Opus 5.6 High | Sol High no Carregar e na retomada; Sonnet no resto | G |
 | 1C História e texto | H01, H02, H03, H10, H13 | Claude Opus 5.6 High escreve | Sonnet confere fatos, vozes e `id`; o dono lê uma amostra | G |
 | 1D Bancadas | D7, D12, J07, J08, J15 e a moldura das três bancadas de T02 | GPT-6.2-Sol High na regra das 72 horas; Claude Opus 5.6 Medium na tela | outra execução Sol High | M |
 
@@ -150,7 +156,7 @@ Aceite: coerência com a hora e o clima da cena; nada treme em rosto, letreiro o
 Aceite: verde do GranaGo e ícones presentes; Preferências sem rolagem com texto normal; Texto maior desligado por padrão; carregar abre a cena certa e a tela de retomada uma única vez. Suítes: `interface`, `retomada_interface`, `plano_retomada`, `paletas_interface`, `teclado_toque`, `rolagem_toque`, `dispositivos`, `destaque_nomes`, `localizacao`.
 
 **1C. História e texto.** Dona dos arquivos de `game/story/` nesta onda, `interiores/cenarios_novos.rpy` incluído. Coloca nas cenas o que as outras pedem: efeitos da 1A, termos marcados de J10 (1B) e a entrada das bancadas em `co_16_codificacao.rpy` (1D). Ordem: a foto da blusa (H01), as onze falas (H02), as quatro pausas (H03, com a das doutoras), as quatro pontas soltas da tabela abaixo e depois H10 e H13, em onze lotes, os mesmos de [achados/rodada-8/falas](../evolucao-2026-12-28/achados/rodada-8/falas/LEIA.md). O dono deu liberdade para reescrever, "desde que seja natural e humano": a fala pode mudar inteira, mas fato, efeito de escolha e voz da pessoa não. O que já soa natural fica.
-**Como aplicar H10.** São 4.554 falas em `<lote>.jsonl`, por arquivo e linha do commit `a651dc6c`. Um script troca pela frase exata, nunca só pelo número da linha, e para se a frase mudou. No mesmo commit do lote mudam: `audio_voice_cues.json` e `emotes_cenas.json`, que casam pela frase; o `id` das falas já traduzidas, preservado; e os testes que esperam texto antigo (`compatibilidade_continuidade.rpy:106` e `:113`, `prof_reuniao_capturas.rpy`). Faltam as 46 falas de figurantes e os textos guardados em dados, listados em `incoerencias.md`. As exclamações passaram de 497 para quase 1.200: o dono ouve uma cena por rota antes de o lote seguinte entrar.
+**Como aplicar H10.** São 4.554 falas em `<lote>.jsonl`, por arquivo e linha do commit `a651dc6c`. Um script troca pela frase exata, nunca só pelo número da linha, e para se a frase mudou. No mesmo commit do lote mudam: `audio_voice_cues.json` e `emotes_cenas.json`, que casam pela frase; o `id` das falas já traduzidas, preservado; e os testes que esperam texto antigo (`compatibilidade_continuidade.rpy:106` e `:113`, `prof_reuniao_capturas.rpy`). Faltam as 46 falas de figurantes e os textos guardados em dados, listados em `incoerencias.md`. As exclamações passaram de 497 para quase 1.200, e o dono as aprovou na R8. Se cansarem na gravação, são o primeiro corte.
 Aceite: nenhuma escolha muda de efeito; `id` preservado; ninguém sabe o que ainda não podia saber; as traduções correspondentes revistas. Suítes: `temas_restantes`, `joice_celular`, `revisao_percursos`, `revisao_aprendizagem`, `localizacao`, `traducao_abertura`, `narracao_continuidade`, `rotas`.
 
 **1D. Bancadas.** Dona de `oficina_trocado.rpy`, `oficina_farol.rpy`, `oficina_saude.rpy` e dos testes delas. A régua mostra 71h59, 72h00 e 72h01 e a hora equivalente em Manaus. As três cópias do Kauã: uma fecha cedo, uma na hora certa e uma tarde. Os valores da imagem do GranaGo passam a vir dos dados da 0A. A imagem do chamado 48213 passa a mostrar a VPN do Wellington, aberta pelo Edson, como na história.
@@ -178,7 +184,7 @@ Suítes: `oficina_trocado`, `oficina_farol`, `oficina_saude`, `st_fluxo_duplicad
 | 2D Aplicativos das empresas | C07 | Claude Opus 5.6 High | Sol High no contrato das fases e na versão do GranaGo; Sonnet Medium nas telas, contra a linha do tempo | G |
 | 2E Outros aplicativos | C09 | Claude Opus 5.6 High | Sonnet Medium | G |
 | 2F Câmera | C14 | Claude Opus 5.6 High | Sol High no que vai para o save; Sonnet Medium nas telas | M |
-| 2G Joguinho | C15 | GPT-6.2-Sol Medium na regra, contra o protótipo; Claude Opus 5.6 no desenho e nas falas | Sonnet Medium | M |
+| 2G Joguinhos | C15, C17 | GPT-6.2-Sol Medium na regra, contra o protótipo; Claude Opus 5.6 no desenho e nas falas | Sonnet Medium | G |
 
 **2A.** Inclui o quadro de novidades que some, a lista Avisos, o tempo embaixo da hora e Chamadas recentes dentro de Contatos, todos aprovados na R7. Dona de `contacts_screen.rpy`, `chat_screen.rpy`, `inventory_screen.rpy`, `mapa_screen.rpy`, `favores_screen.rpy` e do novo `celular_home.rpy`. Entrega primeiro a casca que carrega aplicativos, para 2D e 2E encaixarem os deles. Suítes: `chat_roteiro`, `celular_feedback`, `contatos_completos`, `mapa_convites`, `mapa_presenca`, `favores`, `dispositivos`.
 **2B.** Dona de `notebook_screen.rpy` e da tela do Histórico. Entrega a casca do notebook junto com a 2A. Suítes: `notebook`, `notebook_acoes`, `notebook_leitura`, `correspondencia`.
@@ -187,7 +193,7 @@ Suítes: `oficina_trocado`, `oficina_farol`, `oficina_saude`, `st_fluxo_duplicad
 **2E.** Um arquivo por aplicativo. Só aparece o que a história já apresentou. Suítes: `portal_vagas`, `universidade`, `music_player`, `pagina_joice`, `campeonato`.
 
 **2F.** Começa por um teste, não pela tela: gravar JPEG em memória no Windows, no Linux e na web; se falhar, PNG menor e 12 fotos. Depois captura com a 2.5D parada, salvar e carregar, voltar fala. Donos: `logic/fotos.rpy`, `scripts/mechanics/camera.rpy`, `story/fotos_retorno.rpy`. Faltam as falas de Joseph e Kauã. Detalhes em [celular.md da R8](../evolucao-2026-12-28/achados/rodada-8/celular.md).
-**2G.** Donos: `scripts/mechanics/cabe_mais_um.rpy` e `story/louca.rpy`. As mesmas peças têm de dar o mesmo resultado no JavaScript do protótipo e no Python. Os cortes de nível são recalibrados com gente jogando. Autopiloto nas três rotas sem abrir o jogo e outra vez com nível 5.
+**2G.** Donos: `scripts/mechanics/cabe_mais_um.rpy`, `story/louca.rpy` e, com C17 aprovado, `scripts/mechanics/joguinhos.rpy` (ícone, capa e tabela), `frescobol.rpy`, `xo_pombo.rpy`, `data/joguinhos.rpy` (recordes por rota e semana) e `story/joguinhos.rpy` (convites e conversas). O encaixe nas rotas é pedido ao dono de cada arquivo. Os convites dependem da fila de mensagens da 2C: sem ela, a 2G entrega os jogos e a tabela, e os convites entram depois. As conversas saem de [jogos-na-historia.md](../evolucao-2026-12-28/achados/rodada-9/jogos-na-historia.md), com um teste que compara cada número falado com a tabela. Antes, resolver a lista de [revisao-codigo.md](../evolucao-2026-12-28/achados/rodada-9/revisao-codigo.md). As mesmas peças têm de dar o mesmo resultado no JavaScript do protótipo e no Python. Os cortes de nível são recalibrados com gente jogando. Autopiloto nas três rotas sem abrir o jogo e outra vez com nível 5.
 
 Quem é dono de quê, além dos já citados: 2A também de `intermissao_fluxo.rpy`; 2B de `screens.rpy` (só o Histórico, H06); 2C das cenas de `game/story/` e do papel no mural (parte de C12); 2E de `portal_vagas.rpy`, `pagina_joice.rpy`, `universidade.rpy` e `music_player.rpy`.
 
@@ -219,14 +225,14 @@ J05 começa como piloto na 3A. Só depois de o dono jogar o piloto as outras rot
 
 | Frente | Códigos | Quem faz | Revisão | Tam. |
 |---|---|---|---|---|
-| 4A Escolha da voz | V02 | coordenação com Claude Opus 5.6 | **escuta do dono**, que decide | M |
+| 4A Escolha da voz | V02, V05 | coordenação com Claude Opus 5.6 | **escuta do dono**, que decide | M |
 | 4B Tocador da fala | V01 | GPT-6.2-Sol High | outra execução Sol High | M |
 | 4C Gravação | V03, V04 | Claude Opus 5.6 dirige; geração local | escuta fala a fala; dono ouve a cena inteira | G |
 | 4D Versões e créditos | E01, E02 | GPT-6.2-Sol Medium | Sonnet Medium | M |
 
-Candidatas e licenças da 4A: [voz.md](../evolucao-2026-12-28/achados/rodada-6/voz.md). Se a escolhida for o Higgs, o crédito à Boson AI entra visível na tela Sobre (E02), e a licença é relida antes de qualquer venda.
+Candidatas e licenças da 4A: [voz.md](../evolucao-2026-12-28/achados/rodada-6/voz.md). A preferida do dono é a K, no Higgs, ainda com ajustes (V02). O crédito à Boson AI entra visível na tela Sobre (E02), e a licença é relida antes de qualquer venda.
 4A pode correr desde já, em paralelo com qualquer onda, porque não toca no jogo. Sem voz aprovada, 4B e 4C esperam e o resto é entregue do mesmo jeito.
-4C só grava texto fechado. Ordem: entrevista da Saúde, entrevista da Bia, ligação do incidente. Cada cena entra inteira ou não entra. Aprovadas as três, a gravação segue para o jogo inteiro: cerca de 91.500 palavras, de 9 a 10 horas de áudio, pela conta da coordenação. É por lote e por rota, com escuta de uma amostra por pessoa. Antes de gravar em volume, medir a idade e a semelhança entre vozes do elenco ([voz.md da R8](../evolucao-2026-12-28/achados/rodada-8/voz.md)).
+4C só grava texto fechado e só pelo [blueprint](../evolucao-2026-12-28/vozes/blueprint/README.md): uma matriz por pessoa, seis tomadas, recibo por fala. Quem ganhou voz nova também tem as reações curtas de `game/audio/local/voice/` regravadas, para o "ah" e a fala não parecerem de duas pessoas. Figurantes sem gravação de referência ganham uma antes do lote deles. Ordem: entrevista da Saúde, entrevista da Bia, ligação do incidente. Cada cena entra inteira ou não entra. Aprovadas as três, a gravação segue para o jogo inteiro: cerca de 91.500 palavras, de 9 a 10 horas de áudio, pela conta da coordenação. É por lote e por rota, com escuta de uma amostra por pessoa. Antes de gravar em volume, medir a idade e a semelhança entre vozes do elenco ([voz.md da R8](../evolucao-2026-12-28/achados/rodada-8/voz.md)).
 4D: a versão web leve e a completa para computador saem do mesmo código. Créditos de arte e voz por IA na tela Sobre e no texto da loja, com licença de cada modelo usado.
 Suítes: `audio_direction`, `audio_reacoes`, `evolucao_corporativo`, `localizacao`; `tools/test_build_itch_web.py`.
 
@@ -242,7 +248,7 @@ Nada disto bloqueia a onda 0. Cada linha tem um padrão, usado se não houver re
 
 | Pergunta | Afeta | Padrão |
 |---|---|---|
-| Qual voz serve? | V01 a V04 | Sem voz aprovada, a onda 4 entrega só versões e créditos |
+| As vozes novas dos mais velhos e a matriz por pessoa servem? (V02, V05) | 4B, 4C | Sem voz aprovada, a onda 4 entrega só versões e créditos |
 | O correio de trabalho do notebook continua separado das conversas? | C03, C10 | Continua, em pasta própria |
 
 ## Riscos que pedem atenção
@@ -283,12 +289,14 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 | 2C | a fazer | | | |
 | 2D | a fazer | | | |
 | 2E | a fazer | | | |
+| 2F | a fazer | | | |
+| 2G | a fazer | | | |
 | 3A | a fazer | | | |
 | 3B | a fazer | | | |
 | 3C | a fazer | | | |
 | 3D | a fazer | | | |
 | 3E | a fazer | | | |
-| 4A | em andamento, só amostras | | amostras da sexta rodada | escuta do dono |
+| 4A | em andamento, só amostras | | K preferida em 16 de 17 falas na rodada 8; elenco inteiro na rodada 9 | escuta do dono |
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |
 | 4D | a fazer | | | |

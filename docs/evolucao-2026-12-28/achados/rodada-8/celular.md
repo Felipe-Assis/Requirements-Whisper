@@ -130,7 +130,7 @@ O botão continua no lugar, com o motivo escrito. A primeira tentativa ganha uma
 | Lugar | Texto no botão | Primeira tentativa |
 |---|---|---|
 | Consultório, recepção com gente, ficha na tela | Câmera desligada. Tem ficha de paciente aqui. | Dra. Michelle: “Aqui não, por favor. A ficha está aberta na mesa.” |
-| Sala de servidores, central, SGC, GranaGo com gasto de verdade | Câmera desligada. Área restrita. | Edson: “Foto aqui não pode. Tem senha colada em tudo que é canto. Isso também não podia.” |
+| Sala de servidores, central, SGC, GranaGo com gasto de verdade | Câmera desligada. Área restrita. | No Corporativo, Edson: “Foto aqui não pode. Tem senha colada em tudo que é canto. Isso também não podia.” Na Startup, só o texto do botão |
 | Alguém pediu para não aparecer | Alguém pediu para não aparecer. | Você abaixa o celular e espera. Depois a câmera abre, como em `08_campus_avesso.rpy:54-69` |
 | Minijogo, menu com tempo, troca de cena | Botão ausente | Sem fala |
 

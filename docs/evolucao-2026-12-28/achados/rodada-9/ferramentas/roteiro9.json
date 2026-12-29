@@ -1,0 +1,803 @@
+[
+ {
+  "id": "s1",
+  "quem": "doutora_2",
+  "trechos": [
+   [
+    "g",
+    "amusement",
+    "Ih, semana passada mesmo!"
+   ],
+   [
+    "r",
+    "amusement",
+    "Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente, e o sistema travou!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "s2",
+  "quem": "doutora_2",
+  "trechos": [
+   [
+    "g",
+    "helplessness",
+    "Perdi tudo!"
+   ],
+   [
+    "r",
+    "helplessness",
+    "Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia."
+   ],
+   [
+    "r",
+    "anger",
+    "E o sistema nem mostra quais campos são obrigatórios, você só descobre na hora de salvar!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "t1",
+  "quem": "st_estudante",
+  "trechos": [
+   [
+    "f",
+    "contentment",
+    "Eu tava no ônibus, voltando do campus, e fui lançar o almoço. Vinte reais, do prato feito lá perto do bloco."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "t2",
+  "quem": "st_estudante",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "Aí a internet caiu, ficou aquela rodinha girando, girando, e eu toquei em salvar de novo."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "t4",
+  "quem": "st_ceo",
+  "trechos": [
+   [
+    "p",
+    "surprise",
+    "E eu quero que os estudantes voltem, né?"
+   ],
+   [
+    "f",
+    "longing",
+    "Que usem no segundo mês, no terceiro..."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "t5",
+  "quem": "st_mentora",
+  "trechos": [
+   [
+    "g",
+    "amusement",
+    "Ué!"
+   ],
+   [
+    "f",
+    "amusement",
+    "Então vocês dois querem a mesma coisa: estudante que confia no total e volta a usar!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "t6",
+  "quem": "st_ceo",
+  "trechos": [
+   [
+    "f",
+    "contemplation",
+    "É, isso é a retenção. É bem o que o fundo vai perguntar."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "t7",
+  "quem": "st_ceo",
+  "trechos": [
+   [
+    "r",
+    "fear",
+    "Vou abrir o jogo: a retenção de trinta dias tá em vinte e dois por cento."
+   ],
+   [
+    "g",
+    "fear",
+    "Era quarenta!"
+   ],
+   [
+    "r",
+    "fear",
+    "Eu tô assustado, gente."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "c1",
+  "quem": "co_supervisora",
+  "trechos": [
+   [
+    "f",
+    "contemplation",
+    "Cobrança de andamento... Dezoito por cento."
+   ],
+   [
+    "f",
+    "surprise",
+    "É quase uma em cada cinco ligações!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "c2",
+  "quem": "co_supervisora",
+  "trechos": [
+   [
+    "f",
+    "contemplation",
+    "Isso é fila, é retrabalho..."
+   ],
+   [
+    "f",
+    "surprise",
+    "Olha, eu nunca tinha visto por esse lado."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "c3",
+  "quem": "co_solicitante",
+  "trechos": [
+   [
+    "g",
+    "enthusiasm",
+    "Então!"
+   ],
+   [
+    "f",
+    "enthusiasm",
+    "Se a pessoa consegue ver o que foi feito, ela não precisa ligar."
+   ],
+   [
+    "p",
+    "surprise",
+    "E a sua fila diminui, né?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "c4",
+  "quem": "co_supervisora",
+  "trechos": [
+   [
+    "r",
+    "determination",
+    "Tá, descrição obrigatória eu aceito, se for curta e se já tiver modelo pronto pros casos de sempre: senha, vê pê ene, notebook."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "c5",
+  "quem": "co_solicitante",
+  "trechos": [
+   [
+    "g",
+    "amusement",
+    "Fechado!"
+   ],
+   [
+    "f",
+    "amusement",
+    "Três linhas já é melhor que nada!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "c6",
+  "quem": "co_supervisora",
+  "trechos": [
+   [
+    "f",
+    "determination",
+    "Já falei com quem tava aqui, e ninguém vai ser mandado embora por causa disso."
+   ],
+   [
+    "f",
+    "shame",
+    "A meta era minha, e regra pra isso nem existia."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "t3",
+  "quem": "st_estudante",
+  "trechos": [
+   [
+    "g",
+    "surprise",
+    "Égua!"
+   ],
+   [
+    "f",
+    "surprise",
+    "Eu achei que tinha perdido dinheiro!"
+   ],
+   [
+    "r",
+    "amusement",
+    "Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "s3",
+  "quem": "doutora_1",
+  "trechos": [
+   [
+    "f",
+    "contemplation",
+    "Comigo foi outra coisa. Saiu um dado de consumo errado no relatório da diretoria, e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "s4",
+  "quem": "doutora_1",
+  "trechos": [
+   [
+    "f",
+    "contemplation",
+    "Passei dois dias conferindo ficha de papel para acertar os números."
+   ],
+   [
+    "f",
+    "determination",
+    "Dois dias."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "r2",
+  "quem": "npc_roommate",
+  "trechos": [
+   [
+    "g",
+    "amusement",
+    "Nenhum! O Léo nem dirige!"
+   ],
+   [
+    "f",
+    "amusement",
+    "Tá, essa foi boa. Agora desce, que eu tô na padaria sem chave e sem celular."
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "d1",
+  "quem": "st_mobile",
+  "trechos": [
+   [
+    "g",
+    "enthusiasm",
+    "Fala!"
+   ],
+   [
+    "p",
+    "surprise",
+    "Te acordei? Pô, te acordei."
+   ],
+   [
+    "r",
+    "enthusiasm",
+    "É rápido, eu tô no ônibus com o beta aberto!"
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "v1",
+  "quem": "st_ceo",
+  "trechos": [
+   [
+    "f",
+    "affection",
+    "Oi, mãe, sou eu. Escuta, na quinta não precisa levar nada, tá? Vai ter comida lá."
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "z1",
+  "quem": "developer_test",
+  "trechos": [
+   [
+    "p",
+    "confusion",
+    "Não tá. Tá?"
+   ],
+   [
+    "g",
+    "shame",
+    "Droga!"
+   ],
+   [
+    "r",
+    "amusement",
+    "Tá, finge que não tá, que eu preciso ensaiar."
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "r1",
+  "quem": "npc_roommate",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "Sou eu, o Rafa! Troquei... não, não troquei de número!"
+   ],
+   [
+    "f",
+    "amusement",
+    "Esquece, comecei mal."
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "v2",
+  "quem": "st_ceo",
+  "trechos": [
+   [
+    "p",
+    "confusion",
+    "Como assim, errado? Mãe, sua voz tá..."
+   ],
+   [
+    "f",
+    "shame",
+    "Ai. Ai, meu. Não é a minha mãe."
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "v3",
+  "quem": "st_ceo",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "Deixa eu ligar pra ela, agora olhando o nome. Boa noite, e desculpa o domingo!"
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "e1",
+  "quem": "co_solicitante",
+  "trechos": [
+   [
+    "f",
+    "enthusiasm",
+    "Fala! Tá me ouvindo? Eu tô na estrada!"
+   ],
+   [
+    "p",
+    "surprise",
+    "Passou? A mudança do Compasso, passou?"
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "e2",
+  "quem": "co_solicitante",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "Agora sim, parei o carro. E aí, passou?"
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "j1",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "f",
+    "contentment",
+    "Contei para eles, Neide. Março. Ficou todo mundo quieto. Depois teve bolo."
+   ],
+   [
+    "p",
+    "amusement",
+    "A senhora fica com quem, hein? O Kauã tem mão boa. Aperta tudo, mas tem mão boa."
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "w1",
+  "quem": "vo",
+  "trechos": [
+   [
+    "f",
+    "affection",
+    "Oi, é a vó. Tô aqui no quintal. Sabe o mamoeiro que o vento quebrou?"
+   ],
+   [
+    "p",
+    "elation",
+    "Soltou folha! Uma só. Não, duas, tem outra aqui atrás!"
+   ],
+   [
+    "f",
+    "affection",
+    "Bom, vou entrar que tá ventando. Um beijo."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "x1",
+  "quem": "vo",
+  "trechos": [
+   [
+    "f",
+    "affection",
+    "Alô? Oi, sou eu. Deixa eu te perguntar uma coisa, você que entende disso."
+   ],
+   [
+    "f",
+    "confusion",
+    "A farmácia me cobrou o remédio duas vezes. Eu voltei lá e o moço falou que foi o sistema."
+   ],
+   [
+    "p",
+    "surprise",
+    "É nesse que você mexe?"
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "x2",
+  "quem": "vo",
+  "trechos": [
+   [
+    "f",
+    "affection",
+    "Olha, vou desligar que tem passarinho no mamoeiro. Tchau, meu bem. Um beijo."
+   ]
+  ],
+  "telefone": true
+ },
+ {
+  "id": "fj1",
+  "quem": "npc_roommate",
+  "trechos": [
+   [
+    "f",
+    "contentment",
+    "E aí, vai comer por aqui? A gente tá fazendo uma coisa pequena."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fj2",
+  "quem": "favor_guto",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "Pequena com sete pessoas."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fj3",
+  "quem": "favor_lia",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "Sete? Como assim, sete?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fj4",
+  "quem": "npc_roommate",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "É, o número acabou de subir."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fj5",
+  "quem": "favor_lia",
+  "trechos": [
+   [
+    "f",
+    "confusion",
+    "Eu combinei macarrão pra três."
+   ],
+   [
+    "f",
+    "amusement",
+    "Pra sete, vai ser macarrão com uma lembrança de molho!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fj6",
+  "quem": "favor_guto",
+  "trechos": [
+   [
+    "f",
+    "shame",
+    "É que eu achei que cada um ia trazer alguma coisa..."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fj7",
+  "quem": "favor_lia",
+  "trechos": [
+   [
+    "p",
+    "confusion",
+    "E você falou isso pra eles?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fj8",
+  "quem": "favor_lia",
+  "trechos": [
+   [
+    "f",
+    "determination",
+    "Eu quero comer com vocês, não ficar aqui só ouvindo vocês comerem!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc1",
+  "quem": "copa_danilo",
+  "trechos": [
+   [
+    "f",
+    "contentment",
+    "Eu chamaria de teste."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc2",
+  "quem": "copa_renato",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "Esse nome explica melhor o que eu vou fazer."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc3",
+  "quem": "copa_danilo",
+  "trechos": [
+   [
+    "f",
+    "contentment",
+    "Já testei receber um pedido no papel, e ele ficou com comprovante e horário, igual aos outros. Agora quero ver o que acontece quando falta uma pessoa no elenco."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc4",
+  "quem": "copa_tomas",
+  "trechos": [
+   [
+    "f",
+    "contentment",
+    "Eu preenchi a primeira linha e usei de modelo pra segunda."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc5",
+  "quem": "copa_renato",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "E clonou o horário junto."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc6",
+  "quem": "copa_tomas",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "O campo, infelizmente, não veio junto."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc7",
+  "quem": "copa_renato",
+  "trechos": [
+   [
+    "g",
+    "enthusiasm",
+    "Duas partidas entram em campo!"
+   ],
+   [
+    "r",
+    "amusement",
+    "O gramado pede demissão!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc8",
+  "quem": "copa_tomas",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "Pode narrar o meu time. Só não narra quando eu chutar pra fora."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc9",
+  "quem": "copa_renato",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "Aí você tá cortando quase todo o meu material."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fi1",
+  "quem": "favor_celina",
+  "trechos": [
+   [
+    "g",
+    "surprise",
+    "Ué, acabou?"
+   ],
+   [
+    "f",
+    "surprise",
+    "Eu lembrava de outra última cena!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fi2",
+  "quem": "favor_ademar",
+  "trechos": [
+   [
+    "f",
+    "amusement",
+    "Minha filha perguntou se eu tinha tempo de fala."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fi3",
+  "quem": "favor_celina",
+  "trechos": [
+   [
+    "f",
+    "shame",
+    "Na cópia que chegou, a sua conversa não aparece. Desculpa, eu devia ter conferido antes de te convidar desse jeito."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fi4",
+  "quem": "favor_ademar",
+  "trechos": [
+   [
+    "f",
+    "longing",
+    "Ah... Eu nem lembrava o que eu tinha dito. Eu lembrava era de quem tava do meu lado."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "s3b",
+  "quem": "doutora_1_b",
+  "trechos": [
+   [
+    "f",
+    "contemplation",
+    "Comigo foi outra coisa. Saiu um dado de consumo errado no relatório da diretoria, e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "s4b",
+  "quem": "doutora_1_b",
+  "trechos": [
+   [
+    "f",
+    "contemplation",
+    "Passei dois dias conferindo ficha de papel para acertar os números."
+   ],
+   [
+    "f",
+    "determination",
+    "Dois dias."
+   ]
+  ],
+  "telefone": false
+ }
+]

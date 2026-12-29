@@ -1,0 +1,1640 @@
+[
+{
+"sem": 0.946,
+"a": "st_mentora",
+"b": "co_mentora",
+"dividem_cena": true
+},
+{
+"sem": 0.934,
+"a": "favor_iara",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.929,
+"a": "joice",
+"b": "favor_aline",
+"dividem_cena": false
+},
+{
+"sem": 0.929,
+"a": "joice",
+"b": "co_mentora",
+"dividem_cena": false
+},
+{
+"sem": 0.925,
+"a": "st_estudante",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.925,
+"a": "st_estudante",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.922,
+"a": "joice",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.921,
+"a": "saude_npc_recepcao",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.918,
+"a": "co_mentora",
+"b": "co_qualidade",
+"dividem_cena": true
+},
+{
+"sem": 0.916,
+"a": "st_estudante",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.915,
+"a": "developer_quality",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.913,
+"a": "st_estudante",
+"b": "st_npc_rayane",
+"dividem_cena": true
+},
+{
+"sem": 0.912,
+"a": "developer_quality",
+"b": "favor_aline",
+"dividem_cena": false
+},
+{
+"sem": 0.912,
+"a": "co_supervisora",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.91,
+"a": "st_mentora",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.91,
+"a": "favor_nina",
+"b": "favor_aline",
+"dividem_cena": false
+},
+{
+"sem": 0.909,
+"a": "saude_npc_recepcao",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.909,
+"a": "joice",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.907,
+"a": "joice",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.907,
+"a": "favor_guto",
+"b": "st_npc_italo",
+"dividem_cena": false
+},
+{
+"sem": 0.905,
+"a": "favor_lia",
+"b": "st_estudante",
+"dividem_cena": false
+},
+{
+"sem": 0.904,
+"a": "saude_npc_recepcao",
+"b": "st_estudante",
+"dividem_cena": false
+},
+{
+"sem": 0.903,
+"a": "developer_quality",
+"b": "favor_nina",
+"dividem_cena": false
+},
+{
+"sem": 0.902,
+"a": "developer_requirements",
+"b": "st_estudante",
+"dividem_cena": false
+},
+{
+"sem": 0.901,
+"a": "favor_nara",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.901,
+"a": "favor_lia",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.901,
+"a": "favor_aline",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.901,
+"a": "developer_coding",
+"b": "developer_security",
+"dividem_cena": true
+},
+{
+"sem": 0.9,
+"a": "saude_npc_recepcao",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.9,
+"a": "developer_quality",
+"b": "doutora_2",
+"dividem_cena": true
+},
+{
+"sem": 0.898,
+"a": "co_mentora",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.898,
+"a": "co_mentora",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.897,
+"a": "st_mentora",
+"b": "st_estudante",
+"dividem_cena": true
+},
+{
+"sem": 0.895,
+"a": "st_ceo",
+"b": "developer_security",
+"dividem_cena": false
+},
+{
+"sem": 0.895,
+"a": "joice",
+"b": "developer_quality",
+"dividem_cena": false
+},
+{
+"sem": 0.894,
+"a": "st_mentora",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.893,
+"a": "joice",
+"b": "developer_requirements",
+"dividem_cena": false
+},
+{
+"sem": 0.893,
+"a": "co_mentora",
+"b": "st_estudante",
+"dividem_cena": false
+},
+{
+"sem": 0.893,
+"a": "co_mentora",
+"b": "favor_nina",
+"dividem_cena": false
+},
+{
+"sem": 0.892,
+"a": "saude_npc_recepcao",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.892,
+"a": "favor_nina",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.892,
+"a": "favor_nara",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.892,
+"a": "favor_aline",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.892,
+"a": "co_qualidade",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.891,
+"a": "favor_nina",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.891,
+"a": "co_mentora",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.89,
+"a": "st_estudante",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.89,
+"a": "favor_nina",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.89,
+"a": "favor_aline",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.89,
+"a": "favor_aline",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.889,
+"a": "st_npc_joana",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.889,
+"a": "developer_requirements",
+"b": "doutora_2",
+"dividem_cena": true
+},
+{
+"sem": 0.889,
+"a": "co_dev",
+"b": "developer_test",
+"dividem_cena": true
+},
+{
+"sem": 0.888,
+"a": "joice",
+"b": "favor_nina",
+"dividem_cena": true
+},
+{
+"sem": 0.888,
+"a": "joice",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.887,
+"a": "st_estudante",
+"b": "st_qualidade",
+"dividem_cena": true
+},
+{
+"sem": 0.887,
+"a": "favor_bento",
+"b": "co_solicitante",
+"dividem_cena": false
+},
+{
+"sem": 0.887,
+"a": "developer_quality",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.886,
+"a": "st_estudante",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.886,
+"a": "saude_npc_recepcao",
+"b": "doutora_2",
+"dividem_cena": true
+},
+{
+"sem": 0.886,
+"a": "developer_quality",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.886,
+"a": "co_mentora",
+"b": "st_qualidade",
+"dividem_cena": true
+},
+{
+"sem": 0.886,
+"a": "co_mentora",
+"b": "favor_aline",
+"dividem_cena": false
+},
+{
+"sem": 0.885,
+"a": "joice",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.885,
+"a": "developer_ai",
+"b": "developer_security",
+"dividem_cena": true
+},
+{
+"sem": 0.885,
+"a": "co_qualidade",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.885,
+"a": "co_mentora",
+"b": "developer_quality",
+"dividem_cena": false
+},
+{
+"sem": 0.884,
+"a": "favor_iara",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.884,
+"a": "favor_guto",
+"b": "developer_management",
+"dividem_cena": false
+},
+{
+"sem": 0.882,
+"a": "st_mentora",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.882,
+"a": "developer_requirements",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.882,
+"a": "developer_requirements",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.882,
+"a": "developer_requirements",
+"b": "favor_aline",
+"dividem_cena": false
+},
+{
+"sem": 0.881,
+"a": "st_qualidade",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.881,
+"a": "saude_npc_recepcao",
+"b": "developer_quality",
+"dividem_cena": false
+},
+{
+"sem": 0.881,
+"a": "joice",
+"b": "st_mentora",
+"dividem_cena": false
+},
+{
+"sem": 0.88,
+"a": "st_npc_joana",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.88,
+"a": "st_mentora",
+"b": "favor_nina",
+"dividem_cena": false
+},
+{
+"sem": 0.88,
+"a": "st_mentora",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.88,
+"a": "favor_nara",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.88,
+"a": "favor_lia",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.88,
+"a": "co_mentora",
+"b": "co_supervisora",
+"dividem_cena": true
+},
+{
+"sem": 0.879,
+"a": "st_npc_rayane",
+"b": "st_qualidade",
+"dividem_cena": true
+},
+{
+"sem": 0.879,
+"a": "saude_npc_recepcao",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.879,
+"a": "npc_roommate",
+"b": "developer_ai",
+"dividem_cena": false
+},
+{
+"sem": 0.879,
+"a": "favor_nara",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.879,
+"a": "favor_dora",
+"b": "vo",
+"dividem_cena": false
+},
+{
+"sem": 0.879,
+"a": "developer_requirements",
+"b": "st_mentora",
+"dividem_cena": true
+},
+{
+"sem": 0.878,
+"a": "st_mentora",
+"b": "developer_quality",
+"dividem_cena": false
+},
+{
+"sem": 0.878,
+"a": "st_ceo",
+"b": "developer_coding",
+"dividem_cena": false
+},
+{
+"sem": 0.877,
+"a": "st_mentora",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.876,
+"a": "st_mentora",
+"b": "st_qualidade",
+"dividem_cena": true
+},
+{
+"sem": 0.875,
+"a": "favor_iara",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.875,
+"a": "favor_iara",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.874,
+"a": "st_npc_rayane",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.874,
+"a": "favor_nina",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.874,
+"a": "developer_requirements",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.873,
+"a": "st_estudante",
+"b": "favor_aline",
+"dividem_cena": false
+},
+{
+"sem": 0.873,
+"a": "favor_nara",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.873,
+"a": "favor_dora",
+"b": "neusa",
+"dividem_cena": false
+},
+{
+"sem": 0.872,
+"a": "favor_nara",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.872,
+"a": "favor_lia",
+"b": "saude_npc_recepcao",
+"dividem_cena": false
+},
+{
+"sem": 0.871,
+"a": "st_qualidade",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.871,
+"a": "st_estudante",
+"b": "favor_nina",
+"dividem_cena": false
+},
+{
+"sem": 0.87,
+"a": "st_estudante",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.87,
+"a": "joice",
+"b": "st_estudante",
+"dividem_cena": false
+},
+{
+"sem": 0.869,
+"a": "saude_npc_recepcao",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.869,
+"a": "favor_nara",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.868,
+"a": "st_mentora",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.868,
+"a": "npc_roommate",
+"b": "st_mobile",
+"dividem_cena": false
+},
+{
+"sem": 0.868,
+"a": "favor_nina",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.867,
+"a": "st_ceo",
+"b": "developer_ai",
+"dividem_cena": false
+},
+{
+"sem": 0.867,
+"a": "favor_lia",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.867,
+"a": "favor_guto",
+"b": "favor_bento",
+"dividem_cena": false
+},
+{
+"sem": 0.867,
+"a": "developer_quality",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.867,
+"a": "co_mentora",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.866,
+"a": "st_estudante",
+"b": "st_npc_joana",
+"dividem_cena": true
+},
+{
+"sem": 0.866,
+"a": "saude_npc_recepcao",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.866,
+"a": "joice",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.866,
+"a": "developer_quality",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.865,
+"a": "favor_guto",
+"b": "developer_coding",
+"dividem_cena": false
+},
+{
+"sem": 0.864,
+"a": "saude_npc_recepcao",
+"b": "co_mentora",
+"dividem_cena": false
+},
+{
+"sem": 0.864,
+"a": "favor_malu",
+"b": "co_solicitante",
+"dividem_cena": false
+},
+{
+"sem": 0.864,
+"a": "favor_lia",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.864,
+"a": "favor_lia",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.864,
+"a": "developer_test",
+"b": "developer_coding",
+"dividem_cena": true
+},
+{
+"sem": 0.864,
+"a": "developer_requirements",
+"b": "developer_quality",
+"dividem_cena": true
+},
+{
+"sem": 0.864,
+"a": "co_supervisora",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.864,
+"a": "co_supervisora",
+"b": "co_qualidade",
+"dividem_cena": true
+},
+{
+"sem": 0.864,
+"a": "co_mentora",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.863,
+"a": "st_mentora",
+"b": "favor_aline",
+"dividem_cena": false
+},
+{
+"sem": 0.863,
+"a": "co_mentora",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.862,
+"a": "saude_npc_recepcao",
+"b": "st_mentora",
+"dividem_cena": false
+},
+{
+"sem": 0.862,
+"a": "favor_nina",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.862,
+"a": "developer_requirements",
+"b": "co_mentora",
+"dividem_cena": true
+},
+{
+"sem": 0.861,
+"a": "favor_aline",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.86,
+"a": "favor_aline",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.859,
+"a": "joice",
+"b": "saude_npc_recepcao",
+"dividem_cena": true
+},
+{
+"sem": 0.859,
+"a": "favor_sergio",
+"b": "developer_security",
+"dividem_cena": false
+},
+{
+"sem": 0.859,
+"a": "favor_helena",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.858,
+"a": "favor_colega",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.856,
+"a": "joice",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.856,
+"a": "favor_nara",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.856,
+"a": "favor_aline",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.855,
+"a": "st_mentora",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.854,
+"a": "st_npc_joana",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.854,
+"a": "developer_requirements",
+"b": "favor_helena",
+"dividem_cena": false
+},
+{
+"sem": 0.853,
+"a": "saude_npc_recepcao",
+"b": "favor_nina",
+"dividem_cena": false
+},
+{
+"sem": 0.852,
+"a": "st_npc_rayane",
+"b": "favor_colega",
+"dividem_cena": false
+},
+{
+"sem": 0.852,
+"a": "st_mentora",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.852,
+"a": "st_estudante",
+"b": "developer_quality",
+"dividem_cena": false
+},
+{
+"sem": 0.852,
+"a": "favor_nina",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.852,
+"a": "favor_malu",
+"b": "st_mobile",
+"dividem_cena": false
+},
+{
+"sem": 0.852,
+"a": "developer_requirements",
+"b": "st_qualidade",
+"dividem_cena": true
+},
+{
+"sem": 0.852,
+"a": "developer_requirements",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.851,
+"a": "st_npc_joana",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.851,
+"a": "favor_iara",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.85,
+"a": "st_npc_italo",
+"b": "st_mobile",
+"dividem_cena": false
+},
+{
+"sem": 0.85,
+"a": "npc_roommate",
+"b": "favor_sergio",
+"dividem_cena": false
+},
+{
+"sem": 0.85,
+"a": "developer_requirements",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.849,
+"a": "saude_npc_recepcao",
+"b": "developer_requirements",
+"dividem_cena": false
+},
+{
+"sem": 0.849,
+"a": "npc_roommate",
+"b": "st_ceo",
+"dividem_cena": false
+},
+{
+"sem": 0.849,
+"a": "favor_sergio",
+"b": "developer_management",
+"dividem_cena": false
+},
+{
+"sem": 0.849,
+"a": "favor_lia",
+"b": "developer_requirements",
+"dividem_cena": false
+},
+{
+"sem": 0.847,
+"a": "developer_requirements",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.846,
+"a": "developer_coding",
+"b": "developer_management",
+"dividem_cena": true
+},
+{
+"sem": 0.845,
+"a": "favor_nina",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.845,
+"a": "favor_bento",
+"b": "developer_management",
+"dividem_cena": false
+},
+{
+"sem": 0.842,
+"a": "st_ceo",
+"b": "co_dev",
+"dividem_cena": false
+},
+{
+"sem": 0.841,
+"a": "joice",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.841,
+"a": "co_dev",
+"b": "co_solicitante",
+"dividem_cena": true
+},
+{
+"sem": 0.84,
+"a": "favor_sergio",
+"b": "st_npc_italo",
+"dividem_cena": false
+},
+{
+"sem": 0.84,
+"a": "favor_nair",
+"b": "neusa",
+"dividem_cena": false
+},
+{
+"sem": 0.84,
+"a": "favor_iara",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.839,
+"a": "favor_lia",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.839,
+"a": "favor_helena",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.839,
+"a": "developer_quality",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.838,
+"a": "joice",
+"b": "favor_helena",
+"dividem_cena": false
+},
+{
+"sem": 0.838,
+"a": "favor_helena",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.837,
+"a": "st_npc_rayane",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.837,
+"a": "co_dev",
+"b": "favor_malu",
+"dividem_cena": false
+},
+{
+"sem": 0.836,
+"a": "st_techlead",
+"b": "co_solicitante",
+"dividem_cena": false
+},
+{
+"sem": 0.836,
+"a": "st_ceo",
+"b": "developer_management",
+"dividem_cena": false
+},
+{
+"sem": 0.836,
+"a": "developer_ai",
+"b": "st_mobile",
+"dividem_cena": true
+},
+{
+"sem": 0.835,
+"a": "npc_roommate",
+"b": "developer_security",
+"dividem_cena": false
+},
+{
+"sem": 0.835,
+"a": "favor_aline",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.835,
+"a": "developer_requirements",
+"b": "favor_nina",
+"dividem_cena": false
+},
+{
+"sem": 0.835,
+"a": "developer_quality",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.835,
+"a": "developer_quality",
+"b": "favor_helena",
+"dividem_cena": false
+},
+{
+"sem": 0.835,
+"a": "developer_management",
+"b": "developer_security",
+"dividem_cena": true
+},
+{
+"sem": 0.835,
+"a": "co_mentora",
+"b": "favor_helena",
+"dividem_cena": false
+},
+{
+"sem": 0.834,
+"a": "saude_npc_recepcao",
+"b": "favor_aline",
+"dividem_cena": false
+},
+{
+"sem": 0.834,
+"a": "npc_roommate",
+"b": "developer_coding",
+"dividem_cena": false
+},
+{
+"sem": 0.834,
+"a": "favor_lia",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.834,
+"a": "favor_helena",
+"b": "favor_aline",
+"dividem_cena": false
+},
+{
+"sem": 0.834,
+"a": "favor_guto",
+"b": "st_ceo",
+"dividem_cena": false
+},
+{
+"sem": 0.834,
+"a": "developer_quality",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.834,
+"a": "co_supervisora",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.833,
+"a": "npc_roommate",
+"b": "favor_malu",
+"dividem_cena": false
+},
+{
+"sem": 0.833,
+"a": "npc_roommate",
+"b": "developer_test",
+"dividem_cena": false
+},
+{
+"sem": 0.832,
+"a": "favor_sergio",
+"b": "developer_coding",
+"dividem_cena": false
+},
+{
+"sem": 0.832,
+"a": "favor_lia",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.832,
+"a": "favor_lia",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.832,
+"a": "developer_test",
+"b": "favor_malu",
+"dividem_cena": false
+},
+{
+"sem": 0.832,
+"a": "developer_test",
+"b": "co_solicitante",
+"dividem_cena": false
+},
+{
+"sem": 0.831,
+"a": "developer_coding",
+"b": "developer_ai",
+"dividem_cena": true
+},
+{
+"sem": 0.83,
+"a": "vo",
+"b": "neusa",
+"dividem_cena": false
+},
+{
+"sem": 0.83,
+"a": "co_dev",
+"b": "developer_security",
+"dividem_cena": false
+},
+{
+"sem": 0.829,
+"a": "st_npc_italo",
+"b": "developer_coding",
+"dividem_cena": false
+},
+{
+"sem": 0.829,
+"a": "favor_helena",
+"b": "favor_iara",
+"dividem_cena": false
+},
+{
+"sem": 0.829,
+"a": "favor_guto",
+"b": "favor_sergio",
+"dividem_cena": false
+},
+{
+"sem": 0.828,
+"a": "saude_npc_recepcao",
+"b": "st_npc_joana",
+"dividem_cena": false
+},
+{
+"sem": 0.828,
+"a": "favor_guto",
+"b": "st_mobile",
+"dividem_cena": false
+},
+{
+"sem": 0.827,
+"a": "npc_roommate",
+"b": "favor_bento",
+"dividem_cena": false
+},
+{
+"sem": 0.827,
+"a": "joice",
+"b": "st_npc_rayane",
+"dividem_cena": false
+},
+{
+"sem": 0.827,
+"a": "favor_iara",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.827,
+"a": "favor_ademar",
+"b": "saude_npc_ivo",
+"dividem_cena": false
+},
+{
+"sem": 0.826,
+"a": "favor_nina",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.826,
+"a": "favor_lia",
+"b": "favor_nina",
+"dividem_cena": false
+},
+{
+"sem": 0.825,
+"a": "st_npc_joana",
+"b": "st_qualidade",
+"dividem_cena": true
+},
+{
+"sem": 0.825,
+"a": "favor_lia",
+"b": "favor_aline",
+"dividem_cena": false
+},
+{
+"sem": 0.825,
+"a": "favor_guto",
+"b": "developer_test",
+"dividem_cena": false
+},
+{
+"sem": 0.824,
+"a": "favor_malu",
+"b": "st_npc_italo",
+"dividem_cena": false
+},
+{
+"sem": 0.824,
+"a": "favor_bento",
+"b": "st_npc_italo",
+"dividem_cena": false
+},
+{
+"sem": 0.824,
+"a": "co_dev",
+"b": "developer_coding",
+"dividem_cena": true
+},
+{
+"sem": 0.823,
+"a": "st_mentora",
+"b": "favor_helena",
+"dividem_cena": false
+},
+{
+"sem": 0.823,
+"a": "st_ceo",
+"b": "developer_test",
+"dividem_cena": false
+},
+{
+"sem": 0.823,
+"a": "favor_malu",
+"b": "st_techlead",
+"dividem_cena": false
+},
+{
+"sem": 0.823,
+"a": "developer_requirements",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.823,
+"a": "co_supervisora",
+"b": "doutora_1_b",
+"dividem_cena": false
+},
+{
+"sem": 0.822,
+"a": "favor_bento",
+"b": "st_mobile",
+"dividem_cena": false
+},
+{
+"sem": 0.821,
+"a": "saude_npc_recepcao",
+"b": "favor_helena",
+"dividem_cena": false
+},
+{
+"sem": 0.821,
+"a": "favor_nair",
+"b": "doutora_1_b",
+"dividem_cena": false
+},
+{
+"sem": 0.821,
+"a": "favor_helena",
+"b": "favor_colega",
+"dividem_cena": true
+},
+{
+"sem": 0.819,
+"a": "favor_lia",
+"b": "favor_helena",
+"dividem_cena": false
+},
+{
+"sem": 0.817,
+"a": "st_npc_rayane",
+"b": "co_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.817,
+"a": "npc_roommate",
+"b": "co_solicitante",
+"dividem_cena": false
+},
+{
+"sem": 0.817,
+"a": "joice",
+"b": "favor_lia",
+"dividem_cena": true
+},
+{
+"sem": 0.817,
+"a": "favor_lia",
+"b": "developer_quality",
+"dividem_cena": false
+},
+{
+"sem": 0.817,
+"a": "developer_test",
+"b": "developer_management",
+"dividem_cena": true
+},
+{
+"sem": 0.816,
+"a": "favor_guto",
+"b": "co_solicitante",
+"dividem_cena": false
+},
+{
+"sem": 0.816,
+"a": "co_solicitante",
+"b": "developer_management",
+"dividem_cena": false
+},
+{
+"sem": 0.815,
+"a": "st_estudante",
+"b": "favor_helena",
+"dividem_cena": false
+},
+{
+"sem": 0.814,
+"a": "favor_sergio",
+"b": "developer_ai",
+"dividem_cena": false
+},
+{
+"sem": 0.814,
+"a": "favor_helena",
+"b": "doutora_2",
+"dividem_cena": false
+},
+{
+"sem": 0.813,
+"a": "st_mobile",
+"b": "co_solicitante",
+"dividem_cena": false
+},
+{
+"sem": 0.813,
+"a": "favor_dora",
+"b": "st_qualidade",
+"dividem_cena": false
+},
+{
+"sem": 0.812,
+"a": "st_ceo",
+"b": "co_solicitante",
+"dividem_cena": false
+},
+{
+"sem": 0.812,
+"a": "npc_roommate",
+"b": "st_npc_italo",
+"dividem_cena": false
+},
+{
+"sem": 0.81,
+"a": "st_estudante",
+"b": "doutora_1_b",
+"dividem_cena": false
+},
+{
+"sem": 0.81,
+"a": "developer_test",
+"b": "developer_security",
+"dividem_cena": true
+},
+{
+"sem": 0.809,
+"a": "favor_malu",
+"b": "copa_danilo",
+"dividem_cena": false
+},
+{
+"sem": 0.809,
+"a": "favor_guto",
+"b": "npc_roommate",
+"dividem_cena": true
+},
+{
+"sem": 0.809,
+"a": "doutora_2",
+"b": "doutora_1_b",
+"dividem_cena": false
+},
+{
+"sem": 0.809,
+"a": "developer_test",
+"b": "developer_ai",
+"dividem_cena": true
+},
+{
+"sem": 0.808,
+"a": "favor_malu",
+"b": "developer_ai",
+"dividem_cena": false
+},
+{
+"sem": 0.808,
+"a": "favor_helena",
+"b": "favor_nara",
+"dividem_cena": false
+},
+{
+"sem": 0.807,
+"a": "favor_guto",
+"b": "co_dev",
+"dividem_cena": false
+},
+{
+"sem": 0.807,
+"a": "favor_aline",
+"b": "co_supervisora",
+"dividem_cena": false
+},
+{
+"sem": 0.806,
+"a": "npc_roommate",
+"b": "co_dev",
+"dividem_cena": false
+},
+{
+"sem": 0.806,
+"a": "favor_malu",
+"b": "favor_bento",
+"dividem_cena": false
+},
+{
+"sem": 0.806,
+"a": "favor_dora",
+"b": "favor_nair",
+"dividem_cena": false
+},
+{
+"sem": 0.806,
+"a": "doutora_1",
+"b": "doutora_1_b",
+"dividem_cena": false
+},
+{
+"sem": 0.805,
+"a": "st_npc_italo",
+"b": "developer_management",
+"dividem_cena": false
+},
+{
+"sem": 0.805,
+"a": "favor_sergio",
+"b": "st_mobile",
+"dividem_cena": false
+},
+{
+"sem": 0.805,
+"a": "doutora_1",
+"b": "neusa",
+"dividem_cena": false
+},
+{
+"sem": 0.804,
+"a": "favor_ademar",
+"b": "developer_project",
+"dividem_cena": false
+},
+{
+"sem": 0.803,
+"a": "st_mobile",
+"b": "developer_project",
+"dividem_cena": false
+},
+{
+"sem": 0.803,
+"a": "st_ceo",
+"b": "favor_sergio",
+"dividem_cena": false
+},
+{
+"sem": 0.803,
+"a": "developer_ai",
+"b": "developer_management",
+"dividem_cena": true
+},
+{
+"sem": 0.802,
+"a": "developer_test",
+"b": "st_techlead",
+"dividem_cena": true
+},
+{
+"sem": 0.8,
+"a": "st_ceo",
+"b": "st_npc_italo",
+"dividem_cena": false
+},
+{
+"sem": 0.8,
+"a": "copa_danilo",
+"b": "developer_project",
+"dividem_cena": false
+}
+]
