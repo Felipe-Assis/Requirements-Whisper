@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-29 02:00 -03 | Claude Code (coordenação) | Claude Opus 5.6; levantamentos GPT-6.2-Sol; parecer GPT-6.3-Astra; personas e conferência Claude Sonnet 5.6 | — | d823e506 | Main local, sem push: quarta rodada das propostas de evolução, com cenas animadas, amostras de voz e propostas de CLAUDE.md e AGENTS.md não aplicadas, em docs/evolucao-2026-12-28; nada mudou no jogo.
 2026-12-28 16:07 -03 | Claude Code (coordenação) | Claude Opus 5.6; personas Claude Sonnet 5.6; fatos GPT-6.2-Sol | — | bfe1d666 | Main local, sem push: terceira rodada das propostas de evolução, com telas navegáveis em docs/evolucao-2026-12-28; nada mudou no jogo.
 2026-12-28 15:07 -03 | Claude Code (coordenação) | Opus 5.6; personas e pesquisa de voz Sonnet 5.6; parecer GPT-6.3-Astra; ferramentas, referências e revisão GPT-6.2-Sol | — | 225e0c20 | Main local, sem push: segunda rodada das propostas de evolução, com cenas explicadas, oito ideias grandes, custo de voz e medidas de tamanho em docs/evolucao-2026-12-28. Nada implementado no jogo.
 2026-12-28 13:40 -03 | Claude Code (coordenação) | Opus 5.6; personas Sonnet 5.6; parecer GPT-6.3-Astra; auditoria e revisão GPT-6.2-Sol | — | 6e6e368a | Main local, sem push: varredura com dez personas simuladas e doze propostas de evolução em docs/evolucao-2026-12-28. Nenhuma mudança no jogo.
