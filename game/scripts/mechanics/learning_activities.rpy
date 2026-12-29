@@ -578,6 +578,8 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False, necessario
     if pid == "st_plano":
         use planejamento_kanban_granago(pid, itens, limite, conferido, necessarios, rolagem_candidatos, orientacao)
     else:
+        # O nome do Instituto e o contador ocupam duas linhas com Texto maior.
+        $ extra_cabecalho = 36 if texto_maior_ativo() else 0
         frame:
             style "doc_painel"
             align (0.5, 0.5)
@@ -589,13 +591,13 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False, necessario
                     text _("Plano da próxima entrega") style "doc_titulo"
                     text _("[empresa]  /  Cada cartão ocupa uma vaga  /  [len(planejamento_sel)] de [limite] vagas usadas") style "doc_meta" size (tam - 4)
                 hbox:
-                    ypos 110
+                    ypos (110 + extra_cabecalho)
                     spacing 26
                     for coluna in (False, True):
                         frame:
                             style "doc_folha"
                             xsize 846
-                            ysize (555 if conferido else 680)
+                            ysize ((555 if conferido else 680) - extra_cabecalho)
                             vbox:
                                 spacing 16
                                 text (_("SELECIONADO · compromisso da entrega") if coluna else _("CANDIDATO · fora desta entrega")) style "doc_secao" size (tam - 2) xmaximum 780
@@ -611,7 +613,7 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False, necessario
                                     style_prefix "doc"
                                     id ("planejamento_selecionados" if coluna else "planejamento_candidatos")
                                     yadjustment (None if coluna else rolagem_candidatos)
-                                    ysize (395 if conferido else 520)
+                                    ysize ((395 if conferido else 520) - extra_cabecalho)
                                     mousewheel True
                                     draggable True
                                     pagekeys True
@@ -678,15 +680,17 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False, necessario
                                 action Return("concluir")
                     else:
                         text (_("Capacidade preenchida. Retire um cartão para abrir vaga. Alt + setas rola candidatos.") if len(planejamento_sel) == limite else _("Preencha as vagas para conferir. Alt + setas rola candidatos; Page Up / Down rola selecionados.")) style "doc_meta" size (tam - 4) xmaximum 1680
-                        textbutton _("Ver uma orientação"):
-                            style "doc_botao"
-                            text_size tam
-                            id "planejamento_resolver"
-                            alt _("Revela uma solução possível sem selecionar cartões nem conferir o plano.")
-                            action [Function(aprendizagem_orientar, ("st_d15_plano" if pid == "st_plano" else pid)), SetScreenVariable("orientacao", True)]
-                        textbutton _("Conferir este plano"):
-                            style "doc_botao"
-                            text_size tam
-                            id "planejamento_conferir"
-                            sensitive (len(planejamento_sel) == limite)
-                            action [Function(aprendizagem_submeter, ("st_d15_plano" if pid == "st_plano" else pid)), Return(("conferir", None))]
+                        hbox:
+                            spacing 24
+                            textbutton _("Ver uma orientação"):
+                                style "doc_botao"
+                                text_size tam
+                                id "planejamento_resolver"
+                                alt _("Revela uma solução possível sem selecionar cartões nem conferir o plano.")
+                                action [Function(aprendizagem_orientar, ("st_d15_plano" if pid == "st_plano" else pid)), SetScreenVariable("orientacao", True)]
+                            textbutton _("Conferir este plano"):
+                                style "doc_botao"
+                                text_size tam
+                                id "planejamento_conferir"
+                                sensitive (len(planejamento_sel) == limite)
+                                action [Function(aprendizagem_submeter, ("st_d15_plano" if pid == "st_plano" else pid)), Return(("conferir", None))]
