@@ -185,3 +185,7 @@ Em 28/12/2026, o dono não entendeu as imagens de "como poderia ser" da varredur
 ## Shader próprio: uma variável por linha
 
 Em 29/12/2026, `renpy.register_shader` recusou `variables` com várias declarações na mesma linha ("Spurious tokens after the name"). No Ren'Py 8.5.3, escreva um `uniform`, `attribute` ou `varying` por linha. Com isso, o efeito de vento com máscara rodou a 60 quadros por segundo no gl2, fora do jogo. Exemplo: [prova de vento](evolucao-2026-12-28/achados/rodada-4/prova-vento-renpy.rpy.txt). Falta testar na web e em computador fraco.
+
+## Voz de referência brasileira não garante sotaque brasileiro
+
+Em 29/12/2026, o dono ouviu sotaque de Portugal nas falas geradas com o Qwen3-TTS, embora as referências do elenco fossem brasileiras. A medida por fonemas confirmou: vogais mantidas em 0,87 nas falas, perto de 1 nas referências e 0,79 num controle de Portugal. Com as mesmas referências, o Chatterbox Multilingual pt-BR deu 0,99 e ficou mais parecido com cada voz. Antes de gerar falas em volume, meça o sotaque com controles pt-BR e pt-PT (`docs/evolucao-2026-12-28/achados/rodada-5/ferramentas/sotaque.py`) e peça uma escuta.

@@ -1,10 +1,13 @@
 # Evolução do jogo: varredura com personas, 28/12/2026
 
-Versão 1.8.2 (`23a2d497`), Windows. **Nada foi implementado**; a escolha é do dono do jogo.
+Versão 1.8.2 (`23a2d497`), Windows. **Nada foi implementado no jogo**; a escolha é do dono. Só os guias dos agentes foram trocados, em 29/12, com a aprovação dele.
 
-- [index.html](index.html): quarta rodada, com cenas animadas, celular, notebook, amostras de voz, curta e ideias novas. Comece por aqui.
+- [index.html](index.html): quinta rodada, com seis chegadas animadas, vozes brasileiras, aplicativos que evoluem e as respostas às dúvidas da quarta. Comece por aqui.
+- [propostas-rodada-5.md](propostas-rodada-5.md): o mesmo conteúdo em texto. `vozes/rodada-5/` tem as amostras novas (sem sufixo, Chatterbox pt-BR; com `b`, VoxCPM2).
+- [achados/rodada-5/](achados/rodada-5/): [história](achados/rodada-5/base-historia.md), [aplicativos e mensagens](achados/rodada-5/base-aplicativos.md) e [conversa das personas](achados/rodada-5/conversa-personas.md).
+- [rodada-4.html](rodada-4.html): quarta rodada, com cenas animadas, celular, notebook, amostras de voz, curta e ideias novas.
 - [propostas-rodada-4.md](propostas-rodada-4.md): o mesmo conteúdo em texto. `vozes/rodada-4/` tem as amostras de voz e de ambiente.
-- [orientacoes/](orientacoes/): propostas de `CLAUDE.md` e `AGENTS.md`, com a [lista do que mudou](orientacoes/mudancas.md). **Não aplicadas.**
+- [orientacoes/](orientacoes/): propostas de `CLAUDE.md` e `AGENTS.md`, com a [lista do que mudou](orientacoes/mudancas.md). **Aplicadas em 29/12** (`e6694f3d`); os textos antigos estão em `orientacoes/anterior/`.
 - [achados/rodada-4/](achados/rodada-4/): [movimento no jogo hoje](achados/rodada-4/base-movimento.md), [parecer de movimento](achados/rodada-4/parecer-movimento.md), [voz](achados/rodada-4/base-voz.md), [avaliação do kit](achados/rodada-4/avaliacao-kit.md), [ferramentas](achados/rodada-4/ferramentas-do-kit.md), [referências](achados/rodada-4/referencias-movimento-e-telas.md), [conversa das personas](achados/rodada-4/conversa-personas.md) (simulação) e a [prova de vento no Ren'Py](achados/rodada-4/prova-vento-renpy.rpy.txt).
 - [rodada-3.html](rodada-3.html): terceira rodada, com as telas propostas para clicar.
 - [propostas-rodada-3.md](propostas-rodada-3.md): o conteúdo dela em texto. `prototipos/` tem o código das telas e `telas/`, as imagens.
@@ -24,3 +27,5 @@ Modelos: personas e pesquisa de voz em Claude Sonnet 5.6 (médio); pareceres em 
 Terceira rodada: levantamentos e revisão de fatos em GPT-6.2-Sol (médio); pesquisa de vídeo e quatro personas em Claude Sonnet 5.6 (médio); protótipos, síntese e página em Claude Opus 5.6.
 
 Quarta rodada: levantamentos de movimento, kit e voz em GPT-6.2-Sol (médio); parecer de movimento em GPT-6.3-Astra (médio); personas, pesquisas, leitura e conferência de fatos em Claude Sonnet 5.6; protótipos, cenas animadas, amostras, síntese e página em Claude Opus 5.6. Vozes geradas localmente com Qwen3-TTS 1.7B Base.
+
+Quinta rodada: levantamentos de história e aplicativos e as duas fotos da blusa em GPT-6.2-Sol (médio); sete personas e revisão em Claude Sonnet 5.6; protótipos, chegadas animadas, amostras, síntese e página em Claude Opus 5.6. Vozes geradas localmente com Chatterbox Multilingual pt-BR (MIT) e VoxCPM2 (Apache 2.0).

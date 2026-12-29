@@ -1,0 +1,6 @@
+.alvo5{position:absolute!important;width:120px;height:120px;border-radius:50%!important;background:transparent!important;border:6px dashed #ffd45e!important;padding:0!important}.alvo5.on{border-style:solid!important;background:#ffd45e33!important}
+.lin5{display:flex!important;align-items:center;gap:22px;background:#fff!important;color:#202d33!important;padding:16px 20px!important;font-size:31px!important;border-radius:18px!important;text-align:left}
+.seg5{position:absolute!important;right:70px;bottom:78px;background:#101820e6!important;color:#fff!important;padding:14px 26px!important;font-size:27px!important;z-index:6}.seg5 i{display:inline-block;margin-left:12px;border:11px solid transparent;border-left:17px solid #ffd45e;border-right:0;animation:seg5 1.3s ease-in-out infinite}
+.resp5 .per{animation:resp5 4.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes seg5{50%{opacity:.25}}@keyframes resp5{50%{transform:scale(1.004,1.007)}}
+@media(prefers-reduced-motion:reduce){.seg5 i,.resp5 .per{animation:none}}

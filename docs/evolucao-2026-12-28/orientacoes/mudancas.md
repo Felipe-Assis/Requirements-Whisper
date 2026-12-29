@@ -1,5 +1,7 @@
 # Mudanças propostas nos guias de agentes
 
+**Aplicadas em 29/12/2026**, no commit `e6694f3d`, com a aprovação do dono. Os textos antigos estão em [anterior/](anterior/).
+
 As duas propostas partem do `CLAUDE.md` da pasta de trabalho, incluindo as alterações locais. Têm o mesmo corpo para poderem substituir os guias da raiz após aprovação. Por isso, os links dentro delas são relativos à raiz do projeto.
 
 ## Correções
