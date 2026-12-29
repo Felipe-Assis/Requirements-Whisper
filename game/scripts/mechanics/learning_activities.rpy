@@ -24,7 +24,7 @@ init python:
     OFICINA_ORIENTACOES = {
         "saude": _("Confira os dados e a duplicidade antes de gravar. Se a ficha for recusada, a amostra deve permanecer igual. A alternativa sem CPF exige confirmação clínica; não deduza essa regra só pelo teste."),
         "startup": _("Compare a lista e o total ao cancelar, confirmar e desfazer. Uma solução possível só remove o lançamento depois da confirmação e restaura o mesmo ID ao desfazer. Cancelar deve preservar a amostra."),
-        "corporativo": _("Compare chamado, perfil, solução e histórico antes e depois. A descrição vazia deve preservar o chamado; o perfil sem permissão não deve publicar. Na reabertura, confira prazo, motivo e preservação da solução anterior."),
+        "corporativo": _("Compare chamado, perfil, solução e histórico antes e depois. A descrição vazia deve preservar o chamado. O perfil sem permissão não deve publicar. Ao reabrir, confira se o histórico mostra o motivo e a solução anterior."),
     }
 
     ESCRITA_PERGUNTAS = [
