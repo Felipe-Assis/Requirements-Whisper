@@ -1,0 +1,242 @@
+[
+  {
+    "rota": "saude",
+    "cena": "scene_6_entrevista_stakeholders",
+    "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+    "linha": 55,
+    "id_personagem": "doutora_2",
+    "nome": "Dra. Nathalia",
+    "texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+    "intencao": "Abrir o relato do plantão.",
+    "subtexto": "O caso pessoal mostra por que a equipe precisa ouvir.",
+    "intensidade": 2,
+    "ritmo": "Médio, pequena pausa após «fresca».",
+    "contexto": "Na entrevista do ByeByeFumo, Nathalia traz um episódio recente a pedido da equipe.",
+    "emocao_curta": {
+      "en": "Conversational, attentive, with restrained urgency",
+      "pt_br": "Conversada, atenta, com urgência contida"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/doutora_2/base_neutra.wav",
+    "ref_text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+  },
+  {
+    "rota": "saude",
+    "cena": "scene_6_entrevista_stakeholders",
+    "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+    "linha": 58,
+    "id_personagem": "doutora_2",
+    "nome": "Dra. Nathalia",
+    "texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+    "intencao": "Mostrar o custo de perder o registro.",
+    "subtexto": "Havia uma pessoa esperando e uma fila inteira atrás dela.",
+    "intensidade": 4,
+    "ritmo": "Começo curto e seco, depois mais rápido, com pausa antes da última frase.",
+    "contexto": "Nathalia continua o mesmo relato e explica o retrabalho no plantão.",
+    "emocao_curta": {
+      "en": "Frustrated and pressed, without raising the voice",
+      "pt_br": "Frustrada e pressionada, sem elevar a voz"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/doutora_2/base_neutra.wav",
+    "ref_text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+  },
+  {
+    "rota": "saude",
+    "cena": "scene_6_entrevista_stakeholders",
+    "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+    "linha": 61,
+    "id_personagem": "doutora_1",
+    "nome": "Dra. Michelle",
+    "texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+    "intencao": "Apresentar a dificuldade de rastrear uma alteração.",
+    "subtexto": "A diretoria depende de um dado que ela não consegue explicar.",
+    "intensidade": 3,
+    "ritmo": "Cadência deliberada, com pausas em «outro» e antes de «nem quando».",
+    "contexto": "Michelle entra na conversa com outro episódio, sobre a confiabilidade do relatório.",
+    "emocao_curta": {
+      "en": "Grave, measured concern",
+      "pt_br": "Preocupação grave e ponderada"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/doutora_1/base_neutra.wav",
+    "ref_text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+  },
+  {
+    "rota": "saude",
+    "cena": "scene_21_avaliacao_final",
+    "arquivo": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+    "linha": 171,
+    "id_personagem": "developer_management",
+    "nome": "Robert",
+    "texto": "Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!",
+    "intencao": "Reconhecer o crescimento da pessoa estagiária.",
+    "subtexto": "A relação de equipe dá peso à despedida.",
+    "intensidade": 4,
+    "ritmo": "Ritmo calmo, com sorriso audível na segunda frase.",
+    "contexto": "Robert se despede no ramo em que a amizade total atinge o limiar.",
+    "emocao_curta": {
+      "en": "Warm, quietly proud",
+      "pt_br": "Caloroso, com orgulho contido"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_management/base_neutra.wav",
+    "ref_text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+  },
+  {
+    "rota": "startup",
+    "cena": "st_05_entrevista",
+    "arquivo": "game/story/rota_startup/st_05_entrevista.rpy",
+    "linha": 186,
+    "id_personagem": "st_ceo",
+    "nome": "Vinícius",
+    "texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+    "intencao": "Expressar a expectativa de que estudantes continuem usando o app.",
+    "subtexto": "Vinícius está preocupado com o abandono após o primeiro uso.",
+    "intensidade": 3,
+    "ritmo": "Projetado, desacelera ao enumerar os meses.",
+    "contexto": "Na entrevista do GranaGo, Vinícius responde ao pedido de confiança no saldo feito por Bia.",
+    "emocao_curta": {
+      "en": "Invested, candid and steadily persuasive",
+      "pt_br": "Envolvido, franco e com persuasão contida"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_ceo/base_neutra.wav",
+    "ref_text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+  },
+  {
+    "rota": "startup",
+    "cena": "st_05_entrevista",
+    "arquivo": "game/story/rota_startup/st_05_entrevista.rpy",
+    "linha": 189,
+    "id_personagem": "st_mentora",
+    "nome": "Tainá",
+    "texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+    "intencao": "Nomear o objetivo que une Bia e Vinícius.",
+    "subtexto": "A conversa volta a ter um ponto em comum.",
+    "intensidade": 3,
+    "ritmo": "Ágil no começo, assenta em «confia no total».",
+    "contexto": "Tainá aproxima a necessidade da usuária e a meta da empresa.",
+    "emocao_curta": {
+      "en": "Warm, clear and gently decisive",
+      "pt_br": "Calorosa, clara e decidida com suavidade"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_mentora/base_neutra.wav",
+    "ref_text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+  },
+  {
+    "rota": "startup",
+    "cena": "st_05_entrevista",
+    "arquivo": "game/story/rota_startup/st_05_entrevista.rpy",
+    "linha": 191,
+    "id_personagem": "st_ceo",
+    "nome": "Vinícius",
+    "texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+    "intencao": "Reconhecer a consequência para a empresa.",
+    "subtexto": "Agora Vinícius consegue dar nome ao que o preocupa diante do fundo.",
+    "intensidade": 2,
+    "ritmo": "Pausa curta depois de «Retenção», segunda frase mais baixa.",
+    "contexto": "Vinícius entende o vínculo entre confiança e uso recorrente, antes de revelar os números.",
+    "emocao_curta": {
+      "en": "A quiet realization with a trace of worry",
+      "pt_br": "Compreensão súbita e discreta, com um traço de preocupação"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_ceo/base_neutra.wav",
+    "ref_text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+  },
+  {
+    "rota": "startup",
+    "cena": "st_05_entrevista",
+    "arquivo": "game/story/rota_startup/st_05_entrevista.rpy",
+    "linha": 88,
+    "id_personagem": "st_estudante",
+    "nome": "Bia",
+    "texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+    "intencao": "Contar o susto e o abandono do app.",
+    "subtexto": "O erro mexeu com a sensação de segurança de Bia.",
+    "intensidade": 4,
+    "ritmo": "Ataque breve em «Égua», acelera na procura e desacelera no desfecho.",
+    "contexto": "Depois de ver o gasto duplicado, Bia relata o que tentou fazer e por que desinstalou o app.",
+    "emocao_curta": {
+      "en": "Startled, vulnerable, then ruefully frustrated",
+      "pt_br": "Assustada e vulnerável, termina com frustração contida"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_estudante/base_neutra.wav",
+    "ref_text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+  },
+  {
+    "rota": "corporativo",
+    "cena": "co_05_entrevista",
+    "arquivo": "game/story/rota_corporativo/co_05_entrevista.rpy",
+    "linha": 170,
+    "id_personagem": "co_supervisora",
+    "nome": "Rosângela",
+    "texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+    "intencao": "Admitir que subestimava o retrabalho.",
+    "subtexto": "Rosângela percebe que parte da fila já nasce da falta de informação.",
+    "intensidade": 3,
+    "ritmo": "Frases separadas por pausas curtas, com a última mais lenta.",
+    "contexto": "Na entrevista do Compasso, Rosângela acaba de conferir a proporção de chamadas por andamento.",
+    "emocao_curta": {
+      "en": "Thoughtful surprise and honest reconsideration",
+      "pt_br": "Surpresa reflexiva e reconsideração sincera"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_supervisora/base_neutra.wav",
+    "ref_text": "Ah, tá. Vou conferir isso com você. Depois a gente combina com calma. Se mudar alguma coisa, me avisa."
+  },
+  {
+    "rota": "corporativo",
+    "cena": "co_05_entrevista",
+    "arquivo": "game/story/rota_corporativo/co_05_entrevista.rpy",
+    "linha": 172,
+    "id_personagem": "co_solicitante",
+    "nome": "Edson",
+    "texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+    "intencao": "Mostrar o ganho para a central.",
+    "subtexto": "Edson vê uma saída que atende às duas equipes.",
+    "intensidade": 2,
+    "ritmo": "Informal e direto, com leve ênfase em «sua fila».",
+    "contexto": "Edson responde à descoberta de Rosângela, ligando a consulta à redução da fila.",
+    "emocao_curta": {
+      "en": "Practical, lightly hopeful",
+      "pt_br": "Prático, com leve esperança"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_solicitante/base_neutra.wav",
+    "ref_text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma."
+  },
+  {
+    "rota": "corporativo",
+    "cena": "co_05_entrevista",
+    "arquivo": "game/story/rota_corporativo/co_05_entrevista.rpy",
+    "linha": 174,
+    "id_personagem": "co_supervisora",
+    "nome": "Rosângela",
+    "texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+    "intencao": "Aceitar a regra sob condições aplicáveis.",
+    "subtexto": "Rosângela quer proteger a carga de trabalho de quem atende.",
+    "intensidade": 3,
+    "ritmo": "Cadência firme, pausa após «curta», enumeração clara.",
+    "contexto": "Rosângela responde a Edson com uma condição para aceitar a descrição obrigatória.",
+    "emocao_curta": {
+      "en": "Firm, pragmatic and open to agreement",
+      "pt_br": "Firme, pragmática e aberta ao acordo"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_supervisora/base_neutra.wav",
+    "ref_text": "Ah, tá. Vou conferir isso com você. Depois a gente combina com calma. Se mudar alguma coisa, me avisa."
+  },
+  {
+    "rota": "corporativo",
+    "cena": "co_16b_regra",
+    "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
+    "linha": 265,
+    "id_personagem": "co_supervisora",
+    "nome": "Rosângela",
+    "texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+    "intencao": "Assumir a responsabilidade pela pressão sobre a central.",
+    "subtexto": "Rosângela protege quem atendeu e reconhece a falta de uma regra.",
+    "intensidade": 4,
+    "ritmo": "Pausas entre as três frases, volume assentado no fim.",
+    "contexto": "Depois do incidente, Rosângela conta o que disse às pessoas do plantão, antes de discutir a nova regra.",
+    "emocao_curta": {
+      "en": "Grave, protective and accountable",
+      "pt_br": "Grave, protetora e responsável"
+    },
+    "ref_audio": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_supervisora/base_neutra.wav",
+    "ref_text": "Ah, tá. Vou conferir isso com você. Depois a gente combina com calma. Se mudar alguma coisa, me avisa."
+  }
+]

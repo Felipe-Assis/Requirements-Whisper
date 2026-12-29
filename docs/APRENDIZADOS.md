@@ -181,3 +181,7 @@ Em 27/12/2026, o dono achou a Valéria com três mãos nas três poses sentadas 
 ## Proposta sem contexto não se aprova
 
 Em 28/12/2026, o dono não entendeu as imagens de "como poderia ser" da varredura do jogo: o "hoje" e a proposta mostravam cenas diferentes, sem rota, semana nem quem era a pessoa. Toda proposta visual mostra o mesmo assunto antes e depois, diz onde e com quem, e segue a escolha do quadro anterior. Antes de entregar, peça a um leitor que nunca viu o material para contar de volta o que entendeu; foi assim que apareceram os quadros que ainda confundiam.
+
+## Shader próprio: uma variável por linha
+
+Em 29/12/2026, `renpy.register_shader` recusou `variables` com várias declarações na mesma linha ("Spurious tokens after the name"). No Ren'Py 8.5.3, escreva um `uniform`, `attribute` ou `varying` por linha. Com isso, o efeito de vento com máscara rodou a 60 quadros por segundo no gl2, fora do jogo. Exemplo: [prova de vento](evolucao-2026-12-28/achados/rodada-4/prova-vento-renpy.rpy.txt). Falta testar na web e em computador fraco.
