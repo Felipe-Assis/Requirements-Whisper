@@ -3,7 +3,9 @@ import sys,os,time; T="X:/dev-tmp/requirements-whisper/evolucao-r6-20261229/"; s
 os.environ.update(HF_HOME="X:/audio-local/cache/huggingface",HF_HUB_OFFLINE="1")
 import torch,soundfile as sf,numpy as np; from direcao import F,ref
 from transformers import AutoModelForCausalLM,AutoTokenizer
-N="multimodalart/higgs-audio-v3-tts-4b-transformers"; e=lambda x:f"<|emotion:{x}|>"; p="<|prosody:pause|>"; P="<|prosody:long_pause|>"; X="<|prosody:expressive_high|>"
+# revisões fixas: o código remoto destas foi lido antes de rodar
+from huggingface_hub import snapshot_download as sd
+N=sd("multimodalart/higgs-audio-v3-tts-4b-transformers",revision="30f01593ee6a12efa586c92455afe4b76e45095d"); e=lambda x:f"<|emotion:{x}|>"; p="<|prosody:pause|>"; P="<|prosody:long_pause|>"; X="<|prosody:expressive_high|>"
 D={"01_doutora_2":f"{e('amusement')}Tenho uma bem fresca.{p} Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
 "02_doutora_2":f"{e('bitterness')}<|sfx:sigh|>Ah... Perdi tudo.{P} Tive que refazer a entrevista com ele, com a sala de espera cheia.{p} E nem dava para saber quais campos eram obrigatórios antes de salvar.",
 "03_doutora_1":f"{e('contemplation')}O meu caso é outro.{p} Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro,{p} nem quando.",

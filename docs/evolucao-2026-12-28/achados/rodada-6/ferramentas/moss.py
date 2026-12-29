@@ -7,8 +7,11 @@ def _i(s,*a,**k):
     for x in("revision","code_revision","token","cache_dir"): k.pop(x,None)
     _o(s,*a,**k)
 PM.__init__=_i
-torch.backends.cuda.enable_cudnn_sdp(False); N="OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5"
-p=AutoProcessor.from_pretrained(N,trust_remote_code=True); p.audio_tokenizer=p.audio_tokenizer.to("cuda")
+# revisões fixas: o código remoto destas foi lido antes de rodar
+from huggingface_hub import snapshot_download as sd
+N=sd("OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5",revision="d6c6076c164060c822fbc6ef9fce409cb5f99cc6"); K=sd("OpenMOSS-Team/MOSS-Audio-Tokenizer-v2",revision="f6e20e543b33d2c252a7ef71bdf8aa71e5ff9169")
+torch.backends.cuda.enable_cudnn_sdp(False)
+p=AutoProcessor.from_pretrained(N,trust_remote_code=True,codec_path=K); p.audio_tokenizer=p.audio_tokenizer.to("cuda")
 m=AutoModel.from_pretrained(N,trust_remote_code=True,attn_implementation="sdpa",dtype=torch.bfloat16).to("cuda").eval(); print("GB",torch.cuda.memory_allocated()/1e9,flush=True)
 for k,ij,fs in F:
     r,_=ref(k); t="".join(f[0]+(f"[pause {f[1]:.1f}s]" if i<len(fs)-1 else "") for i,f in enumerate(fs))
