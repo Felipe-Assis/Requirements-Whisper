@@ -48,7 +48,7 @@ def valida_falas(falas, dados):
             if "<|" in falado or not frases(sem_marcas(limpa(falado))):
                 raise ValueError(f"{nome}: escreva só o texto falado, sem tags.")
             if "[" in sem_marcas(falado):
-                raise ValueError(f"{nome}: só existem [riso], [suspiro] e [pausa]; o nome de quem joga não é falado.")
+                raise ValueError(f"{nome}: só existem [riso], [suspiro], [pausa] e [baixo]; o nome de quem joga não é falado.")
             # Trava contra a regressão da rodada 10: sem emoção, exclamação e pergunta saem monótonas.
             if emocao == NEUTRA and any(sinal(f) != "." for f in frases(limpa(falado))):
                 raise ValueError(f'{nome}: frase com "!" ou "?" precisa de uma emoção.')
@@ -65,6 +65,8 @@ def nota_da_frase(f):
     topo = limita((f["topo"] - 2) / 7)
     if f["sinal"] == "!":
         return .4 * energia + .35 * topo + .25 * limita((f["volume"] + 1) / 4)
+    if f["sinal"] == "i":                      # dita baixo: vale a melodia, não o volume
+        return .5 * topo + .5 * limita((f["abre"] - 3) / 6)
     if f["sinal"] == "?":
         return .3 * energia + .7 * limita(f["ponta"] / 6)
     if f["sinal"] == "q":

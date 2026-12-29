@@ -338,3 +338,5 @@ Palavras do dono, durante a rodada 11:
 > Em seguida, detalhar melhor o plano de orquestracao e partir para implementacao com subagentes, seguindo as diretrizes
 
 > Boa parte ja esta aprovado e o q nao fica perfeito eu reviso apos. mas e melhor do q ficar com tempo ocioso
+>
+> E mais uma coisa, esta autorizado a tudo e nao deve economizar nos modelos. Pode implementar com o Astra 6.3 e Claude Opus 5.6

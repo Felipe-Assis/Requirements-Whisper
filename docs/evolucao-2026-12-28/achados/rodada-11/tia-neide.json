@@ -36,8 +36,8 @@
   "quem": "co_legado",
   "trechos": [
    [
-    "surprise",
-    "Olha a hora disso!"
+    "amusement",
+    "[baixo]Olha a hora aqui!"
    ]
   ]
  },
@@ -60,7 +60,7 @@
   "quem": "co_qualidade",
   "trechos": [
    [
-    "shame",
+    "nenhuma",
     "Tá."
    ],
    [
@@ -68,8 +68,8 @@
     "Sou eu."
    ],
    [
-    "shame",
-    "Eu jogo lá embaixo, esperando a cópia terminar."
+    "nenhuma",
+    "Eu jogo lá embaixo enquanto espero a cópia."
    ]
   ]
  },
@@ -89,15 +89,15 @@
   "trechos": [
    [
     "nenhuma",
-    "Eu conferi."
+    "A cópia tinha terminado."
    ],
    [
-    "confusion",
-    "Ia deixar sem registro?"
+    "determination",
+    "Eu ia deixar sem registro?"
    ],
    [
     "shame",
-    "Eu troco esse nome hoje."
+    "[pausa]Mas eu troco esse nome hoje."
    ]
   ]
  },
@@ -107,11 +107,11 @@
   "trechos": [
    [
     "affection",
-    "Não, deixa."
+    "Não troca, não."
    ],
    [
     "affection",
-    "Eu achava que a máquina passava a noite sozinha."
+    "Deixa a Tia Neide aí."
    ]
   ]
  },
@@ -120,12 +120,12 @@
   "quem": "co_legado",
   "trechos": [
    [
-    "longing",
-    "Depois de março eu quero abrir o jogo e achar esse nome aí."
+    "affection",
+    "Depois de março eu quero abrir o jogo e ver esse nome lá em cima."
    ],
    [
-    "enthusiasm",
-    "E me ensina, vai!"
+    "amusement",
+    "[baixo]E me ensina, vai!"
    ],
    [
     "amusement",
@@ -138,12 +138,12 @@
   "quem": "co_qualidade",
   "trechos": [
    [
-    "surprise",
+    "confusion",
     "Agora?"
    ],
    [
     "amusement",
-    "São quatro da manhã!"
+    "[baixo]São quatro da manhã!"
    ]
   ]
  }

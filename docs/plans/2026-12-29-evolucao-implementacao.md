@@ -16,7 +16,9 @@
 - Voto do dono vence parecer. Nenhum parecer reabre o que ele aprovou.
 - Só ficam para ele: push, publicação, gasto, abrir mão de algo aprovado, fato de história que contradiga o roteiro e teste em aparelho físico.
 - Cada escolha vira commit separado quando der, para poder sair com `git revert`.
+- As escolhas já feitas e os pareceres estão em [decisões na ausência](../evolucao-2026-12-28/decisoes-na-ausencia.md). Leia a parte da sua frente.
 - **Ciclo de cada onda:** reservar arquivos, abrir uma pasta por frente a partir da `main`, implementar com prova, revisar em outra execução, corrigir, juntar uma por vez, rodar a fila conjunta e as nove partidas, atualizar a tabela final. A frente seguinte cujos arquivos já estão livres começa sem esperar a onda inteira.
+- **Modelos, por ordem do dono:** implementam GPT-6.3-Astra e Claude Opus 5.6, sem economia. Onde as tabelas dizem Sol na execução, vale Astra High em regra, estado e concorrência, e Opus High em tela, texto e jornada. A revisão é do outro modelo: Opus revisa Astra, Astra revisa Opus.
 - Até quatro frentes escrevendo ao mesmo tempo. As pastas ficam sem a mídia pesada de `docs/`. Testes e capturas vão para o X:.
 
 ## Como trabalhar
@@ -127,6 +129,54 @@ Só 0A cria estado compartilhado. O que uma função só usa fica com o dono del
 | `logic/movimento_ambientes.rpy` | Pausar em escolha, bancada, leitura e pausa dramática. Desligar movimento deixa a ilustração parada. |
 | `data/tempo.rpy` | Rota, semana e dia narrativo explícitos. Celular, mapa e falas concordam. Conferir toda chuva escrita, inclusive `story/joice.rpy` e `scene_18_codificacao_implementacao.rpy`. |
 | `logic/state_progress.rpy` | Declarar `default rw_bastao_avisos` uma vez. Cada rota escreve dois avisos para o epílogo. |
+
+### Lotes das ondas 1 a 4
+
+Um lote é o que cabe numa revisão. Cada um fecha com lint, suítes afetadas e commit. Nomes de arquivo e suíte conferidos pelo Astra na base `22ca5e7c`.
+
+| Frente | Lotes, em ordem | Só depois de |
+|---|---|---|
+| 1A | Piloto do Mercado; M01 e M02 por grupo de locais; M03 por sequência; M04 em três lotes (servidores, janela do Compasso e Café da Saúde; Galeria Estação, Academia Passo Livre e Centro Pontes; auditório e praça da despedida) | 0A, segundo lote |
+| 1B | Estilos, pausa e J10; Preferências; slots e retomada | 0A e 0C |
+| 1C | Consertar `emotes_cenas.json:705`; aplicador em conferência; H01, H02, H03 e H13; os 11 lotes de H10 | 0B |
+| 1D | Espera de `tests/oficina_trocado.rpy`; componente C07; régua J07 e J08; D7 e J15; amostras D12 | 0A, segundo lote; estilos da 1B |
+| 2A | Início e ordem dos aplicativos; Papo, mapa e tempo; encaixes em `intermissao_fluxo.rpy` | 1B |
+| 2B | Mesa e navegação; leitura e Histórico; as duas barras de `screens.rpy` | 1B |
+| 2C | Catálogo e fila; uma rota por lote; encaixes de 2D a 2G | 1C |
+| 2D | Um produto por lote | 2B |
+| 2E | Vagas e wiki; Copa e página da Joice; Contas e Portal; Tocador | 2A e 2B |
+| 2F | Prova do JPEG; câmera; álbum e retornos | 2B, para o botão |
+| 2G | Núcleo e tabela; um jogo por lote; convites e cenas | 2A; convites depois de 2C |
+| 3A | J09 e piloto de J05; J06; candidata e C06; J01 com a matriz; J12; J03 | 2D |
+| 3B | Balcão e perda da ficha; H11 e confirmação do CPF | 1C |
+| 3C | J13 com os três pares; reabertura | 1C |
+| 3D | Álbum, J11 e quarto; J04 e H05; leitura de J14 | 2F; J14 nas três rotas |
+| 3E | Ligações por calendário; C08; H09 | 2A e 2C |
+| 4A | Amostras em vaga livre; três cenas piloto | texto fechado da cena |
+| 4B | Corte, repetição e retorno | 1B e 2B |
+| 4C | Pilotos; depois lotes por rota | 3 e 4A |
+| 4D | Empacotamento em paralelo; créditos em `screens.rpy` | 4B |
+
+**Reservas que faltavam**
+
+- 1D: `coworking_tela.rpy`, `universidade.rpy` e `transferencia_reserva.rpy`. As duas últimas passam à 2E depois de J15.
+- 2A: a lógica de `agenda_semanal.rpy`. É a única que edita `intermissao_fluxo.rpy` na onda 2. Na 3, ele passa à 3E.
+- 2C: `data/recados_semanais.rpy`, `data/chat_roteiros.rpy`, `python/chat_backend.rpy` e `logic/namoro.rpy`. Depois, `data/namoro.rpy` e `logic/namoro.rpy` passam à 2G.
+- 2E: `scripts/mechanics/campeonato.rpy`. Mudança em `story/favores/18_conta_sopa.rpy` vai como encaixe à 2C.
+- 3E: `story/momentos_curtos.rpy`, `story/encontros_semana7.rpy` e, depois da 2C, `script.rpy`.
+- Os três índices de linha (`audio_voice_cues`, `emotes_cenas` e `audio_sfx_cues`) são conferidos também nas ondas 2 e 3. Qualquer chamada nova desloca linhas.
+
+**Provas que precisam existir cedo**
+
+| Risco | Prova |
+|---|---|
+| H10 troca de ramo ou perde ID | Prévia por chave e contexto, que recusa ambiguidade, e inventário de `localizacao` antes e depois |
+| Mensagem repetida, semana errada ou contexto do slot errado | Duas rotas, manual e automático, Joice com resposta pendente, grupo, quarta mensagem e leitura cruzada |
+| Versão errada na loja | Sem bancada, A ou B, com o Rafa recusado ou aceito, com e sem conserto. A candidata original fica intacta |
+| Peso e saves | Mercado com transições 2 e 0, álbum cheio, tempo de salvar no computador e na web |
+| Voz aprovada só por número | Três cenas piloto: avançar, repetir, voltar e inglês sem fala em português |
+
+O autopiloto prova que a rota chega ao fim. Não prova nível 5 nem combinação de versões: `evo_jogos` e `evo_plantao` precisam registrar o estado alcançado.
 
 ### Onda 1. Movimento, telas, história e bancadas
 

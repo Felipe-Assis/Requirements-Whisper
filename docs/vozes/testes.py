@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from confere import ELENCO, PASTA, consistencia, grava_json, le_json, sha256, valida_elenco
 from fala import dirige, para_voz, sinal
-from gera import animo, entonacao, escolhe, gerar
+from gera import animo, nota_da_frase, entonacao, escolhe, gerar
 from mede import intervalos, medir_firme, palavras
 
 SCRIPT = Path(__file__).resolve()
@@ -243,6 +243,11 @@ def roda():
         "<!surprise>Eu avisei!", "<.surprise>Caiu.", "Me empresta.", "Vai.",
         "<.amusement><|sfx:laughter|>Haha, mas foi lindo.", "<|prosody:pause|> <.sadness>Enfim."]
     assert [f["texto"] for f in dirigidas[-2:]] == ["Mas foi lindo.", "Enfim."]
+    intima = dirige([["amusement", "[baixo]Olha a hora aqui! Foi você?"]], dados["tags"])
+    assert [f["sinal"] for f in intima] == ["i", "?"] and "shouting" not in intima[0]["enviado"] and "[" not in intima[0]["enviado"]
+    quieta = {"sinal": "i", "topo": 7, "abre": 9, "desce": -4, "ponta": 0, "volume": -2, "energia": .4}
+    assert nota_da_frase(quieta) > .8 > nota_da_frase(dict(quieta, topo=1, abre=3))
+    print("OK: a exclamação íntima não grita nem é cobrada por volume")
     print("OK: um grupo de tags no começo de cada frase, e a neutra vai sem tag")
 
     for pergunta, tipo in {"Quem mexeu?": "q", "E em quanto tempo?": "q", "Se der errado, quem é que decide voltar?": "q",

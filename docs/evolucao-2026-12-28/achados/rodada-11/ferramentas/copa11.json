@@ -5,7 +5,15 @@
   [
    [
     "enthusiasm",
-    "Aí, ó! Campo reservado, folha reservada! Só falta reservar a minha tarde pra jogar!"
+    "Aí, ó! Campo reservado,"
+   ],
+   [
+    "pride",
+    "folha reservada!"
+   ],
+   [
+    "amusement",
+    "Só falta reservar a minha tarde pra jogar!"
    ]
   ]
  ],
@@ -15,11 +23,7 @@
   [
    [
     "amusement",
-    "Calma, campeão."
-   ],
-   [
-    "confusion",
-    "Qual dos dois sábados você reservou?"
+    "Calma, campeão. Qual dos dois sábados você reservou?"
    ],
    [
     "neutral",
@@ -32,12 +36,8 @@
   "copa_tomas",
   [
    [
-    "shame",
-    "Ih, vacilei!"
-   ],
-   [
     "amusement",
-    "Esse aí era o cartaz de ensaio!"
+    "Ih, vacilei! Esse aí era o cartaz de ensaio!"
    ]
   ]
  ],
@@ -101,7 +101,11 @@
   [
    [
     "enthusiasm",
-    "Duas partidas entram em campo! O gramado pede demissão!"
+    "Duas partidas entram em campo!"
+   ],
+   [
+    "amusement",
+    "O gramado pede demissão!"
    ]
   ]
  ],
@@ -111,7 +115,11 @@
   [
    [
     "enthusiasm",
-    "Narra o meu time, vai! Só não narra quando eu isolar a bola."
+    "Narra o meu time, vai!"
+   ],
+   [
+    "amusement",
+    "Só não narra quando eu isolar a bola."
    ]
   ]
  ],
@@ -130,7 +138,7 @@
   "copa_danilo",
   [
    [
-    "confusion",
+    "amusement",
     "Qual foi, Renato? Isso aí tem nome."
    ],
    [
@@ -146,6 +154,62 @@
    [
     "amusement",
     "Prefiro ‘estragar’. É mais honesto!"
+   ]
+  ]
+ ],
+ [
+  "fg1",
+  "copa_danilo",
+  [
+   [
+    "amusement",
+    "Tu só me conhece de prancheta na mão, né?"
+   ],
+   [
+    "neutral",
+    "Hoje eu sou o cliente."
+   ],
+   [
+    "amusement",
+    "Papo reto, é bem pior!"
+   ]
+  ]
+ ],
+ [
+  "fg2",
+  "copa_danilo",
+  [
+   [
+    "neutral",
+    "João Silva. E o outro é... João Silva."
+   ],
+   [
+    "amusement",
+    "Os cara acha a maior graça. Eu não acho nenhuma."
+   ]
+  ]
+ ],
+ [
+  "fg3",
+  "copa_danilo",
+  [
+   [
+    "enthusiasm",
+    "Boa, tu chegou!"
+   ],
+   [
+    "neutral",
+    "Deixa eu te passar a visão desde o começo. O sorteio foi ontem, e quem segurou o boné foi o Bruno."
+   ]
+  ]
+ ],
+ [
+  "fg4",
+  "copa_danilo",
+  [
+   [
+    "neutral",
+    "Então pega a visão: antes de prometer, vê quem vai contar com isso."
    ]
   ]
  ],
@@ -168,7 +232,7 @@
   "favor_bento",
   [
    [
-    "fear",
+    "neutral",
     "Arrebentou na terça, naquela chuva, e o Pingo sumiu."
    ],
    [

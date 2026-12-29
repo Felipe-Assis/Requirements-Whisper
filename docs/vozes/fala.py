@@ -28,7 +28,7 @@ PERGUNTA = r"\b(?:quem|qual|quais|quando|onde|cadê|como|quant[oa]s?|por ?qu[eê
 ANTES = {"e", "mas", "então", "aí", "em", "de", "do", "da", "por", "pra", "para", "com", "a", "o", "até", "desde"}
 
 
-MARCA = r"\[(?:riso|suspiro|pausa)\]\s*"
+MARCA = r"\[(?:riso|suspiro|pausa|baixo)\]\s*"
 FIM = r"(?<=[.!?])\s+|(?<=[.!?][\"”’»)])\s+"
 
 
@@ -62,9 +62,12 @@ def dirige(trechos, tags):
     """Uma entrada por frase, com o grupo de tags no começo dela. A tag vale só para a própria frase."""
     saida = []
     for emocao, texto in trechos:
+        baixo, texto = "[baixo]" in texto, texto.replace("[baixo]", "").strip()
         # Um trecho pode acabar no meio da frase da tela; para a voz, ele fecha a ideia.
         for frase in frases(para_voz(re.sub(r"[,;:]\s*$", ".", texto))):
             tipo = sinal(frase)
+            if baixo and tipo == "!":
+                tipo = "i"                     # exclamação íntima: tem emoção, mas não projeta a voz
             grupo = "" if emocao == NEUTRA else tags[tipo].format(emocao=emocao)
             # A pausa vem antes do grupo; o som do riso e do suspiro, depois dele.
             antes = "<|prosody:pause|> " if frase.startswith("[pausa]") else ""

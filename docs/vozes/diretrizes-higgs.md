@@ -11,7 +11,8 @@ Fontes, conferidas em 29/12/2026: [PROMPTING.md](https://huggingface.co/bosonai/
 3. **A tag vale só para a frase dela.** Se a segunda frase também é divertida, repita a emoção.
 4. **Frase comum vai sem tag nenhuma.** Não use `<|reset|>`: ela é da versão 3.1. Aqui o modelo a leu em voz alta, “Pronto! Reset. Agora roda de novo”.
 5. **Só as tags do catálogo.** O motor confere cada uma no vocabulário do modelo e para se não conhecer.
-6. **A tela não muda.** Tags e pontuação de fala só existem no texto enviado.
+6. **Nem toda exclamação é alta.** Num segredo, num cansaço ou de madrugada, comece o trecho com `[baixo]`: a emoção fica, a projeção e a cobrança de volume saem. Decida pela cena, não pelo ponto.
+7. **A tela não muda.** Tags e pontuação de fala só existem no texto enviado.
 
 A rodada 10 quebrou a regra 1: tirou todas as emoções, porque uma medida dizia que a melodia abria mais sem elas. O dono ouviu exclamações e perguntas monótonas. **Se uma medida contrariar o ouvido dele, a medida está errada.**
 
@@ -73,5 +74,5 @@ Em 29/12/2026, dez falas foram gravadas de sete jeitos, seis tomadas de cada (42
 Na tela: “Eu avisei! Mas foi uma queda linda.”
 
 ```json
-"trechos": [["surprise", "Eu avisei!"], ["amusement", "[riso] Mas foi uma queda linda."]]
+"trechos": [["amusement", "Eu avisei!"], ["amusement", "[riso] Mas foi uma queda linda."]]
 ```

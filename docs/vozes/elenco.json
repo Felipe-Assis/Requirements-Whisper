@@ -23,6 +23,7 @@
   },
   "tags": {
     "!": "<|style:shouting|><|emotion:{emocao}|><|prosody:expressive_high|>",
+    "i": "<|emotion:{emocao}|><|prosody:expressive_high|>",
     "?": "<|emotion:{emocao}|><|prosody:expressive_high|>",
     "q": "<|emotion:{emocao}|><|prosody:expressive_high|>",
     ".": "<|emotion:{emocao}|>"

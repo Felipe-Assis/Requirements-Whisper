@@ -8,11 +8,11 @@
     "Ih, semana passada mesmo!"
    ],
    [
-    "neutral",
+    "amusement",
     "Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente,"
    ],
    [
-    "anger",
+    "amusement",
     "e o sistema travou!"
    ]
   ],
@@ -23,7 +23,7 @@
   "quem": "doutora_2",
   "trechos": [
    [
-    "helplessness",
+    "anger",
     "Perdi tudo!"
    ],
    [
@@ -51,7 +51,11 @@
    ],
    [
     "determination",
-    "Saiu um dado de consumo errado no relatório da diretoria, e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando."
+    "Saiu um dado de consumo errado no relatório da diretoria,"
+   ],
+   [
+    "bitterness",
+    "e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando."
    ]
   ],
   "telefone": false
@@ -65,8 +69,8 @@
     "Passei dois dias conferindo ficha de papel para acertar os números."
    ],
    [
-    "anger",
-    "Dois dias!"
+    "bitterness",
+    "[baixo]Dois dias!"
    ]
   ],
   "telefone": false
@@ -98,7 +102,7 @@
   "quem": "st_estudante",
   "trechos": [
    [
-    "surprise",
+    "amusement",
     "Égua! Eu achei que tinha perdido dinheiro!"
    ],
    [
@@ -151,7 +155,7 @@
     "O servidor de testes é rápido de manhã e lento à tarde."
    ],
    [
-    "anger",
+    "determination",
     "Todo dia!"
    ],
    [
@@ -188,6 +192,25 @@
   "telefone": false
  },
  {
+  "id": "jp4",
+  "quem": "developer_coding",
+  "trechos": [
+   [
+    "pride",
+    "Excelente!"
+   ],
+   [
+    "neutral",
+    "Esse código serve de exemplo pra equipe toda."
+   ],
+   [
+    "determination",
+    "Mas cuidado com o relógio, que o prazo não perdoa."
+   ]
+  ],
+  "telefone": false
+ },
+ {
   "id": "rb1",
   "quem": "developer_management",
   "trechos": [
@@ -215,7 +238,15 @@
   "trechos": [
    [
     "enthusiasm",
-    "Aí, ó! Campo reservado, folha reservada! Só falta reservar a minha tarde pra jogar!"
+    "Aí, ó! Campo reservado,"
+   ],
+   [
+    "pride",
+    "folha reservada!"
+   ],
+   [
+    "amusement",
+    "Só falta reservar a minha tarde pra jogar!"
    ]
   ],
   "telefone": false
@@ -226,11 +257,7 @@
   "trechos": [
    [
     "amusement",
-    "Calma, campeão."
-   ],
-   [
-    "confusion",
-    "Qual dos dois sábados você reservou?"
+    "Calma, campeão. Qual dos dois sábados você reservou?"
    ],
    [
     "neutral",
@@ -244,12 +271,8 @@
   "quem": "copa_tomas",
   "trechos": [
    [
-    "shame",
-    "Ih, vacilei!"
-   ],
-   [
     "amusement",
-    "Esse aí era o cartaz de ensaio!"
+    "Ih, vacilei! Esse aí era o cartaz de ensaio!"
    ]
   ],
   "telefone": false
@@ -319,7 +342,11 @@
   "trechos": [
    [
     "enthusiasm",
-    "Duas partidas entram em campo! O gramado pede demissão!"
+    "Duas partidas entram em campo!"
+   ],
+   [
+    "amusement",
+    "O gramado pede demissão!"
    ]
   ],
   "telefone": false
@@ -330,7 +357,11 @@
   "trechos": [
    [
     "enthusiasm",
-    "Narra o meu time, vai! Só não narra quando eu isolar a bola."
+    "Narra o meu time, vai!"
+   ],
+   [
+    "amusement",
+    "Só não narra quando eu isolar a bola."
    ]
   ],
   "telefone": false
@@ -351,7 +382,7 @@
   "quem": "copa_danilo",
   "trechos": [
    [
-    "confusion",
+    "amusement",
     "Qual foi, Renato? Isso aí tem nome."
    ],
    [
@@ -368,6 +399,66 @@
    [
     "amusement",
     "Prefiro ‘estragar’. É mais honesto!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fg1",
+  "quem": "copa_danilo",
+  "trechos": [
+   [
+    "amusement",
+    "Tu só me conhece de prancheta na mão, né?"
+   ],
+   [
+    "neutral",
+    "Hoje eu sou o cliente."
+   ],
+   [
+    "amusement",
+    "Papo reto, é bem pior!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fg2",
+  "quem": "copa_danilo",
+  "trechos": [
+   [
+    "neutral",
+    "João Silva. E o outro é... João Silva."
+   ],
+   [
+    "amusement",
+    "Os cara acha a maior graça. Eu não acho nenhuma."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fg3",
+  "quem": "copa_danilo",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Boa, tu chegou!"
+   ],
+   [
+    "neutral",
+    "Deixa eu te passar a visão desde o começo. O sorteio foi ontem, e quem segurou o boné foi o Bruno."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fg4",
+  "quem": "copa_danilo",
+  "trechos": [
+   [
+    "neutral",
+    "Então pega a visão: antes de prometer, vê quem vai contar com isso."
    ]
   ],
   "telefone": false
@@ -392,7 +483,7 @@
   "quem": "favor_bento",
   "trechos": [
    [
-    "fear",
+    "neutral",
     "Arrebentou na terça, naquela chuva, e o Pingo sumiu."
    ],
    [
@@ -468,7 +559,7 @@
   "trechos": [
    [
     "amusement",
-    "Deixa ela aí mesmo! Com esse seu horário, a coitada nunca mais voltava."
+    "Deixa ela aí mesmo! [riso] Com esse seu horário, a coitada nunca mais voltava."
    ]
   ],
   "telefone": false
@@ -528,7 +619,7 @@
    ],
    [
     "amusement",
-    "Mas olha isso!"
+    "[baixo]Mas olha isso!"
    ],
    [
     "neutral",
@@ -587,8 +678,8 @@
   "quem": "co_legado",
   "trechos": [
    [
-    "surprise",
-    "Olha a hora disso!"
+    "amusement",
+    "[baixo]Olha a hora aqui!"
    ]
   ],
   "telefone": false
@@ -613,7 +704,7 @@
   "quem": "co_qualidade",
   "trechos": [
    [
-    "shame",
+    "neutral",
     "Tá."
    ],
    [
@@ -621,8 +712,8 @@
     "Sou eu."
    ],
    [
-    "shame",
-    "Eu jogo lá embaixo, esperando a cópia terminar."
+    "neutral",
+    "Eu jogo lá embaixo enquanto espero a cópia."
    ]
   ],
   "telefone": false
@@ -644,15 +735,15 @@
   "trechos": [
    [
     "neutral",
-    "Eu conferi."
+    "A cópia tinha terminado."
    ],
    [
-    "confusion",
-    "Ia deixar sem registro?"
+    "determination",
+    "Eu ia deixar sem registro?"
    ],
    [
     "shame",
-    "Eu troco esse nome hoje."
+    "[pausa]Mas eu troco esse nome hoje."
    ]
   ],
   "telefone": false
@@ -663,11 +754,11 @@
   "trechos": [
    [
     "affection",
-    "Não, deixa."
+    "Não troca, não."
    ],
    [
     "affection",
-    "Eu achava que a máquina passava a noite sozinha."
+    "Deixa a Tia Neide aí."
    ]
   ],
   "telefone": false
@@ -677,12 +768,12 @@
   "quem": "co_legado",
   "trechos": [
    [
-    "longing",
-    "Depois de março eu quero abrir o jogo e achar esse nome aí."
+    "affection",
+    "Depois de março eu quero abrir o jogo e ver esse nome lá em cima."
    ],
    [
-    "enthusiasm",
-    "E me ensina, vai!"
+    "amusement",
+    "[baixo]E me ensina, vai!"
    ],
    [
     "amusement",
@@ -696,12 +787,12 @@
   "quem": "co_qualidade",
   "trechos": [
    [
-    "surprise",
+    "confusion",
     "Agora?"
    ],
    [
     "amusement",
-    "São quatro da manhã!"
+    "[baixo]São quatro da manhã!"
    ]
   ],
   "telefone": false
@@ -768,10 +859,10 @@
    ],
    [
     "neutral",
-    "Duzentas linhas certas e uma inventada."
+    "Duzentas e treze linhas certas e uma inventada."
    ],
    [
-    "confusion",
+    "helplessness",
     "Como é que eu ia desconfiar?"
    ]
   ],
@@ -946,7 +1037,7 @@
   "quem": "favor_dora",
   "trechos": [
    [
-    "surprise",
+    "amusement",
     "Veio ver a mostra?"
    ],
    [
@@ -1003,7 +1094,7 @@
   "trechos": [
    [
     "amusement",
-    "E aquilo das fichas? Você entendeu por que a doutora espalhou tudo na mesa?"
+    "[riso] E aquilo das fichas? Você entendeu por que a doutora espalhou tudo na mesa?"
    ]
   ],
   "telefone": false
@@ -1014,7 +1105,7 @@
   "trechos": [
    [
     "surprise",
-    "Ah! Estava escondido."
+    "[baixo]Ah! Estava escondido."
    ],
    [
     "confusion",
@@ -1032,7 +1123,7 @@
     "Botão do quê?"
    ],
    [
-    "anger",
+    "determination",
     "Eu vou apagar qual gasto? O almoço? A conta inteira?"
    ]
   ],
@@ -1099,7 +1190,7 @@
     "Obra começa pela fundação, não pela pintura."
    ],
    [
-    "enthusiasm",
+    "determination",
     "Por onde você começa esse cartão?"
    ]
   ],
@@ -1141,7 +1232,7 @@
   "trechos": [
    [
     "amusement",
-    "Hoje nem eu estou entendendo a minha letra. Vamos fechar?"
+    "[suspiro] Hoje nem eu estou entendendo a minha letra. Vamos fechar?"
    ]
   ],
   "telefone": false
@@ -1151,12 +1242,12 @@
   "quem": "developer_project",
   "trechos": [
    [
-    "enthusiasm",
-    "Gosto desse espírito inovador!"
+    "neutral",
+    "Pergunta."
    ],
    [
-    "neutral",
-    "Podemos estudar juntos como adaptar isso ao nosso contexto."
+    "determination",
+    "Se a médica corrige o peso do paciente, o que o sistema faz com o peso antigo?"
    ]
   ],
   "telefone": false
@@ -1189,8 +1280,12 @@
     "Soltou folha!"
    ],
    [
+    "contentment",
+    "Uma só."
+   ],
+   [
     "elation",
-    "Uma só. Não, duas, tem outra aqui atrás!"
+    "Não, duas, tem outra aqui atrás!"
    ]
   ],
   "telefone": true

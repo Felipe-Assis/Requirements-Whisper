@@ -64,7 +64,7 @@ def valida_elenco(dados, pasta):
         "motor": lambda v: isinstance(v, dict),
         "medidor": lambda v: isinstance(v, dict),
         "caminhos": lambda v: isinstance(v, dict),
-        "tags": lambda v: isinstance(v, dict) and set(v) == {"!", "?", "q", "."},
+        "tags": lambda v: isinstance(v, dict) and set(v) == {"!", "i", "?", "q", "."},
         "padrao": lambda v: isinstance(v, dict),
         "vozes": lambda v: isinstance(v, dict) and bool(v),
     }, "elenco", erros)
