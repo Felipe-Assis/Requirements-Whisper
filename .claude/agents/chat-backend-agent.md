@@ -97,12 +97,17 @@ $ renpy.store.current_assistant_id = "asst_default"
 
 P4 documenta que `amigo_selecionado` pode chegar com o prefixo `"amizade_"` sobrando (ex.: `"amizade_doutora_2"` em vez de `"doutora_2"`), causando `AMIGOS_DATA.get(...)` retornar `None` → nome "Contato", portrait quebrado, persona errada, afinidade não incrementa.
 
-### Achados conhecidos (2026-06-06)
+### Classes de regressão conhecidas (auditoria 2026-06-06 — TODAS já corrigidas)
+
+> ⚠️ **Status: todos os P1–P7 abaixo estão CORRIGIDOS** (refatoração + migração 8.5.3) e o lint
+> 8.5.3 está **100% limpo** (verificado em 2026-08-22). A tabela sobrevive apenas como **checklist de
+> regressão**: são as maneiras já comprovadas de quebrar este jogo. **Os caminhos e números de linha
+> citados são pré-refatoração e não valem mais** — use `../CONVENTIONS.md` §I para a versão atual.
 
 | # | Descrição | Local | Prioridade |
 |---|---|---|---|
 | **P4** | `SetVariable("amigo_selecionado", "amizade_doutora_2")` — prefixo `amizade_` sobrando no id; `AMIGOS_DATA.get(...)` retorna `None` | `contacts_screen.rpy:390` | P1 (garantido) |
-| **P6** | Save durante request grava `is_waiting=True`; ao carregar, chat trava em "está digitando..." para sempre (sem recuperação) | `chat_screen.rpy` + `variables/progress.rpy` | P1 (garantido) |
+| **P6** | Save durante request grava `is_waiting=True`; ao carregar, chat trava em "está digitando..." para sempre (sem recuperação) | `chat_screen.rpy` + `logic/state_progress.rpy` | P1 (garantido) |
 | **URL exposta** | `http://15.229.14.83:8000` hardcoded duas vezes no mesmo arquivo; sem variável centralizadora | `chat_screen.rpy:105,155` | Manutenção |
 | **Threading fora da main thread** | `threading.Thread` muta `store` diretamente — risco de race condition e incompatível com Ren'Py 8.5.3 (ver migration agent) | `chat_screen.rpy:218` | Blocker para 8.5.3 |
 | **`assistant_id` comentado** | Linha `# "assistant_id": "asst_t5wjZ…"` presente como artefato de debug | `chat_screen.rpy:108` | Limpeza |

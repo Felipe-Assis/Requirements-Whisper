@@ -19,13 +19,13 @@ Validar estaticamente as referências cruzadas que o lint do SDK **não detecta*
 | Artefato | Caminho |
 |---|---|
 | Orquestrador de cenas | `game/script.rpy` |
-| Definição de personagens e imagens | `game/scripts/characters.rpy` |
-| Backgrounds | `game/scripts/backgrounds.rpy` |
-| Items (sprites de inventário) | `game/scripts/items.rpy` |
-| Flags de estado | `game/scripts/variables/variables.rpy`, `game/scripts/variables/amizade.rpy`, `game/scripts/variables/progress.rpy` |
+| Definição de personagens e imagens | `game/data/characters.rpy` |
+| Backgrounds | `game/data/backgrounds.rpy` |
+| Items (sprites de inventário) | `game/data/items.rpy` |
+| Flags de estado | `game/logic/state_flags.rpy`, `game/logic/friendship.rpy`, `game/logic/state_progress.rpy` |
 | Tela de contatos | `game/scripts/mechanics/contacts_screen.rpy` |
 | Tela de chat | `game/scripts/mechanics/chat_screen.rpy` (contém `AMIGOS_DATA`) |
-| Cenas narrativas | `game/scripts/scene_*.rpy` |
+| Cenas narrativas | `game/story/<ato>/scene_*.rpy` |
 | Arquivos de áudio | `game/audio/` |
 | Imagens | `game/images/` |
 | Transforms | `game/scripts/functions.rpy` (e declarados nas próprias cenas) |
@@ -41,7 +41,12 @@ Validar estaticamente as referências cruzadas que o lint do SDK **não detecta*
 7. **`bg <nome>`** — cada `scene bg <nome>` deve ter um `image bg <nome>` definido em `backgrounds.rpy` ou via instrução `image`.
 8. **Chaves duplicadas de `image`** — múltiplos `image <mesmo_nome>` geram sobrescrição silenciosa.
 
-### Achados conhecidos (2026-06-06)
+### Classes de regressão conhecidas (auditoria 2026-06-06 — TODAS já corrigidas)
+
+> ⚠️ **Status: todos os P1–P7 abaixo estão CORRIGIDOS** (refatoração + migração 8.5.3) e o lint
+> 8.5.3 está **100% limpo** (verificado em 2026-08-22). A tabela sobrevive apenas como **checklist de
+> regressão**: são as maneiras já comprovadas de quebrar este jogo. **Os caminhos e números de linha
+> citados são pré-refatoração e não valem mais** — use `../CONVENTIONS.md` §I para a versão atual.
 
 Lista canônica de bugs confirmados que este agente deve usar como fixtures de regressão. Qualquer execução deve verificar que estes itens ainda existem (se não foram corrigidos) e que não surgiram itens novos.
 

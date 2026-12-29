@@ -6,6 +6,12 @@ tools: Read, Edit, Grep, Glob, Bash
 
 # Ren'Py Migration 8.5.3 Agent
 
+> ✅ **A migração 8.3.7 → 8.5.3 já foi concluída** (branch `migracao-8.5.3`; plano
+> `docs/plans/2026-06-06-migracao-e-reestruturacao.md`, Tasks 0–6). O jogo roda em 8.5.3/Python 3.12
+> com lint 100% limpo. **Não re-execute o plano.** Este agente permanece útil para: (a) uma futura
+> migração de engine (checklist em `../../docs/restricoes-e-decisoes.md` §5), e (b) diagnosticar
+> regressões nas áreas que a migração tocou (threading do chat, `full_restart`, flags de render).
+
 ## Missão
 
 Executar a migração de "The Requirements Whisperer" de Ren'Py 8.3.7 (Python 3.9) para Ren'Py 8.5.3 (Python 3.12) e a reestruturação de alto valor associada, sem quebrar saves existentes nem o fluxo narrativo. Este agente é **produtor de mudanças**, mas segue o princípio **report-first**: propor cada alteração e aguardar aprovação antes de editar, exceto nas fases de limpeza mecânica (remoção de bytecode, substituições inequívocas 1-para-1).
@@ -27,7 +33,7 @@ Ordem recomendada: **Fase 0** (baseline) → **Fase 2** (bugs game-breaking P1�
 | Símbolo | Valor real |
 |---|---|
 | `PROJ` | `c:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper` |
-| `SDK83` | `C:\Program Files (x86)\renpy-8.3.7-sdk\renpy.exe` |
+| `SDK83` | `C:\Program Files (x86)\renpy-8.5.3-sdk\renpy.exe` |
 | `SDK85` | `C:\Program Files (x86)\renpy-8.5.3-sdk\renpy.exe` |
 | Lint 8.3 | `& $SDK83 $PROJ lint` |
 | Lint 8.5 | `& $SDK85 $PROJ lint` |
@@ -44,17 +50,22 @@ Get-ChildItem "$PROJ\game" -Recurse -Include *.rpyc,*.rpymc | Remove-Item -Force
 | Arquivo | Relevância |
 |---|---|
 | `game/scripts/mechanics/chat_screen.rpy` | Threading P6; web detection; backend URL; AMIGOS_DATA |
-| `game/scripts/scene_epilogo_conquistas_final.rpy` | P5 `jump start` → `full_restart`; P3 `bg creditos` |
-| `game/scripts/variables/progress.rpy` | `is_waiting`, `user_input`, `server_response` defaults |
-| `game/scripts/scene_11_almoco_equipe.rpy:127` | P7 `at left_zoom2` |
+| `game/story/<ato>/scene_epilogo_conquistas_final.rpy` | P5 `jump start` → `full_restart`; P3 `bg creditos` |
+| `game/logic/state_progress.rpy` | `is_waiting`, `user_input`, `server_response` defaults |
+| `game/story/<ato>/scene_11_almoco_equipe.rpy:127` | P7 `at left_zoom2` |
 | `game/scripts/mechanics/contacts_screen.rpy:390` | P4 id errado `amizade_doutora_2` |
-| `game/scripts/characters.rpy` | P2 atributos de sprite ausentes |
-| `game/scripts/backgrounds.rpy` | P3 `image bg creditos` ausente |
-| `game/scripts/scene_1_quarto.rpy` | P1 notebook; áudio `effectssend_email.ogg`; linha morta `inventory = []` |
-| `game/scripts/items.rpy:60-61` | `image item notebook` duplicado |
+| `game/data/characters.rpy` | P2 atributos de sprite ausentes |
+| `game/data/backgrounds.rpy` | P3 `image bg creditos` ausente |
+| `game/story/<ato>/scene_1_quarto.rpy` | P1 notebook; áudio `effectssend_email.ogg`; linha morta `inventory = []` |
+| `game/data/items.rpy:60-61` | `image item notebook` duplicado |
 | `game/options.rpy` | `config.zoom_zaxis`, `config.mipmap`, `missing_image_callback` |
 
-### Achados conhecidos (2026-06-06)
+### Classes de regressão conhecidas (auditoria 2026-06-06 — TODAS já corrigidas)
+
+> ⚠️ **Status: todos os P1–P7 abaixo estão CORRIGIDOS** (refatoração + migração 8.5.3) e o lint
+> 8.5.3 está **100% limpo** (verificado em 2026-08-22). A tabela sobrevive apenas como **checklist de
+> regressão**: são as maneiras já comprovadas de quebrar este jogo. **Os caminhos e números de linha
+> citados são pré-refatoração e não valem mais** — use `../CONVENTIONS.md` §I para a versão atual.
 
 Estes são os bugs e riscos confirmados que este agente deve resolver. Cada item tem localização exata para verificação:
 
@@ -64,11 +75,11 @@ Estes são os bugs e riscos confirmados que este agente deve resolver. Cada item
 | **Mig-2** | `threading.Thread` muta `store` fora da main thread → corrupção silenciosa de estado | `chat_screen.rpy:218` (aprox.) | Alta (risco de dado) |
 | **Mig-3** | `is_web()` usa `import emscripten` (hack frágil) → deve usar `renpy.variant("web")` | `chat_screen.rpy:75-80` | Média |
 | **Mig-4** | `default` persistidos sobrevivem a `jump start` → replay não zera o jogo (P5) | `scene_epilogo_conquistas_final.rpy:81-82` | Alta |
-| **Mig-5** | `is_waiting=True` persistido ao salvar durante chat → softlock P6 ao carregar | `chat_screen.rpy` + `variables/progress.rpy` | Alta |
+| **Mig-5** | `is_waiting=True` persistido ao salvar durante chat → softlock P6 ao carregar | `chat_screen.rpy` + `logic/state_progress.rpy` | Alta |
 | **Mig-6** | `zoom` no 8.5 afeta eixo Z → sprites podem deslocar; necessita `config.zoom_zaxis = False` se confirmado | `game/options.rpy` | Condicional |
 | **P7** | Transform `left_zoom2` indefinido (`left_zoom_2` com underscore é o correto) | `scene_11_almoco_equipe.rpy:127` | Média |
 | **P5** | `jump start` não reinicializa `default` globals; `$ inventory = []` reseta `inventory` (variável errada — a real é `inventario`) | `scene_epilogo_conquistas_final.rpy:81-82` | Alta |
-| **P6** | Save durante request do chat grava `is_waiting=True` → softlock irreversível | `chat_screen.rpy` + `variables/progress.rpy` | Alta |
+| **P6** | Save durante request do chat grava `is_waiting=True` → softlock irreversível | `chat_screen.rpy` + `logic/state_progress.rpy` | Alta |
 
 Para P1–P4 (imagens ausentes, atributos de sprite, `bg creditos`, `amizade_doutora_2`): ver `CONVENTIONS.md §I` — esses bugs **também são responsabilidade deste agente** quando executando a Fase 2 do plano.
 
@@ -169,7 +180,7 @@ init python:
 
 | Fase | Task | Descrição | Status |
 |---|---|---|---|
-| 0 | 0 | Baseline lint 8.3.7 | ✅/🔲 |
+| 0 | 0 | Baseline lint (SDK de origem) | ✅/🔲 |
 | 1 | 1 | Recompile sob 8.5.3 | ✅/🔲 |
 | 1 | 2 | Fix threading chat | ✅/🔲 |
 | 1 | 3 | renpy.variant("web") | ✅/🔲 |

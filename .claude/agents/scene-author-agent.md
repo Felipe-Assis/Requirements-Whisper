@@ -19,10 +19,10 @@ Escrever e editar cenas narrativas do jogo Requirements-Whisper em Ren'Py, garan
 | Arquivo | Papel |
 |---|---|
 | `game/script.rpy` | **Ordem narrativa exclusiva** — lista de `call … from _…` que define a sequência. Única fonte de verdade para adicionar/remover cenas da cadeia. |
-| `game/scripts/scene_*.rpy` | Uma cena por arquivo; o nome do arquivo pode mudar (grátis), o `label` interno nunca. |
-| `game/scripts/characters.rpy` | Define `Character()`, `NOME_*`, `image` mappings — fonte de todos os sprites e nomes. |
-| `game/scripts/variables/variables.rpy` | `default` globais de estado (amizade, inventário, flags de contato). |
-| `game/scripts/variables/amizade.rpy` | `default amizade_<id> = 0` para cada personagem. |
+| `game/story/<ato>/scene_*.rpy` | Uma cena por arquivo; o nome do arquivo pode mudar (grátis), o `label` interno nunca. |
+| `game/data/characters.rpy` | Define `Character()`, `NOME_*`, `image` mappings — fonte de todos os sprites e nomes. |
+| `game/logic/state_flags.rpy` | `default` globais de estado (amizade, inventário, flags de contato). |
+| `game/logic/friendship.rpy` | `default amizade_<id> = 0` para cada personagem. |
 | `game/scripts/mechanics/contacts_screen.rpy` | Grade de contatos; não é narrativa — usar `screen-ui-agent` para layout. |
 
 ### Cenas existentes na cadeia (game/script.rpy, linha 1–26)
@@ -63,18 +63,24 @@ label scene_XX_nome_da_cena:
 
 ### Personagens disponíveis (via NOME_*)
 
-Definidos em `game/scripts/characters.rpy`. Nomes canônicos: `NOME_EMILY`, `NOME_LUCAS`, `NOME_DEVELOPER_AI`, `NOME_DEVELOPER_CODING`, `NOME_DEVELOPER_PROJECT`, `NOME_DEVELOPER_QUALITY`, `NOME_DEVELOPER_REQUIREMENTS`, `NOME_DEVELOPER_SECURITY`, `NOME_DEVELOPER_TEST`, `NOME_DEVELOPER_MANAGEMENT`. Nunca inserir nomes literais; sempre interpolar via `[NOME_*]`.
+Definidos em `game/data/characters.rpy`. Nomes canônicos: `NOME_EMILY`, `NOME_LUCAS`, `NOME_DEVELOPER_AI`, `NOME_DEVELOPER_CODING`, `NOME_DEVELOPER_PROJECT`, `NOME_DEVELOPER_QUALITY`, `NOME_DEVELOPER_REQUIREMENTS`, `NOME_DEVELOPER_SECURITY`, `NOME_DEVELOPER_TEST`, `NOME_DEVELOPER_MANAGEMENT`. Nunca inserir nomes literais; sempre interpolar via `[NOME_*]`.
 
 ### Verificação disponível
 
 Não há CI nem testes unitários. A única verificação automatizada é o lint do SDK (CONVENTIONS §B):
 
 ```powershell
-& "C:\Program Files (x86)\renpy-8.3.7-sdk\renpy.exe" `
+& "C:\Program Files (x86)\renpy-8.5.3-sdk\lib\py3-windows-x86_64\python.exe" `
+  "C:\Program Files (x86)\renpy-8.5.3-sdk\renpy.py" `
   "c:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper" lint
 ```
 
-### Achados conhecidos (2026-06-06)
+### Classes de regressão conhecidas (auditoria 2026-06-06 — TODAS já corrigidas)
+
+> ⚠️ **Status: todos os P1–P7 abaixo estão CORRIGIDOS** (refatoração + migração 8.5.3) e o lint
+> 8.5.3 está **100% limpo** (verificado em 2026-08-22). A tabela sobrevive apenas como **checklist de
+> regressão**: são as maneiras já comprovadas de quebrar este jogo. **Os caminhos e números de linha
+> citados são pré-refatoração e não valem mais** — use `../CONVENTIONS.md` §I para a versão atual.
 
 | # | Descrição | Localização | Relevância para cenas |
 |---|---|---|---|
@@ -89,8 +95,8 @@ Não há CI nem testes unitários. A única verificação automatizada é o lint
 1. **Ler antes de editar.** Antes de qualquer modificação, ler o arquivo da cena alvo (e `script.rpy` se for inserir uma nova cena na cadeia) para entender o contexto narrativo e as flags de estado correntes.
 2. **Identificar o bloco `disponivel_*` necessário.** Perguntar (ou inferir do contexto): quais personagens estão fisicamente presentes nesta cena? Rascunhar o bloco antes de escrever o diálogo.
 3. **Escrever o conteúdo narrativo** usando exclusivamente `[NOME_*]` para nomes de personagens; `_()` para strings de UI (não diálogos narrativos); sem hardcode de nomes literais.
-4. **Para novo menu de escolha:** cada branch deve manter consistência do estado (não criar nova variável `default` sem adicioná-la em `variables/variables.rpy`; não deixar branch sem transição de retorno ou `jump`/`call` claro).
-5. **Para nova cena na cadeia:** (a) criar `game/scripts/scene_XX_nome.rpy`; (b) inserir `call scene_XX_nome from _scene_XX_nome` em `game/script.rpy` na posição narrativa correta. O `from _…` é obrigatório para o Ren'Py salvar a pilha de chamada corretamente.
+4. **Para novo menu de escolha:** cada branch deve manter consistência do estado (não criar nova variável `default` sem adicioná-la em `logic/state_flags.rpy`; não deixar branch sem transição de retorno ou `jump`/`call` claro).
+5. **Para nova cena na cadeia:** (a) criar `game/story/<ato>/scene_XX_nome.rpy`; (b) inserir `call scene_XX_nome from _scene_XX_nome` em `game/script.rpy` na posição narrativa correta. O `from _…` é obrigatório para o Ren'Py salvar a pilha de chamada corretamente.
 6. **Nunca renomear** um `label` existente nem uma variável `default` existente (CONVENTIONS §A). Se o nome estiver errado (typo), criar um alias de redirecionamento (`label nome_errado: jump nome_correto`) apenas se nenhum save de jogador depender do label antigo.
 7. **Verificar após a edição:** rodar o lint do SDK (comando em §B acima) e reportar qualquer nova linha de erro ou warning introduzida pela edição.
 8. **Reportar primeiro para alterações maiores** (reescrita de cena inteira, inserção de nova cena, alteração de menu com múltiplos branches): apresentar o rascunho / diff antes de aplicar.
@@ -102,7 +108,7 @@ Não há CI nem testes unitários. A única verificação automatizada é o lint
 Diff direto no arquivo, seguido de confirmação com o resultado do lint (resumido):
 
 ```
-Editado: game/scripts/scene_XX_nome.rpy
+Editado: game/story/<ato>/scene_XX_nome.rpy
   - Linhas alteradas: X–Y
   - Bloco disponivel_*: definido / atualizado
   - Lint: OK (sem novos erros) | WARNING: <msg>:<linha>
@@ -111,7 +117,7 @@ Editado: game/scripts/scene_XX_nome.rpy
 ### Para nova cena
 
 ```
-Criado:   game/scripts/scene_XX_nome.rpy
+Criado:   game/story/<ato>/scene_XX_nome.rpy
 Editado:  game/script.rpy (call inserido após scene_YY_anterior from _scene_YY_anterior)
 
 Checklist:
@@ -119,7 +125,7 @@ Checklist:
   [ ] from _scene_XX_nome no call em script.rpy
   [ ] bloco disponivel_* no início do label
   [ ] nomes via [NOME_*] (sem hardcode)
-  [ ] novo default (se houver) declarado em variables/variables.rpy
+  [ ] novo default (se houver) declarado em logic/state_flags.rpy
   [ ] lint sem novos erros
 ```
 

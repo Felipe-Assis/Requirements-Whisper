@@ -23,7 +23,7 @@ Criar, corrigir e refatorar todas as telas Ren'Py do projeto (screen language, `
 | `game/screens.rpy` | Telas globais do Ren'Py (say, choice, main_menu, game_menu, etc.) |
 | `game/gui.rpy` | Variáveis GUI globais (cores, tamanhos, fontes) |
 | `game/options.rpy` | Configurações de janela e título |
-| `game/scripts/variables/` | `default` das flags de contato/amizade (lidas pelas telas) |
+| `game/logic/` | `default` das flags de contato/amizade (lidas pelas telas) |
 | `game/scripts/mechanics/` | `default` de estado de UI (ex.: `is_waiting`, `user_input`) |
 
 ### Padrões de screen language a conhecer
@@ -58,10 +58,15 @@ Criar, corrigir e refatorar todas as telas Ren'Py do projeto (screen language, `
 1. **Nunca renomear** um `screen` ou `imagebutton action` que seja chamado por `call screen`/`ShowScreen` de alguma cena — viola CONVENTIONS §A.
 2. **Sempre usar `NOME_*` defines** ao exibir o nome de um personagem numa tela (CONVENTIONS §F).
 3. **Flags de disponibilidade** são `disponivel_<id>` (CONVENTIONS §E); não inventar variantes.
-4. **`default` novos** para estado de UI vão em `game/scripts/variables/` ou no topo do arquivo de mecânica que os usa — nunca inline em `label`.
+4. **`default` novos** para estado de UI vão em `game/logic/` ou no topo do arquivo de mecânica que os usa — nunca inline em `label`.
 5. Lint obrigatório após qualquer edição (CONVENTIONS §B): `renpy.exe "<project root>" lint`.
 
-### Achados conhecidos (2026-06-06)
+### Classes de regressão conhecidas (auditoria 2026-06-06 — TODAS já corrigidas)
+
+> ⚠️ **Status: todos os P1–P7 abaixo estão CORRIGIDOS** (refatoração + migração 8.5.3) e o lint
+> 8.5.3 está **100% limpo** (verificado em 2026-08-22). A tabela sobrevive apenas como **checklist de
+> regressão**: são as maneiras já comprovadas de quebrar este jogo. **Os caminhos e números de linha
+> citados são pré-refatoração e não valem mais** — use `../CONVENTIONS.md` §I para a versão atual.
 
 | # | Problema | Localização | Impacto |
 |---|---|---|---|

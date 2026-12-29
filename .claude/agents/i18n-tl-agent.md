@@ -29,8 +29,8 @@ Executar a internacionalização do jogo "The Requirements Whisperer" em três e
 ### Comando de geração de locale
 
 ```powershell
-# SDK 8.3.7 (ajustar caminho se migrado para 8.5.3)
-& "C:\Program Files (x86)\renpy-8.3.7-sdk\renpy.exe" `
+# SDK 8.5.3 (versão atual do projeto)
+& "C:\Program Files (x86)\renpy-8.5.3-sdk\renpy.exe" `
     "c:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper" `
     translate english
 ```
@@ -75,7 +75,12 @@ O Ren'Py **não traduz texto retornado pelo backend**. A localização do chat e
 
 Isso é **fora do escopo do `tl/` estático** e deve ser documentado, não implementado por este agente. Ver `chat-backend-agent` para alterações no cliente HTTP.
 
-### Achados conhecidos (2026-06-06)
+### Classes de regressão conhecidas (auditoria 2026-06-06 — TODAS já corrigidas)
+
+> ⚠️ **Status: todos os P1–P7 abaixo estão CORRIGIDOS** (refatoração + migração 8.5.3) e o lint
+> 8.5.3 está **100% limpo** (verificado em 2026-08-22). A tabela sobrevive apenas como **checklist de
+> regressão**: são as maneiras já comprovadas de quebrar este jogo. **Os caminhos e números de linha
+> citados são pré-refatoração e não valem mais** — use `../CONVENTIONS.md` §I para a versão atual.
 
 | Item | Detalhe | Arquivo:linha |
 |---|---|---|

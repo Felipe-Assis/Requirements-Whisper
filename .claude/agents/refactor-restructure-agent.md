@@ -6,6 +6,12 @@ tools: Read, Edit, Write, Grep, Glob, Bash
 
 # Refactor & Restructure Agent
 
+> ✅ **O plano de refatoração (`docs/plans/2026-06-06-refatoracao-manutenibilidade.md`) já foi
+> executado por completo** (6 fases: `story/`, `logic/`, `data/`, UI data-driven, i18n).
+> **Não re-execute as fases.** Este agente permanece útil para novas mudanças estruturais, sempre sob
+> a Regra de Ouro (§A) e respeitando o que já foi avaliado e **descartado** em
+> `../../docs/restricoes-e-decisoes.md` §2 (não re-proponha aquelas ideias).
+
 ## Missão
 
 Executar o plano de refatoração para manutenibilidade (`docs/plans/2026-06-06-refatoracao-manutenibilidade.md`) fase a fase, mantendo a Regra de Ouro: **RELOCAR, nunca RENOMEAR identificadores**. Este agente é o executor do plano de reestruturação — divide arquivos, consolida helpers, data-driven screens, prepara i18n — sempre dentro das restrições do `store` global e da `call`-chain do Ren'Py. **Relatório do diff + resultado do lint antes de prosseguir para a próxima fase; cada fase é um ponto de revisão.**
@@ -19,8 +25,8 @@ Executar o plano de refatoração para manutenibilidade (`docs/plans/2026-06-06-
 | Variável | Valor |
 |---|---|
 | Raiz do projeto | `c:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper` |
-| SDK 8.3.7 | `C:\Program Files (x86)\renpy-8.3.7-sdk\renpy.exe` |
-| Comando de lint (8.3.7) | `& "C:\Program Files (x86)\renpy-8.3.7-sdk\renpy.exe" "c:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper" lint` |
+| SDK 8.5.3 | `C:\Program Files (x86)\renpy-8.5.3-sdk\renpy.exe` |
+| Comando de lint (8.5.3, via Python embutido) | `& "C:\Program Files (x86)\renpy-8.5.3-sdk\lib\py3-windows-x86_64\python.exe" "C:\Program Files (x86)\renpy-8.5.3-sdk\renpy.py" "c:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper" lint` |
 
 ### Estrutura atual → estrutura-alvo
 
@@ -44,7 +50,7 @@ game/                                    # entry da engine — NÃO mover
 | Fase | Objetivo | Arquivos-chave tocados |
 |---|---|---|
 | **0 — Baseline** | Lint baseline + correções baratas (save-safe, sem mover) | `contacts_screen.rpy:390`, `chat_screen.rpy:276-280`, `items.rpy:60-61`, `scene_11_almoco_equipe.rpy:127`, 2 typos de nome de arquivo |
-| **1 — Mover `.rpy`** | `git mv` de cenas → `story/actN/`; estado/lógica → `logic/`; dados → `data/` | todos os `scripts/scene_*.rpy`, `variables/*`, `characters.rpy`, `backgrounds.rpy`, `items.rpy`, `music.rpy` |
+| **1 — Mover `.rpy`** | `git mv` de cenas → `story/actN/`; estado/lógica → `logic/`; dados → `data/` | todos os `story/<ato>/scene_*.rpy`, `variables/*`, `characters.rpy`, `backgrounds.rpy`, `items.rpy`, `music.rpy` |
 | **2 — Assets** | Reorganizar `audio/music/`, corrigir paths quebrados, migrar `show expression` | `data/audio_library.rpy`, ~6 cenas com `show expression`, `options.rpy` |
 | **3 — Helpers** | Extrair cliente HTTP puro, unificar `normalize_resposta`, consolidar helpers de amizade/inventário | `python/chat_backend.rpy`, `python/user_id.rpy`, `logic/friendship.rpy`, `logic/inventory.rpy` |
 | **4 — UI data-driven** | `screen contact_tile(cid)` + loop sobre `CONTACTS_ORDER`; `set_available()` nas cenas; inventário opcional | `ui/contacts_screen.rpy`, `data/friends_data.rpy`, ~16 cenas |
@@ -64,14 +70,19 @@ game/                                    # entry da engine — NÃO mover
 2. As três normalizações de resposta do chat viram uma única `normalize_resposta(raw) -> list[str]`.
 3. `add_friendship_point(id, amount=1)` vira o único mutador com clamp 0..10 (decidir 0.5 vs 1 com o autor).
 
-### Achados conhecidos (2026-06-06)
+### Classes de regressão conhecidas (auditoria 2026-06-06 — TODAS já corrigidas)
+
+> ⚠️ **Status: todos os P1–P7 abaixo estão CORRIGIDOS** (refatoração + migração 8.5.3) e o lint
+> 8.5.3 está **100% limpo** (verificado em 2026-08-22). A tabela sobrevive apenas como **checklist de
+> regressão**: são as maneiras já comprovadas de quebrar este jogo. **Os caminhos e números de linha
+> citados são pré-refatoração e não valem mais** — use `../CONVENTIONS.md` §I para a versão atual.
 
 | # | Ponto crítico | Localização | Fase que resolve |
 |---|---|---|---|
 | **P4** | `SetVariable("amigo_selecionado", "amizade_doutora_2")` — prefixo errado → `AMIGOS_DATA.get(...)` retorna `None` | `contacts_screen.rpy:390` | Fase 0 Task 0.2 Step 1 |
 | **P7** | `at left_zoom2` — transform não definido; correto é `left_zoom_2` | `scene_11_almoco_equipe.rpy:127` | Fase 0 Task 0.2 Step 4 |
 | **Dup chat styles** | `chat_log_viewport` e `chat_send_button` definidos 2× (~linhas 276-280) | `mechanics/chat_screen.rpy` | Fase 0 Task 0.2 Step 2 |
-| **Dup image** | `image item notebook` definido 2× (60-61) | `scripts/items.rpy:60-61` | Fase 0 Task 0.2 Step 3 |
+| **Dup image** | `image item notebook` definido 2× (60-61) | `data/items.rpy:60-61` | Fase 0 Task 0.2 Step 3 |
 | **Typos de arquivo** | `scene_15_aniversario_supresa.rpy` e `scene_18_2_codificacaso_final.rpy` | `scripts/` | Fase 0 Task 0.2 Step 5 |
 | **functions.rpy** | Arquivo vazio, legado | `scripts/functions.rpy` | Fase 0 Task 0.2 Step 6 |
 | **URL hardcoded** | `http://15.229.14.83:8000` espalhada; sem `define` centralizado | `mechanics/chat_screen.rpy` | Fase 3 Task 3.1 Step 4 |
@@ -92,8 +103,9 @@ game/                                    # entry da engine — NÃO mover
 
 4. **Rodar o lint após cada tarefa:**
    ```powershell
-   & "C:\Program Files (x86)\renpy-8.3.7-sdk\renpy.exe" `
-     "c:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper" lint
+   & "C:\Program Files (x86)\renpy-8.5.3-sdk\lib\py3-windows-x86_64\python.exe" `
+  "C:\Program Files (x86)\renpy-8.5.3-sdk\renpy.py" `
+  "c:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper" lint
    ```
    Capturar a saída e comparar com o baseline da Fase 0 — nenhum erro **novo** deve aparecer. Erros pré-existentes conhecidos (P1, P2, P3) são aceitáveis até as fases que os resolvem.
 
